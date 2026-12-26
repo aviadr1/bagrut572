@@ -58,4 +58,28 @@ u = x**2 - 6*x + a; eq(discriminant(u, x), 36 - 4*a); eq(u.subs(x, 3), a - 9)
 s = solve(diff(log(u), x).subs(x, 5) - Q(1, 2), a); eq(s, [13]); eq(1/(Q(7) - 5), Q(1, 2)); f = log(u.subs(a, 13)); ext(f, 3, 'min'); eq(f.subs(x, 3), log(4)); near(log(4), 1.39)
 d2 = together(diff(f, x, 2)); eq(numer(d2), -2*(x - 1)*(x - 5)); assert [sign(d2, v) for v in (0, 3, 6)] == [-1, 1, -1]; eq([f.subs(x, 1), f.subs(x, 5)], [log(8)]*2)
 eq(discriminant(x**2 - 6*x + 13, x), -16); eq(discriminant(x**2 - 6*x + 12, x), -12); assert 1 < N(log(4)) < 3
+
+# --- 03-investigation/01-asymptotes
+near(4/exp(2), .54); near(25/exp(5), .17); near(400/exp(20)*10**7, 8.2, .1); near(100/exp(10), .005, 1e-3); near(exp(10), 22026, 1)
+f = (4*exp(x) + 6)/(exp(x) - 3); eq(limit(f, x, -oo), -2); eq(limit(f, x, oo), 4); assert limit(f, x, log(3), '+') == oo; near(4*exp(8), 11924, 1); eq(4*3 + 6, 18); near(log(3), 1.10)
+h = (exp(2*x) - 1)/(exp(x) - 1); eq(limit(h, x, 0), 2); near(h.subs(x, .01), 2.01); near(h.subs(x, -.01), 1.99)
+eq(limit(x*exp(x), x, -oo), 0); assert limit(exp(x)/x**2, x, oo) == oo; eq(limit(5 - log(x)/x, x, oo), 5); near(log(.001), -6.9, .02)
+g = 1 + 3*x*exp(-x); eq(limit(g, x, oo), 1); assert limit(g, x, -oo) == -oo; near(g.subs(x, -5), -2225, 1)
+# --- 03-investigation/02-extrema
+f = 2*x**2*exp(-x); eq(diff(f, x), 2*x*exp(-x)*(2 - x)); ext(f, 0, 'min'); ext(f, 2, 'max'); eq(f.subs(x, 2), 8/E**2); near(8/E**2, 1.08)
+kk = (x - 3)**2*exp(x); assert sign(kk, 2) == sign(kk, 4) == 1
+g = log(x)/x**2; eq(diff(g, x), (1 - 2*log(x))/x**3); ext(g, exp(Q(1, 2)), 'max'); eq(g.subs(x, exp(Q(1, 2))), 1/(2*E))
+h = x*exp(-x/2); eq(diff(h, x), exp(-x/2)*(1 - x/2)); eq(diff(h, x, 2), exp(-x/2)*(x/4 - 1)); assert sign(diff(h, x, 2), 3) == -1 and sign(diff(h, x, 2), 5) == 1
+p = (x**2 - 3*x + 3)*exp(x); eq(diff(p, x), exp(x)*(x**2 - x)); ext(p, 0, 'max'); ext(p, 1, 'min'); eq(p.subs(x, 0), 3); eq(p.subs(x, 1), E)
+# --- 03-investigation/03-sketch
+f = (x - 1)**2*exp(x); eq(f.subs(x, 0), 1); eq(f.subs(x, 2), E**2); eq(diff(f, x), exp(x)*(x - 1)*(x + 1)); ext(f, -1, 'max'); ext(f, 1, 'min'); eq(f.subs(x, -1), 4/E); near(4/E, 1.47)
+eq(limit(f, x, -oo), 0); near(f.subs(x, -10), .0055, 1e-4)
+import numpy as np
+def count(fun, height, lo, hi): v = fun(np.linspace(lo, hi, 400001)) - height; return int(np.sum(np.sign(v[1:])*np.sign(v[:-1]) < 0))
+F = lambda z: (z - 1)**2*np.exp(z); assert [count(F, c, -40, 5) for c in (-1, 5, 1/np.e, 1)] == [0, 1, 3, 3]; assert [count(F, 4/np.e + c, -40, 5) for c in (-1e-3, 1e-3)] == [3, 1]
+g = x - 2*log(x); ext(g, 2, 'min'); near(g.subs(x, 2), .61); G = lambda z: z - 2*np.log(z); assert [count(G, c, 1e-6, 50) for c in (0, 1)] == [0, 2]; near(2*log(2), 1.39)
+# --- 03-investigation/04-symmetry-and-absolute
+f = x*exp(x**2); eq(f.subs(x, -x), -f); h = (exp(x) - 1)/(exp(x) + 1); eq(h.subs(x, -x) + h, 0); near(h.subs(x, 1), .46)
+eq(abs(exp(0) - 3), 2); eq([abs(exp(log(v)) - 3) for v in (2, 4)], [1, 1]); near(log(2), .69)
+m1 = log(x) - 1; eq(m1.subs(x, E), 0); eq(diff(m1, x), 1/x); eq(diff(-m1, x), -1/x)
 print('exp-log ok')
