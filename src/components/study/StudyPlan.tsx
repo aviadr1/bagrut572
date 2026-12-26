@@ -55,6 +55,40 @@ const CHAPTER_A_TOPICS: TopicId[] = ['analytic', 'vectors', 'space', 'complex', 
 const CHAPTER_B_TOPICS: TopicId[] = ['exp-log', 'growth'];
 const EXAM_TOPIC_SET = new Set<TopicId>([...CHAPTER_A_TOPICS, ...CHAPTER_B_TOPICS]);
 
+/** A full question gets a third of the 2.5 hours of the exam. */
+const EXAM_QUESTION_MINUTES = 50;
+
+/** The question numbers whose main topic this was in the mapped exams. tests/study-plan.test.ts compares it with EXAM_MAP. */
+export const TOPIC_QUESTIONS: Partial<Record<TopicId, number[]>> = {
+  analytic: [1],
+  vectors: [2],
+  space: [2],
+  complex: [3],
+  'complex-sequences': [3],
+  'exp-log': [4, 5],
+  growth: [],
+};
+
+/** How many of the 3 questions of the exam the chosen topics really prepare for. */
+export function describeCoverage(topics: TopicId[]): { questions: number[]; enough: boolean; text: string; notes: string[] } {
+  const questions = [...new Set(topics.flatMap((t) => TOPIC_QUESTIONS[t] ?? []))].sort();
+  const enough = questions.length >= 3 && questions.some((n) => n <= 3) && questions.some((n) => n >= 4);
+  const list = questions.length === 1 ? `שאלה ${questions[0]}` : `שאלות ${questions.slice(0, -1).join(', ')} ו־${questions.at(-1)}`;
+  const text = enough
+    ? `לפי מבנה הבחינות שמיפינו, הבחירה מכסה את ${list}. זה מספיק ל־3 שאלות משני הפרקים.`
+    : questions.length === 0
+      ? 'לפי מבנה הבחינות שמיפינו, הבחירה עוד לא מכסה אף שאלה שלמה, וצריך 3.'
+      : questions.length < 3
+        ? `לפי מבנה הבחינות שמיפינו, הבחירה מכסה רק את ${list}, וצריך 3 שאלות.`
+        : `לפי מבנה הבחינות שמיפינו, הבחירה מכסה את ${list}, אבל אין בה שאלה מפרק ב.`;
+  const notes: string[] = [];
+  if (topics.includes('complex') && topics.includes('complex-sequences')) notes.push('מספרים מרוכבים ומרוכבים בסדרה הנדסית הם אותה שאלה בבחינה, שאלה 3. כדאי ללמוד את שניהם, אבל הם נספרים פעם אחת.');
+  if (topics.includes('vectors') && topics.includes('space')) notes.push('וקטורים והנדסת המרחב הם אותה שאלה בבחינה, שאלה 2. כדאי ללמוד את שניהם, אבל הם נספרים פעם אחת.');
+  if (topics.includes('growth')) notes.push('גדילה ודעיכה נמצאת בתוכנית הלימודים ויכולה להופיע, אבל היא לא הייתה הנושא המרכזי של אף שאלה בבחינות שמיפינו. לכן היא לא נספרת כאן כשאלה.');
+  if (!enough && topics.length > 0 && !topics.includes('exp-log')) notes.push('פונקציות מעריכיות ולוגריתמיות מכסות את שתי השאלות של פרק ב, 4 ו־5.');
+  return { questions, enough, text, notes };
+}
+
 const DEFAULT_PLAN: SavedPlan = {
   days: 14,
   examDate: '',
@@ -287,7 +321,7 @@ export function buildSchedule(
       d === safeDays - 1 ||
       (safeDays >= 4 && (d + 1) % 3 === 0);
     const bagrut = isReviewDay ? pickBagrut() : null;
-    const totalMinutes = dayUnits.reduce((s, u) => s + u.minutes, 0) + (bagrut ? 15 : 0);
+    const totalMinutes = dayUnits.reduce((s, u) => s + u.minutes, 0) + (bagrut ? EXAM_QUESTION_MINUTES : 0);
     result.push({
       dayNumber: d + 1,
       dateLabel: formatDayOffset(d),
@@ -355,6 +389,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
   // Validation for 572 exam rule
   const hasChapterA = plan.topics.some((t) => CHAPTER_A_TOPICS.includes(t));
   const hasChapterB = plan.topics.some((t) => CHAPTER_B_TOPICS.includes(t));
+  const coverage = useMemo(() => describeCoverage(plan.topics), [plan.topics]);
   const hasComplexSeq = plan.topics.includes('complex-sequences');
 
   // Build eligible units for Tab 1
@@ -763,15 +798,14 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
               <div className="sp-pill sp-pill-bad" role="status">
                 שימו לב לכלל הבחינה: חובה לבחור לפחות נושא אחד מפרק א ולפחות נושא אחד מפרק ב.
               </div>
-            ) : plan.topics.length < 3 ? (
-              <div className="sp-pill sp-pill-warn" role="status">
-                כיסוי הפרקים תקין (פרק א + פרק ב). אפשר לבחור עוד {3 - plan.topics.length} נושא כדי לכסות 3 שאלות מלאות.
-              </div>
             ) : (
-              <div className="sp-pill sp-pill-good" role="status">
-                הבחירה תואמת למבנה שאלון 572: 3 נושאי יעד עם כיסוי של פרק א ופרק ב.
+              <div className={`sp-pill ${coverage.enough ? 'sp-pill-good' : 'sp-pill-warn'}`} role="status">
+                {coverage.text}
               </div>
             )}
+            {coverage.notes.map((note) => (
+              <p key={note} className="muted sp-coverage-note">{note}</p>
+            ))}
 
             {/* Automatic background note for complex-sequences */}
             {hasComplexSeq && (
@@ -931,7 +965,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                               </strong>
                             </div>
                             <span className="muted" style={{ fontSize: '.875rem' }}>
-                              פתרו במחברת ובדקו מול הפתרון המפורט (כ־15 דק&apos;).
+                              פתרו במחברת ובדקו מול הפתרון המפורט (כ־<span className="num">{EXAM_QUESTION_MINUTES}</span> דק&apos;, כמו בבחינה).
                             </span>
                           </div>
                           <div className="sp-bagrut-links">
