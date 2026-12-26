@@ -17,7 +17,7 @@ export function renderMath(text: string): string {
     if (p.startsWith('$')) {
       const html = katex.renderToString(p.slice(1, -1), { throwOnError: false, strict: false });
       const [before, after] = glue[i];
-      return before || after ? `<span class="math-glue">${esc(before)}${html}${esc(after)}</span>` : html;
+      return before || after ? `<span class="${before.endsWith('־') ? 'math-glue has-maqaf' : 'math-glue'}">${esc(before)}${html}${esc(after)}</span>` : html;
     }
     return esc(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>');
   }).join('');
