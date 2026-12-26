@@ -5,7 +5,16 @@ import { EXAM_INFO, EXAM_SCHEDULE_PAGE } from '../../src/data/exam-info.ts';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
 /** Hosts that answer scripts with a bot check. Allowed only for URLs seen in a search result: url -> title shown there. */
-const SEEN_IN_SEARCH = {};
+const SEEN_IN_SEARCH = {
+  'https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:sequences/x2f8bb11595b61c86:introduction-to-geometric-sequences/e/geometric_sequences_1': 'Extend geometric sequences (practice)',
+  'https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:sequences/x2f8bb11595b61c86:introduction-to-geometric-sequences/e/geometric_sequences_2': 'Use geometric sequence formulas (practice)',
+  'https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:sequences/x2f8bb11595b61c86:constructing-geometric-sequences/e/recursive-formulas-for-geometric-sequences': 'Recursive formulas for geometric sequences (practice)',
+  'https://www.khanacademy.org/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series/e/geometric-series-formula': 'Geometric series formula (practice)',
+  'https://www.khanacademy.org/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series-notation/e/geometric-series--1': 'Finite geometric series (practice)',
+  'https://www.khanacademy.org/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul-div-polar/a/complex-number-polar-form-review': 'Complex number polar form review (article)',
+  'https://www.khanacademy.org/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul-div-polar/a/visualizing-complex-powers': 'Visualizing complex number powers (article)',
+  'https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:exponential-growth-decay/x2f8bb11595b61c86:exponential-decay/e/exponential-growth-vs-decay': 'Exponential growth vs. decay (practice)',
+};
 const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 let maps = [];
