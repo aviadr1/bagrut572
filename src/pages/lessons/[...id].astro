@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { renderMath } from '../../components/MathText';
 import Toc from '../../components/lesson/Toc.astro';
 import VideoCard from '../../components/site/VideoCard.astro';
 import ExerciseCard from '../../components/practice/ExerciseCard';
@@ -34,7 +35,7 @@ const where = (id: string) => (topicName(id).id === topic.id ? '' : ` ב${topicN
       <article>
         <header class="lesson-head">
           <h1>{lesson.data.title}</h1>
-          <p class="summary">{lesson.data.summary}</p>
+          <p class="summary" set:html={renderMath(lesson.data.summary)} />
           <p class="lesson-meta">
             <span>שיעור {position} מתוך {topic.lessons.length}</span>
             <span>כ־{lesson.data.minutes} דקות</span>
@@ -42,7 +43,7 @@ const where = (id: string) => (topicName(id).id === topic.id ? '' : ` ב${topicN
           </p>
         </header>
         {lesson.data.goals.length > 0 && (
-          <section class="goals"><h2>מה נדע בסוף השיעור</h2><ul>{lesson.data.goals.map((g) => <li>{g}</li>)}</ul></section>
+          <section class="goals"><h2>מה נדע בסוף השיעור</h2><ul>{lesson.data.goals.map((g) => <li set:html={renderMath(g)} />)}</ul></section>
         )}
         {toc.length > 1 && <details class="toc toc-inline"><summary>תוכן השיעור</summary><Toc items={toc} /></details>}
         <div class="prose"><Content /></div>

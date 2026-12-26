@@ -4,6 +4,7 @@ import react from '@astrojs/react';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import rehypeMathGlue from './src/lib/math-glue.mjs';
 
 export default defineConfig({
   site: 'https://bagrut572.onrender.com',
@@ -11,7 +12,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],
-      rehypePlugins: [[rehypeKatex, { strict: false, throwOnError: true }]],
+      rehypePlugins: [[rehypeKatex, { strict: false, throwOnError: true }], rehypeMathGlue],
       smartypants: false,
     }),
   },

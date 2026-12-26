@@ -1,4 +1,5 @@
 ---
+import { renderMath } from '../MathText';
 import type { Video } from '../../data/types';
 interface Props { video: Video }
 const { video: v } = Astro.props;
@@ -10,7 +11,7 @@ const { video: v } = Astro.props;
   </a>
   <h3><bdi>{v.title}</bdi></h3>
   <p class="video-meta"><bdi>{v.channel}</bdi><span>{v.lang === 'he' ? 'עברית' : 'אנגלית'}</span>{v.minutes && <span>{Math.round(v.minutes)} דק׳</span>}</p>
-  <p class="video-why">{v.why}</p>
+  <p class="video-why" set:html={renderMath(v.why)} />
 </article>
 <script>
   document.addEventListener('click', (e) => {

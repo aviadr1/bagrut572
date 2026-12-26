@@ -21,7 +21,7 @@ const NAMES = ['z', 'zq', 'zq²', 'zq³', 'zq⁴'];
       <path id="path" d={pathOf(pts)} />
       <g id="dots">{pts.slice(0, 14).map((p, i) => <circle cx={xy(p).split(' ')[0]} cy={xy(p).split(' ')[1]} r={i < 5 ? 0.026 : 0.017} class={i < 5 ? 'named' : ''} />)}</g>
     </g>
-    <g id="names">{NAMES.map((t, i) => { const [a, b] = pts[i], m = Math.hypot(a, b), k = (m + 0.14) / m; return <text x={(a * k).toFixed(3)} y={(-b * k + 0.03).toFixed(3)}>{t}</text>; })}</g>
+    <g id="names">{NAMES.map((t, i) => { const [a, b] = pts[i], m = Math.hypot(a, b), k = (m + (i === 1 ? 0.2 : 0.14)) / m; return <text x={(a * k).toFixed(3)} y={(-b * k + 0.03).toFixed(3)}>{t}</text>; })}</g>
     <circle id="grip" r=".11" cx={xy(pts[1]).split(' ')[0]} cy={xy(pts[1]).split(' ')[1]} />
   </svg>
   <figcaption>
@@ -48,7 +48,7 @@ const NAMES = ['z', 'zq', 'zq²', 'zq³', 'zq⁴'];
     dots.forEach((c, i) => { c.setAttribute('cx', String(p[i][0])); c.setAttribute('cy', String(-p[i][1])); });
     const period = 360 / gcd(360, deg);
     names.forEach((t, i) => {
-      const [a, b] = p[i], m = Math.hypot(a, b), k = (m + 0.14) / m;
+      const [a, b] = p[i], m = Math.hypot(a, b), k = (m + (i === 1 ? 0.2 : 0.14)) / m;
       t.setAttribute('x', String(a * k)); t.setAttribute('y', String(-b * k + 0.03));
       (t as SVGElement).style.display = (r === 1 && i >= period) || m > 1.24 ? 'none' : '';
     });
@@ -86,6 +86,7 @@ const NAMES = ['z', 'zq', 'zq²', 'zq³', 'zq⁴'];
   #dots circle { fill: var(--plot-1); stroke: var(--bg); }
   #dots .named { fill: var(--plot-2); }
   #names text { font: italic .12px KaTeX_Math, 'Times New Roman', serif; fill: var(--fg); text-anchor: middle; }
+  @media (max-width: 40rem) { #names text { font-size: .15px; } }
   #grip { fill: var(--plot-2); fill-opacity: .14; stroke: var(--plot-2); cursor: grab; touch-action: none; pointer-events: all; }
   #grip:active { cursor: grabbing; }
   figcaption { max-width: 30rem; margin: .25rem auto 0; }

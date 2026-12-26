@@ -1,4 +1,5 @@
 ---
+import { renderMath } from '../MathText';
 import type { CollectionEntry } from 'astro:content';
 interface Props { lessons: CollectionEntry<'lessons'>[]; summaries?: boolean }
 const { lessons, summaries = false } = Astro.props;
@@ -7,8 +8,8 @@ const { lessons, summaries = false } = Astro.props;
   {lessons.map((l, i) => (
     <li data-lesson={l.id}>
       <a href={`/lessons/${l.id}/`}>
-        <span class="n">{i + 1}</span><span class="t">{l.data.title}</span><span class="m">{l.data.minutes} דק׳</span>
-        {summaries && <span class="s">{l.data.summary}</span>}
+        <span class="n">{i + 1}</span><span class="t" set:html={renderMath(l.data.title)} /><span class="m">{l.data.minutes} דק׳</span>
+        {summaries && <span class="s" set:html={renderMath(l.data.summary)} />}
       </a>
     </li>
   ))}

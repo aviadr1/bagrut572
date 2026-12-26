@@ -27,6 +27,7 @@ const NAV = [
 const path = Astro.url.pathname;
 const current = (href: string) => (href === '/#topics' ? /^\/(topics|lessons)\//.test(path) : path.startsWith(href));
 const fullTitle = path === '/' ? title : `${title} | שאלון 572`;
+const plain = description.replace(/\$/g, '').replace(/\\(text|underline|overline)\{([^}]*)\}/g, '$2').replace(/\\/g, '');
 const url = new URL(path, Astro.site);
 ---
 <!doctype html>
@@ -53,7 +54,7 @@ const url = new URL(path, Astro.site);
       })();
     </script>
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={plain} />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -62,7 +63,7 @@ const url = new URL(path, Astro.site);
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="he_IL" />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={plain} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={new URL('/og.png', Astro.site)} />
     <meta property="og:image:width" content="1200" />
@@ -107,12 +108,16 @@ const url = new URL(path, Astro.site);
       const fitMath = () => {
         const all = [...document.querySelectorAll<HTMLElement>('main .katex')].filter((k) => !k.closest('.katex-display, svg') && k.offsetParent);
         all.forEach((k) => k.classList.remove('math-wide'));
-        const wide = all.filter((k) => {
+        const over = (k: Element) => {
           let box = k.parentElement!;
           while (getComputedStyle(box).display.startsWith('inline') && box.parentElement) box = box.parentElement;
           const s = getComputedStyle(box);
           return k.getBoundingClientRect().width > box.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) + 1;
-        });
+        };
+        const glued = [...document.querySelectorAll<HTMLElement>('main .math-glue')];
+        glued.forEach((g) => g.classList.remove('is-loose'));
+        const loose = glued.filter((g) => g.offsetParent && over(g)), wide = all.filter(over);
+        loose.forEach((g) => g.classList.add('is-loose'));
         wide.forEach((k) => k.classList.add('math-wide'));
       };
       let timer = 0;

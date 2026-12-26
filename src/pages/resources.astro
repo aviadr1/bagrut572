@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { TOPICS } from '../data/curriculum';
 import { RESOURCES } from '../data/resources';
+import { renderMath } from '../components/MathText';
 import type { Resource } from '../data/types';
 const KINDS: [Resource['kind'], string, string][] = [
   ['exam', 'בחינות בגרות', 'השאלונים המקוריים. לפני שפותרים, בדקו אילו שאלות עדיין במיקוד.'],
@@ -12,6 +13,7 @@ const KINDS: [Resource['kind'], string, string][] = [
   ['course', 'קורסים', 'לימוד רציף של נושא שלם.'],
   ['formula-sheet', 'דפי נוסחאות', 'מה מקבלים בבחינה.'],
 ];
+const FIRST = 8;
 const topicName = (id: string) => (id === 'exam' ? 'כל החומר' : TOPICS.find((t) => t.id === id)?.title);
 const groups = KINDS.map(([kind, title, note]) => ({
   kind, title, note,
@@ -24,11 +26,11 @@ const topics = [...TOPICS.filter((t) => RESOURCES.some((r) => r.topic === t.id))
   <p class="page-intro">קישורים לחומרים חופשיים באתרים אחרים. בחינות ישנות כוללות גם נושאים שירדו במיקוד 2027.</p>
   {groups.length === 0 ? <p class="card">הרשימה עדיין בהכנה. בינתיים אפשר <a href="/practice/">לתרגל באתר</a>.</p> : (
     <>
-      <div class="filters" role="group" aria-label="סינון לפי נושא">
+      {topics.length > 1 && <div class="filters" role="group" aria-label="סינון לפי נושא">
         <span>נושא:</span>
         <button class="chip" type="button" data-topic="" aria-pressed="true">הכול</button>
         {topics.map(([id, title]) => <button class="chip" type="button" data-topic={id} aria-pressed="false">{title}</button>)}
-      </div>
+      </div>}
       <div class="filters"><label class="chip"><input class="visually-hidden" type="checkbox" id="solved" />רק עם פתרון</label></div>
       <p id="none" class="card" hidden>אין חומרים שמתאימים לסינון הזה.</p>
       {groups.map((g) => (
@@ -41,10 +43,11 @@ const topics = [...TOPICS.filter((t) => RESOURCES.some((r) => r.topic === t.id))
                 <span class="year num">{r.year}</span>
                 <span class="solved">{r.solved && 'כולל פתרון'}</span>
                 <span class="src"><bdi>{r.source}</bdi><span>{topicName(r.topic)}</span></span>
-                {r.note && <span class="note">{r.note}</span>}
+                {r.note && <span class="note"><Fragment set:html={renderMath(r.note)} /></span>}
               </li>
             ))}
           </ul>
+          {g.items.length > FIRST && <button class="btn more" type="button" data-more hidden>הצגת כל {g.items.length} הקישורים</button>}
         </section>
       ))}
     </>
@@ -60,6 +63,7 @@ const topics = [...TOPICS.filter((t) => RESOURCES.some((r) => r.topic === t.id))
   .solved { color: var(--good); font-size: .9375rem; grid-column: 2; text-align: end; white-space: nowrap; }
   .src { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--muted); font-size: .9375rem; }
   .note { grid-column: 1 / -1; font-size: .9688rem; max-width: var(--measure); }
+  .more { margin-top: .5rem; }
   label:has(:focus-visible) { outline: 3px solid var(--accent-3); outline-offset: 2px; }
 </style>
 <script>
@@ -68,12 +72,16 @@ const topics = [...TOPICS.filter((t) => RESOURCES.some((r) => r.topic === t.id))
   let topic = '';
   const apply = () => {
     let total = 0;
+    const filtered = !!topic || !!solved?.checked;
     document.querySelectorAll<HTMLElement>('.group').forEach((g) => {
       let any = 0;
       g.querySelectorAll<HTMLElement>('[data-row]').forEach((r) => {
         r.hidden = (!!topic && r.dataset.row !== topic) || (!!solved?.checked && r.dataset.solved !== 'true');
         if (!r.hidden) any++;
+        if (!filtered && !g.dataset.open && any > 8) r.hidden = true;
       });
+      const more = g.querySelector<HTMLElement>('[data-more]');
+      if (more) more.hidden = filtered || !!g.dataset.open;
       g.hidden = !any; total += any;
     });
     document.getElementById('none')!.hidden = total > 0;
@@ -84,4 +92,10 @@ const topics = [...TOPICS.filter((t) => RESOURCES.some((r) => r.topic === t.id))
     apply();
   }));
   solved?.addEventListener('change', apply);
+  document.querySelectorAll<HTMLElement>('[data-more]').forEach((b) => b.addEventListener('click', () => {
+    const group = b.closest<HTMLElement>('.group')!;
+    const first = group.querySelector<HTMLElement>('[data-row][hidden] a');
+    group.dataset.open = '1'; apply(); first?.focus();
+  }));
+  if (document.getElementById('none')) apply();
 </script>

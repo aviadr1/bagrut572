@@ -112,6 +112,7 @@ th { font-weight: 600; border-bottom-color: var(--control); }
 .katex-html { white-space: nowrap; }
 .katex.math-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding-block: .3em; scrollbar-width: thin; }
 .math-glue { white-space: nowrap; }
+.math-glue.is-loose { white-space: normal; }
 
 /* ---------- controls ---------- */
 .btn {
