@@ -1,0 +1,57 @@
+---
+/** Static plane figure in equal scales. Curves are sampled at build time from the functions given in the lesson. */
+type P = [number, number];
+type C = 1 | 2 | 3 | 4 | 5;
+interface Props {
+  x: P; y: P;
+  curves?: { x: (t: number) => number; y: (t: number) => number; t: P; color?: C; dash?: boolean; fill?: boolean }[];
+  /** full lines ax+by+c=0, clipped to the window */
+  lines?: { abc: [number, number, number]; color?: C; dash?: boolean; label?: string; labelAt?: P }[];
+  segments?: { from: P; to: P; color?: C; dash?: boolean; label?: string; labelAt?: P }[];
+  dots?: { at: P; label?: string; dx?: number; dy?: number; color?: C }[];
+  caption?: string; alt: string; width?: number;
+}
+const { x, y, curves = [], lines = [], segments = [], dots = [], caption, alt, width = 400 } = Astro.props;
+const k = Math.min(width / (x[1] - x[0]), 360 / (y[1] - y[0]));
+const W = (x[1] - x[0]) * k, H = (y[1] - y[0]) * k;
+const X = (v: number) => +((v - x[0]) * k).toFixed(1), Y = (v: number) => +((y[1] - v) * k).toFixed(1);
+const path = (c: NonNullable<Props['curves']>[number]) => Array.from({ length: 121 }, (_, i) => {
+  const t = c.t[0] + (c.t[1] - c.t[0]) * i / 120; return `${i ? 'L' : 'M'}${X(c.x(t))} ${Y(c.y(t))}`;
+}).join('');
+const clip = ([a, b, c]: [number, number, number]) => Math.abs(b) >= Math.abs(a)
+  ? [X(x[0]), Y(-(a * x[0] + c) / b), X(x[1]), Y(-(a * x[1] + c) / b)]
+  : [X(-(b * y[0] + c) / a), Y(y[0]), X(-(b * y[1] + c) / a), Y(y[1])];
+const col = (c: C | undefined, d: C) => `--c:var(--plot-${c ?? d})`;
+const id = `clip-${Math.abs([...alt].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) | 0, 7))}`;
+---
+<figure class="fig" dir="ltr">
+  <svg viewBox={`0 0 ${W.toFixed(1)} ${H.toFixed(1)}`} width={W.toFixed(0)} height={H.toFixed(0)} role="img" aria-label={alt}>
+    <clipPath id={id}><rect width={W} height={H} /></clipPath>
+    {y[0] <= 0 && y[1] >= 0 && <><line x1="0" x2={W} y1={Y(0)} y2={Y(0)} class="axis" /><polygon points={`${W},${Y(0)} ${W - 8},${Y(0) - 4} ${W - 8},${Y(0) + 4}`} class="tip" /><text x={W - 8} y={Y(0) + 18} class="ax">x</text></>}
+    {x[0] <= 0 && x[1] >= 0 && <><line x1={X(0)} x2={X(0)} y1="0" y2={H} class="axis" /><polygon points={`${X(0)},0 ${X(0) - 4},8 ${X(0) + 4},8`} class="tip" /><text x={X(0) + 13} y="13" class="ax">y</text></>}
+    <g clip-path={`url(#${id})`}>
+      {curves.map((c) => <path d={path(c)} style={col(c.color, 1)} class:list={['cur', c.dash && 'dash', c.fill && 'fil']} />)}
+      {lines.map((l) => { const [x1, y1, x2, y2] = clip(l.abc); return <line x1={x1} y1={y1} x2={x2} y2={y2} style={col(l.color, 2)} class:list={['ln', l.dash && 'dash']} />; })}
+      {segments.map((s) => <line x1={X(s.from[0])} y1={Y(s.from[1])} x2={X(s.to[0])} y2={Y(s.to[1])} style={col(s.color, 3)} class:list={['ln', s.dash && 'dash']} />)}
+    </g>
+    {[...lines, ...segments].filter((l) => l.label && l.labelAt).map((l) => <text x={X(l.labelAt![0])} y={Y(l.labelAt![1])} style={col(l.color, 2)} class="lab">{l.label}</text>)}
+    {dots.map((d) => <g style={col(d.color, 4)}><circle cx={X(d.at[0])} cy={Y(d.at[1])} r="4" class="dot" />{d.label && <text x={X(d.at[0]) + (d.dx ?? 12)} y={Y(d.at[1]) + (d.dy ?? -9)} class="pt">{d.label}</text>}</g>)}
+  </svg>
+  {caption && <figcaption dir="rtl">{caption}</figcaption>}
+</figure>
+<style>
+  .fig { margin: 1.5rem 0; text-align: center; }
+  svg { height: auto; max-width: 100%; }
+  figcaption { color: var(--muted); font-size: .9375rem; margin-top: .4rem; }
+  .axis { stroke: var(--plot-axis); stroke-width: 1.2; }
+  .tip { fill: var(--plot-axis); }
+  .cur { fill: none; stroke: var(--c); stroke-width: 2.4; }
+  .fil { fill: var(--c); fill-opacity: .12; }
+  .ln { stroke: var(--c); stroke-width: 2; }
+  .dash { stroke-dasharray: 6 5; stroke-width: 1.6; }
+  .dot { fill: var(--c); }
+  text { font-family: var(--font-math); font-size: 16px; font-style: italic; text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+  .ax { fill: var(--plot-axis); }
+  .pt { fill: var(--plot-label); }
+  .lab { fill: var(--c); }
+</style>

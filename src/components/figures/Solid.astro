@@ -1,0 +1,94 @@
+---
+/**
+ * Static figure of a convex solid, projected at build time from real 3D coordinates.
+ * Hidden edges are found from the faces (dashed), so a figure cannot disagree with its data.
+ */
+type P3 = [number, number, number];
+interface Seg { from: string; to: string; label?: string; color?: 1 | 2 | 3 | 4 | 5; arrow?: boolean; dash?: boolean }
+interface Props {
+  points: Record<string, P3>;               // a name that starts with "_" is drawn without a label
+  faces?: string[][];                       // faces of the solid, by point names
+  shade?: { of: string[]; color?: 1 | 2 | 3 | 4 | 5 }[];
+  segments?: Seg[];
+  dots?: string[];
+  angles?: { at: string; from: string; to: string; label?: string; right?: boolean; color?: 1 | 2 | 3 | 4 | 5 }[];
+  caption?: string; alt: string;
+  az?: number; el?: number; width?: number;
+}
+const { points, faces = [], shade = [], segments = [], dots = [], angles = [], caption, alt, az = 28, el = 17, width = 380 } = Astro.props;
+const rad = Math.PI / 180, [ca, sa, ce, se] = [Math.cos(az * rad), Math.sin(az * rad), Math.cos(el * rad), Math.sin(el * rad)];
+const flat = (p: P3): [number, number] => [-sa * p[0] + ca * p[1], -(-se * ca * p[0] - se * sa * p[1] + ce * p[2])];
+const view: P3 = [ce * ca, ce * sa, se];
+const sub = (a: P3, b: P3): P3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a: P3, b: P3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a: P3, b: P3): P3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+
+const raw = Object.fromEntries(Object.entries(points).map(([k, p]) => [k, flat(p)]));
+const xs = Object.values(raw).map((p) => p[0]), ys = Object.values(raw).map((p) => p[1]);
+const pad = 34, spanX = Math.max(...xs) - Math.min(...xs), spanY = Math.max(...ys) - Math.min(...ys);
+const k = Math.min((width - 2 * pad) / spanX, 300 / spanY);
+const W = spanX * k + 2 * pad, H = spanY * k + 2 * pad;
+const at = Object.fromEntries(Object.entries(raw).map(([n, p]) => [n, [(p[0] - Math.min(...xs)) * k + pad, (p[1] - Math.min(...ys)) * k + pad] as [number, number]]));
+const f = (n: number) => +n.toFixed(1);
+
+const names = [...new Set(faces.flat())];
+const mid: P3 = names.reduce<P3>((s, n) => [s[0] + points[n][0] / names.length, s[1] + points[n][1] / names.length, s[2] + points[n][2] / names.length], [0, 0, 0]);
+const edges = new Map<string, boolean>();
+for (const face of faces) {
+  let n = cross(sub(points[face[1]], points[face[0]]), sub(points[face[2]], points[face[0]]));
+  if (dot(n, sub(points[face[0]], mid)) < 0) n = [-n[0], -n[1], -n[2]];
+  const seen = dot(n, view) > 1e-9;
+  face.forEach((a, i) => { const key = [a, face[(i + 1) % face.length]].sort().join('|'); edges.set(key, (edges.get(key) ?? false) || seen); });
+}
+const cx = Object.values(at).reduce((s, p) => s + p[0], 0) / xs.length, cy = Object.values(at).reduce((s, p) => s + p[1], 0) / ys.length;
+const away = (n: string) => { const dx = at[n][0] - cx, dy = at[n][1] - cy, l = Math.hypot(dx, dy) || 1; return [f(at[n][0] + dx / l * 15), f(at[n][1] + dy / l * 15 + 5)]; };
+const unit = (a: string, b: string) => { const p = at[a], q = at[b], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; };
+const arcs = angles.map((g) => {
+  const [ux, uy] = unit(g.at, g.from), [vx, vy] = unit(g.at, g.to), [ox, oy] = at[g.at], r = g.right ? 11 : 24;
+  const bis = [ux + vx, uy + vy], bl = Math.hypot(bis[0], bis[1]) || 1;
+  const d = g.right
+    ? `M${f(ox + ux * r)} ${f(oy + uy * r)} L${f(ox + (ux + vx) * r)} ${f(oy + (uy + vy) * r)} L${f(ox + vx * r)} ${f(oy + vy * r)}`
+    : `M${f(ox + ux * r)} ${f(oy + uy * r)} A${r} ${r} 0 0 ${ux * vy - uy * vx > 0 ? 1 : 0} ${f(ox + vx * r)} ${f(oy + vy * r)}`;
+  return { ...g, d, lx: f(ox + bis[0] / bl * 38), ly: f(oy + bis[1] / bl * 38 + 5) };
+});
+const head = (a: string, b: string) => {
+  const [dx, dy] = unit(a, b), [x, y] = at[b];
+  return `${f(x)},${f(y)} ${f(x - dx * 11 - dy * 4.5)},${f(y - dy * 11 + dx * 4.5)} ${f(x - dx * 11 + dy * 4.5)},${f(y - dy * 11 - dx * 4.5)}`;
+};
+const beside = (a: string, b: string) => {
+  const [dx, dy] = unit(a, b), mx = (at[a][0] + at[b][0]) / 2, my = (at[a][1] + at[b][1]) / 2;
+  const s = (-dy) * (mx - cx) + dx * (my - cy) >= 0 ? 1 : -1;
+  return [f(mx - dy * s * 14), f(my + dx * s * 14 + 5)];
+};
+---
+<figure class="fig" dir="ltr">
+  <svg viewBox={`0 0 ${f(W)} ${f(H)}`} width={f(W)} height={f(H)} role="img" aria-label={alt}>
+    {shade.map((s) => <polygon points={s.of.map((n) => at[n].map(f).join(',')).join(' ')} style={`fill:var(--plot-${s.color ?? 1});fill-opacity:.16`} />)}
+    {[...edges].map(([key, seen]) => { const [a, b] = key.split('|'); return <line x1={f(at[a][0])} y1={f(at[a][1])} x2={f(at[b][0])} y2={f(at[b][1])} class:list={['edge', !seen && 'hid']} />; })}
+    {segments.map((s) => <g style={`--c:var(--plot-${s.color ?? 2})`}>
+      <line x1={f(at[s.from][0])} y1={f(at[s.from][1])} x2={f(at[s.to][0])} y2={f(at[s.to][1])} class:list={['seg', s.dash && 'hid']} />
+      {s.arrow && <polygon points={head(s.from, s.to)} class="head" />}
+      {s.label && <text x={beside(s.from, s.to)[0]} y={beside(s.from, s.to)[1]} class:list={['lab', s.arrow && s.label.length === 1 && 'vec']}>{s.label}</text>}
+    </g>)}
+    {arcs.map((g) => <g style={`--c:var(--plot-${g.color ?? 4})`}><path d={g.d} class="arc" />{g.label && <text x={g.lx} y={g.ly} class="lab">{g.label}</text>}</g>)}
+    {dots.map((n) => <circle cx={f(at[n][0])} cy={f(at[n][1])} r="3.4" class="dot" />)}
+    {Object.keys(points).filter((n) => !n.startsWith('_')).map((n) => <text x={away(n)[0]} y={away(n)[1]} class="pt">{n}</text>)}
+  </svg>
+  {caption && <figcaption dir="rtl">{caption}</figcaption>}
+</figure>
+<style>
+  .fig { margin: 1.5rem 0; text-align: center; }
+  svg { height: auto; max-width: 100%; }
+  figcaption { color: var(--muted); font-size: .9375rem; margin-top: .4rem; }
+  .edge { stroke: var(--plot-label); stroke-width: 1.6; stroke-linecap: round; }
+  .hid { stroke-dasharray: 5 5; }
+  .edge.hid { stroke: var(--plot-axis); stroke-width: 1.3; }
+  .seg { stroke: var(--c); stroke-width: 2.4; }
+  .head { fill: var(--c); }
+  .arc { fill: none; stroke: var(--c); stroke-width: 1.8; }
+  .dot { fill: var(--plot-2); }
+  text { font-family: var(--font-math); font-size: 17px; text-anchor: middle; }
+  .pt { fill: var(--plot-label); font-style: italic; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+  .lab { fill: var(--c); font-style: italic; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+  .vec { text-decoration: underline; }
+</style>
