@@ -396,5 +396,14 @@ c.ok("tangents from outside", Line(Pt(-4, 0), slope=1 / sqrt(3)).distance(Pt(0, 
 c.ok("two circles", set(solve([x**2 + y**2 - 10, x**2 + y**2 - 8 * x - 4 * y + 10], [x, y])) == {(1, 3), (3, -1)} and Circle(x**2 + y**2 - 8 * x - 4 * y + 10).radius == sqrt(10))
 c.ok("circle on y=2x", D((2, 4), (0, 0)) == D((2, 4), (6, 2)) == sqrt(20) and solve(2 * x + 3 * x - 10, x) == [2] and dl((4, 0), 4, 3, -36) == 4)
 c.ok("combined", sp.Polygon(Pt(0, 0), Pt(5, 0), Pt(8, 4), Pt(0, 10)).area == 50 == D((0, 10), (5, 0)) * D((0, 0), (8, 4)) / 2 and Line(Pt(8, 4), Pt(10, 0)).slope == -2 and area((0, 0), (8, 4), (10, 0)) == 20)
+# lessons 2 and 3, numbers in the explanations
+c.ok("find p", set(solve(k * (5 - k / 2) - 8, k)) == {2, 8} and D((4, 4), (1, 0)) == 5 == D((1, 4), (4, 0)) and 6**2 == 9 * 4 and D((3, sqrt(24)), (2, 0)) == 5)
+c.ok("chords", D((3, 6), (3, -6)) == 12 and D((9, 6 * sqrt(3)), (1, -2 * sqrt(3))) == 16 and D((1, -2), (9, 6)) == 8 * sqrt(2) and set(solve((x - 3)**2 - 4 * x, x)) == {1, 9})
+c.ok("circle and parabola", R(36, 8) == R(9, 2) and D((R(9, 2), 6), (2, 0)) == R(13, 2) and set(solve((x - 2)**2 + 8 * x - 25, x)) == {3, -7} and set(solve(x**2 + 4 * x - 12, x)) == {2, -6} and solve((x - 6)**2 + 4 * x - 20, x) == [4])
+q1, q2_ = tangent(y**2 - 12 * x, (12, 12)), tangent(y**2 - 12 * x, (R(3, 4), -3)); m_ = solve([y - 12 - q1 * (x - 12), y + 3 - q2_ * (x - R(3, 4))], [x, y]); c.ok("perpendicular tangents", q1 * q2_ == -1 and (m_[x], m_[y]) == (-3, R(9, 2)) and area((3, 0), (12, 12), (-12, 0)) == 90)
+c.ok("ellipse both ways", set(solve(k**2 - 68 * k + 256, k)) == {64, 4} and ell(64, 48).subs({x: 4, y: 6}) == 0 and ell(20, 5).subs({x: 4, y: 1}) == 0 == ell(20, 5).subs({x: 2, y: 2}))
+c.ok("focal triangle", R(16**2 - 14**2, 4) == 15 and ell(64, 15).subs({x: sqrt(49 - R(225, 49)), y: R(15, 7)}).equals(0))
+mn = R(100 - 36, 3); yP = mn * sqrt(3) / 4 / 3; Xs = solve(ell(25, 16).subs(y, yP), x); a1, a2_ = (sp.simplify(D((Xs[1], yP), (s_, 0))) for s_ in (-3, 3)); c.ok("60 degrees", abs(float(a1 * a2_) - 64 / 3) < 1e-9 and abs(float(mn * sqrt(3) / 4) - 9.24) < .005 and abs(math.degrees(math.acos(-.25)) - 104.5) < .05)
+c.ok("squash and shift", 25 * R(9, 25)**2 == R(81, 25) and ell(25, 9).subs({x: 7 - 2, y: 0}) == 0 and set(solve((x - 3)**2 + 16 - R(16, 25) * x**2 - 25, x)) == {0, R(50, 3)} and area((-R(16, 3), 0), (0, 4), (3, 0)) == R(50, 3))
 # next lesson
 c.done()
