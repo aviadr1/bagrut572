@@ -7,9 +7,9 @@ const tag = (p: P3, t: string, dx: number, dy: number, color: 'b' | 'c' | 'd' = 
 const draw = (m: number, withN: boolean): Mark[] => {
   const M = mid(pts.S, pts.C, m), N = mid(pts.S, pts.B, m);
   return [
-    ...Y.edges('B-C C-D S-B S-C S-D'), ...Y.names('A B C D S'),
+    ...Y.edges('B-C C-D S-B S-C S-D'), ...Y.names('A B C D S', 'A-B A-D A-S'),
     ...(withN ? [Y.face(['A', 'D', M, N], 'c')] : []),
-    ...Y.arrow('A', 'B', 'a', '\\u{u}', -1), ...Y.arrow('A', 'D', 'c', '\\u{v}'), ...Y.arrow('A', 'S', 'e', '\\u{w}'),
+    ...Y.arrow('A', 'B', 'a', '\\u{u}', -1), ...Y.arrow('A', 'D', 'c', '\\u{v}'), ...Y.arrow('A', 'S', 'e', '\\u{w}', withN ? -1 : 1),
     Y.dot(M, 'b'), tag(M, 'M', 0.28, 0.12), ...(withN ? [Y.seg(N, M, { color: 'b' }), Y.seg('A', N, { color: 'd' }), Y.dot(N, 'd'), tag(N, 'N', -0.3, 0.05, 'd')] : []),
   ];
 };
@@ -34,8 +34,8 @@ export default guided({
     },
     {
       kind: 'input', title: 'סעיף א: מביעים',
-      text: r`בסיס הפירמידה $SABCD$ הוא מקבילית. $@AB=~u$, $@AD=~v$, $@AS=~w$. $M$ על $SC$, ו־$SM:MC=1:2$. מהו המקדם של $~w$ ב־$@AM$?`,
-      figure: given, before: r`@AM=x~u+y~v+z~w,\quad z=`,
+      text: r`בסיס הפירמידה $SABCD$ הוא מקבילית. $@AB=~u$, $@AD=~v$, $@AS=~w$. $M$ על $SC$, ו־$SM:MC=1:2$. כותבים $@AM=x~u+y~v+z~w$. מהו $z$?`,
+      figure: given, before: 'z=',
       answer: { kind: 'number', value: 2 / 3, display: '2/3' },
       wrong: [
         { value: 1 / 3, say: r`$\frac13$ הוא המקדם של $~u$ ושל $~v$. $M$ קרובה ל־$S$, אז $~w$ צריך לקבל יותר.` },
@@ -46,7 +46,7 @@ export default guided({
       help: {
         nudge: r`$@AM=@AS+\frac13@SC$. מהו $@SC$?`,
         sub: { ask: r`למה שווה $@SC$?`, options: [{ text: r`$~u+~v-~w$`, ok: true, say: r`כן: $@AC-@AS$. עכשיו קחו שליש ממנו והוסיפו $~w$.` }, { text: r`$~u+~v+~w$`, say: r`מ־$S$ יורדים ל־$A$, וזה נגד $~w$.` }] },
-        explain: r`$@AM=~w+\frac13(~u+~v-~w)=\frac13~u+\frac13~v+\frac23~w$.`,
+        explain: r`$@AM=~w+\frac13(~u+~v-~w)$. מכנסים: $\frac13~u+\frac13~v+\frac23~w$.`,
       },
       done: r`$@AM=\frac13~u+\frac13~v+\frac23~w$. שמרו את השורה הזו, היא תחזור.`,
     },
@@ -121,7 +121,7 @@ export default guided({
       help: {
         nudge: r`ב־$m=\frac13$ קיבלנו $NM=\frac13AD$. נחשו את הכלל.`,
         sub: { ask: r`מה קורה כאשר $m=1$, כלומר $M=C$ ו־$N=B$?`, options: [{ text: r`$NM=AD$`, ok: true, say: r`כן, $@BC=@AD$. אז היחס $NM:AD$ הוא פשוט $m$.` }, { text: r`$NM=0$`, say: r`זה קורה ב־$m=0$, כששתי הנקודות ב־$S$.` }] },
-        explain: r`$@NM=@SM-@SN=m(@SC-@SB)=m@BC=m~v$. לכן $m=\frac12$.`,
+        explain: r`$@NM=m@SC-m@SB$, כלומר $@NM=m@BC=m~v$. לכן $m=\frac12$.`,
       },
       done: r`$@NM=m\,@BC=m\,@AD$. המישור עובר דרך $AD\parallel BC$, ולכן החתך עם $SBC$ תמיד מקביל להן.`,
     },

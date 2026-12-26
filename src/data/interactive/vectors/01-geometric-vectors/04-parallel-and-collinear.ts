@@ -2,7 +2,7 @@ import { guided, type XY } from '../../types';
 import { figure, mid, r, scene, type P3 } from '../scene';
 
 const tet: Record<string, P3> = { S: [1.3, 1.8, 3.6], A: [0, 0, 0], B: [3.2, 1.4, 0], C: [0.4, 4.2, 0] };
-const S = scene({ ...tet, P: mid(tet.S, tet.A, 1 / 3), Q: mid(tet.S, tet.B, 1 / 3) }, 12, 18);
+const S = scene({ ...tet, P: mid(tet.S, tet.A, 1 / 3), Q: mid(tet.S, tet.B, 1 / 3) }, -25, 18);
 const cut = figure(S.frame('פירמידה SABC. P על SA ו־Q על SB, שתיהן בשליש הדרך מ־S'), S.edges('S-A S-B S-C B-C'), S.edges('A-C', { dash: true }), S.names('S A B C'), S.seg('A', 'B', { color: 'c' }), S.seg('P', 'Q', { color: 'b' }), S.dot('P'), S.dot('Q'), S.name('P', -0.25, 0.12, 'b'), S.name('Q', 0.22, 0.12, 'b'));
 
 const A: XY = [-3, -1.3], B: XY = [0.2, -1.3], D: XY = [-2.4, 0.3], add = (p: XY, q: XY): XY => [p[0] + q[0], p[1] + q[1]];
@@ -83,7 +83,7 @@ export default guided({
       figure: cut,
       lines: [
         { text: r`$@SP=\frac13~u$, $\ @SQ=\frac13~v$`, why: 'פותחים בתרגום הנתונים לווקטורים.' },
-        { text: r`$@PQ=@SQ-@SP=\frac13~v-\frac13~u$`, why: r`את $@PQ$ בונים משתי הנקודות שכבר כתבנו.` },
+        { text: r`$@PQ=@SQ-@SP$, כלומר $\frac13~v-\frac13~u$`, why: r`את $@PQ$ בונים משתי הנקודות שכבר כתבנו.` },
         { text: r`$@PQ=\frac13(~v-~u)=\frac13@AB$`, why: r`מוציאים גורם משותף כדי **לראות** את $@AB$.` },
         { text: r`$P$ אינה על הישר $AB$, ולכן $PQ\parallel AB$`, why: 'המסקנה הגאומטרית באה בסוף, אחרי השוויון, יחד עם בדיקת הנקודות.' },
       ],

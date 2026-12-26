@@ -1,11 +1,11 @@
 import { guided, type Mark } from '../../types';
-import { BOX_BACK, BOX_FRONT, box, figure, go, mid, r, scene, type P3 } from '../scene';
+import { box, figure, go, mid, r, scene, type P3 } from '../scene';
 
 const Bx = box(3.4, 4, 3), K = mid(Bx.A, Bx.B), M = mid(Bx.B, Bx["C'"]), P = mid(Bx.A, M, 1 / 3);
-const S = scene(Bx, 32, 18);
+const S = scene(Bx, -32, 18);
 const nm = (p: P3, t: string, dx: number, dy: number, color: 'a' | 'b' | 'c' | 'd' | 'e' = 'b'): Mark => ({ m: 'text', at: [S.at(p)[0] + dx, S.at(p)[1] + dy], text: t, color });
-const body: Mark[] = [...S.edges(BOX_FRONT), ...S.edges(BOX_BACK, { dash: true }), ...S.names("A B C D A' B' C' D'")];
-const plane: Mark[] = [S.face([K, 'D', "A'"], 'c'), S.dot(K, 'c'), nm(K, 'K', -0.3, -0.25, 'c')];
+const body: Mark[] = [...S.edges("A-B B-C A-A' B-B' C-C' A'-B' B'-C' C'-D' D'-A'"), ...S.edges("A-D C-D D-D'", { dash: true }), ...S.names("A B C D A' B' C' D'")];
+const plane: Mark[] = [S.face([K, 'D', "A'"], 'c'), S.dot(K, 'c'), nm(K, 'K', 0, -0.4, 'c')];
 const full = figure(S.frame("תיבה עם המישור שעובר דרך K אמצע AB, D ו־A', והקטע מ־A אל M מרכז הפאה הימנית"), body, plane, S.seg('A', M, { color: 'b' }), S.dot(M, 'b'), nm(M, 'M', 0.3, 0.1));
 const kd: P3 = [Bx.D[0] - K[0], Bx.D[1] - K[1], Bx.D[2] - K[2]], ka: P3 = [Bx["A'"][0] - K[0], Bx["A'"][1] - K[1], Bx["A'"][2] - K[2]];
 const Q = mid(Bx.D, Bx["A'"]);
@@ -58,7 +58,7 @@ export default guided({
         { answer: r`~v-\tfrac12~u`, others: [{ tex: r`\tfrac12~u-~v`, say: r`זה $@DK$. סוף פחות התחלה: $@AD-@AK$.` }, { tex: r`~v-~u`, say: r`זה $@BD$. אנחנו יוצאים מ־$K$.` }] },
         { answer: r`~w-\tfrac12~u`, others: [{ tex: r`~w+\tfrac12~u`, say: r`מ־$K$ חוזרים קודם אל $A$, נגד $~u$.` }, { tex: r`~w-~u`, say: r`זה $@BA'$. אנחנו יוצאים מ־$K$.` }] },
       ],
-      help: { nudge: r`קודם הולכים מ־$A$ אל $K$, ורק אז נעים בתוך המישור.`, explain: r`$@AP=\frac12~u+s\left(~v-\frac12~u\right)+r\left(~w-\frac12~u\right)$.` },
+      help: { nudge: r`קודם הולכים מ־$A$ אל $K$, ורק אז נעים בתוך המישור.`, explain: r`נכנסים עם $\frac12~u$, ומוסיפים $s\left(~v-\frac12~u\right)$ ו־$r\left(~w-\frac12~u\right)$.` },
       done: r`נקודת כניסה ועוד שני כיוונים. בלי נקודת הכניסה היינו מתארים מישור אחר, דרך $A$.`,
     },
     {

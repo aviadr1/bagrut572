@@ -10,17 +10,17 @@ const F = (label: string) => S.frame(label);
 const prism = { A: [0, 0, 0], B: [3, 0.3, 0], C: [1.2, 3.8, 0], "A'": [0, 0, 2.8], "B'": [3, 0.3, 2.8], "C'": [1.2, 3.8, 2.8] } as Record<string, P3>;
 const T = scene(prism, 20, 16);
 const prismFig = figure(T.frame("מנסרה משולשת ABCA'B'C' עם החצים u מ־A ל־B, v מ־A ל־C, w מ־A ל־A'"),
-  T.edges("B-C B-B' C-C' A'-B' B'-C' C'-A'"), T.names("A B C A' B' C'"),
+  T.edges("B-C B-B' C-C' A'-B' B'-C' C'-A'"), T.names("A B C A' B' C'", "A-B A-C A-A'"),
   T.arrow('A', 'B', 'a', '\\u{u}', -1), T.arrow('A', 'C', 'c', '\\u{v}'), T.arrow('A', "A'", 'b', '\\u{w}'));
 
 const pyr = { A: [0, 0, 0], B: [3, 0, 0], C: [3, 4, 0], D: [0, 4, 0], S: [1.5, 2, 3.4] } as Record<string, P3>;
 const Y = scene(pyr);
 const pyrFig = figure(Y.frame('פירמידה SABCD שבסיסה מקבילית, עם החצים u מ־A ל־B, v מ־A ל־D, w מ־A ל־S'),
-  Y.edges('B-C C-D S-B S-C S-D'), Y.names('A B C D S'), Y.arrow('A', 'B', 'a', '\\u{u}', -1), Y.arrow('A', 'D', 'c', '\\u{v}'), Y.arrow('A', 'S', 'b', '\\u{w}'));
+  Y.edges('B-C C-D S-B S-C S-D'), Y.names('A B C D S', 'A-B A-D A-S'), Y.arrow('A', 'B', 'a', '\\u{u}', -1), Y.arrow('A', 'D', 'c', '\\u{v}'), Y.arrow('A', 'S', 'b', '\\u{w}'));
 
 const walk = (x: number, y: number, z: number): Mark[] => {
-  const p = go(P.D, [x, u]), q = go(p, [y, v]), e = go(q, [z, w]);
-  return [...(x ? S.arrow('D', p, 'a') : []), ...(y ? S.arrow(p, q, 'c') : []), ...(z ? S.arrow(q, e, 'b') : []), S.dot('D', 'fg', 5), S.dot(e, 'e', 7)];
+  const p = go(P.D, [y, v]), q = go(p, [x, u]), e = go(q, [z, w]);
+  return [...(y ? S.arrow('D', p, 'c') : []), ...(x ? S.arrow(p, q, 'a') : []), ...(z ? S.arrow(q, e, 'b') : []), S.dot('D', 'fg', 5), S.dot(e, 'e', 7)];
 };
 
 export default guided({
@@ -89,9 +89,9 @@ export default guided({
     },
     {
       kind: 'input', title: 'במנסרה חסר מקצוע',
-      text: r`במנסרה $@AB=~u$, $@AC=~v$, $@AA'=~w$. ל־$BC$ אין אות. עברו דרך $A$ והביעו את $@BC'$. מהו המקדם של $~u$?`,
+      text: r`במנסרה $@AB=~u$, $@AC=~v$, $@AA'=~w$. ל־$BC$ אין אות. עברו דרך $A$ והביעו את $@BC'$ בצורה $x~u+y~v+z~w$. מהו $x$?`,
       figure: prismFig,
-      before: r`@BC'=x\underline{u}+y\underline{v}+z\underline{w},\quad x=`,
+      before: 'x=',
       answer: { kind: 'number', value: -1, display: '-1' },
       wrong: [
         { value: 1, say: r`$~u$ מצביע מ־$A$ ל־$B$. אתם יוצאים מ־$B$ וחוזרים ל־$A$.` },
@@ -100,7 +100,7 @@ export default guided({
       help: {
         nudge: r`המסלול: $B\to A\to C\to C'$. מה הצעד הראשון?`,
         sub: { ask: r`למה שווה $@BA$?`, options: [{ text: r`$-~u$`, ok: true, say: r`כן, הליכה נגד $~u$.` }, { text: r`$~u$`, say: r`זה $@AB$. האותיות כאן בסדר הפוך.` }] },
-        explain: r`$@BC'=@BA+@AC+@CC'=-~u+~v+~w$, ולכן $x=-1$.`,
+        explain: r`$@BC'=@BA+@AC+@CC'$, כלומר $-~u+~v+~w$. לכן $x=-1$.`,
       },
       done: r`$@BC'=-~u+~v+~w$. במשולש, המקצוע השלישי הוא תמיד הפרש: $@BC=~v-~u$.`,
     },
@@ -127,7 +127,7 @@ export default guided({
         { text: r`$|@CS|=|@AS|$, ולכן $@CS=~w$`, wrong: true, say: r`האורכים שווים, אבל הכיוונים שונים. המקצועות נפגשים ב־$S$, ולכן אינם מקבילים.` },
         { text: r`$@SC=-~w$`, say: r`ההיפוך עצמו תקין. הבעיה עברה לכאן מהשורה הקודמת.` },
       ],
-      help: { nudge: r`אותו וקטור צריך גם אורך וגם כיוון. איזו שורה בודקת רק אחד מהם?`, explain: r`$@CS=@CB+@BA+@AS=-~v-~u+~w$.` },
+      help: { nudge: r`אותו וקטור צריך גם אורך וגם כיוון. איזו שורה בודקת רק אחד מהם?`, explain: r`$@CS=@CB+@BA+@AS$, כלומר $-~v-~u+~w$.` },
       done: r`$@CS=~w-~u-~v$. אות זהה כותבים רק על מקצועות מקבילים, שווים ובאותו כיוון.`,
     },
     {
