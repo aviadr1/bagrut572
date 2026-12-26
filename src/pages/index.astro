@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+import { TOPICS } from '../data/curriculum';
+---
+<Base title="572"><h1>מתמטיקה 5 יחידות</h1><ul>{TOPICS.map(t => <li><a href={`/topics/${t.id}/`}>{t.title}</a></li>)}</ul></Base>

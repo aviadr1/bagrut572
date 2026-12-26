@@ -1,0 +1,11 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+interface Props { title: string; description?: string }
+const { title, description = 'לימוד מתמטיקה 5 יחידות, שאלון 572' } = Astro.props;
+---
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{title}</title><meta name="description" content={description} /></head>
+<body><header class="wrap"><nav><a href="/">בית</a> <a href="/practice/">תרגול</a> <a href="/exam/">סימולציית בחינה</a> <a href="/simulations/">סימולציות</a> <a href="/videos/">סרטונים</a> <a href="/resources/">מבחנים ודפי עבודה</a> <a href="/formulas/">נוסחאות</a></nav></header>
+<main class="wrap"><slot /></main></body></html>

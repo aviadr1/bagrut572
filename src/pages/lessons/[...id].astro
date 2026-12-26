@@ -1,0 +1,15 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ExerciseCard from '../../components/practice/ExerciseCard';
+import { EXERCISES } from '../../data/exercises';
+import { VIDEOS } from '../../data/videos';
+export async function getStaticPaths() { return (await getCollection('lessons')).map((lesson) => ({ params: { id: lesson.id }, props: { lesson } })); }
+const { lesson } = Astro.props;
+const { Content } = await render(lesson);
+const exercises = EXERCISES.filter((e) => e.lesson === lesson.id);
+const videos = VIDEOS.filter((v) => v.lessons?.includes(lesson.id));
+---
+<Base title={lesson.data.title} description={lesson.data.summary}><article><h1>{lesson.data.title}</h1><Content /></article>
+{videos.length > 0 && <section><h2>סרטונים</h2><ul>{videos.map((v) => <li><a href={`https://www.youtube.com/watch?v=${v.youtubeId}`}>{v.title}</a></li>)}</ul></section>}
+<section><h2>תרגול</h2>{exercises.map((e) => <ExerciseCard client:visible exercise={e} />)}</section></Base>

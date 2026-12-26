@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { TOPICS } from '../../data/curriculum';
+export const getStaticPaths = () => TOPICS.map((topic) => ({ params: { topic: topic.id }, props: { topic } }));
+const { topic } = Astro.props;
+const all = await getCollection('lessons');
+const lessons = topic.lessons.map((id) => all.find((l) => l.id === id)).filter((l) => l !== undefined);
+---
+<Base title={topic.title}><h1>{topic.title}</h1><p>{topic.blurb}</p><ol>{lessons.map((l) => <li><a href={`/lessons/${l.id}/`}>{l.data.title}</a></li>)}</ol></Base>
