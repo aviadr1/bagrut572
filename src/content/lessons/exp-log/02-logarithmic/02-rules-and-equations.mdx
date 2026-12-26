@@ -1,73 +1,76 @@
 ---
 title: חוקי לוגריתמים ומשוואות
 summary: איחוד לוגריתמים, מעבר בין בסיסים, ופסילת פתרונות מחוץ לתחום
-minutes: 7
+minutes: 8
 level: 2
 technique: איחוד ללוגריתם אחד ובדיקת תחום
 goals: ["לפתור משוואה לוגריתמית ולבדוק את הפתרונות"]
 ---
-import Theorem from '../../../../components/lesson/Theorem.astro';
-import Example from '../../../../components/lesson/Example.astro';
-import Steps from '../../../../components/lesson/Steps.astro';
-import Mistake from '../../../../components/lesson/Mistake.astro';
-import Reveal from '../../../../components/lesson/Reveal.astro';
+import Theorem from '~/components/lesson/Theorem.astro';
+import Example from '~/components/lesson/Example.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
 
-## מתי משתמשים
+$\log_24=2$ ו־$\log_28=3$. מהו $\log_232$? $32=4\cdot8$. ב־$4$ יש שני כפלים ב־$2$, ב־$8$ יש שלושה, וביחד חמישה: $\log_232=5$.
 
-כשהנעלם נמצא בתוך לוגריתם, או כשיש סכום או הפרש של לוגריתמים שאפשר לאחד.
+הלוגריתם **סופר כפלים**. כשכופלים שני מספרים, מצרפים את הכפלים שלהם, ולכן מחברים את הלוגריתמים. מכאן כל החוקים. כשמחלקים, מורידים כפלים. כשמעלים בחזקת $b$, חוזרים על אותם כפלים $b$ פעמים:
 
-## הרעיון
-
-לוגריתם הוא מעריך. כשכופלים חזקות מחברים מעריכים, ולכן **מכפלה הופכת לסכום**: $e^{\ln x+\ln y}=e^{\ln x}\cdot e^{\ln y}=xy$.
-
-<Theorem title="חוקים, עבור מספרים חיוביים">
+<Theorem title="חוקי לוגריתמים, עבור מספרים חיוביים">
 $$
-\begin{gathered}
-\ln x+\ln y=\ln(xy) \\
-\ln x-\ln y=\ln\frac xy
-\end{gathered}
-$$
-
-$$
-\ln\left(x^b\right)=b\ln x \qquad \log_ax=\frac{\ln x}{\ln a}
+\begin{aligned}
+\ln x+\ln y&=\ln(xy)\\[4pt]
+\ln x-\ln y&=\ln\frac xy\\[4pt]
+\ln\left(x^b\right)&=b\ln x
+\end{aligned}
 $$
 </Theorem>
 
-## השיטה
+בכתיב מסודר: $x=e^{\ln x}$ ו־$y=e^{\ln y}$, ולכן $xy=e^{\ln x+\ln y}$. המעריך של $xy$ הוא הסכום. ובמספרים: $\ln2\approx0.693$, $\ln3\approx1.099$, הסכום $1.792$, וזה גם $\ln6$.
 
-<Steps>
-1. רושמים תחום.
-2. מעבירים לבסיס אחד ומאחדים ללוגריתם יחיד בכל אגף. אם מופיע $\ln^2x$, מציבים $t=\ln x$.
-3. $\ln u=\ln v$ נותן $u=v$. $\;\ln u=c$ נותן $u=e^c$.
-4. בודקים כל פתרון מול התחום.
+## מעבר בין בסיסים
+
+כמה כפלים ב־$8$ יש ב־$64$? שניים. וכמה כפלים ב־$2$? שישה. כל כפל ב־$8$ שווה שלושה כפלים ב־$2$, ולכן מחלקים ב־$3=\log_28$. באופן כללי מחלקים בלוגריתם של הבסיס:
+
+$$
+\log_ax=\frac{\ln x}{\ln a}
+$$
+
+<Steps title="משוואה עם לוגריתמים">
+1. כותבים את התחום מתוך המשוואה המקורית.
+2. אם יש סכום או הפרש, מאחדים ללוגריתם אחד בכל אגף.
+3. $\ln u=\ln v$ נותן $u=v$, כי $\ln$ לא מקבלת אותו ערך פעמיים. $\ln u=c$ נותן $u=e^c$.
+4. משווים כל פתרון לתחום.
 </Steps>
 
-## דוגמאות
+<Example title="למה חייבים את התחום">
+$\ln x+\ln(x-3)=\ln10$.
 
-<Example title="איחוד">
-$\ln x+\ln(x-3)=\ln10$. התחום: $x>3$.
+התחום: $x\gt0$ וגם $x\gt3$, כלומר $x\gt3$. מאחדים: $\ln\big(x(x-3)\big)=\ln10$, ולכן $x^2-3x-10=0$ ו־$x=5$ או $x=-2$.
 
-$x(x-3)=10$, ולכן $x=5$ או $x=-2$. הפתרון $-2$ נפסל. נשאר $x=5$.
+$x=5$ בתחום, ובאמת $\ln5+\ln2=\ln10$. ומה עם $-2$? $(-2)\cdot(-5)=10$, ולכן המשוואה **המאוחדת** מרוצה ממנו. אבל במקורית כתוב $\ln(-2)$, שלא קיים. האיחוד הסתיר את זה: מכפלה של שני שליליים היא חיובית. לכן $-2$ נפסל, והתשובה היא $x=5$.
 </Example>
 
-<Example title="הצבה">
+<Example title="לוגריתם בריבוע">
 $\ln^2x-3\ln x+2=0$.
 
-<Reveal>
-$t^2-3t+2=0$, ולכן $t=1$ או $t=2$. $x=e$ או $x=e^2$. שניהם חיוביים.
+<Reveal title="פתרון">
+$\ln^2x$ הוא קיצור של $(\ln x)^2$. כלומר יש כאן מספר והריבוע שלו. נציב $t=\ln x$: $t^2-3t+2=0$, ולכן $t=1$ או $t=2$.
 
-כאן $t$ יכול להיות גם שלילי: $\ln x$ מקבל כל ערך.
+$\ln x=1$ נותן $x=e$, ו־$\ln x=2$ נותן $x=e^2$. שניהם חיוביים. שימו לב להבדל מהמשוואות המעריכיות: שם פסלנו $t$ שלילי. כאן $t$ הוא תוצאה של לוגריתם, והיא יכולה להיות כל מספר.
 </Reveal>
 </Example>
 
-<Example title="שני בסיסים">
+<Example title="שני בסיסים שונים">
 $\log_2x+\log_8x=4$.
 
-<Reveal>
-$\log_8x=\dfrac{\log_2x}{\log_28}=\frac13\log_2x$. לכן $\frac43\log_2x=4$, $\;\log_2x=3$ ו־$x=8$.
+<Reveal title="פתרון">
+אי אפשר לאחד לוגריתמים מבסיסים שונים, אז קודם עוברים לבסיס אחד. $8=2^3$, ולכן כל כפל ב־$8$ הוא שלושה ב־$2$: $\log_8x=\frac13\log_2x$. יחד $\frac43\log_2x=4$, ולכן $\log_2x=3$ ו־$x=8$.
+
+בדיקה: $\log_28=3$ ו־$\log_88=1$.
 </Reveal>
 </Example>
 
-<Mistake>
-$\ln(x+y)$ **אינו** $\ln x+\ln y$. ו־$\ln^2x=(\ln x)^2$ אינו $\ln(x^2)=2\ln|x|$.
+<Mistake title="לפרק לוגריתם של סכום">
+החוק $\ln(xy)=\ln x+\ln y$ מזמין לכתוב גם $\ln(x+y)=\ln x+\ln y$. אבל חיבור של מספרים לא מצרף כפלים. בדקו: $\log_2(4+4)=3$, ואילו $\log_24+\log_24=4$. ל־$\ln(x+y)$ אין פירוק.
 </Mistake>
