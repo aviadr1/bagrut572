@@ -53,7 +53,7 @@ Read the page as a tired student, on a phone, without the solution in your head.
 - [ ] Does the reader know what to look at in the figure or simulation?
 - [ ] Is the main reasoning visible, and only "try it yourself" solutions and long proofs in a Reveal?
 - [ ] Delete each sentence in turn. If nothing is lost, leave it deleted.
-- [ ] Numbers checked in `scripts/verify/`. Page checked at 390 px: `uv run --with playwright python scripts/verify/unit_shots.py <unit id>`.
+- [ ] Numbers checked in `scripts/verify/`. Page checked at 390 px: `uv run --with playwright python scripts/verify/unit_shots.py <unit id>`. Text in drawings is at least 11 px on phones: `uv run --with playwright python scripts/verify/svg_text.py <part of the page path>`.
 
 ## Common faults
 

@@ -2,7 +2,9 @@
 /**
  * Static function plot, computed at build time.
  * The slot is the caption (markdown and math work inside MDX). Math coordinates in, SVG out.
+ * The text is laid out twice: for a wide column as written, and for phones larger, with fewer numbers, placed clear of the curves.
  */
+import { around, niceTicks, PHONE_TEXT, phoneTicks, placeText, textWidth, xTickSpots, yTickSpots, type Item, type Spot, type XY } from '../../lib/plot/phone-text';
 type Fn = (x: number) => number;
 interface Curve { f: Fn; color?: 1 | 2 | 3 | 4 | 5; dash?: boolean; from?: number; to?: number; label?: string; at?: number; dx?: number; dy?: number }
 interface Pt { x: number; y: number; label?: string; dx?: number; dy?: number; open?: boolean; color?: 1 | 2 | 3 | 4 | 5 }
@@ -21,20 +23,24 @@ const span = y[1] - y[0];
 const r = (v: number) => Math.round(v * 100) / 100;
 const N = 600;
 
-function path(c: Curve): string {
-  const a = c.from ?? x[0], b = c.to ?? x[1];
-  let d = '', pen = false, prev = NaN;
+/** Unbroken pieces of a curve, in drawing units. */
+function pieces(c: Curve): XY[][] {
+  const a = c.from ?? x[0], b = c.to ?? x[1], out: XY[][] = [];
+  let pen = false, prev = NaN;
   for (let i = 0; i <= N; i++) {
     const t = a + ((b - a) * i) / N;
     const v = c.f(t);
     // far outside the window, or a jump across an asymptote: lift the pen
     const ok = Number.isFinite(v) && v > y[0] - 2 * span && v < y[1] + 2 * span;
     if (!ok || (pen && Math.abs(v - prev) > 1.5 * span)) { pen = false; if (!ok) continue; }
-    d += `${pen ? 'L' : 'M'}${r(X(t))} ${r(Y(v))}`;
+    if (!pen) out.push([]);
+    out.at(-1)!.push([r(X(t)), r(Y(v))]);
     pen = true; prev = v;
   }
-  return d;
+  return out;
 }
+const drawn = curves.map(pieces);
+const path = (ps: XY[][]) => ps.map((q) => `M${q.map((v) => v.join(' ')).join('L')}`).join('');
 function area(s: Shade): string {
   const pts: string[] = [], back: string[] = [];
   for (let i = 0; i <= 200; i++) {
@@ -44,22 +50,53 @@ function area(s: Shade): string {
   }
   return `M${pts.join('L')}L${back.join('L')}Z`;
 }
-function nice([a, b]: [number, number]): number[] {
-  const raw = (b - a) / 7, p = 10 ** Math.floor(Math.log10(raw));
-  const step = [1, 2, 5, 10].map((k) => k * p).find((s) => s >= raw)!;
-  const out: number[] = [];
-  for (let k = Math.ceil(a / step); k * step <= b; k++) out.push(Math.round(k * step * 1e6) / 1e6);
-  return out;
-}
-const tx = (xticks ?? nice(x)).filter((v) => v > x[0] && v < x[1]);
-const ty = (yticks ?? nice(y)).filter((v) => v > y[0] && v < y[1]);
+const tx = (xticks ?? niceTicks(x, 7)).filter((v) => v > x[0] && v < x[1]);
+const ty = (yticks ?? niceTicks(y, 7)).filter((v) => v > y[0] && v < y[1]);
 const x0 = Math.min(Math.max(0, y[0]), y[1]), y0 = Math.min(Math.max(0, x[0]), x[1]);
 const id = `c${Math.abs([...(alt + x + y)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) | 0, 7))}`;
 const num = (v: number) => String(v).replace('-', '−');
+
+// phones
+const u = width / 560, F = PHONE_TEXT * u;
+const ax = X(y0), ay = Y(x0);
+type Mark = { cls: 'tick' | 'it' | 'lab'; color?: number };
+/** The spot the author chose, for larger text: a label written to the left of its point keeps its right end. */
+const chosen = (text: string, px: number, py: number, dx: number, dy: number): Spot[] => [
+  { x: px + dx, y: py + dy + (dy > 8 ? 5 : 0), anchor: 'start' },
+  { x: px + dx + textWidth(text, 16), y: py + dy + (dy > 8 ? 5 : 0), anchor: 'end', cost: dx < 0 ? -1 : 6 },
+];
+/** Numbers written in the label of a point on this axis. */
+const named = (axis: 0 | 1) => points.filter((p) => /\d/.test(p.label ?? '') && (axis ? p.x : p.y) === 0).map((p) => (axis ? p.y : p.x));
+const items: Item<Mark>[] = [
+  ...points.filter((p) => p.label).map((p) => {
+    const q: XY = [X(p.x), Y(p.y)];
+    return { text: p.label!, size: F, data: { cls: 'lab' as const }, spots: [...chosen(p.label!, ...q, p.dx ?? 8, p.dy ?? -9), ...around(q, F, 8, 8), ...around(q, F, 16, 16), ...around(q, F, 26, 24)] };
+  }),
+  ...curves.filter((c) => c.label && c.at !== undefined).map((c) => {
+    const spots = chosen(c.label!, X(c.at!), Y(c.f(c.at!)), c.dx ?? 8, c.dy ?? -8);
+    for (let k = -8; k <= 8; k++) {
+      const t = c.at! + (k * (x[1] - x[0])) / 40, v = c.f(t);
+      if (t > (c.from ?? x[0]) && t < (c.to ?? x[1]) && v > y[0] && v < y[1]) spots.push(...around([X(t), Y(v)], F, 9, 8 + 2 * Math.abs(k)));
+    }
+    return { text: c.label!, size: F, data: { cls: 'lab' as const, color: c.color ?? 1 }, spots };
+  }),
+  { text: 'x', size: F, data: { cls: 'it' }, spots: [{ x: width - pad - 2, y: ay - 9, anchor: 'end' }, { x: width - pad - 2, y: ay + F * 0.85, anchor: 'end', cost: 5 }] },
+  { text: 'y', size: F, data: { cls: 'it' }, spots: [{ x: ax + 9, y: pad + F * 0.5, anchor: 'start' }, { x: ax - 9, y: pad + F * 0.5, anchor: 'end', cost: 5 }] },
+  ...phoneTicks(tx, !!xticks, [...points.map((p) => p.x), ...vlines, ...segments.flatMap((s) => [s.from[0], s.to[0]]), ...shade.flatMap((s) => [s.from, s.to])], named(0))
+    .map((v) => ({ text: num(v), size: F, optional: true, data: { cls: 'tick' as const }, spots: xTickSpots(X(v), ay, F) })),
+  ...phoneTicks(ty, !!yticks, [...points.map((p) => p.y), ...hlines, ...segments.flatMap((s) => [s.from[1], s.to[1]])], named(1))
+    .map((v) => ({ text: num(v), size: F, optional: true, data: { cls: 'tick' as const }, spots: yTickSpots(Y(v), ax, F) })),
+];
+const phone = placeText({
+  width, height,
+  curves: [...drawn.flat(), ...segments.map((s): XY[] => [[X(s.from[0]), Y(s.from[1])], [X(s.to[0]), Y(s.to[1])]])],
+  dots: points.map((p) => [X(p.x), Y(p.y)]),
+  lines: [[[pad, ay], [width - pad, ay]], [[ax, pad], [ax, height - pad]], ...vlines.map((v): XY[] => [[X(v), pad], [X(v), height - pad]]), ...hlines.map((v): XY[] => [[pad, Y(v)], [width - pad, Y(v)]])],
+}, items);
 const hasCaption = Astro.slots.has('default');
 ---
 <figure class="fnplot">
-  <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={alt} direction="ltr">
+  <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={alt} direction="ltr" style={`--u:${r(u)}`}>
     <clipPath id={id}><rect x={pad} y={pad} width={width - 2 * pad} height={height - 2 * pad} /></clipPath>
     <g class="grid">
       {tx.map((v) => <line x1={r(X(v))} x2={r(X(v))} y1={pad} y2={height - pad} />)}
@@ -74,7 +111,7 @@ const hasCaption = Astro.slots.has('default');
       <path d={`M${width - pad} ${r(Y(x0))}l-8 -4v8z`} />
       <path d={`M${r(X(y0))} ${pad}l-4 8h8z`} />
     </g>
-    <g class="ticks">
+    <g class="wide">
       {tx.filter((v) => v !== 0).map((v) => <text x={r(X(v))} y={r(Math.min(Y(x0) + 15, height - 2))} text-anchor="middle">{num(v)}</text>)}
       {ty.filter((v) => v !== 0).map((v) => <text x={r(Math.max(X(y0) - 6, 16))} y={r(Y(v) + 4)} text-anchor="end">{num(v)}</text>)}
       <text x={width - pad - 4} y={r(Y(x0) - 9)} text-anchor="end" class="it">x</text>
@@ -85,23 +122,27 @@ const hasCaption = Astro.slots.has('default');
       {hlines.map((v) => <line y1={r(Y(v))} y2={r(Y(v))} x1={pad} x2={width - pad} />)}
     </g>
     <g clip-path={`url(#${id})`} class="curves">
-      {curves.map((c) => <path d={path(c)} style={`stroke:var(--plot-${c.color ?? 1})`} stroke-dasharray={c.dash ? '7 5' : undefined} />)}
+      {curves.map((c, i) => <path d={path(drawn[i])} style={`stroke:var(--plot-${c.color ?? 1})`} stroke-dasharray={c.dash ? '7 5' : undefined} />)}
     </g>
     {curves.filter((c) => c.label && c.at !== undefined).map((c) => (
-      <text class="lab" x={r(X(c.at!) + (c.dx ?? 8))} y={r(Y(c.f(c.at!)) + (c.dy ?? -8))} style={`fill:var(--plot-${c.color ?? 1})`}>{c.label}</text>
+      <text class="lab wide" x={r(X(c.at!) + (c.dx ?? 8))} y={r(Y(c.f(c.at!)) + (c.dy ?? -8))} style={`fill:var(--plot-${c.color ?? 1})`}>{c.label}</text>
     ))}
     {segments.map((s) => <line x1={r(X(s.from[0]))} y1={r(Y(s.from[1]))} x2={r(X(s.to[0]))} y2={r(Y(s.to[1]))} style={`stroke:var(--plot-${s.color ?? 4})`} stroke-width="3" />)}
     {points.map((p) => (
       <g>
         <circle cx={r(X(p.x))} cy={r(Y(p.y))} r="4.5" style={`stroke:var(--plot-${p.color ?? 2});fill:${p.open ? 'var(--plot-bg)' : `var(--plot-${p.color ?? 2})`}`} stroke-width="2" />
-        {p.label && <text class="lab" x={r(X(p.x) + (p.dx ?? 8))} y={r(Y(p.y) + (p.dy ?? -9))}>{p.label}</text>}
+        {p.label && <text class="lab wide" x={r(X(p.x) + (p.dx ?? 8))} y={r(Y(p.y) + (p.dy ?? -9))}>{p.label}</text>}
       </g>
     ))}
+    <g class="phone">
+      {phone.map((t) => t.back && <rect {...t.back} class="back" />)}
+      {phone.map((t) => <text class={t.data!.cls} x={t.x} y={t.y} text-anchor={t.anchor} style={t.data!.color ? `fill:var(--plot-${t.data!.color})` : undefined}>{t.text}</text>)}
+    </g>
   </svg>
   {hasCaption && <figcaption><slot /></figcaption>}
 </figure>
 <style>
-  .fnplot { margin: 1.5rem 0; }
+  .fnplot { margin: 1.5rem 0; container-type: inline-size; }
   svg { display: block; width: 100%; max-width: 35rem; height: auto; margin-inline: auto; background: var(--plot-bg); border: 1px solid var(--line); border-radius: var(--radius); direction: ltr; }
   .grid line { stroke: var(--plot-grid); stroke-width: 1; }
   .axis line { stroke: var(--plot-axis); stroke-width: 1.4; }
@@ -111,6 +152,17 @@ const hasCaption = Astro.slots.has('default');
   text { font-family: var(--font-math); font-size: 13px; fill: var(--plot-label); }
   .it { font-style: italic; font-size: 16px; }
   .lab { font-size: 16px; paint-order: stroke; stroke: var(--plot-bg); stroke-width: 4px; stroke-linejoin: round; }
+  .phone { display: none; }
+  .back { fill: var(--plot-bg); }
+  /* at least 11 px on the screen in every column narrower than 30rem */
+  @container (max-width: 30rem) {
+    .wide { display: none; }
+    .phone { display: inline; }
+    .phone text { font-size: calc(var(--u) * 17.5px); }
+    .phone .lab { stroke-width: 5px; }
+  }
+  @container (max-width: 24rem) { .phone text { font-size: calc(var(--u) * 20.5px); } }
+  @container (max-width: 19.75rem) { .phone text { font-size: calc(var(--u) * 22.5px); } }
   figcaption { margin-top: .5rem; text-align: center; color: var(--muted); font-size: .9375rem; }
   figcaption :global(p) { margin: 0; }
 </style>

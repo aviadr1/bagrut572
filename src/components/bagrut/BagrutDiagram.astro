@@ -2,6 +2,7 @@
 /** Clean build-time SVG diagram for Bagrut solution pages. Uses only global CSS variables. */
 import type { BagrutDiagramSpec, PlotColor } from '../../data/bagrut-solutions/types';
 import { renderMath } from '../MathText';
+import { around, phoneTicks, placeText, xTickSpots, yTickSpots, type Item, type XY } from '../../lib/plot/phone-text';
 
 interface Props { spec: BagrutDiagramSpec }
 const { spec } = Astro.props;
@@ -54,6 +55,31 @@ const arcPath = (cx: number, cy: number, r: number, startDeg: number, endDeg: nu
   const large = diff > 180 ? 1 : 0;
   return `M ${x1} ${y1} A ${(r * sx).toFixed(1)} ${(r * sy).toFixed(1)} 0 ${large} 0 ${x2} ${y2}`;
 };
+
+// phones: the same drawing at half the size, so larger text and fewer numbers, placed clear of the shapes
+const F = 23, ox = X(0), oy = Y(0);
+const showX = axes && y[0] <= 0 && y[1] >= 0, showY = axes && x[0] <= 0 && x[1] >= 0;
+const { circles = [], polys = [], arcs = [], segments = [], dots = [], texts = [] } = spec;
+const at = (p: [number, number]): XY => [X(p[0]), Y(p[1])];
+const ring = (cx: number, cy: number, r: number, a = 0, b = 360): XY[] => Array.from({ length: 73 }, (_, i) => { const t = ((a + ((b - a) * i) / 72) * Math.PI) / 180; return at([cx + r * Math.cos(t), cy + r * Math.sin(t)]); });
+type Mark = { cls: string; fill?: string };
+const label = (text: string, q: XY, spots: Item['spots'], fill?: string): Item<Mark> => ({ text, size: F * 1.08, data: { cls: `lbl${he(text) ? ' he' : ''}`, fill }, spots: [{ x: q[0], y: q[1], anchor: 'middle' }, ...spots] });
+/** Numbers written in the label of a dot on this axis. */
+const named = (axis: 0 | 1) => dots.filter((d) => /\d/.test(d.label ?? '') && d.at[1 - axis] === 0).map((d) => d.at[axis]);
+const items: Item<Mark>[] = [
+  ...dots.filter((d) => d.label).map((d) => { const q = at(d.at); return label(d.label!, [q[0] + (d.dx ?? 0), q[1] + (d.dy ?? -11) + ((d.dy ?? -11) > 6 ? 7 : 0)], [...around(q, F, 8, 8), ...around(q, F, 16, 16)]); }),
+  ...texts.map((t) => { const q = at(t.at); return label(t.text, q, around([q[0], q[1] - F * 0.3], F, 4, 12), t.color && col(t.color)); }),
+  ...arcs.filter((a) => a.label).map((a) => { const m = (((a.startDeg + a.endDeg) / 2) * Math.PI) / 180, on = (k: number): XY => { const q = at([a.cx + a.r * k * Math.cos(m), a.cy + a.r * k * Math.sin(m)]); return [q[0], q[1] + F * 0.3]; }; return label(a.label!, on(1.45), [1.7, 2, 2.4].map((k, i) => ({ x: on(k)[0], y: on(k)[1], anchor: 'middle' as const, cost: 6 * (i + 1) }))); }),
+  ...(showX ? [{ text: xName, size: F, data: { cls: 'ax-name' }, spots: [{ x: W - 4, y: oy - 10, anchor: 'end' as const }, { x: W - 4, y: oy + F, anchor: 'end' as const, cost: 5 }] }] : []),
+  ...(showY ? [{ text: yName, size: F, data: { cls: 'ax-name' }, spots: [{ x: ox + 10, y: 20, anchor: 'start' as const }, { x: ox - 10, y: 20, anchor: 'end' as const, cost: 5 }] }] : []),
+  ...(showX ? phoneTicks(xTicks, false, dots.map((d) => d.at[0]), named(0)).map((v) => ({ text: String(v).replace('-', '−'), size: F, optional: true, data: { cls: 'tick' }, spots: xTickSpots(X(v), oy, F) })) : []),
+  ...(showY ? phoneTicks(yTicks, false, dots.map((d) => d.at[1]), named(1)).map((v) => ({ text: String(v).replace('-', '−'), size: F, optional: true, data: { cls: 'tick' }, spots: yTickSpots(Y(v), ox, F) })) : []),
+];
+const phone = placeText({
+  width: W, height: H, dots: dots.map((d) => at(d.at)),
+  curves: [...circles.map((c) => ring(c.cx, c.cy, c.r)), ...arcs.map((a) => ring(a.cx, a.cy, a.r, a.startDeg, a.endDeg)), ...polys.map((p) => [...p.pts, ...(p.close ? [p.pts[0]] : [])].map(at)), ...segments.map((s) => [at(s.from), at(s.to)])],
+  lines: [...(showX ? [[[0, oy], [W, oy]] as XY[]] : []), ...(showY ? [[[ox, 0], [ox, H]] as XY[]] : [])],
+}, items);
 ---
 <figure class="bdiag">
   <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={spec.alt} direction="ltr">
@@ -70,16 +96,16 @@ const arcPath = (cx: number, cy: number, r: number, startDeg: number, endDeg: nu
           <>
             <line x1={pad - 6} x2={W - pad + 10} y1={Y(0)} y2={Y(0)} />
             <polygon points={`${W - pad + 12},${Y(0)} ${W - pad + 4},${Y(0) - 4} ${W - pad + 4},${Y(0) + 4}`} />
-            <text class="ax-name" x={W - pad + 6} y={Y(0) - 10}>{xName}</text>
-            {xTicks.map((v) => <text class="tick" x={X(v)} y={Y(0) + 14}>{v}</text>)}
+            <text class="ax-name wide" x={W - pad + 6} y={Y(0) - 10}>{xName}</text>
+            {xTicks.map((v) => <text class="tick wide" x={X(v)} y={Y(0) + 14}>{v}</text>)}
           </>
         )}
         {x[0] <= 0 && x[1] >= 0 && (
           <>
             <line x1={X(0)} x2={X(0)} y1={H - pad + 6} y2={pad - 10} />
             <polygon points={`${X(0)},${pad - 12} ${X(0) - 4},${pad - 4} ${X(0) + 4},${pad - 4}`} />
-            <text class="ax-name" x={X(0) + 14} y={pad - 2}>{yName}</text>
-            {yTicks.map((v) => <text class="tick tick-y" x={X(0) - 8} y={Y(v) + 4}>{v}</text>)}
+            <text class="ax-name wide" x={X(0) + 14} y={pad - 2}>{yName}</text>
+            {yTicks.map((v) => <text class="tick tick-y wide" x={X(0) - 8} y={Y(v) + 4}>{v}</text>)}
           </>
         )}
       </g>
@@ -101,7 +127,7 @@ const arcPath = (cx: number, cy: number, r: number, startDeg: number, endDeg: nu
       return (
         <g style={`--c:${col(a.color, 5)}`}>
           <path d={arcPath(a.cx, a.cy, a.r, a.startDeg, a.endDeg)} class="shape arc" />
-          {a.label && <text class="lbl" x={X(a.cx + lr * Math.cos(mid))} y={Y(a.cy + lr * Math.sin(mid))}>{a.label}</text>}
+          {a.label && <text class="lbl wide" x={X(a.cx + lr * Math.cos(mid))} y={Y(a.cy + lr * Math.sin(mid))}>{a.label}</text>}
         </g>
       );
     })}
@@ -118,7 +144,7 @@ const arcPath = (cx: number, cy: number, r: number, startDeg: number, endDeg: nu
           <text
             x={X(d.at[0]) + (d.dx ?? 0)}
             y={Y(d.at[1]) + (d.dy ?? -11)}
-            class:list={['lbl', he(d.label) && 'he']}
+            class:list={['lbl wide', he(d.label) && 'he']}
           >{d.label}</text>
         )}
       </g>
@@ -128,14 +154,18 @@ const arcPath = (cx: number, cy: number, r: number, startDeg: number, endDeg: nu
         x={X(t.at[0])}
         y={Y(t.at[1])}
         style={t.color ? `fill:${col(t.color)}` : undefined}
-        class:list={['lbl', he(t.text) && 'he']}
+        class:list={['lbl wide', he(t.text) && 'he']}
       >{t.text}</text>
     ))}
+    <g class="phone">
+      {phone.map((t) => t.back && <rect {...t.back} class="back" />)}
+      {phone.map((t) => <text class={t.data!.cls} x={t.x} y={t.y} style={`text-anchor:${t.anchor}${t.data!.fill ? `;fill:${t.data!.fill}` : ''}`}>{t.text}</text>)}
+    </g>
   </svg>
   {spec.caption && <figcaption set:html={renderMath(spec.caption)} />}
 </figure>
 <style>
-  .bdiag { margin: 1.25rem 0; padding: .75rem; background: var(--plot-bg); border: 1px solid var(--line); border-radius: var(--radius); text-align: center; }
+  .bdiag { margin: 1.25rem 0; padding: .75rem; background: var(--plot-bg); border: 1px solid var(--line); border-radius: var(--radius); text-align: center; container-type: inline-size; }
   svg { display: block; margin-inline: auto; max-width: 100%; height: auto; }
   .bg { fill: var(--plot-bg); }
   .grid line { stroke: var(--plot-grid); stroke-width: 1; }
@@ -153,5 +183,14 @@ const arcPath = (cx: number, cy: number, r: number, startDeg: number, endDeg: nu
   .dot.hollow { fill: var(--plot-bg); stroke: var(--c); stroke-width: 2.2; }
   .lbl { font-family: var(--font-math); font-size: 13.5px; font-weight: 600; fill: var(--plot-label); text-anchor: middle; paint-order: stroke; stroke: var(--plot-bg); stroke-width: 4px; stroke-linejoin: round; }
   .lbl.he { font-family: var(--font-text); font-size: 12.5px; direction: rtl; }
+  .phone { display: none; }
+  .back { fill: var(--plot-bg); }
+  /* at least 11 px on the screen in every column narrower than 30rem */
+  @container (max-width: 30rem) {
+    .wide { display: none; }
+    .phone { display: inline; }
+    .phone text { font-size: 18px; }
+  }
+  @container (max-width: 20rem) { .phone text { font-size: 23px; } }
   figcaption { margin-top: .55rem; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
 </style>
