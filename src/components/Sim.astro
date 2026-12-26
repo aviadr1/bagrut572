@@ -1,0 +1,72 @@
+---
+/**
+ * A simulation chosen by name: <Sim name="GaussPlane" />. This is what the editor at /admin/ inserts.
+ * Astro needs a static import and tag for every island, so add a new simulation in both lists.
+ * Only the one that is rendered sends its script to the page.
+ */
+import AreaIntegral from './sims/AreaIntegral';
+import ComplexMultiply from './sims/ComplexMultiply';
+import ComplexSumPath from './sims/ComplexSumPath';
+import ConicExplorer from './sims/ConicExplorer';
+import DeMoivre from './sims/DeMoivre';
+import DerivativeLink from './sims/DerivativeLink';
+import DotProduct from './sims/DotProduct';
+import ExpLogGraph from './sims/ExpLogGraph';
+import GaussPlane from './sims/GaussPlane';
+import GeometricBars from './sims/GeometricBars';
+import GeometricSpiral from './sims/GeometricSpiral';
+import GrowthDecay from './sims/GrowthDecay';
+import InfiniteSquares from './sims/InfiniteSquares';
+import LociExplorer from './sims/LociExplorer';
+import LocusBuilder from './sims/LocusBuilder';
+import PlaneLine3D from './sims/PlaneLine3D';
+import RootsOfUnity from './sims/RootsOfUnity';
+import SolidAngles from './sims/SolidAngles';
+import TransformLab from './sims/TransformLab';
+import VectorAdd3D from './sims/VectorAdd3D';
+interface Props { name: string }
+const { name } = Astro.props;
+const known = [
+  'AreaIntegral',
+  'ComplexMultiply',
+  'ComplexSumPath',
+  'ConicExplorer',
+  'DeMoivre',
+  'DerivativeLink',
+  'DotProduct',
+  'ExpLogGraph',
+  'GaussPlane',
+  'GeometricBars',
+  'GeometricSpiral',
+  'GrowthDecay',
+  'InfiniteSquares',
+  'LociExplorer',
+  'LocusBuilder',
+  'PlaneLine3D',
+  'RootsOfUnity',
+  'SolidAngles',
+  'TransformLab',
+  'VectorAdd3D',
+];
+if (!known.includes(name)) throw new Error(`Unknown simulation "${name}". Known: ${known.join(', ')}`);
+---
+{name === 'AreaIntegral' && <AreaIntegral client:visible />}
+{name === 'ComplexMultiply' && <ComplexMultiply client:visible />}
+{name === 'ComplexSumPath' && <ComplexSumPath client:visible />}
+{name === 'ConicExplorer' && <ConicExplorer client:visible />}
+{name === 'DeMoivre' && <DeMoivre client:visible />}
+{name === 'DerivativeLink' && <DerivativeLink client:visible />}
+{name === 'DotProduct' && <DotProduct client:visible />}
+{name === 'ExpLogGraph' && <ExpLogGraph client:visible />}
+{name === 'GaussPlane' && <GaussPlane client:visible />}
+{name === 'GeometricBars' && <GeometricBars client:visible />}
+{name === 'GeometricSpiral' && <GeometricSpiral client:visible />}
+{name === 'GrowthDecay' && <GrowthDecay client:visible />}
+{name === 'InfiniteSquares' && <InfiniteSquares client:visible />}
+{name === 'LociExplorer' && <LociExplorer client:visible />}
+{name === 'LocusBuilder' && <LocusBuilder client:visible />}
+{name === 'PlaneLine3D' && <PlaneLine3D client:visible />}
+{name === 'RootsOfUnity' && <RootsOfUnity client:visible />}
+{name === 'SolidAngles' && <SolidAngles client:visible />}
+{name === 'TransformLab' && <TransformLab client:visible />}
+{name === 'VectorAdd3D' && <VectorAdd3D client:visible />}
