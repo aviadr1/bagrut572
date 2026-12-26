@@ -74,7 +74,7 @@ export default guided({
         params: [{ id: 'x', label: 'ימינה ושמאלה', min: -6.5, max: 3.5, step: 1, init: -1.5 }, { id: 'y', label: 'למעלה ולמטה', min: -3, max: 2, step: 1, init: -3 }],
         drag: [{ name: 'O', label: 'O', x: 'x', y: 'y' }],
         draw: (s) => { const d = sides(s).ab; return [...names(C2, A2, B2, ['C', 'A', 'B']), ...([[-7.5, s.y], [s.x, -4], [s.x + (d * 8) / 17, s.y + (d * 15) / 17]] as XY[]).map((q): Mark => ({ m: 'seg', a: O(s), b: q, color: 'a' }))]; },
-        read: (s) => { const { bc, ac, ab } = sides(s); return ab <= 0 ? [r`$O$ מחוץ למשולש. החזירו אותה פנימה.`] : [r`זוויות הפאות: $SAC$: $${num(slope(ac))}^\circ$, $\quad SBC$: $${num(slope(bc))}^\circ$, $\quad SAB$: $${num(slope(ab))}^\circ$`]; },
+        read: (s) => { const { bc, ac, ab } = sides(s); return ab <= 0 ? [r`$O$ מחוץ למשולש. החזירו אותה פנימה.`] : [r`הפאה $SAC$: $${num(slope(ac))}^\circ$`, r`הפאה $SBC$: $${num(slope(bc))}^\circ$`, r`הפאה $SAB$: $${num(slope(ab))}^\circ$`]; },
       },
       goal: ({ x, y }) => x === -4.5 && y === -1, solution: { x: -4.5, y: -1 },
       near: [

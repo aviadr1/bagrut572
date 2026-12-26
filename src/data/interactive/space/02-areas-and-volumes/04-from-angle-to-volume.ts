@@ -27,7 +27,7 @@ export default guided({
       text: r`צלע הבסיס $14$. שנו את הגובה עד שהזווית של **הפאה** $SBC$ עם הבסיס תהיה $45^\circ$. מה קורה אז לזווית של המקצוע?`,
       widget: solidWidget('פירמידה ישרה שגובהה משתנה, עם SM על הפאה ו-SC מקצוע', (s) => at(s.h), [{ id: 'h', label: r`הגובה $SO$`, min: 1, max: 14, step: 1, init: 12 }, turn(25, 0, 90)],
         () => ({ segs: [['SM', 'a'], ['OM', 'a'], ['SC', 'b'], ['OC', 'b'], ['SO', 'c']], dots: 'OM', at: AT }),
-        { read: ({ h }) => [r`הפאה: $\angle SMO=${num(angle([0, 0, h], M, O))}^\circ$, $\quad$ המקצוע: $\angle SCO=${num(angle([0, 0, h], base.C, O))}^\circ$`] }),
+        { read: ({ h }) => [r`הפאה: $\angle SMO=${num(angle([0, 0, h], M, O))}^\circ$`, r`המקצוע: $\angle SCO=${num(angle([0, 0, h], base.C, O))}^\circ$`] }),
       goal: ({ h }) => h === 7, solution: { h: 7, az: 25 },
       near: [
         { when: ({ h }) => h === 10, say: r`עכשיו **המקצוע** קרוב ל־$45^\circ$, אבל הפאה כבר תלולה יותר. הנמיכו.` },

@@ -37,7 +37,7 @@ export default guided({
       widget: {
         label: 'משולש עם צלעות 10 ו-7 והזווית C שביניהן, שאפשר לשנות. הגובה לצלע 10 מקווקו.', x: [-10.6, 8.6], aspect: 0.62, axes: false,
         params: [{ id: 'g', label: r`$\gamma$`, min: 15, max: 165, step: 5, init: 90, show: (v) => `${v}^\\circ` }], draw: ({ g }) => flat(g),
-        read: ({ g }) => [r`הגובה לצלע $10$: $${num(7 * Math.sin((g * Math.PI) / 180), 2)}$, $\quad$ השטח: $${num(35 * Math.sin((g * Math.PI) / 180), 2)}$`],
+        read: ({ g }) => [r`הגובה לצלע $10$: $${num(7 * Math.sin((g * Math.PI) / 180), 2)}$`, r`השטח: $${num(35 * Math.sin((g * Math.PI) / 180), 2)}$`],
       },
       goal: ({ g }) => g === 30, solution: { g: 30 },
       near: [

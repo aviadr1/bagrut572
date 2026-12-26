@@ -80,8 +80,10 @@ function marks(b: Body, p: Paint, cam: Camera, eye: V3, w: number): Mark[] {
   for (const n of names(p.dots ?? '')) out.push({ m: 'dot', at: xy(n), color: 'b', r: 5 });
   const c = cam(mean), hidden = names(p.hide ?? ''), shown = p.only ? names(p.only) : Object.keys(b.pts);
   for (const n of shown) if (!hidden.includes(n)) {
-    const q = xy(n), own = p.at?.[n], d: XY = own ?? (corners.includes(n) ? [q[0] - c[0], q[1] - c[1]] : [0.55, -0.85]), l = own ? 1 : Math.hypot(...d) || 1;
-    out.push({ m: 'text', at: [q[0] + (d[0] / l) * 0.115 * w, q[1] + (d[1] / l) * 0.105 * w - 0.035 * w], text: n });
+    const q = xy(n), own = p.at?.[n], same = own ? [n] : shown.filter((o) => !hidden.includes(o) && !p.at?.[o] && Math.hypot(xy(o)[0] - q[0], xy(o)[1] - q[1]) < 0.01 * w);
+    if (same[0] !== n) continue; // points that hide each other share one label
+    const d: XY = own ?? (corners.includes(n) ? [q[0] - c[0], q[1] - c[1]] : [0.55, -0.85]), l = own ? 1 : Math.hypot(...d) || 1;
+    out.push({ m: 'text', at: [q[0] + (d[0] / l) * 0.115 * w, q[1] + (d[1] / l) * 0.105 * w - 0.035 * w], text: same.join(', ') });
   }
   return out;
 }

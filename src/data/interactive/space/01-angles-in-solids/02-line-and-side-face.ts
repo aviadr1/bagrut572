@@ -72,7 +72,7 @@ export default guided({
       text: r`בסיס הפירמידה מלבן, ו־$SA$ מאונך לבסיס. רוצים את הזווית בין $SC$ לפאה $SAD$. בחרו את הישר שיוצא מ־$C$ ו**מאונך לפאה**.`,
       widget: solidWidget('פירמידה שבה SA מאונך לבסיס, הפאה SAD מסומנת, וישר שיוצא מ-C ואפשר להחליף', P2, [pick('k', 'הישר', FROM_C), turn(30, 0, 90)],
         ({ k }) => ({ fill: [['SAD', 'a']], segs: [['SC', 'b'], [FROM_C[k], 'c']] }),
-        { read: ({ k }) => [r`הזווית עם $AD$: $${num(between(FROM_C[k][1], [0, 1, 0]))}^\circ$, $\quad$ הזווית עם $SA$: $${num(between(FROM_C[k][1], [0, 0, 1]))}^\circ$`] }),
+        { read: ({ k }) => [r`הזווית עם $AD$: $${num(between(FROM_C[k][1], [0, 1, 0]))}^\circ$`, r`הזווית עם $SA$: $${num(between(FROM_C[k][1], [0, 0, 1]))}^\circ$`] }),
       goal: ({ k }) => k === 2, solution: { k: 2, az: 30 },
       near: [
         { when: ({ k }) => k === 0, say: r`$CA$ מאונך ל־$SA$, אבל עם $AD$ הוא יוצר רק $49.4^\circ$. צריך $90^\circ$ עם שניהם.` },
