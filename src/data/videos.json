@@ -542,6 +542,51 @@
     "why": "נתונים הסכום והאיבר השני: מגיעים למשוואה ריבועית ולשתי מנות אפשריות."
   },
   {
+    "youtubeId": "pjQF3OeYLyA",
+    "title": "סדרה הנדסית אינסופית - תרגיל בגרות 22 | 5 יחידות מתמטיקה | שאלון 581 (806) | שאלון 571",
+    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/03-find-ratio"
+    ],
+    "minutes": 8,
+    "why": "נתונים סכום ריבועי האיברים וההפרש בין הראשון לשלישי: מוצאים את המנה ואת הסכום."
+  },
+  {
+    "youtubeId": "62RXHzjeJd0",
+    "title": "🎓 פתרון בגרות 581 קיץ 2011 מועד א שאלה 2-סדרה הנדסית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/04-tail"
+    ],
+    "minutes": 8,
+    "why": "פתרון בגרות קיץ 2011: כל איבר קטן פי 2 מסכום הבאים אחריו, ובסוף סכום כל האיברים אחרי העשירי."
+  },
+  {
+    "youtubeId": "IU6ShMXtSe8",
+    "title": "What is the value of sum r^k for k = m to infinity? - Week 2 - Lecture 4 - Sequences and Series",
+    "channel": "Jim Fowler",
+    "lang": "en",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/04-tail"
+    ],
+    "minutes": 7,
+    "why": "באנגלית: סכום אינסופי שמתחיל ב־$r^m$ במקום באיבר הראשון, ולמה מותר להוציא גורם משותף."
+  },
+  {
     "youtubeId": "ZIAz2MD00Cc",
     "title": "Determine the Values of x For Which the Series Converges and Find the Sum of the Geometric Series",
     "channel": "The Math Sorcerer",
@@ -1794,6 +1839,36 @@
     ],
     "minutes": 11,
     "why": "משוואה עם $z$, הצמוד ופרמטר: מתי יש פתרון אחד, מתי אין פתרון ומתי יש אינסוף."
+  },
+  {
+    "youtubeId": "C822qw7REQc",
+    "title": "Solving a Complex Modulus Equation",
+    "channel": "Just Easy Math",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/06-equations"
+    ],
+    "units": [
+      "complex/06-equations/03-modulus-equations"
+    ],
+    "minutes": 2,
+    "why": "באנגלית: משוואה עם $|z|^2$ והצמוד בשתי דקות, כולל בדיקה נפרדת של $z=0$."
+  },
+  {
+    "youtubeId": "MMGaF2bp8-w",
+    "title": "Solutions of Complex Conjugate Equation JEE Main 2024 Quadratic Equations PYQs CN112",
+    "channel": "Krishna Sessions",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/06-equations"
+    ],
+    "units": [
+      "complex/06-equations/03-modulus-equations"
+    ],
+    "minutes": 10,
+    "why": "באנגלית: פותרים את $\\overline{z}^2+|z|=0$ מתוך העובדה ש־$|z|$ ממשי, ומשווים מודולים וזוויות."
   },
   {
     "youtubeId": "YTsRShSmVho",
