@@ -6,6 +6,7 @@ level: 3
 technique: יחידות ההצגה במרחב
 goals:
   - למצוא היכן ישר חותך מישור שעובר דרך שלוש נקודות
+  - להוכיח שישר מקביל למישור, ושארבע נקודות במישור אחד
 ---
 import Callout from '../../../../components/lesson/Callout.astro';
 import Theorem from '../../../../components/lesson/Theorem.astro';
@@ -37,6 +38,7 @@ $$
 - אם $\underline{u},\underline{v}$ אינם מקבילים, כל וקטור במישור שלהם הוא צירוף לינארי שלהם, **בדרך אחת בלבד**.
 - אם $\underline{u},\underline{v},\underline{w}$ אינם במישור אחד, כל וקטור במרחב הוא צירוף לינארי שלהם, **בדרך אחת בלבד**.
 - ארבע נקודות $K,L,N,P$ (ו־$K,L,N$ לא על ישר אחד) הן במישור אחד בדיוק כאשר $\overrightarrow{KP}=s\overrightarrow{KL}+r\overrightarrow{KN}$.
+- ישר מקביל למישור $KLN$ כאשר כיוונו הוא $s\overrightarrow{KL}+r\overrightarrow{KN}$, ונקודה אחת שלו **אינה** במישור.
 
 </Theorem>
 
@@ -85,6 +87,36 @@ $$
 $$
 
 מקדם $\underline{v}$: $r=0$. מקדם $\underline{w}$: $1-\frac s2=0$, ולכן $s=2$. מקדם $\underline{u}$: $x=2$. כלומר $B$ היא אמצע $AF$.
+
+</Reveal>
+</Example>
+
+<Example title="ישר מקביל למישור">
+
+בתיבה: $K$ אמצע $AB$, $M$ אמצע $B'C'$. הוכיחו ש־$KM$ מקביל למישור $ACC'A'$.
+
+<Solid points={{...box,K:[1.5,0,0],M:[3,2,2.6]}} faces={boxF} shade={[{of:['A','C',"C'","A'"],color:1}]} segments={[{from:'K',to:'M',color:2},{from:'A',to:'C',color:1},{from:"A'",to:"C'",color:1}]} dots={['K','M']} alt="תיבה עם הקטע KM והמישור האלכסוני ACC'A'" />
+
+<Reveal>
+
+1. הכיוון: $\overrightarrow{KM}=\frac12\underline{u}+\underline{w}+\frac12\underline{v}$.
+2. במישור: $\overrightarrow{AC}=\underline{u}+\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. לכן $\overrightarrow{KM}=\frac12\overrightarrow{AC}+\overrightarrow{AA'}$.
+3. $\overrightarrow{AK}=\frac12\underline{u}$ אינו צירוף של $\underline{u}+\underline{v}$ ו־$\underline{w}$, ולכן $K$ אינה במישור. הישר מקביל לו.
+
+</Reveal>
+</Example>
+
+<Example title="ארבע נקודות במישור אחד">
+
+בתיבה: $K$ אמצע $AB$, $L$ אמצע $BC$. האם $K,L,C',A'$ במישור אחד?
+
+<Reveal>
+
+$\overrightarrow{KL}=\frac12\underline{u}+\frac12\underline{v}$, $\overrightarrow{KA'}=-\frac12\underline{u}+\underline{w}$.
+
+$\overrightarrow{KC'}=\frac12\underline{u}+\underline{v}+\underline{w}$. נדרוש $\overrightarrow{KC'}=s\overrightarrow{KL}+r\overrightarrow{KA'}$.
+
+מקדם $\underline{v}$: $s=2$. מקדם $\underline{w}$: $r=1$. מקדם $\underline{u}$: $1-\frac12=\frac12$. מתאים, ולכן הן במישור אחד.
 
 </Reveal>
 </Example>
