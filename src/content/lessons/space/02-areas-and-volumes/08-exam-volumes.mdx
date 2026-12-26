@@ -7,64 +7,91 @@ technique: שילוב כל השיטות
 goals:
   - לתכנן מסלול פתרון שבו כל סעיף משרת את הבא
 ---
-import Definition from '../../../../components/lesson/Definition.astro';
-import Theorem from '../../../../components/lesson/Theorem.astro';
-import Example from '../../../../components/lesson/Example.astro';
-import Steps from '../../../../components/lesson/Steps.astro';
-import Mistake from '../../../../components/lesson/Mistake.astro';
-import ExamTip from '../../../../components/lesson/ExamTip.astro';
-import Reveal from '../../../../components/lesson/Reveal.astro';
-import Solid from '../../../../components/figures/Solid.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+import ExamTip from '~/components/lesson/ExamTip.astro';
+import Solid from '~/components/figures/Solid.astro';
 
-ברוב השאלות המסלול קבוע: נתון של זווית נותן גובה, הגובה נותן נפח ושטחים, והנפח נותן מרחק.
+בסיס הפירמידה $SABC$ הוא משולש שבו $AB=AC=5a$ ו־$BC=6a$. המקצוע $SA$ מאונך לבסיס, והזווית בין הפאה $SBC$ לבסיס היא $60^\circ$. הביעו באמצעות $a$:
 
-<Steps title="איך ניגשים">
+- **א.** את נפח הפירמידה.
+- **ב.** את שטח הפאה $SBC$.
+- **ג.** את המרחק של $A$ מהפאה $SBC$.
 
-1. פותרים את הבסיס לבדו: גבהים, אלכסונים, שטח.
-2. ממקמים את עקב הגובה ומנמקים.
-3. מחשבים את הגובה מתוך הזווית.
-4. משאירים שורשים ופרמטרים מדויקים עד הסוף.
+הגובה לא נתון, וכל האורכים באותיות. לפני שמחשבים, כדאי לשאול: איזה סעיף אפשר לפתור רק אחרי שפתרו את האחרים?
 
-</Steps>
+## לקרוא מהסוף להתחלה
 
-<Example title="דוגמה 1">
+| רוצים | בשביל זה צריך |
+|---|---|
+| מרחק מ־$A$ לפאה | נפח ושטח הפאה |
+| שטח הפאה $SBC$ | גובה הפאה |
+| נפח | שטח הבסיס ו־$SA$ |
+| $SA$ | הזווית $60^\circ$ והמרחק מ־$A$ ל־$BC$ |
 
-בסיס הפירמידה $SABC$ הוא משולש שבו $AB=AC=5a$, $BC=6a$. המקצוע $SA$ מאונך לבסיס, והזווית בין הפאה $SBC$ לבסיס היא $60^\circ$. **א.** הביעו את הנפח. **ב.** הביעו את שטח הפאה $SBC$. **ג.** הביעו את המרחק של $A$ מהפאה $SBC$.
+השורה האחרונה היא ההתחלה, וכל מה שיש בה נמצא בבסיס. לכן פותרים קודם את המשולש $ABC$ לבדו. סעיף ג ייפתר מהתוצאות של א ו־ב, וזה סימן שהסדר נכון.
 
-<Solid points={{A:[0,0,0],B:[4,-3,0],C:[4,3,0],S:[0,0,6.928],K:[4,0,0]}} faces={[['A','B','C'],['S','A','B'],['S','B','C'],['S','C','A']]} shade={[{of:['S','B','C'],color:1}]} segments={[{from:'A',to:'K',color:2},{from:'S',to:'K',color:2}]} dots={['K']} angles={[{at:'K',from:'S',to:'A'}]} az={62} alt="פירמידה שבה SA מאונך לבסיס והזווית SKA היא 60 מעלות" />
+<Solid points={{A:[0,0,0],B:[4,-3,0],C:[4,3,0],S:[0,0,6.928],K:[4,0,0]}} faces={[['A','B','C'],['S','A','B'],['S','B','C'],['S','C','A']]} shade={[{of:['S','B','C'],color:1}]} segments={[{from:'A',to:'K',color:2},{from:'S',to:'K',color:2}]} dots={['K']} angles={[{at:'K',from:'S',to:'A'}]} az={62} alt="פירמידה שבה SA מאונך לבסיס והזווית SKA היא 60 מעלות" caption="המשולש SAK מחבר בין הבסיס, הגובה והפאה הנטויה." />
 
-<Reveal title="פתרון א">
+<Example title="סעיף א, כמו שכותבים בבחינה">
 
-$K$ אמצע $BC$: $AK\perp BC$, $AK=\sqrt{25a^2-9a^2}=4a$. לפי משפט שלושת האנכים $SK\perp BC$, ולכן $\angle SKA=60^\circ$.
+**הבסיס.** $K$ אמצע $BC$. המשולש שווה שוקיים, ולכן $AK\perp BC$ ו־$AK=\sqrt{25a^2-9a^2}=4a$.
 
-$SA=4a\sqrt3$. שטח הבסיס $\frac{6a\cdot4a}{2}=12a^2$. לכן $V=\frac{12a^2\cdot4a\sqrt3}{3}=16\sqrt3\,a^3$.
+**הזווית.** $SA$ מאונך לבסיס ו־$AK\perp BC$. לפי [משפט שלושת האנכים](/lessons/space/01-angles-in-solids/03-three-perpendiculars/) גם $SK\perp BC$, ולכן $\angle SKA=60^\circ$.
 
-</Reveal>
+**הגובה.** $SA=4a\cdot\tan60^\circ=4\sqrt3a$. הזווית גדולה מ־$45^\circ$, ואכן $SA$ יצא ארוך מ־$AK$.
+
+**הנפח.** שטח הבסיס $\frac{6a\cdot4a}{2}=12a^2$, ולכן
+
+$$
+V=\frac{12a^2\cdot4\sqrt3a}{3}=16\sqrt3a^3
+$$
+
+יש כאן $a^3$, כמו שצריך בנפח.
+
+</Example>
+
+את שני הסעיפים האחרים נסו לבד. לכל אחד מהם יש גם בדיקה שלא חוזרת על החישוב.
 
 <Reveal title="פתרון ב">
 
-$SK=\frac{4a}{\cos60^\circ}=8a$, והשטח הוא $\frac{6a\cdot8a}{2}=24a^2$.
+ב־$SAK$ היתר הוא $SK=\frac{4a}{\cos60^\circ}=8a$. הוא הגובה של הפאה, ולכן השטח $\frac{6a\cdot8a}{2}=24a^2$.
+
+בדיקה: לפאה ולבסיס אותה צלע $BC$. הגבהים אליה הם $8a$ ו־$4a$, ולכן הפאה גדולה פי $2$ מהבסיס: $24a^2$ לעומת $12a^2$.
 
 </Reveal>
 
 <Reveal title="פתרון ג">
 
-$d=\frac{3V}{S}=\frac{48\sqrt3\,a^3}{24a^2}=2\sqrt3\,a$.
+[מחליפים בסיס](/lessons/space/02-areas-and-volumes/06-distance-by-volume/). הנפח נשאר $16\sqrt3a^3$, והבסיס הוא עכשיו $SBC$:
 
-בדיקה: האנך מ־$A$ נופל על $SK$, ולכן $d=AK\sin60^\circ=2\sqrt3\,a$.
+$$
+d=\frac{3\cdot16\sqrt3a^3}{24a^2}=2\sqrt3a
+$$
+
+בדיקה: $BC$ מאונך למישור $SAK$, ולכן האנך מ־$A$ לפאה נוחת על $SK$. במשולש שנוצר $AK$ הוא היתר, ולכן $d=4a\sin60^\circ=2\sqrt3a$.
 
 </Reveal>
 
-</Example>
+<Steps title="לכל שאלת נפח">
 
-<ExamTip title="בבחינה">
+1. קוראים את הסעיפים מהסוף להתחלה, ורושמים מה צריך לכל אחד.
+2. פותרים את הבסיס כציור שטוח ונפרד.
+3. מזהים את הזווית, מנמקים, ומוצאים את הגובה.
+4. ממשיכים קדימה עם שורשים ואותיות, ובודקים את החזקה של $a$.
+
+</Steps>
+
+<ExamTip title="אילו גופים יופיעו">
 
 גליל, חרוט וכדור ירדו במיקוד, גם אם הנוסחאות שלהם עדיין בדף. הגופים הם תיבה, מנסרה משולשת ופירמידה שבסיסה מלבן, משולש ישר זווית או משולש חד זווית.
 
 </ExamTip>
 
-<Mistake title="טעות נפוצה">
+<Mistake title="לעגל את הגובה באמצע הדרך">
 
-לעגל את הגובה באמצע. שגיאה קטנה בגובה גדלה בנפח ובמרחק. עגלו רק בתשובה הסופית.
+$4\sqrt3a$ נראה לא גמור, ולכן מתחשק להחליף את $\tan60^\circ$ ב־$1.7$. אז הנפח יוצא $27.2a^3$ במקום $27.7a^3$, והטעות ממשיכה לסעיף ג. מה גם ש־$\sqrt3$ יכול להצטמצם בהמשך, ו־$1.7$ לא. משאירים שורש, ומעגלים רק אם ביקשו מספר בסוף.
 
 </Mistake>

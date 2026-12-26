@@ -7,67 +7,101 @@ technique: הבעה באמצעות a ו־α
 goals:
   - להביע גודל בגוף בעזרת צלע וזווית ולפשט בעזרת זהויות
 ---
-import Definition from '../../../../components/lesson/Definition.astro';
-import Theorem from '../../../../components/lesson/Theorem.astro';
-import Example from '../../../../components/lesson/Example.astro';
-import Steps from '../../../../components/lesson/Steps.astro';
-import Mistake from '../../../../components/lesson/Mistake.astro';
-import ExamTip from '../../../../components/lesson/ExamTip.astro';
-import Reveal from '../../../../components/lesson/Reveal.astro';
-import Solid from '../../../../components/figures/Solid.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+import Solid from '~/components/figures/Solid.astro';
 
-**מתי:** "הביעו באמצעות $a$ ו־$\alpha$". אין מספר בסוף, רק ביטוי. החישוב זהה ל[מעבר מזווית לנפח](/lessons/space/02-areas-and-volumes/04-from-angle-to-volume/), אבל $\tan\alpha$ נשאר.
+ב[יחידה הקודמת](/lessons/space/02-areas-and-volumes/04-from-angle-to-volume/) חישבנו פירמידה שצלע בסיסה $6$ וזווית המקצוע שלה $60^\circ$. הנפח יצא $88.2$. עכשיו מגדילים את הצלע ל־$12$ ומשאירים את הזווית. צריך לחשב הכול מחדש?
 
-במשולש ישר זווית בוחרים את היחס לפי מה שיש ומה שצריך:
+הנפח החדש הוא $705.5$, פי $8$. אם הצלע תהיה $7$, נצטרך עוד חישוב. עדיף לעשות את החישוב פעם אחת עם אותיות, ואז רק להציב.
 
-- ניצב מול הזווית = ניצב ליד כפול $\tan\alpha$
-- יתר = ניצב ליד חלקי $\cos\alpha$
-- ניצב ליד = יתר כפול $\cos\alpha$
-- ניצב מול = יתר כפול $\sin\alpha$
+## אותם צעדים, בלי להגיע למספר
 
-<Steps title="השיטה">
+צלע הבסיס היא $a$ והזווית בין המקצוע לבסיס היא $\alpha$. הדרך לא משתנה. חצי האלכסון הוא $\frac{a\sqrt2}{2}$, והגובה הוא ההיטל כפול הטנגנס:
 
-1. מסמנים על השרטוט את $a$ ואת $\alpha$.
-2. עוברים ממשולש למשולש, ובכל שלב כותבים אורך אחד כ"מספר כפול $a$ כפול פונקציה של $\alpha$".
-3. מציבים ומפשטים: $\tan\alpha\cos\alpha=\sin\alpha$, $\ 2\sin\alpha\cos\alpha=\sin2\alpha$.
-4. בודקים: אורך עם $a$, שטח עם $a^2$, נפח עם $a^3$. מציבים זווית נוחה, למשל $45^\circ$.
+$$
+h=\frac{a\sqrt2}{2}\cdot\tan\alpha
+$$
+
+את $\tan\alpha$ לא מחשבים. הוא מספר לכל דבר, רק שעוד לא יודעים איזה. מציבים בנפח:
+
+$$
+V=\frac{a^2\cdot h}{3}=\frac{\sqrt2}{6}a^3\tan\alpha
+$$
+
+הביטוי עונה מיד על שאלת הפתיחה: $a^3$ אומר שהכפלת הצלע מגדילה את הנפח פי $2^3=8$.
+
+איך יודעים שלא טעינו? מציבים מספרים נוחים ומחשבים בשתי דרכים. עם $a=6$ ו־$\alpha=45^\circ$ הביטוי נותן $36\sqrt2\approx50.9$. ישירות: הטנגנס הוא $1$, ולכן הגובה שווה לחצי האלכסון, $3\sqrt2$, והנפח $\frac{36\cdot3\sqrt2}{3}=36\sqrt2$.
+
+יש גם בדיקה בלי מחשבון: אורך מכיל $a$, שטח מכיל $a^2$ ונפח מכיל $a^3$. אם יצא נפח עם $a^2$, הלך לאיבוד אורך בדרך.
+
+## כשהאורך הנתון נטוי
+
+בפירמידה הזאת היה ידוע הקטע שעל הרצפה. לפעמים ידוע דווקא הקטע המשופע, והוא היתר. אז הטנגנס לא עוזר, כי היתר לא מופיע בו. ארבעת המעברים במשולש ישר זווית:
+
+| מה ידוע | מה מחפשים | מה עושים |
+|---|---|---|
+| ניצב ליד $\alpha$ | הניצב שמולה | כופלים ב־$\tan\alpha$ |
+| ניצב ליד $\alpha$ | היתר | מחלקים ב־$\cos\alpha$ |
+| היתר | הניצב ליד $\alpha$ | כופלים ב־$\cos\alpha$ |
+| היתר | הניצב שמול $\alpha$ | כופלים ב־$\sin\alpha$ |
+
+כפל בסינוס או בקוסינוס מקצר, וחלוקה בהם מאריכה. לכן אם חיפשתם יתר ויצא ביטוי עם כפל בקוסינוס, משהו התהפך.
+
+<Steps title="איך בונים ביטוי">
+
+1. מסמנים על הציור את האורך והזוויות הנתונים.
+2. עוברים ממשולש למשולש דרך צלע משותפת, ורושמים כל אורך ליד הקטע שלו.
+3. מציבים בנוסחת הנפח או השטח ומפשטים.
+4. בודקים את החזקה של האורך, ומציבים זוויות נוחות.
 
 </Steps>
 
-<Example title="דוגמה 1: נתונה צלע הבסיס">
+<Example title="אלכסון ושתי זוויות">
 
-בפירמידה ישרה הבסיס ריבוע שצלעו $a$, והזווית בין מקצוע צדדי לבסיס היא $\alpha$. הביעו את הנפח.
+$SA$ מאונך לבסיס $ABC$, ו־$\angle ABC=90^\circ$. נתון $SC=b$. הזווית בין $SC$ לבסיס היא $\beta$, ו־$\angle BAC=\alpha$. הביעו את הנפח.
 
-ההיטל הוא $\frac{a\sqrt2}{2}$, ולכן $h=\frac{a\sqrt2}{2}\tan\alpha$.
+<Solid points={{A:[0,0,0],B:[4,0,0],C:[4,3,0],S:[0,0,5]}} faces={[['A','B','C'],['S','A','B'],['S','B','C'],['S','C','A']]} segments={[{from:'S',to:'C',color:2,label:'b'}]} angles={[{at:'C',from:'S',to:'A',label:'β'},{at:'A',from:'B',to:'C',label:'α',color:1},{at:'B',from:'A',to:'C',right:true,color:3}]} az={62} el={24} alt="פירמידה עם האורך b והזוויות אלפא וביתא" caption="AC שייך לשני משולשים. הוא ניצב ב־SAC ויתר ב־ABC." />
 
-$V=\frac{a^2h}{3}=\frac{\sqrt2}{6}a^3\tan\alpha$.
+$b$ נמצא רק במשולש $SAC$, ולכן מתחילים שם. הוא היתר:
 
-</Example>
+$$
+SA=b\sin\beta
+$$
 
-<Example title="דוגמה 2: נתון דווקא היתר">
+$$
+AC=b\cos\beta
+$$
 
-$SA$ מאונך לבסיס $ABC$, $\angle ABC=90^\circ$. נתון $SC=b$, הזווית בין $SC$ לבסיס היא $\beta$, ו־$\angle BAC=\alpha$. הביעו את הנפח.
+$AC$ הוא הגשר לבסיס. שם הוא היתר, והתפקיד שלו מתחלף.
 
-<Solid points={{A:[0,0,0],B:[4,0,0],C:[4,3,0],S:[0,0,5]}} faces={[['A','B','C'],['S','A','B'],['S','B','C'],['S','C','A']]} segments={[{from:'S',to:'C',color:2,label:'b'}]} angles={[{at:'C',from:'S',to:'A',label:'β'},{at:'A',from:'B',to:'C',label:'α',color:1},{at:'B',from:'A',to:'C',right:true,color:3}]} az={62} el={24} alt="פירמידה עם האורך b והזוויות אלפא וביתא" />
+<Reveal title="המשך הפתרון">
 
-<Reveal>
+$AB=AC\cos\alpha$ ו־$BC=AC\sin\alpha$. לכן שטח הבסיס הוא
 
-במשולש $SAC$: $SA=b\sin\beta$, $AC=b\cos\beta$.
+$$
+\begin{aligned}
+S&=\frac{AC^2\sin\alpha\cos\alpha}{2}\\
+&=\frac{b^2\cos^2\beta\sin2\alpha}{4}
+\end{aligned}
+$$
 
-במשולש $ABC$, $AC$ הוא היתר: $AB=b\cos\beta\cos\alpha$, $BC=b\cos\beta\sin\alpha$.
-
-שטח הבסיס הוא $\frac{AB\cdot BC}{2}=\frac{b^2\cos^2\beta\sin2\alpha}{4}$.
+כי $2\sin\alpha\cos\alpha=\sin2\alpha$. כופלים ב־$SA$ ומחלקים ב־$3$:
 
 $$
 V=\frac{b^3\cos^2\beta\sin\beta\sin2\alpha}{12}
 $$
 
+בדיקה: $b=2$ ושתי הזוויות $45^\circ$. אז $SA=AC=\sqrt2$ ו־$AB=BC=1$, והנפח $\frac13\cdot\frac12\cdot\sqrt2\approx0.236$. הביטוי נותן אותו דבר. ואם מחליפים את $\alpha$ ב־$90^\circ-\alpha$, הניצבים $AB$ ו־$BC$ מתחלפים והנפח נשאר, כמו ש־$\sin2\alpha$ נשאר.
+
 </Reveal>
 
 </Example>
 
-<Mistake title="טעות נפוצה">
+<Mistake title="טנגנס כשנתון היתר">
 
-לכתוב $\tan\alpha$ כשנתון **היתר**. אם האורך הנתון נטוי, משתמשים בסינוס ובקוסינוס.
+אחרי כמה תרגילים שבהם הגובה היה "היטל כפול טנגנס", כותבים גם כאן $SA=b\tan\beta$. אבל $b$ אינו ההיטל. בדיקה מהירה: ב־$\beta=60^\circ$ זה נותן $SA\approx1.73b$, ניצב ארוך מהיתר. לפני שבוחרים יחס, שואלים אם האורך הידוע מונח מול הזווית הישרה.
 
 </Mistake>

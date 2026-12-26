@@ -245,4 +245,16 @@ C2 = sp.Circle(sp.Point(0, 0), sp.Point(12, 0), sp.Point(0, 12)); c.ok("T2", C2.
 S, *b = sq(H_e[float(al[0])]); c.close("Lt1", solid(S, *b), mt.sqrt(2) / 6 * mt.tan(al[0]), 1e-7)
 va, vb_ = .5, .8; p = mt.cos(vb_); A, B, C, S = O0, V(p * mt.cos(va), 0, 0), V(p * mt.cos(va), p * mt.sin(va), 0), mt.sin(vb_) * Z
 c.close("Lt2 SC", (S - C).norm(), 1); c.close("Lt2", vol(A, B, C, S), mt.cos(vb_)**2 * mt.sin(vb_) * mt.sin(2 * va) / 12)
+# Lesson 2, the text rewritten around one solid per unit
+c.ok("B1.0", 50 + 50 + 60 == 160 and 5 + 6 + 5 == 16 and vol(*iso(5, 6), 10 * Z) * 3 == 120 and 60 * 4 == 240); c.ok("B1.2 V", 25 * 6 == 150)
+S, *b = straight(12, 12, 2 * sqrt(7)); M_ = (b[1] + b[2]) / 2; c.ok("B2.0", (S - M_).norm() == 8 and (V(6, 6, 0)).norm()**2 == 72); c.close("B2.0 h", 2 * sqrt(7), 5.29, .005); c.close("B2.0 edge", 6 * r2, 8.49, .005); c.close("B2.0 V", 96 * sqrt(7), 254, .5); c.ok("B2 mistake", 144 * 8 / 3 == 384)
+c.close("B2.2 other", sqrt(234), 15.3, .05); c.ok("B2.2 slant", sqrt(225 + 64) == 17)
+for d_, s_, l_ in ((30, 10, 4.44), (60, 17.3, 7), (90, 20, 9.43), (120, 17.3, 11.36)): A, B, C = sas(8, 5, sp.rad(d_)); c.close(f"B3.0 S {d_}", tri(A, B, C), s_, .05); c.close(f"B3.0 BC {d_}", (B - C).norm(), l_, .005)
+c.close("B3.1 V", 60 * r3, 103.9, .05); c.close("B3 CD2", (5 * r3 / 2)**2, 18.75)
+c.close("B4 h1", 3 * r6, 7.35, .005); c.close("B4 h2", 3 * r3, 5.20, .005); c.close("B4 V1", 36 * r6, 88.2, .05); c.close("B4 V2", 36 * r3, 62.4, .05)
+S, *b = straight(12, 12, 6 * r6); c.close("B5 a=12", solid(S, *b), 705.5, .05); c.close("B5 angle", lang(S, b[0], Z), 60)
+S, *b = straight(6, 6, 3 * r2); c.close("B5 45", solid(S, *b), 50.9, .05); c.close("B5 45 angle", lang(S, b[0], Z), 45); c.close("B5.2", vol(O0, V(1, 0, 0), V(1, 1, 0), r2 * Z), .2357, .0001); c.close("B5.2 f", 8 * R(1, 2) * r2 / 2 / 12, r2 / 6)
+c.close("B6 S", 9 * r6, 22.05, .005); c.close("B6 d", r6, 2.45, .005); c.close("B6 V/S", 18 / (9 * r6), .82, .005); c.ok("B6 V", vol(O0, 6 * X_, 6 * Y_, 3 * Z) == 18 and vol(O0, 8 * X_, V(8, 5, 0), 6 * Z) == 40 and tri(6 * Z, 8 * X_, V(8, 5, 0)) == 25)
+S, *b = straight(6, 6, 6); c.ok("B7.0", solid(S, *b) == 72 and cut(S, b, R(1, 2)) == 9)
+c.close("B8 mistake", 12 * 4 * 1.7 / 3, 27.2, 1e-9); c.close("B8 V", 16 * r3, 27.7, .05)
 c.done()
