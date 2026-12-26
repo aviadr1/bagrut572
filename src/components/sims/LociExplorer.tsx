@@ -36,8 +36,9 @@ export default function LociExplorer({ initial = 'bisector' as LocusId, initialA
     if (pt) { setZ(pt); setOn(true); setTrail((t) => (t.some((s) => dist(s, pt) < 0.13) ? t : [...t.slice(-400), pt])); } else { setZ(q); setOn(false); }
   };
   const pt = (set: (v: P) => void) => (v: P) => set(p(clamp(snap(v.x, 0.5), -4.5, 4.5), clamp(snap(v.y, 0.5), -4.5, 4.5)));
-  const lhs: Record<LocusId, [string, string]> = { circle: ['|z-a|', 'r'], bisector: ['|z-a|', '|z-b|'], apollonius: ['|z-a|', `${fmt(k)}|z-b|`], ellipse: ['|z-a|+|z-b|', '2c'], hyperbola: ['\\big||z-a|-|z-b|\\big|', '2c'], parabola: ['|z-a|', '|\\text{Re}\\,z-k|'], re: ['\\text{Re}\\,z', 'k'], im: ['\\text{Im}\\,z', 'k\\,\\text{Re}\\,z'], zzbar: ['z\\overline z', 'k'], resq: ['\\text{Re}(z^2)', 'k'], imagratio: ['\\text{Re}\\left((z-a)\\overline{(z-b)}\\right)', '0'], ray: ['\\arg(z-a)', '\\theta'] };
-  const good = on && !excluded; const dg = id === 'ray' ? '^\\circ' : '';
+  const lhs: Record<LocusId, [string, string]> = { circle: ['|z-a|', 'r'], bisector: ['|z-a|', '|z-b|'], apollonius: ['|z-a|', `${fmt(k)}|z-b|`], ellipse: ['|z-z_1|+|z-z_2|', '2a'], hyperbola: ['\\big||z-z_1|-|z-z_2|\\big|', '2a'], parabola: ['|z-a|', '|\\text{Re}\\,z-k|'], re: ['\\text{Re}\\,z', 'k'], im: ['\\text{Im}\\,z', 'k\\,\\text{Re}\\,z'], zzbar: ['z\\overline z', 'k'], resq: ['\\text{Re}(z^2)', 'k'], imagratio: ['\\text{Re}\\left((z-a)\\overline{(z-b)}\\right)', '0'], ray: ['\\arg(z-a)', '\\theta'] };
+  // With two foci, a and b are the half axes, so the foci are z_1 and z_2.
+  const foci = id === 'ellipse' || id === 'hyperbola'; const good = on && !excluded; const dg = id === 'ray' ? '^\\circ' : '';
   const opts = info.shape === 'קרן' || info.shape === 'קטע' || info.shape === 'קבוצה ריקה' || info.shape === 'נקודה' ? ['ישר', 'מעגל', info.shape] : ['ישר', 'מעגל', 'אליפסה', 'היפרבולה', 'פרבולה'];
   return (
     <Sim embed={embed} name="LociExplorer" title="מקומות גאומטריים במישור גאוס" ask="אילו נקודות $z$ מקיימות את התנאי? גררו את $z$: בכל מקום שמתאים נשאר סימן."
@@ -52,8 +53,8 @@ export default function LociExplorer({ initial = 'bisector' as LocusId, initialA
           {id === 'zzbar' && <Seg a={z} b={p(0, 0)} stroke={C.a} width={2.5} />}
           {(id === 're' || id === 'im' || id === 'resq') && <><Seg a={p(z.x, 0)} b={z} stroke={C.b} width={2} dash="4 4" /><Seg a={p(0, z.y)} b={z} stroke={C.a} width={2} dash="4 4" /></>}
           {show && info.shape === 'נקודה' && <Dot at={id === 'zzbar' ? p(0, 0) : a} r={6} fill={C.c} />}
-          {L.points > 0 && <Handle at={a} name="a" label="a" color={C.a} square r={7} onMove={pt(setA)} />}
-          {L.points > 1 && <Handle at={b} name="b" label="b" color={C.b} square r={7} onMove={pt(setB)} />}
+          {L.points > 0 && <Handle at={a} name={foci ? 'z1' : 'a'} k="a" label={foci ? 'z_1' : 'a'} color={C.a} square r={7} onMove={pt(setA)} />}
+          {L.points > 1 && <Handle at={b} name={foci ? 'z2' : 'b'} k="b" label={foci ? 'z_2' : 'b'} color={C.b} square r={7} onMove={pt(setB)} />}
           {show && id === 'imagratio' && <><Dot at={a} r={5} fill={C.c} hollow /><Dot at={b} r={5} fill={C.c} hollow /></>}{show && id === 'ray' && <Dot at={a} r={5} fill={C.c} hollow />}
           <Handle at={z} name="z" label="z" color={good ? C.c : C.fg} r={good ? 10 : 8} step={0.1} onMove={move} />
           {good && <Label at={z} text="=" dx={-5} dy={6} fill={C.bg} size={18} />}

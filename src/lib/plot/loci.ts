@@ -7,8 +7,8 @@ export const LOCI: Locus[] = [
   { id: 'circle', chip: '$|z-a|=r$', points: 1, k: { name: 'r', min: 0.5, max: 4, step: 0.5, init: 2 }, a: p(1, 1), b: p(0, 0) },
   { id: 'bisector', chip: '$|z-a|=|z-b|$', points: 2, a: p(-2, 0), b: p(2, 1), },
   { id: 'apollonius', chip: '$|z-a|=k|z-b|$', points: 2, k: { name: 'k', min: 0.25, max: 3, step: 0.25, init: 2 }, a: p(-2, 0), b: p(1, 0) },
-  { id: 'ellipse', chip: '$|z-a|+|z-b|=2c$', points: 2, k: { name: '2c', min: 1, max: 9, step: 0.5, init: 6 }, a: p(-2, 0), b: p(2, 0) },
-  { id: 'hyperbola', chip: '$\\big||z-a|-|z-b|\\big|=2c$', points: 2, k: { name: '2c', min: 0, max: 6, step: 0.5, init: 2 }, a: p(-2, 0), b: p(2, 0) },
+  { id: 'ellipse', chip: '$|z-z_1|+|z-z_2|=2a$', points: 2, k: { name: '2a', min: 1, max: 9, step: 0.5, init: 6 }, a: p(-2, 0), b: p(2, 0) },
+  { id: 'hyperbola', chip: '$\\big||z-z_1|-|z-z_2|\\big|=2a$', points: 2, k: { name: '2a', min: 0, max: 6, step: 0.5, init: 2 }, a: p(-2, 0), b: p(2, 0) },
   { id: 'parabola', chip: '$|z-a|=|\\text{Re}\\,z-k|$', points: 1, k: { name: 'k', min: -4, max: 4, step: 0.5, init: -1 }, a: p(1, 0), b: p(0, 0) },
   { id: 're', chip: '$\\text{Re}\\,z=k$', points: 0, k: { name: 'k', min: -4, max: 4, step: 0.5, init: 2 }, a: p(0, 0), b: p(0, 0) },
   { id: 'im', chip: '$\\text{Im}\\,z=k\\,\\text{Re}\\,z$', points: 0, k: { name: 'k', min: -3, max: 3, step: 0.5, init: 1 }, a: p(0, 0), b: p(0, 0) },
@@ -48,17 +48,17 @@ export function describe(id: LocusId, a: P, b: P, k: number): { shape: Shape; te
       return { shape: 'מעגל', tex: `${sq('x', c.c.x)}+${sq('y', c.c.y)}${Math.abs(c.r * c.r * 100 - Math.round(c.r * c.r * 100)) < 1e-7 ? '=' : '\\approx'}${fmt(c.r * c.r)}`, note: 'יחס מרחקים קבוע ושונה מ־$1$: מעגל אפולוניוס. המרכז על הישר $ab$, אבל **לא** ב־$a$ ולא ב־$b$.' };
     }
     case 'ellipse': {
-      if (k < D - LINE_EPS) return { shape: 'קבוצה ריקה', tex: `2c<|a-b|`, note: `הסכום קטן מהמרחק $|a-b|\\approx${fmt(D)}$: לפי אי־שוויון המשולש אין אף נקודה.` };
-      if (k < D + LINE_EPS) return { shape: 'קטע', tex: `2c=|a-b|`, note: 'הסכום שווה בדיוק למרחק בין המוקדים: האליפסה נמעכת לקטע $ab$.' };
+      if (k < D - LINE_EPS) return { shape: 'קבוצה ריקה', tex: `2a<|z_1-z_2|`, note: `הסכום קטן מהמרחק $|z_1-z_2|\\approx${fmt(D)}$: לפי אי־שוויון המשולש אין אף נקודה.` };
+      if (k < D + LINE_EPS) return { shape: 'קטע', tex: `2a=|z_1-z_2|`, note: 'הסכום שווה בדיוק למרחק בין המוקדים: האליפסה נמעכת לקטע $z_1z_2$.' };
       if (same) return { shape: 'מעגל', tex: `${sq('x', a.x)}+${sq('y', a.y)}=${fmt((k * k) / 4)}`, note: 'המוקדים התלכדו: מעגל.' };
-      const c2 = (D * D) / 4; const a2 = (k * k) / 4; return { shape: 'אליפסה', tex: axis(a, b) ? `\\frac{${sq('x', mid.x)}}{${fmt(a.y === b.y ? a2 : a2 - c2)}}+\\frac{${sq('y', mid.y)}}{${fmt(a.y === b.y ? a2 - c2 : a2)}}=1` : `a^2=${fmt(a2)},\\;b^2=${fmt(a2 - c2)}`, note: 'סכום מרחקים קבוע: אליפסה שמוקדיה $a$ ו־$b$.' };
+      const c2 = (D * D) / 4; const a2 = (k * k) / 4; return { shape: 'אליפסה', tex: axis(a, b) ? `\\frac{${sq('x', mid.x)}}{${fmt(a.y === b.y ? a2 : a2 - c2)}}+\\frac{${sq('y', mid.y)}}{${fmt(a.y === b.y ? a2 - c2 : a2)}}=1` : `a^2=${fmt(a2)},\\;b^2=${fmt(a2 - c2)}`, note: 'סכום מרחקים קבוע: אליפסה שמוקדיה $z_1$ ו־$z_2$.' };
     }
     case 'hyperbola': {
-      if (same) return { shape: k ? 'קבוצה ריקה' : 'ישר', tex: 'a=b', note: k ? 'המוקדים התלכדו, ולכן ההפרש תמיד $0$.' : 'כל המישור.' };
-      if (k > D + LINE_EPS) return { shape: 'קבוצה ריקה', tex: `2c>|a-b|`, note: `ההפרש לא יכול לעלות על $|a-b|\\approx${fmt(D)}$.` };
-      if (k > D - LINE_EPS) return { shape: 'קרן', tex: `2c=|a-b|`, note: 'שתי קרניים: המשכי הקטע $ab$ משני צדדיו.' };
+      if (same) return { shape: k ? 'קבוצה ריקה' : 'ישר', tex: 'z_1=z_2', note: k ? 'המוקדים התלכדו, ולכן ההפרש תמיד $0$.' : 'כל המישור.' };
+      if (k > D + LINE_EPS) return { shape: 'קבוצה ריקה', tex: `2a>|z_1-z_2|`, note: `ההפרש לא יכול לעלות על $|z_1-z_2|\\approx${fmt(D)}$.` };
+      if (k > D - LINE_EPS) return { shape: 'קרן', tex: `2a=|z_1-z_2|`, note: 'שתי קרניים: המשכי הקטע $z_1z_2$ משני צדדיו.' };
       if (k === 0) return { ...describe('bisector', a, b, 1), note: 'הפרש $0$: האנך האמצעי.' };
-      const c2 = (D * D) / 4; const a2 = (k * k) / 4; const h = a.y === b.y; return { shape: 'היפרבולה', tex: axis(a, b) ? `\\frac{${sq(h ? 'x' : 'y', h ? mid.x : mid.y)}}{${fmt(a2)}}-\\frac{${sq(h ? 'y' : 'x', h ? mid.y : mid.x)}}{${fmt(c2 - a2)}}=1` : `a^2=${fmt(a2)},\\;b^2=${fmt(c2 - a2)}`, note: 'הפרש מרחקים קבוע: היפרבולה שמוקדיה $a$ ו־$b$.' };
+      const c2 = (D * D) / 4; const a2 = (k * k) / 4; const h = a.y === b.y; return { shape: 'היפרבולה', tex: axis(a, b) ? `\\frac{${sq(h ? 'x' : 'y', h ? mid.x : mid.y)}}{${fmt(a2)}}-\\frac{${sq(h ? 'y' : 'x', h ? mid.y : mid.x)}}{${fmt(c2 - a2)}}=1` : `a^2=${fmt(a2)},\\;b^2=${fmt(c2 - a2)}`, note: 'הפרש מרחקים קבוע: היפרבולה שמוקדיה $z_1$ ו־$z_2$.' };
     }
     case 'parabola': return Math.abs(a.x - k) < LINE_EPS ? { shape: 'ישר', tex: lineTex(0, 1, -a.y), note: '$a$ נמצא על הישר עצמו: הפרבולה מתנוונת לישר.' } : { shape: 'פרבולה', tex: `${sq('y', a.y)}=${fmt(2 * (a.x - k))}${near(a.x + k, 0) ? 'x' : `\\left(x${sgn(-(a.x + k) / 2)}\\right)`}`, note: 'מרחק מנקודה שווה למרחק מישר: פרבולה עם מוקד $a$ ומדריך $x=k$.' };
     case 're': return { shape: 'ישר', tex: `x=${fmt(k)}`, note: '$\\text{Re}\\,z=x$, ולכן זה ישר אנכי.' };

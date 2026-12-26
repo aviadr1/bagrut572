@@ -7,7 +7,7 @@ import GeometricSpiral from '../../../../components/sims/GeometricSpiral';
 
 <GeometricSpiral client:visible initialQ={{ r: 1, deg: 72 }} initialN={6} controls={['n']} move={[]}
   lines={[1, 4]} ask="כמה איברים שונים יש בסדרה?"
-  challenge="הגדילו את $n$. מאיזה איבר הסדרה מתחילה לחזור על עצמה?" answer="$z_6=z_1$, כי $q^5=1$." />
+  challenge="הגדילו את $n$. מאיזה איבר הסדרה מתחילה לחזור על עצמה?" answer="$a_6=a_1$, כי $q^5=1$." />
 ```
 
 In MDX attributes, write a string that contains a backslash as `` challenge={String.raw`$\frac12$`} ``.

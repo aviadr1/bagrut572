@@ -18,7 +18,7 @@ export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initial
   const poly = polygonOf(q); const reals = terms.flatMap((t, i) => (isReal(t) ? [i + 1] : [])); const imags = terms.flatMap((t, i) => (isImag(t) ? [i + 1] : []));
   const T = (k: number) => geoTerm(z1, q, k); const live = z1.r > 0 && q.r > 0;
   const kind = !live ? 'כל האיברים (פרט אולי לראשון) הם 0.' : near(q.r, 1)
-    ? basic ? '$|q|=1$: המרחק מהראשית לא משתנה, וכל האיברים על מעגל אחד.' : poly && poly.k > 2 ? `$|q|=1$: כל האיברים על מעגל ברדיוס $|z_1|=${fmt(z1.r)}$. הסדרה חוזרת כל $${poly.k}$ איברים: **קודקודי מצולע משוכלל בן ${poly.k} צלעות**${poly.turns > 1 ? ` (הקו המחבר קופץ ביניהם ומקיף את הראשית ${poly.turns} פעמים)` : ''}.` : poly?.k === 2 ? '$q=-1$: האיברים קופצים בין שתי נקודות נגדיות.' : '$q=1$: סדרה קבועה.'
+    ? basic ? '$|q|=1$: המרחק מהראשית לא משתנה, וכל האיברים על מעגל אחד.' : poly && poly.k > 2 ? `$|q|=1$: כל האיברים על מעגל ברדיוס $|a_1|=${fmt(z1.r)}$. הסדרה חוזרת כל $${poly.k}$ איברים: **קודקודי מצולע משוכלל בן ${poly.k} צלעות**${poly.turns > 1 ? ` (הקו המחבר קופץ ביניהם ומקיף את הראשית ${poly.turns} פעמים)` : ''}.` : poly?.k === 2 ? '$q=-1$: האיברים קופצים בין שתי נקודות נגדיות.' : '$q=1$: סדרה קבועה.'
     : q.r < 1 ? '$|q|<1$: המרחק מהראשית קטן בכל צעד, והספירלה נסגרת אל $0$.' : '$|q|>1$: המרחק מהראשית גדל בכל צעד, והספירלה נפתחת.';
   return (
     <Sim embed={{ ...(basic ? { controls: ['dial', 'r', 'arg', 'n'], lines: [1, 4, 8] } : {}), ...embed }} name="GeometricSpiral" title="איברי סדרה הנדסית במישור גאוס" ask={basic ? 'כל כפל ב־$q$ מסובב ב־$\\arg q$ ומותח פי $|q|$. מתי האיברים מתרחקים מהראשית, ומתי הם מתקרבים אליה?' : 'כל כפל ב־$q$ מסובב ב־$\\arg q$ ומותח פי $|q|$. איזו צורה מציירים האיברים, ומתי היא נסגרת?'}
@@ -32,18 +32,18 @@ export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initial
           {live && <Arrow a={pts[0]} b={pts[1]} stroke={C.b} width={2.5} />}
           {axesMark && terms.map((t, i) => (t.r > 0 && (isReal(t) || isImag(t)) ? <Dot key={i} at={pts[i]} r={8.5} fill={isReal(t) ? C.b : C.d} hollow /> : null))}
           {pts.map((a, i) => (i ? <Dot key={i} at={a} r={4.5} fill={C.a} /> : null))}
-          {pts.map((a, i) => (i && i < 6 && terms[i].r > R * 0.12 && !(poly && i >= poly.k) ? <Label key={i} at={a} text={`z_${i + 1}`} dx={a.x < 0 ? -10 : 10} anchor={a.x < 0 ? 'end' : 'start'} dy={a.y < 0 ? 18 : -8} size={15} /> : null))}
-          <Handle at={pts[0]} name="z1" label="z_1" color={C.a} valueText={cisText(z1)} onStart={() => setHeld(R)} onEnd={() => setHeld(null)}
+          {pts.map((a, i) => (i && i < 6 && terms[i].r > R * 0.12 && !(poly && i >= poly.k) ? <Label key={i} at={a} text={`a_${i + 1}`} dx={a.x < 0 ? -10 : 10} anchor={a.x < 0 ? 'end' : 'start'} dy={a.y < 0 ? 18 : -8} size={15} /> : null))}
+          <Handle at={pts[0]} name="a1" k="z1" label="a_1" color={C.a} valueText={cisText(z1)} onStart={() => setHeld(R)} onEnd={() => setHeld(null)}
             onMove={(z) => setZ1(snapPolar(z, { rStep: 0.1, degStep: 5, rMin: 0.1, rMax: 3 }))} onArrow={(dx, dy) => setZ1({ r: clamp(fmtNum(z1.r + dy * 0.1), 0.1, 3), deg: mod(z1.deg + dx * 5, 360) })} />
         </Plot>
       </>}>
       <Readout lines={[
-        `$q ${'='} ${cis(q)}$, $\\;z_1 = ${cis(z1)}$`,
-        `$z_n = z_1q^{n-1}$`,
-        `$z_n = ${fmt(z1.r)}\\cdot ${fmt(q.r)}^{\\,n-1}\\,\\text{cis}\\left(${fmt(z1.deg)}^\\circ+(n-1)\\cdot ${fmt(q.deg)}^\\circ\\right)$`,
+        `$q ${'='} ${cis(q)}$, $\\;a_1 = ${cis(z1)}$`,
+        `$a_n = a_1q^{n-1}$`,
+        `$a_n = ${fmt(z1.r)}\\cdot ${fmt(q.r)}^{\\,n-1}\\,\\text{cis}\\left(${fmt(z1.deg)}^\\circ+(n-1)\\cdot ${fmt(q.deg)}^\\circ\\right)$`,
         kind,
-        tri && live && q.r !== 1 && `משולשים דומים: $\\triangle Oz_2z_3 \\sim \\triangle Oz_1z_2$, יחס דמיון $|q|=${fmt(q.r)}$ ויחס שטחים $|q|^2 ${eq(q.r ** 2, 3)}$.`,
-        tri && live && q.r === 1 && 'כל המשולשים $Oz_nz_{n+1}$ חופפים.',
+        tri && live && q.r !== 1 && `משולשים דומים: $\\triangle Oa_2a_3 \\sim \\triangle Oa_1a_2$, יחס דמיון $|q|=${fmt(q.r)}$ ויחס שטחים $|q|^2 ${eq(q.r ** 2, 3)}$.`,
+        tri && live && q.r === 1 && 'כל המשולשים $Oa_na_{n+1}$ חופפים.',
         axesMark && live && `ממשיים: ${reals.length ? `$n=${listTex(reals)}$` : 'אין'}. מדומים טהורים: ${imags.length ? `$n=${listTex(imags)}$` : 'אין'}.`,
         basic && live && `בכל צעד: סיבוב ב־$${q.deg}^\\circ$ ומתיחה פי $${fmt(q.r)}$.`,
       ]} />
@@ -53,7 +53,7 @@ export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initial
         <Slider k="arg" label="$\arg q$" value={q.deg} min={0} max={359} onChange={(deg) => setQ({ ...q, deg })} show={`${q.deg}^\\circ`} />
         <Slider k="n" label="מספר האיברים" value={n} min={3} max={36} onChange={setN} />
         <Row k="presets">{PRESETS.map(([t, v]) => <Btn key={t} onClick={() => setQ(v)}>{t}</Btn>)}</Row>
-        <Check k="triangles" label="משולשים $Oz_nz_{n+1}$" on={tri} set={setTri} />
+        <Check k="triangles" label="משולשים $Oa_na_{n+1}$" on={tri} set={setTri} />
         <Check k="axes" label="סימון איברים על הצירים" on={axesMark} set={setAxesMark} />
       </Controls>
       <Tasks key={show} items={basic ? [
@@ -62,8 +62,8 @@ export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initial
         { ask: 'גרמו לספירלה להסתובב **עם** כיוון השעון ולהיפתח החוצה.', ok: q.deg > 180 && q.r > 1, why: 'סיבוב ב־$330^\\circ$ נראה כמו סיבוב של $30^\\circ$ בכיוון ההפוך. זוויות בין $180^\\circ$ ל־$360^\\circ$ מסתובבות עם השעון, ו־$|q|>1$ פותח את הספירלה.' },
       ] : [
         { ask: 'מצאו $q$ שעבורו האיברים הם קודקודי **מחומש משוכלל**.', ok: poly?.k === 5, why: 'צריך $|q|=1$ (כל האיברים באותו מרחק מהראשית) ו־$q^5=1$, כלומר $\\arg q$ הוא כפולה של $72^\\circ$ שאינה $360^\\circ$.' },
-        { ask: 'מצאו $q$ שעבורו $z_4=-8z_1$.', ok: near(q.r, 2) && near(mod(3 * q.deg, 360), 180), why: '$z_4=z_1q^3$, ולכן $q^3=-8=8\\,\\text{cis}\\,180^\\circ$: $|q|=2$ ו־$\\arg q$ הוא $60^\\circ$, $180^\\circ$ או $300^\\circ$. שלוש תשובות, כי יש שלושה שורשים.' },
-        { ask: 'הזיזו את $z_1$ ואת $q$ כך שהספירלה תיסגר פנימה, $z_3$ יהיה מדומה טהור ו־$z_5$ יהיה ממשי.', ok: live && q.r < 1 && isImag(T(3)) && isReal(T(5)), why: 'מ־$z_3$ ל־$z_5$ מסתובבים ב־$2\\arg q$. כדי לעבור מציר לציר צריך $2\\arg q = 90^\\circ+180^\\circ k$, כלומר $\\arg q$ הוא $45^\\circ$, $135^\\circ$ וכן הלאה. את הזווית של $z_1$ קובעים כך ש־$z_3$ יהיה על הציר המדומה.' },
+        { ask: 'מצאו $q$ שעבורו $a_4=-8a_1$.', ok: near(q.r, 2) && near(mod(3 * q.deg, 360), 180), why: '$a_4=a_1q^3$, ולכן $q^3=-8=8\\,\\text{cis}\\,180^\\circ$: $|q|=2$ ו־$\\arg q$ הוא $60^\\circ$, $180^\\circ$ או $300^\\circ$. שלוש תשובות, כי יש שלושה שורשים.' },
+        { ask: 'הזיזו את $a_1$ ואת $q$ כך שהספירלה תיסגר פנימה, $a_3$ יהיה מדומה טהור ו־$a_5$ יהיה ממשי.', ok: live && q.r < 1 && isImag(T(3)) && isReal(T(5)), why: 'מ־$a_3$ ל־$a_5$ מסתובבים ב־$2\\arg q$. כדי לעבור מציר לציר צריך $2\\arg q = 90^\\circ+180^\\circ k$, כלומר $\\arg q$ הוא $45^\\circ$, $135^\\circ$ וכן הלאה. את הזווית של $a_1$ קובעים כך ש־$a_3$ יהיה על הציר המדומה.' },
       ]} />
     </Sim>
   );
