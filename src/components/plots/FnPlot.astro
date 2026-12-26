@@ -10,9 +10,10 @@ interface Shade { top: Fn; bottom?: Fn; from: number; to: number; color?: 1 | 2 
 interface Props {
   alt: string; x: [number, number]; y: [number, number]; curves: Curve[];
   points?: Pt[]; vlines?: number[]; hlines?: number[]; shade?: Shade[];
+  segments?: { from: [number, number]; to: [number, number]; color?: 1 | 2 | 3 | 4 | 5 }[];
   xticks?: number[]; yticks?: number[]; width?: number; height?: number;
 }
-const { alt, x, y, curves, points = [], vlines = [], hlines = [], shade = [], xticks, yticks, width = 560, height = 340 } = Astro.props;
+const { alt, x, y, curves, points = [], vlines = [], hlines = [], shade = [], segments = [], xticks, yticks, width = 560, height = 340 } = Astro.props;
 const pad = 14;
 const X = (v: number) => pad + ((v - x[0]) / (x[1] - x[0])) * (width - 2 * pad);
 const Y = (v: number) => height - pad - ((v - y[0]) / (y[1] - y[0])) * (height - 2 * pad);
@@ -89,6 +90,7 @@ const hasCaption = Astro.slots.has('default');
     {curves.filter((c) => c.label && c.at !== undefined).map((c) => (
       <text class="lab" x={r(X(c.at!) + (c.dx ?? 8))} y={r(Y(c.f(c.at!)) + (c.dy ?? -8))} style={`fill:var(--plot-${c.color ?? 1})`}>{c.label}</text>
     ))}
+    {segments.map((s) => <line x1={r(X(s.from[0]))} y1={r(Y(s.from[1]))} x2={r(X(s.to[0]))} y2={r(Y(s.to[1]))} style={`stroke:var(--plot-${s.color ?? 4})`} stroke-width="3" />)}
     {points.map((p) => (
       <g>
         <circle cx={r(X(p.x))} cy={r(Y(p.y))} r="4.5" style={`stroke:var(--plot-${p.color ?? 2});fill:${p.open ? 'var(--plot-bg)' : `var(--plot-${p.color ?? 2})`}`} stroke-width="2" />

@@ -58,6 +58,7 @@ $$
 המינימום חיובי, ולכן $x^2>\ln x$ לכל $x>0$, והאורך הוא אכן $x^2-\ln x$.
 
 <FnPlot alt="הקטע האנכי הקצר ביותר בין איקס בריבוע ללן איקס" x={[-0.4, 2.2]} y={[-2, 3]} yticks={[-1, 1, 2]}
+  segments={[{ from: [Math.SQRT1_2, 0.5], to: [Math.SQRT1_2, Math.log(Math.SQRT1_2)] }]}
   curves={[{ f: (x) => x * x, color: 2, label: 'y = x²', at: 1.4, dx: -58, dy: -2 }, { f: (x) => Math.log(x), color: 1, from: 0.01, label: 'y = ln x', at: 1.7, dx: -4, dy: 26 }]}
   points={[{ x: Math.SQRT1_2, y: 0.5, label: 'A', dx: -18, dy: -6 }, { x: Math.SQRT1_2, y: Math.log(Math.SQRT1_2), label: 'B', dx: 10, dy: 12 }]} />
 </Example>
