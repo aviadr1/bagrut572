@@ -19,7 +19,7 @@ const exercises = EXERCISES.filter((e) => e.topic === topic.id).length;
 const videos = VIDEOS.filter((v) => v.topic === topic.id);
 const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) => m + u.data.minutes, 0) || l.data.minutes), 0);
 ---
-<Base title={topic.title} description={topic.blurb} crumbs={[]}>
+<Base title={topic.title} description={topic.blurb} crumbs={[]} topic={topic.id}>
   <header class="topic-head">
     <div>
       <h1>{topic.title}</h1>

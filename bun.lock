@@ -9,7 +9,7 @@
         "@astrojs/mdx": "^8.2.1",
         "@astrojs/react": "^7.1.11",
         "@fontsource/ibm-plex-sans-hebrew": "^6.0.0",
-        "@fontsource/miriam-libre": "^6.0.0",
+        "@fontsource/karantina": "^6.0.0",
         "astro": "^7.5.3",
         "katex": "^0.19.2",
         "react": "^19.3.1",
@@ -141,7 +141,7 @@
 
     "@fontsource/ibm-plex-sans-hebrew": ["@fontsource/ibm-plex-sans-hebrew@6.0.0", "", {}, "sha512-NgC2WEkHv4CUoKhd7nA42Gt1WDYOqb7LeIl1phn1G9BAmGcv9C5O8FCQcpT5kVhI4Uep5KfncTDEBtRiKsf2uA=="],
 
-    "@fontsource/miriam-libre": ["@fontsource/miriam-libre@6.0.0", "", {}, "sha512-ZPwYefGJM3MRrbrwC5+MxpsqnJiQkCrX09IgN6KtGKpDhLA0X9jSbqaLnGlyaDbLVQ7Qtd6fb3c38NbJHsj4Hw=="],
+    "@fontsource/karantina": ["@fontsource/karantina@6.0.0", "", {}, "sha512-Eljhq/eSgIoF0WCIOJ64KeGNswU9TLJ1nucXZFPvgDgDrp8GuG5GwbP1NT+/R/7KWdK3/QvBvAA/hs89s76IvA=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

@@ -22,7 +22,7 @@ const videos = [...Astro.props.videos].sort((a, b) => Number(b.lang === 'he') - 
 const index = units.findIndex((u) => u.id === unit.id);
 const guided = hasGuided(unit.id);
 const steps = [
-  ...(guided ? [{ id: 'learn', name: 'ללמוד בפעולה', next: '', on: true }] : []),
+  ...(guided ? [{ id: 'learn', name: 'ללמוד', next: '', on: true }] : []),
   { id: 'read', name: 'לקרוא', next: 'לקריאה', on: true },
   { id: 'watch', name: 'לצפות', next: 'לסרטון', on: videos.length > 0 },
   { id: 'practice', name: 'לתרגל', next: 'לתרגול', on: practice.length > 0 },
@@ -31,13 +31,13 @@ const steps = [
 const following = (id: string) => steps.slice(steps.findIndex((s) => s.id === id) + 1).find((s) => s.on);
 const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}` : `לשיעור הבא: ${after.title}`);
 ---
-<div class="unit-page" data-unit-page={JSON.stringify(unitInfo(unit))}>
+<div class="unit-page" data-at={guided ? 'learn' : 'read'} data-unit-page={JSON.stringify(unitInfo(unit))}>
   <div class="unit-main">
     <header class="unit-head">
+      <a class="tag plate" href={`/lessons/${lesson.id}/`}>{lesson.data.title}, {index + 1} מתוך {units.length}</a>
       <h1 set:html={renderMath(unit.data.title)} />
       <p class="summary" set:html={renderMath(unit.data.summary)} />
       <p class="lesson-meta">
-        <span>חלק {index + 1} מתוך {units.length}</span>
         {unit.data.level && <span>רמה: <Level level={unit.data.level} /></span>}
         <span>כ־{unit.data.minutes} דקות קריאה</span>
       </p>
@@ -47,8 +47,8 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
       {steps.map((s, i) => (
         <li data-step={s.id}>
           {s.on
-            ? <a href={`#${s.id}`} aria-current={i === 0 ? 'step' : undefined}><span class="node" aria-hidden="true">{i + 1}</span><span>{s.name}<span class="visually-hidden step-state"></span></span></a>
-            : <span class="off"><span class="node" aria-hidden="true">{i + 1}</span><span>{s.name}<span class="visually-hidden"> (עדיין אין)</span></span></span>}
+            ? <a href={`#${s.id}`} aria-current={i === 0 ? 'step' : undefined}><span>{s.name}<span class="visually-hidden step-state"></span></span></a>
+            : <span class="off"><span>{s.name}<span class="visually-hidden"> (עדיין אין)</span></span></span>}
         </li>
       ))}
     </ol></nav>
@@ -123,6 +123,8 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
     const { panel, el } = fromHash();
     panels.forEach((p) => p.classList.toggle('is-active', p === panel));
     bar.querySelectorAll('a').forEach((a) => (a.hash === `#${panel.id}` ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
+    page.dataset.at = panel.id;
+    panel.classList.toggle('is-fresh', moved);
     document.dispatchEvent(new Event('layoutchange'));
     setLast(unit.id, panel.id as Step);
     if (!moved) { if (el && el !== panel) el.scrollIntoView(); return; }

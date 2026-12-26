@@ -1,10 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import HeroSpiral from '../components/site/HeroSpiral.astro';
-import TopicFigure from '../components/site/TopicFigure.astro';
-import LessonList from '../components/site/LessonList.astro';
-import { TOPICS, ALL_LESSONS, type Topic } from '../data/curriculum';
+import ShellMap, { type MapUnit } from '../components/site/ShellMap.astro';
+import TopicSlab from '../components/site/TopicSlab.astro';
+import { TOPICS } from '../data/curriculum';
 import { unitsOf } from '../lib/units';
 import { unitInfo } from '../lib/unit-info';
 import { EXERCISES } from '../data/exercises';
@@ -12,17 +11,11 @@ import { VIDEOS } from '../data/videos';
 import { EXAM_INFO, EXAM_SCHEDULE_PAGE } from '../data/exam-info';
 import { RESOURCES } from '../data/resources';
 const all = await getCollection('lessons');
-const lessonsOf = (t: Topic) => t.lessons.map((id) => all.find((l) => l.id === id)).filter((l) => l !== undefined);
-const order = ALL_LESSONS.map((id) => all.find((l) => l.id === id)).filter((l) => l !== undefined);
 // Everything that can be studied, in order: units where a lesson is split, otherwise the lesson itself.
-const path = order.flatMap((l) => { const units = unitsOf(all, l.id); return (units.length ? units : [l]).map(unitInfo); });
-const featured = TOPICS.filter((t) => t.featured);
-const others = TOPICS.filter((t) => !t.featured);
-const why: Record<string, string> = {
-  sequences: 'מתחילים כאן. הנוסחאות של סדרה הנדסית הן הבסיס לשאלה המשולבת.',
-  complex: 'השפה: הצגה קוטבית, דה־מואבר ושורשים. כפל במספר מרוכב הוא סיבוב ומתיחה.',
-  'complex-sequences': 'השילוב: מנה מרוכבת. כאן הסיבוב והנוסחאות נפגשים בשאלה אחת.',
-};
+const map: MapUnit[] = TOPICS.flatMap((t) => {
+  const list = t.lessons.flatMap((id) => { const units = unitsOf(all, id); return units.length ? units : all.filter((l) => l.id === id); });
+  return list.map((u, i) => ({ ...unitInfo(u), topic: t.id, topicTitle: t.title, n: i + 1, of: list.length, level: u.data.level, minutes: u.data.minutes }));
+});
 const chapters = EXAM_INFO.chapters.value.split(/(?=פרק [אב]:)/).map((c) => c.trim().replace(/\.$/, '').split(': '));
 const removed = EXAM_INFO.removed.value.split(': ')[1].replace(/\.$/, '').split('; ');
 const hasMap = Object.keys(import.meta.glob('./exam-map.astro')).length > 0;
@@ -38,19 +31,12 @@ const tools = [
 ];
 ---
 <Base title="שאלון 572: מתמטיקה 5 יחידות לפי מיקוד 2027" bleed>
-  <section class="hero"><div class="wrap">
-    <div class="hero-text">
-      <h1>מתמטיקה 5&nbsp;יחידות, שאלון&nbsp;572</h1>
-      <p>שיעורים, תרגילים עם פתרון מלא וסימולציות, לפי מיקוד 2027. הדגש: סדרות הנדסיות, מספרים מרוכבים והשילוב ביניהם.</p>
-      <p>האתר חופשי, בלי הרשמה.</p>
-      <div class="go">
-        <a class="btn btn-primary" id="start" href={order[0] ? `/lessons/${order[0].id}/` : '#topics'}>להתחיל מהשיעור הראשון</a>
-        <a class="btn" href="/practice/">ישר לתרגול</a>
-      </div>
-      <p id="resume" class="muted" hidden></p>
-    </div>
-    <HeroSpiral />
-  </div></section>
+  <ShellMap units={map} />
+
+  <section class="wrap band" id="topics">
+    <h2>כל הנושאים</h2>
+    <div class="slabs">{TOPICS.map((t) => <TopicSlab topic={t} units={map.filter((u) => u.topic === t.id).map(({ id, title, practice, quiz }) => ({ id, title, practice, quiz }))} />)}</div>
+  </section>
 
   <section class="wrap band exam" id="exam">
     <h2>איך נראית הבחינה</h2>
@@ -76,36 +62,6 @@ const tools = [
     <p class="muted src">לפי <a href={EXAM_INFO.removed.source}>מסמך המיקוד הרשמי</a>.</p>
   </section>
 
-  <section class="route" id="topics"><div class="wrap band">
-    <h2>שלושת נושאי הדגש, לפי הסדר</h2>
-    {featured.map((t) => (
-      <article class="stop">
-        <TopicFigure topic={t.id} />
-        <div class="stop-text">
-          <h3><a href={`/topics/${t.id}/`}>{t.title}</a></h3>
-          <p>{why[t.id]}</p>
-        </div>
-        <div class="stop-list">
-          {lessonsOf(t).length > 0 ? <LessonList lessons={lessonsOf(t)} /> : <p class="muted">השיעורים בכתיבה.</p>}
-        </div>
-      </article>
-    ))}
-  </div></section>
-
-  <section class="wrap band">
-    <h2>שאר נושאי הבחינה</h2>
-    <div class="chapters">
-    {(['א', 'ב'] as const).map((chapter) => <div><h3>פרק {chapter}׳</h3><ul class="others">
-      {others.filter((t) => t.chapter === chapter).map((t) => (
-        <li><a href={`/topics/${t.id}/`}>
-          <TopicFigure topic={t.id} />
-          <span><strong>{t.title}</strong><span class="blurb">{t.blurb}</span><span class="muted">{t.lessons.length === 1 ? 'שיעור אחד' : `${t.lessons.length} שיעורים`}</span></span>
-        </a></li>
-      ))}
-    </ul></div>)}
-    </div>
-  </section>
-
   <section class="wrap band last">
     <h2>תרגול וחומרים</h2>
     <ul class="tools">
@@ -113,9 +69,7 @@ const tools = [
     </ul>
   </section>
 </Base>
-<script is:inline type="application/json" id="order" set:html={JSON.stringify(path).replace(/</g, '\\u003c')} />
 <script>
-  import { linkTo, resumeIn, stateOf, type UnitInfo } from '../lib/unit-state';
   // Days until the winter sitting, by the calendar in Israel. Nothing is shown once it has passed.
   const days = document.getElementById('days')!;
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
@@ -124,29 +78,10 @@ const tools = [
     days.textContent = left === 0 ? 'הבחינה היום. בהצלחה.' : left === 1 ? 'הבחינה מחר.' : left === 2 ? 'נשארו יומיים.' : left <= 10 ? `נשארו ${left} ימים.` : `נשארו ${left} יום.`;
     days.hidden = false;
   }
-
-  const path: UnitInfo[] = JSON.parse(document.getElementById('order')!.textContent!);
-  const resume = resumeIn(path);
-  if (resume) {
-    const start = document.getElementById('start') as HTMLAnchorElement, note = document.getElementById('resume')!;
-    start.href = linkTo(resume);
-    start.textContent = `להמשיך מאיפה שעצרתי: ${resume.unit.title.replace(/\$/g, '')}`;
-    const done = path.filter((u) => stateOf(u).done).length;
-    note.textContent = done ? `השלמתם ${done} מתוך ${path.length} חלקים.` : '';
-    note.hidden = !done;
-  }
 </script>
 <style>
-  .hero { border-bottom: 1px solid var(--line); overflow: hidden; }
-  .hero .wrap { display: grid; gap: 1.5rem 3rem; padding-block: 2.25rem 1.5rem; }
-  .hero h1 { font-size: clamp(2.35rem, 1.6rem + 3.4vw, 4rem); line-height: 1.08; margin-bottom: 1.25rem; }
-  .hero-text p { font-size: 1.1875rem; max-width: 31rem; margin-bottom: .6rem; }
-  .go { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem .75rem; }
-  .hero-text #resume { font-size: 1rem; }
-  @media (min-width: 62rem) { .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; padding-block: 1.5rem; } }
-
-  .band { padding-block: clamp(3rem, 7vw, 5rem); }
-  .band > h2 { font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.35rem); margin-bottom: 1rem; }
+  .band { padding-block: clamp(2.5rem, 6vw, 4.5rem) 0; }
+  .band > h2 { font-size: clamp(2.75rem, 2rem + 3.5vw, 5rem); margin-bottom: 1.25rem; }
   .band.last { padding-bottom: 6rem; }
 
   .lead { font-size: 1.25rem; max-width: 44rem; margin-bottom: 1.5rem; }
@@ -164,34 +99,11 @@ const tools = [
   .focus ul { margin: 0; color: var(--muted); }
   @media (min-width: 48rem) { .focus { grid-template-columns: 1.2fr 1fr; } }
 
-  .route { background: var(--surface); }
-  .route :global(.lesson-list > li > a:hover) { background: var(--surface-2); }
-  .stop { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem 1.25rem; align-items: center; padding-block: 2rem; }
-  .stop + .stop { border-top: 1px solid var(--line); }
-  .stop h3 { font-size: 1.6rem; margin-bottom: .35rem; }
-  .stop h3 a { color: inherit; text-decoration: none; }
-  .stop h3 a:hover { text-decoration: underline; }
-  .stop p { margin: 0; max-width: 26rem; }
-  .stop-list { grid-column: 1 / -1; }
-  @media (min-width: 62rem) {
-    .stop { grid-template-columns: 12rem minmax(0, 1fr) minmax(0, 1.25fr); gap: 2.5rem; align-items: start; }
-    .stop-list { grid-column: auto; }
-    .stop-text { padding-top: .5rem; }
-  }
-
-  .others { list-style: none; margin: 0; padding: 0; }
-  .chapters { display: grid; gap: 2.5rem 4rem; margin-top: 1.5rem; }
-  .chapters h3 { color: var(--accent); margin-bottom: .6rem; }
-  .others a { display: grid; grid-template-columns: 6rem 1fr; gap: 1.25rem; align-items: center; padding-block: 1.1rem; border-top: 1px solid var(--line); color: var(--fg); text-decoration: none; }
-  .others strong { display: block; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.35; }
-  .others a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
-  .others .blurb, .others .muted { display: block; }
-  .others .muted { font-size: .9375rem; }
-  @media (min-width: 56rem) { .chapters { grid-template-columns: 1fr 1fr; } }
+  .slabs { display: grid; gap: .5rem; }
 
   .tools { list-style: none; margin: 1.25rem 0 0; padding: 0; max-width: 56rem; }
   .tools li { display: grid; grid-template-columns: 1fr auto; gap: 0 1.5rem; padding-block: .75rem; border-top: 1px solid var(--line); align-items: baseline; }
-  .tools a { font-weight: 600; font-size: 1.125rem; }
+  .tools a { font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; line-height: 1; }
   .tools span:nth-child(2) { grid-column: 1; }
   .tools span:nth-child(3) { grid-column: 2; grid-row: 1; }
   @media (min-width: 48rem) { .tools li { grid-template-columns: 14rem 1fr auto; } .tools span:nth-child(n) { grid-column: auto; grid-row: auto; } }

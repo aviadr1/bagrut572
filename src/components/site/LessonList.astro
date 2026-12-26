@@ -22,7 +22,7 @@ const count = (n: number) => (n === 1 ? 'חלק אחד' : `${n} חלקים`);
         <span class="n">{i + 1}</span><span class="t" set:html={renderMath(l.data.title)} /><span class="m">{units.length ? count(units.length) : `${minutes} דק׳`}</span>
         {open && <span class="s" set:html={renderMath(l.data.summary)} />}
       </a>
-      {open && units.length > 0 && <details><summary>{count(units.length)}, כ־{minutes} דקות</summary><UnitList units={units} /></details>}
+      {open && units.length > 0 && <div class="lesson-units"><UnitList units={units} /></div>}
     </li>
   ))}
 </ol>

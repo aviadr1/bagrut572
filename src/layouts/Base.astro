@@ -2,11 +2,12 @@
 import '@fontsource/ibm-plex-sans-hebrew/400.css';
 import '@fontsource/ibm-plex-sans-hebrew/600.css';
 import '@fontsource/ibm-plex-sans-hebrew/700.css';
-import '@fontsource/miriam-libre/700.css';
 import textFont from '@fontsource/ibm-plex-sans-hebrew/files/ibm-plex-sans-hebrew-hebrew-400-normal.woff2?url';
-import displayFont from '@fontsource/miriam-libre/files/miriam-libre-hebrew-700-normal.woff2?url';
+import displayFont from '@fontsource/karantina/files/karantina-hebrew-700-normal.woff2?url';
+import displayLatin from '@fontsource/karantina/files/karantina-latin-700-normal.woff2?url';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
+import Hud from '../components/site/Hud.astro';
 import Mark from '../components/site/Mark.astro';
 
 interface Props {
@@ -15,9 +16,11 @@ interface Props {
   crumbs?: { href: string; label: string }[];
   /** Let the page manage its own width. */
   bleed?: boolean;
+  /** Colours the page. */
+  topic?: string;
 }
 const {
-  title, crumbs, bleed = false,
+  title, crumbs, topic, bleed = false,
   description = 'שיעורים, תרגילים עם פתרונות מלאים וסימולציות לשאלון 572, מתמטיקה 5 יחידות, לפי מיקוד 2027.',
 } = Astro.props;
 const NAV = [
@@ -30,6 +33,9 @@ const path = Astro.url.pathname;
 const current = (href: string) => (href === '/#topics' ? /^\/(topics|lessons)\//.test(path) : path.startsWith(href));
 const fullTitle = path === '/' ? title : `${title} | שאלון 572`;
 const plain = description.replace(/\$/g, '').replace(/\\(text|underline|overline)\{([^}]*)\}/g, '$2').replace(/\\/g, '');
+// Karantina is drawn small on its body; size-adjust brings it to the size of the text face.
+const faces = [[displayFont, 'U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F'], [displayLatin, 'U+0000-00FF,U+2000-206F,U+2212']]
+  .map(([src, range]) => `@font-face{font-family:'Karantina Site';font-weight:700;font-display:swap;size-adjust:125%;src:url(${src}) format('woff2');unicode-range:${range}}`).join('');
 const url = new URL(path, Astro.site);
 ---
 <!doctype html>
@@ -39,15 +45,10 @@ const url = new URL(path, Astro.site);
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <script is:inline>
       (function () {
-        var root = document.documentElement, media = matchMedia('(prefers-color-scheme: dark)'), saved = null;
+        var root = document.documentElement, saved = null;
         try { saved = localStorage.getItem('theme'); } catch (e) {}
         root.classList.add('js');
-        root.dataset.theme = saved || (media.matches ? 'dark' : 'light');
-        media.addEventListener('change', function (e) {
-          if (saved) return;
-          root.dataset.theme = e.matches ? 'dark' : 'light';
-          document.dispatchEvent(new Event('themechange'));
-        });
+        root.dataset.theme = saved === 'light' ? 'light' : 'dark';
         window.toggleTheme = function () {
           saved = root.dataset.theme === 'dark' ? 'light' : 'dark';
           root.dataset.theme = saved;
@@ -56,8 +57,10 @@ const url = new URL(path, Astro.site);
         };
       })();
     </script>
+    <style is:inline set:html={faces} />
     <title>{fullTitle}</title>
     <meta name="description" content={plain} />
+    <meta name="theme-color" content="#12140f" />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -73,7 +76,7 @@ const url = new URL(path, Astro.site);
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  <body data-topic={topic}>
     <a class="skip" href="#main">דילוג לתוכן</a>
     <header class="site-header">
       <div class="wrap">
@@ -82,6 +85,7 @@ const url = new URL(path, Astro.site);
           {NAV.map(([href, label]) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}
         </nav>
         <div class="header-end">
+          <Hud />
           <button class="icon-btn theme-btn" type="button" onclick="toggleTheme()" aria-label="החלפה בין תצוגה בהירה לכהה">
             <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
             <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /></svg>
@@ -105,6 +109,7 @@ const url = new URL(path, Astro.site);
     <footer class="site-footer"><div class="wrap">
       <p>אתר לימוד חופשי לשאלון 572 (לשעבר 582). האתר אינו של משרד החינוך. לפני הבחינה כדאי לבדוק את המיקוד העדכני באתר המשרד.</p>
       <p>מצאתם טעות? <a href="https://github.com/aviadr1/bagrut572/issues">כתבו לנו ב־GitHub</a>.</p>
+      <button class="btn" type="button" id="sound" aria-pressed="false">צלילים: כבויים</button>
     </div></footer>
     <script>
       // Inline formulas do not wrap (see global.css); the few that are wider than their line get a scroll box.

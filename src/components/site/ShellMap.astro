@@ -1,0 +1,117 @@
+---
+/** First screen: the shell of all units, with the chosen one written out beside it. The full list of links is further down the page. */
+import type { UnitInfo } from '../../lib/unit-state';
+import { LEVEL_NAMES } from '../../lib/units';
+export interface MapUnit extends UnitInfo { topic: string; topicTitle: string; n: number; of: number; level?: number; minutes: number }
+interface Props { units: MapUnit[] }
+const { units } = Astro.props;
+const first = units[0];
+const plain = (s: string) => s.replace(/\$/g, '');
+---
+<section class="stage" id="stage" data-topic={first.topic} aria-label="המפה">
+  <canvas aria-hidden="true"></canvas>
+  <div class="stage-text">
+    <h1>מתמטיקה 5 יחידות, שאלון 572</h1>
+    <div class="mission" aria-live="polite">
+      <a class="tag plate" id="m-topic" href={`/topics/${first.topic}/`}>{first.topicTitle}, {first.n} מתוך {first.of}</a>
+      <p class="m-title" id="m-title">{plain(first.title)}</p>
+      <p class="m-meta" id="m-meta">{first.level && `${LEVEL_NAMES[first.level]}, `}{first.minutes} דקות</p>
+    </div>
+    <div class="m-go">
+      <a class="btn btn-primary btn-big" id="m-go" href={`/lessons/${first.id}/`}>להתחיל</a>
+      <button class="btn btn-big m-step" type="button" id="m-prev" aria-label="היחידה הקודמת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l9 8-9 8z" /></svg></button>
+      <button class="btn btn-big m-step" type="button" id="m-next" aria-label="היחידה הבאה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l-9 8 9 8z" /></svg></button>
+    </div>
+    <p class="m-how">כל לוח הוא טכניקה אחת, מהקל אל הבגרות שבמרכז. הסדר הוא המלצה, והכול פתוח.</p>
+  </div>
+  <script is:inline type="application/json" id="map-data" set:html={JSON.stringify(units.map((u) => ({ ...u, title: plain(u.title), levelName: u.level ? LEVEL_NAMES[u.level] : '' }))).replace(/</g, '\\u003c')} />
+</section>
+<script>
+  import { Shell, type Theme } from '../../lib/shell';
+  import { getLast, linkTo, resumeIn, stateOf, type UnitInfo } from '../../lib/unit-state';
+  import { onProgressChange } from '../../lib/progress';
+  type U = UnitInfo & { topic: string; topicTitle: string; n: number; of: number; levelName: string; minutes: number };
+  const units: U[] = JSON.parse(document.getElementById('map-data')!.textContent!);
+  const stage = document.getElementById('stage')!, cv = stage.querySelector('canvas')!;
+  const $ = (id: string) => document.getElementById(id)!;
+  const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const theme = (): Theme => ({ bg: css('--hero'), ink: css('--ink'), bone: css('--bone'), fg: css('--fg'), light: document.documentElement.dataset.theme === 'light' });
+  const plates = () => units.map((u) => ({ color: css(`--t-${u.topic}`), label: String(u.n), done: stateOf(u).done, near: u.topic === units[now].topic }));
+
+  const resume = resumeIn(units);
+  let now = Math.max(0, units.findIndex((u) => u.id === (resume?.unit.id ?? '')));
+  const shell = new Shell(cv, plates(), theme(), matchMedia('(prefers-reduced-motion: reduce)').matches, () => innerWidth >= 992);
+  shell.at = now;
+
+  function choose(i: number, move = true) {
+    now = Math.max(0, Math.min(units.length - 1, i));
+    const u = units[now], s = stateOf(u), isLast = getLast()?.id === u.id;
+    stage.dataset.topic = u.topic;
+    $('m-topic').textContent = `${u.topicTitle}, ${u.n} מתוך ${u.of}`;
+    ($('m-topic') as HTMLAnchorElement).href = `/topics/${u.topic}/`;
+    $('m-title').textContent = u.title;
+    $('m-meta').textContent = [u.levelName, `${u.minutes} דקות`, s.learned || s.read ? 'נקרא' : '', s.solved ? `תרגול ${s.solved} מתוך ${s.practice}` : '', s.score !== null ? `ציון ${s.score}` : ''].filter(Boolean).join(', ');
+    ($('m-go') as HTMLAnchorElement).href = resume?.unit.id === u.id ? linkTo(resume) : `/lessons/${u.id}/`;
+    $('m-go').textContent = s.done ? 'לחזור על זה' : s.started || isLast ? 'להמשיך' : 'להתחיל';
+    ($('m-prev') as HTMLButtonElement).disabled = now === 0;
+    ($('m-next') as HTMLButtonElement).disabled = now === units.length - 1;
+    shell.plates.forEach((p, k) => (p.near = units[k].topic === u.topic));
+    if (move) shell.go(now);
+  }
+  choose(now, false);
+  document.fonts.load("700 40px 'Karantina Site'").then(() => shell.draw());
+  $('m-prev').addEventListener('click', () => choose(now - 1));
+  $('m-next').addEventListener('click', () => choose(now + 1));
+  const repaint = () => { shell.theme = theme(); shell.plates = plates(); shell.paint(); };
+  document.addEventListener('themechange', repaint);
+  onProgressChange(repaint);
+
+  // Sideways drag turns the shell; vertical movement still scrolls the page.
+  let from: { x: number; at: number; id: number; moved: boolean; t: number } | null = null;
+  cv.addEventListener('pointerdown', (e) => { from = { x: e.clientX, at: shell.at, id: e.pointerId, moved: false, t: e.timeStamp }; });
+  cv.addEventListener('pointermove', (e) => {
+    if (!from || e.pointerId !== from.id) return;
+    const dx = e.clientX - from.x;
+    if (!from.moved && Math.abs(dx) > 6) { from.moved = true; cv.setPointerCapture(e.pointerId); }
+    if (from.moved) shell.drag(from.at + dx / shell.pitch);
+  });
+  const end = (e: PointerEvent) => {
+    if (!from) return;
+    const { moved, x, at, t } = from; from = null;
+    if (moved) {
+      const dx = e.clientX - x, fling = Math.max(-6, Math.min(6, (dx / Math.max(1, e.timeStamp - t)) * 1.6));
+      let to = Math.round(shell.at + fling);
+      if (to === Math.round(at) && Math.abs(dx) > 24) to += Math.sign(dx);
+      choose(to);
+    } else if (e.type === 'pointerup') {
+      const box = cv.getBoundingClientRect(), i = shell.hit(e.clientX - box.left, e.clientY - box.top);
+      if (i !== null) choose(i);
+    }
+  };
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+</script>
+<style>
+  .stage { position: relative; background: var(--hero); overflow: hidden; }
+  canvas { display: block; width: 100%; height: 46svh; min-height: 17rem; touch-action: pan-y; cursor: grab; user-select: none; }
+  canvas:active { cursor: grabbing; }
+  .stage-text { position: relative; padding: .25rem var(--gutter) 1.75rem; }
+  h1 { font-size: 1.5rem; line-height: 1; margin-bottom: .75rem; }
+  .mission { min-height: 9.75rem; }
+  .m-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 1.9rem + 5.2vw, 6.25rem); line-height: .86; margin: .6rem 0 .5rem; text-wrap: balance; }
+  .m-meta { margin: 0; font-weight: 600; }
+  .m-go { display: flex; gap: .6rem; margin-top: .9rem; }
+  .m-step { padding-inline: 0; width: 3.75rem; }
+  .m-step svg { width: 1.6rem; fill: currentColor; }
+  .m-how { margin: 1.25rem 0 0; max-width: 34rem; }
+  :global([data-theme='light']) .m-step { background: #fff; }
+  @media (min-width: 62rem) {
+    .stage { height: calc(100svh - 3.75rem); min-height: 36rem; max-height: 58rem; }
+    canvas { position: absolute; inset: 0; height: 100%; }
+    .stage-text { pointer-events: none; height: 100%; width: 50%; max-width: 44rem; margin-inline-start: max(0px, calc((100vw - var(--page)) / 2 - var(--gutter))); display: flex; flex-direction: column; justify-content: center; }
+    .stage-text :is(a, button) { pointer-events: auto; }
+    h1 { font-size: 2rem; margin-bottom: 1.75rem; }
+    .mission { min-height: 15rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; }
+    .m-title { font-size: clamp(4.5rem, 7.2vw, 8rem); }
+  }
+</style>
