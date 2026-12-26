@@ -31,7 +31,7 @@ const tools = [
 <Base title="שאלון 572: מתמטיקה 5 יחידות לפי מיקוד 2027" bleed>
   <section class="hero"><div class="wrap">
     <div class="hero-text">
-      <h1>מתמטיקה 5 יחידות, שאלון 572</h1>
+      <h1>מתמטיקה 5&nbsp;יחידות, שאלון&nbsp;572</h1>
       <p>שיעורים, תרגילים עם פתרון מלא וסימולציות, לפי מיקוד 2027. הדגש: סדרות הנדסיות, מספרים מרוכבים והשילוב ביניהם.</p>
       <p>האתר חופשי, בלי הרשמה.</p>
       <div class="go">
@@ -45,7 +45,7 @@ const tools = [
 
   <section class="wrap band exam">
     <h2>איך נראית הבחינה</h2>
-    <p class="lead">שעתיים וחצי, 5 שאלות בשני פרקים. עונים על 3 שאלות, לפחות אחת מכל פרק. כל שאלה שווה ⅓33 נקודות, ויש לה בממוצע 50 דקות.</p>
+    <p class="lead">שעתיים וחצי, 5 שאלות בשני פרקים. עונים על 3 שאלות, לפחות אחת מכל פרק. כל שאלה שווה <span class="ltr">33⅓</span> נקודות, ויש לה בממוצע 50 דקות.</p>
     <div class="focus">
       <div>
         <h3>מה נשאר במיקוד 2027</h3>
@@ -84,14 +84,16 @@ const tools = [
 
   <section class="wrap band">
     <h2>שאר נושאי הבחינה</h2>
-    <ul class="others">
-      {others.map((t) => (
+    <div class="chapters">
+    {(['א', 'ב'] as const).map((chapter) => <div><h3>פרק {chapter}׳</h3><ul class="others">
+      {others.filter((t) => t.chapter === chapter).map((t) => (
         <li><a href={`/topics/${t.id}/`}>
           <TopicFigure topic={t.id} />
-          <span><strong>{t.title}</strong><span class="blurb">{t.blurb}</span><span class="muted">פרק {t.chapter}׳{lessonsOf(t).length > 0 && `, ${lessonsOf(t).length === 1 ? 'שיעור אחד' : `${lessonsOf(t).length} שיעורים`}`}</span></span>
+          <span><strong>{t.title}</strong><span class="blurb">{t.blurb}</span><span class="muted">{t.lessons.length === 1 ? 'שיעור אחד' : `${t.lessons.length} שיעורים`}</span></span>
         </a></li>
       ))}
-    </ul>
+    </ul></div>)}
+    </div>
   </section>
 
   <section class="wrap band last">
@@ -152,13 +154,15 @@ const tools = [
     .stop-text { padding-top: .5rem; }
   }
 
-  .others { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0 3rem; }
-  .others a { display: grid; grid-template-columns: 6rem 1fr; gap: 1.25rem; align-items: center; padding-block: 1.1rem; border-top: 1px solid var(--line); color: var(--fg); text-decoration: none; height: 100%; }
+  .others { list-style: none; margin: 0; padding: 0; }
+  .chapters { display: grid; gap: 2.5rem 4rem; margin-top: 1.5rem; }
+  .chapters h3 { color: var(--accent); margin-bottom: .6rem; }
+  .others a { display: grid; grid-template-columns: 6rem 1fr; gap: 1.25rem; align-items: center; padding-block: 1.1rem; border-top: 1px solid var(--line); color: var(--fg); text-decoration: none; }
   .others strong { display: block; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.35; }
   .others a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
   .others .blurb, .others .muted { display: block; }
   .others .muted { font-size: .9375rem; }
-  @media (min-width: 56rem) { .others { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 56rem) { .chapters { grid-template-columns: 1fr 1fr; } }
 
   .tools { list-style: none; margin: 1.25rem 0 0; padding: 0; max-width: 56rem; }
   .tools li { display: grid; grid-template-columns: 1fr auto; gap: 0 1.5rem; padding-block: .75rem; border-top: 1px solid var(--line); align-items: baseline; }

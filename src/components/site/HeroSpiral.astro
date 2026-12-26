@@ -76,7 +76,8 @@ const NAMES = ['z', 'zq', 'zq²', 'zq³', 'zq⁴'];
 <style>
   .hero-fig { margin: 0; min-width: 0; }
   svg { display: block; width: 100%; max-width: 36rem; max-height: 72vh; margin-inline: auto; overflow: visible; direction: ltr; }
-  path, circle { vector-effect: non-scaling-stroke; fill: none; }
+  path, g circle, #grip { vector-effect: non-scaling-stroke; }
+  path, .unit { fill: none; }
   .grid { stroke: var(--plot-grid); }
   .axis { stroke: var(--plot-axis); }
   .unit { stroke: var(--plot-axis); stroke-dasharray: 3 5; }

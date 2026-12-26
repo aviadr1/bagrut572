@@ -107,6 +107,12 @@ th { font-weight: 600; border-bottom-color: var(--control); }
 .katex-display { direction: ltr; overflow-x: auto; overflow-y: hidden; margin-block: 1.1em; padding-block: .35em; scrollbar-width: thin; }
 .katex-display > .katex { font-size: 1.22em; }
 
+/* An inline formula never breaks in the middle: in RTL text the halves would read in the wrong order.
+   Base.astro adds .math-wide to a formula wider than its line, which then scrolls in place. */
+.katex-html { white-space: nowrap; }
+.katex.math-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding-block: .3em; scrollbar-width: thin; }
+.math-glue { white-space: nowrap; }
+
 /* ---------- controls ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5em;
@@ -164,7 +170,7 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); width
 .site-header { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; gap: .5rem 1.25rem; min-height: 3.75rem; }
 .brand { display: flex; align-items: center; gap: .55rem; color: var(--fg); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1; min-height: 2.75rem; }
-.brand svg { width: 2.1rem; height: 2.1rem; color: var(--accent); }
+.brand svg { width: 2.5rem; height: 2rem; color: var(--accent); }
 .site-nav a { color: var(--fg); text-decoration: none; }
 .site-nav a[aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0 -3px var(--accent); }
 .header-end { display: flex; align-items: center; gap: .25rem; margin-inline-start: auto; }

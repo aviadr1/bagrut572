@@ -103,6 +103,26 @@ const url = new URL(path, Astro.site);
       <p>מצאתם טעות? <a href="https://github.com/aviadr1/bagrut572/issues">כתבו לנו ב־GitHub</a>.</p>
     </div></footer>
     <script>
+      // Inline formulas do not wrap (see global.css); the few that are wider than their line get a scroll box.
+      const fitMath = () => {
+        const all = [...document.querySelectorAll<HTMLElement>('main .katex')].filter((k) => !k.closest('.katex-display, svg') && k.offsetParent);
+        all.forEach((k) => k.classList.remove('math-wide'));
+        const wide = all.filter((k) => {
+          let box = k.parentElement!;
+          while (getComputedStyle(box).display.startsWith('inline') && box.parentElement) box = box.parentElement;
+          const s = getComputedStyle(box);
+          return k.getBoundingClientRect().width > box.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) + 1;
+        });
+        wide.forEach((k) => k.classList.add('math-wide'));
+      };
+      let timer = 0;
+      const refit = () => { clearTimeout(timer); timer = window.setTimeout(fitMath, 60); };
+      document.fonts.ready.then(fitMath);
+      let width = innerWidth;
+      addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; refit(); } });
+      document.addEventListener('toggle', refit, true);
+      new MutationObserver(refit).observe(document.getElementById('main')!, { childList: true, subtree: true });
+
       const nav = document.getElementById('site-nav')!;
       nav.addEventListener('click', (e) => { if ((e.target as Element).closest('a') && nav.matches(':popover-open')) nav.hidePopover(); });
     </script>

@@ -35,7 +35,6 @@
 .prose table { font-size: 1.0625rem; }
 .prose > table { display: block; overflow-x: auto; width: max-content; max-width: 100%; }
 @media (max-width: 40rem) { .prose { font-size: 1.125rem; } }
-.math-nowrap { white-space: nowrap; }
 
 /* ---------- blocks ---------- */
 .block { margin-block: 1.75rem; }

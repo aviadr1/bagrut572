@@ -33,7 +33,7 @@ if (topic === 'sequences') {
   main = [P([o, at(1, 0, 0)]), P([o, at(0, 1, 0)]), P([o, at(0, 0, 1)])]; alt = [P([o, at(1, 1, 1)])];
   dots = [at(1, 0, 0), at(0, 1, 0), at(0, 0, 1)]; altDots = [at(1, 1, 1)];
 } else if (topic === 'space') {
-  const pr = (x: number, y: number, z: number): Pt => [x * 0.95 + y * 0.42 - 0.05, z * 1.0 + y * 0.32 - 0.62 - x * 0.08];
+  const pr = (x: number, y: number, z: number): Pt => [x * 0.78 + y * 0.36, z * 1.0 + y * 0.32 - 0.62 - x * 0.08];
   const [a, b, c, d] = [pr(-1, -1, 0), pr(1, -1, 0), pr(1, 1, 0), pr(-1, 1, 0)], s = pr(0, 0, 1.75), m = pr(0, 0, 0);
   axes = [P([a, d, c]), P([d, s]), P([a, c]), P([b, d])]; soft = [P([s, m, c], true)];
   main = [P([a, b, c]), P([a, s, b]), P([s, c])]; alt = [P([s, m, c])]; altDots = [s, m, c];

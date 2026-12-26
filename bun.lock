@@ -8,11 +8,6 @@
         "@astrojs/markdown-remark": "^7.4.0",
         "@astrojs/mdx": "^8.2.1",
         "@astrojs/react": "^7.1.11",
-        "@fontsource-variable/assistant": "^6.0.0",
-        "@fontsource-variable/frank-ruhl-libre": "^6.0.0",
-        "@fontsource-variable/heebo": "^6.0.0",
-        "@fontsource-variable/noto-sans-hebrew": "^6.0.0",
-        "@fontsource/david-libre": "^6.0.0",
         "@fontsource/ibm-plex-sans-hebrew": "^6.0.0",
         "@fontsource/miriam-libre": "^6.0.0",
         "astro": "^7.5.3",
@@ -143,16 +138,6 @@
     "@emnapi/runtime": ["@emnapi/runtime@2.0.0-beta.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-ayb/PyyLzpwRyFVxeC0uoEHu59QlB1iWGcGsOpXQcaB/Dc+uGfBmNmpCHp3HmTT0t8lSsMmg3j7+tdJW/TlHjQ=="],
 
     "@emnapi/wasi-threads": ["@emnapi/wasi-threads@2.2.0", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw=="],
-
-    "@fontsource-variable/assistant": ["@fontsource-variable/assistant@6.0.0", "", {}, "sha512-ZS5pnbRHWiVLFEXbsIHH2exbsVv4/yUFG46RL8zyVNFQ4PA3EWYUXi+JxjHrUcB/SdhmvnprM7obVovECMledQ=="],
-
-    "@fontsource-variable/frank-ruhl-libre": ["@fontsource-variable/frank-ruhl-libre@6.0.0", "", {}, "sha512-oZhb7IQsRW2Fi9WREsIq8JIm9AKJtZbqC3BxLk5//wvri6/p6E21y//l2cflzazbrHYeOJ2aU/KPLzJfGTJSmQ=="],
-
-    "@fontsource-variable/heebo": ["@fontsource-variable/heebo@6.0.0", "", {}, "sha512-puqwbMRa331HCajkDlVg2HPaM66NSTUlCGJ7ID7cDk3g2UTWaEVPgiUosPFUXwjGNrS6cqhblnLb5+rm83rQgw=="],
-
-    "@fontsource-variable/noto-sans-hebrew": ["@fontsource-variable/noto-sans-hebrew@6.0.0", "", {}, "sha512-48phQRCmZ22BcuMZI3MK09rJvlKmv+/dWpwC4VH2mQ95RM9C58Kd1cDu3jkoD1L+7cHCC4OoDgrt5+K89wpL3A=="],
-
-    "@fontsource/david-libre": ["@fontsource/david-libre@6.0.0", "", {}, "sha512-2DoNVusp0/aM0hRnds/N1tYHrmtcy6neYdWuY0qt1hpYxbB9P+hWevugauj++O6xu7dahw7RRMxHbMbryISF8Q=="],
 
     "@fontsource/ibm-plex-sans-hebrew": ["@fontsource/ibm-plex-sans-hebrew@6.0.0", "", {}, "sha512-NgC2WEkHv4CUoKhd7nA42Gt1WDYOqb7LeIl1phn1G9BAmGcv9C5O8FCQcpT5kVhI4Uep5KfncTDEBtRiKsf2uA=="],
 
