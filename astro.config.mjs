@@ -12,7 +12,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],
-      rehypePlugins: [[rehypeKatex, { strict: false, throwOnError: true }], rehypeMathGlue],
+      rehypePlugins: [[rehypeKatex, { strict: false, throwOnError: true, minRuleThickness: 0.06 }], rehypeMathGlue],
       smartypants: false,
     }),
   },

@@ -17,7 +17,7 @@ const target = (id: string) => {
   return e ? { href: `/lessons/${e.id}/`, title: e.data.title } : { href: `/topics/${topic.id}/`, title: topic.title };
 };
 /** Pieces separated by \qquad wrap to separate lines on a narrow screen. */
-const tex = (s: string) => s.split('\\qquad').map((p) => katex.renderToString(p, { displayMode: true, throwOnError: true, strict: false })).join('');
+const tex = (s: string) => s.split('\\qquad').map((p) => katex.renderToString(p, { displayMode: true, throwOnError: true, strict: false, minRuleThickness: 0.06 })).join('');
 const words = (...s: (string | undefined)[]) => s.filter(Boolean).join(' ').replace(/[$\\{}*]/g, ' ');
 const sheet = RESOURCES.find((r) => r.kind === 'formula-sheet' && r.topic === 'exam');
 const all = FORMULAS.flatMap((g) => g.items);
@@ -78,8 +78,8 @@ const count = all.length, own = all.filter((f) => !f.official).length;
   li { display: flex; flex-direction: column; min-width: 0; padding-block: 1rem; border-top: 1px solid var(--line); }
   h3 { font-size: 1.0625rem; }
   .tex { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 2.5rem; direction: ltr; min-width: 0; margin-block: auto; }
-  .tex :global(.katex-display) { margin-block: .35rem; max-width: 100%; padding-inline: .2rem; }
-  .tex :global(.katex-display > .katex) { font-size: 1.15em; }
+  .tex :global(.katex-display) { margin-block: .4rem; max-width: 100%; padding: .35rem .5rem; background: none; border: 0; border-radius: 0; }
+  .tex :global(.katex-display > .katex) { font-size: 1.28em; }
   .note { margin: 0 0 .35rem; font-size: .9688rem; }
   .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.25rem; margin: 0; font-size: .9375rem; }
   .mark { color: var(--accent-2); font-weight: 600; }

@@ -13,11 +13,12 @@ export function renderMath(text: string): string {
     return [before, after];
   });
   return parts.map((p, i) => {
-    if (p.startsWith('$$')) return katex.renderToString(p.slice(2, -2), { displayMode: true, throwOnError: false, strict: false });
+    if (p.startsWith('$$')) return katex.renderToString(p.slice(2, -2), { displayMode: true, throwOnError: false, strict: false, minRuleThickness: 0.06 });
     if (p.startsWith('$')) {
-      const html = katex.renderToString(p.slice(1, -1), { throwOnError: false, strict: false });
+      const html = katex.renderToString(p.slice(1, -1), { throwOnError: false, strict: false, minRuleThickness: 0.06 });
       const [before, after] = glue[i];
-      return before || after ? `<span class="${before.endsWith('־') ? 'math-glue has-maqaf' : 'math-glue'}">${esc(before)}${html}${esc(after)}</span>` : html;
+      const cls = ['math-glue', before.endsWith('־') && 'has-maqaf', after && 'has-after'].filter(Boolean).join(' ');
+      return before || after ? `<span class="${cls}">${esc(before)}${html}${esc(after)}</span>` : html;
     }
     return esc(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>');
   }).join('');

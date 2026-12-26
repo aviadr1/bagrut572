@@ -167,10 +167,10 @@ const url = new URL(path, Astro.site);
     
       // Formulas in a hidden step do not load their fonts, and would print blank. Fetch them once the page is quiet.
       addEventListener('load', () => (window.requestIdleCallback ?? setTimeout)(() => {
-        if (!document.querySelector('.panel .katex')) return;
+        if (!document.querySelector('main .katex')) return;
         const faces = ['KaTeX_Main', 'KaTeX_Size1', 'KaTeX_Size2', 'KaTeX_Size3', 'KaTeX_Size4'].map((f) => `1em ${f}`).concat('italic 1em KaTeX_Math');
-        if (document.querySelector('.panel .amsrm, .panel .mathbb')) faces.push('1em KaTeX_AMS');
-        if (document.querySelector('.panel .mathbf, .panel .textbf')) faces.push('bold 1em KaTeX_Main');
+        if (document.querySelector('main .amsrm, main .mathbb')) faces.push('1em KaTeX_AMS');
+        if (document.querySelector('main .mathbf, main .textbf')) faces.push('bold 1em KaTeX_Main');
         faces.forEach((f) => document.fonts.load(f));
       }));
 </script>
