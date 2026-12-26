@@ -8,8 +8,8 @@ import { VIDEOS } from '../src/data/videos';
 const file = (id: string) => `src/content/lessons/${id}.mdx`;
 type Ex = (typeof EXERCISES)[number];
 const failing = (ok: (e: Ex) => boolean) => EXERCISES.filter((e) => !ok(e)).map((e) => e.id);
-/** Same rule as ExerciseCard: a display with its own $ or with Hebrew is text, anything else is LaTeX. */
-const shown = (d: string) => (/[$\u0590-\u05FF]/.test(d) ? d : `$${d}$`);
+/** Same rule as ExerciseCard. */
+const shown = (d: string) => (d.includes('$') || (/[א-ת]/.test(d) && !d.includes('\\')) ? d : `$${d}$`);
 const texts = (e: Ex) => [
   e.stem ?? '',
   ...e.parts.flatMap((p) => [p.prompt, ...(p.hints ?? []), ...p.solution, ...(p.answer.kind === 'choice' ? p.answer.options : [shown(p.answer.display)])]),
