@@ -28,9 +28,8 @@ import ExamTip from '../../../../components/lesson/ExamTip.astro';
 
 **הוכחה.** בשבר $\dfrac{a_1(q^n-1)}{q-1}$ המכנה שונה מאפס, ולכן הוא מתאפס רק כאשר $q^n-1=0$. אם $q=1$, אז $S_n=na_1\ne0$.
 
-<ComplexSumPath client:visible initialQ={{ r: 1, deg: 72 }} initialN={4} />
-
-הוסיפו איבר אחד וראו שהמסלול נסגר.
+<ComplexSumPath client:visible showCentre={false} initialQ={{ r: 1, deg: 72 }} initialN={4} controls={['n', 'arg']} lines={[1, 2, 4]}
+  challenge="הגדילו את $n$ באחד. מה קורה למסלול? ומה קורה לו בעוד חמישה צעדים?" answer="המסלול נסגר: $S_5=0$, כי $q^5=1$. אחרי עוד חמישה צעדים הוא נסגר שוב, $S_{10}=0$." />
 
 <Steps>
 1. כותבים $q^n=1$, ולכן $q=\text{cis}\dfrac{360^\circ k}n$.
