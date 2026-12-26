@@ -98,7 +98,7 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
     {quiz.length > 0 && (
       <section class="panel" id="quiz" aria-labelledby="h-quiz">
         <h2 id="h-quiz" tabindex="-1">להיבחן</h2>
-        <UnitQuiz client:visible unitId={unit.id} exercises={quiz} />
+        <UnitQuiz client:visible unitId={unit.id} exercises={quiz} next={after && { href: `/lessons/${after.id}/`, label: nextLabel! }} />
       </section>
     )}
   </div>
