@@ -1,0 +1,75 @@
+---
+title: 'מציאת המנה משני איברים: כל השורשים'
+summary: 'מחלקים איברים, מקבלים חזקה של $q$, ורושמים את כל הפתרונות ולא רק אחד.'
+minutes: 8
+level: 2
+technique: 'הוצאת שורש מרוכב מיחס בין איברים'
+goals:
+  - 'למצוא את כל המנות האפשריות משני איברים או מקשר ביניהם'
+  - 'לבחור את המנה המתאימה לפי נתון נוסף'
+---
+import Terms from '../_Terms.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import ExamTip from '../../../../components/lesson/ExamTip.astro';
+
+**איך מזהים:** נתונים שני איברים, או קשר כמו $a_6=-4a_2$, ומבקשים ״מצאו את כל הערכים האפשריים של $q$״.
+
+## הרעיון
+
+מחלקים, ו־$a_1$ מצטמצם: $\ q^{m-k}=\dfrac{a_m}{a_k}$. בממשיים יש לכל היותר שני פתרונות. במרוכבים למשוואה $q^3=w$ יש **שלושה**, ול־$q^4=w$ יש **ארבעה**.
+
+<Steps>
+1. מחלקים ומקבלים $q^k=w$, כאשר $k$ הוא מספר הצעדים.
+2. כותבים $w=R\,\text{cis}\,\varphi$.
+3. $q=\sqrt[k]R\;\text{cis}\,\dfrac{\varphi+360^\circ m}k$ עבור $m=0,1,\ldots,k-1$.
+4. סופרים: חייבים להיות $k$ ערכים. רק עכשיו מסננים לפי הנתון הנוסף.
+</Steps>
+
+<Example title="דוגמה 1: שלוש סדרות שונות">
+$a_1=2$, $a_4=-16$. לכן $q^3=-8=8\,\text{cis}\,180^\circ$ ו־$q=2\,\text{cis}(60^\circ+120^\circ m)$:
+
+<div class="table-wrap">
+
+| $q$ | הסדרה |
+|---|---|
+| $1+\sqrt3i$ | $2,\ 2+2\sqrt3i,\ -4+4\sqrt3i,\ -16$ |
+| $-2$ | $2,\ -4,\ 8,\ -16$ |
+| $1-\sqrt3i$ | $2,\ 2-2\sqrt3i,\ -4-4\sqrt3i,\ -16$ |
+
+</div>
+
+אם נתון גם ש־$a_2$ ברביע הראשון, נשארת רק $q=1+\sqrt3i$.
+</Example>
+
+<Terms a={[2, 0]} q={[2, 60]} n={4} rays alt="הדרך מ־2 אל מינוס 16 עם מנה שהארגומנט שלה 60 מעלות" caption="אחת משלוש הדרכים מ־2 אל ‎−16 בשלושה צעדים: סיבוב של 60° בכל צעד." />
+
+<Example title="דוגמה 2: קשר במקום מספרים">
+בסדרה שאיבריה שונים מאפס $a_6=-4a_2$. מצאו את כל המנות.
+
+<Reveal>
+$a_6=a_2q^4$, ולכן $q^4=-4=4\,\text{cis}\,180^\circ$ ו־$q=\sqrt2\,\text{cis}(45^\circ+90^\circ m)$:
+
+$$
+q=1+i,\ -1+i,\ -1-i,\ 1-i
+$$
+</Reveal>
+</Example>
+
+<Example title="דוגמה 3: משוואה ריבועית">
+$a_3=2a_2-2a_1$ ו־$a_1\ne0$. מצאו את $q$.
+
+<Reveal>
+מחלקים ב־$a_1$: $q^2=2q-2$. לכן $q^2-2q+2=0$ ו־$q=\dfrac{2\pm\sqrt{-4}}2=1\pm i$.
+</Reveal>
+</Example>
+
+<Mistake>
+**לעצור בשורש אחד.** $q^4=16$ אינו רק $q=2$, וגם לא רק $q=\pm2$. יש גם $\pm2i$.
+</Mistake>
+
+<ExamTip>
+גם אם נתון שמשאיר מנה אחת בלבד, רשמו קודם את כולן ואז פסלו עם נימוק.
+</ExamTip>

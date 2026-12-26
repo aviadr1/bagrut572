@@ -1,0 +1,73 @@
+---
+title: 'האיבר הכללי בהצגה קוטבית'
+summary: 'שורה אחת שממנה קוראים את המודול ואת הארגומנט של כל איבר.'
+minutes: 7
+level: 2
+technique: 'כתיבת האיבר הכללי בהצגה קוטבית'
+goals:
+  - 'לכתוב את $a_n$ בצורה $r\rho^{n-1}\,\text{cis}(\alpha+(n-1)\theta)$'
+  - 'לחשב איבר רחוק בלי לעבור דרך כל האיברים'
+---
+import Terms from '../_Terms.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+
+**מתי משתמשים:** מבקשים איבר רחוק, או שואלים על ״האיבר ה־$n$״. כדאי לכתוב את השורה הזאת בתחילת כל שאלה משולבת.
+
+## הרעיון
+
+הנוסחה $a_n=a_1q^{n-1}$ נכונה גם למרוכבים. נציב $a_1=r\,\text{cis}\,\alpha$ ו־$q=\rho\,\text{cis}\,\theta$ ונשתמש בדה־מואבר:
+
+<Theorem title="האיבר הכללי">
+$$
+a_n=r\rho^{\,n-1}\;\text{cis}\big(\alpha+(n-1)\theta\big)
+$$
+</Theorem>
+
+<Terms a={[1, 20]} q={[1.25, 40]} n={6} rays alt="שישה איברים של סדרה הנדסית וקטעים מהראשית" caption="מ־a₁ אל aₙ יש n−1 צעדים: אותה זווית ואותו יחס בכל צעד." />
+
+<Steps>
+1. ממירים את $a_1$ ואת $q$ להצגה קוטבית.
+2. כותבים את המודול: $r\rho^{n-1}$.
+3. כותבים את הארגומנט: $\alpha+(n-1)\theta$, ומכנסים איברים.
+4. בודקים עם $n=1$: חייב לצאת $a_1$.
+</Steps>
+
+<Example title="דוגמה 1: איבר כללי">
+$a_1=1+\sqrt3i$, $q=\sqrt3+i$.
+
+$a_1=2\,\text{cis}\,60^\circ$, $q=2\,\text{cis}\,30^\circ$, ולכן
+
+$$
+a_n=2\cdot2^{n-1}\,\text{cis}\big(60^\circ+30^\circ(n-1)\big)=2^n\,\text{cis}(30^\circ n+30^\circ)
+$$
+
+בדיקה: $n=1$ נותן $2\,\text{cis}\,60^\circ=a_1$.
+</Example>
+
+<Example title="דוגמה 2: איבר רחוק">
+באותה סדרה, חשבו את $a_{11}$.
+
+<Reveal>
+$30\cdot11+30=360$, ולכן $a_{11}=2^{11}\,\text{cis}\,360^\circ=2048$.
+</Reveal>
+</Example>
+
+<Example title="דוגמה 3: הנתון אינו האיבר הראשון">
+$q=1-i$ ו־$a_4=4$. מצאו את $a_1$.
+
+<Reveal>
+$q^3=(1-i)^2(1-i)=-2i(1-i)=-2-2i$.
+
+$$
+a_1=\frac4{-2-2i}=\frac{4(-2+2i)}8=-1+i
+$$
+</Reveal>
+</Example>
+
+<Mistake>
+**לכתוב $n\theta$ במקום $(n-1)\theta$.** לאיבר הראשון לא עשינו עדיין אף צעד. הבדיקה עם $n=1$ תופסת את הטעות מיד.
+</Mistake>
