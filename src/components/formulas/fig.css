@@ -1,5 +1,5 @@
 .fig-f { margin: 1.75rem 0; text-align: center; }
-.fig-f svg { height: auto; max-width: 100%; overflow: visible; }
+.fig-f > svg { height: auto; max-width: 100%; overflow: visible; }
 .fig-f figcaption { color: var(--muted); font-size: 1rem; line-height: 1.55; margin-top: .5rem; }
 .fig-f .ax line { stroke: var(--plot-axis); stroke-width: 1.2; }
 .fig-f .ax polygon { fill: var(--plot-axis); }

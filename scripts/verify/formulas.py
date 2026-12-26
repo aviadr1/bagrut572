@@ -87,5 +87,18 @@ nl = V(.02, -.01, 1); near('road', abs(nl @ V(10, 2, -1.9) + 1.73) / np.linalg.n
 near('parallel', 6 / 3, 2); near('z=5', abs(2 * 5 - 4) / 3, 2); near('z=-1', abs(-2 - 4) / 3, 2)
 near('pipes', 200 / sqrt(101), 19.9, .005); near('AB', np.linalg.norm(V(100, 0, -20)), 102, .1); near('normal', V(0, -1, 10) @ V(0, 10, 1), 0)
 
+# ---- analytic
+near('ramp', 100 / 12, 8.3, .05); near('stairs', 51 * 12, 612); near('push', 90 / 12, 7.5)
+near('corner', abs(V(6, 4) @ V(-4, 6)), 0); near('pinch', np.hypot(120, 160), 200); near('pinch 2', np.hypot(240, 320), 400)
+near('lattice', sum(i * i + j * j == 25 for i in range(-5, 6) for j in range(-5, 6)), 12)
+near('seesaw', 20 * 4 / 80, 1); near('B', abs((2 * V(1, 2) + 3 * V(6, 7)) / 5 - V(4, 5)).max(), 0)
+near('course', (3 * 10 - 4 * 6 + 2) / 5, 1.6); near('course later', (3 * 14 - 4 * 10 + 2) / 5, .8); near('m=3/4', 5 * .75 / sqrt(.75 ** 2 + 1), 3)
+near('sling', 4 * pi, 12.6, .05); near('gears', 2 * 20 / 2 + 2 * 40 / 2, 60)
+near('dish', 45 ** 2 / 18 / 2, 56.25); near('trough', 200 * tan(radians(1)), 3.5, .02)
+near('roof', 10 / cos(radians(35)), 12.2, .01); near('nails', 2 * sqrt(6.1 ** 2 - 25), 7, .02); near('bed', 6 + 2 * sqrt(5), 10.47, .005)
+near('root', sqrt(1 - 9 / 900), .995, .0005); near('b', sqrt(25 - 2.25), 4.77, .005); near('bearing', degrees(atan2(sqrt(22.75), 1.5)), 72.5, .05)
+# tangent of y^2 = 4x at (9/4, 3) as a perpendicular bisector of F and D
+near('fold', V(2, -3) @ V(2.25, 1.5), 0); near('fold x', -2.25 + 0, -9 / 4)
+
 
 print(count, 'checks,', len(bad), 'bad'); raise SystemExit(bool(bad))
