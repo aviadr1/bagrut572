@@ -65,9 +65,9 @@ $$
 y=\pm\frac bax
 $$
 
-<Plot x={[-8,8]} y={[-6,6]} curves={[{x:t=>3*Math.cosh(t),y:t=>2*Math.sinh(t),t:[-2,2]},{x:t=>-3*Math.cosh(t),y:t=>2*Math.sinh(t),t:[-2,2]}]} lines={[{abc:[2,-3,0],color:5,dash:true},{abc:[2,3,0],color:5,dash:true}]} segments={[{from:[-3,2],to:[3,2],color:3,dash:true},{from:[-3,-2],to:[3,-2],color:3,dash:true},{from:[3,-2],to:[3,2],color:3,dash:true},{from:[-3,-2],to:[-3,2],color:3,dash:true}]} dots={[{at:[Math.sqrt(13),0],label:'F2',dx:16},{at:[-Math.sqrt(13),0],label:'F1',dx:-16},{at:[3,2],label:'(a,b)',dx:-6,dy:-12}]} alt="היפרבולה עם אסימפטוטות ומלבן עזר" caption="האסימפטוטות הן אלכסוני המלבן שרוחבו 2a וגובהו 2b. חצי אלכסון הוא c." />
+<Plot x={[-9,9]} y={[-8,8]} curves={[{x:t=>3*Math.cosh(t),y:t=>4*Math.sinh(t),t:[-1.8,1.8]},{x:t=>-3*Math.cosh(t),y:t=>4*Math.sinh(t),t:[-1.8,1.8]}]} lines={[{abc:[4,-3,0],color:5,dash:true},{abc:[4,3,0],color:5,dash:true}]} segments={[{from:[-3,4],to:[3,4],color:3,dash:true},{from:[-3,-4],to:[3,-4],color:3,dash:true},{from:[3,-4],to:[3,4],color:3,dash:true},{from:[-3,-4],to:[-3,4],color:3,dash:true}]} dots={[{at:[5,0],label:'F2',dx:14,dy:18},{at:[-5,0],label:'F1',dx:-14,dy:18},{at:[3,4],label:'(3,4)',dx:-22,dy:-10}]} alt="היפרבולה עם a=3 ו־b=4, האסימפטוטות שלה ומלבן עזר" caption="אותה היפרבולה. האסימפטוטות הן אלכסוני המלבן שרוחבו 2a=6 וגובהו 2b=8." />
 
-המלבן שבציור מסביר גם את $b$ וגם את $c$: האלכסון עובר ב־$(a,b)$, ולכן שיפועו $\frac ba$. אורך חצי האלכסון הוא $\sqrt{a^2+b^2}$, וזה בדיוק $c$.
+המלבן שבציור מסביר גם את $b$ וגם את $c$: האלכסון עובר ב־$(3,4)$, כלומר ב־$(a,b)$, ולכן שיפועו $\frac ba$. אורך חצי האלכסון הוא $\sqrt{9+16}=5$, וזה בדיוק $c$.
 
 <Steps>
 1. חלקו כך שאגף ימין יהיה $1$.
