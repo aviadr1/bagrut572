@@ -1,4 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
+import { TOPICS } from '../data/curriculum';
+import { SIMS } from '../lib/plot/registry';
+import { renderMath } from '../components/MathText';
+import GeometricBars from '../components/sims/GeometricBars';
+import InfiniteSquares from '../components/sims/InfiniteSquares';
+import GaussPlane from '../components/sims/GaussPlane';
+import ComplexMultiply from '../components/sims/ComplexMultiply';
+import DeMoivre from '../components/sims/DeMoivre';
+import RootsOfUnity from '../components/sims/RootsOfUnity';
+import LociExplorer from '../components/sims/LociExplorer';
+import GeometricSpiral from '../components/sims/GeometricSpiral';
+import ComplexSumPath from '../components/sims/ComplexSumPath';
+const groups = TOPICS.map((t) => ({ t, sims: SIMS.filter((s) => s.topic === t.id) })).filter((g) => g.sims.length);
 ---
-<Base title="סימולציות"><h1>סימולציות</h1></Base>
+<Base title="סימולציות" description="סימולציות אינטראקטיביות לשאלון 572: סדרות, מרוכבים, וקטורים, הנדסה אנליטית ופונקציות">
+  <h1>סימולציות</h1>
+  <p class="intro">כל סימולציה מראה רעיון אחד. גוררים את הנקודות העבות (או בוחרים אותן ב־Tab ומזיזים בחצים), ומנסים לפתור את האתגר שמתחת.</p>
+  <nav class="toc" aria-label="רשימת הסימולציות">
+    {groups.map(({ t, sims }) => <div><strong>{t.title}</strong><ul>{sims.map((s) => <li><a href={`#${s.name}`} set:html={renderMath(s.title)} /></li>)}</ul></div>)}
+  </nav>
+  {groups.map(({ t, sims }) => (
+    <section aria-labelledby={`t-${t.id}`}>
+      <h2 id={`t-${t.id}`}>{t.title}</h2>
+      {sims.map((s) => (
+        <article id={s.name}>
+          <h3 set:html={renderMath(s.title)} />
+          <p set:html={renderMath(`**נסו:** ${s.tryIt} **שימו לב:** ${s.notice}`)} />
+          {s.name === 'GeometricBars' && <GeometricBars client:visible />}
+          {s.name === 'InfiniteSquares' && <InfiniteSquares client:visible />}
+          {s.name === 'GaussPlane' && <GaussPlane client:visible />}
+          {s.name === 'ComplexMultiply' && <ComplexMultiply client:visible />}
+          {s.name === 'DeMoivre' && <DeMoivre client:visible />}
+          {s.name === 'RootsOfUnity' && <RootsOfUnity client:visible />}
+          {s.name === 'LociExplorer' && <LociExplorer client:visible />}
+          {s.name === 'GeometricSpiral' && <GeometricSpiral client:visible />}
+          {s.name === 'ComplexSumPath' && <ComplexSumPath client:visible />}
+        </article>
+      ))}
+    </section>
+  ))}
+</Base>
+<style>
+  .intro { max-width: var(--measure); margin-block: .75rem 1.5rem; }
+  .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem; margin-block-end: 2.5rem; }
+  .toc ul { list-style: none; margin: .25rem 0 0; padding: 0; }
+  .toc a { display: inline-block; padding-block: .3rem; }
+  section { margin-block-start: 3rem; }
+  article { margin-block: 2rem 3rem; scroll-margin-top: 5rem; }
+  article > p { max-width: var(--measure); margin-block: .5rem 0; }
+</style>

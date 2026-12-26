@@ -1,3 +1,76 @@
-export default function LociExplorer() {
-  return <div className="sim">LociExplorer</div>;
+import { useEffect, useMemo, useState } from 'react';
+import { C, Contour, Dot, Handle, Label, Plot, Seg } from '../../lib/plot/Plot';
+import { Btn, Controls, Quiz, Readout, Row, Sim, Slider } from '../../lib/plot/ui';
+import { add, clamp, contour, cTex, dist, fmt, lerp, p, scale, snap, sub, toP, type P } from '../../lib/plot/math';
+import { describe, implicit, LOCI, sides, type LocusId } from '../../lib/plot/loci';
+
+const R = 5.4; const BOX = { x0: -R, x1: R, y0: -R, y1: R };
+/** Exact pieces for the cases where a contour does not work. */
+function pieces(id: LocusId, a: P, b: P, k: number): [P, P][] {
+  const shape = describe(id, a, b, k).shape;
+  if (id === 'ray') return [[a, add(a, toP({ r: 30, deg: k }))]];
+  if (shape === 'קטע') return [[a, b]];
+  if (id === 'hyperbola' && shape === 'קרן') { const u = scale(sub(b, a), 30 / dist(a, b)); return [[b, add(b, u)], [a, sub(a, u)]]; }
+  if (shape === 'נקודה' || shape === 'קבוצה ריקה') return [];
+  return contour(implicit(id, a, b, k), BOX);
+}
+/** Nearest point of the locus to z. */
+export function nearest(z: P, segs: [P, P][]): { at: P; d: number } | null {
+  let best: { at: P; d: number } | null = null;
+  for (const [s, e] of segs) { const v = sub(e, s); const L = v.x * v.x + v.y * v.y; const t = L ? clamp(((z.x - s.x) * v.x + (z.y - s.y) * v.y) / L, 0, 1) : 0; const q = lerp(s, e, t); const d = dist(q, z); if (!best || d < best.d) best = { at: q, d }; }
+  return best;
+}
+export default function LociExplorer({ initial = 'bisector' as LocusId }: { initial?: LocusId }) {
+  const [id, setId] = useState<LocusId>(initial); const L = LOCI.find((l) => l.id === id)!;
+  const [a, setA] = useState(L.a); const [b, setB] = useState(L.b); const [k, setK] = useState(L.k?.init ?? 0);
+  const [z, setZ] = useState<P>(p(0.5, 3)); const [on, setOn] = useState(false); const [trail, setTrail] = useState<P[]>([]); const [show, setShow] = useState(false);
+  const segs = useMemo(() => pieces(id, a, b, k), [id, a, b, k]); const info = describe(id, a, b, k);
+  const [l, r] = sides(id, z, a, b, k); const excluded = id === 'imagratio' && (dist(z, a) < 1e-6 || dist(z, b) < 1e-6);
+  const clear = () => { setTrail([]); setOn(false); };
+  const choose = (v: LocusId) => { const n = LOCI.find((x) => x.id === v)!; setId(v); setA(n.a); setB(n.b); setK(n.k?.init ?? 0); clear(); setShow(false); };
+  useEffect(clear, [a, b, k]);
+  const move = (v: P) => {
+    const q = p(clamp(v.x, -5.2, 5.2), clamp(v.y, -5.2, 5.2)); const nr = nearest(q, segs);
+    const pt = nr && nr.d < 0.16 ? nr.at : info.shape === 'נקודה' && dist(q, id === 'zzbar' ? p(0, 0) : a) < 0.16 ? (id === 'zzbar' ? p(0, 0) : a) : null;
+    if (pt) { setZ(pt); setOn(true); setTrail((t) => (t.some((s) => dist(s, pt) < 0.13) ? t : [...t.slice(-400), pt])); } else { setZ(q); setOn(false); }
+  };
+  const pt = (set: (v: P) => void) => (v: P) => set(p(clamp(snap(v.x, 0.5), -4.5, 4.5), clamp(snap(v.y, 0.5), -4.5, 4.5)));
+  const lhs: Record<LocusId, [string, string]> = { circle: ['|z-a|', 'r'], bisector: ['|z-a|', '|z-b|'], apollonius: ['|z-a|', `${fmt(k)}|z-b|`], ellipse: ['|z-a|+|z-b|', '2c'], hyperbola: ['\\big||z-a|-|z-b|\\big|', '2c'], parabola: ['|z-a|', '|\\text{Re}\\,z-k|'], re: ['\\text{Re}\\,z', 'k'], im: ['\\text{Im}\\,z', 'k\\,\\text{Re}\\,z'], zzbar: ['z\\overline z', 'k'], resq: ['\\text{Re}(z^2)', 'k'], imagratio: ['\\text{Re}\\left((z-a)\\overline{(z-b)}\\right)', '0'], ray: ['\\arg(z-a)', '\\theta'] };
+  const good = on && !excluded; const dg = id === 'ray' ? '^\\circ' : '';
+  const opts = info.shape === 'קרן' || info.shape === 'קטע' || info.shape === 'קבוצה ריקה' || info.shape === 'נקודה' ? ['ישר', 'מעגל', info.shape] : ['ישר', 'מעגל', 'אליפסה', 'היפרבולה', 'פרבולה'];
+  return (
+    <Sim name="LociExplorer" title="מקומות גאומטריים במישור גאוס" ask="אילו נקודות $z$ מקיימות את התנאי? גררו את $z$: בכל מקום שמתאים נשאר סימן."
+      stage={<>
+        <Plot x={[-R, R]} label="מקום גאומטרי במישור גאוס" xName="Re" yName="Im">
+          {show && <Contour segs={segs} stroke={C.c} width={3.5} />}
+          {trail.map((t, i) => <Dot key={i} at={t} r={3.5} fill={C.c} />)}
+          {id === 'parabola' && <Seg a={p(k, -R)} b={p(k, R)} stroke={C.b} width={2} dash="6 5" />}
+          {id === 'parabola' && <Seg a={z} b={p(k, z.y)} stroke={C.b} width={2.5} />}
+          {(L.points > 0 && id !== 'ray') && <Seg a={z} b={a} stroke={C.a} width={2.5} />}{L.points > 1 && <Seg a={z} b={b} stroke={C.b} width={2.5} />}
+          {id === 'ray' && <Seg a={z} b={a} stroke={C.a} width={2} dash="5 4" />}
+          {id === 'zzbar' && <Seg a={z} b={p(0, 0)} stroke={C.a} width={2.5} />}
+          {(id === 're' || id === 'im' || id === 'resq') && <><Seg a={p(z.x, 0)} b={z} stroke={C.b} width={2} dash="4 4" /><Seg a={p(0, z.y)} b={z} stroke={C.a} width={2} dash="4 4" /></>}
+          {show && info.shape === 'נקודה' && <Dot at={id === 'zzbar' ? p(0, 0) : a} r={6} fill={C.c} />}
+          {L.points > 0 && <Handle at={a} name="a" label="a" color={C.a} square r={7} onMove={pt(setA)} />}
+          {L.points > 1 && <Handle at={b} name="b" label="b" color={C.b} square r={7} onMove={pt(setB)} />}
+          {show && id === 'imagratio' && <><Dot at={a} r={5} fill={C.c} hollow /><Dot at={b} r={5} fill={C.c} hollow /></>}{show && id === 'ray' && <Dot at={a} r={5} fill={C.c} hollow />}
+          <Handle at={z} name="z" label="z" color={good ? C.c : C.fg} r={good ? 10 : 8} step={0.1} onMove={move} />
+          {good && <Label at={z} text="=" dx={-5} dy={6} fill={C.bg} size={18} />}
+        </Plot>
+        <Row>{LOCI.map((o) => <Btn key={o.id} on={o.id === id} onClick={() => choose(o.id)}>{o.chip}</Btn>)}</Row>
+      </>}>
+      <Readout lines={[
+        `$z\\approx${cTex(z)}$`,
+        `$${lhs[id][0]}\\approx ${fmt(l)}${dg}$`,
+        `$${lhs[id][1]}${lhs[id][1] === '0' ? '' : `\\approx ${fmt(r)}${dg}`}$`,
+        excluded ? 'הנקודה עצמה לא שייכת: המנה לא מוגדרת או שווה $0$.' : good ? '**שני הצדדים שווים: $z$ מקיים את התנאי.**' : `עדיין לא: הביטוי הראשון ${l > r ? 'גדול' : 'קטן'} מהשני.`,
+        show && `**${info.shape}**: ${info.note}`, show && `$${info.tex}$`,
+      ]} />
+      <Controls>
+        {L.k && <Slider label={`$${L.k.name}$`} value={k} min={L.k.min} max={L.k.max} step={L.k.step} onChange={setK} show={fmt(k) + dg} />}
+        <Row><Btn primary onClick={() => setShow(!show)}>{show ? 'הסתירו את הצורה' : 'הראו את כל הנקודות'}</Btn><Btn onClick={clear}>נקו סימנים</Btn></Row>
+      </Controls>
+      <Quiz key={`${id}${info.shape}`} ask={`סמנו כמה נקודות שמקיימות את ${L.chip}. איזו צורה מתקבלת?`} options={opts} answer={info.shape} why={info.note} onAnswer={() => setShow(true)} />
+    </Sim>
+  );
 }
