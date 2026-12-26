@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Arrow, Arc, C, Dot, Handle, Label, Plot, Poly, Ring, Seg } from '../../lib/plot/Plot';
 import { Btn, Check, cisText, Controls, Dial, Readout, Row, Sim, Slider, Tasks } from '../../lib/plot/ui';
+import type { Embed } from '../../lib/plot/embed';
 import { useGlide } from '../../lib/plot/hooks';
 import { cis, clamp, eq, fmt, geoTerm, geoTerms, isImag, isReal, mod, near, p, polygonOf, snapPolar, toP, type Polar } from '../../lib/plot/math';
 
@@ -8,9 +9,9 @@ const O = p(0, 0);
 const PRESETS: [string, Polar][] = [['פנימה', { r: 0.85, deg: 30 }], ['על מעגל', { r: 1, deg: 60 }], ['החוצה', { r: 1.15, deg: 30 }], ['$q$ ממשי שלילי', { r: 0.8, deg: 180 }]];
 const listTex = (a: number[]) => (a.length > 8 ? `${a.slice(0, 7).join(',')},\\dots` : a.join(','));
 
-export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initialQ = { r: 0.85, deg: 30 }, initialN = 14 }: { initialZ1?: Polar; initialQ?: Polar; initialN?: number }) {
+export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initialQ = { r: 0.85, deg: 30 }, initialN = 14, showTriangles = true, showAxisMarks = true, ...embed }: { initialZ1?: Polar; initialQ?: Polar; initialN?: number; showTriangles?: boolean; showAxisMarks?: boolean } & Embed) {
   const [z1, setZ1] = useState(initialZ1); const [q, setQ] = useState(initialQ); const [n, setN] = useState(initialN);
-  const [tri, setTri] = useState(true); const [axesMark, setAxesMark] = useState(true); const [held, setHeld] = useState<number | null>(null);
+  const [tri, setTri] = useState(showTriangles); const [axesMark, setAxesMark] = useState(showAxisMarks); const [held, setHeld] = useState<number | null>(null);
   const terms = geoTerms(z1, q, n); const pts = terms.map(toP);
   const far = Math.max(...terms.map((t) => t.r));
   const R = useGlide(held ?? clamp(far * 1.25, 2.6, 40));
@@ -20,7 +21,7 @@ export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initial
     ? poly && poly.k > 2 ? `$|q|=1$: כל האיברים על מעגל ברדיוס $|z_1|=${fmt(z1.r)}$. הסדרה חוזרת כל $${poly.k}$ איברים: **קודקודי מצולע משוכלל בן ${poly.k} צלעות**${poly.turns > 1 ? ` (הקו המחבר קופץ ביניהם ומקיף את הראשית ${poly.turns} פעמים)` : ''}.` : poly?.k === 2 ? '$q=-1$: האיברים קופצים בין שתי נקודות נגדיות.' : '$q=1$: סדרה קבועה.'
     : q.r < 1 ? '$|q|<1$: המרחק מהראשית קטן בכל צעד, והספירלה נסגרת אל $0$.' : '$|q|>1$: המרחק מהראשית גדל בכל צעד, והספירלה נפתחת.';
   return (
-    <Sim name="GeometricSpiral" title="איברי סדרה הנדסית במישור גאוס" ask="כל כפל ב־$q$ מסובב ב־$\arg q$ ומותח פי $|q|$. איזו צורה מציירים האיברים, ומתי היא נסגרת?"
+    <Sim embed={embed} name="GeometricSpiral" title="איברי סדרה הנדסית במישור גאוס" ask="כל כפל ב־$q$ מסובב ב־$\arg q$ ומותח פי $|q|$. איזו צורה מציירים האיברים, ומתי היא נסגרת?"
       stage={<>
         <Plot x={[-R, R]} label="איברי הסדרה במישור גאוס" xName="Re" yName="Im">
           {near(q.r, 1) && <Ring at={O} r={z1.r} dash="5 5" />}
@@ -47,12 +48,12 @@ export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initial
       ]} />
       <Dial q={q} onChange={setQ} />
       <Controls>
-        <Slider label="$|q|$" value={q.r} min={0} max={2} step={0.05} onChange={(r) => setQ({ ...q, r })} show={fmt(q.r)} />
-        <Slider label="$\arg q$" value={q.deg} min={0} max={359} onChange={(deg) => setQ({ ...q, deg })} show={`${q.deg}^\\circ`} />
-        <Slider label="מספר האיברים" value={n} min={3} max={36} onChange={setN} />
-        <Row>{PRESETS.map(([t, v]) => <Btn key={t} onClick={() => setQ(v)}>{t}</Btn>)}</Row>
-        <Check label="משולשים $Oz_nz_{n+1}$" on={tri} set={setTri} />
-        <Check label="סימון איברים על הצירים" on={axesMark} set={setAxesMark} />
+        <Slider k="r" label="$|q|$" value={q.r} min={0} max={2} step={0.05} onChange={(r) => setQ({ ...q, r })} show={fmt(q.r)} />
+        <Slider k="arg" label="$\arg q$" value={q.deg} min={0} max={359} onChange={(deg) => setQ({ ...q, deg })} show={`${q.deg}^\\circ`} />
+        <Slider k="n" label="מספר האיברים" value={n} min={3} max={36} onChange={setN} />
+        <Row k="presets">{PRESETS.map(([t, v]) => <Btn key={t} onClick={() => setQ(v)}>{t}</Btn>)}</Row>
+        <Check k="triangles" label="משולשים $Oz_nz_{n+1}$" on={tri} set={setTri} />
+        <Check k="axes" label="סימון איברים על הצירים" on={axesMark} set={setAxesMark} />
       </Controls>
       <Tasks items={[
         { ask: 'מצאו $q$ שעבורו האיברים הם קודקודי **מחומש משוכלל**.', ok: poly?.k === 5, why: 'צריך $|q|=1$ (כל האיברים באותו מרחק מהראשית) ו־$q^5=1$, כלומר $\\arg q$ הוא כפולה של $72^\\circ$ שאינה $360^\\circ$.' },

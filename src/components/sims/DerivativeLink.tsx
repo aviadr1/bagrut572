@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { C, Dot, Fill, Fn, Handle, Label, Plot, Seg } from '../../lib/plot/Plot';
 import { Pick, Quiz, Readout, Sim, Tasks } from '../../lib/plot/ui';
+import type { Embed } from '../../lib/plot/embed';
 import { clamp, fmt, p, snap } from '../../lib/plot/math';
 import { STUDIES } from '../../lib/plot/functions';
 
 const ORDER: [number, number, number][] = [[1, 0, 2], [2, 1, 0], [0, 2, 1], [1, 2, 0], [2, 0, 1]]; const ROMAN = ['I', 'II', 'III'];
-export default function DerivativeLink({ initial = 'xe' }: { initial?: string }) {
-  const [id, setId] = useState(initial); const [mode, setMode] = useState<'read' | 'quiz'>('read'); const [x, setX] = useState(0.4); const [open, setOpen] = useState(false);
+export default function DerivativeLink({ initial = 'xe', initialMode = 'read', initialX = 0.4, ...embed }: { initial?: string; initialMode?: 'read' | 'quiz'; initialX?: number } & Embed) {
+  const [id, setId] = useState(initial); const [mode, setMode] = useState<'read' | 'quiz'>(initialMode); const [x, setX] = useState(initialX); const [open, setOpen] = useState(false);
   const si = Math.max(0, STUDIES.findIndex((q) => q.id === id)); const s = STUDIES[si]; const from = s.from ?? s.x[0]; const marks = [...s.ext.map((e) => e.x), ...s.inf.map((e) => e.x)];
   const setAt = (v: number) => { const m = marks.find((t) => Math.abs(t - v) < (s.x[1] - s.x[0]) * 0.012); setX(m ?? clamp(snap(v, 0.05), Math.max(from, s.x[0] + 0.05), s.x[1] - 0.1)); };
   const choose = (v: string) => { setId(v); setOpen(false); const n = STUDIES.find((q) => q.id === v)!; setX(snap(n.ext[0].x + 0.5, 0.05)); };
@@ -16,7 +17,7 @@ export default function DerivativeLink({ initial = 'xe' }: { initial?: string })
   ]; const order = mode === 'quiz' ? ORDER[si] : [0, 1, 2]; const f1 = s.f1(x); const f2 = s.f2(x); const ex = s.ext.find((e) => Math.abs(e.x - x) < 1e-9); const inf = s.inf.find((e) => Math.abs(e.x - x) < 1e-9);
   const xs = (s.x[1] - s.x[0]) * 0.16; const ans = ROMAN[order.indexOf(0)]; const ansD = ROMAN[order.indexOf(1)];
   return (
-    <Sim name="DerivativeLink" title="הקשר בין הגרפים של פונקציה ונגזרותיה" ask={mode === 'read' ? "כש־$f$ עולה, איפה נמצא הגרף של $f'$? גררו את הנקודה ובדקו." : "שלושה גרפים בלי שמות: $f$, $f'$ ו־$f''$. מי זה מי?"}
+    <Sim embed={embed} name="DerivativeLink" title="הקשר בין הגרפים של פונקציה ונגזרותיה" ask={mode === 'read' ? "כש־$f$ עולה, איפה נמצא הגרף של $f'$? גררו את הנקודה ובדקו." : "שלושה גרפים בלי שמות: $f$, $f'$ ו־$f''$. מי זה מי?"}
       stage={<>{order.map((k, i) => { const r = rows[k]; const at = p(x, r.f(x)); return (
         <Plot key={`${id}${mode}${k}`} x={s.x} y={r.y} aspect={0.4} label={quiz ? `גרף ${ROMAN[i]}` : `הגרף של ${r.tex}`} yName="">
           {!quiz && k === 1 && cuts.slice(1).map((c, j) => { const up = s.f1((cuts[j] + c) / 2) > 0; return <Fill key={j} f={s.f1} a={cuts[j]} b={c} fill={up ? C.c : C.d} opacity={0.22} />; })}
@@ -28,8 +29,8 @@ export default function DerivativeLink({ initial = 'xe' }: { initial?: string })
           <Label at={p(s.x[1], r.y[1])} text={quiz ? ROMAN[i] : r.tex} anchor="end" dx={-12} dy={24} size={20} fill={quiz ? C.fg : r.col} />
           {i === 0 ? <Handle at={at} name="x" color={quiz ? C.fg : r.col} onMove={(q) => setAt(q.x)} onArrow={(dx, dy) => setX(clamp(snap(x + (dx + dy) * 0.05, 0.05), Math.max(from, s.x[0] + 0.05), s.x[1] - 0.1))} /> : <Dot at={at} r={6} fill={quiz ? C.fg : r.col} />}
         </Plot>); })}</>}>
-      <Pick value={mode} onChange={(m) => { setMode(m); setOpen(false); }} options={[['read', 'קוראים את הקשר'], ['quiz', 'מזהים גרפים']]} />
-      <Pick label={mode === 'quiz' ? 'שאלה:' : '$f(x)=$'} value={id} onChange={choose} options={STUDIES.map((q, i) => [q.id, mode === 'quiz' ? String(i + 1) : `$${q.tex}$`] as const)} />
+      <Pick k="mode" value={mode} onChange={(m) => { setMode(m); setOpen(false); }} options={[['read', 'קוראים את הקשר'], ['quiz', 'מזהים גרפים']]} />
+      <Pick k="f" label={mode === 'quiz' ? 'שאלה:' : 'הפונקציה:'} value={id} onChange={choose} options={STUDIES.map((q, i) => [q.id, mode === 'quiz' ? String(i + 1) : `$${q.tex}$`] as const)} />
       {!quiz && <Readout lines={[
         `$f(x)=${s.tex}$, $\\;f'(x)=${s.t1}$, $\\;f''(x)=${s.t2}$`, `$x\\approx${fmt(x)}$, $\\;f'\\approx${fmt(f1)}$, $\\;f''\\approx${fmt(f2)}$`,
         ex ? `**${ex.kind} ב־$x=${ex.tex}$**: $f'=0$ ומחליפה סימן, ו־$f''${ex.kind === 'מקסימום' ? '<' : '>'}0$.` : f1 > 0 ? "$f'>0$ (הגרף שלה מעל הציר): $f$ עולה." : "$f'<0$ (הגרף שלה מתחת לציר): $f$ יורדת.",

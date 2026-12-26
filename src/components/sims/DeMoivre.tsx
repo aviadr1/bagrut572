@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Arc, C, Dot, Handle, Label, Plot, Poly, Ring, Seg } from '../../lib/plot/Plot';
 import { Btn, cisText, Controls, Readout, Row, Sim, Slider, Tasks } from '../../lib/plot/ui';
+import type { Embed } from '../../lib/plot/embed';
 import { useGlide, usePlay } from '../../lib/plot/hooks';
 import { cEq, cis, clamp, fmt, isImag, isReal, mod, near, p, powPolar, snapPolar, toP, type Polar } from '../../lib/plot/math';
 
@@ -8,14 +9,14 @@ const O = p(0, 0); const S2 = Math.SQRT2;
 type Named = Polar & { tex?: string; rTex?: string };
 const PRESETS: [string, Named][] = [['$1+i$', { r: S2, deg: 45, tex: '1+i', rTex: '\\sqrt2' }], ['$\\frac{\\sqrt3}{2}+\\frac12i$', { r: 1, deg: 30, tex: '\\frac{\\sqrt3}{2}+\\frac12 i', rTex: '1' }], ['$-1+\\sqrt3\\,i$', { r: 2, deg: 120, tex: '-1+\\sqrt3\\,i', rTex: '2' }]];
 
-export default function DeMoivre({ initialZ = { r: 1.1, deg: 40 }, initialN = 3 }: { initialZ?: Polar; initialN?: number }) {
+export default function DeMoivre({ initialZ = { r: 1.1, deg: 40 }, initialN = 3, ...embed }: { initialZ?: Named; initialN?: number } & Embed) {
   const [z, setZ] = useState<Named>(initialZ); const [n, setN] = useState(initialN); const [held, setHeld] = useState<number | null>(null);
   const [t, setT] = useState(1); const { play, stop, playing } = usePlay(setT);
   const pow = Array.from({ length: n }, (_, i) => powPolar(z, i + 1)); const zn = pow[n - 1]; const at = toP(zn);
   const R = useGlide(held ?? clamp(Math.max(...pow.map((v) => v.r), 1) * 1.25, 1.6, 5000)); const shown = t * n; const total = n * z.deg; const turns = Math.floor(total / 360);
   const change = (v: Named) => { stop(); setT(1); setZ(v); };
   return (
-    <Sim name="DeMoivre" title="משפט דה־מואבר" ask="בכל העלאה בחזקה הזווית מצטברת והמודול מוכפל. לאן יגיע $z^n$?"
+    <Sim embed={embed} name="DeMoivre" title="משפט דה־מואבר" ask="בכל העלאה בחזקה הזווית מצטברת והמודול מוכפל. לאן יגיע $z^n$?"
       stage={
         <Plot x={[-R, R]} label="חזקות של z במישור גאוס" xName="Re" yName="Im">
           <Ring at={O} r={1} dash="4 4" />
@@ -34,11 +35,11 @@ export default function DeMoivre({ initialZ = { r: 1.1, deg: 40 }, initialN = 3 
         `$z^{${n}} ${cEq(at, zn.r < 0.05 ? 4 : 2)}$`,
       ]} />
       <Controls>
-        <Row><Btn primary onClick={() => (playing ? stop() : play(0, 1, 450 * n + 500))}>{playing ? 'עצרו' : 'בנו את $z^n$ צעד צעד'}</Btn></Row>
-        <Slider label="$n$" value={n} min={1} max={12} onChange={(v) => { stop(); setT(1); setN(v); }} />
-        <Slider label="$|z|$" value={z.r} min={0.05} max={2} step={0.05} onChange={(r) => change({ r, deg: z.deg })} show={fmt(z.r)} />
-        <Slider label="$\arg z$" value={z.deg} min={0} max={359} onChange={(deg) => change({ r: z.r, deg })} show={`${fmt(z.deg)}^\\circ`} />
-        <Row label="התחילו מ־">{PRESETS.map(([l, v]) => <Btn key={l} on={z.tex === v.tex} onClick={() => change(v)}>{l}</Btn>)}</Row>
+        <Row k="play"><Btn primary onClick={() => (playing ? stop() : play(0, 1, 450 * n + 500))}>{playing ? 'עצרו' : 'בנו את $z^n$ צעד צעד'}</Btn></Row>
+        <Slider k="n" label="$n$" value={n} min={1} max={12} onChange={(v) => { stop(); setT(1); setN(v); }} />
+        <Slider k="r" label="$|z|$" value={z.r} min={0.05} max={2} step={0.05} onChange={(r) => change({ r, deg: z.deg })} show={fmt(z.r)} />
+        <Slider k="arg" label="$\arg z$" value={z.deg} min={0} max={359} onChange={(deg) => change({ r: z.r, deg })} show={`${fmt(z.deg)}^\\circ`} />
+        <Row k="presets" label="התחילו מ־">{PRESETS.map(([l, v]) => <Btn key={l} on={z.tex === v.tex} onClick={() => change(v)}>{l}</Btn>)}</Row>
       </Controls>
       <Tasks items={[
         { ask: 'בחרו $z=1+i$. מהו ה־$n$ הטבעי הקטן ביותר שעבורו $z^n$ ממשי שלילי?', ok: near(z.r, S2, 1e-3) && z.deg === 45 && n === 4, why: 'צריך $45^\\circ n=180^\\circ$, כלומר $n=4$. ואכן $(1+i)^4=(\\sqrt2)^4\\,\\text{cis}\\,180^\\circ=-4$.' },

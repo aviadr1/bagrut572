@@ -1,0 +1,25 @@
+import { createElement, type ComponentType } from 'react';
+import { renderToString } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { SIMS } from '../src/lib/plot/registry';
+import { splitBold } from '../src/lib/plot/ui';
+const mods = import.meta.glob('../src/components/sims/*.tsx', { eager: true }) as Record<string, { default: ComponentType<Record<string, unknown>> }>;
+const html = (n: string, props = {}) => renderToString(createElement(mods[`../src/components/sims/${n}.tsx`].default, props));
+const clean = (h: string) => { for (const bad of ['NaN', 'undefined', 'Infinity', 'katex-error']) expect(h).not.toContain(bad); expect(h.replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, '')).not.toMatch(/\*\*|\$/); };
+describe('every simulation', () => {
+  it('is in the gallery registry', () => expect(SIMS.map((s) => s.name).sort()).toEqual(Object.keys(mods).map((k) => k.split('/').pop()!.replace('.tsx', '')).sort()));
+  for (const { name } of SIMS) {
+    it(`${name} renders on the server without props`, () => { const h = html(name); clean(h); expect(h).toContain('type="'); });
+    it(`${name} can be narrowed to a picture and one challenge`, () => {
+      const h = html(name, { controls: [], move: [], lines: [], challenge: 'אתגר $x^2$', answer: 'כן', ask: 'שאלה' }); clean(h);
+      expect(h).not.toContain('type="range"'); expect(h).not.toContain('type="checkbox"'); expect(h).not.toContain('data-handle'); expect(h).not.toContain('sim-readout'); expect(h).toContain('אתגר'); expect(h).toContain('שאלה'); expect(h).toContain('הראו תשובה');
+    });
+  }
+  it('keeps only the named controls, points and lines', () => {
+    const h = html('GeometricSpiral', { initialQ: { r: 1, deg: 72 }, controls: ['n'], move: [], lines: [4], tasks: [2] });
+    expect(h.match(/type="range"/g)).toHaveLength(1); expect(h).not.toContain('data-handle'); expect(h.match(/sim-line/g)).toHaveLength(1); expect(h).toContain('מצולע'); expect(html('GaussPlane', { move: ['z'] })).toContain('data-handle="z"');
+  });
+  for (const [n, vals] of Object.entries({ LociExplorer: ['circle', 'bisector', 'apollonius', 'ellipse', 'hyperbola', 'parabola', 're', 'im', 'zzbar', 'resq', 'imagratio', 'ray'], ConicExplorer: ['circle', 'parabola', 'ellipse', 'hyperbola'], LocusBuilder: ['mid', 'direct', 'fold', 'press'], SolidAngles: ['pyramid', 'box', 'prism'], TransformLab: ['exp', 'ln', 'xe'], DerivativeLink: ['xe', 'gauss', 'lnx', 'x2e', 'xln'], AreaIntegral: ['inv', 'exp', 'exp2', 'odd'] }))
+    it(`${n}: every value of initial renders`, () => { for (const initial of vals) clean(html(n, { initial, showShape: true, showSolution: true, initialMode: 'quiz' })); });
+  it('bold text around math', () => expect(splitBold('**אותו $T$**, וכן')).toBe('**אותו** $T$, וכן'));
+});

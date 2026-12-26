@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Arc, C, Label, Plot, Poly, Seg } from '../../lib/plot/Plot';
 import { Check, Controls, Pick, Readout, Sim, Slider, Tasks } from '../../lib/plot/ui';
+import type { Embed } from '../../lib/plot/embed';
 import { arc3, corner3, degOf, Scene, Solid, Tag, useView } from '../../lib/plot/Scene';
 import { eq, fmt, near, p, v3, type V3 } from '../../lib/plot/math';
 
@@ -34,13 +35,13 @@ export function body(id: SolidId, a: number, b: number, h: number): Body {
 }
 export const angleOf = (t: [V3, V3, V3]) => degOf(v3.sub(t[1], t[0]), v3.sub(t[2], t[0]));
 
-export default function SolidAngles() {
-  const [id, setId] = useState<SolidId>('pyramid'); const [aid, setAid] = useState('edge'); const [a, setA] = useState(6); const [b, setB] = useState(8); const [h, setH] = useState(7); const [show, setShow] = useState(true); const [view, setView] = useView(-24, 20);
+export default function SolidAngles({ initial = 'pyramid', initialAngle, initialA = 6, initialB = 8, initialH = 7, showTriangle = true, ...embed }: { initial?: SolidId; initialAngle?: string; initialA?: number; initialB?: number; initialH?: number; showTriangle?: boolean } & Embed) {
+  const [id, setId] = useState<SolidId>(initial); const [aid, setAid] = useState(initialAngle ?? ''); const [a, setA] = useState(initialA); const [b, setB] = useState(initialB); const [h, setH] = useState(initialH); const [show, setShow] = useState(showTriangle); const [view, setView] = useView(-24, 20);
   const B = body(id, a, b, h); const g = B.angles.find((x) => x.id === aid) ?? B.angles[0]; const [V, R, X] = g.tri; const base = v3.sub(R, V); const hyp = v3.sub(X, V); const leg = v3.sub(X, R);
   const deg = angleOf(g.tri); const L1 = v3.len(base); const L2 = v3.len(leg); const m = Math.max(L1, L2); const r = Math.min(L1, L2) * 0.28; const all = Object.fromEntries(B.angles.map((x) => [x.id, angleOf(x.tri)]));
   const tn = g.names;
   return (
-    <Sim name="SolidAngles" title="זוויות בגופים" ask="זווית במרחב נמדדת תמיד בתוך משולש שטוח אחד. איפה הוא מסתתר בגוף?"
+    <Sim embed={embed} name="SolidAngles" title="זוויות בגופים" ask="זווית במרחב נמדדת תמיד בתוך משולש שטוח אחד. איפה הוא מסתתר בגוף?"
       stage={
         <Scene half={B.half} centre={B.centre} view={view} setView={setView} label="גוף במרחב והמשולש שבו נמצאת הזווית">{(pr) => { const mid = pr(B.centre); return <>
           {g.plane && <Poly pts={g.plane.map(pr)} close stroke={C.b} width={1.5} fill={C.b} fillOpacity={0.16} />}
@@ -51,8 +52,8 @@ export default function SolidAngles() {
           {show && g.names.map((n, i) => (B.names.includes(n) ? null : <Tag key={n} at={pr(g.tri[i])} from={mid} text={n} fill={C.a} />))}
         </>; }}</Scene>
       }>
-      <Pick label="גוף:" value={id} onChange={(x) => { setId(x); setAid(body(x, a, b, h).angles[0].id); }} options={[['pyramid', 'פירמידה ישרה'], ['box', 'תיבה'], ['prism', 'מנסרה משולשת']]} />
-      <Pick label="זווית של" value={g.id} onChange={setAid} options={B.angles.map((x) => [x.id, x.chip] as const)} />
+      <Pick k="solid" label="גוף:" value={id} onChange={(x) => { setId(x); setAid(body(x, a, b, h).angles[0].id); }} options={[['pyramid', 'פירמידה ישרה'], ['box', 'תיבה'], ['prism', 'מנסרה משולשת']]} />
+      <Pick k="angle" label="זווית של" value={g.id} onChange={setAid} options={B.angles.map((x) => [x.id, x.chip] as const)} />
       {show && <div className="sim-dial"><Plot x={[-m * 0.22, m * 1.22]} y={[-m * 0.2, m * 1.12]} aspect={1.32 / 1.44} axes={false} grid={false} label="המשולש ישר הזווית בגודל אמיתי">
         <Poly pts={[p(0, 0), p(L1, 0), p(L1, L2)]} close stroke={C.a} width={2.5} fill={C.a} fillOpacity={0.14} /><Poly pts={[p(L1 - m * 0.06, 0), p(L1 - m * 0.06, m * 0.06), p(L1, m * 0.06)]} stroke={C.fg} width={1.5} /><Arc at={p(0, 0)} rpx={26} a={0} b={deg} stroke={C.d} width={3} />
         <Label at={p(0, 0)} text={g.names[0]} dx={-6} dy={18} anchor="middle" /><Label at={p(L1, 0)} text={g.names[1]} dx={8} dy={18} anchor="middle" /><Label at={p(L1, L2)} text={g.names[2]} dx={10} dy={-4} anchor="middle" />
@@ -63,8 +64,8 @@ export default function SolidAngles() {
         show && `$\\tan\\alpha=\\dfrac{${tn[1]}${tn[2]}}{${tn[1]}${tn[0]}}${near(L1, Number(fmt(L1))) && near(L2, Number(fmt(L2))) ? '=' : '\\approx'}\\dfrac{${fmt(L2)}}{${fmt(L1)}}$, $\\;\\alpha ${eq(deg, 1)}^\\circ$`,
       ]} />
       <Controls>
-        <Slider label={id === 'prism' ? '$CA=a$' : '$AB=a$'} value={a} min={2} max={12} onChange={setA} /><Slider label={id === 'prism' ? '$CB=b$' : '$BC=b$'} value={b} min={2} max={12} onChange={setB} /><Slider label="גובה $h$" value={h} min={1} max={14} onChange={setH} />
-        <Check label="הראו את המשולש" on={show} set={setShow} />
+        <Slider k="a" label={id === 'prism' ? '$CA=a$' : '$AB=a$'} value={a} min={2} max={12} onChange={setA} /><Slider k="b" label={id === 'prism' ? '$CB=b$' : '$BC=b$'} value={b} min={2} max={12} onChange={setB} /><Slider k="h" label="גובה $h$" value={h} min={1} max={14} onChange={setH} />
+        <Check k="triangle" label="הראו את המשולש" on={show} set={setShow} />
       </Controls>
       <Tasks key={id} items={id === 'pyramid' ? [
         { ask: 'קבעו $a=6$, $b=8$ ומצאו גובה שעבורו המקצוע $SA$ יוצר זווית $45^\\circ$ עם הבסיס.', ok: a === 6 && b === 8 && near(all.edge, 45), why: '$OA$ הוא חצי אלכסון: $\\frac12\\sqrt{36+64}=5$. זווית $45^\\circ$ פירושה $h=OA=5$.' },

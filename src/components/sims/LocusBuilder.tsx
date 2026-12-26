@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { C, Contour, Dot, Handle, Label, Plot, Poly, Ring, Seg } from '../../lib/plot/Plot';
 import { Btn, Controls, Pick, Quiz, Readout, Row, Sim, Slider } from '../../lib/plot/ui';
+import type { Embed } from '../../lib/plot/embed';
 import { usePlay } from '../../lib/plot/hooks';
 import { add, clamp, dist, eq, fmt, foldPoint, lerp, near, p, perp, scale, sgn, snap, sq, sub, toP, type P } from '../../lib/plot/math';
 
@@ -14,8 +15,8 @@ export function build(id: Id, t: number, A: P, k: number): { M: P; Q: P | null }
   const m = t / 180 * 6.5 - 6.5; return { M: p(-k / 2, m), Q: p((m * m) / (2 * k), m) };
 }
 const INIT: Record<Id, number> = { mid: 0, fold: 1.5, direct: 2, press: 0.5 };
-export default function LocusBuilder({ initial = 'mid' as Id }: { initial?: Id }) {
-  const [id, setId] = useState<Id>(initial); const [t, setT] = useState(40); const [A, setA] = useState(p(5, 1)); const [k, setK] = useState(INIT[initial]); const [trail, setTrail] = useState<number[]>([]); const [show, setShow] = useState(false);
+export default function LocusBuilder({ initial = 'mid' as Id, initialA = p(5, 1), initialK, showSolution = false, ...embed }: { initial?: Id; initialA?: P; initialK?: number; showSolution?: boolean } & Embed) {
+  const [id, setId] = useState<Id>(initial); const [t, setT] = useState(initial === 'direct' ? 300 : 40); const [A, setA] = useState(initialA); const [k, setK] = useState(initialK ?? INIT[initial]); const [trail, setTrail] = useState<number[]>([]); const [show, setShow] = useState(showSolution);
   const go = (v: number) => { const n = ((v % 360) + 360) % 360; setT(n); setTrail((s) => { const q = Math.round(n / 4) * 4; return s.includes(q) ? s : [...s, q]; }); };
   const { play, stop, playing } = usePlay(go); const { M, Q } = build(id, t, A, k); const F1 = p(-k, 0); const F2 = p(k, 0); const F = p(k / 2, 0);
   const all = Array.from({ length: 361 }, (_, i) => build(id, i, A, k).Q); const segs = all.slice(1).flatMap((q, i): [P, P][] => { const o = all[i]; return q && o && dist(q, o) < 1.5 ? [[o, q]] : []; });
@@ -33,7 +34,7 @@ export default function LocusBuilder({ initial = 'mid' as Id }: { initial?: Id }
   };
   const def = { mid: '$M$ נע על המעגל $x^2+y^2=16$, ו־$P$ הוא אמצע הקטע $AM$.', press: `$M$ נע על $x^2+y^2=25$. $P$ באותו אנך לציר $x$, בגובה $${fmt(k)}$ מהגובה של $M$.`, direct: '$M$ נע על המדריך. $P$ הוא מפגש המאונך למדריך ב־$M$ עם האנך האמצעי של $FM$.', fold: '$M$ נע על מעגל שמרכזו $F_1$ ורדיוסו $4$. $P$ הוא מפגש הישר $F_1M$ עם האנך האמצעי של $F_2M$.' }[id];
   return (
-    <Sim name="LocusBuilder" title="בונים מקום גאומטרי" ask="נקודה אחת נעה לפי כלל פשוט וגוררת אחריה נקודה שנייה. איזו עקומה תצייר $P$?"
+    <Sim embed={embed} name="LocusBuilder" title="בונים מקום גאומטרי" ask="נקודה אחת נעה לפי כלל פשוט וגוררת אחריה נקודה שנייה. איזו עקומה תצייר $P$?"
       stage={
         <Plot x={[-R, R]} label="בנייה של מקום גאומטרי">
           {id === 'mid' && <Ring at={p(0, 0)} r={4} stroke={C.b} width={2} />}{id === 'press' && <Ring at={p(0, 0)} r={5} stroke={C.b} width={2} />}{id === 'fold' && <Ring at={F1} r={4} stroke={C.b} width={2} />}
@@ -50,17 +51,17 @@ export default function LocusBuilder({ initial = 'mid' as Id }: { initial?: Id }
           <Handle at={M} name="M" label="M" color={C.b} onMove={drag} onArrow={(dx, dy) => { stop(); if (id === 'direct') go(clamp(t + (dx + dy) * 4, 0, 359)); else go(t + (dx + dy) * 4); }} />
         </Plot>
       }>
-      <Pick label="בנייה:" value={id} onChange={pick} options={[['mid', 'אמצע קטע'], ['direct', 'מוקד ומדריך'], ['fold', 'מעגל ושני מוקדים'], ['press', 'מעגל מעוך']]} />
+      <Pick k="kind" label="בנייה:" value={id} onChange={pick} options={[['mid', 'אמצע קטע'], ['direct', 'מוקד ומדריך'], ['fold', 'מעגל ושני מוקדים'], ['press', 'מעגל מעוך']]} />
       <Readout lines={[
         def, id === 'fold' && Q && `$PF_1 ${eq(dist(Q, F1))}$, $\\;PF_2 ${eq(dist(Q, F2))}$`, id === 'direct' && Q && `$PF ${eq(dist(Q, F))}$, $\\;PM ${eq(dist(Q, M))}$`, id === 'fold' && !Q && (near(k, 2) ? 'כש־$F_2$ על המעגל, האנך האמצעי תמיד עובר ב־$F_1$ והבנייה מתנוונת.' : '$F_1M$ מקביל לאנך האמצעי: אין כאן נקודה $P$ (זה כיוון האסימפטוטה).'),
         ...(show ? derive[id] : []),
       ]} />
       <Controls>
-        <Row><Btn primary onClick={() => (playing ? stop() : play(id === 'direct' ? 0 : t, id === 'direct' ? 359 : t + 360, 6000))}>{playing ? 'עצרו' : 'הריצו את $M$'}</Btn><Btn onClick={() => setShow(!show)}>{show ? 'הסתירו את הפתרון' : 'העקומה והמשוואה'}</Btn></Row>
-        {id === 'fold' && <Slider label="$c$ (חצי המרחק בין המוקדים)" value={k} min={0} max={3.5} step={0.5} onChange={setP} show={fmt(k)} />}
-        {id === 'direct' && <Slider label="$p$" value={k} min={0.5} max={4} step={0.5} onChange={setP} show={fmt(k)} />}{id === 'press' && <Slider label="יחס הגבהים" value={k} min={0.2} max={1.4} step={0.2} onChange={setP} show={fmt(k)} />}
+        <Row k="play"><Btn primary onClick={() => (playing ? stop() : play(id === 'direct' ? 0 : t, id === 'direct' ? 359 : t + 360, 6000))}>{playing ? 'עצרו' : 'הריצו את $M$'}</Btn><Btn onClick={() => setShow(!show)}>{show ? 'הסתירו את הפתרון' : 'העקומה והמשוואה'}</Btn></Row>
+        {id === 'fold' && <Slider k="c" label="$c$ (חצי המרחק בין המוקדים)" value={k} min={0} max={3.5} step={0.5} onChange={setP} show={fmt(k)} />}
+        {id === 'direct' && <Slider k="p" label="$p$" value={k} min={0.5} max={4} step={0.5} onChange={setP} show={fmt(k)} />}{id === 'press' && <Slider k="ratio" label="יחס הגבהים" value={k} min={0.2} max={1.4} step={0.2} onChange={setP} show={fmt(k)} />}
       </Controls>
-      {id === 'fold' && near(k, 2) ? <Readout lines={['הזיזו את $F_2$ פנימה או החוצה מהמעגל והשוו.']} /> : <Quiz key={`${id}${shape}`} ask={id === 'fold' ? 'איזו עקומה מצייר $P$? אחרי שתענו, גררו את $F_2$ אל **מחוץ** למעגל ונסו שוב.' : 'איזו עקומה מצייר $P$?'} options={['ישר', 'מעגל', 'אליפסה', 'היפרבולה', 'פרבולה']} answer={shape} why={why} onAnswer={() => setShow(true)} />}
+      {id === 'fold' && near(k, 2) ? <Readout plain lines={['הזיזו את $F_2$ פנימה או החוצה מהמעגל והשוו.']} /> : <Quiz key={`${id}${shape}`} ask={id === 'fold' ? 'איזו עקומה מצייר $P$? אחרי שתענו, גררו את $F_2$ אל **מחוץ** למעגל ונסו שוב.' : 'איזו עקומה מצייר $P$?'} options={['ישר', 'מעגל', 'אליפסה', 'היפרבולה', 'פרבולה']} answer={shape} why={why} onAnswer={() => setShow(true)} />}
     </Sim>
   );
 }

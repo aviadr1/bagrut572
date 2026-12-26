@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Arrow, C, Dot, Handle, Label } from '../../lib/plot/Plot';
 import { Btn, Controls, Pick, Readout, Row, Sim, Slider, Tasks } from '../../lib/plot/ui';
+import type { Embed } from '../../lib/plot/embed';
 import { Scene, Solid, Tag, useView } from '../../lib/plot/Scene';
 import { clamp, dot, fmt, near, snap, sub, v3, type P, type V3 } from '../../lib/plot/math';
 
@@ -18,14 +19,14 @@ const GOALS = [
 const term = (k: number, s: string, first: boolean) => (near(k, 0) ? '' : `${k < 0 ? '-' : first ? '' : '+'}${near(Math.abs(k), 1) ? '' : fmt(Math.abs(k))}\\underline ${s}`);
 export const comboTex = (c: V3): string => { let o = ''; (['u', 'v', 'w'] as const).forEach((s, i) => { o += term(c[i], s, !o); }); return o || '\\underline 0'; };
 
-export default function VectorAdd3D() {
-  const [shape, setShape] = useState<'box' | 'skew'>('box'); const [gi, setGi] = useState<string>('M'); const [c, setC] = useState<V3>([0.5, 0.25, 0]); const [view, setView] = useView(-28, 22);
+export default function VectorAdd3D({ initialGoal = 'M', initialCoef = [0.5, 0.25, 0], initialShape = 'box', ...embed }: { initialGoal?: string; initialCoef?: V3; initialShape?: 'box' | 'skew' } & Embed) {
+  const [shape, setShape] = useState<'box' | 'skew'>(initialShape); const [gi, setGi] = useState<string>(initialGoal); const [c, setC] = useState<V3>(initialCoef); const [view, setView] = useView(-28, 22);
   const [u, v, w] = SHAPES[shape]; const g = GOALS.find((x) => x.id === gi)!; const at = (k: V3): V3 => v3.add(v3.add(v3.mul(u, k[0]), v3.mul(v, k[1])), v3.mul(w, k[2]));
   const verts = CORN.map(at); const s = at(g.from); const e = at(g.to); const p1 = v3.add(s, v3.mul(u, c[0])); const p2 = v3.add(p1, v3.mul(v, c[1])); const p3 = v3.add(p2, v3.mul(w, c[2]));
   const need = v3.sub(g.to, g.from); const done = need.every((x, i) => near(x, c[i])); const mid = at([0.5, 0.5, 0.5]); const set = (i: number, k: number) => { const n = [...c] as V3; n[i] = clamp(snap(k, 0.25), -1, 1); setC(n); };
   const cols = [C.a, C.b, C.c]; const legs: [V3, V3][] = [[s, p1], [p1, p2], [p2, p3]];
   return (
-    <Sim name="VectorAdd3D" title="צירוף של שלושה וקטורי בסיס" ask={`איך מגיעים מ־$${g.s}$ אל $${g.e}$ רק בצעדים של $\\underline u,\\underline v,\\underline w$? גררו את ראשי החצים. גרירה על הרקע מסובבת.`}
+    <Sim embed={embed} name="VectorAdd3D" title="צירוף של שלושה וקטורי בסיס" ask={`איך מגיעים מ־$${g.s}$ אל $${g.e}$ רק בצעדים של $\\underline u,\\underline v,\\underline w$? גררו את ראשי החצים. גרירה על הרקע מסובבת.`}
       stage={
         <Scene half={3.5} centre={mid} view={view} setView={setView} label="גוף עם וקטורי הבסיס u, v, w" aspect={0.95}
           overlay={(pr) => legs.map(([a, b], i) => {
@@ -43,17 +44,17 @@ export default function VectorAdd3D() {
           </>; }}
         </Scene>
       }>
-      <Pick label="יעד:" value={gi} onChange={(x) => { setGi(x); setC([0, 0, 0]); }} options={GOALS.map((x) => [x.id, `$\\overrightarrow{${x.s}${x.e}}$`] as const)} />
+      <Pick k="goal" label="יעד:" value={gi} onChange={(x) => { setGi(x); setC([0, 0, 0]); }} options={GOALS.map((x) => [x.id, `$\\overrightarrow{${x.s}${x.e}}$`] as const)} />
       <Readout lines={[
         '$\\overrightarrow{AB}=\\underline u$, $\\;\\overrightarrow{AD}=\\underline v$, $\\;\\overrightarrow{AA\'}=\\underline w$', g.def,
         `המסלול שלכם: $${comboTex(c)}$`, done ? `**הגעתם:** $\\overrightarrow{${g.s}${g.e}}=${comboTex(c)}$` : `עדיין לא ב־$${g.e}$.`,
       ]} />
       <Controls>
-        <Slider label="מקדם של $\underline u$" value={c[0]} min={-1} max={1} step={0.25} onChange={(k) => set(0, k)} show={fmt(c[0])} />
-        <Slider label="מקדם של $\underline v$" value={c[1]} min={-1} max={1} step={0.25} onChange={(k) => set(1, k)} show={fmt(c[1])} />
-        <Slider label="מקדם של $\underline w$" value={c[2]} min={-1} max={1} step={0.25} onChange={(k) => set(2, k)} show={fmt(c[2])} />
-        <Pick label="גוף:" value={shape} onChange={setShape} options={[['box', 'תיבה'], ['skew', 'מקבילון']]} />
-        <Row><Btn onClick={() => setView({ yaw: -28, pitch: 22 })}>החזירו את המבט</Btn></Row>
+        <Slider k="u" label="מקדם של $\underline u$" value={c[0]} min={-1} max={1} step={0.25} onChange={(k) => set(0, k)} show={fmt(c[0])} />
+        <Slider k="v" label="מקדם של $\underline v$" value={c[1]} min={-1} max={1} step={0.25} onChange={(k) => set(1, k)} show={fmt(c[1])} />
+        <Slider k="w" label="מקדם של $\underline w$" value={c[2]} min={-1} max={1} step={0.25} onChange={(k) => set(2, k)} show={fmt(c[2])} />
+        <Pick k="shape" label="גוף:" value={shape} onChange={setShape} options={[['box', 'תיבה'], ['skew', 'מקבילון']]} />
+        <Row k="view"><Btn onClick={() => setView({ yaw: -28, pitch: 22 })}>החזירו את המבט</Btn></Row>
       </Controls>
       <Tasks key={gi} items={[{ ask: `${g.def}. הביאו את המסלול בדיוק אל $${g.e}$, ואז בדקו: האם המקדמים משתנים כשעוברים מתיבה למקבילון?`, ok: done, why: `${g.why} המקדמים לא תלויים באורכים או בזוויות של הגוף.` }]} />
     </Sim>

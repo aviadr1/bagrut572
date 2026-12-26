@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Arrow, C, Handle, Label, Plot, Seg, usePlot, px } from '../../lib/plot/Plot';
 import { Btn, Check, Controls, Readout, Row, Sim, Slider, Tasks } from '../../lib/plot/ui';
+import type { Embed } from '../../lib/plot/embed';
 import { useGlide } from '../../lib/plot/hooks';
 import { clamp, eq, fmt, geoSumReal, p, snap } from '../../lib/plot/math';
 
@@ -9,15 +10,15 @@ function Bar({ x, y, w = 0.62, fill, opacity }: { x: number; y: number; w?: numb
   return <rect x={px(X(x) - (w * ux) / 2)} y={a} width={px(w * ux)} height={Math.max(1, Math.round((b - a) * 100) / 100)} rx="2" fill={fill} opacity={opacity} />;
 }
 const par = (n: number) => (n < 0 ? `(${fmt(n)})` : fmt(n));
-export default function GeometricBars({ initialA = 4, initialQ = 0.75, initialN = 8 }: { initialA?: number; initialQ?: number; initialN?: number }) {
-  const [a1, setA1] = useState(initialA); const [q, setQ] = useState(initialQ); const [n, setN] = useState(initialN); const [sums, setSums] = useState(false); const [odd, setOdd] = useState(false); const [held, setHeld] = useState<number | null>(null);
+export default function GeometricBars({ initialA = 4, initialQ = 0.75, initialN = 8, showSums = false, showOdd = false, ...embed }: { initialA?: number; initialQ?: number; initialN?: number; showSums?: boolean; showOdd?: boolean } & Embed) {
+  const [a1, setA1] = useState(initialA); const [q, setQ] = useState(initialQ); const [n, setN] = useState(initialN); const [sums, setSums] = useState(showSums); const [odd, setOdd] = useState(showOdd); const [held, setHeld] = useState<number | null>(null);
   const a = Array.from({ length: n }, (_, i) => a1 * q ** i); const S = a.map((_, i) => geoSumReal(a1, q, i + 1));
   const top = useGlide(held ?? clamp(Math.max(...a.map(Math.abs), ...(sums ? S.map(Math.abs) : []), sums && Math.abs(q) < 1 ? Math.abs(a1 / (1 - q)) : 0, 1) * 1.25, 1.5, 5e4));
   const neg = useGlide(q < 0 || a1 < 0 ? 1 : 0.14); const pos = useGlide(a1 < 0 && q >= 0 && !sums ? 0.3 : 1);
   const conv = Math.abs(q) < 1; const hold = { onStart: () => setHeld(top), onEnd: () => setHeld(null) };
   const lim = a1 / (1 - q);
   return (
-    <Sim name="GeometricBars" title="סדרה הנדסית כעמודות" ask="שני איברים קובעים את כל הסדרה. גררו את הראש של $a_1$ ושל $a_2$ וראו מה קורה לשאר."
+    <Sim embed={embed} name="GeometricBars" title="סדרה הנדסית כעמודות" ask="שני איברים קובעים את כל הסדרה. גררו את הראש של $a_1$ ושל $a_2$ וראו מה קורה לשאר."
       stage={
         <Plot x={[-0.15, n + 0.8]} y={[-top * neg, top * pos]} aspect={0.72} label="איברי הסדרה כעמודות" xName="n" yName="">
           {sums && S.map((s, i) => <Bar key={i} x={i + 1} y={s} w={0.86} fill={C.c} opacity={0.3} />)}
@@ -37,10 +38,10 @@ export default function GeometricBars({ initialA = 4, initialQ = 0.75, initialN 
         odd && `המקומות האי־זוגיים הם סדרה הנדסית בפני עצמה, עם מנה $q^2 ${eq(q * q, 4)}$${q < 0 ? ' (ותמיד באותו סימן)' : ''}.`,
       ]} />
       <Controls>
-        <Slider label="$q$" value={q} min={-2} max={2} step={0.05} onChange={setQ} show={fmt(q)} />
-        <Slider label="מספר האיברים $n$" value={n} min={3} max={16} onChange={setN} />
-        <Check label="סכומים חלקיים $S_n$" on={sums} set={setSums} /><Check label="רק המקומות האי־זוגיים" on={odd} set={setOdd} />
-        <Row><Btn onClick={() => { setQ(-0.8); }}>$q=-0.8$</Btn><Btn onClick={() => { setQ(1.4); }}>$q=1.4$</Btn></Row>
+        <Slider k="q" label="$q$" value={q} min={-2} max={2} step={0.05} onChange={setQ} show={fmt(q)} />
+        <Slider k="n" label="מספר האיברים $n$" value={n} min={3} max={16} onChange={setN} />
+        <Check k="sums" label="סכומים חלקיים $S_n$" on={sums} set={setSums} /><Check k="odd" label="רק המקומות האי־זוגיים" on={odd} set={setOdd} />
+        <Row k="presets"><Btn onClick={() => { setQ(-0.8); }}>$q=-0.8$</Btn><Btn onClick={() => { setQ(1.4); }}>$q=1.4$</Btn></Row>
       </Controls>
       <Tasks items={[
         { ask: 'קבעו $q$ כך ש־$a_4=-8a_1$.', ok: Math.abs(q + 2) < 1e-9, why: '$a_4=a_1q^3$, ולכן $q^3=-8$ ו־$q=-2$. במספרים ממשיים יש רק פתרון אחד; במרוכבים יש שלושה.' },

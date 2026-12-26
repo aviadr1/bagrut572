@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { C, Contour, Dot, Handle, Label, Plot, Seg } from '../../lib/plot/Plot';
 import { Btn, Controls, Quiz, Readout, Row, Sim, Slider } from '../../lib/plot/ui';
+import type { Embed } from '../../lib/plot/embed';
 import { add, clamp, contour, cTex, dist, fmt, lerp, p, scale, snap, sub, toP, type P } from '../../lib/plot/math';
 import { describe, implicit, LOCI, sides, type LocusId } from '../../lib/plot/loci';
 
@@ -20,10 +21,10 @@ export function nearest(z: P, segs: [P, P][]): { at: P; d: number } | null {
   for (const [s, e] of segs) { const v = sub(e, s); const L = v.x * v.x + v.y * v.y; const t = L ? clamp(((z.x - s.x) * v.x + (z.y - s.y) * v.y) / L, 0, 1) : 0; const q = lerp(s, e, t); const d = dist(q, z); if (!best || d < best.d) best = { at: q, d }; }
   return best;
 }
-export default function LociExplorer({ initial = 'bisector' as LocusId }: { initial?: LocusId }) {
+export default function LociExplorer({ initial = 'bisector' as LocusId, initialA, initialB, initialK, showShape = false, ...embed }: { initial?: LocusId; initialA?: P; initialB?: P; initialK?: number; showShape?: boolean } & Embed) {
   const [id, setId] = useState<LocusId>(initial); const L = LOCI.find((l) => l.id === id)!;
-  const [a, setA] = useState(L.a); const [b, setB] = useState(L.b); const [k, setK] = useState(L.k?.init ?? 0);
-  const [z, setZ] = useState<P>(p(0.5, 3)); const [on, setOn] = useState(false); const [trail, setTrail] = useState<P[]>([]); const [show, setShow] = useState(false);
+  const [a, setA] = useState(initialA ?? L.a); const [b, setB] = useState(initialB ?? L.b); const [k, setK] = useState(initialK ?? L.k?.init ?? 0);
+  const [z, setZ] = useState<P>(p(0.5, 3)); const [on, setOn] = useState(false); const [trail, setTrail] = useState<P[]>([]); const [show, setShow] = useState(showShape);
   const segs = useMemo(() => pieces(id, a, b, k), [id, a, b, k]); const info = describe(id, a, b, k);
   const [l, r] = sides(id, z, a, b, k); const excluded = id === 'imagratio' && (dist(z, a) < 1e-6 || dist(z, b) < 1e-6);
   const clear = () => { setTrail([]); setOn(false); };
@@ -39,7 +40,7 @@ export default function LociExplorer({ initial = 'bisector' as LocusId }: { init
   const good = on && !excluded; const dg = id === 'ray' ? '^\\circ' : '';
   const opts = info.shape === 'קרן' || info.shape === 'קטע' || info.shape === 'קבוצה ריקה' || info.shape === 'נקודה' ? ['ישר', 'מעגל', info.shape] : ['ישר', 'מעגל', 'אליפסה', 'היפרבולה', 'פרבולה'];
   return (
-    <Sim name="LociExplorer" title="מקומות גאומטריים במישור גאוס" ask="אילו נקודות $z$ מקיימות את התנאי? גררו את $z$: בכל מקום שמתאים נשאר סימן."
+    <Sim embed={embed} name="LociExplorer" title="מקומות גאומטריים במישור גאוס" ask="אילו נקודות $z$ מקיימות את התנאי? גררו את $z$: בכל מקום שמתאים נשאר סימן."
       stage={<>
         <Plot x={[-R, R]} label="מקום גאומטרי במישור גאוס" xName="Re" yName="Im">
           {show && <Contour segs={segs} stroke={C.c} width={3.5} />}
@@ -57,7 +58,7 @@ export default function LociExplorer({ initial = 'bisector' as LocusId }: { init
           <Handle at={z} name="z" label="z" color={good ? C.c : C.fg} r={good ? 10 : 8} step={0.1} onMove={move} />
           {good && <Label at={z} text="=" dx={-5} dy={6} fill={C.bg} size={18} />}
         </Plot>
-        <Row>{LOCI.map((o) => <Btn key={o.id} on={o.id === id} onClick={() => choose(o.id)}>{o.chip}</Btn>)}</Row>
+        <Row k="locus">{LOCI.map((o) => <Btn key={o.id} on={o.id === id} onClick={() => choose(o.id)}>{o.chip}</Btn>)}</Row>
       </>}>
       <Readout lines={[
         `$z\\approx${cTex(z)}$`,
@@ -67,8 +68,8 @@ export default function LociExplorer({ initial = 'bisector' as LocusId }: { init
         show && `**${info.shape}**: ${info.note}`, show && `$${info.tex}$`,
       ]} />
       <Controls>
-        {L.k && <Slider label={`$${L.k.name}$`} value={k} min={L.k.min} max={L.k.max} step={L.k.step} onChange={setK} show={fmt(k) + dg} />}
-        <Row><Btn primary onClick={() => setShow(!show)}>{show ? 'הסתירו את הצורה' : 'הראו את כל הנקודות'}</Btn><Btn onClick={clear}>נקו סימנים</Btn></Row>
+        {L.k && <Slider k="k" label={`$${L.k.name}$`} value={k} min={L.k.min} max={L.k.max} step={L.k.step} onChange={setK} show={fmt(k) + dg} />}
+        <Row k="show"><Btn primary onClick={() => setShow(!show)}>{show ? 'הסתירו את הצורה' : 'הראו את כל הנקודות'}</Btn><Btn onClick={clear}>נקו סימנים</Btn></Row>
       </Controls>
       <Quiz key={`${id}${info.shape}`} ask={`סמנו כמה נקודות שמקיימות את ${L.chip}. איזו צורה מתקבלת?`} options={opts} answer={info.shape} why={info.note} onAnswer={() => setShow(true)} />
     </Sim>

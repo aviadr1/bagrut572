@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Arrow, C, Dot, Label, Poly, Seg } from '../../lib/plot/Plot';
 import { Btn, Check, Controls, Pick, Readout, Row, Sim, Slider, Tasks } from '../../lib/plot/ui';
+import type { Embed } from '../../lib/plot/embed';
 import { arc3, corner3, Scene, useView, type Proj } from '../../lib/plot/Scene';
 import { eq, fmt, linePlane, near, sgn, toViewer, v3, type V3 } from '../../lib/plot/math';
 
@@ -15,8 +16,8 @@ function clip(A: V3, u: V3): [number, number] | null {
   for (let i = 0; i < 3; i++) { if (Math.abs(u[i]) < 1e-9) { if (Math.abs(A[i]) > B) return null; continue; } const s = (-B - A[i]) / u[i]; const t = (B - A[i]) / u[i]; lo = Math.max(lo, Math.min(s, t)); hi = Math.min(hi, Math.max(s, t)); }
   return lo < hi ? [lo, hi] : null;
 }
-export default function PlaneLine3D() {
-  const [pid, setPid] = useState<PId>('a'); const [u, setU] = useState<V3>([1, 2, -3]); const [h, setH] = useState(2); const [normal, setNormal] = useState(true); const [ang, setAng] = useState(true); const [view, setView] = useView(-35, 24);
+export default function PlaneLine3D({ initialPlane = 'a', initialU = [1, 2, -3], initialHeight = 2, showNormal = true, showAngle = true, ...embed }: { initialPlane?: PId; initialU?: V3; initialHeight?: number; showNormal?: boolean; showAngle?: boolean } & Embed) {
+  const [pid, setPid] = useState<PId>(initialPlane); const [u, setU] = useState<V3>(initialU); const [h, setH] = useState(initialHeight); const [normal, setNormal] = useState(showNormal); const [ang, setAng] = useState(showAngle); const [view, setView] = useView(-35, 24);
   const { n, d } = PLANES[pid]; const A: V3 = [1, 0, h]; const res = linePlane(A, u, n, d); const eye = toViewer(view.yaw, view.pitch);
   const N = v3.mul(n, 1 / v3.len(n)); const c0 = v3.mul(n, -d / v3.dot(n, n)); const e1r = Math.abs(N[2]) > 0.9 ? ([1, 0, 0] as V3) : v3.cross([0, 0, 1], N); const e1 = v3.mul(e1r, 1 / v3.len(e1r)); const e2 = v3.cross(N, e1); const S = 3.6;
   const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => v3.add(c0, v3.add(v3.mul(e1, i * S), v3.mul(e2, j * S))));
@@ -31,7 +32,7 @@ export default function PlaneLine3D() {
   const setK = (i: number, k: number) => { const w = [...u] as V3; w[i] = k; setU(w); };
   const cross = res.kind === 'meet' && near(res.angle, 90, 1e-4);
   return (
-    <Sim name="PlaneLine3D" title="ישר ומישור במרחב" ask="ישר חותך את המישור, מקביל לו או מוכל בו. איך מגלים את זה מהמספרים בלבד?"
+    <Sim embed={embed} name="PlaneLine3D" title="ישר ומישור במרחב" ask="ישר חותך את המישור, מקביל לו או מוכל בו. איך מגלים את זה מהמספרים בלבד?"
       stage={
         <Scene half={5.2} view={view} setView={setView} centre={[0, 0, 0.4]} label="ישר ומישור במערכת צירים במרחב" aspect={0.92}>{(pr) => <>
           {(['x', 'y', 'z'] as const).map((l, i) => { const e = [0, 0, 0] as V3; e[i] = 4.4; return <g key={l}><Arrow a={pr([0, 0, 0])} b={pr(e)} stroke={C.axis} width={1.5} head={7} /><Label at={pr(e)} text={l} dx={6} dy={-4} fill={C.muted} /></g>; })}
@@ -54,11 +55,11 @@ export default function PlaneLine3D() {
         res.kind === 'inside' && '$\\underline u\\perp\\underline n$ וגם $A$ מקיימת את משוואת המישור: הישר **מוכל** במישור.',
       ]} />
       <Controls>
-        <Pick label="מישור:" value={pid} onChange={setPid} options={(Object.keys(PLANES) as PId[]).map((k) => [k, `$${planeTex(PLANES[k].n, PLANES[k].d)}$`] as const)} />
-        {[0, 1, 2].map((i) => <Slider key={i} label={`רכיב $${'xyz'[i]}$ של $\\underline u$`} value={u[i]} min={-3} max={3} onChange={(k) => setK(i, k)} />)}
-        <Slider label="גובה הנקודה $A(1,0,z)$" value={h} min={-3} max={4} step={0.5} onChange={setH} show={fmt(h)} />
-        <Check label="הנורמל $\underline n$" on={normal} set={setNormal} /><Check label="הזווית והיטל הישר על המישור" on={ang} set={setAng} />
-        <Row label="מבט:"><Btn onClick={() => setView({ yaw: -35, pitch: 24 })}>רגיל</Btn><Btn onClick={() => setView({ yaw: (Math.atan2(-n[1], n[0]) * 180) / Math.PI, pitch: 0 })}>לאורך המישור</Btn></Row>
+        <Pick k="plane" label="מישור:" value={pid} onChange={setPid} options={(Object.keys(PLANES) as PId[]).map((k) => [k, `$${planeTex(PLANES[k].n, PLANES[k].d)}$`] as const)} />
+        {[0, 1, 2].map((i) => <Slider k={`u${i + 1}`} key={i} label={`רכיב $${'xyz'[i]}$ של $\\underline u$`} value={u[i]} min={-3} max={3} onChange={(k) => setK(i, k)} />)}
+        <Slider k="A" label="גובה הנקודה $A(1,0,z)$" value={h} min={-3} max={4} step={0.5} onChange={setH} show={fmt(h)} />
+        <Check k="normal" label="הנורמל $\underline n$" on={normal} set={setNormal} /><Check k="angle" label="הזווית והיטל הישר על המישור" on={ang} set={setAng} />
+        <Row k="view" label="מבט:"><Btn onClick={() => setView({ yaw: -35, pitch: 24 })}>רגיל</Btn><Btn onClick={() => setView({ yaw: (Math.atan2(-n[1], n[0]) * 180) / Math.PI, pitch: 0 })}>לאורך המישור</Btn></Row>
       </Controls>
       <Tasks items={[
         { ask: 'במישור $2x+y+2z-4=0$: מצאו כיוון $\\underline u$ שעבורו הישר **מקביל** למישור ואינו מוכל בו.', ok: pid === 'a' && res.kind === 'parallel', why: 'צריך $\\underline n\\cdot\\underline u=2u_1+u_2+2u_3=0$, למשל $(1,-2,0)$ או $(1,0,-1)$. בנוסף, $A$ לא על המישור.' },

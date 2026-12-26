@@ -1,0 +1,60 @@
+# Simulations: props for embedding in units
+
+Every simulation works without props. In a short unit, keep one idea on screen: preset the values, keep one or two controls, and write your own challenge.
+
+```mdx
+import GeometricSpiral from '../../../../components/sims/GeometricSpiral';
+
+<GeometricSpiral client:visible initialQ={{ r: 1, deg: 72 }} initialN={6} controls={['n']} move={[]}
+  lines={[1, 4]} ask="כמה איברים שונים יש בסדרה?"
+  challenge="הגדילו את $n$. מאיזה איבר הסדרה מתחילה לחזור על עצמה?" answer="$z_6=z_1$, כי $q^5=1$." />
+```
+
+In MDX attributes, write a string that contains a backslash as `` challenge={String.raw`$\frac12$`} ``.
+
+## Props of every simulation
+
+| Prop | Type | Meaning |
+|---|---|---|
+| `ask` | string | Replaces the opening question. `$math$` and `**bold**` work. |
+| `controls` | string[] | Ids of the controls to keep. `[]` hides all of them. |
+| `move` | string[] | Points that can be dragged. The rest are drawn as fixed points. `[]` fixes all of them. The `dial` is a control, not a point. |
+| `lines` | number[] | Readout lines to keep, counted from 1 (tables below). `[]` hides the readout. |
+| `tasks` | number[] | Built-in challenges to keep, counted from 1. `[]` hides the challenges and the built-in quiz. |
+| `challenge` | string | Your own challenge, shown instead of the built-in ones. It is not checked automatically. |
+| `answer` | string | Answer to `challenge`, behind a button. |
+
+Polar values are `{ r: 2, deg: 60 }` (whole degrees keep the exact statements such as "real" and "polygon"). Points are `{ x: 1, y: 2 }`.
+
+## Props of each simulation
+
+| Simulation | Own props (default) | `controls` | `move` | `lines` |
+|---|---|---|---|---|
+| GeometricSpiral | `initialZ1` {r:2,deg:30}, `initialQ` {r:0.85,deg:30}, `initialN` 14, `showTriangles` true, `showAxisMarks` true | dial, r, arg, n, presets, triangles, axes | z1 | 1 values, 2 formula, 3 formula with numbers, 4 kind of sequence, 5 similar triangles, 6 congruent triangles, 7 real / imaginary terms |
+| ComplexSumPath | `initialA` {x:1.5,y:0}, `initialQ` {r:0.8,deg:50}, `initialN` 5, `showCentre` true | play, n, dial, r, arg, presets, centre | a1 | 1 values, 2 S_n, 3 convergence, 4 closed path |
+| ComplexMultiply | `initialZ` {x:2,y:1}, `initialW` {x:1,y:1}, `showGrid` true | play, progress, grid | z, w | 1 values, 2 modulus, 3 argument, 4 similar triangles |
+| DeMoivre | `initialZ` {r:1.1,deg:40}, `initialN` 3 | play, n, r, arg, presets | z | 1 z, 2 z^n polar, 3 full turns, 4 z^n algebraic |
+| RootsOfUnity | `initialW` {r:1,deg:90}, `initialN` 3, `initialView` 'search' / 'seq' / 'sum' | view, n, arg, presets | w, z | 1 values, 2 z^n, 3 found, 4 formula, 5 sequence, 6 sum, 7 radius |
+| GaussPlane | `initialZ` {x:3,y:2}, `showConj` true, `showNeg` false, `showInv` false | conj, neg, inv, fine | z | 1 Re and Im, 2 modulus, 3 polar form, 4 calculator warning, 5 conjugate, 6 negative, 7 inverse |
+| LociExplorer | `initial` (ids below), `initialA`, `initialB` points, `initialK`, `showShape` false | locus, k, show | a, b, z | 1 z, 2 left side, 3 right side, 4 verdict, 5 shape, 6 equation |
+| GeometricBars | `initialA` 4, `initialQ` 0.75, `initialN` 8, `showSums` false, `showOdd` false | q, n, sums, odd, presets | a1, a2 | 1 formula, 2 a_n and S_n, 3 behaviour, 4 sign, 5 odd places |
+| InfiniteSquares | `initialMode` 'cut' / 'row', `initialQ` 0.5, `initialN` 3 | mode, n, q, play, line | q | 1 setup, 2 partial sum (row: S), 3 limit (row: areas) |
+| DotProduct | `initialU` {x:4,y:2}, `initialV` {x:1,y:3}, `showLevel` true | level | u, v | 1 vectors, 2 product, 3 projection, 4 angle, 5 meaning |
+| VectorAdd3D | `initialGoal` 'M' / 'K' / 'P' / 'MN', `initialCoef` [0.5,0.25,0], `initialShape` 'box' / 'skew' | goal, u, v, w, shape, view | u, v, w | 1 basis, 2 definition, 3 your path, 4 verdict |
+| PlaneLine3D | `initialPlane` 'a' (2x+y+2z-4=0) / 'b' (x+z-2=0) / 'c' (z-1=0), `initialU` [1,2,-3], `initialHeight` 2, `showNormal` true, `showAngle` true | plane, u1, u2, u3, A, normal, angle, view | (rotate only) | 1 plane, 2 line, 3 n·u, 4 intersection, 5 angle, 6 parallel, 7 contained |
+| SolidAngles | `initial` 'pyramid' / 'box' / 'prism', `initialAngle` (below), `initialA` 6, `initialB` 8, `initialH` 7, `showTriangle` true | solid, angle, a, b, h, triangle | (rotate only) | 1 base of the prism, 2 where the angle is, 3 calculation |
+| ConicExplorer | `initial` 'circle' / 'parabola' / 'ellipse' / 'hyperbola', `initialA`, `initialB`, `initialP` 2, `initialR` 4, `initialCentre` {x:1,y:-1}, `showTangent` true | kind, r, p, a, b, tangent | M, O (circle centre) | 1 equation, then the rest in order |
+| LocusBuilder | `initial` 'mid' / 'direct' / 'fold' / 'press', `initialA` {x:5,y:1}, `initialK` (c, p or ratio), `showSolution` false | kind, play, c, p, ratio | M, A, F2 | 1 definition, 2-4 distances, 5+ derivation |
+| ExpLogGraph | `initialB` 2 (2.7 is read as e), `initialX` 1.5, `showLog` false, `showTangent` true | b, tangent, log, presets | b, P | 1 function, 2 slope at 0, 3 derivative at P, 4 mirror point, 5 base 1 |
+| DerivativeLink | `initial` 'xe' / 'gauss' / 'lnx' / 'x2e' / 'xln', `initialMode` 'read' / 'quiz', `initialX` 0.4 | mode, f | x | 1 formulas, 2 values, 3 f' and f, 4 f'' and f |
+| AreaIntegral | `initial` 'inv' / 'exp' / 'exp2' / 'odd', `initialA`, `initialB`, `initialN` 6, `showRects` true | f, n, rects | a, b | 1 integral, 2 rectangles, 3 area |
+| GrowthDecay | `initialM` 80, `initialRate` -20 (percent per unit), `initialT` 1 | rate, M0, t, presets | M0, t | 1 rate, 2 formula, 3 M(t), 4 T, 5 meaning |
+| TransformLab | `initial` 'exp' / 'ln' / 'xe', `initialT` e.g. {h:2, k:-1, a:1, flip:false, abs:'none'/'out'/'in'}, `initialGoal` 1, `showGoal` true | f, h, k, a, flip, abs, goal, goalOn | graph | 1 formula, 2 operations, 3 horizontal asymptote, 4 domain |
+
+LociExplorer ids: `circle`, `bisector`, `apollonius`, `ellipse`, `hyperbola`, `parabola`, `re`, `im`, `zzbar`, `resq`, `imagratio`, `ray`. The built-in quiz of LociExplorer, LocusBuilder and DerivativeLink (mode `quiz`) opens the answer when it is solved.
+
+SolidAngles angles: pyramid `edge`, `face`; box `diag`, `plane`, `side`; prism `diag`, `plane`, `side`.
+
+## Changing a simulation
+
+Shared code is in `src/lib/plot`: `math.ts` and `functions.ts` (pure, tested), `Plot.tsx` (axes, marks, draggable `Handle`), `Scene.tsx` (rotatable 3D), `ui.tsx` (frame, sliders, challenges). Gallery text is in `src/lib/plot/registry.ts`. To check in a real browser: build, serve on port 4602, then `uv run --with playwright python scripts/verify/sims.py --shots`.

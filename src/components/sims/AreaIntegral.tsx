@@ -1,16 +1,17 @@
 import { useState } from 'react';
 import { C, Fill, Fn, Handle, Plot, Poly } from '../../lib/plot/Plot';
 import { Check, Controls, Pick, Readout, Sim, Slider, Tasks } from '../../lib/plot/ui';
+import type { Embed } from '../../lib/plot/embed';
 import { clamp, eq, fmt, near, p, riemann, snap } from '../../lib/plot/math';
 import { INTEGRANDS, trueArea } from '../../lib/plot/functions';
 
 const LN2 = Math.log(2); const name = (v: number) => (near(v, Math.E) ? 'e' : near(v, LN2) ? '\\ln2' : fmt(v));
-export default function AreaIntegral({ initial = 'inv' }: { initial?: string }) {
-  const [id, setId] = useState(initial); const g = INTEGRANDS.find((q) => q.id === id) ?? INTEGRANDS[0]; const [a, setA] = useState(g.a); const [b, setB] = useState(g.b); const [n, setN] = useState(6); const [rect, setRect] = useState(true);
+export default function AreaIntegral({ initial = 'inv', initialA, initialB, initialN = 6, showRects = true, ...embed }: { initial?: string; initialA?: number; initialB?: number; initialN?: number; showRects?: boolean } & Embed) {
+  const [id, setId] = useState(initial); const g = INTEGRANDS.find((q) => q.id === id) ?? INTEGRANDS[0]; const [a, setA] = useState(initialA ?? g.a); const [b, setB] = useState(initialB ?? g.b); const [n, setN] = useState(initialN); const [rect, setRect] = useState(showRects);
   const mag = (v: number) => g.magnets.find((m) => Math.abs(m - v) < 0.035) ?? snap(v, 0.05); const lim = g.x[1] - 0.1;
   const moveA = (v: number) => setA(clamp(mag(v), g.min, b)); const moveB = (v: number) => setB(clamp(mag(v), a, lim)); const I = g.F(b) - g.F(a); const area = trueArea(g, a, b); const sum = riemann(g.f, a, b, n); const cuts = [a, ...g.zeros.filter((z) => z > a && z < b), b]; const mixed = Math.abs(area - Math.abs(I)) > 1e-9; const h = (b - a) / n;
   return (
-    <Sim name="AreaIntegral" title="אינטגרל מסוים כשטח" ask="מלבנים צרים מתקרבים לשטח. איך פונקציה קדומה נותנת אותו מיד, ומתי התוצאה **אינה** השטח?"
+    <Sim embed={embed} name="AreaIntegral" title="אינטגרל מסוים כשטח" ask="מלבנים צרים מתקרבים לשטח. איך פונקציה קדומה נותנת אותו מיד, ומתי התוצאה **אינה** השטח?"
       stage={
         <Plot x={g.x} y={g.y} aspect={0.8} label="שטח מתחת לגרף">
           {cuts.slice(1).map((c, i) => <Fill key={i} f={g.f} a={cuts[i]} b={c} fill={g.f((cuts[i] + c) / 2) >= 0 ? C.a : C.d} opacity={rect ? 0.14 : 0.3} />)}
@@ -20,13 +21,13 @@ export default function AreaIntegral({ initial = 'inv' }: { initial?: string }) 
           <Handle at={p(b, 0)} name="b" label="b" color={C.c} ldy={26} ldx={12} onMove={(q) => moveB(q.x)} onArrow={(dx, dy) => moveB(snap(b + (dx + dy) * 0.05, 0.05))} />
         </Plot>
       }>
-      <Pick label="$f(x)=$" value={id} onChange={(v) => { const q = INTEGRANDS.find((z) => z.id === v)!; setId(v); setA(q.a); setB(q.b); }} options={INTEGRANDS.map((q) => [q.id, `$${q.tex}$`] as const)} />
+      <Pick k="f" label="הפונקציה:" value={id} onChange={(v) => { const q = INTEGRANDS.find((z) => z.id === v)!; setId(v); setA(q.a); setB(q.b); }} options={INTEGRANDS.map((q) => [q.id, `$${q.tex}$`] as const)} />
       <Readout lines={[
         `$\\displaystyle\\int_{${name(a)}}^{${name(b)}} ${g.tex}\\,dx=\\Big[${g.Ftex}\\Big]_{${name(a)}}^{${name(b)}} ${eq(I, 4)}$`,
         rect && `סכום $${n}$ מלבנים: $${fmt(sum, 4)}$, הפרש $${fmt(Math.abs(sum - I), 4)}$`,
         a === b ? 'הגבולות שווים, ולכן האינטגרל $0$.' : mixed ? `**הגרף חוצה את הציר.** השטח הגאומטרי הוא $${fmt(area, 4)}$: מפצלים ב־$x=${g.zeros.map(name).join(',')}$ ומחברים ערכים מוחלטים.` : I < 0 ? `כל השטח מתחת לציר: האינטגרל שלילי, והשטח הוא $${fmt(area, 4)}$.` : 'הגרף מעל הציר בכל הקטע, ולכן האינטגרל הוא השטח.',
       ]} />
-      <Controls><Slider label="מספר המלבנים" value={n} min={1} max={80} onChange={setN} /><Check label="הראו מלבנים" on={rect} set={setRect} /></Controls>
+      <Controls><Slider k="n" label="מספר המלבנים" value={n} min={1} max={80} onChange={setN} /><Check k="rects" label="הראו מלבנים" on={rect} set={setRect} /></Controls>
       <Tasks key={id} items={{
         inv: [{ ask: 'קבעו $a=1$ וגררו את $b$ עד שהשטח מתחת ל־$\\frac1x$ יהיה בדיוק $1$.', ok: near(a, 1) && near(b, Math.E), why: '$\\int_1^b\\frac1x\\,dx=\\ln b=1$, ולכן $b=e$. זו דרך נוספת לפגוש את $e$.' }, { ask: 'השטח מ־$1$ עד $2$ הוא $\\ln2$. מצאו קטע אחר, שמתחיל ב־$a=2$, עם אותו שטח.', ok: near(a, 2) && near(b, 4), why: '$\\ln4-\\ln2=\\ln\\frac42=\\ln2$. השטח תלוי רק ביחס $\\frac ba$.' }],
         exp: [{ ask: 'קבעו $b=0$ וגררו את $a$ שמאלה ככל האפשר. לאיזה מספר מתקרב השטח?', ok: near(b, 0) && a <= -2.9, why: '$1-e^a$ מתקרב ל־$1$, כי $e^a\\to0$. שטח שנמשך בלי סוף יכול להיות סופי.' }],

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Arc, C, Dot, Handle, Label, Plot, Poly, Ring, Seg } from '../../lib/plot/Plot';
 import { Btn, Check, Controls, Readout, Row, Sim, Tasks } from '../../lib/plot/ui';
+import type { Embed } from '../../lib/plot/embed';
 import { abs, argDeg, cEq, clamp, conj, cTex, eq, fmt, inv, near, p, scale, snap, type P } from '../../lib/plot/math';
 
 const O = p(0, 0);
@@ -9,12 +10,12 @@ const modTex = (z: P) => { const m = z.x * z.x + z.y * z.y; const r = Math.sqrt(
 const par = (n: number) => (n < 0 ? `(${fmt(n)})` : fmt(n));
 const quad = (z: P) => (near(z.x, 0) || near(z.y, 0) ? 'על ציר' : z.x > 0 ? (z.y > 0 ? 'ברביע הראשון' : 'ברביע הרביעי') : z.y > 0 ? 'ברביע השני' : 'ברביע השלישי');
 
-export default function GaussPlane({ initialZ = p(3, 2) }: { initialZ?: P }) {
-  const [z, setZ] = useState(initialZ); const [on, setOn] = useState({ conj: true, neg: false, inv: false }); const [fine, setFine] = useState(false);
+export default function GaussPlane({ initialZ = p(3, 2), showConj = true, showNeg = false, showInv = false, ...embed }: { initialZ?: P; showConj?: boolean; showNeg?: boolean; showInv?: boolean } & Embed) {
+  const [z, setZ] = useState(initialZ); const [on, setOn] = useState({ conj: showConj, neg: showNeg, inv: showInv }); const [fine, setFine] = useState(false);
   const st = fine ? 0.1 : 0.5; const r = abs(z); const t = argDeg(z); const iz = inv(z); const M = 5.4; const naive = z.x !== 0 ? (Math.atan(z.y / z.x) * 180) / Math.PI : null;
   const others: [boolean, P | null, string, string][] = [[on.conj, conj(z), '\\bar{z}', C.b], [on.neg, scale(z, -1), '\u2212z', C.d], [on.inv, iz, '1/z', C.c]];
   return (
-    <Sim name="GaussPlane" title="מישור גאוס" ask="אותה נקודה, שני תיאורים: צעדים על הצירים ($a+bi$), או מרחק וכיוון ($r\,\text{cis}\,\theta$). גררו את $z$ והשוו."
+    <Sim embed={embed} name="GaussPlane" title="מישור גאוס" ask="אותה נקודה, שני תיאורים: צעדים על הצירים ($a+bi$), או מרחק וכיוון ($r\,\text{cis}\,\theta$). גררו את $z$ והשוו."
       stage={
         <Plot x={[-M, M]} label="המספר z במישור גאוס" xName="Re" yName="Im">
           <Ring at={O} r={r} stroke={C.a} width={1} dash="3 5" />
@@ -40,10 +41,10 @@ export default function GaussPlane({ initialZ = p(3, 2) }: { initialZ?: P }) {
         on.inv && (iz ? `$\\frac1z=\\frac{\\overline z}{|z|^2} ${cEq(iz)}$: אותו כיוון כמו $\\overline z$, מודול $\\frac1r$.` : 'ל־$0$ אין הופכי.'),
       ]} />
       <Controls>
-        <Check label="הצמוד $\overline z$" on={on.conj} set={(v) => setOn({ ...on, conj: v })} />
-        <Check label="הנגדי $-z$" on={on.neg} set={(v) => setOn({ ...on, neg: v })} />
-        <Check label="ההופכי $\frac1z$" on={on.inv} set={(v) => setOn({ ...on, inv: v })} />
-        <Row><Btn on={fine} onClick={() => setFine(!fine)}>תנועה עדינה</Btn></Row>
+        <Check k="conj" label="הצמוד $\overline z$" on={on.conj} set={(v) => setOn({ ...on, conj: v })} />
+        <Check k="neg" label="הנגדי $-z$" on={on.neg} set={(v) => setOn({ ...on, neg: v })} />
+        <Check k="inv" label="ההופכי $\frac1z$" on={on.inv} set={(v) => setOn({ ...on, inv: v })} />
+        <Row k="fine"><Btn on={fine} onClick={() => setFine(!fine)}>תנועה עדינה</Btn></Row>
       </Controls>
       <Tasks items={[
         { ask: 'מצאו $z$ שאינו על הצירים, עם $|z|=5$.', ok: near(r, 5) && !near(z.x, 0) && !near(z.y, 0), why: 'צריך $a^2+b^2=25$, למשל $3+4i$ או $-4+3i$. כל המספרים עם $|z|=5$ נמצאים על מעגל ברדיוס $5$.' },

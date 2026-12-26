@@ -54,6 +54,30 @@ with sync_playwright() as pw:
         for i in range(s.locator("input[type=checkbox]").count()): s.locator("input[type=checkbox]").nth(i).click(); scan(page, s, "checkbox"); 
         print("ok" if not any(n in z for z in bad) else "--", n, "buttons", nb)
     if log: fail("console:", *dict.fromkeys(log))
+    if not a.only:
+        import math
+        # Solve "find all the roots" by dragging z, as a student would.
+        s = ready(page := new(1280), "RootsOfUnity"); box = s.locator(".sim-plot svg").first.bounding_box(); u = box["width"] / 4.6; cx, cy = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        for deg in (30, 150, 270):
+            c = s.locator('[data-handle="z"] circle').first.bounding_box(); page.mouse.move(c["x"] + c["width"] / 2, c["y"] + c["height"] / 2); page.mouse.down(); page.mouse.move(cx + u * math.cos(math.radians(deg)), cy - u * math.sin(math.radians(deg)), steps=8); page.mouse.up()
+        page.wait_for_timeout(200)
+        if not s.locator(".sim-try-ok").count(): fail("RootsOfUnity: dragging to the three roots does not solve the challenge")
+        # Touch: a swipe on the background scrolls the page, a swipe on a point moves the point and nothing else.
+        page = new(390, 844, has_touch=True, is_mobile=True); s = ready(page, "GaussPlane"); cdp = page.context.new_cdp_session(page)
+        page.evaluate("document.documentElement.style.scrollBehavior='auto'"); s.evaluate("e=>window.scrollBy(0,e.getBoundingClientRect().top-90)"); page.wait_for_timeout(300)
+        def swipe(x, y, dx, dy):
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+            for i in range(1, 11): cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x + dx * i / 10, "y": y + dy * i / 10}]}); page.wait_for_timeout(20)
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}); page.wait_for_timeout(400)
+        c = s.locator('[data-handle="z"] circle').first.bounding_box(); y0 = page.evaluate("scrollY"); t0 = s.locator('[data-handle="z"]').get_attribute("aria-valuetext"); swipe(c["x"] + c["width"] / 2, c["y"] + c["height"] / 2, -60, 70)
+        if abs(page.evaluate("scrollY") - y0) > 2: fail("touch drag on a point scrolls the page")
+        if s.locator('[data-handle="z"]').get_attribute("aria-valuetext") == t0: fail("touch drag does not move the point")
+        g = s.locator(".sim-plot svg").first.bounding_box(); swipe(g["x"] + 40, g["y"] + g["height"] - 40, 0, -150)
+        if abs(page.evaluate("scrollY") - y0) < 50: fail("a swipe on the plot background does not scroll the page")
+        # Reduced motion: playing jumps straight to the end.
+        page = new(1280, reduced_motion="reduce"); s = ready(page, "DeMoivre"); s.locator(".btn-primary").click(); page.wait_for_timeout(60)
+        if "עצרו" in s.locator(".btn-primary").inner_text(): fail("animation runs with reduced motion")
+        print("interaction checks done")
     for w in (340, 390, 1280):
         for scheme in ("light", "dark"):
             if w == 340 and scheme == "dark": continue

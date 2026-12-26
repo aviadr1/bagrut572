@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
 import { clamp, type P, p } from './math';
 import { useWidth } from './hooks';
+import { useEmbed } from './embed';
 
 export const C = {
   a: 'var(--plot-1, var(--accent))', b: 'var(--plot-2, var(--accent-2))', c: 'var(--plot-3, var(--accent-3))',
@@ -152,13 +153,16 @@ export interface HandleProps {
   at: P; onMove: (q: P) => void; name: string; valueText?: string; color?: string; step?: number; r?: number;
   /** Custom arrow-key behaviour, e.g. rotate/stretch for polar handles. */
   onArrow?: (dx: number, dy: number) => void; onStart?: () => void; onEnd?: () => void; label?: string; ldx?: number; ldy?: number; square?: boolean;
+  /** Id for the `move` prop when it differs from `name`. */ k?: string;
 }
 /** Draggable point: mouse, touch (without trapping page scroll elsewhere) and arrow keys. */
-export function Handle({ at, onMove, name, valueText, color = C.a, step = 0.5, r = 8, onArrow, onStart, onEnd, label, ldx = 13, ldy = -12, square }: HandleProps) {
+export function Handle({ at, onMove, name, valueText, color = C.a, step = 0.5, r = 8, onArrow, onStart, onEnd, label, ldx = 13, ldy = -12, square, k: kid }: HandleProps) {
+  const { move } = useEmbed(); const locked = !!move && !move.includes(kid ?? name);
   const c = usePlot(); const g = useRef<SVGGElement>(null); const off = useRef<{ x: number; y: number } | null>(null);
-  useEffect(() => { const el = g.current; if (!el) return; const stop = (e: TouchEvent) => e.preventDefault(); el.addEventListener('touchstart', stop, { passive: false }); return () => el.removeEventListener('touchstart', stop); }, []);
+  useEffect(() => { const el = g.current; if (!el) return; const stop = (e: TouchEvent) => e.preventDefault(); el.addEventListener('touchstart', stop, { passive: false }); return () => el.removeEventListener('touchstart', stop); }, [locked]);
   // A handle that would leave the picture is parked on its edge so it can always be grabbed.
   const X = clamp(c.X(at.x), 6, c.w - 6); const Y = clamp(c.Y(at.y), 6, c.h - 6);
+  if (locked) return <g>{square ? <rect x={px(c.X(at.x) - 5)} y={px(c.Y(at.y) - 5)} width="10" height="10" rx="2" fill={color} /> : <circle cx={px(c.X(at.x))} cy={px(c.Y(at.y))} r="5.5" fill={color} stroke={C.bg} strokeWidth="1.5" />}{label && <Label at={at} text={label} dx={ldx} dy={ldy} fill={color} size={18} />}</g>;
   const loc = (e: React.PointerEvent) => { const b = g.current!.ownerSVGElement!.getBoundingClientRect(); const k = c.w / b.width; return { x: (e.clientX - b.left) * k, y: (e.clientY - b.top) * k }; };
   const end = () => { if (off.current) { off.current = null; onEnd?.(); } };
   return (

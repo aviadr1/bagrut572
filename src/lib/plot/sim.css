@@ -48,3 +48,6 @@
 .sim-try-nav button[aria-current] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 .sim-try-why { animation: sim-in .25s ease-out; }
 @keyframes sim-in { from { opacity: 0; translate: 0 4px; } }
+.sim .sim-panel .sim-controls:empty { display: none; }
+/* Narrow embeds: with nothing in the side panel the picture takes the whole width. */
+.sim-layout:not(:has(.sim-panel > :not(.sim-controls:empty))) { grid-template-columns: minmax(0, 1fr); }
