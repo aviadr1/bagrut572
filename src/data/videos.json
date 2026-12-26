@@ -2741,7 +2741,7 @@
       "vectors/01-geometric-vectors/06-line-meets-plane"
     ],
     "minutes": 7,
-    "why": "סרטון שמוקדש לווקטורים שסופם על מישור או בתוך טטראדר, הרעיון שעליו נשען חיתוך עם מישור."
+    "why": "מתי נקודה נמצאת במישור $ABC$: סכום שלושת המקדמים הוא 1. ומתי היא בתוך הטטראדר."
   },
   {
     "youtubeId": "w4_1dUTfW3o",
@@ -2828,7 +2828,22 @@
       "vectors/02-dot-product/02-length"
     ],
     "minutes": 5,
-    "why": "חמש דקות שמוקדשות לאורך של וקטור, מסדרת הווקטורים של רגב."
+    "why": "חמש דקות: מעלים את הווקטור בריבוע, פותחים סוגריים כולל המכפלה המעורבת, ומוציאים שורש."
+  },
+  {
+    "youtubeId": "Ju3867TLuvQ",
+    "title": "אורך של וקטור בפירמידה | קורס וקטורים 4 יחידות - שיעור 16 | בגרות 472",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/02-length"
+    ],
+    "minutes": 6,
+    "why": "פירמידה מבגרות 472 קיץ 2023: מביעים וקטור לפי הבסיס וכופלים אותו בעצמו כדי למצוא את אורכו."
   },
   {
     "youtubeId": "LPb6jv1gYOI",
@@ -3765,22 +3780,6 @@
     "why": "השיטה המלאה: בודקים שהישרים מצטלבים, בונים מישור שמכיל אחד ומקביל לשני, ומחשבים מרחק נקודה ממישור."
   },
   {
-    "youtubeId": "4ad9oqD_n_I",
-    "title": "🎓 פתרון בגרות 572 | גבע דוגמה 6 שאלה 2 | וקטורים.",
-    "channel": "עובד לב ארי",
-    "lang": "he",
-    "topic": "vectors",
-    "lessons": [
-      "vectors/05-distances"
-    ],
-    "units": [
-      "vectors/05-distances/07-solid-from-equations"
-    ],
-    "minutes": 30,
-    "start": 240,
-    "why": "פירמידה שנתונה בעזרת מישור: חותכים את המישור עם הצירים כדי למצוא קודקודים, וממשיכים לזווית וליחס נפחים."
-  },
-  {
     "youtubeId": "tWhvYhva7wc",
     "title": "✏️פתרון בגרות 572 חורף 2025 שאלה 2-הוקטור האלגברי.",
     "channel": "עובד לב ארי",
@@ -3795,6 +3794,22 @@
     ],
     "minutes": 31,
     "why": "בגרות 572 חורף 2025: מוצאים את קודקוד הפירמידה, נקודה על ישר ובסוף נפח."
+  },
+  {
+    "youtubeId": "4ad9oqD_n_I",
+    "title": "🎓 פתרון בגרות 572 | גבע דוגמה 6 שאלה 2 | וקטורים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "units": [
+      "vectors/05-distances/07-solid-from-equations"
+    ],
+    "minutes": 30,
+    "start": 240,
+    "why": "פירמידה שנתונה בעזרת מישור: חותכים את המישור עם הצירים כדי למצוא קודקודים, וממשיכים לזווית וליחס נפחים."
   },
   {
     "youtubeId": "M9vMWvDm034",
@@ -4291,6 +4306,19 @@
     "why": "פתרון בגרות 572 קיץ 2026 מועד ב: ישר, משיק ומעגל עם פרמטר, ושתי דרכים לסעיף האחרון."
   },
   {
+    "youtubeId": "32_qQcuNLvM",
+    "title": "Ellipses Explained: The String Trick, Foci & a Solved Example!",
+    "channel": "Renee's Math Classroom - Calculus & Algebra",
+    "lang": "en",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [],
+    "minutes": 5,
+    "why": "באנגלית: ההגדרה דרך תרגיל החוט, ואחריה קריאת מוקדים, קודקודים וצירים מהמשוואה."
+  },
+  {
     "youtubeId": "0maahsJQOJE",
     "title": "Ellipse (string and optical properties)",
     "channel": "Ms. Edge",
@@ -4306,10 +4334,10 @@
     "why": "באנגלית: משרטטים אליפסה בעזרת חוט ושתי נעיצות, ורואים למה סכום המרחקים קבוע."
   },
   {
-    "youtubeId": "32_qQcuNLvM",
-    "title": "Ellipses Explained: The String Trick, Foci & a Solved Example!",
-    "channel": "Renee's Math Classroom - Calculus & Algebra",
-    "lang": "en",
+    "youtubeId": "eEMVeCEDOBA",
+    "title": "אליפסה - הגדרה גיאומטרית",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
     "topic": "analytic",
     "lessons": [
       "analytic/03-ellipse"
@@ -4317,8 +4345,23 @@
     "units": [
       "analytic/03-ellipse/01-definition"
     ],
-    "minutes": 5,
-    "why": "באנגלית: ההגדרה דרך תרגיל החוט, ואחריה קריאת מוקדים, קודקודים וצירים מהמשוואה."
+    "minutes": 4,
+    "why": "ארבע דקות מהטכניון: ההגדרה לפי סכום המרחקים משני מוקדים, עם הדגמה על עקומה מצוירת."
+  },
+  {
+    "youtubeId": "ANWaLrXr8jA",
+    "title": "אליפסה הסבר והוכחה #אליפסה #אנליטית #גיאומטריהאנליטית",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/01-definition"
+    ],
+    "minutes": 10,
+    "why": "הסבר על המוקדים וסכום המרחקים, ואחריו מעבר מלא מההגדרה למשוואת האליפסה."
   },
   {
     "youtubeId": "JaTWYG5Q16c",
@@ -4456,21 +4499,6 @@
     "why": "מרובע שנוצר משני המוקדים ושתי נקודות: למה היקפו קבוע ומתי שטחו מקסימלי."
   },
   {
-    "youtubeId": "__f2ING2zbs",
-    "title": "הנדסה אנליטית - תרגיל בגרות 29 - אליפסה | 5 יחידות מתמטיקה | שאלון 582 (807) | שאלון 572",
-    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
-    "lang": "he",
-    "topic": "analytic",
-    "lessons": [
-      "analytic/03-ellipse"
-    ],
-    "units": [
-      "analytic/03-ellipse/05-stretch-and-shift"
-    ],
-    "minutes": 15,
-    "why": "תרגיל ברמת בגרות: משוואה, היקף ושטח של משולש המוקדים, ובסוף אליפסה חדשה ממתיחה לאורך ציר $y$."
-  },
-  {
     "youtubeId": "_JrQF8Rkaio",
     "title": "Ellipse standard equation from graph | Precalculus | High School Math | Khan Academy",
     "channel": "Khan Academy",
@@ -4484,6 +4512,36 @@
     ],
     "minutes": 4,
     "why": "באנגלית: Khan Academy קוראת מהגרף משוואה של אליפסה שמרכזה אינו בראשית."
+  },
+  {
+    "youtubeId": "C9aW-tTq1Us",
+    "title": "גיאומטריה אנליטית-קורס אליפסה -שיעור 11-האליפסה ככיווץ של מעגל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/05-stretch-and-shift"
+    ],
+    "minutes": 25,
+    "why": "שיעור שלם על הרעיון: כופלים את שיעורי ה־$y$ או ה־$x$ של מעגל במספר קבוע ומקבלים אליפסה. גם בכיוון ההפוך."
+  },
+  {
+    "youtubeId": "__f2ING2zbs",
+    "title": "הנדסה אנליטית - תרגיל בגרות 29 - אליפסה | 5 יחידות מתמטיקה | שאלון 582 (807) | שאלון 572",
+    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/05-stretch-and-shift"
+    ],
+    "minutes": 15,
+    "why": "תרגיל ברמת בגרות: משוואה, היקף ושטח של משולש המוקדים, ובסוף אליפסה חדשה ממתיחה לאורך ציר $y$."
   },
   {
     "youtubeId": "-Ks35wIS7Wo",
@@ -4591,6 +4649,21 @@
     "why": "הסבר לשאלון 572 על משוואת ההיפרבולה, הקשר בין $a^2, b^2, c^2$, המוקדים והאסימפטוטות."
   },
   {
+    "youtubeId": "2CrPY3V360U",
+    "title": "✏️תרגול היפרבולה לבגרות | תרגול 4 | מציאת משוואת היפרבולה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/04-hyperbola"
+    ],
+    "units": [
+      "analytic/04-hyperbola/03-find-equation"
+    ],
+    "minutes": 13,
+    "why": "מציאת המשוואה ממוקד ומנקודה, ואחריה שטח משולש עם נקודה על האסימפטוטה."
+  },
+  {
     "youtubeId": "3h1G5c0xwQY",
     "title": "היפרבולה ואסימפטוטות - כמה היפרבולות יש לאותן אסימפטוטות? | 5 יחידות",
     "channel": "עובד לב ארי",
@@ -4605,21 +4678,6 @@
     ],
     "minutes": 13,
     "why": "האסימפטוטות קובעות רק את היחס בין $b$ ל־$a$: משפחה של היפרבולות, ואיך בוחרים ממנה אחת."
-  },
-  {
-    "youtubeId": "2CrPY3V360U",
-    "title": "✏️תרגול היפרבולה לבגרות | תרגול 4 | מציאת משוואת היפרבולה",
-    "channel": "עובד לב ארי",
-    "lang": "he",
-    "topic": "analytic",
-    "lessons": [
-      "analytic/04-hyperbola"
-    ],
-    "units": [
-      "analytic/04-hyperbola/03-find-equation"
-    ],
-    "minutes": 13,
-    "why": "מציאת המשוואה ממוקד ומנקודה, ואחריה שטח משולש עם נקודה על האסימפטוטה."
   },
   {
     "youtubeId": "xXdfGVTRyhU",
@@ -4652,6 +4710,23 @@
     "why": "היחס בין $b$ ל־$a$ מנקודות על האסימפטוטות, ובהמשך שטח משולש."
   },
   {
+    "youtubeId": "D2vOpIr908I",
+    "title": "✏️תרגול היפרבולה לבגרות | תרגול 2 |מעגל והיפרבולה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/04-hyperbola",
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/04-hyperbola/04-combined",
+      "analytic/05-loci/04-tangents-and-bisectors"
+    ],
+    "minutes": 7,
+    "why": "אורך משיק למעגל לפי פיתגורס, והשוואה למרחק מציר $x$: מתקבלת היפרבולה, ואז מוצאים את האסימפטוטות שלה."
+  },
+  {
     "youtubeId": "soNFcGGYcqA",
     "title": "✏️תרגול היפרבולה לבגרות | תרגול 1 | מקום גיאומטרי",
     "channel": "עובד לב ארי",
@@ -4662,18 +4737,6 @@
     ],
     "minutes": 8,
     "why": "תרגיל קצר שמתחיל בהיפרבולה שוות־שוקיים ומגיע למקום גאומטרי בעזרת נקודה כללית וישרים מקבילים."
-  },
-  {
-    "youtubeId": "4dtg9wFIODw",
-    "title": "פתרון בגרות 582 קיץ 2020 מועד א שאלה 1 -גיאומטריה אנליטית מעגל ומקומות גיאומטרים",
-    "channel": "עובד לב ארי",
-    "lang": "he",
-    "topic": "analytic",
-    "lessons": [
-      "analytic/05-loci"
-    ],
-    "minutes": 29,
-    "why": "פתרון בגרות קיץ 2020 מועד א: מעגל שמשיק לשני ישרים ומקומות גאומטריים שנובעים ממנו."
   },
   {
     "youtubeId": "i4ciyYF-vJ8",
@@ -4824,23 +4887,6 @@
     ],
     "minutes": 24,
     "why": "סעיף א של בגרות 572 קיץ 2024, בתשע הדקות הראשונות: נקודות שמהן המשיקים לשני מעגלים שווים באורכם, ולמה יוצא ישר."
-  },
-  {
-    "youtubeId": "D2vOpIr908I",
-    "title": "✏️תרגול היפרבולה לבגרות | תרגול 2 |מעגל והיפרבולה",
-    "channel": "עובד לב ארי",
-    "lang": "he",
-    "topic": "analytic",
-    "lessons": [
-      "analytic/04-hyperbola",
-      "analytic/05-loci"
-    ],
-    "units": [
-      "analytic/04-hyperbola/04-combined",
-      "analytic/05-loci/04-tangents-and-bisectors"
-    ],
-    "minutes": 7,
-    "why": "אורך משיק למעגל לפי פיתגורס, והשוואה למרחק מציר $x$: מתקבלת היפרבולה, ואז מוצאים את האסימפטוטות שלה."
   },
   {
     "youtubeId": "e4Q1c5zJIzM",
@@ -5008,6 +5054,21 @@
     ],
     "minutes": 20,
     "why": "פתרון בגרות 572 חורף 2026: משוואת אליפסה ממוקד ונקודה, מקום גאומטרי של אמצע קטע ומעגל משיק."
+  },
+  {
+    "youtubeId": "4dtg9wFIODw",
+    "title": "פתרון בגרות 582 קיץ 2020 מועד א שאלה 1 -גיאומטריה אנליטית מעגל ומקומות גיאומטרים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "minutes": 29,
+    "units": [
+      "analytic/05-loci/08-combined"
+    ],
+    "why": "פתרון בגרות קיץ 2020 מועד א: מעגל שמשיק לשני ישרים ומקומות גאומטריים שנובעים ממנו."
   },
   {
     "youtubeId": "2TXI4rKY9lc",
@@ -5210,6 +5271,19 @@
     "why": "פירמידה מרובעת ישרה: מביעים זווית בין מישורים ונפח בעזרת $a$ ו־$\\alpha$."
   },
   {
+    "youtubeId": "fD52yzLF8DA",
+    "title": "Volume of pyramids intuition | Solid geometry | High school geometry | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [],
+    "minutes": 8,
+    "why": "באנגלית: Khan Academy חותכת תיבה לפירמידות ומראה מאיפה מגיע השליש בנוסחת הנפח."
+  },
+  {
     "youtubeId": "UyvA27jtGKE",
     "title": "מנסרה משולשת ישרה - שטח פנים ונפח (הסבר ויזואלי)",
     "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
@@ -5241,6 +5315,36 @@
     "why": "מנסרה משולשת משוכללת עם פרמטרים: מוצאים גובה מתוך זווית נתונה, ואז נפח, שטח פנים ויחס שטחים."
   },
   {
+    "youtubeId": "8JnsTZwWFx4",
+    "title": "קורס טריגונומטריה במרחב 4 יחידות-שיעור 13-פירמידה ישרה שבסיסה ריבוע.שטח פנים ונפח הפירמידה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/02-pyramid"
+    ],
+    "minutes": 10,
+    "why": "מתחילים מגובה הפאה ומזווית: מוצאים את גובה הפירמידה ואת צלע הבסיס, ואז נפח ושטח פנים."
+  },
+  {
+    "youtubeId": "m70frEEchRo",
+    "title": "המשך פירמידה  נפח שטח פנים ומעטפת",
+    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/02-pyramid"
+    ],
+    "minutes": 4,
+    "why": "ארבע דקות על הנוסחאות לנפח, למעטפת ולשטח הפנים, כולל חישוב גובה הפאה בפיתגורס."
+  },
+  {
     "youtubeId": "L8u5zt9DD8U",
     "title": "הוכחה לנוסחת הנפח של פירמידה",
     "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
@@ -5254,21 +5358,6 @@
     ],
     "minutes": 14,
     "why": "למי ששואל מאיפה השליש: סרטון שמוקדש להוכחת נוסחת הנפח של פירמידה."
-  },
-  {
-    "youtubeId": "fD52yzLF8DA",
-    "title": "Volume of pyramids intuition | Solid geometry | High school geometry | Khan Academy",
-    "channel": "Khan Academy",
-    "lang": "en",
-    "topic": "space",
-    "lessons": [
-      "space/02-areas-and-volumes"
-    ],
-    "units": [
-      "space/02-areas-and-volumes/02-pyramid"
-    ],
-    "minutes": 8,
-    "why": "באנגלית: Khan Academy חותכת תיבה לפירמידות ומראה מאיפה מגיע השליש בנוסחת הנפח."
   },
   {
     "youtubeId": "nPfKRv-sYtI",
@@ -5376,6 +5465,50 @@
     "why": "מישור שמחלק פירמידה לשני גופים שווי נפח: מוצאים את הזווית שלו עם הבסיס, ואורך מתוך שטח פנים."
   },
   {
+    "youtubeId": "k58_c8ETQnI",
+    "title": "4 5 solving exponential equations with quadratic form",
+    "channel": "Keith Hubbard",
+    "lang": "en",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [],
+    "minutes": 3,
+    "why": "באנגלית: שלוש דקות על משוואה עם $4^{2x}$ ו־$4^x$ שהופכת לריבועית, ולמה פוסלים פתרון שלילי."
+  },
+  {
+    "youtubeId": "m2MIpDrF7Es",
+    "title": "What's so special about Euler's number e? | Chapter 5, Essence of calculus",
+    "channel": "3Blue1Brown",
+    "lang": "en",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential",
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/07-rate-of-change"
+    ],
+    "minutes": 14,
+    "why": "באנגלית: 3Blue1Brown מסבירים למה $e$ הוא הבסיס המיוחד שבו הנגזרת שווה לפונקציה."
+  },
+  {
+    "youtubeId": "27m9ymj8unI",
+    "title": "משוואות מעריכיות – השוואת בסיסים",
+    "channel": "פשוט להצליח במתמטיקה ",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/01-equations"
+    ],
+    "minutes": 7,
+    "why": "הצעד הראשון בכל משוואה מעריכית: מפרקים את המספרים לאותו בסיס, משתמשים בחזקה של חזקה ומשווים מעריכים."
+  },
+  {
     "youtubeId": "R0tkVfHPm4g",
     "title": "פוקנציות מעריכיות #4 - משוואות ריבועיות",
     "channel": "מתמטיקה עם רגב",
@@ -5388,7 +5521,7 @@
       "exp-log/01-exponential/01-equations"
     ],
     "minutes": 4,
-    "why": "ארבע דקות שמוקדשות למשוואות מעריכיות שהן משוואות ריבועיות."
+    "why": "ארבע דקות על משוואה מעריכית שהיא בעצם ריבועית: מציבים משתנה חדש, פותרים וחוזרים למעריך."
   },
   {
     "youtubeId": "b_TIujg4tDw",
@@ -5404,21 +5537,6 @@
     ],
     "minutes": 4,
     "why": "משוואות מעריכיות שנפתרות בהוצאת גורם משותף."
-  },
-  {
-    "youtubeId": "k58_c8ETQnI",
-    "title": "4 5 solving exponential equations with quadratic form",
-    "channel": "Keith Hubbard",
-    "lang": "en",
-    "topic": "exp-log",
-    "lessons": [
-      "exp-log/01-exponential"
-    ],
-    "units": [
-      "exp-log/01-exponential/01-equations"
-    ],
-    "minutes": 3,
-    "why": "באנגלית: שלוש דקות על משוואה עם $4^{2x}$ ו־$4^x$ שהופכת לריבועית, ולמה פוסלים פתרון שלילי."
   },
   {
     "youtubeId": "fqYds-feWcw",
@@ -5479,23 +5597,6 @@
     ],
     "minutes": 4,
     "why": "סרטון קצר שמוקדש למשוואת משיק בפונקציה מעריכית, ברמת שאלון 582."
-  },
-  {
-    "youtubeId": "jsNF3r1aVdg",
-    "title": "✏️חקירת פונקיה מעריכית 5 יחידות | מציאת פרמטר בתחילת שאלה.|",
-    "channel": "עובד לב ארי",
-    "lang": "he",
-    "topic": "exp-log",
-    "lessons": [
-      "exp-log/01-exponential",
-      "exp-log/06-optimization"
-    ],
-    "units": [
-      "exp-log/01-exponential/04-combined",
-      "exp-log/06-optimization/03-combined"
-    ],
-    "minutes": 9,
-    "why": "מוצאים פרמטר מתוך שטח המשולש שהמשיק יוצר עם הצירים; החלק של משיק ומשולש חוזר גם בבעיות קיצון."
   },
   {
     "youtubeId": "zHE2z1ul9OA",
@@ -5678,6 +5779,19 @@
     "why": "$\\ln$ בחזקת פרמטר $m$: מוצאים את $m$ מנקודת קיצון, ואז מזיזים את הגרף עד שהוא משיק לציר $x$."
   },
   {
+    "youtubeId": "pqsF-VpIY7w",
+    "title": "✏️חקירת פונקציה מעריכית 5 יחידות-חור מימין ואסימפטוטה.הכנה לבגרות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [],
+    "minutes": 12,
+    "why": "חקירה של $\\frac{e^{a/x}}{x^2}$ עם פרמטר, כולל התנהגות שונה משני צדי האפס."
+  },
+  {
     "youtubeId": "ufiDKe29pGg",
     "title": "פונקציית e אסימפטוטה אופקית ואנכית #פונקציות #פונקציה",
     "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
@@ -5858,23 +5972,6 @@
     "why": "סקירה אחת של כל הטרנספורמציות: הזזות, שיקופים, מתיחות וכיווצים."
   },
   {
-    "youtubeId": "7z2HP1XtTqw",
-    "title": "סעיפים אחרונים בחקירת פונקציה |שיעור 57 |1 חלקי f(x) ועוד משהו קטן...",
-    "channel": "עובד לב ארי",
-    "lang": "he",
-    "topic": "exp-log",
-    "lessons": [
-      "exp-log/03-investigation",
-      "exp-log/05-derivative-graphs"
-    ],
-    "units": [
-      "exp-log/03-investigation/06-reciprocal",
-      "exp-log/05-derivative-graphs/03-combined"
-    ],
-    "minutes": 7,
-    "why": "מסרטטים את $\\frac{1}{f(x)}$ מתוך הגרף של $f$ בלבד, ומוצאים כמה פתרונות יש ל־$\\frac{1}{f(x)}=f(x)$."
-  },
-  {
     "youtubeId": "aICrS3D84pI",
     "title": "טרנספורמציות - אחת חלקי fx #מתמטיקה #פונקציות",
     "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
@@ -5888,6 +5985,22 @@
     ],
     "minutes": 17,
     "why": "מגרף של $f$ לגרף של $\\frac{1}{f}$: מה נשאר, מה מתהפך ואיפה נוצרות אסימפטוטות."
+  },
+  {
+    "youtubeId": "BJ3xF8hAi1c",
+    "title": "חקירת פונקציית ln 5 יח\"ל -שיעור 4-מציאת נקודות קיצון ותחומי עלייה/ירידה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/07-log-in-denominator"
+    ],
+    "minutes": 25,
+    "start": 458,
+    "why": "הדוגמה שמתחילה בדקה 7:38 היא בדיוק $\\frac{x}{\\ln x}$: תחום הגדרה, נגזרת ונקודת קיצון."
   },
   {
     "youtubeId": "KZpLMIWwGBw",
@@ -5905,9 +6018,9 @@
     "why": "פונקציה עם $e^{1/x}$: מימין ל־0 יש אסימפטוטה ומשמאל חור, ואיך רואים את זה בהצבה."
   },
   {
-    "youtubeId": "pqsF-VpIY7w",
-    "title": "✏️חקירת פונקציה מעריכית 5 יחידות-חור מימין ואסימפטוטה.הכנה לבגרות.",
-    "channel": "עובד לב ארי",
+    "youtubeId": "Lp1tLgVgwRI",
+    "title": "חקירת fx=ax∕ln x−a עם פרמטר + g=1∕f",
+    "channel": "פשוט להצליח במתמטיקה ",
     "lang": "he",
     "topic": "exp-log",
     "lessons": [
@@ -5916,8 +6029,8 @@
     "units": [
       "exp-log/03-investigation/07-log-in-denominator"
     ],
-    "minutes": 12,
-    "why": "חקירה של $\\frac{e^{a/x}}{x^2}$ עם פרמטר, כולל התנהגות שונה משני צדי האפס."
+    "minutes": 17,
+    "why": "חקירה של $\\frac{ax}{\\ln x-a}$: שתי הגבלות על התחום, ומה קורה ליד $0$ וליד הנקודה שמאפסת את המכנה."
   },
   {
     "youtubeId": "IOjb5_RgV78",
@@ -5964,6 +6077,30 @@
     ],
     "minutes": 26,
     "why": "פתרון בגרות 572 קיץ 2025 מועד א על פונקציית $\\ln$, עם שתי דרכים: חישוב טכני וחשיבה על הגרף."
+  },
+  {
+    "youtubeId": "Tgp7RQx1HP4",
+    "title": "חקירת פונקציה מעריכית-אינטגרל של פונקציה מעריכית עם e-שיעור 7",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "minutes": 16,
+    "why": "אינטגרל של $e$ עם ביטוי בחזקה, כולל פירוק שבר שנראה מסובך לכמה שברים פשוטים."
+  },
+  {
+    "youtubeId": "FnJqaIESC2s",
+    "title": "What does area have to do with slope? | Chapter 9, Essence of calculus",
+    "channel": "3Blue1Brown",
+    "lang": "en",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "minutes": 13,
+    "why": "באנגלית: 3Blue1Brown מסבירים דרך ערך ממוצע למה אינטגרל ונגזרת הם פעולות הפוכות; הדוגמה בסרטון היא סינוס."
   },
   {
     "youtubeId": "hkkRXAoIgaA",
@@ -6101,6 +6238,22 @@
     "why": "באנגלית: גוזרים קודם ואז משתמשים בתוצאה לחישוב אינטגרל, עם $xe^{2x}$. שתי דקות."
   },
   {
+    "youtubeId": "_lkid2I9mQU",
+    "title": "אינטגרל עם פונקציית Ln  - כשהאינטגרל קשה ,תמיד יתנו לנו כיוון-תרגול 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/04-given-primitive",
+      "exp-log/04-integrals/06-combined"
+    ],
+    "minutes": 13,
+    "why": "האינטגרל לא בטבלה, ולכן נעזרים בנגזרת של $\\ln^2(3x+1)$ מהסעיף הקודם; בסוף מוצאים את גבול השטח $a$ ופוסלים פתרון."
+  },
+  {
     "youtubeId": "rWbG1qrS3qg",
     "title": "סעיפים אחרונים בחקירת פונקציה-שיעור 16-האם השטח הכלוא בין הפונקציה וציר X גדול קטן או שווה מ....",
     "channel": "עובד לב ארי",
@@ -6146,28 +6299,17 @@
     "why": "מוצאים פרמטר מתוך שטח שנתון ליד גרף הנגזרת השנייה, כי האינטגרל שלה הוא הנגזרת הראשונה."
   },
   {
-    "youtubeId": "Tgp7RQx1HP4",
-    "title": "חקירת פונקציה מעריכית-אינטגרל של פונקציה מעריכית עם e-שיעור 7",
-    "channel": "עובד לב ארי",
-    "lang": "he",
-    "topic": "exp-log",
-    "lessons": [
-      "exp-log/04-integrals"
-    ],
-    "minutes": 16,
-    "why": "אינטגרל של $e$ עם ביטוי בחזקה, כולל פירוק שבר שנראה מסובך לכמה שברים פשוטים."
-  },
-  {
-    "youtubeId": "FnJqaIESC2s",
-    "title": "What does area have to do with slope? | Chapter 9, Essence of calculus",
-    "channel": "3Blue1Brown",
+    "youtubeId": "Ap5NqBOgD7s",
+    "title": "Use the FTOC to find values of F(x) given the graph of f(x)",
+    "channel": "Bob Martinez",
     "lang": "en",
     "topic": "exp-log",
     "lessons": [
-      "exp-log/04-integrals"
+      "exp-log/05-derivative-graphs"
     ],
-    "minutes": 13,
-    "why": "באנגלית: 3Blue1Brown מסבירים דרך ערך ממוצע למה אינטגרל ונגזרת הם פעולות הפוכות; הדוגמה בסרטון היא סינוס."
+    "units": [],
+    "minutes": 5,
+    "why": "באנגלית: מוצאים ערכים של $F$ מתוך שטחים בגרף של $f=F'$, כולל שטח שמתחת לציר."
   },
   {
     "youtubeId": "wLf6MSZuuwc",
@@ -6215,6 +6357,36 @@
     "why": "באנגלית: Khan Academy מקבלת שלושה גרפים ומזהה מי מהם $f$, מי $f'$ ומי $f''$."
   },
   {
+    "youtubeId": "voHszK7HCrM",
+    "title": "הקשר בין גרף הפונקציה וגרף הנגזרת ומציאת שטח ע\"י אינטגרל כאשר אין פונקציה מפורשת",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/05-derivative-graphs/02-area-under-derivative"
+    ],
+    "minutes": 10,
+    "why": "יש רק גרף ואין נוסחה: מחשבים את השטח מתחת לגרף הנגזרת כהפרש של שני ערכים של $f$."
+  },
+  {
+    "youtubeId": "wR74a6rIdAs",
+    "title": "תרגול אינטגרלים 5 יחידות-סעיף אחרון משאלת בגרות.נמצא ערך של פונקציה בלי לבצע אינטגרל .",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/05-derivative-graphs/02-area-under-derivative"
+    ],
+    "minutes": 8,
+    "why": "מהשטח מתחת לגרף הנגזרת מוצאים ערך של $f$, בלי לחשב את האינטגרל ובלי למצוא את הפרמטר."
+  },
+  {
     "youtubeId": "l3MG0s3Er6A",
     "title": "אינטגרל צובר שטח – ההסבר המלא | 5 יחידות מתמטיקה | שאלונים 571 ו־572",
     "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
@@ -6230,21 +6402,6 @@
     "why": "אינטגרל כשטח שנצבר: מתי הצבירה גדלה, מתי היא קטנה ואיפה מתקבל קיצון."
   },
   {
-    "youtubeId": "Ap5NqBOgD7s",
-    "title": "Use the FTOC to find values of F(x) given the graph of f(x)",
-    "channel": "Bob Martinez",
-    "lang": "en",
-    "topic": "exp-log",
-    "lessons": [
-      "exp-log/05-derivative-graphs"
-    ],
-    "units": [
-      "exp-log/05-derivative-graphs/02-area-under-derivative"
-    ],
-    "minutes": 5,
-    "why": "באנגלית: מוצאים ערכים של $F$ מתוך שטחים בגרף של $f=F'$, כולל שטח שמתחת לציר."
-  },
-  {
     "youtubeId": "CG4N6wl13gU",
     "title": "🎓 פתרון בגרות 572 דוגמה מספר 1 (גבע) שאלה 5-חקירת פונקציית Ln על סמך הגרף בלבד",
     "channel": "עובד לב ארי",
@@ -6258,6 +6415,48 @@
     ],
     "minutes": 30,
     "why": "שאלת בחינה לדוגמה: נתון רק הגרף של $\\ln f(x)$, וממנו מסיקים תחומי חיוביות, אסימפטוטות וקיצון של $f$."
+  },
+  {
+    "youtubeId": "7z2HP1XtTqw",
+    "title": "סעיפים אחרונים בחקירת פונקציה |שיעור 57 |1 חלקי f(x) ועוד משהו קטן...",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation",
+      "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/03-investigation/06-reciprocal",
+      "exp-log/05-derivative-graphs/03-combined"
+    ],
+    "minutes": 7,
+    "why": "מסרטטים את $\\frac{1}{f(x)}$ מתוך הגרף של $f$ בלבד, ומוצאים כמה פתרונות יש ל־$\\frac{1}{f(x)}=f(x)$."
+  },
+  {
+    "youtubeId": "3F_z_0lAK6Y",
+    "title": "שיעור 1-בעיות קיצון בפונקציות וגרפים.פולינומים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/06-optimization"
+    ],
+    "units": [],
+    "minutes": 9,
+    "why": "מלבן מתחת לפרבולה: בונים פונקציית מטרה משיעורי נקודה על הגרף, ואותו רעיון עובד גם עם $e^x$."
+  },
+  {
+    "youtubeId": "XNAn0EgsfEw",
+    "title": "בעיות קיצון פונקציה מעריכית - חלק 1",
+    "channel": "רואי אסרף",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/06-optimization"
+    ],
+    "minutes": 23,
+    "why": "שיעור בעברית שמוקדש לבעיות קיצון עם פונקציה מעריכית, חלק ראשון."
   },
   {
     "youtubeId": "JwtgFciRkxE",
@@ -6290,9 +6489,9 @@
     "why": "באנגלית: שטח מרבי של מלבן מתחת לגרף $y=e^{-x^2}$, מבניית פונקציית המטרה עד הוכחת המקסימום."
   },
   {
-    "youtubeId": "3F_z_0lAK6Y",
-    "title": "שיעור 1-בעיות קיצון בפונקציות וגרפים.פולינומים",
-    "channel": "עובד לב ארי",
+    "youtubeId": "H0wnTDHdjq8",
+    "title": "בעיות קיצון עם פונקציות מעריכיות ולוגריתמיות: האתגר 5",
+    "channel": "מטח המרכז לטכנולוגיה חינוכית",
     "lang": "he",
     "topic": "exp-log",
     "lessons": [
@@ -6301,8 +6500,8 @@
     "units": [
       "exp-log/06-optimization/01-objective"
     ],
-    "minutes": 9,
-    "why": "מלבן מתחת לפרבולה: בונים פונקציית מטרה משיעורי נקודה על הגרף, ואותו רעיון עובד גם עם $e^x$."
+    "minutes": 7,
+    "why": "טרפז מתחת לעקומה מעריכית: כותבים את השטח כפונקציה של $x$, גוזרים ובודקים מקסימום בטבלה."
   },
   {
     "youtubeId": "6SwWI6F4B4k",
@@ -6321,32 +6520,33 @@
     "why": "קטע אנכי בין פונקציה מעריכית לישר עם פרמטר: מוצאים מתי הוא מינימלי, ומהאורך המינימלי מגיעים לפרמטר."
   },
   {
-    "youtubeId": "XNAn0EgsfEw",
-    "title": "בעיות קיצון פונקציה מעריכית - חלק 1",
-    "channel": "רואי אסרף",
+    "youtubeId": "jsNF3r1aVdg",
+    "title": "✏️חקירת פונקיה מעריכית 5 יחידות | מציאת פרמטר בתחילת שאלה.|",
+    "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "exp-log",
     "lessons": [
+      "exp-log/01-exponential",
       "exp-log/06-optimization"
     ],
-    "minutes": 23,
-    "why": "שיעור בעברית שמוקדש לבעיות קיצון עם פונקציה מעריכית, חלק ראשון."
+    "units": [
+      "exp-log/01-exponential/04-combined",
+      "exp-log/06-optimization/03-combined"
+    ],
+    "minutes": 9,
+    "why": "מוצאים פרמטר מתוך שטח המשולש שהמשיק יוצר עם הצירים; החלק של משיק ומשולש חוזר גם בבעיות קיצון."
   },
   {
-    "youtubeId": "m2MIpDrF7Es",
-    "title": "What's so special about Euler's number e? | Chapter 5, Essence of calculus",
-    "channel": "3Blue1Brown",
-    "lang": "en",
-    "topic": "exp-log",
+    "youtubeId": "iwRX6shp6w4",
+    "title": "בעיות גידול ודעיכה 4-5 יחידות-שיעור 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "growth",
     "lessons": [
-      "exp-log/01-exponential",
       "growth/01-models"
     ],
-    "units": [
-      "growth/01-models/07-rate-of-change"
-    ],
-    "minutes": 14,
-    "why": "באנגלית: 3Blue1Brown מסבירים למה $e$ הוא הבסיס המיוחד שבו הנגזרת שווה לפונקציה."
+    "minutes": 16,
+    "why": "זמן מחצית חיים בלי נוסחה מיוחדת, על שני חומרים דועכים."
   },
   {
     "youtubeId": "DdPZ2PeWLRU",
@@ -6589,6 +6789,21 @@
     "why": "תרגיל ברמת בגרות: שני חומרים עם זמני מחצית חיים שונים, מתי הכמויות שוות ומתי היחס 1.5."
   },
   {
+    "youtubeId": "c1eRPvo2IZs",
+    "title": "גדילה ודעיכה חלק 12: באיזה קצב הכמות משתנה?",
+    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/07-rate-of-change"
+    ],
+    "minutes": 11,
+    "why": "מושבת חיידקים שגדלה ב־50% בשעה: ההבדל בין קצב ממוצע לקצב ברגע מסוים, ומה אומר הסימן של הנגזרת בדעיכה."
+  },
+  {
     "youtubeId": "gKiyOfYqUM0",
     "title": "גדילה ודעיכה: מה עושים כשמשהו משתנה באמצע התהליך? | 4 יחידות",
     "channel": "מתמטיקה בהנפשה",
@@ -6632,17 +6847,5 @@
     ],
     "minutes": 16,
     "why": "שאלת מתכונת לחמש יחידות בארבעה סעיפים, על חיסכון עם ריבית שנתית."
-  },
-  {
-    "youtubeId": "iwRX6shp6w4",
-    "title": "בעיות גידול ודעיכה 4-5 יחידות-שיעור 2",
-    "channel": "עובד לב ארי",
-    "lang": "he",
-    "topic": "growth",
-    "lessons": [
-      "growth/01-models"
-    ],
-    "minutes": 16,
-    "why": "זמן מחצית חיים בלי נוסחה מיוחדת, על שני חומרים דועכים."
   }
 ]
