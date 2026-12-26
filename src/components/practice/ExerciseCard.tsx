@@ -3,6 +3,7 @@ import type { Exercise, Part } from '../../data/types';
 import { checkAnswer, parseAnswer, preview, type Check } from '../../lib/answers';
 import { getResults, recordResult } from '../../lib/progress';
 import MathText from '../MathText';
+import Figure from './Figure';
 import './ExerciseCard.css';
 
 const LEVELS = { 1: 'חימום', 2: 'רגיל', 3: 'מאתגר', 4: 'רמת בגרות' } as const;
@@ -40,6 +41,7 @@ export default function ExerciseCard({ exercise, onResult }: Props) {
         </span>
       </header>
       {exercise.stem && <p className="ex-stem"><MathText text={exercise.stem} /></p>}
+      {exercise.figure && <Figure figure={exercise.figure} />}
       {exercise.parts.map((p, i) => (
         <PartView key={i} part={p} index={i} multi={exercise.parts.length > 1} solved={!!solved[i]} report={(c) => report(i, c)} />
       ))}
@@ -66,7 +68,8 @@ function PartView({ part, index, multi, solved, report }: { part: Part; index: n
         {multi && <strong className="ex-label">{label}.</strong>}
         <div><MathText text={part.prompt} />{solved && <span className="ex-solved"> (נפתר)</span>}</div>
       </div>
-      {part.answer.kind === 'choice' ? <ChoiceAnswer id={id} answer={part.answer} report={report} />
+      {part.figure && <Figure figure={part.figure} />}
+      {part.answer.kind === 'choice' ? <ChoiceAnswer id={id} answer={part.answer} figures={part.optionFigures} report={report} />
         : part.answer.kind === 'open' ? <OpenAnswer answer={part.answer} report={report} showSolution={() => reveal(total)} />
         : <FieldAnswer id={id} answer={part.answer} report={report} />}
 
@@ -129,7 +132,7 @@ function FieldAnswer({ id, answer, report }: { id: string; answer: Extract<Part[
   );
 }
 
-function ChoiceAnswer({ id, answer, report }: { id: string; answer: Extract<Part['answer'], { kind: 'choice' }>; report: (c: boolean) => void }) {
+function ChoiceAnswer({ id, answer, figures, report }: { id: string; answer: Extract<Part['answer'], { kind: 'choice' }>; figures?: Part['optionFigures']; report: (c: boolean) => void }) {
   const [pick, setPick] = useState<number | null>(null);
   const [check, setCheck] = useState<Check | null>(null);
   const submit = () => {
@@ -140,10 +143,11 @@ function ChoiceAnswer({ id, answer, report }: { id: string; answer: Extract<Part
   };
   return (
     <form className="ex-form" onSubmit={(e) => { e.preventDefault(); submit(); }}>
-      <fieldset className="ex-options" aria-labelledby={`${id}-q`}>
+      <fieldset className={`ex-options${figures ? ' has-figures' : ''}`} aria-labelledby={`${id}-q`}>
         {answer.options.map((o, i) => (
           <label key={i} className={pick === i ? 'is-picked' : undefined}>
             <input type="radio" name={id} checked={pick === i} onChange={() => { setPick(i); setCheck(null); }} /> <MathText text={o} />
+            {figures?.[i] && <Figure figure={figures[i]} small />}
           </label>
         ))}
       </fieldset>

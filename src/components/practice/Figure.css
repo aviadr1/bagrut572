@@ -1,0 +1,16 @@
+.sim.ex-figure { display: block; border: 0; padding: 0; background: none; width: 100%; max-width: 420px; margin: .75rem auto; }
+.sim.ex-figure.is-small { flex: 0 1 100%; max-width: 240px; margin: .35rem auto 0; }
+.ex-figure svg { display: block; margin-inline: auto; }
+.ex-figure .sim-plot svg { touch-action: auto; }
+.ex-figure .no-numbers .sim-tick { display: none; }
+.ex-solid { max-width: 100%; height: auto; }
+.ex-solid .edge { stroke: var(--plot-label); stroke-width: 1.6; stroke-linecap: round; }
+.ex-solid .edge.hid { stroke: var(--plot-axis); stroke-width: 1.3; }
+.ex-solid .hid { stroke-dasharray: 5 5; }
+.ex-solid .seg { stroke: currentColor; stroke-width: 2.4; }
+.ex-solid .arc { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.ex-figure .ex-solid text { font: italic 17px var(--font-math); text-anchor: middle; fill: currentColor; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.ex-figure .ex-solid .pt { fill: var(--plot-label); }
+.ex-solid .vec { text-decoration: underline; }
+.ex-options.has-figures { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+.ex-options.has-figures label { flex-wrap: wrap; align-content: flex-start; min-width: 0; }
