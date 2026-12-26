@@ -52,7 +52,7 @@ export interface Exercise {
 }
 export interface Video {
   youtubeId: string; title: string; channel: string; lang: 'he' | 'en'; topic: TopicId;
-  lessons?: string[]; units?: string[]; minutes?: number; why: string;       // why: one Hebrew sentence on what it is good for
+  lessons?: string[]; units?: string[]; minutes?: number; start?: number; why: string;       // start: second at which the relevant part begins; why: one Hebrew sentence on what it is good for
 }
 export interface Resource {
   title: string; url: string; source: string; topic: TopicId | 'exam';

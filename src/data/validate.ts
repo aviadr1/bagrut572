@@ -19,6 +19,7 @@ const VIDEO: Record<keyof Video, Rule> = {
   lessons: { ok: (v) => Array.isArray(v) && v.every((l) => ALL_LESSONS.includes(l)), want: 'a list of lesson ids from curriculum.ts' },
   units: { ok: (v) => Array.isArray(v) && v.every((u) => typeof u === 'string' && ALL_LESSONS.includes(u.replace(/\/[a-z0-9-]+$/, ''))), want: 'a list of unit ids: <lesson id>/<nn-slug>' },
   minutes: { ok: (v) => typeof v === 'number' && v > 0, want: 'a positive number' },
+  start: { ok: (v) => Number.isInteger(v) && (v as number) > 0, want: 'a whole number of seconds' },
   why: must(text),
 };
 const RESOURCE: Record<keyof Resource, Rule> = {
@@ -48,5 +49,5 @@ function check<T>(file: string, data: unknown, rules: Record<string, Rule>, key:
   if (errors.length) throw new Error(`Invalid data\n${errors.join('\n')}`);
   return data as T[];
 }
-export const checkVideos = (data: unknown) => check<Video>('videos.json', data, VIDEO, 'youtubeId');
+export const checkVideos = (data: unknown, file = 'videos.json') => check<Video>(file, data, VIDEO, 'youtubeId');
 export const checkResources = (data: unknown) => check<Resource>('resources.json', data, RESOURCE, 'url');
