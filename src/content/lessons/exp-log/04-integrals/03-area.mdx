@@ -6,69 +6,82 @@ level: 2
 technique: עליון פחות תחתון, עם פיצול
 goals: ["לחשב שטח שמוגבל על ידי גרפים וישרים"]
 ---
-import Example from '../../../../components/lesson/Example.astro';
-import Steps from '../../../../components/lesson/Steps.astro';
-import Mistake from '../../../../components/lesson/Mistake.astro';
-import Reveal from '../../../../components/lesson/Reveal.astro';
-import FnPlot from '../../../../components/plots/FnPlot.astro';
-import AreaIntegral from '../../../../components/sims/AreaIntegral';
+import Example from '~/components/lesson/Example.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import FnPlot from '~/components/plots/FnPlot.astro';
+import AreaIntegral from '~/components/sims/AreaIntegral';
 
-## מתי משתמשים
+נחשב את האינטגרל של $e^x-2$ מ־$0$ עד $\ln3$. קדומה: $e^x-2x$. התוצאה $(3-2\ln3)-1\approx-0.197$. שטח שלילי? אין דבר כזה. האינטגרל לא שגוי, הוא פשוט עונה על שאלה אחרת.
 
-כשמבקשים שטח. אינטגרל יכול לצאת שלילי, שטח לא. לכן קודם סקיצה, ואז אינטגרל.
-
-## הרעיון
+אינטגרל מסכם פסים דקים. כל פס תורם **גובה כפול רוחב**, והגובה הוא $f(x)$, עם הסימן שלו. פס שמעל הציר מוסיף, ופס שמתחתיו גורע. בדוגמה הגרף מתחת לציר עד $\ln2$ ומעליו אחר כך, והחלקים קיזזו זה את זה. בחרו בסימולציה פונקציה שחוצה את הציר, הציגו את הפסים, וראו מה קורה לסכום:
 
 <AreaIntegral client:visible />
 
-השטח בין שני גרפים מורכב מפסים צרים. גובה כל פס הוא **עליון פחות תחתון**.
+כששואלים על שטח, הגובה של כל פס צריך להיות חיובי. כדי להבטיח זאת, מודדים אותו מלמעלה למטה: **עליון פחות תחתון**.
 
-## השיטה
+$$
+S=\int_a^b\big(\text{עליון}-\text{תחתון}\big)\,dx
+$$
+
+הנוסחה הזאת מכסה את כל המקרים. מעל הציר, התחתון הוא $0$ ונשאר $\int f$. מתחת לציר, העליון הוא $0$ ומתקבל $-\int f$. וכששני הגרפים מתחת לציר, ההפרש עדיין חיובי: $-1-(-4)=3$.
 
 <Steps>
-1. מוצאים נקודות חיתוך. אלה הגבולות, יחד עם הישרים הנתונים.
-2. בוחרים $x$ באמצע הקטע ובודקים מי למעלה.
-3. $S=\displaystyle\int_a^b(\text{עליון}-\text{תחתון})\,dx$. ציר $x$ הוא הגרף $y=0$.
-4. אם הגרפים מתחלפים באמצע, מפצלים לשני אינטגרלים.
+1. מוצאים היכן הגרפים נחתכים. אלה הגבולות, יחד עם הישרים הנתונים.
+2. בוחרים $x$ בתוך כל קטע ובודקים מי למעלה.
+3. אם העליון מתחלף באמצע, מפצלים שם לשני אינטגרלים.
+4. מחשבים, ובודקים מול הציור שהתוצאה חיובית ובסדר גודל סביר.
 </Steps>
 
-## דוגמאות
+<Example title="משלימים את הפתיחה">
+השטח בין $y=e^x-2$, ציר $x$, ציר $y$ והישר $x=\ln3$. הגרף חוצה את הציר ב־$\ln2$, ולכן מפצלים:
+
+$$
+\begin{aligned}
+S_1&=-\int_0^{\ln2}(e^x-2)\,dx=2\ln2-1\approx0.386\\
+S_2&=\int_{\ln2}^{\ln3}(e^x-2)\,dx=1-2\ln\tfrac32\approx0.189
+\end{aligned}
+$$
+
+השטח הוא הסכום, בערך $0.575$. ההפרש $0.189-0.386$ הוא $-0.197$ שקיבלנו קודם.
+</Example>
 
 <Example title="בין שני גרפים">
-$y=e^{2-x}$, $\;y=e^x$ וציר $y$.
+השטח שמוגבל על ידי $y=e^{2-x}$, $y=e^x$ וציר $y$.
 
 <FnPlot alt="השטח בין e בחזקת שתיים פחות איקס לבין e בחזקת איקס" x={[-1, 2.4]} y={[-0.8, 8.4]}
   curves={[{ f: (x) => Math.exp(2 - x), color: 2, label: 'e²⁻ˣ', at: 0.2, dx: 14, dy: -2 }, { f: (x) => Math.exp(x), color: 1, label: 'eˣ', at: 1.8, dx: 12, dy: 8 }]}
   shade={[{ top: (x) => Math.exp(2 - x), bottom: (x) => Math.exp(x), from: 0, to: 1 }]}
   points={[{ x: 1, y: Math.E, label: '(1, e)', dx: -16, dy: 26 }]} />
 
-חיתוך: $2-x=x$, ולכן $x=1$.
+גרף אחד יורד והשני עולה, ולכן הם נפגשים פעם אחת: $2-x=x$, כלומר $x=1$. מי למעלה? ב־$x=0$: $e^2$ מול $1$. לכן
 
 $$
 \begin{aligned}
-S&=\int_0^1\left(e^{2-x}-e^x\right)dx \\
-&=\Big[-e^{2-x}-e^x\Big]_0^1 \\
-&=-2e+e^2+1 \\
-&=(e-1)^2\approx2.95
+S&=\int_0^1\left(e^{2-x}-e^x\right)dx\\
+&=\Big[-e^{2-x}-e^x\Big]_0^1\\
+&=-2e+e^2+1=(e-1)^2\approx2.95
 \end{aligned}
 $$
+
+סביר? הצורה דומה למשולש שבסיסו על ציר $y$, באורך $e^2-1\approx6.4$, וגובהו $1$. שטח המשולש $3.2$, והגרפים קעורים פנימה.
 </Example>
 
-<Example title="מתחת לציר">
-השטח בין $y=\dfrac{\ln x}x$, ציר $x$ והישר $x=\frac1e$.
+<Example title="כולו מתחת לציר">
+השטח בין $y=\frac{\ln x}{x}$, ציר $x$ והישר $x=\frac1e$.
 
-<Reveal>
-עבור $\frac1e\le x\le1$ הפונקציה אינה חיובית, ולכן התחתון הוא הגרף:
+<Reveal title="פתרון">
+הגרף חותך את הציר ב־$x=1$, וזה הגבול השני. ביניהם $\ln x$ שלילי, ולכן העליון הוא הציר:
 
 $$
-\begin{aligned}
-S&=-\int_{1/e}^1\frac{\ln x}x\,dx \\
-&=-\left[\frac{\ln^2x}2\right]_{1/e}^1=\frac12
-\end{aligned}
+S=-\int_{1/e}^{1}\frac{\ln x}{x}\,dx=-\left[\frac{\ln^2x}{2}\right]_{1/e}^{1}=\frac12
 $$
+
+הקדומה באה [מהתבנית](/lessons/exp-log/04-integrals/02-inner-derivative/) של פונקציה כפול הנגזרת שלה.
 </Reveal>
 </Example>
 
-<Mistake>
-$\displaystyle\int_{-1}^1\frac1x\,dx$ חוצה אסימפטוטה, ואין לו משמעות. ודאו שהפונקציה מוגדרת בכל הקטע.
+<Mistake title="לשים ערך מוחלט רק בסוף">
+נראה הגיוני לחשב הכול ולמחוק את המינוס. בפתיחה זה היה נותן $0.197$ במקום $0.575$, כי הקיזוז כבר קרה בפנים. מפצלים לפני שמחשבים. ואם בתוך הקטע יש אסימפטוטה, כמו ב־$\int_{-1}^{1}\frac1x\,dx$, אסור להציב גבולות בכלל: הפונקציה לא מוגדרת בכל הקטע.
 </Mistake>

@@ -6,86 +6,79 @@ level: 2
 technique: זיהוי פונקציה ונגזרתה באינטגרל
 goals: ["לזהות את שלוש התבניות ולתקן קבוע חסר"]
 ---
-import Theorem from '../../../../components/lesson/Theorem.astro';
-import Example from '../../../../components/lesson/Example.astro';
-import Steps from '../../../../components/lesson/Steps.astro';
-import Mistake from '../../../../components/lesson/Mistake.astro';
-import Reveal from '../../../../components/lesson/Reveal.astro';
-import FnPlot from '../../../../components/plots/FnPlot.astro';
+import Theorem from '~/components/lesson/Theorem.astro';
+import Example from '~/components/lesson/Example.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import FnPlot from '~/components/plots/FnPlot.astro';
 
-## מתי משתמשים
+גזרו את $e^{x^2}$. מקבלים $2x\,e^{x^2}$, וה־$2x$ הוא הנגזרת של המעריך. עכשיו קראו את המשפט מהסוף להתחלה: אם באינטגרל כתוב $2x\,e^{x^2}$, הקדומה היא $e^{x^2}$. ה־$2x$ הוא טביעת האצבע שכלל השרשרת השאיר.
 
-כשהפנימית **אינה** ליניארית: $e^{x^2}$, $\;\dfrac{\ldots}{x^2+5}$, $\;\ln^2x\cdot\dfrac1x$. מחפשים את הנגזרת שלה ככופל.
-
-## הרעיון
-
-כלל השרשרת מהסוף להתחלה: בגזירה של $e^{x^2}$ מתקבל $2x\,e^{x^2}$. לכן כשרואים $2x\,e^{x^2}$ באינטגרל, הקדומה היא $e^{x^2}$.
+לכן מול אינטגרל לא מוכר שואלים שאלה אחת: **האם מישהו כאן הוא הנגזרת של מישהו אחר?**
 
 <FnPlot alt="השטח מתחת לגרף של 2x כפול e בחזקת איקס בריבוע, מאפס עד אחת" x={[-0.3, 1.5]} y={[-0.6, 6]}
   curves={[{ f: (x) => 2 * x * Math.exp(x * x) }]} shade={[{ top: (x) => 2 * x * Math.exp(x * x), from: 0, to: 1 }]}>
 השטח מתחת ל־$2x\,e^{x^2}$ מ־$0$ עד $1$ הוא ההפרש בערכי $e^{x^2}$: $\;e-1$.
 </FnPlot>
 
-<Theorem title="שלוש התבניות">
+השטח הכחול נראה כמו משהו שקשה לחשב. אבל הוא רק ההפרש בין שני ערכים של $e^{x^2}$: בסוף $e$, בהתחלה $1$, ולכן $e-1\approx1.72$.
+
+## שלושה מקומות שבהם מתחבאת פונקציה פנימית
+
+היא יכולה לשבת במעריך, במכנה או בתוך חזקה. גזרו כל אגף ימני, ותקבלו את מה שמתחת לאינטגרל:
+
+<Theorem title="שלוש תבניות">
 $$
 \begin{gathered}
-\int f'\,e^{f}\,dx=e^{f}+C \\[4pt]
-\int\frac{f'}f\,dx=\ln|f|+C
+\int f'\,e^{f}\,dx=e^{f}+C\\[4pt]
+\int\frac{f'}{f}\,dx=\ln|f|+C\\[4pt]
+\int f'\cdot f^{\,n}\,dx=\frac{f^{\,n+1}}{n+1}+C
 \end{gathered}
 $$
 
-$$
-\int f'\cdot f^{\,n}\,dx=\frac{f^{\,n+1}}{n+1}+C \quad (n\neq-1)
-$$
+בתבנית השלישית $n\ne-1$.
 </Theorem>
 
-## השיטה
+$f$ היא הפונקציה הפנימית ו־$f'$ הנגזרת שלה, שחייבת להופיע כ**כופל**. התבנית השנייה היא המקרה $n=-1$ שחסר בשלישית.
 
 <Steps>
-1. מה "כלוא" במעריך, במכנה או בחזקה? זה $f$.
+1. מי נראה ״כלוא״: במעריך, במכנה או בתוך חזקה? זה המועמד ל־$f$.
 2. גוזרים אותו בצד.
-3. $f'$ מופיעה ככופל, עד כדי **מספר**? מתקנים את המספר.
-4. כותבים קדומה ובודקים בגזירה.
+3. האם הנגזרת נמצאת באינטגרל ככופל? אם היא שונה רק במספר, מתקנים את המספר.
+4. כותבים קדומה, וגוזרים אותה לבדיקה.
 </Steps>
 
-## דוגמאות
-
-<Example title="חסר קבוע">
-$\displaystyle\int x\,e^{x^2}dx$. הנגזרת של $x^2$ היא $2x$, ויש לנו חצי ממנה: $\frac12e^{x^2}+C$.
+<Example title="חסר רק מספר">
+$\int x\,e^{x^2}\,dx$. במעריך $x^2$, ונגזרתו $2x$. יש לנו $x$, חצי מזה. אז גם התוצאה היא חצי: $\frac12e^{x^2}+C$. בדיקה: $\frac12\cdot2x\,e^{x^2}=x\,e^{x^2}$.
 </Example>
 
-<Example title="נגזרת חלקי פונקציה">
-$$
-\begin{aligned}
-&\int\frac{2x+3}{x^2+3x+5}\,dx\\
-&=\ln(x^2+3x+5)+C
-\end{aligned}
-$$
+<Example title="המונה הוא נגזרת המכנה">
+$\int\frac{2x+3}{x^2+3x+5}\,dx$. גוזרים את המכנה ומקבלים בדיוק את המונה. התוצאה $\ln(x^2+3x+5)+C$.
 
-המכנה חיובי תמיד, ולכן אין צורך בערך מוחלט.
+הערך המוחלט ירד, כי המכנה חיובי תמיד: $9-20\lt0$, ואין לו שורשים.
 </Example>
 
-<Example title="לוגריתם כפונקציה פנימית">
-$\displaystyle\int\frac{\ln x}x\,dx$
+<Example title="ln כפונקציה פנימית">
+$\int\frac{\ln x}{x}\,dx$
 
-<Reveal>
-$\ln x\cdot\frac1x$: הפונקציה כפול הנגזרת שלה, $n=1$. התוצאה $\dfrac{\ln^2x}2+C$.
+<Reveal title="פתרון">
+זה נראה כמו מנה, אבל $x$ אינו נגזרת של $\ln x$, אלא $\frac1x$ הוא. נכתוב $\ln x\cdot\frac1x$: פונקציה בחזקת $1$ כפול הנגזרת שלה. התוצאה $\frac{\ln^2x}{2}+C$.
 </Reveal>
 </Example>
 
-<Example title="אינטגרל מסוים">
-$\displaystyle\int_0^{\ln3}\frac{e^x}{e^x+1}\,dx$
+<Example title="עם גבולות">
+$\int_0^{\ln3}\frac{e^x}{e^x+1}\,dx$
 
-<Reveal>
+<Reveal title="פתרון">
+הנגזרת של המכנה היא $e^x$, והיא המונה. מציבים, עם $e^{\ln3}=3$:
+
 $$
-\begin{aligned}
-\Big[\ln(e^x+1)\Big]_0^{\ln3}&=\ln4-\ln2 \\
-&=\ln2
-\end{aligned}
+\Big[\ln(e^x+1)\Big]_0^{\ln3}=\ln4-\ln2=\ln2
 $$
 </Reveal>
 </Example>
 
-<Mistake>
-$\displaystyle\int e^{x^2}dx$ **אינו** $\dfrac{e^{x^2}}{2x}$. מותר לחלק רק במספר, לא בביטוי עם $x$.
+<Mistake title="לתקן x חסר כמו שמתקנים מספר">
+ב־$\int e^{x^2}dx$ חסר $2x$, ומפתה לחלק בו ולכתוב $\frac{e^{x^2}}{2x}$. גזרו: זו מנה, ולכן מתקבל גם איבר נוסף, $-\frac{e^{x^2}}{2x^2}$. מספר קבוע עובר דרך הגזירה בלי להשתנות, ו־$x$ לא. אם חסר ביטוי עם $x$, התבנית פשוט לא מתאימה.
 </Mistake>
