@@ -1,0 +1,56 @@
+---
+title: משיק למעגל בנקודה שעליו
+summary: המשיק מאונך לרדיוס. שיפוע הופכי ונגדי, או נוסחה מדף הנוסחאות.
+minutes: 6
+level: 2
+technique: משיק מאונך לרדיוס
+goals:
+  - למצוא משוואת משיק כשנתונה נקודת ההשקה
+  - למצוא משיקים בשיפוע נתון
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** נתונה נקודת ההשקה $T$, או שנתון שיפוע המשיק. בשני המקרים הבסיס הוא אותה עובדה: **הרדיוס לנקודת ההשקה מאונך למשיק**.
+
+<Plot x={[-2,9]} y={[-2,8]} curves={[{x:t=>3+Math.sqrt(13)*Math.cos(t),y:t=>2+Math.sqrt(13)*Math.sin(t),t:[0,2*Math.PI]}]} lines={[{abc:[2,3,-25]}]} segments={[{from:[3,2],to:[5,5],color:3}]} dots={[{at:[3,2],label:'K',dy:20},{at:[5,5],label:'T',dx:14}]} alt="משיק למעגל בנקודה T, מאונך לרדיוס KT" caption="KT הוא הרדיוס, והמשיק ב־T מאונך לו." />
+
+<Steps>
+1. ודאו שהנקודה על המעגל (הציבו).
+2. חשבו את שיפוע הרדיוס $KT$.
+3. שיפוע המשיק הוא ההופכי והנגדי.
+4. כתבו ישר דרך $T$.
+</Steps>
+
+אפשר גם בנוסחה מדף הנוסחאות, שבה $(x_0,y_0)$ היא נקודת ההשקה:
+
+$$
+\begin{aligned}
+(x-a)(x_0-a)&+(y-b)(y_0-b)\\&=R^2
+\end{aligned}
+$$
+
+<Example title="שתי הדרכים">
+המעגל $(x-3)^2+(y-2)^2=13$ והנקודה $T(5,5)$ שעליו.
+
+שיפוע הרדיוס הוא $\frac{5-2}{5-3}=\frac32$, ולכן שיפוע המשיק הוא $-\frac23$: $y-5=-\frac23(x-5)$.
+
+בנוסחה: $2(x-3)+3(y-2)=13$, כלומר $2x+3y=25$. זה אותו ישר.
+</Example>
+
+<Example title="משיקים בשיפוע נתון">
+מצאו את המשיקים למעגל $x^2+y^2=5$ ששיפועם $2$.
+
+<Reveal>
+כאן אין נקודת השקה, ולכן משתמשים במרחק. הישר $2x-y+c=0$ משיק כאשר $\frac{|c|}{\sqrt5}=\sqrt5$, כלומר $c=\pm5$.
+
+המשיקים: $y=2x+5$ ו־$y=2x-5$. המרחק ביניהם שווה לקוטר, $2\sqrt5$.
+</Reveal>
+</Example>
+
+<Mistake>
+הנוסחה תקפה רק כשהנקודה **על המעגל**. אם הנקודה מחוץ למעגל, הנוסחה תחזיר ישר שאינו משיק. עברו לחלק הבא, [משיק מנקודה חיצונית](/lessons/analytic/01-line-and-circle/05-tangent-from-point/).
+</Mistake>

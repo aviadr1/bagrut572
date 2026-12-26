@@ -3,7 +3,16 @@ import sys; sys.dont_write_bytecode = True
 import math
 import sympy as sp
 from sympy import Point, Line, Circle, Rational as R, sqrt, pi, solve, symbols, discriminant, expand
+import re
+import _exercises
 from _exercises import Checker
+
+_value = _exercises.latex_value
+def _braced(s):
+    """\\frac12 and \\frac{25}3 -> \\frac{1}{2}, \\frac{25}{3}, the form the shared parser reads."""
+    s = re.sub(r"\\frac(\d)", r"\\frac{\1}", s)
+    return re.sub(r"(\\frac\{[^{}]*\})(\d)", r"\1{\2}", s)
+_exercises.latex_value = lambda s: _value(_braced(s))
 
 c = Checker("analytic")
 x, y, m, k, s, t = symbols("x y m k s t", real=True)
@@ -107,4 +116,75 @@ for mm in (1, 2, R(1, 3)):
     X = solve((mm * (x - f))**2 - 8 * x, x); xn = sp.simplify(sum(X) / 2); hs.add(sp.simplify(xn - (mm * (xn - f))**2 / 4))
 assert len(hs) == 1; h0 = hs.pop(); k0 = ks.pop(); b0 = solve(discriminant(expand((x + k)**2 - 4 * (x - h0)), x), k)[0]; X = solve((x + b0)**2 - k0 * (x - 1), x)
 c.num(39, k0, h0, b0, D((X[0], X[0] + b0), (X[1], X[1] + b0)))
+# ==================== units: practice 40+, quiz 201+ ====================
+Pt = Point
+def only(xs):
+    xs = list(xs); assert len(xs) == 1, xs; return xs[0]
+def real_pts(*eqs):
+    return [(v[0], v[1]) for v in solve(list(eqs), [x, y])]
+def circ(a, b, r2): return (x - a)**2 + (y - b)**2 - r2
+def dl(P, A_, B_, C_): return abs(A_ * P[0] + B_ * P[1] + C_) / sqrt(A_**2 + B_**2)
+def touches(line, circle, var=x, by=y):
+    """The line (solved for `by`) meets the circle exactly once."""
+    return discriminant(expand(circle.subs(by, only(solve(line, by)))), var) == 0
+def slopes_from(P, circle):
+    return solve(discriminant(expand(circle.subs(y, P[1] + m * (x - P[0]))), x), m)
+def slope(P, Q): return R(Q[1] - P[1]) / (Q[0] - P[0])
+
+# lesson 1 practice
+f1 = lambda X: -1 - 3 * (X - 2); c.num(40, f1(0), only(solve(f1(k) - 2, k)))
+g1 = Line(2 * x - y - 3); H = g1.projection(Pt(6, -1)); c.num(41, slope((6, -1), H), H.x, H.distance(Pt(6, -1)))
+T = sp.Triangle(Pt(1, 6), Pt(-2, 0), Pt(6, 4)); alt = Line(T.altitudes[Pt(1, 6)].p1, T.altitudes[Pt(1, 6)].p2); med = Line(Pt(1, 6), Pt(2, 2)); assert Pt(-2, 0).midpoint(Pt(6, 4)) == Pt(2, 2)
+c.num(42, alt.intersection(Line(x))[0].y, med.intersection(Line(y))[0].x, abs(T.area))
+c.num(43, Line(5 * x + 12 * y + 15).distance(Pt(5, 1)))
+c.num(44, pos(solve((4 * k + 5)**2 - 625, k)), Line(4 * x + 3 * y - 1).distance(Line(8 * x + 6 * y + 18).p1))
+c.num(45, area((1, 1), (7, 9), (0, 8)), pos(solve(((6 * (0 - 1) - 8 * (k - 1)) / 2)**2 - 625, k)))
+c.num(46, Pt(-2, 3).distance(Pt(1, 7))); c.choice(46, 1, [sp.simplify(e.subs({x: 1, y: 7})) == 0 and Circle(e).center == Pt(-2, 3) for e in (circ(2, -3, 25), circ(-2, 3, 25), circ(-2, 3, 5))])
+r2 = lambda K: 17 - K; assert expand(circ(-4, 1, r2(k)) - (x**2 + y**2 + 8 * x - 2 * y + k)) == 0; c.num(47, only(solve(r2(k) - 9, k)), only(solve(r2(k), k)))
+C = Circle(Pt(-1, 2).midpoint(Pt(5, 10)), Pt(-1, 2).distance(Pt(5, 10)) / 2); I_ = C.intersection(Line(Pt(0, 9), Pt(1, 9))); c.num(48, C.radius, I_[0].distance(I_[1]))
+q = tangent(circ(0, 0, 25), (-4, 3)); c.num(49, q, 3 + 4 * q)
+q = tangent(circ(2, -1, 20), (6, 1)); n0 = 1 - 6 * q; c.num(50, q, abs(n0 * (n0 / q)) / 2)
+F = circ(-2, 1, 45); ns = solve(discriminant(expand(F.subs(y, 2 * x + k)), x), k); c.num(51, max(ns), (max(ns) - min(ns)) / sqrt(5), only(solve(F.subs(y, 2 * x + max(ns)), x)))
+P, K = Pt(7, 4), Pt(1, -4); tl = sqrt(P.distance(K)**2 - 36); c.num(52, tl, 2 * deg(sp.atan(6 / tl)))
+q = pos(slopes_from((-5, 0), circ(0, 0, 9))); c.num(53, q, only(solve(x**2 + (q * (x + 5))**2 - 9, x)))
+C = circ(1, 1, 25); assert len(solve(C.subs(x, 6), y)) == 1; q = only(slopes_from((6, 11), C)); T1 = only(solve(C.subs(x, 6), y)); T2x = only(solve(C.subs(y, 11 + q * (x - 6)), x)); T2 = (T2x, 11 + q * (T2x - 6))
+c.num(54, 6, q, area((6, 11), (6, T1), (1, 1)) + area((6, 11), T2, (1, 1)))
+I_ = real_pts(circ(0, 0, 4), circ(6, 8, 64)); d = 10; c.choice(55, 0, [len(I_) == 2, len(I_) == 1 and d > 8, len(I_) == 1 and d < 8, len(I_) == 0]); c.num(55, None, I_[0][0])
+a_, b_ = real_pts(circ(0, 0, 25), circ(8, 4, 25)); c.num(56, slope(a_, b_), sp.simplify(D(a_, b_)))
+rs = sorted(v for v in solve((10 - k)**2 - 25, k)); Q = real_pts(circ(0, 0, 100), circ(3, 4, 25)); assert len(Q) == 1 and len(real_pts(circ(0, 0, 100), circ(3, 4, 225))) == 1; c.num(57, rs[0], rs[1], Q[0][0])
+tl = lambda P, a, b, r2: sqrt((P[0] - a)**2 + (P[1] - b)**2 - r2); kx = only(solve(tl((k, 3), 0, 0, 25)**2 - tl((k, 3), 10, 0, 5)**2, k)); c.num(58, kx, tl((kx, 5), 0, 0, 25)); assert tl((kx, 5), 10, 0, 5) == 6
+a0 = only(solve(D((k, 0), (1, 4))**2 - D((k, 0), (7, 2))**2, k)); c.num(59, a0, D((a0, 0), (7, 2))**2)
+r0 = only(solve(D((3, k), (7, 8))**2 - k**2, k)); c.num(60, r0, [v for v in solve(circ(3, r0, r0**2).subs(x, 7), y) if v != 8][0])
+rs = [v for v in solve(dl((k, k), 3, 4, -24)**2 - k**2, k) if v > 0]; c.num(61, min(rs), max(rs))
+C = circ(6, 8, 100); Ax = [v for v in solve(C.subs(y, 0), x) if v][0]; q, q1 = tangent(C, (0, 0)), tangent(C, (Ax, 0)); T = solve([y - q * x, y - q1 * (x - Ax)], [x, y]); T = (T[x], T[y]); c.num(62, Ax, q, T[1], area((6, 8), (0, 0), T) + area((6, 8), T, (Ax, 0)))
+a0 = pos(solve(dl((k, 0), 3, -4, 8)**2 - k**2, k)); g = lambda X: R(3, 4) * X + 2; Tx = only(solve(circ(a0, 0, a0**2).subs(y, g(x)), x)); r0 = pos(solve(dl((-k, 0), 3, -4, 8)**2 - k**2, k)); Sx = only(solve(circ(-r0, 0, r0**2).subs(y, g(x)), x)); c.num(63, a0, Tx, r0, D((Tx, g(Tx)), (Sx, g(Sx))))
+sol = [v for v in solve([D((s, t), (2, 0))**2 - s**2, D((s, t), (8, 0))**2 - s**2], [s, t]) if v[1] > 0][0]; C = circ(sol[0], sol[1], sol[0]**2); q = tangent(C, (8, 0)); Dy = -8 * q; c.num(64, sol[0], sol[1], Dy); c.open(64, 3, D((0, Dy), (8, 0)) == 10, sol[1] - Dy == 10)
+# lesson 1 quiz
+c.num(201, slope((-1, 4), (3, -4))); q = slope((0, 3), (2, 0)); c.choice(202, 0, [v * q == -1 for v in (R(3, 2), -R(2, 3), R(2, 3), -R(3, 2))])
+c.num(203, only(solve((2 + k) / 2 - R(7 + 1, 2), k))); c.num(204, only(solve(5 + 4 * x, x)))
+c.num(205, Line(3 * x + 4 * y - 20).distance(Pt(0, 0))); dd = Line(x - y + 1).distance(Pt(2, -1)); c.choice(206, 0, [dd == v for v in (2 * sqrt(2), 4, sqrt(2), 2)])
+c.num(207, pos(solve(dl((0, 0), 6, 8, k)**2 - 9, k))); I_ = real_pts(circ(0, 0, 25), x - 3); c.num(208, D(*I_))
+c.choice(209, 0, [Circle(circ(-4, 1, 9)).center == Pt(*v) for v in ((4, -1), (4, 1), (-4, 1), (-4, -1))]); c.num(210, Circle(x**2 + y**2 - 10 * y).radius)
+dd = Pt(1, 2).distance(Pt(3, 4)); c.choice(211, 0, [dd == 3, dd < 3, dd > 3]); c.num(212, Circle(x**2 + y**2 - 2 * x + 6 * y - 6).radius)
+c.choice(213, 0, [e.subs({x: 2, y: 3}) == 0 and touches(e, circ(0, 0, 13)) for e in (2 * x + 3 * y - 13, 3 * x - 2 * y, 3 * x + 2 * y - 13, 2 * x - 3 * y - 13)])
+c.num(214, tangent(circ(3, 1, 10), (4, 4))); c.num(215, tangent(circ(2, -1, 5), (0, 0))); c.num(216, pos(solve(discriminant(expand(circ(0, 0, 4).subs(y, (3 * x + k) / 4)), x), k)))
+c.num(217, sqrt(5**2 + 12**2 - 25)); n = len(slopes_from((2, 1), circ(0, 0, 9))) + (len(solve(circ(0, 0, 9).subs(x, 2), y)) == 1); c.choice(218, 0, [n == 0, n == 1, n == 2])
+c.num(219, pos(slopes_from((0, 4), circ(0, 0, 8)))); C = circ(5, 0, 9); q = pos(slopes_from((0, 0), C)); Tx = only(solve(C.subs(y, q * x), x)); assert D((Tx, q * Tx), (0, 0)) == 4; c.num(220, 2 * area((0, 0), (Tx, q * Tx), (5, 0)))
+c.num(221, len(real_pts(circ(0, 0, 4), circ(5, 0, 16)))); c.num(222, 3 + 4); assert len(real_pts(circ(0, 0, 9), circ(7, 0, 16))) == 1
+c.num(223, only({v[0] for v in real_pts(circ(0, 0, 10), x**2 + y**2 - 4 * x - 6)})); c.num(224, D((1, 2), (4, 6)) - 2); assert len(real_pts(circ(1, 2, 4), circ(4, 6, 9))) == 1
+assert touches(y, circ(4, -3, 9)); c.num(225, 3); c.num(226, only(solve(2 * k - 10, k))); c.num(227, Line(4 * x + 3 * y + 9).distance(Pt(2, 1)))
+cen = [Circle(Pt(0, 0), Pt(6, 0), Pt(1, v)).center for v in (3, 7, -2)]; c.choice(228, 0, [all(z == Pt(3, 0) for z in cen), all(z.y == 0 for z in cen), all(z.x == 3 for z in cen), all(z.y == 3 for z in cen)])
+c.num(229, Line(4 * x + 3 * y - 50).projection(Pt(0, 0)).x); q = tangent(circ(0, 0, 8), (2, 2)); c.num(230, abs((2 - 2 * q)**2 / q) / 2); c.num(231, pos(slopes_from((0, 0), circ(5, 0, 9)))); Y = pos(solve(circ(5, 0, 25).subs(x, 2), y)); c.num(232, D((2, Y), (0, 0)) * D((2, Y), (10, 0)))
+# lesson 1 examples
+H = Line(Pt(-2, 0), Pt(6, 4)).projection(Pt(1, 6)); c.ok("fig altitude", H == Pt(R(14, 5), R(12, 5)))
+pb = sp.Segment(Pt(1, 2), Pt(5, 10)).perpendicular_bisector(); c.ok("perp bisector", pb.slope == -R(1, 2) and pb.contains(Pt(3, 6)) and pb.contains(Pt(0, R(15, 2)))); c.ok("perp", Line(Pt(3, 1), slope=-R(1, 3)).contains(Pt(0, 2)))
+c.close("dist 4.2", dl((1, 4), 3, -4, -8), 4.2); c.ok("same line", (-4 * y + 3 * x - 8).subs(y, R(3, 4) * x - 2) == 0); I_ = real_pts(x - 2 * y + 2, circ(3, 0, 25)); c.close("chord", D(*I_), 4 * sqrt(5), 1e-6); c.ok("chord fig", Line(x - 2 * y + 2).projection(Pt(3, 0)) == Pt(2, 2))
+c.ok("chord fig end", (6, 4) in I_)
+C = Circle(x**2 + y**2 - 8 * x - 4 * y + 11); c.ok("circle eq", C.center == Pt(4, 2) and C.radius == 3); c.ok("k<10", expand(circ(-1, 3, 10 - k) - (x**2 + y**2 + 2 * x - 6 * y + k)) == 0)
+c.ok("tangent both ways", tangent(circ(3, 2, 13), (5, 5)) == -R(2, 3) and expand(2 * (x - 3) + 3 * (y - 2) - 13 - (2 * x + 3 * y - 25)) == 0); c.ok("c=±5", set(solve(discriminant(expand(circ(0, 0, 5).subs(y, 2 * x + k)), x), k)) == {5, -5})
+c.ok("1/sqrt3", {sp.simplify(v**2) for v in slopes_from((-4, 0), circ(0, 0, 4))} == {R(1, 3)}); c.ok("7/24 and x=3", slopes_from((3, 4), circ(0, 0, 9)) == [R(7, 24)] and len(solve(circ(0, 0, 9).subs(x, 3), y)) == 1); c.ok("T", D((-1, sqrt(3)), (-4, 0)) == 2 * sqrt(3))
+c.ok("common chord", set(real_pts(circ(0, 0, 10), x**2 + y**2 - 8 * x - 4 * y + 10)) == {(1, 3), (3, -1)}); c.ok("6 or 14", all(len(real_pts(circ(0, 0, 16), circ(6, 8, v**2))) == 1 for v in (6, 14)))
+c.ok("centre on y=2x", solve(D((k, 2 * k), (6, 2))**2 - 5 * k**2, k) == [2] and D((2, 4), (0, 0))**2 == 20); c.ok("R=4", sorted(solve(dl((k, 0), 4, 3, -36)**2 - k**2, k)) == [-36, 4])
+q = tangent(circ(5, 0, 25), (8, 4)); c.ok("combined example", q == -R(3, 4) and 4 - 8 * q == 10 and D((0, 10), (8, 4)) == 10 and 2 * area((0, 10), (0, 0), (5, 0)) == 50)
+# next lesson
 c.done()
