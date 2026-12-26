@@ -1,0 +1,561 @@
+---
+import katex from 'katex';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { TOPICS, type TopicId } from '../data/curriculum';
+import { FORMULAS } from '../data/formulas';
+
+const allLessons = await getCollection('lessons');
+
+const katexOpts = { displayMode: false, throwOnError: true, strict: false, minRuleThickness: 0.06 } as const;
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const renderFormula = (tex: string) => katex.renderToString(tex, katexOpts);
+const renderInline = (text: string) =>
+  text
+    .split(/(\$[^$]+\$)/g)
+    .map((part, i) => (i % 2 === 1 ? katex.renderToString(part.slice(1, -1), katexOpts) : esc(part)))
+    .join('');
+
+interface TriageRow {
+  see: string;
+  tool: string;
+}
+
+interface SheetExtras {
+  triage: TriageRow[];
+  mistakes: string[];
+}
+
+const R = String.raw;
+
+const EXTRAS: Record<TopicId, SheetExtras> = {
+  sequences: {
+    triage: [
+      { see: R`נתונים שני איברים $a_k, a_m$`, tool: R`מחלקים $\frac{a_m}{a_k}=q^{m-k}$. אם $m-k$ זוגי, בודקים גם מנה שלילית.` },
+      { see: R`מבקשים סכום של $n$ איברים`, tool: R`משתמשים ב־$S_n=\frac{a_1(q^n-1)}{q-1}$, ובודקים בנפרד אם $q=1$.` },
+      { see: R`סדרה אינסופית מתכנסת`, tool: R`מוודאים $|q|<1$ ומציבים $S=\frac{a_1}{1-q}$.` },
+      { see: R`תת־סדרה (מקומות זוגיים/אי־זוגיים או קפיצות $k$)`, tool: R`המנה החדשה היא $q^k$, והאיבר הראשון הוא האיבר הראשון בתת־הסדרה.` },
+      { see: R`נתונה נוסחה לסכום $S_n$`, tool: R`מוצאים $a_n=S_n-S_{n-1}$ ($n\ge2$) ובודקים אם $a_1=S_1$ מתאים.` },
+    ],
+    mistakes: [
+      R`שכחת הפתרון השלילי (או המרוכב) כשמוציאים שורש זוגי מ־$q^{2k}$.`,
+      R`הצבה ב־$S_n=\frac{a_1(q^n-1)}{q-1}$ בלי לבדוק $q=1$, או ב־$S=\frac{a_1}{1-q}$ בלי $|q|<1$.`,
+      R`טעות במספר האיברים בסכום חלקי: מ־$a_k$ עד $a_m$ יש $m-k+1$ איברים, לא $m-k$.`,
+    ],
+  },
+  complex: {
+    triage: [
+      { see: R`משוואה עם $z$ ו־$\overline{z}$ או חלק ממשי/מדומה`, tool: R`מציבים $z=a+bi$ ומשווים חלק ממשי לממשי ומדומה למדומה.` },
+      { see: R`חזקה גבוהה $z^n$, כפל או חילוק`, tool: R`עוברים להצגה קוטבית $r\,\text{cis}\,\theta$ ומפעילים דה־מואבר.` },
+      { see: R`משוואה מהצורה $z^n=w$`, tool: R`עוברים לקוטבית ומוצאים $n$ שורשים בהפרש זווית $\frac{360^\circ}{n}$.` },
+      { see: R`תנאי מרחק במישור גאוס ($|z-z_0|=R$, $|z-z_1|=|z-z_2|$)`, tool: R`מזהים ישירות מעגל, אנך אמצעי או אליפסה לפני פתיחת סוגריים.` },
+      { see: R`משוואת מנה או משוואה דו־ריבועית`, tool: R`קובעים תחום הגדרה, פותרים בהצבה $t=z^2$ ופוסלים מאפסי מכנה.` },
+    ],
+    mistakes: [
+      R`לקיחת $\arctan\frac{b}{a}$ מהמחשבון בלי תיקון רביע: כאשר $a<0$ חייבים להוסיף $180^\circ$.`,
+      R`בלבול בין $|z|^2=a^2+b^2$ לבין $z^2=a^2-b^2+2abi$ (מודול הוא תמיד ממשי ואי־שלילי).`,
+      R`מציאת שורש אחד בלבד ל־$z^n=w$ במקום כל $n$ השורשים עבור $k=0,1,\dots,n-1$.`,
+    ],
+  },
+  'complex-sequences': {
+    triage: [
+      { see: R`נתונים שני איברים $a_k, a_m$`, tool: R`כותבים $q^{m-k}=\frac{a_m}{a_k}$ בקוטבית ורושמים את כל $m-k$ המנות האפשריות.` },
+      { see: R`מתי $a_n$ ממשי או מדומה טהור`, tool: R`בודקים $\arg a_n=\theta_1+(n-1)\alpha$ מול $180^\circ k$ (ממשי) או $90^\circ+180^\circ k$ (מדומה).` },
+      { see: R`מבקשים $S_n=0$ או $1+z+\dots+z^{n-1}=0$`, tool: R`משתמשים ב־$S_n=\frac{a_1(q^n-1)}{q-1}$: פותרים $q^n=1$ ופוסלים $q=1$.` },
+      { see: R`שורשי $z^n=w$ כסדרה הנדסית`, tool: R`המנה היא $q=\text{cis}\,\frac{360^\circ}{n}$, הסכום מתאפס והאיברים מחזוריים כל $n$ צעדים.` },
+      { see: R`יחס שטחים של מצולעים מקודקודים עוקבים`, tool: R`קפיצה של $k$ איברים מותחת אורכים פי $|q|^k$ ושטחים פי $|q|^{2k}$.` },
+    ],
+    mistakes: [
+      R`שכחת פסילת $q=1$ כשפותרים $S_n=0$ דרך $q^n=1$ (עבור $q=1$ הסכום הוא $n a_1\ne 0$).`,
+      R`לקיחת מנה אחת בלבד מתוך $q^k=w$ במקום בדיקת כל $k$ השורשים מול תנאי השאלה.`,
+      R`שימוש ביחס אורכים $|q|^k$ במקום ביחס שטחים $|q|^{2k}$, או ערבוב בין $q$ ל־$|q|$.`,
+    ],
+  },
+  vectors: {
+    triage: [
+      { see: R`שאלה בגוף בלי מערכת צירים`, tool: R`בוחרים שלושה וקטורי בסיס $\underline{u},\underline{v},\underline{w}$ מקודקוד אחד ומבטאים קטעים וחלוקות.` },
+      { see: R`הוכחת ניצבות או חישוב אורך`, tool: R`מכפלה סקלרית $\underline{a}\cdot\underline{b}=0$ ו־$|\underline{a}|^2=\underline{a}\cdot\underline{a}$.` },
+      { see: R`בניית משוואת מישור`, tool: R`מוצאים נורמל $\underline{n}=(a,b,c)$ המאונך לשני וקטורי כיוון ומציבים נקודה למציאת $d$.` },
+      { see: R`מצב הדדי של ישרים או מישורים`, tool: R`משווים כיוונים/נורמלים ופותרים מערכת למשתני ההצגה הפרמטרית.` },
+      { see: R`מרחק בין ישרים מצטלבים`, tool: R`מוצאים נורמל משותף $\underline{n}$ לשני הכיוונים ומחשבים $\frac{|\overrightarrow{AB}\cdot\underline{n}|}{|\underline{n}|}$.` },
+    ],
+    mistakes: [
+      R`שימוש ב־$\cos$ במקום ב־$\sin$ לחישוב זווית בין ישר למישור (הזווית עם הנורמל משלימה ל־$90^\circ$).`,
+      R`שכחת ערך מוחלט במונה בנוסחאות זווית בין ישרים או מישורים, שגורמת לקבלת זווית קהה.`,
+      R`חישוב מרחק בין מישורים מקבילים לפני שמשווים את מקדמי $(a,b,c)$ בשתי המשוואות.`,
+    ],
+  },
+  space: {
+    triage: [
+      { see: R`זווית בין ישר למישור (מקצוע עם בסיס)`, tool: R`מורידים גובה מקצה הישר למישור, מחברים לעקב ובונים משולש ישר זווית.` },
+      { see: R`זווית בין שני מישורים (פאה ובסיס)`, tool: R`מורידים גובה מהקודקוד לבסיס ואנך לישר החיתוך, ופותרים את המשולש ישר הזווית.` },
+      { see: R`בסיס משולש חד־זווית או כללי`, tool: R`מפעילים משפט הסינוסים או הקוסינוסים למציאת צלע, זווית או רדיוס מעגל חוסם.` },
+      { see: R`נפח תיבה, מנסרה משולשת או פירמידה`, tool: R`מוצאים שטח בסיס $S$ וגובה מאונך לבסיס $h$; מציבים $V=S\cdot h$ או $V=\frac{S\cdot h}{3}$.` },
+    ],
+    mistakes: [
+      R`בחירת זווית שגויה בין שני מישורים: שני הישרים חייבים להיות מאונכים לישר החיתוך באותה נקודה.`,
+      R`הצבת גובה של פאה צדדית במקום גובה הפירמידה המאונך למישור הבסיס בחישוב הנפח.`,
+      R`הנחה שעקב הגובה נופל במרכז הבסיס בלי הוכחה (נכון רק כשכל המקצועות הצדדיים שווים או הפאות נטויות בזווית שווה).`,
+    ],
+  },
+  analytic: {
+    triage: [
+      { see: R`מעגל וישר משיק`, tool: R`מרחק המרכז מהישר שווה לרדיוס $R$, והרדיוס לנקודת ההשקה מאונך למשיק.` },
+      { see: R`שני מעגלים משיקים`, tool: R`בודקים $d=R_1+R_2$ (השקה מבחוץ) או $d=|R_1-R_2|$ (השקה מבפנים).` },
+      { see: R`פרבולה $y^2=2px$ ומשיק בנקודה עליה`, tool: R`משתמשים ב־$yy_0=p(x+x_0)$, מוקד $F\left(\frac{p}{2},0\right)$ ומרחק מהמוקד $x_0+\frac{p}{2}$.` },
+      { see: R`אליפסה או היפרבולה`, tool: R`באליפסה $c^2=a^2-b^2$ ו־$PF_1+PF_2=2a$; בהיפרבולה $c^2=a^2+b^2$ ו־$|PF_1-PF_2|=2a$.` },
+      { see: R`מקום גאומטרי`, tool: R`מסמנים $P(x,y)$, מתרגמים תנאי למשוואה, משלימים לריבוע ומסמנים נקודות חריגות.` },
+    ],
+    mistakes: [
+      R`בלבול בין $c^2=a^2-b^2$ באליפסה לבין $c^2=a^2+b^2$ בהיפרבולה.`,
+      R`אי־פסילת חורים או נקודות קצה במקום גאומטרי (למשל כששלוש נקודות מתלכדות על ישר אחד).`,
+      R`הצבת נקודה שאינה על הפרבולה בנוסחת המשיק $yy_0=p(x+x_0)$.`,
+    ],
+  },
+  'exp-log': {
+    triage: [
+      { see: R`פונקציה עם $\ln u(x)$`, tool: R`קודם תחום הגדרה $u(x)>0$ ומכנה $\ne0$, ואז גוזרים $(\ln u)'=\frac{u'}{u}$.` },
+      { see: R`נגזרת של פונקציה מעריכית`, tool: R`מוציאים $e^u$ כגורם משותף (תמיד חיובי), והסימן נקבע רק מהגורם השני.` },
+      { see: R`אינטגרל שאינו מיידי`, tool: R`מחפשים תבנית נגזרת פנימית $u'e^u$ או $\frac{u'}{u}$, או גוזרים קדומה נתונה.` },
+      { see: R`נתון גרף הנגזרת $f'$`, tool: R`סימן $f'$ נותן עלייה/ירידה וקיצון של $f$; עלייה/ירידה של $f'$ נותנות קעירות ופיתול.` },
+      { see: R`הופכית $\frac{1}{f(x)}$, ערך מוחלט או הזזה`, tool: R`מתרגמים ישירות מתכונות $f$: אפסים הופכים לאסימפטוטות ומקסימום למינימום.` },
+    ],
+    mistakes: [
+      R`שכחת תחום הגדרה של $\ln u(x)$ או פספוס אסימפטוטה אנכית בקצה התחום שבו $u(x)\to 0^+$.`,
+      R`טעות בגבול באינסוף: $e^x\to 0$ כש־$x\to -\infty$, ואסימפטוטה אופקית עלולה להופיע רק בצד אחד.`,
+      R`שכחת הנגזרת הפנימית $u'(x)$ בגזירה, חילוק במקדם $m$ ב־$\int f(mx+b)\,dx$, או פיצול שטח בנקודת חיתוך.`,
+    ],
+  },
+  growth: {
+    triage: [
+      { see: R`שינוי באחוזים $p\%$ ליחידת זמן`, tool: R`ממירים למקדם $q=1+\frac{p}{100}$ (גדילה) או $q=1-\frac{p}{100}$ (דעיכה).` },
+      { see: R`נתונות שתי מדידות בזמנים $t_1,t_2$`, tool: R`מחלקים $\frac{f(t_2)}{f(t_1)}=q^{t_2-t_1}$ כדי לבטל את $f(0)$.` },
+      { see: R`מבקשים זמן $t$ או זמן מחצית חיים $T$`, tool: R`מבודדים את החזקה ומפעילים $\ln$ על שני האגפים.` },
+      { see: R`מבקשים קצב שינוי רגעי`, tool: R`גוזרים $f'(t)=f(t)\cdot\ln q$ ומוודאים שיחידות הזמן אחידות.` },
+    ],
+    mistakes: [
+      R`ערבוב יחידות זמן בין מציאת $q$ (למשל שעות) לבין הצבת $t$ (למשל דקות או ימים).`,
+      R`כתיבת $q=\frac{p}{100}$ במקום $q=1-\frac{p}{100}$ בדעיכה באחוזים (ירידה של $20\%$ נותנת $q=0.8$).`,
+      R`עיגול גס מדי של $q$ באמצע הפתרון, שיוצר סטייה גדולה בחזקות גבוהות של $q^t$.`,
+    ],
+  },
+};
+
+const SHEETS = TOPICS.map((t) => {
+  const formulas = FORMULAS.filter((g) => g.topic === t.id).flatMap((g) => g.items);
+  const lessons = t.lessons.map((id) => {
+    const entry = allLessons.find((l) => l.id === id);
+    return { id, title: entry?.data.title ?? id };
+  });
+  const chapterLabel = t.chapter === 'א' ? 'פרק א׳' : t.chapter === 'ב' ? 'פרק ב׳' : 'רקע משאלון 571';
+  return {
+    topic: t,
+    chapterLabel,
+    formulas,
+    lessons,
+    extras: EXTRAS[t.id],
+  };
+});
+
+const defaultId: TopicId = TOPICS[0].id;
+---
+<Base
+  title="דפי סיכום לפני הבחינה"
+  description="דפי סיכום קומפקטיים להדפסה (עמוד אחד לנושא) לשאלון 572: נוסחאות מפתח, טבלת בחירת כלים וטעויות נפוצות בבגרות."
+  crumbs={[]}
+>
+  <h1 class="no-print">דפי סיכום לפני הבחינה</h1>
+  <p class="page-intro no-print">
+    בחרו נושא כדי לראות דף סיכום מרוכז בעמוד אחד: נוסחאות מפתח (עם סימון מה בדף הרשמי ומה לזכור), טבלת בחירת כלים וטעויות שמורידות נקודות.
+  </p>
+
+  <div class="cs-controls no-print" id="cs-controls">
+    <div class="cs-chips" role="group" aria-label="בחירת נושא להצגה והדפסה">
+      {TOPICS.map((t) => (
+        <button
+          type="button"
+          class="chip"
+          data-cs-pick={t.id}
+          aria-pressed={t.id === defaultId ? 'true' : 'false'}
+        >
+          {t.title}
+        </button>
+      ))}
+    </div>
+    <button type="button" class="btn btn-primary" id="cs-print">הדפסה / שמירה כ־PDF</button>
+  </div>
+
+  {SHEETS.map(({ topic, chapterLabel, formulas, lessons, extras }) => (
+    <article
+      class:list={['sheet card', topic.id === defaultId && 'is-active']}
+      id={`sheet-${topic.id}`}
+      data-sheet={topic.id}
+      data-topic={topic.id}
+    >
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">שאלון 572 · מיקוד 2027 · {chapterLabel}</p>
+          <h2>{topic.title}</h2>
+        </div>
+        <span class="sheet-tag plate" aria-hidden="true">{chapterLabel}</span>
+      </header>
+
+      <section class="sheet-sec">
+        <h3>נוסחאות מפתח</h3>
+        <div class="formula-grid">
+          {formulas.map((f) => (
+            <div class="f-item">
+              <div class="f-top">
+                <span class="f-name">{f.title}</span>
+                <span class:list={['f-badge', f.official ? 'is-official' : 'is-own']}>
+                  {f.official ? 'דף רשמי' : 'לזכור'}
+                </span>
+              </div>
+              <div class="f-tex" set:html={renderFormula(f.tex)} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="sheet-sec">
+        <h3>מה רואים בשאלה ← איזה כלי בוחרים</h3>
+        <div class="table-wrap">
+          <table class="triage-table">
+            <thead>
+              <tr>
+                <th>מה רואים בשאלה</th>
+                <th>איזה כלי בוחרים</th>
+              </tr>
+            </thead>
+            <tbody>
+              {extras.triage.map((row) => (
+                <tr>
+                  <td set:html={renderInline(row.see)} />
+                  <td set:html={renderInline(row.tool)} />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sheet-sec">
+        <h3>טעויות שמורידות נקודות</h3>
+        <ol class="mistakes-list">
+          {extras.mistakes.map((m) => (
+            <li set:html={renderInline(m)} />
+          ))}
+        </ol>
+      </section>
+
+      <footer class="sheet-links no-print">
+        <div class="sheet-links-row">
+          <span class="muted">שיעורים בנושא:</span>
+          {lessons.map((l) => (
+            <a class="chip" href={`/lessons/${l.id}/`}>{l.title}</a>
+          ))}
+        </div>
+        <div class="sheet-links-row">
+          <a class="btn" href={`/topics/${topic.id}/`}>לדף הנושא</a>
+          <a class="btn" href="/exam-map/">מה נשאל בבגרויות</a>
+        </div>
+      </footer>
+    </article>
+  ))}
+</Base>
+
+<style>
+  .cs-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .cs-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+  }
+
+  .sheet {
+    border-top: 5px solid var(--topic);
+    margin-block: 0 2rem;
+  }
+  :global(.js) .sheet:not(.is-active) {
+    display: none;
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: .85rem;
+    border-bottom: 2px solid var(--line);
+    margin-bottom: 1rem;
+  }
+  .sheet-kicker {
+    margin: 0 0 .2rem;
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .sheet-tag {
+    flex: none;
+    padding: .25rem .65rem .3rem;
+    border-radius: var(--radius-s);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .sheet-sec {
+    margin-top: 1.15rem;
+  }
+  .sheet-sec h3 {
+    font-size: 1.35rem;
+    margin-bottom: .6rem;
+    color: var(--fg);
+  }
+
+  .formula-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .5rem .85rem;
+  }
+  @media (min-width: 48rem) {
+    .formula-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .f-item {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    padding: .45rem .65rem;
+    min-width: 0;
+  }
+  .f-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-bottom: .25rem;
+  }
+  .f-name {
+    font-weight: 600;
+    font-size: .9rem;
+  }
+  .f-badge {
+    flex: none;
+    font-size: .75rem;
+    font-weight: 700;
+    padding: .05rem .4rem;
+    border-radius: var(--radius-s);
+  }
+  .f-badge.is-own {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+  .f-badge.is-official {
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .f-tex {
+    direction: ltr;
+    overflow-x: auto;
+    font-size: .92rem;
+    padding-block: .1rem;
+  }
+  .f-tex :global(.katex) {
+    font-size: 1.04em;
+    background: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .triage-table {
+    width: 100%;
+    font-size: .95rem;
+  }
+  .triage-table th {
+    background: var(--bg);
+  }
+  .triage-table td {
+    padding: .45rem .65rem;
+  }
+  .triage-table td:first-child {
+    font-weight: 600;
+    width: 38%;
+  }
+
+  .mistakes-list {
+    margin: 0;
+    padding-inline-start: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    font-size: .95rem;
+  }
+  .mistakes-list li::marker {
+    color: var(--bad);
+    font-weight: 700;
+  }
+
+  .sheet-links {
+    margin-top: 1.35rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+  }
+  .sheet-links-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  @media print {
+    .sheet:not(.is-active) {
+      display: none !important;
+    }
+    .sheet.is-active {
+      display: block !important;
+      background: var(--surface);
+      border: 0;
+      border-top: 2pt solid var(--fg);
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+      color: var(--fg);
+    }
+    .sheet-head {
+      padding-bottom: 2.5mm;
+      margin-bottom: 2.5mm;
+      border-bottom: 1pt solid var(--fg);
+    }
+    .sheet-kicker {
+      font-size: 8pt;
+      color: var(--muted);
+    }
+    .sheet-head h2 {
+      font-size: 17pt;
+      line-height: 1;
+    }
+    .sheet-tag {
+      background: none !important;
+      color: var(--fg) !important;
+      border: 1pt solid var(--fg);
+      font-size: 9pt;
+      padding: 1mm 2.5mm;
+    }
+    .sheet-sec {
+      margin-top: 3mm;
+    }
+    .sheet-sec h3 {
+      font-size: 11pt;
+      margin-bottom: 1.5mm;
+    }
+    .formula-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5mm 3mm;
+    }
+    .f-item {
+      background: none;
+      border: 0.6pt solid var(--line);
+      padding: 1.2mm 2mm;
+      break-inside: avoid;
+    }
+    .f-top {
+      margin-bottom: .5mm;
+    }
+    .f-name {
+      font-size: 8pt;
+    }
+    .f-badge {
+      background: none !important;
+      color: var(--fg) !important;
+      border: 0.5pt solid var(--control);
+      font-size: 6.5pt;
+      padding: 0 1.5mm;
+    }
+    .f-badge.is-own {
+      border-color: var(--fg);
+      font-weight: 700;
+    }
+    .f-tex {
+      font-size: 8pt;
+      overflow: visible;
+      padding-block: 0;
+    }
+    .f-tex :global(.katex) {
+      font-size: 1em;
+    }
+    .triage-table {
+      font-size: 8pt;
+      line-height: 1.3;
+    }
+    .triage-table th,
+    .triage-table td {
+      padding: 1.2mm 2mm;
+      border-bottom: 0.5pt solid var(--line);
+    }
+    .triage-table th {
+      background: none;
+      border-bottom: 1pt solid var(--fg);
+    }
+    .triage-table :global(.katex) {
+      font-size: 1em;
+    }
+    .mistakes-list {
+      font-size: 8pt;
+      line-height: 1.32;
+      gap: 1mm;
+    }
+    .mistakes-list li::marker {
+      color: var(--fg);
+    }
+    .mistakes-list :global(.katex) {
+      font-size: 1em;
+    }
+  }
+</style>
+
+<script>
+  const picks = [...document.querySelectorAll<HTMLButtonElement>('[data-cs-pick]')];
+  const sheets = [...document.querySelectorAll<HTMLElement>('[data-sheet]')];
+  const valid = new Set(sheets.map((s) => s.dataset.sheet!));
+
+  const selectTopic = (id: string, updateUrl = false) => {
+    const target = valid.has(id) ? id : sheets[0]?.dataset.sheet;
+    if (!target) return;
+    picks.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.csPick === target)));
+    sheets.forEach((s) => s.classList.toggle('is-active', s.dataset.sheet === target));
+    if (updateUrl) history.replaceState(null, '', `#${target}`);
+  };
+
+  picks.forEach((p) => {
+    p.addEventListener('click', () => selectTopic(p.dataset.csPick!, true));
+  });
+
+  document.getElementById('cs-print')?.addEventListener('click', () => window.print());
+
+  const initial = new URLSearchParams(location.search).get('topic') || location.hash.slice(1);
+  if (initial && valid.has(initial)) {
+    selectTopic(initial, false);
+  }
+
+  addEventListener('hashchange', () => {
+    const h = location.hash.slice(1);
+    if (h && valid.has(h)) selectTopic(h, false);
+  });
+</script>

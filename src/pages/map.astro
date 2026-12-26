@@ -1,0 +1,733 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { TOPICS, type TopicId } from '../data/curriculum';
+import { EXERCISES } from '../data/exercises';
+import { bagrutForTopic } from '../lib/bagrut-links';
+import { unitsOf } from '../lib/units';
+
+const allLessons = await getCollection('lessons');
+
+interface NodeMeta {
+  id: TopicId;
+  title: string;
+  lines: string[];
+  blurb: string;
+  chapter: 'א' | 'ב' | null;
+  chapterLabel: string;
+  x: number;
+  y: number;
+  units: string[];
+  exByUnit: Record<string, string[]>;
+  lessons: { id: string; title: string }[];
+  bagrutCount: number;
+}
+
+const POSITIONS: Record<TopicId, { x: number; y: number; lines: string[] }> = {
+  sequences: { x: 120, y: 108, lines: ['סדרות הנדסיות'] },
+  'complex-sequences': { x: 375, y: 108, lines: ['מרוכבים בסדרה', 'הנדסית'] },
+  complex: { x: 375, y: 302, lines: ['מספרים מרוכבים'] },
+  analytic: { x: 595, y: 302, lines: ['הנדסה אנליטית'] },
+  vectors: { x: 775, y: 108, lines: ['וקטורים'] },
+  space: { x: 775, y: 302, lines: ['הנדסת המרחב'] },
+  'exp-log': { x: 270, y: 476, lines: ['פונקציות מעריכיות', 'ולוגריתמיות'] },
+  growth: { x: 640, y: 476, lines: ['גדילה ודעיכה'] },
+};
+
+interface EdgeMeta {
+  id: string;
+  from: TopicId;
+  to: TopicId;
+  bidirectional: boolean;
+  label: string;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  lx: number;
+  ly: number;
+  anchor: 'middle' | 'start' | 'end';
+}
+
+const EDGES: EdgeMeta[] = [
+  {
+    id: 'seq-cseq',
+    from: 'sequences',
+    to: 'complex-sequences',
+    bidirectional: false,
+    label: 'בסיס סדרה הנדסית',
+    x1: 170, y1: 108, x2: 325, y2: 108,
+    lx: 247, ly: 92, anchor: 'middle',
+  },
+  {
+    id: 'comp-cseq',
+    from: 'complex',
+    to: 'complex-sequences',
+    bidirectional: false,
+    label: 'דה־מואבר ושורשים',
+    x1: 375, y1: 252, x2: 375, y2: 194,
+    lx: 360, ly: 226, anchor: 'end',
+  },
+  {
+    id: 'ana-comp',
+    from: 'analytic',
+    to: 'complex',
+    bidirectional: true,
+    label: 'מקומות גאומטריים',
+    x1: 545, y1: 302, x2: 425, y2: 302,
+    lx: 485, ly: 286, anchor: 'middle',
+  },
+  {
+    id: 'vec-space',
+    from: 'vectors',
+    to: 'space',
+    bidirectional: true,
+    label: 'גופים, זוויות ונפחים',
+    x1: 775, y1: 182, x2: 775, y2: 252,
+    lx: 760, ly: 220, anchor: 'end',
+  },
+  {
+    id: 'exp-growth',
+    from: 'exp-log',
+    to: 'growth',
+    bidirectional: false,
+    label: 'מודלים מעריכיים ו־ln',
+    x1: 320, y1: 476, x2: 590, y2: 476,
+    lx: 455, ly: 460, anchor: 'middle',
+  },
+];
+
+const NODES: NodeMeta[] = TOPICS.map((t) => {
+  const pos = POSITIONS[t.id];
+  const lessonEntries = t.lessons
+    .map((id) => {
+      const entry = allLessons.find((l) => l.id === id);
+      return { id, title: entry?.data.title ?? id };
+    });
+  const units = t.lessons.flatMap((lid) => unitsOf(allLessons, lid).map((u) => u.id));
+  const exByUnit: Record<string, string[]> = {};
+  for (const u of units) {
+    exByUnit[u] = EXERCISES.filter((e) => e.unit === u && e.use !== 'quiz').map((e) => e.id);
+  }
+  const chapterLabel = t.chapter === 'א' ? 'פרק א׳' : t.chapter === 'ב' ? 'פרק ב׳' : 'רקע משאלון 571';
+  return {
+    id: t.id,
+    title: t.title,
+    lines: pos.lines,
+    blurb: t.blurb,
+    chapter: t.chapter,
+    chapterLabel,
+    x: pos.x,
+    y: pos.y,
+    units,
+    exByUnit,
+    lessons: lessonEntries,
+    bagrutCount: bagrutForTopic(t.id).length,
+  };
+});
+
+const RING_R = 45;
+const RING_C = +(2 * Math.PI * RING_R).toFixed(2);
+const DEFAULT_TOPIC: TopicId = 'complex-sequences';
+const initialNode = NODES.find((n) => n.id === DEFAULT_TOPIC) ?? NODES[0];
+const initialLinks = EDGES.filter((e) => e.from === initialNode.id || e.to === initialNode.id).map((e) => {
+  const otherId = e.from === initialNode.id ? e.to : e.from;
+  const other = NODES.find((n) => n.id === otherId)!;
+  return { otherId, otherTitle: other.title, label: e.label };
+});
+---
+<Base
+  title="מפת קשרים"
+  description="מפת קשרים חזותית של כל שמונת הנושאים בשאלון 572, הקשרים ביניהם, וההתקדמות האישית בכל נושא."
+  crumbs={[]}
+>
+  <h1>מפת קשרים — שאלון 572</h1>
+  <p class="page-intro">
+    איך הנושאים בשאלון 572 נשענים זה על זה, ואיפה אתם עומדים בכל נושא. לחצו על כל נושא כדי לראות את הקשרים שלו, ההתקדמות והשיעורים.
+  </p>
+
+  <div
+    class="map-layout"
+    id="concept-map"
+    data-nodes={JSON.stringify(NODES)}
+    data-edges={JSON.stringify(EDGES)}
+    data-ring={String(RING_C)}
+    data-default={DEFAULT_TOPIC}
+  >
+    <div class="map-stage card">
+      <svg
+        viewBox="0 0 920 580"
+        direction="ltr"
+        role="img"
+        aria-label="מפת קשרים של שמונת הנושאים בשאלון 572"
+        class="map-svg"
+      >
+        <defs>
+          <marker id="arr-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,1.5 L9,5 L0,8.5 Z" class="mk-default" />
+          </marker>
+          <marker id="arr-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M10,1.5 L1,5 L10,8.5 Z" class="mk-default" />
+          </marker>
+          <marker id="arr-end-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+            <path d="M0,1.5 L9,5 L0,8.5 Z" class="mk-active" />
+          </marker>
+          <marker id="arr-start-on" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+            <path d="M10,1.5 L1,5 L10,8.5 Z" class="mk-active" />
+          </marker>
+        </defs>
+
+        <!-- Chapter groupings -->
+        <g class="zones" aria-hidden="true">
+          <rect x="20" y="20" width="200" height="190" rx="10" class="zone-box" />
+          <text x="120" y="42" text-anchor="middle" class="zone-label">רקע משאלון 571</text>
+
+          <rect x="244" y="20" width="656" height="366" rx="10" class="zone-box" />
+          <text x="880" y="42" text-anchor="end" class="zone-label">פרק א׳ — גאומטריה, וקטורים ומרוכבים</text>
+
+          <rect x="20" y="406" width="880" height="162" rx="10" class="zone-box" />
+          <text x="880" y="428" text-anchor="end" class="zone-label">פרק ב׳ — חדו״א מעריכי ולוגריתמי</text>
+        </g>
+
+        <!-- Directed / bidirectional edges -->
+        <g class="edges">
+          {EDGES.map((e) => (
+            <g class="edge" data-edge={e.id} data-from={e.from} data-to={e.to}>
+              <line
+                x1={e.x1}
+                y1={e.y1}
+                x2={e.x2}
+                y2={e.y2}
+                class="edge-line"
+                marker-end="url(#arr-end)"
+                marker-start={e.bidirectional ? 'url(#arr-start)' : undefined}
+              />
+              <text x={e.lx} y={e.ly} text-anchor={e.anchor} class="edge-label">{e.label}</text>
+            </g>
+          ))}
+        </g>
+
+        <!-- Topic nodes -->
+        <g class="nodes">
+          {NODES.map((n) => (
+            <g
+              class:list={['topic-node', n.id === DEFAULT_TOPIC && 'is-selected']}
+              data-node={n.id}
+              transform={`translate(${n.x}, ${n.y})`}
+              role="button"
+              tabindex="0"
+              aria-pressed={n.id === DEFAULT_TOPIC ? 'true' : 'false'}
+              aria-label={`${n.title} — ${n.chapterLabel}`}
+            >
+              <!-- Outer progress track -->
+              <circle r={RING_R} class="ring-track" />
+              <!-- Live progress arc -->
+              <circle
+                r={RING_R}
+                class="ring-fill"
+                style={`stroke: var(--t-${n.id}); stroke-dasharray: ${RING_C}; stroke-dashoffset: ${RING_C};`}
+                transform="rotate(-90)"
+                data-ring-fill={n.id}
+              />
+              <!-- Main topic disc -->
+              <circle r="37" class="node-disc" style={`fill: var(--t-${n.id});`} />
+              <!-- Live progress percent inside disc -->
+              <text y="6" text-anchor="middle" class="node-pct" data-node-pct={n.id}>0%</text>
+              <!-- Topic label below disc -->
+              {n.lines.map((line, idx) => (
+                <text y={64 + idx * 17} text-anchor="middle" class="node-title">{line}</text>
+              ))}
+            </g>
+          ))}
+        </g>
+      </svg>
+
+      <div class="map-legend">
+        <span><i class="leg-dot leg-ring" aria-hidden="true"></i>טבעת היקפית: התקדמות בנושא</span>
+        <span><i class="leg-arrow" aria-hidden="true"></i>חץ: קשר או תלות בין נושאים</span>
+      </div>
+    </div>
+
+    <aside class="detail-panel card" id="detail-panel" data-topic={initialNode.id} aria-live="polite">
+      <div class="detail-head">
+        <span class="chapter-badge plate" id="dp-chapter">{initialNode.chapterLabel}</span>
+        <span class="bagrut-pill" id="dp-bagrut">{initialNode.bagrutCount} שאלות בגרות</span>
+      </div>
+      <h2 id="dp-title">{initialNode.title}</h2>
+      <p class="detail-blurb" id="dp-blurb">{initialNode.blurb}</p>
+
+      <div class="progress-box">
+        <div class="progress-row">
+          <span class="muted">התקדמות בנושא</span>
+          <strong class="num" id="dp-progress">0 מתוך {initialNode.units.length} חלקים</strong>
+        </div>
+        <div class="progress-bar" aria-hidden="true">
+          <span class="progress-bar-fill" id="dp-bar" style="width: 0%"></span>
+        </div>
+      </div>
+
+      <div class="detail-actions">
+        <a class="btn btn-primary" id="dp-topic-link" href={`/topics/${initialNode.id}/`}>לדף הנושא</a>
+        <a class="btn" id="dp-practice-link" href={`/practice/?quick=1&topic=${initialNode.id}`}>תרגול מהיר</a>
+      </div>
+
+      <section class="detail-sec" id="dp-links-sec">
+        <h3>קשרים לנושאים אחרים</h3>
+        <ul class="conn-list" id="dp-conns">
+          {initialLinks.map((c) => (
+            <li>
+              <button type="button" class="chip" data-jump={c.otherId}>{c.otherTitle}</button>
+              <span class="muted">{c.label}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="detail-sec">
+        <h3>שיעורים בנושא</h3>
+        <ul class="dp-lessons" id="dp-lessons">
+          {initialNode.lessons.map((l) => (
+            <li><a href={`/lessons/${l.id}/`}>{l.title}</a></li>
+          ))}
+        </ul>
+      </section>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .map-layout {
+    display: grid;
+    gap: 1.25rem;
+    align-items: start;
+  }
+  @media (min-width: 64rem) {
+    .map-layout {
+      grid-template-columns: minmax(0, 1.65fr) minmax(19rem, 1fr);
+    }
+  }
+
+  .map-stage {
+    margin-block: 0;
+    padding: clamp(.75rem, 2vw, 1.25rem);
+  }
+  .map-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+  }
+
+  .mk-default { fill: var(--control); }
+  .mk-active { fill: var(--accent); }
+
+  .zone-box {
+    fill: color-mix(in srgb, var(--surface-2) 45%, var(--bg));
+    stroke: var(--line);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 5;
+  }
+  .zone-label {
+    font-family: var(--font-text);
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--muted);
+  }
+
+  .edge-line {
+    stroke: var(--control);
+    stroke-width: 2.25;
+    transition: stroke .15s, stroke-width .15s, opacity .15s;
+  }
+  .edge-label {
+    font-family: var(--font-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: var(--muted);
+    transition: fill .15s, opacity .15s;
+  }
+  .edge.is-active .edge-line {
+    stroke: var(--accent);
+    stroke-width: 3.25;
+  }
+  .edge.is-active .edge-label {
+    fill: var(--fg);
+  }
+  .edge.is-dim {
+    opacity: .26;
+  }
+
+  .topic-node {
+    cursor: pointer;
+    outline: none;
+    transition: opacity .15s;
+  }
+  .topic-node.is-dim {
+    opacity: .34;
+  }
+  .ring-track {
+    fill: var(--bg);
+    stroke: var(--line);
+    stroke-width: 5.5;
+  }
+  .ring-fill {
+    fill: none;
+    stroke-width: 5.5;
+    stroke-linecap: round;
+    transition: stroke-dashoffset .35s ease;
+  }
+  .node-disc {
+    stroke: var(--bg);
+    stroke-width: 3;
+    transition: transform .12s ease;
+  }
+  .topic-node:hover .node-disc {
+    transform: scale(1.05);
+  }
+  .topic-node.is-selected .ring-track {
+    stroke: var(--accent);
+    stroke-width: 6;
+  }
+  .topic-node.is-neighbor .ring-track {
+    stroke: var(--control);
+  }
+  .topic-node:focus-visible .ring-track {
+    stroke: var(--accent-3);
+    stroke-width: 7;
+  }
+  .node-pct {
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 700;
+    fill: var(--ink);
+    pointer-events: none;
+  }
+  .node-title {
+    font-family: var(--font-text);
+    font-size: 14px;
+    font-weight: 700;
+    fill: var(--fg);
+  }
+
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    margin-top: .75rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  .map-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+  }
+  .leg-dot {
+    display: inline-block;
+    width: .85rem;
+    height: .85rem;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+  }
+  .leg-arrow {
+    display: inline-block;
+    width: 1.35rem;
+    height: 2px;
+    background: var(--control);
+  }
+
+  .detail-panel {
+    margin-block: 0;
+    border-top: 5px solid var(--topic);
+  }
+  .detail-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-bottom: .65rem;
+  }
+  .chapter-badge {
+    display: inline-block;
+    padding: .2rem .65rem .25rem;
+    border-radius: var(--radius-s);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .bagrut-pill {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .detail-blurb {
+    color: var(--muted);
+    margin-block: .45rem 1rem;
+  }
+
+  .progress-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: .7rem .85rem;
+    margin-bottom: 1rem;
+  }
+  .progress-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .5rem;
+    font-size: .9375rem;
+    margin-bottom: .45rem;
+  }
+  .progress-bar {
+    height: .5rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    display: block;
+    height: 100%;
+    background: var(--topic);
+    border-radius: 999px;
+    transition: width .3s ease;
+  }
+
+  .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: 1.25rem;
+  }
+  .detail-actions .btn {
+    flex: 1 1 8.5rem;
+  }
+
+  .detail-sec {
+    padding-top: .9rem;
+    margin-top: .9rem;
+    border-top: 1px solid var(--line);
+  }
+  .detail-sec h3 {
+    font-size: 1.35rem;
+    margin-bottom: .55rem;
+  }
+
+  .conn-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .conn-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .65rem;
+    font-size: .9375rem;
+  }
+
+  .dp-lessons {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .dp-lessons li {
+    border-top: 1px solid var(--line);
+  }
+  .dp-lessons li:first-child {
+    border-top: 0;
+  }
+  .dp-lessons a {
+    display: block;
+    padding: .45rem .25rem;
+    color: var(--fg);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .dp-lessons a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+</style>
+
+<script>
+  import { getLessonsDone, getResults, onProgressChange } from '../lib/progress';
+
+  interface NodeData {
+    id: string;
+    title: string;
+    blurb: string;
+    chapterLabel: string;
+    units: string[];
+    exByUnit: Record<string, string[]>;
+    lessons: { id: string; title: string }[];
+    bagrutCount: number;
+  }
+  interface EdgeData {
+    id: string;
+    from: string;
+    to: string;
+    bidirectional: boolean;
+    label: string;
+  }
+
+  const root = document.getElementById('concept-map');
+  if (root) {
+    const nodes: NodeData[] = JSON.parse(root.dataset.nodes!);
+    const edges: EdgeData[] = JSON.parse(root.dataset.edges!);
+    const ringC = Number(root.dataset.ring!);
+    const nodeById = new Map(nodes.map((n) => [n.id, n]));
+
+    const svgNodes = [...root.querySelectorAll<SVGGElement>('[data-node]')];
+    const svgEdges = [...root.querySelectorAll<SVGGElement>('[data-edge]')];
+    const panel = document.getElementById('detail-panel')!;
+    const dpChapter = document.getElementById('dp-chapter')!;
+    const dpBagrut = document.getElementById('dp-bagrut')!;
+    const dpTitle = document.getElementById('dp-title')!;
+    const dpBlurb = document.getElementById('dp-blurb')!;
+    const dpProgress = document.getElementById('dp-progress')!;
+    const dpBar = document.getElementById('dp-bar') as HTMLElement;
+    const dpTopicLink = document.getElementById('dp-topic-link') as HTMLAnchorElement;
+    const dpPracticeLink = document.getElementById('dp-practice-link') as HTMLAnchorElement;
+    const dpConns = document.getElementById('dp-conns')!;
+    const dpLinksSec = document.getElementById('dp-links-sec')!;
+    const dpLessons = document.getElementById('dp-lessons')!;
+
+    let selectedId = root.dataset.default!;
+    const progressMap = new Map<string, { done: number; total: number; solvedEx: number; pct: number }>();
+
+    const computeProgress = () => {
+      const doneSet = new Set(getLessonsDone());
+      const results = getResults();
+      for (const n of nodes) {
+        const total = n.units.length;
+        let done = 0;
+        let solvedEx = 0;
+        for (const u of n.units) {
+          const exIds = n.exByUnit[u] ?? [];
+          let unitSolvedCount = 0;
+          for (const exId of exIds) {
+            const parts = results[exId];
+            if (parts && Object.values(parts).some((p) => p.correct)) {
+              unitSolvedCount++;
+              solvedEx++;
+            }
+          }
+          if (doneSet.has(u) || (exIds.length > 0 && unitSolvedCount === exIds.length)) {
+            done++;
+          }
+        }
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        progressMap.set(n.id, { done, total, solvedEx, pct });
+
+        const arc = root.querySelector<SVGCircleElement>(`[data-ring-fill="${n.id}"]`);
+        const label = root.querySelector<SVGTextElement>(`[data-node-pct="${n.id}"]`);
+        if (arc) arc.style.strokeDashoffset = String(ringC * (1 - pct / 100));
+        if (label) label.textContent = `${pct}%`;
+      }
+    };
+
+    const renderSelection = (id: string) => {
+      const node = nodeById.get(id);
+      if (!node) return;
+      selectedId = id;
+
+      const connectedEdges = edges.filter((e) => e.from === id || e.to === id);
+      const neighborIds = new Set(connectedEdges.map((e) => (e.from === id ? e.to : e.from)));
+
+      for (const el of svgNodes) {
+        const nid = el.dataset.node!;
+        const isSel = nid === id;
+        const isNbr = neighborIds.has(nid);
+        el.classList.toggle('is-selected', isSel);
+        el.classList.toggle('is-neighbor', isNbr);
+        el.classList.toggle('is-dim', !isSel && !isNbr);
+        el.setAttribute('aria-pressed', String(isSel));
+      }
+
+      for (const el of svgEdges) {
+        const active = el.dataset.from === id || el.dataset.to === id;
+        el.classList.toggle('is-active', active);
+        el.classList.toggle('is-dim', !active);
+        const line = el.querySelector('line');
+        if (line) {
+          line.setAttribute('marker-end', active ? 'url(#arr-end-on)' : 'url(#arr-end)');
+          if (line.hasAttribute('marker-start')) {
+            line.setAttribute('marker-start', active ? 'url(#arr-start-on)' : 'url(#arr-start)');
+          }
+        }
+      }
+
+      panel.dataset.topic = node.id;
+      dpChapter.textContent = node.chapterLabel;
+      dpBagrut.textContent = node.bagrutCount === 1 ? 'שאלת בגרות אחת' : `${node.bagrutCount} שאלות בגרות`;
+      dpTitle.textContent = node.title;
+      dpBlurb.textContent = node.blurb;
+
+      const p = progressMap.get(node.id) ?? { done: 0, total: node.units.length, solvedEx: 0, pct: 0 };
+      const exNote = p.solvedEx > 0 ? ` (${p.solvedEx} תרגילים נפתרו)` : '';
+      dpProgress.textContent = `${p.done} מתוך ${p.total} חלקים${exNote}`;
+      dpBar.style.width = `${p.pct}%`;
+
+      dpTopicLink.href = `/topics/${node.id}/`;
+      dpPracticeLink.href = `/practice/?quick=1&topic=${node.id}`;
+
+      dpConns.innerHTML = '';
+      dpLinksSec.hidden = connectedEdges.length === 0;
+      for (const e of connectedEdges) {
+        const otherId = e.from === id ? e.to : e.from;
+        const other = nodeById.get(otherId);
+        if (!other) continue;
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.textContent = other.title;
+        btn.addEventListener('click', () => renderSelection(other.id));
+        const span = document.createElement('span');
+        span.className = 'muted';
+        span.textContent = e.label;
+        li.append(btn, span);
+        dpConns.append(li);
+      }
+
+      dpLessons.innerHTML = '';
+      for (const l of node.lessons) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `/lessons/${l.id}/`;
+        a.textContent = l.title;
+        li.append(a);
+        dpLessons.append(li);
+      }
+    };
+
+    for (const el of svgNodes) {
+      const nid = el.dataset.node!;
+      el.addEventListener('click', () => renderSelection(nid));
+      el.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          renderSelection(nid);
+        }
+      });
+    }
+
+    const fromParam = new URLSearchParams(location.search).get('topic') || location.hash.slice(1);
+    computeProgress();
+    renderSelection(fromParam && nodeById.has(fromParam) ? fromParam : selectedId);
+
+    onProgressChange(() => {
+      computeProgress();
+      renderSelection(selectedId);
+    });
+  }
+</script>
