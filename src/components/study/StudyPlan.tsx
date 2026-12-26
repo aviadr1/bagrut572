@@ -164,14 +164,14 @@ function parseAssignmentFromUrl(validIds: Set<string>): AssignmentPayload | null
 }
 
 /** Pick a balanced subset of units when days are very short so daily blocks stay ~20-30 min. */
-function selectUnitsForBudget(allUnits: CatalogUnit[], days: number, showAll: boolean): { units: CatalogUnit[]; trimmed: boolean } {
+export function selectUnitsForBudget(allUnits: CatalogUnit[], days: number, showAll: boolean): { units: CatalogUnit[]; trimmed: boolean } {
   const targetMaxMinutes = Math.max(30, days * 32);
   const totalMinutes = allUnits.reduce((sum, u) => sum + u.minutes, 0);
   if (showAll || totalMinutes <= targetMaxMinutes) {
     return { units: allUnits, trimmed: false };
   }
 
-  // Group by lesson, pick the first foundation unit and the last (combined/bagrut) unit of each lesson first, then fill evenly.
+  // Group by lesson, pick the opening unit together with the closing (combined/bagrut) unit of as many lessons as fit, then fill evenly.
   const byLesson = new Map<string, CatalogUnit[]>();
   for (const u of allUnits) {
     const arr = byLesson.get(u.lessonId) ?? [];
@@ -182,33 +182,42 @@ function selectUnitsForBudget(allUnits: CatalogUnit[], days: number, showAll: bo
   const picked = new Set<string>();
   let usedMinutes = 0;
 
-  const tryAdd = (u: CatalogUnit) => {
-    if (picked.has(u.id)) return false;
-    if (usedMinutes + u.minutes > targetMaxMinutes && picked.size >= days) return false;
-    picked.add(u.id);
-    usedMinutes += u.minutes;
-    return true;
+  // All or nothing: a closing unit leans on the opening one, so it never comes alone.
+  const tryAdd = (...units: CatalogUnit[]) => {
+    const fresh = units.filter((u) => !picked.has(u.id));
+    const minutes = fresh.reduce((sum, u) => sum + u.minutes, 0);
+    if (usedMinutes + minutes > targetMaxMinutes && picked.size >= days) return;
+    for (const u of fresh) picked.add(u.id);
+    usedMinutes += minutes;
   };
 
-  // Pass 1: final (combined/exam-level) unit of each lesson
+  // The first lesson of every topic, then the second of every topic, so a short plan does not end inside the first topic.
+  const byTopic = new Map<TopicId, CatalogUnit[][]>();
   for (const list of byLesson.values()) {
-    tryAdd(list[list.length - 1]);
+    byTopic.set(list[0].topicId, [...(byTopic.get(list[0].topicId) ?? []), list]);
   }
-  // Pass 2: opening unit of each lesson
-  for (const list of byLesson.values()) {
-    if (list.length > 1) tryAdd(list[0]);
+  const topicLessons = [...byTopic.values()];
+  const rounds = Math.max(0, ...topicLessons.map((l) => l.length));
+
+  // Pass 1: opening + closing unit of each lesson
+  for (let round = 0; round < rounds; round++) {
+    for (const lessons of topicLessons) {
+      const list = lessons[round];
+      if (list) tryAdd(list[0], list[list.length - 1]);
+    }
   }
-  // Pass 3: remaining units in order until budget reached
+  // Pass 2: remaining units in order until budget reached, only in lessons that were already opened
   for (const u of allUnits) {
     if (usedMinutes >= targetMaxMinutes) break;
-    tryAdd(u);
+    const opening = byLesson.get(u.lessonId)![0];
+    if (u === opening || picked.has(opening.id)) tryAdd(u);
   }
 
   const ordered = allUnits.filter((u) => picked.has(u.id));
   return { units: ordered, trimmed: ordered.length < allUnits.length };
 }
 
-function buildSchedule(
+export function buildSchedule(
   units: CatalogUnit[],
   days: number,
   selectedTopics: TopicId[],
