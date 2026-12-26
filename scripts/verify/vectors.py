@@ -1,5 +1,5 @@
-"""Recomputes every vectors answer from the problem data. Run: uv run --with sympy --with numpy python scripts/verify/vectors.py"""
-import numpy as np
+"""Recomputes every vectors answer from the problem data. Run: uv run --with sympy python scripts/verify/vectors.py"""
+import sys; sys.dont_write_bytecode = True
 import sympy as sp
 from sympy import Matrix as M, Rational as R, sqrt, symbols, solve, acos, asin, pi
 from _exercises import Checker
@@ -127,4 +127,33 @@ c.num(32, n[2], abs((C - B).dot(n)) / n.norm(), sang(C1, n), vol(C1, A1, B, D));
 n, P, A = V(1, -2, 2), V(3, -6, 6), V(9, 0, 0); H = P - n * (n.dot(P) - 9) / 9; Q = 2 * H - P
 c.num(33, dist(P, n, -9), H[1], Q[2], sang(A - P, n), (P - A).cross(Q - A).norm() / 2); c.ok("33 A in plane", n.dot(A) == 9)
 
+# ---------- numbers in the lessons ----------
+c.ok("L1.1", g["D"] - g["B1"] == -w - u + v and g["A1"] - g["C"] == -v - u + w)
+c.ok("L1.2", (v + w) / 2 - u / 4 == V(R(-1, 4), R(1, 2), R(1, 2)))
+D, E = u + w / 2, v + w / 3
+sol = solve(list(x * u - (w + s * (D - w) + r * (E - w))), [x, s, r]); c.ok("L1.4", sol[x] == 2 and sol[r] == 0)
+c.close("L2.1", 25 + 4 * 5 * 2 * sp.cos(2 * pi / 3) + 16, 21)
+A, B, C = V(0, 1, 2), V(2, 3, 3), V(1, 1, 0); c.ok("L2.2", (B - A).dot(C - A) == 0)
+G = M([[16, 8, 8], [8, 16, 0], [8, 0, 16]]); ip = lambda a, b: (a.T * G * b)[0]
+SM, AM = (v + w) / 2, (v + w) / 2 - u; c.ok("L2.4", ip(AM, SM) == 0 and ip(AM, w - v) == 0 and ip(AM, AM) == 8)
+A, B, C = V(2, 1, -1), V(5, -1, 3), V(-1, 3, -5); c.ok("L3.1", A - (B - A) == C)
+A, B, C = V(1, 1, 0), V(2, 0, 3), V(0, 3, 1); n = V(7, 4, -1); c.ok("L3.2", all(n.dot(p) == 11 for p in (A, B, C)))
+c.ok("L3 param", all(p.dot(V(1, 2, -1)) == e for p, e in [(V(0, 0, 3), -3), (V(1, 0, 1), 0), (V(0, 1, 2), 0)]))
+c.ok("L3.3", V(3, 0, 1) + V(1, 2, -2) == V(4, 2, -1) and V(4, 2, -1).dot(V(1, 3, 1)) == 9)
+A, B, C, D, S = V(0, 0, 0), V(4, 0, 0), V(4, 6, 0), V(0, 6, 0), V(2, 0, 4); Mm, N = (S + C) / 2, (S + B) / 2
+c.ok("L3.4 coplanar", N.dot(D.cross(Mm)) == 0 and Mm == V(3, 3, 2))
+c.close("L3.4 area", N.cross(Mm).norm() / 2 + Mm.cross(D).norm() / 2, 9 * sp.sqrt(13) / 2)
+c.ok("L4.1", V(1, 1, 0) + 2 * V(1, 2, 1) == V(4, 1, 3) + V(-1, 4, -1) == V(3, 5, 2)); c.close("L4.1 angle", aang(V(1, 2, 1), V(-1, 4, -1)), 54.7, .05)
+c.ok("L4.2", V(1, -1, -1).dot(V(2, -1, 3)) == 0 and V(2, 1, 2).dot(V(2, -1, 3)) == 9)
+n1, n2 = V(1, -1, 2), V(2, 1, 1); d = V(1, -1, -1); P = V(2, 1, 0)
+c.ok("L4.3", d.dot(n1) == d.dot(n2) == 0 and P.dot(n1) == 1 and P.dot(n2) == 5); c.close("L4.3 angle", aang(n1, n2), 60)
+B, C, D, S = V(2, -2, 0), V(2, 2, 0), V(-2, 2, 0), V(0, 0, 4)
+c.close("L4.4a", sang(C - S, V(0, 0, 1)), 54.7, .05); c.close("L4.4b", aang((B - S).cross(C - S), (C - S).cross(D - S)), 78.5, .05)
+c.close("L5.1", dist(V(4, 1, -1), V(1, -2, 2), 6), 2); H = V(R(10, 3), R(7, 3), R(-7, 3)); c.ok("L5 foot", H.dot(V(1, -2, 2)) == -6 and (H - V(4, 1, -1)).cross(V(1, -2, 2)).norm() == 0)
+c.close("L5.2", pl(V(4, -1, 4), V(1, 0, 2), V(2, 1, 0)), 3)
+a, b = V(1, 1, 0), V(1, 0, -2); n = a.cross(b); P, Q = V(0, 1, 2), V(4, 0, 1)
+c.close("L5.3", abs((Q - P).dot(n)) / n.norm(), 3); c.ok("L5.3 KL", (Q - b) - (P + a) == V(2, -2, 1))
+A, B, C, D, S = V(0, 0, 0), V(4, 0, 0), V(4, 3, 0), V(0, 3, 0), V(0, 0, 4); n = (B - A).cross(D - S)
+c.close("L5.4a", abs((S - A).dot(n)) / n.norm(), 2.4); n = (C - S).cross(D - S); c.close("L5.4b", abs((S - A).dot(n)) / n.norm(), 2.4)
+c.close("L5.4c", pl(B, S, C - S), 12 * sp.sqrt(2) / sp.sqrt(41)); K = V(0, R(48, 25), R(36, 25)); c.ok("L5.4 K", K.dot(D - S) == 0 and (K - S).cross(D - S).norm() == 0)
 c.done()
