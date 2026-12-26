@@ -308,5 +308,75 @@ P = only([v for v in real_pts(hyp(1, 24), circ(0, 0, 25)) if v[0] > 0 and v[1] >
 # lesson 4 examples
 c.ok("definition", b2_hyp(10, 12) == 64 and 13 - 7 == 6); c.ok("canonical", foci_hyp(9, 4) == sqrt(13) and hyp(16, 9).subs({x: 5, y: R(9, 4)}) == 0); c.ok("find", foci_hyp(20, 5) == 5 and sqrt(R(5, 20)) == R(1, 2)); c.ok("vertex and point", hyp(1, 3).subs({x: 2, y: 3}) == 0 and foci_hyp(1, 3) == 2 and D((2, 3), (-2, 0)) - D((2, 3), (2, 0)) == 2)
 P = only([v for v in real_pts(hyp(4, 12), y**2 - 16 * x) if v[1] > 0]); c.ok("shared focus", foci_hyp(4, 12) == 4 == focus(16) and P == (6, 4 * sqrt(6)) and D(P, (4, 0)) == 10 and D(P, (-4, 0)) == 14 and area(P, (4, 0), (-4, 0)) == 16 * sqrt(6))
+# lesson 5 practice. Loci are recomputed from sample points that satisfy the description
+def locus(G, F, box=((0.3, 1.7, 3.1), (-7, 7))):
+    """Every numeric point satisfying the condition G(x, y) = 0 on a few vertical lines must satisfy the equation F."""
+    n = 0; f = sp.lambdify((x, y), F, "math")
+    for X0 in box[0]:
+        ys = [box[1][0] + (box[1][1] - box[1][0]) * i / 1400.0 + 1e-4 for i in range(1401)]
+        for a_, b_ in zip(ys, ys[1:]):
+            try: ga, gb = G(X0, a_), G(X0, b_)
+            except ValueError: continue
+            if ga * gb < 0:
+                for _ in range(80):
+                    m_ = (a_ + b_) / 2
+                    if G(X0, a_) * G(X0, m_) > 0: a_ = m_
+                    else: b_ = m_
+                n += 1; assert abs(f(X0, a_)) < 1e-6, (X0, a_, f(X0, a_))
+    assert n >= 2, n; return True
+hd = math.hypot
+rr = R(50 - 18, 2); assert locus(lambda X, Y_: hd(X + 3, Y_)**2 + hd(X - 3, Y_)**2 - 50, circ(0, 0, rr)); c.num(109, sqrt(rr))
+c.num(110, only(solve(x**2 - (x - 6)**2 - 24, x)))
+hs = solve(abs(4 * k - 0) / 2 - 10, k); c.num(111, max(hs), 2 * 2 * R(10, 5)); assert area((0, 0), (4, 3), (0, 5)) == 10 and Line(3 * x - 4 * y + 20).distance(Line(3 * x - 4 * y - 20).p1) == 8
+c.choice(112, 0, [1 == 4, 1 * 4 > 0 and 1 != 4, 1 * 4 < 0, False]); c.num(112, None, Circle(x**2 + y**2 - 6 * x).center.x)
+c.num(113, 1, None, foci_hyp(12, 4)); E_ = expand((x**2 - 3 * y**2) / 12); c.choice(113, 1, [E_.coeff(y, 2) > 0, E_.coeff(y, 2) == 0, E_.coeff(x, 2) == R(1, 12) and E_.coeff(y, 2) == -R(1, 4), False])
+vx = only(solve(discriminant(y**2 - 4 * y - 8 * x + 20, y), x)); c.num(114, vx, vx + focus(8))
+F = 4 * x**2 + 9 * y**2 - 16 * x + 18 * y - 11; ce = solve([sp.diff(F, x), sp.diff(F, y)], [x, y]); ends = solve(F.subs(y, ce[y]), x); up = solve(F.subs(x, ce[x]), y); c.num(115, ce[x], max(ends) - min(ends), ce[x] + foci_ellipse(((max(ends) - min(ends)) / 2)**2, ((max(up) - min(up)) / 2)**2))
+assert focus(16) == 4; c.num(116, 16, b2_of(4, 12))
+assert locus(lambda X, Y_: hd(X - 2, Y_) - 1 - (X + 1), y**2 - 8 * x); c.num(117, 8, 0 + 1)
+c.num(118, sqrt(16 + 9)); assert tl((3, 4), 0, 0, 9) == 4
+e = expand((x**2 + y**2 - 4) - (circ(6, 2, 8))); ln = only(solve(e, y)); c.num(119, sp.diff(ln, x), ln.subs(x, 0))
+assert locus(lambda X, Y_: math.sqrt(hd(X - 5, Y_)**2 - 9) - X, y**2 - 10 * x + 16, ((2, 3, 5), (-8, 8))); c.num(120, 10, only(solve(10 * x - 16, x)))
+sl = solve((3 - 4 * m)**2 - 25 * m**2, m); c.num(121, max(sl), min(sl), 6); assert dl((6, 2), 3, -4, 0) == 2
+def two_pt(Fp, mapping):
+    """Equation of the image: substitutes the old point, expressed through the new one."""
+    return expand(Fp.subs({x: mapping[0], y: mapping[1]}, simultaneous=True))
+smp = [(R(Yv)**2 / 8 / 2, R(Yv) / 2) for Yv in (2, 4, 7)]; c.num(122, only({Yv**2 / X for X, Yv in smp}))
+rat = [(6, 0), (-6, 0), (0, 6), (R(18, 5), R(24, 5))]; Qs = [((2 * 9 + X) / R(3), Yv / R(3)) for X, Yv in rat]; C = Circle(*[Pt(*v) for v in Qs[:3]]); assert C.center.distance(Pt(*Qs[3])) == C.radius; c.num(123, C.center.x, C.radius)
+Gs = [(6 * math.cos(v) / 3, 3 * math.sin(v) / 3) for v in (.4, .9, 1.3)]; c.num(124, math.sqrt(conic(Gs)[0]), len(real_pts(ell(36, 9), y)))
+Ms = {sp.simplify(D((R(s_) / 2, sqrt(100 - R(s_)**2) / 2), (0, 0))) for s_ in (2, 6, 9)}; c.num(125, only(Ms), max(s_ * math.sqrt(100 - s_**2) / 2 for s_ in [i / 1000 * math.sqrt(50) for i in range(990, 1001)]))
+n_ = symbols("n_", real=True); q2 = sp.Poly(y**2 - 2 * y + 2 * n_, y); ymid = -q2.all_coeffs()[1] / 2; assert expand((2 * x + n_)**2 - 4 * x - 4 * expand((x + (n_ - 1) / 2)**2) - n_**2 + (n_ - 1)**2) == 0; nmax = only(solve(q2.discriminant(), n_)); c.num(126, ymid, (ymid - nmax) / 2)
+T1, T2 = (1, -3), (3, -2); L = Line(Pt(*T1), Pt(*T2)); assert L.contains(Pt(11, 2)); c.num(127, L.slope, L.intersection(Line(y))[0].x)
+c.num(128, D((0, 0), (8, 6)) / 2, 2)
+Mids = []
+for mm in (1, 2, -R(1, 3)):
+    xs = solve(expand(x**2 + mm**2 * (x - 4)**2 - 25), x); X = sp.simplify(sum(xs) / 2); Mids.append(Pt(X, mm * (X - 4)))
+C = Circle(*Mids); c.num(129, C.center.x); inO = solve(x**2 - 25, x) == [-5, 5]; ys4 = solve(16 + y**2 - 25, y); inA = sum(ys4) == 0; assert C.center.distance(Pt(0, 0)) == C.radius == C.center.distance(Pt(4, 0)); c.choice(129, 1, [inO and inA, not inO and inA, inO and not inA, not inO and not inA])
+E_ = expand(25 * y**2 + 9 * (x + 5) * (x - 5)); c.num(130, -E_.subs({x: 0, y: 0}) / 25, len(solve((x + 5) * (x - 5), x)))
+c.num(131, only(solve(D((k, 7), (0, 0))**2 - D((k, 7), (6, 0))**2, k)), 0)
+C = circ(4, 0, 16); M2 = two_pt(C, (2 * x - 8, 2 * y)); cm = Circle(M2).center.x; I_ = [v for v in real_pts(C, y**2 - 16 * x)]; assert focus(16) == 4; c.num(132, max(4 * math.sqrt(16 - (i / 100 - 4)**2) for i in range(801)), cm, 8, len([v for v in I_ if v not in ((0, 0), (8, 0))]))
+a2, b2 = 9, b2_of(2, 6); assert locus(lambda X, Y_: 6 - hd(X + 2, Y_) - hd(X - 2, Y_), ell(9, b2)); N_ = two_pt(ell(9, b2), (2 * x - 2, 2 * y)); xs = solve(N_.subs(y, 0), x); yy = solve(N_.subs(x, sum(xs) / 2), y); c.num(133, a2, b2, min(math.hypot(3 * math.cos(v / 100) - 2, math.sqrt(5) * math.sin(v / 100)) for v in range(629)), 2 * foci_ellipse(((xs[1] - xs[0]) / 2)**2, ((yy[1] - yy[0]) / 2)**2))
+assert locus(lambda X, Y_: math.sqrt(hd(X - 4, Y_)**2 - 12) - X, y**2 - 8 * x + 4, ((1, 3, 5), (-8, 8))); q = tangent(y**2 - 8 * x + 4, (5, 6)); c.num(134, 8, R(1, 2) + focus(8), D((5, 6), (5, -6)), q); assert tl((5, 6), 4, 0, 12) == 5
+b2 = b2_hyp(5, 6); assert locus(lambda X, Y_: hd(X + 5, Y_) - 7 - hd(X - 5, Y_) + 1, hyp(9, b2), ((4, 5, 6), (-12, 12))); Y0 = hy_y(9, 16, 5); c.num(135, b2, None, D((3, 0), (5, 0)) - 1, Y0 - 1); assert D((5, Y0), (-5, 0)) - 7 == Y0 - 1; c.choice(135, 1, [False, D((3, 0), (-5, 0)) > D((3, 0), (5, 0)), D((-3, 0), (-5, 0)) > D((-3, 0), (5, 0))])
+# lesson 5 quiz
+c.num(297, only(solve(x**2 - (x - 8)**2, x))); pts = [(1 + 3, -2), (1, 1), (1 - 3, -2)]; c.choice(298, 0, [all(e.subs({x: X, y: Yv}) == 0 for X, Yv in pts) for e in (circ(1, -2, 3), circ(1, -2, 9), circ(-1, 2, 9), x - 2 * y - 3)])
+pts = [(2, 1), (2, -1), (-4, 2)]; c.choice(299, 0, [all(t(*v) for v in pts) for t in (lambda X, Y_: Y_ == 2 * X, lambda X, Y_: abs(Y_) == 2 * abs(X), lambda X, Y_: X**2 + Y_**2 == 4, lambda X, Y_: abs(Y_) == R(abs(X), 2))]); c.num(300, Circle(expand(x**2 + y**2 - 4 * ((x - 3)**2 + y**2))).radius)
+c.choice(301, 0, [False, False, expand((x**2 - 4 * y**2) / 4 - hyp(4, 1) - 1) == 0, False]); c.num(302, only(solve(6 * x - 12, x))); c.choice(303, 0, [expand(x**2 + y**2 - 4 * x + 4 - circ(2, 0, 4)) == 0, expand(x**2 + y**2 - 4 * x + 4 - circ(2, 0, 0)) == 0, False, False]); c.num(304, foci_ellipse(8, 4))
+c.num(305, 8); assert focus(8) == 2; Zs = [conic(centres(-1, 3, 10))]; c.choice(306, 0, [Zs[0][0] > 0 and Zs[0][1] > 0 and Zs[0][0] != Zs[0][1], Zs[0][1] < 0, False, Zs[0][0] == Zs[0][1]]); c.num(307, 3 + 2); c.num(308, R(3 - 1, 2))
+c.num(309, sqrt(144 + 25)); c.num(310, only(solve((x - 1)**2 - (x - 7)**2, x))); on_ = lambda X, Y_: abs(X - Y_) == abs(X + Y_); c.choice(311, 0, [not on_(0, 3), on_(3, 4) and on_(5, 0), on_(3, 0) and on_(0, 3) and not on_(1, 2), on_(1, 2)]); c.num(312, only(solve(expand(x**2 - 1 - (x - 4)**2 + 9), x)))
+X1 = symbols("X1"); so = only(solve(x - (4 + X1) / 2, X1)); c.choice(313, 0, [expand(so - e) == 0 for e in ((x + 4) / 2, 2 * x, 2 * x + 4, 2 * x - 4)]); c.num(314, 5); c.num(315, max(solve(two_pt(ell(9, 4), (x / 2, y / 2)).subs(y, 0), x))); c.num(316, only(solve(two_pt(y - 2 * x - 4, (2 * x, 2 * y)), y)).subs(x, 0))
+c.num(317, only({R((2 * t_)**2, t_**2) for t_ in (1, 2, 5)})); c.num(318, only({sp.simplify(D((R(s_) / 2, sqrt(64 - R(s_)**2) / 2), (0, 0))) for s_ in (2, 5)})); c.choice(319, 0, [all(t(v, 3 * v) for v in (1, 2, -4)) for t in (lambda X, Y_: Y_ == 3 * X, lambda X, Y_: X == 3 * Y_, lambda X, Y_: Y_ == X + 3, lambda X, Y_: Y_ == -3 * X)]); c.num(320, only({(sqrt(36 - R(s_)**2) / 3)**2 / (1 - R(s_)**2 / 36) for s_ in (1, 3)}))
+c.num(321, 7); f21 = lambda X: 2 * X + 1; c.choice(322, 0, [False, all(R(f21(X) - 3, X - 1) == 2 for X in (0, 2, 9)) and f21(1) == 3, False, False]); c.num(323, max(8 * math.sqrt(16 - (i / 100)**2) / 2 for i in range(401)))
+def chord_mid(mm):
+    xs = solve(expand(x**2 + mm**2 * (x - 10)**2 - 100), x); X = sum(xs) / 2; return Pt(X, mm * (X - 10))
+C = Circle(*[chord_mid(v) for v in (1, 2, -3)]); c.choice(324, 0, [C.center.distance(Pt(0, 0)) == C.radius and solve(x**2 - 100, x) != [-10, 10], C.center.distance(Pt(5, 0)) == C.radius, C.center.distance(Pt(10, 0)) == C.radius and solve(100 + y**2 - 100, y) == [0], False])
+N_ = two_pt(ell(25, 9), (2 * x, 2 * y)); c.num(325, 2 * foci_ellipse(max(solve(N_.subs(y, 0), x))**2, max(solve(N_.subs(x, 0), y))**2)); c.num(326, only(solve(4 * x - 8, x)) + focus(4)); assert locus(lambda X, Y_: hd(X - 3, Y_) - X - 3, y**2 - 12 * x); c.num(327, sqrt(12 * 3)); c.num(328, pos(solve(circ(3, 0, 9).subs(x, 3), y)))
+# lesson 5 examples
+c.ok("PA=PB", expand((x - 1)**2 + (y - 2)**2 - (x - 5)**2 - (y - 4)**2 - (8 * x + 4 * y - 36)) == 0); C = Circle(expand(x**2 + y**2 - 9 * ((x - 8)**2 + y**2))); c.ok("PO=3PB", C.center == Pt(9, 0) and C.radius == 3)
+c.ok("recognise", expand(y**2 + 2 * y - 4 * x + 9 - ((y + 1)**2 - 4 * (x - 2))) == 0 and expand(x**2 - 4 * y**2 - 6 * x - 7 - ((x - 3)**2 - 4 * y**2 - 16)) == 0 and foci_hyp(16, 4) == 2 * sqrt(5))
+c.ok("by definition", focus(16) == 4 and b2_of(2, 8) == 12 and conic(centres(-1, 2, 8)) == (16, 12)); c.ok("equal tangents", expand((x**2 - 9) - ((x - 5)**2 - 4) - (10 * x - 30)) == 0); c.ok("bisectors", set(solve((4 - 3 * m)**2 - 25 * m**2, m)) == {R(1, 2), -2} and dl((4, 2), 4, -3, 0) == 2)
+c.ok("midpoints", expand(two_pt(y**2 - 4 * x, (2 * x - 6, 2 * y)) - 4 * (y**2 - 2 * (x - 3))) == 0 and expand(two_pt(circ(0, 0, 36), (3 * x, 3 * y - 12)) - 9 * circ(0, 4, 4)) == 0)
+S_ = solve([y - m * x, m * y + x - 4], [x, y]); c.ok("parameter", sp.simplify(circ(2, 0, 4).subs(S_)) == 0); c.ok("chords from O", expand(two_pt(circ(6, 0, 36), (2 * x, 2 * y)) - 4 * circ(3, 0, 9)) == 0)
+c.ok("combined", b2_hyp(4, 2) == 15 and hy_y(1, 15, 4) == 15 and D((4, 15), (-4, 0)) == 17); c.ok("sliding 1:2", conic([(6 * math.cos(v) * 2 / 3, 6 * math.sin(v) / 3) for v in (.3, .8, 1.2)]) == (16, 4))
 # next lesson
 c.done()

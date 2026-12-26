@@ -1,0 +1,49 @@
+---
+title: נקודה שתלויה בנקודה נעה
+summary: אמצע קטע, חלוקה ביחס ומפגש תיכונים. מבודדים את הנקודה הנעה ומציבים בעקומה שלה.
+minutes: 7
+level: 3
+technique: הבעת הנקודה הישנה בעזרת החדשה
+goals:
+  - למצוא מקום של אמצעי קטעים ושל נקודות חלוקה
+---
+import LocusBuilder from '../../../../components/sims/LocusBuilder';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** $P$ נעה על עקומה ידועה, ונקודה אחרת $M$ נקבעת לפיה: אמצע קטע, חלוקה ביחס נתון או מפגש תיכונים. מבקשים את המקום של $M$.
+
+<LocusBuilder client:visible initial="mid" />
+
+<Steps>
+1. סמנו את המבוקשת $M(x,y)$ ואת הנעה $P(x_1,y_1)$.
+2. כתבו את הקשר. אמצע: $x=\frac{x_A+x_1}2$. חלוקה $AM:MP=k:\ell$: $\;x=\frac{\ell x_A+kx_1}{k+\ell}$.
+3. **בודדו** את $x_1$ ואת $y_1$.
+4. הציבו אותם במשוואת העקומה של $P$. התקבלה משוואה ב־$x,y$.
+</Steps>
+
+<Example title="אמצעי קטעים אל פרבולה">
+$A(6,0)$ ו־$P$ על $y^2=4x$. $M$ אמצע $AP$, ולכן $x_1=2x-6$, $y_1=2y$:
+
+$$
+4y^2=4(2x-6)\;\Rightarrow\;y^2=2(x-3)
+$$
+
+פרבולה שקודקודה $(3,0)$.
+</Example>
+
+<Example title="חלוקה ביחס">
+$A(0,6)$, $P$ על המעגל $x^2+y^2=36$, ו־$Q$ על $AP$ כך ש־$AQ:QP=1:2$. מצאו את המקום של $Q$.
+
+<Reveal>
+$x=\frac{x_1}3$, $y=\frac{12+y_1}3$, ולכן $x_1=3x$, $y_1=3y-12$.
+
+$9x^2+(3y-12)^2=36$, כלומר $x^2+(y-4)^2=4$. מעגל, ללא $(0,6)$: שם $P$ מתלכדת עם $A$ ואין קטע.
+</Reveal>
+</Example>
+
+<Mistake>
+להחליף בין הנקודות. במשוואה הידועה מציבים את שיעורי $P$, לא את שיעורי $M$. לכן חייבים לבודד את $x_1$ ואת $y_1$ קודם.
+</Mistake>

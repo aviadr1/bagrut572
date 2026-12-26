@@ -1,0 +1,57 @@
+---
+title: מתנאי למשוואה
+summary: מסמנים נקודה כללית, כותבים את התנאי בעזרת מרחקים, מעלים בריבוע ומפשטים.
+minutes: 6
+level: 1
+technique: סימון P(x,y) ותרגום התנאי
+goals:
+  - להפוך תנאי מילולי למשוואה ב־x וב־y
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Definition from '../../../../components/lesson/Definition.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשכתוב "מצאו את המקום הגאומטרי של הנקודות ש..." והתנאי עוסק בנקודה אחת בלבד.
+
+<Definition title="מקום גאומטרי">
+אוסף **כל** הנקודות שמקיימות תנאי נתון, ורק הן.
+</Definition>
+
+<Plot x={[-2,14]} y={[-5,5]} curves={[{x:t=>9+3*Math.cos(t),y:t=>3*Math.sin(t),t:[0,2*Math.PI]}]} segments={[{from:[0,0],to:[9+3*Math.cos(2),3*Math.sin(2)],color:2},{from:[8,0],to:[9+3*Math.cos(2),3*Math.sin(2)],color:3}]} dots={[{at:[0,0],label:'O',dx:-12,dy:20},{at:[8,0],label:'B',dy:20},{at:[9+3*Math.cos(2),3*Math.sin(2)],label:'P',dy:-12}]} alt="מעגל של נקודות שמרחקן מהראשית גדול פי שלושה ממרחקן מ־B" caption="לכל P על המעגל, PO גדול פי 3 מ־PB." />
+
+<Steps>
+1. סמנו נקודה כללית $P(x,y)$ על המקום.
+2. כתבו את התנאי כמשוואה בין מרחקים. מרחק מישר כתבו עם ערך מוחלט.
+3. העלו בריבוע כדי להיפטר משורשים, ופתחו סוגריים.
+4. פשטו לצורה מוכרת, ובדקו נקודה אחת בתנאי המקורי.
+</Steps>
+
+<Example title="מרחקים שווים">
+$A(1,2)$, $B(5,4)$, ו־$PA=PB$:
+
+$$
+\begin{aligned}
+(x-1)^2+(y-2)^2&=(x-5)^2+(y-4)^2\\
+8x+4y&=36
+\end{aligned}
+$$
+
+הישר $2x+y=9$: האנך האמצעי של $AB$. בדיקה: האמצע $(3,3)$ מקיים אותו.
+</Example>
+
+<Example title="יחס מרחקים">
+$O(0,0)$, $B(8,0)$, ו־$PO=3PB$. מהו המקום?
+
+<Reveal>
+$x^2+y^2=9\left((x-8)^2+y^2\right)$, כלומר $8x^2+8y^2-144x+576=0$.
+
+$x^2+y^2-18x+72=0$, ולכן $(x-9)^2+y^2=9$: מעגל שמרכזו $(9,0)$ ורדיוסו $3$.
+</Reveal>
+</Example>
+
+<Mistake>
+כשמעלים בריבוע $PO=3PB$, גם ה־$3$ עולה בריבוע: $PO^2=9PB^2$.
+</Mistake>
