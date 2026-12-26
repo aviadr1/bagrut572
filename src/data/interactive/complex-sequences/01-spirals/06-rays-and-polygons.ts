@@ -73,7 +73,7 @@ export default guided({
         ...plane(3, 'חמישה איברים של ספירלה וקרן מקווקוות דרך האיבר הראשון', 0.9),
         params: [{ id: 't', label: r`$\arg q$`, min: 15, max: 165, step: 15, init: 60, show: deg }],
         draw: ({ t }) => [{ m: 'seg', a: [0, 0], b: at([2.9, 30]), color: 'c', dash: true }, ...terms([1.1, 30], [1.2, t], 5, { labels: [1, 5], mark: [5], rays: [5] })],
-        read: ({ t }) => [r`$\arg a_5-\arg a_1=4\cdot${t}^\circ=${4 * t}^\circ$`],
+        read: ({ t }) => [r`מ־$a_1$ עד $a_5$: $\ 4\cdot${t}^\circ=${4 * t}^\circ$`],
       },
       goal: ({ t }) => t === 90, solution: { t: 90 },
       near: [

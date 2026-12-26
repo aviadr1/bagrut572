@@ -53,7 +53,7 @@ export default guided({
     {
       kind: 'blanks', title: 'האיבר הראשון והסכום',
       text: r`$q=\dfrac i2,\quad a_1+a_2=8+4i$`,
-      lines: [r`$a_1\left([[1]]\right)=8+4i$`, r`$a_1=[[2]]$`, r`$S=\dfrac8{1-\frac i2}=\dfrac{16}{[[3]]}=\dfrac{32+16i}5$`],
+      lines: [r`$a_1\left([[1]]\right)=8+4i$`, r`$a_1=[[2]]$`, r`$S=\dfrac8{1-\frac i2}=\dfrac{16}{[[3]]}$`, r`$S=\dfrac{32+16i}5$`],
       blanks: [
         { answer: r`1+\frac i2`, others: [{ tex: r`\frac i2`, say: r`זה רק $a_2$. גם $a_1$ עצמו בסכום.` }, { tex: r`1-\frac i2`, say: r`$1-q$ שייך לנוסחת הסכום האינסופי. כאן $a_1+a_1q$.` }] },
         { answer: '8', others: [{ tex: '8+4i', say: r`זה סכום שני האיברים. חלקו ב־$1+\frac i2$.` }, { tex: '4', say: r`בדקו: $4\left(1+\frac i2\right)=4+2i$.` }] },
