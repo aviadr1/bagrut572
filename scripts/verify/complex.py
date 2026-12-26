@@ -383,4 +383,6 @@ E["t3"] = close((s3 + 1j) * (1 + s3 * 1j), 4j) and close(4 * cis(225), -2 * 2**0
 E["t4"] = first(lambda n: real(cis(40)**n)) == 9 and first(lambda n: real(cis(75)**n)) == 12 and not any(imag(cis(20)**n) for n in range(1, 400)) and close((-2j)**4 * 2j, 32j) and close(z6 := cis(30)**6 + cis(-30)**6, -2)
 E["t5"] = close(side(nth(3, -27)), 3 * s3) and close(poly_area(nth(3, -27)), 27 * s3 / 4) and close((1 + s3 * 1j)**6, 64) and round(area(reg(100)), 2) == 3.14 and close((-1 + 2j)**4, -7 + 24j) and [round(n * math.sin(2 * math.pi / n), 2) for n in (6, 8, 12)] == [5.2, 5.66, 6.0] and conj_eq(2) == 4 and close((2j)**3, -8j)
 E["t6"] = inn(roots(1, -2, 6, -2, 5), 1j, -1j, 1 + 2j, 1 - 2j) and inn(roots(1, -5, 17, -13), 2 + 3j, 2 - 3j, 1) and inn(roots(1, -(3 + 1j), 4 + 3j), 2 - 1j, 1 + 2j) and close(sum(R5 := roots(1, 1, 1, 1, 1)), -1) and close(np.prod(R5), 1) and close(abs(3 + 4j) + 3 + 4j, 8 + 4j) and inn(roots(1, -6 * s3, 36), 3 * s3 + 3j, 3 * s3 - 3j)
+E["t7"] = close(((1 - 2j) * 6).real, 6) and close(deg(-1 - s3 * 1j), 240) and close(sum(abs(3 + 3.2j - f) for f in (3, -3)), 10) and close(9 / 25 + 3.2**2 / 16, 1)
+E["t7b"] = close(abs(5 + 2.25j + 5) - 2.25, 8) and close(25 / 16 - (81 / 16) / 9, 1) and close(abs(4 + 5) - abs(4 - 5), 8) and close(abs(2 + 4j - 2), 4) and close(abs(10 - 3) + abs(10 + 3), 20)
 run("complex", A, E)

@@ -1,4 +1,4 @@
-import type { Answer, Exercise, Part } from '../types';
+import type { Answer, Exercise, Part, PlotFigure, Pt } from '../types';
 const r = String.raw;
 const num = (value: number, display = String(value), tol?: number): Answer => ({ kind: 'number', value, display, tol });
 const cx = (re: number, im: number, display: string): Answer => ({ kind: 'complex', re, im, display });
@@ -910,6 +910,75 @@ const items: Exercise[] = [
   one(7753, 2, 'מודול של הופכי', r`$z$ נע על המעגל $|z|=3$, ו־$w=\dfrac2z$. מהו $|w|$?`, num(2 / 3, r`\frac{2}{3}`), r`$\left|\dfrac2z\right|=\dfrac2{|z|}$.`, r`$\dfrac23$.`),
   one(7754, 2, 'כמה נקודות משותפות', r`כמה מספרים מקיימים גם $|z|=2$ וגם $|z-5|=3$?`, num(1), r`השוו את המרחק בין המרכזים לסכום הרדיוסים.`, r`$2+3=5$, בדיוק המרחק בין המרכזים. המעגלים משיקים, בנקודה $2$.`),
 ];
+// ---------- drawings ----------
+type Shapes = Pick<PlotFigure, 'curves' | 'polygons' | 'circles' | 'segments' | 'points'>;
+type Dot = NonNullable<PlotFigure['points']>[number];
+const dot = (label: string, x: number, y: number, pos: Dot['pos'] = 'ne'): Dot => ({ at: [x, y], label, pos });
+const O = dot('O', 0, 0, 'sw');
+const polar = (rad: number, deg: number): Pt => [+(rad * Math.cos((deg * Math.PI) / 180)).toFixed(4), +(rad * Math.sin((deg * Math.PI) / 180)).toFixed(4)];
+const at = (label: string, rad: number, deg: number, pos: Dot['pos'] = 'ne'): Dot => ({ at: polar(rad, deg), label, pos });
+/** An ellipse with centre 0 and half axes a, b. */
+const ellipse = (a: number, b: number): NonNullable<PlotFigure['curves']>[number] => ({ f: [`${a}*cos(t)`, `${b}*sin(t)`], from: 0, to: 6.284 });
+/** The Gauss plane without numbers on the axes, so that a drawing never gives a coordinate away. The range is taken from the shapes; `also` adds points to it. */
+const gauss = (alt: string, s: Shapes, also: Pt[] = []): PlotFigure => {
+  const all: Pt[] = [[0, 0], ...also, ...(s.points ?? []).map((q) => q.at), ...(s.polygons ?? []).flatMap((g) => g.of), ...(s.segments ?? []).flatMap((g) => [g.from, g.to]),
+    ...(s.circles ?? []).flatMap((c): Pt[] => [[c.at[0] - c.r, c.at[1] - c.r], [c.at[0] + c.r, c.at[1] + c.r]])];
+  const range = (k: 0 | 1): Pt => [Math.min(...all.map((q) => q[k])), Math.max(...all.map((q) => q[k]))];
+  const x = range(0), y = range(1), w = x[1] - x[0], h = y[1] - y[0], pad = 0.16 * Math.max(w, h);
+  const more = (own: number, other: number) => pad + Math.max(0, (0.6 * other - own) / 2);
+  return { kind: 'plot', square: true, numbers: false, xName: 'Re', yName: 'Im', alt, x: [x[0] - more(w, h), x[1] + more(w, h)], y: [y[0] - more(h, w), y[1] + more(h, w)], ...s };
+};
+const FIGURES: Record<string, PlotFigure> = {
+  '09': gauss('הנקודה 4+2i וקטע ממנה אל מרכז הסיבוב 1+i', { segments: [{ from: [1, 1], to: [4, 2] }], points: [O, dot('1+i', 1, 1, 'nw'), dot('4+2i', 4, 2)] }, [[0, 4]]),
+  11: gauss('ריבוע נטוי והאלכסון שלו AC', { polygons: [{ of: [[1, 2], [5, 0], [7, 4], [3, 6]] }], segments: [{ from: [1, 2], to: [7, 4], dash: true }], points: [dot('A', 1, 2, 'nw'), dot('C', 7, 4)] }),
+  12: gauss('מקבילית ABCD ברביע הראשון', { polygons: [{ of: [[1, 1], [6, 2], [8, 6], [3, 5]] }], points: [dot('A', 1, 1, 'nw'), dot('B', 6, 2, 'se'), dot('C', 8, 6), dot('D', 3, 5, 'nw')] }),
+  13: gauss('משולש שקודקודיו z, iz ומינוס z. הראשית על אחת הצלעות', { polygons: [{ of: [[3, -4], [4, 3], [-3, 4]] }], points: [O, dot('z', 3, -4, 'se'), dot('iz', 4, 3), dot('−z', -3, 4, 'nw')] }),
+  18: gauss('הנקודות 1 ו־w על מעגל היחידה, והמעוין שהן יוצרות עם הראשית ועם הסכום שלהן', { circles: [{ at: [0, 0], r: 1, color: 5, dash: true }], polygons: [{ of: [[0, 0], [1, 0], [1 + polar(1, 80)[0], polar(1, 80)[1]], polar(1, 80)] }], points: [O, dot('1', 1, 0, 'se'), at('w', 1, 80, 'nw'), dot('1+w', 1 + polar(1, 80)[0], polar(1, 80)[1])] }),
+  19: gauss('משולש שקודקודיו הראשית, z והצמוד של z', { polygons: [{ of: [[0, 0], [3 * s3, 3], [3 * s3, -3]] }], points: [O, dot('z', 3 * s3, 3), dot('z̄', 3 * s3, -3, 'se')] }),
+  42: gauss('מעגל שמרכזו 12+5i, הראשית מחוצה לו והנקודה 12 על הציר הממשי', { circles: [{ at: [12, 5], r: 3 }], points: [O, dot('12+5i', 12, 5), dot('12', 12, 0, 'se')] }),
+  43: gauss('אליפסה, שני המוקדים 4 ו־מינוס 4, ומשולש שקודקודו השלישי z על האליפסה', { curves: [ellipse(6, 4.4721)], polygons: [{ of: [[-4, 0], [4, 0], [3, 3.873]], color: 3 }], points: [dot('−4', -4, 0, 'sw'), dot('4', 4, 0, 'se'), dot('z', 3, 3.873)] }, [[-6, -4.5], [6, 4.5]]),
+  44: gauss('מעגל שהראשית בתוכו והנקודה מינוס 6 מחוצה לו, וקטעים משתיהן אל נקודה z על המעגל', { circles: [{ at: [2, 0], r: 4 }], segments: [{ from: [-6, 0], to: [4, 3.4641] }, { from: [0, 0], to: [4, 3.4641], color: 3 }], points: [O, dot('−6', -6, 0, 'sw'), dot('z', 4, 3.4641)] }),
+  2103: gauss('מקבילית שקודקודיה הראשית, z, w וקודקוד רביעי שמסומן בסימן שאלה', { polygons: [{ of: [[0, 0], [3, 1], [4, 5], [1, 4]] }], points: [O, dot('z', 3, 1, 'se'), dot('w', 1, 4, 'nw'), dot('?', 4, 5)] }),
+  2104: gauss('מקבילית ABCD', { polygons: [{ of: [[-1, 2], [3, 1], [5, 5], [1, 6]] }], points: [dot('A', -1, 2, 'sw'), dot('B', 3, 1, 'se'), dot('C', 5, 5), dot('D', 1, 6, 'nw')] }),
+  2106: gauss('משולש ובתוכו מפגש התיכונים. שניים מהקודקודים ידועים, והשלישי מסומן בסימן שאלה', { polygons: [{ of: [[1, 2], [4, -1], [4, 2]] }], points: [dot('1+2i', 1, 2, 'nw'), dot('4−i', 4, -1, 'se'), dot('3+i', 3, 1, 'sw'), dot('?', 4, 2)] }),
+  2206: gauss('שתי הנקודות הנתונות ונקודה P על הציר הממשי, מחוברת לשתיהן בקטעים שווים', { segments: [{ from: [2, 0], to: [1, 3] }, { from: [2, 0], to: [5, 1] }], points: [dot('1+3i', 1, 3), dot('5+i', 5, 1), dot('P', 2, 0, 'se')] }),
+  2305: gauss('מרובע שקודקודיו z, הצמוד שלו והנגדיים שלהם, סימטרי ביחס לשני הצירים', { polygons: [{ of: [[3, 4], [-3, 4], [-3, -4], [3, -4]] }], points: [dot('z', 3, 4)] }),
+  2405: gauss('מרובע שאחד מקודקודיו בראשית ושלושת האחרים ברביע הראשון', { polygons: [{ of: [[0, 0], [6, 1], [5, 5], [1, 4]] }], points: [O, dot('6+i', 6, 1, 'se'), dot('5+5i', 5, 5), dot('1+4i', 1, 4, 'nw')] }),
+  2503: gauss('ריבוע ABCD, מסומן נגד כיוון השעון', { polygons: [{ of: [[1, 1], [4, 2], [3, 5], [0, 4]] }], points: [dot('A', 1, 1, 'se'), dot('B', 4, 2, 'se'), dot('C', 3, 5), dot('D', 0, 4, 'nw')] }),
+  2505: gauss('משולש ישר זווית ושווה שוקיים. הזווית הישרה בקודקוד C', { polygons: [{ of: [[2, 1], [6, 2], [1, 5]] }], points: [dot('C', 2, 1, 'sw'), dot('A', 6, 2, 'se'), dot('B', 1, 5)] }),
+  2601: gauss('משולש ישר זווית ושווה שוקיים. הזווית הישרה בראשית, קודקוד אחד ברביע הראשון ו־z ברביע השני', { polygons: [{ of: [[0, 0], [4, 2], [-2, 4]] }], points: [O, dot('4+2i', 4, 2), dot('z', -2, 4, 'nw')] }),
+  2602: gauss('משולש ABC ובו M אמצע AB ו־N אמצע AC', { polygons: [{ of: [[1, 1], [6, 2], [4, 8]] }], segments: [{ from: [3.5, 1.5], to: [2.5, 4.5], color: 3 }], points: [dot('A', 1, 1, 'nw'), dot('B', 6, 2, 'se'), dot('C', 4, 8), dot('M', 3.5, 1.5, 'se'), dot('N', 2.5, 4.5, 'nw')] }),
+  2603: gauss('ריבוע ABCD, מסומן נגד כיוון השעון, והראשית O מחוצה לו', { polygons: [{ of: [[1, 2], [5, 4], [3, 8], [-1, 6]] }], points: [O, dot('A', 1, 2, 'se'), dot('B', 5, 4, 'se'), dot('C', 3, 8), dot('D', -1, 6, 'nw')] }),
+  2604: gauss('משולש Oab ועליו מבחוץ שני ריבועים. p קודקוד של הריבוע שעל Oa ו־q קודקוד של הריבוע שעל Ob', { polygons: [{ of: [[0, 0], [4, 0], [4, -4], [0, -4]], color: 3 }, { of: [[0, 0], [2, 3], [-1, 5], [-3, 2]], color: 3 }, { of: [[0, 0], [4, 0], [2, 3]] }], points: [O, dot('a', 4, 0), dot('b', 2, 3), dot('p', 0, -4, 'sw'), dot('q', -3, 2, 'nw')] }),
+  2652: gauss('מלבן נטוי שאחד מקודקודיו בראשית, והקודקוד שמולו מסומן w', { polygons: [{ of: [[0, 0], [3, 1], [1, 7], [-2, 6]] }], points: [O, dot('3+i', 3, 1, 'se'), dot('w', 1, 7), dot('−2+6i', -2, 6, 'nw')] }),
+  3506: gauss('הקטע AB ושני משולשים שווי צלעות שבנויים עליו, אחד מכל צד', { polygons: [{ of: [[0, 2], [4, 0], [2 + s3, 1 + 2 * s3]] }, { of: [[0, 2], [4, 0], [2 - s3, 1 - 2 * s3]], color: 3 }], points: [dot('A', 0, 2, 'nw'), dot('B', 4, 0)] }),
+  3604: gauss('שני חצים מהראשית, אל z ואל w', { segments: [{ from: [0, 0], to: [3, 1], arrow: true }, { from: [0, 0], to: [1, 2], arrow: true, color: 3 }], points: [O, dot('z', 3, 1), dot('w', 1, 2)] }),
+  3605: gauss('הקודקוד A ושני קטעים שיוצאים ממנו, אל B ואל C', { segments: [{ from: [1, 1], to: [3, 2] }, { from: [1, 1], to: [-1, 5], color: 3 }], points: [dot('A', 1, 1, 'sw'), dot('B', 3, 2), dot('C', -1, 5, 'nw')] }),
+  3706: gauss('טרפז סימטרי ביחס לציר הממשי. z והצמוד שלו רחוקים מהראשית, ושני הקודקודים האחרים קרובים אליה', { polygons: [{ of: [polar(2, 30), polar(0.5, 30), polar(0.5, -30), polar(2, -30)] }], segments: [{ from: [0, 0], to: polar(0.5, 30), dash: true, color: 5 }, { from: [0, 0], to: polar(0.5, -30), dash: true, color: 5 }], points: [O, at('z', 2, 30), at('z̄', 2, -30, 'se'), at('1/z', 0.5, -30, 'sw')] }),
+  3803: gauss('A ו־B על קרן אחת מהראשית, D ו־C על הקרן הסימטרית לה', { polygons: [{ of: [polar(3, 38), polar(1 / 3, 38), polar(1 / 3, -38), polar(3, -38)] }], segments: [{ from: [0, 0], to: polar(1 / 3, 38), color: 5 }, { from: [0, 0], to: polar(1 / 3, -38), color: 5 }], points: [O, at('A', 3, 38), at('B', 1 / 3, 38, 'nw'), at('C', 1 / 3, -38, 'se'), at('D', 3, -38, 'se')] }),
+  5206: gauss('מעגל ובו שני מצולעים חסומים: משושה ומשולש שקודקודיו הם גם קודקודי המשושה', { circles: [{ at: [0, 0], r: 1, color: 5, dash: true }], polygons: [{ of: [0, 60, 120, 180, 240, 300].map((t) => polar(1, t)) }, { of: [0, 120, 240].map((t) => polar(1, t)), color: 3 }] }),
+  5303: gauss('ריבוע שמרכזו בראשית. הקודקוד 1+2i מסומן', { polygons: [{ of: [[1, 2], [-2, 1], [-1, -2], [2, -1]] }], points: [dot('1+2i', 1, 2)] }),
+  5304: gauss('משולש שווה צלעות שמרכזו בראשית. הקודקוד הנתון, ברביע הראשון, מסומן', { circles: [{ at: [0, 0], r: 2, color: 5, dash: true }], polygons: [{ of: [40, 160, 280].map((t) => polar(2, t)) }], points: [at('2cis40°', 2, 40)] }),
+  5307: gauss('שני משולשים שווי צלעות על אותו מעגל. אחד הוא השיקוף של השני בראשית', { circles: [{ at: [0, 0], r: 2, color: 5, dash: true }], polygons: [{ of: [30, 150, 270].map((t) => polar(2, t)) }, { of: [90, 210, 330].map((t) => polar(2, t)), color: 3 }] }),
+  7103: gauss('מעגל שמרכזו 8−6i, והוא עובר בראשית', { circles: [{ at: [8, -6], r: 10 }], points: [O, dot('8−6i', 8, -6, 'se')] }),
+  7105: gauss('מעגל והקוטר שקצותיו 2−i ו־8+7i', { circles: [{ at: [5, 3], r: 5 }], segments: [{ from: [2, -1], to: [8, 7] }], points: [dot('2−i', 2, -1, 'sw'), dot('8+7i', 8, 7)] }),
+  7107: gauss('מעגל שמרכזו 2+i, חותך את הציר המדומה בראשית ובעוד נקודה שמסומנת בסימן שאלה', { circles: [{ at: [2, 1], r: 2.236 }], points: [O, dot('2+i', 2, 1), dot('?', 0, 2, 'nw')] }),
+  7205: gauss('משולש שקודקוד אחד שלו בראשית, והמעגל שעובר בשלושת קודקודיו', { circles: [{ at: [3, 1], r: 3.1623, color: 5, dash: true }], polygons: [{ of: [[0, 0], [6, 0], [2, 4]] }], points: [O, dot('6', 6, 0, 'se'), dot('2+4i', 2, 4, 'nw')] }),
+  7206: gauss('שתי הנקודות 3+i ו־−1+5i, והישר שכל נקודותיו במרחק שווה משתיהן', { segments: [{ from: [3, 1], to: [-1, 5], dash: true, color: 5 }, { from: [-3.5, -1.5], to: [4, 6] }], points: [O, dot('3+i', 3, 1, 'se'), dot('−1+5i', -1, 5, 'nw')] }),
+  7306: gauss('קרן מהראשית וקרן מהנקודה 4 שנפגשות ב־z', { segments: [{ from: [0, 0], to: polar(6, 60) }, { from: [4, 0], to: [1, 3 * s3], color: 3 }], points: [O, dot('4', 4, 0, 'se'), dot('z', 2, 2 * s3)] }),
+  7307: gauss('קרן שיוצאת מהנקודה מינוס 1, עולה ימינה וחותכת את הציר המדומה', { segments: [{ from: [-1, 0], to: [2, s3] }], points: [O, dot('−1', -1, 0, 'sw'), dot('?', 0, s3 / 3, 'nw')] }),
+  7505: gauss('אליפסה, המוקדים שלה 2 ו־מינוס 2, ונקודה A עליה ברביע הראשון', { curves: [ellipse(4, 3.4641)], segments: [{ from: [-2, 0], to: [2, 3], color: 3 }, { from: [2, 0], to: [2, 3], color: 3 }], points: [dot('−2', -2, 0, 'sw'), dot('2', 2, 0, 'se'), dot('A', 2, 3)] }, [[-4, -3.5], [4, 3.5]]),
+  7603: gauss('מעגל שמרכזו 8−6i. הראשית מחוצה לו', { circles: [{ at: [8, -6], r: 5 }], points: [O, dot('8−6i', 8, -6, 'se')] }),
+  7606: gauss('מעגל שמרכזו 6 על הציר הממשי, וקטע מהראשית אל נקודה z על המעגל', { circles: [{ at: [6, 0], r: 3 }], segments: [{ from: [0, 0], to: [6, 3] }], points: [O, dot('6', 6, 0, 'se'), dot('z', 6, 3)] }),
+  7607: gauss('מעגל קטן שמרכזו בראשית ומעגל גדול יותר ברביע הראשון, שמרכזו 6+8i. עליהם הנקודות z ו־w', { circles: [{ at: [0, 0], r: 1 }, { at: [6, 8], r: 3, color: 3 }], segments: [{ from: [0, 1], to: [3, 8], dash: true, color: 5 }], points: [dot('z', 0, 1, 'nw'), dot('w', 3, 8, 'nw'), dot('6+8i', 6, 8)] }),
+  7703: gauss('קרן מהראשית שחותכת בשתי נקודות מעגל שמרכזו על הציר הממשי', { circles: [{ at: [4, 0], r: 3.1623 }], segments: [{ from: [0, 0], to: [4.2, 4.2], color: 3 }], points: [O, dot('4', 4, 0, 'se')] }),
+  7706: gauss('אליפסה שמוקדיה F₁ ו־F₂, ומשולש שקודקודו השלישי Z על האליפסה', { curves: [ellipse(5, 4)], polygons: [{ of: [[-3, 0], [3, 0], [1.4, 3.84]], color: 3 }], points: [dot('F₁', -3, 0, 'sw'), dot('F₂', 3, 0, 'se'), dot('Z', 1.4, 3.84)] }, [[-5, -4], [5, 4]]),
+};
+for (const [n, figure] of Object.entries(FIGURES)) {
+  const e = items.find((x) => x.id === `complex-${n}`);
+  if (!e) throw new Error(`complex-${n} has a figure but does not exist`);
+  if (e.stem) e.figure = figure; else e.parts[0]!.figure = figure;
+}
 /** Order on the page: by unit, then rising level. */
 const key = (e: Exercise) => `${e.unit ?? e.lesson}|${e.use === 'quiz' ? 1 : 0}${e.level}`;
 export default [...items].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
