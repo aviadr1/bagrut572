@@ -9,7 +9,8 @@ const allLessons = await getCollection('lessons');
 
 const katexOpts = { displayMode: false, throwOnError: true, strict: false, minRuleThickness: 0.06 } as const;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const renderFormula = (tex: string) => katex.renderToString(tex, katexOpts);
+/** Formulas joined with \qquad are rendered one by one, so that a narrow box can put them on separate lines. */
+const renderFormula = (tex: string) => tex.split('\\qquad').map((part) => katex.renderToString(part, katexOpts)).join('');
 const renderInline = (text: string) =>
   text
     .split(/(\$[^$]+\$)/g)
@@ -365,6 +366,10 @@ const defaultId: TopicId = TOPICS[0].id;
     color: var(--muted);
   }
   .f-tex {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .15rem 2rem;
     direction: ltr;
     overflow-x: auto;
     font-size: .92rem;
