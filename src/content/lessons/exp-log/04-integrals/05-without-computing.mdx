@@ -1,0 +1,66 @@
+---
+title: אינטגרל בלי לחשב
+summary: סימן, השוואה, חסימה במלבן, סימטריה והזזה
+minutes: 8
+level: 3
+technique: הסקה מהגרף במקום קדומה
+goals: ["לקבוע סימן של אינטגרל ולהשוות בין אינטגרלים", "להשתמש בסימטריה ובהזזה"]
+---
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import FnPlot from '../../../../components/plots/FnPlot.astro';
+
+## מתי משתמשים
+
+כשכתוב "קבעו ונמקו", כשאין קדומה (למשל ל־$e^{x^2}$), או כש־$f$ נתונה רק בגרף.
+
+## הרעיון
+
+<FnPlot alt="השטח מתחת ל e בחזקת איקס בריבוע בין מלבן נמוך למלבן גבוה" x={[-0.2, 1.4]} y={[-0.3, 3.2]} hlines={[1, Math.E]}
+  curves={[{ f: (x) => Math.exp(x * x) }]} shade={[{ top: (x) => Math.exp(x * x), from: 0, to: 1 }]}>
+בקטע $[0,1]$ הגרף של $e^{x^2}$ בין הגובה $1$ לגובה $e$. לכן $1\lt\displaystyle\int_0^1e^{x^2}dx\lt e$.
+</FnPlot>
+
+<Theorem title="ארבעה כלים">
+- **השוואה:** אם $f(x)\le g(x)$ בקטע, אז $\displaystyle\int_a^bf\,dx\le\int_a^bg\,dx$.
+- **חסימה:** אם $m\le f(x)\le M$, אז $m(b-a)\le\displaystyle\int_a^bf\,dx\le M(b-a)$.
+- **סימטריה:** לפונקציה אי־זוגית $\displaystyle\int_{-a}^af\,dx=0$. לזוגית $\displaystyle\int_{-a}^af\,dx=2\int_0^af\,dx$.
+- **הזזה:** $\displaystyle\int_a^bf(x+c)\,dx=\int_{a+c}^{b+c}f(x)\,dx$.
+</Theorem>
+
+## השיטה
+
+<Steps>
+1. בודקים את הקטע: סימטרי? באיזה חלק הגרף מעל הציר?
+2. בוחרים כלי אחד מהארבעה.
+3. כותבים את הנימוק על $f$ בקטע, ואז את המסקנה על האינטגרל.
+</Steps>
+
+## דוגמאות
+
+<Example title="סימן">
+$\displaystyle\int_{1/2}^1\ln x\,dx$ שלילי: בקטע זה $\ln x\le0$.
+</Example>
+
+<Example title="מי גדול יותר">
+$\displaystyle\int_0^1e^{x^2}dx$ או $\displaystyle\int_0^1e^x\,dx$?
+
+<Reveal>
+עבור $0\le x\le1$ מתקיים $x^2\le x$. $e^x$ עולה, ולכן $e^{x^2}\le e^x$. השני גדול יותר.
+</Reveal>
+</Example>
+
+<Example title="הזזה">
+נתון $\displaystyle\int_1^4f(x)\,dx=6$. חשבו $\displaystyle\int_{-1}^2f(x+2)\,dx$.
+
+<Reveal>
+כש־$x$ עובר מ־$-1$ ל־$2$, הביטוי $x+2$ עובר מ־$1$ ל־$4$. הגרף והגבולות זזו יחד, ולכן $6$.
+</Reveal>
+</Example>
+
+<Mistake>
+להסיק ש־$f$ חיובית בקטע רק כי האינטגרל חיובי. ייתכן שחלק מהגרף מתחת לציר.
+</Mistake>

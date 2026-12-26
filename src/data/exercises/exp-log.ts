@@ -15,7 +15,7 @@ const short = (id: string, use: Exercise['use'], [, lesson, unit, level, title, 
 const p = (...a: Args) => short(`exp-log-${a[0]}`, 'practice', a);
 const q = (...a: Args) => short(`exp-log-q${String(a[0]).padStart(2, '0')}`, 'quiz', a);
 
-export default [
+const all = [
   // ---------- 01 exponential ----------
   { id: 'exp-log-01', topic, lesson: L1, unit: L1 + '/02-derivative', level: 1, title: 'שיפוע בנקודה', parts: [
     { prompt: R`נתונה $f(x)=e^{4x-3}$. חשבו את $f'(1)$.`, answer: n(4 * E, R`4e`),
@@ -155,7 +155,7 @@ export default [
     { prompt: R`לאיזה מספר שואפת הפונקציה כש־$x\to-\infty$?`, answer: n(-1 / 3, R`-\frac13`), hints: [R`לאן שואף $e^x$ כש־$x\to-\infty$?`], solution: [R`$e^x\to0$, ולכן $f(x)\to\frac{1}{-3}=-\frac13$.`] },
     { prompt: R`לאיזה מספר שואפת הפונקציה כש־$x\to\infty$?`, answer: n(1, '1'), hints: [R`חלקו מונה ומכנה ב־$e^x$.`], solution: [R`$\dfrac{1+e^{-x}}{1-3e^{-x}}\to\frac11=1$.`] },
   ] },
-  { id: 'exp-log-25', topic, lesson: L3, unit: L3 + '/06-combined', level: 3, title: 'פרמטר במעריך', stem: R`נתונה הפונקציה $f(x)=x^2e^{-ax}$, כאשר $a>0$ פרמטר. לפונקציה מקסימום מקומי ב־$x=4$.`, parts: [
+  { id: 'exp-log-25', topic, lesson: L3, unit: L3 + '/08-combined', level: 3, title: 'פרמטר במעריך', stem: R`נתונה הפונקציה $f(x)=x^2e^{-ax}$, כאשר $a>0$ פרמטר. לפונקציה מקסימום מקומי ב־$x=4$.`, parts: [
     { prompt: R`מצאו את $a$.`, answer: n(0.5, R`\frac12`), hints: [R`גזרו, הוציאו $x\,e^{-ax}$ גורם משותף, והציבו $x=4$.`], solution: [R`$f'(x)=2x\,e^{-ax}-a x^2e^{-ax}=x\,e^{-ax}(2-ax)$.`, R`הקיצונים: $x=0$ ו־$x=\frac2a$. מ־$\frac2a=4$ מקבלים $a=\frac12$.`] },
     { prompt: R`מהו שיעור ה־$y$ של נקודת המקסימום?`, answer: n(16 / E ** 2, R`\frac{16}{e^2}`), hints: [R`הציבו $a=\frac12$ ו־$x=4$.`], solution: [R`$f(4)=16e^{-2}\approx2.165$.`] },
     { prompt: R`כמה פתרונות יש למשוואה $f(x)=1$?`, answer: n(3, '3'), hints: ['סרטטו סקיצה: מינימום בראשית, מקסימום, ואסימפטוטה מימין.'],
@@ -167,7 +167,7 @@ export default [
     { prompt: 'מהו הקטן?', answer: n(1 / E, R`\frac1e`, 0.004), hints: [R`פתרו את המקרה השני: $\ln x-1=-2$.`], solution: [R`$\ln x=-1$, ולכן $x=\frac1e\approx0.368$.`] },
     { prompt: R`בנקודה $x=e$ הפונקציה $g$:`, answer: pick(1, 'גזירה, והנגזרת אפס', 'אינה גזירה, ויש בה מינימום', 'אינה מוגדרת', 'יש בה מקסימום'), hints: [R`חשבו את השיפוע מימין לנקודה ומשמאל לה. האם הם שווים?`], solution: [R`מימין השיפוע הוא $\frac1x=\frac1e$ ומשמאל $-\frac1e$. השיפועים שונים, ולכן יש "שפיץ". זהו מינימום בלי משיק אופקי.`] },
   ] },
-  { id: 'exp-log-27', topic, lesson: L3, unit: L3 + '/06-combined', level: 4, title: 'חקירה עם פרמטר והרכבה עם לוגריתם', stem: R`נתונה הפונקציה $f(x)=\dfrac{e^x-a}{e^{2x}}$, כאשר $a>0$ פרמטר. לפונקציה נקודת קיצון שבה $x=\ln6$.`, parts: [
+  { id: 'exp-log-27', topic, lesson: L3, unit: L3 + '/08-combined', level: 4, title: 'חקירה עם פרמטר והרכבה עם לוגריתם', stem: R`נתונה הפונקציה $f(x)=\dfrac{e^x-a}{e^{2x}}$, כאשר $a>0$ פרמטר. לפונקציה נקודת קיצון שבה $x=\ln6$.`, parts: [
     { prompt: R`מצאו את $a$.`, answer: n(3, '3'), hints: [R`נוח לכתוב $f(x)=e^{-x}-a\,e^{-2x}$.`], solution: [R`$f'(x)=-e^{-x}+2a\,e^{-2x}=e^{-2x}(2a-e^x)$.`, R`$f'(\ln6)=0$ כאשר $2a=6$, ולכן $a=3$.`] },
     { prompt: R`מצאו את שיעור ה־$x$ של נקודת החיתוך עם ציר $x$.`, answer: n(log(3), R`\ln3`), hints: [R`שבר מתאפס כשהמונה מתאפס.`], solution: [R`$e^x-3=0$, ולכן $x=\ln3$.`] },
     { prompt: 'מהו ערך הפונקציה בנקודת הקיצון?', answer: n(1 / 12, R`\frac{1}{12}`, 0.0005), hints: [R`$e^{\ln6}=6$ ו־$e^{2\ln6}=36$.`], solution: [R`$f(\ln6)=\frac{6-3}{36}=\frac1{12}$. לפני הנקודה $e^x\lt6$ ולכן $f'>0$, ואחריה $f'\lt0$: מקסימום.`] },
@@ -175,7 +175,7 @@ export default [
     { prompt: R`נגדיר $g(x)=\ln f(x)$. מהו תחום ההגדרה של $g$?`, answer: pick(2, R`כל $x$`, R`$x>0$`, R`$x>\ln3$`, R`$\ln3\lt x\lt\ln12$`), hints: [R`לוגריתם מוגדר רק כשהביטוי שבתוכו חיובי.`], solution: [R`דרוש $f(x)>0$, כלומר $e^x>3$ ו־$x>\ln3$.`] },
     { prompt: R`מהו הערך הגדול ביותר של $g$?`, answer: n(-log(12), R`-\ln12`), hints: [R`$\ln$ היא פונקציה עולה. מה זה אומר על מקום המקסימום?`], solution: [R`$\ln$ פונקציה עולה, ולכן ל־$g$ מקסימום באותו מקום, $x=\ln6$.`, R`$g(\ln6)=\ln\frac1{12}=-\ln12\approx-2.485$.`] },
   ] },
-  { id: 'exp-log-28', topic, lesson: L3, unit: L3 + '/06-combined', level: 4, title: 'לוגריתם חלקי איקס עם פרמטר', stem: R`נתונה הפונקציה $f(x)=\dfrac{1+a\ln x}{x}$, כאשר $a$ פרמטר. לפונקציה נקודת קיצון שבה $x=1$.`, parts: [
+  { id: 'exp-log-28', topic, lesson: L3, unit: L3 + '/08-combined', level: 4, title: 'לוגריתם חלקי איקס עם פרמטר', stem: R`נתונה הפונקציה $f(x)=\dfrac{1+a\ln x}{x}$, כאשר $a$ פרמטר. לפונקציה נקודת קיצון שבה $x=1$.`, parts: [
     { prompt: R`מצאו את $a$.`, answer: n(1, '1'), hints: [R`כלל המנה. בנקודת קיצון המונה של $f'$ מתאפס.`], solution: [R`$f'(x)=\dfrac{\frac ax\cdot x-(1+a\ln x)}{x^2}=\dfrac{a-1-a\ln x}{x^2}$.`, R`$f'(1)=a-1=0$, ולכן $a=1$.`] },
     { prompt: R`מצאו את שיעור ה־$x$ של החיתוך עם ציר $x$.`, answer: n(1 / E, R`\frac1e`, 0.004), hints: [R`מתי המונה $1+\ln x$ מתאפס?`], solution: [R`$1+\ln x=0$, ולכן $x=e^{-1}$.`] },
     { prompt: R`מהו שיעור ה־$x$ של נקודת הפיתול?`, answer: n(sqrt(E), R`\sqrt e`), hints: [R`אחרי הצבת $a=1$ מקבלים $f'(x)=-\dfrac{\ln x}{x^2}$. גזרו שוב.`], solution: [R`$f'(x)=-\dfrac{\ln x}{x^2}$ ולכן $f''(x)=-\dfrac{x-2x\ln x}{x^4}=\dfrac{2\ln x-1}{x^3}$.`, R`$\ln x=\frac12$, ולכן $x=\sqrt e\approx1.649$.`] },
@@ -210,7 +210,7 @@ export default [
     { prompt: R`מצאו את $a$.`, answer: n(log(4), R`\ln4`), hints: [R`כתבו את השטח כאינטגרל מסוים מ־$0$ עד $a$. הקדומה של $e^{-x}$ היא $-e^{-x}$.`], solution: [R`$\displaystyle\int_0^ae^{-x}dx=1-e^{-a}=\frac34$.`, R`$e^{-a}=\frac14$, ולכן $a=\ln4$.`] },
     { prompt: R`הישר $x=b$ מחלק את השטח לשני שטחים שווים. מצאו את $b$.`, answer: n(log(8 / 5), R`\ln\frac85`), hints: [R`חצי מהשטח הוא $\frac38$.`], solution: [R`$1-e^{-b}=\frac38$, ולכן $e^{-b}=\frac58$.`, R`$b=\ln\frac85\approx0.47$. שימו לב ש־$b$ קטן מ־$\frac a2\approx0.69$, כי הפונקציה גבוהה יותר משמאל.`] },
   ] },
-  { id: 'exp-log-36', topic, lesson: L4, unit: L4 + '/04-combined', level: 4, title: 'שטח מול אסימפטוטה', stem: R`נתונה הפונקציה $f(x)=\dfrac{a\,e^x}{e^x+2}$, כאשר $a$ פרמטר. הגרף חותך את ציר $y$ בנקודה $(0,2)$.`, parts: [
+  { id: 'exp-log-36', topic, lesson: L4, unit: L4 + '/06-combined', level: 4, title: 'שטח מול אסימפטוטה', stem: R`נתונה הפונקציה $f(x)=\dfrac{a\,e^x}{e^x+2}$, כאשר $a$ פרמטר. הגרף חותך את ציר $y$ בנקודה $(0,2)$.`, parts: [
     { prompt: R`מצאו את $a$.`, answer: n(6, '6'), hints: [R`הציבו $(0,2)$ בפונקציה. $e^0=1$.`], solution: [R`$f(0)=\frac a3=2$, ולכן $a=6$.`] },
     { prompt: R`הוכיחו שהפונקציה עולה בכל תחום הגדרתה, ומצאו את האסימפטוטות האופקיות.`, answer: open(R`$f'(x)=\dfrac{12e^x}{(e^x+2)^2}>0$; $\;y=0$ משמאל ו־$y=6$ מימין`),
       hints: [R`בנגזרת לפי כלל המנה חלק מהמונה מצטמצם. לאסימפטוטות בדקו כל צד בנפרד.`], solution: [R`המכנה $e^x+2$ חיובי תמיד, ולכן התחום הוא כל $x$.`, R`$f'(x)=\dfrac{6e^x(e^x+2)-6e^x\cdot e^x}{(e^x+2)^2}=\dfrac{12e^x}{(e^x+2)^2}>0$.`, R`כש־$x\to-\infty$: $f\to0$. כש־$x\to\infty$: $f(x)=\dfrac{6}{1+2e^{-x}}\to6$.`] },
@@ -219,7 +219,7 @@ export default [
       hints: [R`השטח הוא $\displaystyle\int_0^t(6-f(x))\,dx$.`, R`$t=\ln e^t$.`],
       solution: [R`$\displaystyle\int_0^t\left(6-f(x)\right)dx=6t-6\ln\frac{e^t+2}{3}$.`, R`נכתוב $6t=6\ln e^t$ ונקבל $6\ln\dfrac{3e^t}{e^t+2}=6\ln2$.`, R`$3e^t=2e^t+4$, ולכן $e^t=4$ ו־$t=\ln4\approx1.386$.`] },
   ] },
-  { id: 'exp-log-37', topic, lesson: L4, unit: L4 + '/04-combined', level: 4, title: 'פונקציה אי־זוגית ושטחים', stem: R`נתונה הפונקציה $f(x)=a\,x\,e^{-x^2}$, כאשר $a$ פרמטר. שיפוע המשיק לגרף בראשית הצירים הוא $4$.`, parts: [
+  { id: 'exp-log-37', topic, lesson: L4, unit: L4 + '/06-combined', level: 4, title: 'פונקציה אי־זוגית ושטחים', stem: R`נתונה הפונקציה $f(x)=a\,x\,e^{-x^2}$, כאשר $a$ פרמטר. שיפוע המשיק לגרף בראשית הצירים הוא $4$.`, parts: [
     { prompt: R`מצאו את $a$.`, answer: n(4, '4'), hints: [R`גזרו כמכפלה והציבו $x=0$.`], solution: [R`$f'(x)=a\,e^{-x^2}-2ax^2e^{-x^2}=a\,e^{-x^2}(1-2x^2)$.`, R`$f'(0)=a=4$.`] },
     { prompt: 'הוכיחו שהפונקציה אי־זוגית.', answer: open(R`$f(-x)=-4x\,e^{-x^2}=-f(x)$`), hints: [R`החליפו $x$ ב־$-x$. מה קורה ל־$x^2$?`], solution: [R`$f(-x)=4(-x)e^{-(-x)^2}=-4x\,e^{-x^2}=-f(x)$, והתחום הוא כל $x$.`] },
     { prompt: R`מהו שיעור ה־$x$ של נקודת המקסימום?`, answer: n(sqrt(0.5), R`\frac{1}{\sqrt2}`), hints: [R`השתמשו בנגזרת מהסעיף הראשון. הגורם המעריכי חיובי תמיד.`], solution: [R`$1-2x^2=0$, ולכן $x=\pm\frac{1}{\sqrt2}$. המקסימום בחיובי, המינימום בשלילי.`] },
@@ -381,13 +381,13 @@ export default [
   q(38, L3, '05-transformations', 1, 'אסימפטוטה', R`לגרף $f$ אסימפטוטה אופקית $y=4$. האסימפטוטה של $f(x)-7$ היא $y=k$. מהו $k$?`, n(-3, '-3'), 'כל הגרף יורד.', R`$4-7=-3$.`),
   q(39, L3, '05-transformations', 1, 'שיקוף', R`ל־$f$ מינימום ב־$(5,2)$. מהו שיעור ה־$x$ של המינימום של $f(-x)$?`, n(-5, '-5'), R`$-x=5$`, R`$x=-5$. השיקוף הוא בציר $y$, ולכן הסוג והגובה נשמרים.`),
   // L3 / 06-combined
-  { id: 'exp-log-78', topic, lesson: L3, unit: L3 + '/06-combined', level: 3, title: 'פרמטר והרכבה', stem: R`לפונקציה $f(x)=(x-a)e^{-x}$ מקסימום ב־$x=3$.`, parts: [
+  { id: 'exp-log-78', topic, lesson: L3, unit: L3 + '/08-combined', level: 3, title: 'פרמטר והרכבה', stem: R`לפונקציה $f(x)=(x-a)e^{-x}$ מקסימום ב־$x=3$.`, parts: [
     { prompt: R`מצאו את $a$.`, answer: n(2, '2'), hints: [R`$f'(3)=0$`], solution: [R`$f'(x)=e^{-x}(1-x+a)$, ולכן $1-3+a=0$ ו־$a=2$.`] },
     { prompt: R`מהו הערך הגדול ביותר של $g(x)=\ln f(x)$?`, answer: n(-3, '-3'), hints: ['אותו מקום קיצון.'], solution: [R`$f(3)=e^{-3}$, ולכן $g(3)=-3$.`] },
   ] },
-  q(40, L3, '06-combined', 2, 'פרמטר', R`לפונקציה $f(x)=(x+a)e^x$ מינימום ב־$x=4$. מצאו את $a$.`, n(-5, '-5'), R`$f'(x)=e^x(x+a+1)$`, R`$4+a+1=0$, ולכן $a=-5$.`),
-  q(41, L3, '06-combined', 2, 'הרכבה עם ln', R`$f$ חיובית, והמקסימום שלה הוא $(2,e)$. מהו הערך הגדול ביותר של $\ln f(x)$?`, n(1, '1'), R`$\ln$ פונקציה עולה.`, R`$\ln e=1$, ומתקבל ב־$x=2$.`),
-  q(42, L3, '06-combined', 2, 'הופכי', R`$f$ חיובית, והמינימום שלה הוא $(1,4)$. מהו הערך הגדול ביותר של $\dfrac1{f(x)}$?`, n(0.25, R`\frac{1}{4}`), 'ככל שהמכנה קטן, השבר גדול.', R`$\frac14$, ומתקבל ב־$x=1$.`),
+  q(40, L3, '08-combined', 2, 'פרמטר', R`לפונקציה $f(x)=(x+a)e^x$ מינימום ב־$x=4$. מצאו את $a$.`, n(-5, '-5'), R`$f'(x)=e^x(x+a+1)$`, R`$4+a+1=0$, ולכן $a=-5$.`),
+  q(41, L3, '08-combined', 2, 'הרכבה עם ln', R`$f$ חיובית, והמקסימום שלה הוא $(2,e)$. מהו הערך הגדול ביותר של $\ln f(x)$?`, n(1, '1'), R`$\ln$ פונקציה עולה.`, R`$\ln e=1$, ומתקבל ב־$x=2$.`),
+  q(42, L3, '06-reciprocal', 2, 'הופכי', R`$f$ חיובית, והמינימום שלה הוא $(1,4)$. מהו הערך הגדול ביותר של $\dfrac1{f(x)}$?`, n(0.25, R`\frac{1}{4}`), 'ככל שהמכנה קטן, השבר גדול.', R`$\frac14$, ומתקבל ב־$x=1$.`),
 
   // L4 / 01-basic
   p(79, L4, '01-basic', 1, 'אינטגרל של e', R`חשבו: $\displaystyle\int_0^{\ln5}e^x\,dx$.`, n(4, '4'), R`$e^{\ln5}=5$`, R`$\Big[e^x\Big]_0^{\ln5}=5-1=4$.`),
@@ -407,11 +407,11 @@ export default [
   q(50, L4, '03-area', 2, 'שטח בין גרפים', R`חשבו את השטח בין $y=e^x$ לישר $y=1$, מ־$x=0$ עד $x=\ln3$.`, n(2 - log(3), R`2-\ln3`), R`$e^x\ge1$ בקטע.`, R`$\Big[e^x-x\Big]_0^{\ln3}=(3-\ln3)-1=2-\ln3\approx0.90$.`),
   q(51, L4, '03-area', 1, 'אינטגרל שלילי', R`$f(x)\le0$ בקטע $[a,b]$, ו־$\displaystyle\int_a^bf(x)\,dx=-3$. מהו השטח בין הגרף לציר $x$ בקטע?`, n(3, '3'), 'שטח אינו שלילי.', R`הגרף מתחת לציר, ולכן השטח הוא $3$.`),
   // L4 / 04-combined
-  p(84, L4, '04-combined', 3, 'קדומה מסעיף קודם', R`גזרו את $(x-1)e^x$, ובעזרת התוצאה חשבו את $\displaystyle\int_0^1x\,e^x\,dx$.`, n(1, '1'), 'כלל המכפלה.', R`$\left((x-1)e^x\right)'=e^x+(x-1)e^x=x\,e^x$.`, R`$\Big[(x-1)e^x\Big]_0^1=0-(-1)=1$.`),
-  p(85, L4, '04-combined', 3, 'גבול מתוך שטח', R`השטח בין $y=\dfrac2x$ לציר $x$ מ־$x=1$ עד $x=t$ ($t>1$) הוא $6$. מצאו את $t$.`, n(E ** 3, R`e^3`), R`$2\ln t=6$`, R`$\Big[2\ln x\Big]_1^t=2\ln t=6$, ולכן $t=e^3\approx20.09$.`),
-  q(52, L4, '04-combined', 2, 'גבול עליון', R`$\displaystyle\int_0^ae^x\,dx=9$. מצאו את $a$.`, n(log(10), R`\ln10`), R`$e^a-1=9$`, R`$e^a=10$, ולכן $a=\ln10$.`),
-  q(53, L4, '04-combined', 2, 'פרמטר במונה', R`$\displaystyle\int_1^e\frac kx\,dx=7$. מצאו את $k$.`, n(7, '7'), R`$k\ln e$`, R`$k(\ln e-\ln1)=k=7$.`),
-  q(54, L4, '04-combined', 2, 'סימטריה', R`חשבו: $\displaystyle\int_{-3}^3\left(e^x-e^{-x}\right)dx$.`, n(0, '0'), 'האם הפונקציה זוגית או אי־זוגית?', 'הפונקציה אי־זוגית והקטע סימטרי, ולכן האינטגרל אפס.'),
+  p(84, L4, '04-given-primitive', 3, 'קדומה מסעיף קודם', R`גזרו את $(x-1)e^x$, ובעזרת התוצאה חשבו את $\displaystyle\int_0^1x\,e^x\,dx$.`, n(1, '1'), 'כלל המכפלה.', R`$\left((x-1)e^x\right)'=e^x+(x-1)e^x=x\,e^x$.`, R`$\Big[(x-1)e^x\Big]_0^1=0-(-1)=1$.`),
+  p(85, L4, '06-combined', 3, 'גבול מתוך שטח', R`השטח בין $y=\dfrac2x$ לציר $x$ מ־$x=1$ עד $x=t$ ($t>1$) הוא $6$. מצאו את $t$.`, n(E ** 3, R`e^3`), R`$2\ln t=6$`, R`$\Big[2\ln x\Big]_1^t=2\ln t=6$, ולכן $t=e^3\approx20.09$.`),
+  q(52, L4, '06-combined', 2, 'גבול עליון', R`$\displaystyle\int_0^ae^x\,dx=9$. מצאו את $a$.`, n(log(10), R`\ln10`), R`$e^a-1=9$`, R`$e^a=10$, ולכן $a=\ln10$.`),
+  q(53, L4, '06-combined', 2, 'פרמטר במונה', R`$\displaystyle\int_1^e\frac kx\,dx=7$. מצאו את $k$.`, n(7, '7'), R`$k\ln e$`, R`$k(\ln e-\ln1)=k=7$.`),
+  q(54, L4, '05-without-computing', 2, 'סימטריה', R`חשבו: $\displaystyle\int_{-3}^3\left(e^x-e^{-x}\right)dx$.`, n(0, '0'), 'האם הפונקציה זוגית או אי־זוגית?', 'הפונקציה אי־זוגית והקטע סימטרי, ולכן האינטגרל אפס.'),
 
   // L5 / 01-read-derivative
   p(86, L5, '01-read-derivative', 1, 'קיצון מהנגזרת', R`נתון $f'(x)=(x+4)e^x$. באיזה $x$ יש ל־$f$ מינימום?`, n(-4, '-4'), R`$e^x>0$`, R`$f'$ מתאפסת ב־$x=-4$, ועוברת משלילית לחיובית.`),
@@ -452,4 +452,89 @@ export default [
   q(70, L6, '03-combined', 2, 'קטע סגור', R`באיזה $t$ בקטע $[2,5]$ הפונקציה $S(t)=t\,e^{-t}$ מקבלת את הערך הגדול ביותר?`, n(2, '2'), R`הקיצון ב־$t=1$ לא בקטע.`, R`$S'\lt0$ בכל הקטע, ולכן הפונקציה יורדת והערך הגדול ביותר בקצה השמאלי, $t=2$.`),
   q(71, L6, '03-combined', 2, 'פרמטר במעריך', R`הפונקציה $S(t)=t\,e^{-kt}$ מקסימלית ב־$t=5$. מצאו את $k$.`, n(0.2, R`\frac{1}{5}`), R`$S'(t)=e^{-kt}(1-kt)$`, R`$1-5k=0$, ולכן $k=\frac15$.`),
   q(72, L6, '03-combined', 3, 'השוואת קצוות', R`באיזה $t$ בקטע $[0,3]$ הפונקציה $S(t)=(t+1)^2e^{-t}$ מקבלת את הערך הקטן ביותר?`, n(3, '3'), 'השוו את שני הקצוות.', R`$S'(t)=(t+1)(1-t)e^{-t}$: עולה עד $t=1$ ואז יורדת.`, R`$S(0)=1$, $S(3)=16e^{-3}\approx0.797$. הקטן ביותר ב־$t=3$.`),
+
+  // ---------- 1/f, ln in the denominator, given primitives, integrals without computing ----------
+  p(97, L3, '06-reciprocal', 1, 'אסימפטוטה אופקית של ההופכית', R`כש־$x\to\infty$ מתקיים $f(x)\to4$. לאן שואפת $\dfrac1{f(x)}$?`, n(0.25, R`\frac{1}{4}`), 'ההופכי של הגבול.', R`$\dfrac1{f(x)}\to\dfrac14$.`),
+  { id: 'exp-log-98', topic, lesson: L3, unit: L3 + '/06-reciprocal', level: 2, title: 'אסימפטוטות של ההופכית', stem: R`נתונות $f(x)=e^x-5$ ו־$g(x)=\dfrac1{f(x)}$.`, parts: [
+    { prompt: R`לגרף $g$ אסימפטוטה אנכית $x=k$. מהו $k$?`, answer: n(log(5), R`\ln5`), hints: [R`היכן $f(x)=0$?`], solution: [R`$e^x=5$, ולכן $k=\ln5$.`] },
+    { prompt: R`לאן שואפת $g$ כש־$x\to-\infty$?`, answer: n(-0.2, R`-\frac{1}{5}`), hints: [R`לאן שואפת $f$?`], solution: [R`$f\to-5$, ולכן $g\to-\frac15$.`] },
+  ] },
+  { id: 'exp-log-99', topic, lesson: L3, unit: L3 + '/06-reciprocal', level: 2, title: 'קיצון של ההופכית', stem: R`ל־$f(x)=x^2e^{-x}$ מקסימום ב־$\left(2,\dfrac4{e^2}\right)$ ומינימום ב־$(0,0)$. נתונה $g(x)=\dfrac1{f(x)}$.`, parts: [
+    { prompt: R`מהו שיעור ה־$y$ של נקודת המינימום של $g$?`, answer: n(E ** 2 / 4, R`\frac{e^2}{4}`), hints: ['המקסימום של אחת הוא המינימום של השנייה.'], solution: [R`$g(2)=\dfrac{e^2}4\approx1.85$.`] },
+    { prompt: R`מה קורה ל־$g$ ב־$x=0$?`, answer: pick(1, 'מקסימום', 'אסימפטוטה אנכית, ומשני הצדדים הערכים שואפים לאינסוף', 'אסימפטוטה אנכית, ומשני הצדדים סימנים שונים', 'חיתוך עם ציר x'), hints: [R`$f(0)=0$, ומה הסימן של $f$ בסביבה?`], solution: [R`$f$ מתאפסת ב־$0$ וחיובית משני צדיו, ולכן $g\to\infty$ משני הצדדים.`] },
+  ] },
+  { id: 'exp-log-100', topic, lesson: L3, unit: L3 + '/06-reciprocal', level: 3, title: 'מתיאור של f לגרף של 1/f', stem: R`$f$ רציפה לכל $x$, מתאפסת רק ב־$x=-1$ וב־$x=3$, ויש לה קיצון יחיד: מינימום $(1,-4)$. כש־$x\to\pm\infty$, $f(x)\to\infty$. נתונה $g(x)=\dfrac1{f(x)}$.`, parts: [
+    { prompt: R`כמה אסימפטוטות אנכיות יש ל־$g$?`, answer: n(2, '2'), hints: [R`אפסים של $f$.`], solution: [R`$x=-1$ ו־$x=3$.`] },
+    { prompt: R`מהו שיעור ה־$y$ של נקודת המקסימום של $g$?`, answer: n(-0.25, R`-\frac{1}{4}`), hints: [R`$x=1$`], solution: [R`המינימום של $f$ הופך למקסימום $\left(1,-\frac14\right)$.`] },
+    { prompt: R`כמה פתרונות יש למשוואה $g(x)=-1$?`, answer: n(2, '2'), hints: [R`תרגמו למשוואה על $f$.`], solution: [R`$g(x)=-1$ שקול ל־$f(x)=-1$. $-4\lt-1\lt0$, ולכן שני פתרונות.`] },
+    { prompt: R`כמה פתרונות יש למשוואה $g(x)=-\dfrac18$?`, answer: n(0, '0'), hints: [R`$f(x)=-8$`], solution: [R`$f(x)\ge-4$ תמיד, ולכן אין פתרון. בגרף: $-\frac18$ מעל המקסימום $-\frac14$ ומתחת לציר.`] },
+  ] },
+  q(73, L3, '06-reciprocal', 1, 'כמה אסימפטוטות', R`נתונה $f(x)=(x-1)(x-6)e^x$. כמה אסימפטוטות אנכיות יש ל־$\dfrac1{f(x)}$?`, n(2, '2'), R`$e^x\neq0$`, R`$f$ מתאפסת ב־$x=1$ וב־$x=6$.`),
+  q(74, L3, '06-reciprocal', 2, 'אסימפטוטה של f', R`ל־$f$ אסימפטוטה אנכית $x=3$. מה קורה ל־$\dfrac1f$ כש־$x\to3$?`, pick(3, 'אסימפטוטה אנכית', R`חיתוך עם ציר $x$ ב־$(3,0)$`, R`שואפת ל־$\frac13$`, R`שואפת ל־$0$, ויש חור ב־$(3,0)$`), R`האם $3$ בתחום?`, R`$|f|\to\infty$ ולכן $\frac1f\to0$. $x=3$ אינו בתחום של $f$, ולכן זה חור.`),
+  q(75, L3, '06-reciprocal', 1, 'עלייה וירידה', R`$f$ חיובית ועולה בקטע. בקטע זה $\dfrac1f$:`, pick(1, 'חיובית ועולה', 'חיובית ויורדת', 'שלילית ועולה', 'שלילית ויורדת'), 'מכנה גדל.', 'הסימן נשמר, והכיוון מתהפך.'),
+  q(76, L3, '08-combined', 2, 'תחום של הרכבה', R`נתונה $f(x)=(x-3)e^x$. התחום של $\ln f(x)$ הוא $x>k$. מהו $k$?`, n(3, '3'), R`$f(x)>0$`, R`$e^x>0$, ולכן צריך $x-3>0$.`),
+  p(101, L3, '07-log-in-denominator', 1, 'אסימפטוטה אנכית', R`לגרף $f(x)=\dfrac4{\ln x+1}$ אסימפטוטה אנכית $x=k$. מהו $k$?`, n(1 / E, R`\frac{1}{e}`, 0.004), 'מתי המכנה מתאפס?', R`$\ln x=-1$, ולכן $k=\frac1e\approx0.368$.`),
+  { id: 'exp-log-102', topic, lesson: L3, unit: L3 + '/07-log-in-denominator', level: 2, title: 'ריבוע חלקי לוגריתם', stem: R`נתונה הפונקציה $f(x)=\dfrac{x^2}{\ln x}$.`, parts: [
+    { prompt: R`מהו שיעור ה־$x$ של נקודת המינימום?`, answer: n(sqrt(E), R`\sqrt{e}`), hints: ['כלל המנה, ואז גורם משותף.'], solution: [R`$f'(x)=\dfrac{2x\ln x-x}{\ln^2x}=\dfrac{x(2\ln x-1)}{\ln^2x}$.`, R`$x>0$ ולכן $\ln x=\frac12$, $x=\sqrt e$. הנגזרת עוברת שם משלילית לחיובית.`] },
+    { prompt: 'מהו ערך הפונקציה שם?', answer: n(2 * E, '2e'), hints: [R`$(\sqrt e)^2=e$`], solution: [R`$\dfrac e{1/2}=2e\approx5.44$.`] },
+  ] },
+  { id: 'exp-log-103', topic, lesson: L3, unit: L3 + '/07-log-in-denominator', level: 2, title: 'שבר במעריך', stem: R`נתונה הפונקציה $f(x)=e^{2/x}+3$.`, parts: [
+    { prompt: R`לאן שואפת $f$ כש־$x\to\infty$?`, answer: n(4, '4'), hints: [R`$\frac2x\to0$`], solution: [R`$e^0+3=4$.`] },
+    { prompt: R`לאן שואפת $f$ כש־$x\to0^-$?`, answer: n(3, '3'), hints: [R`הציבו $x=-0.01$.`], solution: [R`$\frac2x\to-\infty$, ולכן $e^{2/x}\to0$ ו־$f\to3$.`] },
+  ] },
+  { id: 'exp-log-104', topic, lesson: L3, unit: L3 + '/07-log-in-denominator', level: 3, title: 'לוגריתם במונה ובמכנה', stem: R`נתונה הפונקציה $f(x)=\dfrac{\ln x}{\ln x-2}$.`, parts: [
+    { prompt: R`לגרף אסימפטוטה אנכית $x=k$. מהו $k$?`, answer: n(E ** 2, 'e^2'), hints: ['אפסו את המכנה.'], solution: [R`$\ln x=2$, ולכן $k=e^2\approx7.39$.`] },
+    { prompt: R`לאן שואפת $f$ כש־$x\to\infty$?`, answer: n(1, '1'), hints: [R`חלקו ב־$\ln x$.`], solution: [R`$\dfrac1{1-2/\ln x}\to1$.`] },
+    { prompt: R`לאן שואפת $f$ כש־$x\to0^+$?`, answer: n(1, '1'), hints: [R`$\ln x\to-\infty$`], solution: [R`אותו חישוב: $\dfrac2{\ln x}\to0$, ולכן $f\to1$. זה חור ב־$(0,1)$, לא אסימפטוטה אנכית.`] },
+    { prompt: R`כמה נקודות קיצון יש ל־$f$?`, answer: n(0, '0'), hints: ['גזרו ופשטו את המונה.'], solution: [R`$f'(x)=\dfrac{-2}{x(\ln x-2)^2}\lt0$ בכל התחום. אין קיצון.`] },
+  ] },
+  { id: 'exp-log-105', topic, lesson: L3, unit: L3 + '/07-log-in-denominator', level: 3, title: 'מכפלה עם שבר במעריך', stem: R`נתונה הפונקציה $f(x)=x\,e^{1/x}$.`, parts: [
+    { prompt: R`מצאו את שיעור ה־$x$ של נקודת הקיצון.`, answer: n(1, '1'), hints: [R`$\left(\frac1x\right)'=-\frac1{x^2}$`], solution: [R`$f'(x)=e^{1/x}-\frac1xe^{1/x}=e^{1/x}\left(1-\frac1x\right)$, ומתאפסת ב־$x=1$. מינימום $(1,e)$.`] },
+    { prompt: R`כמה פתרונות יש למשוואה $f(x)=2$?`, answer: n(0, '0'), hints: [R`הפרידו בין $x>0$ ל־$x\lt0$.`], solution: [R`עבור $x>0$: $f(x)\ge e>2$. עבור $x\lt0$: $f(x)\lt0$. אין פתרון.`] },
+  ] },
+  q(77, L3, '07-log-in-denominator', 1, 'תחום', R`מהו תחום ההגדרה של $\dfrac1{\ln x}$?`, pick(2, R`$x>0$`, R`$x\neq0$`, R`$x>0$ וגם $x\neq1$`, R`$x>1$`), 'שני תנאים.', R`$x>0$ בגלל הלוגריתם, ו־$\ln x\neq0$ נותן $x\neq1$.`),
+  q(78, L3, '07-log-in-denominator', 2, 'ריבוע במכנה', R`מה קורה ל־$\dfrac1{\ln^2x}$ כש־$x\to1$?`, pick(0, R`שואפת ל־$\infty$ משני הצדדים`, R`שואפת ל־$-\infty$ משמאל ול־$\infty$ מימין`, R`שואפת ל־$0$`, R`שואפת ל־$1$`), 'מה הסימן של ריבוע?', R`$\ln^2x\to0^+$ משני הצדדים.`),
+  q(79, L3, '07-log-in-denominator', 1, 'אופקית', R`לגרף $f(x)=5e^{1/x}$ אסימפטוטה אופקית $y=k$. מהו $k$?`, n(5, '5'), R`$\frac1x\to0$`, R`$5e^0=5$.`),
+  q(80, L3, '07-log-in-denominator', 2, 'ליד אפס', R`לאן שואפת $\dfrac1{\ln x}$ כש־$x\to0^+$?`, n(0, '0'), R`$\ln x\to-\infty$`, R`המכנה גדל בערכו המוחלט בלי גבול, ולכן $0$.`),
+  { id: 'exp-log-118', topic, lesson: L3, unit: L3 + '/08-combined', level: 3, title: 'משפחה לפי זוגיות החזקה', stem: R`נתונה $f(x)=x^ne^x$, כאשר $n\ge2$ מספר טבעי.`, parts: [
+    { prompt: R`כמה נקודות קיצון יש ל־$f$ כש־$n$ זוגי?`, answer: n(2, '2'), hints: [R`$f'(x)=x^{n-1}(x+n)e^x$`], solution: [R`$n-1$ אי־זוגי, ולכן $f'$ מחליפה סימן גם ב־$x=0$ וגם ב־$x=-n$.`] },
+    { prompt: R`כמה נקודות קיצון יש ל־$f$ כש־$n$ אי־זוגי?`, answer: n(1, '1'), hints: [R`האם $x^{n-1}$ מחליף סימן?`], solution: [R`$n-1$ זוגי, ולכן אין החלפת סימן ב־$x=0$. קיצון רק ב־$x=-n$.`] },
+  ] },
+  { id: 'exp-log-119', topic, lesson: L3, unit: L3 + '/08-combined', level: 3, title: 'תנאי לשתי נקודות קיצון', stem: R`נתונה $f(x)=(x^2+a)e^x$.`, parts: [
+    { prompt: R`ל־$f$ יש בדיוק שתי נקודות קיצון כאשר $a\lt k$. מהו $k$?`, answer: n(1, '1'), hints: ['כמה פתרונות יש למשוואה הריבועית של הנגזרת?'], solution: [R`$f'(x)=(x^2+2x+a)e^x$. דרוש $4-4a>0$, כלומר $a\lt1$.`] },
+    { prompt: R`כמה נקודות קיצון יש כש־$a=1$?`, answer: n(0, '0'), hints: [R`$x^2+2x+1$`], solution: [R`$f'(x)=(x+1)^2e^x\ge0$. אין החלפת סימן, ולכן אין קיצון.`] },
+  ] },
+  { id: 'exp-log-120', topic, lesson: L3, unit: L3 + '/04-symmetry-and-absolute', level: 3, title: 'ערך מוחלט של המשתנה', stem: R`נתונות $f(x)=x\,e^{-x}$ ו־$g(x)=f(|x|)$.`, parts: [
+    { prompt: R`כמה נקודות קיצון יש ל־$g$?`, answer: n(3, '3'), hints: [R`ל־$f$ מקסימום ב־$x=1$. שקפו, ובדקו גם את $x=0$.`], solution: [R`מקסימום ב־$x=1$ וב־$x=-1$, ומינימום ב־$x=0$, שם יש שפיץ.`] },
+    { prompt: R`מהו הערך הגדול ביותר של $g$?`, answer: n(1 / E, R`\frac{1}{e}`, 0.004), hints: [R`$g(1)=f(1)$`], solution: [R`$f(1)=\frac1e\approx0.368$.`] },
+  ] },
+  p(109, L4, '04-given-primitive', 1, 'קדומה נתונה', R`$F(x)=x^2e^x$ היא קדומה של $f(x)$. חשבו: $\displaystyle\int_0^2f(x)\,dx$.`, n(4 * E ** 2, '4e^2'), R`$F(2)-F(0)$`, R`$4e^2-0\approx29.56$.`),
+  p(106, L4, '04-given-primitive', 2, 'לוגריתם של לוגריתם', R`גזרו את $\ln(\ln x)$, וחשבו: $\displaystyle\int_e^{e^3}\frac1{x\ln x}\,dx$.`, n(log(3), R`\ln3`), R`$\left(\ln(\ln x)\right)'=\dfrac{1/x}{\ln x}$`, R`$\Big[\ln(\ln x)\Big]_e^{e^3}=\ln3-\ln1=\ln3$.`),
+  p(107, L4, '04-given-primitive', 2, 'קדומה עם לוגריתם', R`הראו שהנגזרת של $x^2\ln x-\dfrac{x^2}2$ היא $2x\ln x$, וחשבו: $\displaystyle\int_1^e2x\ln x\,dx$.`, n((E ** 2 + 1) / 2, R`\frac{e^2+1}{2}`), 'כלל המכפלה במחובר הראשון.', R`$2x\ln x+x-x=2x\ln x$.`, R`$\left(e^2-\dfrac{e^2}2\right)-\left(0-\dfrac12\right)=\dfrac{e^2+1}2\approx4.19$.`),
+  { id: 'exp-log-108', topic, lesson: L4, unit: L4 + '/04-given-primitive', level: 3, title: 'השוואת מקדמים', stem: R`$F(x)=(ax+b)e^x$ היא קדומה של $f(x)=(3x+1)e^x$.`, parts: [
+    { prompt: R`מצאו את $a$.`, answer: n(3, '3'), hints: [R`$F'(x)=(ax+a+b)e^x$`], solution: [R`המקדם של $x$: $a=3$.`] },
+    { prompt: R`מצאו את $b$.`, answer: n(-2, '-2'), hints: [R`$a+b=1$`], solution: [R`$b=1-3=-2$.`] },
+    { prompt: R`חשבו: $\displaystyle\int_0^1f(x)\,dx$.`, answer: n(E + 2, 'e+2'), hints: [R`$F(1)-F(0)$`], solution: [R`$F(1)=e$, $F(0)=-2$, ולכן $e+2\approx4.72$.`] },
+  ] },
+  q(81, L4, '04-given-primitive', 1, 'של מי הקדומה', R`$x\ln x-x$ היא קדומה של:`, pick(1, R`$\dfrac1x$`, R`$\ln x$`, R`$x\ln x$`, R`$\ln x-1$`), 'גזרו.', R`$\ln x+1-1=\ln x$.`),
+  q(82, L4, '04-given-primitive', 2, 'אחת חלקי מכפלה', R`עבור $x>1$, מהי קדומה של $\dfrac1{x\ln x}$?`, pick(2, R`$\ln(x\ln x)$`, R`$\dfrac{\ln^2x}2$`, R`$\ln(\ln x)$`, R`$\dfrac1{\ln x}$`), R`$\dfrac{f'}f$ עם $f=\ln x$.`, R`$\left(\ln(\ln x)\right)'=\dfrac1x\cdot\dfrac1{\ln x}$.`),
+  q(83, L4, '04-given-primitive', 2, 'שימוש בנגזרת', R`הנגזרת של $\ln^2x$ היא $\dfrac{2\ln x}x$. חשבו: $\displaystyle\int_1^{e^3}\frac{2\ln x}x\,dx$.`, n(9, '9'), R`הציבו ב־$\ln^2x$.`, R`$3^2-0=9$.`),
+  p(110, L4, '05-without-computing', 1, 'הזזה', R`נתון $\displaystyle\int_2^7f(x)\,dx=12$. חשבו: $\displaystyle\int_0^5f(x+2)\,dx$.`, n(12, '12'), R`בין אילו ערכים נע $x+2$?`, R`$x+2$ נע מ־$2$ עד $7$, ולכן התוצאה זהה: $12$.`),
+  p(111, L4, '05-without-computing', 2, 'אי־זוגית ועוד קבוע', R`$f$ פונקציה אי־זוגית. חשבו: $\displaystyle\int_{-4}^4\left(f(x)+3\right)dx$.`, n(24, '24'), 'פרקו לשני אינטגרלים.', R`$\displaystyle\int_{-4}^4f\,dx=0$, ונשאר מלבן: $3\cdot8=24$.`),
+  { id: 'exp-log-112', topic, lesson: L4, unit: L4 + '/05-without-computing', level: 2, title: 'חסימה במלבנים', stem: R`בקטע $[1,3]$ הפונקציה $f$ עולה, $f(1)=2$ ו־$f(3)=5$. לכן $m\lt\displaystyle\int_1^3f(x)\,dx\lt M$ לפי המלבן הנמוך והמלבן הגבוה.`, parts: [
+    { prompt: R`מהו $m$?`, answer: n(4, '4'), hints: ['רוחב כפול הגובה הקטן ביותר.'], solution: [R`$2\cdot2=4$.`] },
+    { prompt: R`מהו $M$?`, answer: n(10, '10'), hints: ['רוחב כפול הגובה הגדול ביותר.'], solution: [R`$2\cdot5=10$.`] },
+  ] },
+  p(113, L4, '05-without-computing', 3, 'סידור לפי גודל', R`נתונים $I=\displaystyle\int_0^1e^{-x}dx$ ו־$J=\displaystyle\int_0^1e^{-x^2}dx$. מה נכון?`, pick(0, R`$I\lt J\lt1$`, R`$J\lt I\lt1$`, R`$1\lt I\lt J$`, R`$I=J$`), R`השוו את $x$ ל־$x^2$ בקטע $[0,1]$.`, R`$x^2\le x$, ולכן $-x^2\ge-x$ ו־$e^{-x^2}\ge e^{-x}$.`, R`שתי הפונקציות לכל היותר $1$ ורוחב הקטע $1$, ולכן $I\lt J\lt1$.`),
+  p(114, L4, '05-without-computing', 3, 'זוגית ופיצול', R`$f$ פונקציה זוגית, $\displaystyle\int_{-3}^3f(x)\,dx=10$ ו־$\displaystyle\int_0^1f(x)\,dx=2$. חשבו: $\displaystyle\int_1^3f(x)\,dx$.`, n(3, '3'), 'מהו האינטגרל על חצי הקטע?', R`$\displaystyle\int_0^3f\,dx=5$, ולכן $5-2=3$.`),
+  q(84, L4, '05-without-computing', 1, 'סימן', R`האינטגרל $\displaystyle\int_{1/3}^1\ln x\,dx$ הוא:`, pick(1, 'חיובי', 'שלילי', 'אפס', 'לא מוגדר'), R`מה הסימן של $\ln x$ בקטע?`, R`$\ln x\lt0$ עבור $0\lt x\lt1$.`),
+  q(85, L4, '05-without-computing', 2, 'הזזה וכפל', R`נתון $\displaystyle\int_0^5f(x)\,dx=4$. חשבו: $\displaystyle\int_3^82f(x-3)\,dx$.`, n(8, '8'), R`$x-3$ נע מ־$0$ עד $5$.`, R`$2\cdot4=8$.`),
+  q(86, L4, '05-without-computing', 2, 'השוואה', R`נתונים $I=\displaystyle\int_1^2\ln x\,dx$ ו־$J=\displaystyle\int_1^2\ln^2x\,dx$. מה נכון?`, pick(0, R`$I>J$`, R`$I\lt J$`, R`$I=J$`, 'אי אפשר לדעת'), R`$0\le\ln x\lt1$ בקטע.`, 'ריבוע של מספר בין אפס לאחת קטן מהמספר עצמו.'),
+  p(115, L4, '03-area', 2, 'משמאל לציר y', R`חשבו את השטח המוגבל על ידי $y=\dfrac3x$, ציר $x$ והישרים $x=-6$, $x=-2$.`, n(3 * log(3), R`3\ln3`), R`$\ln|x|$, והגרף מתחת לציר.`, R`$-\Big[3\ln|x|\Big]_{-6}^{-2}=-(3\ln2-3\ln6)=3\ln3\approx3.30$.`),
+  p(116, L4, '03-area', 3, 'שני אזורים', R`חשבו את סכום השטחים שבין $y=e^x-2$ לציר $x$, מ־$x=0$ עד $x=\ln4$.`, n(1, '1'), 'היכן הגרף חוצה את הציר?', R`הגרף חוצה ב־$x=\ln2$: מתחת לציר לפני, ומעליו אחרי.`, R`$\displaystyle\int_0^{\ln2}(2-e^x)dx=2\ln2-1$, ו־$\displaystyle\int_{\ln2}^{\ln4}(e^x-2)dx=2-2\ln2$.`, R`הסכום: $1$.`),
+  p(117, L4, '06-combined', 3, 'פרמטר משטח בצד השלילי', R`השטח בין $y=\dfrac kx$ ($k>0$) לציר $x$, מ־$x=-e^2$ עד $x=-1$, הוא $6$. מצאו את $k$.`, n(3, '3'), R`$\ln|-e^2|=2$`, R`$-\Big[k\ln|x|\Big]_{-e^2}^{-1}=-(0-2k)=2k$.`, R`$2k=6$, ולכן $k=3$.`),
+  q(87, L4, '06-combined', 2, 'גבול שלילי', R`השטח בין $y=\dfrac1x$ לציר $x$, מ־$x=-a$ עד $x=-1$ ($a>1$), הוא $2$. מצאו את $a$.`, n(E ** 2, 'e^2'), 'סימטריה ביחס לראשית.', R`השטח שווה ל־$\ln a$, ולכן $a=e^2$.`),
 ] satisfies Exercise[] as Exercise[];
+
+/** Rising level inside every unit. */
+export default all.sort((a, b) => a.level - b.level);

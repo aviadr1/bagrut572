@@ -1,0 +1,66 @@
+---
+title: הפונקציה ההופכית 1/f
+summary: איך עוברים מהגרף של f לגרף של 1/f בלי חקירה חדשה
+minutes: 8
+level: 3
+technique: תרגום של כל תכונה של f לתכונה של 1/f
+goals: ["לסרטט את 1/f מתוך הגרף של f", "למצוא את התחום, האסימפטוטות והקיצון של 1/f"]
+---
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import FnPlot from '../../../../components/plots/FnPlot.astro';
+
+## מתי משתמשים
+
+כשמוגדרת $g(x)=\dfrac1{f(x)}$ אחרי ש־$f$ כבר נחקרה. זה אחד הסעיפים הנפוצים בפרק ב.
+
+## הרעיון
+
+כשמספר חיובי גדל, ההופכי שלו קטן. הסימן לא משתנה.
+
+<FnPlot alt="הגרף של איקס כפול e בחזקת מינוס איקס והגרף של ההופכית" x={[-2.5, 4.5]} y={[-4, 6]} vlines={[0]}
+  curves={[{ f: (x) => x * Math.exp(-x), color: 1, label: 'f', at: 3, dx: 8, dy: -10 }, { f: (x) => Math.exp(x) / x, color: 2, label: '1/f', at: 1.9, dx: 18, dy: 4 }]}
+  points={[{ x: 1, y: Math.exp(-1) }, { x: 1, y: Math.E }]}>
+$f(x)=x\,e^{-x}$ ו־$\dfrac1{f(x)}=\dfrac{e^x}x$. המקסימום של $f$ והמינימום של $\frac1f$ באותו $x$.
+</FnPlot>
+
+| ב־$f$ | ב־$\dfrac1f$ |
+|---|---|
+| אפס ב־$x=a$ | אסימפטוטה אנכית $x=a$ |
+| שואפת ל־$\pm\infty$ | שואפת ל־$0$ |
+| שואפת ל־$L\neq0$ | שואפת ל־$\frac1L$ |
+| מקסימום $(p,q)$, $q\neq0$ | מינימום $\left(p,\frac1q\right)$ |
+| עולה | יורדת, בכל קטע שבו $f\neq0$ |
+
+## השיטה
+
+<Steps>
+1. **תחום:** התחום של $f$ בלי האפסים שלה.
+2. **אנכיות:** באפסים של $f$. הסימן של $f$ בכל צד קובע אם $\infty$ או $-\infty$.
+3. **קצוות וקיצון:** מתרגמים לפי הטבלה.
+4. מסרטטים, ובודקים שהסימן זהה לזה של $f$.
+</Steps>
+
+## דוגמאות
+
+<Example title="אסימפטוטות">
+$f(x)=e^x-2$. האפס הוא $x=\ln2$, ולכן ל־$\frac1f$ אסימפטוטה אנכית $x=\ln2$.
+
+משמאל $f\to-2$, ולכן $y=-\frac12$. מימין $f\to\infty$, ולכן $y=0$.
+</Example>
+
+<Example title="מהתיאור לגרף">
+ל־$f(x)=x\,e^{-x}$ מקסימום $\left(1,\frac1e\right)$ ואפס ב־$x=0$. תארו את $\frac1f$.
+
+<Reveal>
+מינימום $(1,e)$ ואסימפטוטה אנכית $x=0$: מימין $\infty$, ומשמאל $-\infty$.
+
+כש־$x\to-\infty$: $f\to-\infty$ ולכן $\frac1f\to0$. כש־$x\to\infty$: $f\to0^+$ ולכן $\frac1f\to\infty$.
+</Reveal>
+</Example>
+
+<Mistake>
+אם ל־$f$ אסימפטוטה אנכית $x=a$, אז $\frac1f\to0$ שם, אבל $a$ אינו בתחום. זה "חור" בנקודה $(a,0)$, לא חיתוך עם ציר $x$.
+</Mistake>

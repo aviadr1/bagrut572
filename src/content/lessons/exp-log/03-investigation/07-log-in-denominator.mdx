@@ -1,0 +1,65 @@
+---
+title: ln במכנה ו־1/x במעריך
+summary: פונקציות כמו x/ln x ו־e בחזקת 1/x, שבהן כל צד של הנקודה מתנהג אחרת
+minutes: 8
+level: 3
+technique: גבול חד־צדדי בכל קצה של התחום
+goals: ["לחקור פונקציה עם ln במכנה", "לחשב גבולות משני הצדדים של e בחזקת 1/x"]
+---
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import FnPlot from '../../../../components/plots/FnPlot.astro';
+
+## מתי משתמשים
+
+כשרואים $\dfrac1{\ln x}$, $\;\dfrac x{\ln x}$, $\;\dfrac1{\ln^2x}$ או $e^{1/x}$. האלגברה פשוטה. הנקודות נופלות על הקצוות.
+
+## הרעיון
+
+<FnPlot alt="הגרף של איקס חלקי לן איקס" x={[-0.5, 7]} y={[-5, 8]} vlines={[1]}
+  curves={[{ f: (x) => x / Math.log(x), from: 0.001 }]} points={[{ x: Math.E, y: Math.E, label: '(e, e)', dx: 0, dy: 24 }]}>
+$f(x)=\dfrac x{\ln x}$. התחום $x>0$, $x\neq1$ מורכב משני קטעים נפרדים.
+</FnPlot>
+
+ב־$x=1$ המכנה מתאפס: יש אסימפטוטה. ב־$x\to0^+$ המכנה שואף ל־$-\infty$: הפונקציה שואפת ל־$0$, ואין אסימפטוטה.
+
+## השיטה
+
+<Steps>
+1. **תחום:** מה שבתוך $\ln$ חיובי, והמכנה אינו אפס. שני תנאים.
+2. רושמים את כל הקצוות. ב־$\frac x{\ln x}$: $\;0^+,\;1^-,\;1^+,\;\infty$.
+3. בכל קצה: לאן שואף $\ln x$ (או $\frac1x$), ורק אז הביטוי כולו.
+4. גוזרים וממשיכים כרגיל. בטבלת הסימנים מפרידים בין הקטעים.
+</Steps>
+
+## דוגמאות
+
+<Example title="משני צדי 1">
+$f(x)=\dfrac x{\ln x}$. עבור $x\to1^-$ המכנה שלילי וקרוב לאפס: $f\to-\infty$. עבור $x\to1^+$: $f\to\infty$.
+</Example>
+
+<Example title="קיצון">
+מצאו את הקיצון של $f(x)=\dfrac x{\ln x}$.
+
+<Reveal>
+$f'(x)=\dfrac{\ln x-1}{\ln^2x}$, ומתאפסת ב־$x=e$. עבור $1\lt x\lt e$ שלילית, ואחרי $e$ חיובית: מינימום $(e,e)$.
+
+גם ב־$0\lt x\lt1$ הנגזרת שלילית, והפונקציה יורדת.
+</Reveal>
+</Example>
+
+<Example title="אחת חלקי איקס במעריך">
+מצאו את האסימפטוטות של $f(x)=e^{1/x}$.
+
+<Reveal>
+$x\to0^+$: $\frac1x\to\infty$ ולכן $f\to\infty$. $\;x\to0^-$: $\frac1x\to-\infty$ ולכן $f\to0$. האסימפטוטה $x=0$ היא מצד ימין בלבד.
+
+$x\to\pm\infty$: $\frac1x\to0$ ולכן $f\to1$, והאופקית היא $y=1$.
+</Reveal>
+</Example>
+
+<Mistake>
+לכתוב "$x=0$ אסימפטוטה" רק כי $0$ לא בתחום. ב־$\dfrac1{\ln x}$ הערכים ליד $0$ שואפים ל־$0$. תמיד מציבים מספר קרוב, למשל $x=0.001$.
+</Mistake>

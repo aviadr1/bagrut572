@@ -1,0 +1,69 @@
+---
+title: קדומה שמקבלים בסעיף קודם
+summary: מראים שהנגזרת של F היא f, ואז משתמשים ב־F כדי לחשב
+minutes: 7
+level: 3
+technique: גזירה במקום אינטגרציה
+goals: ["להוכיח ש־F קדומה של f ולהשתמש בה", "למצוא קדומה מצורה נתונה בהשוואת מקדמים"]
+---
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+## מתי משתמשים
+
+כשהפונקציה לא בטבלה ולא מתאימה לתבנית: $\ln x$, $\;x\,e^x$. השאלה תיתן רמז: "הראו ש־$F'(x)=f(x)$" או "גזרו את ...".
+
+## הרעיון
+
+למצוא קדומה קשה. **לבדוק** קדומה קל: גוזרים. אחרי הבדיקה מותר להשתמש בה, גם אם לא הצלחתם להוכיח.
+
+<Theorem title="שימוש בקדומה">
+אם $F'(x)=f(x)$ בכל הקטע $[a,b]$, אז
+
+$$
+\int_a^bf(x)\,dx=F(b)-F(a)
+$$
+</Theorem>
+
+## השיטה
+
+<Steps>
+1. גוזרים את $F$ ומפשטים עד שמתקבלת בדיוק $f$.
+2. אם מתקבלת כפולה של $f$, או $f$ ועוד מחובר מוכר, מתקנים בהתאם.
+3. מציבים גבולות ב־$F$.
+</Steps>
+
+## דוגמאות
+
+<Example title="האינטגרל של ln x">
+גזרו את $x\ln x-x$ וחשבו את $\displaystyle\int_1^e\ln x\,dx$.
+
+$(x\ln x-x)'=\ln x+1-1=\ln x$. לכן $\Big[x\ln x-x\Big]_1^e=0-(-1)=1$.
+</Example>
+
+<Example title="לוגריתם של לוגריתם">
+הראו ש־$\ln|\ln x|$ קדומה של $\dfrac1{x\ln x}$, וחשבו $\displaystyle\int_e^{e^2}\frac{dx}{x\ln x}$.
+
+<Reveal>
+$\left(\ln|\ln x|\right)'=\dfrac{1/x}{\ln x}=\dfrac1{x\ln x}$. זו התבנית $\frac{f'}f$.
+
+$\ln2-\ln1=\ln2$.
+</Reveal>
+</Example>
+
+<Example title="השוואת מקדמים">
+מצאו $a$ ו־$b$ כך ש־$(ax+b)e^{2x}$ קדומה של $x\,e^{2x}$.
+
+<Reveal>
+הנגזרת: $a\,e^{2x}+2(ax+b)e^{2x}=(2ax+a+2b)e^{2x}$.
+
+דרוש $2a=1$ ו־$a+2b=0$, ולכן $a=\frac12$, $b=-\frac14$.
+</Reveal>
+</Example>
+
+<Mistake>
+לכתוב $\displaystyle\int\ln x\,dx=\frac1x+C$. זו הנגזרת, לא הקדומה.
+</Mistake>

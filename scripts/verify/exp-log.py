@@ -174,6 +174,28 @@ Q(67, best(t**2-2*ln(t), 0, 9, 'min', 1.3)[0]); Q(68, best(exp(2*t)-2*t, -5, 5, 
 P(96, 3/best(t*exp(-t), 0, 40, 'max', .8)[1])
 def arg(S0, lo, hi, pickf): gr = np.linspace(lo, hi, 30001); return Rat(str(round(float(gr[pickf(lambdify(t, S0, 'numpy')(gr))]), 9)))
 Q(70, arg(t*exp(-t), 2, 5, np.argmax)); Q(71, one(solve(diff(t*exp(-a*t), t).subs(t, 5), a))); Q(72, arg((t+1)**2*exp(-t), 0, 3, np.argmin))
+# ---------- 1/f, ln in the denominator, given primitives, integrals without computing ----------
+P(97, limit(1/(4+exp(-x)), x, oo)); f = exp(x)-5; P(98, one(solve(f, x)), limit(1/f, x, -oo))
+g = exp(x)/x**2; P(99, g.subs(x, ext(g)), Choice([False, limit(g, x, 0, '+') == oo == limit(g, x, 0, '-'), False, False]))
+f = (x+1)*(x-3); assert f.subs(x, 1) == -4; P(100, len(solve(f, x)), 1/f.subs(x, 1), len(real_roots(f+1)), len(real_roots(f+8)))
+Q(73, len(solve((x-1)*(x-6)*exp(x), x))); Q(74, Choice([False, False, False, limit(1/(1/(x-3)), x, 3) == 0]))
+s = sgn(D(exp(-x)), 1); Q(75, Choice([False, s < 0, False, False])); Q(76, one(solve((x-3)*exp(x), x)))
+P(101, one(solve(ln(x)+1, x))); f = x**2/ln(x); r = one(real_roots(D(f), dom=pos)); assert sgn(D(f), 1.5) < 0 < sgn(D(f), 1.8); P(102, r, f.subs(x, r))
+f = exp(2/x)+3; P(103, limit(f, x, oo), limit(f, x, 0, '-')); f = ln(x)/(ln(x)-2); P(104, one(solve(ln(x)-2, x)), limit(f, x, oo), limit(f, x, 0, '+'), len(solve(numer(together(simplify(D(f)))), x)))
+f = x*exp(1/x); P(105, one(real_roots(D(f))), crossings(f, 2, .02, 200) + crossings(f, 2, -200, -.002))
+Q(77, Choice([False, False, True, False])); f = 1/ln(x)**2; Q(78, Choice([limit(f, x, 1, '+') == oo == limit(f, x, 1, '-'), False, False, False])); Q(79, limit(5*exp(1/x), x, oo)); Q(80, limit(1/ln(x), x, 0, '+'))
+def turns(f): v = lambdify(x, D(f), 'numpy')(np.linspace(-12.0031, 5.0017, 200000)); return int(np.sum(v[1:]*v[:-1] < 0))
+assert turns(x**4*exp(x)) == 2 and turns(x**5*exp(x)) == 1; P(118, turns(x**2*exp(x)), turns(x**3*exp(x)))
+assert turns((x**2+.95)*exp(x)) == 2 and turns((x**2+1.05)*exp(x)) == 0; P(119, one(solve(discriminant(x**2+2*x+a, x), a)), turns((x**2+1)*exp(x)))
+v = np.linspace(-6.003, 6.001, 200000); d = np.diff(np.abs(v)*np.exp(-np.abs(v))); P(120, int(np.sum(d[1:]*d[:-1] < 0)), exp(-1))
+P(109, 4*exp(2)); P(106, mp.quad(lambda s: 1/(s*mp.log(s)), [mp.e, mp.e**2, mp.e**3])); P(107, I(2*x*ln(x), 1, E))
+s = solve(Poly(expand(D((a*x+b)*exp(x))/exp(x)-(3*x+1)), x).coeffs(), [a, b], dict=True)[0]; P(108, s[a], s[b], I(expand((3*x+1)*exp(x)), 0, 1))
+Q(81, Choice(simplify(D(x*ln(x)-x)-o) == 0 for o in (1/x, ln(x), x*ln(x), ln(x)-1))); Q(82, anti(1/(x*ln(x)), (ln(x*ln(x)), ln(x)**2/2, ln(ln(x)), 1/ln(x)))); Q(83, I(2*ln(x)/x, 1, E**3))
+h = Rat(12, 5); P(110, I(h+0*x, 2, 7)); P(111, I(x**3-x+3, -4, 4)); P(112, 2*2, 2*5)
+i1, j1 = N(I(exp(-x), 0, 1)), mp.quad(lambda s: mp.exp(-s*s), [0, 1]); P(113, Choice([i1 < j1 < 1, j1 < i1 < 1, 1 < i1 < j1, False])); P(114, Rat(10, 2)-2)
+s = N(I(ln(x), Rat(1, 3), 1)); Q(84, Choice([s > 0, s < 0, s == 0, False])); Q(85, 2*4); i1, j1 = N(I(ln(x), 1, 2)), N(I(ln(x)**2, 1, 2)); Q(86, Choice([i1 > j1, i1 < j1, i1 == j1, False]))
+P(115, mp.quad(lambda s: abs(3/s), [-6, -2])); P(116, mp.quad(lambda s: abs(mp.exp(s)-2), [0, mp.log(2), mp.log(4)])); P(117, 6/mp.quad(lambda s: abs(1/s), [-mp.e**2, -1])); Q(87, exp(2))
+
 ok = check(load('src/data/exercises/exp-log.ts'), E1)
 
 # ---------- key numbers in the lessons ----------
