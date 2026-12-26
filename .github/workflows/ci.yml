@@ -10,3 +10,17 @@ jobs:
       - run: npm ci
       - run: npx vitest run --passWithNoTests
       - run: npm run build
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: { group: deploy, cancel-in-progress: true }
+    steps:
+      - name: Trigger Render deploy
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+        run: |
+          curl -fsS -o /dev/null -w '%{http_code}\n' -X POST \
+            -H "Authorization: Bearer $RENDER_API_KEY" -H 'Content-Type: application/json' \
+            -d "{\"commitId\":\"$GITHUB_SHA\"}" \
+            https://api.render.com/v1/services/srv-dco1g2l6e07s739cmt4g/deploys
