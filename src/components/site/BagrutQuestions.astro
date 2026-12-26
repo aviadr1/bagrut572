@@ -1,7 +1,8 @@
 ---
-/** Lists official Bagrut questions matching a topic, lesson, or unit, with links to the exam PDF, official detailed solution, and step-by-step solution roadmap. */
+/** Lists official Bagrut questions matching a topic, lesson, or unit, with links to the dedicated full graphical solution page (/bagrut/<id>/), exam PDF, and official answers. */
 import BagrutItem from './BagrutItem.astro';
 import type { BagrutLink } from '../../lib/bagrut-links';
+import { BAGRUT_SOLUTIONS } from '../../data/bagrut-solutions';
 
 interface Props {
   questions: BagrutLink[];
@@ -12,16 +13,17 @@ interface Props {
   unit?: string;
 }
 const { questions, title = 'שאלות בגרות בנושא הזה', limit = 6, collapsed = false, unit } = Astro.props;
-const visible = questions.slice(0, limit);
+const ordered = [...questions].sort((a, b) => Number(Boolean(BAGRUT_SOLUTIONS[b.id])) - Number(Boolean(BAGRUT_SOLUTIONS[a.id])));
+const visible = ordered.slice(0, limit);
 // A unit page shows a few and links to the rest on the exam map.
-const more = unit ? [] : questions.slice(limit);
+const more = unit ? [] : ordered.slice(limit);
 ---
-{questions.length > 0 && (
+{ordered.length > 0 && (
   collapsed ? (
     <details class="bagrut-wrap bagrut-fold">
-      <summary>{title} ({questions.length})</summary>
+      <summary>{title} ({ordered.length})</summary>
       <div class="bagrut-body">
-        <p class="bagrut-intro">הקישור לשאלה פותח את השאלון הרשמי בעמוד הנכון. התיאורים הם במילים שלנו.</p>
+        <p class="bagrut-intro">הקישור לשאלה פותח את השאלון הרשמי בעמוד הנכון. לשאלות המסומנות יש דף פתרון מלא, מנומק וגרפי.</p>
         <ul class="bagrut-list">
           {visible.map((q) => (
             <BagrutItem question={q} unit={unit} />
@@ -29,7 +31,7 @@ const more = unit ? [] : questions.slice(limit);
         </ul>
         {more.length > 0 && (
           <details class="bagrut-more">
-            <summary>עוד {more.length} שאלות בגרות ({more.filter((q) => q.exam === '572').length > 0 ? '572 ו־582' : '582'})</summary>
+            <summary>עוד {more.length} שאלות בגרות</summary>
             <ul class="bagrut-list">
               {more.map((q) => (
                 <BagrutItem question={q} unit={unit} />
@@ -42,8 +44,8 @@ const more = unit ? [] : questions.slice(limit);
     </details>
   ) : (
     <section class="bagrut-wrap" id="bagrut" aria-labelledby="h-bagrut">
-      <h2 id="h-bagrut">{title} <span class="muted">({questions.length})</span></h2>
-      <p class="bagrut-intro">שאלות מבחינות הבגרות הרשמיות. הקישור לשאלה פותח את השאלון בעמוד הנכון, והתיאורים הם במילים שלנו.</p>
+      <h2 id="h-bagrut">{title} <span class="muted">({ordered.length})</span></h2>
+      <p class="bagrut-intro">שאלות מבחינות הבגרות הרשמיות. לחצו על <strong>לפתרון המלא והגרפי</strong> לפתיחת דף פתרון מלא ומנומק, או פתחו את השאלון הרשמי בעמוד הנכון.</p>
       <ul class="bagrut-list">
         {visible.map((q) => (
           <BagrutItem question={q} unit={unit} />

@@ -5,6 +5,7 @@ import { renderMath } from '../components/MathText';
 import { TOPICS } from '../data/curriculum';
 import { COMPLEX_SEQ_PATTERNS, EXAM_MAP } from '../data/exam-map';
 import { BAGRUT_LINKS, solutionForSitting } from '../lib/bagrut-links';
+import { BAGRUT_SOLUTIONS } from '../data/bagrut-solutions';
 
 const entries = await getCollection('lessons');
 const lessonTitle = new Map(entries.map((e) => [e.id, e.data.title]));
@@ -106,11 +107,12 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
             {info && info.lessons.length > 0 && (
               <p class="taught">נלמד ב: {info.lessons.map((l, i) => <>{i > 0 && ', '}<a href={`/lessons/${l}/`}>{lessonTitle.get(l) ?? l}</a></>)}</p>
             )}
-            {info && info.steps.length > 0 && (
-              <details class="q-guide">
-                <summary>כלים שיעזרו בשאלה</summary>
-                <ol>{info.steps.map((st) => <li set:html={renderMath(st)} />)}</ol>
-              </details>
+            {info && (
+              <p class="q-sol-link">
+                <a class:list={[BAGRUT_SOLUTIONS[info.id] && 'is-full']} href={`/bagrut/${info.id}/`}>
+                  {BAGRUT_SOLUTIONS[info.id] ? 'לפתרון מלא וגרפי' : 'לדף השאלה'}
+                </a>
+              </p>
             )}
           </td>
           );
@@ -158,9 +160,8 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
   .q-parts li { margin-block: .4rem; }
   #only { margin: 0; }
   .taught { margin: .35rem 0 0; font-size: .84rem; color: var(--muted); line-height: 1.4; }
-  .q-guide { margin-top: .3rem; font-size: .84rem; }
-  .q-guide > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
-  .q-guide ol { margin: .3rem 0 0; padding-inline-start: 1.15rem; line-height: 1.5; }
+  .q-sol-link { margin: .35rem 0 0; font-size: .86rem; }
+  .q-sol-link a.is-full { color: var(--good); font-weight: 700; }
   .n { display: none; }
   .map ul { list-style: none; margin: .2rem 0 0; padding: 0; }
   .map li { margin: 0 0 .15rem; }

@@ -1,10 +1,12 @@
 ---
-/** One Bagrut question: what it asks for, links to the paper and solutions, and the units it needs. */
+/** One Bagrut question: what it asks for, direct link to its full graphical solution page (/bagrut/<id>/), links to the paper and official answers, and the units it needs. */
 import { getCollection } from 'astro:content';
 import { renderMath } from '../MathText';
 import type { BagrutLink } from '../../lib/bagrut-links';
+import { BAGRUT_SOLUTIONS } from '../../data/bagrut-solutions';
 interface Props { question: BagrutLink; unit?: string }
 const { question: q, unit } = Astro.props;
+const hasFull = Boolean(BAGRUT_SOLUTIONS[q.id]);
 const mine = unit ? q.parts.filter((p) => p.units.includes(unit)) : [];
 const titles = new Map((await getCollection('lessons')).map((l) => [l.id, l.data.title]));
 const others = q.units.filter((u) => u !== unit && titles.has(u));
@@ -12,15 +14,19 @@ const name = `${q.exam} ${q.sittingLabel}, שאלה ${q.n}`;
 const labels = (parts: string) => (parts.includes(',') ? 'סעיפים ' : 'סעיף ') + parts.replace(/,/g, ', ');
 const out = { target: '_blank', rel: 'noopener' };
 ---
-<li class="bagrut-item">
+<li class:list={['bagrut-item', hasFull && 'has-full']}>
   <div class="bagrut-head">
     <span class:list={['bagrut-code', q.exam === '572' && 'is-572']}>{q.exam}</span>
     <strong>{q.sittingLabel} · שאלה {q.n}</strong>
+    {hasFull && <span class="bagrut-badge">פתרון מלא וגרפי</span>}
   </div>
   {mine.length > 0
     ? <ul class="bagrut-parts">{mine.map((p) => <li><span class="muted">{labels(p.parts)}:</span> <span set:html={renderMath(p.technique)} /></li>)}</ul>
     : <p class="bagrut-skills" set:html={renderMath(q.asks)} />}
   <div class="bagrut-links">
+    <a class:list={['chip', hasFull ? 'bagrut-main' : 'bagrut-page']} href={`/bagrut/${q.id}/`}>
+      {hasFull ? 'לפתרון המלא והגרפי' : 'לדף השאלה והדרך'}
+    </a>
     <a class="chip" href={q.examUrl} {...out} aria-label={`לשאלון הרשמי, עמוד ${q.page}: ${name}`}>לשאלה (עמוד {q.page})</a>
     <a class="chip bagrut-sol" href={q.solutionUrl} {...out} aria-label={`${q.solutionLabel}: ${name}`}>{q.solutionLabel}</a>
     {q.extraSolution && <a class="chip bagrut-sol" href={q.extraSolution.url} {...out} aria-label={`${q.extraSolution.label}: ${name}`}>{q.extraSolution.label}</a>}
@@ -33,7 +39,7 @@ const out = { target: '_blank', rel: 'noopener' };
       <ul>{others.map((u) => <li><a href={`/lessons/${u}/`} set:html={renderMath(titles.get(u)!)} /></li>)}</ul>
     </details>
   )}
-  {q.steps.length > 0 && (
+  {!hasFull && q.steps.length > 0 && (
     <details class="bagrut-guide">
       <summary>כלים שיעזרו בשאלה</summary>
       <ol>{q.steps.map((s) => <li set:html={renderMath(s)} />)}</ol>
@@ -42,12 +48,17 @@ const out = { target: '_blank', rel: 'noopener' };
 </li>
 <style>
   .bagrut-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .85rem 1rem; display: grid; gap: .45rem; }
+  .bagrut-item.has-full { border-inline-start: 4px solid var(--topic, var(--accent)); }
   .bagrut-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
   .bagrut-code { display: inline-block; padding: .1rem .45rem; border-radius: var(--radius-s); background: var(--surface-2); color: var(--muted); font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
   .bagrut-code.is-572 { background: var(--topic); color: var(--ink); }
+  .bagrut-badge { font-size: .82rem; font-weight: 700; padding: .1rem .5rem; border-radius: var(--radius-s); background: var(--good-soft); color: var(--good); }
   .bagrut-skills { margin: 0; color: var(--muted); font-size: .9688rem; line-height: 1.55; }
   .bagrut-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .15rem; }
-  .bagrut-links .chip { min-height: 2rem; font-size: .9rem; }
+  .bagrut-links .chip { min-height: 2.1rem; font-size: .9rem; }
+  .bagrut-main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+  .bagrut-main:hover { background: color-mix(in srgb, var(--accent) 88%, white); }
+  .bagrut-page { border-color: var(--accent); color: var(--accent); font-weight: 600; }
   .bagrut-sol { border-color: var(--good); color: var(--good); }
   .bagrut-sol:hover { background: var(--good-soft); }
   .bagrut-guide { margin-top: .25rem; border-top: 1px solid var(--line); padding-top: .45rem; }
