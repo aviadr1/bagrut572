@@ -345,6 +345,9 @@ E["2-4 unit circle"] = which(-1, lambda n: seq(1, 1j, n)[-1], 12) == [3, 7, 11]
 E["2-6 minus one"] = close(S(3, cis(45), 8), 0) and close(cis(45)**4, -1)
 E["4-1 reading"] = same([q for q in nth(4, -4) if (2j * q).real < -1e-9 and (2j * q).imag > 1e-9], [1 + 1j]) and close(2j * (1 + 1j)**4, -8j) and [n for n in range(1, 12) if real(2j * (1 + 1j)**(n - 1))] == [3, 7, 11] and close(sum(T(2j, 1 + 1j, n) for n in range(1, 7)), 126)
 E["4-5 check"] = close(sum(seq(1 + s3 * 1j, 1 + s3 * 1j, 3)), -9 + 3 * s3 * 1j) and close((-9 + 3 * s3 * 1j) * -7, 63 - 21 * s3 * 1j)
+E["1-4 ln"] = first(lambda n: 100 * .9**(n - 1) < 1) == 45 and round(100 * .9**43, 2) == 1.08 and round(100 * .9**44, 2) == .97
+E["1-6 nonagon"] = same(seq(1, cis(80), 9), nth(9, 1))
+E["4-2 origin inside"] = [round(T(1, 2j, n), 9) for n in (1, 2, 3)] == [1, 4, 16] and close(area(seq(1, 2j, 4)), 25)
 E["frequency"] = len(M) == 34 and len(hit) == 7 and all(q["n"] == 3 for _, q in hit) and (last["year"], last["season"]) == (2024, "winter") and {e["year"] for e in M} == set(range(2017, 2027)) and len(PT) == 7
 
 run("complex-sequences", A, E)
