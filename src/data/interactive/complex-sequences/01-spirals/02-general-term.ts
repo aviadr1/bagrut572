@@ -31,7 +31,7 @@ export default guided({
     {
       kind: 'blanks', title: 'מחשבים את a₆',
       text: r`$a_1=3\,\text{cis}\,15^\circ$, $q=2\,\text{cis}\,25^\circ$. השלימו.`,
-      lines: [r`$|a_6|=3\cdot2^{[[1]]}=[[2]]$`, r`$\arg a_6=[[3]]+5\cdot25^\circ=[[4]]$`],
+      lines: [r`$|a_6|=3\cdot2^{[[1]]}=[[2]]$`, r`$\arg a_6=[[3]]+5\cdot25^\circ$`, r`$\arg a_6=[[4]]$`],
       blanks: [
         { answer: '5', others: [{ tex: '6', say: r`זה מתאים לשישה צעדים. ספרנו רק חמישה.` }] },
         { answer: '96', others: [{ tex: '7776', say: r`זה $(3\cdot2)^5$. רק $q$ חוזר חמש פעמים, $a_1$ מופיע פעם אחת.` }, { tex: '30', say: r`$2^5$ הוא $32$, ולא $2\cdot5$.` }] },

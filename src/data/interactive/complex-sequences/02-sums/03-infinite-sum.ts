@@ -45,7 +45,7 @@ export default guided({
     {
       kind: 'blanks', title: 'מהנוסחה הסופית לאינסופית',
       text: r`$S_n=\dfrac{a_1(1-q^n)}{1-q}$. המודול של $q^n$ הוא $\left(\frac23\right)^n$, והוא שואף ל־$0$.`,
-      lines: [r`$S=\dfrac{a_1}{[[1]]}$`, r`$S=\dfrac{13}{1-\frac23i}=\dfrac{39}{[[2]]}$`, r`$S=\dfrac{39\,(3+2i)}{[[3]]}=9+6i$`],
+      lines: [r`$S=\dfrac{a_1}{[[1]]}$`, r`$S=\dfrac{13}{1-\frac23i}=\dfrac{39}{[[2]]}$`, r`$S=\dfrac{39(3+2i)}{[[3]]}$`, r`$S=9+6i$`],
       blanks: [
         { answer: '1-q', others: [{ tex: 'q-1', say: r`כשהמונה הוא $1-q^n$, המכנה הוא $1-q$. עם $q-1$ יצא הסימן ההפוך.` }, { tex: '1-|q|', say: r`$|q|$ קובע **אם** יש סכום. בחישוב עצמו מציבים את $q$.` }] },
         { answer: '3-2i', others: [{ tex: '1-2i', say: r`כפלתם מונה ומכנה ב־$3$. גם ה־$1$ מוכפל.` }, { tex: '3+2i', say: r`הסימן נשאר: $3\cdot\left(1-\frac23i\right)$.` }] },

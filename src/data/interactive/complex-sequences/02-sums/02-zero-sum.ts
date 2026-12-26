@@ -43,7 +43,7 @@ export default guided({
     {
       kind: 'blanks', title: 'הופכים את זה למשפט',
       text: r`$a_1\ne0$. השלימו את ההוכחה.`,
-      lines: [r`$S_n=\dfrac{a_1(q^n-1)}{q-1},\quad q\ne[[1]]$`, r`$S_n=0\iff q^n=[[2]]$`, r`$q=1:\quad S_n=[[3]]$`],
+      lines: [r`$S_n=\dfrac{a_1(q^n-1)}{q-1}$`, r`רק אם $q\ne[[1]]$`, r`$S_n=0\iff q^n=[[2]]$`, r`$q=1:\quad S_n=[[3]]$`],
       blanks: [
         { answer: '1', others: [{ tex: '0', say: r`עבור איזו מנה המכנה $q-1$ מתאפס?` }, { tex: '-1', say: r`עבור $q=-1$ המכנה הוא $-2$, וזה מותר.` }] },
         { answer: '1', others: [{ tex: '0', say: r`המונה הוא $q^n-1$, לא $q^n$. מתי **הוא** אפס?` }, { tex: '-1', say: r`אז המונה הוא $-2a_1$, וזה אינו אפס.` }] },

@@ -51,7 +51,7 @@ export default guided({
     {
       kind: 'blanks', title: 'עם מספרים',
       text: r`$|a_1|=2$ ו־$q=3\,\text{cis}\,30^\circ$. $T_n$ הוא שטח $Oa_na_{n+1}$.`,
-      lines: [r`$|a_2|=[[1]]$`, r`$T_1=\frac12\cdot2\cdot6\cdot\sin30^\circ=[[2]]$`, r`$\dfrac{T_{n+1}}{T_n}=[[3]]$`, r`$T_3=[[4]]$`],
+      lines: [r`$|a_2|=[[1]]$`, r`$T_1=\frac12|a_1||a_2|\sin30^\circ$`, r`$T_1=[[2]]$`, r`$\dfrac{T_{n+1}}{T_n}=[[3]]$`, r`$T_3=[[4]]$`],
       blanks: [
         { answer: '6', others: [{ tex: '5', say: r`בסדרה הנדסית כופלים: $2\cdot3$.` }] },
         { answer: '3', others: [{ tex: '6', say: r`$\sin30^\circ=\frac12$. נשאר לכפול בו.` }, { tex: '12', say: r`חסר החצי של נוסחת השטח וגם הסינוס.` }] },
