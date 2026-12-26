@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def load(topic):
     js = f"import('./src/data/exercises/{topic}.ts').then(m=>process.stdout.write(JSON.stringify(m.default)))"
-    out = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], cwd=ROOT, capture_output=True, check=True)
+    out = subprocess.run(["bun", "-e", js], cwd=ROOT, capture_output=True, check=True)
     return json.loads(out.stdout.decode("utf8"))
 
 

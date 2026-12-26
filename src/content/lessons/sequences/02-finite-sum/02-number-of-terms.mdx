@@ -1,0 +1,61 @@
+---
+title: כמה איברים מחברים
+summary: הסכום ידוע ו־n הוא הנעלם. מבודדים את q^n.
+minutes: 6
+level: 2
+technique: מציאת n מתוך S_n או מתוך האיבר האחרון
+goals: [למצוא כמה איברים נותנים סכום נתון או עוברים סף]
+---
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+## מתי משתמשים
+
+שואלים ״כמה איברים״, או ״ממתי הסכום גדול מ־״.
+
+## הרעיון
+
+$n$ מופיע רק בתוך $q^n$. מבודדים אותו כאילו היה נעלם אחד, ורק בסוף שואלים איזו חזקה זו.
+
+## הדרך
+
+<Steps>
+1. מציבים בנוסחת הסכום.
+2. מבודדים $q^n=\ldots$
+3. שוויון: כותבים כחזקה של $q$. אי־שוויון: בודקים שתי חזקות סמוכות, או משתמשים ב־$\ln$.
+4. מוודאים ש־$n$ טבעי.
+</Steps>
+
+<Example title="דוגמה 1: שוויון">
+$5,10,20,\ldots$ וסכום $2555$:
+
+$$
+5(2^n-1)=2555\;\Rightarrow\;2^n=512\;\Rightarrow\;n=9
+$$
+</Example>
+
+<Example title="דוגמה 2: אי־שוויון">
+באותה סדרה, כמה איברים לפחות כדי שהסכום יעבור מיליון?
+
+<Reveal title="פתרון">
+$5(2^n-1)>10^6\Rightarrow2^n>200{,}001$. $\ 2^{17}=131{,}072$ לא מספיק, $2^{18}=262{,}144$ כן. לכן $n=18$.
+</Reveal>
+</Example>
+
+<Example title="דוגמה 3: נתון האיבר האחרון">
+חשבו את $2+6+18+\cdots+1458$.
+
+<Reveal title="פתרון">
+קודם סופרים: $2\cdot3^{n-1}=1458\Rightarrow3^{n-1}=729=3^6\Rightarrow n=7$.
+
+$$
+S_7=\frac{2(3^7-1)}{3-1}=2186
+$$
+</Reveal>
+</Example>
+
+<Mistake>
+לבלבל בין $q^{n-1}$ באיבר לבין $q^n$ בסכום. באיבר סופרים צעדים, ובסכום סופרים איברים.
+</Mistake>

@@ -95,4 +95,93 @@ E["04 shift"] = rec(1, lambda v: 3 * v + 4, 4) == [1, 7, 25, 79] == [3**n - 2 fo
 E["04 ex4"] = sum(rec(5, lambda v: 2 * v - 3, 10)) == 2076
 E["04 ex5"] = rec(F(1), lambda v: v / (v + 2), 9) == [F(1, 2**n - 1) for n in range(1, 10)]
 t = rec(1000, lambda v: 1.1 * v - 150, 13); E["04 loan"] = t[11] > 0 > t[12] and close(t[11], 1500 - 500 * 1.1**11)
+# ---------- unit exercises, lesson 1 ----------
+def pick(opts, cond):  # index of the only option that satisfies cond
+    r = [i for i, o in enumerate(opts) if cond(o)]
+    assert len(r) == 1, r
+    return r[0]
+isgeo = lambda t: all(F(t[i + 1]) / F(t[i]) == F(t[1]) / F(t[0]) for i in range(len(t) - 1))
+gen = lambda f, n=8: [f(k) for k in range(1, n + 1)]
+def seqs(*eqs, ok=lambda t: True):  # all real (a1, q) for the equations, filtered by a condition on the terms
+    return [(a1, q1) for a1, q1 in solve(*eqs) if ok([a1 * q1**k for k in range(8)])]
+pos = lambda t: all(v > 0 for v in t); up = lambda t: t[1] > t[0] and t[2] > t[1]; down = lambda t: t[1] < t[0] and t[2] < t[1]
+def xs(cond, terms, ok=lambda t: True):
+    r = [v for v in sp.solve(cond, x) if all(k != 0 for k in terms(v)) and ok(terms(v))]
+    assert len(r) == 1, r
+    return r[0]
+tri = lambda *e: (e[1] ** 2 - e[0] * e[2])
+A["101/0"] = 20 / 4; A["102/0"] = geo(F(81), F(27, 81), 4)[3]; A["103/0"] = -12 / 6
+A["104/0"] = pick([[1, 4, 9, 16], [2, 6, 18, 54], [3, 6, 9, 12], [1, 2, 6, 24]], isgeo); A["105/0"] = 10 / (5 * 2**0.5); assert close(A["105/0"], 10 * 2**0.5 / 10)
+t = [1000]
+for _ in range(3): t.append(t[-1] - 0.2 * t[-1])
+A["106/0"] = t[1] / t[0]; A["106/1"] = t[3]
+A["107/0"] = -7 / 14; A["108/0"] = pick([[5, 5, 5], [1, -1, 1, -1], [2, 4, 6, 8], [16, 8, 4, 2]], lambda t: not isgeo(t)); A["109/0"] = 12 * F(-1, 3)
+A["110/0"] = geo(2, -3, 5)[4]; A["111/0"] = geo(F(160), F(1, 2), 20).index(F(5, 4)) + 1; A["112/0"] = next(i + 1 for i, v in enumerate(geo(4, 3, 30)) if v > 10000)
+A["113/0"] = next(i + 1 for i, v in enumerate(geo(1, 3**0.5, 30)) if close(v, 81 * 3**0.5)); A["114/0"] = geo(5, 2, 6)[5]
+A["115/0"] = pick([lambda n: 2 * 3**n, lambda n: 2 * 3 ** (n - 1), lambda n: 6 ** (n - 1), lambda n: 3 * 2 ** (n - 1)], lambda f: gen(f, 3) == [2, 6, 18]); A["116/0"] = geo(1, 3, 9).index(243) + 1
+[(_, A["117/0"])] = seqs(T(2) - 10, T(5) - 80); [(A["118/0"], _)] = seqs(T(3) - 18, T(6) - sp.Rational(2, 3)); [(a1, q1)] = seqs(T(5) - 7, T(8) - 56); A["119/0"] = a1 * q1**9
+[(A["120/0"], _)] = seqs(T(2) + 4, T(6) + 64, ok=lambda t: all(v < 0 for v in t)); [(_, A["121/0"])] = seqs(T(3) - 5, T(5) - 45, ok=pos)
+A["122/0"] = [1, 2, 6, 0].index(len(seqs(T(2) - 3, T(8) - 192))); A["123/0"] = F(12, 8)
+[(A["124/1"], A["124/0"])] = seqs(T(1) + T(2) - 12, T(2) + T(3) - 36); [(a1, q1)] = seqs(T(1) + T(2) - 8, T(3) - T(1) - 16); A["125/0"] = a1 * q1**3
+[(A["126/0"], _)] = seqs(T(1) + T(2) + T(3) - 21, T(4) + T(5) + T(6) - 168); [(A["127/0"], _)] = seqs(T(2) - 4, T(1) + T(2) + T(3) - 14, ok=down)
+[(_, A["128/0"])] = seqs(T(1) * T(2) * T(3) - 216, T(1) + T(3) - 13, ok=up); [(_, A["129/0"])] = seqs(T(1) + T(2) - 6, T(3) + T(4) - 24, ok=pos)
+A["130/0"] = pick(range(-20, 20), lambda k: k not in (0, -1) and k + k * k == 5 * (1 + k)) - 20; A["131/0"] = F(9, 3)
+A["132/0"] = xs(tri(4, x, 25), lambda v: [4, v, 25], pos); A["133/0"] = xs(tri(x - 4, x, x + 8), lambda v: [v - 4, v, v + 8]); A["134/0"] = next(geo(3, k, 5)[2] for k in range(1, 9) if geo(3, k, 5)[4] == 48)
+A["135/0"] = xs(tri(1, x + 1, 4 * x), lambda v: [1, v + 1, 4 * v]); A["136/0"] = xs(tri(2, x, x + 12), lambda v: [2, v, v + 12], lambda t: t[1] < 0)
+A["137/0"] = xs(tri(9, x, 4), lambda v: [9, v, 4], lambda t: t[1] < 0)
+A["138/0"] = pick([lambda x, y, z: 2 * y == x + z, lambda x, y, z: y * y == x * z, lambda x, y, z: y == x * z, lambda x, y, z: y * y == x + z], lambda c: all(c(*geo(F(m), F(k, 3), 3)) for m in (2, -5, 7) for k in (4, -2, 5))); A["139/0"] = xs(tri(x, 10, 50), lambda v: [v, 10, 50])
+def ratio(f): t = gen(f); assert isgeo(t); return F(t[1]) / F(t[0])
+A["140/0"] = ratio(lambda n: 4 * 7**n); A["141/0"] = ratio(lambda n: 3 * F(2) ** (1 - n)); A["142/0"] = ratio(lambda n: F(5 ** (2 * n), 2**n))
+A["143/0"] = pick([lambda n: n * n, lambda n: 3 * n + 1, lambda n: 2 * 5**n, lambda n: 2**n + 3], lambda f: isgeo(gen(f)))
+t = [v**0.5 for v in geo(4, 9, 4)]; A["144/0"] = all(close(t[i + 1] / t[i], 3) for i in range(3)); A["144/1"] = t[3]
+A["145/0"] = ratio(lambda n: 6 ** (n + 2)); A["146/0"] = ratio(lambda n: (-1) ** n * 4**n)
+A["147/0"] = pick([lambda n: 3 ** (2 * n + 2), lambda n: 3 ** (2 * n + 3), lambda n: 3 ** (2 * n + 1) + 1, lambda n: 3 ** (3 * n + 1)], lambda f: all(f(n) == 3 ** (2 * (n + 1) + 1) for n in range(1, 9)))
+[(a1, q1)] = seqs(T(1) * T(5) - 144, T(2) + T(4) - 30, ok=lambda t: pos(t) and up(t)); A["148/0"], A["148/1"] = a1 * q1**2, q1; A["148/2"] = ratio(lambda n: F(int(a1) * int(q1) ** (n - 1), 3**n)) == F(2, 3)
+A["149/0"] = xs(tri(x - 2, x + 2, 3 * x - 2), lambda v: [v - 2, v + 2, 3 * v - 2], pos); t = geo(4, 2, 40); A["149/1"] = t[9]; A["149/2"] = sum(v < 10**6 for v in t)
+s = seqs(T(1) + T(3) - 5, T(5) - T(1) - 15); A["150/0"] = len(s); A["150/1"] = next(a1 * q1**5 for a1, q1 in s if q1 < 0)
+[(a1, q1)] = seqs(T(1) + T(2) - 12, T(2) + T(3) - 36); t = geo(a1, q1, 15); b = [t[i] + t[i + 1] for i in range(14)]; A["151/0"] = all(b[i + 1] == q1 * b[i] for i in range(13)); A["151/1"] = a1; A["151/2"] = b.index(8748) + 1
+[t] = [(i, j, 28 - i - j) for i in range(1, 28) for j in range(i + 1, 28) if 28 - i - j > j and j * j == i * (28 - i - j) and 2 * j == i + 24 - i - j]; A["152/0"], A["152/1"] = t[1], t[2]
+t = gen(lambda n: 2 ** (n * n)); assert not isgeo(t); A["153/0"] = 1; A["153/1"] = ratio(lambda n: 2 ** ((n + 1) ** 2) // 2 ** (n * n))
+A["154/0"] = sp.sqrt(64); [(A["155/0"], _)] = [z for z in solve(T(3) - 25 * T(1), T(1) + T(2) + 8) if z[1] < 0]; A["156/0"] = ratio(lambda n: (2 * 3 ** (n - 1)) ** 2)
+[(a1, q1)] = seqs(T(2) + T(5) - 36, T(3) + T(6) - 72); t = geo(a1, q1, 20); A["157/0"] = a1; A["157/1"] = t.index(1024) + 1; A["157/2"] = t[0] * t[1] * t[2] * t[3] * t[4]
+E["u1"] = seqs(T(2) - T(1) - 6, T(3) - T(1) - 24) == [(3, 3)] and set(seqs(T(1) + T(2) + T(3) - 26, T(2) - 6)) == {(2, 3), (18, sp.Rational(1, 3))} and geo(F(20), F(1, 2), 4)[3] == F(5, 2)
+E["u1b"] = xs(tri(x - 2, x, x + 3), lambda v: [v - 2, v, v + 3]) == 6 and xs(tri(x, 2 * x, x**2), lambda v: [v, 2 * v, v**2]) == 4 and seqs(T(1) * T(3) - 36, T(1) + T(3) - 20, ok=lambda t: pos(t) and up(t)) == [(2, 3)]
+
+# ---------- unit exercises, lesson 2 ----------
+SS = lambda n: sum(T(k) for k in range(1, n + 1))  # the sum written out, term by term
+least = lambda cond: next(n for n in count(1) if cond(n))
+def diffs(S, n=7): return [S(1)] + [S(k) - S(k - 1) for k in range(2, n + 1)]
+A["201/0"] = sum(geo(3, 2, 5)); A["202/0"] = sum(geo(7, 1, 20)); A["203/0"] = sum(geo(2, -5, 4)); A["204/0"] = sum(geo(5, 2, 6)); A["205/0"] = sum(geo(100, 1.1, 4))
+A["211/0"] = sum(geo(1, 3, 5)); A["212/0"] = pick([lambda n: 3**n - 1, lambda n: 2 * (3**n - 1), lambda n: 3 ** (n - 1) - 1, lambda n: 2 * 3**n], lambda f: all(f(n) == sum(geo(2, 3, n)) for n in range(1, 8))); A["213/0"] = sum(geo(F(4), F(-1, 2), 3))
+A["214/0"] = least(lambda n: sum(geo(1, 2, n)) == 255); A["215/0"] = least(lambda n: sum(geo(3, -2, n)) == -63); t = geo(5, 2, 20); t = t[: t.index(640) + 1]; A["216/0"], A["216/1"] = len(t), sum(t)
+A["217/0"] = least(lambda n: sum(geo(10, 1.5, n)) > 1000); A["218/0"] = least(lambda n: sum(geo(F(1024), F(1, 2), n)) == 2046); A["219/0"] = least(lambda n: sum(geo(2, 2, n)) == 126)
+A["220/0"] = pick([lambda n: True, lambda n: n % 2 == 1, lambda n: n % 2 == 0, lambda n: False], lambda c: all(c(n) == (sum(geo(1, -1, n)) == 0) for n in range(1, 12))); A["221/0"] = least(lambda n: sum(geo(1, 3, n)) == 1093)
+A["222/0"] = 100 - 40; A["223/0"] = sum(2**n for n in range(4, 10)); A["224/0"] = sum(geo(1, 3, 10)[-4:]); t = geo(F(7, 7), 2, 9); assert sum(t[:3]) == 7; A["225/0"] = sum(t[6:9]); A["226/0"] = least(lambda k: sum(geo(1, 2, k + 4)[k - 1 :]) == 992)
+A["227/0"] = len(range(4, 16)); t = geo(3, 5, 12); s_ = lambda n: sum(t[:n]); A["228/0"] = pick([s_(10) - s_(5), s_(10) - s_(4), s_(10) - s_(6), s_(9) - s_(4)], lambda v: v == sum(t[4:10])); t = geo(2, 3, 4); assert t[0] + t[1] == 8; A["229/0"] = t[2] + t[3]
+[(A["230/1"], A["230/0"])] = seqs(SS(2) - 6, SS(4) - 30, ok=pos); [A["231/0"]] = [k for k in sp.real_roots(sp.Poly(sum(q**i for i in range(6)) - 28 * (1 + q + q**2), q)) if k != 0 and abs(sp.im(k)) == 0]
+s = seqs(T(1) - 1, SS(3) - 13); A["232/0"] = next(q1 for a1, q1 in s if q1 > 1); A["232/1"] = next(sum(geo(a1, q1, 4)) for a1, q1 in s if q1 < 0)
+[q1] = [k for k in range(-9, 10) if k and sum(geo(1, k, 10)) == 33 * sum(geo(1, k, 5)) and sum(geo(1, k, 5)) != 0]; A["233/0"] = 3 * q1**3
+[(q1, a1)] = [(k, F(9, 1 + k + k * k)) for k in range(-9, 10) if k and F(9, 1 + k + k * k) * sum(geo(1, k, 6)) == -63]; A["234/0"], A["234/1"] = q1, a1
+A["235/0"] = pick(range(0, 9), lambda k: k > 0 and sum(geo(1, k, 4)) == 10 * sum(geo(1, k, 2)))
+A["236/0"] = pick([lambda q, n: 2, lambda q, n: q * q, lambda q, n: q**n, lambda q, n: q**n + 1], lambda f: all(F(sum(geo(5, k, 2 * n)), sum(geo(5, k, n))) == f(k, n) for k in (2, 3, -3) for n in (1, 3, 5))); A["237/0"] = F(12 - 3, 3)
+A["238/0"] = 100 - 80; A["239/0"] = diffs(lambda n: 2**n - 1)[6]; t = diffs(lambda n: 3 * (4**n - 1)); assert isgeo(t); A["240/0"], A["240/1"] = t[0], F(t[1], t[0])
+t = diffs(lambda n: n * n + 2 * n); A["241/0"] = t[4]; assert not isgeo(t) and len({t[i + 1] - t[i] for i in range(6)}) == 1 and t[1] != t[0]; A["241/1"] = 1
+t = []
+for n in range(6): t.append(3 + sum(t))  # S_n = 2a_n - 3  ->  a_n = S_(n-1) + 3
+assert all(sum(t[: n + 1]) == 2 * t[n] - 3 for n in range(6)); A["242/0"], A["242/1"], A["242/2"] = t[0], isgeo(t), t[5]
+A["243/0"] = diffs(lambda n: 5**n - 1)[1]; t = diffs(lambda n: 2 * 3**n - 1); assert not isgeo(t) and isgeo(t[1:]); A["244/0"] = 2; A["245/0"] = 7 - 1
+[(q1, a1)] = [(k, F(26, 1 + k + k * k)) for k in range(-9, 10) if k and F(26, 1 + k + k * k) * sum(geo(1, k, 6)) == 728]; t = geo(a1, q1, 20); A["246/0"] = a1; A["246/1"] = least(lambda n: t[n - 1] > 10000); A["246/2"] = sum(t[3:8])
+b = [2 * v + 1 for v in geo(3, 2, 8)]; A["247/0"] = 1 if not isgeo(b) and not isgeo(b[1:]) else None; A["247/1"] = sum(b)
+a1 = F(488, 1 + 3**5); A["248/0"] = a1; A["248/1"] = sum(geo(a1, 3, 6)); S_ = rec(2, lambda v: 3 * v + 2, 9); t = diffs(lambda n: S_[n - 1]); A["249/0"], A["249/1"], A["249/2"] = t[1], isgeo(t), S_[6]
+n, games = 256, []
+while n > 1: games.append(n // 2); n //= 2
+A["250/0"], A["250/1"] = len(games), sum(games)
+bal, year, hist = 0, 0, []
+while year < 20: bal = (bal + 1000) * 1.05; year += 1; hist.append(bal)
+A["251/0"] = hist[9]; A["251/1"] = least(lambda n: hist[n - 1] > 20000)
+A["252/0"] = sum(geo(1, 2, 10)) - sum(geo(1, 2, 9)); A["253/0"] = 5 * pick(range(0, 9), lambda k: k > 0 and sum(geo(1, k, 6)) == 9 * sum(geo(1, k, 3))); A["254/0"] = sum(geo(6, 2, 5))
+E["u2"] = sum(geo(2, 3, 7)) == 2186 and geo(2, 3, 7)[6] == 1458 and set(seqs(T(1) - 2, SS(3) - 26)) == {(2, 3), (2, -4)} and sum(geo(2, 3, 3)) == 26 and sum(geo(2, 3, 7)[4:]) == 2106
+E["u2b"] = seqs(SS(2) - 8, SS(4) - 80, ok=pos) == [(2, 3)] and sum(geo(2, 3, 8)[3:]) == 6534 and least(lambda n: sum(geo(2, 3, n)) > 50000) == 10
+t = geo(F(2), F(3, 2), 9); E["u2 S=3a-4"] = all(sum(t[:n]) == 3 * t[n - 1] - 4 for n in range(1, 10))
+
 run("sequences", A, E)

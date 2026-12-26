@@ -1,13 +1,17 @@
 import type { Answer, Exercise } from '../types';
+import basics from './sequences/basics';
+import finite from './sequences/finite';
 const r = String.raw;
 const num = (value: number, display = String(value), tol?: number): Answer => ({ kind: 'number', value, display, tol });
 const open = (display: string): Answer => ({ kind: 'open', display });
 const topic = 'sequences' as const;
 
 export default [
+  ...basics,
+  ...finite,
   // ---------- 01-basics ----------
   {
-    id: 'sequences-01', topic, lesson: 'sequences/01-basics', level: 1, title: 'איבר כללי',
+    id: 'sequences-01', topic, lesson: 'sequences/01-basics', unit: 'sequences/01-basics/02-general-term', level: 1, title: 'איבר כללי',
     stem: r`נתונה סדרה הנדסית $5, 15, 45, \ldots$`,
     parts: [
       { prompt: r`מהי מנת הסדרה?`, answer: num(3), hints: [r`חלקו איבר באיבר שלפניו.`], solution: [r`$q = \dfrac{15}{5} = 3$, וגם $\dfrac{45}{15} = 3$.`] },
@@ -15,7 +19,7 @@ export default [
     ],
   },
   {
-    id: 'sequences-02', topic, lesson: 'sequences/01-basics', level: 1, title: 'איזה מקום?',
+    id: 'sequences-02', topic, lesson: 'sequences/01-basics', unit: 'sequences/01-basics/02-general-term', level: 1, title: 'איזה מקום?',
     parts: [{
       prompt: r`בסדרה ההנדסית $7, 14, 28, \ldots$ באיזה מקום נמצא האיבר $896$?`, answer: num(8),
       hints: [r`כתבו את המשוואה $7\cdot2^{n-1} = 896$.`, r`חלקו ב־$7$ וכתבו את התוצאה כחזקה של $2$.`],
@@ -23,7 +27,7 @@ export default [
     }],
   },
   {
-    id: 'sequences-03', topic, lesson: 'sequences/01-basics', level: 2, title: 'שני איברים נתונים',
+    id: 'sequences-03', topic, lesson: 'sequences/01-basics', unit: 'sequences/01-basics/03-two-terms', level: 2, title: 'שני איברים נתונים',
     stem: r`בסדרה הנדסית $a_4 = 24$ ו־$a_7 = -192$.`,
     parts: [
       { prompt: r`מצאו את $q$.`, answer: num(-2), hints: [r`מ־$a_4$ ל־$a_7$ יש שלושה צעדים.`, r`$q^3 = \dfrac{a_7}{a_4}$. שורש שלישי של מספר שלילי הוא שלילי.`], solution: [r`$q^3 = \dfrac{-192}{24} = -8$.`, r`המעריך אי־זוגי, ולכן יש פתרון ממשי יחיד: $q=-2$.`] },
@@ -31,7 +35,7 @@ export default [
     ],
   },
   {
-    id: 'sequences-04', topic, lesson: 'sequences/01-basics', level: 2, title: 'שתי סדרות אפשריות',
+    id: 'sequences-04', topic, lesson: 'sequences/01-basics', unit: 'sequences/01-basics/03-two-terms', level: 2, title: 'שתי סדרות אפשריות',
     stem: r`בסדרה הנדסית $a_3 = 20$ ו־$a_5 = 80$.`,
     parts: [
       { prompt: r`כמה סדרות שונות מתאימות לנתונים?`, answer: { kind: 'choice', options: ['אחת', 'שתיים', 'אינסוף', 'אף אחת'], correct: 1 }, hints: [r`כתבו את $q^2$. כמה ערכי $q$ מתאימים?`], solution: [r`$q^2 = \dfrac{80}{20} = 4$, ולכן $q=2$ או $q=-2$.`, r`בשני המקרים $a_1 = \dfrac{20}{q^2} = 5$. הסדרות הן $5, 10, 20, 40, 80$ וכן $5, -10, 20, -40, 80$.`] },
@@ -39,7 +43,7 @@ export default [
     ],
   },
   {
-    id: 'sequences-05', topic, lesson: 'sequences/01-basics', level: 2, title: 'סכומי זוגות',
+    id: 'sequences-05', topic, lesson: 'sequences/01-basics', unit: 'sequences/01-basics/04-system', level: 2, title: 'סכומי זוגות',
     stem: r`בסדרה הנדסית $a_1+a_4 = 27$ ו־$a_2+a_3 = 18$. ידוע שהסדרה עולה.`,
     parts: [
       { prompt: r`מצאו את $q$.`, answer: num(2), hints: [r`$a_1(1+q^3) = 27$ ו־$a_1q(1+q) = 18$.`, r`פרקו: $1+q^3 = (1+q)(1-q+q^2)$, ואז חלקו.`, r`מתקבלת המשוואה $2q^2-5q+2=0$.`],
@@ -48,7 +52,7 @@ export default [
     ],
   },
   {
-    id: 'sequences-06', topic, lesson: 'sequences/01-basics', level: 2, title: 'שלושה איברים עם פרמטר',
+    id: 'sequences-06', topic, lesson: 'sequences/01-basics', unit: 'sequences/01-basics/05-middle-term', level: 2, title: 'שלושה איברים עם פרמטר',
     stem: r`המספרים $x-3,\ x+1,\ 2x+8$ הם, בסדר הזה, שלושה איברים עוקבים בסדרה הנדסית שכל איבריה חיוביים.`,
     parts: [{
       prompt: r`מצאו את $x$.`, answer: num(5),
@@ -57,7 +61,7 @@ export default [
     }],
   },
   {
-    id: 'sequences-07', topic, lesson: 'sequences/01-basics', level: 2, title: 'הוכחה מתוך האיבר הכללי',
+    id: 'sequences-07', topic, lesson: 'sequences/01-basics', unit: 'sequences/01-basics/06-prove-geometric', level: 2, title: 'הוכחה מתוך האיבר הכללי',
     stem: r`נתונה הסדרה $a_n = \dfrac{6\cdot 2^{3n}}{3^{n}}$.`,
     parts: [
       { prompt: r`הוכיחו שהסדרה הנדסית.`, answer: open(r`\frac{a_{n+1}}{a_n} = \frac{8}{3}`), hints: [r`רשמו את $a_{n+1}$: במקום כל $n$ הציבו $n+1$ בסוגריים.`, r`$2^{3(n+1)} = 2^{3n+3}$.`],
@@ -67,14 +71,14 @@ export default [
   },
   // ---------- 02-finite-sum ----------
   {
-    id: 'sequences-08', topic, lesson: 'sequences/02-finite-sum', level: 1, title: 'סכום סופי',
+    id: 'sequences-08', topic, lesson: 'sequences/02-finite-sum', unit: 'sequences/02-finite-sum/01-formula', level: 1, title: 'סכום סופי',
     parts: [
       { prompt: r`חשבו: $2+6+18+\cdots$, סכום $7$ איברים.`, answer: num(2186), hints: [r`$a_1 = 2$, $q=3$, $n=7$.`, r`$3^7 = 2187$.`], solution: [r`$S_7 = \dfrac{2(3^7-1)}{3-1} = 3^7-1 = 2186$.`] },
       { prompt: r`חשבו: $64-32+16-\cdots$, סכום $7$ איברים.`, answer: num(43), hints: [r`$q=-\frac12$. חשבו קודם את $q^7$, עם הסימן.`, r`$1-q^7 = 1+\frac1{128}$.`], solution: [r`$q=-\frac12$ ו־$q^7 = -\frac{1}{128}$.`, r`$S_7 = \dfrac{64\left(1+\frac1{128}\right)}{1+\frac12} = \dfrac{64\cdot\frac{129}{128}}{\frac32} = \dfrac{64.5}{1.5} = 43$.`] },
     ],
   },
   {
-    id: 'sequences-09', topic, lesson: 'sequences/02-finite-sum', level: 2, title: 'סכום של קטע',
+    id: 'sequences-09', topic, lesson: 'sequences/02-finite-sum', unit: 'sequences/02-finite-sum/03-partial-sum', level: 2, title: 'סכום של קטע',
     parts: [{
       prompt: r`בסדרה $a_n = 3\cdot2^{n-1}$ חשבו את $a_6+a_7+\cdots+a_{11}$.`, answer: num(6048),
       hints: [r`כמה איברים יש מ־$a_6$ עד $a_{11}$? לא חמישה.`, r`האיבר הראשון בקטע הוא $a_6 = 96$.`],
@@ -82,14 +86,14 @@ export default [
     }],
   },
   {
-    id: 'sequences-10', topic, lesson: 'sequences/02-finite-sum', level: 2, title: 'כמה איברים?',
+    id: 'sequences-10', topic, lesson: 'sequences/02-finite-sum', unit: 'sequences/02-finite-sum/02-number-of-terms', level: 2, title: 'כמה איברים?',
     parts: [
       { prompt: r`בסדרה הנדסית $a_1 = 4$, $q=3$ ו־$S_n = 4372$. מצאו את $n$.`, answer: num(7), hints: [r`בודדו את $3^n$.`], solution: [r`$\dfrac{4(3^n-1)}{2} = 4372 \Rightarrow 3^n-1 = 2186$.`, r`$3^n = 2187 = 3^7$, ולכן $n=7$.`] },
       { prompt: r`כמה איברים לפחות צריך לחבר כדי שהסכום יהיה גדול מ־$100{,}000$?`, answer: num(10), hints: [r`$2(3^n-1) > 100{,}000$.`, r`$3^9 = 19683$ ו־$3^{10} = 59049$.`], solution: [r`$2(3^n-1)>100000 \Rightarrow 3^n > 50001$.`, r`$3^9 = 19683$ קטן מדי, $3^{10} = 59049$ מספיק. לכן $n=10$.`] },
     ],
   },
   {
-    id: 'sequences-11', topic, lesson: 'sequences/02-finite-sum', level: 3, title: 'יחס בין סכומים',
+    id: 'sequences-11', topic, lesson: 'sequences/02-finite-sum', unit: 'sequences/02-finite-sum/04-ratio-from-sums', level: 3, title: 'יחס בין סכומים',
     stem: r`בסדרה הנדסית שכל איבריה חיוביים $S_4 = 45$ ו־$S_8 = 765$.`,
     parts: [
       { prompt: r`מצאו את $q$.`, answer: num(2), hints: [r`חשבו את $\dfrac{S_8}{S_4}$ ופרקו הפרש ריבועים.`, r`$q^8-1 = (q^4-1)(q^4+1)$.`], solution: [r`אם $q=1$ אז $S_8 = 2S_4 = 90$, וזה לא מתאים. לכן מותר להשתמש בנוסחה.`, r`$\dfrac{S_8}{S_4} = \dfrac{q^8-1}{q^4-1} = q^4+1 = 17$.`, r`$q^4=16$. כל האיברים חיוביים, ולכן $q>0$ ו־$q=2$.`] },
@@ -98,7 +102,7 @@ export default [
     ],
   },
   {
-    id: 'sequences-12', topic, lesson: 'sequences/02-finite-sum', level: 3, title: 'מהסכום לאיבר',
+    id: 'sequences-12', topic, lesson: 'sequences/02-finite-sum', unit: 'sequences/02-finite-sum/05-term-from-sum', level: 3, title: 'מהסכום לאיבר',
     stem: r`סכום $n$ האיברים הראשונים של סדרה הוא $S_n = 5^{n+1}+k$, כאשר $k$ קבוע.`,
     parts: [
       { prompt: r`מצאו את $a_n$ עבור $n\ge2$, וחשבו את $a_2$.`, answer: num(100), hints: [r`$a_n = S_n-S_{n-1}$. הקבוע $k$ מצטמצם.`], solution: [r`$a_n = 5^{n+1}-5^{n} = 5^n(5-1) = 4\cdot5^n$ לכל $n\ge2$.`, r`$a_2 = 4\cdot25 = 100$.`] },

@@ -1,0 +1,65 @@
+---
+title: האיבר הכללי
+summary: מגיעים לכל איבר בצעד אחד, בלי לעבור דרך כל הקודמים.
+minutes: 6
+level: 1
+technique: שימוש בנוסחה a_n = a_1·q^(n-1)
+goals: [לחשב כל איבר בסדרה, למצוא את מקומו של איבר נתון]
+---
+import Theorem from '~/components/lesson/Theorem.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+## מתי משתמשים
+
+ידועים $a_1$ ו־$q$, ושואלים על איבר רחוק, או באיזה מקום נמצא מספר נתון.
+
+## הרעיון
+
+מ־$a_1$ ל־$a_5$ עושים **ארבעה** צעדים, כמו $4$ רווחים בין $5$ עמודי גדר. בכל צעד כופלים ב־$q$:
+
+<Theorem>
+$$
+a_n=a_1\cdot q^{\,n-1}
+$$
+</Theorem>
+
+## הדרך
+
+<Steps>
+1. רושמים $a_1$ ו־$q$.
+2. **מחפשים איבר:** מציבים $n$. קודם חזקה, אחר כך כפל.
+3. **מחפשים מקום:** משווים את $a_n$ למספר, מבודדים את $q^{n-1}$, וכותבים את שני הצדדים כחזקות של אותו בסיס.
+</Steps>
+
+<Example title="דוגמה 1: חישוב איבר">
+$3,6,12,\ldots$ נחשב את $a_{10}$.
+
+$a_{10}=3\cdot2^9=3\cdot512=1536$.
+</Example>
+
+<Example title="דוגמה 2: מציאת המקום">
+באותה סדרה, איפה נמצא $768$?
+
+<Reveal title="פתרון">
+$$
+3\cdot2^{n-1}=768\;\Rightarrow\;2^{n-1}=256=2^8\;\Rightarrow\;n=9
+$$
+
+בדיקה: $a_{10}=1536$ הוא פי $2$.
+</Reveal>
+</Example>
+
+<Example title="דוגמה 3: האם המספר בסדרה?">
+האם $100$ הוא איבר בסדרה $3,6,12,\ldots$?
+
+<Reveal title="פתרון">
+$2^{n-1}=\dfrac{100}3$. זה אינו מספר שלם, ולכן $100$ אינו איבר בסדרה.
+</Reveal>
+</Example>
+
+<Mistake>
+לכתוב $a_1q^n$. בדיקה מהירה: מציבים $n=1$, וחייב לצאת $a_1$. וגם: $3\cdot2^{n-1}$ אינו $6^{n-1}$, כי החזקה חלה רק על $2$.
+</Mistake>

@@ -1,0 +1,64 @@
+---
+title: מציאת הסדרה מתוך סכומים
+summary: מחלקים סכום בסכום. האיבר הראשון ו־(q−1) מצטמצמים.
+minutes: 7
+level: 3
+technique: S_2n / S_n = q^n + 1
+goals: [למצוא q ואיבר ראשון משני סכומים נתונים]
+---
+import Theorem from '~/components/lesson/Theorem.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+## מתי משתמשים
+
+נתונים שני סכומים, למשל $S_3$ ו־$S_6$.
+
+## הרעיון
+
+$S_6$ הוא שלושת הראשונים ועוד שלושת הבאים. הבאים הם הראשונים כפול $q^3$:
+
+$$
+S_6=S_3+q^3S_3=S_3(1+q^3)
+$$
+
+<Theorem>
+$$
+\frac{S_{2n}}{S_n}=q^n+1
+$$
+</Theorem>
+
+## הדרך
+
+<Steps>
+1. בודקים ש־$q\ne1$: אם $q=1$ אז $S_{2n}=2S_n$.
+2. מחלקים סכום בסכום ומפרקים $q^{2n}-1=(q^n-1)(q^n+1)$.
+3. פותרים $q^n=\ldots$ ולא שוכחים $\pm$ כש־$n$ זוגי.
+4. מציבים בסכום הקטן כדי למצוא את $a_1$.
+</Steps>
+
+<Example title="דוגמה 1">
+$S_3=7$, $S_6=63$.
+
+$$
+\frac{S_6}{S_3}=\frac{(q^3-1)(q^3+1)}{q^3-1}=q^3+1=9\;\Rightarrow\;q=2
+$$
+
+$a_1(1+2+4)=7\Rightarrow a_1=1$.
+</Example>
+
+<Example title="דוגמה 2: סכום קצר ואיבר">
+$a_1=2$, $S_3=26$.
+
+<Reveal title="פתרון">
+כשיש מעט איברים פשוט כותבים אותם: $2(1+q+q^2)=26\Rightarrow q^2+q-12=0\Rightarrow q=3$ או $q=-4$.
+
+הסדרות: $2,6,18$ או $2,-8,32$. שתיהן מסתכמות ל־$26$.
+</Reveal>
+</Example>
+
+<Mistake>
+לצמצם $\dfrac{q^6-1}{q^3-1}$ ל־$q^2$ או ל־$q^3$. חזקות בתוך חיסור לא מצטמצמות. צריך לפרק לגורמים.
+</Mistake>

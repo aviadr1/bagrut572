@@ -1,0 +1,61 @@
+---
+title: האיבר האמצעי
+summary: בשלושה איברים עוקבים, ריבוע האמצעי שווה למכפלת השכנים.
+minutes: 5
+level: 2
+technique: y² = x·z לשלושה איברים עוקבים
+goals: [למצוא פרמטר כששלושה ביטויים הם איברים עוקבים]
+---
+import Theorem from '~/components/lesson/Theorem.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+## מתי משתמשים
+
+כתוב ״שלושה איברים עוקבים בסדרה הנדסית״ והאיברים תלויים בנעלם.
+
+## הרעיון
+
+המנה בין השני לראשון שווה למנה בין השלישי לשני: $\dfrac yx=\dfrac zy$. נכפול באלכסון:
+
+<Theorem>
+מספרים שונים מאפס $x,y,z$ הם איברים עוקבים בסדרה הנדסית אם ורק אם
+
+$$
+y^2=x\cdot z
+$$
+</Theorem>
+
+## הדרך
+
+<Steps>
+1. כותבים אמצעי בריבוע $=$ מכפלת השכנים.
+2. פותרים את המשוואה.
+3. מציבים **כל** פתרון, בודקים שאין איבר $0$ ושהתנאים מתקיימים.
+</Steps>
+
+<Example title="דוגמה 1">
+$x,\ x+6,\ x+18$ איברים עוקבים.
+
+$$
+(x+6)^2=x(x+18)\;\Rightarrow\;12x+36=18x\;\Rightarrow\;x=6
+$$
+
+האיברים $6,12,24$, והמנה $2$.
+</Example>
+
+<Example title="דוגמה 2: פתרון שנפסל">
+$x-2,\ x,\ x+3$ איברים עוקבים. ומה לגבי $x,\ 2x,\ x^2$?
+
+<Reveal title="פתרון">
+**א.** $x^2=(x-2)(x+3)=x^2+x-6\Rightarrow x=6$. האיברים $4,6,9$, המנה $1.5$.
+
+**ב.** $4x^2=x^3\Rightarrow x^2(x-4)=0$. $x=0$ נפסל, כי כל האיברים היו $0$. לכן $x=4$, והאיברים $4,8,16$.
+</Reveal>
+</Example>
+
+<Mistake>
+לכתוב $2y=x+z$. זה התנאי של סדרה **חשבונית**.
+</Mistake>

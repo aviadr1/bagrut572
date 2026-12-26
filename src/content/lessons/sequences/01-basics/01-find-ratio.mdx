@@ -1,0 +1,55 @@
+---
+title: מהי סדרה הנדסית ואיך מוצאים את המנה
+summary: מחלקים איבר באיבר שלפניו. אם התוצאה תמיד אותו מספר, הסדרה הנדסית.
+minutes: 5
+level: 1
+technique: מציאת q על ידי חלוקת איברים סמוכים
+goals: [לזהות סדרה הנדסית ולמצוא את המנה]
+---
+import Definition from '~/components/lesson/Definition.astro';
+import GeometricBars from '~/components/sims/GeometricBars';
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+## מתי משתמשים
+
+נתונים כמה איברים ראשונים ושואלים אם הסדרה הנדסית, מהי המנה, או מהו האיבר הבא.
+
+## הרעיון
+
+בסדרה הנדסית **כופלים** בכל צעד באותו מספר:
+
+$$
+3 \xrightarrow{\ \times 2\ } 6 \xrightarrow{\ \times 2\ } 12 \xrightarrow{\ \times 2\ } 24
+$$
+
+<Definition title="סדרה הנדסית">
+$\dfrac{a_{n+1}}{a_n}=q$ לכל $n$, כאשר $q$ קבוע. $q$ הוא **המנה**, וכל האיברים שונים מאפס.
+</Definition>
+
+<GeometricBars client:visible />
+
+## הדרך
+
+<Steps>
+1. מחלקים איבר באיבר **שלפניו**: $\dfrac{a_2}{a_1}$.
+2. בודקים שגם $\dfrac{a_3}{a_2}$ נותן אותו מספר.
+3. האיבר הבא הוא האחרון כפול $q$.
+</Steps>
+
+<Example title="דוגמה 1">
+$5, 15, 45$: $\ \dfrac{15}5=3$, $\dfrac{45}{15}=3$. הסדרה הנדסית, $q=3$, והאיבר הבא $135$.
+</Example>
+
+<Example title="דוגמה 2: סימן ושבר">
+$8,-4,2$: $\ \dfrac{-4}8=-\dfrac12$, $\dfrac2{-4}=-\dfrac12$. לכן $q=-\dfrac12$. מנה שלילית מחליפה סימן בכל צעד, ומנה שגודלה קטן מ־$1$ מקטינה.
+</Example>
+
+<Example title="דוגמה 3: לא הנדסית">
+$2,4,6$: $\ \dfrac42=2$ אבל $\dfrac64=1.5$. כאן **מוסיפים** מספר קבוע, ולכן הסדרה חשבונית.
+</Example>
+
+<Mistake>
+לחלק הפוך. ב־$8,4,2$ המנה היא $\frac48=\frac12$, ולא $2$.
+</Mistake>

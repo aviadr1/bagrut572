@@ -1,0 +1,71 @@
+---
+title: מנוסחת הסכום אל האיבר
+summary: ההפרש בין שני סכומים עוקבים הוא האיבר האחרון שנוסף.
+minutes: 7
+level: 3
+technique: a_n = S_n − S_(n−1), ובדיקת a_1 בנפרד
+goals: [למצוא נוסחה לאיבר כללי מתוך נוסחה לסכום, לבדוק אם הסדרה הנדסית]
+---
+import Theorem from '~/components/lesson/Theorem.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+## מתי משתמשים
+
+נתונה נוסחה ל־$S_n$, או קשר בין $S_n$ ל־$a_n$, ושואלים על הסדרה עצמה.
+
+## הרעיון
+
+$S_5$ פחות $S_4$ משאיר רק את $a_5$.
+
+<Theorem>
+$$
+a_n=S_n-S_{n-1}\ \ (n\ge2),\qquad a_1=S_1
+$$
+</Theorem>
+
+## הדרך
+
+<Steps>
+1. מחשבים $a_1=S_1$.
+2. מחשבים $a_n=S_n-S_{n-1}$ ומוציאים גורם משותף, למשל $3^n=3\cdot3^{n-1}$.
+3. בודקים אם הנוסחה מתאימה גם ל־$n=1$. רק אז היא נכונה לכל הסדרה.
+</Steps>
+
+<Example title="דוגמה 1: מתאים מההתחלה">
+$S_n=4\cdot3^n-4$. $\ a_1=S_1=8$, ולכל $n\ge2$:
+
+$$
+a_n=4\cdot3^n-4\cdot3^{n-1}=4\cdot3^{n-1}(3-1)=8\cdot3^{n-1}
+$$
+
+הצבה של $n=1$ נותנת $8$. מתאים, ולכן הסדרה הנדסית עם $q=3$.
+</Example>
+
+<Example title="דוגמה 2: האיבר הראשון מקלקל">
+$S_n=4\cdot3^n-1$.
+
+<Reveal title="פתרון">
+שוב $a_n=8\cdot3^{n-1}$ לכל $n\geq2$, אבל $a_1=S_1=11$. הסדרה $11,24,72,\ldots$ **אינה** הנדסית, כי $\frac{24}{11}\ne3$. היא הנדסית רק מהאיבר השני.
+</Reveal>
+</Example>
+
+<Example title="דוגמה 3: קשר בין סכום לאיבר">
+$S_n=3a_n-4$ לכל $n$. הוכיחו שהסדרה הנדסית.
+
+<Reveal title="פתרון">
+$n=1$: $\ a_1=3a_1-4\Rightarrow a_1=2$. עבור $n\ge2$:
+
+$$
+a_n=S_n-S_{n-1}=3a_n-3a_{n-1}\;\Rightarrow\;a_n=\tfrac32a_{n-1}
+$$
+
+היחס קבוע ו־$a_1\ne0$, ולכן הנדסית עם $q=\frac32$.
+</Reveal>
+</Example>
+
+<Mistake>
+לדלג על בדיקת $a_1$. זה ההבדל היחיד בין דוגמה 1 לדוגמה 2.
+</Mistake>
