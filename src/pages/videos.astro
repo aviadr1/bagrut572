@@ -11,13 +11,13 @@ const groups = TOPICS.map((t) => ({ t, videos: VIDEOS.filter((v) => v.topic === 
   {groups.length === 0 ? <p class="card">הרשימה עדיין בהכנה. בינתיים אפשר להתחיל ב<a href="/#topics">שיעורים</a>.</p> : (
     <>
       <div class="topic-pick" role="group" aria-label="בחירת נושא">
-        <div class="filters" id="langs" role="group" aria-label="סינון לפי שפה">
+        {groups.map(({ t, videos }) => <button type="button" data-topic={t.id} data-pick={t.id} aria-pressed="false">{t.title}<small>{videos.length} סרטונים</small></button>)}
+      </div>
+      <div class="filters" id="langs" role="group" aria-label="סינון לפי שפה">
         <span>שפה:</span>
         <button class="chip" type="button" data-filter="" aria-pressed="true">הכול</button>
         <button class="chip" type="button" data-filter="he" aria-pressed="false">עברית</button>
         <button class="chip" type="button" data-filter="en" aria-pressed="false">אנגלית</button>
-      </div>
-      {groups.map(({ t, videos }) => <button type="button" data-topic={t.id} data-pick={t.id} aria-pressed="false">{t.title}<small>{videos.length} סרטונים</small></button>)}
       </div>
       {groups.map(({ t, videos }) => (
         <section class="group" id={t.id} data-topic={t.id}><h2>{t.title}</h2><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></section>
