@@ -31,6 +31,19 @@ const one = (id: string, u: Unit, level: Exercise['level'], title: string, promp
 });
 const DEG = ' במעלות (דייקו לעשירית המעלה)';
 
+type P3 = [number, number, number];
+/** Coordinates of the figures of exercises 66-70, from the data of each question. */
+const boxAt = (a: number, b: number, h: number): Record<string, P3> => ({ A: [0, 0, 0], B: [a, 0, 0], C: [a, b, 0], D: [0, b, 0], "A'": [0, 0, h], "B'": [a, 0, h], "C'": [a, b, h], "D'": [0, b, h] });
+const BOX_FACES = [['A', 'B', 'C', 'D'], ["A'", "B'", "C'", "D'"], ['A', 'B', "B'", "A'"], ['B', 'C', "C'", "B'"], ['C', 'D', "D'", "C'"], ['D', 'A', "A'", "D'"]];
+const BOX66 = boxAt(6, 6 * Math.SQRT2, 6);
+const CLIMB: Record<string, P3> = { ...boxAt(4, 4, 6), E: [4, 4, 2.8] };
+const TENT: Record<string, P3> = { A: [-3, 0, 0], B: [3, 0, 0], C: [3, 12, 0], D: [-3, 12, 0], E: [0, 0, 4], F: [0, 12, 4] };
+const TENT_FACES = [['A', 'B', 'C', 'D'], ['E', 'A', 'B'], ['F', 'D', 'C'], ['E', 'B', 'C', 'F'], ['E', 'A', 'D', 'F']];
+const WALL: Record<string, P3> = { A: [0, 0, 0], B: [25, 0, 0], C: [25, 12, 0], D: [0, 12, 0], S: [9, 0, 12] };
+const WALL_FACES = [['A', 'B', 'C', 'D'], ['S', 'A', 'B'], ['S', 'B', 'C'], ['S', 'C', 'D'], ['S', 'D', 'A']];
+const PEAK: Record<string, P3> = { A: [0, 15, 0], B: [-8, 0, 0], C: [20, 0, 0], D: [0, 0, 0], S: [0, 7.5, 10] };
+const PEAK_FACES = [['A', 'B', 'C'], ['S', 'A', 'B'], ['S', 'B', 'C'], ['S', 'C', 'A']];
+
 const exercises: Exercise[] = [
   // ---------- 1. angles ----------
   {
@@ -511,5 +524,107 @@ const exercises: Exercise[] = [
   one('q68', 'L', 2, 'מקדם הנפח', r`בפירמידה ישרה הבסיס ריבוע שצלעו $a$, והזווית בין פאה צדדית לבסיס היא $\alpha$. הנפח הוא $k\,a^3\tan\alpha$. מצאו את $k$.`, num(1 / 6, r`\frac{1}{6}`, 0.002), [r`$h=\frac{a}{2}\tan\alpha$, $V=\frac{a^3\tan\alpha}{6}$.`]),
   one('q69', 'L', 2, 'גובה פאה', r`בפירמידה ישרה הבסיס ריבוע שצלעו $a$, והזווית בין פאה צדדית לבסיס היא $\alpha$. מהו הגובה של פאה צדדית?`, pick(1, r`$\frac{a}{2}\cos\alpha$`, r`$\frac{a}{2\cos\alpha}$`, r`$\frac{a}{2\sin\alpha}$`, r`$\frac{a}{2}\tan\alpha$`), [r`הגובה של הפאה הוא יתר, והניצב שליד הזווית הוא $\frac{a}{2}$.`]),
   one('q70', 'L', 3, 'מיחס שטחים לזווית', r`בפירמידה ישרה שבסיסה ריבוע, שטח הפנים גדול פי $3$ משטח הבסיס. חשבו את הזווית בין פאה צדדית לבסיס, במעלות.`, deg(60, '60'), [r`המעטפת גדולה פי $2$ מהבסיס: $\frac{1}{\cos\alpha}=2$, ולכן $\alpha=60^\circ$.`]),
+  // full bagrut-style questions on angles
+  { id: 'space-66', topic: 'space', lesson: A.angles, unit: U.A6, level: 4, title: 'אלכסון אחד, שלוש פאות',
+    stem: r`אורך האלכסון $AC'$ של התיבה $ABCDA'B'C'D'$ הוא $12$. הזווית בין $AC'$ לבסיס $ABCD$ היא $30^\circ$, והזווית בין $AC'$ לפאה $ABB'A'$ היא $45^\circ$.`,
+    figure: { kind: 'solid', alt: "תיבה ABCDA'B'C'D' והאלכסון AC'", points: BOX66, faces: BOX_FACES, segments: [{ from: 'A', to: "C'", color: 2 }], az: 35, el: 22 },
+    parts: [
+      { prompt: r`חשבו את $AB$.`, answer: num(6, '6'),
+        hints: [r`הזווית עם הבסיס נותנת את $CC'$. איזה מקצוע מאונך לפאה $ABB'A'$?`, r`הריבוע של האלכסון הוא סכום הריבועים של שלושת המקצועות.`],
+        solution: [r`$CC'$ מאונך לבסיס, ולכן ההיטל של $AC'$ על הבסיס הוא $AC$ והזווית היא $\angle C'AC=30^\circ$. מכאן $CC'=12\sin30^\circ=6$.`, r`$B'C'$ מאונך לפאה $ABB'A'$, ולכן ההיטל של $AC'$ על הפאה הוא $AB'$ והזווית היא $\angle C'AB'=45^\circ$. מכאן $B'C'=12\sin45^\circ=6\sqrt2$, וזה גם האורך של $BC$.`, r`$AB^2=144-72-36=36$, ולכן $AB=6$.`] },
+      { prompt: r`חשבו את הזווית בין $AC'$ לפאה $ADD'A'$, במעלות.`, answer: deg(30, '30'),
+        hints: [r`איזה מקצוע מאונך לפאה $ADD'A'$ ועובר דרך $C'$?`],
+        solution: [r`$D'C'$ מאונך לפאה $ADD'A'$, ולכן ההיטל של $AC'$ על הפאה הוא $AD'$ והזווית היא $\angle C'AD'$.`, r`$\sin\angle C'AD'=\frac{D'C'}{AC'}=\frac{6}{12}$, והזווית היא $30^\circ$.`] },
+      { prompt: r`הוכיחו: בכל תיבה, אם $\alpha,\beta,\gamma$ הן הזוויות של האלכסון עם שלוש פאות שנפגשות בקודקוד, אז $\sin^2\alpha+\sin^2\beta+\sin^2\gamma=1$.`, answer: { kind: 'open', display: r`\sin^2\alpha+\sin^2\beta+\sin^2\gamma=1` },
+        hints: [r`בשני הסעיפים הקודמים הסינוס היה תמיד מקצוע חלקי האלכסון. כתבו זאת עם אורכים כלליים.`],
+        solution: [r`נסמן את מקצועות התיבה ב־$x,y,z$ ואת האלכסון ב־$d$. לכל פאה יש מקצוע שמאונך לה ומגיע לקצה האלכסון.`, r`בכל אחד מהמשולשים האלכסון הוא היתר והמקצוע הוא הניצב שמול הזווית. לכן הסינוסים הם $\frac xd$, $\frac yd$, $\frac zd$.`, r`סכום הריבועים הוא $\frac{x^2+y^2+z^2}{d^2}$, והוא שווה $1$ כי $d^2=x^2+y^2+z^2$.`, r`בתיבה שלנו: $\frac14+\frac12+\frac14=1$.`] },
+      { prompt: r`חשבו את הזווית בין המישור $A'BD$ לבסיס $ABCD$,${DEG}.`, answer: deg(50.7685, '50.8'),
+        hints: [r`ישר החיתוך הוא $BD$. הורידו אליו אנך $AK$.`, r`את $AK$ מוצאים מהשטח של המשולש $ABD$.`],
+        solution: [r`נוריד $AK\perp BD$. $AA'$ מאונך לבסיס, ולפי משפט שלושת האנכים גם $A'K\perp BD$. לכן הזווית היא $\angle A'KA$.`, r`$BD=\sqrt{36+72}=6\sqrt3$, ולכן $AK=\frac{6\cdot6\sqrt2}{6\sqrt3}=2\sqrt6$.`, r`$\tan\angle A'KA=\frac{6}{2\sqrt6}\approx1.225$, ומתקבל $50.8^\circ$.`],
+        solutionFigure: { kind: 'solid', alt: "המישור A'BD והאנכים AK ו-A'K אל הישר BD", points: { ...BOX66, K: [4, 2.828, 0] }, faces: BOX_FACES, shade: [{ of: ["A'", 'B', 'D'], color: 1 }], segments: [{ from: 'B', to: 'D', color: 1 }, { from: 'A', to: 'K', color: 2 }, { from: "A'", to: 'K', color: 2 }], dots: ['K'], angles: [{ at: 'K', from: 'A', to: "A'" }], az: 8, el: 22 } },
+      { prompt: r`חשבו את הזווית החדה בין המישורים $A'BD$ ו־$C'BD$,${DEG}.`, answer: deg(78.4630, '78.5'),
+        hints: [r`מהי הזווית בין $C'BD$ לבסיס? השוו את המשולשים $ABD$ ו־$CDB$.`, r`שני המישורים עולים מהישר $BD$, אחד לכל צד.`],
+        solution: [r`המשולשים $ABD$ ו־$CDB$ חופפים, ולכן המרחק מ־$C$ ל־$BD$ שווה למרחק מ־$A$. גם הגבהים שווים, $CC'=AA'=6$. לכן גם $C'BD$ יוצר עם הבסיס $50.8^\circ$.`, r`שני המישורים נחתכים ב־$BD$ ועולים ממנו לשני צדדים מנוגדים. במישור שמאונך ל־$BD$ רואים זווית שטוחה, וממנה חסרות שתי הזוויות עם הבסיס.`, r`$180^\circ-2\cdot50.77^\circ=78.46^\circ$, כלומר $78.5^\circ$ בקירוב.`] },
+    ] },
+  { id: 'space-67', topic: 'space', lesson: A.angles, unit: U.A6, level: 4, title: 'גג של אוהל',
+    stem: r`אוהל בצורת מנסרה משולשת ישרה מונח על פאה מלבנית $ABCD$. הבסיסים של המנסרה הם המשולשים $EAB$ ו־$FDC$, ובהם $EA=EB=5$ ו־$AB=6$. אורך האוהל הוא $BC=12$.`,
+    figure: { kind: 'solid', alt: 'מנסרה משולשת ששוכבת על פאה מלבנית ABCD. הקו העליון הוא EF', points: TENT, faces: TENT_FACES, az: 62, el: 20 },
+    parts: [
+      { prompt: r`חשבו את הזווית בין פאת הגג $EBCF$ לרצפה $ABCD$,${DEG}.`, answer: deg(53.1301, '53.1'),
+        hints: [r`ישר החיתוך הוא $BC$. אילו שני ישרים מאונכים לו ב־$B$?`],
+        solution: [r`המנסרה ישרה, ולכן $BC$ מאונך למישור $EAB$, ובפרט ל־$AB$ ול־$EB$. לכן הזווית היא $\angle EBA$.`, r`נוריד גובה $EH$ במשולש $EAB$. הוא שווה שוקיים, ולכן $HB=3$ ו־$EH=\sqrt{25-9}=4$.`, r`$\tan\angle EBA=\frac43$, ומתקבל $53.1^\circ$.`] },
+      { prompt: r`מותחים חבל על הגג מ־$E$ ל־$C$. חשבו את הזווית בין $EC$ לרצפה,${DEG}.`, answer: deg(17.9202, '17.9'),
+        hints: [r`$EH$ מאונך לרצפה, כי הוא מאונך ל־$AB$ ול־$BC$.`, r`חשבו את $EC$ במשולש $EBC$, שישר זווית ב־$B$.`],
+        solution: [r`$EH\perp AB$, ו־$EH\perp BC$ כי $BC$ מאונך למישור $EAB$. לכן $EH$ מאונך לרצפה, וההיטל של $EC$ הוא $HC$. הזווית היא $\angle ECH$.`, r`במשולש $EBC$: $EC=\sqrt{25+144}=13$.`, r`$\sin\angle ECH=\frac{4}{13}$, ומתקבל $17.9^\circ$.`] },
+      { prompt: r`חשבו את הזווית בין $EC$ לדופן $EAB$,${DEG}.`, answer: deg(67.3801, '67.4'),
+        hints: [r`מאיזו נקודה בדופן יוצא אנך שמגיע ל־$C$?`],
+        solution: [r`$CB$ מאונך למישור $EAB$, ולכן ההיטל של $EC$ על הדופן הוא $EB$ והזווית היא $\angle CEB$.`, r`$\tan\angle CEB=\frac{12}{5}$, ומתקבל $67.4^\circ$.`] },
+      { prompt: r`$P$ היא נקודה על $BC$, והזווית בין $EP$ לרצפה היא $30^\circ$. חשבו את $BP$.`, answer: num(Math.sqrt(39), r`\sqrt{39}`, 0.01),
+        hints: [r`ההיטל של $EP$ הוא $HP$. חשבו אותו לפי הגובה והזווית.`, r`המשולש $HBP$ ישר זווית ב־$B$.`],
+        solution: [r`ההיטל של $EP$ על הרצפה הוא $HP$, ולכן $HP=\frac{4}{\tan30^\circ}=4\sqrt3$.`, r`במשולש $HBP$, שישר זווית ב־$B$: $BP=\sqrt{48-9}=\sqrt{39}$, בערך $6.24$.`, r`התוצאה קטנה מ־$12$, ולכן $P$ אכן על $BC$.`] },
+      { prompt: r`הוכיחו: אין נקודה $P$ על $BC$ שעבורה הזווית בין $EP$ לרצפה גדולה מהזווית שמצאתם בסעיף הראשון.`, answer: { kind: 'open', display: r`HP\ge HB\ \Rightarrow\ \tan\angle EPH\le\frac{EH}{HB}` },
+        hints: [r`הגובה $EH$ קבוע. מה קורה לזווית כש־$HP$ גדל?`],
+        solution: [r`לכל $P$ על $BC$ הזווית היא $\angle EPH$, ו־$\tan\angle EPH=\frac{EH}{HP}=\frac{4}{HP}$.`, r`$HB$ הוא האנך מ־$H$ ל־$BC$, ולכן $HP\ge HB=3$ לכל $P$ על $BC$.`, r`לכן $\tan\angle EPH\le\frac43$, והזווית אינה גדולה מ־$\angle EBA$. שוויון יש רק כש־$P=B$.`] },
+    ] },
+  { id: 'space-68', topic: 'space', lesson: A.angles, unit: U.A6, level: 4, title: 'פאה זקופה וזווית ישרה בקודקוד',
+    stem: r`בסיס הפירמידה $SABCD$ הוא מלבן, ו־$BC=12$. הפאה $SAB$ מאונכת לבסיס. נתון $SA=15$, $SB=20$ ו־$\angle ASB=90^\circ$.`,
+    figure: { kind: 'solid', alt: 'פירמידה שבסיסה מלבן ABCD והפאה SAB שלה זקופה', points: WALL, faces: WALL_FACES, shade: [{ of: ['S', 'A', 'B'], color: 1 }], az: 305, el: 22 },
+    parts: [
+      { prompt: r`חשבו את גובה הפירמידה.`, answer: num(12, '12'),
+        hints: [r`הפאה $SAB$ מאונכת לבסיס. היכן נמצא עקב הגובה?`, r`חשבו את השטח של המשולש $SAB$ בשתי דרכים.`],
+        solution: [r`המישור $SAB$ מאונך לבסיס וחותך אותו ב־$AB$. לכן הגובה $SH$ של המשולש $SAB$ מאונך לבסיס, ו־$H$ על $AB$.`, r`$AB=\sqrt{225+400}=25$. משטח המשולש: $25\cdot SH=15\cdot20$, ולכן $SH=12$.`] },
+      { prompt: r`חשבו את הזווית בין הפאה $SCD$ לבסיס, במעלות.`, answer: deg(45, '45'),
+        hints: [r`הורידו אנך מ־$H$ לצלע $CD$. מה אורכו?`],
+        solution: [r`נוריד $HK\perp CD$. לפי משפט שלושת האנכים גם $SK\perp CD$, ולכן הזווית היא $\angle SKH$.`, r`$ABCD$ מלבן ו־$H$ על $AB$, ולכן $HK=BC=12$.`, r`$\tan\angle SKH=\frac{12}{12}=1$, והזווית היא $45^\circ$.`] },
+      { prompt: r`חשבו את הזווית בין המקצוע $SC$ לבסיס,${DEG}.`, answer: deg(30.9638, '31.0'),
+        hints: [r`ההיטל של $SC$ הוא $HC$. מצאו קודם את $HB$.`],
+        solution: [r`במשולש $SHB$: $HB=\sqrt{400-144}=16$.`, r`במשולש $HBC$, שישר זווית ב־$B$: $HC=\sqrt{256+144}=20$.`, r`$\tan\angle SCH=\frac{12}{20}$, ומתקבל $31.0^\circ$.`] },
+      { prompt: r`הוכיחו שהמקצוע $SA$ מאונך לפאה $SBC$.`, answer: { kind: 'open', display: r`SA\perp SB,\quad SA\perp BC` },
+        hints: [r`צריך שני ישרים נחתכים בפאה שמאונכים ל־$SA$. אחד מהם נתון.`, r`הראו ש־$BC$ מאונך לכל המישור $SAB$.`],
+        solution: [r`$BC\perp AB$ כי $ABCD$ מלבן, ו־$BC\perp SH$ כי $SH$ מאונך לבסיס. $AB$ ו־$SH$ נחתכים, ולכן $BC$ מאונך למישור $SAB$.`, r`$SA$ נמצא במישור $SAB$, ולכן $SA\perp BC$.`, r`נתון גם $SA\perp SB$. $SB$ ו־$BC$ נחתכים בפאה $SBC$, ולכן $SA$ מאונך לפאה.`] },
+      { prompt: r`חשבו את הזווית בין אלכסון הבסיס $AC$ לפאה $SBC$,${DEG}.`, answer: deg(32.7459, '32.7'),
+        hints: [r`בסעיף הקודם מצאתם אנך מ־$A$ לפאה. היכן העקב שלו?`],
+        solution: [r`$AS$ מאונך לפאה $SBC$, ולכן ההיטל של $AC$ על הפאה הוא $SC$ והזווית היא $\angle ACS$.`, r`$AC=\sqrt{625+144}=\sqrt{769}$, בערך $27.73$.`, r`המשולש $ASC$ ישר זווית ב־$S$, ולכן $\sin\angle ACS=\frac{15}{27.73}$, ומתקבל $32.7^\circ$.`],
+        solutionFigure: { kind: 'solid', alt: 'המשולש ASC, ישר זווית ב-S', points: WALL, faces: WALL_FACES, shade: [{ of: ['S', 'B', 'C'], color: 1 }], segments: [{ from: 'A', to: 'C', color: 2 }, { from: 'S', to: 'C', color: 2 }, { from: 'A', to: 'S', color: 3 }], angles: [{ at: 'S', from: 'A', to: 'C', right: true }, { at: 'C', from: 'A', to: 'S' }], az: 305, el: 22 } },
+    ] },
+  { id: 'space-69', topic: 'space', lesson: A.angles, unit: U.A6, level: 4, title: 'נקודה שמטפסת על מקצוע',
+    stem: r`בסיס התיבה $ABCDA'B'C'D'$ הוא ריבוע שצלעו $a$, וגובהה $1.5a$. $E$ היא נקודה על המקצוע $CC'$, שונה מ־$C$. $\alpha$ היא הזווית בין $AE$ לבסיס, ו־$\beta$ היא הזווית בין המישור $EBD$ לבסיס.`,
+    figure: { kind: 'solid', alt: "תיבה שבסיסה ריבוע, נקודה E על המקצוע CC', הקטע AE והמישור EBD", points: CLIMB, faces: BOX_FACES, shade: [{ of: ['E', 'B', 'D'], color: 1 }], segments: [{ from: 'A', to: 'E', color: 2 }, { from: 'E', to: 'B', color: 1 }, { from: 'E', to: 'D', color: 1 }, { from: 'B', to: 'D', color: 1 }], dots: ['E'], az: 20, el: 20 },
+    parts: [
+      { prompt: r`הוכיחו שלכל מיקום של $E$ מתקיים $\tan\beta=2\tan\alpha$.`, answer: { kind: 'open', display: r`\tan\beta=2\tan\alpha` },
+        hints: [r`$O$ היא מפגש אלכסוני הבסיס. באילו שני משולשים $CE$ הוא ניצב?`, r`$AC=2\cdot OC$.`],
+        solution: [r`$CE$ מאונך לבסיס, ולכן ההיטל של $AE$ הוא $AC$ ו־$\tan\alpha=\frac{CE}{AC}$.`, r`$O$ מפגש האלכסונים. $OC\perp BD$ כי הבסיס ריבוע, ולפי משפט שלושת האנכים גם $OE\perp BD$. לכן $\beta=\angle EOC$ ו־$\tan\beta=\frac{CE}{OC}$.`, r`$AC=2\cdot OC$, ולכן $\tan\beta=\frac{2\cdot CE}{AC}=2\tan\alpha$.`] },
+      { prompt: r`נתון $\alpha=30^\circ$. חשבו את $\beta$,${DEG}.`, answer: deg(49.1066, '49.1'),
+        hints: [r`הציבו בקשר שהוכחתם. $\beta$ אינה $2\alpha$.`],
+        solution: [r`$\tan\beta=2\tan30^\circ=\frac{2}{\sqrt3}$, ולכן $\beta\approx49.1^\circ$.`, r`$CE=a\sqrt2\tan30^\circ\approx0.82a$, פחות מ־$1.5a$, ולכן יש נקודה כזאת על המקצוע.`] },
+      { prompt: r`$E$ זזה למקום שבו $\alpha+\beta=90^\circ$. חשבו את היחס $\frac{CE}{a}$.`, answer: num(1, '1'),
+        hints: [r`אם $\alpha+\beta=90^\circ$, אז $\tan\alpha\cdot\tan\beta=1$.`, r`הציבו את הקשר מהסעיף הראשון, ואז $AC=a\sqrt2$.`],
+        solution: [r`$\beta=90^\circ-\alpha$, ולכן $\tan\beta=\frac{1}{\tan\alpha}$. יחד עם $\tan\beta=2\tan\alpha$ מתקבל $\tan^2\alpha=\frac12$, ולכן $\tan\alpha=\frac{1}{\sqrt2}$.`, r`$AC=a\sqrt2$, ולכן $CE=a\sqrt2\cdot\frac{1}{\sqrt2}=a$. היחס הוא $1$.`] },
+      { prompt: r`עבור המיקום מהסעיף הקודם, חשבו את הזווית בין $AE$ למישור $EBD$,${DEG}.`, answer: deg(19.4712, '19.5'),
+        hints: [r`הראו ש־$BD$ מאונך למישור $AEC$. מהו אז ההיטל של $AE$ על $EBD$?`, r`הזווית $\beta$ היא זווית חיצונית במשולש $AOE$.`],
+        solution: [r`$BD\perp AC$ ו־$BD\perp CE$, ולכן $BD$ מאונך למישור $AEC$. האנך מ־$A$ לישר $OE$ נמצא במישור $AEC$, ולכן הוא מאונך גם ל־$BD$, ומכאן שהוא מאונך למישור $EBD$.`, r`עקב האנך הזה נמצא על הישר $OE$, ולכן הזווית המבוקשת היא $\angle AEO$.`, r`$\beta=\angle EOC$ היא זווית חיצונית במשולש $AOE$, ולכן $\angle AEO=\beta-\alpha$.`, r`$\tan\alpha=\frac{1}{\sqrt2}$ נותן $\alpha\approx35.26^\circ$, ו־$\beta=90^\circ-\alpha\approx54.74^\circ$. ההפרש הוא $19.5^\circ$ בקירוב.`],
+        solutionFigure: { kind: 'solid', alt: 'המשולש AOE בתוך המישור AEC', points: { ...CLIMB, E: [4, 4, 4], O: [2, 2, 0] }, faces: BOX_FACES, shade: [{ of: ['A', 'O', 'E'], color: 2 }], segments: [{ from: 'A', to: 'E', color: 2 }, { from: 'O', to: 'E', color: 1 }, { from: 'A', to: 'C', color: 2 }, { from: 'B', to: 'D', color: 1 }], dots: ['E', 'O'], angles: [{ at: 'E', from: 'A', to: 'O' }], az: 20, el: 20 } },
+    ] },
+  { id: 'space-70', topic: 'space', lesson: A.angles, unit: U.A6, level: 4, title: 'גובה מעל גובה',
+    stem: r`בסיס הפירמידה $SABC$ הוא משולש שבו $AB=17$, $AC=25$ ו־$BC=28$. $AD$ הוא הגובה לצלע $BC$. עקב הגובה של הפירמידה, $H$, נמצא על $AD$. הזווית בין $SA$ לבסיס שווה לזווית בין הפאה $SBC$ לבסיס.`,
+    figure: { kind: 'solid', alt: 'פירמידה SABC והגובה AD בבסיס', points: PEAK, faces: PEAK_FACES, segments: [{ from: 'A', to: 'D', color: 1 }], dots: ['D'], az: 292, el: 24 },
+    parts: [
+      { prompt: r`חשבו את $AD$.`, answer: num(15, '15'),
+        hints: [r`סמנו $BD=x$ וכתבו את $AD^2$ בשני המשולשים.`],
+        solution: [r`נסמן $BD=x$, ולכן $DC=28-x$. מפיתגורס בשני המשולשים: $289-x^2=625-(28-x)^2$.`, r`$(28-x)^2=784-56x+x^2$, ו־$x^2$ מצטמצם. נשאר $56x=448$ ו־$x=8$.`, r`$AD=\sqrt{289-64}=15$.`] },
+      { prompt: r`הוכיחו ש־$SA\perp BC$.`, answer: { kind: 'open', display: r`BC\perp AD,\quad BC\perp SH` },
+        hints: [r`מצאו מישור שמכיל את $SA$ ומאונך ל־$BC$.`],
+        solution: [r`$BC\perp AD$ לפי הנתון. $SH$ מאונך לבסיס, ולכן $BC\perp SH$.`, r`$AD$ ו־$SH$ נחתכים ב־$H$, ולכן $BC$ מאונך למישור $SAD$.`, r`$SA$ נמצא במישור הזה, ולכן $SA\perp BC$.`] },
+      { prompt: r`נפח הפירמידה הוא $700$. חשבו את הזווית בין הפאה $SBC$ לבסיס,${DEG}.`, answer: deg(53.1301, '53.1'),
+        hints: [r`שתי הזוויות השוות נמצאות במשולש $SAD$. מה זה אומר על $H$?`, r`את $SH$ מוצאים מהנפח.`],
+        solution: [r`$BC$ מאונך למישור $SAD$, ולכן $SD\perp BC$ והזווית של הפאה היא $\angle SDH$. הזווית של $SA$ היא $\angle SAH$.`, r`שתי הזוויות שוות, ולכן המשולש $SAD$ שווה שוקיים, $H$ אמצע $AD$ ו־$HD=7.5$.`, r`שטח הבסיס הוא $\frac{28\cdot15}{2}=210$. מהנפח: $\frac{210\cdot SH}{3}=700$, ולכן $SH=10$.`, r`$\tan\angle SDH=\frac{10}{7.5}=\frac43$, ומתקבל $53.1^\circ$.`] },
+      { prompt: r`חשבו את הזווית בין המקצוע $SB$ לבסיס,${DEG}.`, answer: deg(42.3619, '42.4'),
+        hints: [r`ההיטל הוא $HB$. באיזה משולש ישר זווית הוא נמצא?`],
+        solution: [r`ההיטל של $SB$ הוא $HB$. במשולש $HDB$, שישר זווית ב־$D$: $HB=\sqrt{7.5^2+8^2}\approx10.97$.`, r`$\tan\angle SBH=\frac{10}{10.97}$, ומתקבל $42.4^\circ$.`] },
+      { prompt: r`$E$ היא אמצע $SA$. חשבו את הזווית בין המישור $EBC$ לבסיס,${DEG}.`, answer: deg(23.9625, '24.0'),
+        hints: [r`$E$ נמצאת במישור $SAD$, ולכן גם כאן מודדים ב־$D$.`, r`איפה ההיטל של $E$ על הבסיס, ומה המרחק שלו מ־$D$?`],
+        solution: [r`$E$ במישור $SAD$, ו־$BC$ מאונך לו. לכן $ED\perp BC$ והזווית היא $\angle EDA$.`, r`יהי $G$ ההיטל של $E$ על הבסיס. $EG\parallel SH$ ו־$E$ אמצע $SA$, ולכן $EG=5$ ו־$G$ אמצע $AH$.`, r`$AG=3.75$, ולכן $GD=15-3.75=11.25$.`, r`$\tan\angle EDG=\frac{5}{11.25}=\frac49$, ומתקבל $24.0^\circ$. זה פחות מחצי הזווית של $SBC$: $E$ גם נמוכה יותר וגם רחוקה יותר מ־$BC$.`],
+        solutionFigure: { kind: 'solid', alt: 'המישור EBC, והקטעים SH ו-EG שמאונכים לבסיס', points: { ...PEAK, H: [0, 7.5, 0], E: [0, 11.25, 5], G: [0, 11.25, 0] }, faces: PEAK_FACES, shade: [{ of: ['E', 'B', 'C'], color: 1 }], segments: [{ from: 'A', to: 'D', color: 1 }, { from: 'S', to: 'H', color: 3 }, { from: 'E', to: 'G', color: 3 }, { from: 'E', to: 'D', color: 2 }, { from: 'E', to: 'B', color: 1 }, { from: 'E', to: 'C', color: 1 }], dots: ['D', 'E', 'G', 'H'], az: 292, el: 24 } },
+    ] },
 ];
 export default exercises;

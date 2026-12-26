@@ -261,4 +261,18 @@ E["u4b"] = close(inf(24, 1 / 3), 36) and close(sum(geo(24, 1 / 3, 200)[1::2]), 9
 E["u4c"] = rec(F(1), lambda v: v / (v + 2), 8) == [F(1, 2**n - 1) for n in range(1, 9)] and rec(1, lambda v: 3 * v + 4, 4) == [1, 7, 25, 79]
 t = rec(1000.0, lambda v: 1.1 * v - 150, 14); E["u4 debt"] = t[11] > 0 and 1.1 * t[11] < 150 and t[12] < 0 and close(t[6], 1500 - 500 * 1.1**6)
 
+# full questions 351-354: terms are listed and added, unknowns are solved from the original conditions
+for k in (F(1, 3), F(-2, 5)): t = geo(F(7), k, 12); assert isgeo([t[i] - t[i + 1] for i in range(11)]) and (t[1] - t[2]) / (t[0] - t[1]) == k
+A["351/0"] = True; A["351/1"] = 24 / sum(v - w for v, w in zip(geo(1, 0.4, 300), geo(1, 0.4, 301)[1:]))
+[k] = inside(576 * q - 216 * (1 - q**2)); t = geo(24, float(k), 200); assert close(sum(v * w for v, w in zip(t, t[1:])), 216); A["351/2"] = k
+A["351/3"] = least(lambda n: sum(t[i] - t[i + 1] for i in range(n)) > 23.9)
+A["352/0"] = domain(lambda v: (v - 3) / v if v else 9, lambda v: v > 3, lambda v: v > 1.5 and v != 3, lambda v: 0 < v < 3, lambda v: v < 1.5 and v != 0)
+A["352/1"] = all(close(sum(geo(v, (v - 3) / v, 900)), v * v / 3) for v in (1.7, 2, 2.5, 4, 6, 9)); [A["352/2"]] = [v for v in sp.solve(x**2 / 3 - 12, x) if abs((v - 3) / v) < 1]
+A["352/3"] = not [v for v in sp.solve(x**2 / 3 - sp.Rational(1, 2), x) if abs((v - 3) / v) < 1]; A["352/4"] = sum(geo(2, -0.5, 200)[1::2])
+[(a1, k)] = [z for z in solve(a - 30 * (1 - q), 4 * a**2 - 720 * (1 - q**2)) if abs(z[1]) < 1]; cubes = geo(float(a1), float(k), 300); assert close(sum(cubes), 30) and close(sum(4 * v * v for v in cubes), 720)
+A["353/0"] = k; A["353/1"] = sum(v**3 for v in cubes); A["353/2"] = sum(4 * v * v + v * v - w * w for v, w in zip(cubes, cubes[1:])); A["353/3"] = least(lambda n: sum(cubes[n:]) < 1)
+[(a1, k)] = [(s * a0, z * s2) for s in (1, -1) for s2 in (1, -1) for z in [F(j, 60) for j in range(1, 60)] for a0 in [24 * (1 - z)] if s * a0 / (1 - z * s2) == 8]
+A["354/0"] = k < 0; A["354/1"], A["354/2"] = k, a1; t = geo(float(a1), float(k), 300); assert close(sum(t), 8) and close(sum(map(abs, t)), 24)
+A["354/3"] = sum(t[2 * i] * t[2 * i + 1] for i in range(140)); [A["354/4"]] = [n for n in range(1, 40) if close(sum(map(abs, t[n - 1 :])), 3 / 32)]
+
 run("sequences", A, E)
