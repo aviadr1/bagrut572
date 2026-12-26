@@ -1,0 +1,72 @@
+---
+title: "המספר i והחזקות שלו"
+summary: "כל חזקה של $i$ היא אחד מארבעה מספרים. השארית בחלוקה ב־$4$ אומרת איזה."
+minutes: 6
+level: 1
+technique: "חישוב $i^n$ לפי השארית של $n$ בחלוקה ב־$4$"
+goals:
+  - "לזהות חלק ממשי וחלק מדומה"
+  - "לחשב כל חזקה של $i$, גם גבוהה או שלילית"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Definition from '../../../../components/lesson/Definition.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשמופיע שורש של מספר שלילי, או חזקה גבוהה של $i$.
+
+## הרעיון
+
+למשוואה $x^2=-1$ אין פתרון ממשי, כי ריבוע של מספר ממשי אינו שלילי. לכן מוסיפים מספר חדש.
+
+<Definition title="מספר מרוכב">
+$i$ הוא מספר המקיים $i^2=-1$. מספר מרוכב הוא $z=a+bi$, כאשר $a,b$ ממשיים. $\text{Re}(z)=a$ הוא **החלק הממשי**, ו־$\text{Im}(z)=b$ הוא **החלק המדומה**. אם $a=0$ ו־$b\neq0$, המספר **מדומה טהור**.
+</Definition>
+
+נכפול ב־$i$ שוב ושוב, ונראה שאחרי ארבעה צעדים חוזרים להתחלה:
+
+$$
+\begin{aligned}i^1&=i & i^2&=-1\\ i^3&=-i & i^4&=1\end{aligned}
+$$
+
+<Plot x={[-1.7, 1.7]} y={[-1.6, 1.6]} width={300} alt="ארבע החזקות של i על מעגל היחידה: 1 מימין, i למעלה, מינוס 1 משמאל, מינוס i למטה" caption="כל כפל ב־i הוא צעד אחד במעגל של ארבע תחנות."
+  curves={[{ x: (t) => Math.cos(t), y: (t) => Math.sin(t), t: [0, 2 * Math.PI], dash: true }]}
+  dots={[{ at: [1, 0], label: '1', dx: 14 }, { at: [0, 1], label: 'i', dx: -14 }, { at: [-1, 0], label: '−1', dx: -18 }, { at: [0, -1], label: '−i', dx: -16, dy: 18 }]} />
+
+## השיטה
+
+<Steps title="חישוב חזקה של i">
+1. מחלקים את $n$ ב־$4$ ורושמים את השארית. מספיק להסתכל על שתי הספרות האחרונות.
+2. שארית $0,1,2,3$ נותנת בהתאמה $1,\ i,\ -1,\ -i$.
+3. אם המעריך שלילי, מוסיפים לו כפולה של $4$ עד שהוא חיובי. זה מותר כי $i^4=1$.
+</Steps>
+
+## דוגמאות
+
+<Example title="חזקה גבוהה">
+$2027=4\cdot506+3$, ולכן $i^{2027}=i^3=-i$.
+</Example>
+
+<Example title="מעריך שלילי ושורש של שלילי">
+$i^{-3}=i^{-3+4}=i$.
+
+$\sqrt{-36}=\sqrt{36}\cdot\sqrt{-1}=6i$.
+</Example>
+
+<Example title="סכום של חזקות">
+חשבו את $i+i^2+i^3+\cdots+i^{31}$.
+
+<Reveal>
+ארבע חזקות עוקבות מסתכמות לאפס: $i-1-i+1=0$. ב־$31$ איברים יש $7$ רביעיות שלמות, כלומר $28$ איברים, ונשארים
+
+$$
+i-1-i=-1
+$$
+</Reveal>
+</Example>
+
+<Mistake>
+$\sqrt{-4}\cdot\sqrt{-9}$ אינו $\sqrt{36}=6$. הכלל $\sqrt a\sqrt b=\sqrt{ab}$ לא נכון לשני שליליים. קודם עוברים ל־$i$: $\ 2i\cdot3i=6i^2=-6$.
+</Mistake>

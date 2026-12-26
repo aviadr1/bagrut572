@@ -1,0 +1,99 @@
+---
+title: "חילוק בעזרת הצמוד"
+summary: "כופלים מונה ומכנה בצמוד של המכנה, והמכנה הופך למספר ממשי."
+minutes: 6
+level: 2
+technique: "הכפלה בצמוד של המכנה"
+goals:
+  - "לחשב מנה של מספרים מרוכבים"
+  - "לפתור משוואה שבה $z$ מופיע במכנה או עם מקדם מרוכב"
+---
+import GaussPlane from '../../../../components/sims/GaussPlane';
+import Definition from '../../../../components/lesson/Definition.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשיש $i$ במכנה, או כשמבודדים $z$ וצריך לחלק במקדם מרוכב.
+
+## הרעיון
+
+אי אפשר לחלק ישירות ב־$1-2i$, אבל קל לחלק במספר ממשי. לכן מחפשים כופל שמעלים את ה־$i$ מהמכנה.
+
+<Definition title="צמוד">
+הצמוד של $z=a+bi$ הוא $\overline z=a-bi$. רק הסימן של החלק המדומה מתהפך.
+</Definition>
+
+$$
+\begin{aligned}
+z\,\overline z&=(a+bi)(a-bi)\\[4pt]
+&=a^2-(bi)^2=a^2+b^2
+\end{aligned}
+$$
+
+המכפלה תמיד ממשית. היא שווה ל־$|z|^2$, כאשר $|z|=\sqrt{a^2+b^2}$ הוא המרחק של הנקודה מהראשית. בסימולציה הדליקו את הצמוד וראו את השיקוף ואת $z\overline z$.
+
+<GaussPlane client:visible initialZ={{ x: 1, y: -2 }} />
+
+## השיטה
+
+<Steps>
+1. כופלים מונה ומכנה בצמוד של המכנה.
+2. במכנה רושמים מיד $a^2+b^2$. במונה פותחים סוגריים.
+3. מחלקים כל אחד מהחלקים במכנה הממשי.
+4. בודקים: התוצאה כפול המכנה צריכה לתת את המונה.
+</Steps>
+
+## דוגמאות
+
+<Example title="מנה">
+$$
+\begin{aligned}
+\frac{4+7i}{1-2i}&=\frac{(4+7i)(1+2i)}{1^2+2^2}\\[4pt]
+&=\frac{4+8i+7i-14}{5}\\[4pt]
+&=\frac{-10+15i}5\\[4pt]
+&=-2+3i
+\end{aligned}
+$$
+</Example>
+
+<Example title="חילוק ב־i">
+כשהמכנה הוא $i$ בלבד, זכרו ש־$\frac1i=-i$:
+
+$$
+\begin{aligned}
+\frac{3-8i}{i}&=-i(3-8i)\\[4pt]
+&=-3i+8i^2\\[4pt]
+&=-8-3i
+\end{aligned}
+$$
+</Example>
+
+<Example title="נעלם במכנה">
+פתרו: $\dfrac{z+3}{z-1}=2i$.
+
+<Reveal>
+$z\ne1$. כופלים במכנה ומרכזים את $z$:
+
+$$
+\begin{aligned}
+z+3&=2iz-2i\\[4pt]
+\Rightarrow\ z(1-2i)&=-3-2i
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+z&=\frac{-3-2i}{1-2i}\\[4pt]
+&=\frac{(-3-2i)(1+2i)}5\\[4pt]
+&=\frac{-3-6i-2i+4}5\\[4pt]
+&=\frac{1-8i}5
+\end{aligned}
+$$
+</Reveal>
+</Example>
+
+<Mistake>
+לא מספיק לכפול רק את המכנה. כופלים את **כל** השבר ב־$\dfrac{\overline w}{\overline w}$, כלומר ב־$1$. וגם: המכנה הוא $a^2+b^2$ עם פלוס, לא $a^2-b^2$.
+</Mistake>

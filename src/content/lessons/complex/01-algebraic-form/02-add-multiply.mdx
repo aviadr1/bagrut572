@@ -1,0 +1,84 @@
+---
+title: "חיבור, חיסור וכפל"
+summary: "עובדים כמו עם ביטוי ב־$x$, ובכל פעם שמופיע $i^2$ כותבים $-1$."
+minutes: 5
+level: 1
+technique: "פתיחת סוגריים והחלפת $i^2$ ב־$-1$"
+goals:
+  - "לחבר, לחסר ולכפול מספרים מרוכבים"
+  - "לחשב חזקות קטנות בלי טעויות סימן"
+---
+import GaussPlane from '../../../../components/sims/GaussPlane';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** בכל תרגיל עם $a+bi$. הפעולות האלה הן הבסיס לכל השאר.
+
+## הרעיון
+
+מספר מרוכב הוא נקודה במישור: $a$ על הציר האופקי ו־$b$ על האנכי. חיבור מתבצע בכל ציר בנפרד, כמו איסוף איברים דומים. גררו את $z$ ועקבו אחרי $a$ ואחרי $b$.
+
+<GaussPlane client:visible />
+
+## השיטה
+
+<Steps>
+1. **חיבור וחיסור:** ממשי עם ממשי, מדומה עם מדומה.
+2. **כפל:** פותחים סוגריים ומקבלים ארבע מכפלות.
+3. מחליפים $i^2$ ב־$-1$. האיבר הזה עובר לחלק הממשי ומחליף סימן.
+4. מסדרים לצורה $a+bi$.
+</Steps>
+
+## דוגמאות
+
+<Example title="סכום ומכפלה">
+$$
+\begin{aligned}
+&(3+2i)+(1-5i)\\[4pt]
+&=4-3i
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+&(3+2i)(1-5i)\\[4pt]
+&=3-15i+2i-10i^2\\[4pt]
+&=3-13i+10=13-13i
+\end{aligned}
+$$
+</Example>
+
+<Example title="ריבוע של סכום">
+נוסחאות הכפל המקוצר נכונות גם כאן:
+
+$$
+\begin{aligned}
+(4-3i)^2&=16-24i+9i^2\\[4pt]
+&=7-24i
+\end{aligned}
+$$
+</Example>
+
+<Example title="בומבלי צדק?">
+בדקו ש־$(2+i)^3=2+11i$.
+
+<Reveal>
+קודם ריבוע: $(2+i)^2=4+4i-1=3+4i$. עכשיו כופלים שוב:
+
+$$
+\begin{aligned}
+&(3+4i)(2+i)\\[4pt]
+&=6+3i+8i+4i^2\\[4pt]
+&=2+11i
+\end{aligned}
+$$
+
+חזקה רביעית מחשבים כריבוע של ריבוע. זה קצר יותר משלושה כפלים.
+</Reveal>
+</Example>
+
+<Mistake>
+$(a+bi)^2$ אינו $a^2+b^2$ וגם אינו $a^2-b^2$. חסר האיבר האמצעי: $(a+bi)^2=a^2-b^2+2abi$.
+</Mistake>

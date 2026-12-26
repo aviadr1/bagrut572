@@ -1,0 +1,81 @@
+---
+title: "שילוב: תכונות הצמוד והוכחות"
+summary: "שאלות שבהן צריך לבחור לבד את הכלי: חילוק, צמוד, השוואת חלקים או שורש."
+minutes: 8
+level: 3
+technique: "בחירת הכלי המתאים ושימוש ב־$z\\overline z=|z|^2$ בהוכחות"
+goals:
+  - "לשלב את כל הפעולות בשאלה אחת"
+  - "להוכיח שביטוי הוא ממשי או מדומה טהור"
+---
+import GaussPlane from '../../../../components/sims/GaussPlane';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** בסעיפי ההוכחה, ובשאלות שבהן $z$ לא נתון במפורש אלא רק תכונה שלו.
+
+## הרעיון
+
+<Theorem title="הצמוד עובר דרך כל פעולה">
+$$
+\begin{aligned}
+\overline{z+w}&=\overline z+\overline w\\[4pt]
+\overline{zw}&=\overline z\cdot\overline w,\qquad\overline{\left(\tfrac zw\right)}=\tfrac{\overline z}{\overline w}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+z\overline z&=|z|^2\\[4pt]
+z+\overline z&=2\,\text{Re}(z)\\[4pt]
+z-\overline z&=2i\,\text{Im}(z)
+\end{aligned}
+$$
+</Theorem>
+
+מכאן שני מבחנים: $w$ ממשי אם ורק אם $\overline w=w$. $\ w$ מדומה טהור או אפס אם ורק אם $\overline w=-w$.
+
+גררו את $z$ אל מעגל היחידה, הדליקו את $\frac1z$, וראו שהוא מתלכד עם הצמוד.
+
+<GaussPlane client:visible initialZ={{ x: 0, y: 1 }} />
+
+## השיטה
+
+<Steps title="איזה כלי לבחור?">
+1. רק $z$, בלי צמוד ובלי ריבוע: [מבודדים ומחלקים](/lessons/complex/01-algebraic-form/03-division/).
+2. מופיע $\overline z$: [מציבים ומשווים חלקים](/lessons/complex/01-algebraic-form/04-equate-parts/).
+3. מופיע $z^2=w$: [שלוש משוואות](/lessons/complex/01-algebraic-form/05-square-root/).
+4. ״הוכיחו שממשי״ או ״מדומה״: מחשבים את הצמוד של הביטוי. אם $|z|=1$, מציבים $\overline z=\frac1z$.
+</Steps>
+
+## דוגמאות
+
+<Example title="שימוש ישיר בתכונות">
+נתון $z\overline z=20$ ו־$z-\overline z=8i$, ו־$z$ ברביע הראשון. מצאו את $z$.
+
+$2b=8$, ולכן $b=4$. $\ a^2+16=20$, ולכן $a=2$ ו־$z=2+4i$.
+</Example>
+
+<Example title="הוכחה עם צמוד">
+נתון $|z|=1$ ו־$z\neq-1$. הוכיחו ש־$w=\dfrac{z-1}{z+1}$ מדומה טהור או אפס.
+
+<Reveal>
+מ־$z\overline z=1$ נובע $\overline z=\frac1z$. לכן
+
+$$
+\begin{aligned}
+\overline w&=\frac{\overline z-1}{\overline z+1}=\frac{\frac1z-1}{\frac1z+1}=\frac{1-z}{1+z}\\[4pt]
+&=-w
+\end{aligned}
+$$
+
+וזה בדיוק המבחן. למשל, עבור $z=i$ מתקבל $w=i$.
+</Reveal>
+</Example>
+
+<Mistake>
+$|z|^2$ אינו $z^2$. הראשון הוא $z\overline z$ ותמיד ממשי, השני בדרך כלל לא. עבור $z=1+i$: $|z|^2=2$ אבל $z^2=2i$.
+</Mistake>

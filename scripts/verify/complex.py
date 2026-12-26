@@ -47,7 +47,7 @@ def on_rays(g, c, far=1e3, n=72):  # points of g=0 on rays from an inside point 
     return out
 
 z, w = 4 - 3j, -2 + 5j
-A["01/0"], A["01/1"], A["01/2"] = z + 2 * w, z * w, abs(z)
+A["01/0"], A["01/1"] = z + 2 * w, z * w
 A["02/0"] = 1j**58; A["02/1"] = sum(1j**k for k in range(1, 11))
 A["03/0"] = (7 - 1j) / (3 + 1j)
 A["04/0"] = linsolve(lambda z: 3 * z - 2 * complex(z).conjugate() - 4 - 15j)
@@ -113,6 +113,30 @@ A["46/0"] = which([lambda x, y: y * y - 12 * x, lambda x, y: y * y - 6 * x, lamb
 A["46/1"] = complex(3, bis(lambda y: abs(1j * y) - 6, 0, 50))
 A = {k: (complex(round(v.real, 9), round(v.imag, 9)) if isinstance(v, complex) else v) for k, v in A.items()}
 
+# ---------- unit exercises: <lesson><unit><item> ----------
+def V(n, *vals):
+    for i, v in enumerate(vals): A[f"{n}/{i}"] = complex(round(v.real, 9), round(v.imag, 9)) if isinstance(v, complex) else v
+def ch(*truths):  # index of the only true option
+    t = [bool(x) for x in truths]; assert sum(t) == 1, t
+    return t.index(True)
+first = lambda cond, start=1: next(n for n in count(start) if cond(n))
+conj = lambda z: complex(z).conjugate()
+sqr = lambda w: max(nth(2, w), key=lambda z: z.real)  # square root with positive real part
+V(1101, 1j**27); V(1102, 3 * 1j**8 - 2 * 1j**13); V(1103, 1 / 1j**5); V(1104, (7j) * (2j)); V(1105, 1j**(4 * 7 + 2) + 3 * 1j**(8 * 7)); V(1106, first(lambda n: close(1j**(n % 4), -1j), 51))
+V(1151, ch(*[close(1j**103, v) for v in (1j, -1, -1j, 1)])); V(1152, sum(1j**k for k in range(12, 16))); V(1153, (5 - 8j).imag); V(1154, (3j)**2 * 1j**2)
+V(1201, (5 - 2j) - (3 - 7j)); V(1202, (2 - 3j)**2); V(1203, 1j * (1 + 2j) * (3 - 1j)); V(1204, (1 + 1j)**3); V(1205, (2 - 1j)**4); z = 2 + 1j; V(1206, z * z - 4 * z + 20)
+V(1251, (3 + 1j) * (2 - 5j)); V(1252, ch(*[close((1 - 1j)**2, v) for v in (2, -2j, 0, 2 - 2j)])); V(1253, ((4 + 1j) * (1 + 3j)).imag); V(1254, 1 + 4j - 2 * (3 - 1j))
+V(1301, 10 / (1 + 3j)); V(1302, (5 + 1j) / 1j); V(1303, (3 + 4j) / (2 - 1j)); V(1304, linsolve(lambda z: (2 + 1j) * z - 5 - 10j)); V(1305, 1 / (1 + 2j) + 1 / (1 - 2j)); V(1306, ((1 + 1j) / (1 - 1j))**2026); V(1307, linsolve(lambda z: z + 1 - 1j * (z - 1)))
+V(1351, (6 - 2j) / (1 + 1j)); V(1352, abs(-3 + 7j)**2); V(1353, ch(False, real((4 - 5j)**2), real((4 - 5j) * (-4 + 5j)), real((4 - 5j) * (4 + 5j)))); V(1354, 1 / 2j)
+V(1401, (5 - 2) + (3 + 1)); V(1402, float(np.linalg.solve([[2, -1], [1, 3]], [1, 11])[0])); V(1403, linsolve(lambda z: z + 2 * conj(z) - 9 + 4j)); V(1404, one(range(-99, 99), lambda m: imag(complex(m * m - 9, m - 3)))); V(1405, linsolve(lambda z: 1j * z + 2 * conj(z) - 5 - 1j)); V(1406, one(range(-99, 99), lambda k: real((k + 2j) * (3 - 1j))))
+z = 1.3 + 0.7j; V(1451, 4 / 2); V(1452, (8 + 6j) / 2); V(1453, ch(*[real(v) for v in (z - conj(z), z * conj(z), 1j * z, z * z)])); V(1454, one(range(-99, 99), lambda m: real(complex(m - 5, m + 1))))
+V(1501, one(nth(2, -16), lambda z: z.imag > 0)); V(1502, sqr(3 + 4j)); V(1503, sqr(21 - 20j)); V(1504, sqr(8j)); V(1505, sqr(2 + 2 * s3 * 1j)); V(1506, one([1 + u for u in nth(2, -7 + 24j)], lambda z: z.real > 0))
+V(1551, sqr(-7 - 24j)); V(1552, one(nth(2, (4 - 1j)**2), lambda z: z.real < 0)); z = sqr(-5 - 12j); V(1553, z.real * z.imag); V(1554, abs(sqr(9 - 40j))**2)
+V(1601, ((3 + 1j) / (1 - 1j))**2); V(1602, one(roots(1, -6, 25), lambda z: z.imag < 0)); z = 2 + 1j; V(1603, all(real((cis(t) * 3)**2 + conj(cis(t) * 3)**2) for t in range(360)), z / conj(z) + conj(z) / z)
+w = sqr(-8 + 6j); z = w / (1 - 1j); V(1604, w, z, first(lambda n: real((w / z)**n)), first(lambda k: real(z + k / z)))
+V(1651, (4 - 2j) / (1 + 1j)); V(1652, one(range(-99, 99), lambda t: real((t + 2j) / (1 + 1j)))); V(1653, 1j**15 * (2 - 3j)); z = cis(37); V(1654, ch(*[close(1 / z, v) for v in (z, -z, conj(z), 1)]))
+#NEW#
+
 # lesson facts
 inn = lambda zs, *want: len(zs) == len(want) and all(any(abs(z - w) < 1e-6 for z in zs) for w in want)
 E["01 bombelli"] = (2 + 1j) ** 3 == 2 + 11j and 4**3 == 15 * 4 + 4
@@ -152,4 +176,11 @@ E["07 ex4"] = all(close(abs(z - 3) + abs(z + 3), 10) for z in (complex(5 * c_(t)
 E["07 ex5"] = all(imag((z - 4) / z) for z in (2 + 2 * cis(t) for t in range(1, 360) if t != 180))
 E["07 ex6-7"] = all(close(abs(2 * 3 * cis(t) + 1 - 1j - (1 - 1j)), 6) for t in range(360)) and all(close(abs(z) ** 2 + 4 * z.real, 5) for z in (-2 + 3 * cis(t) for t in range(360)))
 E["07 quiz"] = all((abs(complex(x, y) - 1) < abs(complex(x, y) - 5)) == (x < 3) for x in range(-9, 9) for y in range(-9, 9))
+E["u11"] = close(sum(1j**k for k in range(1, 32)), -1) and close(1j**-3, 1j)
+E["u12"] = (4 - 3j)**2 == 7 - 24j and (2 + 1j)**3 == 2 + 11j
+E["u13"] = close((3 - 8j) / 1j, -8 - 3j) and close(linsolve(lambda z: z + 3 - 2j * (z - 1)), (1 - 8j) / 5)
+E["u14"] = [k for k in range(-50, 50) if imag(complex(k * k - 4, k + 2))] == [2] and (6 - 3j) * (2 + 1j) == 15
+E["u15"] = (1 - 3j)**2 == -8 - 6j and inn([u - 1j for u in nth(2, 24 - 10j)], 5 - 2j, -5)
+E["u16"] = (2 + 4j) * (2 - 4j) == 20 and close(1j, (1j - 1) / (1j + 1))
+#FACTS#
 run("complex", A, E)

@@ -1,44 +1,55 @@
-import type { Answer, Exercise } from '../types';
+import type { Answer, Exercise, Part } from '../types';
 const r = String.raw;
 const num = (value: number, display = String(value), tol?: number): Answer => ({ kind: 'number', value, display, tol });
 const cx = (re: number, im: number, display: string): Answer => ({ kind: 'complex', re, im, display });
 const pick = (correct: number, ...options: string[]): Answer => ({ kind: 'choice', options, correct });
 const open = (display: string): Answer => ({ kind: 'open', display });
 const topic = 'complex' as const;
+/** Units by lesson number. Exercise 3204 is lesson 3, unit 2, item 04; items from 51 are quiz. */
+const UNITS: Record<number, string[]> = {
+  1: ['01-powers-of-i', '02-add-multiply', '03-division', '04-equate-parts', '05-square-root', '06-combined'].map((u) => `complex/01-algebraic-form/${u}`),
+};
+const unitOf = (n: number) => UNITS[Math.floor(n / 1000)]![Math.floor((n % 1000) / 100) - 1]!;
+const part = (prompt: string, answer: Answer, hints: string | string[], ...solution: string[]): Part => ({ prompt, answer, hints: [hints].flat(), solution });
+const multi = (n: number, level: Exercise['level'], title: string, stem: string | undefined, ...parts: Part[]): Exercise => {
+  const unit = unitOf(n);
+  return { id: `complex-${n}`, topic, lesson: unit.split('/').slice(0, 2).join('/'), unit, use: n % 100 > 50 ? 'quiz' : 'practice', level, title, stem, parts };
+};
+const one = (n: number, level: Exercise['level'], title: string, prompt: string, answer: Answer, hints: string | string[], ...solution: string[]) =>
+  multi(n, level, title, undefined, part(prompt, answer, hints, ...solution));
 const s2 = Math.SQRT2, s3 = Math.sqrt(3);
 
-export default [
+const items: Exercise[] = [
   // ---------- 01-algebraic-form ----------
   {
-    id: 'complex-01', topic, lesson: 'complex/01-algebraic-form', level: 1, title: 'פעולות בסיסיות',
+    id: 'complex-01', topic, lesson: 'complex/01-algebraic-form', unit: 'complex/01-algebraic-form/02-add-multiply', level: 1, title: 'פעולות בסיסיות',
     stem: r`נתונים $z=4-3i$ ו־$w=-2+5i$.`,
     parts: [
       { prompt: r`חשבו את $z+2w$.`, answer: cx(0, 7, '7i'), hints: [r`$2w=-4+10i$.`], solution: [r`$z+2w=4-3i-4+10i=7i$.`] },
       { prompt: r`חשבו את $z\cdot w$.`, answer: cx(7, 26, '7+26i'), hints: [r`פתחו סוגריים, ארבע מכפלות.`, r`$-15i^2=+15$.`], solution: [r`$(4-3i)(-2+5i)=-8+20i+6i-15i^2$.`, r`$i^2=-1$, ולכן $-15i^2=15$, והתוצאה $7+26i$.`] },
-      { prompt: r`חשבו את $|z|$.`, answer: num(5), hints: [r`$|a+bi|=\sqrt{a^2+b^2}$.`], solution: [r`$|z|=\sqrt{4^2+(-3)^2}=\sqrt{25}=5$.`] },
     ],
   },
   {
-    id: 'complex-02', topic, lesson: 'complex/01-algebraic-form', level: 1, title: 'חזקות של i',
+    id: 'complex-02', topic, lesson: 'complex/01-algebraic-form', unit: 'complex/01-algebraic-form/01-powers-of-i', level: 1, title: 'חזקות של i',
     parts: [
       { prompt: r`חשבו את $i^{58}$.`, answer: num(-1), hints: [r`מה השארית של $58$ בחלוקה ב־$4$?`], solution: [r`$58=4\cdot14+2$, ולכן $i^{58}=i^2=-1$.`] },
       { prompt: r`חשבו את $i+i^2+i^3+\cdots+i^{10}$.`, answer: cx(-1, 1, '-1+i'), hints: [r`מהו הסכום של ארבע חזקות עוקבות?`, r`$i-1-i+1=0$.`], solution: [r`כל ארבע חזקות עוקבות מסתכמות ל־$0$, ולכן שמונה הראשונות נותנות $0$.`, r`נשארים $i^9+i^{10}=i+i^2=-1+i$.`] },
     ],
   },
   {
-    id: 'complex-03', topic, lesson: 'complex/01-algebraic-form', level: 1, title: 'חילוק',
+    id: 'complex-03', topic, lesson: 'complex/01-algebraic-form', unit: 'complex/01-algebraic-form/03-division', level: 1, title: 'חילוק',
     parts: [{ prompt: r`חשבו את $\dfrac{7-i}{3+i}$.`, answer: cx(2, -1, '2-i'), hints: [r`הכפילו מונה ומכנה בצמוד של המכנה, $3-i$.`], solution: [r`$\dfrac{(7-i)(3-i)}{(3+i)(3-i)}=\dfrac{21-7i-3i+i^2}{10}$.`, r`$=\dfrac{20-10i}{10}=2-i$.`, r`בדיקה: $(2-i)(3+i)=6+2i-3i+1=7-i$.`] }],
   },
   {
-    id: 'complex-04', topic, lesson: 'complex/01-algebraic-form', level: 2, title: 'משוואה עם צמוד',
+    id: 'complex-04', topic, lesson: 'complex/01-algebraic-form', unit: 'complex/01-algebraic-form/04-equate-parts', level: 2, title: 'משוואה עם צמוד',
     parts: [{ prompt: r`פתרו: $3z-2\overline z=4+15i$.`, answer: cx(4, 3, '4+3i'), hints: [r`הציבו $z=a+bi$, $\overline z=a-bi$.`, r`השוו חלקים ממשיים ומדומים בנפרד.`], solution: [r`$3a+3bi-2a+2bi=a+5bi$.`, r`$a=4$ ו־$5b=15$, כלומר $b=3$.`, r`$z=4+3i$.`] }],
   },
   {
-    id: 'complex-05', topic, lesson: 'complex/01-algebraic-form', level: 2, title: 'שורש ריבועי',
+    id: 'complex-05', topic, lesson: 'complex/01-algebraic-form', unit: 'complex/01-algebraic-form/05-square-root', level: 2, title: 'שורש ריבועי',
     parts: [{ prompt: r`למשוואה $z^2=-15-8i$ יש שני פתרונות. מצאו את זה שהחלק הממשי שלו חיובי.`, answer: cx(1, -4, '1-4i'), hints: [r`$a^2-b^2=-15$, $2ab=-8$.`, r`משוואה נוספת: $a^2+b^2=|-15-8i|=17$.`], solution: [r`מחיבור: $2a^2=2$, $a^2=1$, ולכן $b^2=16$.`, r`$ab=-4<0$, ולכן הסימנים הפוכים: $1-4i$ או $-1+4i$.`, r`החלק הממשי חיובי: $z=1-4i$.`] }],
   },
   {
-    id: 'complex-06', topic, lesson: 'complex/01-algebraic-form', level: 3, title: 'ממשי או מדומה, עם פרמטר',
+    id: 'complex-06', topic, lesson: 'complex/01-algebraic-form', unit: 'complex/01-algebraic-form/06-combined', level: 3, title: 'ממשי או מדומה, עם פרמטר',
     stem: r`נתון $w=\dfrac{m+6i}{2-3i}$, כאשר $m$ ממשי.`,
     parts: [
       { prompt: r`עבור איזה $m$ המספר $w$ ממשי?`, answer: num(-4), hints: [r`הביאו את $w$ לצורה $a+bi$.`, r`המונה אחרי הכפלה בצמוד: $(2m-18)+(3m+12)i$.`], solution: [r`$w=\dfrac{(m+6i)(2+3i)}{13}=\dfrac{(2m-18)+(3m+12)i}{13}$.`, r`$w$ ממשי כאשר $3m+12=0$, כלומר $m=-4$.`] },
@@ -47,7 +58,7 @@ export default [
     ],
   },
   {
-    id: 'complex-07', topic, lesson: 'complex/01-algebraic-form', level: 3, title: 'על מעגל היחידה',
+    id: 'complex-07', topic, lesson: 'complex/01-algebraic-form', unit: 'complex/01-algebraic-form/06-combined', level: 3, title: 'על מעגל היחידה',
     stem: r`$z$ הוא מספר מרוכב המקיים $|z|=1$.`,
     parts: [
       { prompt: r`הוכיחו ש־$z+\dfrac1z$ הוא מספר ממשי.`, answer: open(r`z+\frac1z=z+\overline z=2\,\text{Re}(z)`), hints: [r`$z\overline z=|z|^2=1$. מה זה אומר על $\dfrac1z$?`], solution: [r`$z\overline z=|z|^2=1$, ו־$z\ne0$, ולכן $\dfrac1z=\overline z$.`, r`$z+\dfrac1z=z+\overline z=2\,\text{Re}(z)$, וזה מספר ממשי.`] },
@@ -364,4 +375,74 @@ export default [
       { prompt: r`מצאו את $z$ על המקום הגאומטרי, ברביע הראשון, שעבורו $|z-3|=6$.`, answer: cx(3, 6, '3+6i'), hints: [r`לפי המשוואה הנתונה, $\text{Re}(z)+3=6$.`], solution: [r`$x+3=6\Rightarrow x=3$.`, r`$y^2=36$ ו־$y>0$, ולכן $z=3+6i$.`] },
     ],
   },
-] as Exercise[];
+  // ---------- lesson 01-algebraic-form: units ----------
+  one(1101, 1, 'חזקה אחת', r`חשבו את $i^{27}$.`, cx(0, -1, '-i'), r`מה השארית של $27$ בחלוקה ב־$4$?`, r`$27=4\cdot6+3$, ולכן $i^{27}=i^3=-i$.`),
+  one(1102, 1, 'שתי חזקות', r`חשבו את $3i^8-2i^{13}$.`, cx(3, -2, '3-2i'), r`$8$ מתחלק ב־$4$, ולכן $i^8=1$.`, r`$i^8=1$, $i^{13}=i^{12}\cdot i=i$.`, r`$3\cdot1-2\cdot i=3-2i$.`),
+  one(1103, 2, 'מעריך שלילי', r`חשבו את $i^{-5}$.`, cx(0, -1, '-i'), r`הוסיפו למעריך כפולה של $4$.`, r`$i^{-5}=i^{-5+8}=i^3=-i$.`),
+  one(1104, 2, 'שורשים של שליליים', r`חשבו את $\sqrt{-49}\cdot\sqrt{-4}$.`, num(-14), r`עברו קודם ל־$i$ בכל שורש בנפרד.`, r`$7i\cdot2i=14i^2=-14$.`),
+  one(1105, 3, 'מעריך עם פרמטר', r`$n$ הוא מספר טבעי. חשבו את $i^{4n+2}+3i^{8n}$.`, num(2), r`$i^{4n}=(i^4)^n$.`, r`$i^{4n+2}=(i^4)^n\cdot i^2=-1$, ו־$i^{8n}=(i^4)^{2n}=1$.`, r`$-1+3=2$.`),
+  one(1106, 3, 'מוצאים את המעריך', r`מהו המספר הטבעי הקטן ביותר $n$, הגדול מ־$50$, שעבורו $i^n=-i$?`, num(51), r`צריך שארית $3$ בחלוקה ב־$4$.`, r`$i^n=-i$ כאשר $n=4k+3$.`, r`$51=4\cdot12+3$, ולכן $n=51$.`),
+  one(1151, 1, 'חזקה של i', r`למה שווה $i^{103}$?`, pick(2, '$i$', '$-1$', '$-i$', '$1$'), r`הסתכלו על השארית של $103$ בחלוקה ב־$4$.`, r`$103=4\cdot25+3$, ולכן $i^{103}=i^3=-i$.`),
+  one(1152, 1, 'ארבע חזקות עוקבות', r`חשבו את $i^{12}+i^{13}+i^{14}+i^{15}$.`, num(0), r`$i^{12}=1$. מה שלוש החזקות הבאות?`, r`$1+i-1-i=0$.`),
+  one(1153, 1, 'חלק מדומה', r`מהו $\text{Im}(5-8i)$?`, num(-8), r`החלק המדומה הוא מספר ממשי, בלי $i$.`, r`$5-8i=5+(-8)i$, ולכן החלק המדומה הוא $-8$.`),
+  one(1154, 2, 'שורש, ריבוע וחזקה', r`חשבו את $(\sqrt{-9})^2\cdot i^2$.`, num(9), r`$\sqrt{-9}=3i$.`, r`$(3i)^2=-9$ ו־$i^2=-1$, ולכן המכפלה היא $9$.`),
+  one(1201, 1, 'חיסור', r`חשבו את $(5-2i)-(3-7i)$.`, cx(2, 5, '2+5i'), r`המינוס פועל על שני האיברים בסוגריים.`, r`$5-2i-3+7i=2+5i$.`),
+  one(1202, 1, 'ריבוע', r`חשבו את $(2-3i)^2$.`, cx(-5, -12, '-5-12i'), r`$(a-b)^2=a^2-2ab+b^2$.`, r`$4-12i+9i^2=4-12i-9=-5-12i$.`),
+  one(1203, 2, 'מכפלה של שלושה', r`חשבו את $i(1+2i)(3-i)$.`, cx(-5, 5, '-5+5i'), r`כפלו קודם את שני הסוגריים.`, r`$(1+2i)(3-i)=3-i+6i-2i^2=5+5i$.`, r`$i(5+5i)=5i-5=-5+5i$.`),
+  one(1204, 2, 'חזקה שלישית', r`חשבו את $(1+i)^3$.`, cx(-2, 2, '-2+2i'), r`$(1+i)^2=2i$.`, r`$(1+i)^2=1+2i-1=2i$.`, r`$2i(1+i)=2i-2=-2+2i$.`),
+  one(1205, 3, 'חזקה רביעית', r`חשבו את $(2-i)^4$.`, cx(-7, -24, '-7-24i'), r`ריבוע של ריבוע.`, r`$(2-i)^2=4-4i-1=3-4i$.`, r`$(3-4i)^2=9-24i-16=-7-24i$.`),
+  one(1206, 3, 'הצבה בביטוי', r`חשבו את ערך הביטוי $z^2-4z+20$ עבור $z=2+i$.`, num(15), r`חשבו קודם את $z^2$.`, r`$z^2=3+4i$, $\ -4z=-8-4i$.`, r`$3+4i-8-4i+20=15$.`),
+  one(1251, 1, 'מכפלה', r`חשבו את $(3+i)(2-5i)$.`, cx(11, -13, '11-13i'), r`ארבע מכפלות, ו־$-5i^2=5$.`, r`$6-15i+2i-5i^2=11-13i$.`),
+  one(1252, 1, 'ריבוע מוכר', r`למה שווה $(1-i)^2$?`, pick(1, '$2$', '$-2i$', '$0$', '$2-2i$'), r`אל תשכחו את האיבר האמצעי.`, r`$1-2i+i^2=1-2i-1=-2i$.`),
+  one(1253, 2, 'רק החלק המדומה', r`מהו החלק המדומה של $(4+i)(1+3i)$?`, num(13), r`רק שתיים מארבע המכפלות תורמות לחלק המדומה.`, r`$4\cdot3i+i\cdot1=13i$, ולכן החלק המדומה הוא $13$.`),
+  one(1254, 1, 'צירוף', r`נתונים $z=1+4i$ ו־$w=3-i$. חשבו את $z-2w$.`, cx(-5, 6, '-5+6i'), r`$2w=6-2i$.`, r`$1+4i-6+2i=-5+6i$.`),
+  one(1301, 1, 'מונה ממשי', r`חשבו את $\dfrac{10}{1+3i}$.`, cx(1, -3, '1-3i'), r`הצמוד של המכנה הוא $1-3i$.`, r`$\dfrac{10(1-3i)}{1+9}=1-3i$.`),
+  one(1302, 1, 'חילוק ב־i', r`חשבו את $\dfrac{5+i}{i}$.`, cx(1, -5, '1-5i'), r`$\dfrac1i=-i$.`, r`$-i(5+i)=-5i-i^2=1-5i$.`),
+  one(1303, 2, 'תוצאה שאינה שלמה', r`חשבו את $\dfrac{3+4i}{2-i}$.`, cx(0.4, 2.2, r`\frac{2}{5}+\frac{11}{5}i`), r`הכפילו ב־$2+i$. המכנה הוא $5$.`, r`$(3+4i)(2+i)=6+3i+8i-4=2+11i$.`, r`התוצאה: $\dfrac25+\dfrac{11}5i$.`),
+  one(1304, 2, 'משוואה עם מקדם מרוכב', r`פתרו: $(2+i)z=5+10i$.`, cx(4, 3, '4+3i'), r`$z=\dfrac{5+10i}{2+i}$.`, r`$z=\dfrac{(5+10i)(2-i)}5=(1+2i)(2-i)$.`, r`$=2-i+4i+2=4+3i$.`),
+  one(1305, 3, 'סכום של הופכיים', r`חשבו את $\dfrac1{1+2i}+\dfrac1{1-2i}$.`, num(0.4, r`\frac{2}{5}`), r`המכנה המשותף הוא מכפלה של מספר בצמוד שלו.`, r`$\dfrac{(1-2i)+(1+2i)}{(1+2i)(1-2i)}=\dfrac25$.`),
+  one(1306, 3, 'מנה בחזקה גבוהה', r`חשבו את $\left(\dfrac{1+i}{1-i}\right)^{2026}$.`, num(-1), r`פשטו קודם את השבר.`, r`$\dfrac{1+i}{1-i}=\dfrac{(1+i)^2}2=\dfrac{2i}2=i$.`, r`$2026=4\cdot506+2$, ולכן $i^{2026}=-1$.`),
+  one(1307, 3, 'נעלם במונה ובמכנה', r`פתרו: $\dfrac{z+1}{z-1}=i$.`, cx(0, -1, '-i'), r`כפלו ב־$z-1$ והעבירו את $z$ לאגף אחד.`, r`$z+1=iz-i\Rightarrow z(1-i)=-1-i$.`, r`$z=-\dfrac{1+i}{1-i}=-i$.`),
+  one(1351, 1, 'מנה', r`חשבו את $\dfrac{6-2i}{1+i}$.`, cx(2, -4, '2-4i'), r`הכפילו מונה ומכנה ב־$1-i$.`, r`$\dfrac{(6-2i)(1-i)}2=\dfrac{4-8i}2=2-4i$.`),
+  one(1352, 1, 'מספר כפול הצמוד', r`נתון $z=-3+7i$. חשבו את $z\cdot\overline z$.`, num(58), r`$z\overline z=a^2+b^2$.`, r`$9+49=58$.`),
+  one(1353, 1, 'במה כופלים?', r`כדי לחשב את $\dfrac3{4-5i}$, במה נכפול?`, pick(3, r`רק את המכנה ב־$4+5i$`, r`מונה ומכנה ב־$4-5i$`, r`מונה ומכנה ב־$-4+5i$`, r`מונה ומכנה ב־$4+5i$`), r`רק הסימן של החלק המדומה מתהפך.`, r`הצמוד של $4-5i$ הוא $4+5i$. כופלים בו גם את המונה, כדי שערך השבר לא ישתנה.`),
+  one(1354, 2, 'מכנה מדומה טהור', r`חשבו את $\dfrac{1}{2i}$.`, cx(0, -0.5, r`-\frac{1}{2}i`), r`הכפילו מונה ומכנה ב־$i$.`, r`$\dfrac{i}{2i^2}=-\dfrac12i$.`),
+  one(1401, 1, 'שוויון ישיר', r`$x,y$ ממשיים ומתקיים $(x+2)+(y-1)i=5+3i$. מהו $x+y$?`, num(7), r`שתי משוואות: $x+2=5$, $y-1=3$.`, r`$x=3$, $y=4$, ולכן $x+y=7$.`),
+  one(1402, 1, 'שתי משוואות', r`$x,y$ ממשיים ומתקיים $(2x-y)+(x+3y)i=1+11i$. מהו $x$?`, num(2), r`$2x-y=1$ וגם $x+3y=11$.`, r`$y=2x-1$, ולכן $x+6x-3=11$ ו־$x=2$ (ואז $y=3$).`),
+  one(1403, 2, 'z ועוד פעמיים הצמוד', r`פתרו: $z+2\overline z=9-4i$.`, cx(3, 4, '3+4i'), r`אגף שמאל הוא $3a-bi$.`, r`$a+bi+2a-2bi=3a-bi$.`, r`$3a=9$, $-b=-4$, ולכן $z=3+4i$.`),
+  one(1404, 2, 'מדומה טהור', r`עבור איזה $m$ ממשי המספר $(m^2-9)+(m-3)i$ מדומה טהור?`, num(-3), r`החלק הממשי מתאפס, אבל החלק המדומה לא.`, r`$m^2=9$ נותן $m=\pm3$.`, r`עבור $m=3$ גם החלק המדומה מתאפס, ולכן $m=-3$.`),
+  one(1405, 3, 'מקדם i לפני z', r`פתרו: $iz+2\overline z=5+i$.`, cx(3, 1, '3+i'), r`$i(a+bi)=-b+ai$.`, r`$-b+ai+2a-2bi=(2a-b)+(a-2b)i$.`, r`$2a-b=5$, $a-2b=1$. מכאן $a=3$, $b=1$.`),
+  one(1406, 3, 'מכפלה ממשית', r`עבור איזה $k$ ממשי המכפלה $(k+2i)(3-i)$ ממשית?`, num(6), r`פתחו סוגריים ואספו את המקדם של $i$.`, r`$(3k+2)+(6-k)i$.`, r`$6-k=0\Rightarrow k=6$.`),
+  one(1451, 1, 'משווים חלקים', r`$a,b$ ממשיים ומתקיים $(a-1)+4i=3+2bi$. מהו $b$?`, num(2), r`השוו רק את החלקים המדומים.`, r`$4=2b\Rightarrow b=2$.`),
+  one(1452, 2, 'סכום והפרש עם הצמוד', r`נתון $z+\overline z=8$ ו־$z-\overline z=6i$. מצאו את $z$.`, cx(4, 3, '4+3i'), r`חברו את שתי המשוואות.`, r`$2z=8+6i\Rightarrow z=4+3i$.`),
+  one(1453, 1, 'תמיד ממשי', r`איזה ביטוי ממשי לכל $z$ מרוכב?`, pick(1, r`$z-\overline z$`, r`$z\cdot\overline z$`, r`$iz$`, r`$z^2$`), r`הציבו $z=a+bi$ בכל ביטוי, או נסו $z=1+i$.`, r`$z\overline z=a^2+b^2$ ממשי. עבור $z=1+i$ שלושת האחרים נותנים $2i,\ -1+i,\ 2i$.`),
+  one(1454, 1, 'מתי ממשי', r`עבור איזה $m$ ממשי המספר $(m-5)+(m+1)i$ ממשי?`, num(-1), r`איזה חלק צריך להתאפס?`, r`$m+1=0\Rightarrow m=-1$.`),
+  one(1501, 1, 'ריבוע ממשי שלילי', r`למשוואה $z^2=-16$ שני פתרונות. מצאו את זה שהחלק המדומה שלו חיובי.`, cx(0, 4, '4i'), r`$(4i)^2=-16$.`, r`$z=\pm4i$, והמבוקש $4i$.`),
+  one(1502, 2, 'שלוש משוואות', r`מצאו את הפתרון של $z^2=3+4i$ שהחלק הממשי שלו חיובי.`, cx(2, 1, '2+i'), r`$a^2-b^2=3$, $a^2+b^2=5$.`, r`$a^2=4$, $b^2=1$, ו־$2ab=4>0$.`, r`$z=\pm(2+i)$, והמבוקש $2+i$.`),
+  one(1503, 2, 'סימנים הפוכים', r`מצאו את הפתרון של $z^2=21-20i$ שהחלק הממשי שלו חיובי.`, cx(5, -2, '5-2i'), r`$\sqrt{21^2+20^2}=29$.`, r`$a^2=\dfrac{29+21}2=25$, $b^2=4$.`, r`$2ab=-20<0$, ולכן הסימנים הפוכים: $5-2i$.`),
+  one(1504, 2, 'שורש של מדומה טהור', r`מצאו את הפתרון של $z^2=8i$ שהחלק הממשי שלו חיובי.`, cx(2, 2, '2+2i'), r`$a^2-b^2=0$ ו־$2ab=8$.`, r`$a^2=b^2$ ו־$ab=4>0$, ולכן $a=b$ ו־$a^2=4$.`, r`$z=2+2i$.`),
+  one(1505, 3, 'שורשים לא רציונליים', r`מצאו את הפתרון של $z^2=2+2\sqrt3i$ שהחלק הממשי שלו חיובי.`, cx(s3, 1, r`\sqrt{3}+i`), r`המודול הוא $\sqrt{4+12}=4$.`, r`$a^2=\dfrac{4+2}2=3$, $b^2=1$, והסימנים שווים.`, r`$z=\sqrt3+i$.`),
+  one(1506, 3, 'ריבוע מוזז', r`מצאו את הפתרון של $(z-1)^2=-7+24i$ שהחלק הממשי שלו חיובי.`, cx(4, 4, '4+4i'), r`הציבו $u=z-1$ ופתרו קודם עבור $u$.`, r`$a^2-b^2=-7$, $a^2+b^2=25$, ולכן $a^2=9$, $b^2=16$ והסימנים שווים: $u=\pm(3+4i)$.`, r`$z=4+4i$ או $z=-2-4i$. המבוקש: $4+4i$.`),
+  one(1551, 2, 'מוצאים שורש', r`מצאו את הפתרון של $z^2=-7-24i$ שהחלק הממשי שלו חיובי.`, cx(3, -4, '3-4i'), r`המודול הוא $25$.`, r`$a^2=9$, $b^2=16$, $2ab<0$, ולכן $3-4i$.`),
+  one(1552, 1, 'השורש השני', r`$4-i$ הוא פתרון של $z^2=w$. מהו הפתרון השני?`, cx(-4, 1, '-4+i'), r`$(-z)^2=z^2$.`, r`הפתרונות נגדיים, ולכן השני הוא $-4+i$. שימו לב: זה לא הצמוד.`),
+  one(1553, 1, 'המכפלה ab', r`$z=a+bi$ מקיים $z^2=-5-12i$. מהי המכפלה $ab$?`, num(-6), r`החלק המדומה של $z^2$ הוא $2ab$.`, r`$2ab=-12\Rightarrow ab=-6$.`),
+  one(1554, 1, 'המשוואה השלישית', r`$z=a+bi$ מקיים $z^2=9-40i$. מהו $a^2+b^2$?`, num(41), r`$a^2+b^2=|z|^2=|z^2|$.`, r`$\sqrt{81+1600}=\sqrt{1681}=41$.`),
+  one(1601, 2, 'חילוק ואז ריבוע', r`נתון $z=\dfrac{3+i}{1-i}$. חשבו את $z^2$.`, cx(-3, 4, '-3+4i'), r`פשטו קודם את $z$.`, r`$z=\dfrac{(3+i)(1+i)}2=\dfrac{2+4i}2=1+2i$.`, r`$z^2=1+4i-4=-3+4i$.`),
+  one(1602, 2, 'z לפי תכונות', r`נתון $z\overline z=25$, $\ z+\overline z=6$, והחלק המדומה של $z$ שלילי. מצאו את $z$.`, cx(3, -4, '3-4i'), r`$z+\overline z=2a$ ו־$z\overline z=a^2+b^2$.`, r`$a=3$, $b^2=25-9=16$, $b<0$.`, r`$z=3-4i$.`),
+  multi(1603, 3, 'סכום ריבועים של z ושל הצמוד', undefined,
+    part(r`הוכיחו ש־$z^2+\overline z^2$ ממשי לכל $z$.`, open(r`z^2+\overline z^2=2\,\text{Re}(z^2)`), r`$\overline z^2=\overline{z^2}$.`, r`הצמוד עובר דרך כפל, ולכן $\overline z^2=\overline{z^2}$.`, r`סכום של מספר והצמוד שלו הוא פעמיים החלק הממשי: $z^2+\overline{z^2}=2\,\text{Re}(z^2)$.`),
+    part(r`חשבו את $\dfrac{z}{\overline z}+\dfrac{\overline z}{z}$ עבור $z=2+i$.`, num(1.2, r`\frac{6}{5}`), r`מכנה משותף: $z\overline z$.`, r`$\dfrac{z^2+\overline z^2}{z\overline z}=\dfrac{2\,\text{Re}(3+4i)}5=\dfrac65$.`)),
+  multi(1604, 4, 'מהשורש אל החזקה', r`$w$ הוא הפתרון של $w^2=-8+6i$ שהחלק הממשי שלו חיובי, ו־$z$ מקיים $z(1-i)=w$.`,
+    part(r`מצאו את $w$.`, cx(1, 3, '1+3i'), r`$a^2-b^2=-8$, $a^2+b^2=10$.`, r`$a^2=1$, $b^2=9$, $2ab=6>0$, ולכן $w=1+3i$.`),
+    part(r`מצאו את $z$.`, cx(-1, 2, '-1+2i'), r`חלקו את $w$ ב־$1-i$.`, r`$z=\dfrac{(1+3i)(1+i)}2=\dfrac{-2+4i}2=-1+2i$.`),
+    part(r`מהו $n$ הטבעי הקטן ביותר שעבורו $\left(\dfrac wz\right)^n$ ממשי?`, num(4), r`$\dfrac wz=1-i$. חשבו ריבוע, ואז ריבוע של ריבוע.`, r`$(1-i)^2=-2i$, $\ (1-i)^3=-2-2i$, $\ (1-i)^4=-4$.`, r`החזקה הראשונה שהיא ממשית היא $n=4$.`),
+    part(r`$k$ ממשי ושונה מאפס, ו־$z+\dfrac kz$ ממשי. מצאו את $k$.`, num(5), r`$\dfrac1z=\dfrac{\overline z}{|z|^2}$, ו־$|z|^2=5$.`, r`$z+\dfrac kz=-1+2i+\dfrac{k(-1-2i)}5$.`, r`החלק המדומה: $2-\dfrac{2k}5=0\Rightarrow k=5$.`)),
+  one(1651, 2, 'מנה', r`פתרו: $(1+i)z=4-2i$.`, cx(1, -3, '1-3i'), r`בודדו את $z$ והכפילו בצמוד.`, r`$z=\dfrac{(4-2i)(1-i)}2=\dfrac{2-6i}2=1-3i$.`),
+  one(1652, 2, 'מנה ממשית', r`עבור איזה $t$ ממשי המנה $\dfrac{t+2i}{1+i}$ ממשית?`, num(2), r`החלק המדומה של $(t+2i)(1-i)$ מתאפס.`, r`$(t+2i)(1-i)=(t+2)+(2-t)i$, ולכן $t=2$.`),
+  one(1653, 2, 'חזקה וכפל', r`חשבו את $i^{15}(2-3i)$.`, cx(-3, -2, '-3-2i'), r`$i^{15}=i^3$.`, r`$-i(2-3i)=-2i+3i^2=-3-2i$.`),
+  one(1654, 2, 'מודול 1', r`אם $|z|=1$, למה שווה $\dfrac1z$ תמיד?`, pick(2, '$z$', '$-z$', r`$\overline z$`, '$1$'), r`$z\overline z=|z|^2$.`, r`$z\overline z=1$, ולכן $\dfrac1z=\overline z$.`),
+  // ---------- new ----------
+];
+/** Order on the page: by unit, then rising level. */
+const key = (e: Exercise) => `${e.unit ?? e.lesson}|${e.use === 'quiz' ? 1 : 0}${e.level}`;
+export default [...items].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));

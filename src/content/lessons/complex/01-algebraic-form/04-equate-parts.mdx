@@ -1,0 +1,86 @@
+---
+title: "השוואת חלק ממשי וחלק מדומה"
+summary: "משוואה מרוכבת אחת היא שתי משוואות ממשיות. כך מוצאים פרמטרים ופותרים משוואות עם צמוד."
+minutes: 7
+level: 2
+technique: "מעבר ממשוואה מרוכבת לשתי משוואות ממשיות"
+goals:
+  - "לפתור משוואה שבה מופיעים $z$ ו־$\\overline z$"
+  - "למצוא פרמטר שעבורו מספר הוא ממשי או מדומה טהור"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשבמשוואה מופיע $\overline z$ ואי אפשר לבודד את $z$, או כשנתון שביטוי עם פרמטר הוא ממשי או מדומה טהור.
+
+## הרעיון
+
+$a+bi$ ו־$c+di$ הם אותה נקודה במישור רק אם שתי הקואורדינטות שוות.
+
+<Theorem title="שוויון בין מרוכבים">
+עבור $a,b,c,d$ ממשיים: $a+bi=c+di$ אם ורק אם $a=c$ **וגם** $b=d$.
+</Theorem>
+
+<Plot x={[-1, 5]} y={[-1, 4]} width={320} alt="הנקודה 3 ועוד 2i עם קווים מקווקווים אל הצירים" caption="כדי להגיע לנקודה צריך את שני המספרים: 3 על ציר x ו־2 על ציר y."
+  segments={[{ from: [3, 0], to: [3, 2], dash: true, color: 1 }, { from: [0, 2], to: [3, 2], dash: true, color: 2 }]}
+  dots={[{ at: [3, 2], label: '3+2i', dx: 26 }, { at: [3, 0], label: '3', dy: 20, dx: 0, color: 1 }, { at: [0, 2], label: '2', dx: -14, dy: 5, color: 2 }]} />
+
+## השיטה
+
+<Steps>
+1. מציבים $z=a+bi$ ו־$\overline z=a-bi$.
+2. פותחים סוגריים ומסדרים כל אגף: מה שבלי $i$, ומה שכפול $i$.
+3. משווים ממשי לממשי ומדומה למדומה, ופותרים את המערכת.
+4. בודקים בהצבה במשוואה המקורית.
+</Steps>
+
+## דוגמאות
+
+<Example title="מתי המספר מדומה טהור?">
+עבור איזה $k$ ממשי המספר $(k^2-4)+(k+2)i$ מדומה טהור?
+
+החלק הממשי מתאפס: $k=\pm2$. עבור $k=-2$ גם החלק המדומה מתאפס והמספר הוא $0$. לכן $k=2$.
+</Example>
+
+<Example title="משוואה עם צמוד">
+פתרו: $2z+i\overline z=7+8i$.
+
+$$
+\begin{aligned}
+&2(a+bi)+i(a-bi)\\[4pt]
+&=(2a+b)+(a+2b)i
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+&\begin{cases}2a+b=7\\a+2b=8\end{cases}\\[4pt]
+\Rightarrow\ a&=2,\ b=3\\[4pt]
+\Rightarrow\ z&=2+3i
+\end{aligned}
+$$
+</Example>
+
+<Example title="מכפלה עם פרמטר">
+מצאו $m$ ממשי שעבורו $(m-3i)(2+i)$ ממשי.
+
+<Reveal>
+$$
+\begin{aligned}
+&(m-3i)(2+i)\\[4pt]
+&=2m+mi-6i+3\\[4pt]
+&=(2m+3)+(m-6)i
+\end{aligned}
+$$
+
+החלק המדומה מתאפס עבור $m=6$, ואז המכפלה היא $15$.
+</Reveal>
+</Example>
+
+<Mistake>
+החלק המדומה הוא $b$, לא $bi$. וכשמשווים חלקים, ודאו ש־$a$ ו־$b$ באמת ממשיים. מתוך $z+iw=3+2i$ אי אפשר להסיק $z=3$ אם $z$ ו־$w$ מרוכבים.
+</Mistake>
