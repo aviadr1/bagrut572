@@ -29,7 +29,7 @@ for (const lesson of ALL_LESSONS) for (const f of unitFiles(lesson)) {
   const sims = [...src.matchAll(/<(\w+)[^>]*client:visible/g)].map((m) => m[1]);
   const figures = [...src.matchAll(/<(FnPlot|Plot|Solid|Terms|TermRow|Figure)\b/g)].length;
   const links = [...src.matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1]);
-  const broken = links.filter((h) => (h.startsWith('/lessons/') ? !known.has(h.slice(9).replace(/\/?([#?].*)?$/, '')) : !PAGES.test(h)));
+  const broken = links.filter((h) => h.startsWith('/ideas/') ? !existsSync(`src/content/ideas/${h.slice(7).replace(/\/?([#?].*)?$/, '')}.mdx`) : (h.startsWith('/lessons/') ? !known.has(h.slice(9).replace(/\/?([#?].*)?$/, '')) : !PAGES.test(h)));
   units.push({
     id, lesson, title: get('title').replace(/^['"]|['"]$/g, ''), minutes: +get('minutes'), level: +get('level'), words: countWords(src),
     sims, figures, interactive: existsSync(`src/data/interactive/${id}.ts`), examples: (src.match(/<Example\b/g) ?? []).length,
