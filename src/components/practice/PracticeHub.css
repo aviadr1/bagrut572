@@ -28,3 +28,4 @@
 .hub-more { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
 .hub-backup summary { cursor: pointer; color: var(--accent); padding-block: .5rem; width: fit-content; }
 .hub-danger { border-color: var(--bad); color: var(--bad); }
+.hub .exercise { max-width: 52rem; }
