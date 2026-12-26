@@ -54,7 +54,7 @@ export default guided({
       done: r`$r=1$ מלבן, $\theta=45^\circ$ מעוין, ושניהם יחד ריבוע.`,
     },
     {
-      kind: 'order', title: 'שטח בלי r', text: r`סדרו את החישוב של שטח המרובע עבור $z=r\,\text{cis}\,\theta$, $\ 0^\circ<\theta<90^\circ$.`,
+      kind: 'order', title: 'שטח בלי r', text: r`סדרו את החישוב של שטח המרובע עבור $z=r\,\text{cis}\,\theta$, $\ 0^\circ<\theta<90^\circ$. התחילו **מאורכי האלכסונים**, ואחריהם הזווית.`,
       lines: [
         why(r`האלכסונים: $2r$ ו־$\dfrac2r$`, 'שטח דרך אלכסונים מתחיל באורכים שלהם.'), why(r`הזווית ביניהם: $\theta-(-\theta)=2\theta$`, 'הגודל השני שהנוסחה צריכה.'),
         why(r`$\begin{aligned}&S=\tfrac12\cdot2r\\&\cdot\tfrac2r\cdot\sin2\theta\end{aligned}$`, 'חצי מכפלת האלכסונים בסינוס הזווית.'), why(r`$S=2\sin2\theta$, ו־$r$ הצטמצם`, 'הצמצום אפשרי רק אחרי ההצבה.'),
