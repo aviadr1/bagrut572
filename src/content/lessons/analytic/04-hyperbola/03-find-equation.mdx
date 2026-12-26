@@ -1,0 +1,51 @@
+---
+title: מציאת משוואת היפרבולה
+summary: מתרגמים מוקד, קודקוד, אסימפטוטה או נקודה לשתי משוואות.
+minutes: 7
+level: 2
+technique: שתי משוואות עבור a² ו־b²
+goals:
+  - למצוא היפרבולה לפי אסימפטוטות ונתון נוסף
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** מבקשים את המשוואה, ויש שני נתונים. הנתון המיוחד כאן הוא אסימפטוטה: היא נותנת את **היחס** $\frac ba$ בלבד.
+
+| הנתון | המשוואה |
+|---|---|
+| אסימפטוטות $y=\pm mx$ | $b=ma$ |
+| מוקד $(c,0)$ | $a^2+b^2=c^2$ |
+| קודקוד $(k,0)$ | $a=k$ |
+| עוברת ב־$(x_0,y_0)$ | $\frac{x_0^2}{a^2}-\frac{y_0^2}{b^2}=1$ |
+| מוקדים **ו**נקודה $P$ | $2a=\vert PF_1-PF_2\vert$ |
+
+<Plot x={[-7,7]} y={[-5,5]} curves={[{x:t=>Math.sqrt(20)*Math.cosh(t),y:t=>Math.sqrt(5)*Math.sinh(t),t:[-1.6,1.6]},{x:t=>-Math.sqrt(20)*Math.cosh(t),y:t=>Math.sqrt(5)*Math.sinh(t),t:[-1.6,1.6]},{x:t=>2*Math.cosh(t),y:t=>Math.sinh(t),t:[-2.4,2.4],color:3},{x:t=>-2*Math.cosh(t),y:t=>Math.sinh(t),t:[-2.4,2.4],color:3}]} lines={[{abc:[1,-2,0],color:5,dash:true},{abc:[1,2,0],color:5,dash:true}]} dots={[{at:[5,0],label:'(5,0)',dx:22}]} alt="שתי היפרבולות עם אותן אסימפטוטות" caption="לשתי ההיפרבולות אותן אסימפטוטות. המוקד (5,0) בוחר אחת מהן." />
+
+<Steps>
+1. אסימפטוטה? הביעו $b$ בעזרת $a$ והציבו.
+2. רשמו את הנתון השני כמשוואה ב־$a$ בלבד.
+3. פתרו עבור $a^2$ ומצאו את $b^2$.
+4. בדקו: שיפוע האסימפטוטה, ואת הנקודה או המוקד.
+</Steps>
+
+<Example title="אסימפטוטות ומוקד">
+מוקדים $(\pm5,0)$ ואסימפטוטות $y=\pm\frac12x$: $b=\frac a2$, ולכן $a^2+\frac{a^2}4=25$. מתקבל $a^2=20$, $b^2=5$, והמשוואה $\frac{x^2}{20}-\frac{y^2}5=1$.
+</Example>
+
+<Example title="קודקוד ונקודה">
+היפרבולה קנונית עוברת בקודקוד $(1,0)$ ובנקודה $(2,3)$. מצאו את המשוואה ואת האסימפטוטות.
+
+<Reveal>
+$a=1$: $4-\frac9{b^2}=1$, ולכן $b^2=3$. המשוואה: $x^2-\frac{y^2}3=1$, והאסימפטוטות $y=\pm\sqrt3x$.
+
+בדיקה עם ההגדרה: $c=2$, המרחקים מ־$(2,3)$ הם $5$ ו־$3$, וההפרש $2=2a$.
+</Reveal>
+</Example>
+
+<Mistake>
+מאסימפטוטה $y=\frac34x$ להסיק $a=4$, $b=3$. ידוע רק היחס. גם $a=8$, $b=6$ מתאימים, וצריך נתון נוסף.
+</Mistake>

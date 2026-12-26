@@ -275,7 +275,7 @@ const exercises: Exercise[] = [
   },
   // ---------- 4. hyperbola ----------
   {
-    id: 'analytic-25', topic: 'analytic', lesson: A.hyperbola, level: 1, title: 'לקרוא היפרבולה',
+    id: 'analytic-25', topic: 'analytic', lesson: A.hyperbola, unit: `${A.hyperbola}/02-canonical-equation`, level: 1, title: 'לקרוא היפרבולה',
     stem: r`נתונה ההיפרבולה $\frac{x^2}{9}-\frac{y^2}{16}=1$.`,
     parts: [
       { prompt: r`מצאו את שיעור ה־$x$ של המוקד הימני.`, answer: { kind: 'number', value: 5, display: '5' }, solution: [r`בהיפרבולה $c=\sqrt{a^2+b^2}=\sqrt{9+16}=5$.`] },
@@ -284,7 +284,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'analytic-26', topic: 'analytic', lesson: A.hyperbola, level: 2, title: 'היפרבולה לפי מוקד ואסימפטוטה',
+    id: 'analytic-26', topic: 'analytic', lesson: A.hyperbola, unit: `${A.hyperbola}/03-find-equation`, level: 2, title: 'היפרבולה לפי מוקד ואסימפטוטה',
     parts: [
       { prompt: r`מוקדי היפרבולה קנונית הם $(\pm10,0)$, והאסימפטוטות שלה הן $y=\pm\frac{3}{4}x$. מצאו את $a^2$.`, answer: { kind: 'number', value: 64, display: '64' },
         hints: [r`$\frac{b}{a}=\frac{3}{4}$ וגם $a^2+b^2=100$.`],
@@ -292,7 +292,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'analytic-27', topic: 'analytic', lesson: A.hyperbola, level: 2, title: 'צורה לא מסודרת',
+    id: 'analytic-27', topic: 'analytic', lesson: A.hyperbola, unit: `${A.hyperbola}/02-canonical-equation`, level: 2, title: 'צורה לא מסודרת',
     stem: r`נתונה ההיפרבולה $9x^2-4y^2=36$.`,
     parts: [
       { prompt: r`מצאו את המרחק בין קודקודי ההיפרבולה.`, answer: { kind: 'number', value: 4, display: '4' }, solution: [r`$\frac{x^2}{4}-\frac{y^2}{9}=1$. הקודקודים $(\pm2,0)$, והמרחק הוא $4$.`] },
@@ -300,7 +300,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'analytic-28', topic: 'analytic', lesson: A.hyperbola, level: 3, title: 'היפרבולה דרך נקודה',
+    id: 'analytic-28', topic: 'analytic', lesson: A.hyperbola, unit: `${A.hyperbola}/03-find-equation`, level: 3, title: 'היפרבולה דרך נקודה',
     stem: r`האסימפטוטות של היפרבולה קנונית $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ הן $y=\pm2x$, והיא עוברת בנקודה $(3,2\sqrt5)$.`,
     parts: [
       { prompt: r`מצאו את $a$.`, answer: { kind: 'number', value: 2, display: '2' },
@@ -310,7 +310,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'analytic-29', topic: 'analytic', lesson: A.hyperbola, level: 3, title: 'מרחקים מהאסימפטוטות',
+    id: 'analytic-29', topic: 'analytic', lesson: A.hyperbola, unit: `${A.hyperbola}/02-canonical-equation`, level: 3, title: 'מרחקים מהאסימפטוטות',
     stem: r`נתונה ההיפרבולה $\frac{x^2}{9}-\frac{y^2}{16}=1$.`,
     parts: [
       { prompt: r`הנקודה $P\left(5,\frac{16}{3}\right)$ על ההיפרבולה. חשבו את מכפלת מרחקיה משתי האסימפטוטות.`, answer: { kind: 'number', value: 5.76, display: r`\frac{144}{25}` },
@@ -321,7 +321,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'analytic-30', topic: 'analytic', lesson: A.hyperbola, level: 3, title: 'ישר מקביל לאסימפטוטה',
+    id: 'analytic-30', topic: 'analytic', lesson: A.hyperbola, unit: `${A.hyperbola}/04-combined`, level: 3, title: 'ישר מקביל לאסימפטוטה',
     stem: r`נתונים ההיפרבולה $\frac{x^2}{4}-\frac{y^2}{9}=1$ והישר $y=\frac{3}{2}x+3$.`,
     parts: [
       { prompt: r`מצאו את שיעור ה־$x$ של הנקודה המשותפת.`, answer: { kind: 'number', value: -2, display: '-2' },
@@ -333,7 +333,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'analytic-31', topic: 'analytic', lesson: A.hyperbola, level: 4, title: 'אליפסה והיפרבולה עם אותם מוקדים',
+    id: 'analytic-31', topic: 'analytic', lesson: A.hyperbola, unit: `${A.hyperbola}/04-combined`, level: 4, title: 'אליפסה והיפרבולה עם אותם מוקדים',
     stem: r`נתונות האליפסה $\frac{x^2}{25}+\frac{y^2}{16}=1$ וההיפרבולה $\frac{x^2}{5}-\frac{y^2}{b^2}=1$. לשתיהן אותם מוקדים $F_1$ ו־$F_2$. הן נחתכות ברביע הראשון בנקודה $P$.`,
     parts: [
       { prompt: r`מצאו את $b^2$.`, answer: { kind: 'number', value: 4, display: '4' }, solution: [r`באליפסה $c^2=25-16=9$. בהיפרבולה $c^2=5+b^2$, ולכן $b^2=4$.`] },
@@ -733,6 +733,62 @@ const exercises: Exercise[] = [
   quiz(278, '03-ellipse/06-combined', 2, 'אליפסה ומעגל', r`כמה נקודות משותפות יש ל־$x^2+y^2=16$ ול־$\frac{x^2}{25}+\frac{y^2}9=1$?`, num(4), r`הרדיוס $4$ נמצא בין $b=3$ ל־$a=5$, ולכן יש ארבע נקודות.`),
   quiz(279, '03-ellipse/06-combined', 2, 'מעגל על הציר הגדול', r`כמה נקודות משותפות יש ל־$x^2+y^2=25$ ול־$\frac{x^2}{25}+\frac{y^2}9=1$?`, num(2), r`רק $(\pm5,0)$: בכל נקודה אחרת על האליפסה המרחק מהראשית קטן מ־$5$.`),
   quiz(280, '03-ellipse/06-combined', 2, 'ישר ואליפסה', r`הישר $y=x$ חותך את $\frac{x^2}{20}+\frac{y^2}5=1$ ברביע הראשון. באיזה $x$?`, num(2), r`$\frac{x^2}{20}+\frac{4x^2}{20}=1$, ולכן $x^2=4$ ו־$x=2$.`),
+  // ---------- 4. hyperbola: units ----------
+  ex(99, '04-hyperbola/01-definition', 1, 'מהפרש למשוואה', r`מוקדי היפרבולה הם $F_1(-5,0)$ ו־$F_2(5,0)$, והפרש המרחקים של כל נקודה שעליה מהמוקדים הוא $8$ בערך מוחלט.`,
+    part(r`מצאו את $a$.`, num(4), [r`$2a=8$, ולכן $a=4$.`], r`ההפרש הוא $2a$.`),
+    part(r`מצאו את $b$.`, num(3), [r`$b^2=c^2-a^2=25-16=9$, ולכן $b=3$.`], r`$c^2=a^2+b^2$.`),
+    part(r`$P$ על הענף הימני ו־$PF_1=11$. מהו $PF_2$?`, num(3), [r`בענף הימני $PF_1>PF_2$, ולכן $PF_2=11-8=3$.`], r`לאיזה מוקד $P$ קרובה יותר?`)),
+  ex(100, '04-hyperbola/01-definition', 2, 'מנקודה להפרש', r`היפרבולה שמוקדיה $(\pm4,0)$ עוברת בנקודה $P(4,6)$.`,
+    part(r`מצאו את $a$.`, num(2), [r`$PF_2=6$, $PF_1=\sqrt{64+36}=10$.`, r`$2a=4$, ולכן $a=2$.`], r`חשבו את שני המרחקים וחסרו.`),
+    part(r`מצאו את $b^2$.`, num(12), [r`$b^2=16-4=12$.`], r`$b^2=c^2-a^2$.`)),
+  ex(101, '04-hyperbola/01-definition', 2, 'יחס בין המרחקים', r`בהיפרבולה $a=3$ ו־$c=5$. הנקודה $P$ עליה מקיימת $PF_1=2PF_2$.`,
+    part(r`מצאו את $PF_2$.`, num(6), [r`$PF_1-PF_2=PF_2=2a=6$.`], r`מהו ההפרש $PF_1-PF_2$?`),
+    part(r`מהו היקף המשולש $PF_1F_2$?`, num(28), [r`$12+6+10=28$.`], r`$F_1F_2=2c$.`)),
+  ex(102, '04-hyperbola/01-definition', 3, 'מיתר דרך מוקד', r`המיתר $AB$ מחבר שתי נקודות על הענף הימני של $\frac{x^2}{16}-\frac{y^2}9=1$ ועובר במוקד הימני $F_2$. אורכו $10$.`,
+    part(r`מהו $AF_1+BF_1$?`, num(26), [r`$AF_1=AF_2+8$ ו־$BF_1=BF_2+8$.`, r`הסכום: $AF_2+BF_2+16=AB+16=26$.`], r`$2a=8$. הפעילו את ההגדרה על $A$ ועל $B$.`),
+    part(r`מהו היקף המשולש $ABF_1$?`, num(36), [r`$26+10=36$.`], r`הוסיפו את $AB$.`)),
+  quiz(281, '04-hyperbola/01-definition', 1, 'הפרש מרחקים', r`הפרש המרחקים של כל נקודה על היפרבולה מהמוקדים הוא $10$ בערך מוחלט. מהו $a$?`, num(5), r`$2a=10$.`),
+  quiz(282, '04-hyperbola/01-definition', 1, 'המרחק השני', r`$P$ על הענף הימני, $a=3$, ומרחקה מהמוקד הימני הוא $4$. מה מרחקה מהמוקד השמאלי?`, num(10), r`$4+2a=10$.`),
+  quiz(283, '04-hyperbola/01-definition', 2, 'איזה ענף?', r`$F_1$ המוקד השמאלי ו־$F_2$ הימני. מתקיים $PF_1-PF_2=-6$. היכן $P$?`, pick(0, 'על הענף השמאלי', 'על הענף הימני', r`על ציר $y$`, 'אין נקודה כזאת'), r`$PF_1<PF_2$: הנקודה קרובה יותר למוקד השמאלי.`),
+  quiz(284, '04-hyperbola/01-definition', 2, 'מציאת b', r`בהיפרבולה $a=3$ והמוקדים $(\pm5,0)$. מהו $b$?`, num(4), r`$b=\sqrt{25-9}=4$.`),
+
+  ex(103, '04-hyperbola/02-canonical-equation', 2, 'היפרבולה עם a=b', r`נתונה ההיפרבולה $x^2-y^2=16$.`,
+    part(r`מהו שיעור ה־$x$ של המוקד הימני?`, num(4 * Math.SQRT2, r`4\sqrt2`, 0.01), [r`$a^2=b^2=16$, ולכן $c=\sqrt{32}=4\sqrt2\approx5.66$.`], r`חלקו ב־$16$.`),
+    part(r`מהי הזווית בין האסימפטוטות, במעלות?`, num(90), [r`האסימפטוטות $y=\pm x$, ומכפלת השיפועים $-1$. לכן $90^\circ$.`], r`מהם השיפועים?`),
+    part(r`נקודה על ההיפרבולה ברביע הראשון ושיעור ה־$x$ שלה $5$. מהו שיעור ה־$y$?`, num(3), [r`$25-y^2=16$, ולכן $y=3$.`], r`הציבו.`)),
+  quiz(285, '04-hyperbola/02-canonical-equation', 1, 'מוקד', r`מהו שיעור ה־$x$ של המוקד הימני של $\frac{x^2}{144}-\frac{y^2}{25}=1$?`, num(13), r`$\sqrt{144+25}=13$.`),
+  quiz(286, '04-hyperbola/02-canonical-equation', 1, 'אסימפטוטות', r`מהן האסימפטוטות של $\frac{x^2}4-\frac{y^2}{25}=1$?`, pick(1, r`$y=\pm\frac25x$`, r`$y=\pm\frac52x$`, r`$y=\pm\frac{25}4x$`, r`$y=\pm\frac4{25}x$`), r`$\frac ba=\frac52$.`),
+  quiz(287, '04-hyperbola/02-canonical-equation', 2, 'קודקוד', r`מהו שיעור ה־$x$ של הקודקוד הימני של $4x^2-y^2=36$?`, num(3), r`עבור $y=0$: $x^2=9$.`),
+  quiz(288, '04-hyperbola/02-canonical-equation', 2, 'איפה אין נקודות?', r`עבור אילו ערכי $x$ אין נקודות על $\frac{x^2}9-\frac{y^2}4=1$?`, pick(2, r`$x<0$`, r`$|x|<2$`, r`$|x|<3$`, r`$|x|>3$`), r`$\frac{y^2}4=\frac{x^2}9-1\ge0$ רק כאשר $|x|\ge3$.`),
+
+  ex(104, '04-hyperbola/03-find-equation', 1, 'קודקודים ומוקדים', r`לאליפסה ולהיפרבולה קנוניות אותם מוקדים $(\pm5,0)$. קודקודי ההיפרבולה הם $(\pm3,0)$.`,
+    part(r`מהו $b$ של ההיפרבולה?`, num(4), [r`$b^2=25-9=16$, ולכן $b=4$.`], r`$b^2=c^2-a^2$.`),
+    part(r`קודקודי האליפסה על ציר $x$ הם $(\pm13,0)$. מהו $b$ של האליפסה?`, num(12), [r`באליפסה $b^2=a^2-c^2=169-25=144$, ולכן $b=12$.`], r`באליפסה הקשר שונה.`)),
+  ex(105, '04-hyperbola/03-find-equation', 2, 'קודקוד ונקודה', r`היפרבולה קנונית עם קודקוד $(4,0)$ עוברת בנקודה $\left(5,\frac94\right)$.`,
+    part(r`מצאו את $b$.`, num(3), [r`$\frac{25}{16}-\frac{81}{16b^2}=1$, ולכן $\frac{81}{16b^2}=\frac9{16}$.`, r`$b^2=9$ ו־$b=3$.`], r`$a=4$. הציבו את הנקודה.`),
+    part(r`מהו שיפוע האסימפטוטה העולה?`, num(0.75, r`\frac34`), [r`$\frac ba=\frac34$.`], r`$y=\pm\frac bax$.`)),
+  ex(106, '04-hyperbola/03-find-equation', 3, 'מרחק המוקד מהאסימפטוטה', r`המרחק בין קודקודי היפרבולה קנונית הוא $16$, והמרחק של המוקד מהאסימפטוטה הוא $6$.`,
+    part(r`מצאו את $b$.`, num(6), [r`האסימפטוטה: $bx-ay=0$. המרחק מ־$(c,0)$: $\frac{bc}{\sqrt{a^2+b^2}}=\frac{bc}c=b$.`, r`לכן $b=6$.`], r`כתבו את האסימפטוטה בצורה $bx-ay=0$ וזכרו ש־$a^2+b^2=c^2$.`),
+    part(r`מהו שיעור ה־$x$ של המוקד הימני?`, num(10), [r`$a=8$, ולכן $c=\sqrt{64+36}=10$.`], r`$2a=16$.`)),
+  quiz(289, '04-hyperbola/03-find-equation', 1, 'מאסימפטוטה', r`בהיפרבולה $a=2$ והאסימפטוטות $y=\pm3x$. מהו $b$?`, num(6), r`$\frac b2=3$.`),
+  quiz(290, '04-hyperbola/03-find-equation', 2, 'איזו משוואה?', r`להיפרבולה קודקודים $(\pm2,0)$ ומוקדים $(\pm\sqrt{13},0)$. מהי משוואתה?`, pick(3, r`$\frac{x^2}4-\frac{y^2}{13}=1$`, r`$\frac{x^2}4-\frac{y^2}{17}=1$`, r`$\frac{x^2}9-\frac{y^2}4=1$`, r`$\frac{x^2}4-\frac{y^2}9=1$`), r`$b^2=13-4=9$.`),
+  quiz(291, '04-hyperbola/03-find-equation', 2, 'דרך נקודה', r`$\frac{x^2}9-\frac{y^2}{b^2}=1$ עוברת ב־$(6,3)$. מהו $b^2$?`, num(3), r`$4-\frac9{b^2}=1$, ולכן $b^2=3$.`),
+  quiz(292, '04-hyperbola/03-find-equation', 2, 'אסימפטוטות מאונכות', r`להיפרבולה קנונית אסימפטוטות $y=\pm x$ ומוקד $(6,0)$. מהו $a^2$?`, num(18), r`$a=b$, ולכן $2a^2=36$.`),
+
+  ex(107, '04-hyperbola/04-combined', 4, 'מעגל על קטע המוקדים', r`$F_1,F_2$ הם מוקדי ההיפרבולה $\frac{x^2}9-\frac{y^2}{16}=1$ (השמאלי והימני). המעגל שקוטרו $F_1F_2$ חותך את ההיפרבולה ברביע הראשון ב־$P$.`,
+    part(r`חשבו את $PF_1\cdot PF_2$.`, num(32), [r`הזווית ב־$P$ נשענת על קוטר ולכן ישרה: $m^2+n^2=100$.`, r`$m-n=6$, ולכן $100-2mn=36$ ו־$mn=32$.`], r`מהי $\angle F_1PF_2$?`, r`$(m-n)^2=m^2+n^2-2mn$.`),
+    part(r`מהו שיעור ה־$y$ של $P$?`, num(3.2, r`\frac{16}5`), [r`שטח המשולש הוא $\frac{32}2=16$, וגם $\frac{10\cdot y}2$.`, r`$y=3.2$.`], r`חשבו את שטח המשולש בשתי דרכים.`),
+    part(r`חשבו את $PF_1+PF_2$.`, num(2 * Math.sqrt(41), r`2\sqrt{41}`, 0.01), [r`$(m+n)^2=100+64=164$, ולכן $m+n=2\sqrt{41}\approx12.81$.`], r`$(m+n)^2=m^2+n^2+2mn$.`),
+    part(r`אליפסה קנונית עם אותם מוקדים עוברת ב־$P$. מהו $b^2$ שלה?`, num(16), [r`$2a=2\sqrt{41}$, ולכן $a^2=41$ ו־$b^2=41-25=16$.`], r`$PF_1+PF_2$ הוא $2a$ של האליפסה.`)),
+  ex(108, '04-hyperbola/04-combined', 4, 'אנך מהמוקד לאסימפטוטה', r`מוקדי היפרבולה קנונית הם $(\pm5,0)$, והאסימפטוטות $y=\pm\frac34x$. מהמוקד הימני $F$ הורידו אנך $FK$ לאסימפטוטה העולה.`,
+    part(r`מצאו את $a$.`, num(4), [r`$b=\frac34a$, ולכן $\frac{25}{16}a^2=25$ ו־$a=4$, $b=3$.`], r`$a^2+b^2=25$.`),
+    part(r`מהו שיעור ה־$x$ של $K$?`, num(3.2, r`\frac{16}5`), [r`$FK$: $y=-\frac43(x-5)$. נשווה ל־$\frac34x$ ונכפול ב־$12$: $9x=-16x+80$.`, r`$x=3.2$, $y=2.4$.`], r`שיפוע $FK$ הוא $-\frac43$.`),
+    part(r`הוכיחו ש־$K$ על המעגל שקוטרו הוא הקטע בין קודקודי ההיפרבולה.`, open(r`$OK=\sqrt{3.2^2+2.4^2}=4=a$`), [r`המעגל: מרכז בראשית ורדיוס $a=4$.`, r`$OK^2=10.24+5.76=16$, ולכן $K$ על המעגל.`], r`מהו $OK$?`),
+    part(r`הישר $x=a$ חותך את האסימפטוטות ב־$M$ וב־$N$. מהו שטח המשולש $OMN$?`, num(12), [r`$M(4,3)$, $N(4,-3)$: $S=\frac{6\cdot4}2=12$.`], r`הציבו $x=4$ באסימפטוטות.`)),
+  quiz(293, '04-hyperbola/04-combined', 2, 'מוקדים משותפים', r`ל־$\frac{x^2}{25}+\frac{y^2}9=1$ ול־$\frac{x^2}7-\frac{y^2}{b^2}=1$ אותם מוקדים. מהו $b^2$?`, num(9), r`$c^2=16$, ולכן $b^2=16-7=9$.`),
+  quiz(294, '04-hyperbola/04-combined', 2, 'נקודה מעל המוקד', r`נקודה על $\frac{x^2}4-\frac{y^2}{12}=1$ נמצאת מעל המוקד הימני. מה מרחקה ממנו?`, num(6), r`$x=4$: $\frac{y^2}{12}=3$, ולכן $y=6$.`),
+  quiz(295, '04-hyperbola/04-combined', 3, 'ישר דרך הראשית', r`כמה נקודות משותפות יש לישר $y=2x$ ול־$\frac{x^2}9-\frac{y^2}{16}=1$?`, num(0), r`$\frac{x^2}9-\frac{x^2}4<0$, ולכן אין פתרון. הישר תלול יותר מהאסימפטוטה ($2>\frac43$).`),
+  quiz(296, '04-hyperbola/04-combined', 3, 'זווית ישרה', r`$P$ על היפרבולה שבה $a=1$, $c=5$, ו־$\angle F_1PF_2=90^\circ$. מהו $PF_1\cdot PF_2$?`, num(48), r`$m^2+n^2=100$, $m-n=\pm2$, ולכן $2mn=96$.`),
 ];
 /** Order on a unit page: by level, from easy to hard. */
 export default exercises.sort((a, b) => (a.unit ?? a.lesson).localeCompare(b.unit ?? b.lesson) || a.level - b.level);

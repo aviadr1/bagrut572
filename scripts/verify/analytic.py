@@ -262,7 +262,7 @@ E_ = expand(st(circ(0, 0, 36), R(2, 3)) / 36); b2 = 1 / E_.coeff(y, 2); tri = [(
 ln = tangent(circ(0, 0, 25), (3, 4)); l2 = (4 + ln * (x - 3)) / 2; c.num(95, l2.subs(x, 0), only(solve(l2, x)), len(real_pts(y - l2, st(circ(0, 0, 25), R(1, 2)))))
 best = lambda A2, B2: max(4 * math.sqrt(A2 * B2) * math.cos(i * math.pi / 4000) * math.sin(i * math.pi / 4000) for i in range(2000)); c.num(96, round(best(25, 25), 9), round(best(25, 9), 9))
 I_ = [v for v in real_pts(ell(36, 20), y**2 - 16 * x) if v[1] > 0]; P = only(I_); f = foci_ellipse(36, 20); c.num(97, 2 * f, P[0], D(P, (f, 0)), D(P, (-f, 0))); assert focus(16) == f
-c0 = pos(solve(2 * k**2 - 36, k)); a2 = c0**2 + c0**2; assert D((c0, 0), (0, c0)) == 6; I_ = real_pts(ell(a2, 18), circ(0, 0, 18)); Xq = [v for v in solve(D((x, 0), (0, 0))**2 * 0 + (x + c0)**2 + 18 * (1 - x**2 / 36) - 4 * ((x - c0)**2 + 18 * (1 - x**2 / 36)), x) if abs(v) < 6]; c.num(98, sqrt(a2), 6 * c0, len(I_), only(Xq))
+c0 = pos(solve(2 * k**2 - 36, k)); a2 = c0**2 + c0**2; assert D((c0, 0), (0, c0)) == 6; I_ = real_pts(ell(a2, 18), circ(0, 0, 18)); Xq = [v for v in solve((x + c0)**2 + 18 * (1 - x**2 / 36) - 4 * ((x - c0)**2 + 18 * (1 - x**2 / 36)), x) if abs(v) < 6]; c.num(98, sqrt(a2), 6 * c0, len(I_), only(Xq))
 # lesson 3 quiz
 c.num(257, 4); assert b2_of(3, 8) == 7; c.num(258, 10 - 4)
 on_seg = all(D((X, 0), (3, 0)) + D((X, 0), (-3, 0)) == 6 for X in (-3, 0, 2)) and D((0, 1), (3, 0)) + D((0, 1), (-3, 0)) > 6; c.choice(259, 0, [not on_seg, on_seg, not on_seg, False]); c.num(260, 2 * D((0, 4), (3, 0)))
@@ -276,5 +276,37 @@ c.ok("definition", b2_of(6, 20) == 64 and 9 + 3 == 12); c.ok("canonical", foci_e
 P = [v for v in real_pts(ell(64, 15), circ(0, 0, 49)) if v[0] > 0 and v[1] > 0][0]; c.ok("right angle", foci_ellipse(64, 15) == 7 and sp.simplify(D(P, (7, 0)) * D(P, (-7, 0))) == 30 and P[1] == R(15, 7) and sp.simplify(P[0]**2 - (49 - R(225, 49))) == 0)
 c.close("104.5", deg(sp.acos(R(36 + 16 - 64, 48))), 104.4775, 1e-3); c.ok("stretch", expand(st(circ(0, 0, 25), R(3, 5)) / 25 - ell(25, 9)) == 0 and ell(25, 9).subs({x: 3, y: R(12, 5)}) == 0)
 c.ok("circle at focus", set(real_pts(ell(25, 16), circ(3, 0, 25))) == {(0, 4), (0, -4)} and tangent(circ(3, 0, 25), (0, 4)) == R(3, 4) and area((-R(16, 3), 0), (0, 4), (3, 0)) == R(50, 3)); c.ok("fig tangent", 4 + R(3, 4) * 3 == R(25, 4))
+# lesson 4 practice. Points of the hyperbola are sampled and the definition is checked numerically (foci_hyp)
+def hyp(a2, b2): return x**2 / R(a2) - y**2 / R(b2) - 1
+def hy_y(a2, b2, X): return sqrt(b2 * (R(X)**2 / a2 - 1))
+def b2_hyp(c0, diff):
+    """b^2 from the definition: the point above the right focus has PF1 - PF2 = diff."""
+    Y0 = pos(solve(sqrt((2 * c0)**2 + Y**2) - Y - diff, Y)); return only(solve(R(c0)**2 / (R(diff) / 2)**2 - Y0**2 / k - 1, k))
+c.num(99, 4, sqrt(b2_hyp(5, 8)), 11 - 8); df = D((4, 6), (-4, 0)) - D((4, 6), (4, 0)); c.num(100, df / 2, b2_hyp(4, df)); assert hyp(4, 12).subs({x: 4, y: 6}) == 0
+n0 = only(solve(2 * k - k - 6, k)); c.num(101, n0, 3 * n0 + 10); assert foci_hyp(9, 16) == 5
+f = foci_hyp(16, 9)
+def chord(mm):
+    """Chord of the right branch through the right focus with x = m*y + f; returns its length and AF1 + BF1."""
+    ys = [complex(v).real for v in sp.Poly(expand(9 * (mm * y + f)**2 - 16 * y**2 - 144), y).nroots()]; A2, B2 = [(mm * v + f, v) for v in ys]
+    assert A2[0] > 0 and B2[0] > 0; return math.dist(A2, B2), math.dist(A2, (-f, 0)) + math.dist(B2, (-f, 0))
+lo, hi = 0.0, 1.3
+for _ in range(100):
+    mid = (lo + hi) / 2; lo, hi = (mid, hi) if chord(mid)[0] < 10 else (lo, mid)
+L_, S_ = chord(lo); assert abs(L_ - 10) < 1e-9; c.num(102, round(S_, 8), round(S_ + L_, 8))
+c.num(103, foci_hyp(16, 16), deg(sp.acos(sp.Matrix([1, 1]).dot(sp.Matrix([1, -1])) / 2)), hy_y(16, 16, 5))
+c.num(104, sqrt(b2_hyp(5, 6)), sqrt(b2_of(5, 26))); b0 = pos(solve(R(25, 16) - R(81, 16) / k**2 - 1, k)); c.num(105, b0, sp.limit(sqrt(b0**2 * (x**2 / 16 - 1)) / x, x, sp.oo))
+b0 = pos(solve(dl((sqrt(64 + k**2), 0), k, -8, 0)**2 - 36, k)); c.num(106, b0, foci_hyp(64, b0**2))
+f = foci_hyp(9, 16); P = only([v for v in real_pts(hyp(9, 16), circ(0, 0, f**2)) if v[0] > 0 and v[1] > 0]); u, v = D(P, (-f, 0)), D(P, (f, 0)); c.num(107, sp.simplify(u * v), P[1], sp.N(u + v, 30), sp.N((u + v)**2 / 4 - 25, 30)); c.close("107 ellipse", sp.N(P[0]**2 / 41 + P[1]**2 / 16), 1)
+a0 = pos(solve(k**2 + (R(3, 4) * k)**2 - 25, k)); K = Line(3 * x - 4 * y).projection(Pt(5, 0)); c.num(108, a0, K.x, None, area((0, 0), (a0, R(3, 4) * a0), (a0, -R(3, 4) * a0))); c.open(108, 2, K.distance(Pt(0, 0)) == a0)
+# lesson 4 quiz
+c.num(281, 5); c.num(282, 4 + 6); P = (-6, hy_y(9, 16, 6)); neg = sp.N(D(P, (-5, 0)) - D(P, (5, 0))) < 0; c.choice(283, 0, [neg, not neg, D((0, 1), (-5, 0)) - D((0, 1), (5, 0)) == -6, False]); c.num(284, sqrt(b2_hyp(5, 6)))
+c.num(285, foci_hyp(144, 25)); lim = sp.limit(sqrt(25 * (x**2 / 4 - 1)) / x, x, sp.oo); c.choice(286, 0, [lim == v for v in (R(2, 5), R(5, 2), R(25, 4), R(4, 25))]); c.num(287, pos(solve(4 * x**2 - 36, x)))
+has = lambda X: R(X)**2 / 9 - 1 >= 0; probe = [-5, -R(5, 2), -1, 0, 1, R(5, 2), 5]; c.choice(288, 0, [all(has(X) != t(X) for X in probe) for t in (lambda X: X < 0, lambda X: abs(X) < 2, lambda X: abs(X) < 3, lambda X: abs(X) > 3)])
+c.num(289, 3 * 2); c.choice(290, 0, [hyp(A2, B2).subs({x: 2, y: 0}) == 0 and foci_hyp(A2, B2)**2 == 13 for A2, B2 in ((4, 13), (4, 17), (9, 4), (4, 9))]); c.num(291, only(solve(4 - 9 / k - 1, k))); c.num(292, pos(solve(2 * k - 36, k)))
+c.num(293, foci_ellipse(25, 9)**2 - 7); assert foci_hyp(7, 9) == 4; c.num(294, hy_y(4, 12, foci_hyp(4, 12))); c.num(295, len(real_pts(y - 2 * x, hyp(9, 16))))
+P = only([v for v in real_pts(hyp(1, 24), circ(0, 0, 25)) if v[0] > 0 and v[1] > 0]); c.num(296, sp.simplify(D(P, (5, 0)) * D(P, (-5, 0))))
+# lesson 4 examples
+c.ok("definition", b2_hyp(10, 12) == 64 and 13 - 7 == 6); c.ok("canonical", foci_hyp(9, 4) == sqrt(13) and hyp(16, 9).subs({x: 5, y: R(9, 4)}) == 0); c.ok("find", foci_hyp(20, 5) == 5 and sqrt(R(5, 20)) == R(1, 2)); c.ok("vertex and point", hyp(1, 3).subs({x: 2, y: 3}) == 0 and foci_hyp(1, 3) == 2 and D((2, 3), (-2, 0)) - D((2, 3), (2, 0)) == 2)
+P = only([v for v in real_pts(hyp(4, 12), y**2 - 16 * x) if v[1] > 0]); c.ok("shared focus", foci_hyp(4, 12) == 4 == focus(16) and P == (6, 4 * sqrt(6)) and D(P, (4, 0)) == 10 and D(P, (-4, 0)) == 14 and area(P, (4, 0), (-4, 0)) == 16 * sqrt(6))
 # next lesson
 c.done()

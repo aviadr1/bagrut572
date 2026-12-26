@@ -1,0 +1,51 @@
+---
+title: הגדרת ההיפרבולה, הפרש מרחקים קבוע
+summary: לכל נקודה על ההיפרבולה הפרש המרחקים מהמוקדים הוא 2a, והסימן קובע את הענף.
+minutes: 6
+level: 1
+technique: $|PF_1-PF_2|=2a$
+goals:
+  - למצוא מרחק ממוקד לפי המרחק מהמוקד השני
+  - לקבוע על איזה ענף נמצאת הנקודה
+---
+import ConicExplorer from '../../../../components/sims/ConicExplorer';
+import Definition from '../../../../components/lesson/Definition.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשהשאלה מזכירה הפרש מרחקים, או נותנת מרחק ממוקד אחד ומבקשת את השני.
+
+<Definition title="היפרבולה">
+אוסף הנקודות $P$ שהפרש מרחקיהן משני המוקדים $F_1,F_2$ קבוע בערכו המוחלט: $|PF_1-PF_2|=2a$.
+</Definition>
+
+יש שני ענפים. בענף הימני $P$ קרובה יותר למוקד הימני $F_2$, ולכן $PF_1-PF_2=2a$. בענף השמאלי הסימן מתהפך. המוקדים הם $(\pm c,0)$, ו־$c^2=a^2+b^2$.
+
+**בסימולציה:** בחרו "היפרבולה", ואז גררו את $M$ מענף לענף.
+
+<ConicExplorer client:visible />
+
+<Steps>
+1. ההפרש הנתון הוא $2a$, והמרחק בין המוקדים הוא $2c$.
+2. $b^2=c^2-a^2$.
+3. קבעו את הענף, ומכאן איזה מרחק גדול יותר.
+4. המרחק הגדול שווה לקטן ועוד $2a$.
+</Steps>
+
+<Example title="מההגדרה למספרים">
+מוקדים $(\pm10,0)$ והפרש מרחקים $12$: $a=6$, $c=10$, ולכן $b^2=100-36=64$ ו־$b=8$.
+</Example>
+
+<Example title="סכום והפרש">
+$P$ על הענף הימני של היפרבולה שבה $2a=6$, ונתון $PF_1+PF_2=20$ ($F_1$ המוקד השמאלי). מצאו את המרחקים.
+
+<Reveal>
+$PF_1-PF_2=6$. מחיבור המשוואות $2PF_1=26$, ולכן $PF_1=13$ ו־$PF_2=7$.
+</Reveal>
+</Example>
+
+<Mistake>
+ההפרש חייב להיות **קטן** מהמרחק בין המוקדים, $2a<2c$. זה הפוך מהאליפסה, שבה הסכום גדול מהמרחק בין המוקדים.
+</Mistake>
