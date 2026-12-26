@@ -41,6 +41,12 @@ def finish(page):
             if page.locator('.gl-small').count(): press(page, page.locator('.gl-small .gl-option').first)
     raise AssertionError('could not finish the step')
 
+def fits(page, when):
+    wide = page.evaluate('document.documentElement.scrollWidth - innerWidth')
+    assert wide <= 0, f'{when}: page scrolls sideways by {wide}px'
+    out_of_card = page.evaluate("(() => { const g = document.querySelector('.gl').getBoundingClientRect(); return [...document.querySelectorAll('.gl-option, .gl-order li, .gl-move, .gl-line, .gl-left, .gl-slot, .gl-box, .gl-derive')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.left < g.left + 4 || r.right > g.right - 4); }).length })()")
+    assert not out_of_card, f'{when}: {out_of_card} boxes stick out of the card'
+
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome')
     for unit in a.units:
@@ -58,14 +64,13 @@ with sync_playwright() as p:
             for i in range(n):
                 assert page.locator('.gl').get_attribute('data-step') == str(i), 'wrong step'
                 page.wait_for_timeout(120)
+                page.wait_for_function("(() => { const r = document.querySelector('.gl-title').getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!e && !e.closest('.steps, .site-header'); })()", timeout=3000)  # the title is not under the sticky bars
+                fits(page, 'before answering')
                 page.screenshot(path=out / f'{name}-{i + 1:02}a.png', full_page=True)
                 finish(page); page.wait_for_timeout(250)
                 explain = page.locator('.gl').get_attribute('data-kind') == 'explain'
                 if not explain: assert page.evaluate("document.activeElement.classList.contains('gl-next')"), 'focus did not move to the next button'
-                wide = page.evaluate('document.documentElement.scrollWidth - innerWidth')
-                assert wide <= 0, f'page scrolls sideways by {wide}px'
-                out_of_card = page.evaluate("(() => { const g = document.querySelector('.gl').getBoundingClientRect(); return [...document.querySelectorAll('.gl-option, .gl-line, .gl-left, .gl-slot, .gl-box, .gl-derive')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.left < g.left + 4 || r.right > g.right - 4); }).length })()")
-                assert not out_of_card, f'{out_of_card} boxes stick out of the card'
+                fits(page, 'after answering')
                 page.screenshot(path=out / f'{name}-{i + 1:02}b.png', full_page=True)
                 press(page, page.locator('.gl-next')); page.wait_for_timeout(60)
                 assert page.evaluate("document.activeElement.classList.contains('gl-title')"), 'focus did not move to the new title'

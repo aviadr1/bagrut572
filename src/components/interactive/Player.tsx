@@ -16,8 +16,9 @@ export default function Player({ unit, content, next }: { unit: string; content:
 
   useEffect(() => {
     head.current?.focus({ preventScroll: true });
-    const top = box.current?.getBoundingClientRect().top ?? 0;
-    if (top < 60 || top > innerHeight * 0.6) box.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (!box.current) return;
+    const top = box.current.getBoundingClientRect().top, bars = parseFloat(getComputedStyle(box.current).scrollMarginTop); // the sticky header and stepper
+    if (top < bars - 1 || top > innerHeight * 0.6) box.current.scrollIntoView({ block: 'start', behavior: 'instant' });
   }, [at]);
   useEffect(() => { if (solved) { go.current?.focus({ preventScroll: true }); go.current?.scrollIntoView({ block: 'nearest' }); } }, [solved]);
 
