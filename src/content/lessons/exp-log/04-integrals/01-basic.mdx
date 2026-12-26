@@ -22,7 +22,10 @@ import Reveal from '../../../../components/lesson/Reveal.astro';
 
 <Theorem title="הטבלה">
 $$
-\int e^{mx+b}dx=\frac{e^{mx+b}}m+C \qquad \int a^x\,dx=\frac{a^x}{\ln a}+C
+\begin{gathered}
+\int e^{mx+b}dx=\frac{e^{mx+b}}m+C \\[4pt]
+\int a^x\,dx=\frac{a^x}{\ln a}+C
+\end{gathered}
 $$
 
 $$
@@ -51,7 +54,14 @@ $\displaystyle\int\frac4{2x-1}\,dx=2\ln|2x-1|+C$
 $\displaystyle\int\frac x{x+1}\,dx$
 
 <Reveal>
-$\dfrac x{x+1}=\dfrac{(x+1)-1}{x+1}=1-\dfrac1{x+1}$, ולכן התוצאה היא $x-\ln|x+1|+C$.
+$$
+\begin{aligned}
+\dfrac x{x+1}&=\dfrac{(x+1)-1}{x+1} \\
+&=1-\dfrac1{x+1}
+\end{aligned}
+$$
+
+לכן התוצאה היא $x-\ln|x+1|+C$.
 </Reveal>
 </Example>
 
@@ -59,7 +69,14 @@ $\dfrac x{x+1}=\dfrac{(x+1)-1}{x+1}=1-\dfrac1{x+1}$, ולכן התוצאה הי�
 $\displaystyle\int\frac{(e^x+1)^2}{e^x}\,dx$
 
 <Reveal>
-מחלקים איבר איבר: $\displaystyle\int\left(e^x+2+e^{-x}\right)dx=e^x+2x-e^{-x}+C$.
+מחלקים איבר איבר:
+
+$$
+\begin{aligned}
+&\int\left(e^x+2+e^{-x}\right)dx\\
+&=e^x+2x-e^{-x}+C
+\end{aligned}
+$$
 </Reveal>
 </Example>
 

@@ -25,7 +25,14 @@ import FnPlot from '../../../../components/plots/FnPlot.astro';
 <Example title="גבול מתוך שטח">
 השטח מתחת ל־$y=\dfrac6{2x+1}$ מ־$x=0$ עד $x=t$ הוא $3\ln5$.
 
-$\Big[3\ln|2x+1|\Big]_0^t=3\ln(2t+1)=3\ln5$, ולכן $t=2$.
+$$
+\begin{aligned}
+\Big[3\ln|2x+1|\Big]_0^t&=3\ln(2t+1) \\
+&=3\ln5
+\end{aligned}
+$$
+
+לכן $t=2$.
 </Example>
 
 <Example title="שטח משמאל לציר y">
@@ -34,7 +41,14 @@ $\Big[3\ln|2x+1|\Big]_0^t=3\ln(2t+1)=3\ln5$, ולכן $t=2$.
 <Reveal>
 הגרף מתחת לציר, והקדומה היא $k\ln|x|$ עם ערך מוחלט:
 
-$-\Big[k\ln|x|\Big]_{-6}^{-2}=k(\ln6-\ln2)=k\ln3$. $\;\ln9=2\ln3$, ולכן $k=2$.
+$$
+\begin{aligned}
+-\Big[k\ln|x|\Big]_{-6}^{-2}&=k(\ln6-\ln2) \\
+&=k\ln3
+\end{aligned}
+$$
+
+$\ln9=2\ln3$, ולכן $k=2$.
 </Reveal>
 </Example>
 

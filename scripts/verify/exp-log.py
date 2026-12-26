@@ -204,6 +204,7 @@ drawn = lambda s: AREA_C*(2-s)*mp.exp(-AREA_K*s); assert abs(mp.quad(drawn, [0, 
 P(124, Choice(simplify(1/(exp(x)-2)-o) == 0 for o in (exp(-x)-2, 1/(exp(x)-2), 1/(2-exp(x)), 2-exp(x))))
 P(125, Choice(simplify(ln(x+2)-o) == 0 for o in (ln(x-2), ln(x)+2, -ln(x), ln(x+2)))); P(126, Choice(simplify(exp(Abs(x))-2-o) == 0 for o in (exp(Abs(x))-2, Abs(exp(x)-2), exp(-x)-2, 2-exp(x))))
 
+P(127, Choice(simplify(D(o)-3*x*exp(-x)) == 0 for o in (3*(1-x)*exp(-x), 2-3*(x+1)*exp(-x), 3*(x+1)*exp(-x)-1, 3*x*exp(-x)))); Q(88, Choice(simplify(D(exp(x)-x)-o) == 0 for o in (exp(x)-1, 1-exp(x), exp(x), exp(x)+1)))
 ok = check(load('src/data/exercises/exp-log.ts'), E1)
 
 # ---------- key numbers in the lessons ----------

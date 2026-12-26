@@ -21,7 +21,7 @@ import ExpLogGraph from '../../../../components/sims/ExpLogGraph';
 
 הזיזו את הבסיס וראו איך משתנה השיפוע בנקודה $(0,1)$:
 
-<ExpLogGraph client:visible />
+<ExpLogGraph client:visible show="exp" />
 
 השיפוע של $a^x$ בכל נקודה הוא הערך של הפונקציה כפול מספר קבוע, שהוא השיפוע ב־$(0,1)$. עבור $a=2$ הקבוע הוא בערך $0.693$, ועבור $a=3$ בערך $1.099$. הבסיס שבו הקבוע הוא בדיוק $1$ נקרא $e\approx2.718$. בכל בסיס אחר הקבוע הוא $\ln a$.
 
@@ -52,7 +52,12 @@ $\left(e^{3x-1}\right)'=3e^{3x-1}$, $\quad\left(5^{2x}\right)'=2\cdot5^{2x}\ln5$
 </Example>
 
 <Example title="מכפלה">
-$\left(x^2e^x\right)'=2x\,e^x+x^2e^x=e^x(x^2+2x)$.
+$$
+\begin{aligned}
+\left(x^2e^x\right)'&=2x\,e^x+x^2e^x \\
+&=e^x(x^2+2x)
+\end{aligned}
+$$
 </Example>
 
 <Example title="מנה">

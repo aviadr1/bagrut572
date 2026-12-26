@@ -11,6 +11,7 @@ import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
+import FnPlot from '../../../../components/plots/FnPlot.astro';
 
 ## מתי משתמשים
 
@@ -20,9 +21,17 @@ import Reveal from '../../../../components/lesson/Reveal.astro';
 
 כלל השרשרת מהסוף להתחלה: בגזירה של $e^{x^2}$ מתקבל $2x\,e^{x^2}$. לכן כשרואים $2x\,e^{x^2}$ באינטגרל, הקדומה היא $e^{x^2}$.
 
+<FnPlot alt="השטח מתחת לגרף של 2x כפול e בחזקת איקס בריבוע, מאפס עד אחת" x={[-0.3, 1.5]} y={[-0.6, 6]}
+  curves={[{ f: (x) => 2 * x * Math.exp(x * x) }]} shade={[{ top: (x) => 2 * x * Math.exp(x * x), from: 0, to: 1 }]}>
+השטח מתחת ל־$2x\,e^{x^2}$ מ־$0$ עד $1$ הוא ההפרש בערכי $e^{x^2}$: $\;e-1$.
+</FnPlot>
+
 <Theorem title="שלוש התבניות">
 $$
-\int f'\,e^{f}\,dx=e^{f}+C \qquad \int\frac{f'}f\,dx=\ln|f|+C
+\begin{gathered}
+\int f'\,e^{f}\,dx=e^{f}+C \\[4pt]
+\int\frac{f'}f\,dx=\ln|f|+C
+\end{gathered}
 $$
 
 $$
@@ -46,7 +55,14 @@ $\displaystyle\int x\,e^{x^2}dx$. הנגזרת של $x^2$ היא $2x$, ויש ל
 </Example>
 
 <Example title="נגזרת חלקי פונקציה">
-$\displaystyle\int\frac{2x+3}{x^2+3x+5}\,dx=\ln(x^2+3x+5)+C$. המכנה חיובי תמיד, ולכן אין צורך בערך מוחלט.
+$$
+\begin{aligned}
+&\int\frac{2x+3}{x^2+3x+5}\,dx\\
+&=\ln(x^2+3x+5)+C
+\end{aligned}
+$$
+
+המכנה חיובי תמיד, ולכן אין צורך בערך מוחלט.
 </Example>
 
 <Example title="לוגריתם כפונקציה פנימית">
@@ -61,7 +77,12 @@ $\ln x\cdot\frac1x$: הפונקציה כפול הנגזרת שלה, $n=1$. הת�
 $\displaystyle\int_0^{\ln3}\frac{e^x}{e^x+1}\,dx$
 
 <Reveal>
-$\Big[\ln(e^x+1)\Big]_0^{\ln3}=\ln4-\ln2=\ln2$.
+$$
+\begin{aligned}
+\Big[\ln(e^x+1)\Big]_0^{\ln3}&=\ln4-\ln2 \\
+&=\ln2
+\end{aligned}
+$$
 </Reveal>
 </Example>
 

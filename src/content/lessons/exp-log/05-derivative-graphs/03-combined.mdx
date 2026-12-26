@@ -9,6 +9,7 @@ goals: ["לענות על פונקציה בלי נוסחה", "לשחזר ולחק
 import Example from '../../../../components/lesson/Example.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
+import FnPlot from '../../../../components/plots/FnPlot.astro';
 
 ## איך מזהים
 
@@ -32,6 +33,9 @@ $\displaystyle\int_1^4g\,dx=\Big[e^{f(x)}\Big]_1^4=e^2-1$.
 
 <Example title="שאלה מלאה">
 $f'(x)=\dfrac{\ln x(\ln x-2)}x$, $x>0$, וערך המקסימום של $f$ הוא $2$.
+
+<FnPlot alt="גרף הנגזרת: חותך את ציר איקס פעמיים, ובין החיתוכים נמצא מתחתיו" x={[-0.8, 12]} y={[-1, 1.6]}
+  curves={[{ f: (x) => (Math.log(x) * (Math.log(x) - 2)) / x, from: 0.66 }]} shade={[{ top: (x) => (Math.log(x) * (Math.log(x) - 2)) / x, from: 1, to: Math.E ** 2 }]} />
 
 **א.** מצאו את מקומות הקיצון.
 
