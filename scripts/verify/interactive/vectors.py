@@ -183,3 +183,47 @@ A_, B, C, D, S = O, V(2, 0, 0), V(2, 2, 0), V(0, 2, 0), V(0, 0, 2); M_ = (S + B)
 assert common(C + t * CM, S + s * SD, t, s) == [] and common((C + t * CM)[:, :2], (S + s * SD)[:, :2], t, s) == [{t: 2, s: -1}]; eq((S - SD)[2], 4)
 eq(lineangle(CM, SD), 30); plane((0, 1, 2, -2), C, D, M_, NN); close(lineangle(V(0, 1, 2), V(0, 0, 1)), 26.6); close(atan(R(1, 2)) * 180 / pi, 26.6); assert par(NN - M_, D - C) and dot(D - C, NN - D) == 0
 print('04-relations-and-angles ok')
+
+# ---------- 05-distances
+def val(co, p_): return dot(V(*co[:3]), p_) + co[3]
+def pdist(co, p_): return abs(val(co, p_)) / ln(V(*co[:3]))
+def foot(p_, a_, u_): return a_ + u_ * dot(p_ - a_, u_) / dot(u_, u_)
+def ldist(p_, a_, u_): return simplify(ln(foot(p_, a_, u_) - p_))
+def skew(a_, u_, b_, w_): return simplify(abs(dot(b_ - a_, u_.cross(w_))) / ln(u_.cross(w_)))
+def vol(a_, b_, c_, d_): return abs(Matrix.vstack(b_ - a_, c_ - a_, d_ - a_).det()) / 6
+# 01
+P = V(3, 1, 4); co = (1, 2, 2, -4); H = V(2, -1, 2); plane(co, H); dirs(co, V(2, -1, 0), V(0, 1, -1)); eq(pdist(co, P), 3); QP = P - H - q * V(2, -1, 0); eq(QP, V(1 - 2 * q, 2 + q, 2)); eq(QP.dot(QP), 9 + 5 * q**2); eq(P - H, V(1, 2, 2))
+eq(pdist((6, 2, -3, 5), V(1, 2, -2)), 3); eq(val((6, 2, -3, 5), V(1, 2, -2)), 21); eq(pdist((0, 0, 1, -2), V(0, 0, 4)), 2); eq(pdist((0, 0, 5, -10), V(0, 0, 4)), 2)
+eq(pdist((2, 1, 2, -4), V(3, 4, 0)), 2); assert pdist((2, 1, 2, -4), V(3, 4, 1)) != pdist((2, 1, -2, -4), V(3, 4, 1))
+assert [k_ for k_ in range(-20, 21) if pdist((1, -2, -2, 1), V(k_, 1, 1)) == 1] == [0, 6]; eq(3 + R(1, 3) * (-6 - 3), 0)
+# 02
+def refl(co, p_): tt = -R(val(co, p_)) / dot(V(*co[:3]), V(*co[:3])); return tt, p_ + tt * V(*co[:3]), p_ + 2 * tt * V(*co[:3])
+assert refl((1, 1, 1, -3), V(4, 3, 2)) == (-2, V(2, 1, 0), V(0, -1, -2)); assert refl((2, 3, -1, 0), V(1, 5, 3)) == (-1, V(-1, 2, 4), V(-3, -1, 5))
+eq(val((2, 3, -1, 0), V(1, 5, 3)), 14); eq(val((2, 3, -1, 0), V(-3, -1, 5)), -14); assert refl((1, 1, -2, -3), V(1, 2, 3))[2] == V(3, 4, -1); eq(val((1, 1, -2, -3), V(1, 2, 3)), -6)
+assert refl((1, 1, 1, -3), V(0, 0, 6)) == (-1, V(-1, -1, 5), V(-2, -2, 4)); pp = V(-3, -1, 5) - V(1, 5, 3); eq(dot(pp, pp), 56); eq(pdist((2, 3, -1, 0), V(1, 5, 3)), sqrt(14))
+# 03
+eq(foot(V(0, 5, 2), V(0, 1, 3), V(1, 1, 0)), V(2, 3, 3)); eq(ldist(V(0, 5, 2), V(0, 1, 3), V(1, 1, 0)), 3); eq(foot(V(4, 4, -1), V(1, 2, 0), V(2, 0, 1)), V(3, 2, 1)); eq(ldist(V(4, 4, -1), V(1, 2, 0), V(2, 0, 1)), 3)
+PH = V(1, 1 + t, 1 + 2 * t) - V(3, 0, 1); assert solve(PH.dot(V(0, 1, 2))) == [R(-1, 5)] and solve(PH.dot(V(1, 1, 1))) == [R(1, 3)]
+eq(foot(V(1, 12, 7), O, V(4, 0, 3)), V(4, 0, 3)); eq(ln(V(4, 0, 3) - V(1, 12, 7)), 13)
+# 04
+assert [d_ for d_ in range(-9, 10) if R(abs(d_), 3) == 2] == [-6, 6]; eq(pdist((2, 3, 6, 9), V(R(5, 2), 0, 0)), 2); plane((2, 3, 6, -5), V(R(5, 2), 0, 0)); eq(2 * V(2, 3, 6), V(4, 6, 12))
+dirs((2, 3, 6, 0), V(3, -2, 0)); eq(pdist((2, 3, 6, -5), V(0, 2, 1)), 1); eq(pdist((2, 3, 6, -5), V(3, 0, 1)), 1); eq(pdist((1, 1, 1, -7), V(1, 0, 0)), 6 / sqrt(3))
+for d_ in (19, -11): eq(pdist((2, -1, 2, d_), V(-2, 0, 0)), 5)
+# 05
+eq(skew(V(0, 2, 0), V(1, 0, 0), V(3, 0, 3), V(0, 1, 0)), 3); eq(skew(V(1, 0, 1), V(2, -1, 0), V(2, 3, 2), V(0, 1, -1)), 3); dirs((1, 2, 2, 0), V(2, -1, 0), V(0, 1, -1)); plane((1, 2, 2, -3), V(1, 0, 1)); eq(val((1, 2, 2, -3), V(2, 3, 2)), 9); eq(ln(V(1, 3, 1)), sqrt(11))
+eq(skew(O, V(3, 0, 3), V(3, 0, 0), V(0, 3, 3)), sqrt(3)); eq(skew(O, V(0, 0, 1), V(2, 0, 0), V(0, 1, 0)), 2); eq(skew(O, V(0, 0, 1), V(2, 0, 0), V(-1, 1, 0)), sqrt(2)); eq(skew(V(2, 0, 0), V(-1, 1, 0), V(0, 0, 5), V(1, 1, 0)), 5)
+eq(skew(V(0, 0, 1), V(1, 0, 0), V(0, 2, 4), V(0, 1, 1)), 1 / sqrt(2)); eq(val((0, 1, -1, 1), V(0, 2, 4)), -1); plane((0, 1, -1, 1), V(0, 0, 1), V(1, 0, 1))
+# 06
+A_, B, C, S = O, V(4, 0, 0), V(1, 4, 0), V(R(3, 5), 1, R(22, 5)); eq(vol(on(S, C, R(3, 4)), A_, B, C) / vol(S, A_, B, C), R(1, 4)); eq(vol(on(S, C, R(1, 4)), A_, B, C) / vol(S, A_, B, C), R(3, 4))
+eq(vol(on(S, A_, R(2, 3)), on(S, B, R(3, 4)), on(S, C, R(1, 2)), S) / vol(S, A_, B, C), R(1, 4))
+a, b_, c = V(6, 0, 0), V(0, 6, 0), V(0, 0, 6); eq(vol(O, a, b_, c), 36); eq(ln(a - b_), 6 * sqrt(2)); eq(ln((b_ - a).cross(c - a)) / 2, 18 * sqrt(3)); eq(pdist((1, 1, 1, -6), O), 2 * sqrt(3)); assert R(3 * 14, 6) == 7
+D = A_ + C - B; eq(vol(on(S, C, R(1, 2)), B, C, D) / (2 * vol(S, A_, B, C)), R(1, 4))
+# 07
+F = dict(SAB=(0, 2, -1, 0), SBC=(2, 0, -1, 0), SAC=(2, 2, 1, -12), ABC=(0, 0, 1, 0)); T = dict(A=V(6, 0, 0), B=O, C=V(0, 6, 0), S=V(2, 2, 4))
+for name, co in F.items():
+    for v_, p_ in T.items(): assert (val(co, p_) == 0) == (v_ in name), (name, v_)
+eq(vol(*T.values()), 24); assert refl((1, 2, 2, -1), V(3, 3, 5))[:2] == (-2, V(1, -1, 1)); eq(pdist((1, 2, 2, -1), V(3, 3, 5)), 6); eq(V(1, 1, 4) + 2 * V(1, 0, -2), V(3, 1, 0))
+# 08
+A_, B, C, D, S = O, V(3, 0, 0), V(3, 3, 0), V(0, 3, 0), V(0, 0, 6); co = (2, 2, 1, -6); plane(co, S, B, D); eq(pdist(co, A_), 2); eq(pdist(co, C), 2); eq(vol(S, A_, B, D), 9); eq(ln((B - S).cross(D - S)) / 2, R(27, 2))
+eq(skew(B, D - B, S, C - S), sqrt(3)); plane((1, 1, 1, -3), B, D); eq(val((1, 1, 1, -3), C), 3); eq(ldist(A_, S, B - S), 6 / sqrt(5)); close(6 / sqrt(5), 2.68, .005); plane((0, 2, 1, -6), S, C, D); eq(pdist((0, 2, 1, -6), A_), 6 / sqrt(5))
+print('05-distances ok')
