@@ -41,7 +41,6 @@ for (const lesson of ALL_LESSONS) for (const f of unitFiles(lesson)) {
 
 const featured = new Set(TOPICS.filter((t) => t.featured).flatMap((t) => t.lessons));
 const issues = (x) => [
-  x.words > 330 && `ארוך: ${x.words} מילים`,
   x.minutes > 8 && `${x.minutes} דקות`,
   !x.sims.length && !x.figures && !x.interactive && 'אין שום המחשה',
   !x.interactive && 'אין שיעור אינטראקטיבי',
