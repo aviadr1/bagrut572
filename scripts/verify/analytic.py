@@ -460,6 +460,6 @@ def on_line(mm):
 ms = [R(1, 2), 1, 2, 3, 10]; L4 = [on_line(v) for v in ms]; assert all(q[0] > 0 > q[1] for q in L4)
 c.num(142, b0, only({sp.simplify(((q[0] + q[1]) / 2 + v) / ((q[0] + q[1]) / 2)) for v, q in zip(ms, L4)})); c.open(142, 2, all(sp.simplify(abs(q[0] - q[2]) - abs(q[1] - q[3])) == 0 for q in L4))
 third = [v for v, q in zip(ms, L4) if sp.simplify(q[0] - q[1] - 3 * (q[2] - q[3])) == 0]; q = on_line(symbols("mp", positive=True)); mp = symbols("mp", positive=True); m0 = only(solve(q[0] - q[1] - 3 * (q[2] - q[3]), mp)); assert third == [m0]
-a_, b_, *_r = on_line(m0); c.num(142, None, None, None, m0, area((0, 0), (a_, a_ + m0), (b_, b_ + m0)))
+a_, b_, *_r = on_line(m0); assert all(expand(8 * v**2 - 2 * mp * v - mp**2 - 36) == -36 for v in (mp / 2, -mp / 4)); c.num(142, None, None, None, m0, area((0, 0), (a_, a_ + m0), (b_, b_ + m0)))
 # next lesson
 c.done()
