@@ -1,0 +1,71 @@
+---
+title: לא משנה איך הגעתם
+question: "איך מחשב מצייר את העיקול של האות S, אם הוא יודע לשמור רק כמה נקודות?"
+formulas: [חיבור מסלול, חלוקת קטע]
+unit: vectors/01-geometric-vectors/03-divide-segment
+order: 1
+sources:
+  - title: "Bézier curve (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/B%C3%A9zier_curve
+---
+הוא מחלק קטעים. שוב ושוב, תמיד לפי אותו יחס. נגיע לזה מיד, אבל קודם הכלל שמתחת.
+
+וקטור $\overrightarrow{AB}$ הוא הוראת תזוזה: כמה וּלאן, בלי לשאול מאיפה. אם עשיתם את ההוראה $\overrightarrow{AB}$ ואחריה את $\overrightarrow{BC}$, יצאתם מ־$A$ ואתם ב־$C$. מי שהלך ישר עשה את $\overrightarrow{AC}$. **ההתחלה והסוף זהים, ולכן התזוזה זהה:**
+
+$$
+\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{BC}
+$$
+
+האורכים לא מתחברים. הדרך דרך $B$ ארוכה יותר, אלא אם $B$ נמצאת על הקטע. ואם חוזרים ל־$A$, התזוזה הכוללת היא אפס, ולכן $\overrightarrow{BA}=-\overrightarrow{AB}$.
+
+## ללכת רק חלק מהדרך
+
+יוצאים מהראשית $O$ אל $A$, ומשם הולכים חלק $t$ מהדרך ל־$B$. הגענו לנקודה $P$:
+
+$$
+\begin{aligned}
+\overrightarrow{OP}&=\overrightarrow{OA}+t\,\overrightarrow{AB}\\
+&=\overrightarrow{OA}+t\big(\overrightarrow{OB}-\overrightarrow{OA}\big)\\
+&=(1-t)\overrightarrow{OA}+t\,\overrightarrow{OB}
+\end{aligned}
+$$
+
+זה מתכון לתערובת. $t=0$ הוא כולו $A$, $t=1$ כולו $B$, ו־$t=\frac12$ חצי־חצי, אמצע הקטע. סכום המקדמים הוא תמיד $1$. אם הוא לא, הנקודה לא על הישר $AB$. ומה אם $t=2$? ממשיכים אחרי $B$ עוד פעם אותו אורך. $t=-1$ הולך אחורה.
+
+## עיקול מתוך קטעים
+
+קחו שלוש נקודות. בחרו $t$. סמנו נקודה בחלק $t$ של $AB$, ונקודה בחלק $t$ של $BC$. חברו אותן, וקחו את החלק $t$ של הקטע החדש. כש־$t$ רץ מ־$0$ עד $1$, הנקודה האחרונה מציירת עקומה חלקה:
+
+<Fig alt="שלוש נקודות A, B, C. האמצעים של AB ושל BC מחוברים, ואמצע הקטע החדש נמצא על עקומה חלקה מ־A ל־C" x={[-0.7, 6.8]} y={[-0.6, 4.7]}
+  segs={[{ a: [0, 0], b: [2, 4], color: 5 }, { a: [2, 4], b: [6, 1], color: 5 }, { a: [1, 2], b: [4, 2.5], color: 3 }]}
+  curves={[{ f: (t) => [4 * t * (1 - t) + 6 * t * t, 8 * t * (1 - t) + t * t], t: [0, 1], color: 1 }]}
+  dots={[{ at: [0, 0], label: 'A', dx: -12, dy: 14 }, { at: [2, 4], label: 'B', dy: -12 }, { at: [6, 1], label: 'C', dx: 14, dy: 14 }, { at: [1, 2], color: 3 }, { at: [4, 2.5], color: 3 }, { at: [2.5, 2.25], color: 2, label: 'P', dy: 22 }]}
+  caption="$t=\frac12$: אמצע, אמצע, ואז האמצע שביניהם." />
+
+כאן $\overrightarrow{OP}=\frac14\overrightarrow{OA}+\frac12\overrightarrow{OB}+\frac14\overrightarrow{OC}$. שוב תערובת, ושוב הסכום $1$. לעקומה כזאת קוראים עקומת בזייה, על שם מהנדס שעיצב איתה מכוניות ברנו בשנות השישים. גופני TrueType שמורים כך: כמה נקודות לכל אות. לכן אות נשארת חדה בכל הגדלה.
+
+<ExamTip title="לשחזר ולבדוק">
+הנוסחאות לא בדף. במסלול, האות שבה וקטור אחד נגמר היא האות שבה הבא מתחיל, והיא נעלמת. בחלוקה, אם $AP:PB=2:3$ אז $t=\frac25$, ולא $\frac23$: סופרים את כל החלקים.
+</ExamTip>
+
+<Mistake title="להצמיד את $t$ לנקודה הלא נכונה">
+$P$ קרובה ל־$A$, ונדמה ש־$A$ צריכה לקבל את $t$ הקטן. להפך: מי שקרוב משפיע יותר. עם $t=0.1$ המקדם של $A$ הוא $0.9$. בדקו תמיד עם $t=0$.
+</Mistake>
+
+<Try title="עכשיו אתם">
+
+$M$ אמצע $BC$ במשולש $ABC$, ו־$G$ על $AM$ כך ש־$AG=\frac23AM$. בטאו את $\overrightarrow{OG}$. מה מיוחד בתוצאה?
+
+<Reveal>
+
+$$
+\begin{aligned}
+\overrightarrow{OG}&=\tfrac13\overrightarrow{OA}+\tfrac23\cdot\tfrac12\big(\overrightarrow{OB}+\overrightarrow{OC}\big)\\
+&=\tfrac13\big(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}\big)
+\end{aligned}
+$$
+
+כל הקודקודים שווים בה, ולכן אותה נקודה תתקבל מכל תיכון. זו הוכחה ששלושת התיכונים נפגשים.
+
+</Reveal>
+</Try>

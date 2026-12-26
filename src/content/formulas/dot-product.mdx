@@ -1,0 +1,69 @@
+---
+title: הצל כפול האורך
+question: לוח סולארי מוטה ב־$60^\circ$ מהשמש. למה הוא מקבל בדיוק חצי מהאור?
+formulas: [מכפלה סקלרית וזווית, וקטורים מאונכים]
+unit: vectors/02-dot-product/01-definition-and-angle
+order: 2
+sources:
+  - title: "Solar irradiance (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Solar_irradiance
+---
+import DotProduct from '../../components/sims/DotProduct';
+
+כי הוא מטיל חצי מהצל. לוח שפונה ישר לשמש חוסם אלומה ברוחב מלא. לוח מוטה חוסם אלומה צרה יותר, פי $\cos60^\circ=\frac12$. מה שחשוב הוא לא כמה הלוח גדול, אלא **כמה ממנו פונה בכיוון הנכון**.
+
+המכפלה הסקלרית מודדת את זה. מאירים על $\underline v$ במאונך ל־$\underline u$, ומודדים את הצל שלו על הישר של $\underline u$. אורך הצל הוא $|\underline v|\cos\alpha$. כופלים באורך של $\underline u$:
+
+$$
+\underline u\cdot\underline v=|\underline u|\cdot\big(|\underline v|\cos\alpha\big)
+$$
+
+גררו את $\underline v$ לאורך הקו המקווקו. הצל לא משתנה, וגם המכפלה לא.
+
+<DotProduct client:visible show="all" showLevel tasks={[]} lines={[1, 2]} />
+
+## מי מטיל צל על מי
+
+אפשר היה להטיל את $\underline u$ על $\underline v$, ולקבל $|\underline v|\cdot|\underline u|\cos\alpha$. אותו מספר. הזווית היא אותה זווית, ולכן שני הצלים מוקטנים באותו גורם. הסדר לא חשוב.
+
+ומה שהופך את זה לשימושי הוא שצל של סכום הוא סכום הצלים. אם הולכים לאורך $\underline v$ ואז לאורך $\underline w$, הצל מתקדם פעמיים. לכן מותר לפתוח סוגריים:
+
+$$
+\underline u\cdot(\underline v+\underline w)=\underline u\cdot\underline v+\underline u\cdot\underline w
+$$
+
+בלי התכונה הזאת לא הייתה דרך לחשב מכפלות בתוך פירמידה מתוך שלושה וקטורי בסיס.
+
+## מה הסימן מספר
+
+- זווית חדה: הצל בכיוון של $\underline u$, המכפלה חיובית.
+- זווית ישרה: אין צל, והמכפלה $0$. **זה המבחן לניצבות.**
+- זווית קהה: הצל נופל אחורה, והמכפלה שלילית.
+- אותו וקטור פעמיים: $\underline u\cdot\underline u=|\underline u|^2$.
+
+המבחן דורש ששני הווקטורים שונים מאפס. לווקטור האפס אין כיוון, אבל המכפלה שלו עם כל דבר היא $0$.
+
+הצל מסביר גם מה המכפלה **לא** יודעת. מ־$\underline u\cdot\underline v=\underline u\cdot\underline w$ לא נובע ש־$\underline v=\underline w$. רק הצלים שלהם שווים. לכן אי אפשר ״לחלק ב־$\underline u$״.
+
+## בחזרה ללוח
+
+קרינה חזקה, במאונך ללוח, היא בערך $1000$ ואט למטר רבוע. אם השמש נמצאת בזווית $\alpha$ מהאנך ללוח, מקבלים $1000\cos\alpha$. בסטייה של $10^\circ$ עדיין $985$. ב־$60^\circ$ רק $500$. לכן סטייה קטנה בהתקנה לא מזיקה, וגדולה כן. עבור $\alpha\gt90^\circ$ הקוסינוס שלילי: השמש מאחורי הלוח.
+
+<ExamTip title="הנוסחה בדף, השימוש לא">
+כדי למצוא זווית מבודדים: $\cos\alpha=\frac{\underline u\cdot\underline v}{|\underline u||\underline v|}$. ודאו ששני הווקטורים **יוצאים מאותו קודקוד**. עבור $\angle ABC$ אלה $\overrightarrow{BA}$ ו־$\overrightarrow{BC}$.
+</ExamTip>
+
+<Mistake title="לקבל וקטור מהמכפלה">
+״$\underline u\cdot\underline v$ בכיוון של…״ אין לה כיוון. צל כפול אורך הוא מספר. ומכאן גם ש־$(\underline u\cdot\underline v)\cdot\underline w$ אינו מכפלה סקלרית, אלא מספר שכופל וקטור.
+</Mistake>
+
+<Try title="עכשיו אתם">
+
+$|\underline u|=3$, $|\underline v|=4$, והזווית ביניהם $60^\circ$. מצאו $k$ כך ש־$\underline v-k\underline u$ מאונך ל־$\underline u$. מה המשמעות של $k\underline u$?
+
+<Reveal>
+
+$\underline u\cdot\underline v=6$. דורשים $6-k\cdot9=0$, ולכן $k=\frac23$. $\ k\underline u$ הוא הצל עצמו, כווקטור: אורכו $2=4\cos60^\circ$. מה שנשאר אחרי שמורידים את הצל מאונך.
+
+</Reveal>
+</Try>

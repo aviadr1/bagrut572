@@ -71,5 +71,21 @@ _x = sp.symbols('x', positive=True)
 same('2x e^x^2', sp.integrate(2 * _x * sp.exp(_x ** 2), (_x, 0, 1)), sp.E - 1); same('x and x^3', 2 * sp.integrate(_x - _x ** 3, (_x, 0, 1)), sp.Rational(1, 2)); same('lens', sp.integrate(sp.sqrt(_x) - _x ** 2, (_x, 0, 1)), sp.Rational(1, 3))
 same('odd harmonics', sp.expand_trig(sp.sin(3 * _x)), 3 * sp.sin(_x) - 4 * sp.sin(_x) ** 3)
 
+# ---- vectors
+V = lambda *c: np.array(c, float)
+ang = lambda u, v, line=False: degrees(acos((abs(u @ v) if line else u @ v) / np.linalg.norm(u) / np.linalg.norm(v)))
+near('bezier mid', abs(.25 * V(0, 0) + .5 * V(2, 4) + .25 * V(6, 1) - V(2.5, 2.25)).max(), 0)
+near('panel 10', 1000 * cos(radians(10)), 985, .5); near('k', 3 * 4 * .5 / 9, 2 / 3); near('docs', V(4, 3, 0) @ V(3, 0, 4) / 25, .48); near('m=2', V(2, 2, -1) @ V(3, 2, 10), 0)
+near('plot', .5 * sqrt(1016 * 1661 - 574 ** 2), 582.7, .05); near('uu', V(30, 10, 4) @ V(30, 10, 4), 1016); near('vv', V(5, 40, 6) @ V(5, 40, 6), 1661); near('uv', V(30, 10, 4) @ V(5, 40, 6), 574); near('map', .5 * (30 * 40 - 10 * 5), 575)
+near('4.5', np.linalg.norm(np.cross(V(1, 2, 2), V(2, 1, -2))) / 2, 4.5)
+near('drones', abs(V(0, 0, 10) + 10 * V(3, 4, 0) - V(30, 0, 10) - 8 * V(0, 5, 0)).max(), 0); near('gap', np.linalg.norm(V(30, 0, 10) + 10 * V(0, 5, 0) - V(30, 40, 10)), 10)
+near('same line', abs(V(1, 0, 2) + V(2, 4, -2) - V(3, 4, 0)).max(), 0); near('floor', abs(V(1, 2, 6) + 3 * V(1, -1, -2) - V(4, -1, 0)).max(), 0); near('height 10', abs(V(1, 2, 6) - 2 * V(1, -1, -2) - V(-1, 4, 10)).max(), 0)
+near('plane -11', V(3, -1, 4) @ V(1, 0, 2), 11); near('plane 3', V(1, 2, -2) @ V(3, 1, 1), 3); near('basket', V(5, 8, 40) @ V(0, -5, 1), 0)
+near('methane', ang(V(1, 1, 1), V(1, -1, -1)), 109.47, .005); near('as lines', ang(V(1, 1, 1), V(1, -1, -1), True), 70.53, .005); near('60', ang(V(1, 1, 0), V(0, 1, 1)), 60, 1e-6)
+near('winter', 90 - 32.08 - 23.44, 34.5, .05); near('winter shadow', 2 / tan(radians(34.5)), 2.9, .05); near('summer', 90 - 32.08 + 23.44, 81.3, .1); near('summer shadow', 2 / tan(radians(81.3)), .3, .01); near('cube diagonal', degrees(asin(1 / sqrt(3))), 35.26, .005)
+nl = V(.02, -.01, 1); near('road', abs(nl @ V(10, 2, -1.9) + 1.73) / np.linalg.norm(nl), .01, .001); near('stone', abs(nl @ V(10, 2, -1.4) + 1.73) / np.linalg.norm(nl), .51, .001)
+near('parallel', 6 / 3, 2); near('z=5', abs(2 * 5 - 4) / 3, 2); near('z=-1', abs(-2 - 4) / 3, 2)
+near('pipes', 200 / sqrt(101), 19.9, .005); near('AB', np.linalg.norm(V(100, 0, -20)), 102, .1); near('normal', V(0, -1, 10) @ V(0, 10, 1), 0)
+
 
 print(count, 'checks,', len(bad), 'bad'); raise SystemExit(bool(bad))

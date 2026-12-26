@@ -1,0 +1,68 @@
+---
+title: מה שהצל לא תפס
+question: "המגרש נמצא על מדרון. במפה שטחו $575$ מטרים רבועים. כמה דשא צריך באמת?"
+formulas: [שטח משולש מווקטורים]
+unit: vectors/02-dot-product/06-combined
+order: 4
+sources:
+  - title: "Shoelace formula, the surveyor's formula (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Shoelace_formula
+---
+יותר. המפה מראה את הצל של המגרש, מלמעלה. כדי למצוא את השטח האמיתי לא צריך זוויות. מספיקים שני וקטורים.
+
+שטח של משולש הוא חצי בסיס כפול גובה. נבחר בסיס $\underline u$. הווקטור השני, $\underline v$, מתפרק לשני חלקים: **הצל** שלו לאורך $\underline u$, ו**הגובה** במאונך. אלה ניצבים, ו־$\underline v$ היתר:
+
+<Fig alt="משולש עם בסיס u וצלע v. הגובה והצל של v על הבסיס יוצרים משולש ישר זווית" x={[-0.6, 5.6]} y={[-1, 3.4]}
+  polys={[{ pts: [[0, 0], [5, 0], [2, 2.8]], color: 1, fill: .13 }]}
+  segs={[{ a: [0, 0], b: [5, 0], arrow: true, color: 1, label: '\\u{u}', dx: 60, dy: 22 }, { a: [0, 0], b: [2, 2.8], arrow: true, color: 2, label: '\\u{v}', dx: -14 }, { a: [2, 2.8], b: [2, 0], dash: true, color: 4, label: 'h', dx: 14 }, { a: [0, 0], b: [2, 0], color: 3 }]}
+  rights={[{ at: [2, 0], a: [2, 1], b: [3, 0] }]} texts={[{ at: [1, -.45], text: 'צל', color: 3 }]}
+  caption="$h^2=|\underline v|^2-\text{צל}^2$." />
+
+הצל הוא $\frac{\underline u\cdot\underline v}{|\underline u|}$, כמו ב[עמוד על המכפלה הסקלרית](/formulas/dot-product/). לכן
+
+$$
+\begin{aligned}
+S^2&=\tfrac14|\underline u|^2h^2\\
+&=\tfrac14|\underline u|^2\left(|\underline v|^2-\frac{(\underline u\cdot\underline v)^2}{|\underline u|^2}\right)\\
+&=\tfrac14\Big(|\underline u|^2|\underline v|^2-(\underline u\cdot\underline v)^2\Big)
+\end{aligned}
+$$
+
+ומוציאים שורש. הנוסחה המאיימת היא פיתגורס, כפול בסיס בריבוע.
+
+## עוד דרך לראות אותה
+
+$|\underline u||\underline v|$ הוא השטח המרבי של המקבילית, כשהצלעות ניצבות. $\underline u\cdot\underline v$ אומר כמה הן נוטות זו לזו. ״כל הריבוע פחות החלק של הקוסינוס״ הוא החלק של הסינוס, כי $1-\cos^2\alpha=\sin^2\alpha$. לכן זה גם $\frac12|\underline u||\underline v|\sin\alpha$, בלי לחשב את $\alpha$.
+
+- $\underline u\perp\underline v$: נשאר $\frac12|\underline u||\underline v|$. משולש ישר זווית.
+- $\underline v=k\underline u$: מתקבל $0$. משולש שהתמוטט לקטע.
+- מתחת לשורש אף פעם לא מקבלים מספר שלילי, כי צל לא ארוך מהמקור. אם קיבלתם, יש טעות חשבון.
+
+## המגרש
+
+מודדים שלוש פינות ב־GPS, במטרים: $\underline u=(30,10,4)$ ו־$\underline v=(5,40,6)$ מהפינה הראשונה. $|\underline u|^2=1016$, $|\underline v|^2=1661$, $\underline u\cdot\underline v=574$. לכן
+
+$$
+S=\tfrac12\sqrt{1016\cdot1661-574^2}\approx582.7
+$$
+
+במפה מאפסים את הגבהים, $(30,10)$ ו־$(5,40)$, ומקבלים $575$. ההפרש כאן קטן, כ־$8$ מטרים רבועים. במדרון תלול הוא גדל: בשיפוע של $45^\circ$ השטח האמיתי גדול פי $\sqrt2$, וזה כבר $41\%$ יותר דשא.
+
+<ExamTip title="לא בדף, ולא חייבים אותה">
+קל יותר לזכור את הדרך: $\cos\alpha$ מהמכפלה, $\sin\alpha=\sqrt{1-\cos^2\alpha}$, ואז $\frac12|\underline u||\underline v|\sin\alpha$ שנמצאת בדף. אל תעגלו את $\alpha$ באמצע.
+</ExamTip>
+
+<Mistake title="לקחת שני וקטורים שלא יוצאים מאותו קודקוד">
+במשולש $ABC$ עם $\overrightarrow{AB}$ ו־$\overrightarrow{BC}$ הזווית ביניהם היא $180^\circ-\beta$. במקרה השטח ייצא נכון, כי הסינוס זהה. הזווית עצמה תצא שגויה. עדיף להתרגל לשני וקטורים מאותה נקודה.
+</Mistake>
+
+<Try title="עכשיו אתם">
+
+חשבו את השטח של המשולש שקודקודיו $(0,0,0)$, $(1,2,2)$, $(2,1,-2)$. מה מיוחד בו?
+
+<Reveal>
+
+האורכים $3$ ו־$3$, והמכפלה $2+2-4=0$. לכן $\frac12\cdot9=4.5$. משולש ישר זווית ושווה שוקיים.
+
+</Reveal>
+</Try>
