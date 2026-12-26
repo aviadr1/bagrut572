@@ -378,5 +378,7 @@ c.ok("by definition", focus(16) == 4 and b2_of(2, 8) == 12 and conic(centres(-1,
 c.ok("midpoints", expand(two_pt(y**2 - 4 * x, (2 * x - 6, 2 * y)) - 4 * (y**2 - 2 * (x - 3))) == 0 and expand(two_pt(circ(0, 0, 36), (3 * x, 3 * y - 12)) - 9 * circ(0, 4, 4)) == 0)
 S_ = solve([y - m * x, m * y + x - 4], [x, y]); c.ok("parameter", sp.simplify(circ(2, 0, 4).subs(S_)) == 0); c.ok("chords from O", expand(two_pt(circ(6, 0, 36), (2 * x, 2 * y)) - 4 * circ(3, 0, 9)) == 0)
 c.ok("combined", b2_hyp(4, 2) == 15 and hy_y(1, 15, 4) == 15 and D((4, 15), (-4, 0)) == 17); c.ok("sliding 1:2", conic([(6 * math.cos(v) * 2 / 3, 6 * math.sin(v) / 3) for v in (.3, .8, 1.2)]) == (16, 4))
+# largest area inside an ellipse (03/06)
+pts = [(5 * math.cos(v / 1000), 3 * math.sin(v / 1000)) for v in range(1571)]; c.ok("max area", abs(max(10 * Yv / 2 for _, Yv in pts) - 15) < 1e-4 and abs(max(4 * X * Yv for X, Yv in pts) - 30) < 1e-4)
 # next lesson
 c.done()
