@@ -287,6 +287,22 @@ P(146, mx, kv, lo, Qd((kv/x-f), lo, 1)+Qd((kv/x-f), 1, mx), one([exp(v) for v in
 f = (exp(x)-a*exp(-x))/(exp(x)+a*exp(-x)); av = one(solve(numer(f).subs(x, ln(2)), a)); f = f.subs(a, av); assert limit(f, x, oo) == 1 and limit(f, x, -oo) == -1
 tt = mp.findroot(lambda v: Qd(1-f, ln(2), v)-mp.log(mp.mpf(8)/5), 1.2)
 P(147, av, Open([simplify(D(f)-1+f**2) == 0]), Qd(-f, 0, ln(2)), Qd(f**2, 0, ln(2)), tt)
+d1 = x**2*(x+a)*exp(x); av = one(solve(d1.subs(x, -2), a)); d1 = d1.subs(a, av); infl = [v for v in solve(D(d1), x) if sgn(D(d1), v-Rat(1, 100)) != sgn(D(d1), v+Rat(1, 100))]; assert len(infl) == 3
+c = symbols('c'); cv = one(solve(simplify((D((x**3-x**2+2*x+c)*exp(x))-d1)*exp(-x)), c)); f = (x**3-x**2+2*x+cv)*exp(x)+3; assert limit(f, x, -oo) == 3 and sgn(d1, -3) < 0 < sgn(d1, -1)
+P(148, av, Open([sgn(d1, -.1) > 0, sgn(d1, .1) > 0, 0 in infl]), min(infl), Choice(simplify(D(o)-d1) == 0 for o in (-4*x**2*exp(x), (x**3-x**2+2*x-2)*exp(x), -(x**3-x**2+2*x-2)*exp(x), x**2*(x+2)*exp(x))), cv, f.subs(x, 0))
+dr = lambda s: mp.mpf('0.6961')*(s+2)*(s-1)*mp.exp(-mp.mpf('0.4127')*s); fd = lambda s: 3+mp.quad(dr, [-2, 1, s] if s > 1 else [-2, s])
+f1, f5 = 3-4, 3-4+7; assert abs(fd(1)-f1) < 1e-3 and abs(fd(5)-f5) < 1e-3 and abs(mp.quad(lambda s: dr(s)/(fd(s)+2), [-2, 1, 5])-mp.log(1.6)) < 1e-3
+P(149, f1, max(3, f5), sum(u*v < 0 for u, v in ((3, f1), (f1, f5))), ln(f1+2), ln(Rat(f5+2, 3+2)), ln(3+2)-ln(f1+2)+ln(f5+2)-ln(f1+2)); assert abs(mp.quad(lambda s: abs(dr(s)/(fd(s)+2)), [-2, 1, 5])-mp.log(40)) < 1e-3
+av = one(solve((x-5+ap/x).subs(x, sqrt(ap))+1, ap)); assert abs(best(t-5+av/t, .1, 9, 'min', 1.8)[1]+1) < 1e-9; d1 = x-5+av/x; z = sorted(solve(d1, x)); F = integrate(d1, x); f = F-F.subs(x, 1)+Rat(1, 2)
+P(150, av, Open([z == [1, 4], limit(d1, x, 0, '+') == oo, d1.subs(x, 2) == -1]), one([v for v in z if D(d1).subs(x, v) < 0]), Qd(-d1, *z), simplify(f.subs(x, 4)), roots_n(f, 0, 1e-4, 40))
+d1 = 2*x*(x**2-a)*exp(-x**2); av = one(solve(d1.subs(x, sqrt(2)), a)); d1 = d1.subs(a, av); mx = one([v for v in solve(d1, x) if N(D(d1).subs(x, v)) < 0])
+s = one(solve(Poly(expand(simplify((D((a*x**2+b)*exp(-x**2))-d1)*exp(x**2))), x).coeffs(), [a, b], dict=True)); f = (s[a]*x**2+s[b])*exp(-x**2)+3; m0, M0 = float(f.subs(x, sqrt(2))), float(f.subs(x, mx))
+assert [roots_n(f, k, -8.01, 8) for k in (m0-.01, m0+.01, 2.99, 3.1, M0-.01, M0+.01)] == [0, 4, 4, 2, 2, 0]
+P(151, av, mx, Open([simplify(d1.subs(x, -x)+d1) == 0, simplify(f.subs(x, -x)-f) == 0]), f.subs(x, mx), Qd(-d1, 0, sqrt(2)), Choice([False, False, False, True]))
+d1 = ln(x**2+1)-ln(ap); av = one(solve(d1.subs(x, 2), ap)); d1 = d1.subs(ap, av); G = lambda v: Qd(d1, 0, v) if v else 0; S0 = -Qd(d1, -2, 2); w = float(G(-2)); gr = [G(v)-w for v in np.arange(-6.05, 9, .1)]
+turn = lambda m: roots_n(d1+m, 0, -9.003, 9)
+assert [turn(m) for m in (-.5, .5, 1.6, 1.62, 3)] == [2, 2, 2, 0, 0] and sum(u*v < 0 for u, v in zip(gr, gr[1:])) in (1, 2, 3) and all(v < 0 for v, p0 in zip(gr, np.arange(-6.05, 9, .1)) if p0 < 2) and gr[-1] > 0
+P(152, av, one([v for v in solve(x**2+1-av, x) if D(d1).subs(x, v) < 0]), Choice(close(G(2), o) for o in (S0/2, -S0, -S0/2, 0)), Open([S0 < 4*N(ln(av))]), 1+sum(u < 0 < v for u, v in zip(gr, gr[1:])), Choice([True, False, False, False]))
 ok = check(load('src/data/exercises/exp-log.ts'), E1)
 
 # ---------- key numbers in the lessons ----------
