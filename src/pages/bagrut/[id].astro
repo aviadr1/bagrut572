@@ -1,5 +1,5 @@
 ---
-/** Dedicated Melumad-style full visual solution page for every Bagrut question in EXAM_MAP. */
+/** Page of one bagrut question: a full solution with drawings where we have one, else the tools it needs. The paper is linked, never copied. */
 import katex from 'katex';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
@@ -67,9 +67,9 @@ const desc = `פתרון מלא, מפורט, מנומק וגרפי לשאלה ${
     {full ? (
       <>
         <section class="card bsol-setup">
-          <h2>מה נתון בשאלה (גרסה א׳)</h2>
+          <h2>מה נתון בשאלה</h2>
           <p set:html={renderMath(full.setup)} />
-          <p class="muted bsol-note">הניסוח המדויק של השאלה נמצא ב<a href={q.examUrl} target="_blank" rel="noopener">שאלון הרשמי של משרד החינוך</a>. כאן מוצגים הנתונים במילים שלנו יחד עם פתרון מלא, מנומק וגרפי.</p>
+          <p class="muted bsol-note">הניסוח המדויק של השאלה נמצא ב<a href={q.examUrl} target="_blank" rel="noopener">שאלון הרשמי של משרד החינוך</a>. כאן הנתונים מובאים בקיצור ובמילים שלנו, לפי הנוסח שבקישור.</p>
           {full.diagram && <BagrutDiagram spec={full.diagram} />}
         </section>
 
@@ -205,6 +205,7 @@ const desc = `פתרון מלא, מפורט, מנומק וגרפי לשאלה ${
   .sol-answer { margin-top: 1.15rem; padding: .85rem 1.15rem; background: var(--good-soft); border: 1px solid var(--good); border-radius: var(--radius); display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .85rem; font-size: 1.125rem; }
   .sol-answer > div { min-width: 0; }
   .sol-answer strong { color: var(--good); }
+  .sol-answer > div { min-width: 0; line-height: 2.5; }
 
   .bsol-mistakes { margin-top: 2rem; background: var(--bad-soft); border-radius: var(--radius); padding: 1.15rem 1.4rem; }
   .bsol-mistakes h2 { color: var(--bad); font-size: 1.6rem; margin-bottom: .6rem; }
