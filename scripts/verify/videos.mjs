@@ -1,7 +1,10 @@
 // Verifies src/data/videos.ts against YouTube oEmbed (exists, embeddable, title and channel match) and curriculum.ts.
-// Run: node scripts/verify/videos.mjs
+// Run with node, not bun: Bun 1.3.14 turns Hebrew inside String.raw into literal \uXXXX text when it runs a .ts file itself.
+// (`bun run build` is not affected: Astro/Vite compiles the files.)
 import { VIDEOS } from '../../src/data/videos.ts';
 import { TOPICS, ALL_LESSONS } from '../../src/data/curriculum.ts';
+
+if (process.versions.bun) { console.error('Run with: node scripts/verify/videos.mjs'); process.exit(2); }
 
 const errors = [];
 const seen = new Set();
