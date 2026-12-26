@@ -27,7 +27,10 @@
 .ex-hints, .ex-solution { margin-block: .75rem; padding: .75rem 1rem; background: var(--bg); border-radius: var(--radius); }
 .ex-hints { list-style: none; }
 .ex-solution { padding-inline-start: 2.25rem; }
-.ex-hints li, .ex-solution li { margin-block: .5rem; overflow-x: auto; overflow-y: hidden; }
+.ex-hints li, .ex-solution li { margin-block: .5rem; }
+.ex-hints li { display: flex; gap: .6rem; }
+.ex-tag { flex: none; }
+.ex-scroll { display: block; min-width: 0; overflow-x: auto; overflow-y: hidden; }
 .ex-hints li:focus, .ex-solution li:focus { outline: none; }
 .ex-tag { color: var(--accent); font-weight: 600; }
 .ex-final { list-style: none; border-block-start: 1px solid var(--line); padding-block-start: .5rem; }

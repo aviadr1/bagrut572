@@ -71,16 +71,16 @@ function PartView({ part, index, multi, solved, report }: { part: Part; index: n
         : <FieldAnswer id={id} answer={part.answer} report={report} />}
 
       {hints > 0 && <ol className="ex-hints" ref={hintBox} aria-label="רמזים">
-        {all.slice(0, hints).map((h, i) => <li key={i} tabIndex={-1}><span className="ex-tag">רמז {i + 1}</span> <MathText text={h} /></li>)}
+        {all.slice(0, hints).map((h, i) => <li key={i} tabIndex={-1}><span className="ex-tag">רמז {i + 1}</span><MathText className="ex-scroll" text={h} /></li>)}
       </ol>}
       {steps > 0 && <ol className="ex-solution" ref={stepBox} aria-label="פתרון">
-        {part.solution.slice(0, steps).map((s, i) => <li key={i} tabIndex={-1}><MathText text={s} /></li>)}
+        {part.solution.slice(0, steps).map((s, i) => <li key={i} tabIndex={-1}><MathText className="ex-scroll" text={s} /></li>)}
         {steps === total && part.answer.kind !== 'open' && <li className="ex-final"><strong>תשובה: </strong><MathText text={part.answer.kind === 'choice' ? part.answer.options[part.answer.correct] : shown(part.answer.display)} /></li>}
       </ol>}
       <div className="ex-actions">
-        {hints < all.length && <button type="button" className="btn" onClick={hint}>{hints ? 'עוד רמז' : 'רמז'} ({hints + 1}/{all.length})</button>}
-        {steps < total && <button type="button" className="btn" onClick={() => reveal(steps + 1)}>{steps ? 'הצעד הבא' : 'פתרון צעד אחר צעד'} ({steps + 1}/{total})</button>}
-        {steps < total && <button type="button" className="btn" onClick={() => reveal(total)}>הפתרון המלא</button>}
+        {hints < all.length && <button type="button" className="btn" onClick={hint}>{hints ? 'עוד רמז' : 'רמז'}{all.length > 1 && ` (${hints + 1} מתוך ${all.length})`}</button>}
+        {steps < total && total > 1 && <button type="button" className="btn" onClick={() => reveal(steps + 1)}>{steps ? 'הצעד הבא' : 'צעד ראשון'}</button>}
+        {steps < total && <button type="button" className="btn" onClick={() => reveal(total)}>{total > 1 ? 'פתרון מלא' : 'פתרון'}</button>}
         {steps > 0 && <button type="button" className="btn btn-quiet" onClick={() => setSteps(0)}>הסתרת הפתרון</button>}
       </div>
     </section>
