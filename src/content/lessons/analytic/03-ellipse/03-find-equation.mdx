@@ -1,0 +1,50 @@
+---
+title: מציאת משוואת אליפסה
+summary: שני נעלמים, שני נתונים. מתי מציבים ומתי עדיף סכום המרחקים.
+minutes: 7
+level: 2
+technique: שתי משוואות עבור a² ו־b²
+goals:
+  - למצוא אליפסה קנונית לפי מוקד, קודקוד או נקודה
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** מבקשים את משוואת האליפסה. יש שני נעלמים, $a^2$ ו־$b^2$, ולכן צריך שני נתונים.
+
+| הנתון | המשוואה |
+|---|---|
+| מוקד $(c,0)$ | $a^2-b^2=c^2$ |
+| קודקוד $(0,k)$ | $b=k$ |
+| עוברת ב־$(x_0,y_0)$ | $\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}=1$ |
+| מוקדים **ו**נקודה $P$ | $2a=PF_1+PF_2$ |
+
+<Plot x={[-9.5,9.5]} y={[-8,8]} curves={[{x:t=>8*Math.cos(t),y:t=>Math.sqrt(48)*Math.sin(t),t:[0,2*Math.PI]}]} segments={[{from:[-4,0],to:[4,6],color:2},{from:[4,0],to:[4,6],color:3}]} dots={[{at:[4,6],label:'P(4,6)',dx:24},{at:[-4,0],label:'F1',dy:20},{at:[4,0],label:'F2',dy:20}]} alt="אליפסה שמוקדיה מינוס 4 ו־4 ועוברת בנקודה 4,6" caption="שני המרחקים מ־P הם 10 ו־6, ולכן 2a = 16." />
+
+<Steps>
+1. רשמו כל נתון כמשוואה, לפי הטבלה.
+2. ידועים מוקדים ונקודה? חשבו שני מרחקים וחברו. זה מהיר יותר מהצבה.
+3. שתי נקודות? סמנו $u=\frac1{a^2}$, $v=\frac1{b^2}$ וקבלו מערכת לינארית.
+4. בדקו $a>b$ והציבו נקודה נתונה.
+</Steps>
+
+<Example title="מוקד וקודקוד">
+מוקד $(2,0)$ וקודקוד $(0,\sqrt5)$: $a^2=5+4=9$, והמשוואה $\frac{x^2}9+\frac{y^2}5=1$.
+</Example>
+
+<Example title="מוקדים ונקודה">
+מוקדים $(\pm4,0)$, והאליפסה עוברת ב־$P(4,6)$.
+
+<Reveal>
+$PF_2=6$, $PF_1=\sqrt{8^2+6^2}=10$. לכן $2a=16$, $a^2=64$ ו־$b^2=64-16=48$:
+
+$\frac{x^2}{64}+\frac{y^2}{48}=1$. בדיקה: $\frac{16}{64}+\frac{36}{48}=\frac14+\frac34=1$.
+</Reveal>
+</Example>
+
+<Mistake>
+להציב $c^2$ במקום $b^2$ במכנה. $c$ אינו מופיע במשוואה. הוא רק עוזר למצוא את $a$ ואת $b$.
+</Mistake>

@@ -1,0 +1,45 @@
+---
+title: משולש המוקדים
+summary: משולש שקודקודיו נקודה על האליפסה ושני המוקדים. סכום המרחקים ועוד משפט הקוסינוסים.
+minutes: 7
+level: 3
+technique: סכום המרחקים יחד עם פיתגורס או קוסינוסים
+goals:
+  - לחשב מכפלת מרחקים, זווית ושטח במשולש המוקדים
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** במשולש $PF_1F_2$ ידועות תמיד שתי עובדות: סכום שתי הצלעות הוא $2a$, והצלע השלישית היא $2c$. נתון אחד נוסף, למשל זווית, קובע את השאר.
+
+<Plot x={[-9,9]} y={[-5,5]} curves={[{x:t=>8*Math.cos(t),y:t=>Math.sqrt(15)*Math.sin(t),t:[0,2*Math.PI]}]} segments={[{from:[-7,0],to:[Math.sqrt(49-225/49),15/7],color:2},{from:[7,0],to:[Math.sqrt(49-225/49),15/7],color:3},{from:[-7,0],to:[7,0],color:5}]} dots={[{at:[Math.sqrt(49-225/49),15/7],label:'P',dy:-12},{at:[-7,0],label:'F1',dy:20},{at:[7,0],label:'F2',dy:20}]} alt="משולש המוקדים עם זווית ישרה בנקודה P" caption="כאן הזווית ב־P ישרה. שטח המשולש יוצא בלי למצוא את P." />
+
+<Steps>
+1. סמנו $PF_1=m$, $PF_2=n$. רשמו $m+n=2a$.
+2. רשמו פיתגורס או משפט הקוסינוסים עם הצלע $2c$.
+3. העלו את $m+n$ בריבוע וחסרו. מתקבלת המכפלה $mn$.
+4. שטח: $\frac12mn\sin\alpha$, או $\frac12\cdot2c\cdot|y_P|$. השוויון ביניהם נותן את $y_P$.
+</Steps>
+
+<Example title="זווית ישרה">
+$P$ על $\frac{x^2}{64}+\frac{y^2}{15}=1$ ו־$\angle F_1PF_2=90^\circ$. כאן $a=8$, $c=7$.
+
+$m+n=16$ ו־$m^2+n^2=14^2=196$. לכן $2mn=256-196=60$, $mn=30$, והשטח הוא $15$.
+</Example>
+
+<Example title="מציאת הזווית">
+באליפסה $\frac{x^2}{25}+\frac{y^2}9=1$ מתקיים $PF_1=6$. מצאו את $\angle F_1PF_2$.
+
+<Reveal>
+$PF_2=10-6=4$, $F_1F_2=8$.
+
+$\cos\alpha=\frac{36+16-64}{2\cdot6\cdot4}=-\frac14$, ולכן $\alpha\approx104.5^\circ$.
+</Reveal>
+</Example>
+
+<Mistake>
+לנסות למצוא את $m$ ואת $n$ בנפרד. כמעט תמיד מספיקה המכפלה, והיא מתקבלת מיד מ־$(m+n)^2$.
+</Mistake>

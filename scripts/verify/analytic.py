@@ -235,5 +235,46 @@ c.ok("line", set(real_pts(y - x + 3, y**2 - 4 * x)) == {(1, -2), (9, 6)}); I_ = 
 c.ok("circles", all(D((3, v * 2 * sqrt(6)), (2, 0)) == 5 for v in (1, -1)) and set(real_pts(circ(6, 0, 20), y**2 - 4 * x)) == {(4, 4), (4, -4)}); c.ok("fig circle", D((R(9, 2), 6), (2, 0)) == R(13, 2) and 36 == 8 * R(9, 2))
 q, g = tan_par(12, (12, 12)); c.ok("combined", D((12, 12), (3, 0)) == 15 and g(-12) == 0 and g(0) == 6 and area((3, 0), (12, 12), (-12, 0)) == 90 and R(6, -3) * q == -1)
 u_, v_ = symbols("u_ v_", nonzero=True); T = solve([y * u_ - p * (x + u_**2 / (2 * p)), y * v_ - p * (x + v_**2 / (2 * p))], [x, y], dict=True)[0]; c.ok("two tangents", sp.simplify(T[x] - u_ * v_ / (2 * p)) == 0)
+# lesson 3 practice. The ellipse is always given by its definition or its equation, checked one against the other
+def ell(a2, b2): return x**2 / R(a2) + y**2 / R(b2) - 1
+def ex_y(a2, b2, X): return sqrt(b2 * (1 - R(X)**2 / a2))
+def b2_of(c0, total): return solve(2 * sqrt(b**2 + c0**2) - total, b)[0]**2
+c.num(82, 10 + 8, 10 - 7); P = (6, 5); sm = D(P, (6, 0)) + D(P, (-6, 0)); c.num(83, sm / 2, b2_of(6, sm))
+f = foci_ellipse(36, 20); M = real_pts(ell(36, 20), y - 2 * (x + f)); c.num(84, sp.N(D(*M) + D(M[0], (f, 0)) + D(M[1], (f, 0))).round(9), 24 - 7)
+f = foci_ellipse(100, 36); c.num(85, f, 10 - f); c.num(86, 4 * area((0, 0), (5, 0), (0, 4)), Line(Pt(5, 0), Pt(0, 4)).distance(Pt(0, 0))); assert (16 * x**2 + 25 * y**2).subs({x: 5, y: 0}) == 400 == 25 * 16
+c.num(87, sqrt(b2_of(5, 26))); c.num(88, D((0, 3), (4, 0)), ex_y(25, 9, 3)); assert foci_ellipse(25, 9) == 4
+u, v = symbols("u v"); so = solve([9 * u + 9 * v - 1, 24 * u + 4 * v - 1], [u, v]); c.num(89, 1 / so[u], foci_ellipse(1 / so[u], 1 / so[v]))
+f = foci_ellipse(25, 16); c.num(90, f * 2, f * 4); m_, n_ = symbols("m_ n_", positive=True)
+Y = symbols("Y", positive=True); P = (sqrt(25 * (1 - Y**2 / 16)), Y)
+def y_for_angle(a2, b2, cosv):
+    """Finds P on the ellipse numerically so that the angle at P has the given cosine; returns P."""
+    f = math.sqrt(a2 - b2); g = lambda t: (lambda u, v: (u * u + v * v - 4 * f * f) / (2 * u * v) - cosv)(math.hypot(math.sqrt(a2) * math.cos(t) + f, math.sqrt(b2) * math.sin(t)), math.hypot(math.sqrt(a2) * math.cos(t) - f, math.sqrt(b2) * math.sin(t)))
+    lo, hi = 1e-9, math.pi / 2
+    for _ in range(200):
+        mid = (lo + hi) / 2; lo, hi = (mid, hi) if g(lo) * g(mid) > 0 else (lo, mid)
+    return math.sqrt(a2) * math.cos(lo), math.sqrt(b2) * math.sin(lo), f
+px, py, f = y_for_angle(25, 16, 0.5); c.num(91, round(math.hypot(px + f, py) * math.hypot(px - f, py), 9) and sp.nsimplify(round(math.hypot(px + f, py) * math.hypot(px - f, py), 9), rational=True, tolerance=1e-7), None); c.close("91 area", f * py, 16 / math.sqrt(3), 1e-7); c.num(91, None, R(1, 2) * R(64, 3) * sqrt(3) / 2)
+Yp = ex_y(100, 36, 8); c.num(92, Yp, D((8, Yp), (-8, 0)))
+sh = lambda F, h, d: F.subs({x: x - h, y: y - d}, simultaneous=True)
+c.choice(93, 0, [expand(sh(ell(25, 9), 3, -2) - e) == 0 for e in ((x + 3)**2 / 25 + (y - 2)**2 / 9 - 1, (x - 3)**2 / 25 + (y - 2)**2 / 9 - 1, (x - 3)**2 / 25 + (y + 2)**2 / 9 - 1)]); c.num(93, None, foci_ellipse(25, 9) + 3)
+st = lambda F, kk: F.subs(y, y / kk)
+E_ = expand(st(circ(0, 0, 36), R(2, 3)) / 36); b2 = 1 / E_.coeff(y, 2); tri = [(0, 6), (6, 0), (R(18, 5), R(24, 5))]; sc = [(X, R(2, 3) * Yv) for X, Yv in tri]; c.num(94, b2, 2 * foci_ellipse(36, b2), 12 * area(*sc) / area(*tri))
+ln = tangent(circ(0, 0, 25), (3, 4)); l2 = (4 + ln * (x - 3)) / 2; c.num(95, l2.subs(x, 0), only(solve(l2, x)), len(real_pts(y - l2, st(circ(0, 0, 25), R(1, 2)))))
+best = lambda A2, B2: max(4 * math.sqrt(A2 * B2) * math.cos(i * math.pi / 4000) * math.sin(i * math.pi / 4000) for i in range(2000)); c.num(96, round(best(25, 25), 9), round(best(25, 9), 9))
+I_ = [v for v in real_pts(ell(36, 20), y**2 - 16 * x) if v[1] > 0]; P = only(I_); f = foci_ellipse(36, 20); c.num(97, 2 * f, P[0], D(P, (f, 0)), D(P, (-f, 0))); assert focus(16) == f
+c0 = pos(solve(2 * k**2 - 36, k)); a2 = c0**2 + c0**2; assert D((c0, 0), (0, c0)) == 6; I_ = real_pts(ell(a2, 18), circ(0, 0, 18)); Xq = [v for v in solve(D((x, 0), (0, 0))**2 * 0 + (x + c0)**2 + 18 * (1 - x**2 / 36) - 4 * ((x - c0)**2 + 18 * (1 - x**2 / 36)), x) if abs(v) < 6]; c.num(98, sqrt(a2), 6 * c0, len(I_), only(Xq))
+# lesson 3 quiz
+c.num(257, 4); assert b2_of(3, 8) == 7; c.num(258, 10 - 4)
+on_seg = all(D((X, 0), (3, 0)) + D((X, 0), (-3, 0)) == 6 for X in (-3, 0, 2)) and D((0, 1), (3, 0)) + D((0, 1), (-3, 0)) > 6; c.choice(259, 0, [not on_seg, on_seg, not on_seg, False]); c.num(260, 2 * D((0, 4), (3, 0)))
+c.num(261, foci_ellipse(169, 25)); c.num(262, 2 * pos(solve(25 * y**2 - 100, y))); c.choice(263, 0, [ell(25, 16).subs({x: X, y: Yv}) == 0 for X, Yv in ((3, R(16, 5)), (3, 4), (4, 3), (5, 4))]); c.num(264, D((0, sqrt(24)), (foci_ellipse(49, 24), 0)))
+c.choice(265, 0, [e.subs({x: 5, y: 0}) == 0 and e.subs({x: 0, y: 3}) == 0 for e in (ell(5, 3), ell(9, 25), x**2 / 25 - y**2 / 9 - 1, ell(25, 9))]); c.num(266, sqrt(b2_of(6, 20))); c.num(267, D((0, 5), (12, 0))); c.num(268, pos(solve(16 / k**2 + R(5, 9) - 1, k)))
+f = foci_ellipse(25, 9); c.num(269, 10 + 2 * f); c.num(270, f * 3); f = foci_ellipse(49, 24); P = [v for v in real_pts(ell(49, 24), circ(0, 0, f**2)) if v[0] > 0 and v[1] > 0][0]; c.num(271, sp.simplify(D(P, (f, 0)) * D(P, (-f, 0)))); c.num(272, ex_y(25, 16, foci_ellipse(25, 16)))
+half = expand(st(circ(0, 0, 16), R(1, 2)) / 16); c.choice(273, 0, [expand(half - e) == 0 for e in (ell(16, 4), ell(16, 64), ell(16, 8), circ(0, 0, 8) / 8)]); c.num(274, max(solve(((x - 2)**2 / 9 - 1), x))); c.num(275, 10 * area(*[(X, R(3, 5) * Yv) for X, Yv in tri]) / area(*tri)); c.num(276, -foci_ellipse(25, 16) - 2)
+c.num(277, 2 * foci_ellipse(25, 9)); c.num(278, len(real_pts(ell(25, 9), circ(0, 0, 16)))); c.num(279, len(real_pts(ell(25, 9), circ(0, 0, 25)))); c.num(280, pos(solve(ell(20, 5).subs(y, x), x)))
+# lesson 3 examples
+c.ok("definition", b2_of(6, 20) == 64 and 9 + 3 == 12); c.ok("canonical", foci_ellipse(25, 9) == 4 and foci_ellipse(36, 20) == 4 and ex_y(36, 20, 4) == R(10, 3)); c.ok("find", foci_ellipse(9, 5) == 2 and D((4, 6), (-4, 0)) + D((4, 6), (4, 0)) == 16 and b2_of(4, 16) == 48 and ell(64, 48).subs({x: 4, y: 6}) == 0)
+P = [v for v in real_pts(ell(64, 15), circ(0, 0, 49)) if v[0] > 0 and v[1] > 0][0]; c.ok("right angle", foci_ellipse(64, 15) == 7 and sp.simplify(D(P, (7, 0)) * D(P, (-7, 0))) == 30 and P[1] == R(15, 7) and sp.simplify(P[0]**2 - (49 - R(225, 49))) == 0)
+c.close("104.5", deg(sp.acos(R(36 + 16 - 64, 48))), 104.4775, 1e-3); c.ok("stretch", expand(st(circ(0, 0, 25), R(3, 5)) / 25 - ell(25, 9)) == 0 and ell(25, 9).subs({x: 3, y: R(12, 5)}) == 0)
+c.ok("circle at focus", set(real_pts(ell(25, 16), circ(3, 0, 25))) == {(0, 4), (0, -4)} and tangent(circ(3, 0, 25), (0, 4)) == R(3, 4) and area((-R(16, 3), 0), (0, 4), (3, 0)) == R(50, 3)); c.ok("fig tangent", 4 + R(3, 4) * 3 == R(25, 4))
 # next lesson
 c.done()

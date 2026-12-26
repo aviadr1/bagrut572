@@ -1,0 +1,49 @@
+---
+title: הגדרת האליפסה, סכום מרחקים קבוע
+summary: לכל נקודה על האליפסה סכום המרחקים משני המוקדים הוא 2a.
+minutes: 6
+level: 1
+technique: $PF_1+PF_2=2a$
+goals:
+  - למצוא מרחק ממוקד אחד לפי המרחק מהשני
+  - לעבור מההגדרה ל־a, b, c
+---
+import ConicExplorer from '../../../../components/sims/ConicExplorer';
+import Definition from '../../../../components/lesson/Definition.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשהשאלה מזכירה מוקדים, היקף של משולש שבו שני מוקדים, או "סכום המרחקים". לא צריך משוואה ולא שיעורים.
+
+<Definition title="אליפסה">
+אוסף הנקודות $P$ שסכום מרחקיהן משתי נקודות קבועות, המוקדים $F_1$ ו־$F_2$, הוא קבוע: $PF_1+PF_2=2a$.
+</Definition>
+
+המוקדים הם $(\pm c,0)$. בקצה הציר הקטן, $(0,b)$, שני המרחקים שווים ל־$a$, ומפיתגורס מתקבל $a^2=b^2+c^2$.
+
+<ConicExplorer client:visible />
+
+<Steps>
+1. סכום המרחקים הנתון הוא $2a$. חלקו ב־$2$.
+2. המרחק בין המוקדים הוא $2c$. חלקו ב־$2$.
+3. $b^2=a^2-c^2$.
+4. ידוע מרחק אחד? השני הוא $2a$ פחות הראשון.
+</Steps>
+
+<Example title="מההגדרה למספרים">
+מוקדים $(\pm6,0)$ וסכום מרחקים $20$: $a=10$, $c=6$, ולכן $b^2=100-36=64$ ו־$b=8$.
+</Example>
+
+<Example title="יחס בין המרחקים">
+באליפסה $2a=12$, ו־$PF_1=3PF_2$. מצאו את שני המרחקים.
+
+<Reveal>
+$3PF_2+PF_2=12$, ולכן $PF_2=3$ ו־$PF_1=9$.
+</Reveal>
+</Example>
+
+<Mistake>
+הסכום חייב להיות **גדול** מהמרחק בין המוקדים. אם $2a=2c$ מתקבל רק הקטע $F_1F_2$, ואם $2a<2c$ אין נקודות כלל.
+</Mistake>

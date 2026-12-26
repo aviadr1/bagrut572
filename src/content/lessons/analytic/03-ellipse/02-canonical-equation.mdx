@@ -1,0 +1,45 @@
+---
+title: המשוואה הקנונית, קודקודים ומוקדים
+summary: מביאים את המשוואה לאגף ימין 1 וקוראים ממנה את a, b ו־c.
+minutes: 6
+level: 1
+technique: סידור המשוואה וקריאת a, b, c
+goals:
+  - לקרוא קודקודים, צירים ומוקדים מהמשוואה
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** נתונה משוואה, ורוצים נקודות: קודקודים, מוקדים, או נקודה על האליפסה לפי שיעור אחד.
+
+$$
+\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\qquad c^2=a^2-b^2
+$$
+
+<Plot x={[-6.5,6.5]} y={[-4.5,4.5]} curves={[{x:t=>5*Math.cos(t),y:t=>3*Math.sin(t),t:[0,2*Math.PI]}]} segments={[{from:[0,0],to:[0,3],color:2},{from:[0,0],to:[4,0],color:3},{from:[0,3],to:[4,0],color:4}]} dots={[{at:[5,0],label:'(a,0)',dx:20,dy:-10},{at:[0,3],label:'(0,b)',dx:22},{at:[4,0],label:'F',dy:20},{at:[-4,0],label:"F'",dy:20}]} alt="אליפסה עם הקודקודים, המוקדים והמשולש הישר זווית b, c, a" caption="במשולש הישר זווית הניצבים הם b ו־c, והיתר מ־(0,b) למוקד הוא a." />
+
+<Steps>
+1. חלקו כך שאגף ימין יהיה $1$.
+2. כתבו כל איבר כשבר עם מונה $x^2$ או $y^2$ בלבד.
+3. המכנה של $x^2$ הוא $a^2$, והמכנה של $y^2$ הוא $b^2$. הוציאו שורש.
+4. $c=\sqrt{a^2-b^2}$. הצירים: $2a$ ו־$2b$.
+</Steps>
+
+<Example title="משוואה לא מסודרת">
+$9x^2+25y^2=225$. נחלק ב־$225$: $\frac{x^2}{25}+\frac{y^2}9=1$. לכן $a=5$, $b=3$, $c=4$, והמוקדים הם $(\pm4,0)$.
+</Example>
+
+<Example title="נקודה מעל המוקד">
+מצאו את הנקודה ברביע הראשון על $\frac{x^2}{36}+\frac{y^2}{20}=1$ שנמצאת מעל המוקד.
+
+<Reveal>
+$c=\sqrt{36-20}=4$. הצבה: $\frac{y^2}{20}=1-\frac{16}{36}=\frac59$, ולכן $y^2=\frac{100}9$ ו־$y=\frac{10}3$. הנקודה: $\left(4,\frac{10}3\right)$.
+</Reveal>
+</Example>
+
+<Mistake>
+שתי טעויות סימן. באליפסה $c^2=a^2-b^2$ (בחיסור, בניגוד להיפרבולה). ואורך הציר הגדול הוא $2a$, לא $a$ ולא $a^2$.
+</Mistake>
