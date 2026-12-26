@@ -3,52 +3,57 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import TopicGroups from '../components/site/TopicGroups.astro';
 import { TOPICS } from '../data/curriculum';
-import { lessonIdOf, unitsOf } from '../lib/units';
-import { unitInfo } from '../lib/unit-info';
+import { inlineJson, mapUnits } from '../lib/unit-info';
 import { EXAM_INFO } from '../data/exam-info';
 const all = await getCollection('lessons');
-const plain = (s: string) => s.replace(/\$/g, '');
-// Every unit with the names above it, so the browser can find the one to go on with.
-const units = TOPICS.flatMap((t) => t.lessons.flatMap((id) => unitsOf(all, id)).map((u) => ({
-  ...unitInfo(u), title: plain(u.data.title), topic: t.id, topicTitle: t.title, lesson: plain(all.find((l) => l.id === lessonIdOf(u.id))?.data.title ?? ''),
-})));
+const topics = TOPICS.map((t) => ({ id: t.id, title: t.title, units: mapUnits(all, t) }));
 const sittings = [['חורף 2027', EXAM_INFO.winter], ['קיץ 2027, מועד א', EXAM_INFO.summerA], ['קיץ 2027, מועד ב', EXAM_INFO.summerB]] as const;
 const dates = sittings.map(([name, f]) => ({ name, date: f.slot.date, text: f.slot.date.split('-').reverse().map(Number).join('.'), draft: f !== EXAM_INFO.winter }));
 ---
 <Base title="שאלון 572: מתמטיקה 5 יחידות לפי מיקוד 2027">
-  <section class="go-on" id="go-on" aria-labelledby="go-title" hidden>
-    <p class="go-where"></p>
-    <h2 id="go-title"></h2>
-    <a class="btn btn-primary btn-big" id="go-link" href="/topics/">להמשיך</a>
-    <script is:inline type="application/json" id="units" set:html={JSON.stringify(units).replace(/</g, '\\u003c')} />
-  </section>
-  <div class="hello">
-    <h1>מתמטיקה 5 יחידות, שאלון 572</h1>
-    <p class="page-intro">כל החומר לבחינה, ביחידות קצרות של הסבר, תרגול ומבחן קטן. בחינם ובלי הרשמה.</p>
-  </div>
+  <h1>מתמטיקה 5 יחידות, שאלון 572</h1>
+  <section id="spiral" class="spiral" aria-label="בחירת נושא ויחידה"></section>
+  <script is:inline type="application/json" id="units" set:html={inlineJson(topics)} />
   <section id="topics" aria-labelledby="h-topics">
-    <div class="pick"><h2 id="h-topics">בוחרים נושא</h2><p>לא בטוחים איפה להתחיל? <a href="/plan/">בנו תוכנית לימוד</a></p></div>
+    <div class="pick"><h2 id="h-topics">כל הנושאים</h2><p>לא בטוחים איפה להתחיל? <a href="/plan/">בנו תוכנית לימוד</a></p></div>
     <TopicGroups />
   </section>
   <p class="next-exam" id="exam"><span id="when" data-dates={JSON.stringify(dates)}>הבחינה הקרובה: {dates[0].name}, {dates[0].text}.</span> <a href="/exam/">להתכונן לבחינה</a></p>
 </Base>
 <script>
-  import { linkTo, resumeIn, stateOf, type UnitInfo } from '../lib/unit-state';
-  type U = UnitInfo & { topic: string; topicTitle: string; lesson: string };
-  const units: U[] = JSON.parse(document.getElementById('units')!.textContent!);
-  // The unit left in the middle. If it is unknown, go on inside a topic that was started, not at the top of the list.
-  const last = localStorage.getItem('bagrut572:last-unit');
-  const started = last ? undefined : units.findLast((u) => stateOf(u).started);
-  const next = resumeIn(started ? units.filter((u) => u.topic === started.topic) : units);
-  if (next) {
-    const u = next.unit as U, box = document.getElementById('go-on')!;
-    box.dataset.topic = u.topic;
-    box.querySelector('.go-where')!.textContent = `${u.topicTitle}, ${u.lesson}`;
-    document.getElementById('go-title')!.textContent = u.title;
-    (document.getElementById('go-link') as HTMLAnchorElement).href = linkTo(next);
-    box.hidden = false;
-    document.body.classList.add('is-back');
+  import { Spiral } from '../lib/spiral-picker';
+  import { countText, unitSlabs, type MapUnit } from '../lib/spiral-units';
+  import { onProgressChange } from '../lib/progress';
+  import { getLast, stateOf } from '../lib/unit-state';
+  const topics: { id: string; title: string; units: MapUnit[] }[] = JSON.parse(document.getElementById('units')!.textContent!);
+  const spiral = new Spiral(document.getElementById('spiral')!);
+  /** The open topic, or null for all of them. `came`: the topic we came back from. */
+  let open: string | null = null, came: string | null = null;
+
+  function show(from?: 'in' | 'out') {
+    const t = topics.find((x) => x.id === open);
+    if (t) spiral.show({ ...unitSlabs(t.units), back: { label: 'כל הנושאים', run: () => go(null) }, context: `${t.title}, ${countText(t.units)}`, contextHref: `/topics/${t.id}/` }, from);
+    else spiral.show({
+      slabs: topics.map((x) => ({ topic: x.id, label: x.id === 'exp-log' ? 'מעריכי ולוגריתמי' : x.title, word: true, done: x.units.every((u) => stateOf(u).done), title: x.title, meta: countText(x.units), action: 'לפתוח' })),
+      at: came ? topics.findIndex((x) => x.id === came) : null,
+      prompt: { title: 'מה לומדים היום?', meta: 'נוגעים בנושא, והוא נפתח ליחידות קצרות.' },
+      tapActs: true, onAction: (i) => go(topics[i].id),
+    }, from);
   }
+  function go(id: string | null) {
+    history.pushState({ spiral: id ?? 'all' }, '', id ? `#${id}` : location.pathname);
+    set(id);
+  }
+  function set(id: string | null) { const from = id ? 'in' : 'out'; if (!id) came = open; open = id; show(from); }
+  const known = (id: unknown) => topics.find((t) => t.id === id)?.id ?? null;
+  // The address says which topic is open. Without it, a student who comes back finds the last topic open on the next unit.
+  const lastUnit = getLast()?.id, all = topics.flatMap((t) => t.units);
+  const last = (all.find((u) => u.id === lastUnit) ?? all.findLast((u) => stateOf(u).started))?.topic ?? null;
+  const where = () => (history.state?.spiral === 'all' ? null : known(history.state?.spiral ?? location.hash.slice(1)) ?? last);
+  open = where();
+  show();
+  addEventListener('popstate', () => { const id = where(); if (id !== open) set(id); });
+  onProgressChange(() => show());
 
   // The next sitting, by the calendar in Israel.
   const when = document.getElementById('when')!;
@@ -61,16 +66,10 @@ const dates = sittings.map(([name, f]) => ({ name, date: f.slot.date, text: f.sl
   } else when.textContent = '';
 </script>
 <style>
-  h1 { font-size: clamp(3rem, 2.1rem + 3.4vw, 5rem); }
-  .page-intro { margin-block: .6rem 2rem; }
-  .go-on { margin-bottom: 2.5rem; padding: 1.25rem 1.25rem 1.4rem; background: var(--topic); color: var(--ink); border-radius: var(--radius); }
-  .go-where { margin: 0 0 .5rem; font-weight: 600; }
-  .go-on h2 { font-size: clamp(2.5rem, 2rem + 2.6vw, 4.25rem); line-height: .88; margin-bottom: 1.1rem; }
-  .go-on .btn { background: var(--ink); color: var(--topic); box-shadow: 0 5px 0 rgb(18 20 15 / .45); }
-  :global(body.is-back) .hello { display: none; }
+  h1 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem); margin-bottom: .6rem; }
+  #topics { margin-top: 1.75rem; }
   .pick { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 2rem; margin-bottom: 1.25rem; }
   .pick p { margin: 0; }
   .next-exam { margin: 3rem 0 0; padding-top: 1.25rem; border-top: 2px solid var(--line); font-size: 1.125rem; }
   .next-exam a { white-space: nowrap; font-weight: 600; }
-  @media (min-width: 48rem) { .go-on { padding: 1.75rem 2rem 2rem; } }
 </style>

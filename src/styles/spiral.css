@@ -1,0 +1,28 @@
+/* The spiral picker (lib/spiral-picker.ts). Without JavaScript it is not shown, and the list under it does the work. */
+.spiral { display: none; }
+.js .spiral { display: block; }
+.spiral { position: relative; background: var(--surface); overflow: hidden; border-radius: var(--radius); }
+.spiral [hidden] { display: none !important; }
+.spiral canvas { display: block; width: 100%; height: 22rem; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.spiral.is-moving canvas { touch-action: pan-y; height: 16rem; }
+.sp-bar { display: flex; align-items: center; gap: .4rem 1rem; padding: .6rem var(--gutter) 0; }
+.spiral .sp-back { flex: none; padding-inline: .7rem 1rem; }
+.sp-back svg { flex: none; width: 1.1rem; height: 1.1rem; fill: currentColor; }
+.sp-context { font-weight: 600; line-height: 1.3; color: inherit; }
+.sp-text { position: relative; padding: .25rem var(--gutter) 1.1rem; }
+.is-open .sp-say { min-height: 8.25rem; }
+.sp-tag { margin: 0 0 .5rem; width: fit-content; }
+.sp-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.1rem, 1.5rem + 2.8vw, 4rem); line-height: .9; margin: 0 0 .4rem; text-wrap: balance; }
+.sp-meta { margin: 0; font-weight: 600; min-height: 1.6em; }
+.sp-go { display: flex; gap: .6rem; margin-top: .7rem; }
+.spiral .sp-step { padding-inline: 0; width: 3.75rem; }
+.spiral .sp-step svg { flex: none; width: 1.75rem; height: 1.75rem; fill: currentColor; }
+@media (max-width: 47.99rem) { .spiral { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; } }
+@media (min-width: 62rem) {
+  .sp-stage { position: relative; height: 27rem; }
+  .spiral canvas, .spiral.is-moving canvas { position: absolute; inset: 0; height: 100%; }
+  .sp-bar { position: absolute; z-index: 1; inset: 1.25rem 0 auto; padding-inline: 2rem; width: 50%; }
+  .sp-text { pointer-events: none; height: 100%; width: 46%; padding: 4.5rem 2rem 1.75rem; display: flex; flex-direction: column; justify-content: center; }
+  .sp-text :is(a, button) { pointer-events: auto; }
+  .sp-say, .is-open .sp-say { min-height: 11rem; display: flex; flex-direction: column; justify-content: flex-end; }
+}

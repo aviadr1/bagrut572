@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import IdeaLink from '../../components/ideas/IdeaLink.astro';
 import LessonList from '../../components/site/LessonList.astro';
-import ShellMap, { type MapUnit } from '../../components/site/ShellMap.astro';
+import ShellMap from '../../components/site/ShellMap.astro';
 import { renderMath } from '../../components/MathText';
 import { COMPLEX_SEQ_PATTERNS } from '../../data/exam-map';
 import TopicFigure from '../../components/site/TopicFigure.astro';
@@ -13,7 +13,7 @@ import { TOPICS } from '../../data/curriculum';
 import { bagrutForTopic, bagrutUsingTopic } from '../../lib/bagrut-links';
 import { othersForTopic } from '../../data/exam-questions-other';
 import { unitsOf } from '../../lib/units';
-import { unitInfo } from '../../lib/unit-info';
+import { mapUnits } from '../../lib/unit-info';
 import { EXERCISES } from '../../data/exercises';
 import { VIDEOS } from '../../data/videos';
 export const getStaticPaths = () => TOPICS.map((topic) => ({ params: { topic: topic.id }, props: { topic } }));
@@ -21,12 +21,9 @@ const { topic } = Astro.props;
 const all = await getCollection('lessons');
 const lessons = topic.lessons.map((id) => all.find((l) => l.id === id)).filter((l) => l !== undefined);
 const missing = topic.lessons.length - lessons.length;
-const map: MapUnit[] = lessons.flatMap((l, k) => {
-  const list = unitsOf(all, l.id);
-  return (list.length ? list : [l]).map((u, i, own) => ({ ...unitInfo(u), lesson: l.data.title, lessonNo: k + 1, n: i + 1, of: own.length, level: u.data.level, minutes: u.data.minutes }));
-});
+const map = mapUnits(all, topic);
 const others = othersForTopic(topic.id);
-const exercises = EXERCISES.filter((e) => e.topic === topic.id && e.use !== 'quiz').length;
+const exercises = EXERCISES.filter((e) => e.topic === topic.id && e.use !== 'quiz' && !e.from).length;
 const videos = VIDEOS.filter((v) => v.topic === topic.id);
 const bagrut = bagrutForTopic(topic.id), using = bagrutUsingTopic(topic.id);
 const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) => m + u.data.minutes, 0) || l.data.minutes), 0);
@@ -38,13 +35,13 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
       <p class="page-intro">{topic.blurb}</p>
       <p class="facts">
         {topic.chapter ? <span>פרק {topic.chapter}׳ בבחינה</span> : <span>בסיס משאלון 571, נדרש לשאלה המשולבת</span>}
-        {minutes > 0 && <span>כ־{minutes} דקות לימוד</span>}
+        {minutes > 0 && <span>כ־{minutes} דקות קריאה</span>}
         {exercises > 0 && <span>{exercises} תרגילים</span>}
       </p>
     </div>
     <span class="fig"><TopicFigure topic={topic.id} /></span>
   </header>
-  {map.length > 0 && <ShellMap topic={topic.id} units={map} />}
+  {map.length > 0 && <ShellMap units={map} />}
   <section>
     <h2>השיעורים</h2>
     {lessons.length > 0 && <LessonList lessons={lessons} open />}
@@ -78,7 +75,7 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
   .topic-head :global(.figure) { max-width: 8rem; }
   .topic-head .page-intro { color: inherit; margin-block: .75rem 1rem; }
   .topic-head h1 { font-size: clamp(3.25rem, 2.3rem + 4vw, 6rem); }
-  @media (max-width: 47.99rem) { .fig, .topic-head::before { display: none; } }
+  @media (max-width: 47.99rem) { .fig, .topic-head::before, .topic-head .page-intro { display: none; } .topic-head { padding-block: 1rem 1.1rem; } .facts { margin-top: .4rem; } }
   .facts { display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; margin: 0; }
   section { max-width: none; }
   section h2 { margin-bottom: .75rem; }
