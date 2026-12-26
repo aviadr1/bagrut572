@@ -1,0 +1,61 @@
+---
+title: 'שילוב: שאלה מלאה עם מכפלה סקלרית'
+summary: אורך, זווית, מאונכות וגובה בשאלה אחת
+minutes: 8
+level: 4
+technique: טבלת מכפלות ותכנון הסעיפים
+goals:
+  - לפתור שאלת בגרות בלי מערכת צירים
+---
+import Example from '../../../../components/lesson/Example.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+## איך מזהים מה לעשות
+
+| בשאלה כתוב | הכלי |
+|---|---|
+| "חשבו את אורך" | [ריבוע הווקטור](/lessons/vectors/02-dot-product/02-length/) |
+| "חשבו את הזווית" | [קוסינוס מתוך מכפלה](/lessons/vectors/02-dot-product/01-definition-and-angle/) |
+| "הוכיחו מאונך למישור" | [שתי מכפלות אפס](/lessons/vectors/02-dot-product/04-perpendicular-to-plane/) |
+| "גובה", "עקב", "היטל" | [פרמטר ותנאי](/lessons/vectors/02-dot-product/05-foot-of-perpendicular/) |
+
+הנתונים כוללים זוויות שאינן ישרות? זה סימן שעדיף לעבוד עם $\underline{u},\underline{v},\underline{w}$ ולא עם מערכת צירים.
+
+<Example title="פירמידה עם זוויות של 60 מעלות">
+
+בפירמידה $SABC$: $SA=6$, $SB=SC=4$, $\angle ASB=\angle ASC=60^\circ$, $\angle BSC=90^\circ$. $M$ אמצע $BC$.
+
+**א.** חשבו את $SM$ ואת $\angle ASM$. **ב.** מצאו את עקב הגובה $H$ מ־$A$ לפאה $SBC$. **ג.** חשבו את נפח הפירמידה.
+
+<Solid points={{S:[0,0,0],B:[4,0,0],C:[0,4,0],A:[3,3,4.243],M:[2,2,0],H:[3,3,0]}} faces={[['S','B','C'],['A','S','B'],['A','B','C'],['A','S','C']]} segments={[{from:'A',to:'H',color:2,dash:true},{from:'S',to:'H',color:1,dash:true}]} dots={['M','H']} az={-30} el={25} alt="פירמידה שבסיסה SBC, הגובה AH נופל מחוץ לבסיס" caption="הפאה SBC כבסיס. העקב H נמצא על המשך SM, מחוץ למשולש." />
+
+<Reveal title="טבלת המכפלות וסעיף א">
+
+$|\underline{u}|^2=36$, $|\underline{v}|^2=|\underline{w}|^2=16$, $\underline{u}\cdot\underline{v}=\underline{u}\cdot\underline{w}=12$, $\underline{v}\cdot\underline{w}=0$.
+
+$\overrightarrow{SM}=\frac12(\underline{v}+\underline{w})$, ולכן $SM^2=\frac14(16+16)=8$ ו־$SM=2\sqrt2$.
+
+$\underline{u}\cdot\overrightarrow{SM}=12$, ולכן $\cos\angle ASM=\frac{12}{6\cdot2\sqrt2}=\frac1{\sqrt2}$ והזווית $45^\circ$.
+
+</Reveal>
+
+<Reveal title="סעיפים ב, ג">
+
+**ב.** $\overrightarrow{SH}=x\underline{v}+y\underline{w}$. מ־$(\overrightarrow{SH}-\underline{u})\cdot\underline{v}=0$: $16x=12$. מ־$(\overrightarrow{SH}-\underline{u})\cdot\underline{w}=0$: $16y=12$.
+
+$\overrightarrow{SH}=\frac34(\underline{v}+\underline{w})=\frac32\overrightarrow{SM}$. סכום המקדמים גדול מ־$1$, ולכן $H$ מעבר ל־$BC$.
+
+**ג.** $SH=\frac32\cdot2\sqrt2=3\sqrt2$, ולכן $AH^2=36-18=18$ ו־$AH=3\sqrt2$.
+
+$V=\frac13\cdot\frac{4\cdot4}2\cdot3\sqrt2=8\sqrt2$.
+
+</Reveal>
+</Example>
+
+<Mistake title="לחשב כל מכפלה מחדש">
+
+כתבו את שש המכפלות **לפני** סעיף א. בלי הטבלה כל סעיף הופך להזדמנות לטעות סימן.
+
+</Mistake>

@@ -1,0 +1,99 @@
+---
+title: ישר מאונך למישור
+summary: מספיק לבדוק שני ישרים נחתכים במישור
+minutes: 7
+level: 3
+technique: מאונכות לשני ישרים נחתכים
+goals:
+  - להוכיח שישר מאונך למישור
+  - למצוא פרמטר שיוצר ישר מאונך למישור
+---
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+export const boxF = [['A','B','C','D'], ["A'","B'","C'","D'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','D',"D'","C'"], ['D','A',"A'","D'"]];
+
+## מתי משתמשים
+
+"הוכיחו שהישר מאונך למישור", "הראו ש־$AM$ הוא גובה הפירמידה", "מצאו $k$ שעבורו הישר מאונך למישור".
+
+## הרעיון
+
+<Theorem title="מאונך למישור">
+
+ישר מאונך למישור אם ורק אם הוא מאונך ל**שני ישרים נחתכים** במישור.
+
+</Theorem>
+
+<Reveal title="למה מספיקים שניים?">
+
+כל וקטור במישור הוא $s\underline{a}+r\underline{b}$. אם $\underline{n}\cdot\underline{a}=0$ וגם $\underline{n}\cdot\underline{b}=0$, אז $\underline{n}\cdot(s\underline{a}+r\underline{b})=0$. ישר אחד אינו מספיק: אפשר להסתובב סביבו ולהישאר מאונכים לו.
+
+</Reveal>
+
+<Steps title="השיטה">
+
+1. בוחרים שני כיוונים לא מקבילים במישור. עדיף כאלה שקל להביע.
+2. מחשבים שתי מכפלות סקלריות.
+3. מסיימים במשפט: "הישר מאונך לשני ישרים נחתכים במישור, ולכן מאונך למישור".
+
+</Steps>
+
+## דוגמאות
+
+<Example title="אלכסון של קובייה">
+
+בקובייה שמקצועה $a$ הוכיחו ש־$AC'$ מאונך למישור $BDA'$.
+
+<Solid points={{A:[0,0,0],B:[3,0,0],C:[3,3,0],D:[0,3,0],"A'":[0,0,3],"B'":[3,0,3],"C'":[3,3,3],"D'":[0,3,3]}} faces={boxF} shade={[{of:['B','D',"A'"],color:1}]} segments={[{from:'A',to:"C'",color:2,arrow:true},{from:'B',to:'D',color:1},{from:'B',to:"A'",color:1},{from:'D',to:"A'",color:1}]} az={35} alt="קובייה, האלכסון AC' והמישור BDA'" />
+
+<Reveal>
+
+$$
+\begin{aligned}\overrightarrow{AC'}\cdot\overrightarrow{BD}&=(\underline{u}+\underline{v}+\underline{w})\cdot(\underline{v}-\underline{u})\\ &=a^2-a^2\\ &=0\end{aligned}
+$$
+
+$$
+\begin{aligned}\overrightarrow{AC'}\cdot\overrightarrow{BA'}&=(\underline{u}+\underline{v}+\underline{w})\cdot(\underline{w}-\underline{u})\\ &=a^2-a^2\\ &=0\end{aligned}
+$$
+
+$BD$ ו־$BA'$ נחתכים ב־$B$, ולכן $AC'$ מאונך למישור.
+
+</Reveal>
+</Example>
+
+<Example title="גובה בפירמידה בלי זוויות ישרות נתונות">
+
+בפירמידה $SABC$: $SA=SB=SC=4$, $\angle ASB=\angle ASC=60^\circ$, $\angle BSC=90^\circ$. $M$ אמצע $BC$. הוכיחו ש־$AM$ מאונך לפאה $SBC$.
+
+<Reveal>
+
+$\underline{u}\cdot\underline{v}=\underline{u}\cdot\underline{w}=8$, $\underline{v}\cdot\underline{w}=0$. $\overrightarrow{AM}=\frac12\underline{v}+\frac12\underline{w}-\underline{u}$.
+
+$\overrightarrow{AM}\cdot\underline{v}=8+0-8=0$ וגם $\overrightarrow{AM}\cdot\underline{w}=0+8-8=0$.
+
+$SB$ ו־$SC$ נחתכים ב־$S$, ולכן $AM$ מאונך לפאה והוא גובה הפירמידה.
+
+</Reveal>
+</Example>
+
+<Example title="מציאת פרמטר">
+
+$SA,SB,SC$ מאונכים זה לזה, $SA=SB=1$, $SC=2$. לאיזה $k$ הווקטור $k\underline{u}+k\underline{v}+\underline{w}$ מאונך למישור $ABC$?
+
+<Reveal>
+
+מול $\overrightarrow{AB}=\underline{v}-\underline{u}$: $k-k=0$ תמיד. מול $\overrightarrow{AC}=\underline{w}-\underline{u}$: $4-k=0$, ולכן $k=4$.
+
+</Reveal>
+</Example>
+
+<Mistake title="בדיקה של ישר אחד">
+
+מאונכות ל־$BC$ בלבד אינה מוכיחה מאונכות למישור $ABC$. גם שני ישרים **מקבילים** במישור אינם מספיקים.
+
+</Mistake>

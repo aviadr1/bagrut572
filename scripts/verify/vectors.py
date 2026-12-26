@@ -200,6 +200,7 @@ G1, G2 = (u + v) / 3, (u + w) / 3; assert par(G2 - G1, w - v); c.num(1403, (G2 -
 c.choice(1451, 0, [par(2 * u - 4 * v, o) for o in (u + 2 * v, 4 * u - 2 * v, -u + 2 * v, 2 * u - 3 * v)])
 c.num(1452, 3 + 1); c.num(1453, solve((u - 2 * v + 3 * w).cross(k * u + 4 * v - 6 * w)[2], k)[0])
 c.choice(1454, 0, [True, False, False, False])  # counterexamples: isosceles triangle; any translate; any triangle
+c.open(1404, 0, (u + v) / 2 - u / 2 == (v + w) / 2 - w / 2 == v / 2)
 # 15
 sol = F_(V(m + 1 - 3, 2 * r - m), m, r); c.num(1501, sol[r])
 sol = F_(Cc(v, R(3, 4) * u, t) - Cc(u, v / 2, s), t, s); c.num(1502, sol[t], sol[s])
@@ -212,6 +213,7 @@ c.num(1554, F_(t * u + t / 2 * v - Cc(u, v, s), t, s)[t])
 c.num(1601, cut(O3, (g["B"] + g["C1"]) / 2, g["A1"], g["B"], g["D"]))
 Lp, Mp = w / 3, (pr["B"] + pr["C1"]) / 2; c.num(1602, cut(Lp, Mp - Lp, O3, pr["B1"], pr["C1"]))
 c.num(1603, cut(w, u + v - w, O3, (u + w) / 2, (v + w) / 2)); c.num(1604, cut(g["D"], w, u / 2, g["C"], g["A1"]))
+K, L, Mm, N = u / 2, u + v / 2, u + v + w / 2, v + w + t * u; c.num(1605, solve((N - K).dot((L - K).cross(Mm - K)), t)[0])
 pl_ = lambda P: sp.expand((P - u).dot((v - u).cross(w - u)))  # S origin, plane ABC
 c.choice(1651, 0, [pl_(P) == 0 and rk for P, rk in ((s * (v - u) + r * (w - u), True), (u + s * (v - u) + r * (w - u), True), (u + s * (v - u), False), (s * u + r * v, True))])
 c.num(1652, solve(pl_(u / 2 + v / 3 + k * w), k)[0]); c.num(1653, solve(pl_(k * (u + v + 2 * w)), k)[0])
@@ -235,4 +237,59 @@ sol = F_(Cc(u, R(2, 3) * v, t) - Cc(v, u / 2, s), t, s); c.ok("U15 ex1", sol[t] 
 sol = F_(t * (u + v) / 2 - Cc(u, v / 2, s), t, s); c.ok("U15 medians", sol[t] == sol[s] == R(2, 3))
 c.ok("U17 MN", (w + v / 2) - (u + v) / 2 == -u / 2 + w); c.ok("U17 T", cut(w, (u + v) / 2 - w, O3, u, w + v / 2) == R(1, 2))
 # ========== end 1 ==========
+# ========== lesson 2 units ==========
+rad_ = lambda d: sp.Integer(d) * pi / 180
+class Gr:
+    """Inner products of u, v, w from lengths and pairwise angles in degrees."""
+    def __init__(s_, a, b, c_, uv=90, uw=90, vw=90):
+        s_.G = M([[a * a, a * b * sp.cos(rad_(uv)), a * c_ * sp.cos(rad_(uw))], [a * b * sp.cos(rad_(uv)), b * b, b * c_ * sp.cos(rad_(vw))], [a * c_ * sp.cos(rad_(uw)), b * c_ * sp.cos(rad_(vw)), c_ * c_]])
+    def ip(s_, x, y): return sp.expand((x.T * s_.G * y)[0])
+    def len(s_, x): return sp.sqrt(sp.simplify(s_.ip(x, x)))
+    def ang(s_, x, y): return deg(acos(s_.ip(x, y) / s_.len(x) / s_.len(y)))
+    def vol(s_, x, y, z): return sp.sqrt(sp.simplify(s_.G.det())) * abs(M.hstack(x, y, z).det()) / 6
+# 21
+c.num(2101, Gr(5, 6, 1, 120).ip(u, v)); c.num(2102, deg(acos(-6 * sqrt(3) / 12)))
+A_, B_, C_ = V(0, 0, 0), V(6, 0, 0), V(3, 3 * sqrt(3), 0); c.num(2103, (B_ - A_).dot(C_ - B_))
+c.num(2104, V(3, 4, 0).dot(V(3, 0, 0))); c.num(2105, deg(acos(R(9 - 4, 10)))); c.num(2151, Gr(2, 7, 1, 60).ip(u, v))
+c.choice(2152, 0, [False, False, True, False]); c.num(2153, deg(acos(4 * sqrt(2) / 8))); c.num(2154, -10)
+# 22
+G = Gr(2, 3, 1, 60); c.num(2201, G.len(2 * u - v)); c.num(2202, Gr(2, 3, 6).len(-u + v + w)); c.num(2203, Gr(2, 2, 2, 60, 60, 90).len((u + v + w) / 3))
+c.num(2204, deg(acos(R(4 + 25 - 19, 2) / 10))); c.num(2251, sqrt(49)); c.num(2252, sqrt(1 + 4 + 4)); c.num(2253, Gr(6, 8, 1).len(u - v))
+a_, b_, q_ = symbols("a_ b_ q_"); sq = M([1, -3]).T * M([[a_, q_], [q_, b_]]) * M([1, -3])
+c.choice(2254, 0, [sp.expand(sq[0] - o) == 0 for o in (a_ - 9 * b_, a_ - 6 * q_ + 9 * b_, a_ - 3 * q_ + 9 * b_, a_ - 6 * q_ + 3 * b_)])
+# 23
+c.num(2301, solve(Gr(4, 2, 1, 60).ip(u + k * v, u), k)[0]); a, h = symbols("a h", positive=True)
+c.open(2302, 0, Gr(a, a, h).ip(u + v + w, v - u) == 0)
+c.choice(2303, 0, [False, sp.expand(M([1, 1]).T * M([[a_, q_], [q_, b_]]) * M([1, -1]))[0] == a_ - b_, False, False])
+c.num(2304, min(solve(Gr(2, 5, 1).ip(u - k * v, u + (1 - k) * v), k))); c.num(2351, solve(2 + 4 * k, k)[0])
+c.choice(2352, 0, [False, False, False, True]); c.num(2353, Gr(3, 3, 3).ip(u + w, u + v))
+# 24
+A_, B_, C_, S_ = V(0, 0, 0), V(a, 0, 0), V(a, m, 0), V(0, 0, h); c.open(2401, 0, (C_ - B_).dot(S_) == 0, (C_ - B_).dot(B_) == 0)
+G = Gr(2, 2, 4); assert G.ip(u + v + k * w, v - u) == 0; c.num(2402, solve(G.ip(u + v + k * w, w - u), k)[0])
+G = Gr(3, 2, 4); BK = v + (k - 1) * w; assert G.ip(BK, u) == 0; c.num(2403, solve(G.ip(BK, v + w), k)[0])
+G = M([[a * a, q_, 0], [q_, a * a, 0], [0, 0, h * h]]); f = lambda x, y: sp.expand((x.T * G * y)[0]); c.open(2404, 0, f((u + v) / 2, v - u) == 0, f((u + v) / 2, w) == 0)
+c.choice(2451, 0, [True, False, False, False]); c.choice(2452, 0, [False, False, False, True])
+c.num(2453, solve(Gr(2, 1, 1).ip(u + k * v, v - u), k)[0])
+# 25
+c.num(2501, solve(Gr(4, 6, 1, 60).ip(t * u - v, u), t)[0]); c.num(2502, solve(Gr(3, 4, 1).ip(t * (u + v) - u, u + v), t)[0])
+def foot(G, s_):
+    """x, y, z of the foot from the apex S to plane ABC in the basis SA, SB, SC."""
+    X_, Y_, Z_ = symbols("X_ Y_ Z_"); H = V(X_, Y_, Z_); sol = solve([G.ip(H, v - u), G.ip(H, w - u), X_ + Y_ + Z_ - 1], [X_, Y_, Z_]); return H.subs(sol)
+c.num(2503, foot(Gr(1, 2, 2), 0)[0]); G = Gr(6, 6, 6, 60, 60, 60); H = foot(G, 0); assert H[0] == H[1] == H[2]; c.num(2504, G.len(H))
+c.num(2551, R(3, 4)); c.choice(2552, 0, [False, True, False, False]); c.num(2553, solve(Gr(3, 4, 1).ip(u + t * (v - u), v - u), t)[0])
+# 26
+G = lambda h: Gr(2, 2, h, 60); h0 = [x for x in solve(G(h).ip(u + w, v - u + w), h) if x > 0][0]; G = G(h0)
+c.num(2601, h0, G.len(v / 2 - u - w), None, G.ang(u + w, v)); c.open(2601, 2, G.ip(u + w, u / 2 - v) == 0, G.ip(u + w, w - v) == 0)
+G = Gr(2, 2, 3, 90, 60, 60); x, y = symbols("x y"); sol = solve([G.ip(x * u + y * v - w, u), G.ip(x * u + y * v - w, v)], [x, y])
+c.num(2602, G.len(w - u), G.ang((u + v) / 2, w), sol[x], G.vol(u, v, w))
+G = Gr(4, 4, h, 60); h0 = solve(4 * G.ip(u - w, v - w) - 3 * G.ip(u - w, u - w), h)[0]; assert G.ip(u - w, u - w) == G.ip(v - w, v - w)
+c.num(2603, G.len(u + v), None, h0, solve(Gr(4, 4, h0, 60).ip(w + t * (u + v - w), u + v - w), t)[0]); c.open(2603, 1, G.ip(v - u, u + v) == 0, G.ip(v - u, w) == 0)
+c.num(2651, Gr(1, 2, 2).len(u + v + w)); c.num(2652, Gr(1, 1, 1).ang(u + v, u + w)); c.num(2653, 5 + 9)
+# worked examples
+G = Gr(4, 2, 2, 60, 60, 90); c.close("U22 AM", G.len((v + w) / 2 - u), sqrt(10)); c.ok("U24 k", Gr(1, 1, 2).ip(4 * u + 4 * v + w, w - u) == 0)
+G = Gr(4, 4, 4, 60, 60, 90); c.ok("U24 AM", G.ip((v + w) / 2 - u, v) == G.ip((v + w) / 2 - u, w) == 0); c.ok("U25 foot", foot(Gr(2, 2, 1), 0) == V(R(1, 6), R(1, 6), R(2, 3)))
+c.ok("U25 t", solve(Gr(5, 4, 1, 60).ip(t * u - v, u), t)[0] == R(2, 5))
+G = Gr(6, 4, 4, 60, 60, 90); H = R(3, 4) * (v + w); c.ok("U26", G.ip(H - u, v) == G.ip(H - u, w) == 0 and G.len((v + w) / 2) == 2 * sqrt(2) and G.len(H - u) == 3 * sqrt(2)); c.close("U26 angle", G.ang(u, v + w), 45); c.close("U26 V", G.vol(u, v, w), 8 * sqrt(2))
+A_ = V(3, 3, 3 * sqrt(2)); c.ok("U26 figure", A_.norm() == 6 and A_.dot(V(4, 0, 0)) == 12)
+# ========== end 2 ==========
 c.done()

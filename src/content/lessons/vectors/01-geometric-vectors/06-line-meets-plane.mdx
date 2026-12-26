@@ -8,6 +8,7 @@ goals:
   - למצוא היכן ישר חותך מישור שעובר דרך שלוש נקודות
 ---
 import Callout from '../../../../components/lesson/Callout.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
@@ -31,7 +32,15 @@ $$
 \overrightarrow{AP}=\overrightarrow{AK}+s\,\overrightarrow{KL}+r\,\overrightarrow{KN}
 $$
 
-אם $\underline{u},\underline{v},\underline{w}$ אינם במישור אחד, ההצגה של $\overrightarrow{AP}$ באמצעותם יחידה, ומותר להשוות **שלושה** מקדמים. שלוש משוואות, שלושה נעלמים.
+<Theorem title="המשפטים שעליהם נשענים, בניסוח לבחינה">
+
+- אם $\underline{u},\underline{v}$ אינם מקבילים, כל וקטור במישור שלהם הוא צירוף לינארי שלהם, **בדרך אחת בלבד**.
+- אם $\underline{u},\underline{v},\underline{w}$ אינם במישור אחד, כל וקטור במרחב הוא צירוף לינארי שלהם, **בדרך אחת בלבד**.
+- ארבע נקודות $K,L,N,P$ (ו־$K,L,N$ לא על ישר אחד) הן במישור אחד בדיוק כאשר $\overrightarrow{KP}=s\overrightarrow{KL}+r\overrightarrow{KN}$.
+
+</Theorem>
+
+ההצגה יחידה, ולכן מותר להשוות **שלושה** מקדמים: שלוש משוואות, שלושה נעלמים.
 
 <Steps title="השיטה">
 

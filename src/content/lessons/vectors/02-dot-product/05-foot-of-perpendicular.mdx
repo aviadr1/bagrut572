@@ -1,0 +1,69 @@
+---
+title: עקב האנך
+summary: כותבים את הנקודה עם פרמטר ודורשים מכפלה אפס
+minutes: 8
+level: 3
+technique: פרמטר ותנאי מאונכות
+goals:
+  - למצוא את עקב האנך מנקודה לישר ולמישור בעזרת וקטורים
+---
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+## מתי משתמשים
+
+"$AH$ גובה במשולש. באיזה יחס $H$ מחלקת את הצלע?", "מצאו את עקב הגובה של הפירמידה". אלה שאלות על **מיקום**, ורק אחר כך על אורך.
+
+## הרעיון
+
+$H$ על ישר, ולכן מספיק פרמטר אחד. התנאי: האנך מאונך לכיוון הישר. אם $H$ במישור, יש שני פרמטרים ושני תנאים.
+
+<Solid points={{A:[0,0,0],B:[0,5,0],C:[0,2,3.4],H:[0,2,0]}} faces={[['A','B','C']]} segments={[{from:'C',to:'H',color:2},{from:'A',to:'H',color:1,arrow:true}]} dots={['H']} angles={[{at:'H',from:'C',to:'B',right:true}]} az={0} el={0} width={330} alt="משולש ABC והגובה CH לצלע AB" caption="AH הוא חלק מ־AB. הפרמטר t אומר איזה חלק." />
+
+<Steps title="השיטה">
+
+1. $H$ על $AB$: כותבים $\overrightarrow{AH}=t\overrightarrow{AB}$.
+2. האנך: $\overrightarrow{CH}=\overrightarrow{AH}-\overrightarrow{AC}$.
+3. דורשים $\overrightarrow{CH}\cdot\overrightarrow{AB}=0$ ומוצאים את $t$.
+4. אם צריך אורך: מציבים ומעלים בריבוע.
+
+</Steps>
+
+## דוגמאות
+
+<Example title="גובה במשולש">
+
+$AB=5$, $AC=4$, $\angle BAC=60^\circ$. $CH$ גובה ל־$AB$. מצאו את $\frac{AH}{AB}$.
+
+<Reveal>
+
+$\underline{u}\cdot\underline{v}=10$. $\overrightarrow{CH}=t\underline{u}-\underline{v}$, ולכן $(t\underline{u}-\underline{v})\cdot\underline{u}=25t-10=0$ ו־$t=\frac25$.
+
+</Reveal>
+</Example>
+
+<Example title="עקב הגובה של פירמידה">
+
+בפירמידה $SABC$ המקצועות $SA,SB,SC$ מאונכים זה לזה, $SA=SB=2$, $SC=1$. $H$ עקב הגובה מ־$S$ לפאה $ABC$. הביעו את $\overrightarrow{SH}$.
+
+<Reveal>
+
+$\overrightarrow{SH}=x\underline{u}+y\underline{v}+z\underline{w}$ עם $x+y+z=1$, כי $H$ במישור $ABC$.
+
+מאונך ל־$\overrightarrow{AB}=\underline{v}-\underline{u}$: $4y-4x=0$, ולכן $y=x$.
+
+מאונך ל־$\overrightarrow{AC}=\underline{w}-\underline{u}$: $z-4x=0$, ולכן $z=4x$.
+
+$6x=1$, ולכן $\overrightarrow{SH}=\frac16\underline{u}+\frac16\underline{v}+\frac23\underline{w}$. העקב קרוב לקודקוד $C$, שהמקצוע אליו קצר.
+
+</Reveal>
+</Example>
+
+<Mistake title="לנחש שהעקב הוא אמצע או מפגש תיכונים">
+
+זה נכון רק כשיש סימטריה. בפירמידה שכל מקצועותיה הצדדיים שווים, העקב הוא מרכז המעגל החוסם את הבסיס, לא בהכרח מפגש התיכונים.
+
+</Mistake>
