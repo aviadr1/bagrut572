@@ -158,5 +158,64 @@ E["1-6"] = first(lambda n: ray(t[n - 1], t[0]), 2) == 13 and first(lambda n: lin
 Q = nth(3, -8); q = one(Q, lambda q: imag((s3 + 1j) * q)); t = seq(s3 + 1j, q, 60)
 E["1-7"] = close(q, 1 + s3 * 1j) and [deg((s3 + 1j) * z) for z in Q] == [90, 210, 330] and all(close(t[n - 1], 2**n * cis(60 * n - 30)) for n in range(1, 20)) and not any(map(real, t)) and first(lambda n: ray(t[n - 1], t[0]), 2) == 7 and close(abs(t[6] / t[0]), 64)
 
+# ===== 02-sums =====
+def S(a, q, n): return sum(seq(a, q, n))
+def least(f, n=1): return first(f, n)
+put("2101", S(1, 1j, 3), S(1, 1j, 6)); put("2102", S(1, 1 + 1j, 4)); put("2103", S(3, 1 + 2j, 3)); put("2104", S(2, 1 + s3 * 1j, 6)); put("2105", S(1 - 1j, -2j, 4))
+a = (30 + 45j) / S(1, 1 - 1j, 8); put("2106", a); t = seq(1, cis(45), 8); put("2107", sum(t[:4]), sum(t[4:]))
+put("2151", S(1, 2j, 4)); put("2152", S(2, -1j, 5)); put("2154", S(1, 1 - 1j, 4))
+put("2153", opt(*[all(close(f(n), S(1j, 1 + 1j, n)) for n in range(1, 9)) for f in (lambda n: 1j * ((1 + 1j)**n - 1), lambda n: (1 + 1j)**(n - 1), lambda n: (1 + 1j)**n - 1, lambda n: 1 - (1 + 1j)**n)]))
+def zero(q, n): return abs(S(1, q, n)) < 1e-7
+def zeros(n): return polyroots(*[1] * n)  # all q with 1+q+...+q^(n-1) = 0
+put("2201", least(lambda n: zero(1j, n))); put("2202", least(lambda n: zero(cis(40), n))); put("2203", len(zeros(5)), min(map(deg, zeros(5))))
+Q = [q for q in zeros(8) if not zero(q, 4)]; put("2204", len(Q), one(Q, lambda q: quad(q) == 2)); put("2205", S(3, cis(60), 100))
+t = seq(2 - 1j, cis(360 / 7), 7); put("2206", abs(sum(t)) < 1e-9, sum(t[1:]))
+al = [d / 4 for d in range(1, 180) if zero(cis(4 * d / 4), 9) and not zero(cis(4 * d / 4), 3)]; put("2207", len(al), max(al))
+put("2251", S(7, -1j, 20))
+cand = [cis(5 * k) for k in range(72)] + [2j, 0.5]
+put("2252", opt(*[all(zero(q, 6) == f(q) for q in cand) for f in (lambda q: close(q**6, 1), lambda q: close(q**6, 1) and not close(q, 1), lambda q: abs(q**6) < 1e-9, lambda q: close(q, -1))]))
+put("2253", least(lambda n: zero(cis(30), n))); put("2254", len(zeros(3))); put("2255", S(2, 1j, 21))
+put("2301", limit(5, 1j / 3)); put("2302", opt(*[abs(q) < 1 for q in (.6 + .9j, .6 + .7j, 1j, 1 - .1j)])); put("2303", limit(2, (1 + 1j) / 2))
+q = 1 - 2 / (3 + 1j); assert close(limit(2, q), 3 + 1j); put("2304", q, abs(q)**2)
+put("2305", limit(1, cis(60) / 2), sum(math.cos(math.radians(60 * n)) / 2**n for n in range(100)))
+t = seq(3, (1 + 1j) / 2, 400); put("2306", sum(t[::2]), sum(t[1::2]))
+pos, step, L = 0, 8, 0
+for _ in range(200): pos += step; L += abs(step); step *= 1j / 2
+put("2307", pos, L)
+put("2351", limit(1, -.5j)); tests = [.5j, .9 * cis(100), .5, -.99, 1j, cis(50), -5, 1.2j, .5 + 2j, 1.2 * cis(200)]
+def conv(q): return abs(seq(1, q, 1000)[-1]) < 1e-4  # the terms go to 0
+put("2352", opt(*[all(conv(q) == f(q) for q in tests) for f in (lambda q: complex(q).imag == 0 and -1 < complex(q).real < 1, lambda q: complex(q).real < 1, lambda q: abs(q) <= 1, lambda q: abs(q) < 1)]))
+m = [abs(z) for z in seq(1, cis(50), 1000)]; put("2353", opt(min(m[500:]) > .5, False, False, False)); put("2354", limit((1 + 1j) / 2, (1 - 1j) / 2))
+def which(v, f, hi=400): return [n for n in range(1, hi) if abs(f(n) - v) < 1e-7 * max(1, abs(v))]
+put("2401", one(which(-64, lambda n: seq(1, 2j, n)[-1], 60))); put("2402", one(which(65j, lambda n: S(1, 1 + 1j, n), 60))); put("2403", one(which(39 + 78j, lambda n: S(3, 2j, n), 60)))
+n = one(range(1, 40), lambda n: close(abs(seq(2, s3 + 1j, n)[-1]), 256)); put("2404", n, seq(2, s3 + 1j, n)[-1])
+W = which(1 + (1 + s2) * 1j, lambda n: S(1, cis(45), n), 101); put("2405", W[0], len(W)); L = limit(1, .5j); put("2406", least(lambda n: abs(L - S(1, .5j, n)) < .01)); assert all(abs(L - S(1, .5j, n)) < .01 for n in range(7, 60))
+t = seq(1, 1 + s3 * 1j, 30); n = one(range(1, 31), lambda n: close(abs(t[n - 1]), 1024)); put("2407", n, opt(close(t[10], 1024), close(t[9], 1024), close(t[10], -512 - 512 * s3 * 1j) and n == 11, False))
+put("2451", one(range(1, 40), lambda n: close(abs((1 + 1j)**(n - 1)), 32))); put("2452", one(which(81, lambda n: (3j)**(n - 1), 40))); put("2453", one(which(-3 + 6j, lambda n: S(1, -2j, n), 40)))
+W = which(-8j, lambda n: (1 - 1j)**n, 60); put("2454", opt(W == [3], W == [6], W == [16], W == []))
+def PP(a, q, n): return prod(seq(a, q, n))
+put("2501", PP(2, 1j, 4)); put("2502", PP(1, cis(10), 9)); put("2503", PP(1 - 1j, -1j, 6)); f = lambda n: PP(cis(4), cis(8), n)
+put("2504", opt(*[all(close(f(n), g(n)) for n in range(1, 12)) for g in (lambda n: cis(8 * n), lambda n: cis(4 * n * n), lambda n: cis(8 * n * n), lambda n: cis(4 * n + 8))]), least(lambda n: real(f(n))), least(lambda n: close(f(n), 1)))
+q = 1.7 * cis(33); put("2505", PP((1 + 1j) / q**2, q, 5)); n = one(range(1, 30), lambda n: close(abs(PP(1, 2j, n)), 2**15)); put("2506", n, PP(1, 2j, n))
+a = 2 * cis(20) / q**4; put("2507", PP(a, q, 6) / PP(a, q, 3)); put("2551", PP(1, 1j, 5)); put("2552", round(math.log(abs(PP(1, 2, 10)), 2))); put("2553", PP(2j / q, q, 3)); put("2554", abs(PP(3, cis(60), 4)))
+q = one(nth(2, (-8 - 4j) / (2 + 1j)), lambda q: q.imag > 0); a = (2 + 1j) / (1 + q); put("2601", q, a, S(a, q, 8)); put("2602", limit(12 + 5j, (1 + 1j) / 2), sum(abs(z)**2 for z in seq(12 + 5j, (1 + 1j) / 2, 400)))
+Q = zeros(3); q = one(Q, lambda q: quad((2 * s3 + 2j) * q) == 2); t = seq(2 * s3 + 2j, q, 50); put("2603", len(Q), t[1], area(t[:3]), sum(t), prod(t[:3]))
+Q = nth(3, -1.25j / 10); q = one(Q, lambda q: imag(10 * q)); t = seq(10, q, 200); put("2604", len(Q), limit(10, q), all(map(imag, t[1:60:2])), sum(area([0j, x, y]) for x, y in zip(t, t[1:])), least(lambda n: abs(t[n - 1]) < .01))
+a = s3 + 1j; TH = [d / 2 for d in range(1, 360) if close(a * cis(d / 2)**3 * a.conjugate(), 4j)]; th = one(TH, lambda d: quad(a * cis(d)) == 1); t = seq(a, cis(th), 60); put("2605", len(TH), t[1], all(abs(sum(t[m:m + 12])) < 1e-9 for m in range(40)), sum(t[:27]), sum(map(real, t[:30])))
+Q = nth(2, 5j / (2 + 1j) - 1); q = one(Q, lambda q: quad(q) == 1); o = one(Q, lambda q: quad(q) == 3); a, b = (2 + 1j) / (1 + q), (2 + 1j) / (1 + o); assert close(S(a, q, 4), 5j) and close(S(b, o, 4), 5j)
+put("2606", q, a, b, one(which(-15j, lambda n: S(a, q, n), 60)), PP(a, q, 8), sum(abs(z)**2 for z in seq(a, q, 8)))
+v = [S(3 / (1 + q), q, 4) for q in nth(2, -1)]; assert max(map(abs, v)) < 1e-9; put("2651", 0); put("2652", limit(1, (1 - 1j) / 2)); q = 2 * cis(60); put("2653", S(1, q, 6) / S(1, q, 3)); put("2654", least(lambda n: zero(cis(24), n)))
+
+# lesson examples
+E["2-0"] = zero(cis(60), 6) and close(S(1, cis(60), 100), S(1, cis(60), 4)) and not any(zero(cis(60), n) for n in range(1, 6))
+E["2-1"] = close(S(1, 1 + 1j, 8), -15j) and close(S(2, 3j, 4), -16 - 48j) and close(S(1, s3 * cis(30), 6), -14 + 14 * s3 * 1j)
+E["2-2"] = [deg(q) for q in zeros(6)] == [60, 120, 180, 240, 300] and [deg(q) for q in zeros(6) if not zero(q, 2) and not zero(q, 3)] == [60, 300] and close(S(1, 1j, 103), 1j)
+E["2-3"] = close(limit(1, .5j), .8 + .4j) and close(sum((-.25)**k for k in range(99)), .8) and close(limit(4 - 2j, (1 - 2j) / 3), 1.5 - 4.5j) and close(limit(3 - 1j, (1 + 1j) / 4), 4)
+L = limit(3, (1 + 1j) / 2)
+E["2-4"] = which(-5j, lambda n: S(1, 1 - 1j, n), 60) == [4] and which(1024, lambda n: seq(2, 1 - s3 * 1j, n)[-1], 40) == [] and close(seq(2, 1 - s3 * 1j, 10)[-1], -1024) and least(lambda n: abs(L - S(3, (1 + 1j) / 2, n)) < .1) == 11
+E["2-5"] = close(PP(1 + 1j, 1j, 8), 16) and least(lambda n: close(PP(1, cis(20), n), 1), 2) == 9 and close(PP(2j / (1.3j)**3, 1.3j, 7), -128j)
+q = (1 + 1j) / 2; L = limit(8, q)
+E["2-6"] = close(L, 8 + 8j) and close(S(8, q, 8), 7.5 + 7.5j) and least(lambda n: abs(L - S(8, q, n)) < .1) == 14 and close(PP(8, q, 5), 1024j)
+
 # ===== end of exercises =====
 run("complex-sequences", A, E)

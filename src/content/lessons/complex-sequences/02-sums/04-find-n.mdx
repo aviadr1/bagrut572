@@ -1,0 +1,58 @@
+---
+title: 'מציאת n מתוך איבר, סכום או מודול'
+summary: 'מבודדים את $q^n$, מוצאים את $n$ מהמודול, ובודקים שגם הארגומנט מתאים.'
+minutes: 7
+level: 3
+technique: 'בידוד q בחזקת n והשוואת מודולים'
+goals:
+  - 'למצוא את $n$ ממשוואה או מאי־שוויון'
+---
+import ComplexSumPath from '../../../../components/sims/ComplexSumPath';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+
+**איך מזהים:** ״מהו $n$ אם $S_n=\ldots$״, ״האם המספר הוא איבר בסדרה״, ״החל מאיזה $n$״.
+
+## הרעיון
+
+שוויון בין מספרים מרוכבים הוא שני תנאים: אותו מודול **וגם** אותו ארגומנט. כאשר $|q|\ne1$, המודול לבדו משאיר לכל היותר $n$ אחד. הארגומנט מאשר אותו או פוסל אותו.
+
+<ComplexSumPath client:visible initialA={{ x: 1, y: 0 }} initialQ={{ r: 1.4, deg: 315 }} initialN={4} />
+
+בסימולציה המנה קרובה ל־$1-i$. הקצה אחרי ארבעה צעדים הוא $S_4$ מדוגמה 1, בקירוב.
+
+<Steps>
+1. מבודדים: $q^n=1+\dfrac{S_n(q-1)}{a_1}$, או $q^{n-1}=\dfrac{a_n}{a_1}$.
+2. משווים מודולים ומוצאים את $n$.
+3. בודקים את הארגומנט.
+</Steps>
+
+<Example title="דוגמה 1: סכום נתון">
+$a_1=1$, $q=1-i$, $S_n=-5i$. מהו $n$?
+
+$q^n=1+(-5i)(-i)=1-5=-4$. מהמודול: $(\sqrt2)^n=4$, ולכן $n=4$. בדיקה: $(1-i)^4=(-2i)^2=-4$. מתאים.
+</Example>
+
+<Example title="דוגמה 2: האם 1024 בסדרה?">
+$a_1=2$, $q=1-\sqrt3i$.
+
+<Reveal>
+$|a_n|=2^n=1024$ רק עבור $n=10$. הארגומנט של $a_{10}$ הוא $9\cdot300^\circ=2700^\circ$, כלומר $180^\circ$. לכן $a_{10}=-1024$, והמספר $1024$ **אינו** בסדרה.
+</Reveal>
+</Example>
+
+<Example title="דוגמה 3: כמה קרוב לסכום האינסופי">
+$a_1=3$, $q=\dfrac{1+i}2$. מהו $n$ הקטן ביותר שעבורו $|S-S_n|<0.1$?
+
+<Reveal>
+$S=3+3i$ ו־$S-S_n=S\,q^n$, ולכן $|S-S_n|=\dfrac{3\sqrt2}{2^{n/2}}$.
+
+דרוש $2^{n/2}>30\sqrt2$, כלומר $2^n>1800$. לכן $n=11$.
+</Reveal>
+</Example>
+
+<Mistake>
+**לעצור אחרי המודול.** בדוגמה 2 המודול נתן $n=10$, אבל האיבר הוא הנגדי של המספר המבוקש.
+</Mistake>

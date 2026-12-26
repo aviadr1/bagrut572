@@ -1,0 +1,61 @@
+---
+title: 'מתי הסכום מתאפס'
+summary: 'הסכום $S_n$ הוא אפס בדיוק כאשר $q^n=1$ ו־$q\ne1$.'
+minutes: 7
+level: 2
+technique: 'התנאי q בחזקת n שווה 1'
+goals:
+  - 'למצוא את כל המנות שמאפסות סכום, ולפסול את $q=1$'
+  - 'לקצר סכום ארוך בעזרת מחזוריות'
+---
+import ComplexSumPath from '../../../../components/sims/ComplexSumPath';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import ExamTip from '../../../../components/lesson/ExamTip.astro';
+
+**איך מזהים:** ״הוכיחו שהסכום שווה לאפס״, ״נתון $S_5=0$, מצאו את $q$״, או סכום של עשרות איברים כאשר $|q|=1$.
+
+## הרעיון
+
+אם אחרי $n$ צעדים הכיוון חזר בדיוק להתחלה והאורכים שווים, המסלול נסגר.
+
+<Theorem title="סכום אפס">
+אם $a_1\ne0$ ו־$q\ne1$, אז $S_n=0$ **אם ורק אם** $q^n=1$.
+</Theorem>
+
+**הוכחה.** בשבר $\dfrac{a_1(q^n-1)}{q-1}$ המכנה שונה מאפס, ולכן הוא מתאפס רק כאשר $q^n-1=0$. אם $q=1$, אז $S_n=na_1\ne0$.
+
+<ComplexSumPath client:visible initialQ={{ r: 1, deg: 72 }} initialN={4} />
+
+הוסיפו איבר אחד וראו שהמסלול נסגר.
+
+<Steps>
+1. כותבים $q^n=1$, ולכן $q=\text{cis}\dfrac{360^\circ k}n$.
+2. פוסלים את $k=0$, כלומר $q=1$. נשארים $n-1$ ערכים.
+3. מסננים לפי נתונים נוספים, למשל $S_3\ne0$.
+</Steps>
+
+<Example title="דוגמה 1: כל המנות">
+$S_6=0$, $S_2\ne0$, $S_3\ne0$. מצאו את $q$.
+
+$q=\text{cis}(60^\circ k)$ עבור $k=1,\ldots,5$. $S_2=0$ רק עבור $q=-1$ ($k=3$). $S_3=0$ עבור $k=2,4$. נשארים $q=\text{cis}\,60^\circ$ ו־$q=\text{cis}\,300^\circ$.
+</Example>
+
+<Example title="דוגמה 2: סכום ארוך">
+$a_1=1$, $q=i$. חשבו את $S_{103}$.
+
+<Reveal>
+כל ארבעה איברים עוקבים מסתכמים ל־$0$, ו־$103=25\cdot4+3$. לכן $S_{103}=S_3=1+i-1=i$.
+</Reveal>
+</Example>
+
+<Mistake>
+**לשכוח לפסול את $q=1$.** הוא פותר את $q^n=1$, אבל עבורו הסכום הוא $na_1$.
+</Mistake>
+
+<ExamTip>
+בהוכחה ש־$S_n=0$ כתבו במפורש ״$q\ne1$״ לפני הנוסחה. בלי זה אסור להשתמש בה.
+</ExamTip>

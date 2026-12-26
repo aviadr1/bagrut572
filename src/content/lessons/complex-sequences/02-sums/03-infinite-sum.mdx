@@ -1,0 +1,69 @@
+---
+title: 'סכום אינסופי כשהמודול של המנה קטן מ־1'
+summary: 'אם $|q|<1$ המסלול מתכנס לנקודה אחת, והנוסחה המוכרת נותנת אותה.'
+minutes: 6
+level: 2
+technique: 'נוסחת הסכום האינסופי למנה מרוכבת'
+goals:
+  - 'לבדוק התכנסות לפי $|q|$ ולחשב סכום אינסופי'
+---
+import ComplexSumPath from '../../../../components/sims/ComplexSumPath';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+
+**איך מזהים:** ״סכום כל איברי הסדרה״, ״סדרה אינסופית מתכנסת״, או שלוש נקודות בסוף סכום.
+
+## הרעיון
+
+המרחק של $q^n$ מהראשית הוא $|q|^n$. אם $|q|<1$ הוא שואף ל־$0$, ולכן בנוסחה של $S_n$ נעלם $q^n$:
+
+<Theorem title="סכום אינסופי">
+אם $|q|<1$, אז $S=\dfrac{a_1}{1-q}$.
+</Theorem>
+
+<ComplexSumPath client:visible initialQ={{ r: 0.75, deg: 60 }} initialN={12} />
+
+<Steps>
+1. מחשבים $|q|$ וכותבים במפורש $|q|<1$.
+2. מחשבים $1-q$ בהצגה אלגברית.
+3. מחלקים בעזרת הצמוד.
+</Steps>
+
+<Example title="דוגמה 1: שני סכומים במכה אחת">
+$1+\dfrac i2-\dfrac14-\dfrac i8+\cdots$
+
+$q=\dfrac i2$, $|q|=\dfrac12<1$:
+
+$$
+S=\frac1{1-\frac i2}=\frac2{2-i}=\frac{2(2+i)}5=\frac45+\frac25i
+$$
+
+החלק הממשי הוא $1-\frac14+\frac1{16}-\cdots=\frac45$. קיבלנו אותו בלי חישוב נוסף.
+</Example>
+
+<Example title="דוגמה 2: חילוק ארוך יותר">
+$a_1=4-2i$, $q=\dfrac{1-2i}3$.
+
+<Reveal>
+$|q|=\dfrac{\sqrt5}3<1$, ו־$1-q=\dfrac{2+2i}3$.
+
+$$
+S=\frac{3(4-2i)}{2+2i}=\frac{3(2-i)}{1+i}=\frac{3(2-i)(1-i)}2=\frac{3-9i}2
+$$
+</Reveal>
+</Example>
+
+<Example title="דוגמה 3: מהסכום אל המנה">
+$S=4$, $a_1=3-i$. מצאו את $q$.
+
+<Reveal>
+$1-q=\dfrac{a_1}S=\dfrac{3-i}4$, ולכן $q=\dfrac{1+i}4$. בדיקה: $|q|=\dfrac{\sqrt2}4<1$.
+</Reveal>
+</Example>
+
+<Mistake>
+**לבדוק $-1<q<1$.** התנאי הזה מתאים רק לממשיים. וגם $|q|=1$ לא מספיק: המסלול מסתובב לנצח ולא מתכנס.
+</Mistake>

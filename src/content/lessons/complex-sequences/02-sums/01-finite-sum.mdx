@@ -1,0 +1,71 @@
+---
+title: 'סכום סופי עם מנה מרוכבת'
+summary: 'הנוסחה המוכרת עובדת. את החזקה מחשבים בקוטבית, ואת החילוק באלגברית.'
+minutes: 6
+level: 2
+technique: 'נוסחת הסכום עם דה־מואבר'
+goals:
+  - 'לחשב $S_n$ כאשר $q$ מרוכבת'
+---
+import ComplexSumPath from '../../../../components/sims/ComplexSumPath';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+
+**מתי משתמשים:** מבקשים סכום של מספר נתון של איברים. עד שלושה איברים אפשר פשוט לחבר.
+
+## הרעיון
+
+ההוכחה של נוסחת הסכום (כופלים ב־$q$ ומחסרים) משתמשת רק בכללי חשבון, ולכן היא נכונה גם למרוכבים:
+
+<Theorem title="סכום סופי">
+$$
+S_n=\frac{a_1(q^n-1)}{q-1}\qquad(q\ne1)
+$$
+</Theorem>
+
+<ComplexSumPath client:visible />
+
+כל חץ הוא איבר, וקצה המסלול הוא הסכום.
+
+<Steps>
+1. מחשבים $q^n$ בהצגה **קוטבית** וחוזרים להצגה אלגברית.
+2. מחשבים $q-1$ בהצגה **אלגברית**.
+3. מציבים, ומחלקים בעזרת הצמוד של המכנה.
+</Steps>
+
+<Example title="דוגמה 1: מכנה פשוט">
+$a_1=1$, $q=1+i$. חשבו את $S_8$.
+
+$q^8=(\sqrt2)^8\,\text{cis}\,360^\circ=16$ ו־$q-1=i$, ולכן $S_8=\dfrac{15}i=-15i$.
+</Example>
+
+<Example title="דוגמה 2: כופלים בצמוד">
+$a_1=2$, $q=3i$. חשבו את $S_4$.
+
+<Reveal>
+$$
+S_4=\frac{2(81-1)}{-1+3i}=\frac{160(-1-3i)}{10}=-16-48i
+$$
+
+בדיקה בחיבור: $2+6i-18-54i=-16-48i$.
+</Reveal>
+</Example>
+
+<Example title="דוגמה 3: שורשים">
+$a_1=1$, $q=\sqrt3\,\text{cis}\,30^\circ$. חשבו את $S_6$.
+
+<Reveal>
+$q^6=27\,\text{cis}\,180^\circ=-27$. בהצגה אלגברית $q=\frac32+\frac{\sqrt3}2i$, ולכן $q-1=\frac12+\frac{\sqrt3}2i=\text{cis}\,60^\circ$.
+
+$$
+S_6=\frac{-28}{\text{cis}\,60^\circ}=-28\,\text{cis}(-60^\circ)=-14+14\sqrt3i
+$$
+</Reveal>
+</Example>
+
+<Mistake>
+**לחסר $1$ מהמודול.** $q-1$ אינו $(|q|-1)\,\text{cis}\,\theta$. חיבור וחיסור עושים רק בהצגה אלגברית.
+</Mistake>

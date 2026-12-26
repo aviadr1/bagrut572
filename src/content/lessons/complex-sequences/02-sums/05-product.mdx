@@ -1,0 +1,63 @@
+---
+title: 'מכפלה של n איברים'
+summary: 'במכפלה המעריכים של $q$ מתחברים, ובמספר אי־זוגי של איברים מספיק האיבר האמצעי.'
+minutes: 5
+level: 2
+technique: 'סכום המעריכים במכפלה'
+goals:
+  - 'לחשב $a_1a_2\cdots a_n$'
+---
+import Terms from '../_Terms.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+
+**איך מזהים:** ״מכפלת $n$ האיברים הראשונים״, או הסימון $P_n$.
+
+## הרעיון
+
+כל איבר תורם $a_1$ אחד, והמעריכים של $q$ מתחברים: $0+1+2+\cdots+(n-1)=\dfrac{n(n-1)}2$.
+
+<Theorem title="מכפלת n איברים">
+$$
+P_n=a_1^{\,n}\;q^{\frac{n(n-1)}2}
+$$
+
+אם $n$ אי־זוגי, $P_n$ שווה לאיבר האמצעי בחזקת $n$, כי $a_{m-k}\cdot a_{m+k}=a_m^2$.
+</Theorem>
+
+<Terms a={[1, 20]} q={[1.3, 35]} n={5} rays alt="חמישה איברים וקטעים מהראשית" caption="a₁ ו־a₅ סימטריים סביב a₃: הזוויות מתאזנות וכך גם המרחקים. לכן המכפלה היא a₃ בחזקת 5." />
+
+<Steps>
+1. אם יש איבר אמצעי ידוע, משתמשים בו.
+2. אחרת מחשבים את המעריך $\dfrac{n(n-1)}2$.
+3. מחשבים כל חזקה בהצגה קוטבית.
+</Steps>
+
+<Example title="דוגמה 1: הנוסחה">
+$a_1=1+i$, $q=i$. חשבו את $P_8$.
+
+$P_8=(1+i)^8\cdot i^{28}=16\cdot1=16$.
+</Example>
+
+<Example title="דוגמה 2: האיבר האמצעי">
+$a_4=2i$. חשבו את $a_1a_2\cdots a_7$.
+
+<Reveal>
+האיבר האמצעי הוא $a_4$, ולכן המכפלה $(2i)^7=128i^7=-128i$. לא צריך לדעת את $q$.
+</Reveal>
+</Example>
+
+<Example title="דוגמה 3: מתי המכפלה 1?">
+$a_1=1$, $q=\text{cis}\,20^\circ$. מהו $n>1$ הקטן ביותר שעבורו $P_n=1$?
+
+<Reveal>
+הזווית היא $20\cdot\dfrac{n(n-1)}2=10n(n-1)$. דרוש $n(n-1)=36k$. בין $n$ ל־$n-1$ אין מחלק משותף, ולכן אחד מהם מתחלק ב־$4$ ואחד ב־$9$ (ואולי אותו אחד). הראשון: $n=9$, כי $9\cdot8=72$.
+</Reveal>
+</Example>
+
+<Mistake>
+**לכתוב $q^n$ או $q^{n^2}$.** בדקו עם $n=3$: $a_1\cdot a_1q\cdot a_1q^2=a_1^3q^3$, ואכן $\frac{3\cdot2}2=3$.
+</Mistake>

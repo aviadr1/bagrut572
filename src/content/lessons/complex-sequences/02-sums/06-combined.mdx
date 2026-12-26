@@ -1,0 +1,60 @@
+---
+title: 'שילוב: סכומים, מנה ומכפלה'
+summary: 'סכומים של קבוצות איברים נותנים את המנה, וממנה את כל השאר.'
+minutes: 8
+level: 4
+technique: 'קשרים בין סכומים חלקיים'
+goals:
+  - 'לפתור שאלה שמשלבת סכום סופי, סכום אינסופי ומכפלה'
+---
+import ComplexSumPath from '../../../../components/sims/ComplexSumPath';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+
+**איך מזהים:** נתונים סכומים במקום איברים: $S_2$ ו־$S_4$, או ״סכום הסדרה האינסופית״.
+
+## הרעיון
+
+מעבר לקבוצה הבאה של $k$ איברים הוא כפל ב־$q^k$. לכן
+
+<Theorem title="סכום של קבוצה כפולה">
+$$
+a_3+a_4=q^2(a_1+a_2),\qquad S_{2k}=S_k\,(1+q^k),\qquad S-S_n=q^n\,S
+$$
+
+(הקשר האחרון רק כאשר $|q|<1$.)
+</Theorem>
+
+<ComplexSumPath client:visible initialQ={{ r: 0.7, deg: 45 }} initialN={8} />
+
+<Steps>
+1. מתרגמים את הנתון לקשר בין קבוצות או לנוסחת סכום.
+2. מוצאים את **כל** ערכי $q$ ומסננים.
+3. מוצאים את $a_1$ לכל מנה בנפרד.
+4. חוזרים לכלי המתאים: [סכום אפס](/lessons/complex-sequences/02-sums/02-zero-sum/), [סכום אינסופי](/lessons/complex-sequences/02-sums/03-infinite-sum/) או [מכפלה](/lessons/complex-sequences/02-sums/05-product/).
+</Steps>
+
+<Example title="שאלה לדוגמה">
+בסדרה הנדסית אינסופית $a_1=8$, וסכומה $8+8i$.
+
+**א.** מצאו את $q$. **ב.** חשבו את $S_8$. **ג.** מהו $n$ הקטן ביותר שעבורו $|S-S_n|<0.1$? **ד.** חשבו את מכפלת חמשת האיברים הראשונים.
+
+<Reveal title="פתרון א, ב">
+**א.** $1-q=\dfrac8{8+8i}=\dfrac1{1+i}=\dfrac{1-i}2$, ולכן $q=\dfrac{1+i}2$.
+
+**ב.** $q^8=\dfrac{16}{256}=\dfrac1{16}$. לכן $S_8=S(1-q^8)=\dfrac{15}{16}(8+8i)=\dfrac{15}2+\dfrac{15}2i$.
+</Reveal>
+
+<Reveal title="פתרון ג, ד">
+**ג.** $|S-S_n|=|S||q|^n=\dfrac{8\sqrt2}{2^{n/2}}<0.1$. לכן $2^{n/2}>80\sqrt2$, כלומר $2^n>12800$, ו־$n=14$.
+
+**ד.** האיבר האמצעי: $a_3=8\cdot\dfrac i2=4i$. המכפלה: $(4i)^5=1024i$.
+</Reveal>
+</Example>
+
+<Mistake>
+**לחלק סכומים בלי לבדוק.** המעבר מ־$S_4=S_2(1+q^2)$ ל־$1+q^2=\frac{S_4}{S_2}$ מותר רק אם $S_2\ne0$. כתבו זאת.
+</Mistake>
