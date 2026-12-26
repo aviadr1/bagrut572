@@ -1,4 +1,4 @@
-// Verifies the merged list of src/data/videos.ts (videos.json + videos-extra.json) against YouTube oEmbed (exists, embeddable, title and channel match) and curriculum.ts.
+// Verifies src/data/videos.json against YouTube oEmbed (exists, embeddable, title and channel match) and curriculum.ts.
 // Run with node, not bun: Bun 1.3.14 turns Hebrew inside String.raw into literal \uXXXX text when it runs a .ts file itself.
 // (`bun run build` is not affected: Astro/Vite compiles the files.)
 import { existsSync, globSync } from 'node:fs';

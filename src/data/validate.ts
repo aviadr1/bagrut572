@@ -49,5 +49,5 @@ function check<T>(file: string, data: unknown, rules: Record<string, Rule>, key:
   if (errors.length) throw new Error(`Invalid data\n${errors.join('\n')}`);
   return data as T[];
 }
-export const checkVideos = (data: unknown, file = 'videos.json') => check<Video>(file, data, VIDEO, 'youtubeId');
+export const checkVideos = (data: unknown) => check<Video>('videos.json', data, VIDEO, 'youtubeId');
 export const checkResources = (data: unknown) => check<Resource>('resources.json', data, RESOURCE, 'url');

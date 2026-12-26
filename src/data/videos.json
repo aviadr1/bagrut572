@@ -908,8 +908,8 @@
     "lang": "he",
     "topic": "complex",
     "lessons": [
-      "complex/06-equations",
-      "complex/01-algebraic-form"
+      "complex/01-algebraic-form",
+      "complex/06-equations"
     ],
     "units": [
       "complex/01-algebraic-form/05-square-root"
@@ -1647,12 +1647,12 @@
     "lang": "he",
     "topic": "complex",
     "lessons": [
-      "complex/05-roots",
-      "complex-sequences/03-roots-as-sequence"
+      "complex-sequences/03-roots-as-sequence",
+      "complex/05-roots"
     ],
     "units": [
-      "complex/05-roots/02-regular-polygon",
-      "complex-sequences/03-roots-as-sequence/01-solutions-as-terms"
+      "complex-sequences/03-roots-as-sequence/01-solutions-as-terms",
+      "complex/05-roots/02-regular-polygon"
     ],
     "minutes": 8,
     "why": "פותרים משוואה ומסמנים את הפתרונות במישור גאוס: כולם קודקודים של מצולע משוכלל."
@@ -1740,12 +1740,12 @@
     "lang": "he",
     "topic": "complex",
     "lessons": [
-      "complex/05-roots",
-      "complex-sequences/03-roots-as-sequence"
+      "complex-sequences/03-roots-as-sequence",
+      "complex/05-roots"
     ],
     "units": [
-      "complex/05-roots/05-sum-and-product",
-      "complex-sequences/03-roots-as-sequence/02-sum-and-product"
+      "complex-sequences/03-roots-as-sequence/02-sum-and-product",
+      "complex/05-roots/05-sum-and-product"
     ],
     "minutes": 28,
     "why": "פתרון בגרות חורף 2021: שלוש דרכים להסביר למה סכום של שישה פתרונות הוא 0."
@@ -1952,12 +1952,12 @@
     "lang": "he",
     "topic": "complex",
     "lessons": [
-      "complex/06-equations",
-      "complex-sequences/04-exam-strategy"
+      "complex-sequences/04-exam-strategy",
+      "complex/06-equations"
     ],
     "units": [
-      "complex/06-equations/06-combined",
-      "complex-sequences/04-exam-strategy/04-loci-and-parameters"
+      "complex-sequences/04-exam-strategy/04-loci-and-parameters",
+      "complex/06-equations/06-combined"
     ],
     "minutes": 28,
     "why": "שאלת מתכונת ארוכה: משוואה ריבועית מרוכבת, מקום גאומטרי, סדרה הנדסית ושטח מרובע."
@@ -2197,8 +2197,8 @@
     "lang": "he",
     "topic": "complex-sequences",
     "lessons": [
-      "complex-sequences/04-exam-strategy",
-      "complex-sequences/01-spirals"
+      "complex-sequences/01-spirals",
+      "complex-sequences/04-exam-strategy"
     ],
     "units": [
       "complex-sequences/01-spirals/03-find-q"
@@ -2244,9 +2244,9 @@
     "lang": "he",
     "topic": "complex-sequences",
     "lessons": [
+      "complex-sequences/01-spirals",
       "complex-sequences/02-sums",
-      "complex-sequences/04-exam-strategy",
-      "complex-sequences/01-spirals"
+      "complex-sequences/04-exam-strategy"
     ],
     "units": [
       "complex-sequences/01-spirals/05-real-or-imaginary",
@@ -2308,14 +2308,14 @@
     "lang": "he",
     "topic": "complex-sequences",
     "lessons": [
-      "complex-sequences/03-roots-as-sequence",
       "complex-sequences/02-sums",
+      "complex-sequences/03-roots-as-sequence",
       "complex/05-roots"
     ],
     "units": [
       "complex-sequences/02-sums/02-zero-sum",
-      "complex/05-roots/05-sum-and-product",
-      "complex-sequences/03-roots-as-sequence/02-sum-and-product"
+      "complex-sequences/03-roots-as-sequence/02-sum-and-product",
+      "complex/05-roots/05-sum-and-product"
     ],
     "minutes": 5,
     "why": "סרטון קצר מקורס ההכנה של הטכניון, שמוקדש לטענה שסכום שורשי היחידה הוא 0."
@@ -2499,11 +2499,23 @@
       "complex/05-roots"
     ],
     "units": [
-      "complex/05-roots/03-polygon-to-equation",
-      "complex-sequences/03-roots-as-sequence/04-combined"
+      "complex-sequences/03-roots-as-sequence/04-combined",
+      "complex/05-roots/03-polygon-to-equation"
     ],
     "minutes": 29,
     "why": "פתרון בגרות 572 קיץ 2025 מועד א: מסובבים ריבוע ובודקים מתי כל הקודקודים הם פתרונות של משוואה אחת $z^n=b$."
+  },
+  {
+    "youtubeId": "HARcm5Ezp-w",
+    "title": "קורס וקטורים-שיעור 1-מהו וקטור ? חיבור וקטורים , ואיך לבטא וקטור בעזרת וקטורים אחרים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "minutes": 18,
+    "why": "מהו וקטור, חיבור כ\"מסלול\", ואיך מבטאים וקטורים במקבילית בעזרת $\\underline{u}$ ו־$\\underline{v}$."
   },
   {
     "youtubeId": "99MzECR3fRc",
@@ -2747,16 +2759,16 @@
     "why": "תרגיל מסכם אחד על כל הווקטור הגאומטרי, מסדרת הווקטורים של רגב."
   },
   {
-    "youtubeId": "HARcm5Ezp-w",
-    "title": "קורס וקטורים-שיעור 1-מהו וקטור ? חיבור וקטורים , ואיך לבטא וקטור בעזרת וקטורים אחרים.",
-    "channel": "עובד לב ארי",
-    "lang": "he",
+    "youtubeId": "LyGKycYT2v0",
+    "title": "Dot products and duality | Chapter 9, Essence of linear algebra",
+    "channel": "3Blue1Brown",
+    "lang": "en",
     "topic": "vectors",
     "lessons": [
-      "vectors/01-geometric-vectors"
+      "vectors/02-dot-product"
     ],
-    "minutes": 18,
-    "why": "מהו וקטור, חיבור כ\"מסלול\", ואיך מבטאים וקטורים במקבילית בעזרת $\\underline{u}$ ו־$\\underline{v}$."
+    "minutes": 14,
+    "why": "העשרה באנגלית: 3Blue1Brown מסבירים למה הנוסחה של המכפלה הסקלרית מתארת היטל; הפרק מניח היכרות עם טרנספורמציות."
   },
   {
     "youtubeId": "C4PTLh4nWus",
@@ -2922,18 +2934,6 @@
     ],
     "minutes": 19,
     "why": "פירמידה עם פרמטר: משווים שתי זוויות ומקבלים את $t$."
-  },
-  {
-    "youtubeId": "LyGKycYT2v0",
-    "title": "Dot products and duality | Chapter 9, Essence of linear algebra",
-    "channel": "3Blue1Brown",
-    "lang": "en",
-    "topic": "vectors",
-    "lessons": [
-      "vectors/02-dot-product"
-    ],
-    "minutes": 14,
-    "why": "העשרה באנגלית: 3Blue1Brown מסבירים למה הנוסחה של המכפלה הסקלרית מתארת היטל; הפרק מניח היכרות עם טרנספורמציות."
   },
   {
     "youtubeId": "BjMNlZoGalk",
@@ -3227,13 +3227,16 @@
     "lang": "he",
     "topic": "vectors",
     "lessons": [
-      "vectors/03-lines-and-planes"
+      "vectors/03-lines-and-planes",
+      "vectors/05-distances"
     ],
     "units": [
-      "vectors/03-lines-and-planes/08-combined"
+      "vectors/03-lines-and-planes/08-combined",
+      "vectors/05-distances/06-volume"
     ],
     "minutes": 12,
-    "why": "פתרון בגרות 572 קיץ 2025 מועד ב: מנסרה ישרה, נקודות על ישר אחד, מישור, מרחק ונפח."
+    "start": 573,
+    "why": "סעיף ד של בגרות 572 קיץ 2025 מועד ב: מרחק של נקודה ממישור, ומיד אחריו נפח הפירמידה שהמרחק הוא הגובה שלה."
   },
   {
     "youtubeId": "W7bigks43xM",
@@ -3242,25 +3245,211 @@
     "lang": "he",
     "topic": "vectors",
     "lessons": [
-      "vectors/03-lines-and-planes"
+      "vectors/03-lines-and-planes",
+      "vectors/04-relations-and-angles"
     ],
     "units": [
-      "vectors/03-lines-and-planes/08-combined"
+      "vectors/03-lines-and-planes/08-combined",
+      "vectors/04-relations-and-angles/07-unknown-length"
     ],
     "minutes": 28,
-    "why": "פתרון בגרות 572 חורף 2026: תיבה, משוואת מישור מהנורמל ומציאת פרמטר מזווית."
+    "start": 1020,
+    "why": "סעיף ג של בגרות 572 חורף 2026: הזווית בין שני ישרים נתונה, ומנוסחת הקוסינוס מוצאים את הפרמטר $k$."
   },
   {
-    "youtubeId": "3-RNXeQARCw",
-    "title": "וקטורים – מצבים הדדיים בין ישרים ומישורים | סיכום מלא | שאלון 572 | 5 יחידות מתמטיקה",
+    "youtubeId": "RMb8oRIx3oM",
+    "title": "וקטורים #26 - המצב ההדדי בין שני ישרים",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/01-two-lines"
+    ],
+    "minutes": 8,
+    "why": "טבלה של ארבעת המצבים לפי שתי שאלות, כיוון ונקודה משותפת, ואז דוגמה שלמה עם שני פרמטרים."
+  },
+  {
+    "youtubeId": "csha9xDevVc",
+    "title": "מתמטיקה וקטורים - מצב הדדי בין ישרים #מתמטיקה #בגרותבמתמטיקה #וקטורים",
     "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
     "lang": "he",
     "topic": "vectors",
     "lessons": [
       "vectors/04-relations-and-angles"
     ],
+    "units": [
+      "vectors/04-relations-and-angles/01-two-lines"
+    ],
+    "minutes": 11,
+    "why": "פרק לכל מצב: מקבילים, מתלכדים, נחתכים או מצטלבים, עם חישוב מלא לכל אחד."
+  },
+  {
+    "youtubeId": "YxldH_GUCRg",
+    "title": "וקטורים #28 - המצב ההדדי בין ישר ומישור",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/02-line-and-plane"
+    ],
+    "minutes": 9,
+    "why": "חותך, מקביל או מוכל: מציבים את הישר במישור, פעם בהצגה פרמטרית ופעם במשוואה, וקוראים את התוצאה."
+  },
+  {
+    "youtubeId": "NW9nYy-cAgc",
+    "title": "מצב הדדי בין ישר למישור בעזרת משוואותיהם: האתגר 5",
+    "channel": "מטח המרכז לטכנולוגיה חינוכית",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/02-line-and-plane"
+    ],
+    "minutes": 10,
+    "why": "קביעת המצב לפי המכפלה של כיוון הישר בנורמל, ומציאת נקודת החיתוך בהצבה של נקודה כללית."
+  },
+  {
+    "youtubeId": "monMkrEavQY",
+    "title": "הוקטור האלגברי-שיעור 21 .מצב הדדי בין ישר למישור.נקודת חיתוך בין ישר למישור",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/02-line-and-plane"
+    ],
     "minutes": 7,
-    "why": "סיכום מהיר של כל המצבים ההדדיים בין ישרים ומישורים, עם סדר בדיקה לכל מקרה."
+    "why": "נקודות החיתוך של ישר עם מישורי הצירים: נקודה כללית, איפוס שיעור אחד ומציאת $t$."
+  },
+  {
+    "youtubeId": "RxsLUxYhiEw",
+    "title": "וקטורים #31 - מציאת הישר המשותף לשני מישורים",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/03-two-planes"
+    ],
+    "minutes": 7,
+    "why": "מציאת הישר המשותף לשני מישורים, פעם כשאחד מהם בהצגה פרמטרית ופעם כששניהם במשוואה."
+  },
+  {
+    "youtubeId": "Y6qO51G7ofc",
+    "title": "וקטורים #29 - המצב הדדי בין מישורים בתצוגת המשוואה הכללית",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/03-two-planes"
+    ],
+    "minutes": 6,
+    "why": "נחתכים, מתלכדים או מקבילים: בודקים אם נורמל אחד הוא כפולה של השני ואחר כך את האיבר החופשי."
+  },
+  {
+    "youtubeId": "KzxhmH0XrLY",
+    "title": "קורס הוקטור האלגברי -שיעור 25-ישר החיתוך של שני מישורים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/03-two-planes"
+    ],
+    "minutes": 14,
+    "why": "שלוש דוגמאות לישר החיתוך: פתרון המערכת, שתי נקודות על הישר והצגה פרמטרית, וגם נקודה עם פרמטרים."
+  },
+  {
+    "youtubeId": "9kT-W_1PPNY",
+    "title": "וקטורים #32 - הזווית בין שני ישרים",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/04-angle-between-lines"
+    ],
+    "minutes": 5,
+    "why": "חמש דקות: הנוסחה עם ערך מוחלט על וקטורי הכיוון, ודוגמה שבה מחפשים כיוון שיוצר זווית נתונה."
+  },
+  {
+    "youtubeId": "iZWtz_SZ_js",
+    "title": "זווית בין ישרים: האתגר 5",
+    "channel": "מטח המרכז לטכנולוגיה חינוכית",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/04-angle-between-lines"
+    ],
+    "minutes": 6,
+    "why": "למה הנוסחה זהה לישרים נחתכים ולישרים מצטלבים, ואיך מציבים בה את וקטורי הכיוון."
+  },
+  {
+    "youtubeId": "VBBasCl6Li0",
+    "title": "קורס הוקטור האלגברי -שיעור 12-זוית בין שני ישרים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/04-angle-between-lines"
+    ],
+    "minutes": 33,
+    "why": "שיעור ארוך עם ארבע דוגמאות, בהן ישרים מצטלבים וישרים בתוך תיבה שמניחים על מערכת צירים."
+  },
+  {
+    "youtubeId": "j-pOm_KZ4Kg",
+    "title": "וקטורים - זווית בין ישר למישור #וקטורים #מתמטיקה #בגרותבמתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/05-angle-line-plane"
+    ],
+    "minutes": 4,
+    "why": "ארבע דקות על ההיגיון שמאחורי המשפט: מחשבים זווית עם הנורמל, ולכן הקוסינוס הופך לסינוס."
+  },
+  {
+    "youtubeId": "SEuWW0fVoh0",
+    "title": "וקטורים #33 - הזווית בין ישר למישור (והוקטור הניצב למישור)",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/05-angle-line-plane"
+    ],
+    "minutes": 12,
+    "why": "ממצב של ישר ניצב למישור אל נוסחת הסינוס, כולל מציאת נורמל כשהמישור נתון בהצגה פרמטרית."
   },
   {
     "youtubeId": "cuJq6drYJ_c",
@@ -3272,7 +3461,40 @@
       "vectors/04-relations-and-angles"
     ],
     "minutes": 16,
-    "why": "זווית בין ישר למישור בעזרת הנורמל, ולמה מופיע כאן סינוס ולא קוסינוס."
+    "units": [
+      "vectors/04-relations-and-angles/05-angle-line-plane"
+    ],
+    "why": "הנוסחה עם הסינוס ושתי דוגמאות: ישר ומישור נתונים, וטטראדר שבו מוצאים קודם נורמל לפאה."
+  },
+  {
+    "youtubeId": "Z_hNpTQeRdE",
+    "title": "מתמטיקה וקטורים - זווית בין מישורים #מתמטיקה #וקטורים #בגרות",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/06-angle-between-planes"
+    ],
+    "minutes": 5,
+    "why": "חמש דקות על הסיבה שהזווית בין המישורים שווה לזווית בין הנורמלים, עם חישוב אחד."
+  },
+  {
+    "youtubeId": "dkCFUZqeF20",
+    "title": "וקטורים #35 - הזווית בין מישורים",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/06-angle-between-planes"
+    ],
+    "minutes": 12,
+    "why": "שתי דוגמאות מלאות: מישורים במשוואה, ומישורים בהצגה פרמטרית שמוצאים להם קודם נורמלים."
   },
   {
     "youtubeId": "B_Nl2n1N5hw",
@@ -3284,31 +3506,71 @@
       "vectors/04-relations-and-angles"
     ],
     "minutes": 20,
+    "units": [
+      "vectors/04-relations-and-angles/06-angle-between-planes"
+    ],
     "why": "זווית בין מישורים דרך הנורמלים, כולל קובייה בלי מספרים שמניחים על מערכת צירים."
   },
   {
-    "youtubeId": "rGvmccbL6kw",
-    "title": "וקטורים #37 - מרחק נקודה ממישור",
-    "channel": "מתמטיקה עם רגב",
+    "youtubeId": "YhpjBzwRupw",
+    "title": "🎓 פתרון בגרות 572 דוגמה מספר 5 (גבע) שאלה 2-וקטורים.",
+    "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "vectors",
     "lessons": [
-      "vectors/05-distances"
+      "vectors/04-relations-and-angles"
     ],
-    "minutes": 7,
-    "why": "סרטון קצר בעברית שמוקדש למרחק נקודה ממישור, חלק מסדרת וקטורים מסודרת."
+    "units": [
+      "vectors/04-relations-and-angles/07-unknown-length"
+    ],
+    "minutes": 29,
+    "start": 500,
+    "why": "פירמידה עם נקודה שתלויה ב־$t$: מניחים אותה על הצירים ומוצאים את $t$ מזווית של $45^\\circ$ בין ישר למישור."
   },
   {
-    "youtubeId": "EF1xhMsfJOU",
-    "title": "וקטורים #39 - מרחק בין ישרים מצטלבים",
-    "channel": "מתמטיקה עם רגב",
+    "youtubeId": "3-RNXeQARCw",
+    "title": "וקטורים – מצבים הדדיים בין ישרים ומישורים | סיכום מלא | שאלון 572 | 5 יחידות מתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
     "lang": "he",
     "topic": "vectors",
     "lessons": [
-      "vectors/05-distances"
+      "vectors/04-relations-and-angles"
     ],
-    "minutes": 8,
-    "why": "סרטון קצר בעברית שמוקדש למרחק בין ישרים מצטלבים, מאותה סדרת וקטורים."
+    "minutes": 7,
+    "units": [
+      "vectors/04-relations-and-angles/08-combined"
+    ],
+    "why": "סיכום מהיר של כל המצבים ההדדיים בין ישרים ומישורים, עם סדר בדיקה לכל מקרה."
+  },
+  {
+    "youtubeId": "mnxtsXvmDuU",
+    "title": "🎓פתרון בגרות 572 דוגמה מספר 4 (גבע) שאלה 2-וקטורים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/08-combined"
+    ],
+    "minutes": 26,
+    "why": "שאלה שלמה בקובייה: זווית בין ישרים, הוכחת מאונכות למישור, משוואת מישור ונקודת חיתוך."
+  },
+  {
+    "youtubeId": "icsyrh4Vor8",
+    "title": "🎓 פתרון בגרות 582 קיץ 2017 מועד ב שאלה 2-וקטורים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/08-combined"
+    ],
+    "minutes": 27,
+    "why": "בגרות 582 קיץ 2017: זווית בין ישר למישור בשתי דרכים, ואז מצב הדדי בין שני ישרים בקובייה."
   },
   {
     "youtubeId": "7rIFO8hct9g",
@@ -3321,6 +3583,246 @@
     ],
     "minutes": 12,
     "why": "באנגלית: Khan Academy מפתחת את נוסחת המרחק של נקודה ממישור מתוך הנורמל."
+  },
+  {
+    "youtubeId": "GFclXqDYMUQ",
+    "title": "✏️וקטורים 5 יחידות-מרחק נקודה ממישור",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "units": [
+      "vectors/05-distances/01-point-to-plane"
+    ],
+    "minutes": 4,
+    "why": "ארבע דקות: אורך מקצוע בתיבה הוא מרחק של קודקוד מהמישור שממול, והצבה מלאה בנוסחה."
+  },
+  {
+    "youtubeId": "rs9ipqd7gwo",
+    "title": "מרחק נקודה ממישור ב: האתגר 5",
+    "channel": "מטח המרכז לטכנולוגיה חינוכית",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "units": [
+      "vectors/05-distances/01-point-to-plane"
+    ],
+    "minutes": 8,
+    "why": "מפתחים את נוסחת המרחק בעזרת הנורמל, ואז מציבים בה נקודה ומישור."
+  },
+  {
+    "youtubeId": "hIvRo8I_53s",
+    "title": "תרגול מרחק בין נקודה למישור: האתגר 5",
+    "channel": "מטח המרכז לטכנולוגיה חינוכית",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "units": [
+      "vectors/05-distances/01-point-to-plane"
+    ],
+    "minutes": 8,
+    "why": "תרגיל הפוך: נתון המרחק מהמישור, ומחפשים על הישר את הנקודות שמקיימות אותו."
+  },
+  {
+    "youtubeId": "jHMH7fwX1So",
+    "title": "מרחק נקודה ממישור א: האתגר 5",
+    "channel": "מטח המרכז לטכנולוגיה חינוכית",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "units": [
+      "vectors/05-distances/02-foot-and-reflection"
+    ],
+    "minutes": 6,
+    "why": "בלי נוסחה: מעבירים מהנקודה אנך למישור, מוצאים איפה הוא חותך אותו, ומחשבים את המרחק. זהו עקב האנך."
+  },
+  {
+    "youtubeId": "rGvmccbL6kw",
+    "title": "וקטורים #37 - מרחק נקודה ממישור",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "minutes": 7,
+    "units": [
+      "vectors/05-distances/02-foot-and-reflection"
+    ],
+    "why": "מוצאים את נקודת עקב האנך משתי מכפלות סקלריות שוות לאפס, כשהמישור בהצגה פרמטרית, ואז את האורך."
+  },
+  {
+    "youtubeId": "y6EewPXBHDo",
+    "title": "Reflection of a Point in a Plane",
+    "channel": "MathsByAli",
+    "lang": "en",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "units": [
+      "vectors/05-distances/02-foot-and-reflection"
+    ],
+    "minutes": 5,
+    "why": "באנגלית: חמש דקות על שיקוף נקודה במישור, עם ציור מהצד: ישר בכיוון הנורמל, עקב האנך ואז אותו צעד פעם נוספת."
+  },
+  {
+    "youtubeId": "Jd9yOSHd8SE",
+    "title": "מרחק נקודה מישר: האתגר 5",
+    "channel": "מטח המרכז לטכנולוגיה חינוכית",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "units": [
+      "vectors/05-distances/03-point-to-line"
+    ],
+    "minutes": 10,
+    "why": "נקודה כללית על הישר, מאונכות לכיוון, ואז אורך; הדוגמה השנייה מוצאת כך גובה במשולש במרחב."
+  },
+  {
+    "youtubeId": "MK1WGMcMN0E",
+    "title": "וקטורים #36 - מרחק נקודה מישר",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "units": [
+      "vectors/05-distances/03-point-to-line"
+    ],
+    "minutes": 9,
+    "why": "הדרך של פיתגורס: מפתחים נוסחה למרחק מתוך היטל על כיוון הישר, ומציבים בה דוגמה."
+  },
+  {
+    "youtubeId": "qDCbtvM0iFU",
+    "title": "תרגול מרחק בין נקודה לישר: האתגר 5",
+    "channel": "מטח המרכז לטכנולוגיה חינוכית",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "units": [
+      "vectors/05-distances/03-point-to-line"
+    ],
+    "minutes": 11,
+    "why": "תרגיל על ריבוע שצלע שלו על ישר נתון: מוצאים את עקב האנך ומשם את הקודקודים."
+  },
+  {
+    "youtubeId": "UauZi3m8s7Y",
+    "title": "וקטורים #38 - מרחק בין ישרים מקבילים ובין ישר ומישור מקבילים",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "units": [
+      "vectors/05-distances/04-parallel-lines-and-planes"
+    ],
+    "minutes": 6,
+    "why": "שני המקרים בשש דקות: מרחק בין ישרים מקבילים, ומרחק בין ישר למישור שמקביל לו, דרך נקודה אחת."
+  },
+  {
+    "youtubeId": "QYEuR7rZiGU",
+    "title": "✏️הוקטור האלגברי תרגול-מרחק נקודה ממישור.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "units": [
+      "vectors/05-distances/04-parallel-lines-and-planes"
+    ],
+    "minutes": 8,
+    "why": "קודם מוצאים פרמטר כדי שהישר יהיה מקביל למישור, ואז את המרחק ביניהם מנקודה אחת על הישר."
+  },
+  {
+    "youtubeId": "EF1xhMsfJOU",
+    "title": "וקטורים #39 - מרחק בין ישרים מצטלבים",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "minutes": 8,
+    "units": [
+      "vectors/05-distances/05-skew-lines"
+    ],
+    "why": "השיטה המלאה: בודקים שהישרים מצטלבים, בונים מישור שמכיל אחד ומקביל לשני, ומחשבים מרחק נקודה ממישור."
+  },
+  {
+    "youtubeId": "4ad9oqD_n_I",
+    "title": "🎓 פתרון בגרות 572 | גבע דוגמה 6 שאלה 2 | וקטורים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "units": [
+      "vectors/05-distances/07-solid-from-equations"
+    ],
+    "minutes": 30,
+    "start": 240,
+    "why": "פירמידה שנתונה בעזרת מישור: חותכים את המישור עם הצירים כדי למצוא קודקודים, וממשיכים לזווית וליחס נפחים."
+  },
+  {
+    "youtubeId": "tWhvYhva7wc",
+    "title": "✏️פתרון בגרות 572 חורף 2025 שאלה 2-הוקטור האלגברי.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "units": [
+      "vectors/05-distances/06-volume",
+      "vectors/05-distances/07-solid-from-equations"
+    ],
+    "minutes": 31,
+    "why": "בגרות 572 חורף 2025: מוצאים את קודקוד הפירמידה, נקודה על ישר ובסוף נפח."
+  },
+  {
+    "youtubeId": "M9vMWvDm034",
+    "title": "🎓 פתרון בגרות 572 קיץ 2025 מועד ב שאלה 2-וקטורים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/05-distances"
+    ],
+    "units": [
+      "vectors/05-distances/08-combined"
+    ],
+    "minutes": 37,
+    "why": "בגרות 572 קיץ 2025 מועד ב בפתרון מלא: ממשוואת המישור במנסרה אל המרחק ממנו ואל נפח הפירמידה."
+  },
+  {
+    "youtubeId": "Ggz3d-Fonik",
+    "title": "🎓בגרות 572 קיץ 2026 מועד א שאלה 1 -גיאומטריה אנליטית מעגל ופרבולה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle",
+      "analytic/02-parabola"
+    ],
+    "minutes": 23,
+    "why": "פתרון בגרות 572 קיץ 2026 מועד א: משיק לפרבולה, מעגל שמשיק לציר $y$ ולישר, ומקום גאומטרי לסיום."
   },
   {
     "youtubeId": "EmF-Th7R84A",
@@ -3606,19 +4108,6 @@
     ],
     "minutes": 9,
     "why": "שאלה בכמה סעיפים: משוואות של שני מעגלים, סרטוט ומשיק משותף."
-  },
-  {
-    "youtubeId": "Ggz3d-Fonik",
-    "title": "🎓בגרות 572 קיץ 2026 מועד א שאלה 1 -גיאומטריה אנליטית מעגל ופרבולה.",
-    "channel": "עובד לב ארי",
-    "lang": "he",
-    "topic": "analytic",
-    "lessons": [
-      "analytic/01-line-and-circle",
-      "analytic/02-parabola"
-    ],
-    "minutes": 23,
-    "why": "פתרון בגרות 572 קיץ 2026 מועד א: משיק לפרבולה, מעגל שמשיק לציר $y$ ולישר, ומקום גאומטרי לסיום."
   },
   {
     "youtubeId": "5zrB9itobQM",
@@ -3997,21 +4486,6 @@
     "why": "באנגלית: Khan Academy קוראת מהגרף משוואה של אליפסה שמרכזה אינו בראשית."
   },
   {
-    "youtubeId": "N1kBwSuiw1Q",
-    "title": "🎓פתרון בגרות 572 חורף 2026 שאלה 1 -גיאומטריה אנליטת אליפסה ומעגל.",
-    "channel": "עובד לב ארי",
-    "lang": "he",
-    "topic": "analytic",
-    "lessons": [
-      "analytic/03-ellipse"
-    ],
-    "units": [
-      "analytic/03-ellipse/06-combined"
-    ],
-    "minutes": 20,
-    "why": "פתרון בגרות 572 חורף 2026: משוואת אליפסה ממוקד ונקודה, מקום גאומטרי של אמצע קטע ומעגל משיק."
-  },
-  {
     "youtubeId": "-Ks35wIS7Wo",
     "title": "✏️פתרון בגרות 572 קיץ 2025 מועד א שאלה 1-גיאומטריה אנליטית,מעגל,אליפסה.",
     "channel": "עובד לב ארי",
@@ -4148,22 +4622,6 @@
     "why": "מציאת המשוואה ממוקד ומנקודה, ואחריה שטח משולש עם נקודה על האסימפטוטה."
   },
   {
-    "youtubeId": "D2vOpIr908I",
-    "title": "✏️תרגול היפרבולה לבגרות | תרגול 2 |מעגל והיפרבולה",
-    "channel": "עובד לב ארי",
-    "lang": "he",
-    "topic": "analytic",
-    "lessons": [
-      "analytic/04-hyperbola",
-      "analytic/05-loci"
-    ],
-    "units": [
-      "analytic/04-hyperbola/04-combined"
-    ],
-    "minutes": 7,
-    "why": "תרגיל שבו משיק למעגל מוביל למקום גאומטרי שהוא היפרבולה, ואז מוצאים את האסימפטוטות שלה."
-  },
-  {
     "youtubeId": "xXdfGVTRyhU",
     "title": "✏️תרגול היפרבולה לבגרות | תרגול 5 | מקום גיאומטרי",
     "channel": "עובד לב ארי",
@@ -4216,6 +4674,340 @@
     ],
     "minutes": 29,
     "why": "פתרון בגרות קיץ 2020 מועד א: מעגל שמשיק לשני ישרים ומקומות גאומטריים שנובעים ממנו."
+  },
+  {
+    "youtubeId": "i4ciyYF-vJ8",
+    "title": "מקומות גיאומטריים -שיעור 1-מהו מקום גיאומטרי-ניתן דוגמה פשוטה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/01-condition-to-equation"
+    ],
+    "minutes": 10,
+    "why": "מתחילים מאפס: מסמנים נקודה כללית $(x,y)$, מחפשים קשר בין $x$ ל־$y$, ומגיעים למעגל בדוגמה אחת ולישר בשנייה."
+  },
+  {
+    "youtubeId": "bzxqupVpghk",
+    "title": "מקומות גיאומטריים שאלה 1 מתוקן",
+    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/01-condition-to-equation"
+    ],
+    "minutes": 8,
+    "why": "נקודות במרחק שווה משתי נקודות: משווים שני מרחקים, מעלים בריבוע ובודקים בסוף נקודה שעל הישר שהתקבל."
+  },
+  {
+    "youtubeId": "AuH1uVFtDW0",
+    "title": "מקומות גיאומטריים שאלה 2",
+    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/01-condition-to-equation"
+    ],
+    "minutes": 6,
+    "why": "יחס מרחקים: נקודות שמרחקן מנקודה אחת גדול פי 5 ממרחקן מנקודה שנייה, עד שמתקבל מעגל."
+  },
+  {
+    "youtubeId": "cvA4VN1dpuY",
+    "title": "Identifying a hyperbola from an equation | Conic sections | Algebra II | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/02-recognise-curve"
+    ],
+    "minutes": 11,
+    "why": "באנגלית: Khan Academy מקבלת משוואה לא מסודרת, מזהה לפי הסימנים שזו היפרבולה, משלימה לריבוע ומוצאת מרכז ואסימפטוטות."
+  },
+  {
+    "youtubeId": "LSJuu4Qm2qQ",
+    "title": "Identifying an ellipse from equation | Conic sections | Algebra II | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/02-recognise-curve"
+    ],
+    "minutes": 9,
+    "why": "באנגלית: אותו תהליך של Khan Academy על אליפסה מוזזת: השלמה לריבוע, חלוקה כדי לקבל 1 וקריאת המרכז."
+  },
+  {
+    "youtubeId": "Dru0RHgfp2g",
+    "title": "Identifying circles and parabolas from equations | Conic sections | Algebra II | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/02-recognise-curve"
+    ],
+    "minutes": 12,
+    "why": "באנגלית: Khan Academy מבחינה לפי המקדמים בין מעגל לפרבולה ומשלימה לריבוע."
+  },
+  {
+    "youtubeId": "BNXbM7frsNQ",
+    "title": "מקומות גיאומטריים שאלה 16",
+    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/03-by-definition"
+    ],
+    "minutes": 5,
+    "why": "מרכזי מעגלים שמשיקים לישר ולמעגל נתון: כותבים את מרחק המרכזים בשתי דרכים, הרדיוס המשתנה נעלם ונשארת פרבולה."
+  },
+  {
+    "youtubeId": "_cwSSLz9pHc",
+    "title": "מקומות גיאומטריים  שיטה 6  שאלה 2",
+    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/03-by-definition"
+    ],
+    "minutes": 2,
+    "why": "שתי דקות: מרכזי מעגלים שעוברים בנקודה ומשיקים לישר, ישר מתוך הגדרת הפרבולה ובלי אלגברה."
+  },
+  {
+    "youtubeId": "Jugyu3Ubs6Q",
+    "title": "מקומות גיאומטריים  שיטה 6  שאלה 3",
+    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/03-by-definition"
+    ],
+    "minutes": 5,
+    "why": "היקף משולש קבוע נותן סכום מרחקים קבוע, ולכן אליפסה; בסוף מוציאים את הנקודות שבהן אין משולש."
+  },
+  {
+    "youtubeId": "uBHcDaTERGw",
+    "title": "פתרון בגרות 572 קיץ 2024 מועד א שאלה 1-גיאומטריה אנליטית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/04-tangents-and-bisectors"
+    ],
+    "minutes": 24,
+    "why": "סעיף א של בגרות 572 קיץ 2024, בתשע הדקות הראשונות: נקודות שמהן המשיקים לשני מעגלים שווים באורכם, ולמה יוצא ישר."
+  },
+  {
+    "youtubeId": "D2vOpIr908I",
+    "title": "✏️תרגול היפרבולה לבגרות | תרגול 2 |מעגל והיפרבולה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/04-hyperbola",
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/04-hyperbola/04-combined",
+      "analytic/05-loci/04-tangents-and-bisectors"
+    ],
+    "minutes": 7,
+    "why": "אורך משיק למעגל לפי פיתגורס, והשוואה למרחק מציר $x$: מתקבלת היפרבולה, ואז מוצאים את האסימפטוטות שלה."
+  },
+  {
+    "youtubeId": "e4Q1c5zJIzM",
+    "title": "גיאומטריה אנליטית 5 יחידות-מקומות גיאומטריים עם מעגל ומשיק הוצאת גבע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/04-tangents-and-bisectors"
+    ],
+    "minutes": 15,
+    "why": "נקודות שאורך המשיק מהן למעגל שווה למרחקן מנקודה נתונה: משתמשים בפיתגורס ומקבלים ישר."
+  },
+  {
+    "youtubeId": "tFaZQfBqsMg",
+    "title": "גיאומטריה אנליטית 5 יחידות-מקומות גיאומטרים-פרבולה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/05-moving-point"
+    ],
+    "minutes": 9,
+    "why": "אמצעי הקטעים שבין המוקד לנקודה על פרבולה: מבודדים את הנקודה הנעה ומציבים במשוואת הפרבולה."
+  },
+  {
+    "youtubeId": "FA5rL3vD_sY",
+    "title": "מקומות גיאומטריים-שיעור 3-חלוקת קטע ביחס נתון",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/05-moving-point"
+    ],
+    "minutes": 10,
+    "why": "חלוקת קטע ביחס $1:2$ כשקודקוד המשולש נע על ישר, והסבר למה כדאי לסמן את הנקודה המבוקשת באותיות אחרות."
+  },
+  {
+    "youtubeId": "wDyjuA6pWnQ",
+    "title": "✏️ גיאומטריה אנליטית 5 יח\"ל למתחילים-מקומות גיאומטריים-אליפסה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/05-moving-point"
+    ],
+    "minutes": 8,
+    "why": "מפגש התיכונים כשקודקוד אחד נע על אליפסה, כולל עצה איך לסמן את הנקודות כדי לא להתבלבל בהצבה."
+  },
+  {
+    "youtubeId": "IPTRWAo6Mnc",
+    "title": "בגרופ - שאלון 582 - תרגיל חשוב - מקום גיאומטרי",
+    "channel": "מטח המרכז לטכנולוגיה חינוכית",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/06-two-moving-points"
+    ],
+    "minutes": 4,
+    "why": "קטע שקצותיו נעים על שני הצירים: מביעים את הקצוות בעזרת האמצע ומציבים בתנאי הנתון. ארבע דקות."
+  },
+  {
+    "youtubeId": "3J__7yZky9s",
+    "title": "מקומות גיאומטריים  שיטה 3  שאלה 1",
+    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/06-two-moving-points"
+    ],
+    "minutes": 8,
+    "why": "אמצע היתר כשקודקודי המשולש נעים על הצירים: מביעים את שניהם בעזרת האמצע ומשתמשים במכפלת שיפועים $-1$."
+  },
+  {
+    "youtubeId": "9bEWeErS_mU",
+    "title": "בגרופ - שאלון 582 - מקום גיאומטרי - חיתוך ישרים מאונכים - בגרות קיץ 2017",
+    "channel": "מטח המרכז לטכנולוגיה חינוכית",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/06-two-moving-points"
+    ],
+    "minutes": 8,
+    "why": "סעיף מבגרות קיץ 2017: המקום של נקודת החיתוך של שני ישרים מאונכים."
+  },
+  {
+    "youtubeId": "EItn-CREY9Y",
+    "title": "מקומות גיאומטריים  שיטה 3  שאלה 2 מתוקן",
+    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/07-excluded-points"
+    ],
+    "minutes": 7,
+    "why": "קודקוד הזווית הישרה מול קטע קבוע נמצא על מעגל, ובסוף מוציאים את שתי הנקודות שאינן יוצרות משולש."
+  },
+  {
+    "youtubeId": "Nacdmm8sZng",
+    "title": "מקומות גיאומטריים  שיטה 3  שאלה 4",
+    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/07-excluded-points"
+    ],
+    "minutes": 6,
+    "why": "אמצעי מיתרים שהמשכם עובר בנקודה קבועה: הקטע מהמרכז לאמצע המיתר מאונך למיתר, ולכן מתקבל מעגל."
+  },
+  {
+    "youtubeId": "fFAFa6_s-pU",
+    "title": "מקומות גיאומטריים שאלה 9",
+    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/08-combined"
+    ],
+    "minutes": 11,
+    "why": "אורך משיק מוביל להיפרבולה, ובסעיף הבא משתמשים בהפרש המרחקים שלה כדי להמשיך את השאלה."
+  },
+  {
+    "youtubeId": "N1kBwSuiw1Q",
+    "title": "🎓פתרון בגרות 572 חורף 2026 שאלה 1 -גיאומטריה אנליטת אליפסה ומעגל.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse",
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/03-ellipse/06-combined",
+      "analytic/05-loci/08-combined"
+    ],
+    "minutes": 20,
+    "why": "פתרון בגרות 572 חורף 2026: משוואת אליפסה ממוקד ונקודה, מקום גאומטרי של אמצע קטע ומעגל משיק."
   },
   {
     "youtubeId": "2TXI4rKY9lc",
@@ -5149,8 +5941,8 @@
     "lang": "he",
     "topic": "exp-log",
     "lessons": [
-      "exp-log/04-integrals",
-      "exp-log/03-investigation"
+      "exp-log/03-investigation",
+      "exp-log/04-integrals"
     ],
     "units": [
       "exp-log/03-investigation/08-combined"
