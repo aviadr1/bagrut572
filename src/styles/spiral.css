@@ -20,6 +20,7 @@
 .sp-meta { margin: 0; font-weight: 600; min-height: 1.6em; }
 .sp-go { display: flex; gap: .6rem; margin-top: .7rem; }
 .spiral .sp-step { padding-inline: 0; width: 3.75rem; }
+.sp-step[aria-disabled='true'] { opacity: .45; cursor: default; }
 .spiral .sp-step svg { flex: none; width: 1.75rem; height: 1.75rem; fill: currentColor; }
 @media (max-width: 47.99rem) { .spiral { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; } }
 @media (min-width: 62rem) {

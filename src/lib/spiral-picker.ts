@@ -49,8 +49,8 @@ export class Spiral {
     document.addEventListener('themechange', () => { this.shell.theme = theme(); this.shell.plates = this.plates(); this.shell.paint(); }, { signal });
     const [prev, next] = root.querySelectorAll<HTMLButtonElement>('.sp-step');
     prev.addEventListener('click', () => this.move(-1)); next.addEventListener('click', () => this.move(1));
-    this.$('.sp-back').addEventListener('click', () => { this.view.back?.run(); this.focusMain(); });
-    this.$('button.sp-main').addEventListener('click', () => { this.act(); this.focusMain(); });
+    this.$('.sp-back').addEventListener('click', () => { this.view.back?.run(); });
+    this.$('button.sp-main').addEventListener('click', () => { this.act(); });
     const jump = this.$<HTMLSelectElement>('.sp-jump');
     jump.addEventListener('change', () => {
       const { slabs } = this.view, mine = (x: Slab) => x.group === jump.value, open = slabs.findIndex((x) => mine(x) && !x.done);
@@ -60,7 +60,7 @@ export class Spiral {
       if (e.target === jump) return;
       const d = { ArrowLeft: 1, ArrowDown: 1, ArrowRight: -1, ArrowUp: -1 }[e.key];
       if (d && !e.ctrlKey && !e.altKey && !e.metaKey) { e.preventDefault(); this.move(d); }
-      if (e.key === 'Escape' && this.view.back) { this.view.back.run(); this.focusMain(); }
+      if (e.key === 'Escape' && this.view.back) this.view.back.run();
     });
     this.pointer(cv);
   }
@@ -68,11 +68,13 @@ export class Spiral {
   /** `from`: 'in' opens out of the slab that was tapped, 'out' goes back. Without it the picture is only brought up to date. */
   show(view: View, from?: 'in' | 'out') {
     const same = !from && this.view?.slabs.length === view.slabs.length;
+    const inside = this.root.contains(document.activeElement);
     this.view = view; this.now = view.at ?? -1;
     if (same) { this.shell.plates = this.plates(); if (this.shell.sel === this.now) this.shell.paint(); else this.shell.go(this.now); }
     else this.shell.show(this.plates(), this.now, from === 'in' ? -6 : from === 'out' ? 5 : 0);
     this.root.classList.toggle('is-moving', !this.shell.ring);
     this.write();
+    if (inside) this.focusMain();
   }
   private plates() {
     const { slabs } = this.view, group = slabs[this.now]?.group;
@@ -114,10 +116,12 @@ export class Spiral {
     if (s?.href) link.href = s.href;
     link.textContent = button.textContent = s?.action ?? '';
     const [prev, next] = this.root.querySelectorAll<HTMLButtonElement>('.sp-step');
-    prev.disabled = this.now === 0; next.disabled = this.now === slabs.length - 1;
+    // Not `disabled`: that would drop the focus, and the arrow keys would stop working at either end.
+    prev.setAttribute('aria-disabled', String(this.now === 0)); next.setAttribute('aria-disabled', String(this.now === slabs.length - 1));
   }
   private pointer(cv: HTMLCanvasElement) {
-    const at = (e: PointerEvent) => { const b = cv.getBoundingClientRect(); return this.shell.hit(e.clientX - b.left, e.clientY - b.top); };
+    let tap = false;
+    const at = (e: MouseEvent) => { const b = cv.getBoundingClientRect(); return this.shell.hit(e.clientX - b.left, e.clientY - b.top); };
     // Sideways drag turns a long spiral; vertical movement still scrolls the page.
     let from: { x: number; y: number; at: number; id: number; moved: boolean; t: number } | null = null;
     cv.addEventListener('pointerdown', (e) => { from = { x: e.clientX, y: e.clientY, at: this.shell.at, id: e.pointerId, moved: false, t: e.timeStamp }; });
@@ -141,13 +145,16 @@ export class Spiral {
         let to = Math.round(this.shell.at + fling);
         if (to === Math.round(was) && Math.abs(dx) > 24) to += Math.sign(dx);
         this.choose(to);
-      } else if (e.type === 'pointerup' && Math.hypot(e.clientX - x, e.clientY - y) < 12) {
-        const i = at(e);
-        if (i === null) return;
-        this.choose(i);
-        if (this.view.tapActs) this.act();
-      }
+      } else tap = e.type === 'pointerup' && Math.hypot(e.clientX - x, e.clientY - y) < 12;
     };
+    // The tap acts on the click, not before it: a view that opens earlier would get the same click on whatever it puts under the finger.
+    cv.addEventListener('click', (e) => {
+      const i = tap ? at(e) : null;
+      tap = false;
+      if (i === null) return;
+      this.choose(i);
+      if (this.view.tapActs) this.act();
+    });
     cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
   }
 }

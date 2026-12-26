@@ -7,7 +7,7 @@ import { renderMath } from '../components/MathText';
 import { TOPICS } from '../data/curriculum';
 import { FORMULAS } from '../data/formulas';
 import HubLinks from '../components/site/HubLinks.astro';
-import { inOrder, pageByFormula } from '../components/formulas/pages';
+import { inOrder, pageByFormula, topicIdOf } from '../components/formulas/pages';
 import { RESOURCES } from '../data/resources';
 import { lessonIdOf } from '../lib/units';
 
@@ -80,13 +80,20 @@ const count = all.length, own = all.filter((f) => !f.official).length;
     <HubLinks of="formulas" title="עוד על נוסחאות" />
     <section class="whys" id="why">
       <h2>למה הנוסחאות נכונות</h2>
-      <ul>{inOrder(pages).map((p) => <li><a href={`/formulas/${p.id}/`} set:html={renderMath(p.data.title)} /><span class="muted" set:html={renderMath(p.data.question)} /></li>)}</ul>
+{TOPICS.map((t) => ({ t, own: inOrder(pages).filter((p) => topicIdOf(p) === t.id) })).filter((x) => x.own.length).map(({ t, own }) => (
+        <details><summary>{t.title} <small>{own.length}</small></summary>
+          <ul>{own.map((p) => <li><a href={`/formulas/${p.id}/`} set:html={renderMath(p.data.title)} /><span class="muted" set:html={renderMath(p.data.question)} /></li>)}</ul>
+        </details>
+      ))}
     </section>
   </div>
 </Base>
 <style>
   .whys { margin-top: 3rem; }
   .whys h2 { margin-bottom: .75rem; }
+  .whys details { border-top: 1px solid var(--line); }
+  .whys summary { padding-block: .85rem; cursor: pointer; font-weight: 600; font-size: 1.125rem; }
+  .whys summary small { color: var(--muted); font-weight: 400; }
   .whys a { font-weight: 700; }
 
   .tools { display: flex; flex-wrap: wrap; gap: .6rem .75rem; align-items: center; margin-bottom: 1.25rem; }

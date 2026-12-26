@@ -89,7 +89,7 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
     if (current) return {
       at, tapActs: true, onChoose: (i) => setChosen(current[i].id), onAction: showCard,
       back: { label: query.set ? 'כל התרגילים' : 'כל היחידות', run: () => pick(query.topic) },
-      context: query.set ? `הסט שלכם, נפתרו ${current.filter(isSolved).length} מתוך ${current.length}` : name(group!.id), contextHref: group && `/lessons/${group.id}/`,
+      context: query.set ? `הסט שלכם, נפתרו ${current.filter(isSolved).length} מתוך ${current.length}` : `להסבר: ${name(group!.id)}`, contextHref: group && `/lessons/${group.id}/`,
       slabs: current.map((e, i): Slab => {
         const s = statusOf(e, results);
         return { topic: e.topic, label: String(i + 1), done: s === 'solved', tag: LEVELS[e.level - 1][1], title: plainMath(e.title), action: 'לתרגיל',
@@ -103,7 +103,7 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
       const next = groups.findIndex((g, i) => i >= from && left(g));
       return {
         at: next < 0 ? Math.max(0, from) : next, onAction: (i) => { go({ ...NO_FILTERS, topic: topic.id, lesson: groups[i].lesson, unit: groups[i].id === groups[i].lesson ? null : groups[i].id, set: null }); },
-        back: { label: 'כל הנושאים', run: () => pick(null) }, context: `${topic.title}, ${count(total)}${done ? `, נפתרו ${done}` : ''}`, contextHref: `/topics/${topic.id}/`,
+        back: { label: 'כל הנושאים', run: () => pick(null) }, context: `${topic.title}, ${count(total)}${done ? `, נפתרו ${done}` : ''}`,
         slabs: groups.map((g): Slab => {
           const n = g.list.filter(isSolved).length;
           return { topic: topic.id, label: String(g.n), group: g.lesson, done: n === g.list.length, tag: `שיעור ${g.lessonNo}: ${name(g.lesson)}`, title: name(g.id), action: n && n < g.list.length ? 'להמשיך לתרגל' : 'לתרגל',

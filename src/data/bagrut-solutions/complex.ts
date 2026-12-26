@@ -139,7 +139,7 @@ export const COMPLEX_SOLUTIONS: BagrutFullSolution[] = [
             ],
           },
           {
-            title: 'חישוב שטח המעוין $\text{II}$ ושטח הריבוע $\text{I}$',
+            title: String.raw`חישוב שטח המעוין $\text{II}$ ושטח הריבוע $\text{I}$`,
             explain: r`בשני המצולעים האלכסונים מאונכים, ולכן השטח הוא חצי ממכפלת האלכסונים:`,
             math: [
               r`S_{\text{II}} = \frac{1}{2}\cdot(2r)\cdot\left(\frac{2}{r}\right) = 2`,
@@ -274,7 +274,7 @@ export const COMPLEX_SOLUTIONS: BagrutFullSolution[] = [
             ],
           },
           {
-            title: 'הצבת $u=R\,\text{cis}\,75^\circ$ במשוואה ופתרון עבור $R$',
+            title: String.raw`הצבת $u=R\,\text{cis}\,75^\circ$ במשוואה ופתרון עבור $R$`,
             explain: r`לצמוד $\overline u$ ולהופכי $\dfrac{1}{u}$ יש **אותו ארגומנט** $-75^\circ\equiv 285^\circ$, ולכן המודולים שלהם פשוט מתחברים:`,
             math: [
               r`\overline u + \frac{1}{u} = R\,\text{cis}\,285^\circ + \frac{1}{R}\,\text{cis}\,285^\circ = \left(R+\frac{1}{R}\right)\text{cis}\,285^\circ`,
@@ -331,7 +331,7 @@ export const COMPLEX_SOLUTIONS: BagrutFullSolution[] = [
         ask: r`נתון ששיעור ה־$x$ של $A(w)$ הוא $-1$. למצוא את $\alpha$.`,
         steps: [
           {
-            title: 'חישוב $z_1z_2$ ו־$\dfrac{z_1}{z_2}$ בהצגה קוטבית',
+            title: String.raw`חישוב $z_1z_2$ ו־$\dfrac{z_1}{z_2}$ בהצגה קוטבית`,
             explain: r`מכפילים ומחלקים מודולים ומחברים/מחסרים זוויות:`,
             math: [
               r`z_1 z_2 = \left(r\cdot\frac{1}{r}\right)\text{cis}(2\alpha+90^\circ) = \text{cis}(2\alpha+90^\circ) = -\sin 2\alpha + i\cos 2\alpha`,
@@ -354,7 +354,7 @@ export const COMPLEX_SOLUTIONS: BagrutFullSolution[] = [
         ask: r`נתון ש־$A(w)$ נמצאת גם על הישר $y=-1$. למצוא את $r$.`,
         steps: [
           {
-            title: 'הצבת $\alpha=45^\circ$ בחלק המדומה של $w$',
+            title: String.raw`הצבת $\alpha=45^\circ$ בחלק המדומה של $w$`,
             explain: r`משווים את החלק המדומה ל־$-1$:`,
             math: [
               r`\cos(2\cdot 45^\circ) - r^2 = -1 \;\Longrightarrow\; 0 - r^2 = -1 \;\Longrightarrow\; r^2 = 1`,
@@ -400,7 +400,7 @@ export const COMPLEX_SOLUTIONS: BagrutFullSolution[] = [
             reason: r`שני אלכסוני המרובע $CKBO$ מאונכים זה לזה ($BC$ אופקי, $OK$ אנכי), ולכן השטח הוא חצי ממכפלתם (תקף גם למרובע קעור וגם לקמור, כי $BC$ ו־$OK$ מאונכים).`,
           },
           {
-            title: 'השוואת השטח ל־$7\sqrt2$',
+            title: String.raw`השוואת השטח ל־$7\sqrt2$`,
             explain: r`מציבים בנוסחת השטח ופותרים עבור $b$:`,
             math: [
               r`S_{CKBO} = \frac{1}{2}\cdot BC \cdot OK = \frac{1}{2}\cdot 4\sqrt2 \cdot b = 2\sqrt2\,b`,
@@ -485,7 +485,7 @@ export const COMPLEX_SOLUTIONS: BagrutFullSolution[] = [
         ask: r`למצוא את ארבעת הערכים של $z=2\,\text{cis}\,\theta$ ($0^\circ\le\theta<360^\circ$) שעבורם $z$ ו־$z^3$ על ישר אחד דרך הראשית.`,
         steps: [
           {
-            title: 'הפרש הארגומנטים הוא כפולה של $180^\circ$',
+            title: String.raw`הפרש הארגומנטים הוא כפולה של $180^\circ$`,
             explain: r`לפי דה־מואבר $\arg(z^3)=3\theta$, ולכן:`,
             math: [
               r`3\theta - \theta = 180^\circ k \;\Longrightarrow\; 2\theta = 180^\circ k \;\Longrightarrow\; \theta = 90^\circ k \quad (k=0,1,2,3)`,
@@ -615,7 +615,7 @@ export const COMPLEX_SOLUTIONS: BagrutFullSolution[] = [
         ask: r`למצוא ערך אפשרי של $n$ ושל $b$ עבור $\alpha=15^\circ$.`,
         steps: [
           {
-            title: 'מציאת קפיצת זווית שמחלקת גם $90^\circ$ וגם $15^\circ$',
+            title: String.raw`מציאת קפיצת זווית שמחלקת גם $90^\circ$ וגם $15^\circ$`,
             explain: r`הפתרונות של $z^n=b$ פרוסים בקפיצות שוות $\dfrac{360^\circ}{n}$. כדי שיכילו גם $0^\circ,90^\circ,\dots$ וגם $15^\circ,105^\circ,\dots$, הקפיצה חייבת לחלק את $15^\circ$ (המחלק המשותף הגדול של $90^\circ$ ו־$15^\circ$):`,
             math: [
               r`\frac{360^\circ}{n} = 15^\circ \;\Longrightarrow\; n = 24`,
@@ -684,7 +684,7 @@ export const COMPLEX_SOLUTIONS: BagrutFullSolution[] = [
             ],
           },
           {
-            title: 'קישור בין $\angle AOB$ ל־$\theta$',
+            title: String.raw`קישור בין $\angle AOB$ ל־$\theta$`,
             explain: r`כיון ש־$90^\circ<\theta<180^\circ$, הנקודה $A$ ברביע השני ($\theta$) והנקודה $B$ ברביע השלישי ($360^\circ-\theta$), ולכן:`,
             math: [
               r`(360^\circ - \theta) - \theta = 45^\circ \;\Longrightarrow\; 2\theta = 315^\circ \;\Longrightarrow\; \theta = 157.5^\circ`,
@@ -768,7 +768,7 @@ export const COMPLEX_SOLUTIONS: BagrutFullSolution[] = [
             ],
           },
           {
-            title: 'הצבת $\overline z = x - yi$',
+            title: String.raw`הצבת $\overline z = x - yi$`,
             explain: r`שימו לב לסימן המינוס לפני $\overline z$:`,
             math: [
               r`6 - (x-yi) - 8i = (6-x) + (y-8)i`,

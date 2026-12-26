@@ -30,7 +30,7 @@ const topics = TOPICS.map((t) => ({ id: t.id, title: t.title, units: mapUnits(al
 
   function show(from?: 'in' | 'out') {
     const t = topics.find((x) => x.id === open);
-    if (t) spiral.show({ ...unitSlabs(t.units), back: { label: 'כל הנושאים', run: () => go(null) }, context: `${t.title}, ${countText(t.units)}`, contextHref: `/topics/${t.id}/` }, from);
+    if (t) spiral.show({ ...unitSlabs(t.units), back: { label: 'כל הנושאים', run: () => go(null) }, context: `${t.title}: כל ${t.units.length} היחידות ברשימה`, contextHref: `/topics/${t.id}/` }, from);
     else spiral.show({
       slabs: topics.map((x) => ({ topic: x.id, label: x.id === 'exp-log' ? 'מעריכי ולוגריתמי' : x.title, word: true, done: x.units.every((u) => stateOf(u).done), title: x.title, meta: countText(x.units), action: 'לפתוח' })),
       at: came ? topics.findIndex((x) => x.id === came) : null,
