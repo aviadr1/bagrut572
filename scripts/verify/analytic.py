@@ -380,5 +380,11 @@ S_ = solve([y - m * x, m * y + x - 4], [x, y]); c.ok("parameter", sp.simplify(ci
 c.ok("combined", b2_hyp(4, 2) == 15 and hy_y(1, 15, 4) == 15 and D((4, 15), (-4, 0)) == 17); c.ok("sliding 1:2", conic([(6 * math.cos(v) * 2 / 3, 6 * math.sin(v) / 3) for v in (.3, .8, 1.2)]) == (16, 4))
 # largest area inside an ellipse (03/06)
 pts = [(5 * math.cos(v / 1000), 3 * math.sin(v / 1000)) for v in range(1571)]; c.ok("max area", abs(max(10 * Yv / 2 for _, Yv in pts) - 15) < 1e-4 and abs(max(4 * X * Yv for X, Yv in pts) - 30) < 1e-4)
+# derivations written out in the units
+c.ok("parabola from distances", expand((x + 3)**2 - (x - 3)**2 - 12 * x) == 0 and [D(v, (3, 0)) - (v[0] + 3) for v in ((0, 0), (3, 6), (3, 5))] == [0, 0, -1] and D((4, 4 * sqrt(3)), (3, 0)) == 7)
+chord = lambda Yv: (Yv - 6) / (Yv**2 / R(6) - 6); c.ok("chords to tangent", [chord(v) for v in (R(8), R(7), R(61, 10))] == [R(6, 14), R(6, 13), R(60, 121)] and tangent(y**2 - 6 * x, (6, 6)) == R(1, 2) and tangent(y**2 - 12 * x, (R(1, 3), 2)) == 3)
+c.ok("ellipse from sum", expand((5 + R(4, 5) * x)**2 - (x + 4)**2 - y**2 - 9 * (1 - x**2 / 25 - y**2 / 9)) == 0); c.ok("above the focus", D((4, R(10, 3)), (4, 0)) + D((4, R(10, 3)), (-4, 0)) == 12)
+c.ok("hyperbola from difference", expand((R(5, 3) * x + 3)**2 - (x + 5)**2 - y**2 - 16 * (x**2 / 9 - y**2 / 16 - 1)) == 0 and D((5, R(16, 3)), (-5, 0)) - R(16, 3) == 6)
+c.ok("gap to the asymptote", [(round(4 / 3 * math.sqrt(v * v - 9), 2), round(4 * v / 3 - 4 / 3 * math.sqrt(v * v - 9), 2)) for v in (5, 30, 300)] == [(5.33, 1.33), (39.8, .2), (399.98, .02)]); c.ok("tangent length 5", 7**2 + 1 - 25 == 25)
 # next lesson
 c.done()
