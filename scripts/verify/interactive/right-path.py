@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 base, prefix = sys.argv[1], (sys.argv[2:] or ['lessons'])[0]
 with sync_playwright() as p:
     page = p.chromium.launch(channel='chrome').new_page(viewport={'width': 390, 'height': 800})
-    page.goto(f'{base}/{prefix}/sequences/01-basics/03-two-terms/'); page.locator('.gl-intro[data-ready]').wait_for(); page.locator('.gl-intro .btn-primary').click()
+    page.goto(f'{base}/{prefix}/sequences/01-basics/03-two-terms/#learn'); page.locator('.gl-intro[data-ready]').wait_for(); page.locator('.gl-intro .btn-primary').click()
     says = lambda: page.locator('.gl-say').inner_text()
     def on():
         assert 'נכון' in says() and page.locator('.gl-box.is-good').count() == 1, says()

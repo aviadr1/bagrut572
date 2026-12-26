@@ -57,7 +57,7 @@ with sync_playwright() as p:
         name = unit.replace('/', '_') + f"-{a.width}{'-dark' if a.dark else ''}{'-kb' if a.keyboard else ''}"
         i = -1
         try:
-            page.goto(f'{a.base}/{a.prefix}/{unit}/'); page.locator('.gl-intro[data-ready]').wait_for()
+            page.goto(f'{a.base}/{a.prefix}/{unit}/#learn'); page.locator('.gl-intro[data-ready]').wait_for()
             page.screenshot(path=out / f'{name}-intro.png')
             press(page, page.locator('.gl-intro .btn-primary')); page.locator('.gl-count').wait_for()
             n = int(page.locator('.gl-count').inner_text().split()[-1])
