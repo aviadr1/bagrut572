@@ -17,9 +17,10 @@ export function checkExercise(ex: Exercise) {
   }
   for (const p of ex.parts) {
     expect(p.solution.length).toBeGreaterThan(0);
+    expect(p.hints?.length, ex.id).toBeGreaterThan(0);
     if (p.answer.kind === 'choice') { expect(p.answer.options[p.answer.correct]).toBeDefined(); expect(new Set(p.answer.options).size).toBe(p.answer.options.length); }
     if (p.answer.kind === 'number' || p.answer.kind === 'complex') {
-      const typed = p.answer.display.split('\\approx')[0];
+      const typed = p.answer.display.split('\\approx')[0].replace(/\\frac(\w)(\w)/g, '(($1)/($2))').replace(/\\frac(\w)\{/g, '($1)/{').replace(/\\sqrt (\w)/g, 'sqrt($1)');
       const r = checkAnswer(typed, p.answer);
       expect(r.status, `${ex.id}: ${typed} -> ${r.message}`).toBe('correct');
     }
