@@ -1,0 +1,48 @@
+---
+title: מציאת הפרמטר p
+summary: נקודה, מוקד, מדריך או מרחק. כל נתון אחד קובע את הפרבולה.
+minutes: 6
+level: 1
+technique: משוואה אחת לנעלם p
+goals:
+  - למצוא את משוואת הפרבולה מנתון אחד
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשכתוב "הפרבולה $y^2=2px$" בלי מספר. יש נעלם אחד, ולכן מספיק נתון אחד.
+
+| הנתון | המשוואה |
+|---|---|
+| עוברת ב־$(x_0,y_0)$ | $y_0^2=2px_0$ |
+| מוקד $(c,0)$ | $\frac p2=c$ |
+| מדריך $x=-c$ | $\frac p2=c$ |
+| $PF=d$ | $x_0+\frac p2=d$ |
+
+<Plot x={[-4,9]} y={[-6,7]} curves={[{x:t=>t*t/8,y:t=>t,t:[-7,7]}]} lines={[{abc:[1,0,2],color:5,dash:true}]} segments={[{from:[3,Math.sqrt(24)],to:[2,0],color:2},{from:[3,Math.sqrt(24)],to:[-2,Math.sqrt(24)],color:3}]} dots={[{at:[2,0],label:'F',dy:20},{at:[3,Math.sqrt(24)],label:'P',dy:-10},{at:[-2,Math.sqrt(24)],label:'H',dx:-12}]} alt="פרבולה עם מוקד F, נקודה P והאנך PH למדריך" caption="PF = PH. המדריך מקווקו." />
+
+<Steps>
+1. בחרו מהטבלה את המשוואה שמתאימה לנתון.
+2. פתרו עבור $p$.
+3. כתבו את המשוואה עם $2p$, לא עם $p$.
+4. אם יש שני נתונים ושני נעלמים ($p$ ונקודה), רשמו שתי משוואות.
+</Steps>
+
+<Example title="דרך נקודה">
+הפרבולה עוברת ב־$(4,-6)$: $36=8p$, ולכן $p=4.5$ והמשוואה היא $y^2=9x$.
+</Example>
+
+<Example title="לפי מרחק מהמוקד">
+הנקודה $P(3,y_0)$ על הפרבולה, ומרחקה מהמוקד הוא $5$. מצאו את המשוואה.
+
+<Reveal>
+$3+\frac p2=5$, ולכן $p=4$ והמשוואה היא $y^2=8x$. אין צורך למצוא את $y_0$.
+</Reveal>
+</Example>
+
+<Mistake>
+לכתוב $y^2=px$. אחרי שמצאתם $p=4.5$, המשוואה היא $y^2=9x$. בדקו תמיד עם הנקודה הנתונה.
+</Mistake>

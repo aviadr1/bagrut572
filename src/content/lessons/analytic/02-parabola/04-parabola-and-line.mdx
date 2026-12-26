@@ -1,0 +1,44 @@
+---
+title: פרבולה וישר, אורך מיתר
+summary: הצבה, סכום השורשים, ומיתר דרך המוקד בלי למצוא את הנקודות.
+minutes: 7
+level: 2
+technique: הצבה וסכום שורשים
+goals:
+  - למצוא נקודות חיתוך של ישר ופרבולה
+  - לחשב אורך מיתר דרך המוקד
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשישר חותך את הפרבולה. לפני שפותרים, שאלו מה צריך: את הנקודות עצמן, או רק סכום, אמצע או אורך.
+
+<Plot x={[-4,13]} y={[-5,12]} curves={[{x:t=>t*t/12,y:t=>t,t:[-5,12]}]} lines={[{abc:[1,0,3],color:5,dash:true}]} segments={[{from:[9,6*Math.sqrt(3)],to:[1,-Math.sqrt(12)],color:2}]} dots={[{at:[9,6*Math.sqrt(3)],label:'A'},{at:[3,0],label:'F',dx:14,dy:18},{at:[1,-Math.sqrt(12)],label:'B',dy:20}]} alt="מיתר של פרבולה העובר במוקד" caption="AB עובר במוקד. לכן AB הוא סכום המרחקים של A ושל B מהמדריך." />
+
+<Steps>
+1. הציבו את $y$ (או את $x$) מהישר בפרבולה.
+2. סדרו למשוואה ריבועית.
+3. צריך נקודות? פתרו. צריך אמצע? $x_M=\frac{x_1+x_2}2$ לפי $x_1+x_2=-\frac ba$.
+4. המיתר עובר במוקד? $AB=x_1+x_2+p$.
+</Steps>
+
+<Example title="נקודות חיתוך">
+$y^2=4x$ ו־$y=x-3$: $(x-3)^2=4x$, כלומר $x^2-10x+9=0$. הנקודות: $(1,-2)$ ו־$(9,6)$.
+</Example>
+
+<Example title="מיתר דרך המוקד">
+ישר ששיפועו $\sqrt3$ עובר במוקד הפרבולה $y^2=12x$. מצאו את אורך המיתר.
+
+<Reveal>
+$F(3,0)$ ו־$y=\sqrt3(x-3)$. הצבה: $3(x-3)^2=12x$, כלומר $x^2-10x+9=0$.
+
+סכום השורשים $10$ ו־$p=6$, ולכן $AB=10+6=16$.
+</Reveal>
+</Example>
+
+<Mistake>
+$AB=x_1+x_2+p$ נכון **רק** כשהמיתר עובר במוקד. בכל מיתר אחר מחשבים מרחק בין שתי נקודות.
+</Mistake>

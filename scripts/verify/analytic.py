@@ -186,5 +186,54 @@ c.ok("1/sqrt3", {sp.simplify(v**2) for v in slopes_from((-4, 0), circ(0, 0, 4))}
 c.ok("common chord", set(real_pts(circ(0, 0, 10), x**2 + y**2 - 8 * x - 4 * y + 10)) == {(1, 3), (3, -1)}); c.ok("6 or 14", all(len(real_pts(circ(0, 0, 16), circ(6, 8, v**2))) == 1 for v in (6, 14)))
 c.ok("centre on y=2x", solve(D((k, 2 * k), (6, 2))**2 - 5 * k**2, k) == [2] and D((2, 4), (0, 0))**2 == 20); c.ok("R=4", sorted(solve(dl((k, 0), 4, 3, -36)**2 - k**2, k)) == [-36, 4])
 q = tangent(circ(5, 0, 25), (8, 4)); c.ok("combined example", q == -R(3, 4) and 4 - 8 * q == 10 and D((0, 10), (8, 4)) == 10 and 2 * area((0, 10), (0, 0), (5, 0)) == 50)
+# lesson 2 practice. dpar: distance from a point to the directrix x = -f of y^2 = 4f x
+F0 = lambda two_p: (focus(two_p), 0)
+def tan_par(two_p, P):
+    """Tangent at P as a function of x, by differentiation."""
+    q = tangent(y**2 - two_p * x, P); return q, (lambda X: P[1] + q * (X - P[0]))
+def on(two_p, Y): return (R(Y)**2 / two_p, R(Y))
+two = pos(solve(focus(1) * k - 4, k)); P = (5, sqrt(two * 5)); c.num(65, two, D(P, F0(two)))
+X = pos(solve(sp.expand((x - 4)**2 + 16 * x - 9 * x**2), x)); c.num(66, X, area((0, 0), F0(16), (X, sqrt(16 * X))))
+c.num(67, 5, 10); assert 2 * focus(10) == 5 and 10**2 == 10 * 10
+p0 = pos(solve((6 - p / 2)**2 + 12 * p - 100, p)); c.num(68, p0, sqrt(12 * p0))
+p0 = pos(solve(2 * sqrt(2 * p * p / 2) - 12, p)); c.num(69, p0, area((0, 0), (p0 / 2, p0), (p0 / 2, -p0)))
+ps = sorted(solve((32 / p - p / 2)**2 + 64 - 100, p)); c.num(70, *ps)
+q, g = tan_par(18, (2, 6)); c.num(71, q, g(0), 2 + 6 * q)
+c.num(72, max(solve(x**2 - 8 * x, x)), D((8, 8), (0, 0)))
+I_ = real_pts(y - 2 * x + 4, y**2 - 4 * x); c.num(73, (I_[0][0] + I_[1][0]) / 2, area((0, 0), *I_))
+v = solve([s + t - 6, s**2 / 12 + t**2 / 12 - 10], [s, t]); q = sp.simplify((v[0][1] - v[0][0]) / (v[0][1]**2 / 12 - v[0][0]**2 / 12)); c.num(74, q, 3 - 5 * q)
+I_ = real_pts(circ(0, 0, 32), y**2 - 4 * x); c.num(75, I_[0][0], D(*I_))
+c.num(76, focus(8), len(real_pts(circ(2, 0, 4), y**2 - 8 * x)))
+P = (6, sqrt(72)); r0 = D(P, F0(12)); n = len(solve(expand(((x - 6)**2 + (y - P[1])**2 - r0**2).subs(x, -3)), y)); c.num(77, r0, None, [v for v in solve((x - 6)**2 + 72 - r0**2, x) if v != 3][0]); c.choice(77, 1, [n == 1, n == 2, n == 0])
+q, g = tan_par(8, (8, 8)); L = Line(y - g(x)); c.num(78, L.distance(Pt(2, 0))**2, L.projection(Pt(2, 0)).y)
+q, g = tan_par(8, (8, 8)); Y = only(solve(4 / y + 1 / q, y)); B = on(8, Y); q2, g2 = tan_par(8, B); assert q * q2 == -1; Tx = only(solve(g(x) - g2(x), x)); T = (Tx, g(Tx)); c.num(79, Y, Tx, None, area((8, 8), T, B)); c.open(79, 2, area((8, 8), (2, 0), B) == 0)
+X = symbols("X", positive=True); Yp = sqrt(2 * p * X); f = p / 2
+sol = [v for v in solve([X + f - 8, (X + f) * Yp / 2 - 16 * sqrt(3)], [X, p], dict=True)]; good = []
+for v in sol:
+    P = (v[X], sqrt(2 * v[p] * v[X])); q, g = tan_par(2 * v[p], P); T = (only(solve(g(x), x)), 0); f0 = (v[p] / 2, 0)
+    if sp.simplify(D(P, T) - 8) == 0 and D(T, f0) == 8: good.append((v[p], P, T, f0))
+p0, P, T, f0 = only(good); c.num(80, p0, P[1], None, 2 * area(P, T, f0)); c.open(80, 2, sp.simplify(D(P, T) - D(P, f0)) == 0, P[0] + p0 / 2 == D(P, f0))
+I_ = real_pts(y - R(4, 3) * (x - 4), y**2 - 16 * x); A_, B_ = sorted(I_, key=lambda v: -v[1]); c.num(81, A_[0], D(A_, B_), None, area((0, 0), A_, B_)); c.open(81, 2, (A_[0] + B_[0]) / 2 + 4 == D(A_, B_) / 2)
+# lesson 2 quiz
+c.num(233, focus(20)); c.num(234, D((3, sqrt(12)), F0(4))); c.choice(235, 0, [v == -focus(6) for v in (-3, -R(3, 2), R(3, 2), None)])
+c.num(236, min(D(on(8, Y), F0(8)) for Y in range(-4, 5))); c.num(237, R(16, 4)); c.num(238, only(solve(focus(1) * 2 * p - R(7, 2), p))); c.choice(239, 0, [focus(5) == 5, focus(10) == 5, False, focus(20) == 5]); c.num(240, focus(R(9)))
+c.num(241, tan_par(12, (3, 6))[0]); c.num(242, only({only(solve(tan_par(v, (5, sqrt(5 * v)))[1](x), x)) for v in (2, 4, 10)})); q, g = tan_par(4, (1, -2)); c.choice(243, 0, [expand(g(x) - e) == 0 for e in (x - 3, x + 1, -x - 1, -2 * x)])
+c.num(244, only([Y for Y in range(1, 9) if tan_par(10, on(10, Y))[0] == R(5, 2)])); c.num(245, len(real_pts(y - x - 1, y**2 - 4 * x)))
+ms = solve(sp.Poly(expand(k * (x - 3)**2 - 12 * x), x).all_coeffs()[1] / k + 7, k); I_ = solve(expand(ms[0] * (x - 3)**2 - 12 * x), x); c.num(246, sp.simplify(sqrt((1 + ms[0]) * (I_[0] - I_[1])**2)))
+n = len(solve(16 - 8 * x, x)); tg = tan_par(8, (2, 4))[0] == 0; c.choice(247, 0, [n == 1 and tg, n == 1 and not tg, n == 2, n == 0]); c.num(248, 2 * sqrt(16))
+c.num(249, 2 * focus(10)); c.num(250, only({v[0] for v in real_pts(circ(0, 0, 12), y**2 - 4 * x)}))
+def tangent_to(line, Y):  # circle centred at (Y^2/8, Y) through the focus of y^2 = 8x
+    P = on(8, Y); return line(P) == D(P, (2, 0))
+tests = [lambda P: P[0], lambda P: P[0] + 2, lambda P: abs(P[1]), lambda P: P[0]]; c.choice(251, 0, [all(tangent_to(g, Y) for Y in (1, 3, 6)) for g in tests])
+c.num(252, len(real_pts(circ(5, 0, 9), y**2 - 2 * x)))
+q, g = tan_par(12, (3, 6)); q2, g2 = tan_par(12, (3, -6)); assert q * q2 == -1; c.num(253, only(solve(g(x) - g2(x), x))); g = tan_par(4, (9, 6))[1]; c.num(254, 1 - only(solve(g(x), x)))
+c.num(255, area((0, 0), (2, 0), (2, 4))); q, g = tan_par(8, (2, 4)); c.num(256, abs(g(0) * only(solve(g(x), x))) / 2)
+# lesson 2 examples
+c.ok("definition", focus(10) == R(5, 2) and D((4, 4 * sqrt(3)), (3, 0)) == 7 and (4 * sqrt(3))**2 == 48); c.ok("opening", sp.simplify(D((6, sqrt(72)), (3, 0))) == 9)
+c.ok("find p", (-6)**2 == 9 * 4 and D((3, sqrt(24)), F0(8)) == 5); c.ok("tangent", expand(tan_par(6, (6, 6))[1](x) - x / 2 - 3) == 0 and expand(tan_par(12, (R(1, 3), 2))[1](x) - 3 * x - 1) == 0)
+c.ok("line", set(real_pts(y - x + 3, y**2 - 4 * x)) == {(1, -2), (9, 6)}); I_ = real_pts(y - sqrt(3) * (x - 3), y**2 - 12 * x); c.close("focal chord", D(*I_), 16)
+c.ok("circles", all(D((3, v * 2 * sqrt(6)), (2, 0)) == 5 for v in (1, -1)) and set(real_pts(circ(6, 0, 20), y**2 - 4 * x)) == {(4, 4), (4, -4)}); c.ok("fig circle", D((R(9, 2), 6), (2, 0)) == R(13, 2) and 36 == 8 * R(9, 2))
+q, g = tan_par(12, (12, 12)); c.ok("combined", D((12, 12), (3, 0)) == 15 and g(-12) == 0 and g(0) == 6 and area((3, 0), (12, 12), (-12, 0)) == 90 and R(6, -3) * q == -1)
+u_, v_ = symbols("u_ v_", nonzero=True); T = solve([y * u_ - p * (x + u_**2 / (2 * p)), y * v_ - p * (x + v_**2 / (2 * p))], [x, y], dict=True)[0]; c.ok("two tangents", sp.simplify(T[x] - u_ * v_ / (2 * p)) == 0)
 # next lesson
 c.done()

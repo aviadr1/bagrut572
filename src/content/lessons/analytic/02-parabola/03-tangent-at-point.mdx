@@ -1,0 +1,56 @@
+---
+title: משיק בנקודה על הפרבולה
+summary: הנוסחה מדף הנוסחאות, השיפוע p חלקי y, והקיצור למפגש עם ציר x.
+minutes: 7
+level: 2
+technique: הנוסחה $y\,y_0=p(x+x_0)$
+goals:
+  - לכתוב משוואת משיק בנקודה שעל הפרבולה
+  - למצוא את נקודת ההשקה לפי שיפוע
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** נתונה נקודה $P(x_0,y_0)$ **על** הפרבולה ומבקשים משיק. זה המקרה היחיד של משיק לפרבולה שנשאר במיקוד.
+
+$$
+y\,y_0=p(x+x_0)
+$$
+
+מהנוסחה מקבלים שני דברים שימושיים: שיפוע המשיק הוא $\frac p{y_0}$, והמשיק חותך את ציר $x$ ב־$(-x_0,0)$.
+
+<Plot x={[-7,9]} y={[-5,8]} curves={[{x:t=>t*t/6,y:t=>t,t:[-6,8]}]} lines={[{abc:[1,-2,6]}]} segments={[{from:[6,6],to:[6,0],color:5,dash:true}]} dots={[{at:[6,6],label:'P',dy:-12},{at:[-6,0],label:'T',dy:20},{at:[0,3],label:'M',dx:-14},{at:[6,0]}]} alt="משיק לפרבולה בנקודה P החותך את ציר x בנקודה T" caption="הראשית היא אמצע הקטע בין T לבין היטל P על ציר x. לכן M, על ציר y, היא אמצע PT." />
+
+<Steps>
+1. ודאו ש־$P$ על הפרבולה, ומצאו את $p$ (לא את $2p$).
+2. הציבו את $x_0$ ואת $y_0$ בנוסחה.
+3. סדרו לצורה $y=mx+n$.
+4. בדקו: הישר עובר ב־$P$, וחותך את ציר $x$ ב־$-x_0$.
+</Steps>
+
+<Example title="משיק בנקודה">
+$y^2=6x$ בנקודה $(6,6)$. כאן $p=3$:
+
+$$
+6y=3(x+6)\;\Rightarrow\;y=\tfrac12x+3
+$$
+</Example>
+
+<Example title="נתון השיפוע">
+שיפוע המשיק לפרבולה $y^2=12x$ הוא $3$. היכן נקודת ההשקה?
+
+<Reveal>
+$\frac p{y_0}=3$ ו־$p=6$, ולכן $y_0=2$. מהפרבולה $x_0=\frac4{12}=\frac13$. המשיק: $2y=6\left(x+\frac13\right)$, כלומר $y=3x+1$.
+</Reveal>
+</Example>
+
+<Reveal title="מאיפה הנוסחה?">
+בחלק העליון $y=\sqrt{2px}$, והנגזרת היא $\frac{p}{\sqrt{2px}}=\frac p{y}$. לכן $y-y_0=\frac p{y_0}(x-x_0)$. כפל ב־$y_0$ והצבת $y_0^2=2px_0$ נותנים $yy_0=p(x+x_0)$. בחלק התחתון הסימן של $y$ מתהפך והתוצאה זהה.
+</Reveal>
+
+<Mistake>
+להציב $2p$ במקום $p$. ב־$y^2=6x$ כותבים $6y=3(x+6)$ ולא $6y=6(x+6)$. הצבת נקודת ההשקה תגלה את הטעות מיד.
+</Mistake>

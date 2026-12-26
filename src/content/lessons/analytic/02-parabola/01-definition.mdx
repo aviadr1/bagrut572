@@ -1,0 +1,53 @@
+---
+title: הגדרת הפרבולה, מוקד ומדריך
+summary: כל נקודה על הפרבולה נמצאת במרחק שווה מהמוקד ומהמדריך. כך מחשבים מרחק מהמוקד בלי שורש.
+minutes: 7
+level: 1
+technique: החלפת מרחק מהמוקד במרחק מהמדריך
+goals:
+  - למצוא מוקד ומדריך מתוך המשוואה
+  - לחשב מרחק של נקודה מהמוקד
+---
+import LocusBuilder from '../../../../components/sims/LocusBuilder';
+import Definition from '../../../../components/lesson/Definition.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** בכל פעם שמופיע מרחק בין נקודה על הפרבולה למוקד. במקום נוסחת מרחק עם שורש, מודדים מרחק אופקי מהמדריך.
+
+<Definition title="פרבולה">
+אוסף הנקודות שמרחקן מנקודה קבועה (המוקד $F$) שווה למרחקן מישר קבוע (המדריך).
+</Definition>
+
+$$
+y^2=2px\qquad F\left(\tfrac p2,0\right)
+$$
+
+המדריך הוא הישר $x=-\frac p2$, והמרחק בין המוקד למדריך הוא $p$.
+
+<LocusBuilder client:visible initial="direct" />
+
+<Steps>
+1. השוו את המקדם של $x$ ל־$2p$ ומצאו את $p$.
+2. רשמו $F\left(\frac p2,0\right)$ ומדריך $x=-\frac p2$.
+3. לנקודה $P(x_0,y_0)$ על הפרבולה: $PF=x_0+\frac p2$.
+4. אם נתון המרחק, פתרו לפי $x_0$ והציבו במשוואה כדי למצוא את $y_0$.
+</Steps>
+
+<Example title="מהמשוואה למוקד">
+$y^2=10x$: $2p=10$, ולכן $p=5$, המוקד $(2.5,0)$ והמדריך $x=-2.5$.
+</Example>
+
+<Example title="נקודה לפי מרחק מהמוקד">
+אילו נקודות על $y^2=12x$ נמצאות במרחק $7$ מהמוקד?
+
+<Reveal>
+$\frac p2=3$, ולכן $x_0+3=7$ ו־$x_0=4$. אז $y^2=48$, והנקודות הן $(4,\pm4\sqrt3)$.
+</Reveal>
+</Example>
+
+<Mistake>
+$p$ אינו שיעור המוקד. ב־$y^2=12x$ מתקיים $p=6$, אבל המוקד הוא $(3,0)$: חצי מ־$p$, ורבע מהמקדם.
+</Mistake>
