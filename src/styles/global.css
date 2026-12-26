@@ -1,5 +1,156 @@
-:root { --bg:#fff; --fg:#17202a; --muted:#5b6776; --surface:#f5f6f8; --line:#d9dee5; --accent:#1f5fbf; --accent-2:#c2571a; --accent-3:#1b7f5c; --radius:10px; }
-body { margin:0; background:var(--bg); color:var(--fg); font-family:Heebo,system-ui,sans-serif; line-height:1.7; }
-.wrap { max-width:1100px; margin-inline:auto; padding-inline:16px; }
-.katex { direction:ltr; unicode-bidi:isolate; }
-.katex-display { overflow-x:auto; overflow-y:hidden; }
+/*
+  Design tokens and shared classes.
+
+  Colors   --bg --surface --surface-2 (page, panel, pressed/hover panel)   --fg --muted (text)
+           --line (hairlines)  --control (borders of inputs and buttons, 3:1)
+           --accent (links, primary)  --accent-2 (orange)  --accent-3 (blue)  --on-accent (text on --accent)
+           --good --bad --warn --info, each readable as text on --bg, and --good-soft --bad-soft --warn-soft --accent-soft as backgrounds
+  Plots    --plot-1 .. --plot-5 (series), --plot-grid, --plot-axis, --plot-label, --plot-bg
+  Type     --font-text --font-display --font-math
+  Shape    --radius --radius-s
+
+  Classes  .card  .btn .btn-primary .btn-quiet  .chip (add aria-pressed or .is-on)  .field (label + control)
+           .sim > .sim-title? , svg|canvas , .sim-controls , .sim-readout , .sim-note
+           .ltr  .num  .visually-hidden  .table-wrap  .choice
+
+  Canvas:  read colors with getComputedStyle, and redraw on document event "themechange".
+           SVG: use fill="var(--plot-1)" through style or CSS and nothing else is needed.
+*/
+
+:root {
+  color-scheme: light;
+  --bg: #fafbfa; --surface: #f0f4f2; --surface-2: #e3eae7;
+  --fg: #17211f; --muted: #52615d; --line: #d2dbd7; --control: #7d8c87;
+  --accent: #0a5c63; --accent-2: #a94a08; --accent-3: #3156a6; --on-accent: #ffffff;
+  --good: #1a6b40; --bad: #ae1f38; --warn: #7d5200; --info: #3156a6;
+  --good-soft: #e1f2e7; --bad-soft: #fbe8ea; --warn-soft: #faefd5; --accent-soft: #dcedee;
+  --plot-1: #0a6d75; --plot-2: #c4560b; --plot-3: #3a63bd; --plot-4: #b02c66; --plot-5: #66760f;
+  --plot-grid: #dfe6e3; --plot-axis: #6b7a76; --plot-label: #394744; --plot-bg: #ffffff;
+  --shadow: 0 6px 24px rgb(23 33 31 / .12);
+  --radius: 8px; --radius-s: 4px;
+  --font-text: 'IBM Plex Sans Hebrew', 'Assistant', system-ui, sans-serif;
+  --font-display: 'Frank Ruhl Libre Variable', 'Frank Ruhl Libre', 'David', serif;
+  --font-math: KaTeX_Main, 'Times New Roman', serif;
+  --page: 72rem; --measure: 41rem; --gutter: clamp(16px, 4vw, 40px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #101819; --surface: #182324; --surface-2: #233132;
+    --fg: #e3eae7; --muted: #a0b0ab; --line: #2d3b3c; --control: #738480;
+    --accent: #74c9ca; --accent-2: #f0a468; --accent-3: #9cb9f6; --on-accent: #08211f;
+    --good: #82cf9d; --bad: #f7979f; --warn: #e6c06a; --info: #9cb9f6;
+    --good-soft: #17301f; --bad-soft: #381c21; --warn-soft: #30270f; --accent-soft: #143335;
+    --plot-1: #5fc4c6; --plot-2: #f09b58; --plot-3: #8fb0f7; --plot-4: #ee85b0; --plot-5: #b9c95a;
+    --plot-grid: #243132; --plot-axis: #83948f; --plot-label: #c0ccc8; --plot-bg: #131d1e;
+    --shadow: 0 6px 24px rgb(0 0 0 / .5);
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #101819; --surface: #182324; --surface-2: #233132;
+  --fg: #e3eae7; --muted: #a0b0ab; --line: #2d3b3c; --control: #738480;
+  --accent: #74c9ca; --accent-2: #f0a468; --accent-3: #9cb9f6; --on-accent: #08211f;
+  --good: #82cf9d; --bad: #f7979f; --warn: #e6c06a; --info: #9cb9f6;
+  --good-soft: #17301f; --bad-soft: #381c21; --warn-soft: #30270f; --accent-soft: #143335;
+  --plot-1: #5fc4c6; --plot-2: #f09b58; --plot-3: #8fb0f7; --plot-4: #ee85b0; --plot-5: #b9c95a;
+  --plot-grid: #243132; --plot-axis: #83948f; --plot-label: #c0ccc8; --plot-bg: #131d1e;
+  --shadow: 0 6px 24px rgb(0 0 0 / .5);
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; scrollbar-gutter: stable; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.7;
+  min-height: 100dvh; display: flex; flex-direction: column;
+}
+main { flex: 1; width: 100%; }
+.wrap { width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+main.wrap { padding-block: 1.5rem 5rem; }
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.25; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem); line-height: 1.12; }
+h2 { font-size: clamp(1.5rem, 1.35rem + .8vw, 1.9rem); }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.125rem; }
+p, ul, ol { margin-block: 0 1em; }
+ul, ol { padding-inline-start: 1.4em; }
+li::marker { color: var(--muted); }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+hr { border: 0; border-top: 1px solid var(--line); margin-block: 2.5rem; }
+img, svg, canvas, video { max-width: 100%; }
+strong { font-weight: 700; }
+button, input, select, textarea { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 3px solid var(--accent-3); outline-offset: 2px; border-radius: var(--radius-s); }
+[hidden] { display: none !important; }
+
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .5rem .8rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: baseline; }
+th { font-weight: 600; border-bottom-color: var(--control); }
+.table-wrap { overflow-x: auto; max-width: 100%; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+
+/* ---------- math ---------- */
+.katex { direction: ltr; unicode-bidi: isolate; font-size: 1.12em; line-height: 1.2; text-align: start; }
+.katex-display { direction: ltr; overflow-x: auto; overflow-y: hidden; margin-block: 1.1em; padding-block: .35em; scrollbar-width: thin; }
+.katex-display > .katex { font-size: 1.22em; }
+
+/* ---------- controls ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 2.75rem; padding: .4rem 1.1rem; border: 1px solid var(--control); border-radius: var(--radius);
+  background: var(--bg); color: var(--fg); font-weight: 600; line-height: 1.3; text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--surface-2); }
+.btn:active { translate: 0 1px; }
+.btn:disabled, .btn[aria-disabled='true'] { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--fg)); }
+.btn-quiet { border-color: transparent; background: transparent; color: var(--accent); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: .4em; min-height: 2.25rem; padding: .2rem .85rem;
+  border: 1px solid var(--control); border-radius: 99px; background: transparent; color: var(--fg);
+  font-size: .9375rem; line-height: 1.3; text-decoration: none;
+}
+button.chip, a.chip, label.chip { cursor: pointer; }
+button.chip:hover, a.chip:hover, label.chip:hover { background: var(--surface-2); }
+.chip[aria-pressed='true'], .chip[aria-current], .chip.is-on, label.chip:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+.card { background: var(--surface); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.5rem); margin-block: 1.25rem; }
+.card > :first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+
+.field { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
+.field > label, .field > span { font-size: .9375rem; }
+.field input:not([type='range'], [type='checkbox'], [type='radio']), .field select, .field textarea {
+  min-height: 2.75rem; padding: .35rem .75rem; border: 1px solid var(--control); border-radius: var(--radius);
+  background: var(--bg); max-width: 100%;
+}
+.field input[type='text'], .field input[type='number'] { direction: ltr; text-align: left; font-variant-numeric: tabular-nums; }
+input[type='search'] { direction: rtl; }
+input[type='range'] { accent-color: var(--accent); height: 1.75rem; min-width: 8rem; direction: ltr; }
+input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); width: 1.15rem; height: 1.15rem; }
+
+/* ---------- simulations ---------- */
+.sim { border: 1px solid var(--line); border-radius: var(--radius); background: var(--plot-bg); margin-block: 1.75rem; padding: clamp(.75rem, 2.5vw, 1.25rem); font-size: 1rem; }
+.sim svg, .sim canvas { display: block; margin-inline: auto; }
+.sim svg text { font-family: var(--font-math); fill: var(--plot-label); }
+.sim-title { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; margin: 0 0 .5rem; }
+.sim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.sim-controls label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
+.sim-readout { margin-top: .85rem; font-variant-numeric: tabular-nums; overflow-x: auto; overflow-y: hidden; }
+.sim-note { margin: .75rem 0 0; color: var(--muted); font-size: .9375rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
