@@ -13,7 +13,8 @@ interface Props {
 }
 const { questions, title = 'שאלות בגרות בנושא הזה', limit = 6, collapsed = false, unit } = Astro.props;
 const visible = questions.slice(0, limit);
-const more = questions.slice(limit);
+// A unit page shows a few and links to the rest on the exam map.
+const more = unit ? [] : questions.slice(limit);
 ---
 {questions.length > 0 && (
   collapsed ? (
@@ -36,7 +37,7 @@ const more = questions.slice(limit);
             </ul>
           </details>
         )}
-        <p class="bagrut-foot"><a href={unit ? `/exam-map/?unit=${unit}#sittings` : '/exam-map/'}>למפת כל הבגרויות והטכניקות</a></p>
+        <p class="bagrut-foot"><a href={unit ? `/exam-map/?unit=${unit}#sittings` : '/exam-map/'}>{unit && questions.length > limit ? `כל ${questions.length} השאלות על הטכניקה הזאת` : 'למפת כל הבגרויות והטכניקות'}</a></p>
       </div>
     </details>
   ) : (
@@ -58,7 +59,7 @@ const more = questions.slice(limit);
           </ul>
         </details>
       )}
-      <p class="bagrut-foot"><a href={unit ? `/exam-map/?unit=${unit}#sittings` : '/exam-map/'}>למפת כל הבגרויות והטכניקות</a></p>
+      <p class="bagrut-foot"><a href={unit ? `/exam-map/?unit=${unit}#sittings` : '/exam-map/'}>{unit && questions.length > limit ? `כל ${questions.length} השאלות על הטכניקה הזאת` : 'למפת כל הבגרויות והטכניקות'}</a></p>
     </section>
   )
 )}

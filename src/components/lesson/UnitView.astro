@@ -96,7 +96,7 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
           {practice.length > 1 && <button type="button" class="btn" id="next-ex">לתרגיל הבא</button>}
           {following('practice') && <a class="btn" href={`#${following('practice')!.id}`}>{following('practice')!.next}</a>}
         </p>
-        <BagrutQuestions questions={bagrut} title="שאלות בגרות אמיתיות על הטכניקה הזאת" limit={4} unit={unit.id} />
+        <BagrutQuestions questions={bagrut} title="שאלות בגרות אמיתיות על הטכניקה הזאת" limit={5} unit={unit.id} />
         <LessonLinks lesson={lesson.id} />
       </section>
     )}

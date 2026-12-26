@@ -35,7 +35,7 @@ const out = { target: '_blank', rel: 'noopener' };
   )}
   {q.steps.length > 0 && (
     <details class="bagrut-guide">
-      <summary>תזכורת: נוסחאות ושיטה</summary>
+      <summary>כלים שיעזרו בשאלה</summary>
       <ol>{q.steps.map((s) => <li set:html={renderMath(s)} />)}</ol>
     </details>
   )}

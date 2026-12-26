@@ -108,7 +108,7 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
             )}
             {info && info.steps.length > 0 && (
               <details class="q-guide">
-                <summary>תזכורת: נוסחאות ושיטה</summary>
+                <summary>כלים שיעזרו בשאלה</summary>
                 <ol>{info.steps.map((st) => <li set:html={renderMath(st)} />)}</ol>
               </details>
             )}

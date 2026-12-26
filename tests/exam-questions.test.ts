@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
-import { bagrutForUnit } from '../src/lib/bagrut-links';
+import { BAGRUT_LINKS, bagrutForUnit } from '../src/lib/bagrut-links';
 import { ALL_LESSONS } from '../src/data/curriculum';
 import { EXAM_MAP } from '../src/data/exam-map';
 import { REAL_QUESTIONS } from '../src/data/exam-questions';
@@ -35,6 +35,14 @@ describe('real exam questions', () => {
     expect(list.slice(0, inside.length)).toEqual(inside);
     expect(inside.map((q) => q.year)).toEqual([...inside.map((q) => q.year)].sort((a, b) => b - a));
   });
+  it('ellipse questions with a focus are not filed under the parabola', () => {
+    for (const id of ['572-2025-8-q1', '572-2023-1-q1']) {
+      const q = BAGRUT_LINKS.find((x) => x.id === id)!;
+      expect(q.lessons, id).not.toContain('analytic/02-parabola');
+      expect(q.steps.join(' '), id).not.toContain('בפרבולה');
+    }
+  });
+  it('every sitting has a direct worked solution', () => expect(BAGRUT_LINKS.filter((q) => !q.hasDirectSolution).map((q) => q.id)).toEqual([]));
   it('links to other sites belong to real sittings and lessons', () => {
     expect([...sittings].filter((s) => !MELUMAD_SITTINGS[s])).toEqual([]);
     expect(Object.keys({ ...MELUMAD_SITTINGS, ...GUYAI_SITTINGS }).filter((s) => !sittings.has(s))).toEqual([]);
