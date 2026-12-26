@@ -27,7 +27,7 @@ for (const lesson of ALL_LESSONS) for (const f of unitFiles(lesson)) {
   const practice = own.filter((e) => e.use !== 'quiz'), quiz = own.filter((e) => e.use === 'quiz');
   const videos = VIDEOS.filter((v) => v.units?.includes(id));
   const sims = [...src.matchAll(/<(\w+)[^>]*client:visible/g)].map((m) => m[1]);
-  const figures = [...src.matchAll(/<(FnPlot|Plot|Solid|Terms)\b/g)].length;
+  const figures = [...src.matchAll(/<(FnPlot|Plot|Solid|Terms|TermRow|Figure)\b/g)].length;
   const links = [...src.matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1]);
   const broken = links.filter((h) => (h.startsWith('/lessons/') ? !known.has(h.slice(9).replace(/\/?([#?].*)?$/, '')) : !PAGES.test(h)));
   units.push({
