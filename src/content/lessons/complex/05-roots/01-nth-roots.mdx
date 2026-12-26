@@ -1,0 +1,80 @@
+---
+title: "פתרון המשוואה zⁿ = w"
+summary: "מוצאים פתרון אחד, ואז מוסיפים לזווית $\\frac{360^\\circ}n$ שוב ושוב."
+minutes: 7
+level: 2
+technique: "שורש למודול, זווית חלקי $n$, וקפיצות של $\\frac{360^\\circ}n$"
+goals:
+  - "למצוא את כל $n$ הפתרונות של $z^n=w$"
+---
+import RootsOfUnity from '../../../../components/sims/RootsOfUnity';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשחזקה של $z$ לבדה שווה למספר, $z^n=w$.
+
+## הרעיון
+
+מציבים $z=r\,\text{cis}\,\theta$ ו־$w=R\,\text{cis}\,\varphi$. לפי דה־מואבר $r^n=R$, והזוויות שוות **עד כדי סיבוב שלם**: $n\theta=\varphi+360^\circ k$.
+
+<Theorem title="שורשים מסדר n">
+$$
+z_k=\sqrt[n]R\;\text{cis}\left(\frac{\varphi+360^\circ k}n\right)
+$$
+
+עבור $k=0,1,\ldots,n-1$ מתקבלים $n$ פתרונות שונים. עבור $k=n$ חוזרים לפתרון הראשון.
+</Theorem>
+
+גררו את $z$ וחפשו את כל הפתרונות של $z^3=i$.
+
+<RootsOfUnity client:visible controls={[]} move={['z']} lines={[2, 3]} tasks={[1]} />
+
+## השיטה
+
+<Steps>
+1. כותבים את $w$ בהצגה קוטבית.
+2. פתרון ראשון: $\sqrt[n]R$, והזווית $\dfrac\varphi n$.
+3. מוסיפים $\dfrac{360^\circ}n$ עד שיש $n$ פתרונות.
+4. עוברים לאלגברית אם מבקשים, או בוחרים לפי הרביע.
+</Steps>
+
+## דוגמאות
+
+<Example title="שורשים שלישיים">
+$z^3=-8i$. כאן $-8i=8\,\text{cis}\,270^\circ$, ולכן הפתרון הראשון $2\,\text{cis}\,90^\circ$ והקפיצה $120^\circ$:
+
+$$
+\begin{aligned}
+&2\,\text{cis}\,90^\circ,\quad2\,\text{cis}\,210^\circ\\[4pt]
+&2\,\text{cis}\,330^\circ
+\end{aligned}
+$$
+
+באלגברית: $2i,\ -\sqrt3-i,\ \sqrt3-i$.
+</Example>
+
+<Example title="שורשים רביעיים">
+פתרו: $z^4=-8+8\sqrt3i$.
+
+<Reveal>
+$R=\sqrt{64+192}=16$, רביע שני, $\varphi=120^\circ$. הפתרון הראשון $2\,\text{cis}\,30^\circ$, והקפיצה $90^\circ$:
+
+$$
+\begin{aligned}
+2\,\text{cis}\,30^\circ&=\sqrt3+i\\
+2\,\text{cis}\,120^\circ&=-1+\sqrt3i\\
+2\,\text{cis}\,210^\circ&=-\sqrt3-i\\
+2\,\text{cis}\,300^\circ&=1-\sqrt3i
+\end{aligned}
+$$
+
+קפיצה של $90^\circ$ היא כפל ב־$i$, ולכן אפשר לקבל כל פתרון מקודמו בלי זוויות.
+</Reveal>
+</Example>
+
+<Mistake>
+להוסיף $360^\circ$ במקום $\frac{360^\circ}n$. הסיבוב השלם מתווסף **לפני** החלוקה ב־$n$. טעות אחות: לחלק את המודול ב־$n$ במקום להוציא שורש.
+</Mistake>

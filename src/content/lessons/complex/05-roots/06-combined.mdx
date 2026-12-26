@@ -1,0 +1,78 @@
+---
+title: "שילוב: שורשים, מנות ומצולעים"
+summary: "משוואות שהופכות ל־$u^n=1$ אחרי הצבה, פתרונות שנפסלים, ושאלות מצולע מלאות."
+minutes: 8
+level: 4
+technique: "הבאה לצורה $u^n=w$ ובדיקת פתרונות אסורים"
+goals:
+  - "להביא משוואה לצורה $u^n=w$"
+  - "לפסול פתרונות שמאפסים מכנה ולא לאבד את $z=0$"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשיש מנה, חזקות זהות בשני האגפים, או $\overline z$ לצד $z^n$.
+
+## הרעיון
+
+המשוואה $(z-1)^4=z^4$ אינה מהצורה $z^n=w$. אבל אחרי חלוקה ב־$z^4$ מקבלים $\left(\frac{z-1}z\right)^4=1$, ואת זה אנחנו יודעים לפתור עבור $u=\frac{z-1}z$.
+
+המחיר: בכל פעולה כזאת עלולים להוסיף או לאבד פתרון.
+
+<Plot x={[-1.6, 1.6]} y={[-1.4, 1.4]} width={300} alt="חמישה שורשי יחידה, והנקודה 1 מסומנת כנפסלת" caption="מחמשת הפתרונות של ⁦z⁵=1⁩ נשארים ארבעה אם המכנה הוא ⁦z−1⁩."
+  curves={[{ x: (t) => Math.cos(t), y: (t) => Math.sin(t), t: [0, 2 * Math.PI], dash: true }]}
+  dots={[{ at: [1, 0], label: 'נפסל', color: 3, dx: 24, dy: -12 }, { at: [0.309, 0.951], label: '72°' }, { at: [-0.809, 0.588], label: '144°', dx: -14 }, { at: [-0.809, -0.588], label: '216°', dx: -14, dy: 20 }, { at: [0.309, -0.951], label: '288°', dy: 20 }]} />
+
+## השיטה
+
+<Steps>
+1. רושמים ערכים אסורים **לפני** שמתחילים: מכנה שונה מאפס.
+2. בודקים בנפרד את $z=0$, לפני שמחלקים ב־$z$.
+3. מביאים לצורה $u^n=w$ ומוצאים את כל ערכי $u$.
+4. חוזרים ל־$z$, ופוסלים את האסורים.
+</Steps>
+
+## דוגמאות
+
+<Example title="פתרון שנפסל">
+כמה פתרונות יש ל־$\dfrac{z^5-1}{z-1}=0$?
+
+$z\neq1$. המונה מתאפס כאשר $z^5=1$, חמישה פתרונות. $z=1$ נפסל, ונשארים ארבעה: $\text{cis}\,72^\circ,\ \text{cis}\,144^\circ,\ \text{cis}\,216^\circ,\ \text{cis}\,288^\circ$.
+</Example>
+
+<Example title="חזקה שווה לצמוד">
+פתרו: $z^4=\overline z$.
+
+<Reveal>
+מודולים: $|z|^4=|z|$, ולכן $|z|=0$ או $|z|=1$.
+
+$|z|=0$ נותן $z=0$, פתרון. אם $|z|=1$ אז $\overline z=\frac1z$ והמשוואה היא $z^5=1$, עם חמישה פתרונות. בסך הכול **שישה**.
+</Reveal>
+</Example>
+
+<Example title="אותה חזקה בשני האגפים">
+פתרו: $(z-1)^3=z^3$.
+
+<Reveal>
+$z=0$ אינו פתרון. נציב $u=\frac{z-1}z$: $\ u^3=1$. מ־$u=1$ נובע $-1=0$, ולכן $u\ne1$.
+
+$1-\frac1z=u$, כלומר $z=\frac1{1-u}$ עבור $u=-\frac12\pm\frac{\sqrt3}2i$:
+
+$$
+\begin{aligned}
+z&=\frac1{\frac32\mp\frac{\sqrt3}2i}\\[4pt]
+&=\frac{\frac32\pm\frac{\sqrt3}2i}3\\[4pt]
+&=\frac12\pm\frac{\sqrt3}6i
+\end{aligned}
+$$
+
+רק שני פתרונות, כי $z^3$ מצטמצם והמשוואה ממעלה $2$.
+</Reveal>
+</Example>
+
+<Mistake>
+לחלק ב־$z$ או להציב $\overline z=\frac1z$ בלי לבדוק קודם את $z=0$ ואת $|z|=1$. כך מאבדים פתרון שהבוחן מחפש.
+</Mistake>

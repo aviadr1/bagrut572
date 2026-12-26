@@ -194,6 +194,29 @@ V(4451, ch(*[idn(lambda t: cis(t) - 1 / cis(t), g) for g in (lambda t: 2 * c_(t)
 V(4501, one(range(181, 270), lambda t: close((2 * cis(t))**3 * conj(2 * cis(t)), 16 * cis(80)))); V(4502, deg((1 + cis(40))**12)); V(4503, one([2 * cis(t) for t in range(1, 91)], lambda z: close(z**3, 4 * conj(z))))
 t = one(range(1, 90), lambda t: close(area([0j, 2 * cis(t), 4 * cis(2 * t)]), 2 * s3)); z = 2 * cis(t); V(4504, t, abs(z * z - z), first(lambda n: pos(z**n) and (z**n).real > 1000), (z * z - z)**2)
 V(4551, cis(10)**9 * cis(15)**6); V(4552, (2 * cis(31))**3 * conj(2 * cis(31))**3); V(4553, (1 + 1j)**5 * (1 - 1j)**3); z = 3 * cis(30); V(4554, area([0j, z, z * z]))
+gap = lambda R: min((deg(b / a) for a in R for b in R if not close(a, b, 1e-6)), key=lambda t: min(t, 360 - t)); side = lambda R: min(abs(a - b) for i, a in enumerate(R) for b in R[:i])
+reg = lambda n, r=1, t=0: [r * cis(t + 360 * k / n) for k in range(n)]
+V(5101, one(nth(3, 8j), Q1)); g = gap(nth(10, 3 + 4j)); V(5102, min(g, 360 - g)); V(5103, one(nth(4, -16), lambda z: z.real < 0 < z.imag)); V(5104, one(nth(4, -8 - 8 * s3 * 1j), Q1)); V(5105, one(nth(3, (1 + 1j)**6), lambda z: z.real < -1e-6 and z.imag < -1e-6))
+V(5151, len(nth(7, 3 - 2j))); V(5152, abs(nth(4, -81j)[0])); V(5153, min(deg(z) for z in nth(3, 27 * cis(60)))); V(5154, sum(not real(z) for z in nth(4, 16)))
+V(5201, side(nth(6, 1))); V(5202, 4 * side(nth(4, 16))); V(5203, poly_area(nth(3, 27j))); V(5204, poly_area(nth(8, 256))); V(5205, bis(lambda R: poly_area(reg(3, R**(1 / 3))) - 12 * s3, 1, 999)); V(5206, poly_area(nth(6, 1)) / poly_area(nth(3, 1)))
+R = nth(5, 3 - 4j); assert not any(real(z) for z in R); V(5251, ch(any(real(z) for z in R), max(map(abs, R)) - min(map(abs, R)) < 1e-9, False, False)); V(5252, side(nth(4, 1))); V(5253, poly_area(nth(4, -625))); V(5254, side(nth(3, 8)))
+V(5301, one([z**6 for z in reg(6, 2, 180)][:1], lambda z: True)); V(5302, first(lambda n: close(cis(45)**n, 1))); V(5303, prod(1 + 2j, 4)); V(5304, (2 * cis(40))**3); V(5305, one(range(3, 60), lambda n: close(area(reg(n)), 2 * 2**0.5)))
+U = lambda a, b: {round(360 * k / a, 6) for k in range(a)} | {round(360 * k / b, 6) for k in range(b)}
+least = lambda a, b: first(lambda n: all(close(cis(t)**n, 1) for t in U(a, b)), 1)
+V(5306, len(U(4, 6)), least(4, 6)); W6 = nth(3, 8j) + nth(3, -8j); assert all(close(z**6, W6[0]**6, 1e-7) for z in W6) and close(side(W6), 2, 1e-7); V(5307, W6[0]**6)
+V(5351, first(lambda n: close(cis(24)**n, 1))); V(5352, (3j)**3); V(5353, one(range(3, 60), lambda n: close(side(reg(n)), 1))); V(5354, least(2, 5))
+om = one(nth(3, 1), lambda z: z.imag > 1e-6); V(5401, om); V(5402, deg(cis(72)**12)); V(5403, (1 + om)**6); V(5404, len(U(12, 12) & U(8, 8))); V(5405, (1 - om) * (1 - om**2)); V(5406, (1 - om + om**2) * (1 + om - om**2))
+V(5451, sum(real(z) for z in nth(10, 1))); V(5452, ch(*[close(om**100, v, 1e-7) for v in (1, om, om**2, -om)])); V(5453, cis(60)**15); V(5454, om + om**2)
+pr = lambda R: complex(np.prod(R)); shift = lambda c, n, w: [u + c for u in nth(n, w)]
+V(5501, sum(nth(5, 7j))); V(5502, pr(nth(4, 5))); V(5503, sum(shift(3, 4, 1))); V(5504, one(nth(3, (s3 + 1j)**3), lambda z: not close(z, s3 + 1j, 1e-6) and not close(z, -s3 + 1j, 1e-6))); V(5505, sum(z for z in nth(5, 32) if not real(z))); V(5506, sum(z * z for z in nth(3, 5 - 1j)))
+V(5551, sum(nth(7, -1))); V(5552, pr(nth(3, 2 - 1j))); V(5553, sum(shift(1 - 2j, 3, 8))); V(5554, sum(z for z in nth(4, 1) if not close(z, 1j, 1e-6)))
+V(5601, sum(abs(z * z - 1) > 1e-6 for z in nth(6, 1)))
+def conj_eq(n):  # z^n = conj z: count sign changes-free, by checking every candidate on |z|=0,1 (moduli force this) on a fine grid of exact angles
+    return 1 + sum(close(cis(t / 60)**n, conj(cis(t / 60))) for t in range(360 * 60) if t % 60 == 0 or t % 12 == 0)
+V(5602, conj_eq(5)); R = roots(4, 6, 4, 1); assert all(abs((z + 1)**4 - z**4) < 1e-9 for z in R); V(5603, len(R), one(R, real), one(R, lambda z: z.imag > 1e-6))
+z = 2 * s3 + 2j; R = nth(6, z**6); V(5604, z**6, poly_area(R), pr(R), sum(v + 1 + 1j for v in R))
+R = nth(3, 8j); M = [(R[1] + R[2]) / 2, (R[0] + R[2]) / 2, (R[0] + R[1]) / 2]; assert all(close(m**3, M[0]**3, 1e-7) for m in M); H = R + [2 * m for m in M]; assert all(close(h**6, H[0]**6, 1e-7) for h in H); V(5605, all(close(m, -r / 2, 1e-7) for m, r in zip(M, R)), M[0]**3, area(R) / area(M), H[0]**6)
+V(5651, sum(abs(z - 1) > 1e-6 for z in nth(4, 1))); V(5652, conj_eq(3)); V(5653, ch(*[close(v**6, (3 * cis(10))**6) for v in (3 * cis(130), 3 * cis(100), 3 * cis(55), 6 * cis(70))])); V(5654, bis(lambda R: poly_area(reg(4, R**0.25)) - 8, 1, 999))
 #NEW#
 
 # lesson facts
@@ -258,5 +281,10 @@ E["u41"] = close((2 * cis(40))**3, -4 + 4 * s3 * 1j) and close((3 * cis(70))**-3
 E["u43"] = first(lambda n: real(cis(40)**n)) == 9 and [n for n in range(1, 40) if real(cis(75)**n)] == [12, 24, 36] and not any(imag(cis(20)**n) for n in range(1, 400))
 E["u44"] = idn(lambda t: c_(3 * t), lambda t: 4 * c_(t)**3 - 3 * c_(t)) and close(cis(30)**6 + cis(30)**-6, -2)
 E["u45"] = all(close(z**4 * conj(z), 32j) for z in (s3 + 1j, -s3 + 1j, -2j)) and imag((0 - 2 * cis(60)) / (4 * cis(120) - 2 * cis(60)))
+E["u51"] = inn(nth(3, -8j), 2j, -s3 - 1j, s3 - 1j)
+E["u52"] = close(poly_area(nth(4, 81)), 18) and close(side(nth(6, 64)), 2)
+E["u53"] = close((2 * cis(30))**5, -16 * s3 + 16j) and [n for n in range(3, 99) if close(area(reg(n, 2)), 12)] == [12] and least(3, 4) == 12 and len(U(3, 4)) == 6
+E["u54"] = close((1 + om) * (1 + om**2), 1) and close(cis(72)**23, cis(216))
+E["u56"] = conj_eq(4) == 6 and inn(roots(-3, 3, -1), 0.5 + s3 / 6 * 1j, 0.5 - s3 / 6 * 1j)
 #FACTS#
 run("complex", A, E)

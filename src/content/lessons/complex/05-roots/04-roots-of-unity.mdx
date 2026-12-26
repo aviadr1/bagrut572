@@ -1,0 +1,66 @@
+---
+title: "שורשי היחידה"
+summary: "פתרונות $z^n=1$ הם חזקות של מספר אחד, $\\omega=\\text{cis}\\frac{360^\\circ}n$. הם מעבירים מפתרון אחד לכל האחרים."
+minutes: 7
+level: 3
+technique: "כתיבת כל השורשים כחזקות של $\\omega$, ושימוש ב־$\\omega^n=1$"
+goals:
+  - "לחשב עם $\\omega$ בלי לעבור להצגה אלגברית"
+  - "לקבל את כל פתרונות $z^n=w$ מפתרון אחד ידוע"
+---
+import RootsOfUnity from '../../../../components/sims/RootsOfUnity';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשנתון פתרון אחד עם זווית לא יפה, או כשמופיע $\omega$ עם $\omega^n=1$.
+
+## הרעיון
+
+עבור $z^n=1$ הפתרון הראשון הוא $1$ והבא אחריו הוא $\omega=\text{cis}\frac{360^\circ}n$. כל כפל ב־$\omega$ מתקדם קודקוד אחד: $1,\omega,\omega^2,\ldots,\omega^{n-1}$, ואז $\omega^n=1$ חוזר להתחלה.
+
+<RootsOfUnity client:visible initialView="seq" initialW={{ r: 1, deg: 0 }} initialN={6} controls={['n']} lines={[1, 5]} tasks={[]} />
+
+אם $z_0$ פתרון של $z^n=w$, אז $z_0\omega,\ z_0\omega^2,\ldots$ הם כל השאר, כי $(z_0\omega)^n=z_0^{\,n}\cdot1$. לכן הפתרונות הם סדרה הנדסית עם מנה $\omega$.
+
+## השיטה
+
+<Steps>
+1. מורידים חזקות: $\omega^m$ תלוי רק בשארית של $m$ בחלוקה ב־$n$.
+2. לשורש שלישי $\omega\neq1$ משתמשים ב־$1+\omega+\omega^2=0$ כדי להחליף סכום באיבר אחד.
+3. מפתרון ידוע $z_0$ מקבלים את השאר בכפל ב־$\omega$. עבור $n=4$ זה כפל ב־$i$.
+</Steps>
+
+## דוגמאות
+
+<Example title="פתרון אחד, בלי זווית יפה">
+$2+i$ פותר את $z^4=w$. יתר הפתרונות, בכפל חוזר ב־$i$: $-1+2i,\ -2-i,\ 1-2i$.
+
+$$
+\begin{aligned}
+w&=\big((2+i)^2\big)^2=(3+4i)^2\\[4pt]
+&=-7+24i
+\end{aligned}
+$$
+</Example>
+
+<Example title="מורידים חזקות">
+$\omega=\text{cis}\,72^\circ$, כלומר $\omega^5=1$. אז $\omega^{23}=\omega^3=\text{cis}\,216^\circ$.
+</Example>
+
+<Example title="ביטוי עם שורש שלישי">
+$\omega^3=1$ ו־$\omega\ne1$. חשבו את $(1+\omega)(1+\omega^2)$.
+
+<Reveal>
+מ־$1+\omega+\omega^2=0$ מקבלים $1+\omega=-\omega^2$ ו־$1+\omega^2=-\omega$.
+
+$$
+(-\omega^2)(-\omega)=\omega^3=1
+$$
+</Reveal>
+</Example>
+
+<Mistake>
+להשתמש ב־$1+\omega+\omega^2=0$ כאשר $\omega=1$, או כאשר $\omega$ אינו שורש **שלישי** של $1$. עבור $\omega$ חמישי הסכום שמתאפס כולל חמישה איברים.
+</Mistake>

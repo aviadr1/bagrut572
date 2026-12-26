@@ -1,0 +1,66 @@
+---
+title: "מצולע השורשים: צלע, היקף ושטח"
+summary: "הפתרונות הם קודקודי מצולע משוכלל החסום במעגל שרדיוסו $\\sqrt[n]{|w|}$."
+minutes: 6
+level: 2
+technique: "חלוקה ל־$n$ משולשים שווי שוקיים מהמרכז"
+goals:
+  - "לחשב צלע, היקף ושטח של מצולע השורשים"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשאחרי פתרון $z^n=w$ שואלים על הצורה שנוצרת.
+
+## הרעיון
+
+כל הפתרונות באותו מרחק $r=\sqrt[n]{|w|}$ מהראשית, ובין שכנים $\frac{360^\circ}n$. לכן, עבור $n\ge3$, הם קודקודי מצולע משוכלל. קווים מהמרכז מחלקים אותו ל־$n$ משולשים חופפים.
+
+<Plot x={[-2.5, 2.7]} y={[-2.4, 2.4]} width={300} alt="משושה משוכלל שמרכזו בראשית וחלוקה למשולשים" caption="משולש אחד מתוך שישה: שוקיים r, זווית ראש של 60 מעלות."
+  curves={[{ x: (t) => 2 * Math.cos(t), y: (t) => 2 * Math.sin(t), t: [0, 2 * Math.PI], dash: true }]}
+  segments={[0, 1, 2, 3, 4, 5].flatMap((k) => { const p = (j) => [2 * Math.cos((j * Math.PI) / 3 + 0.35), 2 * Math.sin((j * Math.PI) / 3 + 0.35)]; return [{ from: p(k), to: p(k + 1), color: 1 }, { from: [0, 0], to: p(k), color: 3, dash: k > 1 }]; })} />
+
+<Theorem title="מצולע משוכלל החסום במעגל שרדיוסו r">
+$$
+\begin{aligned}
+S&=\tfrac n2\,r^2\sin\tfrac{360^\circ}n\\[4pt]
+\text{צלע}&=2r\sin\tfrac{180^\circ}n
+\end{aligned}
+$$
+</Theorem>
+
+## השיטה
+
+<Steps>
+1. מוצאים $r=\sqrt[n]{|w|}$. הזווית של $w$ לא משפיעה על הגודל, רק על הסיבוב.
+2. שטח משולש אחד: $\frac12r^2\sin\frac{360^\circ}n$. כופלים ב־$n$.
+3. צלע: מורידים גובה, או משפט הקוסינוסים. היקף הוא $n$ צלעות.
+</Steps>
+
+## דוגמאות
+
+<Example title="משושה">
+$z^6=64$: $\ r=2$, הצלע $4\sin30^\circ=2$, והשטח
+
+$$
+S=\tfrac62\cdot4\cdot\sin60^\circ=6\sqrt3
+$$
+
+עבור $z^6=-64$ או $z^6=64i$ יתקבלו אותו שטח ואותה צלע. המשושה רק מסתובב.
+</Example>
+
+<Example title="מהשטח אל w">
+שטח הריבוע שקודקודיו הם פתרונות $z^4=w$ הוא $18$. מצאו את $|w|$.
+
+<Reveal>
+$S=\frac42r^2\sin90^\circ=2r^2=18$, ולכן $r=3$ ו־$|w|=r^4=81$.
+</Reveal>
+</Example>
+
+<Mistake>
+להציב בנוסחת השטח את $|w|$ במקום את $r$. הקודקודים נמצאים במרחק $\sqrt[n]{|w|}$ מהראשית.
+</Mistake>
