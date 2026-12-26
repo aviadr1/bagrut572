@@ -3,6 +3,8 @@
 /* The player scrolls by itself between steps; the browser's own correction races with it. */
 html:has(.gl-count) { overflow-anchor: none; }
 .gl :is(button, input, textarea) { scroll-margin-block: 9rem 1rem; } /* never under the sticky bars when reached with Tab */
+/* KaTeX puts tall transparent boxes in fractions, which would catch clicks meant for the option above. */
+.gl .katex { pointer-events: none; }
 .gl p { margin: 0; }
 .gl-kicker { font-family: var(--font-display); font-weight: 700; color: var(--accent); }
 .gl .gl-goal { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.4; margin-block: .15rem .5rem; text-wrap: balance; }
