@@ -39,7 +39,7 @@ describe('exp-log and growth exercises', () => {
 
 describe('mock exams', () => {
   it('follow the structure of the real exam', () => {
-    expect(MOCK_EXAMS.length).toBe(6);
+    expect(MOCK_EXAMS.length).toBe(7);
     for (const e of MOCK_EXAMS) {
       expect(e.questions.map((q) => q.chapter).join('')).toBe('אאאבב');
       for (const q of e.questions) {
@@ -52,7 +52,7 @@ describe('mock exams', () => {
     expect(MOCK_EXAMS.filter((e) => e.questions.some((q) => q.topic === 'complex-sequences')).length).toBeGreaterThanOrEqual(3);
   });
   const all = MOCK_EXAMS.flatMap((e) => e.questions);
-  it('have unique ids', () => expect(new Set(all.map((q) => q.id)).size).toBe(30));
+  it('have unique ids', () => expect(new Set(all.map((q) => q.id)).size).toBe(35));
   it('have figures that can be drawn', () => expect(all.flatMap((q) => [q, ...q.parts].flatMap((x) => (x.figure ? figureProblems(x.figure).map((m) => `${q.id}: ${m}`) : [])))).toEqual([]));
   it.each(all.map((q) => [q.id, q] as const))('%s', (_, q) => checkExercise(q));
 });

@@ -174,6 +174,31 @@ f6b = log(x**2 + 3) - x / 2; cr6 = solve(diff(f6b, x), x); xmin6 = [v for v in c
 infl6 = [v for v in solve(diff(f6b, x, 2), x) if v > 0][0]
 E['mock-6-q5'] = [Open([all(v**2 + 3 > 0 for v in (-10, 0, 10))]), xmin6, area(diff(f6b, x), 1, 3), infl6,
   Choice([all((N(diff(f6b, x).subs(x, v)) > 0) == (1 < v < 3) for v in (-2, 0, 1.5, 2, 2.9, 4)), False, False, False])]
+
+# ---- exam 7
+b2_7 = solve(Q(9, 25) + Q(32, 10)**2 / s - 1, s)[0]
+ell7 = x**2 / 25 + y**2 / b2_7 - 1; c7 = sqrt(25 - b2_7); r7 = Abs(4 * 5) / sqrt(16 + 9)
+E['mock-7-q1'] = [b2_7, 2 * c7, Open([sample(ell7, (x - Q(3, 2))**2 / Q(25, 4) + y**2 / 4 - 1, lambda a, b: ((a + c7) / 2, b / 2), [-4, -1, 0, 3])]),
+  r7, 2 * (sqrt(25 - r7**2) * r7 / 2)]
+A7, B7, C7, D7 = pt(0, 0, 0), pt(4, 0, 0), pt(4, 6, 0), pt(0, 6, 0)
+Bp7, Cp7 = pt(4, 0, 3), pt(4, 6, 3); M7 = (Bp7 + Cp7) / 2; n7 = (Bp7 - A7).cross(D7 - A7)
+E['mock-7-q2'] = [Open([M7 == B7 + (D7 - A7) / 2 + pt(0, 0, 3)]),
+  Open([n7.dot(P - A7) == 0 for P in (A7, Bp7, D7)] + [3 * P[0] - 4 * P[2] == 0 for P in (A7, Bp7, D7)]),
+  Open([n7.dot(M7 - A7) == 0]), Abs((B7 - A7).dot(n7)) / n7.norm(), line_plane(C7 - A7, n7)]
+a1_7 = 4 * (cos(pi / 4) + I_ * sin(pi / 4)); r3_7 = roots_of(Q(1, 8), 3)
+q7 = [z for z in r3_7 if 0 < arg(N(z)) < pi][0]
+E['mock-7-q3'] = [Open([re(a1_7) * re(1 / a1_7) + im(a1_7) * im(1 / a1_7) == 0]),
+  shoelace([N(z, 25) for z in (a1_7, 1 / a1_7, -a1_7, -1 / a1_7)]), q7,
+  nsimplify(sum(Abs(N(a1_7 * q7**(j - 1), 30)) for j in range(1, 120)), rational=True, tolerance=1e-12),
+  sum(shoelace([Integer(0), N(a1_7 * q7**(j - 1), 25), N(a1_7 * q7**j, 25)]) for j in range(1, 120))]
+f7a = x**2 * (log(x) - 1); xm7 = solve(diff(f7a, x), x)[0]; g7a = 1 / f7a
+E['mock-7-q4'] = [Choice([True, False, False, False]), xm7, [v for v in solve(f7a, x) if v > 0][0],
+  g7a.subs(x, xm7), nsolve(Integral(diff(f7a, x), (x, xm7, s)) - E / 2, 2.7, prec=30)]
+f7b = exp(2 * x) - 5 * exp(x) + 2 * x; cr7 = solve(diff(f7b, x), x)
+mx7 = [v for v in cr7 if diff(f7b, x, 2).subs(x, v) < 0][0]
+E['mock-7-q5'] = [Choice([True, False, False, False]), mx7, solve(diff(f7b, x, 2), x)[0],
+  area(diff(f7b, x), min(cr7, key=N), max(cr7, key=N)),
+  Choice([False, all((N(diff(f7b, x).subs(x, v)) > 0) == (v < -log(2) or v > log(2)) for v in (-2, -1, 0, 0.5, 1, 2)), False, False])]
 for i, w in E.items():
     assert None not in w, f'{i}: a consistency condition failed at part {w.index(None) + 1}'
 exams = load('src/data/mock-exams.ts', 'MOCK_EXAMS')
