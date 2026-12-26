@@ -60,3 +60,9 @@ d = x**2 - ln(x); eq(at(d, 1), 1); near(at(d, 2), 3.31); near(at(d, .1), 2.31); 
 eq(expand((exp(x) - 1)**2 + 2), exp(2*x) - 2*exp(x) + 3); near(exp(-1) - 1, -.63); near(exp(-2) - 1 + 2, 1.14)
 T = tangent(exp(-x), t); eq(T.subs(x, t + 1), 0); S = (x + 1)**2*exp(-x)/2; eq(T.subs(x, 0)*(t + 1)/2, at(S, t)); eq(D(S), exp(-x)*(x + 1)*(1 - x)/2); near(at(S, 1), .736, .001); eq(at(S, 0), R(1, 2)); near(at(S, 2), .609, .001)
 print('exp-log 05-06: ok')
+# added examples and the figure of f and ln f
+near(2/E + 1, 1.74); prim(-3*ln(5 - x), 3/(5 - x)); prim((exp(x) + 1)**4/4, exp(x)*(exp(x) + 1)**3); prim((x**2*ln(x) - x**2/2)/2, x*ln(x)); eq(I(x*ln(x), 1, E), (E**2 + 1)/4); near((E**2 + 1)/4, 2.10)
+eq(D(x*exp(2*x)/2), x*exp(2*x) + exp(2*x)/2); eq(ln((-E**2)**2), 4)
+f = (x**2 - 3)*exp(-x); eq(at(f, sqrt(3)), 0); eq(at(f, -sqrt(3)), 0); assert at(f, 0) < 0 and turns(ln(f), 3) == '+-' and N(at(ln(f), 1.7321)) < -9 and N(at(ln(f), -1.7321)) < -6
+D2 = (1 - x)*exp(-x); assert at(D2, .5) > 0 and at(D(D2), .5) < 0  # the simulation: f' falls while f still rises
+print('exp-log additions: ok')

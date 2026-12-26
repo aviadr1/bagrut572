@@ -11,6 +11,7 @@ import '../styles/global.css';
 import Hud from '../components/site/Hud.astro';
 import FocusToggle from '../components/site/FocusToggle.astro';
 import Mark from '../components/site/Mark.astro';
+import { plainMath } from '../lib/plain-math';
 
 interface Props {
   title: string; description?: string;
@@ -31,8 +32,9 @@ const NAV = [
 ];
 const path = Astro.url.pathname;
 const current = (href: string) => (href === '/#topics' ? /^\/(topics|lessons)\//.test(path) : path.startsWith(href));
-const fullTitle = path === '/' ? title : `${title} | שאלון 572`;
-const plain = description.replace(/\$/g, '').replace(/\\(text|underline|overline)\{([^}]*)\}/g, '$2').replace(/\\/g, '');
+const heading = plainMath(title);
+const fullTitle = path === '/' ? heading : `${heading} | שאלון 572`;
+const plain = plainMath(description);
 // Karantina is drawn small on its body; size-adjust brings it to the size of the text face.
 // Its 8 reads as 0, so the digits come from Barlow Condensed (OFL, src/assets/barlow-OFL.txt), sized to match.
 const faces = [[displayFont, 'U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F'], [displayLatin, 'U+0000-002F,U+003A-00FF,U+2000-206F,U+2212']]
@@ -103,8 +105,8 @@ const url = new URL(path, Astro.site);
       {crumbs && (
         <nav class="crumbs" aria-label="מיקום באתר"><ol>
           <li><a href="/">בית</a></li>
-          {crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
-          <li aria-current="page">{title}</li>
+          {crumbs.map((c) => <li><a href={c.href}>{plainMath(c.label)}</a></li>)}
+          <li aria-current="page">{heading}</li>
         </ol></nav>
       )}
       <slot />
