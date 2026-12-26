@@ -80,6 +80,7 @@ function PartView({ part, index, multi, solved, report }: { part: Part; index: n
         {part.solution.slice(0, steps).map((s, i) => <li key={i} tabIndex={-1}><MathText className="ex-scroll" text={s} /></li>)}
         {steps === total && part.answer.kind !== 'open' && <li className="ex-final"><strong>תשובה: </strong><MathText text={part.answer.kind === 'choice' ? part.answer.options[part.answer.correct] : shown(part.answer.display)} /></li>}
       </ol>}
+      {steps === total && part.solutionFigure && <Figure figure={part.solutionFigure} />}
       <div className="ex-actions">
         {hints < all.length && <button type="button" className="btn" onClick={hint}>{hints ? 'עוד רמז' : 'רמז'}{all.length > 1 && ` (${hints + 1} מתוך ${all.length})`}</button>}
         {steps < total && total > 1 && <button type="button" className="btn" onClick={() => reveal(steps + 1)}>{steps ? 'הצעד הבא' : 'צעד ראשון'}</button>}
