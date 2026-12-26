@@ -360,6 +360,12 @@ c.ok("U32", V(2, 1, -1) + V(3, -2, 4) / 4 == V(R(11, 4), R(1, 2), 0)); c.ok("U33
 c.ok("U34", V(3, 1, 4).dot(V(2, 0, -1)) == 2); c.ok("U35", dirs(V(1, -1, 2), (1, 1, 0), (0, 2, 1)) and V(1, -1, 2).dot(V(2, 0, 1)) == 4)
 c.ok("U36 par", dirs(V(3, -1, -1), (1, 1, 2), (1, 3, 0)) and V(3, -1, -1).dot(V(1, 0, 1)) == 2 == V(3, -1, -1).dot(V(2, 3, 1)))
 c.ok("U36 box", dirs(V(1, 1, -3), (-3, 3, 0), (3, 3, 2))); c.close("U37 BC'", (V(2, 2 * sqrt(3), 3) - V(5, 0, 0)).norm(), sqrt(30))
+c.ok("U31 opening", (V(4, 6, 13) - V(1, 2, 1)).norm() == 13 and V(1, 2, 2).dot(V(3, 0, 1)) == 5)
+c.ok("U33 opening", V(1, 0, 2) + 2 * V(1, 1, 0) + V(0, 3, -2) == V(3, 5, 0))
+c.ok("U34 opening", V(1, 2, 2).dot(V(3, 0, 1) - V(1, 1, 1)) == 0 and V(1, 2, 2).dot(V(2, 2, 2) - V(1, 1, 1)) == 5 and V(1, 2, 2).dot(V(1, 1, 1)) == 5)
+c.ok("U35 opening", all(V(1, -1, 2).dot(p_) == 4 for p_ in (V(3, 1, 1), V(2, 0, 1), V(2, 2, 2))))
+B_, D_, C_ = V(5, 0, 0), V(R(7, 5), R(24, 5), 0), V(R(32, 5), R(24, 5), 0)
+c.ok("U37 opening", D_.norm() == 5 and C_.norm() == 8 and (B_ - D_).norm() == 6 and B_ + D_ == C_)
 # ========== end 3 ==========
 # ========== lesson 4 units ==========
 L_ = lambda P, d, x_: V(*P) + x_ * V(*d)
@@ -413,6 +419,11 @@ c.close("U46", aang(P3(V(0, 0, 4), V(2, 2, 0), V(-2, 2, 0)), w), 63.4, .05); c.c
 c.close("U47 pyr", aang(P3(V(0, 0, 3 * sqrt(3)), V(3, -3, 0), V(3, 3, 0)), w), 60)
 A_, B_, C_, D_, S_ = O3, V(2, 0, 0), V(2, 4, 0), V(0, 4, 0), V(0, 0, 2); M_ = (S_ + D_) / 2; n = P3(A_, C_, M_)
 c.ok("U48", rel(A_, M_, S_, C_ - S_)[3] and par(n, V(2, -1, 2)) and (B_ - S_).dot(n) == 0 and B_.dot(n) != 0); c.close("U48 angle", aang(n, w), 48.2, .05)
+c.ok("U41 points", V(1, 1, 0) + 2 * V(1, 2, 1) == V(3, 5, 2) == V(4, 1, 3) + V(-1, 4, -1))
+c.ok("U43 opening", all(sum(p_) == 6 and p_[0] == p_[1] for p_ in (V(2, 2, 2), V(3, 3, 0))) and V(1, 1, -2).dot(V(1, 1, 1)) == V(1, 1, -2).dot(V(1, -1, 0)) == 0)
+c.close("U44 opening", acos(-1 / sqrt(2)) * 180 / pi, 135); c.close("U45 opening", asin(R(3, 5)) * 180 / pi, 36.86989764584402); c.close("U46 roof", acos(1 / sqrt(2)) * 180 / pi, 45)
+c.ok("U47 opening", V(3, 4, 5).dot(V(0, 0, 1)) / V(3, 4, 5).norm() == sqrt(2) / 2)
+c.ok("U47 triangle", (V(0, 0, 2) - V(2, 0, 0)).norm() == (V(2, 2, 2) - V(2, 0, 0)).norm() == (V(2, 2, 2) - V(0, 0, 2)).norm())
 # ========== end 4 ==========
 # ========== lesson 5 units ==========
 plq = lambda p_: (V(*p_[:3]), p_[3])
@@ -459,5 +470,10 @@ c.close("U56", dist(O3, P3(V(2, 0, 0), V(0, 2, 0), w), -V(2, 0, 0).dot(P3(V(2, 0
 c.ok("U57 A", all(V(4, 2, 0).dot(V(*n_)) == e for n_, e in (((1, -2, 1), 0), ((1, 1, 1), 6))) and all(P_.dot(V(1, -2, 1)) == 0 for P_ in (O3, V(0, 2, 4))) and all(P_.dot(V(1, 1, 1)) == 6 for P_ in (V(0, 6, 0), V(0, 2, 4))))
 c.ok("U57 S", ftpl(V(5, 3, 4), (2, 1, 2, -3)) == V(1, 1, 0)); c.close("U57 h", dpl((5, 3, 4), (2, 1, 2, -3)), 6)
 c.close("U58a", dpl((0, 0, 0), (1, 1, 2, -2)), sqrt(6) / 3); c.close("U58b", skew(O3, w, V(2, 0, 0), V(-2, 2, 0)), sqrt(2)); c.close("U58c", dpl((2, 0, 1), (1, 1, 2, -2)), sqrt(6) / 3); c.close("U58d", pl(O3, w, V(2, 0, -1)), 2 * sqrt(5) / 5)
+f_ = lambda p_: p_[0] + 2 * p_[1] + 2 * p_[2] - 9
+c.ok("U51 opening", f_(V(3, 4, 5)) == 12 and f_(V(9, 0, 0)) == f_(V(1, 2, 2)) == 0 and V(1, 2, 2).dot(V(3, 4, 5) - V(9, 0, 0)) == V(1, 2, 2).dot(V(3, 4, 5) - V(1, 2, 2)) == 12)
+c.ok("U52 opening", f_(V(2, 3, 5)) == 9 and f_(V(1, 1, 3)) == 0 and 2 * V(1, 1, 3) - V(2, 3, 5) == V(0, -1, 1) and f_(V(0, -1, 1)) == -9)
+c.ok("U53 check", V(-3, 1, -2).norm() == sqrt(14)); c.ok("U55 check", V(2, -2, 1).dot(V(5, 0, -1)) == 9 == V(2, -2, 1).dot(V(4, 0, 1)))
+c.ok("U57 dir", V(1, 0, -1).dot(V(1, -2, 1)) == V(1, 0, -1).dot(V(1, 1, 1)) == 0)
 # ========== end 5 ==========
 c.done()

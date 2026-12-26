@@ -1,4 +1,4 @@
-import type { Answer, Exercise, Part } from '../types';
+import type { Answer, Exercise, Part, SolidFigure } from '../types';
 const r = String.raw;
 const A = { linear: 'vectors/01-geometric-vectors', dot: 'vectors/02-dot-product', planes: 'vectors/03-lines-and-planes', angles: 'vectors/04-relations-and-angles', dist: 'vectors/05-distances' };
 /** Units by number: first digit lesson, second digit unit. Exercise number = unit, then 01.. practice or 51.. quiz. */
@@ -877,4 +877,45 @@ const exercises: Exercise[] = [
   Q(5853, 3, 'מישורים מקבילים בקובייה', r`מקצוע הקובייה $ABCDA'B'C'D'$ הוא $\sqrt{3}$. חשבו את המרחק בין המישורים המקבילים $BDA'$ ו־$CB'D'$.`, num(1), [r`המישורים: $x+y+z-\sqrt{3}=0$ ו־$x+y+z-2\sqrt{3}=0$.`, r`$\frac{\sqrt{3}}{\sqrt{3}}=1$, שליש מאלכסון הקובייה.`]),
   // ---------- end of lesson 5 units ----------
 ];
-export default exercises;
+
+// ---------- drawings, by exercise number ----------
+type V3 = [number, number, number];
+type Pts = SolidFigure['points'];
+/** Point at fraction k of the way from a to b (k > 1 is past b). */
+const at = (a: V3, b: V3, k = 0.5): V3 => [a[0] + k * (b[0] - a[0]), a[1] + k * (b[1] - a[1]), a[2] + k * (b[2] - a[2])];
+const prismFaces = [['A', 'B', 'C'], ["A'", "B'", "C'"], ['A', 'B', "B'", "A'"], ['B', 'C', "C'", "B'"], ['C', 'A', "A'", "C'"]];
+const pyramidFaces = [['A', 'B', 'C', 'D'], ['S', 'A', 'B'], ['S', 'B', 'C'], ['S', 'C', 'D'], ['S', 'D', 'A']];
+const tetraFaces = [['A', 'B', 'C'], ['S', 'A', 'B'], ['S', 'B', 'C'], ['S', 'C', 'A']];
+const up = ([x, y, z]: V3, h: number): V3 => [x, y, z + h];
+const prismPts = (A: V3, B: V3, C: V3, h: number) => ({ A, B, C, "A'": up(A, h), "B'": up(B, h), "C'": up(C, h) });
+const s = (from: string, to: string, color: 1 | 2 | 3 | 4 | 5, dash?: boolean) => ({ from, to, color, ...(dash ? { dash } : {}) });
+const solid = (alt: string, points: Pts, faces: string[][], rest: Partial<SolidFigure> = {}): SolidFigure => ({ kind: 'solid', alt, points, faces, ...rest });
+const drawings = (): Record<string, SolidFigure> => {
+  const p1 = prismPts([0, 0, 0], [3, 0, 0], [0.6, 3.6, 0], 3), N1 = at(p1.B, p1["B'"], 1 / 3);
+  const q = { A: [0, 0, 0] as V3, B: [3.4, 0, 0] as V3, C: [4, 3.6, 0] as V3, D: [0.6, 3.6, 0] as V3, S: [1.6, 1.2, 3.6] as V3 };
+  const w = { S: [1.2, 1.8, 3.6] as V3, A: [0, 0, 0] as V3, B: [3.4, 1.2, 0] as V3, C: [0.4, 4, 0] as V3 };
+  const wM = at(w.B, w.C), wK = at(w.S, w.A, 2 / 3), wT = at(wK, wM), G = at(w.A, wM, 2 / 3);
+  const tr = { A: [0, 0, 0] as V3, B: [0, 4.8, 0] as V3, C: [0, 1.2, 3.6] as V3 }, trD = at(tr.A, tr.B, 0.75);
+  const p6 = prismPts([0, 0, 0], [2, 0, 0], [1, Math.sqrt(3), 0], Math.SQRT2);
+  const p8 = prismPts([0, 0, 0], [2, 0, 0], [0, 4, 0], 4);
+  const p4 = prismPts([0, Math.sqrt(3), 0], [1, 0, 0], [-1, 0, 0], 3);
+  const box = { A: [0, 0, 0] as V3, B: [3, 0, 0] as V3, C: [3, 4, 0] as V3, D: [0, 4, 0] as V3, "A'": [0, 0, 2.6] as V3, "B'": [3, 0, 2.6] as V3, "C'": [3, 4, 2.6] as V3, "D'": [0, 4, 2.6] as V3 };
+  return {
+    1502: solid('משולש ABC עם הקטעים CD ו-BM שנחתכים בנקודה P', { ...tr, M: at(tr.A, tr.C), D: trD, P: at(tr.C, trD, 0.8) }, [['A', 'B', 'C']], { segments: [s('C', 'D', 1), s('B', 'M', 2)], dots: ['M', 'D', 'P'], az: 0, el: 0 }),
+    1701: solid("מנסרה משולשת. הישרים C'N ו-A'N נמשכים עד מישור הבסיס בנקודות F ו-G", { ...p1, N: N1, F: at(p1["C'"], N1, 1.5), G: at(p1["A'"], N1, 1.5) }, prismFaces, { segments: [s("C'", 'F', 1), s("A'", 'G', 2), s('B', 'F', 3, true), s('B', 'G', 3, true)], dots: ['N', 'F', 'G'] }),
+    1702: solid('פירמידה שבסיסה מקבילית והחתך AKML', { ...q, M: at(q.S, q.C), K: at(q.S, q.B, 2 / 3), L: at(q.S, q.D, 2 / 3) }, pyramidFaces, { shade: [{ of: ['A', 'K', 'M', 'L'], color: 3 }], segments: [s('A', 'M', 2), s('K', 'L', 1), s('B', 'D', 1, true)], dots: ['K', 'L', 'M'] }),
+    1703: solid('פירמידה משולשת, הקטע KM והישר ST שפוגש את הבסיס בנקודה Q', { ...w, M: wM, K: wK, T: wT, Q: at(w.S, wT, 1.2) }, tetraFaces, { segments: [s('K', 'M', 1), s('S', 'Q', 2)], dots: ['K', 'M', 'T', 'Q'], az: 8, el: 20 }),
+    1751: solid("תיבה עם החץ מ-D אל M, אמצע A'B'", { ...box, M: at(box["A'"], box["B'"]) }, [['A', 'B', 'C', 'D'], ["A'", "B'", "C'", "D'"], ['A', 'B', "B'", "A'"], ['B', 'C', "C'", "B'"], ['C', 'D', "D'", "C'"], ['D', 'A', "A'", "D'"]], { segments: [{ from: 'D', to: 'M', color: 2, arrow: true }], dots: ['M'] }),
+    1753: solid('פירמידה משולשת, המישור דרך אמצעי המקצועות הצדדיים והקטע SG', { ...w, G, _k: at(w.S, w.A), _l: at(w.S, w.B), _n: at(w.S, w.C), P: at(w.S, G) }, tetraFaces, { shade: [{ of: ['_k', '_l', '_n'], color: 3 }], segments: [s('_k', '_l', 3), s('_l', '_n', 3), s('_n', '_k', 3), s('S', 'G', 2)], dots: ['P', 'G'], az: 8, el: 20 }),
+    2601: solid("מנסרה ישרה שבסיסה שווה צלעות, עם אלכסוני הפאות AB' ו-BC'", p6, prismFaces, { segments: [s('A', "B'", 1), s('B', "C'", 2)] }),
+    2602: solid('פירמידה SABC והנקודה M אמצע AB', { S: [0, 0, 0], A: [2, 0, 0], B: [0, 2, 0], C: [1.5, 1.5, Math.sqrt(4.5)], M: [1, 1, 0] }, tetraFaces, { segments: [s('S', 'M', 1), s('S', 'C', 2)], dots: ['M'], az: -35, el: 22 }),
+    2603: solid('פירמידה שבסיסה מעוין והמקצוע SA מאונך לבסיס', { A: [0, 0, 0], B: [4, 0, 0], C: [6, 2 * Math.sqrt(3), 0], D: [2, 2 * Math.sqrt(3), 0], S: [0, 0, 4] }, pyramidFaces, { segments: [s('A', 'C', 1, true), s('B', 'D', 2, true)], az: 50, el: 24 }),
+    3801: solid('מנסרה ישרה עם המישור AMN', { ...p8, M: at(p8.B, p8["B'"]), N: at(p8.C, p8["C'"], 0.25) }, prismFaces, { shade: [{ of: ['A', 'M', 'N'], color: 3 }], segments: [s('A', 'M', 3), s('M', 'N', 3), s('N', 'A', 3)], dots: ['M', 'N'], az: 40, el: 22 }),
+    3802: solid('פירמידה שבסיסה מעוין, הגובה SO והנקודה M אמצע SC', { O: [0, 0, 0], A: [6, 0, 0], B: [0, 4, 0], C: [-6, 0, 0], D: [0, -4, 0], S: [0, 0, 6], M: [-3, 0, 3] }, pyramidFaces, { segments: [s('S', 'O', 1, true)], dots: ['O', 'M'], az: 60, el: 22 }),
+    4801: solid('פירמידה שבסיסה מלבן, SA מאונך לבסיס ו-M אמצע SB', { A: [0, 0, 0], B: [2, 0, 0], C: [2, 1, 0], D: [0, 1, 0], S: [0, 0, 2], M: [1, 0, 1] }, pyramidFaces, { dots: ['M'], az: 50, el: 22 }),
+    4803: solid("מנסרה ישרה שבסיסה שווה צלעות, המישור A'BC והקטע AM", { ...p4, M: [0, 0, 0] }, prismFaces, { shade: [{ of: ["A'", 'B', 'C'], color: 3 }], segments: [s('A', 'M', 1, true), s("A'", 'M', 2)], dots: ['M'], az: 25, el: 20 }),
+    5801: solid('פירמידה שבסיסה מלבן, SA מאונך לבסיס ו-M אמצע SB', { A: [0, 0, 0], B: [2, 0, 0], C: [2, 3, 0], D: [0, 3, 0], S: [0, 0, 4], M: [1, 0, 2] }, pyramidFaces, { shade: [{ of: ['S', 'C', 'D'], color: 3 }], dots: ['M'], az: 50, el: 22 }),
+  };
+};
+const figures = drawings();
+export default exercises.map((e): Exercise => { const f = figures[e.id.slice(8)]; return f ? { ...e, figure: f } : e; });

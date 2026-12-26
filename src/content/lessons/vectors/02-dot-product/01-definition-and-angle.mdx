@@ -16,8 +16,6 @@ import Reveal from '../../../../components/lesson/Reveal.astro';
 import Solid from '../../../../components/figures/Solid.astro';
 import DotProduct from '../../../../components/sims/DotProduct';
 
-## מקרה פתיחה: כמה מההליכה הייתה מזרחה?
-
 $\underline{u}$ מצביע מזרחה ואורכו $5$. $\underline{v}$ אורכו $4$, והזווית בינו ובין $\underline{u}$ היא $60^\circ$. מי שהולך לאורך $\underline{v}$, כמה הוא מתקדם **מזרחה**?
 
 <Solid points={{O:[0,0,0],_U:[0,5,0],_V:[0,2,3.464],H:[0,2,0]}} segments={[{from:'O',to:'_U',label:'u',arrow:true,color:1},{from:'O',to:'_V',label:'v',arrow:true,color:3},{from:'_V',to:'H',color:4,dash:true},{from:'O',to:'H',color:2}]} dots={['H']} angles={[{at:'H',from:'_V',to:'_U',right:true},{at:'O',from:'_U',to:'_V',label:'60°'}]} az={0} el={0} width={340} alt="וקטור v, הזווית בינו ובין u היא 60 מעלות, והאנך מקצה v אל u" caption="OH הוא החלק של v שהולך בכיוון של u. אורכו כאן 2." />
@@ -58,9 +56,7 @@ $$
 
 לכן פותחים סוגריים כמו באלגברה. גם הסדר לא משנה, כי $|\underline{u}||\underline{v}|\cos\alpha$ נראה אותו דבר משני הצדדים. ומכפלה של וקטור בעצמו היא $\underline{u}\cdot\underline{u}=|\underline{u}|^2$, כי הזווית היא $0^\circ$.
 
-## מתי משתמשים
-
-כשבשאלה יש אורכים וזוויות, או כשמבקשים זווית בין שני קטעים.
+**באילו שאלות זה מופיע?** כשבשאלה יש אורכים וזוויות, או כשמבקשים זווית בין שני קטעים.
 
 <Steps title="למצוא זווית">
 

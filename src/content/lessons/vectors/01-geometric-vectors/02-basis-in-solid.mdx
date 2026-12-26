@@ -18,8 +18,6 @@ export const boxF = [['A','B','C','D'], ["A'","B'","C'","D'"], ['A','B',"B'","A'
 export const prism = { A: [0,0,0], B: [3,0,0], C: [0.6,3.6,0], "A'": [0,0,3], "B'": [3,0,3], "C'": [0.6,3.6,3] };
 export const prismF = [['A','B','C'], ["A'","B'","C'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','A',"A'","C'"]];
 
-## מקרה פתיחה: 56 חצים, שלוש אותיות
-
 בתיבה יש $8$ קודקודים. אפשר למתוח ביניהם $8\cdot7=56$ חצים. האם צריך $56$ סימונים?
 
 <Solid points={box} faces={boxF} segments={[{from:'A',to:'B',label:'u',arrow:true,color:1},{from:'A',to:'D',label:'v',arrow:true,color:3},{from:'A',to:"A'",label:'w',arrow:true,color:2}]} alt="תיבה עם שלושה וקטורים שיוצאים מהקודקוד A" caption="כל מקצוע בתיבה שווה לאחד משלושת החצים שיוצאים מ־A." />
@@ -38,9 +36,7 @@ $$
 
 מה שחשוב הוא ששלושת הווקטורים **אינם במישור אחד**. הם לא חייבים להיות מאונכים או שווים באורכם. לכן אותה שיטה עובדת גם במנסרה ובפירמידה.
 
-## מתי משתמשים
-
-זה הסעיף הראשון כמעט בכל שאלת וקטורים: "הביעו באמצעות $\underline{u},\underline{v},\underline{w}$". שלושה וקטורים שאינם במישור אחד מספיקים לכל הגוף. הביטוי $x\underline{u}+y\underline{v}+z\underline{w}$ נקרא **צירוף לינארי**.
+**באילו שאלות זה מופיע?** זה הסעיף הראשון כמעט בכל שאלת וקטורים: "הביעו באמצעות $\underline{u},\underline{v},\underline{w}$". שלושה וקטורים שאינם במישור אחד מספיקים לכל הגוף. הביטוי $x\underline{u}+y\underline{v}+z\underline{w}$ נקרא **צירוף לינארי**.
 
 המסלול שבחרתם אינו משנה את התשובה. כל מסלול מ־$A$ ל־$C'$ מסתיים באותה נקודה, ולכן אחרי כינוס איברים מתקבל אותו ביטוי. זו גם דרך טובה לבדוק את עצמכם.
 
@@ -84,7 +80,14 @@ $$
 
 <Reveal>
 
-$\overrightarrow{B'C}=\overrightarrow{B'B}+\overrightarrow{BA}+\overrightarrow{AC}=-\underline{w}-\underline{u}+\underline{v}$. שימו לב ש־$BC$ אינו אחד מהווקטורים הנתונים: $\overrightarrow{BC}=\underline{v}-\underline{u}$.
+$$
+\begin{aligned}
+\overrightarrow{B'C}&=\overrightarrow{B'B}+\overrightarrow{BA}+\overrightarrow{AC}\\
+&=-\underline{w}-\underline{u}+\underline{v}
+\end{aligned}
+$$
+
+שימו לב ש־$BC$ אינו אחד מהווקטורים הנתונים: $\overrightarrow{BC}=\underline{v}-\underline{u}$.
 
 </Reveal>
 </Example>
