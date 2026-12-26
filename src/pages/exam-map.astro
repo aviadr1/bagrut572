@@ -17,6 +17,16 @@ const topics = TOPICS.map((t) => ({
 const totals = codes.map((c) => EXAM_MAP.filter((s) => s.exam === c).length);
 const max = Math.max(...topics.map((t) => t.per.reduce((a, b) => a + b, 0)));
 
+// The newest sittings are open, the rest are folded by year.
+const LATEST = 3;
+const time = (s: (typeof EXAM_MAP)[number]) => s.year * 2 + (s.season === 'summer' ? 1 : 0);
+const sorted = [...EXAM_MAP].sort((a, b) => time(b) - time(a)); // stable: keeps the order of moeds
+const older = sorted.slice(LATEST);
+const groups = [
+  { title: 'המועדים האחרונים', list: sorted.slice(0, LATEST), open: true },
+  ...[...new Set(older.map((s) => s.year))].map((y) => ({ title: String(y), list: older.filter((s) => s.year === y), open: false })),
+];
+
 const WORDS = ['מקום גאומטרי', 'משיק', 'פרמטר', 'שטח', 'נפח', 'זווית', 'מרחק', 'שורשים', 'סדרה', 'אסימפטוט', 'גרף הנגזרת', 'הופכית', 'תחום', 'ln'];
 const all = EXAM_MAP.flatMap((s) => s.questions.map((q) => q.skills.join(' | ')));
 const words = WORDS.map((w) => ({ w, n: all.filter((x) => x.includes(w)).length })).filter((x) => x.n > 1).sort((a, b) => b.n - a.n);
@@ -33,7 +43,7 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
     <table class="freq">
       <thead><tr><th scope="col">נושא</th>{codes.map((c) => <th scope="col">{c}</th>)}<td></td></tr></thead>
       <tbody>{topics.map((t) => (
-        <tr><th scope="row"><a href={`/topics/${t.id}/`}>{t.title}</a></th>
+        <tr data-topic={t.id}><th scope="row"><a href={`/topics/${t.id}/`}>{t.title}</a></th>
           {t.per.map((n, i) => <td class="num">{n} מתוך {totals[i]}</td>)}
           <td class="bar" aria-hidden="true"><span style={`inline-size:${(100 * t.per.reduce((a, b) => a + b, 0)) / max}%`}></span></td></tr>
       ))}</tbody>
@@ -50,9 +60,12 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
     </div>
     <p id="count" role="status" class="muted"></p>
   </div>
-  <table class="map">
+  {groups.map((g) => (
+  <details class="year" open={g.open} data-group>
+    <summary>{g.title} <span class="muted" data-n>{g.list.length === 1 ? 'מועד אחד' : `${g.list.length} מועדים`}</span></summary>
+    <table class="map">
     <thead><tr><th scope="col">מועד</th>{NUMBERS.map((n) => <th scope="col">שאלה {n}</th>)}</tr></thead>
-    <tbody>{EXAM_MAP.map((s) => (
+    <tbody>{g.list.map((s) => (
       <tr data-code={s.exam}>
         <th scope="row">{label(s)}<span class="code">שאלון {s.exam}</span><a href={s.url} target="_blank" rel="noopener" aria-label={`השאלון הרשמי, ${s.exam} ${label(s)}`}>לשאלון</a></th>
         {s.questions.map((q) => (
@@ -60,7 +73,9 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
         ))}
       </tr>
     ))}</tbody>
-  </table>
+    </table>
+  </details>
+  ))}
   <p id="none" class="card" hidden>לא נמצאו שאלות. נסו מילה אחרת.</p>
 
   <section class="patterns">
@@ -76,12 +91,15 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
   .freq { width: 100%; max-width: 48rem; }
   .freq td.num { white-space: nowrap; }
   .bar { width: 30%; }
-  .bar span { display: block; height: .75rem; background: var(--accent); }
+  .bar span { display: block; height: 1rem; border-radius: var(--radius-s); background: var(--topic); }
   .tools { margin-block: 1rem; display: grid; gap: .75rem; }
   .tools[hidden] { display: none; }
   .tools input { flex: 1 1 14rem; max-width: 24rem; }
   #count { margin: 0; min-height: 1.6em; }
-  .map { width: 100%; font-size: .9375rem; line-height: 1.5; }
+  .year { border-top: 1px solid var(--line); }
+  .year > summary { cursor: pointer; padding-block: .75rem; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
+  .year > summary .muted { margin-inline-start: .5rem; font: 400 .9375rem var(--font-text); }
+  .map { width: 100%; table-layout: fixed; font-size: .9375rem; line-height: 1.5; }
   .map th, .map td { vertical-align: top; padding: .75rem .6rem; }
   .map tbody th { width: 9rem; }
   .map tbody th a { display: block; font-weight: 400; }
@@ -95,7 +113,6 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
   .patterns { max-width: 48rem; }
   .patterns details { border-top: 1px solid var(--line); padding-block: .75rem; }
   .patterns summary { cursor: pointer; font-weight: 600; }
-  .chip[aria-pressed='true']:hover { background: var(--accent); }
   @media (max-width: 40rem) { .bar, .freq thead td { display: none; } .freq th, .freq td { padding-inline: .35rem; } }
   @media (max-width: 60rem) {
     .map thead { display: none; }
@@ -112,6 +129,8 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
   const words = [...document.querySelectorAll<HTMLButtonElement>('[data-word]')];
   const codes = [...document.querySelectorAll<HTMLButtonElement>('button[data-code]')];
   const rows = [...document.querySelectorAll<HTMLElement>('.map tr[data-code]')];
+  const groups = [...document.querySelectorAll<HTMLDetailsElement>('[data-group]')].map((el) => ({ el, open: el.open }));
+  let searching = false;
   let code = '';
   const apply = () => {
     const q = input.value.trim().replace(/\s+/g, ' ').toLowerCase();
@@ -131,6 +150,15 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
       r.hidden = (!!code && r.dataset.code !== code) || !hits;
       if (!r.hidden) { papers++; questions += hits; }
     });
+    // A search opens every year that has a result; clearing it brings back what was open before.
+    groups.forEach((g) => {
+      const n = [...g.el.querySelectorAll<HTMLElement>('tr[data-code]')].filter((r) => !r.hidden).length;
+      g.el.hidden = !n;
+      g.el.querySelector('[data-n]')!.textContent = n === 1 ? 'מועד אחד' : `${n} מועדים`;
+      if (q && !searching) g.open = g.el.open;
+      if (q) g.el.open = true; else if (searching) g.el.open = g.open;
+    });
+    searching = !!q;
     words.forEach((w) => w.setAttribute('aria-pressed', String(w.dataset.word!.toLowerCase() === q)));
     document.getElementById('count')!.textContent = q ? `${questions} שאלות ב־${papers} מועדים` : `${papers} מועדים`;
     document.getElementById('none')!.hidden = papers > 0;
