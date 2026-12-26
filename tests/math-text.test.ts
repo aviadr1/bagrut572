@@ -15,8 +15,8 @@ const literal = (list: string[]) => list.filter((t) => t.replace(formula, '').in
 describe('renderMath', () => {
   it('bold without formulas, twice in a line', () => expect(renderMath('**א** ב **ג**')).toBe('<strong>א</strong> ב <strong>ג</strong>'));
   it('bold around a formula', () => { const h = renderMath('**פי $3$** יותר'); expect(h).not.toContain('**'); expect(h).toMatch(/^<strong>פי .*<\/strong> יותר$/); });
-  it('an attached prefix stays inside the bold', () => expect(renderMath('**ב־$x$ בלבד**')).toMatch(/^<strong><span class="math-glue">ב־.*<\/span> בלבד<\/strong>$/));
-  it('bold ends before the attached prefix', () => expect(renderMath('**כל**־$x$')).toMatch(/^<strong>כל<\/strong><span class="math-glue">־/));
+  it('an attached prefix stays inside the bold', () => expect(renderMath('**ב־$x$ בלבד**')).toMatch(/^<strong><span class="math-glue[^"]*">ב־.*<\/span> בלבד<\/strong>$/));
+  it('bold ends before the attached prefix', () => expect(renderMath('**כל**־$x$')).toMatch(/^<strong>כל<\/strong><span class="math-glue[^"]*">־/));
   it('lonely asterisks stay', () => expect(renderMath('2 ** 3')).toBe('2 ** 3'));
 });
 

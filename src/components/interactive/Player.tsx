@@ -17,6 +17,7 @@ export default function Player({ unit, content, next }: { unit: string; content:
   useEffect(() => {
     head.current?.focus({ preventScroll: true });
     if (!box.current) return;
+    scrollTo({ top: scrollY, behavior: 'instant' }); // stops the smooth scroll to the continue button, if it is still running
     const top = box.current.getBoundingClientRect().top, bars = parseFloat(getComputedStyle(box.current).scrollMarginTop); // the sticky header and stepper
     if (top < bars - 1 || top > innerHeight * 0.6) box.current.scrollIntoView({ block: 'start', behavior: 'instant' });
   }, [at]);
