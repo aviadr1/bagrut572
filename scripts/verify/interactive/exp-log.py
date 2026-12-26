@@ -127,4 +127,31 @@ f = x*Q(14, 9); eq(area(f, 0, 3), 7); eq([area(f + 1, 0, 3), area(f.subs(x, x - 
 eq(area(4/x, 1, 3), 4*log(3)); eq(expand_log(area(4/x, 3, 9), force=True), 4*log(3)); eq(expand_log(area(6/(3*x + 1), 0, 2), force=True), 2*log(7)); eq(expand_log(log(49), force=True), 2*log(7))
 eq(expand_log(-area(1/x, -4, -1), force=True), expand_log(log(4), force=True)); eq(area(6*x*exp(x**2), 0, 1), 3*(E - 1)); near(3*(E - 1), 5.15)
 f = 4*x/(x**2 + 1); eq(area(f, 0, 2), 2*log(5)); eq(-area(f, -2, 0), 2*log(5)); eq(area(exp(2*x), 0, log(5)), 12); near(log(5), 1.61)
+
+# --- 05-derivative-graphs/01-read-derivative
+d = (5 - x)*exp(x/2 - 1); eq(diff(d, x), exp(x/2 - 1)*(3 - x)/2); ext(d, 3, 'max'); assert sign(d, 4) == 1 and sign(d, 6) == -1; eq(d.subs(x, 4), E); near(E, 2.72); grid = [Q(j, 2) for j in range(13)]; F = integrate(d, x); eq(max(grid, key=lambda v: N(F.subs(x, v))), 5)
+p = (x - 1)*(x - 5)/2; ext(p, 3, 'min'); eq(p.subs(x, 3), -2); assert [sign(p, v) for v in (0, 3, 6)] == [1, -1, 1]
+q = (x - 1)**2*(x - 5)*exp(x); assert [sign(q, v) for v in (0, 2, 4, 6)] == [-1, -1, -1, 1]
+# --- 05-derivative-graphs/02-area-under-derivative
+h = Q(9, 16)*x*(4 - x); eq(area(h, 0, 4), 6); eq(3 + 6, 9); f = 5*x*exp(-x); eq(area(diff(f, x), 0, 1), 5/E); near(5/E, 1.84); assert sign(diff(f, x), .5) == 1; eq(area(f, 0, 1), 5 - 10/E); eq(diff(f, x).subs(x, 0), 5)
+eq((2*log(x) - 1).subs(x, 1), -1); f = 3*exp(2*x) + 2; eq(diff(f, x), 6*exp(2*x)); eq(f.subs(x, 0), 5); eq(f.subs(x, log(2)), 14); eq(area(6*exp(2*x), 0, log(2)), 9); eq((6*exp(2*x) - 1).subs(x, log(2)), 23)
+L_, R_ = 9 - Q(5, 4)*(x - 2)**2, 9 - Q(3, 8)*(x - 2)**2; eq([L_.subs(x, 0), L_.subs(x, 2), R_.subs(x, 6)], [4, 9, 3]); eq(area(diff(L_, x), 0, 2) - area(diff(R_, x), 2, 6), 11); eq(area(diff(L_, x), 0, 2) + area(diff(R_, x), 2, 6), -1)
+f = 2*log(4*x + 1) + 3; eq(diff(f, x), 8/(4*x + 1)); eq(f.subs(x, 0), 3)
+# --- 05-derivative-graphs/03-combined
+L_, R_ = 2 - (x - 3)**2/9, 2 - (x - 3)**2/2; eq([L_.subs(x, 0), L_.subs(x, 3), R_.subs(x, 5)], [1, 2, 0]); A, B = area(diff(L_, x)*exp(L_), 0, 3), area(diff(R_, x)*exp(R_), 3, 5); near(A, float(E**2 - E), 1e-9); near(A, 4.67); near(B, float(1 - E**2), 1e-9); near(A - B, float(2*E**2 - E - 1), 1e-9); near(A - B, 11.06)
+u = Function('u')(x)
+for got, want in ((exp(u), u.diff(x)*exp(u)), (log(u), u.diff(x)/u), (u**2, 2*u*u.diff(x)), (1/u, -u.diff(x)/u**2)): eq(diff(got, x), want)
+f = log(X) - log(X)**2/2 + 2; eq(diff(f, X), (1 - log(X))/X); ext(f.subs(X, x), E, 'max'); eq(f.subs(X, E), Q(5, 2)); eq(len(sols(t - t**2/2 + 2, v=t)), 2); assert limit(f, X, 0, '+') == -oo and limit(f, X, oo) == -oo
+
+# --- 06-optimization/01-objective
+T = 9*x*exp(-x/3); eq(diff(T, x), 9*exp(-x/3)*(1 - x/3)); ext(T, 3, 'max'); eq(T.subs(x, 3), 27/E); near(27/E, 9.93); near(T.subs(x, 2.5), 9.78); near(T.subs(x, 3.5), 9.81); assert N(T.subs(x, 8)) < 6; eq(2*3 + 2*9*exp(-1), 6 + 18/E)
+T = x*4*x*exp(-x/2)/2; eq(diff(T, x), x*exp(-x/2)*(4 - x)); ext(T, 4, 'max'); eq(T.subs(x, 4), 32/E**2); near(32/E**2, 4.33); ext(x*exp(-4*x), Q(1, 4), 'max')
+# --- 06-optimization/02-distance
+d = x**2 + 4 - 8*log(x); ext(d, 2, 'min'); eq(d.subs(x, 2), 8 - 8*log(2)); near(8 - 8*log(2), 2.45); near(d.subs(x, 1.5), 3.01); near(d.subs(x, 2.5), 2.92); near(d.subs(x, 3), 4.21); near(8*log(2), 5.55); eq([2*2, Q(8, 2)], [4, 4])
+d = exp(x) - 5*x; ext(d, log(5), 'min'); near(d.subs(x, log(5)), -3.05); eq(d.subs(x, 0), 1); d = 4*x - exp(x); ext(d, log(4), 'max'); near(d.subs(x, log(4)), 1.55); near(d.subs(x, .3574), 0, 1e-3); near(d.subs(x, 2.1533), 0, 1e-3)
+# --- 06-optimization/03-combined
+f = exp(-x/2); tan = diff(f, x).subs(x, t)*(x - t) + f.subs(x, t); eq(tan.subs(x, t + 2), 0); eq(tan.subs(x, 0), (t + 2)*exp(-t/2)/2)
+T = (x + 2)**2*exp(-x/2)/4; eq(T.subs(x, t), (t + 2)*tan.subs(x, 0)/2); eq(diff(T, x), exp(-x/2)*(x + 2)*(2 - x)/8); ext(T, 2, 'max'); eq(T.subs(x, 2), 4/E)
+for v, w in ((2, 1.47), (1.5, 1.45), (2.5, 1.45), (3, 1.39), (6, .80)): near(T.subs(x, v), w)
+T = a*x*exp(-x/2); eq(diff(T, x), a*exp(-x/2)*(1 - x/2)); eq(T.subs(x, 2).subs(a, 5), 10/E)
 print('exp-log ok')
