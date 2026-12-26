@@ -172,5 +172,5 @@ A["d118"] = near(root(lambda t: quad(lambda z: 2 * exp(2 * z), 0, t, 200) - 8, 0
 g = lambda z: exp(-2 - (z - 1) ** 2); pk = all(g(1) > g(1 + s) for s in (-.1, -.01, .01, .1)); A["d119"] = [all(g(1) < g(1 + s) for s in (-.01, .01)), pk and isclose(g(1), exp(-2)), pk and isclose(g(1), -exp(2)), not pk]
 v = {round(d(lambda z: log(h(z)), 1), 6) for h in (lambda z: 4 + 6 * (z - 1), lambda z: 4 * exp(1.5 * (z - 1)), lambda z: 4 * z ** 1.5)}; assert len(v) == 1; A["d120"] = v.pop()
 t, h = argmax(lambda t: t * exp(-t / 2), 0, 40); t = root(lambda z: d(lambda t: t * exp(-t / 2), z), t - 3 * h, t + 2.5 * h); A["d121"] = near(t * exp(-t / 2), 2 / e)
-L = lambda z: exp(z) - 2 * z; t, h = argmax(lambda z: -L(z), -5, 5); t = root(lambda z: d(L, z), t - 3 * h, t + 2.5 * h); A["d122"] = near(L(t), 2 - 2 * log(2))
+L = lambda z: 3 * z - log(z); t, h = argmax(lambda z: -L(z), 0.01, 9); t = root(lambda z: d(L, z), t - 3 * h, t + 2.5 * h); A["d122"] = near(L(t), 1 + log(3))
 run("exp-log", A)
