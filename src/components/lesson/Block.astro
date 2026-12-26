@@ -3,7 +3,7 @@
 interface Props { kind: string; label?: string; title?: string }
 const { kind, label, title } = Astro.props;
 // Authors sometimes repeat the label inside the title ("דוגמה 1"); do not print it twice.
-const repeated = !!label && !!title && title.trim().startsWith(label);
+const repeated = !!label && !!title && (title.trim().startsWith(label) || /^(טעו|[בל](בחינה|מבחן))/.test(title.trim()));
 ---
 <section class={`block block-${kind}`}>
   {(label || title) && (

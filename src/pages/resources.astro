@@ -1,88 +1,192 @@
 ---
 import Base from '../layouts/Base.astro';
+import { renderMath } from '../components/MathText';
 import { TOPICS } from '../data/curriculum';
 import { RESOURCES } from '../data/resources';
-import { renderMath } from '../components/MathText';
 import type { Resource } from '../data/types';
-const KINDS: [Resource['kind'], string, string][] = [
-  ['exam', 'בחינות בגרות', 'השאלונים המקוריים. לפני שפותרים, בדקו אילו שאלות עדיין במיקוד.'],
-  ['solution', 'פתרונות לבחינות', 'פתרו קודם לבד, ורק אחר כך השוו.'],
-  ['matkonet', 'מתכונות', 'מבחנים מלאים במתכונת הבגרות.'],
-  ['worksheet', 'דפי עבודה', 'תרגול ממוקד לפי נושא.'],
-  ['summary', 'סיכומים', 'לחזרה מהירה לפני הבחינה.'],
-  ['course', 'קורסים', 'לימוד רציף של נושא שלם.'],
-  ['formula-sheet', 'דפי נוסחאות', 'מה מקבלים בבחינה.'],
+
+const OFFICIAL = 'משרד החינוך';
+const COLUMNS = ['חורף', 'קיץ, מועד א', 'קיץ, מועד ב'];
+type Paper = { label: string; year: string; exam: Resource; solution?: Resource };
+
+// Official papers are titled "בגרות 572: קיץ 2026, מועד ב", with a matching "פתרון 572: ...".
+const isPaper = (r: Resource) => r.source === OFFICIAL && /^(בגרות|פתרון) \d+: /.test(r.title);
+const papers = RESOURCES.filter((r) => isPaper(r) && r.kind === 'exam').map((exam) => {
+  const [, code, label] = exam.title.match(/^בגרות (\d+): (.+)$/)!;
+  const solution = RESOURCES.find((r) => r.title === `פתרון ${code}: ${label}`);
+  return { code, paper: { label: label.replace(` ${exam.year}`, ''), year: exam.year ?? '', exam, solution } };
+});
+const tables = ['572', '582'].map((code) => {
+  const list: Paper[] = papers.filter((p) => p.code === code).map((p) => p.paper);
+  const years = [...new Set(list.map((p) => p.year))].sort().reverse();
+  return {
+    code, count: list.length, extra: list.filter((p) => !COLUMNS.includes(p.label)),
+    rows: years.map((year) => ({ year, cells: COLUMNS.map((c) => list.find((p) => p.year === year && p.label === c)) })),
+  };
+}).filter((t) => t.count);
+
+const general = RESOURCES.filter((r) => r.topic === 'exam' && !isPaper(r));
+const official = general.filter((r) => r.source === OFFICIAL);
+const mocks = general.filter((r) => r.kind === 'matkonet');
+const sites = general.filter((r) => r.source !== OFFICIAL && r.kind !== 'matkonet');
+
+const KINDS: [Resource['kind'], string][] = [
+  ['worksheet', 'תרגול ודפי עבודה'], ['summary', 'סיכומים'], ['course', 'הסברים וקורסים'], ['solution', 'פתרונות'],
+  ['matkonet', 'מתכונות'], ['exam', 'בחינות'], ['formula-sheet', 'דפי נוסחאות'],
 ];
+const byTopic = RESOURCES.filter((r) => r.topic !== 'exam');
+const groups = KINDS.map(([kind, title]) => ({ kind, title, items: byTopic.filter((r) => r.kind === kind) })).filter((g) => g.items.length);
+const topics = TOPICS.filter((t) => byTopic.some((r) => r.topic === t.id));
+const topicName = (id: string) => TOPICS.find((t) => t.id === id)?.title;
 const FIRST = 8;
-const topicName = (id: string) => (id === 'exam' ? 'כל החומר' : TOPICS.find((t) => t.id === id)?.title);
-const groups = KINDS.map(([kind, title, note]) => ({
-  kind, title, note,
-  items: RESOURCES.filter((r) => r.kind === kind).sort((a, b) => (b.year ?? '').localeCompare(a.year ?? '')),
-})).filter((g) => g.items.length);
-const topics = [...TOPICS.filter((t) => RESOURCES.some((r) => r.topic === t.id)).map((t) => [t.id, t.title]), ...(RESOURCES.some((r) => r.topic === 'exam') ? [['exam', 'כל החומר']] : [])];
 ---
-<Base title="מבחנים ודפי עבודה" description="קישורים לבחינות בגרות, פתרונות, מתכונות, דפי עבודה וסיכומים לשאלון 572." crumbs={[]}>
+<Base title="מבחנים ודפי עבודה" description="כל בחינות הבגרות בשאלונים 572 ו־582 עם הפתרונות הרשמיים, מתכונות, דפי עבודה וסיכומים." crumbs={[]}>
   <h1>מבחנים ודפי עבודה</h1>
-  <p class="page-intro">קישורים לחומרים חופשיים באתרים אחרים. בחינות ישנות כוללות גם נושאים שירדו במיקוד 2027.</p>
-  {groups.length === 0 ? <p class="card">הרשימה עדיין בהכנה. בינתיים אפשר <a href="/practice/">לתרגל באתר</a>.</p> : (
-    <>
-      {topics.length > 1 && <div class="filters" role="group" aria-label="סינון לפי נושא">
-        <span>נושא:</span>
-        <button class="chip" type="button" data-topic="" aria-pressed="true">הכול</button>
-        {topics.map(([id, title]) => <button class="chip" type="button" data-topic={id} aria-pressed="false">{title}</button>)}
-      </div>}
-      <div class="filters"><label class="chip"><input class="visually-hidden" type="checkbox" id="solved" />רק עם פתרון</label></div>
+  <p class="page-intro">קודם הבחינות הרשמיות, אחר כך חומרים מאתרים אחרים. כל הקישורים מובילים אל מחוץ לאתר.</p>
+  {RESOURCES.length === 0 && <p class="card">הרשימה עדיין בהכנה. בינתיים אפשר <a href="/practice/">לתרגל באתר</a>.</p>}
+  {RESOURCES.length > 0 && (
+    <nav class="jump" aria-label="בעמוד הזה">
+      {tables.map((t) => <a href={`#p${t.code}`}>בחינות {t.code}</a>)}
+      {official.length > 0 && <a href="#official">מסמכים רשמיים</a>}
+      {mocks.length + sites.length > 0 && <a href="#sites">מתכונות ופתרונות מאתרים</a>}
+      {groups.length > 0 && <a href="#by-topic">חומרים לפי נושא</a>}
+    </nav>
+  )}
+
+  <div class="papers">
+    {tables.map((t) => (
+      <section id={`p${t.code}`}>
+        <h2>בחינות בגרות {t.code}</h2>
+        <p class="muted">{t.code === '572' ? 'השאלון הנוכחי. מקור: משרד החינוך.' : 'השאלון הקודם, על אותם נושאים ברובו. מקור: משרד החינוך.'}</p>
+        <table>
+          <thead><tr><th scope="col">שנה</th>{COLUMNS.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>
+            {t.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.year}</th>
+                {r.cells.map((p) => (
+                  <td>{p ? (
+                    <span class="pair">
+                      <a href={p.exam.url} target="_blank" rel="noopener" aria-label={p.exam.title}>שאלון</a>
+                      {p.solution && <a class="sol" href={p.solution.url} target="_blank" rel="noopener" aria-label={p.solution.title}>פתרון</a>}
+                    </span>
+                  ) : <span class="muted" aria-label="אין">–</span>}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {t.extra.length > 0 && (
+          <p class="extra">מועדים נוספים: {t.extra.map((p, i) => (
+            <span>{p.label.split(', ')[0]} {p.year}, {p.label.split(', ')[1]} (<a href={p.exam.url} target="_blank" rel="noopener">שאלון</a>{p.solution && <>, <a class="sol" href={p.solution.url} target="_blank" rel="noopener">פתרון</a></>}){i < t.extra.length - 1 ? '; ' : '.'}</span>
+          ))}</p>
+        )}
+      </section>
+    ))}
+  </div>
+  {tables.length > 0 && <p class="card warn">בבחינות עד 2026 יש גם שאלות על נושאים שירדו במיקוד 2027: גליל, חרוט וכדור, מרוכבים עם סדרה חשבונית ועוד. <a href="/#exam">מה ירד</a></p>}
+
+  {official.length > 0 && (
+    <section class="group" id="official">
+      <h2>מסמכים רשמיים</h2><p class="muted">מסמכים של משרד החינוך. הם הקובעים.</p>
+      <ul>{official.map((r) => <li><a href={r.url} target="_blank" rel="noopener">{r.title}</a>{r.note && <span class="note">{r.note}</span>}</li>)}</ul>
+    </section>
+  )}
+
+  {mocks.length + sites.length > 0 && (
+    <section class="group" id="sites">
+      <h2>מתכונות ופתרונות מאתרים</h2><p class="muted">חומרים לא רשמיים, של מורים ואתרי לימוד.</p>
+      <ul>
+        {[...new Set(mocks.map((m) => m.source))].map((source) => {
+          const list = mocks.filter((m) => m.source === source);
+          return (
+            <li>
+              <strong>מתכונות 572{list.every((m) => m.solved) && ' עם פתרון'}</strong>
+              <span class="src"><bdi>{source}</bdi></span>
+              <span class="mocks">{list.map((m, i) => <a class="chip" href={m.url} target="_blank" rel="noopener" aria-label={m.title}>{i + 1}</a>)}</span>
+            </li>
+          );
+        })}
+        {sites.map((r) => <li><a href={r.url} target="_blank" rel="noopener">{r.title}</a><span class="src"><bdi>{r.source}</bdi></span>{r.note && <span class="note">{r.note}</span>}</li>)}
+      </ul>
+    </section>
+  )}
+
+  {groups.length > 0 && (
+    <section id="by-topic">
+      <h2>חומרים לפי נושא</h2>
+      <p class="muted">חומרים לא רשמיים. בחרו נושא כדי לראות רק מה שקשור אליו.</p>
+      <div class="filters" role="group" aria-label="סינון לפי נושא">
+        <button class="chip" type="button" data-topic="" aria-pressed="true">כל הנושאים</button>
+        {topics.map((t) => <button class="chip" type="button" data-topic={t.id} aria-pressed="false">{t.title}</button>)}
+        <label class="chip"><input class="visually-hidden" type="checkbox" id="solved" />רק עם פתרון</label>
+      </div>
       <p id="none" class="card" hidden>אין חומרים שמתאימים לסינון הזה.</p>
       {groups.map((g) => (
-        <section class="group" id={g.kind}>
-          <h2>{g.title}</h2><p class="muted">{g.note}</p>
+        <div class="kind">
+          <h3>{g.title}</h3>
           <ul>
             {g.items.map((r) => (
-              <li data-row={r.topic} data-solved={String(!!r.solved || r.kind === 'solution')}>
-                <a href={r.url} target="_blank" rel="noopener"><bdi>{r.title}</bdi><span class="visually-hidden"> (נפתח בלשונית חדשה)</span></a>
-                <span class="year num">{r.year}</span>
-                <span class="solved">{r.solved && 'כולל פתרון'}</span>
-                <span class="src"><bdi>{r.source}</bdi><span>{topicName(r.topic)}</span></span>
-                {r.note && <span class="note"><Fragment set:html={renderMath(r.note)} /></span>}
+              <li data-row={r.topic} data-solved={String(!!r.solved)}>
+                <a href={r.url} target="_blank" rel="noopener"><bdi>{r.title}</bdi></a>
+                <span class="src"><span>{topicName(r.topic)}</span><bdi>{r.source}</bdi>{r.year && <span>{r.year}</span>}{r.solved && <span class="ok">כולל פתרון</span>}</span>
+                {r.note && <span class="note" set:html={renderMath(r.note)} />}
               </li>
             ))}
           </ul>
           {g.items.length > FIRST && <button class="btn more" type="button" data-more hidden>הצגת כל {g.items.length} הקישורים</button>}
-        </section>
+        </div>
       ))}
-    </>
+    </section>
   )}
 </Base>
 <style>
-  .group { padding-block: 1.5rem 1rem; }
-  .group > p { margin-bottom: .75rem; }
+  .jump { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-bottom: 2.5rem; }
+  .papers { display: grid; gap: 3rem 4rem; align-items: start; }
+  @media (min-width: 62rem) { .papers { grid-template-columns: 1fr 1fr; } }
+  h2 + p { margin-bottom: 1rem; }
+  table { width: 100%; }
+  th, td { padding: .6rem .25rem; }
+  thead th { font-size: .9375rem; }
+  tbody th { font-family: var(--font-display); font-weight: 700; border-bottom-color: var(--line); }
+  .pair { display: flex; flex-wrap: wrap; gap: .1rem .9rem; }
+  .sol { color: var(--good); }
+  .extra { margin-top: 1rem; font-size: .9688rem; }
+  .warn { background: var(--warn-soft); max-width: 48rem; margin-block: 2rem 0; }
+  .group, #by-topic { margin-top: 3.5rem; }
+  .group { max-width: 48rem; }
+  .kind { max-width: 48rem; margin-top: 2rem; }
+  .kind h3 { margin-bottom: .6rem; }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding-block: .8rem; border-top: 1px solid var(--line); }
-  li > a { font-weight: 600; justify-self: start; overflow-wrap: anywhere; }
-  .year { text-align: end; }
-  .solved { color: var(--good); font-size: .9375rem; grid-column: 2; text-align: end; white-space: nowrap; }
-  .src { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--muted); font-size: .9375rem; }
-  .note { grid-column: 1 / -1; font-size: .9688rem; max-width: var(--measure); }
+  li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.25rem; padding-block: .7rem; border-top: 1px solid var(--line); }
+  li > a { font-weight: 600; overflow-wrap: anywhere; }
+  .src { display: inline-flex; flex-wrap: wrap; gap: 0 1.25rem; color: var(--muted); font-size: .9375rem; }
+  .ok { color: var(--good); }
+  .note { flex-basis: 100%; font-size: .9688rem; }
+  .mocks { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+  .mocks .chip { min-width: 2.75rem; justify-content: center; color: var(--accent); }
   .more { margin-top: .5rem; }
   label:has(:focus-visible) { outline: 3px solid var(--accent-3); outline-offset: 2px; }
 </style>
 <script>
   const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-topic]')];
   const solved = document.getElementById('solved') as HTMLInputElement | null;
+  const FIRST = 8;
   let topic = '';
   const apply = () => {
-    let total = 0;
     const filtered = !!topic || !!solved?.checked;
-    document.querySelectorAll<HTMLElement>('.group').forEach((g) => {
-      let any = 0;
+    let total = 0;
+    document.querySelectorAll<HTMLElement>('.kind').forEach((g) => {
+      let count = 0;
       g.querySelectorAll<HTMLElement>('[data-row]').forEach((r) => {
-        r.hidden = (!!topic && r.dataset.row !== topic) || (!!solved?.checked && r.dataset.solved !== 'true');
-        if (!r.hidden) any++;
-        if (!filtered && !g.dataset.open && any > 8) r.hidden = true;
+        const match = (!topic || r.dataset.row === topic) && (!solved?.checked || r.dataset.solved === 'true');
+        if (match) count++;
+        r.hidden = !match || (!filtered && !g.dataset.open && count > FIRST);
       });
+      g.hidden = !count;
+      total += count;
       const more = g.querySelector<HTMLElement>('[data-more]');
       if (more) more.hidden = filtered || !!g.dataset.open;
-      g.hidden = !any; total += any;
     });
     document.getElementById('none')!.hidden = total > 0;
   };
@@ -93,9 +197,11 @@ const topics = [...TOPICS.filter((t) => RESOURCES.some((r) => r.topic === t.id))
   }));
   solved?.addEventListener('change', apply);
   document.querySelectorAll<HTMLElement>('[data-more]').forEach((b) => b.addEventListener('click', () => {
-    const group = b.closest<HTMLElement>('.group')!;
-    const first = group.querySelector<HTMLElement>('[data-row][hidden] a');
-    group.dataset.open = '1'; apply(); first?.focus();
+    const kind = b.closest<HTMLElement>('.kind')!;
+    const first = kind.querySelector<HTMLElement>('[data-row][hidden] a');
+    kind.dataset.open = '1';
+    apply();
+    first?.focus();
   }));
-  if (document.getElementById('none')) apply();
+  if (chips.length) apply();
 </script>

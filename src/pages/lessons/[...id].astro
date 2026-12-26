@@ -83,7 +83,7 @@ const where = (id: string) => (topicName(id).id === topic.id ? '' : ` ב${topicN
   // Headings with formulas: the plain-text entry is garbled, so copy the rendered heading.
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
   const target = (a: HTMLAnchorElement) => document.getElementById(decodeURIComponent(a.hash.slice(1)));
-  links.forEach((a) => { const h = target(a); if (h?.querySelector('.katex')) a.innerHTML = h.innerHTML; });
+  links.forEach((a) => { const h = target(a); if (h?.matches('h2') && h.querySelector('.katex')) a.innerHTML = h.innerHTML; });
 
   const side = links.filter((a) => a.closest('.toc-side'));
   let queued = false;

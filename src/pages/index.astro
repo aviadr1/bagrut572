@@ -7,6 +7,7 @@ import LessonList from '../components/site/LessonList.astro';
 import { TOPICS, ALL_LESSONS, type Topic } from '../data/curriculum';
 import { EXERCISES } from '../data/exercises';
 import { VIDEOS } from '../data/videos';
+import { EXAM_INFO, EXAM_SCHEDULE_PAGE } from '../data/exam-info';
 import { RESOURCES } from '../data/resources';
 const all = await getCollection('lessons');
 const lessonsOf = (t: Topic) => t.lessons.map((id) => all.find((l) => l.id === id)).filter((l) => l !== undefined);
@@ -18,10 +19,14 @@ const why: Record<string, string> = {
   complex: 'השפה: הצגה קוטבית, דה־מואבר ושורשים. כפל במספר מרוכב הוא סיבוב ומתיחה.',
   'complex-sequences': 'השילוב: מנה מרוכבת. כאן הסיבוב והנוסחאות נפגשים בשאלה אחת.',
 };
+const chapters = EXAM_INFO.chapters.value.split(/(?=פרק [אב]:)/).map((c) => c.trim().replace(/\.$/, '').split(': '));
+const removed = EXAM_INFO.removed.value.split(': ')[1].replace(/\.$/, '').split('; ');
+const hasMap = Object.keys(import.meta.glob('./exam-map.astro')).length > 0;
 const n = (count: number, text: string) => (count > 0 ? `${count} ${text}` : '');
 const tools = [
   ['/practice/', 'תרגול', 'תרגילים עם רמזים, בדיקת תשובה ופתרון מלא.', n(EXERCISES.length, 'תרגילים')],
   ['/exam/', 'סימולציית בחינה', 'שאלון שלם עם שעון, כמו בבחינה.', ''],
+  ...(hasMap ? [['/exam-map/', 'מה נשאל בבגרויות', 'אילו נושאים הופיעו בכל בחינה, לפי שנים.', '']] : []),
   ['/simulations/', 'סימולציות', 'מזיזים נקודות ופרמטרים ורואים מה קורה.', ''],
   ['/videos/', 'סרטונים', 'הסברים נבחרים בעברית ובאנגלית.', n(VIDEOS.length, 'סרטונים')],
   ['/resources/', 'מבחנים ודפי עבודה', 'בחינות קודמות, מתכונות וסיכומים ברשת.', n(RESOURCES.length, 'קישורים')],
@@ -43,27 +48,28 @@ const tools = [
     <HeroSpiral />
   </div></section>
 
-  <section class="wrap band exam">
+  <section class="wrap band exam" id="exam">
     <h2>איך נראית הבחינה</h2>
-    <p class="lead">שעתיים וחצי, 5 שאלות בשני פרקים. עונים על 3 שאלות, לפחות אחת מכל פרק. כל שאלה שווה <span class="ltr">33⅓</span> נקודות, ויש לה בממוצע 50 דקות.</p>
+    <p class="lead">{EXAM_INFO.duration.value}. {EXAM_INFO.structure.value} {EXAM_INFO.points.value}, כלומר כ־50 דקות לשאלה.</p>
+    <dl class="dates">
+      <dt>חורף 2027</dt>
+      <dd><strong>{EXAM_INFO.winter.value}</strong> <span id="days" data-date={EXAM_INFO.winter.slot.date} hidden></span></dd>
+      <dt>קיץ 2027</dt>
+      <dd>מועד א: {EXAM_INFO.summerA.value}<br />{EXAM_INFO.summerB.value}</dd>
+    </dl>
+    <p class="muted src">לפי <a href={EXAM_INFO.winter.source}>לוח הבחינות של משרד החינוך</a>. תאריכי הקיץ הם טיוטה ועשויים להשתנות. כדאי לוודא <a href={EXAM_SCHEDULE_PAGE}>באתר הבחינות</a>.</p>
     <div class="focus">
       <div>
-        <h3>מה נשאר במיקוד 2027</h3>
-        <dl>
-          <dt>פרק א׳</dt><dd>הנדסה אנליטית, וקטורים, הנדסת המרחב, מספרים מרוכבים, וגם מרוכבים בשילוב סדרה הנדסית.</dd>
-          <dt>פרק ב׳</dt><dd>גדילה ודעיכה, וחשבון דיפרנציאלי ואינטגרלי של פונקציות מעריכיות ולוגריתמיות.</dd>
-        </dl>
+        <h3>מה בחומר</h3>
+        <dl>{chapters.map(([name, text]) => <><dt>{name}</dt><dd>{text}</dd></>)}</dl>
       </div>
       <div>
-        <h3>מה ירד</h3>
-        <ul>
-          <li>מרוכבים בשילוב סדרה חשבונית</li>
-          <li>גליל, חרוט וכדור</li>
-          <li>פונקציות מעריכיות ולוגריתמיות בשילוב טריגונומטריה או שורשים</li>
-          <li>בעיות קיצון עם טריגונומטריה או אינטגרלים</li>
-        </ul>
+        <h3>מה ירד במיקוד 2027</h3>
+        <ul>{removed.map((r) => <li>{r}</li>)}</ul>
+        <p>{EXAM_INFO.removed.note}</p>
       </div>
     </div>
+    <p class="muted src">לפי <a href={EXAM_INFO.removed.source}>מסמך המיקוד הרשמי</a>.</p>
   </section>
 
   <section class="route" id="topics"><div class="wrap band">
@@ -106,6 +112,15 @@ const tools = [
 <script is:inline type="application/json" id="order" set:html={JSON.stringify(order)} />
 <script>
   import { isLessonDone } from '../lib/progress';
+  // Days until the winter sitting, by the calendar in Israel. Nothing is shown once it has passed.
+  const days = document.getElementById('days')!;
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
+  const left = Math.round((Date.parse(days.dataset.date!) - Date.parse(today)) / 86_400_000);
+  if (left >= 0) {
+    days.textContent = left === 0 ? 'הבחינה היום. בהצלחה.' : left === 1 ? 'הבחינה מחר.' : left === 2 ? 'נשארו יומיים.' : left <= 10 ? `נשארו ${left} ימים.` : `נשארו ${left} יום.`;
+    days.hidden = false;
+  }
+
   const order: { id: string; title: string }[] = JSON.parse(document.getElementById('order')!.textContent!);
   const done = order.filter((l) => isLessonDone(l.id)).length;
   if (done) {
@@ -129,7 +144,12 @@ const tools = [
   .band > h2 { font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.35rem); margin-bottom: 1rem; }
   .band.last { padding-bottom: 6rem; }
 
-  .lead { font-size: 1.25rem; max-width: 44rem; margin-bottom: 2.25rem; }
+  .lead { font-size: 1.25rem; max-width: 44rem; margin-bottom: 1.5rem; }
+  .dates { margin-bottom: .75rem; font-size: 1.125rem; }
+  .src { font-size: .9375rem; }
+  .dates + .src { margin-bottom: 2.5rem; }
+  .focus + .src { margin: 1.5rem 0 0; }
+  .focus p { margin: .6rem 0 0; }
   .focus { display: grid; gap: 2rem 4rem; }
   .focus h3 { padding-bottom: .5rem; border-bottom: 2px solid var(--fg); margin-bottom: .75rem; }
   .focus > :last-child h3 { border-color: var(--control); }

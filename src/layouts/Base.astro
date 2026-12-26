@@ -24,6 +24,8 @@ const NAV = [
   ['/#topics', 'שיעורים'], ['/practice/', 'תרגול'], ['/exam/', 'בחינה'], ['/simulations/', 'סימולציות'],
   ['/videos/', 'סרטונים'], ['/resources/', 'מבחנים ודפי עבודה'], ['/formulas/', 'נוסחאות'],
 ];
+// The exam map page is optional: link to it only when it exists.
+if (Object.keys(import.meta.glob('../pages/exam-map.astro')).length) NAV.splice(3, 0, ['/exam-map/', 'מה נשאל בבגרויות']);
 const path = Astro.url.pathname;
 const current = (href: string) => (href === '/#topics' ? /^\/(topics|lessons)\//.test(path) : path.startsWith(href));
 const fullTitle = path === '/' ? title : `${title} | שאלון 572`;
