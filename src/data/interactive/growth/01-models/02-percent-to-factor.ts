@@ -20,7 +20,7 @@ export default guided({
       kind: 'manipulate', title: 'מה נשאר בעמודה?',
       text: r`במכל היו $200$ ליטר, והכמות קטנה ב־$35\%$. מצאו את המספר $q$ שבו צריך **לכפול** את $200$ כדי לקבל את מה שנשאר.`,
       widget: {
-        label: 'שתי עמודות: לפני, בגובה 200, ואחרי, בגובה 200 כפול q', x: [0.2, 2.8], y: [-45, 440], aspect: 0.75, grid: false,
+        label: 'שתי עמודות: לפני, בגובה 200, ואחרי, בגובה 200 כפול q', x: [0.2, 2.8], y: [-45, 440], aspect: 0.75, axes: false, grid: false,
         params: [{ id: 'q', label: '$q$', min: 0, max: 2, step: 0.05, init: 1 }],
         draw: ({ q }): Mark[] => [
           { m: 'bar', x: 1, y: 200, color: 'muted', label: '200' }, { m: 'bar', x: 2, y: 200 * q, color: 'a', label: num(200 * q) },
