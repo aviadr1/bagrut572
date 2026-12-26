@@ -5,6 +5,7 @@ import StudyPlan, { type BagrutItem, type CatalogUnit } from '../components/stud
 import { TOPICS, type TopicId } from '../data/curriculum';
 import { bagrutForTopic } from '../lib/bagrut-links';
 import { othersForTopic } from '../data/exam-questions-other';
+import { unitInfo } from '../lib/unit-info';
 import { unitsOf } from '../lib/units';
 
 const allLessons = await getCollection('lessons');
@@ -22,6 +23,7 @@ for (const topic of TOPICS) {
         lessonId,
         lessonTitle,
         topicId: topic.id,
+        quiz: unitInfo(unit).quiz,
       });
     }
   }

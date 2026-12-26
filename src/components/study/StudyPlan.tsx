@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { TOPICS, type TopicId } from '../../data/curriculum';
-import { getLessonsDone, onProgressChange } from '../../lib/progress';
+import { getGuidedAll, getLessonsDone, onProgressChange } from '../../lib/progress';
+import { stateOf } from '../../lib/unit-state';
 import './StudyPlan.css';
 
 export interface CatalogUnit {
@@ -10,6 +11,8 @@ export interface CatalogUnit {
   lessonId: string;
   lessonTitle: string;
   topicId: TopicId;
+  /** Number of questions in the short test, 0 if there is none. */
+  quiz: number;
 }
 
 export interface BagrutItem {
@@ -59,6 +62,9 @@ const DAY_PRESETS = [3, 7, 14, 30] as const;
 const CHAPTER_A_TOPICS: TopicId[] = ['analytic', 'vectors', 'space', 'complex', 'complex-sequences'];
 const CHAPTER_B_TOPICS: TopicId[] = ['exp-log', 'growth'];
 const EXAM_TOPIC_SET = new Set<TopicId>([...CHAPTER_A_TOPICS, ...CHAPTER_B_TOPICS]);
+
+/** The order of the steps on a unit page (UnitView.astro). */
+const UNIT_PATH = 'כל יחידה נפתחת בהסבר. אחריו סרטון, פתרון משותף, תרגול ומבחן קצר, לפי מה שיש ביחידה. יחידה מסומנת כאן לבד אחרי שעוברים את המבחן הקצר.';
 
 /** A full question gets a third of the 2.5 hours of the exam. */
 const EXAM_QUESTION_MINUTES = 50;
@@ -375,6 +381,12 @@ export function buildSchedule(
   return result;
 }
 
+/** Units finished by the rule of the unit pages: learned, and the short test passed. Reading the explanation is only the first step. */
+export function finishedUnits(catalog: CatalogUnit[]): Set<string> {
+  const learned = new Set([...getLessonsDone(), ...Object.keys(getGuidedAll())]);
+  return new Set(catalog.filter((u) => learned.has(u.id) && stateOf({ id: u.id, title: u.title, practice: [], quiz: u.quiz }).done).map((u) => u.id));
+}
+
 export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
   const catalogMap = useMemo(() => new Map(catalog.map((u) => [u.id, u])), [catalog]);
   const validIds = useMemo(() => new Set(catalog.map((u) => u.id)), [catalog]);
@@ -402,7 +414,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
     const now = todayISO();
     setToday(now);
     setPlan(loadSavedPlan(now));
-    setLessonsDone(new Set(getLessonsDone()));
+    setLessonsDone(finishedUnits(catalog));
     const fromUrl = parseAssignmentFromUrl(validIds);
     if (fromUrl) setActiveAssignment(fromUrl);
     setHydrated(true);
@@ -411,13 +423,13 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
     const refreshToday = () => setToday(todayISO());
     document.addEventListener('visibilitychange', refreshToday);
     const stop = onProgressChange(() => {
-      setLessonsDone(new Set(getLessonsDone()));
+      setLessonsDone(finishedUnits(catalog));
     });
     return () => {
       document.removeEventListener('visibilitychange', refreshToday);
       stop();
     };
-  }, [validIds]);
+  }, [catalog, validIds]);
 
   // Persist plan changes
   useEffect(() => {
@@ -667,7 +679,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
             </span>
             <h2>{activeAssignment.title || 'משימת לימוד ממוקדת'}</h2>
             <p className="muted">
-              השלימו את היחידות לפי הסדר. ההתקדמות שלכם מתעדכנת כאן אוטומטית עם סיום כל יחידה באתר.
+              השלימו את היחידות לפי הסדר. {UNIT_PATH}
             </p>
             {resolvedUnits.length > 0 && (
               <div>
@@ -1099,6 +1111,8 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                   </button>
                 </div>
               )}
+
+              {status.phase === 'active' && <p className="muted sp-path">{UNIT_PATH}</p>}
 
               {/* Day-by-day checklist */}
               <div className="sp-days-list">

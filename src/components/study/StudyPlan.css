@@ -225,6 +225,10 @@
   margin: .5rem 0 0;
 }
 
+.sp-path {
+  margin: 0;
+}
+
 .sp-bg-note {
   margin-top: .9rem;
   padding: .75rem 1rem;

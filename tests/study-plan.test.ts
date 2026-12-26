@@ -1,13 +1,15 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
-import { buildSchedule, describeCoverage, parseSavedPlan, planStatus, replan, selectUnitsForBudget, TOPIC_QUESTIONS, type CatalogUnit } from '../src/components/study/StudyPlan';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { buildSchedule, describeCoverage, finishedUnits, parseSavedPlan, planStatus, replan, selectUnitsForBudget, TOPIC_QUESTIONS, type CatalogUnit } from '../src/components/study/StudyPlan';
 import { TOPICS, type TopicId } from '../src/data/curriculum';
 import { bagrutForTopic } from '../src/lib/bagrut-links';
 import { othersForTopic } from '../src/data/exam-questions-other';
+import { saveGuided } from '../src/lib/interactive-progress';
+import { saveQuiz, setLessonDone } from '../src/lib/progress';
 import { EXAM_MAP } from '../src/data/exam-map';
 
 const lesson = (topicId: TopicId, name: string, units: number): CatalogUnit[] =>
-  Array.from({ length: units }, (_, i) => ({ id: `${topicId}/${name}/${i + 1}`, title: '', minutes: 8, lessonId: `${topicId}/${name}`, lessonTitle: '', topicId }));
+  Array.from({ length: units }, (_, i) => ({ id: `${topicId}/${name}/${i + 1}`, title: '', minutes: 8, lessonId: `${topicId}/${name}`, lessonTitle: '', topicId, quiz: 3 }));
 /** complex 7 lessons, complex-sequences 4, growth 1: as on the site. */
 const units = [...Array.from({ length: 7 }, (_, i) => lesson('complex', `0${i + 1}`, 6)).flat(), ...Array.from({ length: 4 }, (_, i) => lesson('complex-sequences', `0${i + 1}`, 5)).flat(), ...lesson('growth', '01', 8)];
 
@@ -96,7 +98,7 @@ describe('exam questions in the plan', () => {
   const read = (id: string) => ({ id, minutes: Number(readFileSync(`src/content/lessons/${id}.mdx`, 'utf8').match(/^minutes: (\d+)/m)![1]) });
   /** The units of the site, in the order of the page. */
   const unitsFor = (topics: TopicId[]) => TOPICS.filter((t) => topics.includes(t.id)).flatMap((t) => t.lessons.flatMap((lessonId) =>
-    readdirSync(`src/content/lessons/${lessonId}`).filter((f) => f.endsWith('.mdx')).sort().map((f): CatalogUnit => ({ ...read(`${lessonId}/${f.slice(0, -4)}`), title: '', lessonId, lessonTitle: '', topicId: t.id }))));
+    readdirSync(`src/content/lessons/${lessonId}`).filter((f) => f.endsWith('.mdx')).sort().map((f): CatalogUnit => ({ ...read(`${lessonId}/${f.slice(0, -4)}`), title: '', lessonId, lessonTitle: '', topicId: t.id, quiz: 3 }))));
   const questionsOf = (t: TopicId): { id: string; exam: string; n: number }[] => [...bagrutForTopic(t), ...othersForTopic(t)].slice(0, 12); // as in plan.astro
   const pool = Object.fromEntries(TOPICS.map((t) => [t.id, questionsOf(t.id)])) as never;
   const A: TopicId[] = ['analytic', 'vectors', 'space', 'complex', 'complex-sequences'];
@@ -138,4 +140,27 @@ describe('exam questions in the plan', () => {
 it('no topic is chosen in advance, and a saved choice is kept', () => {
   expect(parseSavedPlan(null, '2027-01-01').topics).toEqual([]);
   expect(parseSavedPlan('{"topics":["space","growth"]}', '2027-01-01').topics).toEqual(['space', 'growth']);
+});
+
+describe('a unit in the plan', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('opens on the explanation, and practice comes after everything that teaches', () => {
+    const page = readFileSync('src/components/lesson/UnitView.astro', 'utf8');
+    const steps = [...page.matchAll(/\{ id: '(\w+)', name:/g)].map((m) => m[1]);
+    expect(steps).toEqual(['read', 'watch', 'learn', 'practice', 'quiz']);
+    // The plan links to the unit without a step, so the page decides where to start.
+    expect(readFileSync('src/components/study/StudyPlan.tsx', 'utf8')).not.toMatch(/\/lessons\/\$\{u\.id\}\/#/);
+  });
+  it('is finished after the short test, not after the first step', () => {
+    const map = new Map<string, string>();
+    const storage = { getItem: (k: string) => map.get(k) ?? null, setItem: (k: string, v: string) => void map.set(k, v), removeItem: (k: string) => void map.delete(k) };
+    vi.stubGlobal('window', Object.assign(new EventTarget(), { localStorage: storage }));
+    vi.stubGlobal('localStorage', storage);
+    const [a, b, c] = units, catalog = [a, b, { ...c, quiz: 0 }];
+    setLessonDone(a.id, true); setLessonDone(c.id, true);
+    saveGuided(b.id, { at: 4, done: 1 });
+    expect([...finishedUnits(catalog)]).toEqual([c.id]);
+    saveQuiz(a.id, 100); saveQuiz(b.id, 100);
+    expect(finishedUnits(catalog).size).toBe(3);
+  });
 });
