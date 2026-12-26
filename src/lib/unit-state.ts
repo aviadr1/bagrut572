@@ -31,7 +31,8 @@ export function stateOf(u: UnitInfo): UnitState {
   return {
     learned, read, watched: isWatched(u.id), solved: practised, practice: u.practice.length,
     score, passed, started: learned || read || practised > 0 || score !== null,
-    done: (read || learned) && (passed || !u.quiz),
+    // The test is the proof: someone who knew the material before, or did not press the button under the explanation, is done too.
+    done: u.quiz ? passed : read || learned,
   };
 }
 

@@ -8,6 +8,7 @@ import { othersForTopic } from '../src/data/exam-questions-other';
 import { saveGuided } from '../src/lib/interactive-progress';
 import { saveQuiz, setLessonDone } from '../src/lib/progress';
 import { EXAM_MAP } from '../src/data/exam-map';
+import { stateOf } from '../src/lib/unit-state';
 import { EXERCISES } from '../src/data/exercises';
 import { REAL_QUESTIONS } from '../src/data/exam-questions';
 import { estimateUnitTime, unitTime } from '../src/lib/unit-time';
@@ -253,11 +254,17 @@ describe('a unit in the plan', () => {
     const storage = { getItem: (k: string) => map.get(k) ?? null, setItem: (k: string, v: string) => void map.set(k, v), removeItem: (k: string) => void map.delete(k) };
     vi.stubGlobal('window', Object.assign(new EventTarget(), { localStorage: storage }));
     vi.stubGlobal('localStorage', storage);
-    const [a, b, c] = units, catalog = [a, b, { ...c, quiz: 0 }];
+    const [a, b, c, d] = units, catalog = [a, b, { ...c, quiz: 0 }, d];
     setLessonDone(a.id, true); setLessonDone(c.id, true);
     saveGuided(b.id, { at: 4, done: 1 });
     expect([...finishedUnits(catalog)]).toEqual([c.id]);
     saveQuiz(a.id, 100); saveQuiz(b.id, 100);
     expect(finishedUnits(catalog).size).toBe(3);
+    // Passed, not read: the test alone is enough, here and on the unit pages. A failed one is not.
+    saveQuiz(d.id, 0);
+    expect(finishedUnits(catalog).has(d.id)).toBe(false);
+    saveQuiz(d.id, 100);
+    expect(finishedUnits(catalog).has(d.id)).toBe(true);
+    expect(stateOf({ id: d.id, title: '', practice: [], quiz: 3 })).toMatchObject({ read: false, learned: false, passed: true, done: true });
   });
 });

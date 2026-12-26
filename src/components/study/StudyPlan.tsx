@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { TOPICS, type TopicId } from '../../data/curriculum';
 import { LESSON_NEEDS } from '../../data/lesson-needs';
-import { getGuidedAll, getLessonsDone, onProgressChange } from '../../lib/progress';
+import { onProgressChange } from '../../lib/progress';
 import { stateOf } from '../../lib/unit-state';
 import type { UnitTime } from '../../lib/unit-time';
 import './StudyPlan.css';
@@ -89,6 +89,8 @@ const EXAM_TOPIC_SET = new Set<TopicId>([...CHAPTER_A_TOPICS, ...CHAPTER_B_TOPIC
 const UNIT_PATH = 'כל יחידה נפתחת בהסבר. אחריו סרטון, פתרון משותף, תרגול ומבחן קצר, לפי מה שיש ביחידה. יחידה מסומנת כאן לבד אחרי שעוברים את המבחן הקצר.';
 
 const TIME_NOTE = 'הזמן הוא הערכה. המספר הנמוך הוא להסבר, לחלק מהתרגול ולמבחן הקצר, והגבוה כולל גם את הסרטון, הפתרון המשותף וכל התרגול.';
+
+const countUnits = (n: number) => (n === 1 ? 'יחידה אחת' : `${n} יחידות`);
 
 /** The time of whole units, from the core to everything. */
 function timeOf(units: CatalogUnit[], triage = false): string {
@@ -528,10 +530,9 @@ export function planStudy(
   return { ...result(chosen.length > 0 ? chosen : core.slice(0, 1), 'part'), bothChapters: sets.some((c) => c.units === whole && c.bothChapters) };
 }
 
-/** Units finished by the rule of the unit pages: learned, and the short test passed. Reading the explanation is only the first step. */
+/** Units finished by the rule of the unit pages: the short test is passed. */
 export function finishedUnits(catalog: CatalogUnit[]): Set<string> {
-  const learned = new Set([...getLessonsDone(), ...Object.keys(getGuidedAll())]);
-  return new Set(catalog.filter((u) => learned.has(u.id) && stateOf({ id: u.id, title: u.title, practice: [], quiz: u.quiz }).done).map((u) => u.id));
+  return new Set(catalog.filter((u) => stateOf({ id: u.id, title: u.title, practice: [], quiz: u.quiz }).done).map((u) => u.id));
 }
 
 export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
@@ -804,7 +805,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
   const whatsappUrl = useMemo(() => {
     if (!shareUrl) return '';
     const heading = assignTitle.trim() ? `משימת לימוד לשאלון 572: ${assignTitle.trim()}` : 'משימת לימוד לשאלון 572';
-    const meta = `${assignUnits.length} יחידות${assignTriage ? ' + אימון זיהוי טכניקות (60 שניות)' : ''} · ${assignTime}`;
+    const meta = `${countUnits(assignUnits.length)}${assignTriage ? ' + אימון זיהוי טכניקות (60 שניות)' : ''} · ${assignTime}`;
     const text = `${heading}\n${meta}\n${shareUrl}`;
     return `https://wa.me/?text=${encodeURIComponent(text)}`;
   }, [shareUrl, assignTitle, assignUnits.length, assignTriage, assignTime]);
@@ -841,7 +842,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
         <section className="sp-assign-view" aria-label="משימת לימוד">
           <div className="sp-assign-hero">
             <span className="sp-assign-kicker">
-              משימת לימוד · <span className="num">{resolvedUnits.length}</span> יחידות · {timeOf(resolvedUnits, activeAssignment.triage)}
+              משימת לימוד · {countUnits(resolvedUnits.length)} · {timeOf(resolvedUnits, activeAssignment.triage)}
             </span>
             <h2>{activeAssignment.title || 'משימת לימוד ממוקדת'}</h2>
             <p className="muted">
@@ -851,7 +852,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
               <div>
                 <div className="sp-summary-stats">
                   <strong>
-                    הושלמו <span className="num">{doneCount}</span> מתוך <span className="num">{resolvedUnits.length}</span> יחידות (<span className="num">{pct}%</span>)
+                    הושלמו <span className="num">{doneCount}</span> מתוך <span className="num">{resolvedUnits.length}</span> (<span className="num">{pct}%</span>)
                   </strong>
                 </div>
                 <div className="sp-progress-track" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
@@ -1259,7 +1260,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                 <div style={{ flex: '1 1 18rem' }}>
                   <div className="sp-summary-stats">
                     <span>
-                      <strong><span className="num">{scheduledUnits.length}</span> יחידות</strong> מתוכננות
+                      <strong>{countUnits(scheduledUnits.length)}</strong> בתוכנית
                     </span>
                     <span>·</span>
                     <span>
@@ -1321,7 +1322,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                       )}
                       {longDays > 0 && !(mode === 'core' && coreNeeds !== plan.minutesPerDay) && (
                         <p>
-                          {longDays === 1 ? 'יום אחד ארוך' : <><span className="num">{longDays}</span> ימים ארוכים</>} ממה שקבעתם, כי יש בהם משימה אחת ארוכה, למשל שאלת בגרות מלאה. אפשר לחלק אותה לשני ימים.
+                          {longDays === 1 ? 'יום אחד ארוך' : <><span className="num">{longDays}</span> ימים ארוכים</>} ממה שקבעתם, כי יש {longDays === 1 ? 'בו' : 'בכל אחד מהם'} משימה אחת ארוכה, למשל שאלת בגרות מלאה. אפשר לחלק אותה לשני ימים.
                         </p>
                       )}
                     </div>
@@ -1527,7 +1528,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
               </p>
 
               <div className="sp-summary-stats">
-                <strong><span className="num">{assignUnits.length}</span> יחידות</strong>
+                <strong>{countUnits(assignUnits.length)}</strong>
                 <span>·</span>
                 <span>{assignTime}</span>
                 {assignTriage && <span>· כולל זיהוי טכניקות</span>}
