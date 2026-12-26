@@ -1,0 +1,158 @@
+---
+/** Lists official Bagrut questions matching a topic, lesson, or unit, with links to the exam PDF, official detailed solution, and step-by-step solution roadmap. */
+import { renderMath } from '../MathText';
+import type { BagrutLink } from '../../lib/bagrut-links';
+
+interface Props {
+  questions: BagrutLink[];
+  title?: string;
+  limit?: number;
+  collapsed?: boolean;
+}
+const { questions, title = 'שאלות בגרות בנושא הזה', limit = 6, collapsed = false } = Astro.props;
+const visible = questions.slice(0, limit);
+const more = questions.slice(limit);
+---
+{questions.length > 0 && (
+  collapsed ? (
+    <details class="bagrut-wrap bagrut-fold">
+      <summary>{title} ({questions.length})</summary>
+      <div class="bagrut-body">
+        <p class="bagrut-intro">בחינות רשמיות של משרד החינוך עם קישור ישיר לשאלה, לפתרון המפורט ולשלבי הפתרון.</p>
+        <ul class="bagrut-list">
+          {visible.map((q) => (
+            <li class="bagrut-item">
+              <div class="bagrut-head">
+                <span class:list={['bagrut-code', q.exam === '572' && 'is-572']}>{q.exam}</span>
+                <strong>{q.sittingLabel} · שאלה {q.n}</strong>
+              </div>
+              <p class="bagrut-skills" set:html={renderMath(q.skills.join(' · '))} />
+              <div class="bagrut-links">
+                <a class="chip" href={q.examUrl} target="_blank" rel="noopener" aria-label={`שאלה ${q.n} בבגרות ${q.exam}, ${q.sittingLabel}`}>לשאלה (PDF)</a>
+                <a class="chip bagrut-sol" href={q.solutionUrl} target="_blank" rel="noopener" aria-label={`${q.solutionLabel} — ${q.exam} ${q.sittingLabel}, שאלה ${q.n}`}>{q.solutionLabel}</a>
+                {q.extraSolution && <a class="chip bagrut-sol" href={q.extraSolution.url} target="_blank" rel="noopener">{q.extraSolution.label}</a>}
+              </div>
+              {q.steps.length > 0 && (
+                <details class="bagrut-guide">
+                  <summary>דרך פתרון מפורטת</summary>
+                  <ol>{q.steps.map((s) => <li set:html={renderMath(s)} />)}</ol>
+                </details>
+              )}
+            </li>
+          ))}
+        </ul>
+        {more.length > 0 && (
+          <details class="bagrut-more">
+            <summary>עוד {more.length} שאלות בגרות ({more.filter((q) => q.exam === '572').length > 0 ? '572 ו־582' : '582'})</summary>
+            <ul class="bagrut-list">
+              {more.map((q) => (
+                <li class="bagrut-item">
+                  <div class="bagrut-head">
+                    <span class:list={['bagrut-code', q.exam === '572' && 'is-572']}>{q.exam}</span>
+                    <strong>{q.sittingLabel} · שאלה {q.n}</strong>
+                  </div>
+                  <p class="bagrut-skills" set:html={renderMath(q.skills.join(' · '))} />
+                  <div class="bagrut-links">
+                    <a class="chip" href={q.examUrl} target="_blank" rel="noopener">לשאלה (PDF)</a>
+                    <a class="chip bagrut-sol" href={q.solutionUrl} target="_blank" rel="noopener">{q.solutionLabel}</a>
+                    {q.extraSolution && <a class="chip bagrut-sol" href={q.extraSolution.url} target="_blank" rel="noopener">{q.extraSolution.label}</a>}
+                  </div>
+                  {q.steps.length > 0 && (
+                    <details class="bagrut-guide">
+                      <summary>דרך פתרון מפורטת</summary>
+                      <ol>{q.steps.map((s) => <li set:html={renderMath(s)} />)}</ol>
+                    </details>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        <p class="bagrut-foot"><a href="/exam-map/">למפת כל הבגרויות והטכניקות</a></p>
+      </div>
+    </details>
+  ) : (
+    <section class="bagrut-wrap" id="bagrut" aria-labelledby="h-bagrut">
+      <h2 id="h-bagrut">{title} <span class="muted">({questions.length})</span></h2>
+      <p class="bagrut-intro">שאלות מבחינות הבגרות הרשמיות שמתרגלות את החומר הזה, עם קישור ישיר לשאלה, לפתרון המפורט ולשלבי הפתרון.</p>
+      <ul class="bagrut-list">
+        {visible.map((q) => (
+          <li class="bagrut-item">
+            <div class="bagrut-head">
+              <span class:list={['bagrut-code', q.exam === '572' && 'is-572']}>{q.exam}</span>
+              <strong>{q.sittingLabel} · שאלה {q.n}</strong>
+            </div>
+            <p class="bagrut-skills" set:html={renderMath(q.skills.join(' · '))} />
+            <div class="bagrut-links">
+              <a class="chip" href={q.examUrl} target="_blank" rel="noopener" aria-label={`שאלה ${q.n} בבגרות ${q.exam}, ${q.sittingLabel}`}>לשאלה (PDF)</a>
+              <a class="chip bagrut-sol" href={q.solutionUrl} target="_blank" rel="noopener" aria-label={`${q.solutionLabel} — ${q.exam} ${q.sittingLabel}, שאלה ${q.n}`}>{q.solutionLabel}</a>
+              {q.extraSolution && <a class="chip bagrut-sol" href={q.extraSolution.url} target="_blank" rel="noopener">{q.extraSolution.label}</a>}
+            </div>
+            {q.steps.length > 0 && (
+              <details class="bagrut-guide">
+                <summary>דרך פתרון מפורטת</summary>
+                <ol>{q.steps.map((s) => <li set:html={renderMath(s)} />)}</ol>
+              </details>
+            )}
+          </li>
+        ))}
+      </ul>
+      {more.length > 0 && (
+        <details class="bagrut-more">
+          <summary>עוד {more.length} שאלות בגרות</summary>
+          <ul class="bagrut-list">
+            {more.map((q) => (
+              <li class="bagrut-item">
+                <div class="bagrut-head">
+                  <span class:list={['bagrut-code', q.exam === '572' && 'is-572']}>{q.exam}</span>
+                  <strong>{q.sittingLabel} · שאלה {q.n}</strong>
+                </div>
+                <p class="bagrut-skills" set:html={renderMath(q.skills.join(' · '))} />
+                <div class="bagrut-links">
+                  <a class="chip" href={q.examUrl} target="_blank" rel="noopener">לשאלה (PDF)</a>
+                  <a class="chip bagrut-sol" href={q.solutionUrl} target="_blank" rel="noopener">{q.solutionLabel}</a>
+                  {q.extraSolution && <a class="chip bagrut-sol" href={q.extraSolution.url} target="_blank" rel="noopener">{q.extraSolution.label}</a>}
+                </div>
+                {q.steps.length > 0 && (
+                  <details class="bagrut-guide">
+                    <summary>דרך פתרון מפורטת</summary>
+                    <ol>{q.steps.map((s) => <li set:html={renderMath(s)} />)}</ol>
+                  </details>
+                )}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      <p class="bagrut-foot"><a href="/exam-map/">למפת כל הבגרויות והטכניקות</a></p>
+    </section>
+  )
+)}
+<style>
+  .bagrut-wrap { margin-top: 2.5rem; }
+  .bagrut-wrap h2 { margin-bottom: .4rem; }
+  .bagrut-wrap h2 .muted { font: 400 1rem var(--font-text); }
+  .bagrut-fold { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .bagrut-fold > summary { cursor: pointer; padding-block: .9rem; color: var(--accent); font-weight: 600; font-size: 1.125rem; }
+  .bagrut-body { padding-bottom: 1.25rem; }
+  .bagrut-intro { color: var(--muted); font-size: .9688rem; margin-bottom: 1rem; }
+  .bagrut-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+  .bagrut-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .85rem 1rem; display: grid; gap: .45rem; }
+  .bagrut-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  .bagrut-code { display: inline-block; padding: .1rem .45rem; border-radius: var(--radius-s); background: var(--surface-2); color: var(--muted); font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bagrut-code.is-572 { background: var(--topic); color: var(--ink); }
+  .bagrut-skills { margin: 0; color: var(--muted); font-size: .9688rem; line-height: 1.55; }
+  .bagrut-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .15rem; }
+  .bagrut-links .chip { min-height: 2rem; font-size: .9rem; }
+  .bagrut-sol { border-color: var(--good); color: var(--good); }
+  .bagrut-sol:hover { background: var(--good-soft); }
+  .bagrut-guide { margin-top: .25rem; border-top: 1px solid var(--line); padding-top: .45rem; }
+  .bagrut-guide > summary { cursor: pointer; font-size: .9375rem; font-weight: 600; color: var(--accent); }
+  .bagrut-guide ol { margin: .5rem 0 0; padding-inline-start: 1.35rem; font-size: .9688rem; line-height: 1.75; }
+  .bagrut-guide li + li { margin-top: .35rem; }
+  .bagrut-more { margin-top: .9rem; }
+  .bagrut-more > summary { cursor: pointer; font-weight: 600; color: var(--accent); padding-block: .4rem; }
+  .bagrut-more[open] > summary { margin-bottom: .75rem; }
+  .bagrut-foot { margin: .9rem 0 0; font-size: .9375rem; }
+  @media print { .bagrut-wrap { display: none; } }
+</style>
