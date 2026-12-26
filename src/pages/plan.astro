@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import StudyPlan, { type BagrutItem, type CatalogUnit } from '../components/study/StudyPlan';
+import { TOPICS, type TopicId } from '../data/curriculum';
+import { bagrutForTopic } from '../lib/bagrut-links';
+import { unitsOf } from '../lib/units';
+
+const allLessons = await getCollection('lessons');
+const titleById = new Map(allLessons.map((entry) => [entry.id, entry.data.title]));
+
+const catalog: CatalogUnit[] = [];
+for (const topic of TOPICS) {
+  for (const lessonId of topic.lessons) {
+    const lessonTitle = titleById.get(lessonId) ?? lessonId;
+    for (const unit of unitsOf(allLessons, lessonId)) {
+      catalog.push({
+        id: unit.id,
+        title: unit.data.title,
+        minutes: unit.data.minutes,
+        lessonId,
+        lessonTitle,
+        topicId: topic.id,
+      });
+    }
+  }
+}
+
+const bagrutByTopic = Object.fromEntries(
+  TOPICS.map((topic) => [
+    topic.id,
+    bagrutForTopic(topic.id)
+      .slice(0, 12)
+      .map(
+        (q): BagrutItem => ({
+          id: q.id,
+          sittingLabel: q.sittingLabel,
+          exam: q.exam,
+          n: q.n,
+          examUrl: q.examUrl,
+          solutionUrl: q.solutionUrl,
+        }),
+      ),
+  ]),
+) as Record<TopicId, BagrutItem[]>;
+---
+<Base
+  title="תוכנית לימוד ומשימות"
+  description="בניית תוכנית לימוד יומית לבגרות 572 לפי הימים שנותרו ו־3 נושאי היעד, ומצב מורה ליצירת קישור משימה לשיתוף ללא הרשמה."
+  crumbs={[]}
+>
+  <h1>תוכנית לימוד ומשימות</h1>
+  <p class="page-intro">
+    בונים לוח עבודה יומי לפי התאריך ו־3 הנושאים שלכם לבחינה, או מרכיבים משימת לימוד בקישור אחד לשיתוף עם תלמידים ושותפים ללמידה.
+  </p>
+  <StudyPlan client:load catalog={catalog} bagrutByTopic={bagrutByTopic} />
+  <noscript>
+    <p class="card">תוכנית הלימוד ושיתוף המשימות דורשים JavaScript. אפשר לבחור שיעורים ישירות מ<a href="/#topics">רשימת הנושאים</a>.</p>
+  </noscript>
+</Base>
