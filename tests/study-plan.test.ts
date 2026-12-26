@@ -88,3 +88,26 @@ describe('dates', () => {
     expect(parseSavedPlan('not json', '2027-01-06')).toMatchObject({ days: 14, startDate: '2027-01-06' });
   });
 });
+
+describe('exam questions in the plan', () => {
+  const topics: TopicId[] = ['complex', 'complex-sequences', 'growth'];
+  const pool = Object.fromEntries(topics.map((t) => [t, Array.from({ length: 12 }, (_, i) => ({ id: `${t}-${i}`, sittingLabel: '', exam: '572', n: 3, examUrl: '', solutionUrl: '' }))])) as never;
+  const planOf = (days: number) => buildSchedule(selectUnitsForBudget(units, days, false).units, days, topics, pool);
+
+  it.each([1, 2, 3, 7, 10, 14, 30])('in %i days come only after all the units of their topic, and no unit is lost', (days) => {
+    const plan = planOf(days);
+    expect(plan.flatMap((d) => d.units)).toEqual(selectUnitsForBudget(units, days, false).units);
+    plan.forEach((day, i) => {
+      if (!day.bagrut) return;
+      const topic = day.bagrut.id.replace(/-\d+$/, '');
+      expect(plan.slice(i + 1).flatMap((d) => d.units).filter((u) => u.topicId === topic), `day ${i + 1}`).toEqual([]);
+    });
+  });
+  it.each([3, 7, 10, 14])('leave the last of %i days without new units and not the heaviest', (days) => {
+    const plan = planOf(days), last = plan.at(-1)!;
+    expect(last.units).toEqual([]);
+    expect(last.bagrut).not.toBeNull();
+    expect(Math.max(...plan.map((d) => d.totalMinutes))).toBeLessThanOrEqual(75);
+    expect(last.totalMinutes).toBeLessThanOrEqual(Math.max(...plan.slice(0, -1).map((d) => d.totalMinutes)) + 10);
+  });
+});

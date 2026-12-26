@@ -89,7 +89,7 @@ export function describeCoverage(topics: TopicId[]): { questions: number[]; enou
   const notes: string[] = [];
   if (topics.includes('complex') && topics.includes('complex-sequences')) notes.push('מספרים מרוכבים ומרוכבים בסדרה הנדסית הם אותה שאלה בבחינה, שאלה 3. כדאי ללמוד את שניהם, אבל הם נספרים פעם אחת.');
   if (topics.includes('vectors') && topics.includes('space')) notes.push('וקטורים והנדסת המרחב הם אותה שאלה בבחינה, שאלה 2. כדאי ללמוד את שניהם, אבל הם נספרים פעם אחת.');
-  if (topics.includes('growth')) notes.push('גדילה ודעיכה נמצאת בתוכנית הלימודים ויכולה להופיע, אבל היא לא הייתה הנושא המרכזי של אף שאלה בבחינות שמיפינו. לכן היא לא נספרת כאן כשאלה.');
+  if (topics.includes('growth')) notes.push('גדילה ודעיכה נמצאת בתוכנית הלימודים ויכולה להופיע, אבל היא לא הייתה הנושא המרכזי של אף שאלה בבחינות 572 ו־582 שמיפינו. לכן היא לא נספרת כאן כשאלה.');
   if (!enough && topics.length > 0 && !topics.includes('exp-log')) notes.push('פונקציות מעריכיות ולוגריתמיות מכסות את שתי השאלות של פרק ב, 4 ו־5.');
   return { questions, enough, text, notes };
 }
@@ -304,50 +304,20 @@ export function buildSchedule(
   settled: string[] = [],
 ): PlanDay[] {
   const safeDays = Math.max(1, Math.min(90, days));
-  const buckets: CatalogUnit[][] = Array.from({ length: safeDays }, () => []);
-  const bucketMins: number[] = Array.from({ length: safeDays }, () => 0);
+  // The last day before the exam gets no new units, only a real question.
+  const lastUnitDay = Math.max(0, safeDays - 2);
+  const queue = [...units];
 
-  if (units.length > 0) {
-    const totalMins = units.reduce((s, u) => s + u.minutes, 0);
-    const idealPerDay = Math.max(20, totalMins / safeDays);
-
-    let dayIdx = 0;
-    for (let i = 0; i < units.length; i++) {
-      const u = units[i];
-      const remainingUnits = units.length - i;
-      const remainingDays = safeDays - dayIdx;
-
-      // Advance to next day when current day already has >= 1 unit and adding u would overshoot ideal
-      if (
-        dayIdx < safeDays - 1 &&
-        buckets[dayIdx].length > 0 &&
-        bucketMins[dayIdx] + u.minutes > idealPerDay * 1.15 &&
-        remainingUnits >= remainingDays
-      ) {
-        dayIdx++;
-      }
-      buckets[dayIdx].push(u);
-      bucketMins[dayIdx] += u.minutes;
-
-      // If we still have plenty of days left and hit a clean ~25 min block, move on
-      if (
-        dayIdx < safeDays - 1 &&
-        bucketMins[dayIdx] >= Math.min(28, idealPerDay) &&
-        units.length - (i + 1) >= safeDays - (dayIdx + 1)
-      ) {
-        dayIdx++;
-      }
-    }
-  }
-
-  // Pair 1 real Bagrut question on review days (every 3rd day + final day, or empty trailing days)
+  // Pair 1 real Bagrut question on review days (every 3rd day + final day, or empty trailing days; not on the day before the final one)
   const usedBagrut = new Set<string>(settled.filter((k) => k.startsWith('bagrut:')).map((k) => k.slice('bagrut:'.length)));
   const topicPool = selectedTopics.length > 0 ? selectedTopics : (['complex', 'exp-log'] as TopicId[]);
   let topicCursor = 0;
 
+  /** A question comes only from a topic with no units left in the queue, so its material always comes first. */
   const pickBagrut = (): BagrutItem | null => {
     for (let tries = 0; tries < topicPool.length; tries++) {
       const tid = topicPool[(topicCursor + tries) % topicPool.length];
+      if (queue.some((u) => u.topicId === tid)) continue;
       const list = bagrutByTopic[tid] ?? [];
       const candidate = list.find((q) => !usedBagrut.has(q.id));
       if (candidate) {
@@ -361,19 +331,33 @@ export function buildSchedule(
 
   const result: PlanDay[] = [];
   for (let d = 0; d < safeDays; d++) {
-    const dayUnits = buckets[d];
     const isReviewDay =
-      dayUnits.length === 0 ||
+      queue.length === 0 ||
       d === safeDays - 1 ||
-      (safeDays >= 4 && (d + 1) % 3 === 0);
-    const bagrut = isReviewDay ? pickBagrut() : null;
-    const totalMinutes = dayUnits.reduce((s, u) => s + u.minutes, 0) + (bagrut ? EXAM_QUESTION_MINUTES : 0);
+      (safeDays >= 4 && (d + 1) % 3 === 0 && d < lastUnitDay);
+    let bagrut = isReviewDay && safeDays > 1 ? pickBagrut() : null;
+
+    // An even share of what is left. A day with a question gets fewer units, because the question takes most of its time.
+    const remaining = queue.reduce((s, u) => s + u.minutes, 0);
+    const daysForUnits = Math.max(1, lastUnitDay - d + 1);
+    const target = bagrut
+      ? (remaining + EXAM_QUESTION_MINUTES) / daysForUnits - EXAM_QUESTION_MINUTES
+      : Math.max(20, remaining / daysForUnits);
+    const dayUnits: CatalogUnit[] = [];
+    let unitMinutes = 0;
+    while (queue.length > 0 && (d >= lastUnitDay || dayUnits.length === 0 || unitMinutes + queue[0].minutes / 2 <= target)) {
+      const u = queue.shift()!;
+      dayUnits.push(u);
+      unitMinutes += u.minutes;
+    }
+    if (safeDays === 1) bagrut = pickBagrut();
+
     result.push({
       dayNumber: d + 1,
       dateLabel: formatDayOffset(startDate, d),
       units: dayUnits,
       bagrut,
-      totalMinutes,
+      totalMinutes: unitMinutes + (bagrut ? EXAM_QUESTION_MINUTES : 0),
     });
   }
 
