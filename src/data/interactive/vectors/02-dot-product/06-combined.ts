@@ -98,16 +98,15 @@ export default guided({
     },
     {
       kind: 'order', title: 'סעיף ד: נפח',
-      text: r`$@SH=\frac43@SM$, $SM=\sqrt3$. סדרו את חישוב הנפח.`,
+      text: r`$@SH=\frac43@SM$, $SM=\sqrt3$, $SC=4$. שטח הבסיס $SAB$ כבר חושב: $\frac12\cdot2\cdot2\cdot\sin60^\circ=\sqrt3$. סדרו את חישוב הנפח.`,
       figure: full,
       lines: [
         { text: r`$SH^2=\frac{16}9\cdot3=\frac{16}3$`, why: r`קודם $SH$, כי הוא הניצב הידוע במשולש $SHC$.` },
         { text: r`פיתגורס: $CH^2=16-\frac{16}3=\frac{32}3$`, why: r`$CH\perp SH$, ולכן פיתגורס, אחרי שיש $SH^2$.` },
-        { text: r`שטח $SAB$: $\frac12\cdot2\cdot2\cdot\sin60^\circ=\sqrt3$`, why: 'את שטח הבסיס מחשבים לפני שמציבים בנוסחת הנפח.' },
-        { text: r`$V=\frac13\cdot\sqrt3\cdot\sqrt{\frac{32}3}$`, why: 'לנוסחת הנפח צריך גם שטח וגם גובה.' },
-        { text: r`$V=\frac{4\sqrt2}3\approx1.89$`, why: 'הפישוט אחרון.' },
+        { text: r`$V=\frac13\cdot\sqrt3\cdot\sqrt{\frac{32}3}$`, why: r`לנוסחת הנפח צריך כבר את הגובה $CH$.` },
+        { text: r`$V=\frac{4\sqrt2}3\approx1.89$`, why: r`הפישוט אחרון.` },
       ],
-      help: { nudge: r`בדיקה לפי מה שצריך: הנפח צריך שטח וגובה, והגובה צריך את $SH$. סדר: $SH$, גובה, שטח, נפח.`, explain: r`$SH^2$, אחר כך $CH^2$ בפיתגורס, שטח הבסיס, הצבה ופישוט.` },
+      help: { nudge: r`בדיקה לפי מה שצריך: לנפח חסר רק הגובה $CH$, והגובה צריך את $SH$.`, explain: r`$SH^2$, אחר כך $CH^2$ בפיתגורס, הצבה בנוסחת הנפח ופישוט.` },
       done: r`$\sqrt3\cdot\sqrt{\frac{32}3}=\sqrt{32}=4\sqrt2$. כל המספרים הגיעו מהטבלה.`,
     },
     {

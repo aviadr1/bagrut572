@@ -41,7 +41,7 @@ export default guided({
     },
     {
       kind: 'order', title: 'כשנתונה זווית שאינה ישרה',
-      text: r`$AB=AD=2$, $AA'=h$. הזווית בין $AB'$ ל־$BC'$ היא $\alpha$, ו־$\cos\alpha=0.8$. סדרו.`,
+      text: r`$AB=AD=2$, $AA'=h$. הזווית בין $AB'$ ל־$BC'$ היא $\alpha$, ו־$\cos\alpha=0.8$. סדרו. חשבו את המונה לפני המכנה.`,
       lines: [
         { text: r`$@AB'=(2,0,h)$, $\ @BC'=(0,2,h)$`, why: r`קודם כיוונים, עם $h$ בתוכם.` },
         { text: r`המכפלה: $h^2$`, why: r`$0+0+h^2$, מיד מהכיוונים.` },
