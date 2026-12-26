@@ -193,4 +193,46 @@ eq(common(h4, y - 2 * x - 6), [(-3, 0)], 'one'); same_h(from_sum(6, 6), 9, 27, '
 assert set(common(hy(9, 27), y**2 - 24 * x)) == {(9, 6 * sqrt(6)), (9, -6 * sqrt(6))}; eq(expand(9 * hy(9, 27).subs(y**2, 24 * x)), x**2 - 8 * x - 9, 'q')
 eq(sqrt(R(15**2 + 216)), 21, 'PF1'); eq(sqrt(R(3**2 + 216)), 15, 'PF2'); same_h(from_sum(13, 10), 25, 144, 'e'); eq(R(676 - 100, 4), 144, 'S'); eq(R(776, 4), 194, 'w')
 P = common(hy(25, 144), x**2 + y**2 - 169); assert all(simplify(13 * Abs(q_[1])) == 144 for q_ in P) and len(P) == 4
+# === 05-loci
+def sqd(P): return (x - P[0])**2 + (y - P[1])**2
+def prop(e, f, what): q_ = simplify(e / f); assert not q_.free_symbols and q_ != 0, f'{what}: {q_}'
+circ = lambda h, d, r2: (x - h)**2 + (y - d)**2 - r2
+# 01-condition-to-equation
+A, B = (-3, 0), (3, 0); e = expand(sqd(A) - 4 * sqd(B)); prop(e, circ(5, 0, 16), 'ratio 2'); eq(e, expand(-(3 * x**2 + 3 * y**2 - 30 * x + 27)), 'line')
+for P in ((1, 0), (9, 0), (5, 4), (R(37, 5), R(16, 5)), (R(13, 5), R(16, 5))): on(P, e, 'P')
+eq(expand(sqd(A) - sqd(B)), 12 * x, 'difference'); prop(expand(sqd((-5, 0)) + sqd((1, 0)) - 90), circ(-2, 0, 36), 'sum'); assert abs(32**.5 - 5.6569) < 1e-4 and abs(45**.5 - 6.7082) < 1e-4
+prop(expand(sqd((0, 0)) - 4 * sqd((0, 6))), circ(0, 8, 16), 'find'); eq(expand(4 * x**2 + (y - 6)**2 - x**2 - y**2), 3 * x**2 - 12 * y + 36, 'wrong line')
+# 02-recognise-curve
+sh = lambda e_, h, d: e_.subs({x: x - h, y: y - d}, simultaneous=True)
+prop(expand(3 * x**2 + 4 * y**2 - 12 * x + 8 * y - 32), expand(sh(el(16, 12), 2, -1)), 'ellipse'); prop(expand(y**2 - 6 * y - 12 * x + 33), expand((y - 3)**2 - 12 * (x - 2)), 'parabola'); eq(2 + focus(12), 5, 'focus')
+for c_, r2 in ((6, -2), (4, 0), (-6, 10)): eq(expand(x**2 + y**2 - 4 * x + c_ - circ(2, 0, r2)), 0, 'circle?')
+prop(expand(4 * x**2 - y**2 + 2 * y - 17), expand(sh(hy(4, 16), 0, 1)), 'hyperbola'); on((2, 1), 4 * x**2 - y**2 + 2 * y - 17, 'vertex')
+for e_ in (3 * x**2 + 3 * y**2 - 6 * x - 9, 2 * x**2 + 5 * y**2 + 4 * x - 8, x**2 - 3 * y**2 + 6 * y - 1): assert any(q_.is_real for q_ in solve(e_.subs(y, 0), x)), 'not empty'
+# 03-by-definition
+eq(summ((0, 3), 4), 10, 'M'); same(from_sum(4, 10), 25, 9, 'e'); eq(gap((4, 0), 6), 8, 'vertex'); eq(4 - (-6) - 8, 6 - 4, 'touch'); prop(expand((x - 5)**2 + y**2 - (x + 5)**2), y**2 - 20 * x, 'parabola')
+q_ = solve(expand((x - 5)**2 + y**2 - (x + 2 + 3)**2), y**2)[0]; eq(q_, 20 * x, 'R + 3')
+# 04-tangents-and-bisectors
+eq(sqrt(d2((0, 0), (4, 3)) - 16), 3, 'PT'); eq(sqrt(d2((1, -2), (6, 3)) - 14), 6, 'PT'); assert abs(50**.5 - 7.0711) < 1e-4 and abs((25 + 1 - 14)**.5 - 3.4641) < 1e-4
+assert {simplify(q_[1]**2) for q_ in common(circ(0, 0, 16), circ(8, 0, 32))} == {7}
+def dd(P, l): return simplify(l.subs({x: P[0], y: P[1]}, simultaneous=True)**2 / (l.coeff(x)**2 + l.coeff(y)**2))
+def bis(l1, l2, m_, n_): return simplify(dd((t, m_ * t + n_), l1) - dd((t, m_ * t + n_), l2)) == 0
+only_goals(lambda i: bis(2 * x - y, x - 2 * y, R(i, 2), 0), range(-6, 7), [-2, 2], 'bisectors')
+assert bis(3 * x - 4 * y + 8, x + 0 * y, -R(1, 2), 2) and bis(3 * x - 4 * y + 8, x + 0 * y, 2, 2); eq(64 + 36, 100, 'PK2')
+# 05-moving-point
+def shrink(e_, A_, k_): return expand(e_.subs({x: A_[0] + (x - A_[0]) / k_, y: A_[1] + (y - A_[1]) / k_}, simultaneous=True))   # the point goes from A to A + k(P - A)
+prop(shrink(circ(0, 0, 16), (8, 4), R(1, 2)), circ(4, 2, 4), 'mid'); prop(shrink(circ(-4, 0, 144), (8, 0), R(1, 4)), circ(5, 0, 9), 'quarter'); prop(shrink(y**2 - 12 * x, (-4, 0), R(1, 2)), y**2 - 6 * (x + 2), 'parabola'); prop(shrink(circ(0, 0, 9), (2, 1), -1), circ(4, 2, 9), 'reflection')
+# 06-two-moving-points
+P = (6 * R(4, 5), 8 * R(1, 5)); assert P == (R(24, 5), R(8, 5)); on(P, el(64, 4), 'P'); on((8 * R(4, 5), R(6, 5)), el(64, 4), 'P2'); eq(expand((R(5, 4) * x)**2 + (5 * y)**2 - 100 - 100 * el(64, 4)), 0, 'e'); assert P[1] > 2 - P[0] / 4
+for m_ in (2, R(1, 2), -3):
+    q_ = solve([y - m_ * (x + 3), y - (x - 3) / m_], [x, y]); eq(q_[x]**2 - q_[y]**2, 9, 'hyperbola')
+assert solve([y - (x + 3), y - (x - 3)], [x, y]) == []
+# 07-excluded-points
+g = [(i, j) for i in range(-8, 9) for j in range(-6, 8) if (i + 5) * (i - 5) + j * j == 0]; assert all(i * i + j * j == 25 for i, j in g) and (3, 4) in g
+prop(expand((x + 2) * (x - 4) + (y - 1) * (y - 9)), circ(1, 5, 25), 'diameter'); assert abs(68**.5 / 2 - 4.1231) < 1e-4
+M = (2, 2); eq(M[0] * (M[0] - 4) + M[1]**2, 0, 'OMD'); s14 = sqrt(14); eq(expand((2 - s14)**2 + (2 + s14)**2), 36, 'ends of the chord'); eq((2 - s14) + (2 + s14), 4, 'x+y=4 through D')
+# 08-combined
+for xm, rr in ((13, 8), (-13, 18)): eq(abs(xm - 5), rr, 'R'); eq(26 - rr, abs(xm + 5), 'touch')
+same(from_sum(5, 26), 169, 144, 'e'); prop(shrink(el(169, 144), (5, 0), R(1, 2)), expand((2 * x - 5)**2 / 169 + 4 * y**2 / 144 - 1), 'N'); eq(R(9 - 4, 2), R(5, 2), 'centre')
+eq(solve(100 + t**2 - (26 - t)**2, t), [R(144, 13)], 'R'); on((5, R(144, 13)), el(169, 144), 'above B'); prop(shrink(hy(4, 21), (0, 0), R(1, 2)), x**2 - 4 * y**2 / 21 - 1, 'half')
+eq(solve(expand(circ(0, 0, 16) - circ(8, 0, 32)), x), [3], 'equal tangents')
 print('ok')
