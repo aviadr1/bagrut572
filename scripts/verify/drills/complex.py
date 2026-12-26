@@ -98,11 +98,11 @@ f = lambda z: abs(z - 2) + abs(z + 2); seg = all(eq(f(t / 10), 4) for t in range
 A["d83"] = max(area(-4 + 0j, 4 + 0j, complex(5 * math.cos(t), 3 * math.sin(t))) for t in np.linspace(0, 2 * math.pi, 4001))
 f = lambda z: abs(z + 3) ** 2 - (2 * abs(z - 3)) ** 2; xy = lambda g: (lambda z: g(z.real, z.imag))
 A["d84"] = same_z(f, [xy(g) for g in (lambda x, y: (x + 3) ** 2 + y * y - 2 * ((x - 3) ** 2 + y * y), lambda x, y: (x + 3) ** 2 + y * y - (4 * (x - 3) ** 2 + y * y), lambda x, y: (x + 3) ** 2 + y * y - 4 * ((x - 3) ** 2 + y * y), lambda x, y: (x + 3) ** 2 - 4 * (x - 3) ** 2)])
-A["d85"] = circle(locus(xy(lambda x, y: x * x + y * y - 10 * x + 16)))[1]; A["d86"] = circle(locus(lambda z: abs(z - 9) - 2 * abs(z)))[0]
+A["d85"] = circle(locus(xy(lambda x, y: x * x + y * y - 10 * x + 16)))[1]; A["d86"] = circle(locus(lambda z: abs(z - 12) - 2 * abs(z), 13))[0]
 A["d87"] = same_z(lambda z: (z - 4) / z, [lambda z: (abs(z) ** 2 - 4 * z.conjugate()) / abs(z) ** 2, lambda z: (abs(z) ** 2 - 4 * z) / abs(z) ** 2, lambda z: (z * z - 4 * z.conjugate()) / abs(z) ** 2, lambda z: (abs(z) ** 2 - 4) / abs(z) ** 2])
 pts = locus(lambda z: (abs(z) ** 2 - 6 * z.conjugate()).real); c0, R = circle(pts); assert R == 3; A["d88"] = c0
 c1, R1 = circle([2j * z + 1 for z in pts]); A["d89"], A["d90"] = c1, R1
-A["d91"] = 2 + abs(3 + 4j); assert max(abs(3 + 4j + 2 * cis(t / 100)) for t in range(36000)) <= 7 + 1e-9
+A["d91"] = 3 + abs(8 - 15j); assert abs(max(abs(8 - 15j + 3 * cis(t / 100)) for t in range(36000)) - A["d91"]) < 1e-6
 line = lambda z: min(abs(z - complex(-2, y / 100)) for y in range(-400, 401))
 A["d92"] = same_z(lambda z: z.real + 2, [lambda z: abs(z + 2), lambda z: abs(z - 2), lambda z: abs(z.real), line])
 pts = locus(lambda z: abs(z - 2) - z.real - 2); on = lambda g: all(abs(g(z.real, z.imag)) < 1e-6 for z in pts); A["d93"] = [on(lambda x, y: y * y - 4 * x), on(lambda x, y: y * y - 8 * x), on(lambda x, y: y * y + 8 * x), on(lambda x, y: x * x - 8 * y)]
@@ -140,4 +140,18 @@ A["d123"] = [right and iso, eq(sides[0], sides[2]), right and not iso, eq(area(0
 z1, z2 = 3 + 1j, -1 + 3j; assert eq(z2, i * z1); A["d124"] = z1 + (z2 - 0); assert eq(abs(A["d124"] - z1), abs(z1)) and eq(((A["d124"] - z1) * z1.conjugate()).real, 0)
 A["d125"] = area(0j, 1 + 4j, i * (1 + 4j))
 A["d57"] = (3 + 1j) ** 4; A["d65"] = sum(z ** 3 for z in nth(8, 3))
+# loci: Apollonius, combined
+f = lambda z: abs(z - 8) - 3 * abs(z); A["d126"] = [eq(f(z), 0) for z in (2, 4, -2, 8)]
+A["d127"] = one([k for k in K if eq(f(k), 0) and k != 2]); c0, R = circle(locus(f)); A["d129"] = c0; assert R == 3
+A["d128"] = [False, real(c0), eq(f(0), 0), eq(f(0), 0) and eq(f(8), 0)]
+S = sp.solve(X**2 + 9 - 25, X); A["d130"] = one([complex(0, s) for s in S if s > 0]); A["d131"] = max(abs(3 + 5 * cis(t)) for t in range(360))
+A["d132"] = area(4j, -4j, 8 + 0j); A["d133"] = circle([(3 + 4j) * (2 + 2 * cis(t)) for t in range(0, 360, 15)])[1]
+pts = [z for z in locus(lambda z: abs(z - 4) + abs(z + 4) - 16) if abs(z.imag) > 0.01]; per = {round(abs(z - 4) + abs(z + 4) + 8, 7) for z in pts}; A["d134"] = one(sorted(per))
+A["d135"] = one([4 + 1j * k for k in K if k > 0 and eq(k + abs(8 + 1j * k), 16)]); A["d136"] = area(-4 + 0j, 4 + 0j, A["d135"])
+pts = [i * complex(3 * math.cos(t), 2 * math.sin(t)) for t in np.linspace(0, 6, 40)]
+on = lambda g: all(abs(g(z.real, z.imag) - 1) < 1e-9 for z in pts); A["d137"] = [on(lambda x, y: x * x / 9 + y * y / 4), on(lambda x, y: x * x / 9 - y * y / 4), on(lambda x, y: x * x / 4 + y * y / 9), on(lambda x, y: x * x / 2 + y * y / 3)]
+A["d138"] = same_z(lambda z: z + 9 / z, [lambda z: 2 * z, lambda z: 2 * abs(z), lambda z: 2j * z.imag, lambda z: 2 * z.real], [3 * cis(t) for t in (20, 100, 200, 340)])
+A["d139"] = one(sorted({round(abs(z), 6) for z in locus(lambda z: (z + 25 / z).imag / z.imag, n=480) if abs(abs(z)) > 0.1 and abs(z.imag) > 1e-3}))
+A["d140"] = one([z for z in np.roots([1, -6, 25]) if z.imag > 0])
+A["d141"] = one([w for w in [9 * cis(t) for t in range(0, 360)] if all(imag(z) for z in nth(w, 2))])
 run("complex", A)
