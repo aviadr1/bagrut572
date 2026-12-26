@@ -52,12 +52,12 @@ A["d22"] = same(lambda q: (1 - q) ** 2 / (1 - q * q), [lambda q: (1 - q) / (1 + 
 A["d24"] = inf(big(32, F(1, 2))[3:])
 g = big(7, F(1, 3)); n = 4; tail = inf(g[n:]); an, q1 = float(g[n - 1]), 1 / 3
 A["d25"] = [math.isclose(tail, w) for w in (an / (1 - q1), an * q1 / (1 - q1), 7 * q1 / (1 - q1), an / (1 - q1) - 1)]
-[A["d26"]] = sol(2 * (1 - x) - x); assert math.isclose(inf(geo(1, F(2, 3), 400)[1:]), 2)
+[A["d26"]] = sol((1 - x) - 4 * x); assert math.isclose(inf(geo(1, F(1, 5), 100)[1:]), 1 / 4)
 A["d27"] = next(v for v in range(1, 99) if math.isclose(inf(big(v, F(2, 3))), 45))
 A["d28"] = F(1, 3) ** 2
 P = [(0, 0), (2, 0), (2, 2), (0, 2)]; mid = [((p[0] + q[0]) / 2, (p[1] + q[1]) / 2) for p, q in zip(P, P[1:] + P[:1])]
 area = lambda p: abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p, p[1:] + p[:1]))) / 2; A["d29"] = area(P) / area(mid)
-R = [float(v) for v in big(6, F(1, 2))]; A["d30"] = sum(2 * math.pi * z for z in R); A["d31"] = sum(math.pi * z * z for z in R)
+R = [float(v) for v in big(8, F(1, 2))]; A["d30"] = sum(2 * math.pi * z for z in R); A["d31"] = sum(math.pi * z * z for z in R)
 g = geo(3, 5, 6); A["d32"] = g[3] / g[1]
 g = geo(3, -2, 9); A["d33"] = g[5] / g[2]; assert g[8] / g[5] == A["d33"]
 g = geo(3, F(-2, 5), 4); A["d34"] = (1 / g[1]) / (1 / g[0])
@@ -147,4 +147,16 @@ for _ in range(3): m = (m + 2000) * F(11, 10)
 A["d93"] = 2000 * F(11, 10) ** 3; k = F(11, 10)
 A["d94"] = [m == v for v in (2000 * (k + k**2 + k**3), 2000 * (1 + k + k**2), 6000 * k**3, 6000 * k)]
 A["d95"] = smallest(lambda n: k**n > 2)
+# lesson 3
+area = lambda R: math.pi * R * R
+A["d96"] = area(3) / area(4)
+A["d97"] = sum(2 * math.pi * float(R) for R in big(5, F(4, 5)))
+A["d98"] = smallest(lambda n: 16 * math.pi / 4 ** (n - 1) < 0.5)
+A["d99"] = same(lambda q: sum(5 * q**k for k in range(3)) / sum(5 * q**k for k in range(400)), [lambda q: q**3, lambda q: 1 / (1 - q**3), lambda q: 1 - q**3, lambda q: (1 - q) ** 3], (0.3, -0.6))
+[A["d100"]] = [v for v in sol(27 * (1 - x**3) - 26) if abs(v) < 1]
+[A["d101"]] = sol((1 - x) - x)
+A["d102"] = same(lambda v: v / v**2, [lambda v: v, lambda v: 1 / v, lambda v: -1, lambda v: 1 / v**2])
+P = [k / 10 for k in range(-40, 41) if k]; conv = {v for v in P if abs(1 / v) < 1}
+A["d103"] = [conv == {v for v in P if f(v)} for f in (lambda v: -1 < v < 1, lambda v: v > 1, lambda v: -1 < v < 1, lambda v: v > 1 or v < -1)]
+r = [v for v in sol(x**2 - 4 * (x - 1)) if abs(1 / v) < 1]; assert len(r) == 1 and math.isclose(inf(big(2, F(1, 2))), 4); A["d104"] = r[0]
 run("sequences", A)

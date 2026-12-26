@@ -8,5 +8,6 @@ import analytic from './analytic';
 import expLog from './exp-log';
 import growth from './growth';
 import sequencesDrills from './drills/sequences';
+import expLogDrills from './drills/exp-log';
 export const EXERCISES: Exercise[] = [...sequences, ...complex, ...complexSequences, ...vectors, ...space, ...analytic, ...expLog, ...growth,
-  ...sequencesDrills];
+  ...sequencesDrills, ...expLogDrills];
