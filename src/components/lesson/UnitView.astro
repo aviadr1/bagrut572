@@ -8,9 +8,11 @@ import { unitInfo } from '../../lib/unit-info';
 import Level from '../site/Level.astro';
 import UnitList from '../site/UnitList.astro';
 import VideoCard from '../site/VideoCard.astro';
+import BagrutQuestions from '../site/BagrutQuestions.astro';
 import GuidedLesson from '../interactive/GuidedLesson.astro';
 import Why from '../ideas/Why.astro';
 import { hasGuided } from '../../lib/interactive';
+import { bagrutForUnit } from '../../lib/bagrut-links';
 import ExerciseCard from '../practice/ExerciseCard';
 import UnitQuiz from '../practice/UnitQuiz';
 interface Props {
@@ -22,6 +24,7 @@ const { unit, lesson, units, practice, quiz, after } = Astro.props;
 const videos = [...Astro.props.videos].sort((a, b) => Number(b.lang === 'he') - Number(a.lang === 'he'));
 const index = units.findIndex((u) => u.id === unit.id);
 const guided = hasGuided(unit.id);
+const bagrut = bagrutForUnit(unit.id);
 const steps = [
   ...(guided ? [{ id: 'learn', name: 'ללמוד', next: '', on: true }] : []),
   { id: 'read', name: 'לקרוא', next: 'לקריאה', on: true },
@@ -92,6 +95,7 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
           {practice.length > 1 && <button type="button" class="btn" id="next-ex">לתרגיל הבא</button>}
           {following('practice') && <a class="btn" href={`#${following('practice')!.id}`}>{following('practice')!.next}</a>}
         </p>
+        <BagrutQuestions questions={bagrut} title="שאלות בגרות שמשתמשות בטכניקה הזאת" limit={4} collapsed />
       </section>
     )}
 
