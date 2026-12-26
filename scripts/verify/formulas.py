@@ -49,5 +49,27 @@ for m, v, t in ((6, 2.598, 5e-4), (12, 3, 1e-12), (96, 3.1394, 5e-5), (192, 3.14
 near('hexagon', poly(6, 2), 10.39, .005); near('z^8=16', poly(8, 16 ** .125), 5.66, .005); assert poly(6, 64) > 10000
 near('bisector', abs(2 + 1j), abs(2 + 1j - (4 + 2j))); near('2x+y', 2 * 2 + 1, 5)
 
+# complex-sequences
+near('44.1kHz phase', 440 * 360 / 44100, 3.59, .005); near('decay', 1000 ** (-1 / 44100), .99984, .00001)
+near('5 roots', abs(sum(cis(72 * k) for k in range(5))), 0, 1e-9); near('area ratio', 1.25 ** 6, 3.81, .005)
+
+# exp-log
+near('mouse', 70 * .03 ** .75, 5, .1); near('elephant', 70 * 5000 ** .75, 41600, 50); near('mass', 5000 / .03, 167000, 400)
+near('8^x', 8 ** (-1 / 6), 2 ** -.5, 1e-9); near('3 dB', 10 * math.log10(2), 3, .02)
+near('log2 1000', math.log2(1000), 9.97, .005); same('digits', len(str(2 ** 100)), 31)
+near('bits', 12 * math.log2(94), 78.7, .05); near('char', math.log2(94), 6.55, .006); near('digit', math.log2(10), 3.32, .005)
+near('chain', math.log2(3) * math.log(4, 3) * math.log(5, 4) * math.log(8, 5), 3, 1e-9)
+near('ecoli', 1e6 * math.log(2) / 20, 34657, 1); near('dB 10W', 10 * math.log10(11 / 10), .43, .02); near('dB 100W', 10 * math.log10(1.01), .043, .001); near('4.34', 10 / math.log(10), 4.34, .005)
+near('product %', 1.05 * 1.02, 1.071, 1e-9); near('shop', 1.03 * .99, 1.02, .001); near('per head', 1.04 / 1.02, 1.0196, .00005)
+near('climb', .6 * 6.5, 3.9, 1e-9); near('zoom', 2.1 ** 2 - 4, .41, 1e-9)
+x = 1.0
+for q, t in [(.7358, 5e-5), (.6940, 5e-5), (.693148, 1e-6)]: x += (2 - math.exp(x)) / math.exp(x); near('newton', x, q, t)
+near('ln1.1', math.log(1.1), .0953, .00005); near('brake 100', (100 / 3.6) ** 2 / 16, 48, .5); near('brake 50', (50 / 3.6) ** 2 / 16, 12, .2)
+near('rocket', 3 * math.log(10), 6.9, .05); near('rocket 99', 3 * math.log(100), 13.8, .05)
+near('drift', .01 * 60 ** 2 / 2, 18, 1e-9); near('gini', 2 * (.5 - 1 / 3.2), .375, 1e-9); near('bottom half', .5 ** 2.2, .22, .005)
+_x = sp.symbols('x', positive=True)
+same('2x e^x^2', sp.integrate(2 * _x * sp.exp(_x ** 2), (_x, 0, 1)), sp.E - 1); same('x and x^3', 2 * sp.integrate(_x - _x ** 3, (_x, 0, 1)), sp.Rational(1, 2)); same('lens', sp.integrate(sp.sqrt(_x) - _x ** 2, (_x, 0, 1)), sp.Rational(1, 3))
+same('odd harmonics', sp.expand_trig(sp.sin(3 * _x)), 3 * sp.sin(_x) - 4 * sp.sin(_x) ** 3)
+
 
 print(count, 'checks,', len(bad), 'bad'); raise SystemExit(bool(bad))
