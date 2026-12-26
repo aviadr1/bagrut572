@@ -16,7 +16,7 @@ const all = await getCollection('lessons');
 const lessons = topic.lessons.map((id) => all.find((l) => l.id === id)).filter((l) => l !== undefined);
 const missing = topic.lessons.length - lessons.length;
 const units = lessons.flatMap((l) => unitsOf(all, l.id));
-const exercises = EXERCISES.filter((e) => e.topic === topic.id).length;
+const exercises = EXERCISES.filter((e) => e.topic === topic.id && e.use !== 'quiz').length;
 const videos = VIDEOS.filter((v) => v.topic === topic.id);
 const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) => m + u.data.minutes, 0) || l.data.minutes), 0);
 ---
@@ -61,6 +61,7 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
 </script>
 <style>
   .topic-head { --plot-1: var(--ink); --plot-2: var(--ink); --plot-axis: var(--ink); --bg: var(--topic); display: grid; gap: .5rem 3rem; margin: -1.5rem calc(-1 * var(--gutter)) 2rem; padding: 1.5rem var(--gutter) 1.75rem; }
+  @media (max-width: 47.99rem) { .topic-head::before { inset-block: auto 0; height: 9rem; inset-inline: 45% 0; } }
   .topic-head :global(.figure) { max-width: 8rem; }
   .topic-head .page-intro { color: inherit; margin-block: .75rem 1rem; }
   .topic-head h1 { font-size: clamp(3.75rem, 2.5rem + 6vw, 8rem); }
@@ -72,5 +73,5 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
   .topic-videos { margin-top: 2.5rem; border-block: 1px solid var(--line); }
   .topic-videos summary { padding-block: .9rem; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 1.125rem; }
   .topic-videos[open] { padding-bottom: 1.5rem; }
-  @media (min-width: 48rem) { .topic-head { grid-template-columns: 1fr 17rem; align-items: center; margin-inline: 0; margin-top: 0; padding: 2rem 2.5rem 2.25rem; border-radius: var(--radius); } .topic-head :global(.figure) { max-width: none; } }
+  @media (min-width: 48rem) { .topic-head { --worn-from: calc(100% - 20rem); grid-template-columns: 1fr 17rem; align-items: center; margin-inline: 0; margin-top: 0; padding: 2rem 2.5rem 2.25rem; border-radius: var(--radius); } .topic-head :global(.figure) { max-width: none; } }
 </style>

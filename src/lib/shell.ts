@@ -8,7 +8,7 @@ export interface Theme { bg: string; ink: string; bone: string; fg: string; ligh
 const PER = 14, TURN = 0.36, STEP = (2 * Math.PI) / PER, Q = Math.pow(TURN, 1 / PER), START = 0.02;
 
 export class Shell {
-  at = 0; private target = 0; private raf = 0; private v = 0; private w = 0; private h = 0; private s = 1;
+  at = 0; private target = 0; private raf = 0; private v = 0; private w = 0; private h = 0;
   private c: CanvasRenderingContext2D; private grit: CanvasPattern | null = null;
   constructor(private cv: HTMLCanvasElement, public plates: Plate[], public theme: Theme, private still: boolean, private wide: () => boolean) {
     this.c = cv.getContext('2d')!;
@@ -33,9 +33,15 @@ export class Shell {
     const d = Math.min(devicePixelRatio || 1, 2);
     this.w = this.cv.clientWidth; this.h = this.cv.clientHeight;
     this.cv.width = this.w * d; this.cv.height = this.h * d; this.c.setTransform(d, 0, 0, d, 0, 0);
-    this.s = this.wide() ? Math.min(this.w * 0.225, this.h * 0.56) : Math.min(this.w * 0.47, this.h * 0.56);
   }
-  private get center(): [number, number] { return this.wide() ? [this.w * 0.245, this.h * 0.5] : [this.w * 0.5, this.h * 0.52]; }
+  /** On a phone the first plates have nothing outside them, so there the whole shell is drawn larger and fills the canvas. 1 at the first plate, 0 from the sixth. */
+  private get early() { return this.wide() ? 0 : Math.max(0, Math.min(1, 1 - this.at / 5)); }
+  private get s(): number {
+    if (this.wide()) return Math.min(this.w * 0.225, this.h * 0.56);
+    const far = Math.min(this.w * 0.47, this.h * 0.56), near = Math.min((this.w - 32) / 1.6, (this.h - 28) / 1.22);
+    return far + (near - far) * this.early;
+  }
+  private get center(): [number, number] { return this.wide() ? [this.w * 0.245, this.h * 0.5] : [this.w * (0.5 - 0.08 * this.early), this.h * 0.52 - this.s * 0.14 * this.early]; }
   private point(i: number, r = 1): [number, number] {
     const s = this.s * Math.pow(Q, i - this.at) * r, a = (i - this.at) * STEP + START;
     return [s * Math.cos(a), s * Math.sin(a)];
@@ -87,6 +93,10 @@ export class Shell {
       c.globalAlpha = Math.max(0, Math.min(1, i - this.at + 10));
       if (on) { c.strokeStyle = t.light ? t.ink : t.fg; c.lineWidth = 5; c.stroke(); }
       if (size < 20) return;
+      if (full && this.grit && size > 26) { // clean paint under the number
+        c.fillStyle = p.done ? t.bone : t.light && !on ? t.ink : t.light ? '#ffffff' : p.color;
+        c.beginPath(); c.arc(mx, my, size * 0.25, 0, 7); c.fill();
+      }
       c.fillStyle = t.light && !on && !p.done ? p.color : full ? t.ink : p.color;
       c.font = `700 ${size * (p.done ? 0.36 : 0.4)}px ${p.done ? 'sans-serif' : "'Karantina Site'"}`;
       c.fillText(p.done ? '\u2713' : p.label, mx, my);

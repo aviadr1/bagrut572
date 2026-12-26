@@ -5,6 +5,7 @@ import '@fontsource/ibm-plex-sans-hebrew/700.css';
 import textFont from '@fontsource/ibm-plex-sans-hebrew/files/ibm-plex-sans-hebrew-hebrew-400-normal.woff2?url';
 import displayFont from '@fontsource/karantina/files/karantina-hebrew-700-normal.woff2?url';
 import displayLatin from '@fontsource/karantina/files/karantina-latin-700-normal.woff2?url';
+import digits from '../assets/barlow-digits.woff2?url';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import Hud from '../components/site/Hud.astro';
@@ -32,8 +33,10 @@ const current = (href: string) => (href === '/#topics' ? /^\/(topics|lessons)\//
 const fullTitle = path === '/' ? title : `${title} | שאלון 572`;
 const plain = description.replace(/\$/g, '').replace(/\\(text|underline|overline)\{([^}]*)\}/g, '$2').replace(/\\/g, '');
 // Karantina is drawn small on its body; size-adjust brings it to the size of the text face.
-const faces = [[displayFont, 'U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F'], [displayLatin, 'U+0000-00FF,U+2000-206F,U+2212']]
-  .map(([src, range]) => `@font-face{font-family:'Karantina Site';font-weight:700;font-display:swap;size-adjust:125%;src:url(${src}) format('woff2');unicode-range:${range}}`).join('');
+// Its 8 reads as 0, so the digits come from Barlow Condensed (OFL, src/assets/barlow-OFL.txt), sized to match.
+const faces = [[displayFont, 'U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F'], [displayLatin, 'U+0000-002F,U+003A-00FF,U+2000-206F,U+2212']]
+  .map(([src, range]) => `@font-face{font-family:'Karantina Site';font-weight:700;font-display:swap;size-adjust:125%;src:url(${src}) format('woff2');unicode-range:${range}}`).join('')
+  + `@font-face{font-family:'Karantina Site';font-weight:700;font-display:swap;size-adjust:108%;ascent-override:99.4%;descent-override:17.7%;line-gap-override:0%;src:url(${digits}) format('woff2');unicode-range:U+0030-0039}`;
 const url = new URL(path, Astro.site);
 ---
 <!doctype html>

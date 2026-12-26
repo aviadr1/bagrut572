@@ -21,7 +21,7 @@ const removed = EXAM_INFO.removed.value.split(': ')[1].replace(/\.$/, '').split(
 const hasMap = Object.keys(import.meta.glob('./exam-map.astro')).length > 0;
 const n = (count: number, text: string) => (count > 0 ? `${count} ${text}` : '');
 const tools = [
-  ['/practice/', 'תרגול', 'תרגילים עם רמזים, בדיקת תשובה ופתרון מלא.', n(EXERCISES.length, 'תרגילים')],
+  ['/practice/', 'תרגול', 'תרגילים עם רמזים, בדיקת תשובה ופתרון מלא.', n(EXERCISES.filter((e) => e.use !== 'quiz').length, 'תרגילים')],
   ['/exam/', 'סימולציית בחינה', 'שאלון שלם עם שעון, כמו בבחינה.', ''],
   ...(hasMap ? [['/exam-map/', 'מה נשאל בבגרויות', 'אילו נושאים הופיעו בכל בחינה, לפי שנים.', '']] : []),
   ['/ideas/', 'רעיונות גדולים', 'למה זה עובד, ואיפה זה קורה בעולם.', ''],

@@ -26,6 +26,20 @@
 
     const WHY: Record<string, string> = { solved: 'נכון', fixed: 'הטעות תוקנה', read: 'נקרא', quiz: 'שיפור במבחן', guided: 'השיעור הושלם' };
     let timer = 0, sum = 0;
+    /** Put the plate in the lowest free band of the screen: never over a control, the answer line or a formula. False when there is none. */
+    const place = () => {
+      const seen = window.visualViewport?.height ?? innerHeight, w = box.offsetWidth, h = box.offsetHeight + 8;
+      const left = (document.documentElement.clientWidth - w) / 2;
+      const taken = (css: string) => [...document.querySelectorAll<HTMLElement>(css)].filter((el) => el !== box && !box.contains(el) && el.checkVisibility({ visibilityProperty: true }))
+        .map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height && r.right > left - 8 && r.left < left + w + 8 && r.bottom > 0 && r.top < seen);
+      const controls = 'a, button, input, textarea, select, summary, label, [tabindex="0"]';
+      for (const css of [`${controls}, [role="status"], [aria-live], .katex, main canvas`, controls]) {
+        const rects = taken(css);
+        for (let top = seen - h - 12; top >= 4; top -= 8) if (!rects.some((r) => r.top < top + h && r.bottom > top - 8)) { box.style.top = `${top}px`; return true; }
+      }
+      return false;
+    };
+    addEventListener('scroll', () => { if (box.classList.contains('is-on') && !place()) box.classList.remove('is-on'); }, { passive: true });
     addEventListener('bagrut572:reward', (e) => {
       const { xp, reason, levelUp } = (e as CustomEvent<{ xp: number; reason: string; levelUp?: number }>).detail;
       sum = box.classList.contains('is-on') ? sum + xp : xp;
@@ -33,8 +47,10 @@
       box.querySelector('b')!.textContent = levelUp ? `רמה ${levelUp}` : `+${sum}`;
       box.querySelector('span')!.textContent = levelUp ? `${WHY[reason] ?? ''}, +${sum}` : WHY[reason] ?? '';
       box.classList.toggle('is-level', !!levelUp);
-      box.classList.remove('is-on'); void box.offsetWidth; box.classList.add('is-on');
+      box.classList.remove('is-on');
       clearTimeout(timer);
+      // two frames: the card first draws its own result and its next button
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (place()) box.classList.add('is-on'); }));
       timer = window.setTimeout(() => box.classList.remove('is-on'), levelUp ? 2600 : 1500);
       if (localStorage.getItem('sound') === 'on') chime(levelUp ? [392, 523, 659, 784] : reason === 'fixed' ? [330, 494] : [440, 660]);
     });
@@ -64,12 +80,12 @@
   [data-theme='light'] .hud-bar i { background: var(--ink); }
   .hud-streak { color: var(--accent-2); }
   @media (max-width: 80rem) { .hud-streak { display: none; } }
-  .reward { position: fixed; z-index: 40; inset-inline: 0; bottom: max(1.25rem, env(safe-area-inset-bottom)); margin-inline: auto; width: fit-content; display: flex; align-items: center; gap: .7rem; padding: .35rem 1.3rem .6rem; background: #2fd07f; color: var(--ink); border-radius: var(--radius); box-shadow: 0 6px 0 #0b6b3d; pointer-events: none; visibility: hidden; opacity: 0; translate: 0 130%; transition: translate .18s ease-in, opacity .18s, visibility 0s .18s; }
+  .reward { position: fixed; z-index: 40; inset-inline: 0; top: 0; margin-inline: auto; width: fit-content; display: flex; align-items: center; gap: .7rem; padding: .35rem 1.3rem .6rem; background: #2fd07f; color: var(--ink); border-radius: var(--radius); box-shadow: 0 6px 0 #0b6b3d; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity .18s, visibility 0s .18s; }
   .reward b { font-family: var(--font-display); font-size: 3.25rem; line-height: 1; direction: ltr; white-space: nowrap; }
   .reward span { font-weight: 700; }
   .reward.is-level { background: #ffd60a; box-shadow: 0 6px 0 #a08300; padding: .75rem 2rem 1rem; }
   .reward.is-level b { font-size: 5rem; direction: rtl; }
-  .reward.is-on { visibility: visible; opacity: 1; translate: 0 0; transition: none; }
+  .reward.is-on { visibility: visible; opacity: 1; transition: none; }
   @media (prefers-reduced-motion: no-preference) { .reward.is-on { animation: slam .32s cubic-bezier(.2, 1.5, .4, 1); } @keyframes slam { from { translate: 0 60%; scale: .7; rotate: -5deg; } } }
   @media print { .reward { display: none; } }
 </style>

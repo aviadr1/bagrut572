@@ -29,7 +29,7 @@ const parts = needs[topic.id]?.map((id) => TOPICS.find((t) => t.id === id)!.titl
 <style>
   .slab { --plot-1: var(--ink); --plot-2: var(--ink); --plot-axis: var(--ink); --bg: var(--topic); --done: 0;
     position: relative; display: grid; grid-template-columns: 5rem 1fr auto; align-items: center; gap: .25rem 1rem; padding: .9rem 1.1rem 1.1rem; color: var(--ink); text-decoration: none; background: var(--topic); border-radius: var(--radius); overflow: hidden; }
-  .slab::before { content: ''; position: absolute; inset-block: 0; inset-inline: 62% 0; background: rgb(18 20 15 / .5); mask-image: url(/grit.png), linear-gradient(#000, #000); mask-size: 320px, auto; mask-composite: exclude; }
+  .slab::before { content: ''; position: absolute; inset-block: 0; inset-inline: 0 calc(100% - 5.1rem); background: rgb(18 20 15 / .5); mask-image: url(/grit.png), linear-gradient(#000, #000); mask-size: 320px, auto; mask-composite: exclude; }
   .slab::after { content: ''; position: absolute; inset-inline-start: 0; bottom: 0; height: 7px; width: calc(var(--done) * 100%); background: var(--ink); }
   .slab > * { position: relative; }
   .slab strong { display: block; font-family: var(--font-display); font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3.75rem); line-height: .88; margin-bottom: .3rem; }
@@ -38,5 +38,5 @@ const parts = needs[topic.id]?.map((id) => TOPICS.find((t) => t.id === id)!.titl
   .slab-count b { display: block; font-family: var(--font-display); font-size: 2.25rem; line-height: .9; direction: ltr; }
   .slab:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }
   @media (max-width: 40rem) { .slab { grid-template-columns: 4rem 1fr; } .slab-count { grid-column: 2; text-align: start; } .slab-count b, .slab-count span { display: inline; font-size: 1.25rem; } .slab-count span { font-size: 1rem; } }
-  @media (min-width: 62rem) { .slab { grid-template-columns: 8rem 1fr 7rem; gap: 2rem; padding: 1.1rem 1.75rem 1.25rem; } }
+  @media (min-width: 62rem) { .slab::before { inset-inline: 0 calc(100% - 9.75rem); } .slab { grid-template-columns: 8rem 1fr 7rem; gap: 2rem; padding: 1.1rem 1.75rem 1.25rem; } }
 </style>
