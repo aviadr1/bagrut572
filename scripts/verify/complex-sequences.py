@@ -217,5 +217,53 @@ E["2-5"] = close(PP(1 + 1j, 1j, 8), 16) and least(lambda n: close(PP(1, cis(20),
 q = (1 + 1j) / 2; L = limit(8, q)
 E["2-6"] = close(L, 8 + 8j) and close(S(8, q, 8), 7.5 + 7.5j) and least(lambda n: abs(L - S(8, q, n)) < .1) == 14 and close(PP(8, q, 5), 1024j)
 
+# ===== 03-roots-as-sequence =====
+def sols(n, w, start, step=1):
+    """Solutions of z^n = w from numpy, listed from `start`, counterclockwise (step=1) or clockwise (step=-1)."""
+    z = nth(n, w); k = one(range(n), lambda i: abs(z[i] - start) < 1e-6)
+    return [z[(k + step * i) % n] for i in range(n)]
+z = sols(5, 32, 2); assert geo(z); put("3101", deg(z[1] / z[0]), abs(z[1] / z[0]))
+z = nth(4, -16); put("3102", z[0], z[1] / z[0], z[2]); z = sols(3, -27j, 3j); put("3103", z[49 % 3], z[99 % 3])
+w = (1 + 2j)**4; put("3104", w, one(nth(4, w), lambda v: quad(v) == 2))
+def nfor(k, ratio, lo=3): return [n for n in range(lo, 200) if n >= k and close(cis(360 / n)**k, ratio)]
+n = min(nfor(3, 1j)); assert nfor(3, 1j) == [12]; put("3105", n, 2**n)
+z = sols(8, 256, 2); put("3106", one([z[0]**4], lambda c: all(close(v**4, c, 1e-6) for v in z[::2])), one([z[1]**4], lambda c: all(close(v**4, c, 1e-6) for v in z[1::2])))
+z = sols(6, 64, 2, -1); put("3107", z[1] / z[0], z[16 % 6]); z = nth(10, 7); put("3151", deg(z[1] / z[0]))
+z = nth(5, 243); put("3152", opt(*[close(abs(z[1] / z[0]), v) for v in (1, 3, 3**.2, 243)])); put("3153", sols(6, (2 - 1j)**6, 2 - 1j)[3]); put("3154", 29 % 7 + 1)
+z = nth(7, 3 + 1j); put("3201", sum(z), prod(z)); put("3202", prod(nth(4, 5 - 2j))); put("3203", sum(sols(5, (2 - 1j)**5, 2 - 1j)[1:])); put("3204", sum(v for v in nth(6, -64) if v.imag > 1e-6))
+z = [u + 1 + 1j for u in nth(5, 32)]; put("3205", sum(z), max(z, key=lambda v: v.real)); z = nth(4, 2 - 3j); put("3206", sum(v**2 for v in z), sum(v**4 for v in z))
+w = 16j / prod(nth(8, 1)); assert close(prod(nth(8, w)), 16j); put("3207", w, sum(map(abs, nth(8, w))))
+put("3251", sum(nth(9, -4))); put("3252", prod(nth(5, 1 + 1j))); put("3253", prod(nth(6, 64))); put("3254", sum(v for v in nth(5, 32) if not real(v)))
+def poly(*c, zs=None):
+    z = polyroots(*c); return z
+z = poly(1, 1, 1, 1); put("3301", len(distinct(z)), one(z, lambda v: v.imag > 1e-6))
+z = poly(1, 3, 9, 27, 81); assert max(map(abs, z)) - min(map(abs, z)) < 1e-6; put("3302", len(distinct(z)), abs(z[0]), deg(one(z, lambda v: quad(v) == 1)))
+z = poly(1, -1, 1, -1, 1, -1); put("3303", one(nth(6, 1), lambda v: all(abs(v - u) > 1e-6 for u in z)), one(z, lambda v: quad(v) == 1))
+z = poly(1, -2j, -4, 8j); put("3304", one(nth(4, 16), lambda v: all(abs(v - u) > 1e-6 for u in z)), one(z, lambda v: abs(v.imag) > 1e-6)); assert same(z, [2, -2, 2j])
+z = poly(1, -1j, -1, 1j, 1, -1j); put("3305", len(distinct(z)), one(z, imag), one(z, lambda v: quad(v) == 1))
+z = polyroots(*(np.poly1d([1, 1])**3 + np.poly1d([1, 1])**2 + np.poly1d([1, 1]) + 1).coeffs); put("3306", one(z, lambda v: abs(v.imag) < 1e-6), one(z, lambda v: v.imag > 1e-6))
+z = poly(1, 0, 1, 0, 1, 0, 1); put("3307", len(distinct(z)), area(z))
+put("3351", len(distinct(poly(*[1] * 8)))); z = poly(1, 1, 1, 1, 1); x = one(nth(5, 1), lambda v: all(abs(v - u) > 1e-6 for u in z)); put("3352", opt(*[abs(x - o) < 1e-6 for o in (-1, 0, 1, cis(72))]))
+put("3353", one(poly(1, 2, 4), lambda v: v.imag > 0)); put("3354", one(poly(1, 2, 4, 8, 16, 32), lambda v: abs(v.imag) < 1e-6))
+a = s3 - 1j; w = a**12; z = sols(12, w, a); put("3401", w, z[3], area(z)); z = [n for n in nfor(3, -1)]; assert z == [6]; w = (3j)**6; t = sols(6, w, 3j); put("3402", 6, w, sum(t[i % 6] for i in range(20)))
+z = nth(6, -27); b = [z[i % 6] / 2**(i + 1) for i in range(300)]; put("3403", z[0], z[2026 % 6], sum(z[i % 6] for i in range(2027)), area(z), geo(b[:40]) and abs(b[1] / b[0]) < 1, sum(b))
+z = poly(16, -8j, -4, 2j, 1); f = lambda v: 1 + 2j * v - 4 * v**2 - 8j * v**3 + 16 * v**4; assert all(abs(f(v)) < 1e-9 for v in z) and max(map(abs, z)) - min(map(abs, z)) < 1e-9
+put("3404", all(close(f(v), ((2j * v)**5 - 1) / (2j * v - 1)) for v in (1, 2 - 1j, .3j, -4 + .5j)), len(distinct(z)), abs(z[0]), min(map(deg, z)), sum(z))
+a = 2 * s2 * (1 + 1j); n = one(range(3, 500), lambda n: close(area([0j, a, a * cis(360 / n)]), 4)); w = a**n; t = seq(a, cis(360 / n), n); assert all(close(v**n, w) for v in t); tr = [t[0], t[4], t[8]]
+put("3405", n, w, t[3], area(tr), one([tr[0]**3], lambda c: same(nth(3, c), tr)))
+z = nth(4, -4); b = [v + 2 - 3j for v in z]; L = [lambda v: abs(v + 2 - 3j) - s2, lambda v: abs(v - 2 + 3j) - s2, lambda v: abs(v - 2 + 3j) - 2, lambda v: abs(v) - 13**.5]
+put("3406", z[0], opt(*[all(abs(f(v)) < 1e-6 for v in b) for f in L]), sum(b), min(b, key=abs), sum(abs(v)**2 for v in b), not geo(b) and close(b[1]**2, -3 - 4j) and close(b[0] * b[2], -5 - 14j))
+put("3451", sols(8, (3 - 1j)**8, 3 - 1j)[4]); z = sols(10, (2j)**10, 2j); put("3452", sum(z[i % 10] for i in range(31))); put("3453", sum(any(abs(u - v) < 1e-6 for v in nth(4, 1)) for u in nth(6, 1))); put("3454", one(range(3, 300), lambda n: close(cis(360 / n), cis(24))))
+
+# lesson examples
+z = nth(6, -64)
+E["3-1"] = close(z[0], s3 + 1j) and close(z[99 % 6], -s3 - 1j) and close(sum(z[i % 6] for i in range(100)), -s3 + 3j) and same(z[::2], nth(3, 8j)) and same(z[1::2], nth(3, -8j)) and nfor(2, 1j) == [8] and close((1 + s3 * 1j)**8, -128 + 128 * s3 * 1j)
+E["3-2"] = all(abs(sum(nth(n, 3 - 2j))) < 1e-6 and close(prod(nth(n, 3 - 2j)), (-1)**(n - 1) * (3 - 2j), 1e-6) for n in range(2, 12)) and all(abs(sum(v * v for v in nth(n, 5j))) < 1e-6 for n in range(3, 9))
+b = [v + 3 + 1j for v in nth(4, 16)]
+E["3-2 shift"] = close(sum(b), 12 + 4j) and close(sum(abs(v)**2 for v in b), 56) and close(prod(nth(4, 16)), -16) and close(prod(nth(3, 5 + 1j)), 5 + 1j)
+E["3-3"] = same(poly(1, 2j, -4, -8j), [2, -2, -2j]) and same(poly(1, -2, 4, -8, 16), [2 * cis(k) for k in (36, 108, 252, 324)]) and same(poly(1, 1, 1, 1, 1), [cis(72 * k) for k in (1, 2, 3, 4)])
+z = sols(6, -64, 2j)
+E["3-4"] = nfor(3, -1) == [6] and close((2j)**6, -64) and close(sum(z[i % 6] for i in range(2026)), -2 * s3) and close(area(z), 6 * s3) and close(prod(z), 64) and same(poly(1, 2j, -4, -8j, 16, 32j), z[1:])
+
 # ===== end of exercises =====
 run("complex-sequences", A, E)

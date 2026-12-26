@@ -1,0 +1,69 @@
+---
+title: 'פתרונות של משוואת שורשים הם איברים עוקבים'
+summary: 'המנה היא $\text{cis}\frac{360^\circ}n$, והסדרה חוזרת על עצמה כל $n$ איברים.'
+minutes: 7
+level: 2
+technique: 'מעבר ממשוואת שורשים לסדרה'
+goals:
+  - 'למצוא את $a_1$ ואת $q$ מתוך $z^n=w$'
+  - 'למצוא את $n$ מתוך קשר בין פתרונות'
+---
+import RootsOfUnity from '../../../../components/sims/RootsOfUnity';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+
+**איך מזהים:** ״פתרונות המשוואה הם איברים עוקבים בסדרה הנדסית״, או מצולע משוכלל שקודקודיו מסומנים $a_1,a_2,\ldots$
+
+## הרעיון
+
+$n$ הפתרונות של $z^n=w$ יושבים על מעגל אחד במרווחים שווים. לכן מכל פתרון עוברים לבא באותו סיבוב.
+
+<Theorem title="הסדרה של הפתרונות">
+אם $a_1$ הוא פתרון כלשהו, אז נגד כיוון השעון
+
+$$
+q=\text{cis}\frac{360^\circ}n,\qquad |q|=1,\qquad q^n=1,\qquad a_{m+n}=a_m
+$$
+
+עם כיוון השעון: $q=\text{cis}\left(-\frac{360^\circ}n\right)$.
+</Theorem>
+
+<RootsOfUnity client:visible initialW={{ r: 1, deg: 180 }} initialN={6} />
+
+<Steps>
+1. מוצאים פתרון אחד, או מקבלים אותו מהשאלה.
+2. כותבים $q=\text{cis}\frac{360^\circ}n$. המספר $w$ אינו משפיע על $q$.
+3. לאיבר רחוק: שארית בחלוקה ל־$n$. שארית $0$ פירושה $a_n$.
+4. אם $n$ נעלם: מתרגמים את הקשר לזווית.
+</Steps>
+
+<Example title="דוגמה 1: מהמשוואה לאיבר ה־100">
+פתרונות $z^6=-64$ לפי סדר ארגומנטים עולה: $a_1=2\,\text{cis}\,30^\circ=\sqrt3+i$ ו־$q=\text{cis}\,60^\circ$.
+
+$100=16\cdot6+4$, ולכן $a_{100}=a_4=2\,\text{cis}\,210^\circ=-\sqrt3-i$.
+</Example>
+
+<Example title="דוגמה 2: כל פתרון שני">
+אילו משוואות פותרים $a_1,a_3,a_5$ ו־$a_2,a_4,a_6$ מדוגמה 1?
+
+<Reveal>
+המנה היא $q^2=\text{cis}\,120^\circ$: משולש שווה צלעות, כלומר פתרונות של $z^3=c$. מציבים איבר אחד: $a_1^3=8\,\text{cis}\,90^\circ=8i$ ו־$a_2^3=(2i)^3=-8i$. המשוואות: $z^3=8i$ ו־$z^3=-8i$.
+</Reveal>
+</Example>
+
+<Example title="דוגמה 3: כמה פתרונות יש?">
+$a_1=1+\sqrt3i$ ו־$a_3=i\,a_1$. מצאו את $n$ ואת $w$.
+
+<Reveal>
+שני צעדים הם $90^\circ$: $\ 2\cdot\frac{360^\circ}n=90^\circ$, ולכן $n=8$.
+
+$w=a_1^8=256\,\text{cis}\,480^\circ=256\,\text{cis}\,120^\circ=-128+128\sqrt3i$.
+</Reveal>
+</Example>
+
+<Mistake>
+**לקחת $q=\sqrt[n]w$.** זה המודול של $a_1$, לא המנה. המודול של $q$ הוא תמיד $1$.
+</Mistake>

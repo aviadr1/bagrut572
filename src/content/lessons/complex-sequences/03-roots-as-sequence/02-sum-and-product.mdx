@@ -1,0 +1,58 @@
+---
+title: 'סכום ומכפלה של כל הפתרונות'
+summary: 'סכום הפתרונות של $z^n=w$ הוא $0$, והמכפלה היא $(-1)^{n-1}w$.'
+minutes: 6
+level: 2
+technique: 'סכום אפס ומכפלה עם סימן'
+goals:
+  - 'לחשב סכום ומכפלה של פתרונות בלי למצוא אותם'
+---
+import ComplexSumPath from '../../../../components/sims/ComplexSumPath';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+
+**איך מזהים:** ״סכום כל הפתרונות״, ״מכפלת הפתרונות״, ״סכום יתר הפתרונות״.
+
+## הרעיון
+
+הפתרונות הם $n$ איברים עוקבים עם $q^n=1$ ו־$q\ne1$. לכן הסכום הוא [סכום אפס](/lessons/complex-sequences/02-sums/02-zero-sum/), והמכפלה מגיעה מ[נוסחת המכפלה](/lessons/complex-sequences/02-sums/05-product/).
+
+<Theorem title="עבור $z^n=w$, כאשר $w\ne0$ ו־$n\ge2$">
+- סכום כל הפתרונות: $0$
+- מכפלת כל הפתרונות: $(-1)^{n-1}\,w$
+</Theorem>
+
+<Reveal title="למה המכפלה כזאת?">
+$P_n=a_1^n\,q^{\frac{n(n-1)}2}$. כאן $a_1^n=w$, והזווית של החזקה היא $\frac{360^\circ}n\cdot\frac{n(n-1)}2=180^\circ(n-1)$. לכן החזקה היא $(-1)^{n-1}$.
+</Reveal>
+
+<ComplexSumPath client:visible initialQ={{ r: 1, deg: 60 }} initialN={6} />
+
+<Steps>
+1. בודקים שהמשוואה היא מהצורה $z^n=w$, אולי אחרי הצבה $u=z-c$.
+2. סכום של **כל** הפתרונות: $0$. סכום של חלק מהם: $0$ פחות השאר.
+3. מכפלה: הסימן נקבע לפי הזוגיות של $n$.
+</Steps>
+
+<Example title="דוגמה 1: ישירות">
+$z^4=16$: הסכום $0$, המכפלה $-16$. בדיקה: $2\cdot2i\cdot(-2)\cdot(-2i)=-16$.
+
+$z^3=5+i$: הסכום $0$, המכפלה $5+i$.
+</Example>
+
+<Example title="דוגמה 2: חיבור מספר לכל הפתרונות">
+$a_1,\ldots,a_4$ הם פתרונות $z^4=16$, ו־$b_k=a_k+3+i$. חשבו את $\sum b_k$ ואת $\sum|b_k|^2$.
+
+<Reveal>
+$\sum b_k=0+4(3+i)=12+4i$.
+
+$|b_k|^2=(a_k+c)(\overline{a_k}+\overline c)=|a_k|^2+|c|^2+a_k\overline c+\overline{a_k}c$, כאשר $c=3+i$. בסיכום שני האיברים האחרונים מתאפסים, כי $\sum a_k=0$. נשאר $4\cdot4+4\cdot10=56$.
+</Reveal>
+</Example>
+
+<Mistake>
+**לומר שהסכום אפס גם לחלק מהפתרונות.** סכום הפתרונות שמעל הציר הממשי, למשל, אינו $0$. רק סיבוב שלם מתאפס.
+</Mistake>
