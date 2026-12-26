@@ -122,6 +122,30 @@ const url = new URL(path, Astro.site);
         const loose = glued.filter((g) => g.offsetParent && over(g)), wide = all.filter(over);
         loose.forEach((g) => g.classList.add('is-loose'));
         wide.forEach((k) => k.classList.add('math-wide'));
+
+        // Display formulas shrink a little if that is enough; what still does not fit gets a faded edge and a cue.
+        const boxes = [...document.querySelectorAll<HTMLElement>('main .katex-display, main .prose > table, main .block table, main .table-wrap')].filter((b) => b.offsetParent && (b.matches('.katex-display') || !b.closest('astro-island')));
+        const inner = (b: HTMLElement) => (b.matches('.katex-display') ? b.querySelector<HTMLElement>(':scope > .katex') : null);
+        boxes.forEach((b) => { const k = inner(b); if (k) k.style.fontSize = ''; });
+        const sizes = boxes.map((b) => { const k = inner(b); return { b, k, ratio: b.clientWidth / b.scrollWidth, size: k ? parseFloat(getComputedStyle(k).fontSize) : 0 }; });
+        sizes.forEach(({ k, ratio, size }) => { if (k && ratio < 1) k.style.fontSize = `${size * Math.max(0.8, ratio * 0.985)}px`; });
+        boxes.forEach((b) => {
+          const long = b.scrollWidth > b.clientWidth + 2;
+          const cue = b.nextElementSibling?.matches('.scroll-cue') ? b.nextElementSibling : null;
+          if (long) {
+            b.tabIndex = 0;
+            if (!cue) b.insertAdjacentHTML('afterend', '<span class="scroll-cue" aria-hidden="true">גללו לצדדים כדי לראות הכול</span>');
+            if (!b.dataset.scrolls) { b.dataset.scrolls = '1'; b.addEventListener('scroll', () => edges(b), { passive: true }); }
+          } else { cue?.remove(); if (b.dataset.scrolls) b.removeAttribute('tabindex'); }
+          edges(b);
+        });
+      };
+      const edges = (b: HTMLElement) => {
+        const hidden = b.scrollWidth - b.clientWidth;
+        // scrollLeft counts from 0 down to -hidden in RTL boxes, and from 0 up to hidden in LTR ones.
+        const left = getComputedStyle(b).direction === 'rtl' ? hidden + b.scrollLeft : b.scrollLeft;
+        b.classList.toggle('hides-left', hidden > 2 && left > 2);
+        b.classList.toggle('hides-right', hidden > 2 && hidden - left > 2);
       };
       let timer = 0;
       const refit = () => { clearTimeout(timer); timer = window.setTimeout(fitMath, 60); };
@@ -129,7 +153,8 @@ const url = new URL(path, Astro.site);
       let width = innerWidth;
       addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; refit(); } });
       document.addEventListener('toggle', refit, true);
-      new MutationObserver(refit).observe(document.getElementById('main')!, { childList: true, subtree: true });
+      document.addEventListener('layoutchange', refit);
+      new MutationObserver((m) => { if (m.some((r) => [...r.addedNodes].some((n) => !(n as Element).classList?.contains('scroll-cue')))) refit(); }).observe(document.getElementById('main')!, { childList: true, subtree: true });
 
       const nav = document.getElementById('site-nav')!;
       nav.addEventListener('click', (e) => { if ((e.target as Element).closest('a') && nav.matches(':popover-open')) nav.hidePopover(); });

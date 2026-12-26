@@ -43,7 +43,7 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
       </p>
     )}
   </section>
-  {videos.length > 0 && <section class="topic-videos"><h2>סרטונים</h2><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></section>}
+  {videos.length > 0 && <details class="topic-videos"><summary>סרטונים בנושא ({videos.length})</summary><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></details>}
 </Base>
 <script>
   import { linkTo, resumeIn, stateOf, type UnitInfo } from '../../lib/unit-state';
@@ -65,6 +65,8 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
   section h2 { margin-bottom: .75rem; }
   .pending { margin-top: 1.25rem; padding: 1rem 1.25rem; background: var(--surface); border-radius: var(--radius); }
   #topic-resume { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
-  .topic-videos { max-width: none; margin-top: 3.5rem; }
+  .topic-videos { margin-top: 2.5rem; border-block: 1px solid var(--line); }
+  .topic-videos summary { padding-block: .9rem; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 1.125rem; }
+  .topic-videos[open] { padding-bottom: 1.5rem; }
   @media (min-width: 48rem) { .topic-head { grid-template-columns: 1fr 15rem; align-items: center; } }
 </style>

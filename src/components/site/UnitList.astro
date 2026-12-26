@@ -29,7 +29,7 @@ const { units, current, full = false } = Astro.props;
     const s = stateOf(JSON.parse(li.dataset.unit!) as UnitInfo);
     li.classList.toggle('is-done', s.done);
     li.classList.toggle('is-started', s.started && !s.done);
-    const parts = [s.read && 'נקרא', s.solved > 0 && `תרגול ${s.solved} מתוך ${s.practice}`, s.score !== null && `ציון ${s.score}`].filter(Boolean);
+    const parts = [s.learned && 'נלמד', s.read && 'נקרא', s.solved > 0 && `תרגול ${s.solved} מתוך ${s.practice}`, s.score !== null && `ציון ${s.score}`].filter(Boolean);
     li.querySelector('.u-state')!.textContent = parts.join(', ');
   });
   show();

@@ -1,10 +1,11 @@
 /** What the student has done in a unit, worked out from the progress store. Browser only. */
+import { isGuidedDone } from './interactive-progress';
 import { PASS_MARK, getQuiz, getResults, isLessonDone, statusFrom } from './progress';
 
 /** Exercises are [id, number of parts]. */
 export interface UnitInfo { id: string; title: string; practice: [string, number][]; quiz: number }
-export type Step = 'read' | 'watch' | 'practice' | 'quiz';
-export interface UnitState { read: boolean; watched: boolean; solved: number; practice: number; /** best quiz score in percent */ score: number | null; passed: boolean; started: boolean; done: boolean }
+export type Step = 'learn' | 'read' | 'watch' | 'practice' | 'quiz';
+export interface UnitState { /** guided lesson finished */ learned: boolean; read: boolean; watched: boolean; solved: number; practice: number; /** best quiz score in percent */ score: number | null; passed: boolean; started: boolean; done: boolean }
 
 const WATCHED = 'bagrut572:watched';
 const LAST = 'bagrut572:last-unit';
@@ -25,21 +26,22 @@ export function stateOf(u: UnitInfo): UnitState {
   const solved = (list: [string, number][]) => list.filter(([id, n]) => statusFrom(results[id], n) === 'solved').length;
   const read = isLessonDone(u.id);
   const score = getQuiz(u.id)?.best ?? null, passed = score !== null && score >= PASS_MARK;
+  const learned = isGuidedDone(u.id);
   const practised = solved(u.practice);
   return {
-    read, watched: isWatched(u.id), solved: practised, practice: u.practice.length,
-    score, passed, started: read || practised > 0 || score !== null,
-    done: read && (passed || !u.quiz),
+    learned, read, watched: isWatched(u.id), solved: practised, practice: u.practice.length,
+    score, passed, started: learned || read || practised > 0 || score !== null,
+    done: (read || learned) && (passed || !u.quiz),
   };
 }
 
 /** Where to go on: the unit left in the middle, otherwise the first unfinished one after it. Null if nothing was started or all is done. */
-export function resumeIn(units: UnitInfo[]): { unit: UnitInfo; step: Step } | null {
+export function resumeIn(units: UnitInfo[]): { unit: UnitInfo; step?: Step } | null {
   const last = getLast();
   const at = units.findIndex((u) => u.id === last?.id);
   if (at < 0 && !units.some((u) => stateOf(u).started)) return null;
   if (at >= 0 && !stateOf(units[at]).done) return { unit: units[at], step: last!.step };
   const next = [...units.slice(at + 1), ...units.slice(0, at + 1)].find((u) => !stateOf(u).done);
-  return next ? { unit: next, step: 'read' } : null;
+  return next ? { unit: next } : null;
 }
-export const linkTo = (r: { unit: UnitInfo; step: Step }) => `/lessons/${r.unit.id}/${r.step === 'read' ? '' : `#${r.step}`}`;
+export const linkTo = (r: { unit: UnitInfo; step?: Step }) => `/lessons/${r.unit.id}/${r.step ? `#${r.step}` : ''}`;

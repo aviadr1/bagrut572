@@ -114,6 +114,13 @@ th { font-weight: 600; border-bottom-color: var(--control); }
 .math-glue { white-space: nowrap; }
 .math-glue.is-loose { white-space: normal; }
 
+/* Wide formulas and tables: Base.astro first shrinks a formula to 80%, then marks the sides where content is hidden. */
+.hides-left, .hides-right { --l: 0px; --r: 0px; mask-image: linear-gradient(to right, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent); }
+.hides-left { --l: 3rem; }
+.hides-right { --r: 3rem; }
+.scroll-cue { display: flex; align-items: center; justify-content: center; gap: .5em; margin: -.35rem 0 1rem; color: var(--muted); font-size: .9375rem; line-height: 1.4; }
+@media print { .hides-left, .hides-right { mask-image: none; } .scroll-cue { display: none; } }
+
 /* ---------- controls ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5em;

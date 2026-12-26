@@ -8,6 +8,8 @@ import { unitInfo } from '../../lib/unit-info';
 import Level from '../site/Level.astro';
 import UnitList from '../site/UnitList.astro';
 import VideoCard from '../site/VideoCard.astro';
+import GuidedLesson from '../interactive/GuidedLesson.astro';
+import { hasGuided } from '../../lib/interactive';
 import ExerciseCard from '../practice/ExerciseCard';
 import UnitQuiz from '../practice/UnitQuiz';
 interface Props {
@@ -18,8 +20,10 @@ interface Props {
 const { unit, lesson, units, practice, quiz, after } = Astro.props;
 const videos = [...Astro.props.videos].sort((a, b) => Number(b.lang === 'he') - Number(a.lang === 'he'));
 const index = units.findIndex((u) => u.id === unit.id);
+const guided = hasGuided(unit.id);
 const steps = [
-  { id: 'read', name: 'לקרוא', next: '', on: true },
+  ...(guided ? [{ id: 'learn', name: 'ללמוד בפעולה', next: '', on: true }] : []),
+  { id: 'read', name: 'לקרוא', next: 'לקריאה', on: true },
   { id: 'watch', name: 'לצפות', next: 'לסרטון', on: videos.length > 0 },
   { id: 'practice', name: 'לתרגל', next: 'לתרגול', on: practice.length > 0 },
   { id: 'quiz', name: 'להיבחן', next: 'למבחן הקצר', on: quiz.length > 0 },
@@ -39,7 +43,7 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
       </p>
     </header>
 
-    <nav class="steps" aria-label="שלבי הלימוד"><ol>
+    <nav class:list={["steps", guided && "steps-5"]} aria-label="שלבי הלימוד"><ol>
       {steps.map((s, i) => (
         <li data-step={s.id}>
           {s.on
@@ -49,7 +53,13 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
       ))}
     </ol></nav>
 
-    <section class="panel is-active" id="read" aria-label="לקרוא">
+    {guided && (
+      <section class="panel is-active" id="learn" aria-label="ללמוד בפעולה">
+        <GuidedLesson unit={unit.id} next={{ href: '#read', label: 'לסיכום הכתוב' }} />
+        <p class="onward"><a class="btn" href="#read">מעדיפים לקרוא? להסבר הכתוב</a></p>
+      </section>
+    )}
+    <section class:list={['panel', !guided && 'is-active']} id="read" aria-label="לקרוא">
       {unit.data.goals.length > 0 && <div class="unit-goals"><strong>בסוף החלק הזה תדעו:</strong><ul>{unit.data.goals.map((g) => <li set:html={renderMath(g)} />)}</ul></div>}
       <div class="prose"><slot /></div>
       <p class="onward">
@@ -113,6 +123,7 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
     const { panel, el } = fromHash();
     panels.forEach((p) => p.classList.toggle('is-active', p === panel));
     bar.querySelectorAll('a').forEach((a) => (a.hash === `#${panel.id}` ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
+    document.dispatchEvent(new Event('layoutchange'));
     setLast(unit.id, panel.id as Step);
     if (!moved) { if (el && el !== panel) el.scrollIntoView(); return; }
     if (el && el !== panel) { el.scrollIntoView(); return; }
@@ -136,6 +147,7 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
     at = i;
     slides.forEach((s, k) => s.classList.toggle('is-current', k === i));
     dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    document.dispatchEvent(new Event('layoutchange'));
     if (nextEx) nextEx.hidden = i === slides.length - 1;
     if (focus) { dots[i].focus({ preventScroll: true }); dots[0].closest('.panel')!.scrollIntoView({ block: 'start' }); }
   };
@@ -148,10 +160,10 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
   function mark() {
     const s = stateOf(unit);
     const text: Record<string, string> = {
-      read: s.read ? 'נקרא' : '', watch: s.watched ? 'נצפה' : '',
+      learn: s.learned ? 'הושלם' : '', read: s.read ? 'נקרא' : '', watch: s.watched ? 'נצפה' : '',
       practice: s.solved ? `נפתרו ${s.solved} מתוך ${s.practice}` : '', quiz: s.score !== null ? `ציון ${s.score}` : '',
     };
-    const done: Record<string, boolean> = { read: s.read, watch: s.watched, practice: s.practice > 0 && s.solved === s.practice, quiz: s.passed };
+    const done: Record<string, boolean> = { learn: s.learned, read: s.read, watch: s.watched, practice: s.practice > 0 && s.solved === s.practice, quiz: s.passed };
     bar.querySelectorAll<HTMLElement>('[data-step]').forEach((li) => {
       li.classList.toggle('is-done', done[li.dataset.step!]);
       const out = li.querySelector('.step-state');

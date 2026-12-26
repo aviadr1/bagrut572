@@ -24,7 +24,7 @@ const entries = await getCollection('lessons');
 const units = unitsOf(entries, lessonId);
 const lesson = entries.find((l) => l.id === lessonId) ?? entry;
 const own = EXERCISES.filter((e) => (isUnit ? e.unit === entry.id : e.lesson === entry.id && !e.unit));
-const practice = own.filter((e) => e.use !== 'quiz');
+const practice = own.filter((e) => e.use !== 'quiz').sort((a, b) => a.level - b.level);
 const quiz = own.filter((e) => e.use === 'quiz');
 const videos = VIDEOS.filter((v) => (isUnit ? v.units?.includes(entry.id) : v.lessons?.includes(entry.id) && !(units.length && v.units?.length)));
 const crumbs = [{ href: `/topics/${topic.id}/`, label: topic.title }, ...(isUnit ? [{ href: `/lessons/${lessonId}/`, label: lesson.data.title }] : [])];

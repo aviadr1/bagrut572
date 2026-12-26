@@ -33,7 +33,7 @@
 .prose > h2:first-child { margin-top: 0; }
 .prose li + li { margin-top: .35em; }
 .prose table { font-size: 1.0625rem; margin-block: 1.25rem 1.5rem; }
-.prose > table { display: block; overflow-x: auto; width: max-content; max-width: 100%; }
+.prose > table, .block > table { display: block; overflow-x: auto; width: max-content; max-width: 100%; }
 @media (max-width: 40rem) { .prose { font-size: 1.125rem; } }
 
 /* ---------- blocks ---------- */
@@ -158,3 +158,10 @@ html:has(.steps) { scroll-padding-top: 9rem; }
   .steps, .siblings, .onward, .panel:not(#read) { display: none !important; }
   .js .panel#read { display: block; }
 }
+
+.extras { margin-top: 3rem; border-bottom: 1px solid var(--line); }
+.extras > details { border-top: 1px solid var(--line); }
+.extras summary { padding-block: .9rem; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 1.125rem; }
+.extras details[open] { padding-bottom: 1.5rem; }
+.steps-5 ol { grid-template-columns: 1.35fr repeat(4, 1fr); }
+@media (max-width: 30rem) { .steps-5 a, .steps-5 .off { font-size: .9375rem; } }

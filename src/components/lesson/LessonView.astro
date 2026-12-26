@@ -39,9 +39,18 @@ const toc = split ? [] : [
     {toc.length > 1 && <details class="toc toc-inline"><summary>תוכן השיעור</summary><Toc items={toc} /></details>}
     <div class="prose"><slot /></div>
     {split && <section class="lesson-section" id="units"><h2>חלקי השיעור, מהקל לקשה</h2><UnitList units={units} full /></section>}
-    {videos.length > 0 && <section class="lesson-section" id="videos"><h2>סרטונים</h2><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></section>}
-    {practice.length > 0 && <section class="lesson-section" id="practice"><h2>{split ? 'תרגול נוסף לשיעור כולו' : 'תרגול'}</h2>{practice.map((e) => <ExerciseCard client:visible exercise={e} />)}</section>}
     {test.length > 0 && <section class="lesson-section" id="test"><h2>מבחן על כל השיעור</h2><LessonTest client:visible lessonId={lesson.id} title={lesson.data.title} exercises={test} unitTitles={Object.fromEntries(units.map((u) => [u.id, u.data.title]))} /></section>}
+    {split ? (
+      <div class="extras">
+        {practice.length > 0 && <details><summary>תרגול נוסף לשיעור כולו ({practice.length})</summary>{practice.map((e) => <ExerciseCard client:visible exercise={e} />)}</details>}
+        {videos.length > 0 && <details><summary>סרטונים נוספים ({videos.length})</summary><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></details>}
+      </div>
+    ) : (
+      <>
+        {videos.length > 0 && <section class="lesson-section" id="videos"><h2>סרטונים</h2><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></section>}
+        {practice.length > 0 && <section class="lesson-section" id="practice"><h2>תרגול</h2>{practice.map((e) => <ExerciseCard client:visible exercise={e} />)}</section>}
+      </>
+    )}
     {!split && <div class="finish"><button class="btn" type="button" id="done" aria-pressed="false">סימון השיעור כהושלם</button><p class="muted">הסימון נשמר בדפדפן הזה בלבד.</p></div>}
   </div>
   {toc.length > 1 && <nav class="toc toc-side" aria-label="תוכן השיעור"><h2>תוכן השיעור</h2><Toc items={toc} /></nav>}
