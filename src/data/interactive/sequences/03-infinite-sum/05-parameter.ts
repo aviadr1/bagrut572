@@ -90,7 +90,7 @@ export default guided({
       pairs: [
         { left: r`$q=\dfrac x2$`, right: r`$-2<x<2$`, hint: r`כפלו ב־$2$ את שלושת החלקים.` },
         { left: r`$q=2x$`, right: r`$-\frac12<x<\frac12$`, hint: r`חלקו ב־$2$ את שלושת החלקים.` },
-        { left: r`$q=\dfrac2x$`, right: r`$x>2$ או $x<-2$`, hint: r`$x$ במכנה: ככל ש־$x$ גדול יותר, המנה קטנה יותר.` },
+        { left: r`$q=\dfrac2x$`, right: r`$x>2\quad\text{או}\quad x<-2$`, hint: r`$x$ במכנה: ככל ש־$x$ גדול יותר, המנה קטנה יותר.` },
         { left: r`$q=x-3$`, right: r`$2<x<4$`, hint: r`הוסיפו $3$ לשלושת החלקים.` },
       ],
       help: { nudge: r`הציבו בכל מנה $x=3$ ובדקו אם $|q|<1$.`, explain: r`פותרים $-1<q<1$ בכל שורה. כש־$x$ במכנה עוברים ל־$|x|>2$.` },
