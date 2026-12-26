@@ -19,7 +19,7 @@ const count = (n: number) => (n === 1 ? 'יחידה אחת' : `${n} יחידות
   {rows.map(({ l, units, minutes }, i) => (
     <li data-lesson={l.id} data-units={JSON.stringify(units.map(unitInfo))}>
       <a href={`/lessons/${l.id}/`}>
-        <span class="n">{i + 1}</span><span class="t" set:html={renderMath(l.data.title)} /><span class="m">{units.length ? count(units.length) : `${minutes} דק׳`}</span>
+        <span class="n">{i + 1}</span><span class="t" set:html={renderMath(l.data.title)} /><span class="m">{units.length ? count(units.length) : `${minutes} דק׳ קריאה`}</span>
         {open && <span class="s" set:html={renderMath(l.data.summary)} />}
       </a>
       {open && units.length > 0 && <details class="lesson-units" open={i === 0}><summary>היחידות בשיעור</summary><UnitList units={units} /></details>}

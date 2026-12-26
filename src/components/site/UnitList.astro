@@ -15,7 +15,7 @@ const { units, current, full = false } = Astro.props;
         <span class="u-main">
           <span class="u-title" set:html={renderMath(u.data.title)} />
           {full && <span class="u-sum" set:html={renderMath(u.data.summary)} />}
-          <span class="u-meta">{u.data.level && <Level level={u.data.level} />}<span>{u.data.minutes} דק׳</span><span class="u-state"></span></span>
+          <span class="u-meta">{u.data.level && <Level level={u.data.level} />}<span>{u.data.minutes} דק׳ קריאה</span><span class="u-state"></span></span>
         </span>
       </a>
     </li>
