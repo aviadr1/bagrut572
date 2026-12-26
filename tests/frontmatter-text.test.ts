@@ -3,6 +3,8 @@ import katex from 'katex';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { plainFormula, plainMath } from '../src/lib/plain-math';
+import { EXERCISES } from '../src/data/exercises';
+import { MOCK_EXAMS } from '../src/data/mock-exams';
 
 const ROOT = 'src/content';
 const files = readdirSync(ROOT, { recursive: true, encoding: 'utf8' }).map((f) => f.replaceAll('\\', '/')).filter((f) => f.endsWith('.mdx'));
@@ -49,4 +51,11 @@ describe('titles, summaries and goals in the frontmatter', () => {
     expect(plainFormula('\\sqrt[n]{|w|}')).toBe('ⁿ√(|w|)');
     expect(plainFormula('a_n\\overline{a_n}')).toBe('aₙa\u0304ₙ');
   });
+});
+
+describe('titles of exercises and exam questions', () => {
+  // Cards, test results and the exam show them as plain text, so a title holds no formula at all, not even inside $...$.
+  const titles = [...EXERCISES, ...MOCK_EXAMS.flatMap((e) => e.questions)].map((e) => [e.id, e.title] as const);
+  it.each(titles)('%s', (_, title) => { expect(title).not.toContain('$'); expect(problems(title)).toEqual([]); });
+  it('finds the fault that was live', () => expect(problems('כפל ב־e^x כדי לקבל ריבועית')).not.toEqual([]));
 });
