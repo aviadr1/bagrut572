@@ -119,5 +119,23 @@ near('ecoli', 2 ** 144 * 1e-15 / 5.97e24, 3700, 60)
 near('ten half lives', .5 ** 10, .001, 3e-5)
 near('drop -20 +20', .8 * 1.2, .96, 1e-12); near('50000 years', .5 ** (50000 / 5730), .0024, 5e-5)
 
+# ---- vectors
+near('swim time', 100 / math.cos(math.asin(.5)), 115, .6)
+near('noon june', 90 - 32 + 23.44, 81.4, .05); near('noon dec', 90 - 32 - 23.44, 34.6, .05)
+near('sun ratio', math.sin(math.radians(81.44)) / math.sin(math.radians(34.56)), 1.74, .005); near('sin june', math.sin(math.radians(81.44)), .99, .002); near('sin dec', math.sin(math.radians(34.56)), .57, .003)
+near('taste N I', 5 / (3 * math.sqrt(3)), .96, .003); near('taste N M', -6 / (3 * math.sqrt(5)), -.89, .005)
+near('planes closest', math.hypot(-30 + 15 * 7 / 3, 40 - 15 * 7 / 3), 7.1, .05); near('5 NM km', 5 * 1.852, 9.3, .05); near('B at crossing', 40 / 15, 2.67, .005)
+near('diag edge skew', 1 / math.sqrt(2), .71, .005); near('moon', 2 * 384400 / 299792, 2.56, .01)
+# ---- analytic
+near('horizon eye', math.sqrt(2 * 6371000 * 1.7) / 1000, 4.65, .01); near('horizon 100', math.sqrt(2 * 6371000 * 100) / 1000, 35.7, .05); near('exact 100', math.sqrt((6371000 + 100) ** 2 - 6371000 ** 2) / 1000, 35.7, .05)
+near('dish focus', 40 ** 2 / (4 * 10), 40, 1e-9)
+near('earth b/a', math.sqrt(1 - .0167 ** 2), .99986, 1e-6); near('earth far/near', 1.0167 / .9833, 1.034, 5e-5)
+near('halley b/a', math.sqrt(1 - .967 ** 2), .25, .006); near('halley ratio', 35.14 / .593, 59, .5)
+near('hyper b', math.sqrt(50 ** 2 - 17 ** 2), 47, .05); near('hyper angle', math.degrees(math.acos(.34)), 70.1, .05); near('asym angle', math.degrees(math.atan(math.sqrt(2211) / 17)), 70.1, .05); near('ears ms', .2 / 340 * 1000, .59, .003)
+# ---- space
+near('path on hill', math.degrees(math.asin(.5 * .5)), 14.5, .05); near('cube diag', math.degrees(math.atan(1 / math.sqrt(2))), 35.3, .05); near('cube diag to edge', math.degrees(math.acos(1 / math.sqrt(3))), 54.7, .05)
+near('half volume height', .5 ** (1 / 3), .794, 5e-4); near('great pyramid', 230.3 ** 2 * 146.6 / 3, 2.59e6, 5e3); near('papyrus', 6 / 3 * (4 + 8 + 16), 56, 1e-9); near('papyrus by subtraction', 16 * 12 / 3 - 4 * 6 / 3, 56, 1e-9)
+near('half height glass', .5 ** 3, .125, 0); near('3/4 height', .75 ** 3, .42, .003)
+
 print('\nFAILED: ' + ', '.join(bad) if bad else '\nall good')
 raise SystemExit(bool(bad))
