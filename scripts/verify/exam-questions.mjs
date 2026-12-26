@@ -24,7 +24,7 @@ for (const [key, url] of Object.entries(GUYAI_SITTINGS)) {
 }
 for (const l of Object.values(LESSON_LINKS).flat()) if (!jobs.has(l.url)) add(l.url, ({ text }) => (text.length > 3000 && !/404|לא נמצא/.test(titleOf(text)) ? '' : `title: ${titleOf(text)}`));
 
-for (const m of MOCKS) for (const q of m.questions) for (const u of [q.url, q.solution]) add(u, (r) => (u.includes('.pdf') ? (r.pdf ? '' : 'not a PDF') : r.text.includes('572') && (!u.includes('guyai') || r.text.includes(`id="q${q.n}"`)) ? '' : `wrong page: ${titleOf(r.text)}`));
+for (const m of MOCKS) for (const q of m.questions) for (const u of [q.url, q.solution]) add(u, (r) => (u.includes('.pdf') ? (r.pdf ? '' : 'not a PDF') : r.text.includes('572') ? '' : `wrong page: ${titleOf(r.text)}`));
 
 /** guyai.co.il allows links but its terms forbid automated collection, so check those links in a browser. */
 const BY_HAND = /(^|\.)guyai\.co\.il$/;
