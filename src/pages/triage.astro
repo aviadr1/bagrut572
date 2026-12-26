@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import TriageDrill from '../components/practice/TriageDrill';
+---
+<Base
+  title="זיהוי טכניקה ב־60 שניות"
+  description="אימון מהיר לזיהוי המהלך הראשון בשאלות בגרות לשאלון 572: ספרינט של 60 שניות או אתגר 10 שאלות לשיתוף עם חברים."
+  crumbs={[]}
+>
+  <h1>זיהוי טכניקה ב־60 שניות</h1>
+  <p class="page-intro">
+    קוראים פתיחת שאלה בסגנון בגרות 572 ובוחרים את המהלך הראשון הנכון. בלי לחשב עד הסוף — רק לזהות את הכלי.
+  </p>
+  <TriageDrill client:load />
+</Base>
