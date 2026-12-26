@@ -150,6 +150,30 @@ sv, car = 20000 * Q(105, 100)**t, 90000 * Q(88, 100)**t; eq = nsolve(log(sv / ca
 E['mock-5-q4'] = [100 * (1 - car.subs(t, 3) / 90000), eq, car.subs(t, eq), diff(car, t).subs(t, 0), 100 * (nsolve(20000 * s**6 - car.subs(t, 6), 1.1, prec=30) - 1)]
 hx = exp(2 * x) - 4 * exp(x) + 5; f = log(hx); xm = nsolve(diff(f, x), .7, prec=30)
 E['mock-5-q5'] = [hx.subs(x, -oo) if limit(f, x, -oo) == log(5) else None, Open([expand(hx - (exp(x) - 2)**2 - 1) == 0]), xm, count_roots(f - 2, -40, 20), area(diff(f, x), 0, log(2)), area(hx, 0, log(2))]
+
+# ---- exam 6
+par6 = y**2 - 16 * x; F6 = pt(4, 0); A6 = pt(4, max(solve(par6.subs(x, 4), y))); tl6 = tangent(par6, A6)
+ell6 = (x - 2)**2 / 25 + y**2 / 21 - 1; y_int6 = [v for v in solve(ell6.subs(x, 0), y)]
+E['mock-6-q1'] = [-Q(16, 4), solve(tl6.subs(y, 0), x)[0], (A6 - F6).norm(),
+  Open([all(close(sqrt((2 + 5 * cos(v) - 4)**2 + 21 * sin(v)**2) + sqrt((2 + 5 * cos(v))**2 + 21 * sin(v)**2), 10) for v in (0, 0.7, 1.8, 3.1))]),
+  max(y_int6) - min(y_int6)]
+A, B, C, D = pt(0, 0, 0), pt(6, 0, 0), pt(6, 6, 0), pt(0, 6, 0); hs = symbols('hs', positive=True)
+hv = solve((pt(3, 3, hs) - A).dot(pt(3, 3, hs) - A) - 34, hs)[0]; S6 = pt(3, 3, hv); n6 = (C - B).cross(S6 - B); M6 = (S6 + C) / 2
+kv = solve(vol(A, B, D, pt(3, 3, s)) - Q(3, 8) * (36 * hv / 3), s); kv = [v for v in kv if v > 0][0]
+E['mock-6-q2'] = [hv, Open([n6.dot(P - B) == 0 for P in (B, C, S6)] + [4 * P[0] + 3 * P[2] - 24 == 0 for P in (B, C, S6)]),
+  Abs((A - B).dot(n6)) / n6.norm(), line_plane(M6 - A, pt(0, 0, 1)), kv]
+r4 = roots_of(-16, 4); q6 = [z for z in r4 if re(N(z)) > 0 and im(N(z)) > 0][0]; an6 = lambda j: expand(2 * q6**(j - 1))
+E['mock-6-q3'] = [q6, shoelace([N(z, 25) for z in r4]), next(j for j in range(2, 30) if abs(im(N(an6(j), 25))) < 1e-12 and re(N(an6(j), 25)) > 0),
+  shoelace([N(an6(j), 25) for j in (1, 3, 5, 7)]), sum(expand(an6(2 * j - 1)) for j in range(1, 6))]
+F6_ = lambda v: (exp(2 * x) + v) / (exp(x) + 1); a6 = solve(diff(F6_(s), x).subs(x, 0), s)[0]; f6 = F6_(a6)
+cnt6 = lambda c: count_roots(f6 - c, -20, 10)
+E['mock-6-q4'] = [a6, limit(f6, x, -oo), f6.subs(x, 0),
+  Choice([cnt6(4) == 2, cnt6(2.5) == 2 and cnt6(3.5) == 1 and cnt6(1.5) == 0, cnt6(1) == 2, cnt6(3) == 2]),
+  area(3 - f6, 0, log(3))]
+f6b = log(x**2 + 3) - x / 2; cr6 = solve(diff(f6b, x), x); xmin6 = [v for v in cr6 if diff(f6b, x, 2).subs(x, v) > 0][0]
+infl6 = [v for v in solve(diff(f6b, x, 2), x) if v > 0][0]
+E['mock-6-q5'] = [Open([all(v**2 + 3 > 0 for v in (-10, 0, 10))]), xmin6, area(diff(f6b, x), 1, 3), infl6,
+  Choice([all((N(diff(f6b, x).subs(x, v)) > 0) == (1 < v < 3) for v in (-2, 0, 1.5, 2, 2.9, 4)), False, False, False])]
 for i, w in E.items():
     assert None not in w, f'{i}: a consistency condition failed at part {w.index(None) + 1}'
 exams = load('src/data/mock-exams.ts', 'MOCK_EXAMS')
