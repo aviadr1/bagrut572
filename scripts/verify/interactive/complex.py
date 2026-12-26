@@ -134,4 +134,62 @@ def tri(a, b): return abs((complex(a.evalf()).conjugate() * complex(b.evalf())).
 assert abs(tri(cis(17, 3), cis(107, 5)) - 7.5) < 1e-12 and abs(tri(cis(35, 4), cis(155, 7)) - 7 * 3**.5) < 1e-12 and abs(abs(complex((cis(25, 3) - cis(85, 8)).evalf())) - 7) < 1e-12
 assert [t for t in range(10, 180, 10) if abs(abs(complex((1 + cis(t)).evalf())) - 1) < 1e-12] == [120]; assert abs(abs(complex((1 - cis(60)).evalf())) - 1) < 1e-12
 same(1 + cis(100), cis(50, 2*c(50))); same(cis(10) + cis(70), cis(40, s3)); same(1 + cis(240), cis(300)); same(1 + cis(240), 2*c(120)*cis(120)); same(cis(300), R(1, 2) - s3/2*I)
+
+# ===== 04-de-moivre
+def dm(b, n, want): same(expand(b)**n, want, (b, n))
+sq3 = 3**.5
+# 01-theorem
+assert [n for n in range(1, 9) if 40*n == 200] == [5]; dm(cis(20, 3), 4, cis(80, 81)); assert 5*130 % 360 == 290
+b = s3 + I; same(b, cis(30, 2)); dm(b, 3, 8*I); dm(b, 6, S(-64)); dm(b, -3, -I/8); dm(b, 12, S(4096)); dm(cis(50, 2), -2, cis(260, R(1, 4)))
+dm(-cis(15, 2), 3, cis(225, 8)); same(cis(225, 8), -cis(45, 8)); dm(c(15) - I*s(15), 10, -s3/2 - I/2)
+# 02-high-powers
+assert 1110 - 3*360 == 30; b = -1 - s3*I; same(b, cis(240, 2)); assert 1680 % 360 == 240 and (1680 - 60) / 360 == 4.5; eq(b**7, -64 - 64*s3*I); eq(b**6, 64)
+eq((1 - I)**14, 128*I); eq((-2*I)**7, 128*I); b = -s3 + 3*I; same(b, cis(120, 2*s3)); eq(b**5, -144*s3 - 432*I); eq((2*s3)**5, 288*s3); assert 600 % 360 == 240
+b = 1 - I; same(b, cis(-45, s2)); eq((2 - 2*I)**6, 512*I); eq((2 - 2*I)**2, -8*I); eq((-8*I)**3, 512*I); eq((1 + I)**12, -64); same(expand((s3 - I)**4), cis(-120, 16)); same(-64 / expand((s3 - I)**4), 2 - 2*s3*I)
+# 03-real-or-imaginary
+real = lambda t, N=400: [n for n in range(1, N) if n*t % 180 == 0]; imag = lambda t, N=400: [n for n in range(1, N) if n*t % 180 == 90]
+assert real(36)[:2] == [5, 10] and real(48)[:3] == [15, 30, 45] and 15*48 == 720 and imag(54)[:3] == [5, 15, 25] and imag(40) == [] and 8*54 == 432 and 9*54 == 486
+assert [n for n in range(1, 400) if n*120 % 360 == 180] == [] and len([n for n in range(1, 51) if 60*n % 360 == 0]) == 8 and len([n for n in range(1, 51) if 60*n % 180 == 0]) == 16
+# 04-trig-identities
+f = lambda t, n: cis(n*t) + cis(-n*t); same(f(60, 1), 1); same(f(120, 1), -1); same(f(60, 4), -1); same(f(135, 1), -s2); same(f(135, 4), -2); same(f(45, 4), -2)
+C_, S_ = symbols('C_ S_', real=True); w = expand((C_ + I*S_)**3); eq(im(w), 3*C_**2*S_ - S_**3); eq(expand(3*(1 - S_**2)*S_ - S_**3), 3*S_ - 4*S_**3)
+w = expand((C_ + I*S_)**4); eq(re(w), C_**4 - 6*C_**2*S_**2 + S_**4); eq(im(w), 4*C_**3*S_ - 4*C_*S_**3); eq(expand((z + 1/z)**2), z**2 + 2 + 1/z**2); eq(3*R(1, 3) - 4*R(1, 27), R(23, 27)); eq(1 + R(4, 27), R(31, 27))
+# 05-combined
+assert [(r_, t) for r_ in (.7, .8, .9, 1, 1.1, 1.2, 1.3) for t in range(0, 360, 5) if abs(r_**3 * complex(cis(3*t).evalf()) - r_ * complex(cis(-t).evalf())) < 1e-9] == [(1, 0), (1, 90), (1, 180), (1, 270)]
+for w in (-2 + 2*I, 2 + 2*I, -2 - 2*I, 2 - 2*I): eq(w**3 - (-8) * conjugate(w), 0)
+for w in (S(2), S(-2), 2*I, -2*I): eq(w**5 * conjugate(w), 64)
+b = cis(30, s3); same(b**2, cis(60, 3)); assert abs(abs(complex((b**2 - b).evalf())) - sq3) < 1e-12
+b = cis(20) + cis(80); same(b, cis(50, s3)); same(b**3, cis(150, 3*s3)); same(cis(60) + cis(240), 0)
+
+# ===== 05-roots
+def zn(n, w, want):
+    """The set of all solutions of z^n = w (numeric, from the givens) is `want`."""
+    import cmath; w = complex(S(w).evalf()); r_, a_ = abs(w)**(1/n), cmath.phase(w); got = [r_ * cmath.exp(1j * (a_ + 2 * cmath.pi * j) / n) for j in range(n)]; W = [complex(S(v).evalf()) for v in want]
+    assert len(W) == n and all(min(abs(g - v) for v in W) < 1e-9 for g in got) and all(min(abs(g - v) for g in got) < 1e-9 for v in W), (n, w)
+# 01-nth-roots
+zn(3, I, [cis(30), cis(150), cis(270)]); assert 3*90 == 270 and 3*270 == 90 + 720; zn(4, cis(200, 81), [cis(t, 3) for t in (50, 140, 230, 320)]); zn(3, cis(60, 27), [cis(t, 3) for t in (20, 140, 260)])
+zn(3, -125, [S(-5), R(5, 2) + 5*s3/2*I, R(5, 2) - 5*s3/2*I]); same(cis(240, 5)**3, 125); zn(5, -1, [cis(t) for t in (36, 108, 180, 252, 324)])
+# 02-regular-polygon
+import math
+def pa(n, r_): P = [(r_*math.cos(2*math.pi*j/n), r_*math.sin(2*math.pi*j/n)) for j in range(n)]; return abs(sum(P[j][0]*P[(j+1) % n][1] - P[(j+1) % n][0]*P[j][1] for j in range(n)))/2, math.dist(P[0], P[1])
+near_ = lambda a, b: abs(a - b) < 1e-9
+assert [n for n in range(3, 13) if near_(pa(n, 1)[1], 1)] == [6] and near_(pa(4, 1)[1], 2**.5) and near_(pa(8, 2)[0], 8*2**.5) and 2**8 == 256 and near_(pa(3, 2)[1], 2*3**.5)
+assert near_(pa(4, 324**.25)[1], 6) and near_(pa(3, 4)[0], 12*3**.5) and near_(pa(3, 4)[1], 4*3**.5) and [(n, h/2) for n in range(3, 13) for h in range(2, 7) if near_(pa(n, h/2)[0], 12)] == [(12, 2)]
+zn(3, 8*I, [cis(30, 2), cis(150, 2), cis(270, 2)])
+# 03-polygon-to-equation
+zn(9, -1, [cis(20 + 40*j) for j in range(9)]); eq((1 - I)**6, 8*I); eq((3*I)**4, 81); eq((3*I)**3, -27*I); eq((3*I)**6, -729); eq((3*I)**8, 6561)
+assert [n for n in range(3, 40) if near_(pa(n, 5)[1], 5*2**.5)] == [4] and near_(pa(3, 5)[1], 5*3**.5); eq((2*I)**5, 32*I); assert [n for n in range(3, 25) if n % 4 == 0 and n % 6 == 0] == [12, 24]
+# 04-roots-of-unity
+assert [m_ for m_ in range(1, 17) if m_ % 8 == 3] == [3, 11] and 20 % 6 == 2 and 33 % 6 == 3 and 42 % 6 == 0; eq(I*(3 + 2*I), -2 + 3*I); eq(I*(-2 + 3*I), -3 - 2*I); eq(I*(-3 - 2*I), 2 - 3*I); eq((3 + 2*I)**2, 5 + 12*I); eq((3 + 2*I)**4, -119 + 120*I)
+assert [n for n in range(3, 11) if abs(complex((1 + cis(R(360, n)) + cis(R(720, n))).evalf())) < 1e-9] == [3]; o = cis(120); same(expand((1 - o + o**2)**5), -32*o**2); eq(1 + I - 1 - I + 1, 1)
+# 05-sum-and-product
+eq(sum(solve((z - 1 - 2*I)**3 - 1, z)), 3 + 6*I); eq(expand(2*(-2)*2*I*(-2*I)), -16)
+def sp(n, w, c_=0):
+    from sympy import Poly; q = Poly(expand((z - c_)**n - w), z).all_coeffs(); return expand(-q[1]), expand((-1)**n * q[-1])
+assert sp(7, 5*I) == (0, 5*I) and sp(6, 5*I)[1] == -5*I and expand(sp(7, 5, I)[0] - 7*I) == 0 and sp(6, 1, 2)[0] - 3 == 9 and sp(4, -7, -1)[0] == -4 and sp(4, -7 + I)[0] == 0
+# 06-combined
+for w in (S(0), S(-1), cis(60), cis(300)): same(expand(w**2), -conjugate(w))
+roots((z + I)**4 - (z - I)**4, [0, 1, -1]); eq((1 + I)*(1 + I), 2*I); roots(z + I - I*(z - I), [1]); roots(z + I + I*(z - I), [-1]); assert solve((z**4 - 1)/(z**2 + 1), z) == [-1, 1]
+assert len(set(solve(z**6 - 8*z**3, z))) == 4
+for j in range(10): same(expand(cis(36*j, 2)**7), 16*conjugate(cis(36*j, 2))**3)
 print('ok')
