@@ -386,5 +386,15 @@ chord = lambda Yv: (Yv - 6) / (Yv**2 / R(6) - 6); c.ok("chords to tangent", [cho
 c.ok("ellipse from sum", expand((5 + R(4, 5) * x)**2 - (x + 4)**2 - y**2 - 9 * (1 - x**2 / 25 - y**2 / 9)) == 0); c.ok("above the focus", D((4, R(10, 3)), (4, 0)) + D((4, R(10, 3)), (-4, 0)) == 12)
 c.ok("hyperbola from difference", expand((R(5, 3) * x + 3)**2 - (x + 5)**2 - y**2 - 16 * (x**2 / 9 - y**2 / 16 - 1)) == 0 and D((5, R(16, 3)), (-5, 0)) - R(16, 3) == 6)
 c.ok("gap to the asymptote", [(round(4 / 3 * math.sqrt(v * v - 9), 2), round(4 * v / 3 - 4 / 3 * math.sqrt(v * v - 9), 2)) for v in (5, 30, 300)] == [(5.33, 1.33), (39.8, .2), (399.98, .02)]); c.ok("tangent length 5", 7**2 + 1 - 25 == 25)
+# lesson 1, numbers in the explanations
+c.ok("line steps", 3 + 2 * (10 - 2) == 19 and Line(Pt(0, 0), Pt(2, 1)).is_perpendicular(Line(Pt(0, 0), Pt(-1, 2)))); tr = sp.Triangle(Pt(1, 6), Pt(-2, 0), Pt(6, 4)); c.ok("altitude and median", tr.altitudes[Pt(1, 6)].slope == -2 and tr.altitudes[Pt(1, 6)].p2 == Pt(R(14, 5), R(12, 5)) and Line(Pt(1, 6), Pt(2, 2)).contains(Pt(0, 10)))
+c.ok("perpendicular bisector", expand((x - 1)**2 + (y - 2)**2 - (x - 5)**2 - (y - 10)**2 - 16 * (y + x / 2 - R(15, 2))) == 0 and D((15, 0), (1, 2)) == D((15, 0), (5, 10)) == sqrt(200))
+c.ok("distance", Line(3 * x + 4 * y - 12).distance(Pt(4, 3)) == R(12, 5) and Line(3 * x + 4 * y - 12).projection(Pt(4, 3)) == Pt(R(64, 25), R(27, 25)) and Line(3 * x - 4 * y - 8).distance(Pt(1, 4)) == R(21, 5) and Line(6 * x + 8 * y - 4).distance(Pt(4, 0)) == 2)
+C = Circle(x**2 + y**2 + 6 * x - 4 * y - 3); c.ok("completing squares", C.center == Pt(-3, 2) and C.radius == 4 and (2 * x**2 + 2 * y**2 + 12 * x - 8 * y - 6).subs({x: 1, y: 2}) == 0 and expand(circ(4, 2, 9) - (x**2 + y**2 - 8 * x - 4 * y + 11)) == 0 and expand(circ(-1, 3, 10 - k) - (x**2 + y**2 + 2 * x - 6 * y + k)) == 0)
+c.ok("tangent at (3,4)", expand(3 * (x - 3) + 4 * (y - 4) - (3 * x + 4 * y - 25)) == 0 and tangent(circ(0, 0, 25), (3, 4)) == -R(3, 4) and 3 * 7 + 4 == 25 and D((7, 1), (0, 0)) == sqrt(50))
+c.ok("tangents from outside", Line(Pt(-4, 0), slope=1 / sqrt(3)).distance(Pt(0, 0)) == 2 and Line(Pt(3, 4), slope=R(7, 24)).distance(Pt(0, 0)) == 3 and 6 * sqrt(D((6, 8), (0, 0))**2 - 36) == 48)
+c.ok("two circles", set(solve([x**2 + y**2 - 10, x**2 + y**2 - 8 * x - 4 * y + 10], [x, y])) == {(1, 3), (3, -1)} and Circle(x**2 + y**2 - 8 * x - 4 * y + 10).radius == sqrt(10))
+c.ok("circle on y=2x", D((2, 4), (0, 0)) == D((2, 4), (6, 2)) == sqrt(20) and solve(2 * x + 3 * x - 10, x) == [2] and dl((4, 0), 4, 3, -36) == 4)
+c.ok("combined", sp.Polygon(Pt(0, 0), Pt(5, 0), Pt(8, 4), Pt(0, 10)).area == 50 == D((0, 10), (5, 0)) * D((0, 0), (8, 4)) / 2 and Line(Pt(8, 4), Pt(10, 0)).slope == -2 and area((0, 0), (8, 4), (10, 0)) == 20)
 # next lesson
 c.done()
