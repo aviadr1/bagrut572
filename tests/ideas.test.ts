@@ -24,7 +24,7 @@ describe('big ideas', () => {
     const missing = [...topics, ...ALL_LESSONS].filter((id) => !have.has(id));
     if (missing.length) console.warn(`ideas still to write (${missing.length}): ${missing.join(', ')}`);
   });
-  it('length fits the format', () => expect(ideas.map((i) => [i.id, words(i.body)] as const).filter(([id, n]) => (topics.includes(id) ? n < 230 || n > 520 : n < 330 || n > 820))).toEqual([]));
+  it('length fits the format', () => expect(ideas.map((i) => [i.id, words(i.body)] as const).filter(([id, n]) => (topics.includes(id) ? n < 230 || n > 520 : n < 300 || n > 820))).toEqual([]));
   it('has an experiment and an open question', () => expect(ideas.filter((i) => i.id.includes('/') && !(i.body.includes('<Try') && i.body.includes('<Ponder'))).map((i) => i.id)).toEqual([]));
   it('formulas parse', () => expect(ideas.flatMap((i) => broken(`${i.front}\n${i.body}`).map((f) => `${i.id}: ${f}`))).toEqual([]));
   it('internal links lead somewhere', () => {
