@@ -2,6 +2,8 @@
 /** Lists official Bagrut questions matching a topic, lesson, or unit, with links to the dedicated full graphical solution page (/bagrut/<id>/), exam PDF, and official answers. */
 import BagrutItem from './BagrutItem.astro';
 import OtherExams from './OtherExams.astro';
+import MockList from './MockList.astro';
+import type { mocksForUnit } from '../../data/mocks';
 import type { OtherQuestion } from '../../data/exam-questions-other';
 import type { BagrutLink } from '../../lib/bagrut-links';
 import { BAGRUT_SOLUTIONS } from '../../data/bagrut-solutions';
@@ -15,16 +17,25 @@ interface Props {
   unit?: string;
   /** Questions from other official papers (571, 581, 472, 482), listed after the 572 ones. */
   others?: OtherQuestion[];
+  /** Mock exam questions that need the unit, listed last. They only fill what the official questions leave of the limit; the rest are folded. */
+  mocks?: ReturnType<typeof mocksForUnit>;
   /** On a topic page: the link at the bottom opens the exam questions of this topic. */
   topic?: string;
 }
-const { questions, title = 'שאלות בגרות בנושא הזה', limit = 6, collapsed = false, unit, others = [], topic } = Astro.props;
+const { questions, title = 'שאלות בגרות בנושא הזה', limit = 6, collapsed = false, unit, others = [], mocks = [], topic } = Astro.props;
 const ordered = [...questions].sort((a, b) => Number(Boolean(BAGRUT_SOLUTIONS[b.id])) - Number(Boolean(BAGRUT_SOLUTIONS[a.id])));
 const visible = ordered.slice(0, limit);
 // A unit page shows a few and links to the rest on the exam map.
+const othersLimit = ordered.length > 0 ? Math.max(2, limit - visible.length) : limit;
+const mocksLimit = Math.max(0, limit - visible.length - Math.min(othersLimit, others.length));
 const more = unit ? [] : ordered.slice(limit);
 ---
-{ordered.length === 0 && others.length > 0 && <section class="bagrut-wrap" id="bagrut" aria-labelledby="h-bagrut"><OtherExams questions={others} title={title} unit={unit} limit={limit} alone /></section>}
+{ordered.length === 0 && others.length + mocks.length > 0 && (
+  <section class="bagrut-wrap" id="bagrut" aria-labelledby="h-bagrut">
+    {others.length > 0 && <OtherExams questions={others} title={title} unit={unit} limit={othersLimit} alone />}
+    {mocks.length > 0 && <MockList questions={mocks} limit={mocksLimit} alone={others.length === 0} />}
+  </section>
+)}
 {ordered.length > 0 && (
   collapsed ? (
     <details class="bagrut-wrap bagrut-fold">
@@ -69,7 +80,8 @@ const more = unit ? [] : ordered.slice(limit);
         </details>
       )}
       <p class="bagrut-foot"><a href={unit ? `/exam-map/?unit=${unit}#sittings` : topic ? `/exam-map/?topic=${topic}#sittings` : '/exam-map/'}>{unit && questions.length > limit ? `כל ${questions.length} השאלות על הטכניקה הזאת` : 'לכל השאלות מבגרויות לפי טכניקה'}</a></p>
-      {others.length > 0 && <OtherExams questions={others} title={title} unit={unit} limit={Math.max(2, limit - visible.length)} alone={false} />}
+      {others.length > 0 && <OtherExams questions={others} title={title} unit={unit} limit={othersLimit} alone={false} />}
+      {mocks.length > 0 && <MockList questions={mocks} limit={mocksLimit} alone={false} />}
     </section>
   )
 )}

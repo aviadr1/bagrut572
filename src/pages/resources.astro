@@ -106,14 +106,15 @@ const worked = (url: string) => {
 
   <section class="group" id="mocks">
     <h2>מתכונות לפי שאלה</h2>
-    <p class="muted">{MOCKS.length} מתכונות שמורים ואתרים פרסמו, לא רשמיות. פותחים מתכונת ורואים מה מבקשת כל שאלה ואילו יחידות מלמדות את הדרך.</p>
+    <p class="muted">{MOCKS.length} מתכונות שמורים ואתרים פרסמו, לא רשמיות. פותחים מתכונת ורואים מה מבקשת כל שאלה ואילו יחידות מלמדות את הדרך. המקורות: {[...new Set(MOCKS.map((m) => m.source))].join('; ')}. התיאורים והמיון ליחידות שלנו, והקישורים פותחים את האתר של כל מקור. אצל GuyAI המיון הוא לפי נושא השאלה ולא לפי כל סעיף, והפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.</p>
     {MOCKS.map((m) => (
       <details class="mock">
         <summary>{m.title} <span class="muted"><bdi>{m.source}</bdi></span></summary>
         <p class="muted">{m.note}</p>
         <ol>{m.questions.map((q) => (
           <li>
-            <a href={q.url} target="_blank" rel="noopener">שאלה {q.n}</a>
+            <strong>שאלה {q.n}</strong>
+            <a href={q.url} target="_blank" rel="noopener" aria-label={`לשאלה ${q.n} באתר ${m.site}: ${m.title}`}>לשאלה באתר <bdi>{m.site}</bdi></a>
             {q.solution !== q.url && <a href={q.solution} target="_blank" rel="noopener" aria-label={`פתרון שאלה ${q.n}: ${m.title}`}>פתרון</a>}
             <span class="note" set:html={renderMath(q.asks)} />
             <span class="note unit-links">{q.units.map((u) => <a href={`/lessons/${u}/`} set:html={renderMath(unitTitles.get(u) ?? u)} />)}</span>

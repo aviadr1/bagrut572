@@ -1,29 +1,42 @@
 ---
-/** Mock exam questions that need the open unit, closed by default. The links open the author's own page. */
+/** Mock exam questions that need the open unit: the last part of the exam block, after the official questions. The links open the source's own page. */
 import { renderMath } from '../MathText';
 import type { mocksForUnit } from '../../data/mocks';
-interface Props { questions: ReturnType<typeof mocksForUnit> }
-const { questions } = Astro.props;
+interface Props { questions: ReturnType<typeof mocksForUnit>; limit: number; alone: boolean }
+const { questions, limit, alone } = Astro.props;
+const Tag = alone ? 'h2' : 'h3';
 const out = { target: '_blank', rel: 'noopener' };
+const first = questions.slice(0, limit), more = questions.slice(limit);
+const lists = [{ items: first, fold: false }, { items: more, fold: true }].filter((l) => l.items.length > 0);
+const sources = [...new Set(questions.map((q) => q.mock.source))];
 ---
-<details class="mock-fold">
-  <summary>שאלות ממתכונות שצריך בהן את הטכניקה הזאת ({questions.length})</summary>
-  <p class="muted">מתכונות שמורים ואתרים פרסמו. הן לא רשמיות, והשאלות משלבות גם טכניקות אחרות.</p>
-  <ul>
-    {questions.map((q) => (
-      <li>
-        <a href={q.url} {...out}>{q.mock.title}, שאלה {q.n}</a>
-        {q.solution !== q.url && <a href={q.solution} {...out} aria-label={`פתרון: ${q.mock.title}, שאלה ${q.n}`}>פתרון</a>}
-        <span class="muted"><bdi>{q.mock.source}</bdi></span>
-        <span class="mock-asks" set:html={renderMath(q.asks)} />
-      </li>
-    ))}
-  </ul>
-</details>
+<Tag class="mock-title" id={alone ? 'h-bagrut' : undefined}>שאלות ממתכונות <span class="muted">({questions.length})</span></Tag>
+<p class="mock-intro">מתכונות הן לא בחינות רשמיות. המקורות: {sources.join('; ')}.{sources.includes('GuyAI') && ' הפתרונות של GuyAI נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.'}</p>
+{lists.map(({ items, fold }) => {
+  const Wrap = fold ? 'details' : 'div';
+  return (
+    <Wrap>
+      {fold && <summary>{first.length === 0 ? 'הצגת השאלות' : items.length === 1 ? 'עוד שאלה אחת' : `עוד ${items.length} שאלות`}</summary>}
+      <ul>
+        {items.map((q) => (
+          <li>
+            <strong>{q.mock.title}, שאלה {q.n}</strong>
+            <span class="muted"><bdi>{q.mock.source}</bdi></span>
+            <span class="mock-asks" set:html={renderMath(q.asks)} />
+            <a href={q.url} {...out} aria-label={`לשאלה ${q.n} באתר ${q.mock.site}: ${q.mock.title}`}>לשאלה באתר <bdi>{q.mock.site}</bdi></a>
+            {q.solution !== q.url && <a href={q.solution} {...out} aria-label={`פתרון: ${q.mock.title}, שאלה ${q.n}`}>פתרון</a>}
+          </li>
+        ))}
+      </ul>
+    </Wrap>
+  );
+})}
 <style>
-  .mock-fold { margin-top: 1.25rem; }
+  .mock-title { margin-bottom: .4rem; }
+  h3.mock-title { margin-top: 1.75rem; }
+  .mock-title .muted { font: 400 1rem var(--font-text); }
+  .mock-intro { color: var(--muted); font-size: .9688rem; margin-bottom: .75rem; }
   summary { cursor: pointer; font-weight: 600; color: var(--accent); padding-block: .4rem; }
-  p { margin: .4rem 0; font-size: .9688rem; }
   ul { list-style: none; margin: 0; padding: 0; }
   li { display: flex; flex-wrap: wrap; gap: 0 1rem; padding-block: .6rem; border-top: 1px solid var(--line); }
   a { font-weight: 600; }
