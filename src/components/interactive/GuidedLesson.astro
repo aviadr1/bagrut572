@@ -1,0 +1,9 @@
+---
+/** The guided lesson of a unit ("לומדים בפעולה"). Renders nothing when the unit has none. `next` = where to go when it is finished. */
+import Guided from './Guided';
+import { loadGuided } from '../../lib/interactive';
+interface Props { unit: string; next?: { href: string; label: string } }
+const { unit, next } = Astro.props;
+const g = await loadGuided(unit);
+---
+{g && <Guided client:visible unit={unit} goal={g.goal} minutes={g.minutes} count={g.steps.length} next={next} />}
