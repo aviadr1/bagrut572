@@ -81,5 +81,43 @@ for _ in range(10): t.append(t[-1] - t[-2])
 near('period 6', sum(abs(t[i] - t[i + 6]) for i in range(6)), 0, 0); print(t)
 near('q for period 6', abs(cis(60) ** 2 - cis(60) + 1), 0, 1e-12)
 
+# ---- exp-log
+near('pond 1%', 30 - log(100) / log(2), 23.36, .005)
+for a, k in ((2, .693), (3, 1.099)): near(f'slope {a}^x at 0', (a ** 1e-6 - 1) / 1e-6, k, 5e-4)
+for n, v in ((1, 2), (4, 2.44), (12, 2.61), (365, 2.715)): near(f'compound {n}', (1 + 1 / n) ** n, v, .005)
+for a, k in ((2, .69), (10, 2.30), (100, 4.61), (1e6, 13.8)): near(f'ln {a}', log(a), k, .02)
+near('log10 2', math.log10(2), .301, 5e-5); near('9..10', 1 - math.log10(9), .046, 5e-4)
+near('powers of 2 first 10', sum(str(2 ** k)[0] == '1' for k in range(10)), 3, 0); near('powers of 2 first 100', sum(str(2 ** k)[0] == '1' for k in range(100)), 30, 1); print(sum(str(2 ** k)[0] == '1' for k in range(100)))
+near('e^pi', exp(pi), 23.14, .005); near('pi^e', pi ** math.e, 22.46, .005)
+near('ln x/x at 2 and 4', log(2) / 2 - log(4) / 4, 0, 1e-15)
+near('ln x / x at 100', log(100) / 100, .046, 5e-4); near('at 1000', log(1000) / 1000, .0069, 5e-5)
+lo, hi = 200, 2000
+for _ in range(80):
+    m = (lo + hi) / 2
+    if m - 100 * log(m) < 0: lo = m
+    else: hi = m
+near('e^x beats x^100', lo, 647, 1)
+near('te^-t at 1', exp(-1), .368, 5e-4)
+near('4 books', sum(1 / (2 * k) for k in range(1, 5)), 1.04, .005); near('3 books', sum(1 / (2 * k) for k in range(1, 4)), .917, 5e-4)
+H = lambda n: sum(1 / k for k in range(1, n + 1))
+near('H100', H(100), 5.19, .005); near('ln100', log(100), 4.61, .006); near('H100-ln', H(100) - log(100), .58, .005)
+near('books for 10', exp(20 - .5772156649), 272_400_000, 3e5)
+f = lambda x: 1 / x
+near('left 4', sum(f(1 + k / 4) / 4 for k in range(4)), .76, .005); near('right 4', sum(f(1 + k / 4) / 4 for k in range(1, 5)), .63, .005); near('avg', (.7595 + .6345) / 2, .697, 5e-4)
+near('drive 90kmh 10s', 90 / 3.6 * 10, 250, 1e-9)
+near('prices', 100 * 1.1 * 1.05, 115.5, 1e-9)
+near('accel err', .01 * 60 ** 2 / 2, 18, 1e-9); near('accel err 10 min', .01 * 600 ** 2 / 2, 1800, 1e-9)
+sec = lambda n, r: 1 / n if r == 0 else r / n * sum(1 / k for k in range(r, n))
+for r, v in ((0, .1), (2, .366), (3, .399), (4, .398), (5, .373)): near(f'secretary 10 skip {r}', sec(10, r), v, 6e-4)
+g = lambda x: -x * log(x)
+near('g(.3)', g(.3), .361, 5e-4); near('g(1/e)', g(1 / math.e), .368, 5e-4); near('g(.45)', g(.45), .359, 5e-4)
+# ---- growth
+near('dice half', log(.5) / log(5 / 6), 3.8, .005); near('100 dice 4 throws', 100 * (5 / 6) ** 4, 48, .3); near('100 dice 8', 100 * (5 / 6) ** 8, 23, .3)
+near('otzi', .5 ** (5300 / 5730), .527, 5e-4); near('otzi age', 5730 * log(.527) / log(.5), 5295, 2)
+near('70/2', log(2) / log(1.02), 35, .01); near('70/7', log(2) / log(1.07), 10.2, .05); near('100 at 7', log(2)/log(1.10), 7.3, .05)
+near('ecoli', 2 ** 144 * 1e-15 / 5.97e24, 3700, 60)
+near('ten half lives', .5 ** 10, .001, 3e-5)
+near('drop -20 +20', .8 * 1.2, .96, 1e-12); near('50000 years', .5 ** (50000 / 5730), .0024, 5e-5)
+
 print('\nFAILED: ' + ', '.join(bad) if bad else '\nall good')
 raise SystemExit(bool(bad))
