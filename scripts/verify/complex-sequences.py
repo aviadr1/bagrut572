@@ -265,5 +265,68 @@ E["3-3"] = same(poly(1, 2j, -4, -8j), [2, -2, -2j]) and same(poly(1, -2, 4, -8, 
 z = sols(6, -64, 2j)
 E["3-4"] = nfor(3, -1) == [6] and close((2j)**6, -64) and close(sum(z[i % 6] for i in range(2026)), -2 * s3) and close(area(z), 6 * s3) and close(prod(z), 64) and same(poly(1, 2j, -4, -8j, 16, 32j), z[1:])
 
-# ===== end of exercises =====
+# ===== 04-exam-strategy =====
+Q = nth(4, -16)
+put("4101", opt(all(close(S(1, q, 6), -16 * S(1, q, 2)) for q in Q), all(close(q**4, -16) for q in Q), same(Q, [2, -2]), False), one(Q, lambda q: quad(q) == 1))
+q = cis(40); w = 3 - 7j; z = nth(9, w); q = z[1] / z[0]; put("4102", opt(close(q, cis(40)) and close(q**9, 1), close(q**9, w), close(q**9, w), close(abs(q), 9)), 1 + 399 % 9); assert close(z[0] * q**399, z[399 % 9], 1e-6)
+Q = zeros(15); put("4103", opt(any(abs(q**14) < 1e-9 for q in Q), any(abs(q**15) < 1e-9 for q in Q), any(close(q, 1) for q in Q), all(close(q**15, 1) and not close(q, 1) for q in Q)), len(Q))
+z = poly(1, -1, 1, -1, 1); put("4104", opt(any(real(v) for v in z), False, all(close(v**5, -1) and abs(v + 1) > 1e-6 for v in z), False), min(map(deg, z)))
+t = seq(1.7 - .4j, s3 * cis(20), 8); R = area(t[4:]) / area(t[:4]); put("4105", opt(False, close(R, s3**8), close(R, s3**4), False), R)
+f = lambda n: 5**n * cis(15 * n + 30); T = [n for n in range(1, 60) if real(f(n))]; put("4106", opt(*[T == [n for n in range(1, 60) if (15 * n + 30) % m == 0] for m in (180, 360, 90)], False), T[0]); assert f(10).real < 0
+t = seq(1 + 3j, 2 - 1j, 9); b = [(v * v.conjugate()) for v in t]; assert geo(b); put("4107", 2, b[1] / b[0])  # the choice is about proof method
+put("4151", 2); put("4152", 1)  # method questions: |q|<1 is the convergence test of 2352; purely imaginary is a condition on the argument, see 1552
+t = seq(2 + 1j, 3 * cis(50), 4); put("4153", area([0j, t[1], t[2]]) / area([0j, t[0], t[1]])); z = poly(1, 4, 16, 64); put("4154", one(nth(4, 256), lambda v: all(abs(v - u) > 1e-6 for u in z))); put("4155", len(nth(6, -5 / 5)))
+def T(a, q, n): t = seq(a, q, n + 1); return area([0j, t[n - 1], t[n]])
+put("4201", T(4, .5j, 1), T(4, .5j, 2)); put("4202", T(3 + 1j, 1 - 2j, 4) / T(3 + 1j, 1 - 2j, 3)); q = s3 * cis(30); put("4203", T(2, q, 1), sum(T(2, q, n) for n in range(1, 6))); put("4204", sum(T(6, cis(30) / 2, n) for n in range(1, 90)))
+t = seq(1 + .3j, s2 * cis(50), 6); K = 7 / area(t[:3]); put("4205", K * area(t[3:6]), K * area(t[1:4])); t = seq(1, 2j, 8); put("4206", area(t[:4]), area(t[4:]))
+G = [cis(d) for d in range(360) if close(T(2, 2 * cis(d), 1), 2 * s3)]; assert all(close(T(2, 2 * g, 3), 32 * s3) for g in G); put("4207", (32 / 2)**.25, len(G), one([2 * g for g in G], lambda q: quad(q) == 1))
+put("4251", T(1 + 1j, 4j, 4) / T(1 + 1j, 4j, 3)); put("4252", 3); assert not close(T(2, 3 * cis(50), 1), T(2, 3 * cis(50), 2)); put("4253", sum(5 / 4**k for k in range(60))); put("4254", area([0j, 2 + 0j, 3j]))
+def sq(z): return z * z.conjugate()
+t = [sq(v) for v in seq(1 + 2j, 1 + 1j, 9)]; assert geo(t); put("4301", t[0], t[1] / t[0]); put("4302", sum(sq(v) for v in seq(3j, s2 * cis(10), 6))); put("4303", sum(sq(v) for v in seq(4 + 2j, (1 + 2j) / 3, 400)))
+t = seq(2 * cis(15), 3 * cis(45), 8); c = [v / abs(v) for v in t]; assert geo(c) and abs(sum(t)) > 1; put("4304", deg(c[1] / c[0]), 0 if abs(sum(c)) < 1e-9 else None)
+t = seq(2 - 3j, 1 + 1j, 9); D = [[v * v for v in t], [v.conjugate() for v in t], [1 / v for v in t]]; assert all(map(geo, D)); put("4305", *[x[1] / x[0] for x in D])
+t = seq(2, 1 + 2j, 12); b = [y - x for x, y in zip(t, t[1:])]; put("4306", geo(b) and close(b[1] / b[0], 1 + 2j), b[2]); t = seq(2, 1 + 1j, 12); d = [x * y.conjugate() for x, y in zip(t, t[1:])]; put("4307", geo(d) and close(d[1] / d[0], 2), sum(d[:5]))
+b = [1 / v for v in seq(1, 1 - 1j, 400)]; put("4308", abs(b[1] / b[0]), sum(b)); t = seq(1 + 1j, 3 - 1j, 3); put("4351", sq(t[1]) / sq(t[0])); t = seq(1, 2j, 6)
+put("4352", opt(*[not geo([f(v) for v in t]) for f in (abs, lambda v: v + 1, lambda v: v * v, lambda v: 5 * v)])); t = [v.conjugate() for v in seq(1 + 1j, 2 + 5j, 3)]; put("4353", t[1] / t[0]); put("4354", sum(sq(v) for v in seq(3, .5j, 200)))
+P = [(3 + cis(k)) * 2j for k in range(360)]; put("4401", opt(*[all(close(abs(p - c), r) for p in P) for c, r in ((3, 2), (6, 2), (6j, 2), (6j, 1))]), max(abs(p * 2j - q * 2j) for p in P for q in P[::20]) / 2)
+b = [v + 1 - 2j for v in seq(3 + 4j, cis(120), 3)]; a, bb, c = b; cen = ((abs(a)**2 * (bb - c) + abs(bb)**2 * (c - a) + abs(c)**2 * (a - bb)) / (a.conjugate() * (bb - c) + bb.conjugate() * (c - a) + c.conjugate() * (a - bb))); put("4402", cen, abs(a - cen))
+m = one([k / 4 for k in range(1, 100)], lambda m: imag((m + 2j)**2)); put("4403", m, (m + 2j)**3)
+v = 1.3 - .7j; q = v * v.conjugate() / v; put("4404", opt(close(q, v), close(q, v.conjugate()), close(q, abs(v)), close(q, abs(v)**2)), None, None)
+z = one([r / 4 * cis(d) for r in range(1, 60) for d in range(0, 360, 5)], lambda z: close(z * z.conjugate() * z.conjugate(), -8j)); A["4404/1"] = complex(0, round(z.imag, 9)) if abs(z.real) < 1e-9 else z; A["4404/2"] = round((z * z.conjugate()**3).real, 9)
+P = [(x + x * 1j) * (1 + 1j) for x in (.1, 1, 7)]; put("4405", opt(all(close(p.real, p.imag) for p in P), all(real(p) and p.real > 0 for p in P), len({round(abs(p), 6) for p in P}) == 1, all(imag(p) and p.imag > 0 for p in P)), one([k / 2 * (1 + 1j) for k in range(1, 50)], lambda a: close(area([0j, a, a * (1 + 1j)]), 9)))
+P = [rr * cis(d) for d in (10, 35, 60, -50) for rr in [2 * math.cos(math.radians(d))]]; assert all(abs(((0 - p) * (2 - p).conjugate()).real) < 1e-9 for p in P); put("4406", opt(*[all(close(abs(p - c), r) for p in P) for c, r in ((1, 1), (2, 2), (0, 1), (0, 2))]), P[2] / 2)
+z = sorted(polyroots(1, -4, 4 + 2j), key=lambda v: v.real); q = z[1] / z[0]; put("4407", z[0], q, S(z[0], q, 4), T(z[0], q, 1), sum(T(z[0], q, n) for n in range(1, 5)))
+put("4451", abs(2 * cis(77) * 3 * cis(20))); P = [2 * cis(k) + 1j for k in range(0, 360, 7)]; put("4452", opt(*[all(close(abs(p - c), r) for p in P) for c, r in ((0, 2), (2, 1), (1j, 2), (-1j, 2))])); put("4453", one([k / 4 for k in range(1, 80)], lambda m: imag((m + 1j)**2))); put("4454", (3j).conjugate() / 3j)
+a = s3 - 1j; Q = nth(4, 32j / a); q = one(Q, lambda q: real(a * q) and (a * q).real > 0); t = seq(a, q, 60); TT = [T(a, q, n) for n in range(1, 20)]; put("4501", len(Q), q, sum(map(real, t[:30])), next(v for v in t if real(v) and v.real < 0), geo(TT), sum(TT[:4]))
+z = sols(12, 4096, 2); b = distinct([v * v for v in z], 1e-6); q = z[1] / z[0]; put("4502", deg(q), abs(sum(z)) < 1e-6, sum(z[i % 12] for i in range(28)), len(b), one([b[0]**6], lambda c: same(nth(6, c), b)), area(sorted(b, key=deg)))
+a = max((3 + 4j + 5 * cis(math.degrees(cmath.phase(3 + 4j)) + k / 10) for k in range(3600)), key=abs); Q = nth(3, (-1 + .75j) / a); q = one(Q, imag); t = seq(a, q, 400); assert all(imag(y / x) for x, y in zip(t[:60], t[1:60]))
+put("4503", a, len(Q), t[1], sum(t), sum(sq(v) for v in t), close(sum(abs(y - x) for x, y in zip(t, t[1:])), 10 * 5**.5))
+z = poly(1, 2j, -4, -8j, 16); x = one(nth(5, 32j), lambda v: all(abs(v - u) > 1e-6 for u in z)); t = sols(5, 32j, 2j); b = [v - 2j for v in t]; g = lambda n, q: all(close(sum(v**4 * q(v)**k for k in range(n)), v**4 + 2j * v**3 - 4 * v**2 - 8j * v + 16) for v in (1 + 1j, 3, -2 + .5j))
+put("4504", opt(g(4, lambda v: 2j / v), g(5, lambda v: 2j / v), g(5, lambda v: 2j * v), g(5, lambda v: -2j / v)), x, min(map(deg, z)), sum(z), t[2025 % 5], opt(*[all(abs(abs(v - c) - r) < 1e-6 for v in b) for c, r in ((0, 2), (2j, 2), (-2j, 4), (-2j, 2))]))
+AL = [d / 2 for d in range(1, 180) if zero(cis(d), 9) and not zero(cis(d), 3)]; al = one(AL, lambda a: quad(cis(3 * a)) == 2); t = seq(cis(al), cis(2 * al), 9); put("4505", len(AL), al, 1 + one(range(9), lambda i: real(t[i])), all(close(t[8 - i], t[i].conjugate()) for i in range(9)), prod(t))
+q = (1 - 1j) / 2; t = seq(16j, q, 400); put("4506", t[4], next(v for v in t if real(v)), sum(t), first(lambda n: abs(t[n - 1]) < .1), sum(T(16j, q, n) for n in range(1, 120)), sum(abs(y - x) for x, y in zip(t, t[1:])))
+put("4551", len(nth(6, -1))); put("4552", min(map(deg, zeros(12)))); t = seq(2 + 1j, 1 + 2j, 4); put("4553", area(t[1:]) / area(t[:3])); put("4554", sum(2 / 2**k for k in range(99))); t = seq(cis(20), cis(35), 80); put("4555", first(lambda n: real(t[n - 1])))
+
+# lesson examples
+E["4-2"] = close(sum(T(4, (1 + 1j) / 2, n) for n in range(1, 120)), 8) and close(area(seq(1, 1 + 1j, 4)), 2.5) and close(area(seq(1, 1 + 1j, 8)[4:]), 40) and close(T(3, 2 * cis(60), 1), 4.5 * s3)
+t = seq(2 - 1j, (1 + 1j) / 2, 400); n1 = [v / abs(v) for v in seq(1 + s3 * 1j, 2j, 12)]
+E["4-3"] = close(sum(sq(v) for v in t), 10) and geo(n1) and close(n1[1] / n1[0], 1j) and close(sum(n1[:6]), cis(60) + cis(150))
+P = [(2 + cis(k)) * 3j for k in range(0, 360, 9)]
+E["4-4 locus"] = all(close(abs(p - 6j), 3) for p in P)
+m = [k / 4 for k in range(-80, 80) if real((k / 4 + 1j)**3)]
+E["4-4 param"] = one([k for k in range(1, 9)], lambda k: imag((k + 3j)**2)) == 3 and close((3 + 3j)**4, -324) and close(min((4 - 4j + 2 * s2 * cis(k) for k in range(360)), key=abs), 2 - 2j) and same(nth(2, (4 + 4j) / (2 - 2j)), [1 + 1j, -1 - 1j])
+a = 1 + s3 * 1j; q = one(nth(3, -8), lambda q: quad(a * q) == 2); t = seq(a, q, 60)
+E["4-5 Q1"] = same(nth(3, -8), [1 + s3 * 1j, -2, 1 - s3 * 1j]) and close(q, 1 + s3 * 1j) and all(close(t[n - 1], 2**n * cis(60 * n)) for n in range(1, 30)) and first(lambda n: real(t[n - 1]) and t[n - 1].real > 0) == 6 and close(t[5], 64) and close(sum(T(a, q, n) for n in range(1, 6)), 682 * s3) and close(sum(t[:6]), 63 - 21 * s3 * 1j)
+z = sols(8, 16, 1 + 1j); t = [z[i % 8] for i in range(400)]; b = [2 * v + 3 - 1j for v in z]; c = [t[i] / s2**(i + 1) for i in range(400)]
+E["4-5 Q2"] = close((1 + 1j)**8, 16) and close(z[1] / z[0], cis(45)) and close(sum(t[:50]), 1 + (1 + s2) * 1j) and all(close(abs(v - 3 + 1j), 2 * s2) for v in b) and close(area(b), 16 * s2) and geo(c[:40]) and close(c[1] / c[0], (1 + 1j) / 2) and close(sum(c), s2 * 1j) and sum(real(v) for v in t[:50]) == 12
+
+# frequency claims in 04-exam-strategy, counted in src/data/exam-map.ts
+import json, subprocess
+from complex_common import ROOT
+js = "import('./src/data/exam-map.ts').then(m=>process.stdout.write(JSON.stringify([m.EXAM_MAP,m.COMPLEX_SEQ_PATTERNS])))"
+M, PT = json.loads(subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], cwd=ROOT, capture_output=True, check=True).stdout.decode("utf8"))
+hit = [(e, q) for e in M for q in e["questions"] if q["topic"] == "complex-sequences"]
+last = max(hit, key=lambda h: (h[0]["year"], h[0]["season"] == "summer"))[0]
+E["frequency"] = len(M) == 34 and len(hit) == 7 and all(q["n"] == 3 for _, q in hit) and (last["year"], last["season"]) == (2024, "winter") and {e["year"] for e in M} == set(range(2017, 2027)) and len(PT) == 7
+
 run("complex-sequences", A, E)

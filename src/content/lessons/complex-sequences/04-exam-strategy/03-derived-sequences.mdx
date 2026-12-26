@@ -1,0 +1,68 @@
+---
+title: 'סדרות חדשות שנבנות מהסדרה'
+summary: 'סדרות כמו $a_n\overline{a_n}$ ו־$\frac{a_n}{|a_n|}$ הן הנדסיות. מוכיחים בעזרת היחס ומחשבים סכום.'
+minutes: 7
+level: 3
+technique: 'חישוב היחס של סדרה נגזרת'
+goals:
+  - 'להוכיח שסדרה חדשה היא הנדסית ולמצוא את המנה שלה'
+---
+import Terms from '../_Terms.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import ExamTip from '../../../../components/lesson/ExamTip.astro';
+
+**איך מזהים:** ״מגדירים סדרה חדשה $b_n=\ldots$״, ״הוכיחו ש־$b_n$ הנדסית״, ״חשבו את $a_1\overline{a_1}+a_2\overline{a_2}+\cdots$״.
+
+## הרעיון
+
+כל פעולה ש״מכבדת״ כפל (מודול, צמוד, חזקה, הופכי) הופכת סדרה הנדסית לסדרה הנדסית. עושים למנה את אותה פעולה:
+
+| הסדרה | המנה | סוג |
+|---|---|---|
+| $a_n\overline{a_n}=\vert a_n\vert^2$ | $\vert q\vert^2$ | ממשית |
+| $\overline{a_n}$ | $\overline q$ | סיבוב הפוך |
+| $a_n^2$ | $q^2$ | זווית כפולה |
+| $\frac{a_n}{\vert a_n\vert}$ | $\text{cis}\,\theta$ | מעגל היחידה |
+| $a_{n+1}-a_n$ | $q$ | הצעדים |
+
+<Terms a={[1, 60]} q={[1, 90]} n={4} rays circle alt="ארבע נקודות על מעגל היחידה" caption="הנקודות של דוגמה 2 אחרי החלוקה במודול: כולן על מעגל היחידה." />
+
+<Steps>
+1. כותבים $\dfrac{b_{n+1}}{b_n}$ עם $n$ כללי.
+2. מקבצים כדי לקבל $\dfrac{a_{n+1}}{a_n}=q$.
+3. מסכמים במשפט: היחס אינו תלוי ב־$n$.
+4. מחשבים $b_1$, ואז סכום.
+</Steps>
+
+<Example title="דוגמה 1: סדרה ממשית">
+$a_1=2-i$, $q=\dfrac{1+i}2$, $b_n=a_n\overline{a_n}$.
+
+$$
+\frac{b_{n+1}}{b_n}=\frac{a_{n+1}}{a_n}\cdot\overline{\left(\frac{a_{n+1}}{a_n}\right)}=q\,\overline q=|q|^2=\frac12
+$$
+
+$b_1=|2-i|^2=5$, ולכן סכום כל האיברים הוא $\dfrac5{1-\frac12}=10$.
+</Example>
+
+<Example title="דוגמה 2: מחלקים במודול">
+$a_1=1+\sqrt3i$, $q=2i$, $c_n=\dfrac{a_n}{|a_n|}$. חשבו את $c_1+\cdots+c_6$.
+
+<Reveal>
+$c_n=\text{cis}(60^\circ+90^\circ(n-1))$: סדרה הנדסית עם מנה $i$. ארבעת הראשונים מסתכמים ל־$0$, ו־$c_5+c_6=c_1+c_2$:
+
+$$
+\text{cis}\,60^\circ+\text{cis}\,150^\circ=\frac{1-\sqrt3}2+\frac{1+\sqrt3}2i
+$$
+</Reveal>
+</Example>
+
+<Mistake>
+**להוכיח רק עם $b_1,b_2,b_3$.** זה מראה שלושה איברים, לא סדרה. צריך $n$ כללי.
+</Mistake>
+
+<ExamTip>
+$a_n+c$ (עם $c\ne0$) בדרך כלל אינה הנדסית. שם עובדים עם $a_n$ ומזיזים בסוף.
+</ExamTip>

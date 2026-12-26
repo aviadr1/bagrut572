@@ -1,0 +1,73 @@
+---
+title: 'לזהות את הדפוס: טבלת החלטה'
+summary: 'שבעה דפוסים, הצעד הראשון בכל אחד, והמועדים שבהם הופיעו.'
+minutes: 7
+level: 2
+technique: 'התאמת כלי לניסוח השאלה'
+goals:
+  - 'לבחור את הצעד הראשון לפי ניסוח הסעיף'
+---
+import Terms from '../_Terms.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+
+import { COMPLEX_SEQ_PATTERNS, EXAM_MAP } from '../../../../data/exam-map';
+import MathText from '../../../../components/MathText';
+
+export const TOOLS = [
+  ['01-spirals/03-find-q', '$q^s=\\frac{a_n}{a_k}$, כל השורשים'],
+  ['03-roots-as-sequence/01-solutions-as-terms', '$q=\\text{cis}\\frac{360^\\circ}n$'],
+  ['02-sums/02-zero-sum', '$q^n=1$ וגם $q\\ne1$'],
+  ['03-roots-as-sequence/03-polynomial-by-sum', 'סכום הנדסי, ופסילת שורש המכנה'],
+  ['04-exam-strategy/02-areas', 'כפל ב־$q^k$, שטחים פי $|q|^{2k}$'],
+  ['01-spirals/05-real-or-imaginary', '$\\arg a_n=180^\\circ k$ או $90^\\circ+180^\\circ k$'],
+  ['04-exam-strategy/03-derived-sequences', 'היחס $\\frac{b_{n+1}}{b_n}$ באמצעות $q$'],
+];
+export const paper = (name) => EXAM_MAP.find((s) => name === `${s.exam} ${s.season === 'winter' ? 'חורף' : 'קיץ'} ${s.year}${s.season === 'winter' ? '' : ` ${s.moed}`}`).url;
+
+**מתי משתמשים:** לפני שמתחילים לחשב. קוראים את כל הסעיפים ומצמידים לכל אחד דפוס.
+
+## הטבלה
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>מה שואלים</th><th>הצעד הראשון</th><th>הופיע ב־</th></tr></thead>
+<tbody>
+{COMPLEX_SEQ_PATTERNS.map((p, i) => <tr><td><a href={`/lessons/complex-sequences/${TOOLS[i][0]}/`}>{p.pattern}</a></td><td><MathText text={TOOLS[i][1]} /></td><td>{p.exams.map((e) => <div><a href={paper(e)}>{e}</a></div>)}</td></tr>)}
+</tbody>
+</table>
+</div>
+
+הקישורים בעמודה האחרונה פותחים את השאלון המקורי (שאלה 3). אחרי השיעור הזה נסו אחד מהם.
+
+<Steps title="סדר עבודה">
+1. קוראים את **כל** הסעיפים. הסעיף האחרון רומז איזו הצגה תהיה נוחה.
+2. מצמידים לכל סעיף דפוס מהטבלה.
+3. ממירים את $a_1$ ואת $q$ לקוטבית וכותבים את $a_n$ בשורה אחת.
+4. מציירים ארבעה איברים.
+5. בסוף בודקים איבר אחד בהצבה.
+</Steps>
+
+<Terms a={[2, 60]} q={[1.35, 60]} n={5} rays alt="חמישה איברים של סדרה הנדסית וקטעים מהראשית" caption="ציור של כמה איברים מראה מיד רביעים, איברים על הצירים ומשולשים דומים." />
+
+<Example title="דוגמה 1: מזהים בלי לפתור">
+**א.** ״$a_7=64a_1$, מצאו את $q$״: מנה משני איברים, $q^6=64$, שישה ערכים.
+
+**ב.** ״הראו ש־$a_{3k}$ ממשי״: תנאי על הארגומנט של $a_{3k}$.
+
+**ג.** ״פי כמה גדול שטח המרובע השני״: כפל ב־$q^4$, השטח פי $|q|^8$.
+</Example>
+
+<Example title="דוגמה 2: ניסוח שמסתיר את הדפוס">
+״הראו שהמשולשים $a_1a_2a_3$ ו־$a_4a_5a_6$ דומים, ומצאו את יחס השטחים.״
+
+<Reveal>
+זה דפוס המצולעים. כל קודקוד הוכפל ב־$q^3$: סיבוב סביב הראשית ומתיחה פי $|q|^3$. כל האורכים הוכפלו באותו מספר, ולכן המשולשים דומים. יחס השטחים: $|q|^6$.
+</Reveal>
+</Example>
+
+<Mistake>
+**לפתוח ב־$q=a+bi$.** כמעט תמיד הדרך הזאת מובילה למערכת משוואות ארוכה. בחזקות עובדים בקוטבית.
+</Mistake>

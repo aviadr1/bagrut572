@@ -1,0 +1,63 @@
+---
+title: 'שטחים של משולשים ומצולעים'
+summary: 'משולשי $Oa_na_{n+1}$ דומים, והשטחים שלהם הם סדרה הנדסית עם מנה $|q|^2$.'
+minutes: 7
+level: 3
+technique: 'יחס שטחים בעזרת המודול של המנה'
+goals:
+  - 'להוכיח ששטחי המשולשים הם סדרה הנדסית ולסכום אותם'
+  - 'להשוות מצולעים של קבוצות איברים'
+---
+import GeometricSpiral from '../../../../components/sims/GeometricSpiral';
+import Terms from '../_Terms.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+
+**איך מזהים:** ״שטח המשולש $Oa_na_{n+1}$״, ״המרובע שקודקודיו ארבעה איברים עוקבים״, ״פי כמה גדול״.
+
+## הרעיון
+
+במשולש $Oa_na_{n+1}$ הזווית ב־$O$ היא תמיד $\theta=\arg q$, והיחס בין הצלעות שלידה הוא תמיד $|q|$. לכן כל המשולשים דומים.
+
+<Theorem title="סדרת השטחים">
+אם $q$ אינו ממשי, השטחים $T_n$ הם סדרה הנדסית ממשית:
+
+$$
+T_1=\tfrac12|a_1||a_2|\,|\sin\theta|,\qquad\frac{T_{n+1}}{T_n}=|q|^2
+$$
+
+במעבר מ־$k$ איברים ל־$k$ האיברים הבאים, השטח גדל פי $|q|^{2k}$.
+</Theorem>
+
+<GeometricSpiral client:visible initialZ1={{ r: 2, deg: 20 }} initialQ={{ r: 0.8, deg: 60 }} initialN={7} showAxisMarks={false} controls={['r', 'arg']} lines={[1, 5]}
+  challenge="באיזה $|q|$ שטח כל משולש הוא בדיוק חצי מהקודם?" answer="$|q|^2=\frac12$, כלומר $|q|=\frac{\sqrt2}2\approx0.71$." />
+
+<Steps>
+1. מחשבים $T_1$ מהמודולים ומהסינוס של $\theta$.
+2. המנה היא $|q|^2$. מוכיחים עם $n$ כללי.
+3. סכום: נוסחה ממשית, סופית או אינסופית.
+4. מצולע שלא מתחיל בראשית: מחברים משולשים מהראשית, ומחסרים את מה שמחוץ לו.
+</Steps>
+
+<Example title="דוגמה 1: אינסוף משולשים">
+$a_1=4$, $q=\dfrac{1+i}2$. $|a_2|=2\sqrt2$ ו־$\theta=45^\circ$, ולכן $T_1=\frac12\cdot4\cdot2\sqrt2\cdot\frac{\sqrt2}2=4$. המנה $\frac12$, והסכום $\dfrac4{1-\frac12}=8$.
+</Example>
+
+<Example title="דוגמה 2: מרובע">
+$a_1=1$, $q=1+i$. חשבו את שטחי המרובעים $a_1a_2a_3a_4$ ו־$a_5a_6a_7a_8$.
+
+<Terms a={[1, 0]} q={[Math.SQRT2, 45]} n={4} rays close alt="מרובע שקודקודיו ארבעה איברים עוקבים, וקטעים מהראשית" caption="שלושה משולשים מהראשית, פחות המשולש O a₁ a₄." />
+
+<Reveal>
+הקודקודים: $(1,0),(1,1),(0,2),(-2,2)$. שלושת המשולשים: $\frac12+1+2=3.5$. שטח $Oa_1a_4$: $\frac12\cdot1\cdot2=1$. השטח: $2.5$.
+
+המרובע השני: $2.5\cdot|q|^8=2.5\cdot16=40$.
+</Reveal>
+</Example>
+
+<Mistake>
+**להשתמש ב־$|q|$ כמנת השטחים.** אורכים גדלים פי $|q|$, שטחים פי $|q|^2$.
+</Mistake>
