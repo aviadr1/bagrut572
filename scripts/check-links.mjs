@@ -41,7 +41,11 @@ for (const url of pages.keys()) if (!reached.has(url) && !NOT_LISTED.some((r) =>
 
 for (const s of SECTIONS) {
   const listed = new Set(pages.get(s.href)?.content);
-  for (const p of s.pages) if (!listed.has(p.href)) problems.push(`hub ${s.href} does not list ${p.href}`);
+  for (const p of s.pages) {
+    // An entry that is a part of the hub page itself is not listed there, but it must exist.
+    const part = p.href.startsWith(`${s.href}#`) ? p.href.split('#')[1] : null;
+    if (part ? !pages.get(s.href)?.ids.has(part) : !listed.has(p.href)) problems.push(`hub ${s.href} does not ${part ? 'contain' : 'list'} ${p.href}`);
+  }
 }
 for (const [url, page] of pages) {
   if (NOT_LISTED.some((r) => r.test(url))) continue;
