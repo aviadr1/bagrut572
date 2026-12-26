@@ -60,5 +60,26 @@ near('z^2-z+1', abs(cis(60) ** 2 - cis(60) + 1), 0, 1e-12)
 for P in (2, 6, 4 + 2j): near('speakers', abs(P) / abs(P - 3), 2, 1e-12)
 near('min on circle 3+4i r2', abs(3 + 4j) - 2, 3, 0)
 
+# ---- complex sequences
+near('pendulum 25 cm', 2 * pi * sqrt(.25 / 9.8), 1.0, .005)
+q = .95 * cis(30)
+near('0.95^12', .95 ** 12, .54, .005)
+near('recursion p', 2 * .95 * cos(radians(30)), 1.645, 5e-4); near('recursion r2', .95 ** 2, .9025, 0)
+xs = [(q ** n).real for n in range(9)]
+near('shadow recursion', max(abs(xs[n + 2] - (1.9 * cos(radians(30)) * xs[n + 1] - .9025 * xs[n])) for n in range(7)), 0, 1e-12)
+near('nautilus per quarter', 3.38 ** .25, 1.356, 5e-4); near('golden per turn', ((1 + sqrt(5)) / 2) ** 4, 6.85, .005)
+for lam, deg in ((450, 16.3), (532, 19.4), (650, 24.0)): near(f'CD {lam}', degrees(asin(lam / 1600)), deg, .06)
+near('1000 arrows', abs(sum(cis(.36 * k) for k in range(1000))), 0, 1e-9)
+near('10 arrows', abs(sum(cis(.36 * k) for k in range(10))), 9.998, 1e-3)
+S = 1 / (1 - .9 * cis(60)); near('centre x', S.real, .604, 5e-4); near('centre y', S.imag, .857, 5e-4)
+near('sum -> centre', abs(sum((.9 * cis(60)) ** k for k in range(400)) - S), 0, 1e-12)
+near('wheel 3 rev', 3 / 24 * 360, 45, 0); near('wheel 2.9', 2.9 / 24 * 360 - 45, -1.5, 1e-9); near('apparent rev/s', 1.5 * 24 / 360, .1, 1e-12)
+near('100 hours', 100 % 12, 4, 0)
+near('fifths visit all', len({7 * k % 12 for k in range(12)}), 12, 0); near('4-steps visit', len({4 * k % 12 for k in range(12)}), 3, 0)
+t = [3, 8]
+for _ in range(10): t.append(t[-1] - t[-2])
+near('period 6', sum(abs(t[i] - t[i + 6]) for i in range(6)), 0, 0); print(t)
+near('q for period 6', abs(cis(60) ** 2 - cis(60) + 1), 0, 1e-12)
+
 print('\nFAILED: ' + ', '.join(bad) if bad else '\nall good')
 raise SystemExit(bool(bad))

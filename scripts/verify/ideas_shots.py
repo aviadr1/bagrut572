@@ -9,7 +9,7 @@ for a in args:
     elif (root / a).is_dir() or '/' not in a: ids += [a] * (root / f'{a}.mdx').exists() + [f'{a}/{p.stem}' for p in sorted((root / a).glob('*.mdx'))]
     else: ids.append(a)
 out = pathlib.Path('shots/ideas'); out.mkdir(parents=True, exist_ok=True)
-server = subprocess.Popen([sys.executable, '-m', 'http.server', '4631', '--directory', 'dist'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+server = subprocess.Popen([sys.executable, '-c', "import http.server as h,functools;h.ThreadingHTTPServer(('127.0.0.1',4631),functools.partial(h.SimpleHTTPRequestHandler,directory='dist')).serve_forever()"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 try:
     time.sleep(1.5)
     with sync_playwright() as p:
@@ -19,9 +19,9 @@ try:
             errors = []
             page.on('console', lambda m: m.type == 'error' and errors.append(m.text)); page.on('pageerror', lambda e: errors.append(str(e)))
             for i in ids:
-                page.goto(f'http://localhost:4631/ideas/{i}/'.replace('//', '/').replace('http:/', 'http://'), wait_until='networkidle')
+                page.goto(f'http://127.0.0.1:4631/ideas/{i}/'.replace('//', '/').replace('http:/', 'http://'), wait_until='load')
                 h = page.evaluate('document.documentElement.scrollHeight')
-                for y in range(0, h, 700): page.evaluate(f'scrollTo(0,{y})'); page.wait_for_timeout(60)
+                for y in range(0, h, 700): page.evaluate(f'scrollTo(0,{y})'); page.wait_for_timeout(40)
                 page.evaluate('scrollTo(0,0)'); page.wait_for_timeout(150)
                 over = page.evaluate('document.documentElement.scrollWidth - innerWidth')
                 wide = page.evaluate("[...document.querySelectorAll('.katex-display')].filter(k=>k.scrollWidth>k.clientWidth+2).map(k=>k.textContent.slice(0,40))")
