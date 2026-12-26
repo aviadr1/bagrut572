@@ -1,0 +1,31 @@
+---
+/** Mock exam questions that need the open unit, closed by default. The links open the author's own page. */
+import { renderMath } from '../MathText';
+import type { mocksForUnit } from '../../data/mocks';
+interface Props { questions: ReturnType<typeof mocksForUnit> }
+const { questions } = Astro.props;
+const out = { target: '_blank', rel: 'noopener' };
+---
+<details class="mock-fold">
+  <summary>שאלות ממתכונות שצריך בהן את הטכניקה הזאת ({questions.length})</summary>
+  <p class="muted">מתכונות שמורים ואתרים פרסמו. הן לא רשמיות, והשאלות משלבות גם טכניקות אחרות.</p>
+  <ul>
+    {questions.map((q) => (
+      <li>
+        <a href={q.url} {...out}>{q.mock.title}, שאלה {q.n}</a>
+        {q.solution !== q.url && <a href={q.solution} {...out} aria-label={`פתרון: ${q.mock.title}, שאלה ${q.n}`}>פתרון</a>}
+        <span class="muted"><bdi>{q.mock.source}</bdi></span>
+        <span class="mock-asks" set:html={renderMath(q.asks)} />
+      </li>
+    ))}
+  </ul>
+</details>
+<style>
+  .mock-fold { margin-top: 1.25rem; }
+  summary { cursor: pointer; font-weight: 600; color: var(--accent); padding-block: .4rem; }
+  p { margin: .4rem 0; font-size: .9688rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; flex-wrap: wrap; gap: 0 1rem; padding-block: .6rem; border-top: 1px solid var(--line); }
+  a { font-weight: 600; }
+  .mock-asks { flex-basis: 100%; font-size: .9688rem; }
+</style>

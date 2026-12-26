@@ -31,6 +31,8 @@ for (const m of maps) seen.set(m.url, seen.get(m.url) ?? 'exam-map');
 seen.set(EXAM_SCHEDULE_PAGE, 'schedule page');
 
 async function check(url) {
+  // Its terms allow links but forbid automated collection: check these links in a browser.
+  if (/(^|\.)guyai\.co\.il$/.test(new URL(url).host)) return { ok: true, via: 'not checked by script' };
   if (url in SEEN_IN_SEARCH) return { ok: true, via: `search result: ${SEEN_IN_SEARCH[url]}` };
   for (let attempt = 0; ; attempt++) {
     try {

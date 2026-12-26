@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import { renderMath } from '../components/MathText';
 import { TOPICS } from '../data/curriculum';
 import { RESOURCES } from '../data/resources';
+import { MOCKS } from '../data/mocks';
+import { MELUMAD_SITTINGS } from '../data/melumad';
+import { getCollection } from 'astro:content';
 import type { Resource } from '../data/types';
 
 const OFFICIAL = 'משרד החינוך';
@@ -27,7 +30,7 @@ const tables = ['572', '582'].map((code) => {
 
 const general = RESOURCES.filter((r) => r.topic === 'exam' && !isPaper(r));
 const official = general.filter((r) => r.source === OFFICIAL);
-const mocks = general.filter((r) => r.kind === 'matkonet');
+const mocks = general.filter((r) => r.kind === 'matkonet' && !MOCKS.some((m) => m.questions.some((q) => q.url.startsWith(`${r.url}#`))));
 const sites = general.filter((r) => r.source !== OFFICIAL && r.kind !== 'matkonet');
 
 const KINDS: [Resource['kind'], string][] = [
@@ -39,6 +42,12 @@ const groups = KINDS.map(([kind, title]) => ({ kind, title, items: byTopic.filte
 const topics = TOPICS.filter((t) => byTopic.some((r) => r.topic === t.id));
 const topicName = (id: string) => TOPICS.find((t) => t.id === id)?.title;
 const FIRST = 8;
+const unitTitles = new Map((await getCollection('lessons')).map((l) => [l.id, l.data.title]));
+/** Worked solution of an official paper. The 582 papers since 2023 hold the same questions as 572. */
+const worked = (url: string) => {
+  const [, year, folder, code] = url.match(/(\d{4})\/(\d+)\/HEB\/35(\d+)/) ?? [];
+  return MELUMAD_SITTINGS[`${code}-${year}-${folder}`] ?? MELUMAD_SITTINGS[`572-${year}-${folder}`];
+};
 ---
 <Base title="שאלונים קודמים" description="כל בחינות הבגרות בשאלונים 572 ו־582 עם הפתרונות הרשמיים, מתכונות, דפי עבודה וסיכומים." crumbs={[]}>
   <h1>שאלונים קודמים</h1>
@@ -48,6 +57,7 @@ const FIRST = 8;
     <nav class="jump" aria-label="בעמוד הזה">
       {tables.map((t) => <a href={`#p${t.code}`}>בחינות {t.code}</a>)}
       {official.length > 0 && <a href="#official">מסמכים רשמיים</a>}
+      <a href="#mocks">מתכונות לפי שאלה</a>
       {mocks.length + sites.length > 0 && <a href="#sites">מתכונות ופתרונות מאתרים</a>}
       {groups.length > 0 && <a href="#by-topic">חומרים לפי נושא</a>}
     </nav>
@@ -57,7 +67,7 @@ const FIRST = 8;
     {tables.map((t) => (
       <section id={`p${t.code}`}>
         <h2>בחינות בגרות {t.code}</h2>
-        <p class="muted">{t.code === '572' ? 'השאלון הנוכחי. מקור: משרד החינוך (חלק מקובצי הפתרון הרשמיים כוללים תשובות סופיות או דרך תמציתית בלבד).' : 'השאלון הקודם, על אותם נושאים ברובו. מקור: משרד החינוך.'}</p>
+        <p class="muted">{t.code === '572' ? 'השאלון הנוכחי. מקור: משרד החינוך ׳תשובות׳ הן התשובות הסופיות הרשמיות, ו׳פתרון מלא׳ הוא של אתר מלומד, פתוח לכולם.' : 'השאלון הקודם. מ־2023 השאלות בו זהות לשאלות של 572.'}</p>
         <table>
           <thead><tr><th scope="col">שנה</th>{COLUMNS.map((c) => <th scope="col">{c}</th>)}</tr></thead>
           <tbody>
@@ -68,7 +78,8 @@ const FIRST = 8;
                   <td>{p ? (
                     <span class="pair">
                       <a href={p.exam.url} target="_blank" rel="noopener" aria-label={p.exam.title}>שאלון</a>
-                      {p.solution && <a class="sol" href={p.solution.url} target="_blank" rel="noopener" aria-label={p.solution.title}>פתרון</a>}
+                      {p.solution && <a class="sol" href={p.solution.url} target="_blank" rel="noopener" aria-label={p.solution.title.replace('פתרון', 'תשובות סופיות')}>תשובות</a>}
+                      {worked(p.exam.url) && <a class="sol" href={worked(p.exam.url)} target="_blank" rel="noopener" aria-label={`פתרון מלא במלומד: ${p.exam.title}`}>פתרון מלא</a>}
                     </span>
                   ) : <span class="muted" aria-label="אין">–</span>}</td>
                 ))}
@@ -78,7 +89,7 @@ const FIRST = 8;
         </table>
         {t.extra.length > 0 && (
           <p class="extra">מועדים נוספים: {t.extra.map((p, i) => (
-            <span>{p.label.split(', ')[0]} {p.year}, {p.label.split(', ')[1]} (<a href={p.exam.url} target="_blank" rel="noopener">שאלון</a>{p.solution && <>, <a class="sol" href={p.solution.url} target="_blank" rel="noopener">פתרון</a></>}){i < t.extra.length - 1 ? '; ' : '.'}</span>
+            <span>{p.label.split(', ')[0]} {p.year}, {p.label.split(', ')[1]} (<a href={p.exam.url} target="_blank" rel="noopener">שאלון</a>{p.solution && <>, <a class="sol" href={p.solution.url} target="_blank" rel="noopener">תשובות</a></>}{worked(p.exam.url) && <>, <a class="sol" href={worked(p.exam.url)} target="_blank" rel="noopener">פתרון מלא</a></>}){i < t.extra.length - 1 ? '; ' : '.'}</span>
           ))}</p>
         )}
       </section>
@@ -92,6 +103,25 @@ const FIRST = 8;
       <ul>{official.map((r) => <li><a href={r.url} target="_blank" rel="noopener">{r.title}</a>{r.note && <span class="note">{r.note}</span>}</li>)}</ul>
     </section>
   )}
+
+  <section class="group" id="mocks">
+    <h2>מתכונות לפי שאלה</h2>
+    <p class="muted">{MOCKS.length} מתכונות שמורים ואתרים פרסמו, לא רשמיות. פותחים מתכונת ורואים מה מבקשת כל שאלה ואילו יחידות מלמדות את הדרך. אצל GuyAI המיון הוא לפי נושא השאלה ולא לפי כל סעיף.</p>
+    {MOCKS.map((m) => (
+      <details class="mock">
+        <summary>{m.title} <span class="muted"><bdi>{m.source}</bdi></span></summary>
+        <p class="muted">{m.note}</p>
+        <ol>{m.questions.map((q) => (
+          <li>
+            <a href={q.url} target="_blank" rel="noopener">שאלה {q.n}</a>
+            {q.solution !== q.url && <a href={q.solution} target="_blank" rel="noopener" aria-label={`פתרון שאלה ${q.n}: ${m.title}`}>פתרון</a>}
+            <span class="note" set:html={renderMath(q.asks)} />
+            <span class="note unit-links">{q.units.map((u) => <a href={`/lessons/${u}/`} set:html={renderMath(unitTitles.get(u) ?? u)} />)}</span>
+          </li>
+        ))}</ol>
+      </details>
+    ))}
+  </section>
 
   {mocks.length + sites.length > 0 && (
     <section class="group" id="sites">
@@ -170,6 +200,12 @@ const FIRST = 8;
   .mocks { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
   .mocks .chip { min-width: 2.75rem; justify-content: center; color: var(--accent); }
   .more { margin-top: .5rem; }
+  .mock { border-top: 1px solid var(--line); }
+  .mock summary { cursor: pointer; padding-block: .7rem; font-weight: 600; color: var(--accent); }
+  .mock summary .muted { font-weight: 400; margin-inline-start: .75rem; }
+  .mock ol { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .unit-links { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; }
+  .unit-links a { font-size: .9375rem; }
   label:has(:focus-visible) { outline: 3px solid var(--accent-3); outline-offset: 2px; }
 </style>
 <script>

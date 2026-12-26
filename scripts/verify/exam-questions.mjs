@@ -2,6 +2,7 @@
 // Slow on purpose: one request at a time per site, with a pause. Run: node scripts/verify/exam-questions.mjs [part of a host name, to check one site]
 import { REAL_QUESTIONS } from '../../src/data/exam-questions.ts';
 import { OTHER_QUESTIONS } from '../../src/data/exam-questions-other.ts';
+import { MOCKS } from '../../src/data/mocks.ts';
 import { GUYAI_SITTINGS, LESSON_LINKS, MELUMAD_SITTINGS } from '../../src/data/melumad.ts';
 
 const HEBREW = { 1: 'חורף', 2: 'חורף', 3: 'חורף', 6: 'קיץ', 8: 'קיץ', 9: 'קיץ' };
@@ -23,8 +24,12 @@ for (const [key, url] of Object.entries(GUYAI_SITTINGS)) {
 }
 for (const l of Object.values(LESSON_LINKS).flat()) if (!jobs.has(l.url)) add(l.url, ({ text }) => (text.length > 3000 && !/404|לא נמצא/.test(titleOf(text)) ? '' : `title: ${titleOf(text)}`));
 
+for (const m of MOCKS) for (const q of m.questions) for (const u of [q.url, q.solution]) add(u, (r) => (u.includes('.pdf') ? (r.pdf ? '' : 'not a PDF') : r.text.includes('572') && (!u.includes('guyai') || r.text.includes(`id="q${q.n}"`)) ? '' : `wrong page: ${titleOf(r.text)}`));
+
+/** guyai.co.il allows links but its terms forbid automated collection, so check those links in a browser. */
+const BY_HAND = /(^|\.)guyai\.co\.il$/;
 const problems = [];
-const sites = Map.groupBy([...jobs].filter(([u]) => new URL(u).host.includes(process.argv[2] ?? '')), ([u]) => new URL(u).host);
+const sites = Map.groupBy([...jobs].filter(([u]) => new URL(u).host.includes(process.argv[2] ?? '') && !BY_HAND.test(new URL(u).host)), ([u]) => new URL(u).host);
 await Promise.all([...sites].map(async ([host, list]) => {
   for (const [url, test] of list) {
     try {

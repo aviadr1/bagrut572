@@ -15,6 +15,8 @@ import Why from '../ideas/Why.astro';
 import { hasGuided } from '../../lib/interactive';
 import { bagrutForUnit } from '../../lib/bagrut-links';
 import { othersForUnit } from '../../data/exam-questions-other';
+import { mocksForUnit } from '../../data/mocks';
+import MockList from '../site/MockList.astro';
 import ExerciseCard from '../practice/ExerciseCard';
 import UnitQuiz from '../practice/UnitQuiz';
 interface Props {
@@ -26,7 +28,7 @@ const { unit, lesson, units, practice, quiz, after } = Astro.props;
 const videos = [...Astro.props.videos].sort((a, b) => Number(b.lang === 'he') - Number(a.lang === 'he'));
 const index = units.findIndex((u) => u.id === unit.id);
 const guided = hasGuided(unit.id);
-const bagrut = bagrutForUnit(unit.id);
+const bagrut = bagrutForUnit(unit.id), mocks = mocksForUnit(unit.id);
 const steps = [
   ...(guided ? [{ id: 'learn', name: 'ללמוד', next: '', on: true }] : []),
   { id: 'read', name: 'לקרוא', next: 'לקריאה', on: true },
@@ -98,6 +100,7 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
           {following('practice') && <a class="btn" href={`#${following('practice')!.id}`}>{following('practice')!.next}</a>}
         </p>
         <BagrutQuestions questions={bagrut} title="שאלות בגרות אמיתיות על הטכניקה הזאת" limit={5} unit={unit.id} others={othersForUnit(unit.id)} />
+        {mocks.length > 0 && <MockList questions={mocks} />}
         <LessonLinks lesson={lesson.id} />
       </section>
     )}

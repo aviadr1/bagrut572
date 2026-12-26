@@ -6,8 +6,10 @@ import { OTHER_QUESTIONS, othersForUnit } from '../src/data/exam-questions-other
 import { ALL_LESSONS } from '../src/data/curriculum';
 import { EXAM_MAP } from '../src/data/exam-map';
 import { REAL_QUESTIONS } from '../src/data/exam-questions';
+import { MOCKS } from '../src/data/mocks';
 import { GUYAI_SITTINGS, LESSON_LINKS, MELUMAD_SITTINGS } from '../src/data/melumad';
 
+const MOCK_QUESTIONS = MOCKS.flatMap((m) => m.questions);
 const ALL = [...REAL_QUESTIONS, ...OTHER_QUESTIONS];
 const sittings = new Set(REAL_QUESTIONS.map((q) => q.id.split('-').slice(0, 3).join('-')));
 
@@ -20,12 +22,12 @@ describe('real exam questions', () => {
   });
   it('have unique ids and point to units that exist', () => {
     expect(new Set(ALL.map((q) => q.id)).size).toBe(ALL.length);
-    const units = ALL.flatMap((q) => q.parts.flatMap((p) => p.units));
+    const units = [...ALL.flatMap((q) => q.parts.flatMap((p) => p.units)), ...MOCK_QUESTIONS.flatMap((q) => q.units)];
     expect(units.filter((u) => !existsSync(`src/content/lessons/${u}.mdx`))).toEqual([]);
   });
   it('have formulas that parse', () => {
     const bad: string[] = [];
-    for (const q of ALL) for (const t of [q.asks, ...q.parts.map((p) => p.technique)]) {
+    for (const t of [...ALL.flatMap((q) => [q.asks, ...q.parts.map((p) => p.technique)]), ...MOCK_QUESTIONS.map((q) => q.asks)]) {
       if ((t.match(/\$/g) ?? []).length % 2) bad.push(t);
       for (const m of t.matchAll(/\$([^$]+)\$/g)) try { katex.renderToString(m[1]!); } catch { bad.push(t); }
     }
