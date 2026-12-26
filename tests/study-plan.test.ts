@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildSchedule, describeCoverage, selectUnitsForBudget, TOPIC_QUESTIONS, type CatalogUnit } from '../src/components/study/StudyPlan';
+import { buildSchedule, describeCoverage, parseSavedPlan, planStatus, replan, selectUnitsForBudget, TOPIC_QUESTIONS, type CatalogUnit } from '../src/components/study/StudyPlan';
 import type { TopicId } from '../src/data/curriculum';
 import { EXAM_MAP } from '../src/data/exam-map';
 
@@ -49,5 +49,42 @@ describe('exam structure', () => {
   it('gives an exam question 50 minutes', () => {
     const q = { id: 'q', sittingLabel: '', exam: '572', n: 3, examUrl: '', solutionUrl: '' };
     expect(buildSchedule([], 1, ['complex'], { complex: [q] } as never)[0].totalMinutes).toBe(50);
+  });
+});
+
+describe('dates', () => {
+  const none = {} as never;
+  const plan = { ...parseSavedPlan(null, '2027-01-01'), days: 10, examDate: '2027-01-11' };
+  const saved = JSON.stringify(plan);
+  const labels = (p: typeof plan) => buildSchedule(units.slice(0, 20), p.days, [], none, p.startDate).map((d) => d.dateLabel);
+
+  it('do not move when the plan is opened again', () => {
+    const later = parseSavedPlan(saved, '2027-01-06');
+    expect(planStatus(later, '2027-01-06')).toEqual({ dayIndex: 5, daysLeft: 5, phase: 'active' });
+    expect(labels(later)).toEqual(['1.1', '2.1', '3.1', '4.1', '5.1', '6.1', '7.1', '8.1', '9.1', '10.1']);
+  });
+  it('are recovered for a plan saved without a start date', () => {
+    const { startDate: _, settled: __, ...old } = plan;
+    expect(parseSavedPlan(JSON.stringify(old), '2027-01-06').startDate).toBe('2027-01-01');
+    expect(parseSavedPlan(JSON.stringify({ ...old, examDate: '' }), '2027-01-06')).toMatchObject({ startDate: '2027-01-06', days: 10 });
+  });
+  it('know the exam day, a past exam and a finished plan', () => {
+    expect(planStatus(plan, '2027-01-11').phase).toBe('exam-today');
+    expect(planStatus(plan, '2027-01-13').phase).toBe('exam-passed');
+    expect(planStatus({ ...plan, examDate: '' }, '2027-01-10')).toMatchObject({ daysLeft: 1, phase: 'active' });
+    expect(planStatus({ ...plan, examDate: '' }, '2027-01-11').phase).toBe('ended');
+    expect(planStatus({ ...plan, examDate: '2027-01-20' }, '2027-01-11')).toMatchObject({ daysLeft: 9, phase: 'ended' });
+  });
+  it('after missed days, spread what is left up to the exam and not past it', () => {
+    const next = replan(plan, '2027-01-06', ['complex/01/1']);
+    expect(next).toMatchObject({ startDate: '2027-01-06', days: 5, settled: ['complex/01/1'] });
+    expect(labels(next).at(-1)).toBe('10.1');
+    expect(replan(plan, '2027-01-13', [])).toEqual(plan);
+  });
+  it('survive a change of the clock and damaged data', () => {
+    expect(planStatus({ days: 30, startDate: '2027-03-20', examDate: '' }, '2027-03-30').dayIndex).toBe(10);
+    expect(parseSavedPlan('{"startDate":"2027-02-31","examDate":"x","settled":5}', '2027-01-06')).toMatchObject({ startDate: '2027-01-06', examDate: '', settled: [] });
+    expect(parseSavedPlan('{"startDate":"2028-01-01"}', '2027-01-06').startDate).toBe('2027-01-06');
+    expect(parseSavedPlan('not json', '2027-01-06')).toMatchObject({ days: 14, startDate: '2027-01-06' });
   });
 });

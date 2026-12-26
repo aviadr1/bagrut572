@@ -26,9 +26,14 @@ interface Props {
   bagrutByTopic: Record<TopicId, BagrutItem[]>;
 }
 
-interface SavedPlan {
+export interface SavedPlan {
+  /** Length of the whole plan, counted from startDate. */
   days: number;
   examDate: string;
+  /** The date of day 1. Empty only until the page has loaded in the browser. */
+  startDate: string;
+  /** Units and "bagrut:" questions finished before the plan was last divided again. They are not scheduled again. */
+  settled: string[];
   topics: TopicId[];
   includeSequencesBg: boolean;
   showAllUnits: boolean;
@@ -92,6 +97,8 @@ export function describeCoverage(topics: TopicId[]): { questions: number[]; enou
 const DEFAULT_PLAN: SavedPlan = {
   days: 14,
   examDate: '',
+  startDate: '',
+  settled: [],
   topics: ['complex', 'complex-sequences', 'exp-log'],
   includeSequencesBg: true,
   showAllUnits: false,
@@ -108,31 +115,60 @@ function todayISO(): string {
   return `${y}-${m}-${d}`;
 }
 
-function daysUntilDate(iso: string): number | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+const toUTC = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number);
-  const target = new Date(y, m - 1, d);
-  const now = new Date();
-  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const diff = Math.round((target.getTime() - start.getTime()) / 86_400_000);
-  if (diff < 1) return 1;
-  return Math.min(diff, 90);
+  return Date.UTC(y, m - 1, d);
+};
+const fromUTC = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+const isDate = (x: unknown): x is string => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && Number.isFinite(toUTC(x)) && fromUTC(toUTC(x)) === x;
+/** Whole days from one date to another. In UTC, so that a change of the clock never costs a day. */
+const daysBetween = (from: string, to: string) => Math.round((toUTC(to) - toUTC(from)) / 86_400_000);
+const addDays = (iso: string, n: number) => fromUTC(toUTC(iso) + n * 86_400_000);
+const clampDays = (n: number) => Math.max(1, Math.min(90, n));
+
+function formatDayOffset(startDate: string, offset: number): string {
+  if (!startDate) return '';
+  const [, m, d] = addDays(startDate, offset).split('-').map(Number);
+  return `${d}.${m}`;
 }
 
-function formatDayOffset(offset: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + offset);
-  return `${d.getDate()}.${d.getMonth() + 1}`;
+export interface PlanStatus {
+  /** Days that have passed since day 1, so also the index of today's block. */
+  dayIndex: number;
+  /** Until the exam if there is a date, otherwise until the plan ends. */
+  daysLeft: number;
+  phase: 'active' | 'ended' | 'exam-today' | 'exam-passed';
 }
 
-function loadSavedPlan(): SavedPlan {
-  if (typeof window === 'undefined') return DEFAULT_PLAN;
+export function planStatus(plan: Pick<SavedPlan, 'days' | 'examDate' | 'startDate'>, today: string): PlanStatus {
+  if (!today || !plan.startDate) return { dayIndex: 0, daysLeft: plan.days, phase: 'active' };
+  const dayIndex = Math.max(0, daysBetween(plan.startDate, today));
+  if (plan.examDate) {
+    const daysLeft = daysBetween(today, plan.examDate);
+    return { dayIndex, daysLeft, phase: daysLeft < 0 ? 'exam-passed' : daysLeft === 0 ? 'exam-today' : dayIndex >= plan.days ? 'ended' : 'active' };
+  }
+  const daysLeft = plan.days - dayIndex;
+  return { dayIndex, daysLeft, phase: daysLeft > 0 ? 'active' : 'ended' };
+}
+
+/** Divides what is not done yet over the days that are left, from today. */
+export function replan(plan: SavedPlan, today: string, done: string[]): SavedPlan {
+  const { daysLeft } = planStatus(plan, today);
+  if (daysLeft < 1) return plan;
+  return { ...plan, startDate: today, days: clampDays(daysLeft), settled: [...new Set([...plan.settled, ...done])] };
+}
+
+export function parseSavedPlan(raw: string | null, today: string): SavedPlan {
+  const fresh = { ...DEFAULT_PLAN, startDate: today };
   try {
-    const raw = window.localStorage.getItem(PLAN_STORAGE_KEY);
-    if (!raw) return DEFAULT_PLAN;
+    if (!raw) return fresh;
     const parsed = JSON.parse(raw) as Partial<SavedPlan>;
     const days = typeof parsed.days === 'number' && parsed.days >= 1 && parsed.days <= 90 ? Math.round(parsed.days) : DEFAULT_PLAN.days;
-    const examDate = typeof parsed.examDate === 'string' ? parsed.examDate : '';
+    const examDate = isDate(parsed.examDate) ? parsed.examDate : '';
+    // Plans saved before there was a start date: "days" was counted on the day the exam date was chosen, so that day can be recovered.
+    const start = isDate(parsed.startDate) ? parsed.startDate : examDate ? addDays(examDate, -days) : today;
+    const startDate = start > today ? today : start;
+    const settled = Array.isArray(parsed.settled) ? parsed.settled.filter((x): x is string => typeof x === 'string') : [];
     const topics = Array.isArray(parsed.topics)
       ? parsed.topics.filter((t): t is TopicId => typeof t === 'string' && EXAM_TOPIC_SET.has(t as TopicId)).slice(0, 3)
       : DEFAULT_PLAN.topics;
@@ -144,9 +180,17 @@ function loadSavedPlan(): SavedPlan {
         if (v === true) checked[k] = true;
       }
     }
-    return { days, examDate, topics, includeSequencesBg, showAllUnits, checked };
+    return { days, examDate, startDate, settled, topics, includeSequencesBg, showAllUnits, checked };
   } catch {
-    return DEFAULT_PLAN;
+    return fresh;
+  }
+}
+
+function loadSavedPlan(today: string): SavedPlan {
+  try {
+    return parseSavedPlan(window.localStorage.getItem(PLAN_STORAGE_KEY), today);
+  } catch {
+    return parseSavedPlan(null, today);
   }
 }
 
@@ -256,6 +300,8 @@ export function buildSchedule(
   days: number,
   selectedTopics: TopicId[],
   bagrutByTopic: Record<TopicId, BagrutItem[]>,
+  startDate = '',
+  settled: string[] = [],
 ): PlanDay[] {
   const safeDays = Math.max(1, Math.min(90, days));
   const buckets: CatalogUnit[][] = Array.from({ length: safeDays }, () => []);
@@ -295,7 +341,7 @@ export function buildSchedule(
   }
 
   // Pair 1 real Bagrut question on review days (every 3rd day + final day, or empty trailing days)
-  const usedBagrut = new Set<string>();
+  const usedBagrut = new Set<string>(settled.filter((k) => k.startsWith('bagrut:')).map((k) => k.slice('bagrut:'.length)));
   const topicPool = selectedTopics.length > 0 ? selectedTopics : (['complex', 'exp-log'] as TopicId[]);
   let topicCursor = 0;
 
@@ -324,7 +370,7 @@ export function buildSchedule(
     const totalMinutes = dayUnits.reduce((s, u) => s + u.minutes, 0) + (bagrut ? EXAM_QUESTION_MINUTES : 0);
     result.push({
       dayNumber: d + 1,
-      dateLabel: formatDayOffset(d),
+      dateLabel: formatDayOffset(startDate, d),
       units: dayUnits,
       bagrut,
       totalMinutes,
@@ -341,6 +387,8 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
   const [tab, setTab] = useState<'plan' | 'teacher'>('plan');
   const [plan, setPlan] = useState<SavedPlan>(DEFAULT_PLAN);
   const [hydrated, setHydrated] = useState(false);
+  // Empty while rendering on the server: the page is built on another day than it is read.
+  const [today, setToday] = useState('');
   const [lessonsDone, setLessonsDone] = useState<Set<string>>(new Set());
 
   // Assignment viewer state (when opened via ?u=... or previewed by teacher)
@@ -356,15 +404,24 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
 
   // Hydrate from localStorage, URL params, and site progress
   useEffect(() => {
-    setPlan(loadSavedPlan());
+    const now = todayISO();
+    setToday(now);
+    setPlan(loadSavedPlan(now));
     setLessonsDone(new Set(getLessonsDone()));
     const fromUrl = parseAssignmentFromUrl(validIds);
     if (fromUrl) setActiveAssignment(fromUrl);
     setHydrated(true);
 
-    return onProgressChange(() => {
+    // A tab that stays open overnight has to move on to the next day.
+    const refreshToday = () => setToday(todayISO());
+    document.addEventListener('visibilitychange', refreshToday);
+    const stop = onProgressChange(() => {
       setLessonsDone(new Set(getLessonsDone()));
     });
+    return () => {
+      document.removeEventListener('visibilitychange', refreshToday);
+      stop();
+    };
   }, [validIds]);
 
   // Persist plan changes
@@ -404,19 +461,34 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
     return orderedTopics.flatMap((tid) => catalog.filter((u) => u.topicId === tid));
   }, [catalog, plan.topics, hasComplexSeq, plan.includeSequencesBg]);
 
+  const openPlanUnits = useMemo(() => {
+    const settled = new Set(plan.settled);
+    return allPlanUnits.filter((u) => !settled.has(u.id));
+  }, [allPlanUnits, plan.settled]);
+
   const { units: scheduledUnits, trimmed } = useMemo(
-    () => selectUnitsForBudget(allPlanUnits, plan.days, plan.showAllUnits),
-    [allPlanUnits, plan.days, plan.showAllUnits],
+    () => selectUnitsForBudget(openPlanUnits, plan.days, plan.showAllUnits),
+    [openPlanUnits, plan.days, plan.showAllUnits],
   );
 
   const schedule = useMemo(
-    () => buildSchedule(scheduledUnits, plan.days, plan.topics, bagrutByTopic),
-    [scheduledUnits, plan.days, plan.topics, bagrutByTopic],
+    () => buildSchedule(scheduledUnits, plan.days, plan.topics, bagrutByTopic, plan.startDate, plan.settled),
+    [scheduledUnits, plan.days, plan.topics, bagrutByTopic, plan.startDate, plan.settled],
   );
 
+  const status = planStatus(plan, today);
+  const isDone = (key: string) => Boolean(plan.checked[key]) || lessonsDone.has(key);
+  const keysOf = (day: PlanDay) => [...day.units.map((u) => u.id), ...(day.bagrut ? [`bagrut:${day.bagrut.id}`] : [])];
+  const doneKeys = schedule.flatMap(keysOf).filter(isDone);
+  const pastDays = status.phase === 'active' ? schedule.slice(0, status.dayIndex) : schedule;
+  const comingDays = schedule.slice(pastDays.length);
+  const missedCount = pastDays.flatMap(keysOf).filter((key) => !isDone(key)).length;
+
   const planTotals = useMemo(() => {
-    let totalItems = 0;
-    let doneItems = 0;
+    // What was finished before the plan was divided again still counts.
+    const settled = allPlanUnits.length - openPlanUnits.length + plan.settled.filter((k) => k.startsWith('bagrut:')).length;
+    let totalItems = settled;
+    let doneItems = settled;
     let totalMins = 0;
     for (const day of schedule) {
       totalMins += day.totalMinutes;
@@ -431,24 +503,34 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
     }
     const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
     return { totalItems, doneItems, totalMins, pct };
-  }, [schedule, plan.checked, lessonsDone]);
+  }, [schedule, plan.checked, plan.settled, allPlanUnits, openPlanUnits, lessonsDone]);
 
   // Plan handlers
-  const setDaysPreset = (d: number) => {
-    setPlan((p) => ({ ...p, days: d, examDate: '' }));
-  };
-
-  const setExamDate = (iso: string) => {
-    const computed = daysUntilDate(iso);
+  /** Choosing a range or a date starts the count again from today. */
+  const restart = (days: number, examDate: string) => {
     setPlan((p) => ({
       ...p,
-      examDate: iso,
-      days: computed ?? p.days,
+      examDate,
+      days: clampDays(days),
+      startDate: today,
+      settled: status.dayIndex > 0 ? [...new Set([...p.settled, ...doneKeys])] : p.settled,
     }));
   };
 
+  /** Changing the content in the middle of a plan must not put new units on days that have passed. */
+  const changeContent = (change: (p: SavedPlan) => SavedPlan) => {
+    setPlan((p) => change(status.dayIndex > 0 ? replan(p, today, doneKeys) : p));
+  };
+
+  const setDaysPreset = (d: number) => restart(d, '');
+
+  const setExamDate = (iso: string) => {
+    if (isDate(iso)) restart(daysBetween(today, iso), iso);
+    else restart(status.daysLeft, '');
+  };
+
   const toggleTopic = (tid: TopicId) => {
-    setPlan((p) => {
+    changeContent((p) => {
       if (p.topics.includes(tid)) {
         return { ...p, topics: p.topics.filter((t) => t !== tid) };
       }
@@ -467,7 +549,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
   };
 
   const resetPlan = () => {
-    setPlan(DEFAULT_PLAN);
+    setPlan({ ...DEFAULT_PLAN, startDate: today });
     try {
       window.localStorage.removeItem(PLAN_STORAGE_KEY);
     } catch {
@@ -664,6 +746,117 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
     );
   }
 
+  const dayCard = (day: PlanDay) => {
+    const totalInDay = day.units.length + (day.bagrut ? 1 : 0);
+    const doneInDay =
+      day.units.filter((u) => plan.checked[u.id] || lessonsDone.has(u.id)).length +
+      (day.bagrut && plan.checked[`bagrut:${day.bagrut.id}`] ? 1 : 0);
+    const dayComplete = totalInDay > 0 && doneInDay === totalInDay;
+    const isToday = today !== '' && status.phase === 'active' && day.dayNumber === status.dayIndex + 1;
+
+    return (
+      <article key={day.dayNumber} aria-current={isToday ? 'date' : undefined} className={`sp-day${dayComplete ? ' is-complete' : ''}${isToday ? ' is-today' : ''}`}>
+        <header className="sp-day-head">
+          <div className="sp-day-title">
+            <h3>יום <span className="num">{day.dayNumber}</span></h3>
+            <span className="sp-day-date num">{day.dateLabel}</span>
+            {isToday && <span className="sp-today">היום</span>}
+            {day.bagrut && day.units.length === 0 && (
+              <span className="sp-bagrut-tag">יום חזרה ותרגול בגרות</span>
+            )}
+          </div>
+          <div className="sp-day-meta">
+            <span className="num">כ־{day.totalMinutes} דק&apos;</span>
+            <span className={dayComplete ? 'sp-day-done-badge num' : 'num'}>
+              {doneInDay}/{totalInDay}
+            </span>
+          </div>
+        </header>
+
+        {day.units.length > 0 && (
+          <ul className="sp-day-items">
+            {day.units.map((u) => {
+              const doneOnSite = lessonsDone.has(u.id);
+              const isChecked = Boolean(plan.checked[u.id]) || doneOnSite;
+              const topicTitle = TOPIC_MAP[u.topicId]?.title ?? u.topicId;
+
+              return (
+                <li
+                  key={u.id}
+                  className={`sp-item${isChecked ? ' is-checked' : ''}`}
+                  data-topic={u.topicId}
+                >
+                  <input
+                    type="checkbox"
+                    checked={isChecked}
+                    onChange={() => toggleChecked(u.id)}
+                    aria-label={`סימון ${u.title} כהושלם`}
+                  />
+                  <div className="sp-item-main">
+                    <a className="sp-item-link" href={`/lessons/${u.id}/`}>
+                      {u.title}
+                    </a>
+                    <div className="sp-item-sub">
+                      <span className="sp-topic-dot" aria-hidden="true" />
+                      <span>{topicTitle}</span>
+                      <span>·</span>
+                      <span>{u.lessonTitle}</span>
+                      {doneOnSite && <span className="sp-site-done">הושלם באתר</span>}
+                    </div>
+                  </div>
+                  <span className="sp-item-mins num">{u.minutes} דק&apos;</span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
+        {day.bagrut && (
+          <div
+            className={`sp-bagrut${plan.checked[`bagrut:${day.bagrut.id}`] ? ' is-checked' : ''}`}
+          >
+            <input
+              type="checkbox"
+              checked={Boolean(plan.checked[`bagrut:${day.bagrut.id}`])}
+              onChange={() => toggleChecked(`bagrut:${day.bagrut!.id}`)}
+              aria-label={`סימון שאלת בגרות ${day.bagrut.sittingLabel} שאלה ${day.bagrut.n}`}
+            />
+            <div className="sp-item-main">
+              <div>
+                <span className="sp-bagrut-tag">שאלת בגרות לחזרה</span>
+                <strong>
+                  {day.bagrut.sittingLabel} · שאלון <span className="num">{day.bagrut.exam}</span> · שאלה{' '}
+                  <span className="num">{day.bagrut.n}</span>
+                </strong>
+              </div>
+              <span className="muted" style={{ fontSize: '.875rem' }}>
+                פתרו במחברת ובדקו מול הפתרון המפורט (כ־<span className="num">{EXAM_QUESTION_MINUTES}</span> דק&apos;, כמו בבחינה).
+              </span>
+            </div>
+            <div className="sp-bagrut-links">
+              <a
+                className="sp-mini-link"
+                href={day.bagrut.examUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                שאלון (PDF)
+              </a>
+              <a
+                className="sp-mini-link"
+                href={day.bagrut.solutionUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                פתרון מפורט
+              </a>
+            </div>
+          </div>
+        )}
+      </article>
+    );
+  };
+
   // ---------- MAIN TWO-TAB VIEW ----------
   return (
     <div className="sp-root">
@@ -695,7 +888,11 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
             <div className="sp-step-head">
               <h2>שלב 1: כמה ימים נשארו עד הבחינה?</h2>
               <span className="sp-step-meta">
-                נבחרו <strong className="num">{plan.days}</strong> ימים
+                {status.phase === 'exam-passed' ? 'תאריך הבחינה עבר'
+                  : status.phase === 'exam-today' ? 'הבחינה היום'
+                  : status.daysLeft < 1 ? 'התוכנית הסתיימה'
+                  : status.daysLeft === 1 ? 'נשאר יום אחד'
+                  : <>נשארו <strong className="num">{status.daysLeft}</strong> ימים</>}
               </span>
             </div>
             <div className="sp-days-row">
@@ -705,7 +902,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                     key={d}
                     type="button"
                     className="chip"
-                    aria-pressed={plan.days === d && !plan.examDate}
+                    aria-pressed={plan.days === d && !plan.examDate && status.dayIndex === 0}
                     onClick={() => setDaysPreset(d)}
                   >
                     <span className="num">{d}</span> ימים
@@ -717,7 +914,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                 <input
                   id="sp-exam-date"
                   type="date"
-                  min={todayISO()}
+                  min={today || undefined}
                   value={plan.examDate}
                   onChange={(e) => setExamDate(e.target.value)}
                 />
@@ -818,7 +1015,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                   <input
                     type="checkbox"
                     checked={plan.includeSequencesBg}
-                    onChange={(e) => setPlan((p) => ({ ...p, includeSequencesBg: e.target.checked }))}
+                    onChange={(e) => changeContent((p) => ({ ...p, includeSequencesBg: e.target.checked }))}
                   />
                   <span>לשלב יחידות רקע בסדרות הנדסיות בתחילת התוכנית</span>
                 </label>
@@ -854,7 +1051,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                       <button
                         type="button"
                         className="sp-link-btn"
-                        onClick={() => setPlan((p) => ({ ...p, showAllUnits: true }))}
+                        onClick={() => changeContent((p) => ({ ...p, showAllUnits: true }))}
                       >
                         הצגת כל היחידות
                       </button>
@@ -866,7 +1063,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                       <button
                         type="button"
                         className="sp-link-btn"
-                        onClick={() => setPlan((p) => ({ ...p, showAllUnits: false }))}
+                        onClick={() => changeContent((p) => ({ ...p, showAllUnits: false }))}
                       >
                         חזרה למסלול ממוקד
                       </button>
@@ -881,116 +1078,44 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                 </div>
               </div>
 
+              {/* Where the plan stands today */}
+              {status.phase !== 'active' ? (
+                <div className="sp-now" role="status">
+                  <p>
+                    {status.phase === 'exam-today' ? 'הבחינה היום, ולכן אין כאן משימות חדשות. בהצלחה.'
+                      : status.phase === 'exam-passed' ? 'תאריך הבחינה עבר. הסימונים שלכם נשמרו. לתוכנית חדשה בחרו בשלב 1 תאריך או מספר ימים.'
+                      : status.daysLeft > 0 ? 'ימי התוכנית נגמרו ויש עוד זמן עד הבחינה. אפשר לחלק את מה שנשאר על הימים האלה.'
+                      : 'ימי התוכנית נגמרו. כדי להמשיך בחרו בשלב 1 תאריך או מספר ימים. מה שסימנתם לא יחזור.'}
+                  </p>
+                  {status.phase === 'ended' && status.daysLeft > 0 && (
+                    <button type="button" className="btn" onClick={() => setPlan((p) => replan(p, today, doneKeys))}>
+                      חלוקה מחדש מהיום
+                    </button>
+                  )}
+                </div>
+              ) : missedCount > 0 && (
+                <div className="sp-now" role="status">
+                  <p>
+                    {missedCount === 1 ? 'משימה אחת מהימים שעברו עוד לא סומנה.' : <><span className="num">{missedCount}</span> משימות מהימים שעברו עוד לא סומנו.</>}{' '}
+                    אפשר לסמן אותן ברשימת הימים שעברו, או לחלק את כל מה שנשאר על הימים שנותרו.
+                  </p>
+                  <button type="button" className="btn" onClick={() => setPlan((p) => replan(p, today, doneKeys))}>
+                    חלוקה מחדש מהיום
+                  </button>
+                </div>
+              )}
+
               {/* Day-by-day checklist */}
               <div className="sp-days-list">
-                {schedule.map((day) => {
-                  const totalInDay = day.units.length + (day.bagrut ? 1 : 0);
-                  const doneInDay =
-                    day.units.filter((u) => plan.checked[u.id] || lessonsDone.has(u.id)).length +
-                    (day.bagrut && plan.checked[`bagrut:${day.bagrut.id}`] ? 1 : 0);
-                  const dayComplete = totalInDay > 0 && doneInDay === totalInDay;
-
-                  return (
-                    <article key={day.dayNumber} className={`sp-day${dayComplete ? ' is-complete' : ''}`}>
-                      <header className="sp-day-head">
-                        <div className="sp-day-title">
-                          <h3>יום <span className="num">{day.dayNumber}</span></h3>
-                          <span className="sp-day-date num">{day.dateLabel}</span>
-                          {day.bagrut && day.units.length === 0 && (
-                            <span className="sp-bagrut-tag">יום חזרה ותרגול בגרות</span>
-                          )}
-                        </div>
-                        <div className="sp-day-meta">
-                          <span className="num">כ־{day.totalMinutes} דק&apos;</span>
-                          <span className={dayComplete ? 'sp-day-done-badge num' : 'num'}>
-                            {doneInDay}/{totalInDay}
-                          </span>
-                        </div>
-                      </header>
-
-                      {day.units.length > 0 && (
-                        <ul className="sp-day-items">
-                          {day.units.map((u) => {
-                            const doneOnSite = lessonsDone.has(u.id);
-                            const isChecked = Boolean(plan.checked[u.id]) || doneOnSite;
-                            const topicTitle = TOPIC_MAP[u.topicId]?.title ?? u.topicId;
-
-                            return (
-                              <li
-                                key={u.id}
-                                className={`sp-item${isChecked ? ' is-checked' : ''}`}
-                                data-topic={u.topicId}
-                              >
-                                <input
-                                  type="checkbox"
-                                  checked={isChecked}
-                                  onChange={() => toggleChecked(u.id)}
-                                  aria-label={`סימון ${u.title} כהושלם`}
-                                />
-                                <div className="sp-item-main">
-                                  <a className="sp-item-link" href={`/lessons/${u.id}/`}>
-                                    {u.title}
-                                  </a>
-                                  <div className="sp-item-sub">
-                                    <span className="sp-topic-dot" aria-hidden="true" />
-                                    <span>{topicTitle}</span>
-                                    <span>·</span>
-                                    <span>{u.lessonTitle}</span>
-                                    {doneOnSite && <span className="sp-site-done">הושלם באתר</span>}
-                                  </div>
-                                </div>
-                                <span className="sp-item-mins num">{u.minutes} דק&apos;</span>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      )}
-
-                      {day.bagrut && (
-                        <div
-                          className={`sp-bagrut${plan.checked[`bagrut:${day.bagrut.id}`] ? ' is-checked' : ''}`}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={Boolean(plan.checked[`bagrut:${day.bagrut.id}`])}
-                            onChange={() => toggleChecked(`bagrut:${day.bagrut!.id}`)}
-                            aria-label={`סימון שאלת בגרות ${day.bagrut.sittingLabel} שאלה ${day.bagrut.n}`}
-                          />
-                          <div className="sp-item-main">
-                            <div>
-                              <span className="sp-bagrut-tag">שאלת בגרות לחזרה</span>
-                              <strong>
-                                {day.bagrut.sittingLabel} · שאלון <span className="num">{day.bagrut.exam}</span> · שאלה{' '}
-                                <span className="num">{day.bagrut.n}</span>
-                              </strong>
-                            </div>
-                            <span className="muted" style={{ fontSize: '.875rem' }}>
-                              פתרו במחברת ובדקו מול הפתרון המפורט (כ־<span className="num">{EXAM_QUESTION_MINUTES}</span> דק&apos;, כמו בבחינה).
-                            </span>
-                          </div>
-                          <div className="sp-bagrut-links">
-                            <a
-                              className="sp-mini-link"
-                              href={day.bagrut.examUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              שאלון (PDF)
-                            </a>
-                            <a
-                              className="sp-mini-link"
-                              href={day.bagrut.solutionUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              פתרון מפורט
-                            </a>
-                          </div>
-                        </div>
-                      )}
-                    </article>
-                  );
-                })}
+                {pastDays.length > 0 && (
+                  <details className="sp-past">
+                    <summary>
+                      {status.phase === 'active' ? 'ימים שעברו' : 'ימי התוכנית'} (<span className="num">{pastDays.length}</span>)
+                    </summary>
+                    <div className="sp-days-list">{pastDays.map(dayCard)}</div>
+                  </details>
+                )}
+                {comingDays.map(dayCard)}
               </div>
             </>
           )}

@@ -308,6 +308,42 @@
   overflow: hidden;
 }
 
+.sp-day.is-today {
+  border: 2px solid var(--accent);
+}
+
+.sp-today {
+  padding: .1rem .55rem;
+  border-radius: var(--radius-s);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.sp-past > summary {
+  padding: .5rem 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sp-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.25rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--warn);
+  border-radius: var(--radius);
+  background: var(--warn-soft);
+}
+
+.sp-now p {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+
 .sp-day.is-complete {
   border-color: var(--good);
 }
