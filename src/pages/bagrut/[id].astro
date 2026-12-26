@@ -192,7 +192,7 @@ const desc = `פתרון מלא, מפורט, מנומק וגרפי לשאלה ${
   .sol-part-num { font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; line-height: 1; padding: .2rem .75rem; border-radius: var(--radius-s); background: var(--topic); color: var(--ink); }
   .sol-part-ask { margin: 0; font-size: 1.125rem; font-weight: 600; flex: 1 1 16rem; line-height: 1.65; }
 
-  .sol-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+  .sol-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
   .sol-step { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.15rem; }
   .sol-step-head { display: flex; align-items: center; gap: .65rem; margin-bottom: .45rem; }
   .sol-step-n { flex: none; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border-radius: var(--radius-s); background: var(--surface-2); color: var(--accent); font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1; }
@@ -203,6 +203,7 @@ const desc = `פתרון מלא, מפורט, מנומק וגרפי לשאלה ${
   .sol-reason strong { color: var(--info); }
 
   .sol-answer { margin-top: 1.15rem; padding: .85rem 1.15rem; background: var(--good-soft); border: 1px solid var(--good); border-radius: var(--radius); display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .85rem; font-size: 1.125rem; }
+  .sol-answer > div { min-width: 0; }
   .sol-answer strong { color: var(--good); }
 
   .bsol-mistakes { margin-top: 2rem; background: var(--bad-soft); border-radius: var(--radius); padding: 1.15rem 1.4rem; }
