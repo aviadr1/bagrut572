@@ -405,5 +405,16 @@ c.ok("ellipse both ways", set(solve(k**2 - 68 * k + 256, k)) == {64, 4} and ell(
 c.ok("focal triangle", R(16**2 - 14**2, 4) == 15 and ell(64, 15).subs({x: sqrt(49 - R(225, 49)), y: R(15, 7)}).equals(0))
 mn = R(100 - 36, 3); yP = mn * sqrt(3) / 4 / 3; Xs = solve(ell(25, 16).subs(y, yP), x); a1, a2_ = (sp.simplify(D((Xs[1], yP), (s_, 0))) for s_ in (-3, 3)); c.ok("60 degrees", abs(float(a1 * a2_) - 64 / 3) < 1e-9 and abs(float(mn * sqrt(3) / 4) - 9.24) < .005 and abs(math.degrees(math.acos(-.25)) - 104.5) < .05)
 c.ok("squash and shift", 25 * R(9, 25)**2 == R(81, 25) and ell(25, 9).subs({x: 7 - 2, y: 0}) == 0 and set(solve((x - 3)**2 + 16 - R(16, 25) * x**2 - 25, x)) == {0, R(50, 3)} and area((-R(16, 3), 0), (0, 4), (3, 0)) == R(50, 3))
+# lessons 4 and 5, numbers in the explanations
+c.ok("find hyperbola", 20 + 5 == 25 and hyp(1, 3).subs({x: 2, y: 3}) == 0 and D((2, 3), (-2, 0)) - D((2, 3), (2, 0)) == 2 and hyp(4, 9).subs({x: 4, y: 3 * sqrt(3)}) == 0)
+c.ok("shared focus", set(solve(3 * x**2 - 16 * x - 12, x)) == {6, -R(2, 3)} and D((6, 4 * sqrt(6)), (-4, 0)) == 14 and D((6, 4 * sqrt(6)), (4, 0)) == 10 and hyp(4, 12).subs({x: sqrt(7), y: 3}) == 0 and 7 + 9 == 16)
+c.ok("parallel to asymptote", solve(expand(4 * x**2 - (2 * x + 2)**2 - 16), x) == [-R(5, 2)] and 4 * R(25, 4) - 9 == 16)
+c.ok("three times", all(D(v, (0, 0)) == 3 * D(v, (8, 0)) for v in ((6, 0), (12, 0), (9, 3))) and all(D((X, Yv), (-3, 0))**2 + D((X, Yv), (3, 0))**2 == 50 for X, Yv in ((0, 4), (4, 0))))
+c.ok("shifted ellipse", expand(x**2 + 4 * y**2 - 8 * y - 12 - 16 * (x**2 / 16 + (y - 1)**2 / 4 - 1)) == 0 and (x**2 + 4 * y**2 - 8 * y).subs({x: 4, y: 1}) == 12 and (y**2 + 2 * y - 4 * x + 9).subs({x: 2, y: -1}) == 0)
+c.ok("tangent circles", b2_hyp(3, 4) == 5 and b2_of(2, 8) == 12 and D((4, 0), (-2, 0)) == 8 - D((4, 0), (2, 0)))
+Ms = [((10 + X) / R(2), Yv / R(2)) for X, Yv in ((6, 0), (-6, 0), (0, 6))]; C = Circle(*[Pt(*v) for v in Ms]); c.ok("half circle", Ms == [(8, 0), (2, 0), (5, 3)] and C.center == Pt(5, 0) and C.radius == 3 and (y**2 - 2 * (x - 3)).subs({x: 5, y: 2}) == 0)
+c.ok("ladder", expand((R(3, 2) * x)**2 + (3 * y)**2 - 36 - 36 * ell(16, 4)) == 0 and abs(math.hypot(math.sqrt(18) / 2, math.sqrt(18) / 2) - 3) < 1e-12)
+c.ok("right angle", R(3, 4 - 1) * R(3, 4 - 7) == -1 and area((0, 0), (6, 0), (2, 4)) == 12 and expand(circ(3, 0, 9) - (x**2 - 6 * x + y**2)) == 0)
+c.ok("combined locus", D((1, 0), (-4, 0)) - D((1, 0), (4, 0)) == 2 and solve(k**2 + 64 - (k + 2)**2, k) == [15] and (2 * R(5, 2) - 4)**2 == 1)
 # next lesson
 c.done()
