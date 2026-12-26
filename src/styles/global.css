@@ -134,8 +134,10 @@ th { font-weight: 600; border-bottom-color: var(--control); }
 .btn-quiet { background: transparent; box-shadow: none; color: var(--accent); }
 .btn-big { font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); min-height: 3.75rem; padding-inline: 1.6rem; }
 
-/* a worn painted plate: a flat topic colour with dark text */
-.plate { background: var(--topic); color: var(--ink); mask-image: url(/grit.png), linear-gradient(#000, #000); mask-size: 320px, auto; mask-composite: intersect; }
+/* a painted plate: a flat topic colour with dark text. .worn adds chipped paint to the far half of a large one, away from the text. */
+.plate { background: var(--topic); color: var(--ink); }
+.worn { position: relative; isolation: isolate; }
+.worn::before { content: ''; position: absolute; inset-block: 0; inset-inline: var(--worn-from, 58%) 0; z-index: -1; background: rgb(18 20 15 / .5); mask-image: url(/grit.png), linear-gradient(#000, #000); mask-size: 320px, auto; mask-composite: exclude; }
 .tag { display: inline-block; padding: .3rem .7rem .4rem; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1; text-decoration: none; }
 [data-topic='sequences'] { --topic: var(--t-sequences); }
 [data-topic='complex'] { --topic: var(--t-complex); }
@@ -152,7 +154,7 @@ th { font-weight: 600; border-bottom-color: var(--control); }
   font-size: .9375rem; line-height: 1.3; text-decoration: none;
 }
 button.chip, a.chip, label.chip { cursor: pointer; }
-button.chip:hover, a.chip:hover, label.chip:hover { background: var(--surface-2); }
+:is(button, a, label).chip:not([aria-pressed='true'], [aria-current], .is-on, :has(input:checked)):hover { background: var(--surface-2); }
 .chip[aria-pressed='true'], .chip[aria-current], .chip.is-on, label.chip:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 .card { background: var(--surface); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.5rem); margin-block: 1.25rem; }
@@ -200,13 +202,13 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); width
 .theme-btn .moon { display: none; }
 :root[data-theme='dark'] .theme-btn .moon { display: block; }
 :root[data-theme='dark'] .theme-btn .sun { display: none; }
-@media (min-width: 62rem) {
+@media (min-width: 78rem) {
   .menu-btn { display: none; }
   .site-nav { display: flex; position: static; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
   .site-nav a { display: flex; align-items: center; height: 3.75rem; padding-inline: .6rem; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; white-space: nowrap; }
   .site-nav a:hover { background: var(--surface); }
 }
-@media (max-width: 61.99rem) {
+@media (max-width: 77.99rem) {
   .site-nav { position: fixed; inset: 3.75rem 0 auto; width: 100%; max-height: calc(100dvh - 3.75rem); overflow-y: auto; margin: 0; padding: .5rem var(--gutter) 1rem; border: 0; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--fg); box-shadow: var(--shadow); }
   .site-nav a { display: block; padding: .55rem .25rem .7rem; font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; line-height: 1.1; border-bottom: 2px solid var(--line); }
   .site-nav a:last-child { border-bottom: 0; }

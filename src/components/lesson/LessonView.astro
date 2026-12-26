@@ -9,6 +9,7 @@ import Toc from './Toc.astro';
 import UnitList from '../site/UnitList.astro';
 import VideoCard from '../site/VideoCard.astro';
 import ExerciseCard from '../practice/ExerciseCard';
+import IdeaLink from '../ideas/IdeaLink.astro';
 import LessonTest from '../practice/LessonTest';
 interface Props {
   lesson: CollectionEntry<'lessons'>; units: CollectionEntry<'lessons'>[]; topic: Topic; headings: { depth: number; slug: string; text: string }[];
@@ -38,6 +39,7 @@ const toc = split ? [] : [
     {!split && lesson.data.goals.length > 0 && <section class="goals"><h2>מה נדע בסוף השיעור</h2><ul>{lesson.data.goals.map((g) => <li set:html={renderMath(g)} />)}</ul></section>}
     {toc.length > 1 && <details class="toc toc-inline"><summary>תוכן השיעור</summary><Toc items={toc} /></details>}
     <div class="prose"><slot /></div>
+    <IdeaLink id={lesson.id} />
     {split && <section class="lesson-section" id="units"><h2>חלקי השיעור, מהקל לקשה</h2><UnitList units={units} full /></section>}
     {test.length > 0 && <section class="lesson-section" id="test"><h2>מבחן על כל השיעור</h2><LessonTest client:visible lessonId={lesson.id} title={lesson.data.title} exercises={test} unitTitles={Object.fromEntries(units.map((u) => [u.id, u.data.title]))} /></section>}
     {split ? (

@@ -9,6 +9,7 @@ import Level from '../site/Level.astro';
 import UnitList from '../site/UnitList.astro';
 import VideoCard from '../site/VideoCard.astro';
 import GuidedLesson from '../interactive/GuidedLesson.astro';
+import Why from '../ideas/Why.astro';
 import { hasGuided } from '../../lib/interactive';
 import ExerciseCard from '../practice/ExerciseCard';
 import UnitQuiz from '../practice/UnitQuiz';
@@ -60,6 +61,7 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
       </section>
     )}
     <section class:list={['panel', !guided && 'is-active']} id="read" aria-label="לקרוא">
+      <Why unit={unit.id} />
       {unit.data.goals.length > 0 && <div class="unit-goals"><strong>בסוף החלק הזה תדעו:</strong><ul>{unit.data.goals.map((g) => <li set:html={renderMath(g)} />)}</ul></div>}
       <div class="prose"><slot /></div>
       <p class="onward">

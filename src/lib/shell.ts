@@ -23,8 +23,8 @@ export class Shell {
     if (this.worn) {
       const o = document.createElement('canvas'); o.width = o.height = this.worn.width;
       const k = o.getContext('2d')!;
-      k.fillStyle = this.theme.light ? '#ffffff' : this.theme.bg; k.fillRect(0, 0, o.width, o.height);
-      k.globalCompositeOperation = 'destination-out'; k.drawImage(this.worn, 0, 0);
+      k.globalAlpha = 0.75; k.fillStyle = this.theme.bg; k.fillRect(0, 0, o.width, o.height);
+      k.globalAlpha = 1; k.globalCompositeOperation = 'destination-out'; k.drawImage(this.worn, 0, 0);
       this.grit = this.c.createPattern(o, 'repeat');
     }
     this.draw();
@@ -33,9 +33,9 @@ export class Shell {
     const d = Math.min(devicePixelRatio || 1, 2);
     this.w = this.cv.clientWidth; this.h = this.cv.clientHeight;
     this.cv.width = this.w * d; this.cv.height = this.h * d; this.c.setTransform(d, 0, 0, d, 0, 0);
-    this.s = this.wide() ? Math.min(this.w * 0.3, this.h * 0.52) : Math.min(this.w * 0.47, this.h * 0.56);
+    this.s = this.wide() ? Math.min(this.w * 0.225, this.h * 0.56) : Math.min(this.w * 0.47, this.h * 0.56);
   }
-  private get center(): [number, number] { return this.wide() ? [this.w * 0.3, this.h * 0.52] : [this.w * 0.5, this.h * 0.52]; }
+  private get center(): [number, number] { return this.wide() ? [this.w * 0.245, this.h * 0.5] : [this.w * 0.5, this.h * 0.52]; }
   private point(i: number, r = 1): [number, number] {
     const s = this.s * Math.pow(Q, i - this.at) * r, a = (i - this.at) * STEP + START;
     return [s * Math.cos(a), s * Math.sin(a)];
@@ -80,10 +80,10 @@ export class Shell {
       path.forEach(([x, y], k) => { const g = on ? 1.07 : 1, X = mx + (x - mx) * g, Y = my + (y - my) * g; if (k) c.lineTo(X, Y); else c.moveTo(X, Y); });
       c.closePath();
       const full = p.done || p.near || on;
-      c.fillStyle = p.done ? t.bone : t.light && !on ? (p.near ? t.ink : 'rgba(18,20,15,.72)') : p.color;
+      c.fillStyle = p.done ? t.bone : t.light && !on ? (p.near ? t.ink : 'rgba(18,20,15,.72)') : t.light ? '#ffffff' : p.color;
       if (!full && !t.light) c.globalAlpha *= 0.42;
       c.fill();
-      if (full && this.grit && size > 26) { c.save(); c.rotate((i - this.at) * STEP); c.scale(size / 170, size / 170); c.fillStyle = this.grit; c.fill(); c.restore(); }
+      if (full && this.grit && size > 26) { c.save(); c.rotate((i - this.at) * STEP); c.scale(size / 130, size / 130); c.fillStyle = this.grit; c.fill(); c.restore(); }
       c.globalAlpha = Math.max(0, Math.min(1, i - this.at + 10));
       if (on) { c.strokeStyle = t.light ? t.ink : t.fg; c.lineWidth = 5; c.stroke(); }
       if (size < 20) return;

@@ -24,7 +24,7 @@
     game.onGameChange(show);
     if (quiet) return;
 
-    const WHY: Record<string, string> = { solved: 'נכון', fixed: 'הטעות תוקנה', read: 'היחידה נקראה', quiz: 'שיפור במבחן', guided: 'השיעור הושלם' };
+    const WHY: Record<string, string> = { solved: 'נכון', fixed: 'הטעות תוקנה', read: 'נקרא', quiz: 'שיפור במבחן', guided: 'השיעור הושלם' };
     let timer = 0, sum = 0;
     addEventListener('bagrut572:reward', (e) => {
       const { xp, reason, levelUp } = (e as CustomEvent<{ xp: number; reason: string; levelUp?: number }>).detail;
@@ -65,7 +65,7 @@
   .hud-streak { color: var(--accent-2); }
   @media (max-width: 80rem) { .hud-streak { display: none; } }
   .reward { position: fixed; z-index: 40; inset-inline: 0; bottom: max(1.25rem, env(safe-area-inset-bottom)); margin-inline: auto; width: fit-content; display: flex; align-items: center; gap: .7rem; padding: .35rem 1.3rem .6rem; background: #2fd07f; color: var(--ink); border-radius: var(--radius); box-shadow: 0 6px 0 #0b6b3d; pointer-events: none; visibility: hidden; opacity: 0; translate: 0 130%; transition: translate .18s ease-in, opacity .18s, visibility 0s .18s; }
-  .reward b { font-family: var(--font-display); font-size: 3.25rem; line-height: 1; direction: ltr; }
+  .reward b { font-family: var(--font-display); font-size: 3.25rem; line-height: 1; direction: ltr; white-space: nowrap; }
   .reward span { font-weight: 700; }
   .reward.is-level { background: #ffd60a; box-shadow: 0 6px 0 #a08300; padding: .75rem 2rem 1rem; }
   .reward.is-level b { font-size: 5rem; direction: rtl; }

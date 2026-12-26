@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import IdeaLink from '../../components/ideas/IdeaLink.astro';
 import LessonList from '../../components/site/LessonList.astro';
 import TopicFigure from '../../components/site/TopicFigure.astro';
 import VideoCard from '../../components/site/VideoCard.astro';
@@ -20,7 +21,7 @@ const videos = VIDEOS.filter((v) => v.topic === topic.id);
 const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) => m + u.data.minutes, 0) || l.data.minutes), 0);
 ---
 <Base title={topic.title} description={topic.blurb} crumbs={[]} topic={topic.id}>
-  <header class="topic-head">
+  <header class="topic-head plate worn">
     <div>
       <h1>{topic.title}</h1>
       <p class="page-intro">{topic.blurb}</p>
@@ -32,6 +33,7 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
     </div>
     <TopicFigure topic={topic.id} />
   </header>
+  <IdeaLink id={topic.id} />
   <section>
     <h2>השיעורים</h2>
     <p id="topic-resume" hidden data-units={JSON.stringify(units.map(unitInfo))}><a class="btn btn-primary"></a> <span class="muted"></span></p>
@@ -58,15 +60,17 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
   }
 </script>
 <style>
-  .topic-head { display: grid; gap: 1rem 3rem; margin-bottom: 2.5rem; }
-  .topic-head :global(.figure) { max-width: 15rem; }
+  .topic-head { --plot-1: var(--ink); --plot-2: var(--ink); --plot-axis: var(--ink); --bg: var(--topic); display: grid; gap: .5rem 3rem; margin: -1.5rem calc(-1 * var(--gutter)) 2rem; padding: 1.5rem var(--gutter) 1.75rem; }
+  .topic-head :global(.figure) { max-width: 8rem; }
+  .topic-head .page-intro { color: inherit; margin-block: .75rem 1rem; }
+  .topic-head h1 { font-size: clamp(3.75rem, 2.5rem + 6vw, 8rem); }
   .facts { display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; margin: 0; }
-  section { max-width: 46rem; }
+  section { max-width: none; }
   section h2 { margin-bottom: .75rem; }
   .pending { margin-top: 1.25rem; padding: 1rem 1.25rem; background: var(--surface); border-radius: var(--radius); }
   #topic-resume { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
   .topic-videos { margin-top: 2.5rem; border-block: 1px solid var(--line); }
   .topic-videos summary { padding-block: .9rem; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 1.125rem; }
   .topic-videos[open] { padding-bottom: 1.5rem; }
-  @media (min-width: 48rem) { .topic-head { grid-template-columns: 1fr 15rem; align-items: center; } }
+  @media (min-width: 48rem) { .topic-head { grid-template-columns: 1fr 17rem; align-items: center; margin-inline: 0; margin-top: 0; padding: 2rem 2.5rem 2.25rem; border-radius: var(--radius); } .topic-head :global(.figure) { max-width: none; } }
 </style>

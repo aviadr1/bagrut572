@@ -19,8 +19,8 @@ const plain = (s: string) => s.replace(/\$/g, '');
     </div>
     <div class="m-go">
       <a class="btn btn-primary btn-big" id="m-go" href={`/lessons/${first.id}/`}>להתחיל</a>
-      <button class="btn btn-big m-step" type="button" id="m-prev" aria-label="היחידה הקודמת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l9 8-9 8z" /></svg></button>
-      <button class="btn btn-big m-step" type="button" id="m-next" aria-label="היחידה הבאה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l-9 8 9 8z" /></svg></button>
+      <button class="btn btn-big m-step" type="button" id="m-prev" aria-label="החלק הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l9 8-9 8z" /></svg></button>
+      <button class="btn btn-big m-step" type="button" id="m-next" aria-label="החלק הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l-9 8 9 8z" /></svg></button>
     </div>
     <p class="m-how">כל לוח הוא טכניקה אחת, מהקל אל הבגרות שבמרכז. הסדר הוא המלצה, והכול פתוח.</p>
   </div>
@@ -105,13 +105,14 @@ const plain = (s: string) => s.replace(/\$/g, '');
   .m-step svg { width: 1.6rem; fill: currentColor; }
   .m-how { margin: 1.25rem 0 0; max-width: 34rem; }
   :global([data-theme='light']) .m-step { background: #fff; }
+  :global([data-theme='light']) .stage .tag { background: var(--ink); color: var(--topic); }
   @media (min-width: 62rem) {
     .stage { height: calc(100svh - 3.75rem); min-height: 36rem; max-height: 58rem; }
     canvas { position: absolute; inset: 0; height: 100%; }
-    .stage-text { pointer-events: none; height: 100%; width: 50%; max-width: 44rem; margin-inline-start: max(0px, calc((100vw - var(--page)) / 2 - var(--gutter))); display: flex; flex-direction: column; justify-content: center; }
+    .stage-text { pointer-events: none; height: 100%; width: 47%; max-width: 40rem; margin-inline-start: max(0px, calc((100vw - var(--page)) / 2 - var(--gutter))); display: flex; flex-direction: column; justify-content: center; }
     .stage-text :is(a, button) { pointer-events: auto; }
     h1 { font-size: 2rem; margin-bottom: 1.75rem; }
     .mission { min-height: 15rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; }
-    .m-title { font-size: clamp(4.5rem, 7.2vw, 8rem); }
+    .m-title { font-size: clamp(4rem, 6vw, 7rem); }
   }
 </style>
