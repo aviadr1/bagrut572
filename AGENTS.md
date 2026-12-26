@@ -2,6 +2,7 @@
 
 Hebrew (RTL) static site that teaches Israeli 5-unit math, exam 572 (formerly 582). Astro 7 + MDX + React islands + KaTeX. Reader: a 12th grader; winter sitting is weeks away.
 Commands: `bun install`, `bun run dev --port N`, `bun run check`, `bun run build`, `bun run test`. Package manager is Bun (`bun.lock`); never run npm install or commit package-lock.json.
+Run `.ts`/`.mjs` scripts that import `src/data/**` with `node`, not `bun`: Bun 1.3.14 turns Hebrew inside `String.raw` into literal `\u05D1` text.
 
 ## Syllabus (מיקוד 2027, source: roygeva.co.il mikud PDF)
 2.5 hours, 3 questions out of 5, at least one from each chapter, 33.33 points each.
