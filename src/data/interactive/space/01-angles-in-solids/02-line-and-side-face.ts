@@ -46,7 +46,7 @@ export default guided({
       kind: 'choice', title: 'הנימוק שכותבים בבחינה',
       text: r`ראינו ש־$B$ היא עקב האנך מ־$A$ לפאה $BCC'B'$. איזה נימוק מספיק?`,
       options: [
-        { text: r`$AB\perp BC$ וגם $AB\perp BB'$`, ok: true, say: 'שני ישרים נחתכים בפאה.' },
+        { text: r`$AB\perp BC,\quad AB\perp BB'$`, ok: true, say: 'שני ישרים נחתכים בפאה.' },
         { text: r`$AB\perp BC$`, say: r`גם $BA'$ מאונך ל־$BC$, ובכל זאת הוא אינו מאונך לפאה. כמה ישרים צריך לבדוק?` },
         { text: r`$AB\perp AA'$`, say: r`נכון ש־$AB\perp AA'$, אבל $AA'$ לא נמצא בפאה $BCC'B'$.` },
         { text: 'כך רואים בשרטוט', say: 'שרטוט של גוף מעוות זוויות. הסיבוב עזר לנו לנחש, אבל בבחינה כותבים נימוק.' },
