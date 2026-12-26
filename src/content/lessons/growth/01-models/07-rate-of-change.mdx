@@ -1,0 +1,63 @@
+---
+title: קצב השינוי הרגעי
+summary: 'הנגזרת של המודל: הקצב פרופורציוני לכמות'
+minutes: 7
+level: 3
+technique: גזירת המודל המעריכי
+goals:
+  - לחשב קצב רגעי ולהבחין בינו ובין אחוז השינוי והקצב הממוצע
+  - למצוא את המקדם מתוך הקצב
+---
+import FnPlot from '../../../../components/plots/FnPlot.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים?** כשמופיעות המילים "קצב השינוי הרגעי" או "קצב הגידול ברגע". קצב רגעי הוא נגזרת. נגזור את המודל לפי $(q^t)'=q^t\ln q$:
+
+<Theorem title="הקצב פרופורציוני לכמות">
+$$
+f'(t)=f(0)\,q^t\ln q=f(t)\cdot\ln q
+$$
+</Theorem>
+
+היחס $\dfrac{f'(t)}{f(t)}=\ln q$ קבוע לאורך כל התהליך. בגדילה $\ln q>0$ והקצב גדל עם הכמות. בדעיכה $\ln q\lt0$: הקצב שלילי ומתקרב ל־$0$.
+
+<FnPlot alt="המשיק לגרף בזמן 0 והמיתר בין זמן 0 לזמן 4" x={[-0.5, 5]} y={[-60, 1350]}
+  curves={[{ f: (t) => 200 * 1.5 ** t, from: 0 }, { f: (t) => 200 + 81.09 * t, from: 0, color: 2, dash: true, label: 'משיק', at: 3.6, dy: 18 }, { f: (t) => 200 + 203.125 * t, from: 0, to: 4, color: 4, label: 'מיתר', at: 2, dx: -40 }]}
+  points={[{ x: 0, y: 200 }, { x: 4, y: 1012.5 }]}>
+שיפוע המשיק הוא הקצב הרגעי ב־$t=0$, ושיפוע המיתר הוא הקצב הממוצע ב־$4$ השעות.
+</FnPlot>
+
+<Steps title="הצעדים">
+1. מוצאים את $q$ ואת הכמות **ברגע המבוקש**.
+2. כופלים: $f'(t)=f(t)\ln q$.
+3. רושמים סימן ויחידות: כמות ליחידת זמן.
+4. נתון קצב? הכיוון ההפוך: $\ln q=\dfrac{f'(t)}{f(t)}$.
+</Steps>
+
+<Example title="הפונקציה שבגרף">
+$f(t)=200\cdot1.5^t$. הקצב הרגעי בהתחלה: $f'(0)=200\ln1.5\approx81.1$ לשעה.
+
+הקצב הממוצע ב־$4$ השעות הראשונות: $\dfrac{1012.5-200}4\approx203.1$ לשעה.
+</Example>
+
+<Example title="דעיכה">
+$500$ גרם דועכים ב־$8\%$ ביום. מהו הקצב כעבור $10$ ימים?
+
+$f(10)=500\cdot0.92^{10}\approx217.2$, ולכן $f'(10)\approx217.2\cdot\ln0.92\approx-18.1$ גרם ליום.
+</Example>
+
+<Example title="מהקצב לזמן ההכפלה">
+בתרבית $4000$ חיידקים, והקצב הרגעי באותו רגע הוא $1000$ לשעה. מהו זמן ההכפלה?
+
+<Reveal>
+$\ln q=\dfrac{1000}{4000}=0.25$. מ־$q^T=2$ מקבלים $T\ln q=\ln2$, ולכן $T=\dfrac{\ln2}{0.25}\approx2.77$ שעות.
+</Reveal>
+</Example>
+
+<Mistake title="אחוז השינוי במקום ln q">
+בגידול של $50\%$ בשעה הקצב הרגעי אינו $0.5f(t)$ אלא $f(t)\ln1.5\approx0.405f(t)$.
+</Mistake>

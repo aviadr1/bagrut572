@@ -1,0 +1,60 @@
+---
+title: זמן מחצית חיים וזמן הכפלה
+summary: זמן קבוע שבו הכמות נחצית או מוכפלת, ואיך עובדים איתו
+minutes: 7
+level: 2
+technique: מעבר בין זמן מחצית חיים למקדם
+goals:
+  - לחשב זמן מחצית חיים או הכפלה מתוך q, ולהפך
+  - לפתור לפי מספר החציות בלי למצוא את q
+---
+import GrowthDecay from '../../../../components/sims/GrowthDecay';
+import Definition from '../../../../components/lesson/Definition.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים?** כשמופיעות המילים "זמן מחצית חיים", "הכמות נחצית" או "מוכפלת בכל...". הזמן הזה תלוי רק ב־$q$, ולא בכמות ולא ברגע שבו מתחילים למדוד. בדקו זאת בסימולציה: הזיזו את הנקודה על הגרף וראו מה קורה ל־$T$.
+
+<GrowthDecay client:visible initialM={80} initialRate={-15} />
+
+<Definition title="זמן מחצית חיים">
+$T$ הוא הזמן שמקיים $q^T=\dfrac12$. לכן
+
+$$
+T=\frac{\ln\frac12}{\ln q}\qquad\qquad f(t)=f(0)\cdot\left(\frac12\right)^{t/T}
+$$
+
+בגדילה, זמן ההכפלה מקיים $q^T=2$, ו־$f(t)=f(0)\cdot2^{t/T}$.
+</Definition>
+
+המעריך $\dfrac tT$ סופר כמה חציות עברו. הנוסחאות האלה **אינן** בדף הנוסחאות, אבל מגיעים אליהן מיד מהמודל.
+
+<Steps title="הצעדים">
+1. נתון $T$? משתמשים ב־$\left(\frac12\right)^{t/T}$.
+2. צריך אחוז ליחידת זמן? $q=\left(\frac12\right)^{1/T}$.
+3. נתון $q$ ומחפשים $T$? פותרים $q^T=\frac12$.
+</Steps>
+
+<Example title="מספר שלם של חציות">
+זמן מחצית החיים הוא $8$ ימים. מ־$160$ גרם יישארו אחרי $24$ ימים, כלומר אחרי $3$ חציות, $160\cdot\frac18=20$ גרם.
+</Example>
+
+<Example title="מתי יישארו 10%">
+זמן מחצית החיים הוא $6$ ימים. $\left(\frac12\right)^{t/6}=0.1$, ולכן $\dfrac t6=\dfrac{\ln0.1}{\ln0.5}\approx3.32$ ו־$t\approx19.93$ ימים.
+
+בדיקה: אחרי $18$ ימים נשארו $12.5\%$ ואחרי $24$ ימים $6.25\%$. התשובה ביניהם.
+</Example>
+
+<Example title="מאחוז לזמן הכפלה">
+מחירים עולים ב־$4\%$ בשנה. כעבור כמה שנים הם יוכפלו?
+
+<Reveal>
+$1.04^T=2$, ולכן $T=\dfrac{\ln2}{\ln1.04}\approx17.67$ שנים. המחיר ההתחלתי לא היה דרוש.
+</Reveal>
+</Example>
+
+<Mistake title="חלוקה קווית">
+אם זמן מחצית החיים הוא $6$ ימים, הדעיכה היומית אינה $\frac{50\%}6\approx8.3\%$. החישוב הנכון: $q=\left(\frac12\right)^{1/6}\approx0.891$, כלומר כ־$10.9\%$.
+</Mistake>

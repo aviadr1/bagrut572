@@ -10,7 +10,6 @@ Q, I_ = Rational, I
 pt = lambda *c: Matrix(c)
 def close(a, b, d=1e-9): return abs(complex(N(a, 20)) - complex(N(b, 20))) <= d
 def ang(u, v): return acos(Abs(u.dot(v)) / (u.norm() * v.norm())) * 180 / pi          # between lines
-def ang_full(u, v): return acos(u.dot(v) / (u.norm() * v.norm())) * 180 / pi
 def line_plane(u, nrm): return 90 - ang(u, nrm)
 def tri(*P):
     """area from side lengths (Heron)"""
@@ -118,8 +117,11 @@ E['mock-3-q5'] = [av, Choice([all(defd(v) == c(v) for v in pts) for c in (lambda
 # ---- exam 4
 loc = expand((x + 4)**2 + y**2 - 9 * ((x - 4)**2 + y**2)); xs = solve(loc.subs(y, 0), x); rad = (max(xs) - min(xs)) / 2; assert sum(xs) / 2 == 5 and close(loc.subs({x: 5, y: rad}), 0)
 sl = symbols('sl', positive=True); quad = Poly(expand((x - 5)**2 + (sl * x)**2 - rad**2), x); sl0 = solve(quad.discriminant(), sl)[0]; X = solve(((x - 5)**2 + (sl0 * x)**2 - rad**2), x)[0]; Tt = pt(X, sl0 * X)
-pp = solve(Tt[1]**2 - 2 * p_ * Tt[0], p_)[0]; K = pt(solve(tangent(y**2 - 2 * pp * x, Tt).subs(y, 0), x)[0], 0)
-E['mock-4-q1'] = [rad, Tt.norm(), Tt[0], pp, shoelace([(0, 0), tuple(Tt), tuple(K)])]
+lc = []
+for r_ in (Q(1, 2), 2, 5, 11):                                   # circles tangent to x=-2 (radius r_) at centre distance r_+3 from (5,0)
+    for z in solve((r_ - 2 - 5)**2 + y**2 - (r_ + 3)**2, y): lc.append(z.is_real and simplify(z**2 - 20 * (r_ - 2)) == 0)
+b0 = symbols('b0'); b0 = solve(Poly((Tt[1] / Tt[0] * x + b0)**2 - 20 * x, x).discriminant(), b0)[0]     # parallel line that touches y^2=20x
+E['mock-4-q1'] = [rad, Tt.norm(), Tt[0], Open(lc + [len(lc) >= 5]), Abs(b0) / sqrt(1 + (Tt[1] / Tt[0])**2)]
 nr = pt(2, -1, 2); pl = lambda P: nr.dot(P) - 6; A = pt(5, 0, 7); H = A + solve(pl(A + s * nr), s)[0] * nr; dr = pt(-1, 1, 0); B = A + solve(pl(A + s * dr), s)[0] * dr
 c1, c2, c3 = symbols('c1 c2 c3', real=True); C = pt(c1, c2, c3)
 sol = [z for z in solve([pl(C), (C - H).dot(B - H), Matrix.hstack(H - A, B - A, C - A).det()**2 - (36 * 6)**2], [c1, c2, c3], dict=True) if z[c1] > 0]; assert len(sol) == 1; C = C.subs(sol[0])
@@ -139,7 +141,8 @@ aa, bb = A[0], B[1]; c5 = symbols('c5', positive=True); foc = solve(2 * sqrt(c5*
 E['mock-5-q1'] = [Open([(A - B).norm() == 10, ci.subs(x, 0).subs(y, 0) == 0]), solve(to.subs(x, 1), y)[0], foc, max(solve((x**2 / aa**2 + y**2 / bb**2 - 1).subs(y, Q(3, 4) * x), x)),
   Open([sample(ci, (x - 2)**2 + (y - Q(3, 2))**2 - Q(25, 4), lambda a, b: (a / 2, b / 2), [-1, 1, 4, 8])])]
 hh = symbols('hh', positive=True); A, B, C, D = pt(-4, -3, 0), pt(4, -3, 0), pt(4, 3, 0), pt(-4, 3, 0); hz = solve(16 + 9 + hh**2 - 169, hh)[0]; S = pt(0, 0, hz); zz = pt(0, 0, 1)
-E['mock-5-q2'] = [vol(A, B, C, S) + vol(A, C, D, S), line_plane(S - A, zz), ang((B - S).cross(C - S), zz), ang_full(A - S, C - S), line_plane((S + C) / 2 - A, zz)]
+cross3 = lambda v: (B - pt(0, 0, v)).cross(C - pt(0, 0, v)); half = ang((B - S).cross(C - S), zz) / 2
+E['mock-5-q2'] = [vol(A, B, C, S) + vol(A, C, D, S), line_plane(S - A, zz), half * 2, line_plane((S + C) / 2 - A, zz), 48 * nsolve(ang(cross3(s), zz) - half, 3, prec=30) / 3]
 qs = [v for v in solve(4 * symbols('Z')**2 + 16) if im(4 * v) > 0]; q = qs[0]; an = lambda j: 4 * q**(j - 1); odd = 0; nn = 0
 while odd != 820 and nn < 50: nn += 1; odd += an(2 * nn - 1)
 E['mock-5-q3'] = [q, Open([all(im(an(j)) == 0 for j in range(1, 20, 2)), all(re(an(j)) == 0 for j in range(2, 20, 2))]), shoelace([an(j) for j in range(1, 5)]), sum(an(j) for j in range(1, 9)), nn]

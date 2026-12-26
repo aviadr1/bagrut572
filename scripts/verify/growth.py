@@ -35,14 +35,75 @@ D5, Y5 = 10000*Q(106, 100)**5, 10000*Q(103, 100)**5
 E1['growth-19'] = [Y5, D5-Y5, 5+when(D5*Q(106, 100)**t-Y5*Q(109, 100)**t, 0, 5)]
 r = [z for z in solve(900*q**4-100*q**8, q) if z.is_real and z > 1][0]; f, g = 900*r**t, 100*r**(2*t)
 E1['growth-20'] = [r, f.subs(t, 4), 100*(r**2-1), when(log(g/f), log(9), 7), diff(g, t).subs(t, 4)/diff(f, t).subs(t, 4)]
+# practice 21-41 and quiz 42-73
+def run(v, f, k):
+    """k single steps, each one a multiplication"""
+    for _ in range(k): v = v*f
+    return v
+def steps(v, f, stop):
+    k = 0
+    while not stop(v): v, k = v*f, k+1
+    return k
+E1['growth-21'] = [Choice([False, False, all(150*3**(j+1) == 3*150*3**j for j in range(5)), 150*3**3 == 3*150]), run(150, 3, 4)]
+E1['growth-22'] = [exp(log(640)+Q(5, 2)*log(Q(1, 2)))]
+E1['growth-23'] = [solve(s*Q(5, 4)*Q(5, 4)-5000, s)[0]]
+w = solve(run(s, Q(3, 2), 3)-270, s)[0]; E1['growth-24'] = [run(w, Q(3, 2), 5), w]
+E1['growth-25'] = [solve(80*(1+s/100)-100, s)[0], solve((1+s/100)*(1-s/100)-Q(91, 100), s)[0]]
+E1['growth-26'] = [when(500*Q(104, 100)**t, 700, 8)]
+E1['growth-27'] = [when(250*Q(85, 100)**t, 60, 9)]
+E1['growth-28'] = [steps(Integer(1), Q(88, 100), lambda v: v < Q(5, 100))]
+E1['growth-29'] = [nsolve(12000*Q(1025, 1000)**(-s)-9000, s, 11, prec=30)]
+E1['growth-30'] = [run(96, Q(1, 2), 3)]
+E1['growth-31'] = [100*(1-nsolve(q**12-Q(1, 2), q, .94, prec=30))]
+E1['growth-32'] = [when(exp(-log(2)*t/5730), Q(3, 10), 9900)]
+f = 50*exp(log(2)*t/40); E1['growth-33'] = [f.subs(t, 180), when(log(f), log(10000), 300)]
+r = [z for z in solve(16200*q**2-13122, q)][0]; E1['growth-34'] = [100*(1-r), 16200/r**2]
+r = real_root(1-Q(488, 1000), 3); w = Q(16384, 100)/r**5; E1['growth-35'] = [100*(1-r), w]
+E1['growth-36'] = [when(900*Q(3, 2)**t-100*3**t, 0, 3)]
+E1['growth-37'] = [when(3000*Q(108, 100)**t/(4000*Q(103, 100)**t), 2, 20)]
+E1['growth-38'] = [100*(nsolve(4000*q**6-run(5000, Q(104, 100), 6), q, 1.08, prec=30)-1)]
+E1['growth-39'] = [diff(800*Q(105, 100)**t, t).subs(t, 10)]
+k = symbols('k', real=True)
+E1['growth-40'] = [exp(solve(diff(3000*exp(k*t), t).subs(t, 0)-600, k)[0])]
+w = solve(diff(200*exp(k*t), t).subs(t, 0)+24, k)[0]; f = 200*exp(w*t); E1['growth-41'] = [when(f, 100, 5), when(diff(f, t), -6, 11)]
+z = [(j, 50*4**j) for j in range(5)]
+def fits(g): return all(g(j) == v for j, v in z)
+E1['growth-42'] = [Choice([fits(lambda j: 50*4**j), fits(lambda j: 4*50**j), fits(lambda j: 50+4*j), fits(lambda j: 50*j**4)])]
+E1['growth-43'] = [run(80, Q(3, 2), 2)]; E1['growth-44'] = [run(600, Q(1, 5), 3)]
+f = 40*Q(13, 10)**t; const = lambda g: abs(N(g.subs(t, 1)-g.subs(t, 4))) < 1e-9
+E1['growth-45'] = [Choice([const(f.subs(t, t+1)-f), const(f.subs(t, t+1)/f), const(f/t), const(diff(f, t))])]
+E1['growth-46'] = [(1000-Q(65, 1000)*1000)/1000]; E1['growth-47'] = [(200+Q(250, 100)*200)/200]
+f = 700*Q(1045, 1000)**t; E1['growth-48'] = [100*(f.subs(t, 1)-f.subs(t, 0))/f.subs(t, 0)]
+v = Integer(100); v += v*Q(3, 10); v -= v*Q(1, 10); E1['growth-49'] = [v-100]
+E1['growth-50'] = [when(Q(107, 100)**t, 3, 16)]
+w = when(200*Q(9, 10)**t, 50, 13); E1['growth-51'] = [Choice([abs(N(v-w)) < 1e-6 for v in (log(50)/log(180), log(.25/.9), log(4)/log(.9), log(.25)/log(.9))])]
+E1['growth-52'] = [when(1000*Q(92, 100)**t, 400, 10)]; E1['growth-53'] = [steps(Integer(1), Q(106, 100), lambda v: v >= Q(3, 2))]
+E1['growth-54'] = [run(1, Q(1, 2), 12//3)]; E1['growth-55'] = [when(Q(9, 10)**t, Q(1, 2), 6)]
+E1['growth-56'] = [when(80*exp(log(Q(10, 80))*t/18), 40, 5)]; E1['growth-57'] = [Choice([run(1, 2, 3) == v for v in (6, 8, 3, 30)])]
+E1['growth-58'] = [max(solve(60*k**2-540, k))]; E1['growth-59'] = [100*(max(solve(250*k**2-360, k))-1)]
+r = real_root(Q(400, 50), 3); E1['growth-60'] = [solve(run(s, r, 2)-50, s)[0]]
+w = 100*(1-nsolve(q**4-Q(6, 10), q, .9, prec=30)); E1['growth-61'] = [Choice([abs(w-v) < .05 for v in (10, 8.8, 12, 36)])]
+E1['growth-62'] = [when(300*Q(12, 10)**t-100*Q(15, 10)**t, 0, 5)]
+w = when(500*Q(8, 10)**t-200*Q(11, 10)**t, 0, 3); E1['growth-63'] = [Choice([abs(N(g.subs(t, w)-v)) < 1e-9 for g, v in ((Q(11, 8)**t, 2.5), (Q(11, 8)**t, .4), (Q(88, 100)**t, 2.5), (Q(3, 10)**t, 2.5))])]
+E1['growth-64'] = [when(64*Q(1, 2)**t-2**t, 0, 2.8)]; E1['growth-65'] = [solve(run(s, Q(13, 10), 5)-run(200, Q(11, 10), 5), s)[0]]
+E1['growth-66'] = [diff(500*exp(t/25), t).subs(t, 0)]
+d = [N(diff(100*Q(7, 10)**t, t).subs(t, j)) for j in (0, 5, 60)]
+E1['growth-67'] = [Choice([d[0] < 0 and d[0] == d[1], d[0] < 0 and d[1] < 0 and abs(d[2]) < 1e-6, d[0] > 0, d[0] < 0 and abs(d[1]) > abs(d[0])])]
+E1['growth-68'] = [diff(100*2**t, t).subs(t, 3)]; f = 7*Q(12, 10)**t; E1['growth-69'] = [(diff(f, t)/f).subs(t, 2)]
+E1['growth-70'] = [run(run(100, 2, 3), Q(1, 2), 2)]; E1['growth-71'] = [run(run(1000, Q(11, 10), 2), Q(9, 10), 2)]
+E1['growth-72'] = [4+when((80*Q(1, 2)+60)*Q(1, 2)**(t/4), 25, 7)]
+E1['growth-73'] = [[v for v in solve(800*q**4-50*q**8, q) if v.is_real and v > 1][0]]
 ok = check(load('src/data/exercises/growth.ts'), E1)
 n = lambda v, w, d=0.006: abs(N(v)-w) <= d
 L = {
- 'ex1': n(8000*1.05**6, 10721, .5) and n(log(2)/log(1.05), 14.2, .05),
- 'ex2': 400*Q(3, 2)**2 == 900 and 400*Q(3, 2)**5 == Q(30375, 10),
- 'ex3': n(.5**(1/6), .8909, 1e-4) and n(6*log(.1)/log(.5), 19.9, .05) and n(log(.1)/log(.5), 3.32),
- 'ex4': n(log(2.5)/log(1.06/.96), 9.25) and n(50*.96**9.247, 34.28, .01) and n(20*1.06**9.247, 34.28, .01),
- 'ex5': n(log(.25)/log(.8), 6.21) and n(1000*log(2), 693, .5) and n(2000*log(.8), -446, .5) and n(.75/log(sqrt(2)), 2.164, 6e-4) and n(log(.75/log(sqrt(2)))/log(sqrt(2)), 2.23),
+ 'u1': 2*3**5 == 486 and 400*Q(1, 4)**Q(3, 2) == 50 and 1000*Q(12, 10)**3 == 1728,
+ 'u2': n(2000*1.05**3, 2315.25, 1e-6) and Q(15, 10)*Q(8, 10)**2 == Q(96, 100) and Q(125, 100)*Q(8, 10) == 1,
+ 'u3': n(800*.88**7.673, 300, .05) and n(log(1.4)/log(1.03), 11.38) and n(log(.01)/log(.65), 10.69),
+ 'u4': run(160, Q(1, 2), 3) == 20 and n(6*log(.1)/log(.5), 19.93) and n(log(.1)/log(.5), 3.32) and n(log(2)/log(1.04), 17.67) and n(.5**(1/6), .891, 5e-4),
+ 'u5': 400*Q(3, 2)**2 == 900 and 400*Q(3, 2)**5 == Q(30375, 10) and n(1.6**.25, 1.1247, 5e-5) and Q(93312, 1000)/432 == Q(6, 10)**3 and n(93.312*.36, 33.59),
+ 'u6': n(log(2.5)/log(1.06/.96), 9.25) and n(50*.96**9.247, 34.28, .01) and n(20*1.06**9.247, 34.28, .01) and 96*Q(1, 2)**6 == 12*Q(1, 2)**3 and n(log(3)/log(1.09/1.02), 16.55),
+ 'u7': n(200*log(1.5), 81.09) and 200*Q(3, 2)**4 == Q(10125, 10) and n((1012.5-200)/4, 203.125) and n(500*.92**10, 217.2, .06) and n(500*.92**10*log(.92), -18.1, .06) and n(log(2)/.25, 2.77) and n(log(1.5), .405, 6e-4),
+ 'u8': n(log(.25)/log(.8), 6.21) and n(1000*log(2), 693, .5) and n(2000*log(.8), -446, .5) and n(.75/log(sqrt(2)), 2.164, 6e-4) and n(log(.75/log(sqrt(2)))/log(sqrt(2)), 2.23) and n(-3*log(.8)/log(1.1), 7.024, 6e-4) and n(nsolve(diff(100*1.1**t+300*.8**t, t), 6), 6.12),
  'misc': n(120000*.85**5, 53245, 1) and n(120000*.85**6, 45258, 1),
 }
 for k, v in L.items():
