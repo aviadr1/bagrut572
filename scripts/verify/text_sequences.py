@@ -32,4 +32,21 @@ I, s3 = sp.I, sp.sqrt(3); cis = lambda d: sp.cos(sp.pi * d / 180) + I * sp.sin(s
 c = lambda a, b: abs(complex(sp.N(a) - sp.N(b))) < 1e-12 or (_ for _ in ()).throw(AssertionError((a, b)))
 c((2 * cis(40))**3, 8 * cis(120)); c((1 + s3 * I)**2, -2 + 2 * s3 * I); c((1 + s3 * I)**3, -8); c((3 * cis(70))**-3, cis(150) / 27); c((cis(-20))**6, -R(1, 2) - s3 / 2 * I)
 c((1 + I)**20, -1024); c((-s3 + I)**-5, s3 / 64 - I / 64); c((1 + s3 * I)**6 / (1 - I)**8, 4); c((1 - I)**2, -2 * I); c(sp.sqrt(2)**7, 8 * sp.sqrt(2))
-print('sequences 01, de Moivre 1-2: ok')
+# 02-finite-sum
+S = lambda a, r, k: sum(geo(sp.nsimplify(a), sp.nsimplify(r), k))
+assert (S(1, 2, 4), S(1, 2, 5), S(1, 3, 4), S(3, 2, 10), S(1, -3, 6), S(64, R(1, 2), 6)) == (15, 31, 40, 3069, -182, 126); assert 3 * 2**9 == 1536
+assert S(5, 2, 9) == 2555 and next(k for k in range(1, 50) if S(5, 2, k) > 10**6) == 18 and 2**17 == 131072 and 2**18 == 262144
+assert geo(2, 3, 7)[-1] == 1458 and S(2, 3, 7) == 2186 and (1458 * 3 - 2) / 2 == 2186
+assert S(64, R(1, 2), 7) == 127 and S(64, R(1, 2), 8) == R(255, 2)
+assert sum(geo(1, 2, 8)[4:]) == 240 and sum(geo(1, 2, 12)[4:]) == 4080 and S(1, 2, 12) == 4095 and sum(geo(3, 2, 10)[-4:]) == 2880 and S(3, 2, 6) == 189 and geo(3, 2, 7)[6] == 192
+assert S(2, 3, 3) == 26 and geo(2, 3, 7)[4:] == [162, 486, 1458] and sum(geo(2, 3, 7)[4:]) == 2106
+assert (S(1, 2, 3), S(1, 2, 6)) == (7, 63); assert (S(-3, -2, 2), S(-3, -2, 4)) == (3, 15) == (S(1, 2, 2), S(1, 2, 4)); assert S(2, -4, 3) == 26
+terms = lambda F, k: [F(1)] + [F(j) - F(j - 1) for j in range(2, k + 1)]
+assert terms(lambda k: 4 * 3**k - 4, 4) == [8, 24, 72, 216]; assert terms(lambda k: 4 * 3**k - 1, 3) == [11, 24, 72]; assert terms(lambda k: 5 * 2**k - 5, 3) == [5, 10, 20]; assert terms(lambda k: 5 * 2**k + 1, 3) == [11, 10, 20]
+w = geo(R(2), R(3, 2), 8); assert all(sum(w[:k]) == 3 * w[k - 1] - 4 for k in range(1, 9))
+assert (S(2, 3, 2), S(2, 3, 4), S(2, 3, 8), S(2, 3, 3), sum(geo(2, 3, 8)[3:])) == (8, 80, 6560, 26, 6534); assert next(k for k in range(1, 50) if S(2, 3, k) > 50000) == 10
+bal, hist = 0.0, []
+for _ in range(24): bal = (bal + 500) * 1.005; hist.append(bal)
+assert abs(hist[11] - 6198.6) < .05 and round(hist[18]) == 9990 and hist[19] >= 10000
+import math; assert abs(math.log(1.0995) / math.log(1.005) - 19.02) < .01
+print('sequences 01-02, de Moivre 1-2: ok')
