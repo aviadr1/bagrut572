@@ -1,8 +1,17 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { renderMath } from '../components/MathText';
 import { TOPICS } from '../data/curriculum';
 import { COMPLEX_SEQ_PATTERNS, EXAM_MAP } from '../data/exam-map';
+import { BAGRUT_LINKS, solutionForSitting } from '../lib/bagrut-links';
+
+const entries = await getCollection('lessons');
+const lessonTitle = new Map(entries.map((e) => [e.id, e.data.title]));
+const linkFor = (s: (typeof EXAM_MAP)[number], n: number) => {
+  const folder = s.url.match(/\/sheeloney_bagrut\/\d+\/(\d+)\//)?.[1] ?? '0';
+  return BAGRUT_LINKS.find((b) => b.id === `${s.exam}-${s.year}-${folder}-q${n}`);
+};
 
 const SEASON = { winter: 'חורף', summer: 'קיץ' } as const;
 const name = (id: string) => TOPICS.find((t) => t.id === id)!.title;
@@ -65,14 +74,36 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
     <summary>{g.title} <span class="muted" data-n>{g.list.length === 1 ? 'מועד אחד' : `${g.list.length} מועדים`}</span></summary>
     <table class="map">
     <thead><tr><th scope="col">מועד</th>{NUMBERS.map((n) => <th scope="col">שאלה {n}</th>)}</tr></thead>
-    <tbody>{g.list.map((s) => (
+    <tbody>{g.list.map((s) => {
+      const sol = solutionForSitting(s);
+      return (
       <tr data-code={s.exam}>
-        <th scope="row">{label(s)}<span class="code">שאלון {s.exam}</span><a href={s.url} target="_blank" rel="noopener" aria-label={`השאלון הרשמי, ${s.exam} ${label(s)}`}>לשאלון</a></th>
-        {s.questions.map((q) => (
-          <td data-q><span class="topic"><span class="n">{q.n}. </span>{name(q.topic)}</span><ul>{q.skills.map((k) => <li set:html={renderMath(k)} data-skill={k} />)}</ul></td>
-        ))}
+        <th scope="row">
+          {label(s)}<span class="code">שאלון {s.exam}</span>
+          <a href={s.url} target="_blank" rel="noopener" aria-label={`השאלון הרשמי, ${s.exam} ${label(s)}`}>לשאלון</a>
+          <a class="sol" href={sol.url} target="_blank" rel="noopener" aria-label={`${sol.label}, ${s.exam} ${label(s)}`}>{sol.direct ? 'לפתרון המפורט' : 'למאגר פתרונות'}</a>
+        </th>
+        {s.questions.map((q) => {
+          const info = linkFor(s, q.n);
+          return (
+          <td data-q>
+            <span class="topic"><span class="n">{q.n}. </span><a href={`/topics/${q.topic}/`}>{name(q.topic)}</a></span>
+            <ul>{q.skills.map((k) => <li set:html={renderMath(k)} data-skill={k} />)}</ul>
+            {info && info.lessons.length > 0 && (
+              <p class="taught">נלמד ב: {info.lessons.map((l, i) => <>{i > 0 && ', '}<a href={`/lessons/${l}/`}>{lessonTitle.get(l) ?? l}</a></>)}</p>
+            )}
+            {info && info.steps.length > 0 && (
+              <details class="q-guide">
+                <summary>דרך פתרון</summary>
+                <ol>{info.steps.map((st) => <li set:html={renderMath(st)} />)}</ol>
+              </details>
+            )}
+          </td>
+          );
+        })}
       </tr>
-    ))}</tbody>
+      );
+    })}</tbody>
     </table>
   </details>
   ))}
@@ -103,8 +134,15 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
   .map th, .map td { vertical-align: top; padding: .75rem .6rem; }
   .map tbody th { width: 9rem; }
   .map tbody th a { display: block; font-weight: 400; }
+  .map tbody th a.sol { color: var(--good); }
   .code { display: block; font-weight: 400; color: var(--muted); }
   .topic { display: block; font-weight: 600; }
+  .topic a { color: inherit; text-decoration: none; }
+  .topic a:hover { text-decoration: underline; }
+  .taught { margin: .35rem 0 0; font-size: .84rem; color: var(--muted); line-height: 1.4; }
+  .q-guide { margin-top: .3rem; font-size: .84rem; }
+  .q-guide > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  .q-guide ol { margin: .3rem 0 0; padding-inline-start: 1.15rem; line-height: 1.5; }
   .n { display: none; }
   .map ul { list-style: none; margin: .2rem 0 0; padding: 0; }
   .map li { margin: 0 0 .15rem; }
