@@ -2,6 +2,8 @@
  * Student progress, kept only in this browser (localStorage). Safe to import during SSR.
  * If storage is blocked or full, progress still works in memory until the page is closed.
  */
+import { getGuided, GUIDED_KEY, saveGuided, type GuidedState } from './interactive-progress'; // used only inside functions, the two files import each other
+
 export const PROGRESS_KEY = 'bagrut572:progress';
 export const PROGRESS_VERSION = 1;
 /** Fired on window after every change in this tab. Changes from other tabs arrive through onProgressChange too. */
@@ -106,12 +108,26 @@ export function saveQuiz(id: string, score: number): void {
 export function getQuiz(id: string): QuizResult | null { return read().quizzes[id] ?? null; }
 export function getQuizzes(): Record<string, QuizResult> { return read().quizzes; }
 
-export function exportProgress(): string { return JSON.stringify(read(), null, 2); }
+/** Guided lessons live under their own key. Backup, restore and reset cover them too. */
+function guidedOf(raw: unknown): Record<string, GuidedState> {
+  const out: Record<string, GuidedState> = {};
+  if (isObj(raw)) for (const [id, g] of Object.entries(raw)) {
+    if (!SAFE_KEY.test(id) || !isObj(g) || !Number.isInteger(g.at) || (g.at as number) < 0) continue;
+    const notes = isObj(g.notes) ? Object.fromEntries(Object.entries(g.notes).filter(([, v]) => typeof v === 'string')) as Record<number, string> : null;
+    out[id] = { at: g.at as number, ...(typeof g.done === 'number' && { done: g.done }), ...(notes && { notes }) };
+  }
+  return out;
+}
+function readGuided(): Record<string, GuidedState> {
+  try { return guidedOf(JSON.parse(globalThis.localStorage?.getItem(GUIDED_KEY) ?? '{}')); } catch { return {}; }
+}
+
+export function exportProgress(): string { return JSON.stringify({ ...read(), guided: readGuided() }, null, 2); }
 
 /** Merges a file made by exportProgress into the current progress; the newer answer wins. False if the file is not valid. */
 export function importProgress(json: string): boolean {
-  let incoming: Store | null = null;
-  try { incoming = sanitize(JSON.parse(json)); } catch { return false; }
+  let incoming: Store | null = null, guided: Record<string, GuidedState> = {};
+  try { const raw = JSON.parse(json); incoming = sanitize(raw); guided = guidedOf(raw?.guided); } catch { return false; }
   if (!incoming) return false;
   const store = read();
   for (const [id, parts] of Object.entries(incoming.results)) {
@@ -126,16 +142,23 @@ export function importProgress(json: string): boolean {
     const mine = store.quizzes[id];
     store.quizzes[id] = mine ? { ...(q.at > mine.at ? q : mine), best: Math.max(q.best, mine.best), tries: Math.max(q.tries, mine.tries) } : q;
   }
+  for (const [id, g] of Object.entries(guided)) {
+    const mine = getGuided(id), done = mine.done ?? g.done;
+    saveGuided(id, { at: Math.max(mine.at, g.at), ...(done !== undefined && { done }), notes: { ...g.notes, ...mine.notes } });
+  }
   write(store);
   return true;
 }
 
-export function resetProgress(): void { write(empty()); }
+export function resetProgress(): void {
+  try { globalThis.localStorage?.removeItem(GUIDED_KEY); } catch { /* blocked */ }
+  write(empty());
+}
 
 /** Subscribe to changes from this tab and from other tabs. Returns the unsubscribe function. */
 export function onProgressChange(listener: () => void): () => void {
   if (typeof window === 'undefined') return () => {};
-  const onStorage = (e: StorageEvent) => { if (e.key === PROGRESS_KEY || e.key === null) listener(); };
+  const onStorage = (e: StorageEvent) => { if (e.key === PROGRESS_KEY || e.key === GUIDED_KEY || e.key === null) listener(); };
   window.addEventListener(PROGRESS_EVENT, listener);
   window.addEventListener('storage', onStorage);
   return () => {

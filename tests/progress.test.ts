@@ -1,9 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as P from '../src/lib/progress';
+import { getGuided, saveGuided } from '../src/lib/interactive-progress';
 
 class FakeStorage {
   map = new Map<string, string>(); full = false;
   getItem(k: string) { return this.map.get(k) ?? null; }
+  removeItem(k: string) { this.map.delete(k); }
   setItem(k: string, v: string) { if (this.full) throw new Error('quota'); this.map.set(k, v); }
 }
 let storage: FakeStorage;
@@ -84,5 +86,16 @@ describe('progress', () => {
     const f = vi.fn(); const off = P.onProgressChange(f);
     P.recordResult('a-1', 0, true); off(); P.recordResult('a-1', 0, true);
     expect(f).toHaveBeenCalledTimes(1);
+  });
+  it('covers guided lessons in backup, restore and reset', () => {
+    saveGuided('a/b/01-c', { at: 4, done: 7, notes: { 1: 'x' } });
+    const file = P.exportProgress();
+    P.resetProgress();
+    expect(getGuided('a/b/01-c')).toEqual({ at: 0 });
+    saveGuided('a/b/01-c', { at: 6 });
+    expect(P.importProgress(file)).toBe(true);
+    expect(getGuided('a/b/01-c')).toEqual({ at: 6, done: 7, notes: { 1: 'x' } });
+    expect(P.importProgress(JSON.stringify({ ...JSON.parse(file), guided: { 'a/b/02-d': { at: -1 }, x: 3 } }))).toBe(true);
+    expect(getGuided('a/b/02-d')).toEqual({ at: 0 });
   });
 });

@@ -194,7 +194,7 @@ S, *b = sq(r6 / 6); assert near(lang(S, b[0], Z), 30); c.num(63, None, solid(S, 
 c.open(64, 0, all(abs(mt.tan(mt.radians(face(hh))) - mt.sqrt(2) * mt.tan(mt.radians(edge(hh)))) < 1e-9 for hh in (.3, 1, 2.5))); c.num(64, None, face(mt.sqrt(.5)))
 def v65(v, be=0.6): return mt.sin(v) * mt.cos(v) / 2 * .5 * mt.tan(be) / 3
 tb = mt.tan(.6); c.choice(65, 0, expr([lambda v: mt.sin(2 * v) * tb / 12, lambda v: mt.sin(v) * mt.cos(v) * tb / 24, lambda v: mt.sin(2 * v) * tb / 6, lambda v: mt.sin(2 * v) * tb / 24], v65))
-A, B, C = V(-R(1, 2), 0, 0), V(R(1, 2), 0, 0), V(-cos(pi / 6) / 2, R(1, 4), 0); assert near(ang(C, A, B), 90) and near(ang(A, B, C), 15); c.ok("65 V", near(vol(A, B, C, Z / 2), R(1, 48))); c.num(65, None, 15)
+A, B, C = V(-R(1, 2), 0, 0), V(R(1, 2), 0, 0), V(cos(pi / 6) / 2, R(1, 4), 0); assert near(ang(C, A, B), 90) and near(ang(A, B, C), 15); c.ok("65 V", near(vol(A, B, C, Z / 2), R(1, 48))); c.num(65, None, 15)
 Q(61, tri(*sas(8, 10, t60))); A, B, C = sas(7, 8, t60); Q(62, (B - C).norm())
 C2 = sp.Circle(sp.Point(0, 0), sp.Point(10, 0), sp.Point(5, 5 / sp.tan(pi / 12))); assert near(ang(V(5, 5 / sp.tan(pi / 12), 0), O0, V(10, 0, 0)), 30); Q(63, sp.simplify(sp.radsimp(C2.radius)))
 Q(64, vol(*sas(4, 6, t60), 5 * r3 * Z)); A, B, C = sas(5, 8, t60); assert (B - C).norm() == 7; Q(65, ang(A, B, C))
