@@ -1226,6 +1226,37 @@
     "why": "באנגלית: כפל אחד בשתי דקות. כופלים מודולים, מחברים זוויות ומפשטים."
   },
   {
+    "youtubeId": "gHCixONE7uQ",
+    "title": "🎓פתרון בגרות 582 חורף 2021 מועד נבצרים שאלה 3-מספרים מרוכבים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/03-polar-form"
+    ],
+    "units": [
+      "complex/03-polar-form/04-special-forms",
+      "complex/03-polar-form/06-ratio-and-angle"
+    ],
+    "minutes": 24,
+    "why": "פתרון בגרות חורף 2021 נבצרים: למה $r\\,\\text{cis}(180^\\circ+\\theta)$ הוא $-z$, ומתי מנה של מספרים על ישר אחד היא ממשית."
+  },
+  {
+    "youtubeId": "db6LbnuwV-8",
+    "title": "De Moivre's Theorem | JEE Main 2027 Maths (English)",
+    "channel": "RankDeterminant",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/03-polar-form"
+    ],
+    "units": [
+      "complex/03-polar-form/04-special-forms"
+    ],
+    "minutes": 9,
+    "why": "באנגלית: המלכודת של $\\sin\\theta+i\\cos\\theta$, ואיך מתקנים את הביטוי לפני שמעלים בחזקה."
+  },
+  {
     "youtubeId": "iDL852oy1KI",
     "title": "Rotation Theorem in Complex Numbers | JEE 2027 Maths (English)",
     "channel": "RankDeterminant",
@@ -1401,6 +1432,53 @@
     "why": "משפט דה־מואבר מההתחלה: איך מעלים מספר מרוכב בחזקה גבוהה בלי לפתוח סוגריים, כולל חזקה שלילית."
   },
   {
+    "youtubeId": "EdXqArNQ1QQ",
+    "title": "פתרון בגרות 582 קיץ 2023 מועד א שאלה 3-מספרים מרוכבים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/04-de-moivre",
+      "complex/05-roots"
+    ],
+    "units": [
+      "complex/04-de-moivre/03-real-or-imaginary",
+      "complex/05-roots/06-combined"
+    ],
+    "minutes": 25,
+    "why": "פתרון בגרות קיץ 2023 מועד א: פתרונות של $z^3=\\frac{1}{z^3}$, שטח משולש, וה־$n$ הקטן ביותר שנותן מספר מדומה טהור."
+  },
+  {
+    "youtubeId": "zxn4zALRnrY",
+    "title": "Find n so (1 + sqrt(3)i)^n is a real number (DeMoivre's Theorem)",
+    "channel": "turksvids",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/04-de-moivre"
+    ],
+    "units": [
+      "complex/04-de-moivre/03-real-or-imaginary"
+    ],
+    "minutes": 3,
+    "why": "באנגלית: לאילו $n$ החזקה $(1+\\sqrt3i)^n$ ממשית, בשלוש דקות."
+  },
+  {
+    "youtubeId": "R_xtpKOXLZw",
+    "title": "(complex numbers) Find all values of n which makes the complex number purely imaginary",
+    "channel": "수학 정복하기",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/04-de-moivre"
+    ],
+    "units": [
+      "complex/04-de-moivre/03-real-or-imaginary"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: כל ערכי $n$ שעבורם חזקה של מספר מרוכב היא מדומה טהורה."
+  },
+  {
     "youtubeId": "I1myAqBFm7g",
     "title": "sin(3x) & cos(3x), using De Moivre's theorem",
     "channel": "blackpenredpen",
@@ -1481,8 +1559,26 @@
     "lessons": [
       "complex/05-roots"
     ],
+    "units": [
+      "complex/05-roots/01-nth-roots"
+    ],
     "minutes": 17,
     "why": "פתרון $z^n=w$ צעד אחר צעד, עם תוספת המחזור, ולמה הפתרונות הם קודקודי מצולע משוכלל וגם סדרה הנדסית."
+  },
+  {
+    "youtubeId": "ygOnoh_zeow",
+    "title": "מספרים מרוכבים  #17 - השורשים מסדר n של מספר מרוכב",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/05-roots"
+    ],
+    "units": [
+      "complex/05-roots/01-nth-roots"
+    ],
+    "minutes": 5,
+    "why": "פחות מחמש דקות על השורשים מסדר $n$, מהסדרה של רגב."
   },
   {
     "youtubeId": "N0Y8ia57C24",
@@ -1493,8 +1589,43 @@
     "lessons": [
       "complex/05-roots"
     ],
+    "units": [
+      "complex/05-roots/01-nth-roots"
+    ],
     "minutes": 12,
     "why": "באנגלית: שלושת הפתרונות של $x^3=1$, והמרווח הקבוע של $120^\\circ$ ביניהם על מעגל היחידה."
+  },
+  {
+    "youtubeId": "iE_OcReAs_E",
+    "title": "מספרים מרוכבים-חוק חשוב!למשוואה מסדר n יהיו n פתרונות וכל פתרון הוא קודקוד של מצולע משוכלל החסום ..",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/05-roots",
+      "complex-sequences/03-roots-as-sequence"
+    ],
+    "units": [
+      "complex/05-roots/02-regular-polygon",
+      "complex-sequences/03-roots-as-sequence/01-solutions-as-terms"
+    ],
+    "minutes": 8,
+    "why": "פותרים משוואה ומסמנים את הפתרונות במישור גאוס: כולם קודקודים של מצולע משוכלל."
+  },
+  {
+    "youtubeId": "szONZzHuU0o",
+    "title": "The nth Roots of a Complex Number (an Exercise)",
+    "channel": "Alejandro Fermin",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/05-roots"
+    ],
+    "units": [
+      "complex/05-roots/02-regular-polygon"
+    ],
+    "minutes": 9,
+    "why": "באנגלית: חמשת השורשים מסדר 5 של מספר נתון, משורטטים כמחומש משוכלל."
   },
   {
     "youtubeId": "V-ppTBOZTSg",
@@ -1505,8 +1636,89 @@
     "lessons": [
       "complex/05-roots"
     ],
+    "units": [
+      "complex/05-roots/02-regular-polygon",
+      "complex/05-roots/06-combined"
+    ],
     "minutes": 31,
     "why": "פתרון בגרות חורף 2023: שורשים מסדר 6 של $-27$, המשושה המשוכלל שנוצר ויחס שטחים בינו לבין דלתון."
+  },
+  {
+    "youtubeId": "wxw9Uu0lXDw",
+    "title": "מספרים מרוכבים בבגרות-אחרי שפתרנו משוואה מחכה לנו מצולע משוכלל.מה מספר הצלעות הקטן ביותר של המצולע?",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/05-roots"
+    ],
+    "units": [
+      "complex/05-roots/03-polygon-to-equation"
+    ],
+    "minutes": 7,
+    "why": "נתונים כמה קודקודים של מצולע משוכלל: מהזווית ביניהם מוצאים את מספר הצלעות הקטן ביותר."
+  },
+  {
+    "youtubeId": "8PGOK0NQ5PA",
+    "title": "שורשי היחידה - הגדרה",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/05-roots"
+    ],
+    "units": [
+      "complex/05-roots/04-roots-of-unity"
+    ],
+    "minutes": 7,
+    "why": "הגדרה של שורשי היחידה, מקורס ההכנה של הטכניון."
+  },
+  {
+    "youtubeId": "XSEhSRZ0XBg",
+    "title": "Roots of Unity",
+    "channel": "Joel Speranza Math",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/05-roots"
+    ],
+    "units": [
+      "complex/05-roots/04-roots-of-unity"
+    ],
+    "minutes": 7,
+    "why": "באנגלית: שורשי היחידה מסדרים שונים, ולמה הם מפוזרים ברווחים שווים על המעגל."
+  },
+  {
+    "youtubeId": "wMvGrKSOd1Q",
+    "title": "פתרון בגרות 582 חורף 2021 שאלה 3 -מספרים מרוכבים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/05-roots",
+      "complex-sequences/03-roots-as-sequence"
+    ],
+    "units": [
+      "complex/05-roots/05-sum-and-product",
+      "complex-sequences/03-roots-as-sequence/02-sum-and-product"
+    ],
+    "minutes": 28,
+    "why": "פתרון בגרות חורף 2021: שלוש דרכים להסביר למה סכום של שישה פתרונות הוא 0."
+  },
+  {
+    "youtubeId": "U9m4Nf6exEY",
+    "title": "פתרון בגרות 572 (35572) קיץ מועד א 2026 שאלה 3 – מספרים מרוכבים",
+    "channel": "פשוט להצליח במתמטיקה ",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/05-roots"
+    ],
+    "units": [
+      "complex/05-roots/06-combined"
+    ],
+    "minutes": 9,
+    "why": "פתרון בגרות 572 קיץ 2026 מועד א בעשר דקות: שורשים, ישר דרך הראשית, צמוד ושטח מרובע."
   },
   {
     "youtubeId": "1FJq39Fgzd8",
@@ -1517,8 +1729,131 @@
     "lessons": [
       "complex/06-equations"
     ],
+    "units": [
+      "complex/06-equations/01-complex-quadratic"
+    ],
     "minutes": 20,
     "why": "נוסחת השורשים למשוואה ריבועית במרוכבים, כולל המקרה שבו צריך להוציא שורש ממספר מרוכב."
+  },
+  {
+    "youtubeId": "fF3op0pEE74",
+    "title": "פתרון בגרות 582 קיץ 2021 מועד מיוחד שאלה 3-מספרים מרוכבים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/06-equations"
+    ],
+    "units": [
+      "complex/06-equations/01-complex-quadratic"
+    ],
+    "minutes": 23,
+    "why": "פתרון בגרות קיץ 2021 מועד מיוחד: משוואה ריבועית עם מקדמים מרוכבים, כולל השורש של $-8i$."
+  },
+  {
+    "youtubeId": "xFMLNhn9d_U",
+    "title": "Can we still solve a quadratic equation if it has a non real coefficient?",
+    "channel": "bprp math basics",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/06-equations"
+    ],
+    "units": [
+      "complex/06-equations/01-complex-quadratic"
+    ],
+    "minutes": 6,
+    "why": "באנגלית: פותרים את $x^2+ix+2=0$ פעמיים, בפירוק ובנוסחת השורשים."
+  },
+  {
+    "youtubeId": "nYXcB6eJtL4",
+    "title": "מספרים מרוכבים-שיעור 7 -משוואות עם נעלמים מרוכבים ומספר צמוד",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/06-equations"
+    ],
+    "units": [
+      "complex/06-equations/02-conjugate-equations"
+    ],
+    "minutes": 17,
+    "why": "מציבים $z=x+yi$ במשוואה עם הצמוד, משווים חלקים ופותרים מערכת."
+  },
+  {
+    "youtubeId": "G4D3wHXxhWE",
+    "title": "✏️תרגול מספרים מרוכבים | פתרון משוואה | פתרוןאחד,אינסוף פתרונות,אין פתרון",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/06-equations"
+    ],
+    "units": [
+      "complex/06-equations/02-conjugate-equations"
+    ],
+    "minutes": 11,
+    "why": "משוואה עם $z$, הצמוד ופרמטר: מתי יש פתרון אחד, מתי אין פתרון ומתי יש אינסוף."
+  },
+  {
+    "youtubeId": "YTsRShSmVho",
+    "title": "פתרון בגרות 582 קיץ 2021 מועד ב שאלה 3-מספרים מרוכבים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/06-equations"
+    ],
+    "units": [
+      "complex/06-equations/04-substitution"
+    ],
+    "minutes": 35,
+    "why": "פתרון בגרות קיץ 2021 מועד ב: משוואה ממעלה רביעית בעזרת משתנה עזר, וארבעה פתרונות שהם קודקודי מלבן."
+  },
+  {
+    "youtubeId": "DNnXkc6sErw",
+    "title": "🎓בגרות 572 קיץ 2026 מועד ב - שאלה 3 | מספרים מרוכבים | פתרון מלא",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/06-equations"
+    ],
+    "units": [
+      "complex/06-equations/04-substitution"
+    ],
+    "minutes": 23,
+    "why": "פתרון בגרות 572 קיץ 2026 מועד ב: הצגה קוטבית, משוואה ממעלה רביעית ומקום גאומטרי."
+  },
+  {
+    "youtubeId": "3ZZWPHo0j_U",
+    "title": "De Moivre and Complex Roots #1 - The Conjugate Root Theorem | IB Math AA HL",
+    "channel": "math4son",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/06-equations"
+    ],
+    "units": [
+      "complex/06-equations/05-conjugate-roots"
+    ],
+    "minutes": 3,
+    "why": "באנגלית: המשפט, הגורם הריבועי הממשי ודוגמה ממעלה שלישית, בשלוש דקות."
+  },
+  {
+    "youtubeId": "v8sh4AuYVKs",
+    "title": "Given a Complex Root, Find Remaining Roots - Algebra 2 - E-Z Tutoring",
+    "channel": "E-ZTutoring",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/06-equations"
+    ],
+    "units": [
+      "complex/06-equations/05-conjugate-roots"
+    ],
+    "minutes": 8,
+    "why": "באנגלית: נתון פתרון מרוכב אחד של פולינום, ומוצאים את כל האחרים."
   },
   {
     "youtubeId": "OpfjaXB_T3A",
@@ -1529,20 +1864,28 @@
     "lessons": [
       "complex/06-equations"
     ],
+    "units": [
+      "complex/06-equations/06-combined"
+    ],
     "minutes": 19,
     "why": "משוואה ריבועית עם מקדמים מרוכבים, ואחריה מצולע משוכלל שהפתרונות הם מקודקודיו."
   },
   {
-    "youtubeId": "_rNNfTanJzc",
-    "title": "מספרים מרוכבים-תרגול 5-מקומות גיאומטריים",
+    "youtubeId": "OzC7jIaKSfY",
+    "title": "✏️מספרים מרוכבים שאלון 572 שאלת מתכונת.ארוכה אבל כדאית לתרגול.",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "complex",
     "lessons": [
-      "complex/07-loci"
+      "complex/06-equations",
+      "complex-sequences/04-exam-strategy"
     ],
-    "minutes": 6,
-    "why": "תרגיל קצר: פירוק ערך מוחלט של שבר והצבת $z=x+yi$ עד לזיהוי המקום הגאומטרי."
+    "units": [
+      "complex/06-equations/06-combined",
+      "complex-sequences/04-exam-strategy/04-loci-and-parameters"
+    ],
+    "minutes": 28,
+    "why": "שאלת מתכונת ארוכה: משוואה ריבועית מרוכבת, מקום גאומטרי, סדרה הנדסית ושטח מרובע."
   },
   {
     "youtubeId": "vuPAh8CdX-8",
@@ -1553,8 +1896,41 @@
     "lessons": [
       "complex/07-loci"
     ],
+    "units": [
+      "complex/07-loci/01-circle"
+    ],
     "minutes": 6,
     "why": "מט\"ח מסבירים את $|z-z_0|$ כמרחק בין נקודות, ומשתמשים בזה כדי לזהות מקומות גאומטריים."
+  },
+  {
+    "youtubeId": "1DhjdDN6FTA",
+    "title": "A-Level Further Maths B7-01 Argand Diagram: Introducing Loci for Circles |z-a|=r",
+    "channel": "TLMaths",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/07-loci"
+    ],
+    "units": [
+      "complex/07-loci/01-circle"
+    ],
+    "minutes": 7,
+    "why": "באנגלית: למה $|z-a|=r$ הוא מעגל, והקשר למשוואת המעגל המוכרת."
+  },
+  {
+    "youtubeId": "r_Or_lv6Mu4",
+    "title": "✏️מספרים מרוכבים-מציאת מקום גיאומטרי .",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/07-loci"
+    ],
+    "units": [
+      "complex/07-loci/02-perpendicular-bisector"
+    ],
+    "minutes": 5,
+    "why": "מהמשוואה $|z|=|z-2+2i|$ אל משוואת ישר, בחמש דקות."
   },
   {
     "youtubeId": "vdIKqeF7_rs",
@@ -1565,8 +1941,71 @@
     "lessons": [
       "complex/07-loci"
     ],
+    "units": [
+      "complex/07-loci/02-perpendicular-bisector"
+    ],
     "minutes": 8,
     "why": "באנגלית: Eddie Woo מראה איך מזהים אנך אמצעי ישירות מהתנאי, לפני שמתחילים אלגברה."
+  },
+  {
+    "youtubeId": "DNyossVJOXU",
+    "title": "Argand Diagrams 11 • Loci - Perpendicular Bisectors, the theory • CP1 Ex2E • 🏅",
+    "channel": "Bicen Maths",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/07-loci"
+    ],
+    "units": [
+      "complex/07-loci/02-perpendicular-bisector"
+    ],
+    "minutes": 5,
+    "why": "באנגלית: מה אומר השוויון $|z-z_1|=|z-z_2|$ במילים, ולמה מתקבל אנך אמצעי."
+  },
+  {
+    "youtubeId": "-JNha5cSp9c",
+    "title": "A-Level Further Maths B7-11 Argand Diagram: Introducing Half-Lines arg(z-b)=θ",
+    "channel": "TLMaths",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/07-loci"
+    ],
+    "units": [
+      "complex/07-loci/03-lines-and-rays"
+    ],
+    "minutes": 5,
+    "why": "באנגלית: תנאי על הארגומנט נותן קרן, ולמה נקודת ההתחלה עצמה לא שייכת אליה."
+  },
+  {
+    "youtubeId": "P0rGBf_xJa4",
+    "title": "Problems like \"locus of 2 |z-2| = |z-1|\"",
+    "channel": "Martin Thomas",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/07-loci"
+    ],
+    "units": [
+      "complex/07-loci/04-apollonius-circle"
+    ],
+    "minutes": 8,
+    "why": "באנגלית: ההבדל בין $|z-2|=|z-1|$, שנותן ישר, לבין $2|z-2|=|z-1|$, שנותן מעגל."
+  },
+  {
+    "youtubeId": "2j0gvdHp4U8",
+    "title": "Articulated Course in Mathematics — Expedition 2: The Apollonius circle (chapter 13)",
+    "channel": "Clementinium Editions",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/07-loci"
+    ],
+    "units": [
+      "complex/07-loci/04-apollonius-circle"
+    ],
+    "minutes": 6,
+    "why": "באנגלית: יחס מרחקים קבוע 2 משתי נקודות, השלמה לריבוע, ומה קורה כשהיחס הוא 1."
   },
   {
     "youtubeId": "oEbhsvBZt7E",
@@ -1577,8 +2016,57 @@
     "lessons": [
       "complex/07-loci"
     ],
+    "units": [
+      "complex/07-loci/05-conics",
+      "complex/07-loci/07-combined"
+    ],
     "minutes": 28,
     "why": "פתרון בגרות חורף 2026: משוואה עם ערך מוחלט שנותנת פרבולה במישור גאוס, ועליה קודקודים של ריבוע ומעוין."
+  },
+  {
+    "youtubeId": "PygsQaUViSA",
+    "title": "Max/Min Value of |z| (1 of 2: Geometric solution)",
+    "channel": "Eddie Woo",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/07-loci"
+    ],
+    "units": [
+      "complex/07-loci/06-extreme-modulus"
+    ],
+    "minutes": 9,
+    "why": "באנגלית: Eddie Woo מוצא את הערך הגדול והקטן של $|z|$ על מעגל, מתוך השרטוט."
+  },
+  {
+    "youtubeId": "_rNNfTanJzc",
+    "title": "מספרים מרוכבים-תרגול 5-מקומות גיאומטריים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/07-loci"
+    ],
+    "units": [
+      "complex/07-loci/07-combined"
+    ],
+    "minutes": 6,
+    "why": "תרגיל קצר: פירוק ערך מוחלט של שבר והצבת $z=x+yi$ עד לזיהוי המקום הגאומטרי."
+  },
+  {
+    "youtubeId": "LROp_-wJZQs",
+    "title": "מספרים מרוכבים כולל מקומות גיאומטריים-ניסוח מפחיד אבל זה לא כזה נורא-שאלה ברמת בגרות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/07-loci"
+    ],
+    "units": [
+      "complex/07-loci/07-combined"
+    ],
+    "minutes": 20,
+    "why": "תנאי עם $z^2$ וערך מוחלט של מנה: מוצאים את המקום הגאומטרי ואת הנקודות שעליו."
   },
   {
     "youtubeId": "HozImwsr2ho",
@@ -1686,7 +2174,8 @@
       "complex-sequences/01-spirals"
     ],
     "units": [
-      "complex-sequences/01-spirals/05-real-or-imaginary"
+      "complex-sequences/01-spirals/05-real-or-imaginary",
+      "complex-sequences/04-exam-strategy/05-full-questions"
     ],
     "minutes": 23,
     "why": "פתרון בגרות 572 קיץ 2023 מועד ב: אילו איברים ממשיים ואילו מדומים, וחישוב סכום של 64 איברים."
@@ -1745,10 +2234,13 @@
     "topic": "complex-sequences",
     "lessons": [
       "complex-sequences/03-roots-as-sequence",
-      "complex-sequences/02-sums"
+      "complex-sequences/02-sums",
+      "complex/05-roots"
     ],
     "units": [
-      "complex-sequences/02-sums/02-zero-sum"
+      "complex-sequences/02-sums/02-zero-sum",
+      "complex/05-roots/05-sum-and-product",
+      "complex-sequences/03-roots-as-sequence/02-sum-and-product"
     ],
     "minutes": 5,
     "why": "סרטון קצר מקורס ההכנה של הטכניון, שמוקדש לטענה שסכום שורשי היחידה הוא 0."
@@ -1775,10 +2267,12 @@
     "lang": "he",
     "topic": "complex-sequences",
     "lessons": [
-      "complex-sequences/02-sums"
+      "complex-sequences/02-sums",
+      "complex-sequences/04-exam-strategy"
     ],
     "units": [
-      "complex-sequences/02-sums/05-product"
+      "complex-sequences/02-sums/05-product",
+      "complex-sequences/04-exam-strategy/04-loci-and-parameters"
     ],
     "minutes": 13,
     "why": "פרבולה ומעגל נותנים את האיבר הראשון, ואז מחשבים מכפלה של שישה איברים בסדרה."
@@ -1822,20 +2316,42 @@
     "lessons": [
       "complex-sequences/03-roots-as-sequence"
     ],
+    "units": [
+      "complex-sequences/03-roots-as-sequence/01-solutions-as-terms",
+      "complex-sequences/03-roots-as-sequence/04-combined"
+    ],
     "minutes": 29,
     "why": "פתרון בגרות 572 קיץ 2024 מועד א: 12 הפתרונות של משוואה הם סדרה הנדסית עם מנה $\\text{cis}\\,30^\\circ$, ומכאן סכומם."
   },
   {
-    "youtubeId": "FTx7t_LbLDg",
-    "title": "🎓 פתרון בגרות 572 קיץ 2025 מועד א שאלה 3-מספרים מרוכבים.",
+    "youtubeId": "93__dX3IqKo",
+    "title": "🎓פתרון בגרות 572 דוגמה מספר 5 (גבע) שאלה 3-מספרים מרוכבים.",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "complex-sequences",
     "lessons": [
       "complex-sequences/03-roots-as-sequence"
     ],
-    "minutes": 29,
-    "why": "פתרון בגרות 572 קיץ 2025 מועד א: מסובבים ריבוע ובודקים מתי כל הקודקודים הם פתרונות של משוואה אחת $z^n=b$."
+    "units": [
+      "complex-sequences/03-roots-as-sequence/03-polynomial-by-sum"
+    ],
+    "minutes": 19,
+    "why": "מחברים סדרה שמנתה מרוכבת, והופכים את הסכום למשוואת שורשים. בסוף פוסלים פתרון שאינו בתחום."
+  },
+  {
+    "youtubeId": "TDMgIhlb294",
+    "title": "Mastering Complex Numbers: A Quartic Polynomial and Roots of Unity",
+    "channel": "Thinking In Math",
+    "lang": "en",
+    "topic": "complex-sequences",
+    "lessons": [
+      "complex-sequences/03-roots-as-sequence"
+    ],
+    "units": [
+      "complex-sequences/03-roots-as-sequence/03-polynomial-by-sum"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: $z^6+z^4+z^2+1$ כסכום הנדסי, ומחיקת השורשים שלא שייכים לפולינום."
   },
   {
     "youtubeId": "QwcGbw0O5gg",
@@ -1846,8 +2362,41 @@
     "lessons": [
       "complex-sequences/04-exam-strategy"
     ],
+    "units": [
+      "complex-sequences/04-exam-strategy/01-recognise"
+    ],
     "minutes": 8,
     "why": "פתרון שאלת בגרות 2009 שבו המורה עצמו מגלה בסוף שלא היה צריך להוציא שורש שלישי: דוגמה טובה לתכנון לפני חישוב."
+  },
+  {
+    "youtubeId": "TzxuP1Q54wI",
+    "title": "🎓 פתרון בגרות 572 | דוגמה מספר 6 חוברת גבע | שאלה 2-מספרים מרוכבים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex-sequences",
+    "lessons": [
+      "complex-sequences/04-exam-strategy"
+    ],
+    "units": [
+      "complex-sequences/04-exam-strategy/02-areas"
+    ],
+    "minutes": 21,
+    "why": "בחינת דוגמה ל־572: איברי סדרה כקודקודי מרובע, שטחו באלכסונים, ויחס בין שטחי שני מרובעים."
+  },
+  {
+    "youtubeId": "xNycRfsEAqI",
+    "title": "מתמטיקה לבגרות שאלון 852 (807) - פתרון בגרות קיץ 2017 א': 3 – מרוכבים",
+    "channel": "Pocket Teacher",
+    "lang": "he",
+    "topic": "complex-sequences",
+    "lessons": [
+      "complex-sequences/04-exam-strategy"
+    ],
+    "units": [
+      "complex-sequences/04-exam-strategy/02-areas"
+    ],
+    "minutes": 6,
+    "why": "פתרון קצר של בגרות קיץ 2017 מועד א: סדרה הנדסית מרוכבת ושטח משולש במישור גאוס."
   },
   {
     "youtubeId": "SsUiJagB0-A",
@@ -1858,8 +2407,28 @@
     "lessons": [
       "complex-sequences/04-exam-strategy"
     ],
+    "units": [
+      "complex-sequences/04-exam-strategy/05-full-questions"
+    ],
     "minutes": 21,
     "why": "פתרון בגרות 572 קיץ 2024 מועד ב: תרגול של שורשים, סיבוב מרובע ב־$45^\\circ$ ומכפלת קודקודים, הכלים שחוזרים בשאלות המשולבות."
+  },
+  {
+    "youtubeId": "FTx7t_LbLDg",
+    "title": "🎓 פתרון בגרות 572 קיץ 2025 מועד א שאלה 3-מספרים מרוכבים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex-sequences",
+    "lessons": [
+      "complex-sequences/03-roots-as-sequence",
+      "complex/05-roots"
+    ],
+    "units": [
+      "complex/05-roots/03-polygon-to-equation",
+      "complex-sequences/03-roots-as-sequence/04-combined"
+    ],
+    "minutes": 29,
+    "why": "פתרון בגרות 572 קיץ 2025 מועד א: מסובבים ריבוע ובודקים מתי כל הקודקודים הם פתרונות של משוואה אחת $z^n=b$."
   },
   {
     "youtubeId": "99MzECR3fRc",
