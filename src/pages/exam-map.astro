@@ -37,7 +37,8 @@ const groups = [
 ];
 
 const WORDS = ['מקום גאומטרי', 'משיק', 'פרמטר', 'שטח', 'נפח', 'זווית', 'מרחק', 'שורשים', 'סדרה', 'אסימפטוט', 'גרף הנגזרת', 'הופכית', 'תחום', 'ln'];
-const all = EXAM_MAP.flatMap((s) => s.questions.map((q) => q.skills.join(' | ')));
+const techniques = (s: (typeof EXAM_MAP)[number], n: number) => linkFor(s, n)!.parts.map((p) => p.technique).join(' | ');
+const all = EXAM_MAP.flatMap((s) => s.questions.map((q) => `${q.skills.join(' | ')} | ${techniques(s, q.n)}`));
 const words = WORDS.map((w) => ({ w, n: all.filter((x) => x.includes(w)).length })).filter((x) => x.n > 1).sort((a, b) => b.n - a.n);
 const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' : w === 'הופכית' ? 'פונקציה הופכית' : w);
 ---
@@ -60,6 +61,7 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
   </div>
 
   <h2 id="sittings">כל המועדים</h2>
+  <p class="muted">הקישור לשאלה פותח את השאלון בעמוד הנכון. התשובות של משרד החינוך הן סופיות, בלי דרך. שאלון 582 של 2023 עד 2026 כולל אותן חמש שאלות כמו 572 באותו מועד.</p>
   <div class="tools" hidden>
     <div class="field"><label for="q">חיפוש טכניקה</label><input id="q" type="search" placeholder="למשל: מישור, קיצון" autocomplete="off" /></div>
     <div class="filters" role="group" aria-label="חיפושים נפוצים">{words.map(({ w, n }) => <button class="chip" type="button" data-word={w} aria-pressed="false">{show(w)} <span class="num">{n}</span></button>)}</div>
@@ -67,6 +69,7 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
       <button class="chip" type="button" data-code="" aria-pressed="true">שני השאלונים</button>
       {codes.map((c) => <button class="chip" type="button" data-code={c} aria-pressed="false">רק {c}</button>)}
     </div>
+    <p id="only" hidden>מוצגות רק שאלות על: <strong></strong> <button type="button" class="btn">להציג הכול</button></p>
     <p id="count" role="status" class="muted"></p>
   </div>
   {groups.map((g) => (
@@ -81,20 +84,31 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
         <th scope="row">
           {label(s)}<span class="code">שאלון {s.exam}</span>
           <a href={s.url} target="_blank" rel="noopener" aria-label={`השאלון הרשמי, ${s.exam} ${label(s)}`}>לשאלון</a>
-          <a class="sol" href={sol.url} target="_blank" rel="noopener" aria-label={`${sol.label}, ${s.exam} ${label(s)}`}>{sol.direct ? 'לפתרון המפורט' : 'למאגר פתרונות'}</a>
+          <a class="sol" href={sol.url} target="_blank" rel="noopener" aria-label={`${sol.label}, ${s.exam} ${label(s)}`}>{sol.direct ? 'פתרון מלא (מלומד)' : 'למאגר פתרונות'}</a>
+          {linkFor(s, 1)?.answersUrl && <a href={linkFor(s, 1)!.answersUrl!.split('#')[0]} target="_blank" rel="noopener" aria-label={`תשובות סופיות של משרד החינוך, ${s.exam} ${label(s)}`}>תשובות סופיות</a>}
         </th>
         {s.questions.map((q) => {
           const info = linkFor(s, q.n);
           return (
-          <td data-q>
+          <td data-q data-topic-id={q.topic} data-more={techniques(s, q.n)} data-units={info?.units.join(' ')}>
             <span class="topic"><span class="n">{q.n}. </span><a href={`/topics/${q.topic}/`}>{name(q.topic)}</a></span>
             <ul>{q.skills.map((k) => <li set:html={renderMath(k)} data-skill={k} />)}</ul>
+            {info && <a class="open" href={info.examUrl} target="_blank" rel="noopener" aria-label={`לשאלון הרשמי, עמוד ${info.page}: ${s.exam} ${label(s)}, שאלה ${q.n}`}>לשאלה</a>}
+            {info && (
+              <details class="q-guide q-parts">
+                <summary>מה מבקש כל סעיף</summary>
+                <ul>{info.parts.map((p) => (
+                  <li data-part={p.technique} data-u={p.units.join(' ')}><span class="muted">{p.parts.replace(/,/g, ', ')}.</span> <span set:html={renderMath(p.technique)} />
+                    {p.units.length > 0 && <span class="teach">{p.units.map((u) => <a href={`/lessons/${u}/`} set:html={renderMath(lessonTitle.get(u) ?? u)} />)}</span>}</li>
+                ))}</ul>
+              </details>
+            )}
             {info && info.lessons.length > 0 && (
               <p class="taught">נלמד ב: {info.lessons.map((l, i) => <>{i > 0 && ', '}<a href={`/lessons/${l}/`}>{lessonTitle.get(l) ?? l}</a></>)}</p>
             )}
             {info && info.steps.length > 0 && (
               <details class="q-guide">
-                <summary>דרך פתרון</summary>
+                <summary>תזכורת: נוסחאות ושיטה</summary>
                 <ol>{info.steps.map((st) => <li set:html={renderMath(st)} />)}</ol>
               </details>
             )}
@@ -139,6 +153,10 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
   .topic { display: block; font-weight: 600; }
   .topic a { color: inherit; text-decoration: none; }
   .topic a:hover { text-decoration: underline; }
+  .open { display: inline-block; font-weight: 600; padding-block: .25rem; }
+  .teach { display: flex; flex-wrap: wrap; gap: 0 .75rem; font-weight: 400; }
+  .q-parts li { margin-block: .4rem; }
+  #only { margin: 0; }
   .taught { margin: .35rem 0 0; font-size: .84rem; color: var(--muted); line-height: 1.4; }
   .q-guide { margin-top: .3rem; font-size: .84rem; }
   .q-guide > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
@@ -168,20 +186,35 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
   const codes = [...document.querySelectorAll<HTMLButtonElement>('button[data-code]')];
   const rows = [...document.querySelectorAll<HTMLElement>('.map tr[data-code]')];
   const groups = [...document.querySelectorAll<HTMLDetailsElement>('[data-group]')].map((el) => ({ el, open: el.open }));
+  // /exam-map/?unit=... and ?topic=... come from the unit and topic pages.
+  const params = new URLSearchParams(location.search);
+  let unit = params.get('unit') ?? '', topic = params.get('topic') ?? '';
+  const only = document.getElementById('only')!;
   let searching = false;
   let code = '';
   const apply = () => {
     const q = input.value.trim().replace(/\s+/g, ' ').toLowerCase();
+    const narrow = !!(q || unit || topic);
     let questions = 0, papers = 0;
     rows.forEach((r) => {
       let hits = 0;
       r.querySelectorAll<HTMLElement>('[data-q]').forEach((td) => {
-        let hit = !q || td.querySelector('.topic')!.textContent!.includes(q);
+        const inScope = (!unit || td.dataset.units!.split(' ').includes(unit)) && (!topic || td.dataset.topicId === topic);
+        let hit = !q || td.querySelector('.topic')!.textContent!.includes(q) || td.dataset.more!.toLowerCase().includes(q);
         td.querySelectorAll<HTMLElement>('[data-skill]').forEach((li) => {
           const on = !!q && li.dataset.skill!.toLowerCase().includes(q);
           li.classList.toggle('hit', on);
           hit ||= on;
         });
+        hit &&= inScope;
+        // Open the list of parts when the match is there and not in the short list.
+        let inParts = false;
+        td.querySelectorAll<HTMLElement>('[data-part]').forEach((li) => {
+          const on = (!!q && li.dataset.part!.toLowerCase().includes(q)) || (!!unit && li.dataset.u!.split(' ').includes(unit));
+          li.classList.toggle('hit', on);
+          inParts ||= on;
+        });
+        td.querySelector<HTMLDetailsElement>('.q-parts')!.open = hit && inParts;
         td.classList.toggle('dim', !hit);
         if (hit) hits++;
       });
@@ -193,17 +226,27 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
       const n = [...g.el.querySelectorAll<HTMLElement>('tr[data-code]')].filter((r) => !r.hidden).length;
       g.el.hidden = !n;
       g.el.querySelector('[data-n]')!.textContent = n === 1 ? 'מועד אחד' : `${n} מועדים`;
-      if (q && !searching) g.open = g.el.open;
-      if (q) g.el.open = true; else if (searching) g.el.open = g.open;
+      if (narrow && !searching) g.open = g.el.open;
+      if (narrow) g.el.open = true; else if (searching) g.el.open = g.open;
     });
-    searching = !!q;
+    searching = narrow;
     words.forEach((w) => w.setAttribute('aria-pressed', String(w.dataset.word!.toLowerCase() === q)));
-    document.getElementById('count')!.textContent = q ? `${questions} שאלות ב־${papers} מועדים` : `${papers} מועדים`;
+    document.getElementById('count')!.textContent = narrow ? `${questions} שאלות ב־${papers} מועדים` : `${papers} מועדים`;
     document.getElementById('none')!.hidden = papers > 0;
   };
   input.addEventListener('input', apply);
   words.forEach((w) => w.addEventListener('click', () => { input.value = w.getAttribute('aria-pressed') === 'true' ? '' : w.dataset.word!; apply(); }));
   codes.forEach((c) => c.addEventListener('click', () => { code = c.dataset.code!; codes.forEach((x) => x.setAttribute('aria-pressed', String(x === c))); apply(); }));
+  if (unit || topic) {
+    const cell = (el: Element) => el.closest<HTMLElement>('[data-q]')!;
+    const name = unit
+      ? [...document.querySelectorAll('.teach a')].find((a) => a.getAttribute('href') === `/lessons/${unit}/`)
+      : [...document.querySelectorAll('.topic a')].find((a) => cell(a).dataset.topicId === topic);
+    if (name) { only.querySelector('strong')!.innerHTML = name.innerHTML; only.hidden = false; } else unit = topic = '';
+  }
+  only.querySelector('button')!.addEventListener('click', () => {
+    unit = topic = ''; only.hidden = true; history.replaceState(null, '', location.pathname); apply(); input.focus();
+  });
   document.querySelector<HTMLElement>('.tools')!.hidden = false;
   apply();
 </script>

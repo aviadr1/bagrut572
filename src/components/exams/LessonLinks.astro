@@ -1,0 +1,23 @@
+---
+/** Matching pages on other sites for a lesson, each with what is open on it. */
+import { LESSON_LINKS, type SiteLink } from '../../data/melumad';
+interface Props { lesson: string }
+const links = LESSON_LINKS[Astro.props.lesson] ?? [];
+const open = (a: SiteLink['access']) =>
+  a === 'free' ? 'פתוח לכולם'
+  : a === 'register' ? 'נפתח אחרי הרשמה חינמית, התוכן לא נבדק'
+  : a === 'unknown' ? 'לא נבדק'
+  : `${a[0]} פריטים פתוחים לכולם${a[1] ? `, ${a[1]} אחרי הרשמה` : ''}, ${a[2]} בתשלום`;
+---
+{links.length > 0 && (
+  <details class="site-links">
+    <summary>הסברים ותרגול באתרים אחרים ({links.length})</summary>
+    <ul>{links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.title}</a> <span class="muted">{l.source}. {open(l.access)}.</span></li>)}</ul>
+  </details>
+)}
+<style>
+  .site-links { max-width: var(--measure); margin-top: 1.25rem; border-block: 1px solid var(--line); }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; padding-block: .8rem; }
+  ul { margin: 0 0 .75rem; padding-inline-start: 1.25rem; }
+  li { margin-block: .35rem; }
+</style>

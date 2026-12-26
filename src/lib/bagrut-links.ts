@@ -1,5 +1,7 @@
 import { ALL_LESSONS, type TopicId } from '../data/curriculum.ts';
 import { EXAM_MAP, type ExamQuestion, type ExamSitting } from '../data/exam-map.ts';
+import { REAL_QUESTIONS, type ExamPart } from '../data/exam-questions.ts';
+import { GUYAI_SITTINGS, MELUMAD_SITTINGS } from '../data/melumad.ts';
 import { RESOURCES } from '../data/resources.ts';
 
 export interface BagrutLink {
@@ -17,12 +19,22 @@ export interface BagrutLink {
   /** Extra topics that also teach core parts of this question (e.g. space for 3D solids, sequences for complex-sequences). */
   topics: TopicId[];
   skills: string[];
-  /** Official Ministry exam PDF. */
+  /** One line on what the question asks for, in our own words. */
+  asks: string;
+  /** Each part: labels, technique and the units that teach it. Written after reading the paper. */
+  parts: ExamPart[];
+  /** Has a part outside the 2027 focus or outside the current syllabus. */
+  outside: boolean;
+  /** Page of the question in the PDF. */
+  page: number;
+  /** Official Ministry exam PDF, opened at the page of the question. */
   examUrl: string;
-  /** Official Ministry detailed solution PDF, or verified full-solution page when the Ministry PDF is missing. */
+  /** Worked solution of the whole paper (open to all). */
   solutionUrl: string;
   solutionLabel: string;
-  /** True when solutionUrl points to a per-sitting detailed solution (official PDF or Melumad). */
+  /** Official answers PDF, at the right page. Final answers only, without the way. */
+  answersUrl?: string;
+  /** True when solutionUrl points to a worked solution of this sitting. */
   hasDirectSolution: boolean;
   /** Optional extra detailed solution (e.g. blog walkthrough). */
   extraSolution?: { url: string; label: string };
@@ -42,22 +54,12 @@ export function sittingLabel(s: Pick<ExamSitting, 'year' | 'season' | 'moed'>): 
   return `${season} ${s.year}${moed ? `, ${moed}` : ''}`;
 }
 
-/** Match each sitting to its verified solution URL from resources.json. */
+const sittingKey = (s: ExamSitting) => `${s.exam}-${s.year}-${s.url.match(/\/sheeloney_bagrut\/\d+\/(\d+)\//)?.[1] ?? '0'}`;
+
+/** Worked solution of a sitting. The Ministry's files hold final answers only, so they are given separately, as answersUrl. */
 function findSolution(s: ExamSitting): { url: string; label: string; direct: boolean } {
-  const m = s.url.match(/\/sheeloney_bagrut\/(\d+)\/(\d+)\/HEB\/35(\d+)\.pdf$/);
-  if (m) {
-    const [, year, folder, code] = m;
-    const officialUrl = `https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/${year}/${folder}/pitron-035${code}-00-HEB.pdf`;
-    if (RESOURCES.some((r) => r.url === officialUrl)) {
-      return { url: officialUrl, label: 'פתרון מפורט (משרד החינוך)', direct: true };
-    }
-    // 572 summer 2023 A & B: Melumad has per-sitting full solutions in resources.json
-    const label = sittingLabel(s);
-    const alt = RESOURCES.find((r) => r.kind === 'solution' && r.title === `פתרון ${code}: ${label}`);
-    if (alt) {
-      return { url: alt.url, label: `פתרון מפורט (${alt.source})`, direct: true };
-    }
-  }
+  const url = MELUMAD_SITTINGS[sittingKey(s)];
+  if (url) return { url, label: 'פתרון מלא (מלומד, פתוח לכולם)', direct: true };
   const archive = RESOURCES.find((r) => r.url.includes('m-math.co.il/5/582/exam-582/'));
   return {
     url: archive?.url ?? 'https://www.m-math.co.il/5/582/exam-582/',
@@ -145,28 +147,26 @@ const FALLBACK_UNIT: Record<TopicId, string> = {
 const lessonOf = (unitId: string) => unitId.split('/').slice(0, 2).join('/');
 const topicOfUnit = (unitId: string) => unitId.split('/')[0] as TopicId;
 
+const REAL = new Map(REAL_QUESTIONS.map((q) => [q.id, q]));
+
+/** Units come from the per-part record in exam-questions.ts. The keyword rules only choose the reminders:
+ * a rule counts when it matches the skills and one of its lessons is really used in the question. */
 function mapQuestion(s: ExamSitting, q: ExamQuestion): BagrutLink {
+  const real = REAL.get(`${sittingKey(s)}-${q.n}`);
+  if (!real) throw new Error(`No record in exam-questions.ts for ${sittingKey(s)} question ${q.n}`);
+  const units = [...new Set(real.parts.flatMap((p) => p.units))];
+  if (!units.length) units.push(FALLBACK_UNIT[q.topic]);
+  const used = new Set(units.map(lessonOf));
   const joined = q.skills.join(' | ');
-  const rules = RULES[q.topic] ?? [];
-  const unitSet = new Set<string>();
-  const steps: string[] = [];
+  const steps = (RULES[q.topic] ?? [])
+    .filter((rule) => rule.re.test(joined) && rule.units.some((u) => used.has(lessonOf(u))))
+    .map((rule) => rule.step);
+  if (!steps.length) steps.push('מפרקים את השאלה לסעיפים, מזהים את הנתונים הגאומטריים או האלגבריים ומיישמים את נוסחאות הנושא.');
 
-  for (const rule of rules) {
-    if (rule.re.test(joined)) {
-      for (const u of rule.units) unitSet.add(u);
-      steps.push(rule.step);
-    }
-  }
-  if (!unitSet.size) {
-    unitSet.add(FALLBACK_UNIT[q.topic]);
-    steps.push('מפרקים את השאלה לסעיפים, מזהים את הנתונים הגאומטריים/אלגבריים ומיישמים את נוסחאות הנושא.');
-  }
-
-  const units = [...unitSet];
   const lessons = [...new Set(units.map(lessonOf))].filter((l) => ALL_LESSONS.includes(l));
   const topics = [...new Set<TopicId>([q.topic, ...units.map(topicOfUnit)])];
   const sol = findSolution(s);
-  const folder = s.url.match(/\/sheeloney_bagrut\/\d+\/(\d+)\//)?.[1] ?? '0';
+  const folder = sittingKey(s).split('-')[2]!;
 
   // Extra detailed walkthroughs from resources.json (e.g. summer 2019 Q3 on isrageo)
   let extraSolution: { url: string; label: string } | undefined;
@@ -174,6 +174,8 @@ function mapQuestion(s: ExamSitting, q: ExamQuestion): BagrutLink {
     const blog = RESOURCES.find((r) => r.url.includes('isrageo.blogspot.com'));
     if (blog) extraSolution = { url: blog.url, label: 'פתרון מוסבר צעד־אחר־צעד (isrageo)' };
   }
+  const guyai = GUYAI_SITTINGS[sittingKey(s)];
+  if (guyai) extraSolution = { url: `${guyai}#q${q.n}`, label: 'פתרון השאלה (GuyAI, פתוח לכולם)' };
 
   return {
     id: `${s.exam}-${s.year}-${folder}-q${q.n}`,
@@ -186,9 +188,14 @@ function mapQuestion(s: ExamSitting, q: ExamQuestion): BagrutLink {
     topic: q.topic,
     topics,
     skills: q.skills,
-    examUrl: s.url,
+    asks: real.asks,
+    parts: real.parts,
+    outside: real.outside,
+    page: real.page,
+    examUrl: real.paper,
     solutionUrl: sol.url,
     solutionLabel: sol.label,
+    answersUrl: real.answers,
     hasDirectSolution: sol.direct,
     extraSolution,
     lessons,
@@ -202,7 +209,23 @@ export const BAGRUT_LINKS: BagrutLink[] = EXAM_MAP
   .flatMap((s) => s.questions.map((q) => mapQuestion(s, q)))
   .sort((a, b) => (b.year - a.year) || (Number(b.season === 'summer') - Number(a.season === 'summer')) || (a.exam === '572' ? -1 : 1) - (b.exam === '572' ? -1 : 1));
 
+/** Questions with a part outside the 2027 focus go last. */
+const focusFirst = (list: BagrutLink[]) => [...list.filter((q) => !q.outside), ...list.filter((q) => q.outside)];
 export const bagrutForTopic = (topicId: TopicId) => BAGRUT_LINKS.filter((q) => q.topics.includes(topicId));
-export const bagrutForLesson = (lessonId: string) => BAGRUT_LINKS.filter((q) => q.lessons.includes(lessonId));
-export const bagrutForUnit = (unitId: string) => BAGRUT_LINKS.filter((q) => q.units.includes(unitId));
+export const bagrutForLesson = (lessonId: string) => focusFirst(BAGRUT_LINKS.filter((q) => q.lessons.includes(lessonId)));
+
+/** Units about whole questions of the topic rather than one technique. */
+const WHOLE_TOPIC: Record<string, TopicId> = {
+  'complex-sequences/04-exam-strategy/01-recognise': 'complex-sequences',
+  'complex-sequences/04-exam-strategy/05-full-questions': 'complex-sequences',
+};
+/** Questions with a part that uses the unit. The closing "combined" unit of a lesson also gets questions that need two or more of its units. */
+export function bagrutForUnit(unitId: string): BagrutLink[] {
+  const topic = WHOLE_TOPIC[unitId];
+  if (topic) return focusFirst(BAGRUT_LINKS.filter((q) => q.topic === topic));
+  const direct = focusFirst(BAGRUT_LINKS.filter((q) => q.units.includes(unitId)));
+  if (direct.length > 1 || !/combined|exam-/.test(unitId)) return direct;
+  const whole = BAGRUT_LINKS.filter((q) => !direct.includes(q) && q.units.filter((u) => lessonOf(u) === lessonOf(unitId)).length > 1);
+  return [...direct, ...focusFirst(whole)];
+}
 export const solutionForSitting = (s: ExamSitting) => findSolution(s);

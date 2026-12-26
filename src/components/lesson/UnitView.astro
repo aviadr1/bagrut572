@@ -9,6 +9,7 @@ import Level from '../site/Level.astro';
 import UnitList from '../site/UnitList.astro';
 import VideoCard from '../site/VideoCard.astro';
 import BagrutQuestions from '../site/BagrutQuestions.astro';
+import LessonLinks from '../exams/LessonLinks.astro';
 import GuidedLesson from '../interactive/GuidedLesson.astro';
 import Why from '../ideas/Why.astro';
 import { hasGuided } from '../../lib/interactive';
@@ -95,7 +96,8 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
           {practice.length > 1 && <button type="button" class="btn" id="next-ex">לתרגיל הבא</button>}
           {following('practice') && <a class="btn" href={`#${following('practice')!.id}`}>{following('practice')!.next}</a>}
         </p>
-        <BagrutQuestions questions={bagrut} title="שאלות בגרות שמשתמשות בטכניקה הזאת" limit={4} collapsed />
+        <BagrutQuestions questions={bagrut} title="שאלות בגרות אמיתיות על הטכניקה הזאת" limit={4} unit={unit.id} />
+        <LessonLinks lesson={lesson.id} />
       </section>
     )}
 
