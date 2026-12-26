@@ -98,7 +98,8 @@ export const FORMULAS: FormulaGroup[] = [
     f('חזקה ולוגריתם מבטלים זה את זה', R`\log_a(a^b)=b\qquad a^{\log_ax}=x`, 'exp-log/02-logarithmic/02-rules-and-equations', { official, note: R`בפרט $\ln e^x=x$ ו־$e^{\ln x}=x$ עבור $x>0$.` }),
     f('לוגריתם של מכפלה ומנה', R`\log_ax+\log_ay=\log_a(xy)\qquad\log_ax-\log_ay=\log_a\frac xy`, 'exp-log/02-logarithmic/02-rules-and-equations', { official }),
     f('לוגריתם של חזקה', R`\log_a(x^b)=b\log_ax`, 'exp-log/02-logarithmic/02-rules-and-equations', { official, note: R`עבור $x>0$. אם $x$ יכול להיות שלילי: $\ln x^2=2\ln|x|$.` }),
-    f('מעבר בסיס', R`\log_cx=\frac{\log_ax}{\log_ac}\qquad a^x=e^{x\ln a}`, 'exp-log/02-logarithmic/02-rules-and-equations', { note: 'רק הנוסחה השמאלית מופיעה בדף הרשמי.' }),
+    f('מעבר בסיס', R`\log_cx=\frac{\log_ax}{\log_ac}`, 'exp-log/02-logarithmic/02-rules-and-equations', { official }),
+    f('כל חזקה בבסיס e', R`a^x=e^{x\ln a}`, 'exp-log/02-logarithmic/02-rules-and-equations', { keys: 'מעבר בסיס' }),
   ] },
   { id: 'calculus', title: 'נגזרות ואינטגרלים', topic: 'exp-log', items: [
     f('נגזרת של פונקציה מעריכית', R`(e^x)'=e^x\qquad(a^x)'=a^x\ln a`, 'exp-log/01-exponential/02-derivative', { official, note: R`בדף הרשמי מופיעה רק הנוסחה הכללית. עבור $a=e$, $\ln e=1$.` }),

@@ -100,5 +100,23 @@ near('root', sqrt(1 - 9 / 900), .995, .0005); near('b', sqrt(25 - 2.25), 4.77, .
 # tangent of y^2 = 4x at (9/4, 3) as a perpendicular bisector of F and D
 near('fold', V(2, -3) @ V(2.25, 1.5), 0); near('fold x', -2.25 + 0, -9 / 4)
 
+# ---- growth
+near('moore', 2300 * 2 ** 25 / 1e9, 77, .3); near('33 million', 2 ** 25 / 1e6, 33.5, .1); near('sqrt2', sqrt(2), 1.414, .001); near('car', .85 ** 4, .522, .0005)
+t2 = lambda p: log(2) / log(1 + p / 100)
+near('8%', t2(8), 9.01, .005); near('3%', t2(3), 23.4, .06); near('50%', t2(50), 1.71, .005); near('ln 1.02', log(1.02), .0198, .00005)
+near('Tc', .5 ** 4, .0625); near('per hour', .5 ** (1 / 6), .891, .0005); near('cube root', 1.331 ** (1 / 3), 1.1, 1e-9); near('1.1103^3', 1.1103 ** 3, 1.369, .0005); near('50/16', 50 / 2 ** 2, 12.5)
+isa = lambda h: 1013.25 * (1 - .0065 * h / 288.15) ** 5.2559
+near('isa 1000', isa(1000), 899, .5); near('isa 5500', isa(5500), 505, .7); near('q km', 899 / 1013, .887, .0006); near('predicted', 1013 * .887 ** 5.5, 524, .6); near('4%', 524 / 505, 1.04, .003)
+near('ln1.05', log(1.05), .0488, .00005); near('ln.95', -log(.95), .0513, .00005); near('ln1.01', log(1.01), .00995, .00001); near('ln1.5', log(1.5), .405, .0005)
+sec = 1600 * 365.25 * 86400; near('seconds', sec / 1e10, 5.05, .005); near('lambda', log(2) / sec * 1e11, 1.37, .005); near('atoms', 6.02e23 / 226 / 1e21, 2.66, .005); near('curie', log(2) / sec * 6.022e23 / 226 / 1e10, 3.7, .05)
+
+# ---- space
+near('10 sin 60', 10 * sin(radians(60)), 8.66, .001); near('stone', 150 * 2, 300)
+near('giza', 230.3 ** 2 * 146.6 / 3 / 1e6, 2.6, .02); near('7/8', 1 - .5 ** 3, .875); near('corner cut', 18 * 6 / 3 / 216, 1 / 6)
+near('suitcase', sqrt(5025), 70.9, .02); near('side', np.hypot(55, 40), 68, .05); near('closet', np.hypot(2.4, .6), 2.47, .005)
+near('pipes stack', 9 * 8.66 + 10, 88, .1); near('field', .5 * 80 * 50 * sin(radians(40)), 1286, .5)
+near('hill', 100 * sin(radians(65)) / sin(radians(45)), 128, .2); near('elbow cos', -1100 / 2400, -.458, .0005); near('elbow', degrees(acos(-1100 / 2400)), 117, .4); near('too far', (2500 - 6400) / 2400, -1.625)
+near('half volume', .5 ** (1 / 3), .79, .005); near('ice', 6 * 16, 96); near('ice 8', 8 * 6 * 4, 192); near('plane kg', .4 * 50 ** 3, 50000)
+
 
 print(count, 'checks,', len(bad), 'bad'); raise SystemExit(bool(bad))
