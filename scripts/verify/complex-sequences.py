@@ -327,6 +327,24 @@ js = "import('./src/data/exam-map.ts').then(m=>process.stdout.write(JSON.stringi
 M, PT = json.loads(subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], cwd=ROOT, capture_output=True, check=True).stdout.decode("utf8"))
 hit = [(e, q) for e in M for q in e["questions"] if q["topic"] == "complex-sequences"]
 last = max(hit, key=lambda h: (h[0]["year"], h[0]["season"] == "summer"))[0]
+E["1-1 table"] = [round(abs(v)**2) for v in seq(1, 1 + 1j, 5)] == [1, 2, 4, 8, 16] and [deg(v) for v in seq(1, 1 + 1j, 5)] == [0, 45, 90, 135, 180]
+E["1-4 opening"] = close(seq(6 + 8j, (3 + 4j) / 10, 2)[1], -1.4 + 4.8j) and [round(abs(v), 9) for v in seq(6 + 8j, (3 + 4j) / 10, 4)] == [10, 5, 2.5, 1.25] and all(close(3 * abs(v)**2, 12) for v in (2, -2j, 1 + s3 * 1j))
+E["1-5 table"] = [deg(2**n * cis(30 * n + 30)) for n in range(1, 9)] == [60, 90, 120, 150, 180, 210, 240, 270] and close(2**5 * cis(180), -32) and close(2**8 * cis(270), -256j)
+E["2-1 opening"] = close(sum(seq(1, 1 + 1j, 4)), 5j) and close((1 + 1j) * 5j - 5j, -5) and close(abs(s3 * cis(30) - 1), 1)
+E["2-3 table"] = all(close(S(1, .5j, n), v) for n, v in enumerate([1, 1 + .5j, .75 + .5j, .75 + .375j, .8125 + .375j], 1))
+E["2-5 opening"] = seq(2, 1j, 5) == [2, 2j, -2, -2j, 2] and close(PP(2, 1j, 5), -32)
+E["2-6 groups"] = seq(1, 2j, 4) == [1, 2j, -4, -8j] and all(close(S(5 / (1 + q), q, 2), 5) and close(S(5 / (1 + q), q, 4), -15) for q in (2j, -2j)) and close(5 / (1 + 2j), 1 - 2j)
+E["3-1 opening"] = seq(2, 1j, 5) == [2, 2j, -2, -2j, 2] and same(nth(4, 16), seq(2, 1j, 4))
+E["3-2 new"] = close(prod(nth(3, 8)), 8) and close(prod(nth(6, 5 + 1j)), -5 - 1j) and close(sum(v for v in nth(5, (2 * cis(20))**5) if not close(v, 2 * cis(20))), 2 * cis(200))
+E["3-3 opening"] = same(poly(1, 1, 1, 1), [-1, 1j, -1j])
+E["4-2 opening"] = [round(T(2, 2j, n), 9) for n in (1, 2, 3)] == [4, 16, 64] and [round(T(1, 1 + 1j, n), 9) for n in (1, 2, 3)] == [.5, 1, 2]
+E["4-3 opening"] = [round(abs(v)**2, 9) for v in seq(1, 1 + 1j, 4)] == [1, 2, 4, 8]
+E["4-4 opening"] = all(close(abs(p - 2), 1) and close(p * 3j, r) and close(abs(r - 6j), 3) for p, r in ((1, 3j), (3, 9j), (2 + 1j, -3 + 6j)))
+E["1-2 a2"] = close((1 + s3 * 1j) * (s3 + 1j), 4j) and close(2**7 * cis(390), 128 * cis(30))
+E["2-4 unit circle"] = which(-1, lambda n: seq(1, 1j, n)[-1], 12) == [3, 7, 11]
+E["2-6 minus one"] = close(S(3, cis(45), 8), 0) and close(cis(45)**4, -1)
+E["4-1 reading"] = same([q for q in nth(4, -4) if (2j * q).real < -1e-9 and (2j * q).imag > 1e-9], [1 + 1j]) and close(2j * (1 + 1j)**4, -8j) and [n for n in range(1, 12) if real(2j * (1 + 1j)**(n - 1))] == [3, 7, 11] and close(sum(T(2j, 1 + 1j, n) for n in range(1, 7)), 126)
+E["4-5 check"] = close(sum(seq(1 + s3 * 1j, 1 + s3 * 1j, 3)), -9 + 3 * s3 * 1j) and close((-9 + 3 * s3 * 1j) * -7, 63 - 21 * s3 * 1j)
 E["frequency"] = len(M) == 34 and len(hit) == 7 and all(q["n"] == 3 for _, q in hit) and (last["year"], last["season"]) == (2024, "winter") and {e["year"] for e in M} == set(range(2017, 2027)) and len(PT) == 7
 
 run("complex-sequences", A, E)
