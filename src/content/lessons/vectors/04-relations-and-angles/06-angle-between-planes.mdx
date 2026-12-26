@@ -1,0 +1,77 @@
+---
+title: זווית בין שני מישורים
+summary: הזווית בין המישורים היא הזווית בין הנורמלים
+minutes: 7
+level: 3
+technique: קוסינוס בין נורמלים
+goals:
+  - לחשב זווית בין פאות ובין מישורים בגוף
+---
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+export const pyrF = [['A','B','C','D'], ['S','A','B'], ['S','B','C'], ['S','C','D'], ['S','D','A']];
+
+## מתי משתמשים
+
+"חשבו את הזווית בין הפאה $SBC$ לבסיס", "בין המישורים $A'BC$ ו־$AB'C'$".
+
+## הרעיון
+
+סובבו מישור אחד סביב ישר החיתוך. הנורמל שלו מסתובב באותה זווית בדיוק.
+
+<Theorem title="זווית בין מישורים">
+
+$$
+\cos\alpha=\frac{|\underline{n_1}\cdot\underline{n_2}|}{|\underline{n_1}||\underline{n_2}|}
+$$
+
+</Theorem>
+
+<Solid points={{A:[-2,-2,0],B:[2,-2,0],C:[2,2,0],D:[-2,2,0],S:[0,0,4],O:[0,0,0],M:[0,2,0]}} faces={pyrF} shade={[{of:['S','C','D'],color:3}]} segments={[{from:'S',to:'M',color:2},{from:'O',to:'M',color:2,dash:true},{from:'S',to:'O',dash:true,color:1}]} angles={[{at:'M',from:'S',to:'O',label:'α'}]} dots={['O','M']} az={62} alt="פירמידה ישרה והזווית SMO בין הפאה SCD לבסיס" caption="הזווית בין הפאה SCD לבסיס היא גם הזווית SMO." />
+
+<Steps title="השיטה">
+
+1. נורמל לכל מישור. מישור נתון במשוואה: קוראים מהמקדמים.
+2. מישור של פאה: [מוצאים נורמל](/lessons/vectors/03-lines-and-planes/04-plane-equation/) משני כיוונים.
+3. קוסינוס בערך מוחלט.
+
+</Steps>
+
+## דוגמאות
+
+<Example title="פאה ובסיס">
+
+בפירמידה שבציור הבסיס ריבוע שצלעו $4$ והגובה $4$. מצאו את הזווית בין $SCD$ לבסיס.
+
+<Reveal>
+
+$C(2,2,0)$, $D(-2,2,0)$, $S(0,0,4)$. $\overrightarrow{CD}=(-4,0,0)$ ולכן $a=0$. $\overrightarrow{SC}=(2,2,-4)$ ולכן $2b-4c=0$. נורמל: $(0,2,1)$.
+
+$\cos\alpha=\dfrac1{\sqrt5}$, ולכן $\alpha\approx63.4^\circ$. בדיקה: $\tan\angle SMO=\frac42=2$.
+
+</Reveal>
+</Example>
+
+<Example title="שתי פאות שכנות">
+
+באותה פירמידה, מצאו את הזווית בין מישורי הפאות $SBC$ ו־$SCD$.
+
+<Reveal>
+
+מסימטריה הנורמל של $SBC$ הוא $(2,0,1)$: $\cos\alpha=\dfrac{|1|}{5}$, ולכן $\alpha\approx78.5^\circ$.
+
+זו הזווית בין ה**מישורים**. הזווית הדו־מישורית **בתוך** הפירמידה היא המשלימה, $101.5^\circ$.
+
+</Reveal>
+</Example>
+
+<Mistake title="לא קוראים מה נשאל">
+
+"הזווית בין המישורים" היא לכל היותר $90^\circ$. אם שואלים על הזווית הדו־מישורית שבתוך הגוף, בדקו בציור אם היא קהה.
+
+</Mistake>

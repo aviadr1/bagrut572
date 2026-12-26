@@ -1,0 +1,76 @@
+---
+title: זווית בין ישר למישור
+summary: 'כאן מופיע **סינוס**: הנורמל מאונך למישור'
+minutes: 7
+level: 2
+technique: סינוס בין כיוון לנורמל
+goals:
+  - לחשב זווית בין ישר למישור בעזרת הנורמל
+---
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+import SolidAngles from '../../../../components/sims/SolidAngles';
+
+## מתי משתמשים
+
+"חשבו את הזווית בין המקצוע $SC$ לבסיס", "בין האלכסון למישור $BDA'$".
+
+## הרעיון
+
+הזווית היא בין הישר ובין **ההיטל** שלו על המישור. ראו היכן היא מסתתרת בגוף:
+
+<SolidAngles client:visible />
+
+<Theorem title="זווית בין ישר למישור">
+
+$$
+\sin\beta=\frac{|\underline{u}\cdot\underline{n}|}{|\underline{u}||\underline{n}|}
+$$
+
+</Theorem>
+
+למה סינוס? נוסחת הקוסינוס נותנת את הזווית $\gamma$ בין הישר ל**נורמל**. הנורמל מאונך למישור, ולכן $\beta=90^\circ-\gamma$ ו־$\sin\beta=\cos\gamma$.
+
+<Steps title="השיטה">
+
+1. וקטור כיוון של הישר.
+2. נורמל למישור. לבסיס שבמישור $xy$: $(0,0,1)$.
+3. מציבים ולוחצים $\sin^{-1}$.
+
+</Steps>
+
+## דוגמאות
+
+<Example title="מקצוע ובסיס">
+
+בסיס הפירמידה הישרה $SABCD$ הוא ריבוע שצלעו $4$, והגובה $4$. חשבו את הזווית בין $SC$ לבסיס.
+
+<Reveal>
+
+הראשית במרכז הבסיס: $C(2,2,0)$, $S(0,0,4)$, $\overrightarrow{SC}=(2,2,-4)$.
+
+$\sin\beta=\dfrac4{\sqrt{24}}\approx0.816$, ולכן $\beta\approx54.7^\circ$. אותה תוצאה מהמשולש $SOC$: $\tan\beta=\frac{4}{2\sqrt2}$.
+
+</Reveal>
+</Example>
+
+<Example title="ישר ומישור כלליים">
+
+הישר $\underline{x}=(0,1,0)+t(1,-1,0)$ והמישור $x+z-4=0$.
+
+<Reveal>
+
+$\sin\beta=\dfrac{|1|}{\sqrt2\cdot\sqrt2}=\dfrac12$, ולכן $\beta=30^\circ$.
+
+</Reveal>
+</Example>
+
+<Mistake title="קוסינוס במקום סינוס">
+
+בדיקת שפיות: אם הישר מקביל למישור, $\underline{u}\cdot\underline{n}=0$ והזווית חייבת לצאת $0^\circ$. רק סינוס נותן זאת.
+
+</Mistake>

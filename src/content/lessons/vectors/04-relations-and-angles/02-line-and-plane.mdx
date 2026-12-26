@@ -1,0 +1,77 @@
+---
+title: 'ישר ומישור: חיתוך, מקביל או מוכל'
+summary: מציבים את הנקודה הכללית של הישר במשוואת המישור
+minutes: 8
+level: 2
+technique: הצבת ישר במישור
+goals:
+  - למצוא נקודת חיתוך של ישר ומישור
+  - לזהות ישר מקביל וישר מוכל, גם עם פרמטרים
+---
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import PlaneLine3D from '../../../../components/sims/PlaneLine3D';
+
+## מתי משתמשים
+
+כשמבקשים נקודת חיתוך, כשמישור חותך מקצוע, או כשיש פרמטר והישר צריך להיות מקביל למישור או מוכל בו.
+
+## הרעיון
+
+<PlaneLine3D client:visible />
+
+הצבת הישר במישור נותנת משוואה ב־$t$. המקדם של $t$ הוא $\underline{u}\cdot\underline{n}$:
+
+| התוצאה | המצב |
+|---|---|
+| $t$ יחיד ($\underline{u}\cdot\underline{n}\neq0$) | נחתכים בנקודה |
+| $0=0$ | הישר מוכל |
+| $0=$ מספר אחר | הישר מקביל |
+
+הישר **מאונך** למישור כאשר $\underline{u}$ הוא כפולה של $\underline{n}$.
+
+<Steps title="השיטה">
+
+1. כותבים את הנקודה הכללית על הישר.
+2. מציבים במשוואת המישור ומכנסים את $t$.
+3. עם פרמטרים, כותבים שתי שורות: **תנאי הכיוון** $\underline{u}\cdot\underline{n}=0$, ו**תנאי הנקודה**.
+
+</Steps>
+
+## דוגמאות
+
+<Example title="נקודת חיתוך">
+
+$\underline{x}=(3,0,1)+t(1,2,-2)$ והמישור $x+3y+z-9=0$.
+
+<Reveal>
+
+$(3+t)+6t+(1-2t)-9=0$, ולכן $5t=5$ ו־$t=1$.
+
+הנקודה $(4,2,-1)$. בדיקה: $4+6-1=9$.
+
+</Reveal>
+</Example>
+
+<Example title="פרמטרים">
+
+לאילו $a,b$ הישר $\underline{x}=(a,1,2)+t(1,b,-1)$ מוכל במישור $2x-y+3z-9=0$?
+
+<Reveal>
+
+תנאי הכיוון: $2-b-3=0$, ולכן $b=-1$.
+
+תנאי הנקודה: $2a-1+6-9=0$, ולכן $a=2$.
+
+אם $b=-1$ ו־$a\neq2$, הישר מקביל. אם $b\neq-1$, הוא חותך.
+
+</Reveal>
+</Example>
+
+<Mistake title="מאונך לנורמל, לא למישור">
+
+$\underline{u}\cdot\underline{n}=0$ פירושו שהישר **מקביל** למישור או מוכל בו. ישר מאונך למישור הוא ישר ש**מקביל** לנורמל.
+
+</Mistake>

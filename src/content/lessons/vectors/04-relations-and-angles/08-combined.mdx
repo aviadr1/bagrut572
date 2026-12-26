@@ -1,0 +1,56 @@
+---
+title: 'שילוב: מצב הדדי וזוויות בשאלה אחת'
+summary: 'גוף עם מידה נעלמת, זוויות וישר חיתוך, ברמת בגרות'
+minutes: 8
+level: 4
+technique: בחירת הנוסחה לפי סוג האובייקטים
+goals:
+  - לבחור נכון בין סינוס לקוסינוס ובין כיוון לנורמל
+---
+import Example from '../../../../components/lesson/Example.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+export const pyrF = [['A','B','C','D'], ['S','A','B'], ['S','B','C'], ['S','C','D'], ['S','D','A']];
+
+## איך בוחרים נוסחה
+
+| הזווית בין | הווקטורים | פונקציה |
+|---|---|---|
+| ישר וישר | $\underline{u},\underline{v}$ | $\cos$ |
+| מישור ומישור | $\underline{n_1},\underline{n_2}$ | $\cos$ |
+| ישר ומישור | $\underline{u},\underline{n}$ | $\sin$ |
+
+<Example title="פירמידה עם גובה נעלם">
+
+בסיס הפירמידה $SABCD$ הוא מלבן, $SA$ מאונך לבסיס, $AB=2$, $AD=4$. הזווית בין $SB$ לבסיס היא $45^\circ$. $M$ אמצע $SD$.
+
+**א.** מצאו את $SA$. **ב.** מה המצב ההדדי בין $AM$ ל־$SC$? **ג.** מצאו את הזווית בין המישור $ACM$ לבסיס. **ד.** הראו ש־$SB$ מקביל למישור $ACM$.
+
+<Solid points={{A:[0,0,0],B:[2,0,0],C:[2,4,0],D:[0,4,0],S:[0,0,2],M:[0,2,1]}} faces={pyrF} shade={[{of:['A','C','M'],color:3}]} segments={[{from:'A',to:'M',color:3},{from:'M',to:'C',color:3},{from:'A',to:'C',color:3,dash:true},{from:'S',to:'B',color:2}]} dots={['M']} az={50} el={24} alt="פירמידה עם המישור ACM והמקצוע SB" />
+
+<Reveal title="פתרון א, ב">
+
+**א.** ההיטל של $SB$ הוא $AB$, ולכן $SA=AB=2$. שיעורים: $A(0,0,0)$, $B(2,0,0)$, $C(2,4,0)$, $D(0,4,0)$, $S(0,0,2)$, $M(0,2,1)$.
+
+**ב.** $\overrightarrow{AM}=(0,2,1)$, $\overrightarrow{SC}=(2,4,-2)$: לא מקבילים. נשווה: $0=2s$, ולכן $s=0$. אז $2t=0$, אבל $t=2$. אין פתרון, והם מצטלבים.
+
+</Reveal>
+
+<Reveal title="פתרון ג, ד">
+
+**ג.** נורמל ל־$ACM$: $2a+4b=0$, $2b+c=0$. נבחר $b=-1$: $(2,-1,2)$.
+
+$\cos\alpha=\dfrac{2}{3\cdot1}$, ולכן $\alpha\approx48.2^\circ$.
+
+**ד.** $\overrightarrow{SB}=(2,0,-2)$, ו־$(2,0,-2)\cdot(2,-1,2)=0$. המישור $2x-y+2z=0$, ו־$B$ אינה בו כי $4\neq0$. לכן $SB$ מקביל למישור.
+
+</Reveal>
+</Example>
+
+<Mistake title="מקביל או מוכל">
+
+בסעיף ד המכפלה $0$ לבדה אינה מספיקה. בלי לבדוק שנקודה מהישר **אינה** במישור, ההוכחה חסרה.
+
+</Mistake>

@@ -1,0 +1,73 @@
+---
+title: 'אורך לא ידוע: פרמטר מתוך זווית'
+summary: מסמנים גובה או מקצוע ב־$h$, מציבים בנוסחת הזווית ופותרים
+minutes: 8
+level: 3
+technique: משוואה עם מידה נעלמת
+goals:
+  - למצוא מידה של גוף מתוך זווית או מאונכות נתונה
+---
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+export const prismF = [['A','B','C'], ["A'","B'","C'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','A',"A'","C'"]];
+
+## מתי משתמשים
+
+הבסיס ידוע, הגובה לא, ובמקומו נתונה **זווית** או **מאונכות**. זה הסעיף הראשון בשאלות רבות, וכל שאר הסעיפים תלויים בו.
+
+## הרעיון
+
+זווית נתונה היא משוואה אחת. מידה חסרה היא נעלם אחד. לכן מניחים את הגוף בצירים עם $h$, וכותבים את הנתון.
+
+<Solid points={{A:[0,0,0],B:[3,0,0],C:[0,3,0],"A'":[0,0,3],"B'":[3,0,3],"C'":[0,3,3]}} faces={prismF} segments={[{from:'A',to:"A'",label:'h',color:2},{from:"A'",to:'B',color:1},{from:'A',to:"C'",color:3}]} az={40} alt="מנסרה ישרה שגובהה h עם האלכסונים A'B ו-AC'" caption="הגובה h נעלם. הזווית בין A'B ל־AC' נתונה." />
+
+<Steps title="השיטה">
+
+1. מסמנים את המידה החסרה $h>0$ וכותבים שיעורים.
+2. בוחרים את התנאי: מאונכות $\underline{u}\cdot\underline{v}=0$, או נוסחת הזווית.
+3. פותרים. אם נשאר שורש, מעלים בריבוע ובודקים.
+4. פוסלים תשובה שלילית **ומנמקים**: $h$ הוא אורך.
+
+</Steps>
+
+## דוגמאות
+
+<Example title="זווית בין ישרים">
+
+במנסרה ישרה $ABCA'B'C'$: $\angle BAC=90^\circ$, $AB=AC=2$, והזווית בין $A'B$ ל־$AC'$ היא $60^\circ$. מצאו את הגובה.
+
+<Reveal>
+
+$\overrightarrow{A'B}=(2,0,-h)$, $\overrightarrow{AC'}=(0,2,h)$. לכן
+
+$$
+\frac{h^2}{4+h^2}=\frac12\ \Longrightarrow\ h^2=4
+$$
+
+$h>0$, ולכן $h=2$. השורשים במכנה זהים, והמכפלה שלהם היא $4+h^2$.
+
+</Reveal>
+</Example>
+
+<Example title="זווית בין מישור לבסיס">
+
+בפירמידה ישרה שבסיסה ריבוע שצלעו $6$, הזווית בין הפאה $SBC$ לבסיס היא $60^\circ$. מצאו את הגובה.
+
+<Reveal>
+
+הראשית במרכז: $B(3,-3,0)$, $C(3,3,0)$, $S(0,0,h)$. נורמל ל־$SBC$: $b=0$, $3a-ch=0$, למשל $(h,0,3)$.
+
+$\dfrac{3}{\sqrt{h^2+9}}=\dfrac12$, ולכן $h^2+9=36$ ו־$h=3\sqrt3$.
+
+</Reveal>
+</Example>
+
+<Mistake title="לשכוח את הערך המוחלט">
+
+$|k-1|=2$ נותן **שני** ערכים. רק נתון נוסף ($k>0$, נקודה על המקצוע) מאפשר לפסול אחד מהם.
+
+</Mistake>

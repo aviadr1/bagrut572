@@ -352,4 +352,57 @@ c.ok("U34", V(3, 1, 4).dot(V(2, 0, -1)) == 2); c.ok("U35", dirs(V(1, -1, 2), (1,
 c.ok("U36 par", dirs(V(3, -1, -1), (1, 1, 2), (1, 3, 0)) and V(3, -1, -1).dot(V(1, 0, 1)) == 2 == V(3, -1, -1).dot(V(2, 3, 1)))
 c.ok("U36 box", dirs(V(1, 1, -3), (-3, 3, 0), (3, 3, 2))); c.close("U37 BC'", (V(2, 2 * sqrt(3), 3) - V(5, 0, 0)).norm(), sqrt(30))
 # ========== end 3 ==========
+# ========== lesson 4 units ==========
+L_ = lambda P, d, x_: V(*P) + x_ * V(*d)
+def meet(P, d, Q, e): return F_(L_(P, d, t) - L_(Q, e, s), t, s)
+relp = lambda P, d, n, e: ((d.dot(n) == 0 and P.dot(n) + e == 0), (d.dot(n) == 0 and P.dot(n) + e != 0), (d.dot(n) != 0 and not par(d, n)), par(d, n))
+# 41
+c.num(4101, L_((0, 1, 2), (1, 1, -1), meet((0, 1, 2), (1, 1, -1), (0, 5, -4), (1, -1, 2))[t])[1])
+c.choice(4102, 0, rel(V(1, 0, 0), V(2, 1, -1), V(0, 1, 2), V(-4, -2, 2))); c.num(4103, F_(L_((1, 1, 0), (1, 0, 2), t) - V(2, 0, k) - s * V(0, 1, 1), t, s, k)[k])
+c.choice(4104, 0, rel(O3, V(2, R(3, 2), 4), V(2, 0, 0), V(-2, 3, 4))); c.choice(4151, 0, [False, True, False, False])
+c.num(4152, F_(L_((1, 2, 3), (1, 1, 0), t) - V(3, k, 3), t, k)[k]); c.num(4153, meet((0, 0, 1), (1, 2, 0), (3, 0, 1), (0, 1, 0))[t])
+q4 = rel(O3, u, u + v, w); c.choice(4154, 0, [q4[0], q4[2], q4[3], q4[1]])
+# 42
+c.num(4201, solve(L_((2, 1, 0), (1, 1, 1), t).dot(V(1, 2, -1)) - 8, t)[0]); c.choice(4202, 0, relp(V(1, 2, 0), V(2, -1, 3), V(1, 2, 0), -4))
+c.num(4203, solve(sum(Cc(V(0, 0, 6), V(4, 0, 0), t)) - 5, t)[0]); c.choice(4251, 0, [par(V(*o), V(2, -1, 3)) for o in ((-4, 2, -6), (1, 2, 0), (2, 1, 3), (2, -1, -5))])
+c.num(4252, solve(V(1, k, 2).dot(V(2, 3, -4)), k)[0]); assert V(2, -1, 0).dot(V(1, 2, 1)) == 0; c.num(4253, -4); c.choice(4254, 0, [False, False, False, True])
+# 43
+def rpl(p_, q_):
+    a_, b_ = M(p_), M(q_); r3 = M.hstack(a_[:3, 0], b_[:3, 0]).rank(); r4 = M.hstack(a_, b_).rank()
+    return [r4 == 1, r3 == 1 and r4 == 2, r3 == 2, r3 == 2 and a_[:3, 0].dot(b_[:3, 0]) == 0]
+c.choice(4301, 0, rpl([2, -4, 6, -2], [-1, 2, -3, 1])); x, y, z = symbols("x y z"); c.num(4302, solve([x + y - 5, x - y + 1], [x, y])[y])
+c.num(4303, solve(2 * 2 - k, k)[0]); c.ok("4303 distinct", rpl([1, 2, -1, 3], [2, 4, -2, 5])[1]); assert rpl([1, -2, 2, -1], [3, -6, 6, -3])[0]; c.num(4304, -5)
+c.num(4305, max(solve(k**2 - 3 + 2, k))); c.choice(4351, 0, [False, False, True, False]); assert rpl([1, 2, 3, 0], [2, 4, 6, -1])[1]; c.num(4352, 6)
+c.choice(4353, 0, [dirs(V(*o), (0, 0, 1), (1, 1, 0)) for o in ((1, 1, 0), (1, -1, 0), (0, 0, 1), (1, 1, 1))])
+c.choice(4354, 0, [rpl([1, -2, 1, -3], o)[1] for o in ([1, 2, 1, -3], [2, -4, 2, -6], [2, -4, 1, -3], [2, -4, 2, -3])])
+# 44
+c.num(4401, aang(V(1, 0, 1), V(0, 1, 1))); c.num(4402, aang(V(1, 2, 2), V(4, 0, -3))); c.num(4403, aang(V(3, 4, 12), V(-3, 4, 0))); c.num(4404, aang(V(1, 1, 2), V(0, 2, 0)))
+c.num(4451, 180 - 130); c.num(4452, aang(V(1, 1, 0), u)); c.num(4453, aang(u - w, v + w))
+# 45
+c.num(4501, sang(V(0, 1, 1), w)); c.num(4502, sang(V(3, 4, 12), w)); c.num(4503, sang(V(1, 0, 2), P3(V(1, 0, 0), V(0, 2, 0), V(0, 0, 2))))
+c.num(4504, sang(V(sqrt(3), 1, 2), P3(O3, V(0, 2, 0), V(0, 0, 2)))); c.choice(4551, 0, [False, True, False, False]); c.num(4552, sang(V(0, 1, 1), V(1, 0, 1))); c.num(4553, 65)
+# 46
+c.num(4601, aang(V(1, 1, 0), u)); c.num(4602, aang(V(2, -1, 2), V(1, 2, 2))); c.num(4603, aang(P3(V(3, 0, 0), V(0, 4, 0), V(0, 0, 2)), w))
+c.num(4604, aang(P3(V(2, -2, 0), V(2, 2, 0), V(0, 0, 3)), w)); c.num(4651, 70); c.num(4652, aang(u, v + w)); c.num(4653, 105)
+# 47
+pos = lambda expr: [x_ for x_ in solve(expr, a) if x_ > 0][0]   # positive root in the unknown length a
+c.num(4701, pos(2 * a**2 - (8 + a**2))); c.close("4701", sang(V(2, 2, 2 * sqrt(2)), w), 45); c.num(4702, pos(V(3, 5, a).dot(V(-3, 5, -a))))
+h0 = pos(4 * a**2 - 3 * (R(10, 4) + a**2)); c.num(4703, h0); c.close("4703", sang(V(R(1, 2), R(3, 2), -h0), w), 60)
+c.num(4704, 3); c.close("4704", cos_ := sp.cos(sp.rad(aang(P3(V(0, 0, 3), V(1, -1, 0), V(1, 1, 0)), P3(V(0, 0, 3), V(1, 1, 0), V(-1, 1, 0))))), .1)
+c.num(4751, 4); c.num(4752, pos(V(1, a, 0).dot(V(-4, a, 0)))); c.num(4753, 1); c.close("4753", aang(V(1, 0, 1), w), 45)
+# 48
+B_, C_, D_, S_ = V(2, 0, 0), V(2, 1, 0), V(0, 1, 0), V(0, 0, 2); n = scaled(P3(S_, B_, D_), 0, 1); q4 = rel(O3, (S_ + B_) / 2, S_, C_ - S_); pp = (S_ + B_).dot(C_ - S_) == 0
+c.num(4801, sang(C_ - S_, w), n[1], aang(n, w), None); c.choice(4801, 3, [q4[2] and pp, q4[3] and not pp, q4[3] and pp, q4[0]])
+n = scaled(V(1, 0, 1).cross(V(1, 1, -1)), 0, 1); c.num(4802, F_(L_((1, 2, 0), (1, 0, 1), t) - V(k, 1, 3) - s * V(1, 1, -1), t, s, k)[k], -n.dot(V(1, 2, 0)), sang(V(1, 0, 1), V(1, 1, -2)), scaled(n.cross(V(1, 1, -2)), 0, 5)[2])
+A_, B_, C_, up = V(0, sqrt(3), 0), V(1, 0, 0), V(-1, 0, 0), V(0, 0, 3); c.close("4803 60", aang(P3(A_ + up, B_, C_), w), 60)
+c.num(4803, sqrt(3) * sp.tan(pi / 3), aang(B_ + up - A_, C_ + up - B_), sang(B_ + up - A_, v))
+c.choice(4851, 0, relp(V(1, 1, 0), V(1, 1, 0), V(1, -1, 1), 0)); c.num(4852, sang(w, V(1, 1, sqrt(2)))); c.num(4853, solve(V(1, k, 1).dot(V(2, -1, 4)), k)[0])
+# worked examples
+c.ok("U41 skew", rel(V(1, 1, 0), V(1, 2, 1), V(4, 1, 5), V(-1, 4, -1))[3]); c.ok("U43 line", dirs(V(-1, 1, 1), (1, -1, 2), (2, 1, 1)) and rpl([2, -6, -4, 6], [1, -3, -2, 3])[0])
+c.close("U44 box", aang(V(3, 0, -4), V(0, 4, 4)), 55.6, .05); c.close("U45", sang(V(1, -1, 0), V(1, 0, 1)), 30)
+c.close("U46", aang(P3(V(0, 0, 4), V(2, 2, 0), V(-2, 2, 0)), w), 63.4, .05); c.close("U47 prism", aang(V(2, 0, -2), V(0, 2, 2)), 60)
+c.close("U47 pyr", aang(P3(V(0, 0, 3 * sqrt(3)), V(3, -3, 0), V(3, 3, 0)), w), 60)
+A_, B_, C_, D_, S_ = O3, V(2, 0, 0), V(2, 4, 0), V(0, 4, 0), V(0, 0, 2); M_ = (S_ + D_) / 2; n = P3(A_, C_, M_)
+c.ok("U48", rel(A_, M_, S_, C_ - S_)[3] and par(n, V(2, -1, 2)) and (B_ - S_).dot(n) == 0 and B_.dot(n) != 0); c.close("U48 angle", aang(n, w), 48.2, .05)
+# ========== end 4 ==========
 c.done()
