@@ -76,3 +76,47 @@ assert 210 * 5 - 90 == 960 and every(real(120, 210), 16) == [3, 9, 15] and 210 *
 assert first(lambda n: 210 * (n - 1) % 360 == 0, start=2) == 13 and 2 ** 12 == 4096
 t = [geo(a1, q, n) for n in range(1, 8)]; assert isclose(tri(t[0], t[1]), 2) and isclose(tri(t[4], t[5]), 512)
 print('01-spirals ok')
+
+def S(a, q, n): return sum(geo(a, q, k) for k in range(1, n + 1))
+def P(a, q, n):
+    p = 1
+    for k in range(1, n + 1): p *= geo(a, q, k)
+    return p
+# ---------- 02-sums/01-finite-sum
+a, q = 2, -1 + 1j; assert [geo(a, q, n) for n in range(1, 5)] == [2, -2 + 2j, -4j, 4 + 4j]; same(S(a, q, 3), -2j); same(S(a, q, 4), 4 + 2j); same(q ** 4, -4); same(-10 * (-2 - 1j) / 5, 4 + 2j); assert 4 * 135 == 540
+same(cis(2, 60) - 1, s3 * 1j); q = -1 - 1j; same(S(1, q, 8), -6 + 3j); same(q ** 8, 16); assert arg(q) == 225 and 8 * 225 == 5 * 360; same(16 / (q - 1), -6.4 + 3.2j); same(15 * (-2 - 1j) / 5, -6 - 3j)
+q = -3j; same(S(1, q, 4), -8 + 24j); same(q ** 4, 81); same(80 * (1 + 3j) / 10, 8 + 24j); assert 4 * 270 == 1080
+# ---------- 02-zero-sum
+zero = lambda t, n: abs(S(1, cis(1, t), n)) < 1e-9
+assert zero(20, 18) and [t for t in range(0, 181, 15) if zero(t, 8)] == [45, 90, 135, 180] and S(1, 1, 8) == 8
+assert sum(zero(36 * k, 10) for k in range(10)) == 9 and [36 * k for k in range(10) if zero(36 * k, 10) and not zero(36 * k, 5) and not zero(36 * k, 2) and 90 <= 36 * k <= 180] == [108]
+assert zero(144, 5) and zero(72, 5) and zero(180, 2) and zero(80, 9) and 9 * 80 == 720
+a, q = 2 - 1j, cis(1, 72); same(S(a, q, 30), 0); same(S(a, q, 21), a); same(S(a, q, 12), a + a * q); same(S(a, q, 99), -geo(a, q, 5))
+# ---------- 03-infinite-sum
+a, q = 13, 2j / 3; same(S(a, q, 200), 9 + 6j); same(39 * (3 + 2j) / 13, 9 + 6j); same(round(S(a, q, 5).real, 1) + 1j * round(S(a, q, 5).imag, 1), 9.8 + 4.8j); assert round(abs(geo(a, q, 6)), 1) == 1.7 and round(abs(geo(a, q, 7)), 1) == 1.1
+assert isclose(abs(-0.8 + 0.7j) ** 2, 1.13) and round(sqrt(1.13), 2) == 1.06
+same(1 / (1 + 0.5j), 0.8 - 0.4j); same(S(1, 0.2 + 0.4j, 200), 1 + 0.5j)
+q = 0.6 - 0.3j; same(S(4 + 3j, q, 300), 10); assert isclose(abs(q) ** 2, 0.45)
+q = -1j / 3; same(S(1, q, 100), (9 - 3j) / 10); same(geo(1, q, 3), -1 / 9); same(geo(1, q, 4), 1j / 27); same(1 / (1 + 1 / 9), 0.9)
+same(1 - cis(1, 60), cis(1, -60)); same(1 / (1 - cis(1, 60)), cis(1, 60))
+# ---------- 04-find-n
+q = s3 + 1j; same(q, cis(2, 30)); same(geo(1, q, 7), -64)
+assert arg(geo(1, cis(1.2, 45), 6)) == 225
+assert [n for n in range(1, 80) if abs(geo(1, cis(1, 50), n) - cis(1, 200)) < 1e-9] == [5, 41, 77]
+a, q = 5, -1 + 1j; assert [n for n in range(1, 40) if abs(S(a, q, n) - (10 - 15j)) < 1e-9] == [6]; same((10 - 15j) / 5, 2 - 3j); same(1 + (2 - 3j) * (-2 + 1j), 8j); same(q ** 6, 8j); assert 6 * 135 == 810 and 810 % 360 == 90
+a, q = 3, 1 - 1j; assert [n for n in range(1, 40) if abs(S(a, q, n) - 45j) < 1e-9] == [8]; same(q ** 8, 16); assert 8 * 315 == 7 * 360
+same(geo(2, 1 + 1j, 9), 32); assert not [n for n in range(1, 60) if abs(geo(2, 1 + 1j, n) + 32) < 1e-6]
+# ---------- 05-product
+q = cis(2, 30) ** 0.5; same(geo(cis(1, 10), q, 3), cis(2, 40)); same(geo(cis(1, 10), q, 5), cis(4, 70)); same(cis(1, 10) * cis(4, 70), cis(2, 40) ** 2)
+for q in (2j, cis(1.3, 77), -0.4 + 1j): same(P((1 + 1j) / q ** 2, q, 5), -4 - 4j)
+same((1 + 1j) ** 4, -4); a, q = 1 - 1j, cis(s2, 30); same(P(a, q, 4), 32); same(a ** 4, -4); same(q ** 6, -8); assert sum(range(7)) == 21 and sum(range(8)) == 28 and sum(range(6)) == 15
+a, q = 1.3 - 0.7j, cis(1.2, 40); t = lambda n: geo(a, q, n); same(t(1) * t(9), t(5) ** 2); same(t(2) * t(3) * t(4), t(3) ** 3); same(P(a, q, 7), t(4) ** 7); same(t(2) * t(4), t(1) * t(5))
+same(P(2, 1j, 6), -64j); same(P(2, 1j, 4), -16); same(2 * 1j ** 15, -2j)
+# ---------- 06-combined
+g1, g2 = 8 + 4j, -2 - 1j; same(g2 / g1, -0.25); sols = [(q, g1 / (1 + q)) for q in roots(g2 / g1 + 0j, 2)]
+for q, a in sols: same(a + a * q, g1); same(geo(a, q, 3) + geo(a, q, 4), g2); assert isclose(abs(a), 8) and isclose(abs(geo(a, q, 3)), 2)
+q, a = next(s for s in sols if s[0].imag > 0); same(q, 0.5j); same(a, 8); same(next(s for s in sols if s[0].imag < 0)[1], (24 + 32j) / 5)
+T = a / (1 - q); same(T, (32 + 16j) / 5); same(S(a, q, 200), T); same(S(a, q, 4), 6 + 3j); same(g1 * (1 + q ** 4), 8.5 + 4.25j); assert isclose(abs(T), 16 * sqrt(5) / 5) and round(abs(T), 2) == 7.16
+assert first(lambda n: abs(T - S(a, q, n)) < 0.01) == 10
+b, p = 1.1 - 0.3j, 0.5 + 0.6j; same(S(b, p, 6) / S(b, p, 3), 1 + p ** 3); same(S(b, p, 4) / S(b, p, 2), 1 + p ** 2); same(b / (1 - p) - S(b, p, 5), p ** 5 * b / (1 - p))
+print('02-sums ok')

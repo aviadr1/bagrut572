@@ -31,3 +31,8 @@ export function sums(a: Cis, q: Cis, n: number): XY[] {
   return out;
 }
 export const deg = (v: number) => `${v}^\\circ`;
+/** The walk S_0, S_1, ..., S_n as arrows; the last point is marked. */
+export function walk(a: Cis, q: Cis, n: number, { end = true, color = 'a' as Color, label = '' } = {}): Mark[] {
+  const p = sums(a, q, n);
+  return [...p.slice(1).map((b, k): Mark => ({ m: 'arrow', a: p[k], b, color, width: 2 })), { m: 'dot', at: [0, 0], color: 'fg', r: 4 }, ...(end && n ? [{ m: 'dot', at: p[n], color: 'b', r: 5, ...(label ? { label } : {}) } as Mark] : [])];
+}
