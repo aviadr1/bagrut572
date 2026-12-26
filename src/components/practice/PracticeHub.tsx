@@ -1,0 +1,166 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { TOPICS, type TopicId } from '../../data/curriculum';
+import { EXERCISES } from '../../data/exercises';
+import type { Exercise } from '../../data/types';
+import { filterExercises, NO_FILTERS, parseQuery, progressByTopic, smartSet, toQuery, type Filters, type Level, type Query, type StatusFilter } from '../../lib/practice';
+import { exportProgress, getResults, importProgress, onProgressChange, resetProgress, type Results } from '../../lib/progress';
+import ExerciseCard from './ExerciseCard';
+import './PracticeHub.css';
+
+const PAGE = 10;
+const LEVELS: [Level, string][] = [[1, 'חימום'], [2, 'רגיל'], [3, 'מאתגר'], [4, 'רמת בגרות']];
+const STATUSES: [StatusFilter, string][] = [['new', 'חדש'], ['wrong', 'טעיתי או לא סיימתי'], ['solved', 'נפתר']];
+const count = (n: number) => (n === 1 ? 'תרגיל אחד' : `${n} תרגילים`);
+const byId = new Map(EXERCISES.map((e) => [e.id, e]));
+
+/** lessonTitles: lesson id to its Hebrew title, from the content collection. */
+export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<string, string> }) {
+  const [query, setQuery] = useState<Query>({ ...NO_FILTERS, set: null });
+  // The list is fixed when the filters change, so a card does not disappear the moment it is solved.
+  const [list, setList] = useState<Exercise[]>(EXERCISES);
+  const [shown, setShown] = useState(PAGE);
+  const [results, setResults] = useState<Results>({});
+  const [size, setSize] = useState(6);
+  const listHead = useRef<HTMLHeadingElement>(null);
+  const cards = useRef<HTMLDivElement>(null);
+
+  const show = (q: Query) => {
+    setQuery(q);
+    setList(q.set ? q.set.map((id) => byId.get(id)!) : filterExercises(EXERCISES, q, getResults()));
+    setShown(q.set ? q.set.length : PAGE);
+  };
+  useEffect(() => {
+    const fromUrl = () => show(parseQuery(location.search, EXERCISES));
+    const refresh = () => setResults(getResults());
+    fromUrl(); refresh();
+    addEventListener('popstate', fromUrl);
+    const off = onProgressChange(refresh);
+    return () => { removeEventListener('popstate', fromUrl); off(); };
+  }, []);
+
+  const go = (q: Query) => { show(q); history.pushState(null, '', location.pathname + toQuery(q)); };
+  const setFilter = (change: Partial<Filters>) => go({ ...query, ...change, set: null });
+  const build = () => {
+    const pool = query.topic ? EXERCISES.filter((e) => e.topic === query.topic) : EXERCISES;
+    go({ ...NO_FILTERS, topic: query.topic, set: smartSet(pool, getResults(), size).map((e) => e.id) });
+    requestAnimationFrame(() => listHead.current?.focus());
+  };
+  const more = () => {
+    const from = shown;
+    setShown(from + PAGE);
+    requestAnimationFrame(() => (cards.current?.children[from]?.querySelector('h3') as HTMLElement | null)?.scrollIntoView({ block: 'center' }));
+  };
+
+  const topics = useMemo(() => progressByTopic(EXERCISES, results), [results]);
+  const total = EXERCISES.length, solved = topics.reduce((s, t) => s + t.solved, 0);
+  const topic = TOPICS.find((t) => t.id === query.topic);
+  const filtered = query.topic || query.level || query.status;
+  const inSet = query.set ? list.filter((e) => filterExercises([e], { ...NO_FILTERS, status: 'solved' }, results).length).length : 0;
+
+  return (
+    <div className="hub">
+      <section className="hub-smart" aria-labelledby="hub-smart">
+        <h2 id="hub-smart">תרגול חכם</h2>
+        <p>נרכיב לכם סט קצר: קודם תרגילים שטעיתם בהם, אחר כך חדשים מהשיעורים שבהם היו טעויות. לסדרות ולמרוכבים יש משקל כפול.</p>
+        <div className="hub-row">
+          <label className="field"><span>מספר תרגילים</span>
+            <select value={size} onChange={(e) => setSize(Number(e.target.value))}>{[5, 6, 7, 8, 9, 10].map((n) => <option key={n}>{n}</option>)}</select>
+          </label>
+          <button type="button" className="btn btn-primary" onClick={build}>{query.set ? 'סט חדש' : 'הרכבת סט'}{topic ? ` ב${topic.title}` : ''}</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="hub-progress">
+        <h2 id="hub-progress">ההתקדמות שלכם</h2>
+        <p>{solved === 0 ? `באתר ${count(total)}. כאן תראו כמה פתרתם בכל נושא.` : <>פתרתם <strong>{solved}</strong> מתוך {total}.</>}</p>
+        <ul className="hub-topics">
+          {topics.filter((t) => t.total > 0).map((t) => (
+            <li key={t.id}>
+              <button type="button" className="hub-topic" aria-pressed={query.topic === t.id} onClick={() => setFilter({ topic: query.topic === t.id ? null : t.id, lesson: null })}>
+                <span className="hub-topic-name">{t.title}</span>
+                <span className="num hub-topic-count">{t.solved} מתוך {t.total}{t.open > 0 && <span className="hub-open">{t.open} להשלמה</span>}</span>
+                <span className="hub-bar" aria-hidden="true"><span className="hub-bar-solved" style={{ inlineSize: `${(100 * t.solved) / t.total}%` }} /><span className="hub-bar-open" style={{ inlineSize: `${(100 * t.open) / t.total}%` }} /></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <Backup hasProgress={Object.keys(results).length > 0} onReset={() => show(query)} />
+      </section>
+
+      <section aria-labelledby="hub-list">
+        <h2 id="hub-list" ref={listHead} tabIndex={-1}>{query.set ? 'הסט שלכם' : 'כל התרגילים'}</h2>
+        {query.set ? (
+          <p className="hub-row">
+            <span role="status">נפתרו {inSet} מתוך {list.length}.</span>
+            <button type="button" className="btn btn-quiet" onClick={() => go({ ...NO_FILTERS, topic: query.topic, set: null })}>חזרה לכל התרגילים</button>
+          </p>
+        ) : (
+          <div className="hub-filters">
+            <div className="hub-row">
+              <label className="field"><span>נושא</span>
+                <select value={query.topic ?? ''} onChange={(e) => setFilter({ topic: (e.target.value || null) as TopicId | null, lesson: null })}>
+                  <option value="">כל הנושאים</option>{TOPICS.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}
+                </select>
+              </label>
+              {topic && <label className="field"><span>שיעור</span>
+                <select value={query.lesson ?? ''} onChange={(e) => setFilter({ lesson: e.target.value || null })}>
+                  <option value="">כל השיעורים</option>{topic.lessons.map((l) => <option key={l} value={l}>{lessonTitles[l] ?? l}</option>)}
+                </select>
+              </label>}
+            </div>
+            <Chips label="רמה" options={LEVELS} value={query.level} onPick={(level) => setFilter({ level })} />
+            <Chips label="מצב" options={STATUSES} value={query.status} onPick={(status) => setFilter({ status })} />
+            <p className="hub-row"><span role="status">{list.length ? `נמצאו ${count(list.length)}.` : 'אין תרגילים שמתאימים לבחירה.'}</span>
+              {filtered && <button type="button" className="btn btn-quiet" onClick={() => go({ ...NO_FILTERS, set: null })}>ניקוי הסינון</button>}</p>
+          </div>
+        )}
+        <div ref={cards}>{list.slice(0, shown).map((e) => <ExerciseCard key={e.id} exercise={e} />)}</div>
+        {shown < list.length && <p className="hub-more"><button type="button" className="btn" onClick={more}>עוד {Math.min(PAGE, list.length - shown)} תרגילים</button><span className="muted num">מוצגים {shown} מתוך {list.length}</span></p>}
+      </section>
+    </div>
+  );
+}
+
+function Chips<T extends string | number>({ label, options, value, onPick }: { label: string; options: [T, string][]; value: T | null; onPick: (v: T | null) => void }) {
+  return (
+    <div className="hub-chips" role="group" aria-label={label}>
+      <span className="hub-chips-label" aria-hidden="true">{label}</span>
+      {options.map(([v, text]) => <button key={v} type="button" className="chip" aria-pressed={value === v} onClick={() => onPick(value === v ? null : v)}>{text}</button>)}
+    </div>
+  );
+}
+
+function Backup({ hasProgress, onReset }: { hasProgress: boolean; onReset: () => void }) {
+  const [message, setMessage] = useState('');
+  const [asking, setAsking] = useState(false);
+  const file = useRef<HTMLInputElement>(null);
+  const save = () => {
+    const url = URL.createObjectURL(new Blob([exportProgress()], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'bagrut572-progress.json'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setMessage('הקובץ נשמר במכשיר.');
+  };
+  const load = async (f: File | undefined) => {
+    if (!f) return;
+    const ok = await f.text().then(importProgress, () => false);
+    setMessage(ok ? 'ההתקדמות נטענה ומוזגה עם מה שכבר היה כאן.' : 'זה לא קובץ התקדמות של האתר. שום דבר לא השתנה.');
+    if (ok) onReset();
+  };
+  return (
+    <details className="hub-backup">
+      <summary>גיבוי, העברה למכשיר אחר ואיפוס</summary>
+      <p>ההתקדמות נשמרת רק בדפדפן הזה. כדי להמשיך במכשיר אחר, שמרו קובץ וטענו אותו שם.</p>
+      <div className="hub-row">
+        <button type="button" className="btn" disabled={!hasProgress} onClick={save}>שמירה לקובץ</button>
+        <button type="button" className="btn" onClick={() => file.current?.click()}>טעינה מקובץ</button>
+        <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { void load(e.target.files?.[0]); e.target.value = ''; }} />
+        {asking ? <>
+          <button type="button" className="btn hub-danger" onClick={() => { resetProgress(); setAsking(false); setMessage('ההתקדמות אופסה.'); onReset(); }}>כן, למחוק הכול</button>
+          <button type="button" className="btn btn-quiet" onClick={() => setAsking(false)}>ביטול</button>
+        </> : <button type="button" className="btn btn-quiet" onClick={() => setAsking(true)}>איפוס</button>}
+      </div>
+      <p role="status">{asking ? 'האיפוס מוחק את כל התוצאות ואת סימוני השיעורים. אין דרך לשחזר בלי קובץ גיבוי.' : message}</p>
+    </details>
+  );
+}

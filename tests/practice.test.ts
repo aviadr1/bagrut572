@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest';
+import type { TopicId } from '../src/data/curriculum';
+import type { Exercise } from '../src/data/types';
+import { filterExercises, NO_FILTERS, parseQuery, progressByTopic, smartSet, toQuery } from '../src/lib/practice';
+
+const ex = (id: string, topic: TopicId, lesson: string, level: Exercise['level'], parts = 1): Exercise =>
+  ({ id, topic, lesson, level, title: id, parts: Array.from({ length: parts }, () => ({ prompt: 'p', answer: { kind: 'number', value: 1, display: '1' }, solution: ['s'] })) });
+const r = (correct: boolean, tries = 1) => ({ correct, tries, at: 1 });
+const all = [
+  ex('c1', 'complex', 'complex/01-algebraic-form', 1), ex('c2', 'complex', 'complex/01-algebraic-form', 3, 2), ex('c3', 'complex', 'complex/05-roots', 3),
+  ex('v1', 'vectors', 'vectors/02-dot-product', 3), ex('v2', 'vectors', 'vectors/02-dot-product', 1),
+];
+const ids = (l: Exercise[]) => l.map((e) => e.id);
+
+describe('practice', () => {
+  it('filters by topic, lesson, level and status', () => {
+    const results = { c1: { 0: r(true) }, c2: { 0: r(true) }, v1: { 0: r(false) } };
+    expect(ids(filterExercises(all, { ...NO_FILTERS, topic: 'complex', level: 3 }, {}))).toEqual(['c2', 'c3']);
+    expect(ids(filterExercises(all, { ...NO_FILTERS, lesson: 'vectors/02-dot-product' }, {}))).toEqual(['v1', 'v2']);
+    expect(ids(filterExercises(all, { ...NO_FILTERS, status: 'solved' }, results))).toEqual(['c1']);
+    expect(ids(filterExercises(all, { ...NO_FILTERS, status: 'wrong' }, results))).toEqual(['c2', 'v1']);
+    expect(ids(filterExercises(all, { ...NO_FILTERS, status: 'new' }, results))).toEqual(['c3', 'v2']);
+    expect(progressByTopic(all, results).find((t) => t.id === 'complex')).toMatchObject({ total: 3, solved: 1, open: 1 });
+  });
+  it('reads and writes deep links', () => {
+    expect(parseQuery('?topic=complex&level=3', all)).toEqual({ topic: 'complex', lesson: null, level: 3, status: null, set: null });
+    expect(parseQuery('?lesson=vectors/02-dot-product', all).topic).toBe('vectors');
+    expect(parseQuery('?topic=nope&level=9&status=x&lesson=a&set=zzz', all)).toEqual({ ...NO_FILTERS, set: null });
+    for (const q of ['?topic=complex&level=3', '?set=c1,v2', '?topic=vectors&lesson=vectors/02-dot-product&status=new']) expect(toQuery(parseQuery(q, all))).toBe(q);
+  });
+  it('builds a set of the requested size without repeats, easy to hard', () => {
+    const set = smartSet(all, {}, 4);
+    expect(new Set(set).size).toBe(4);
+    expect(set.map((e) => e.level)).toEqual([...set.map((e) => e.level)].sort());
+    expect(smartSet(all, {}, 10)).toHaveLength(5);
+    expect(smartSet([], {}, 5)).toEqual([]);
+  });
+  it('prefers mistakes over solved exercises, and the emphasis topics', () => {
+    let seed = 1; const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const many = Array.from({ length: 40 }, (_, i) => ex(`${i % 2 ? 'c' : 'v'}${i}`, i % 2 ? 'complex' : 'vectors', `l${i}`, 1));
+    let complex = 0, wrong = 0, solved = 0;
+    const results = { v0: { 0: r(false) }, v2: { 0: r(true) } };
+    for (let i = 0; i < 400; i++) {
+      const set = smartSet(many, results, 6, random);
+      complex += set.filter((e) => e.topic === 'complex').length;
+      if (set.some((e) => e.id === 'v0')) wrong++;
+      if (set.some((e) => e.id === 'v2')) solved++;
+    }
+    expect(complex / 2400).toBeGreaterThan(0.58);
+    expect(wrong).toBeGreaterThan(solved * 4);
+  });
+});
