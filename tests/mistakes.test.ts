@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { answerInDeck, sortMistakes, type MistakesStore } from '../src/components/practice/MistakesDeck';
+import { answerInDeck, pickWarmupExercises, sortMistakes, type MistakesStore } from '../src/components/practice/MistakesDeck';
 import { EXERCISES } from '../src/data/exercises';
+import { saveGuided } from '../src/lib/interactive-progress';
 import * as P from '../src/lib/progress';
 
 const single = EXERCISES.find((e) => e.parts.length === 1)!;
@@ -74,5 +75,28 @@ describe('closing a mistake', () => {
     practise(single.id, 0, false); practise(single.id, 0, true);
     expect(list().openItems).toMatchObject([{ streak: 0 }]);
     expect(inDeck(single, 0, true).rec.streak).toBe(1);
+  });
+});
+
+describe('the warm-up', () => {
+  const pick = () => pickWarmupExercises(EXERCISES, P.getStore(), P.getGuidedAll());
+  const unitOf = (topic: string) => EXERCISES.find((e) => e.topic === topic && e.unit && e.use !== 'quiz')!.unit!;
+  it('is empty without history', () => expect(pick()).toEqual([]));
+  it('uses only units the student has worked on', () => {
+    P.setLessonDone(unitOf('vectors'), true);
+    expect(pick().length).toBeGreaterThan(0);
+    expect(new Set(pick().map((e) => e.unit))).toEqual(new Set([unitOf('vectors')]));
+  });
+  it('takes one from each topic, the latest first', () => {
+    for (const t of ['growth', 'analytic', 'space']) { vi.advanceTimersByTime(60_000); P.setLessonDone(unitOf(t), true); }
+    expect(pick().map((e) => e.topic)).toEqual(['space', 'analytic', 'growth']);
+  });
+  it('counts practice, a guided lesson and a unit test as work, and leaves test questions out', () => {
+    const ex = EXERCISES.find((e) => e.topic === 'exp-log' && e.unit && e.use !== 'quiz')!;
+    P.recordResult(ex.id, 0, true);
+    P.saveQuiz(unitOf('space'), 100);
+    saveGuided(unitOf('growth'), { at: 3, done: Date.now() });
+    expect(new Set(pick().map((e) => e.topic))).toEqual(new Set(['exp-log', 'space', 'growth']));
+    expect(pick().some((e) => e.use === 'quiz')).toBe(false);
   });
 });

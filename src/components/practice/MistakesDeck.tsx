@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EXERCISES } from '../../data/exercises';
 import { TOPICS, type TopicId } from '../../data/curriculum';
 import type { Exercise } from '../../data/types';
-import { getResults, onProgressChange, type ExerciseResults, type Results } from '../../lib/progress';
+import type { GuidedState } from '../../lib/interactive-progress';
+import { getGuidedAll, getResults, getStore, onProgressChange, statusFrom, type ExerciseResults, type Results, type Store } from '../../lib/progress';
 import ExerciseCard, { LETTERS } from './ExerciseCard';
 import './MistakesDeck.css';
 
@@ -49,17 +50,36 @@ function writeMistakesStore(store: MistakesStore): void {
   }
 }
 
-const WARMUP_TOPICS: TopicId[] = ['analytic', 'complex', 'exp-log'];
+const WARMUP_SIZE = 3;
 
-function pickWarmupExercises(): Exercise[] {
+/** When each unit was last worked on: read, finished as a guided lesson, practised or tested. */
+function workedUnits(exercises: Exercise[], store: Store, guided: Record<string, GuidedState>): Map<string, number> {
+  const out = new Map<string, number>();
+  const touch = (id: string | undefined, at: number) => { if (id) out.set(id, Math.max(out.get(id) ?? 0, at)); };
+  for (const seen of [store.read, store.lessons]) for (const [id, at] of Object.entries(seen)) touch(id, at);
+  for (const [id, g] of Object.entries(guided)) if (g.done !== undefined) touch(id, g.done);
+  for (const ex of exercises) {
+    for (const r of Object.values(store.results[ex.id] ?? {})) touch(ex.unit, r.at);
+    // A test is saved under its unit, or under the lesson when it covers all of it.
+    for (const id of [ex.unit, ex.lesson]) if (id && store.quizzes[id]) touch(ex.unit, store.quizzes[id].at);
+  }
+  return out;
+}
+
+/** A few exercises on units the student has already worked on, one from each topic in turn, the latest topic first. Empty without history. */
+export function pickWarmupExercises(exercises: Exercise[], store: Store, guided: Record<string, GuidedState>): Exercise[] {
+  const worked = workedUnits(exercises, store, guided);
+  const rank = (e: Exercise) => (statusFrom(store.results[e.id], e.parts.length) === 'solved' ? 10 : 0) + Math.abs(e.level - 2) + (e.parts.length > 1 ? 0.5 : 0);
+  const byTopic = new Map<TopicId, Exercise[]>();
+  for (const e of exercises) {
+    if (e.use === 'quiz' || !e.unit || !worked.has(e.unit)) continue;
+    byTopic.set(e.topic, [...(byTopic.get(e.topic) ?? []), e]);
+  }
+  const latest = (list: Exercise[]) => Math.max(...list.map((e) => worked.get(e.unit!)!));
+  const topics = [...byTopic.values()].sort((a, b) => latest(b) - latest(a)).map((list) => [...list].sort((a, b) => rank(a) - rank(b)));
   const picked: Exercise[] = [];
-  for (const topic of WARMUP_TOPICS) {
-    const candidates = EXERCISES.filter((e) => e.topic === topic && e.use !== 'quiz');
-    const chosen =
-      candidates.find((e) => e.level === 2 && e.parts.length === 1) ??
-      candidates.find((e) => e.level === 2) ??
-      candidates[0];
-    if (chosen) picked.push(chosen);
+  for (let round = 0; picked.length < WARMUP_SIZE && topics.some((l) => l[round]); round++) {
+    for (const list of topics) if (list[round] && picked.length < WARMUP_SIZE) picked.push(list[round]);
   }
   return picked;
 }
@@ -146,12 +166,15 @@ export default function MistakesDeck() {
   // Warm-up mode for students with 0 open mistakes
   const [warmupMode, setWarmupMode] = useState(false);
   const [warmupIndex, setWarmupIndex] = useState(0);
-  const warmupExercises = useMemo(() => pickWarmupExercises(), []);
+  // What a warm-up would hold now, and the one that was started. The started one must not change while it is being solved.
+  const [warmupReady, setWarmupReady] = useState<Exercise[]>([]);
+  const [warmupExercises, setWarmupExercises] = useState<Exercise[]>([]);
 
   useEffect(() => {
     const sync = () => {
       setResults(getResults());
       setDeck(readMistakesStore());
+      setWarmupReady(pickWarmupExercises(EXERCISES, getStore(), getGuidedAll()));
       setReady(true);
     };
     sync();
@@ -294,7 +317,7 @@ export default function MistakesDeck() {
         <div>
           <div className="mistakes-warmup-head">
             <div>
-              <strong>חימום 3 תרגילי מפתח</strong>
+              <strong>חימום קצר</strong>
               <span className="muted"> · תרגיל {warmupIndex + 1} מתוך {warmupExercises.length}</span>
             </div>
             <button type="button" className="btn btn-quiet" onClick={() => setWarmupMode(false)}>
@@ -443,25 +466,32 @@ export default function MistakesDeck() {
                 כל תרגיל שטועים בו בזמן התרגול נשמר כאן אוטומטית. כדי לסגור טעות צריך לפתור את התרגיל נכון פעמיים ברצף.
               </p>
               <p>
-                אפשר להתחיל לתרגל עכשיו, או לעשות חימום קצר של 3 תרגילי מפתח מסדרות, מרוכבים ופונקציות מעריכיות ולוגריתמיות.
+                {warmupReady.length > 0
+                  ? 'אפשר לעשות חימום קצר על יחידות שכבר למדתם.'
+                  : 'קודם לומדים, אחר כך מתרגלים. בחרו נושא והתחילו מההסבר של היחידה הראשונה.'}
               </p>
             </>
           )}
           <div className="mistakes-empty-actions">
-            {warmupExercises.length > 0 && (
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => {
-                  setWarmupIndex(0);
-                  setWarmupMode(true);
-                }}
-              >
-                חימום 3 תרגילי מפתח
-              </button>
+            {warmupReady.length > 0 ? (
+              <>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => {
+                    setWarmupExercises(warmupReady);
+                    setWarmupIndex(0);
+                    setWarmupMode(true);
+                  }}
+                >
+                  חימום קצר ({warmupReady.length === 1 ? 'תרגיל אחד' : `${warmupReady.length} תרגילים`})
+                </button>
+                <a className="btn" href="/practice/">למאגר התרגול</a>
+                <a className="btn" href="/triage/">לאבחון מהיר</a>
+              </>
+            ) : (
+              <a className="btn btn-primary" href="/topics/">בחירת נושא ללמידה</a>
             )}
-            <a className="btn" href="/practice/">למאגר התרגול</a>
-            <a className="btn" href="/triage/">לאבחון מהיר</a>
           </div>
         </div>
       )}
