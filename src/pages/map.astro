@@ -126,6 +126,19 @@ const NODES: NodeMeta[] = TOPICS.map((t) => {
   };
 });
 
+/** The same nodes and arrows as text, by chapter. */
+const LIST = [...new Set(NODES.map((n) => n.chapterLabel))].map((label) => ({
+  label,
+  nodes: NODES.filter((n) => n.chapterLabel === label).map((n) => ({
+    id: n.id,
+    title: n.title,
+    links: EDGES.filter((e) => e.from === n.id || e.to === n.id).map((e) => {
+      const other = NODES.find((o) => o.id === (e.from === n.id ? e.to : e.from))!.title;
+      return `${e.bidirectional ? 'קשור אל' : e.from === n.id ? 'מוביל אל' : 'נשען על'} ${other}: ${e.label}`;
+    }),
+  })),
+}));
+
 const RING_R = 45;
 const RING_C = +(2 * Math.PI * RING_R).toFixed(2);
 const DEFAULT_TOPIC: TopicId = 'complex-sequences';
@@ -242,6 +255,28 @@ const initialLinks = EDGES.filter((e) => e.from === initialNode.id || e.to === i
         </g>
       </svg>
 
+      <!-- Phones: the labels of the drawing would be about 5px high, so the same map is a list -->
+      <div class="map-list">
+        {LIST.map((g) => (
+          <section>
+            <h2>{g.label}</h2>
+            <ul>
+              {g.nodes.map((n) => (
+                <li>
+                  <button type="button" class:list={['map-row', n.id === DEFAULT_TOPIC && 'is-selected']} data-node={n.id} data-topic={n.id} aria-pressed={n.id === DEFAULT_TOPIC ? 'true' : 'false'}>
+                    <span class="map-row-pct num" data-node-pct={n.id}>0%</span>
+                    <span class="map-row-text">
+                      <strong>{n.title}</strong>
+                      {n.links.map((l) => <span>{l}</span>)}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
       <div class="map-legend">
         <span><i class="leg-dot leg-ring" aria-hidden="true"></i>טבעת היקפית: התקדמות בנושא</span>
         <span><i class="leg-arrow" aria-hidden="true"></i>חץ: קשר או תלות בין נושאים</span>
@@ -316,6 +351,55 @@ const initialLinks = EDGES.filter((e) => e.from === initialNode.id || e.to === i
     width: 100%;
     height: auto;
     user-select: none;
+  }
+
+  .map-list { display: none; }
+  @media (max-width: 47.99rem) {
+    .map-svg, .map-list + .map-legend { display: none; }
+    .map-list { display: grid; gap: 1rem; }
+  }
+  .map-list h2 {
+    font-size: 1.35rem;
+    margin-bottom: .45rem;
+  }
+  .map-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: .5rem;
+  }
+  .map-row {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr;
+    gap: .75rem;
+    align-items: center;
+    width: 100%;
+    padding: .6rem .75rem;
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-inline-start: 5px solid var(--topic);
+    border-radius: var(--radius-s);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .map-row.is-selected { outline: 2px solid var(--accent); }
+  .map-row:focus-visible { outline: 3px solid var(--accent-3); }
+  .map-row-pct {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .map-row-text {
+    display: grid;
+    gap: .15rem;
+  }
+  .map-row-text span {
+    font-size: .9rem;
+    color: var(--muted);
   }
 
   .mk-default { fill: var(--control); }
@@ -439,6 +523,7 @@ const initialLinks = EDGES.filter((e) => e.from === initialNode.id || e.to === i
   }
 
   .detail-panel {
+    scroll-margin-top: 5rem;
     margin-block: 0;
     border-top: 5px solid var(--topic);
   }
@@ -586,7 +671,7 @@ const initialLinks = EDGES.filter((e) => e.from === initialNode.id || e.to === i
     const ringC = Number(root.dataset.ring!);
     const nodeById = new Map(nodes.map((n) => [n.id, n]));
 
-    const svgNodes = [...root.querySelectorAll<SVGGElement>('[data-node]')];
+    const svgNodes = [...root.querySelectorAll<SVGGElement | HTMLElement>('[data-node]')];
     const svgEdges = [...root.querySelectorAll<SVGGElement>('[data-edge]')];
     const panel = document.getElementById('detail-panel')!;
     const dpChapter = document.getElementById('dp-chapter')!;
@@ -629,9 +714,9 @@ const initialLinks = EDGES.filter((e) => e.from === initialNode.id || e.to === i
         progressMap.set(n.id, { done, total, solvedEx, pct });
 
         const arc = root.querySelector<SVGCircleElement>(`[data-ring-fill="${n.id}"]`);
-        const label = root.querySelector<SVGTextElement>(`[data-node-pct="${n.id}"]`);
+        const labels = root.querySelectorAll(`[data-node-pct="${n.id}"]`);
         if (arc) arc.style.strokeDashoffset = String(ringC * (1 - pct / 100));
-        if (label) label.textContent = `${pct}%`;
+        labels.forEach((label) => { label.textContent = `${pct}%`; });
       }
     };
 
@@ -712,6 +797,11 @@ const initialLinks = EDGES.filter((e) => e.from === initialNode.id || e.to === i
 
     for (const el of svgNodes) {
       const nid = el.dataset.node!;
+      if (el instanceof HTMLElement) {
+        // In the phone list the details are below the whole list, so a choice has to bring them into view.
+        el.addEventListener('click', () => { renderSelection(nid); panel.scrollIntoView({ block: 'start' }); });
+        continue;
+      }
       el.addEventListener('click', () => renderSelection(nid));
       el.addEventListener('keydown', (ev) => {
         if (ev.key === 'Enter' || ev.key === ' ') {
