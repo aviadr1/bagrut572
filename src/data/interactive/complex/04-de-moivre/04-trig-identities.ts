@@ -35,7 +35,7 @@ export default guided({
       kind: 'input', title: 'סכום אחר', text: r`$|z|=1$ ו־$z+\frac1z=-\sqrt2$. חשבו את $z^4+\frac1{z^4}$.`,
       before: '', answer: { kind: 'number', value: -2, display: '-2' },
       wrong: [miss(4, r`$(-\sqrt2)^4=4$ הוא חזקה של הסכום. ובכל מקרה סכום כזה לא עובר את $2$.`), miss(2, r`$4\cdot135^\circ=540^\circ$. זה סיבוב וחצי.`), miss(-1, r`$\cos540^\circ=-1$, והסכום הוא פעמיים הקוסינוס.`), miss(-4 * Math.sqrt(2), r`כפל ב־$4$ חל על הזווית, לא על הסכום.`)],
-      help: { nudge: r`מצאו קודם את $\theta$ מתוך $2\cos\theta=-\sqrt2$.`, sub: sub(r`מהי $\theta$?`, ok(r`$\pm135^\circ$`, r`$\cos135^\circ=-\frac{\sqrt2}2$. עכשיו כפלו ב־$4$.`), no(r`$\pm45^\circ$`, r`שם הקוסינוס חיובי.`)), explain: r`$2\cos(4\cdot135^\circ)=2\cos540^\circ=-2$.` },
+      help: { nudge: r`מצאו קודם את $\theta$ מתוך $2\cos\theta=-\sqrt2$.`, sub: sub(r`מהי $\theta$?`, ok(r`$\pm135^\circ$`, r`$\cos135^\circ=-\frac{\sqrt2}2$. עכשיו כפלו ב־$4$.`), no(r`$\pm45^\circ$`, r`שם הקוסינוס חיובי.`)), explain: r`$$\begin{aligned}&2\cos(4\cdot135^\circ)\\&=2\cos540^\circ=-2\end{aligned}$$` },
       done: r`ערך של $-2$ אומר ש־$z^4=-1$: הוא וההופכי שלו באותה נקודה.`,
     },
     {

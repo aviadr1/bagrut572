@@ -27,7 +27,7 @@ export default guided({
         tile('12', ['7', r`מתיחה פי $4$ ואז פי $3$ היא מתיחה פי $12$.`]), tile(r`120^\circ`, [r`3500^\circ`, r`כפלתם את הזוויות. סיבוב ועוד סיבוב מתחברים.`], [r`20^\circ`, r`זה ההפרש, והוא מתאים לחילוק.`]),
         tile(r`-6+6\sqrt3\,i`, [r`6+6\sqrt3\,i`, r`$120^\circ$ ברביע השני.`], [r`-6\sqrt3+6i`, r`$\cos120^\circ=-\frac12$, והסינוס הוא $\frac{\sqrt3}2$.`]),
       ],
-      help: { nudge: r`אורך לחוד, זווית לחוד, ורק בסוף הצגה אלגברית.`, explain: r`$$\begin{aligned}12\,\text{cis}\,120^\circ&=12\left(-\frac12+\frac{\sqrt3}2i\right)\\&=-6+6\sqrt3\,i\end{aligned}$$` },
+      help: { nudge: r`אורך לחוד, זווית לחוד, ורק בסוף הצגה אלגברית.`, explain: r`$$\begin{aligned}&12\,\text{cis}\,120^\circ\\&=12\left(-\frac12+\frac{\sqrt3}2i\right)\\&=-6+6\sqrt3\,i\end{aligned}$$` },
       done: r`$\cos70^\circ$ ו־$\cos50^\circ$ לא יפים, ובכל זאת התוצאה מדויקת. בהצגה אלגברית זה היה נעלם.`,
     },
     {

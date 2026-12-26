@@ -192,4 +192,33 @@ for w in (S(0), S(-1), cis(60), cis(300)): same(expand(w**2), -conjugate(w))
 roots((z + I)**4 - (z - I)**4, [0, 1, -1]); eq((1 + I)*(1 + I), 2*I); roots(z + I - I*(z - I), [1]); roots(z + I + I*(z - I), [-1]); assert solve((z**4 - 1)/(z**2 + 1), z) == [-1, 1]
 assert len(set(solve(z**6 - 8*z**3, z))) == 4
 for j in range(10): same(expand(cis(36*j, 2)**7), 16*conjugate(cis(36*j, 2))**3)
+
+# ===== 06-equations
+# 01-complex-quadratic
+hit = [(a, b) for a in range(3) for b in range(-2, 3) if expand((1 + I)**2 - (a + b*I)**2 - (3 - 2*I)) == 0]; assert hit == [(1, 2)]; roots(z**2 - 2*(1 + I)*z + 3 - 2*I, [2 + 3*I, -I])
+roots(z**2 - 6*z + 34, [3 + 5*I, 3 - 5*I]); roots(z**2 - 2*I*z + 8, [4*I, -2*I]); eq((4 + I)**2 - 4*(5 - I), -5 + 12*I); eq((2 + 3*I)**2, -5 + 12*I)
+for w in (3 + 2*I, 1 - I): eq(w**2 - (4 + I)*w + 5 - I, 0)
+roots(z**2 - 2*I*z - 5, [2 + I, -2 + I]); eq((I + sqrt(6))*(I - sqrt(6)), -7); roots(z**2 + 4*z + 29, [-2 + 5*I, -2 - 5*I]); roots(z**2 - 7*z + 10, [2, 5]); roots(z**2 - I*z + 6, [3*I, -2*I]); roots(I*z**2 - 4*z - 3*I, [-I, -3*I])
+# 02-conjugate-equations
+cj = lambda w: conjugate(w)
+eq(conj_eq(lambda w: w + 2*cj(w), 6 - 2*I), 2 + 2*I); eq(conj_eq(lambda w: w + 2*cj(w), 9 + 4*I), 3 - 4*I); eq(conj_eq(lambda w: 2*w + cj(w), 3 + 5*I), 1 + 5*I)
+def allc(f_, want):
+    e = expand(f_(X + I*Y)); s_ = solve([re(e), im(e)], [X, Y], dict=True); g = {simplify(q[X] + I*q[Y]) for q in s_ if q[X].is_real and q[Y].is_real}; assert g == {simplify(expand(S(w))) for w in want}, g
+allc(lambda w: w*cj(w) - 3*w - 4 + 6*I, [2*I, 3 + 2*I]); allc(lambda w: w**2 + 6*cj(w) + 5, [-1, -5, 3 + 4*s2*I, 3 - 4*s2*I]); allc(lambda w: w*cj(w) + 2*I*w - 12 - 6*I, [3 + 3*I, 3 - I])
+assert len(solve(X**2 + 1 - X - 6, X)) == 2; assert solve(X**2 - X - 5, X)[0].is_real
+# 03-modulus-equations
+ab = lambda w: abs(complex(S(w).evalf()))
+assert hits(lambda a, b: near_(a + math.hypot(a, b), 2) and b == 4, range(-4, 5), range(6)) == [(-3, 4)] and 5 + ab(5 + 12*I) == 18 and -3 - ab(-3 + 4*I) == -8
+for w in (S(0), S(3), S(-3), 3*I, -3*I): eq(w**3, 9*conjugate(w))
+b = cis(45, 2); same(expand(b**2) * 2, 8*I); same(b, s2 + s2*I); eq((3 + 4*I)*5, 15 + 20*I)
+# 04-substitution
+roots(z**4 + 5*z**2 - 36, [2, -2, 3*I, -3*I]); roots(z**8 - 17*z**4 + 16, [1, -1, I, -I, 2, -2, 2*I, -2*I]); roots(z**2 + 26*z - 27, [1, -27]); zn(3, -27, [cis(60, 3), S(-3), cis(300, 3)])
+roots(z**4 - 6*z**2 - 16, [2*s2, -2*s2, s2*I, -s2*I]); roots(z**2 + 3*z - 4, [1, -4]); roots(z**5 + z**3 - 12*z, [0, s3, -s3, 2*I, -2*I]); roots((z**2 + 4*z)**2 + 13*(z**2 + 4*z) + 40, [-2 + I, -2 - I, -2 + 2*I, -2 - 2*I])
+# 05-conjugate-roots
+assert hits(lambda a, b: b == -2 and im(expand((1 + 2*I)*(a + b*I))) == 0, range(-3, 4), range(-3, 4)) == [(1, -2)]; eq(expand((z**2 - 6*z + 10)*(z - 2)), z**3 - 8*z**2 + 22*z - 20); eq((3 - I)**3 - 8*(3 - I)**2 + 22*(3 - I) - 20, 0)
+roots(z**2 - 3*I*z - 2, [2*I, I]); roots(z**4 - 2*z**3 + 6*z**2 - 8*z + 8, [2*I, -2*I, 1 + I, 1 - I])
+for w, q in ((5*I, z**2 + 25), (4 + 3*I, z**2 - 8*z + 25), (-4 + 3*I, z**2 + 8*z + 25), (3 - 4*I, z**2 - 6*z + 25)): roots(q, [w, conjugate(w)])
+# 06-combined
+roots(1 + z + z**2 + z**3, [I, -1, -I]); v = solve(sum(z**j for j in range(6)), z); assert len(v) == 5 and simplify(sum(v)) == -1; roots(1 - z + z**2 - z**3, [1, I, -I])
+roots(z**2 - 2*k*z + 2*k**2, [k + k*I, k - k*I]); eq((1 + I)**2 / 2, I); assert near_(tri(3*s2*(1 + I), 3*s2*(1 - I)), 18); roots(z**2 + 4*z + 16, [-2 + 2*s3*I, -2 - 2*s3*I]); same(cis(120, 4), -2 + 2*s3*I); roots(z**2 - 6*z + 25, [3 + 4*I, 3 - 4*I])
 print('ok')

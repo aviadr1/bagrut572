@@ -57,7 +57,7 @@ export default guided({
       kind: 'order', title: 'שטח בלי r', text: r`סדרו את החישוב של שטח המרובע עבור $z=r\,\text{cis}\,\theta$, $\ 0^\circ<\theta<90^\circ$.`,
       lines: [
         why(r`האלכסונים: $2r$ ו־$\dfrac2r$`, 'שטח דרך אלכסונים מתחיל באורכים שלהם.'), why(r`הזווית ביניהם: $\theta-(-\theta)=2\theta$`, 'הגודל השני שהנוסחה צריכה.'),
-        why(r`$S=\frac12\cdot2r\cdot\frac2r\cdot\sin2\theta$`, 'חצי מכפלת האלכסונים בסינוס הזווית.'), why(r`$S=2\sin2\theta$, ו־$r$ הצטמצם`, 'הצמצום אפשרי רק אחרי ההצבה.'),
+        why(r`$\begin{aligned}&S=\tfrac12\cdot2r\\&\cdot\tfrac2r\cdot\sin2\theta\end{aligned}$`, 'חצי מכפלת האלכסונים בסינוס הזווית.'), why(r`$S=2\sin2\theta$, ו־$r$ הצטמצם`, 'הצמצום אפשרי רק אחרי ההצבה.'),
       ],
       help: { nudge: r`מה צריך לדעת לפני שמציבים בנוסחת השטח?`, explain: r`אורכים, זווית, הצבה, צמצום.` },
       done: r`כש־$r$ גדל, אלכסון אחד מתארך והשני מתקצר באותו יחס. לכן השטח קבוע.`,

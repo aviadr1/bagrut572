@@ -46,7 +46,7 @@ export default guided({
     {
       kind: 'choice', title: 'מעריך שלילי', text: r`למה שווה $(2\,\text{cis}\,50^\circ)^{-2}$?`,
       options: [ok(r`$\frac14\,\text{cis}\,260^\circ$`, r`$2^{-2}=\frac14$, ו־$-100^\circ+360^\circ=260^\circ$.`), no(r`$-4\,\text{cis}\,100^\circ$`, r`המינוס במעריך לא יוצא לפני הביטוי. הוא אומר ״לחלק״.`), no(r`$\frac14\,\text{cis}\,100^\circ$`, r`המודול נכון. הזווית נכפלת ב־$-2$, ולא ב־$2$.`), no(r`$4\,\text{cis}\,260^\circ$`, r`הזווית נכונה. שני צעדים אחורה מתחילים ב־$1$ ומתכווצים.`)],
-      help: { nudge: r`הציבו $n=-2$ גם במודול וגם בזווית.`, explain: r`$2^{-2}\,\text{cis}(-2\cdot50^\circ)=\frac14\,\text{cis}(-100^\circ)$, וזה $\frac14\,\text{cis}\,260^\circ$.` },
+      help: { nudge: r`הציבו $n=-2$ גם במודול וגם בזווית.`, explain: r`$$\begin{aligned}&2^{-2}\,\text{cis}(-2\cdot50^\circ)\\&=\tfrac14\,\text{cis}(-100^\circ)\end{aligned}$$ וזה $\frac14\,\text{cis}\,260^\circ$.` },
       done: r`בדיקה: $z^2=4\,\text{cis}\,100^\circ$. המכפלה עם התשובה היא $1\cdot\text{cis}\,360^\circ=1$.`,
     },
     {

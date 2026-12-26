@@ -38,7 +38,7 @@ export default guided({
         pair(r`$2+2\sqrt3\,i$`, r`$60^\circ$`, r`ימינה ולמעלה.`), pair(r`$-2+2\sqrt3\,i$`, r`$120^\circ$`, r`שמאלה ולמעלה: $60^\circ$ לפני הצד השמאלי.`),
         pair(r`$-2-2\sqrt3\,i$`, r`$240^\circ$`, r`שמאלה ולמטה: $60^\circ$ אחרי הצד השמאלי.`), pair(r`$2-2\sqrt3\,i$`, r`$300^\circ$`, r`ימינה ולמטה: $60^\circ$ לפני סיבוב שלם.`),
       ],
-      help: { nudge: r`סמנו לכל נקודה את הרביע, ורק אז חשבו.`, explain: r`$\alpha,\ 180^\circ-\alpha,\ 180^\circ+\alpha,\ 360^\circ-\alpha$ לפי סדר הרביעים.` },
+      help: { nudge: r`סמנו לכל נקודה את הרביע, ורק אז חשבו.`, explain: r`$\alpha$, $180^\circ-\alpha$, $180^\circ+\alpha$, $360^\circ-\alpha$ לפי סדר הרביעים.` },
       done: r`הכול נמדד מהציר ה**אופקי**: $180^\circ$ או $360^\circ$, ולידם $\pm\alpha$.`,
     },
     {
