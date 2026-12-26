@@ -1,5 +1,5 @@
 ---
-/** One unit: read, watch, practise, quiz. With JS one step shows at a time; without it all steps follow each other. */
+/** One unit: explanation, video, guided try, practice, quiz. With JS one step shows at a time; without it all steps follow each other. */
 import type { CollectionEntry } from 'astro:content';
 import type { Exercise, Video } from '../../data/types';
 import { renderMath } from '../MathText';
@@ -30,17 +30,18 @@ const videos = [...Astro.props.videos].sort((a, b) => Number(b.lang === 'he') - 
 const index = units.findIndex((u) => u.id === unit.id);
 const guided = hasGuided(unit.id);
 const bagrut = bagrutForUnit(unit.id), mocks = mocksForUnit(unit.id);
+// Learning comes first: an explanation, then a video, then solving with help. The ids are in links and saved progress.
 const steps = [
-  ...(guided ? [{ id: 'learn', name: 'ללמוד', next: '', on: true }] : []),
-  { id: 'read', name: 'לקרוא', next: 'לקריאה', on: true },
+  { id: 'read', name: 'להבין', next: 'להסבר', on: true },
   { id: 'watch', name: 'לצפות', next: 'לסרטון', on: videos.length > 0 },
+  ...(guided ? [{ id: 'learn', name: 'לנסות יחד', next: 'לנסות יחד', on: true }] : []),
   { id: 'practice', name: 'לתרגל', next: 'לתרגול', on: practice.length > 0 },
   { id: 'quiz', name: 'להיבחן', next: 'למבחן הקצר', on: quiz.length > 0 },
 ];
 const following = (id: string) => steps.slice(steps.findIndex((s) => s.id === id) + 1).find((s) => s.on);
 const nextLabel = after && (after.sameLesson ? `ליחידה הבאה: ${after.title}` : `לשיעור הבא: ${after.title}`);
 ---
-<div class="unit-page" data-at={guided ? 'learn' : 'read'} data-unit-page={JSON.stringify(unitInfo(unit))}>
+<div class="unit-page" data-at="read" data-unit-page={JSON.stringify(unitInfo(unit))}>
   <div class="unit-main">
     <header class="unit-head">
       <a class="tag plate" href={`/lessons/${lesson.id}/`}>{plainMath(lesson.data.title)}, יחידה {index + 1} מתוך {units.length}</a>
@@ -50,6 +51,12 @@ const nextLabel = after && (after.sameLesson ? `ליחידה הבאה: ${after.t
         {unit.data.level && <span>רמה: <Level level={unit.data.level} /></span>}
         <span>כ־{unit.data.minutes} דקות קריאה</span>
       </p>
+      {(videos.length > 0 || guided) && (
+        <p class="prefer">
+          {videos.length > 0 && <a href="#watch">מעדיפים סרטון?</a>}
+          {guided && <a href="#learn" id="prefer-learn">מעדיפים ללמוד תוך כדי פתרון?</a>}
+        </p>
+      )}
     </header>
 
     <nav class:list={["steps", guided && "steps-5"]} aria-label="שלבי הלימוד"><ol>
@@ -62,13 +69,7 @@ const nextLabel = after && (after.sameLesson ? `ליחידה הבאה: ${after.t
       ))}
     </ol></nav>
 
-    {guided && (
-      <section class="panel is-active" id="learn" aria-label="ללמוד בפעולה">
-        <GuidedLesson unit={unit.id} next={{ href: '#read', label: 'לסיכום הכתוב' }} />
-        <p class="onward"><a class="btn" href="#read">מעדיפים לקרוא? להסבר הכתוב</a></p>
-      </section>
-    )}
-    <section class:list={['panel', !guided && 'is-active']} id="read" aria-label="לקרוא">
+    <section class="panel is-active" id="read" aria-label="להבין">
       <Why unit={unit.id} />
       {unit.data.goals.length > 0 && <div class="unit-goals"><strong>בסוף היחידה הזאת תדעו:</strong><ul>{unit.data.goals.map((g) => <li set:html={renderMath(g)} />)}</ul></div>}
       <div class="prose"><slot /></div>
@@ -86,6 +87,13 @@ const nextLabel = after && (after.sameLesson ? `ליחידה הבאה: ${after.t
         <div class="main-video"><VideoCard video={videos[0]} /></div>
         {videos.length > 1 && <details class="more-videos"><summary>עוד סרטונים ({videos.length - 1})</summary><div class="video-grid">{videos.slice(1).map((v) => <VideoCard video={v} />)}</div></details>}
         {following('watch') && <p class="onward"><a class="btn btn-primary" href={`#${following('watch')!.id}`}>{following('watch')!.next}</a></p>}
+      </section>
+    )}
+
+    {guided && (
+      <section class="panel" id="learn" aria-label="לנסות יחד">
+        <GuidedLesson unit={unit.id} next={following('learn') ? { href: `#${following('learn')!.id}`, label: following('learn')!.next } : undefined} />
+        {following('learn') && <p class="onward"><a class="btn" href={`#${following('learn')!.id}`}>אפשר גם לדלג {following('learn')!.next}</a></p>}
       </section>
     )}
 
@@ -121,6 +129,7 @@ const nextLabel = after && (after.sameLesson ? `ליחידה הבאה: ${after.t
 </div>
 <script>
   import { getResults, onProgressChange, setLessonDone, statusFrom } from '../../lib/progress';
+  import { getGuided } from '../../lib/interactive-progress';
   import { markWatched, setLast, stateOf, type Step, type UnitInfo } from '../../lib/unit-state';
   const page = document.querySelector<HTMLElement>('[data-unit-page]')!;
   const unit: UnitInfo = JSON.parse(page.dataset.unitPage!);
@@ -190,6 +199,9 @@ const nextLabel = after && (after.sameLesson ? `ליחידה הבאה: ${after.t
       dots[i].setAttribute('aria-label', NAMES[st] ? `${base}, ${NAMES[st]}` : base);
     });
   }
+  // A guided lesson left in the middle is offered again right under the title.
+  const prefer = document.getElementById('prefer-learn'), stopped = getGuided(unit.id);
+  if (prefer && stopped.at > 0 && stopped.done === undefined) prefer.textContent = `להמשיך לנסות יחד, מצעד ${stopped.at + 1}`;
   mark();
   onProgressChange(mark);
   show(false);

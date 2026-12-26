@@ -13,7 +13,7 @@ const EXERCISES = forBrowsing(ALL);
 const POOL = forPractice(ALL);
 const PAGE = 10;
 const MORE = SECTIONS.find((s) => s.id === 'practice')!.pages;
-const LEVELS: [Level, string][] = [[1, 'חימום'], [2, 'רגיל'], [3, 'מאתגר'], [4, 'רמת בגרות']];
+const LEVELS: [Level, string][] = [[1, 'קל'], [2, 'רגיל'], [3, 'מאתגר'], [4, 'רמת בגרות']];
 const STATUSES: [StatusFilter, string][] = [['new', 'חדש'], ['wrong', 'טעיתי או לא סיימתי'], ['solved', 'נפתר']];
 const count = (n: number) => (n === 1 ? 'תרגיל אחד' : `${n} תרגילים`);
 const byId = new Map(POOL.map((e) => [e.id, e]));

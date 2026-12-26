@@ -1,5 +1,5 @@
 /** What the student has done in a unit, worked out from the progress store. Browser only. */
-import { isGuidedDone } from './interactive-progress';
+import { getGuided, isGuidedDone } from './interactive-progress';
 import { passMark, getQuiz, getResults, isLessonDone, statusFrom } from './progress';
 
 /** Exercises are [id, number of parts]. */
@@ -44,4 +44,8 @@ export function resumeIn(units: UnitInfo[]): { unit: UnitInfo; step?: Step } | n
   const next = [...units.slice(at + 1), ...units.slice(0, at + 1)].find((u) => !stateOf(u).done);
   return next ? { unit: next } : null;
 }
-export const linkTo = (r: { unit: UnitInfo; step?: Step }) => `/lessons/${r.unit.id}/${r.step ? `#${r.step}` : ''}`;
+export const linkTo = (r: { unit: UnitInfo; step?: Step }) => {
+  // Units used to open on the guided lesson, so 'learn' was saved also when nobody started it. Then the explanation comes first.
+  const step = r.step === 'learn' && !getGuided(r.unit.id).at ? undefined : r.step;
+  return `/lessons/${r.unit.id}/${step ? `#${step}` : ''}`;
+};

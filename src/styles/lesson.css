@@ -111,6 +111,9 @@
 .unit-head h1 { font-size: clamp(2.75rem, 2rem + 3.6vw, 4.75rem); margin-top: .5rem; }
 .unit-head .summary { font-size: 1.1875rem; line-height: 1.6; color: var(--muted); margin: .5rem 0; }
 
+.unit-head .prefer { display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; margin: .35rem 0 0; }
+.unit-head .prefer a { padding-block: .35rem; }
+
 .steps { position: sticky; top: 3.8rem; z-index: 10; background: var(--bg); margin-block: 1.25rem 1.5rem; padding-block: .5rem; }
 .steps ol { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin: 0; padding: 0; }
 .steps a, .steps .off { display: grid; place-items: center; min-height: 3rem; padding: .3rem .2rem .45rem; background: var(--surface-2); color: var(--fg); font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 1.05rem + 1vw, 1.6rem); line-height: 1; text-align: center; text-decoration: none; }
@@ -163,7 +166,7 @@ html:has(.steps) { scroll-padding-top: 9rem; }
 .extras details[open] { padding-bottom: 1.5rem; }
 
 /* Watching, practising and being tested need the screen: the page head folds to one line. */
-.js .unit-page:not([data-at='read']) :is(.unit-head .summary, .unit-head .lesson-meta, .unit-head .tag) { display: none; }
+.js .unit-page:not([data-at='read']) :is(.unit-head .summary, .unit-head .lesson-meta, .unit-head .tag, .unit-head .prefer) { display: none; }
 .js .unit-page:not([data-at='read']) .unit-head h1 { font-size: 1.75rem; margin: 0; }
 .js .unit-page:not([data-at='read']) .steps { margin-block: .35rem 1rem; }
 .js .unit-page:not([data-at='read']) .panel > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

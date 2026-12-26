@@ -57,7 +57,7 @@ const lessonFields: Field[] = [
   { name: 'title', label: 'כותרת', widget: 'string', hint: 'ביחידה: שם הטכניקה, למשל "מציאת המנה משני איברים"' },
   { name: 'summary', label: 'תקציר', widget: 'text' },
   { name: 'minutes', label: 'משך בדקות', widget: 'number', value_type: 'int', min: 1, default: 8, hint: 'ביחידה: עד 8 דקות' },
-  { name: 'level', label: 'רמה (רק ביחידה)', widget: 'number', value_type: 'int', min: 1, max: 4, required: false, hint: '1 חימום, 2 רגיל, 3 מאתגר, 4 בגרות. בשיעור הראשי משאירים ריק.' },
+  { name: 'level', label: 'רמה (רק ביחידה)', widget: 'number', value_type: 'int', min: 1, max: 4, required: false, hint: '1 קל, 2 רגיל, 3 מאתגר, 4 בגרות. בשיעור הראשי משאירים ריק.' },
   { name: 'technique', label: 'טכניקה (רק ביחידה)', widget: 'string', required: false, hint: 'הטכניקה האחת שנלמדת. בשיעור הראשי משאירים ריק.' },
   { name: 'goals', label: 'מטרות', widget: 'list', required: false, field: { name: 'goal', label: 'מטרה', widget: 'string' } },
   { name: 'body', label: 'תוכן', widget: 'richtext', format: 'mdx', math: true, modes: ['rich_text', 'raw'], default: UNIT_TEMPLATE },

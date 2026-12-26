@@ -25,8 +25,8 @@ export default function Guided({ unit, goal, minutes, count, next }: GuidedProps
   const middle = saved && saved.at > 0 && saved.at < count;
   if (content) return <Suspense fallback={<div className="gl" />}><Player unit={unit} content={content} next={next} /></Suspense>;
   return (
-    <section className="gl gl-intro" aria-label="לומדים בפעולה" data-ready={saved ? '' : undefined}>
-      <p className="gl-kicker">לומדים בפעולה</p>
+    <section className="gl gl-intro" aria-label="לנסות יחד" data-ready={saved ? '' : undefined}>
+      <p className="gl-kicker">לנסות יחד</p>
       <p className="gl-goal">{goal}</p>
       <p className="gl-meta">{count} צעדים קצרים, כ־{minutes} דקות. אתם פותרים, ומקבלים תגובה על כל צעד.</p>
       <div className="gl-actions">
@@ -36,7 +36,7 @@ export default function Guided({ unit, goal, minutes, count, next }: GuidedProps
         {saved?.done && <span className="gl-done">סיימתם את היחידה הזאת</span>}
       </div>
       <p role="status" className="gl-status">{state === 'failed' ? 'הטעינה נכשלה. בדקו את החיבור ונסו שוב.' : ''}</p>
-      <noscript><p>כדי ללמוד כאן צריך להפעיל JavaScript. ההסבר והדוגמאות נמצאים בהמשך העמוד.</p></noscript>
+      <noscript><p>כדי לנסות כאן צריך להפעיל JavaScript. ההסבר והדוגמאות נמצאים למעלה.</p></noscript>
     </section>
   );
 }

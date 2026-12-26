@@ -6,7 +6,7 @@ import MathText from '../MathText';
 import Figure from './Figure';
 import './ExerciseCard.css';
 
-const LEVELS = { 1: 'חימום', 2: 'רגיל', 3: 'מאתגר', 4: 'רמת בגרות' } as const;
+const LEVELS = { 1: 'קל', 2: 'רגיל', 3: 'מאתגר', 4: 'רמת בגרות' } as const;
 export const LETTERS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'י'];
 export const KEYS: { show: string; put: string; name: string; complex?: boolean }[] = [
   { show: '√', put: '√(', name: 'שורש' }, { show: 'π', put: 'π', name: 'פאי' }, { show: 'xⁿ', put: '^', name: 'חזקה' },

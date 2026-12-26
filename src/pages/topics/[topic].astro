@@ -45,10 +45,6 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
     <span class="fig"><TopicFigure topic={topic.id} /></span>
   </header>
   {map.length > 0 && <ShellMap topic={topic.id} units={map} />}
-  <p class="ways">
-    <a class="btn" href={`/practice/?topic=${topic.id}`}>לתרגל את הנושא</a>
-    {(bagrut.length > 0 || others.length > 0) && <a class="btn" href="#bagrut">שאלות מבגרויות</a>}
-  </p>
   <section>
     <h2>השיעורים</h2>
     {lessons.length > 0 && <LessonList lessons={lessons} open />}
@@ -59,6 +55,11 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
       </p>
     )}
   </section>
+  <p class="ways">
+    <a class="btn" href={`/practice/?topic=${topic.id}`}>לתרגל את הנושא</a>
+    <a class="btn" href={`/practice/?quick=1&topic=${topic.id}`}>שאלות קצרות</a>
+    {(bagrut.length > 0 || others.length > 0) && <a class="btn" href="#bagrut">שאלות מבגרויות</a>}
+  </p>
   <IdeaLink id={topic.id} />
   {topic.id === 'complex-sequences' && (
     <section class="patterns">

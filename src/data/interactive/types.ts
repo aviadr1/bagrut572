@@ -1,5 +1,5 @@
 /**
- * Guided lessons ("לומדים בפעולה"). One file per unit, at src/data/interactive/<unit id>.ts, default export `guided({...})`.
+ * Guided lessons ("לנסות יחד"). One file per unit, at src/data/interactive/<unit id>.ts, default export `guided({...})`.
  * Full guide with an example: docs/interactive.md. Text = Hebrew with $...$ / $$...$$ LaTeX and **bold** (use String.raw).
  */
 import type { Answer } from '../types';

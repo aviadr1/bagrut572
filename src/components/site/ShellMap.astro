@@ -18,7 +18,7 @@ const first = units[0];
       <p class="m-meta" id="m-meta">יחידה {first.n} מתוך {first.of}, {first.level && `${LEVEL_NAMES[first.level]}, `}{first.minutes} דקות</p>
     </div>
     <div class="m-go">
-      <a class="btn btn-primary btn-big" id="m-go" href={`/lessons/${first.id}/`}>להתחיל</a>
+      <a class="btn btn-primary btn-big" id="m-go" href={`/lessons/${first.id}/`}>להתחיל ללמוד</a>
       <button class="btn btn-big m-step" type="button" id="m-prev" aria-label="היחידה הקודמת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l9 8-9 8z" /></svg></button>
       <button class="btn btn-big m-step" type="button" id="m-next" aria-label="היחידה הבאה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l-9 8 9 8z" /></svg></button>
     </div>
@@ -50,7 +50,7 @@ const first = units[0];
     $('m-title').textContent = u.title;
     $('m-meta').textContent = [`יחידה ${u.n} מתוך ${u.of}`, u.levelName, `${u.minutes} דקות`, s.learned || s.read ? 'נקרא' : '', s.solved ? `תרגול ${s.solved} מתוך ${s.practice}` : '', s.score !== null ? `ציון ${s.score}` : ''].filter(Boolean).join(', ');
     ($('m-go') as HTMLAnchorElement).href = resume?.unit.id === u.id ? linkTo(resume) : `/lessons/${u.id}/`;
-    $('m-go').textContent = s.done ? 'לחזור על זה' : s.started || isLast ? 'להמשיך' : 'להתחיל';
+    $('m-go').textContent = s.done ? 'לחזור על זה' : s.started || isLast ? 'להמשיך' : 'להתחיל ללמוד';
     ($('m-prev') as HTMLButtonElement).disabled = now === 0;
     ($('m-next') as HTMLButtonElement).disabled = now === units.length - 1;
     shell.plates.forEach((p, k) => (p.near = units[k].lessonNo === u.lessonNo));

@@ -1,4 +1,6 @@
-# Guided lessons ("לומדים בפעולה")
+# Guided lessons ("לנסות יחד")
+
+A guided lesson is the third step of a unit (`#learn`, after the written explanation and the video, before practice). The student has already met the idea, so its opening does not need to teach from nothing, and its ending leads to practice.
 
 One guided lesson per unit. The student does not read an explanation: they build the technique in 6-12 small steps, 5-8 minutes. One idea on screen, the student acts, gets a reaction to exactly what they did, then the next idea. It is separate from the unit text, the exercises and the quiz.
 

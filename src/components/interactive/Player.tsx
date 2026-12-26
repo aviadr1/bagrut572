@@ -32,7 +32,7 @@ export default function Player({ unit, content, next }: { unit: string; content:
   const again = () => { saveGuided(unit, { at: 0 }); setReached(0); show(0); };
 
   if (at === n) return (
-    <section className="gl" ref={box} aria-label="לומדים בפעולה">
+    <section className="gl" ref={box} aria-label="לנסות יחד">
       <h2 className="gl-title" ref={head} tabIndex={-1}>סיימתם. את זה לוקחים הלאה:</h2>
       <ul className="gl-take">{content.takeaways.map((t) => <li key={t}><MathText text={t} /></li>)}</ul>
       <div className="gl-actions">
@@ -44,7 +44,7 @@ export default function Player({ unit, content, next }: { unit: string; content:
   );
   const step: Step = content.steps[at], open = solved || at < reached;
   return (
-    <section className="gl" ref={box} aria-label="לומדים בפעולה" data-step={at} data-kind={step.kind}>
+    <section className="gl" ref={box} aria-label="לנסות יחד" data-step={at} data-kind={step.kind}>
       <div className="gl-top">
         <p className="gl-count">צעד {at + 1} מתוך {n}</p>
         <div className="gl-bar" aria-hidden="true">{content.steps.map((_, i) => <i key={i} className={i < reached || (i === at && solved) ? 'is-done' : i === at ? 'is-now' : undefined} />)}</div>
