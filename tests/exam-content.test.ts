@@ -3,6 +3,7 @@ import katex from 'katex';
 import type { Exercise } from '../src/data/types';
 import expLog from '../src/data/exercises/exp-log';
 import growth from '../src/data/exercises/growth';
+import { MOCK_EXAMS } from '../src/data/mock-exams';
 import { checkAnswer } from '../src/lib/answers';
 import { ALL_LESSONS } from '../src/data/curriculum';
 
@@ -31,4 +32,23 @@ describe('exp-log and growth exercises', () => {
   const all = [...expLog, ...growth];
   it('have unique ids', () => expect(new Set(all.map((e) => e.id)).size).toBe(all.length));
   it.each(all.map((e) => [e.id, e] as const))('%s', (_, e) => checkExercise(e));
+});
+
+describe('mock exams', () => {
+  it('follow the structure of the real exam', () => {
+    expect(MOCK_EXAMS.length).toBe(5);
+    for (const e of MOCK_EXAMS) {
+      expect(e.questions.map((q) => q.chapter).join('')).toBe('אאאבב');
+      for (const q of e.questions) {
+        expect(q.parts.length, q.id).toBeGreaterThanOrEqual(3);
+        expect(q.parts.length, q.id).toBeLessThanOrEqual(6);
+        expect(q.parts.reduce((s, p) => s + p.points, 0), q.id).toBeCloseTo(100 / 3, 9);
+        for (const p of q.parts) if (p.review) expect(ALL_LESSONS).toContain(p.review);
+      }
+    }
+    expect(MOCK_EXAMS.filter((e) => e.questions.some((q) => q.topic === 'complex-sequences')).length).toBeGreaterThanOrEqual(3);
+  });
+  const all = MOCK_EXAMS.flatMap((e) => e.questions);
+  it('have unique ids', () => expect(new Set(all.map((q) => q.id)).size).toBe(25));
+  it.each(all.map((q) => [q.id, q] as const))('%s', (_, q) => checkExercise(q));
 });
