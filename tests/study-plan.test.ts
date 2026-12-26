@@ -182,8 +182,11 @@ describe('exam questions in the plan', () => {
       else expect(bothChapters).toBe(false);
       if (days * minutes >= 1350) expect([1, 2, 4, 5].filter((n) => share(n) > 0.25).length).toBeGreaterThanOrEqual(3);
     });
-    it('has no hyperbola while the time is short, because it was never asked', () => {
-      if (days * minutes < 1350) expect([...ids].some((id) => id.startsWith('analytic/04'))).toBe(false);
+    it('has the hyperbola, that was never asked, only when all the asked units are in', () => {
+      for (const more of [0, 30]) {
+        const list = planOf(topics, days, minutes + more).chosen;
+        if (list.some((u) => u.asked === 0)) expect(list.filter((u) => u.asked > 0)).toHaveLength(unitsFor(topics).filter((u) => u.asked > 0).length);
+      }
     });
     it('keeps to the time', () => {
       for (const d of plan) if (d.units.length + (d.bagrut ? 1 : 0) > 1) expect(d.totalMinutes).toBeLessThanOrEqual(minutes);

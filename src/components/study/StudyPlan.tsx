@@ -359,6 +359,8 @@ export function addBeginnings(allUnits: PlanUnit[], chosen: PlanUnit[], budget: 
   for (const u of allUnits) lessons.set(u.lessonId, [...(lessons.get(u.lessonId) ?? []), u]);
   const missing = (id: string) => (lessons.get(id) ?? []).filter((u) => !picked.has(u));
   for (const asked of [true, false]) {
+    // A short unit that was never asked does not slip in where an asked one was too long.
+    if (!asked && allUnits.some((u) => u.asked > 0 && !picked.has(u))) break;
     for (;;) {
       const time = (topic: TopicId) => minutesOf([...picked].filter((u) => u.topicId === topic));
       const next = topics
