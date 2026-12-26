@@ -66,7 +66,7 @@ export default guided({
     },
     {
       kind: 'input', title: 'עכשיו לבד',
-      text: r`פתרו את $e^{2x}-4e^x-12=0$. אפשר לכתוב ביטוי מדויק, למשל ln(10).`,
+      text: r`פתרו את $e^{2x}-4e^x-12=0$. אפשר לכתוב ביטוי מדויק, למשל $\verb|ln(10)|$.`,
       before: 'x=', answer: { kind: 'number', value: Math.log(6), display: 'ln(6)' },
       wrong: [
         { value: 6, say: r`$6$ הוא הערך של $t=e^x$. נשאר לחזור ל־$x$.` },

@@ -89,7 +89,7 @@ export default guided({
     },
     {
       kind: 'input', title: r`מה עושים עם $t$ שלילי?`,
-      text: r`קיבלנו $\ln x=4$ או $\ln x=-2$. מהו הפתרון **הקטן** מבין השניים? אפשר לכתוב e^...`,
+      text: r`קיבלנו $\ln x=4$ או $\ln x=-2$. מהו הפתרון **הקטן** מבין השניים? אפשר לכתוב למשל $\verb|e^5|$.`,
       before: 'x=', answer: { kind: 'number', value: Math.exp(-2), display: 'e^(-2)' },
       wrong: [
         { value: -2, say: r`$-2$ הוא $t$, כלומר $\ln x$. חזרו ל־$x$.` },
