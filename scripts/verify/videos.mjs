@@ -1,0 +1,29 @@
+// Verifies src/data/videos.ts against YouTube oEmbed (exists, embeddable, title and channel match) and curriculum.ts.
+// Run: node scripts/verify/videos.mjs
+import { VIDEOS } from '../../src/data/videos.ts';
+import { TOPICS, ALL_LESSONS } from '../../src/data/curriculum.ts';
+
+const errors = [];
+const seen = new Set();
+for (const v of VIDEOS) {
+  const fail = (msg) => errors.push(`${v.youtubeId}: ${msg}`);
+  if (seen.has(v.youtubeId)) fail('duplicate id');
+  seen.add(v.youtubeId);
+  if (!TOPICS.some((t) => t.id === v.topic)) fail(`unknown topic ${v.topic}`);
+  if (!v.lessons?.length) fail('no lesson');
+  for (const l of v.lessons ?? []) if (!ALL_LESSONS.includes(l)) fail(`unknown lesson ${l}`);
+  if (v.lang === 'en' && !v.why.includes('באנגלית')) fail('English video not labeled in why');
+  const res = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${v.youtubeId}&format=json`);
+  if (!res.ok) { fail(`oEmbed ${res.status}`); continue; }
+  const o = await res.json();
+  if (o.title !== v.title) fail(`title differs: ${o.title}`);
+  if (o.author_name !== v.channel) fail(`channel differs: ${o.author_name}`);
+}
+for (const t of TOPICS) {
+  const vs = VIDEOS.filter((v) => v.topic === t.id);
+  console.log(`${t.id}: he ${vs.filter((v) => v.lang === 'he').length}, en ${vs.filter((v) => v.lang === 'en').length}`);
+}
+const empty = ALL_LESSONS.filter((l) => !VIDEOS.some((v) => v.lessons?.includes(l)));
+console.log(`total ${VIDEOS.length}; lessons without video: ${empty.join(', ') || 'none'}`);
+if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+console.log('all verified');
