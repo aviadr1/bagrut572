@@ -1017,6 +1017,22 @@
     "why": "באנגלית: שטח של משולש ששלושת קודקודיו מספרים מרוכבים, דרך אורכי צלעות וזווית."
   },
   {
+    "youtubeId": "GFJEs5NHnmA",
+    "title": "שאלון 582 -מספרים מרוכבים-שאלת מתכונת",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/02-gauss-plane"
+    ],
+    "units": [
+      "complex/02-gauss-plane/04-areas",
+      "complex/02-gauss-plane/06-combined"
+    ],
+    "minutes": 18,
+    "why": "שאלת מתכונת: שני מספרים והצמודים שלהם יוצרים טרפז, ומחשבים את שטחו ואת המעגל שחוסם אותו."
+  },
+  {
     "youtubeId": "2CZhtdzUAi8",
     "title": "Visualizing Multiplication by i in the Complex Plane",
     "channel": "James Elliott",
@@ -1062,6 +1078,21 @@
     "why": "באנגלית: תעלומת האוצר של גאמוב, נפתרת בעזרת סיבובים של מספרים מרוכבים."
   },
   {
+    "youtubeId": "GW3sKk7nTtg",
+    "title": "Complex Geometry - Square Problem (2 of 2: Vectors → complex numbers)",
+    "channel": "Eddie Woo",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/02-gauss-plane"
+    ],
+    "units": [
+      "complex/02-gauss-plane/06-combined"
+    ],
+    "minutes": 9,
+    "why": "באנגלית: Eddie Woo מוצא קודקודים של ריבוע בעזרת וקטורים וסיבוב, כולל טעות נפוצה אחת."
+  },
+  {
     "youtubeId": "5PcpBw5Hbwo",
     "title": "Complex number fundamentals | Ep. 3 Lockdown live math",
     "channel": "3Blue1Brown",
@@ -1075,6 +1106,36 @@
     "why": "באנגלית: שיעור ארוך של 3Blue1Brown על הגאומטריה של המרוכבים; כדאי למי שרוצה להבין לעומק למה כפל הוא סיבוב."
   },
   {
+    "youtubeId": "177_KxzbkEQ",
+    "title": "מרוכבים - מעבר בין תצוגות (פרק 9) #מרוכבים #מספריםמרוכבים #בגרותבמתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/03-polar-form"
+    ],
+    "units": [
+      "complex/03-polar-form/01-to-polar"
+    ],
+    "minutes": 11,
+    "why": "ארגומנט ומעגל היחידה, ואז שלושה תרגילי מעבר בין ההצגות."
+  },
+  {
+    "youtubeId": "7eVwaqvKFxU",
+    "title": "הארגומנט ברביעים אחרים - דוגמאות",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/03-polar-form"
+    ],
+    "units": [
+      "complex/03-polar-form/01-to-polar"
+    ],
+    "minutes": 5,
+    "why": "חמש דקות של דוגמאות לארגומנט ברביעים אחרים, מקורס ההכנה של הטכניון."
+  },
+  {
     "youtubeId": "Cle9XYQHBmY",
     "title": "מספרים מרוכבים-שיעור 11 - ההצגה הקוטבית ( טריגונומטרית ) של מספר מרוכב",
     "channel": "עובד לב ארי",
@@ -1083,8 +1144,147 @@
     "lessons": [
       "complex/03-polar-form"
     ],
+    "units": [
+      "complex/03-polar-form/01-to-polar"
+    ],
     "minutes": 22,
     "why": "מעבר בין $x+yi$ ל־$r\\,\\text{cis}\\,\\theta$ בשני הכיוונים, עם דוגמאות בכל הרביעים."
+  },
+  {
+    "youtubeId": "nmliASyCEAE",
+    "title": "הצגה טריגונומטרית - מעבר מהצגה טריגונומטרית להצגה אלגברית",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/03-polar-form"
+    ],
+    "units": [
+      "complex/03-polar-form/02-to-algebraic"
+    ],
+    "minutes": 4,
+    "why": "ארבע דקות מקורס ההכנה של הטכניון, רק על המעבר מהצגה טריגונומטרית לאלגברית."
+  },
+  {
+    "youtubeId": "auywa7dydAk",
+    "title": "Converting a complex number from polar to rectangular form | Precalculus | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/03-polar-form"
+    ],
+    "units": [
+      "complex/03-polar-form/02-to-algebraic"
+    ],
+    "minutes": 3,
+    "why": "באנגלית: Khan Academy ממירה מספר מקוטבי לאלגברי ומסמנת אותו במישור."
+  },
+  {
+    "youtubeId": "E0TnovsEWao",
+    "title": "מספרים מרוכבים #13 - כפל וחילוק מרוכבים בצורה הפולארית",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/03-polar-form"
+    ],
+    "units": [
+      "complex/03-polar-form/03-product-and-quotient"
+    ],
+    "minutes": 5,
+    "why": "חמש דקות שמוקדשות לכפל וחילוק בהצגה קוטבית."
+  },
+  {
+    "youtubeId": "vG5E86uTcHQ",
+    "title": "חילוק בהצגה טריגונומטרית - דוגמה",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/03-polar-form"
+    ],
+    "units": [
+      "complex/03-polar-form/03-product-and-quotient"
+    ],
+    "minutes": 6,
+    "why": "דוגמה פתורה לחילוק בהצגה טריגונומטרית, מקורס ההכנה של הטכניון."
+  },
+  {
+    "youtubeId": "VkdXztTFsvM",
+    "title": "Multiplying complex numbers in polar form | Precalculus | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/03-polar-form"
+    ],
+    "units": [
+      "complex/03-polar-form/03-product-and-quotient"
+    ],
+    "minutes": 2,
+    "why": "באנגלית: כפל אחד בשתי דקות. כופלים מודולים, מחברים זוויות ומפשטים."
+  },
+  {
+    "youtubeId": "iDL852oy1KI",
+    "title": "Rotation Theorem in Complex Numbers | JEE 2027 Maths (English)",
+    "channel": "RankDeterminant",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/03-polar-form"
+    ],
+    "units": [
+      "complex/03-polar-form/05-rotation-by-angle",
+      "complex/03-polar-form/06-ratio-and-angle"
+    ],
+    "minutes": 9,
+    "why": "באנגלית: סיבוב סביב הראשית וסביב כל נקודה, מבחן לניצבות ומשולש שווה צלעות."
+  },
+  {
+    "youtubeId": "8_tWHqZQZvE",
+    "title": "How to Represent z^n,n= -1,0,1,2 Powers of Complex Numbers Geometrically on Argand Diagram",
+    "channel": "Anil Kumar",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/03-polar-form"
+    ],
+    "units": [
+      "complex/03-polar-form/07-inverse-quadrilateral"
+    ],
+    "minutes": 14,
+    "why": "באנגלית: מסמנים את $z^{-1}$ ליד $1$, $z$ ו־$z^2$ במישור גאוס ומפרשים את המיקום."
+  },
+  {
+    "youtubeId": "Q_xNWkrsbzs",
+    "title": "📘 פתרון מלא ומוסבר | מספרים מרוכבים | שאלת בגרות 2016 קיץ | שאלון 572 | 5 יחידות מתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/03-polar-form"
+    ],
+    "units": [
+      "complex/03-polar-form/08-combined"
+    ],
+    "minutes": 7,
+    "why": "פתרון בגרות קיץ 2016: משוואה שפתרונותיה בהצגה קוטבית, ואחריה זווית ושטח משולש."
+  },
+  {
+    "youtubeId": "utV_wRhjcOA",
+    "title": "מספרים מרוכבים #14 - בעיות גיאומטריות",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/03-polar-form"
+    ],
+    "units": [
+      "complex/03-polar-form/08-combined"
+    ],
+    "minutes": 9,
+    "why": "תשע דקות שמוקדשות לבעיות גאומטריות עם מספרים מרוכבים, מהסדרה של רגב."
   },
   {
     "youtubeId": "soIFS5IXyFM",
@@ -1111,6 +1311,81 @@
     "why": "העשרה באנגלית: 3Blue1Brown מסבירים את $e^{i\\pi}=-1$ דרך תנועה על מעגל, בארבע דקות."
   },
   {
+    "youtubeId": "EodMng9xQQk",
+    "title": "מספרים מרוכבים #16 - משפט דה מואבר",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/04-de-moivre"
+    ],
+    "units": [
+      "complex/04-de-moivre/01-theorem"
+    ],
+    "minutes": 4,
+    "why": "המשפט בארבע דקות, מהסדרה של רגב."
+  },
+  {
+    "youtubeId": "hy5OZywqyfQ",
+    "title": "מספרים מרוכבים-תרגול קצר למשפט דה מואבר-יואל גבע כרך ב",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/04-de-moivre"
+    ],
+    "units": [
+      "complex/04-de-moivre/01-theorem"
+    ],
+    "minutes": 9,
+    "why": "שבעה תרגילים קצרים: הורדת סיבובים שלמים, זווית שלילית וחזקה שלילית."
+  },
+  {
+    "youtubeId": "Qha-Lsdj5xo",
+    "title": "De Moivre's Theorem",
+    "channel": "Eddie Woo",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/04-de-moivre"
+    ],
+    "units": [
+      "complex/04-de-moivre/01-theorem"
+    ],
+    "minutes": 7,
+    "why": "באנגלית: Eddie Woo מראה למה מעלים את המודול בחזקה וכופלים את הזווית."
+  },
+  {
+    "youtubeId": "QoAfPy59sNs",
+    "title": "חזקות של מספרים מרוכבים - דוגמה",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/04-de-moivre"
+    ],
+    "units": [
+      "complex/04-de-moivre/02-high-powers"
+    ],
+    "minutes": 4,
+    "why": "דוגמה אחת לחישוב חזקה בעזרת דה־מואבר, מקורס ההכנה של הטכניון."
+  },
+  {
+    "youtubeId": "5O_3NmNtl8Y",
+    "title": "De Moivre's Theorem | Powers of Complex Numbers Explained",
+    "channel": "Understand The Math",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/04-de-moivre"
+    ],
+    "units": [
+      "complex/04-de-moivre/02-high-powers"
+    ],
+    "minutes": 9,
+    "why": "באנגלית: ארבעה שלבים לחזקה של $a+bi$, כולל התאמת הזווית לרביע והורדת סיבובים."
+  },
+  {
     "youtubeId": "zwciy-hzZxs",
     "title": "מספרים מרוכבים-שיעור 13 -משפט דה מואבר חלק א",
     "channel": "עובד לב ארי",
@@ -1119,8 +1394,56 @@
     "lessons": [
       "complex/04-de-moivre"
     ],
+    "units": [
+      "complex/04-de-moivre/02-high-powers"
+    ],
     "minutes": 16,
     "why": "משפט דה־מואבר מההתחלה: איך מעלים מספר מרוכב בחזקה גבוהה בלי לפתוח סוגריים, כולל חזקה שלילית."
+  },
+  {
+    "youtubeId": "I1myAqBFm7g",
+    "title": "sin(3x) & cos(3x), using De Moivre's theorem",
+    "channel": "blackpenredpen",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/04-de-moivre"
+    ],
+    "units": [
+      "complex/04-de-moivre/04-trig-identities"
+    ],
+    "minutes": 8,
+    "why": "באנגלית: מחשבים את $(\\cos\\theta+i\\sin\\theta)^3$ בשתי דרכים ומקבלים נוסחאות לזווית משולשת."
+  },
+  {
+    "youtubeId": "6X7FGKv57aA",
+    "title": "חזקות של מספרים מרוכבים - שימוש להוכחת זהויות טריגונומטריות",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/04-de-moivre"
+    ],
+    "units": [
+      "complex/04-de-moivre/04-trig-identities"
+    ],
+    "minutes": 10,
+    "why": "עשר דקות מקורס ההכנה של הטכניון על הוכחת זהויות טריגונומטריות מחזקות."
+  },
+  {
+    "youtubeId": "7DJD90vocUA",
+    "title": "📘 פתרון מלא ומוסבר | בגרות קיץ 2016 מועד ב׳ | שאלון 572 | 5 יחידות מתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/04-de-moivre"
+    ],
+    "units": [
+      "complex/04-de-moivre/05-combined"
+    ],
+    "minutes": 6,
+    "why": "פתרון בגרות קיץ 2016 מועד ב: הצגה קוטבית, דה־מואבר ומקום גאומטרי בשאלה אחת."
   },
   {
     "youtubeId": "k_6nuxLUFM0",
@@ -1130,6 +1453,9 @@
     "topic": "complex",
     "lessons": [
       "complex/04-de-moivre"
+    ],
+    "units": [
+      "complex/04-de-moivre/05-combined"
     ],
     "minutes": 20,
     "why": "שיעור הוכחות: משתמשים בדה־מואבר כדי להראות ש־$|z^n|=|z|^n$ ולעבוד עם חזקות שתלויות ב־$n$."
