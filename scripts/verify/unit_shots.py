@@ -23,7 +23,7 @@ try:
                 page.evaluate("document.querySelectorAll('.prose details').forEach(d => d.open = true)")
                 for y in range(0, page.evaluate('document.documentElement.scrollHeight'), 700): page.evaluate(f'scrollTo(0,{y})'); page.wait_for_timeout(60)
                 over = page.evaluate('document.documentElement.scrollWidth - innerWidth')
-                wide = page.evaluate("[...document.querySelectorAll('.prose .katex-display, .prose table')].filter(k => k.scrollWidth > k.clientWidth + 2).map(k => k.textContent.slice(0, 50)).concat([...document.querySelectorAll('.prose .katex')].filter(k => !k.closest('.katex-display, svg, table')).filter(k => { const a = k.getBoundingClientRect(), b = k.closest('p, li, summary, .prose').getBoundingClientRect(); return a.left < b.left - 2 || a.right > b.right + 2; }).map(k => 'inline ' + k.textContent.slice(0, 50)))")
+                wide = page.evaluate("[...document.querySelectorAll('.prose .katex-display, .prose table')].filter(k => k.scrollWidth > k.clientWidth + 2).map(k => k.textContent.slice(0, 50)).concat([...document.querySelectorAll('.prose .katex')].filter(k => !k.closest('.katex-display, svg, table')).filter(k => { const a = k.getBoundingClientRect(), b = k.closest('p, li, summary, .prose').getBoundingClientRect(); return a.left < b.left - 2 || a.right > b.right + 2 || (k.clientWidth && k.scrollWidth > k.clientWidth + 3); }).map(k => 'inline ' + k.textContent.slice(0, 50)))")
                 prose.screenshot(path=out / f"{i.replace('/', '_')}-{w}.png")
                 if over > 0 or errors or wide: print(w, i, 'overflow', over, 'wide', wide, errors)
                 errors.clear()
