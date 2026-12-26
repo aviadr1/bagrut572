@@ -923,6 +923,9 @@ const ellipse = (a: number, b: number): NonNullable<PlotFigure['curves']>[number
 const gauss = (alt: string, s: Shapes, also: Pt[] = []): PlotFigure => {
   const all: Pt[] = [[0, 0], ...also, ...(s.points ?? []).map((q) => q.at), ...(s.polygons ?? []).flatMap((g) => g.of), ...(s.segments ?? []).flatMap((g) => [g.from, g.to]),
     ...(s.circles ?? []).flatMap((c): Pt[] => [[c.at[0] - c.r, c.at[1] - c.r], [c.at[0] + c.r, c.at[1] + c.r]])];
+  // room for long labels such as 4+2i beside the outermost points
+  const span = Math.max(...all.map((q) => q[0])) - Math.min(...all.map((q) => q[0]));
+  for (const { at: [px, py], label = '', pos = 'ne' } of s.points ?? []) if (label.length > 2) all.push([px + (pos.endsWith('e') ? 1 : -1) * span * 0.03 * label.length, py]);
   const range = (k: 0 | 1): Pt => [Math.min(...all.map((q) => q[k])), Math.max(...all.map((q) => q[k]))];
   const x = range(0), y = range(1), w = x[1] - x[0], h = y[1] - y[0], pad = 0.16 * Math.max(w, h);
   const more = (own: number, other: number) => pad + Math.max(0, (0.6 * other - own) / 2);
