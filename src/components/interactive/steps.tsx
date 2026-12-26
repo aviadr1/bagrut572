@@ -115,7 +115,7 @@ function Find({ step, onSolved }: { step: Of<'find'> } & Common) {
   const pick = (i: number) => { if (i === bad) l.win(step.lines[i].say); else { setTried([...tried, i]); l.miss(step.lines[i].say, 2); } };
   return <>
     <p className="gl-tag">לחצו על השורה שבה נפלה הטעות</p>
-    <ol className="gl-lines">{step.lines.map((x, i) => {
+    <ol className="gl-lines gl-find">{step.lines.map((x, i) => {
       const off = !!l.end || tried.includes(i);
       return <li key={i}><button type="button" className={`gl-option${l.end && i === bad ? ' is-found' : tried.includes(i) ? ' is-tried' : ''}`} aria-disabled={off || undefined} onClick={() => { if (!off) pick(i); }}><span className="gl-num" aria-hidden="true">{i + 1}</span><MathText text={x.text} /><span className="visually-hidden">{l.end && i === bad ? ' (כאן הטעות)' : tried.includes(i) ? ' (השורה תקינה)' : ''}</span></button></li>;
     })}</ol>
@@ -124,7 +124,8 @@ function Find({ step, onSolved }: { step: Of<'find'> } & Common) {
 }
 
 const KEYS: [show: string, put: string, name: string, complex?: true][] = [['√', '√(', 'שורש'], ['xⁿ', '^', 'חזקה'], ['( )', '(', 'סוגר'], ['/', '/', 'חלקי'], ['π', 'π', 'פאי'], ['i', 'i', 'i', true], ['cis', 'cis(', 'cis', true]];
-function Input({ step, onSolved }: { step: Of<'input'> } & Common) {
+const EXP_KEYS: typeof KEYS = [['e', 'e', 'e'], ['ln', 'ln(', 'ln']];
+function Input({ step, unit, onSolved }: { step: Of<'input'> } & Common) {
   const l = useLadder(step.help, onSolved), id = useId(), field = useRef<HTMLInputElement>(null);
   const [text, setText] = useState(''), [note, setNote] = useState('');
   const parsed = text.trim() ? parseAnswer(text) : null;
@@ -148,7 +149,7 @@ function Input({ step, onSolved }: { step: Of<'input'> } & Common) {
         </div>
         {!l.end && <button type="submit" className="btn btn-primary">בדיקה</button>}
       </div>
-      {!l.end && <div className="gl-keys" role="group" aria-label="סימנים מתמטיים" dir="ltr">{KEYS.filter((k) => !k[3] || step.answer.kind === 'complex').map(([show, p, name]) => <button key={show} type="button" className="btn" aria-label={`הוספת ${name}`} onClick={() => put(p)}>{show}</button>)}</div>}
+      {!l.end && <div className="gl-keys" role="group" aria-label="סימנים מתמטיים" dir="ltr">{[...KEYS, ...(/^(exp-log|growth)\//.test(unit) || /\\ln|e(\^|$)/.test(step.answer.display) ? EXP_KEYS : [])].filter((k) => !k[3] || step.answer.kind === 'complex').map(([show, p, name]) => <button key={show} type="button" className="btn" aria-label={`הוספת ${name}`} onClick={() => put(p)}>{show}</button>)}</div>}
       <p className="gl-preview" id={`${id}-p`}>{parsed?.ok && <>הבנו: <MathText text={`$${preview(parsed)}$`} /></>}<span role="status">{note}</span></p>
     </form>
     <Reaction l={l} done={step.done} extra={l.end === 'shown' && <p><strong>התשובה: </strong><MathText text={`$${step.before ?? ''}${step.answer.display}$`} /></p>} />

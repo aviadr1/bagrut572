@@ -48,3 +48,45 @@ assert [ratio(2 * I(7)**(n - 1)), ratio(I(5)**(2 * n)), ratio(I(2)**(3 - n))] ==
 assert set(solve(x**2 - 20 * x + 64, x)) == {4, 16}; s = geo(4, 2, 10); assert s[1] == 8 and s[2] == 16 and s[9] == 2048
 eq(ratio(4 * I(2)**(n - 1) * I(5)**n), 10, 'b'); eq(geo(-2, 3, 5), [-2, -6, -18, -54, -162], 'falling')
 print('lesson 1 ok')
+
+from math import log
+def S(a, r, k): return sum(geo(a, r, k))
+# --- 02-finite-sum/01-formula
+assert sum(2**k for k in range(7)) == 127 and S(1, 3, 4) == 40 and 81 / R(3) - R(1, 3) == R(80, 3)
+assert geo(4, 3, 5) == [4, 12, 36, 108, 324] and S(4, 3, 5) == 484 and S(4, 3, 4) == 160 and R(4 * 3**5 - 1, 2) == R(971, 2)
+assert S(3, -2, 4) == -15 and R(3 * -17, -3) == 17
+assert [S(1, 5, 4), S(5, 1, 4), S(1, -5, 4), S(5, 5, 3)] == [R(5**4 - 1, 4), 20, R(5**4 - 1, -6), R(5 * 124, 4)] == [156, 20, -104, 155]
+# --- 02/02-number-of-terms
+assert min(k for k in range(1, 99) if S(1, 2, k) > 10**6) == 20 and S(1, 2, 20) == 1048575 and S(1, 2, 10) == 1023
+assert S(7, 2, 7) == 889 and R(889, 7) == 127
+assert min(k for k in range(1, 20) if S(2, 3, k) > 2000) == 7 and [S(2, 3, k) for k in (6, 7, 8)] == [728, 2186, 6560]
+assert round(log(6) / log(1.2), 2) == 9.83 and round(1.2**9, 2) == 5.16 and round(1.2**10, 2) == 6.19
+s = geo(4, 3, 6); assert s == [4, 12, 36, 108, 324, 972] and sum(s) == 1456 and sum(s[:5]) == 484 and 2 * 3**6 == 1458
+# --- 02/03-partial-sum
+s = geo(5, 2, 9); assert s[3] == 40 and len(s[3:]) == 6 and sum(s[3:]) == 2520 and (sum(s), sum(s[:3])) == (2555, 35) and sum(s[3:8]) == 1240 and s[4] == 80
+assert [k for k in range(1, 7) if sum(geo(1, 2, 8)[k - 1:k + 2]) == 112] == [5] and sum(geo(1, 2, 8)[3:6]) == 56 and sum(geo(1, 2, 8)[5:8]) == 224
+s = geo(3, 2, 6); assert s[0] + s[1] == 9 and s[4] + s[5] == 144
+# --- 02/04-ratio-from-sums
+s = geo(1, 4, 6); assert sum(s[:3]) == 21 and sum(s) == 1365 and R(1365, 21) == 65
+eq((q**8 - 1) / (q**4 - 1), q**4 + 1, 'factor'); assert R(255, 15) == 17
+def sums_ratio(k, v): return real(q**k + 1 - v)
+assert [sums_ratio(3, 126), sums_ratio(2, 17), sums_ratio(3, -26), sums_ratio(4, 17)] == [[5], [-4, 4], [-3], [-2, 2]]
+for k, v, r in ((3, 126, 5), (2, 17, -4), (3, -26, -3), (4, 17, -2)): assert R(S(1, r, 2 * k), S(1, r, k)) == v
+assert real(3 * (1 + q + q**2) - 21) == [-3, 2] and geo(3, -3, 3) == [3, -9, 27]
+assert S(3, 3, 2) == 12 and S(3, 3, 4) == 120 and geo(3, 3, 4) == [3, 9, 27, 81]
+# --- 02/05-term-from-sum
+T = lambda c, k: 2 * 5**k + c
+assert T(-2, 1) == 8 and all(T(-2, k) - T(-2, k - 1) == 8 * 5**(k - 1) for k in range(2, 9)) and 130 - 90 == 40
+assert [k for k in range(-6, 5) if R(T(k, 2) - T(k, 1), T(k, 1)) == 5] == [-2] and T(3, 2) - T(3, 1) == 40 and T(1, 1) == 11
+assert solve(x - 4 * x + 6, x) == [2]
+s = [R(2)]
+for _ in range(6): s.append(solve(sum(s) + x - (4 * x - 6), x)[0])
+assert all(b / a == R(4, 3) for a, b in zip(s, s[1:]))
+# --- 02/06-combined
+assert R(255, 15) == 17 and S(3, 4, 2) == 15 and S(3, 4, 4) == 255 and all(S(3, 4, k) == 4**k - 1 for k in range(1, 9))
+s = geo(3, 4, 6); assert sum(s[3:]) == 4032 and s[3] == 192 and sum(s[4:]) == 3840 and sum(s) == 4095 and sum(s[2:5]) == 1008
+assert min(k for k in range(1, 30) if 4**k - 1 > 10**5) == 9 and (4**8, 4**9) == (65536, 262144)
+money = R(0)
+for _ in range(3): money = (money + 500) * R(104, 100)
+assert round(float(money)) == 1623 and [float(500 * R(104, 100)**k) for k in (1, 2, 3)] == [520, 540.8, 562.432]
+print('lesson 2 ok')

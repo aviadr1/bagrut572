@@ -19,7 +19,7 @@ export type Mark =
   | { m: 'fn'; f: (x: number) => number; from?: number; to?: number; color?: Color; dash?: boolean }
   | { m: 'area'; f: (x: number) => number; g?: (x: number) => number; a: number; b: number; color?: Color }
   | { m: 'bar'; x: number; y: number; from?: number; w?: number; color?: Color; faint?: boolean; label?: string }
-  | { m: 'text'; at: XY; text: string; color?: Color; anchor?: 'start' | 'middle' | 'end'; size?: number };
+  | { m: 'text'; at: XY; text: string; color?: Color; anchor?: 'start' | 'middle' | 'end'; size?: number; /** pixels down */ dy?: number };
 export interface Frame {
   /** What a blind student should know about the picture. */ label: string;
   x: XY; /** Without y the units are square, centred on 0. */ y?: XY; /** height / width, default 0.7 */ aspect?: number;

@@ -32,7 +32,7 @@ function One({ k }: { k: Mark }) {
     case 'fn': return <Fn f={k.f} from={k.from} to={k.to} stroke={col(k.color)} dash={k.dash ? '6 5' : undefined} />;
     case 'area': return <Fill f={k.f} g={k.g} a={k.a} b={k.b} fill={col(k.color)} />;
     case 'bar': return <Bar {...k} />;
-    case 'text': return <Label at={pt(k.at)} text={k.text} anchor={k.anchor ?? 'middle'} dx={0} dy={0} size={k.size} fill={col(k.color, 'fg')} />;
+    case 'text': return <Label at={pt(k.at)} text={k.text} anchor={k.anchor ?? 'middle'} dx={0} dy={k.dy ?? 0} size={k.size} fill={col(k.color, 'fg')} />;
   }
 }
 const frame = ({ label, x, y, aspect = 0.7, xName, yName, axes, grid }: Frame) => ({ label, x, y, aspect, xName, yName, axes, grid });
