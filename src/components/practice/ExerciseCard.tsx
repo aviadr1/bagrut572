@@ -26,7 +26,7 @@ export default function ExerciseCard({ exercise, onResult }: Props) {
     setSolved(Object.fromEntries(Object.entries(saved).map(([i, r]) => [i, r.correct])));
   }, [exercise.id]);
   const report = (i: number, correct: boolean) => {
-    recordResult(exercise.id, i, correct);
+    recordResult(exercise.id, i, correct, exercise.level);
     onResult?.(exercise.id, i, correct);
     setSolved((s) => ({ ...s, [i]: correct }));
   };
