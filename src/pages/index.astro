@@ -4,11 +4,9 @@ import Base from '../layouts/Base.astro';
 import TopicGroups from '../components/site/TopicGroups.astro';
 import { TOPICS } from '../data/curriculum';
 import { inlineJson, mapUnits } from '../lib/unit-info';
-import { EXAM_INFO } from '../data/exam-info';
+import NextExam from '../components/site/NextExam.astro';
 const all = await getCollection('lessons');
 const topics = TOPICS.map((t) => ({ id: t.id, title: t.title, units: mapUnits(all, t) }));
-const sittings = [['חורף 2027', EXAM_INFO.winter], ['קיץ 2027, מועד א', EXAM_INFO.summerA], ['קיץ 2027, מועד ב', EXAM_INFO.summerB]] as const;
-const dates = sittings.map(([name, f]) => ({ name, date: f.slot.date, text: f.slot.date.split('-').reverse().map(Number).join('.'), draft: f !== EXAM_INFO.winter }));
 ---
 <Base title="שאלון 572: מתמטיקה 5 יחידות לפי מיקוד 2027">
   <h1>מתמטיקה 5 יחידות, שאלון 572</h1>
@@ -18,7 +16,7 @@ const dates = sittings.map(([name, f]) => ({ name, date: f.slot.date, text: f.sl
     <div class="pick"><h2 id="h-topics">כל הנושאים</h2><p>לא בטוחים איפה להתחיל? <a href="/plan/">בנו תוכנית לימוד</a></p></div>
     <TopicGroups />
   </section>
-  <p class="next-exam" id="exam"><span id="when" data-dates={JSON.stringify(dates)}>הבחינה הקרובה: {dates[0].name}, {dates[0].text}.</span> <a href="/exam/">להתכונן לבחינה</a></p>
+  <p class="next-exam" id="exam"><NextExam /> <a href="/exam/">להתכונן לבחינה</a></p>
 </Base>
 <script>
   import { Spiral } from '../lib/spiral-picker';
@@ -54,16 +52,6 @@ const dates = sittings.map(([name, f]) => ({ name, date: f.slot.date, text: f.sl
   show();
   addEventListener('popstate', () => { const id = where(); if (id !== open) set(id); });
   onProgressChange(() => show());
-
-  // The next sitting, by the calendar in Israel.
-  const when = document.getElementById('when')!;
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
-  const exam = (JSON.parse(when.dataset.dates!) as { name: string; date: string; text: string; draft: boolean }[]).find((d) => d.date >= today);
-  if (exam) {
-    const left = Math.round((Date.parse(exam.date) - Date.parse(today)) / 86_400_000);
-    const days = left === 0 ? 'היום. בהצלחה' : left === 1 ? 'מחר' : left === 2 ? 'בעוד יומיים' : left <= 10 ? `בעוד ${left} ימים` : `בעוד ${left} יום`;
-    when.textContent = `הבחינה הקרובה: ${exam.name}, ${exam.text}${exam.draft ? ' (טיוטה)' : ''}, ${days}.`;
-  } else when.textContent = '';
 </script>
 <style>
   h1 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem); margin-bottom: .6rem; }

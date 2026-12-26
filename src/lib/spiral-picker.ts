@@ -28,6 +28,7 @@ const TEMPLATE = `
   <div class="sp-bar" hidden><button type="button" class="btn sp-back">${icon('M8 4l9 8-9 8z')}<span></span></button><a class="sp-context"></a></div>
   <div class="sp-stage"><canvas aria-hidden="true"></canvas>
     <div class="sp-text">
+      <select class="sp-jump" aria-label="מעבר לשיעור" hidden></select>
       <div class="sp-say" aria-live="polite"><p class="tag plate sp-tag"></p><p class="sp-title"></p><p class="sp-meta"></p></div>
       <div class="sp-go"><a class="btn btn-primary btn-big sp-main" hidden></a><button type="button" class="btn btn-primary btn-big sp-main" hidden></button>
         <button class="btn btn-big sp-step" type="button" aria-label="הקודם">${icon('M8 4l9 8-9 8z')}</button><button class="btn btn-big sp-step" type="button" aria-label="הבא">${icon('M16 4l-9 8 9 8z')}</button></div>
@@ -50,7 +51,13 @@ export class Spiral {
     prev.addEventListener('click', () => this.move(-1)); next.addEventListener('click', () => this.move(1));
     this.$('.sp-back').addEventListener('click', () => { this.view.back?.run(); this.focusMain(); });
     this.$('button.sp-main').addEventListener('click', () => { this.act(); this.focusMain(); });
+    const jump = this.$<HTMLSelectElement>('.sp-jump');
+    jump.addEventListener('change', () => {
+      const { slabs } = this.view, mine = (x: Slab) => x.group === jump.value, open = slabs.findIndex((x) => mine(x) && !x.done);
+      this.choose(open < 0 ? slabs.findIndex(mine) : open);
+    });
     root.addEventListener('keydown', (e) => {
+      if (e.target === jump) return;
       const d = { ArrowLeft: 1, ArrowDown: 1, ArrowRight: -1, ArrowUp: -1 }[e.key];
       if (d && !e.ctrlKey && !e.altKey && !e.metaKey) { e.preventDefault(); this.move(d); }
       if (e.key === 'Escape' && this.view.back) { this.view.back.run(); this.focusMain(); }
@@ -62,7 +69,7 @@ export class Spiral {
   show(view: View, from?: 'in' | 'out') {
     const same = !from && this.view?.slabs.length === view.slabs.length;
     this.view = view; this.now = view.at ?? -1;
-    if (same && this.shell.sel === this.now) { this.shell.plates = this.plates(); this.shell.paint(); }
+    if (same) { this.shell.plates = this.plates(); if (this.shell.sel === this.now) this.shell.paint(); else this.shell.go(this.now); }
     else this.shell.show(this.plates(), this.now, from === 'in' ? -6 : from === 'out' ? 5 : 0);
     this.root.classList.toggle('is-moving', !this.shell.ring);
     this.write();
@@ -89,7 +96,15 @@ export class Spiral {
     this.$('.sp-back').hidden = !back; this.$('.sp-back span').textContent = back?.label ?? '';
     const c = this.$<HTMLAnchorElement>('.sp-context'); c.textContent = context ?? '';
     if (contextHref) c.href = contextHref; else c.removeAttribute('href');
-    const tag = this.$('.sp-tag'); tag.hidden = !s?.tag; tag.textContent = s?.tag ?? '';
+    // With several lessons their name is a menu, so a far lesson is one choice away and not thirty steps.
+    const groups = new Map(slabs.filter((x) => x.group !== undefined).map((x) => [x.group!, x.tag!])), jump = this.$<HTMLSelectElement>('.sp-jump');
+    jump.hidden = groups.size < 2;
+    if (!jump.hidden) {
+      const key = [...groups.values()].join('|');
+      if (jump.dataset.key !== key) { jump.dataset.key = key; jump.replaceChildren(...[...groups].map(([value, text]) => new Option(text, value))); }
+      jump.value = s?.group ?? '';
+    }
+    const tag = this.$('.sp-tag'); tag.hidden = !s?.tag || groups.size > 1; tag.textContent = s?.tag ?? '';
     this.root.dataset.topic = s?.topic ?? slabs[0]?.topic ?? '';
     this.root.classList.toggle('is-open', !!slabs[0]?.tag);
     this.$('.sp-title').textContent = s?.title ?? prompt?.title ?? '';
@@ -110,7 +125,7 @@ export class Spiral {
       if (!from) {
         const i = e.pointerType === 'mouse' ? at(e) : null;
         cv.style.cursor = i !== null ? 'pointer' : this.shell.ring ? '' : 'grab';
-        if (i !== null && this.view.tapActs) this.choose(i);
+        if (i !== null && this.view.tapActs && !this.view.onChoose) this.choose(i);
         return;
       }
       if (e.pointerId !== from.id || this.shell.ring) return;

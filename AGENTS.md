@@ -39,6 +39,7 @@ Long lessons are out. Each lesson is split into 3-8 short units (תת-שיעור
 - Four sections, in `src/lib/site.ts`: ללמוד, לתרגל, בחינה, נוסחאות. The header, breadcrumbs and hub lists read that file. A new page is added there, or linked from a page that is.
 - One word per level, in every text: נושא > שיעור > יחידה. Not חלק or תת־שיעור. Difficulty: קל, רגיל, מאתגר, רמת בגרות.
 - A unit opens on the explanation. Order of steps: להבין (`#read`), לצפות (`#watch`), לנסות יחד (`#learn`), לתרגל (`#practice`), להיבחן (`#quiz`).
+- The spiral (home, topic pages, `/practice/`) is one component: `src/lib/spiral-picker.ts` over `src/lib/shell.ts`, fed with a `View`. Every page that shows it also has a plain list under it.
 - `bun run build && bun run check:links` runs in CI. A page that cannot be reached from the four hubs, or a broken internal link or #anchor, stops the deploy.
 
 ## Hebrew style

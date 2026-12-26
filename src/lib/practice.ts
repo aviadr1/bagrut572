@@ -33,6 +33,14 @@ export const forPractice = (all: Exercise[]) => all.filter((e) => e.use !== 'qui
 
 /** Browsing shows full exercises. The steps they were split into open from the exercise itself. */
 export const forBrowsing = (all: Exercise[]) => all.filter((e) => e.use !== 'quiz' && !e.from);
+/** Exercises of one unit (or of a lesson without units), from easy to bagrut level. `n` of `of`: place of the unit in its lesson. */
+export interface PracticeGroup { id: string; lesson: string; lessonNo: number; n: number; of: number; list: Exercise[] }
+export function groupsOf(all: Exercise[], topic: TopicId): PracticeGroup[] {
+  return TOPICS.find((t) => t.id === topic)!.lessons.flatMap((lesson, k) => {
+    const mine = all.filter((e) => e.lesson === lesson), ids = [...new Set(mine.map((e) => e.unit ?? lesson))].sort();
+    return ids.map((id, i) => ({ id, lesson, lessonNo: k + 1, n: i + 1, of: ids.length, list: mine.filter((e) => (e.unit ?? lesson) === id).sort((a, b) => a.level - b.level) }));
+  });
+}
 export const stepsOf = (all: Exercise[], id: string) => all.filter((e) => e.from === id && e.use !== 'quiz');
 
 const letters = (s: string) => s.replace(/\\[a-z]+|[{}$\\]/gi, '').length;

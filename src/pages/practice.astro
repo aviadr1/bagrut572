@@ -6,6 +6,11 @@ const lessonTitles = Object.fromEntries((await getCollection('lessons')).map((l)
 ---
 <Base title="לתרגל" description="תרגילים לשאלון 572 עם רמזים ופתרונות מלאים, לפי נושא, שיעור ורמה, ושאלות קצרות.">
   <h1>לתרגל</h1>
-  <p class="page-intro">בוחרים נושא ומקבלים תרגילים מהקל לקשה. לכל תרגיל יש רמזים, בדיקת תשובה ופתרון מלא.</p>
+  <p class="page-intro">תרגילים מהקל לרמת בגרות, עם רמזים, בדיקה ופתרון מלא.</p>
+  <noscript><p class="card">העמוד הזה דורש JavaScript. יש תרגילים גם בתוך כל יחידה: <a href="/topics/">לכל הנושאים</a>.</p></noscript>
   <PracticeHub client:load lessonTitles={lessonTitles} />
 </Base>
+<style>
+  h1 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem); }
+  .page-intro { margin-block: .4rem 1rem; }
+</style>

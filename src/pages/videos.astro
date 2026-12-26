@@ -1,9 +1,18 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import VideoCard from '../components/site/VideoCard.astro';
 import { TOPICS } from '../data/curriculum';
 import { VIDEOS } from '../data/videos';
-const groups = TOPICS.map((t) => ({ t, videos: VIDEOS.filter((v) => v.topic === t.id).sort((a, b) => (a.lang === b.lang ? 0 : a.lang === 'he' ? -1 : 1)) })).filter((g) => g.videos.length);
+import { renderMath } from '../components/MathText';
+const titles = new Map((await getCollection('lessons')).map((l) => [l.id, l.data.title]));
+const groups = TOPICS.map((t) => ({ t, videos: VIDEOS.filter((v) => v.topic === t.id).sort((a, b) => (a.lang === b.lang ? 0 : a.lang === 'he' ? -1 : 1)) })).filter((g) => g.videos.length)
+  // A topic has dozens of videos, so they are folded by lesson. A video for several lessons is listed under the first.
+  .map((g) => {
+    const of = (v: (typeof VIDEOS)[number]) => g.t.lessons.find((l) => v.lessons?.includes(l) || v.units?.some((u) => u.startsWith(`${l}/`)));
+    const lessons = [...g.t.lessons.map((l) => ({ title: titles.get(l) ?? l, videos: g.videos.filter((v) => of(v) === l) })), { title: 'לכל הנושא', videos: g.videos.filter((v) => !of(v)) }];
+    return { ...g, lessons: lessons.filter((l) => l.videos.length) };
+  });
 ---
 <Base title="סרטונים" description="סרטוני הסבר נבחרים לשאלון 572, מסודרים לפי נושא." crumbs={[]}>
   <h1>סרטונים</h1>
@@ -19,15 +28,24 @@ const groups = TOPICS.map((t) => ({ t, videos: VIDEOS.filter((v) => v.topic === 
         <button class="chip" type="button" data-filter="he" aria-pressed="false">עברית</button>
         <button class="chip" type="button" data-filter="en" aria-pressed="false">אנגלית</button>
       </div>
-      {groups.map(({ t, videos }) => (
-        <section class="group" id={t.id} data-topic={t.id}><h2>{t.title}</h2><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></section>
+      {groups.map(({ t, lessons }) => (
+        <section class="group" id={t.id} data-topic={t.id}><h2>{t.title}</h2>
+          {lessons.map((l) => (
+            <details><summary><span set:html={renderMath(l.title)} /> <small>{l.videos.length}</small></summary><div class="video-grid">{l.videos.map((v) => <VideoCard video={v} />)}</div></details>
+          ))}
+        </section>
       ))}
     </>
   )}
 </Base>
 <style>
   .group { padding-block: 1rem; }
-  .group h2 { margin-bottom: 1.1rem; }
+  .group h2 { margin-bottom: .6rem; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  details[open] { padding-bottom: 1.75rem; }
+  summary { padding-block: .85rem; cursor: pointer; font-weight: 600; font-size: 1.125rem; }
+  summary small { color: var(--muted); font-weight: 400; }
   :global(.js) .group:not(.is-on), :global(.js) #langs:not(.is-on) { display: none; }
 </style>
 <script>
@@ -41,6 +59,10 @@ const groups = TOPICS.map((t) => ({ t, videos: VIDEOS.filter((v) => v.topic === 
     groups.forEach((g) => g.classList.toggle('is-on', g === on));
     langs?.classList.toggle('is-on', !!on);
     on?.querySelectorAll<HTMLElement>('.video').forEach((v) => (v.hidden = !!lang && v.dataset.lang !== lang));
+    on?.querySelectorAll('details').forEach((d) => {
+      const n = d.querySelectorAll('.video:not([hidden])').length;
+      d.hidden = !n; d.querySelector('small')!.textContent = String(n);
+    });
   };
   picks.forEach((p) => p.addEventListener('click', () => {
     history.replaceState(null, '', `#${p.dataset.pick}`);

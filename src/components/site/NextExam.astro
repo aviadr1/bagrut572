@@ -1,0 +1,18 @@
+---
+/** The next sitting and the days left to it. Use once in a page. */
+import { EXAM_INFO } from '../../data/exam-info';
+const sittings = [['חורף 2027', EXAM_INFO.winter], ['קיץ 2027, מועד א', EXAM_INFO.summerA], ['קיץ 2027, מועד ב', EXAM_INFO.summerB]] as const;
+const dates = sittings.map(([name, f]) => ({ name, date: f.slot.date, text: f.slot.date.split('-').reverse().map(Number).join('.'), draft: f !== EXAM_INFO.winter }));
+---
+<span id="when" data-dates={JSON.stringify(dates)}>הבחינה הקרובה: {dates[0].name}, {dates[0].text}.</span>
+<script>
+  // The next sitting, by the calendar in Israel.
+  const when = document.getElementById('when')!;
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
+  const exam = (JSON.parse(when.dataset.dates!) as { name: string; date: string; text: string; draft: boolean }[]).find((d) => d.date >= today);
+  if (exam) {
+    const left = Math.round((Date.parse(exam.date) - Date.parse(today)) / 86_400_000);
+    const days = left === 0 ? 'היום. בהצלחה' : left === 1 ? 'מחר' : left === 2 ? 'בעוד יומיים' : left <= 10 ? `בעוד ${left} ימים` : `בעוד ${left} יום`;
+    when.textContent = `הבחינה הקרובה: ${exam.name}, ${exam.text}${exam.draft ? ' (טיוטה)' : ''}, ${days}.`;
+  } else when.textContent = '';
+</script>

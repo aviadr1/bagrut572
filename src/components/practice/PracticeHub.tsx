@@ -2,10 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { TOPICS, type TopicId } from '../../data/curriculum';
 import { EXERCISES as ALL } from '../../data/exercises';
 import type { Exercise } from '../../data/types';
-import { filterExercises, forBrowsing, forPractice, NO_FILTERS, parseQuery, progressByTopic, smartSet, stepsOf, toQuery, type Filters, type Level, type Query, type StatusFilter } from '../../lib/practice';
+import { filterExercises, forBrowsing, forPractice, groupsOf, NO_FILTERS, parseQuery, progressByTopic, smartSet, statusOf, stepsOf, toQuery, type Filters, type Level, type Query, type StatusFilter } from '../../lib/practice';
 import { exportProgress, getResults, importProgress, onProgressChange, resetProgress, type Results } from '../../lib/progress';
 import { SECTIONS } from '../../lib/site';
+import { plainMath } from '../../lib/plain-math';
+import type { Slab, View } from '../../lib/spiral-picker';
 import ExerciseCard from './ExerciseCard';
+import SpiralPicker from './SpiralPicker';
 import QuickPractice from './QuickPractice';
 import './PracticeHub.css';
 
@@ -23,16 +26,21 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
   const [query, setQuery] = useState<Query>({ ...NO_FILTERS, set: null });
   // The list is fixed when the filters change, so a card does not disappear the moment it is solved.
   const [list, setList] = useState<Exercise[]>(EXERCISES);
+  const [listOpen, setListOpen] = useState(false);
+  const [chosen, setChosen] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
   const [results, setResults] = useState<Results>({});
   const [size, setSize] = useState(6);
-  const listHead = useRef<HTMLHeadingElement>(null);
+  const top = useRef<HTMLDivElement>(null);
+  const card = useRef<HTMLDivElement>(null);
   const cards = useRef<HTMLDivElement>(null);
 
   const show = (q: Query) => {
     setQuery(q);
     setList(q.set ? q.set.map((id) => byId.get(id)!) : filterExercises(EXERCISES, q, getResults()));
-    setShown(q.set ? q.set.length : PAGE);
+    setShown(PAGE);
+    setChosen(null);
+    if (q.level || q.status) setListOpen(true);
   };
   useEffect(() => {
     const fromUrl = () => show(parseQuery(location.search, POOL));
@@ -45,16 +53,13 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
 
   const go = (q: Query) => { show(q); history.pushState(null, '', location.pathname + toQuery(q)); };
   const setFilter = (change: Partial<Filters>) => go({ ...query, ...change, set: null, quick: false });
-  const pick = (topic: TopicId | null) => {
-    setFilter({ topic, lesson: null, unit: null });
-    if (topic) requestAnimationFrame(() => { listHead.current?.scrollIntoView({ block: 'start' }); listHead.current?.focus({ preventScroll: true }); });
-  };
+  const toTop = () => requestAnimationFrame(() => { if (top.current!.getBoundingClientRect().top < 0) top.current!.scrollIntoView({ block: 'start' }); });
+  const pick = (topic: TopicId | null) => { setListOpen(false); go({ ...NO_FILTERS, topic, set: null }); toTop(); };
+  const openSet = (set: string[]) => { go({ ...NO_FILTERS, topic: query.topic, set }); toTop(); };
   const build = () => {
     const pool = query.topic ? POOL.filter((e) => e.topic === query.topic) : POOL;
-    go({ ...NO_FILTERS, topic: query.topic, set: smartSet(pool, getResults(), size, Math.random, ALL).map((e) => e.id) });
-    requestAnimationFrame(() => listHead.current?.focus());
+    openSet(smartSet(pool, getResults(), size, Math.random, ALL).map((e) => e.id));
   };
-  const openSet = (set: string[]) => { go({ ...NO_FILTERS, topic: query.topic, set }); requestAnimationFrame(() => listHead.current?.focus()); };
   const more = () => {
     const from = shown;
     setShown(from + PAGE);
@@ -66,7 +71,61 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
   const topic = TOPICS.find((t) => t.id === query.topic);
   const units = useMemo(() => (query.lesson ? [...new Set(EXERCISES.filter((e) => e.lesson === query.lesson && e.unit).map((e) => e.unit!))].sort() : []), [query.lesson]);
   const filtered = query.topic || query.level || query.status;
-  const inSet = query.set ? list.filter((e) => filterExercises([e], { ...NO_FILTERS, status: 'solved' }, results).length).length : 0;
+
+  // The spiral: topics, then the units of a topic, then the exercises of a unit or of a set.
+  const groups = useMemo(() => (query.topic ? groupsOf(EXERCISES, query.topic) : []), [query.topic]);
+  const group = query.set ? undefined : groups.find((g) => g.id === query.unit) ?? (groups.filter((g) => g.lesson === query.lesson).length === 1 ? groups.find((g) => g.lesson === query.lesson) : undefined);
+  const current = query.set ? query.set.map((id) => byId.get(id)!) : group?.list;
+  const isSolved = (e: Exercise) => statusOf(e, results) === 'solved';
+  const name = (id: string) => plainMath(lessonTitles[id] ?? id);
+  // Without a choice: the first exercise that was not solved when the list was opened.
+  const place = query.set ? `set:${query.set.join()}` : group?.id ?? query.topic ?? '';
+  const initial = useMemo(() => current?.find((e) => statusOf(e, getResults()) !== 'solved')?.id ?? current?.[0]?.id, [place]);
+  const at = current ? Math.max(0, current.findIndex((e) => e.id === (chosen ?? initial))) : 0;
+  const exercise = current?.[at];
+  const groupAfter = group && groups[groups.indexOf(group) + 1];
+  const showCard = () => requestAnimationFrame(() => card.current?.scrollIntoView({ block: 'start' }));
+  const view = useMemo((): View => {
+    if (current) return {
+      at, tapActs: true, onChoose: (i) => setChosen(current[i].id), onAction: showCard,
+      back: { label: query.set ? 'כל התרגילים' : 'כל היחידות', run: () => pick(query.topic) },
+      context: query.set ? `הסט שלכם, נפתרו ${current.filter(isSolved).length} מתוך ${current.length}` : name(group!.id), contextHref: group && `/lessons/${group.id}/`,
+      slabs: current.map((e, i): Slab => {
+        const s = statusOf(e, results);
+        return { topic: e.topic, label: String(i + 1), done: s === 'solved', tag: LEVELS[e.level - 1][1], title: plainMath(e.title), action: 'לתרגיל',
+          meta: `תרגיל ${i + 1} מתוך ${current.length}${s === 'solved' ? ', נפתר' : s === 'new' ? '' : ', עוד לא נפתר'}` };
+      }),
+    };
+    if (topic) {
+      const total = groups.reduce((s, g) => s + g.list.length, 0), done = groups.reduce((s, g) => s + g.list.filter(isSolved).length, 0);
+      const left = (g: (typeof groups)[number]) => !g.list.every(isSolved), started = groups.findLastIndex((g) => g.list.some(isSolved));
+      const from = query.lesson ? groups.findIndex((g) => g.lesson === query.lesson) : Math.max(0, started);
+      const next = groups.findIndex((g, i) => i >= from && left(g));
+      return {
+        at: next < 0 ? Math.max(0, from) : next, onAction: (i) => { go({ ...NO_FILTERS, topic: topic.id, lesson: groups[i].lesson, unit: groups[i].id === groups[i].lesson ? null : groups[i].id, set: null }); },
+        back: { label: 'כל הנושאים', run: () => pick(null) }, context: `${topic.title}, ${count(total)}${done ? `, נפתרו ${done}` : ''}`, contextHref: `/topics/${topic.id}/`,
+        slabs: groups.map((g): Slab => {
+          const n = g.list.filter(isSolved).length;
+          return { topic: topic.id, label: String(g.n), group: g.lesson, done: n === g.list.length, tag: `שיעור ${g.lessonNo}: ${name(g.lesson)}`, title: name(g.id), action: n && n < g.list.length ? 'להמשיך לתרגל' : 'לתרגל',
+            meta: `יחידה ${g.n} מתוך ${g.of}, ${count(g.list.length)}${n ? `, נפתרו ${n}` : ''}` };
+        }),
+      };
+    }
+    return {
+      at: null, tapActs: true, prompt: { title: 'מה מתרגלים היום?', meta: 'נוגעים בנושא ובוחרים יחידה.' }, onAction: (i) => pick(TOPICS[i].id),
+      slabs: topics.map((t): Slab => ({ topic: t.id, label: t.id === 'exp-log' ? 'מעריכי ולוגריתמי' : t.title, word: true, done: t.total > 0 && t.solved === t.total, title: t.title, action: 'לפתוח', meta: `${count(t.total)}${t.solved ? `, נפתרו ${t.solved}` : ''}` })),
+    };
+  }, [place, results, at, query.lesson]);
+  const cardOf = (e: Exercise) => {
+    const steps = stepsOf(POOL, e.id);
+    return (
+      <div key={e.id} className="hub-item">
+        <ExerciseCard exercise={e} />
+        {steps.length > 0 && <button type="button" className="btn btn-quiet" onClick={() => openSet(steps.map((s) => s.id))}>קשה מדי? לפרק ל־{steps.length} צעדים</button>}
+        {e.from && byId.has(e.from) && <button type="button" className="btn btn-quiet" onClick={() => openSet([e.from!])}>חזרה לשאלה המלאה</button>}
+      </div>
+    );
+  };
 
   if (query.quick) return (
     <QuickPractice all={POOL} topic={query.topic} onExit={() => go({ ...NO_FILTERS, topic: query.topic, set: null })}
@@ -74,30 +133,37 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
   );
   return (
     <div className="hub">
-      <section aria-labelledby="hub-progress">
-        <h2 id="hub-progress">תרגול לפי נושא</h2>
-        <p>{solved === 0 ? `באתר ${count(total)}. כאן יסומן כמה פתרתם בכל נושא.` : <>פתרתם <strong>{solved}</strong> מתוך {total}.</>}</p>
+      <div className="hub-pick" ref={top}><SpiralPicker view={view} place={place} depth={current ? 2 : topic ? 1 : 0} label="בחירת תרגיל" /></div>
+
+      {exercise && <section className="hub-now" ref={card} aria-label="התרגיל שבחרתם">
+        {cardOf(exercise)}
+        <p className="hub-row">
+          {current![at + 1] ? <button type="button" className="btn btn-primary" onClick={() => { setChosen(current![at + 1].id); showCard(); }}>התרגיל הבא</button>
+            : groupAfter ? <button type="button" className="btn btn-primary" onClick={() => { go({ ...NO_FILTERS, topic: query.topic, lesson: groupAfter.lesson, unit: groupAfter.id === groupAfter.lesson ? null : groupAfter.id, set: null }); toTop(); }}>ליחידה הבאה: {name(groupAfter.id)}</button>
+              : <button type="button" className="btn btn-primary" onClick={() => pick(query.topic)}>{query.set ? 'חזרה לכל התרגילים' : 'חזרה ליחידות'}</button>}
+        </p>
+      </section>}
+
+      {!topic && !query.set && <section aria-labelledby="hub-progress">
+        <h2 id="hub-progress">כל הנושאים</h2>
+        <p>{solved === 0 ? `באתר ${total} תרגילים, ועוד ${POOL.length - total} צעדים קצרים שמפרקים את השאלות הארוכות. כאן יסומן כמה פתרתם.` : <>פתרתם <strong>{solved}</strong> מתוך {total}.</>}</p>
         <ul className="hub-topics">
           {topics.filter((t) => t.total > 0).map((t) => (
             <li key={t.id}>
-              <button type="button" className="hub-topic" data-topic={t.id} aria-pressed={query.topic === t.id} onClick={() => pick(query.topic === t.id ? null : t.id)}>
+              <button type="button" className="hub-topic" data-topic={t.id} onClick={() => pick(t.id)}>
                 <span className="hub-topic-name">{t.title}</span>
-                <span className="num hub-topic-count">{t.solved} מתוך {t.total}{t.open > 0 && <span className="hub-open">{t.open} להשלמה</span>}</span>
+                <span className="hub-topic-count">{t.solved ? `נפתרו ${t.solved} מתוך ${t.total}` : count(t.total)}{t.open > 0 && `, ${t.open} להשלמה`}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l-9 8 9 8z" /></svg>
                 <span className="hub-bar" aria-hidden="true"><span className="hub-bar-solved" style={{ inlineSize: `${(100 * t.solved) / t.total}%` }} /><span className="hub-bar-open" style={{ inlineSize: `${(100 * t.open) / t.total}%` }} /></span>
               </button>
             </li>
           ))}
         </ul>
-      </section>
+      </section>}
 
-      {(filtered || query.set) && <section aria-labelledby="hub-list">
-        <h2 id="hub-list" ref={listHead} tabIndex={-1}>{query.set ? 'הסט שלכם' : topic ? topic.title : 'תרגילים'}</h2>
-        {query.set ? (
-          <p className="hub-row">
-            <span role="status">נפתרו {inSet} מתוך {list.length}.</span>
-            <button type="button" className="btn btn-quiet" onClick={() => go({ ...NO_FILTERS, topic: query.topic, set: null })}>חזרה לכל התרגילים</button>
-          </p>
-        ) : (
+      {!query.set && <details className="hub-list" open={listOpen} onToggle={(e) => setListOpen(e.currentTarget.open)}>
+        <summary>{topic ? `כל התרגילים ב${topic.title}, ברשימה` : 'כל התרגילים ברשימה, לפי רמה ומצב'}</summary>
+        {listOpen && <>
           <div className="hub-filters">
             <div className="hub-row">
               <label className="field"><span>נושא</span>
@@ -107,29 +173,20 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
               </label>
               {units.length > 0 && <label className="field"><span>יחידה</span>
                 <select value={query.unit ?? ''} onChange={(e) => setFilter({ unit: e.target.value || null })}>
-                  <option value="">כל היחידות</option>{units.map((u) => <option key={u} value={u}>{lessonTitles[u] ?? u}</option>)}
+                  <option value="">כל היחידות</option>{units.map((u) => <option key={u} value={u}>{name(u)}</option>)}
                 </select>
               </label>}
             </div>
-            {topic && topic.lessons.length > 1 && <Chips label="שיעור" options={topic.lessons.map((l): [string, string] => [l, (lessonTitles[l] ?? l).replace(/\$/g, '')])} value={query.lesson} onPick={(lesson) => setFilter({ lesson, unit: null })} />}
+            {topic && topic.lessons.length > 1 && <Chips label="שיעור" options={topic.lessons.map((l): [string, string] => [l, name(l)])} value={query.lesson} onPick={(lesson) => setFilter({ lesson, unit: null })} />}
             <Chips label="רמה" options={LEVELS} value={query.level} onPick={(level) => setFilter({ level })} />
             <Chips label="מצב" options={STATUSES} value={query.status} onPick={(status) => setFilter({ status })} />
             <p className="hub-row"><span role="status">{list.length ? `נמצאו ${count(list.length)}.` : 'אין תרגילים שמתאימים לבחירה.'}</span>
               {filtered && <button type="button" className="btn btn-quiet" onClick={() => go({ ...NO_FILTERS, set: null })}>ניקוי הסינון</button>}</p>
           </div>
-        )}
-        <div ref={cards}>{list.slice(0, shown).map((e) => {
-          const steps = stepsOf(POOL, e.id);
-          return (
-            <div key={e.id} className="hub-item">
-              <ExerciseCard exercise={e} />
-              {steps.length > 0 && <button type="button" className="btn btn-quiet" onClick={() => openSet(steps.map((s) => s.id))}>קשה מדי? לפרק ל־{steps.length} צעדים</button>}
-              {e.from && byId.has(e.from) && <button type="button" className="btn btn-quiet" onClick={() => openSet([e.from!])}>חזרה לשאלה המלאה</button>}
-            </div>
-          );
-        })}</div>
-        {shown < list.length && <p className="hub-more"><button type="button" className="btn" onClick={more}>עוד {Math.min(PAGE, list.length - shown)} תרגילים</button><span className="muted num">מוצגים {shown} מתוך {list.length}</span></p>}
-      </section>}
+          <div ref={cards}>{list.slice(0, shown).map(cardOf)}</div>
+          {shown < list.length && <p className="hub-more"><button type="button" className="btn" onClick={more}>עוד {Math.min(PAGE, list.length - shown)} תרגילים</button><span className="muted num">מוצגים {shown} מתוך {list.length}</span></p>}
+        </>}
+      </details>}
 
       <section className="hub-links" aria-labelledby="hub-more">
         <h2 id="hub-more">עוד דרכים לתרגל</h2>

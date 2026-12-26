@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import NextExam from '../components/site/NextExam.astro';
 import HubLinks from '../components/site/HubLinks.astro';
 import ExamSimulator from '../components/practice/ExamSimulator';
 import { EXAM_INFO, EXAM_SCHEDULE_PAGE } from '../data/exam-info';
@@ -27,14 +28,15 @@ const rules: [string, string][] = [['משך', 'duration'], ['מבנה', 'structu
 <Base title="בחינה" description="שבע מתכונות לשאלון 572 עם שעון, בדיקה, ציון ופתרונות, שאלות אמיתיות מבגרויות, תוכנית לימוד ומועדי הבחינה הרשמיים.">
   <div class="exam-about">
     <h1>בחינה</h1>
-    <p class="page-intro">מתכונת היא בחינה שלמה במבנה של שאלון 572: בוחרים שלוש שאלות מתוך חמש, לפחות אחת מכל פרק. פותרים במחברת וכותבים כאן את התשובה הסופית. השעון עוצר כשהדף סגור, ובסוף מקבלים ציון ורשימה לחזרה.</p>
+    <p class="next"><NextExam /> <a href="#dates">כל המועדים</a></p>
+    <p class="page-intro">מתכונת היא בחינה שלמה במבנה של שאלון 572: בוחרים שלוש שאלות מתוך חמש, לפחות אחת מכל פרק. השעון עוצר כשהדף סגור, ובסוף מקבלים ציון ורשימה לחזרה.</p>
   </div>
   <ExamSimulator client:load links={links} />
   <noscript><p class="card">המתכונות דורשות JavaScript. אפשר לתרגל עם <a href="/resources/">השאלונים הרשמיים</a>.</p></noscript>
 
   <HubLinks of="exam" title="עוד הכנה לבחינה" />
   <div class="exam-about more">
-    <h2 id="dates">מועדי הבחינה</h2>
+    <details id="dates"><summary>מועדי הבחינה</summary>
     <dl>
       {dates.map(([name, key, draft]) => (
         <div><dt>{name}{draft && <span class="draft">טיוטה, לא סופי</span>}</dt>
@@ -43,21 +45,36 @@ const rules: [string, string][] = [['משך', 'duration'], ['מבנה', 'structu
       ))}
     </dl>
     <p>לפני הבחינה בדקו את <a href={EXAM_SCHEDULE_PAGE} target="_blank" rel="noopener">הלוח העדכני באתר המשרד</a>.</p>
-    <h2 id="rules">איך בנויה הבחינה</h2>
+    </details>
+    <details id="rules"><summary>איך בנויה הבחינה</summary>
     <dl>
       {rules.map(([name, key]) => (
         <div><dt>{name}</dt><dd>{I[key].value}<span class="src">{I[key].note} <a href={I[key].source} target="_blank" rel="noopener">מקור</a></span></dd></div>
       ))}
     </dl>
-    <h2 id="syllabus">מה ירד במיקוד 2027</h2>
+    </details>
+    <details id="syllabus"><summary>מה ירד במיקוד 2027</summary>
     <ul>{removed.map((r) => <li>{r}</li>)}</ul>
     <p>{I.removed.note} <a href={I.removed.source} target="_blank" rel="noopener">מסמך המיקוד הרשמי</a></p>
+    </details>
   </div>
 </Base>
+<script>
+  // Links from other pages lead to a folded part: open it.
+  const open = () => { const d = document.getElementById(location.hash.slice(1)); if (d instanceof HTMLDetailsElement) { d.open = true; d.scrollIntoView(); } };
+  addEventListener('hashchange', open);
+  open();
+</script>
 <style>
   .exam-about { max-width: 48rem; margin-bottom: 1.5rem; }
   .more { margin-top: 3rem; }
-  .more h2 { margin-top: 2.5rem; margin-bottom: .75rem; }
+  .next { margin: .4rem 0; font-weight: 600; }
+  .next a { white-space: nowrap; }
+  .page-intro { margin-block: .4rem 0; }
+  details { border-top: 1px solid var(--line); scroll-margin-top: calc(var(--bar) + 1rem); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { padding-block: .9rem; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 1.125rem; }
+  details[open] { padding-bottom: 1.25rem; }
   dl { margin: 0; }
   dl > div { display: grid; gap: .1rem 1.5rem; padding-block: .8rem; border-top: 1px solid var(--line); }
   @media (min-width: 40rem) { dl > div { grid-template-columns: 11rem 1fr; } }
