@@ -3,6 +3,7 @@ import katex from 'katex';
 import type { Exercise } from '../src/data/types';
 import expLog from '../src/data/exercises/exp-log';
 import growth from '../src/data/exercises/growth';
+import { figureProblems } from '../src/lib/figure';
 import { MOCK_EXAMS } from '../src/data/mock-exams';
 import { FORMULAS } from '../src/data/formulas';
 import { checkAnswer } from '../src/lib/answers';
@@ -52,6 +53,7 @@ describe('mock exams', () => {
   });
   const all = MOCK_EXAMS.flatMap((e) => e.questions);
   it('have unique ids', () => expect(new Set(all.map((q) => q.id)).size).toBe(25));
+  it('have figures that can be drawn', () => expect(all.flatMap((q) => [q, ...q.parts].flatMap((x) => (x.figure ? figureProblems(x.figure).map((m) => `${q.id}: ${m}`) : [])))).toEqual([]));
   it.each(all.map((q) => [q.id, q] as const))('%s', (_, q) => checkExercise(q));
 });
 

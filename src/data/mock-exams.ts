@@ -23,7 +23,8 @@ export const MOCK_EXAMS: MockExam[] = [
     id: 'mock-1', title: 'מתכונת 1', blurb: 'אליפסה ופרבולה, פירמידה בהצגה אלגברית, סדרה הנדסית מרוכבת, גדילה ודעיכה, פונקציה מעריכית זוגית.',
     questions: [
       question(1, { id: 'mock-1-q1', topic: 'analytic', lesson: 'analytic/03-ellipse', title: 'אליפסה, מקום גאומטרי ופרבולה',
-        stem: R`נתונה האליפסה $\dfrac{x^2}{25}+\dfrac{y^2}{9}=1$. $F_1$ ו־$F_2$ הם המוקדים שלה, ו־$F_2$ הוא המוקד הימני.`, parts: [
+        stem: R`נתונה האליפסה $\dfrac{x^2}{25}+\dfrac{y^2}{9}=1$. $F_1$ ו־$F_2$ הם המוקדים שלה, ו־$F_2$ הוא המוקד הימני.`,
+        figure: { kind: 'plot', square: true, alt: 'אליפסה קנונית, ושני המוקדים שלה על ציר x', x: [-6.5, 6.5], y: [-4.2, 4.2], numbers: false, curves: [{ f: ['5cos(t)', '3sin(t)'], from: 0, to: 6.2832 }], points: [{ at: [-4, 0], label: 'F_1' }, { at: [4, 0], label: 'F_2' }] }, parts: [
           { points: 4, prompt: R`מהו שיעור ה־$x$ של $F_2$?`, answer: n(4, '4'), hints: [R`$c^2=a^2-b^2$`], solution: [R`$c=\sqrt{25-9}=4$, ולכן $F_2(4,0)$ ו־$F_1(-4,0)$.`] },
           { points: 6, prompt: R`דרך $F_2$ העבירו ישר המאונך לציר $x$. הוא חותך את האליפסה בנקודות $A$ ו־$B$. מהו אורך $AB$?`, answer: n(3.6, '3.6'), hints: [R`הציבו $x=4$ במשוואת האליפסה.`], solution: [R`$\dfrac{16}{25}+\dfrac{y^2}{9}=1$, ולכן $y^2=\dfrac{81}{25}$ ו־$y=\pm1.8$.`, R`$AB=3.6$.`] },
           { points: 5, prompt: R`חשבו את היקף המשולש $F_1AB$.`, answer: n(20, '20'), hints: [R`לכל נקודה על האליפסה סכום המרחקים מהמוקדים קבוע.`], solution: [R`$AF_1+AF_2=2a=10$ וגם $BF_1+BF_2=10$.`, R`$F_2$ נמצאת על $AB$, ולכן ההיקף הוא $AF_1+BF_1+AF_2+BF_2=20$.`] },
@@ -33,7 +34,8 @@ export const MOCK_EXAMS: MockExam[] = [
             solution: [R`$\frac p2=4$, ולכן $p=8$ והפרבולה היא $y^2=16x$.`, R`מעל $F_2$: $x=4$, $y=8$.`, R`המשיק: $8y=8(x+4)$, כלומר $y=x+4$. הוא חותך את ציר $x$ ב־$(-4,0)$, שהיא בדיוק $F_1$.`] },
         ] }),
       question(2, { id: 'mock-1-q2', topic: 'vectors', lesson: 'vectors/03-lines-and-planes', title: 'פירמידה משולשת בהצגה אלגברית',
-        stem: R`בפירמידה $SABC$ נתונים קודקודי הבסיס $A(1,0,2)$, $B(3,1,0)$, $C(2,3,1)$. המקצוע $SA$ מאונך לבסיס.`, parts: [
+        stem: R`בפירמידה $SABC$ נתונים קודקודי הבסיס $A(1,0,2)$, $B(3,1,0)$, $C(2,3,1)$. המקצוע $SA$ מאונך לבסיס.`,
+        figure: { kind: 'solid', alt: 'פירמידה SABC שהמקצוע SA שלה מאונך לבסיס המשולש ABC', points: { A: [0, 0, 0], B: [3, 0, 0], C: [2.33, 2.36, 0], S: [0, 0, 4.24] }, faces: [['A', 'B', 'C'], ['S', 'A', 'B'], ['S', 'B', 'C'], ['S', 'A', 'C']], angles: [{ at: 'A', from: 'S', to: 'B', right: true }], az: -50 }, parts: [
           { points: 7, prompt: R`מצאו את משוואת המישור $ABC$.`, answer: open(R`$x+z-3=0$`), hints: [R`מצאו וקטור המאונך גם ל־$\overrightarrow{AB}$ וגם ל־$\overrightarrow{AC}$.`],
             solution: [R`$\overrightarrow{AB}=(2,1,-2)$, $\overrightarrow{AC}=(1,3,-1)$.`, R`עבור $\underline n=(a,b,c)$: $2a+b-2c=0$ וגם $a+3b-c=0$. מכאן $b=0$ ו־$a=c$, ולכן $\underline n=(1,0,1)$.`, R`הצבת $A$: $x+z-3=0$.`] },
           { points: 6, review: 'vectors/02-dot-product', prompt: R`חשבו את שטח המשולש $ABC$.`, answer: n(5 * sqrt(2) / 2, R`\frac{5\sqrt2}{2}`), hints: [R`מצאו את $\angle BAC$ בעזרת מכפלה סקלרית, או השתמשו ב־$S=\frac12\sqrt{|\underline u|^2|\underline v|^2-(\underline u\cdot\underline v)^2}$.`],
@@ -80,7 +82,8 @@ export const MOCK_EXAMS: MockExam[] = [
     id: 'mock-2', title: 'מתכונת 2', blurb: 'פרבולה ומעגל, מנסרה משולשת, מקום גאומטרי במישור גאוס, נגזרת מעריכית, פונקציה עם ריבוע של לוגריתם.',
     questions: [
       question(1, { id: 'mock-2-q1', topic: 'analytic', lesson: 'analytic/02-parabola', title: 'פרבולה, משיק ומעגל',
-        stem: R`נתונה הפרבולה $y^2=12x$ שמוקדה $F$. הנקודה $A(3,6)$ נמצאת על הפרבולה.`, parts: [
+        stem: R`נתונה הפרבולה $y^2=12x$ שמוקדה $F$. הנקודה $A(3,6)$ נמצאת על הפרבולה.`,
+        figure: { kind: 'plot', square: true, alt: 'פרבולה הפתוחה ימינה, המוקד F על ציר x והנקודה A על הפרבולה ברביע הראשון', x: [-4, 10], y: [-9, 9.5], numbers: false, curves: [{ f: ['t^2/12', 't'], from: -10, to: 10 }], points: [{ at: [3, 0], label: 'F' }, { at: [3, 6], label: 'A', pos: 'nw' }] }, parts: [
           { points: 6, prompt: R`המשיק לפרבולה ב־$A$ חותך את ציר $y$ בנקודה $T$. מהו שיעור ה־$y$ של $T$?`, answer: n(3, '3'), hints: [R`$y\,y_0=p(x+x_0)$ עם $p=6$.`], solution: [R`$6y=6(x+3)$, כלומר $y=x+3$.`, R`$T(0,3)$.`] },
           { points: 7, review: 'analytic/01-line-and-circle', prompt: R`מעגל שמרכזו $F$ משיק לישר $AT$. מהו ריבוע הרדיוס שלו?`, answer: n(18, '18'), hints: [R`הרדיוס הוא המרחק מ־$F$ למשיק.`], solution: [R`$F(3,0)$. הישר: $x-y+3=0$.`, R`$R=\dfrac{|3-0+3|}{\sqrt2}=3\sqrt2$, ולכן $R^2=18$. המעגל: $(x-3)^2+y^2=18$.`] },
           { points: 6, prompt: R`הוכיחו שהמעגל משיק לישר בדיוק בנקודה $T$.`, answer: open(R`$TF=3\sqrt2=R$, ו־$T$ על הישר (או: שיפוע $FT$ הוא $-1$, מאונך למשיק)`), hints: [R`מהו שיפוע $FT$?`], solution: [R`שיפוע $FT$ הוא $\dfrac{3-0}{0-3}=-1$, ושיפוע המשיק הוא $1$. המכפלה $-1$, ולכן $FT\perp AT$.`, R`נקודת ההשקה היא רגל האנך מהמרכז לישר, כלומר $T$.`] },
@@ -88,7 +91,8 @@ export const MOCK_EXAMS: MockExam[] = [
           { points: 9, review: 'analytic/05-loci', prompt: R`$P$ נקודה כלשהי על הפרבולה. מצאו את משוואת המקום הגאומטרי של אמצעי הקטעים $PF$.`, answer: open(R`$y^2=6x-9$, פרבולה שקודקודה $\left(\frac32,0\right)$`), hints: [R`אם $M(x,y)$ האמצע, מהם שיעורי $P$?`], solution: [R`$P(2x-3,\,2y)$.`, R`הצבה: $4y^2=12(2x-3)$.`, R`$y^2=6x-9=6\left(x-\frac32\right)$: פרבולה מוזזת.`] },
         ] }),
       question(2, { id: 'mock-2-q2', topic: 'space', lesson: 'space/01-angles-in-solids', title: 'מנסרה משולשת ישרה',
-        stem: R`$ABCA'B'C'$ היא מנסרה ישרה שבסיסה משולש שווה צלעות. הזווית בין האלכסון $AB'$ לבסיס $ABC$ היא $40^\circ$. אורך צלע הבסיס הוא $a$.`, parts: [
+        stem: R`$ABCA'B'C'$ היא מנסרה ישרה שבסיסה משולש שווה צלעות. הזווית בין האלכסון $AB'$ לבסיס $ABC$ היא $40^\circ$. אורך צלע הבסיס הוא $a$.`,
+        figure: { kind: 'solid', alt: "מנסרה משולשת ישרה ABCA'B'C' והאלכסון AB'", points: { A: [0, 0, 0], B: [1, 0, 0], C: [0.5, 0.866, 0], "A'": [0, 0, 0.839], "B'": [1, 0, 0.839], "C'": [0.5, 0.866, 0.839] }, faces: [['A', 'B', 'C'], ["A'", "B'", "C'"], ['A', 'B', "B'", "A'"], ['B', 'C', "C'", "B'"], ['A', 'C', "C'", "A'"]], segments: [{ from: 'A', to: "B'", color: 2 }], az: -65 }, parts: [
           { points: 7, prompt: R`הביעו באמצעות $a$ את גובה המנסרה ואת אורך $AB'$.`, answer: open(R`$h=a\tan40^\circ\approx0.839a$, $\;AB'=\dfrac{a}{\cos40^\circ}\approx1.305a$`), hints: [R`ההיטל של $AB'$ על הבסיס הוא $AB$.`], solution: [R`במשולש $ABB'$ הזווית ב־$B$ ישרה והזווית ב־$A$ היא $40^\circ$.`, R`$BB'=a\tan40^\circ$, $AB'=\dfrac a{\cos40^\circ}$.`] },
           { points: 9, prompt: R`מצאו את הזווית בין $AB'$ לפאה $ACC'A'$. (במעלות)`, answer: n(deg(asin((sqrt(3) / 2) * cos(rad(40)))), R`41.56`, 0.1), hints: [R`הורידו אנך מ־$B'$ לפאה. איפה הוא נופל?`],
             solution: [R`הגובה מ־$B'$ ל־$A'C'$ במשולש $A'B'C'$ מאונך גם ל־$AA'$, ולכן הוא מאונך לפאה. אורכו $\frac{a\sqrt3}2$.`, R`$\sin\alpha=\dfrac{a\sqrt3/2}{a/\cos40^\circ}=\dfrac{\sqrt3}2\cos40^\circ\approx0.663$.`, R`$\alpha\approx41.56^\circ$.`] },
@@ -135,7 +139,8 @@ export const MOCK_EXAMS: MockExam[] = [
           { points: 8, review: 'analytic/05-loci', prompt: R`$P$ נקודה כלשהי על ההיפרבולה. מצאו את משוואת המקום הגאומטרי של אמצעי הקטעים $OP$, וקבעו איזו צורה הוא.`, answer: open(R`$\dfrac{x^2}{2.25}-\dfrac{y^2}4=1$, היפרבולה עם אותן אסימפטוטות`), hints: [R`$P(2x,2y)$`], solution: [R`אם $M(x,y)$ האמצע, אז $P(2x,2y)$.`, R`$\dfrac{4x^2}9-\dfrac{4y^2}{16}=1$, כלומר $\dfrac{x^2}{2.25}-\dfrac{y^2}4=1$.`, R`היפרבולה קנונית עם $a=1.5$, $b=2$. היחס $\frac ba=\frac43$ נשמר, ולכן האסימפטוטות זהות.`] },
         ] }),
       question(2, { id: 'mock-3-q2', topic: 'vectors', lesson: 'vectors/01-geometric-vectors', title: 'וקטורים בפירמידה שבסיסה מלבן',
-        stem: R`בפירמידה $SABCD$ הבסיס $ABCD$ הוא מלבן, והמקצוע $SA$ מאונך לבסיס. נסמן $\overrightarrow{AB}=\underline u$, $\overrightarrow{AD}=\underline v$, $\overrightarrow{AS}=\underline w$. נתון: $|\underline u|=4$, $|\underline v|=3$, $|\underline w|=6$. $M$ היא אמצע $SC$.`, parts: [
+        stem: R`בפירמידה $SABCD$ הבסיס $ABCD$ הוא מלבן, והמקצוע $SA$ מאונך לבסיס. נסמן $\overrightarrow{AB}=\underline u$, $\overrightarrow{AD}=\underline v$, $\overrightarrow{AS}=\underline w$. נתון: $|\underline u|=4$, $|\underline v|=3$, $|\underline w|=6$. $M$ היא אמצע $SC$.`,
+        figure: { kind: 'solid', alt: 'פירמידה SABCD שבסיסה מלבן והמקצוע SA מאונך לבסיס. M אמצע SC', points: { A: [0, 0, 0], B: [4, 0, 0], C: [4, 3, 0], D: [0, 3, 0], S: [0, 0, 6], M: [2, 1.5, 3] }, faces: [['A', 'B', 'C', 'D'], ['S', 'A', 'B'], ['S', 'B', 'C'], ['S', 'C', 'D'], ['S', 'D', 'A']], segments: [{ from: 'A', to: 'M', color: 2 }], dots: ['M'], az: 28 }, parts: [
           { points: 5, prompt: R`הביעו את $\overrightarrow{AM}$ באמצעות $\underline u$, $\underline v$, $\underline w$.`, answer: open(R`$\overrightarrow{AM}=\frac12\underline u+\frac12\underline v+\frac12\underline w$`), hints: [R`$\overrightarrow{AM}=\frac12\left(\overrightarrow{AS}+\overrightarrow{AC}\right)$`], solution: [R`$\overrightarrow{AC}=\underline u+\underline v$.`, R`$M$ אמצע $SC$, ולכן $\overrightarrow{AM}=\frac12(\underline w+\underline u+\underline v)$.`] },
           { points: 8, review: 'vectors/02-dot-product', prompt: R`$N$ נקודה על $SB$ כך ש־$\overrightarrow{SN}=k\,\overrightarrow{SB}$, ונתון ש־$AN\perp SB$. מצאו את $k$.`, answer: n(9 / 13, R`\frac{9}{13}`), hints: [R`הביעו את $\overrightarrow{AN}$ באמצעות $\underline u$, $\underline w$ ו־$k$, והשוו את המכפלה הסקלרית לאפס.`],
             solution: [R`$\overrightarrow{SB}=\underline u-\underline w$, ולכן $\overrightarrow{AN}=\underline w+k(\underline u-\underline w)=k\underline u+(1-k)\underline w$.`, R`$\underline u\cdot\underline w=0$, ולכן $\overrightarrow{AN}\cdot\overrightarrow{SB}=16k-36(1-k)=0$.`, R`$52k=36$, $k=\frac9{13}$.`] },
@@ -228,7 +233,8 @@ export const MOCK_EXAMS: MockExam[] = [
     id: 'mock-5', title: 'מתכונת 5', blurb: 'מעגל ואליפסה, פירמידה ישרה, סדרה עם מנה מדומה, חיסכון מול ירידת ערך, לוגריתם של ביטוי מעריכי.',
     questions: [
       question(1, { id: 'mock-5-q1', topic: 'analytic', lesson: 'analytic/01-line-and-circle', title: 'מעגל דרך הראשית ואליפסה',
-        stem: R`נתון המעגל $(x-4)^2+(y-3)^2=25$. המעגל חותך את הצירים בראשית $O$, בנקודה $A$ על ציר $x$ ובנקודה $B$ על ציר $y$.`, parts: [
+        stem: R`נתון המעגל $(x-4)^2+(y-3)^2=25$. המעגל חותך את הצירים בראשית $O$, בנקודה $A$ על ציר $x$ ובנקודה $B$ על ציר $y$.`,
+        figure: { kind: 'plot', square: true, alt: 'מעגל העובר בראשית O וחותך את ציר x בנקודה A ואת ציר y בנקודה B', x: [-3, 11], y: [-3.5, 9.5], numbers: false, circles: [{ at: [4, 3], r: 5 }], points: [{ at: [0, 0], label: 'O', pos: 'sw' }, { at: [8, 0], label: 'A' }, { at: [0, 6], label: 'B', pos: 'nw' }] }, parts: [
           { points: 6, prompt: R`הוכיחו ש־$AB$ הוא קוטר במעגל.`, answer: open(R`$A(8,0)$, $B(0,6)$, ואמצע $AB$ הוא $(4,3)$, מרכז המעגל`), hints: [R`הציבו $y=0$ ואחר כך $x=0$.`], solution: [R`$y=0$: $(x-4)^2=16$, ולכן $A(8,0)$. $x=0$: $(y-3)^2=9$, ולכן $B(0,6)$.`, R`אמצע $AB$ הוא $(4,3)$, המרכז. אפשר גם: $\angle AOB=90^\circ$ היא זווית היקפית, ולכן נשענת על קוטר.`] },
           { points: 5, prompt: R`מהו שיפוע המשיק למעגל בנקודה $O$?`, answer: n(-4 / 3, R`-\frac43`, 0.005), hints: ['המשיק מאונך לרדיוס.'], solution: [R`שיפוע הרדיוס למרכז $(4,3)$ הוא $\frac34$, ולכן שיפוע המשיק הוא $-\frac43$.`] },
           { points: 7, review: 'analytic/03-ellipse', prompt: R`אליפסה קנונית עוברת ב־$A$ וב־$B$. מהו שיעור ה־$x$ של המוקד הימני שלה?`, answer: n(sqrt(28), R`2\sqrt7`), hints: [R`$a=8$, $b=6$`], solution: [R`$\dfrac{x^2}{64}+\dfrac{y^2}{36}=1$.`, R`$c=\sqrt{64-36}=\sqrt{28}=2\sqrt7\approx5.29$.`] },
@@ -236,7 +242,8 @@ export const MOCK_EXAMS: MockExam[] = [
           { points: 8, review: 'analytic/05-loci', prompt: R`$P$ נקודה על המעגל, $P\neq O$. מצאו את משוואת המקום הגאומטרי של אמצעי המיתרים $OP$.`, answer: open(R`$(x-2)^2+(y-1.5)^2=6.25$, ללא הנקודה $(0,0)$`), hints: [R`$P(2x,2y)$`], solution: [R`$(2x-4)^2+(2y-3)^2=25$.`, R`נחלק ב־$4$: $(x-2)^2+(y-1.5)^2=6.25$. מעגל שהקוטר שלו הוא הקטע מהראשית למרכז המעגל הנתון.`, R`הנקודה $(0,0)$ מתאימה ל־$P=O$, ולכן אינה כלולה.`] },
         ] }),
       question(2, { id: 'mock-5-q2', topic: 'space', lesson: 'space/01-angles-in-solids', title: 'פירמידה ישרה שבסיסה מלבן',
-        stem: R`$SABCD$ היא פירמידה ישרה שבסיסה מלבן: $AB=8$ ס"מ, $BC=6$ ס"מ. אורך כל מקצוע צדדי הוא $13$ ס"מ.`, parts: [
+        stem: R`$SABCD$ היא פירמידה ישרה שבסיסה מלבן: $AB=8$ ס"מ, $BC=6$ ס"מ. אורך כל מקצוע צדדי הוא $13$ ס"מ.`,
+        figure: { kind: 'solid', alt: 'פירמידה ישרה SABCD שבסיסה מלבן, עם גובה מהקודקוד S', points: { A: [4, -3, 0], B: [4, 5, 0], C: [-2, 5, 0], D: [-2, -3, 0], S: [1, 1, 12], _O: [1, 1, 0] }, faces: [['A', 'B', 'C', 'D'], ['S', 'A', 'B'], ['S', 'B', 'C'], ['S', 'C', 'D'], ['S', 'D', 'A']], segments: [{ from: 'S', to: '_O', dash: true }], az: 25 }, parts: [
           { points: 7, review: 'space/02-areas-and-volumes', prompt: R`חשבו את נפח הפירמידה. (בסמ"ק)`, answer: n(192, '192'), hints: ['הגובה נופל על מפגש האלכסונים.'], solution: [R`אלכסון הבסיס: $\sqrt{64+36}=10$, חציו $5$.`, R`הגובה: $\sqrt{169-25}=12$.`, R`$V=\dfrac{48\cdot12}3=192$ סמ"ק.`] },
           { points: 5, prompt: 'מהי הזווית בין מקצוע צדדי לבסיס? (במעלות)', answer: n(deg(acos(5 / 13)), R`67.38`, 0.1), hints: ['ההיטל של המקצוע הוא חצי אלכסון.'], solution: [R`$\cos\alpha=\frac5{13}$, ולכן $\alpha\approx67.38^\circ$.`] },
           { points: 7, prompt: R`מהי הזווית בין הפאה $SBC$ לבסיס? (במעלות)`, answer: n(deg(atan(3)), R`71.57`, 0.1), hints: [R`מה המרחק ממרכז הבסיס לצלע $BC$?`], solution: [R`$O$ מרכז הבסיס, $K$ אמצע $BC$. $OK\perp BC$ ו־$SK\perp BC$, ולכן הזווית היא $\angle SKO$.`, R`$OK=\frac{AB}2=4$, $\tan\angle SKO=\frac{12}4=3$.`, R`$71.57^\circ$.`] },
