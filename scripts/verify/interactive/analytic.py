@@ -13,8 +13,8 @@ def tangent_par(p_, P):   # by the derivative of x = y^2 / 2p, not by the formul
 
 # === 01-line-and-circle
 # 01-line-equation
-only_goals(lambda q: 4 * q[0] + 2 * q[1] == 0 and q != (0, 0), [(i, j) for i in range(-4, 5) for j in range(-4, 5)], [(-2, 4), (-1, 2), (1, -2), (2, -4)], 'perpendicular arrows')
-eq(R(2, 5) * R(-5, 2), -1, 'blank 2'); eq(-3 * R(1, 3), -1, 'blank 3'); eq(-R(2, 5) * R(2, 5), -R(4, 25), 'wrong blank')
+only_goals(lambda q: 3 * q[0] + q[1] == 0 and q != (0, 0), [(i, j) for i in range(-4, 5) for j in range(-4, 5)], [(-1, 3), (1, -3)], 'perpendicular arrows')
+eq(R(2, 5) * R(-5, 2), -1, 'blank 2'); eq(-4 * R(1, 4), -1, 'blank 3'); eq(R(1, 3) * -3, -1, 'blank 1'); eq(-R(2, 5) * R(2, 5), -R(4, 25), 'wrong blank')
 A, B, C = (2, 6), (-3, 1), (5, -3)
 eq(slope(B, C), -R(1, 2), 'BC'); eq(A[1] - 2 * A[0], 2, 'n')
 for s, v in ((-R(1, 2), 7), (-2, 10), (R(1, 2), 5)): eq(A[1] - s * A[0], v, f'wrong slope {s}')
@@ -25,9 +25,9 @@ P, Q = (-4, 1), (2, 9); M = Point(*P).midpoint(Point(*Q)); assert M == Point(-1,
 eq(M.y + R(3, 4) * M.x, R(17, 4), 'bisector'); eq(P[1] + R(3, 4) * P[0], -2, 'wrong line through P')
 
 # 02-point-line-distance
-l = 3 * x + 4 * y - 12
-assert Line(Point(0, 3), Point(4, 0)).projection(Point(3, 7)) == Point(0, 3); eq(dist((3, 7), l), 5, 'd'); eq(l.subs({x: 3, y: 7}), 25, 'P'); eq(dist((0, 0), l), R(12, 5), 'O')
-only_goals(lambda i: (Point(3, 7).distance(Point(R(i, 2), 3 - R(3, 8) * i))) == 5, range(-6, 13), [0], 'closest H')
+l = 4 * x + 3 * y - 9
+assert Line(Point(0, 3), Point(R(9, 4), 0)).projection(Point(4, 6)) == Point(0, 3); eq(dist((4, 6), l), 5, 'd'); eq(l.subs({x: 4, y: 6}), 25, 'P'); eq(dist((0, 0), l), R(9, 5), 'O')
+only_goals(lambda i: (Point(4, 6).distance(Point(R(i, 2), 3 - R(2, 3) * i))) <= 5, range(-6, 9), [0], 'closest H')
 eq(dist((4, -5), 5 * x - 12 * y + 24), 8, 'explicit line')
 eq(R(20 + 60 + 2, 13), R(82, 13), 'w1'); eq(Abs(R(20 - 60 + 24, 13)), R(16, 13), 'w2'); eq(Abs(R(5, 12) * 4 + 5 + 2), R(26, 3), 'vertical')
 eq(solve(Eq(Abs(4 * 1 - 3 * 3 + c) / 5, 2), c), [15, -5], 'c')

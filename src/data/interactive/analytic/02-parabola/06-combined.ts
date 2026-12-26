@@ -85,7 +85,7 @@ export default guided({
         params: [{ id: 'y', label: '$y_B$', min: -20, max: -1, step: 1, init: -14 }],
         drag: [{ name: 'B', label: 'B', color: 'd', x: ({ y }) => (y * y) / 20, y: 'y' }],
         draw: ({ y }) => [{ m: 'poly', pts: par(10, 26), color: 'a' }, { m: 'fn', f: (x) => x / 2 + 10, color: 'b' }, { m: 'fn', f: (x) => (10 / y) * (x + (y * y) / 20), color: 'd' }, { m: 'dot', at: [y, (20 + y) / 2], label: 'N', color: 'c' }, { m: 'dot', at: [20, 20], label: 'P' }],
-        read: ({ y }) => [r`$m_P=\frac{10}{20}=0.5$, $\quad m_B=\frac{10}{${y}}\approx${Math.round(1000 / y) / 100}$`, r`$N\left(${y},\,${(20 + y) / 2}\right)$`],
+        read: ({ y }) => [r`$m_P=\frac{10}{20}=0.5$`, r`$m_B=\frac{10}{${y}}\approx${Math.round(1000 / y) / 100}$`, r`$N\left(${y},\,${(20 + y) / 2}\right)$`],
       },
       goal: ({ y }) => y === -5, solution: { y: -5 },
       near: [
@@ -115,7 +115,7 @@ export default guided({
       kind: 'find', title: 'איפה נפלה הטעות?', text: r`תלמיד ניסה להוכיח ש־$FPT$ שווה שוקיים לכל $P(x_0,y_0)$ על $y^2=2px$:`,
       lines: [
         { text: r`$FP=x_0+\dfrac p2$`, say: 'השורה הזו תקינה, לפי הגדרת הפרבולה.' },
-        { text: r`$T(-x_0,0)$, $F\left(\dfrac p2,0\right)$`, say: 'השורה הזו תקינה: חיתוך המשיק, והמוקד.' },
+        { text: r`$T(-x_0,0),\ F\left(\dfrac p2,0\right)$`, say: 'השורה הזו תקינה: חיתוך המשיק, והמוקד.' },
         { text: r`$FT=\dfrac p2-x_0$`, wrong: true, say: r`$\frac p2-(-x_0)$. $T$ בצד השלילי, והמרחקים מצטברים.` },
         { text: r`$FT\ne FP$, ולכן הטענה לא נכונה`, say: 'המסקנה מתאימה לשורה שלפניה, אבל היא סותרת את מה שראינו במספרים. סימן לחזור ולבדוק.' },
       ],

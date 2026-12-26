@@ -14,7 +14,7 @@ export default guided({
         params: [{ id: 'x', label: '$x$', min: -5, max: 7, step: 1, init: 3, slider: false }, { id: 'y', label: '$y$', min: -5, max: 7, step: 1, init: 2, slider: false }],
         drag: [{ name: 'P', label: 'P', x: 'x', y: 'y' }],
         draw: ({ x, y }) => [{ m: 'seg', a: [1, 1], b: [x, 1], color: 'c', dash: true }, { m: 'seg', a: [x, 1], b: [x, y], color: 'c', dash: true }, { m: 'seg', a: [1, 1], b: [x, y], color: 'b', width: 3 }, { m: 'dot', at: [1, 1], label: 'K' }],
-        read: ({ x, y }) => [r`$(x-1)^2=${(x - 1) ** 2}$, $\;(y-1)^2=${(y - 1) ** 2}$`, r`הסכום: $${d2(x, y)}$`],
+        read: ({ x, y }) => [r`$(x-1)^2=${(x - 1) ** 2},\;(y-1)^2=${(y - 1) ** 2}$`, r`הסכום: $${d2(x, y)}$`],
       },
       goal: ({ x, y }) => d2(x, y) === 25 && x !== 1 && y !== 1, solution: { x: 4, y: 5 },
       near: [
@@ -44,10 +44,10 @@ export default guided({
     {
       kind: 'match', title: 'קוראים מהמשוואה', text: 'התאימו לכל משוואה מרכז ורדיוס.',
       pairs: [
-        { left: r`$\begin{gathered}(x-5)^2\\{}+y^2=4\end{gathered}$`, right: r`$(5,0)$, $R=2$`, hint: r`באיזה $x$ הסוגריים מתאפסים? ומה השורש של $4$?` },
-        { left: r`$\begin{gathered}(x+5)^2\\{}+y^2=4\end{gathered}$`, right: r`$(-5,0)$, $R=2$`, hint: r`$x+5=0$ כאשר $x=-5$.` },
-        { left: r`$\begin{gathered}x^2+{}\\(y-5)^2=2\end{gathered}$`, right: r`$(0,5)$, $R=\sqrt2$`, hint: r`כאן אגף ימין הוא $2$, ולכן הרדיוס אינו מספר שלם.` },
-        { left: r`$\begin{gathered}x^2+{}\\(y+5)^2=4\end{gathered}$`, right: r`$(0,-5)$, $R=2$`, hint: r`ההזזה היא בכיוון $y$. מתי $y+5$ מתאפס?` },
+        { left: r`$\begin{gathered}(x-5)^2\\{}+y^2=4\end{gathered}$`, right: r`$(5,0),\ R=2$`, hint: r`באיזה $x$ הסוגריים מתאפסים? ומה השורש של $4$?` },
+        { left: r`$\begin{gathered}(x+5)^2\\{}+y^2=4\end{gathered}$`, right: r`$(-5,0),\ R=2$`, hint: r`$x+5=0$ כאשר $x=-5$.` },
+        { left: r`$\begin{gathered}x^2+{}\\(y-5)^2=2\end{gathered}$`, right: r`$(0,5),\ R=\sqrt2$`, hint: r`כאן אגף ימין הוא $2$, ולכן הרדיוס אינו מספר שלם.` },
+        { left: r`$\begin{gathered}x^2+{}\\(y+5)^2=4\end{gathered}$`, right: r`$(0,-5),\ R=2$`, hint: r`ההזזה היא בכיוון $y$. מתי $y+5$ מתאפס?` },
       ],
       help: { nudge: 'שתי שאלות: איפה הסוגריים מתאפסים, ומה השורש של אגף ימין.', explain: 'המרכז בסימן הפוך ממה שבסוגריים, והרדיוס הוא שורש אגף ימין.' },
       done: r`$x^2$ בלי סוגריים הוא $(x-0)^2$, ולכן המרכז על ציר $y$.`,
@@ -97,7 +97,7 @@ export default guided({
     {
       kind: 'find', title: 'איפה נפלה הטעות?', text: r`תלמיד קיבל את $x^2+y^2-4x+14y+58=0$ וכתב:`,
       lines: [
-        { text: r`$x^2-4x+y^2+14y=-58$`, say: 'השורה הזו תקינה: קבוצות, והמספר עבר אגף.' },
+        { text: r`מקבצים את $x$ ואת $y$, ומימין $-58$`, say: 'השורה הזו תקינה: קבוצות, והמספר עבר אגף.' },
         { text: r`משלימים לריבוע, ומימין $-58+4+49$`, say: r`השורה הזו תקינה: $2^2=4$ ו־$7^2=49$, בשני האגפים.` },
         { text: r`$(x-2)^2+(y+7)^2=-5$`, say: r`השורה הזו תקינה: $-58+53=-5$. מה המשמעות שלה?` },
         { text: r`מעגל שמרכזו $(2,-7)$ ורדיוסו $\sqrt5$`, wrong: true, say: r`סכום של שני ריבועים לא יכול להיות $-5$. אין כאן אף נקודה.` },

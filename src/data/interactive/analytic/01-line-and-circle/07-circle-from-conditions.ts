@@ -15,7 +15,7 @@ export default guided({
         params: [{ id: 'x', label: '$x_K$', min: 0, max: 6, step: 1, init: 1, slider: false }, { id: 'y', label: '$y_K$', min: -2, max: 6, step: 1, init: 3, slider: false }],
         drag: [{ name: 'K', label: 'K', x: 'x', y: 'y' }],
         draw: ({ x, y }) => [{ m: 'ring', at: [x, y], r: Math.sqrt(to(A, x, y)), color: 'a' }, { m: 'seg', a: [x, y], b: A, color: 'c' }, { m: 'seg', a: [x, y], b: B, color: 'c', dash: true }, { m: 'dot', at: A, label: 'A' }, { m: 'dot', at: B, label: 'B' }],
-        read: ({ x, y }) => [r`$KA^2=${to(A, x, y)}$, $\quad KB^2=${to(B, x, y)}$`],
+        read: ({ x, y }) => [r`$KA^2=${to(A, x, y)},\quad KB^2=${to(B, x, y)}$`],
       },
       goal: ({ x, y }) => y === 8 - 2 * x && x !== 3, solution: { x: 2, y: 4 },
       near: [

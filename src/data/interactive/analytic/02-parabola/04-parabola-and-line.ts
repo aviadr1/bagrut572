@@ -39,7 +39,7 @@ export default guided({
         label: 'פרבולה, המדריך מקווקו, ומיתר דרך המוקד שאפשר לסובב', ...sq(-3, 12, -7.5, 7.5),
         params: [{ id: 'd', label: 'זווית המיתר עם ציר $x$', min: 45, max: 135, step: 5, init: 55, show: (v) => `${v}^\\circ` }],
         draw: ({ d }) => { const [A, B] = ends(d); return [{ m: 'seg', a: [-1.5, -9], b: [-1.5, 9], color: 'c', dash: true }, { m: 'poly', pts: par(3, 9), color: 'a' }, { m: 'seg', a: A, b: B, color: 'b', width: 3 }, { m: 'seg', a: A, b: [-1.5, A[1]], color: 'c' }, { m: 'seg', a: B, b: [-1.5, B[1]], color: 'c' }, { m: 'dot', at: A, label: 'A' }, { m: 'dot', at: B, label: 'B' }, { m: 'dot', at: [1.5, 0], label: 'F', color: 'b' }]; },
-        read: ({ d }) => { const [A, B] = ends(d); return [r`$x_A+x_B=${(A[0] + B[0]).toFixed(2)}$, $\quad AB=${len(d).toFixed(2)}$`]; },
+        read: ({ d }) => { const [A, B] = ends(d); return [r`$x_A+x_B=${(A[0] + B[0]).toFixed(2)}$`, r`$AB=${len(d).toFixed(2)}$`]; },
       },
       goal: ({ d }) => d === 90, solution: { d: 90 },
       near: [
