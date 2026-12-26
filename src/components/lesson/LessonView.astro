@@ -9,11 +9,12 @@ import Toc from './Toc.astro';
 import UnitList from '../site/UnitList.astro';
 import VideoCard from '../site/VideoCard.astro';
 import ExerciseCard from '../practice/ExerciseCard';
+import LessonTest from '../practice/LessonTest';
 interface Props {
   lesson: CollectionEntry<'lessons'>; units: CollectionEntry<'lessons'>[]; topic: Topic; headings: { depth: number; slug: string; text: string }[];
-  videos: Video[]; practice: Exercise[]; quiz: Exercise[];
+  videos: Video[]; practice: Exercise[]; test: Exercise[];
 }
-const { lesson, units, topic, headings, videos, practice } = Astro.props;
+const { lesson, units, topic, headings, videos, practice, test } = Astro.props;
 const split = units.length > 0;
 const minutes = split ? units.reduce((s, u) => s + u.data.minutes, 0) : lesson.data.minutes;
 const toc = split ? [] : [
@@ -40,7 +41,7 @@ const toc = split ? [] : [
     {split && <section class="lesson-section" id="units"><h2>חלקי השיעור, מהקל לקשה</h2><UnitList units={units} full /></section>}
     {videos.length > 0 && <section class="lesson-section" id="videos"><h2>סרטונים</h2><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></section>}
     {practice.length > 0 && <section class="lesson-section" id="practice"><h2>{split ? 'תרגול נוסף לשיעור כולו' : 'תרגול'}</h2>{practice.map((e) => <ExerciseCard client:visible exercise={e} />)}</section>}
-    <slot name="test" />
+    {test.length > 0 && <section class="lesson-section" id="test"><h2>מבחן על כל השיעור</h2><LessonTest client:visible lessonId={lesson.id} title={lesson.data.title} exercises={test} unitTitles={Object.fromEntries(units.map((u) => [u.id, u.data.title]))} /></section>}
     {!split && <div class="finish"><button class="btn" type="button" id="done" aria-pressed="false">סימון השיעור כהושלם</button><p class="muted">הסימון נשמר בדפדפן הזה בלבד.</p></div>}
   </div>
   {toc.length > 1 && <nav class="toc toc-side" aria-label="תוכן השיעור"><h2>תוכן השיעור</h2><Toc items={toc} /></nav>}

@@ -1,10 +1,10 @@
 /** What the student has done in a unit, worked out from the progress store. Browser only. */
-import { getResults, isLessonDone, statusFrom } from './progress';
+import { PASS_MARK, getQuiz, getResults, isLessonDone, statusFrom } from './progress';
 
 /** Exercises are [id, number of parts]. */
-export interface UnitInfo { id: string; title: string; practice: [string, number][]; quiz: [string, number][] }
+export interface UnitInfo { id: string; title: string; practice: [string, number][]; quiz: number }
 export type Step = 'read' | 'watch' | 'practice' | 'quiz';
-export interface UnitState { read: boolean; watched: boolean; solved: number; practice: number; score: number | null; quiz: number; started: boolean; done: boolean }
+export interface UnitState { read: boolean; watched: boolean; solved: number; practice: number; /** best quiz score in percent */ score: number | null; passed: boolean; started: boolean; done: boolean }
 
 const WATCHED = 'bagrut572:watched';
 const LAST = 'bagrut572:last-unit';
@@ -24,13 +24,12 @@ export function stateOf(u: UnitInfo): UnitState {
   const results = getResults();
   const solved = (list: [string, number][]) => list.filter(([id, n]) => statusFrom(results[id], n) === 'solved').length;
   const read = isLessonDone(u.id);
-  const taken = u.quiz.length > 0 && u.quiz.every(([id]) => results[id]);
+  const score = getQuiz(u.id)?.best ?? null, passed = score !== null && score >= PASS_MARK;
   const practised = solved(u.practice);
   return {
     read, watched: isWatched(u.id), solved: practised, practice: u.practice.length,
-    score: taken ? solved(u.quiz) : null, quiz: u.quiz.length,
-    started: read || practised > 0 || u.quiz.some(([id]) => results[id]),
-    done: read && (taken || !u.quiz.length),
+    score, passed, started: read || practised > 0 || score !== null,
+    done: read && (passed || !u.quiz),
   };
 }
 

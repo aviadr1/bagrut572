@@ -41,7 +41,7 @@ const nextEntry = isUnit ? next : units.length ? undefined : next;
 <Base title={entry.data.title} description={entry.data.summary} crumbs={crumbs}>
   {isUnit
     ? <UnitView unit={entry} lesson={lesson} units={units} videos={videos} practice={practice} quiz={quiz} after={next && { id: next.id, title: next.data.title, sameLesson: lessonIdOf(next.id) === lessonId }}><Content /></UnitView>
-    : <LessonView lesson={entry} units={units} topic={topic} headings={headings} videos={videos} practice={practice} quiz={quiz}><Content /></LessonView>}
+    : <LessonView lesson={entry} units={units} topic={topic} headings={headings} videos={videos} practice={practice} test={EXERCISES.filter((e) => e.lesson === entry.id && e.use === 'quiz')}><Content /></LessonView>}
   <nav class="pager" aria-label="מעבר בין שיעורים">
     {prevEntry && <a class="prev" rel="prev" href={`/lessons/${prevEntry.id}/`}><small>{what(prevEntry.id, 'הקודם')}</small><strong>{prevEntry.data.title}</strong></a>}
     {nextEntry && <a class="next" rel="next" href={`/lessons/${nextEntry.id}/`}><small>{what(nextEntry.id, 'הבא')}</small><strong>{nextEntry.data.title}</strong></a>}

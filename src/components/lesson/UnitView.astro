@@ -150,9 +150,9 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
     const s = stateOf(unit);
     const text: Record<string, string> = {
       read: s.read ? 'נקרא' : '', watch: s.watched ? 'נצפה' : '',
-      practice: s.solved ? `נפתרו ${s.solved} מתוך ${s.practice}` : '', quiz: s.score !== null ? `ציון ${s.score} מתוך ${s.quiz}` : '',
+      practice: s.solved ? `נפתרו ${s.solved} מתוך ${s.practice}` : '', quiz: s.score !== null ? `ציון ${s.score}` : '',
     };
-    const done: Record<string, boolean> = { read: s.read, watch: s.watched, practice: s.practice > 0 && s.solved === s.practice, quiz: s.score !== null };
+    const done: Record<string, boolean> = { read: s.read, watch: s.watched, practice: s.practice > 0 && s.solved === s.practice, quiz: s.passed };
     bar.querySelectorAll<HTMLElement>('[data-step]').forEach((li) => {
       li.classList.toggle('is-done', done[li.dataset.step!]);
       const out = li.querySelector('.step-state');
