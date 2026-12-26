@@ -1,0 +1,170 @@
+---
+/** One unit: read, watch, practise, quiz. With JS one step shows at a time; without it all steps follow each other. */
+import type { CollectionEntry } from 'astro:content';
+import type { Exercise, Video } from '../../data/types';
+import { renderMath } from '../MathText';
+import { LEVEL_NAMES } from '../../lib/units';
+import { unitInfo } from '../../lib/unit-info';
+import Level from '../site/Level.astro';
+import UnitList from '../site/UnitList.astro';
+import VideoCard from '../site/VideoCard.astro';
+import ExerciseCard from '../practice/ExerciseCard';
+import UnitQuiz from '../practice/UnitQuiz';
+interface Props {
+  unit: CollectionEntry<'lessons'>; lesson: CollectionEntry<'lessons'>; units: CollectionEntry<'lessons'>[];
+  videos: Video[]; practice: Exercise[]; quiz: Exercise[];
+  after?: { id: string; title: string; sameLesson: boolean };
+}
+const { unit, lesson, units, practice, quiz, after } = Astro.props;
+const videos = [...Astro.props.videos].sort((a, b) => Number(b.lang === 'he') - Number(a.lang === 'he'));
+const index = units.findIndex((u) => u.id === unit.id);
+const steps = [
+  { id: 'read', name: 'לקרוא', next: '', on: true },
+  { id: 'watch', name: 'לצפות', next: 'לסרטון', on: videos.length > 0 },
+  { id: 'practice', name: 'לתרגל', next: 'לתרגול', on: practice.length > 0 },
+  { id: 'quiz', name: 'להיבחן', next: 'למבחן הקצר', on: quiz.length > 0 },
+];
+const following = (id: string) => steps.slice(steps.findIndex((s) => s.id === id) + 1).find((s) => s.on);
+const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}` : `לשיעור הבא: ${after.title}`);
+---
+<div class="unit-page" data-unit-page={JSON.stringify(unitInfo(unit))}>
+  <div class="unit-main">
+    <header class="unit-head">
+      <h1 set:html={renderMath(unit.data.title)} />
+      <p class="summary" set:html={renderMath(unit.data.summary)} />
+      <p class="lesson-meta">
+        <span>חלק {index + 1} מתוך {units.length}</span>
+        {unit.data.level && <span>רמה: <Level level={unit.data.level} /></span>}
+        <span>כ־{unit.data.minutes} דקות קריאה</span>
+      </p>
+    </header>
+
+    <nav class="steps" aria-label="שלבי הלימוד"><ol>
+      {steps.map((s, i) => (
+        <li data-step={s.id}>
+          {s.on
+            ? <a href={`#${s.id}`} aria-current={i === 0 ? 'step' : undefined}><span class="node" aria-hidden="true">{i + 1}</span><span>{s.name}<span class="visually-hidden step-state"></span></span></a>
+            : <span class="off"><span class="node" aria-hidden="true">{i + 1}</span><span>{s.name}<span class="visually-hidden"> (עדיין אין)</span></span></span>}
+        </li>
+      ))}
+    </ol></nav>
+
+    <section class="panel is-active" id="read" aria-label="לקרוא">
+      {unit.data.goals.length > 0 && <div class="unit-goals"><strong>בסוף החלק הזה תדעו:</strong><ul>{unit.data.goals.map((g) => <li set:html={renderMath(g)} />)}</ul></div>}
+      <div class="prose"><slot /></div>
+      <p class="onward">
+        <a class="btn btn-primary" data-read href={following('read') ? `#${following('read')!.id}` : after ? `/lessons/${after.id}/` : `/lessons/${lesson.id}/`}>
+          קראתי, {following('read')?.next ?? nextLabel ?? 'חזרה לשיעור'}
+        </a>
+        {!videos.length && following('read') && <span class="muted">עדיין אין סרטון לחלק הזה.</span>}
+      </p>
+    </section>
+
+    {videos.length > 0 && (
+      <section class="panel" id="watch" aria-labelledby="h-watch">
+        <h2 id="h-watch" tabindex="-1">לצפות</h2>
+        <div class="main-video"><VideoCard video={videos[0]} /></div>
+        {videos.length > 1 && <details class="more-videos"><summary>עוד סרטונים ({videos.length - 1})</summary><div class="video-grid">{videos.slice(1).map((v) => <VideoCard video={v} />)}</div></details>}
+        {following('watch') && <p class="onward"><a class="btn btn-primary" href={`#${following('watch')!.id}`}>{following('watch')!.next}</a></p>}
+      </section>
+    )}
+
+    {practice.length > 0 && (
+      <section class="panel" id="practice" aria-labelledby="h-practice">
+        <h2 id="h-practice" tabindex="-1">לתרגל</h2>
+        <nav class="ex-pick" aria-label="בחירת תרגיל">
+          {practice.map((e, i) => <button type="button" class="ex-dot" data-go={i} aria-label={`תרגיל ${i + 1}, ${LEVEL_NAMES[e.level]}`}>{i + 1}</button>)}
+        </nav>
+        {practice.map((e, i) => <div class="ex-slide" data-ex={e.id} data-parts={e.parts.length} data-first={i === 0 ? '' : undefined}><ExerciseCard client:visible exercise={e} /></div>)}
+        <p class="onward">
+          {practice.length > 1 && <button type="button" class="btn" id="next-ex">לתרגיל הבא</button>}
+          {following('practice') && <a class="btn" href={`#${following('practice')!.id}`}>{following('practice')!.next}</a>}
+        </p>
+      </section>
+    )}
+
+    {quiz.length > 0 && (
+      <section class="panel" id="quiz" aria-labelledby="h-quiz">
+        <h2 id="h-quiz" tabindex="-1">להיבחן</h2>
+        <UnitQuiz client:visible unitId={unit.id} exercises={quiz} />
+        {after && <p class="onward"><a class="btn" href={`/lessons/${after.id}/`}>{nextLabel}</a></p>}
+      </section>
+    )}
+  </div>
+
+  <aside class="siblings">
+    <h2><a href={`/lessons/${lesson.id}/`} set:html={renderMath(lesson.data.title)} /></h2>
+    <UnitList units={units} current={unit.id} />
+  </aside>
+</div>
+<script>
+  import { getResults, onProgressChange, setLessonDone, statusFrom } from '../../lib/progress';
+  import { markWatched, setLast, stateOf, type Step, type UnitInfo } from '../../lib/unit-state';
+  const page = document.querySelector<HTMLElement>('[data-unit-page]')!;
+  const unit: UnitInfo = JSON.parse(page.dataset.unitPage!);
+  const panels = [...page.querySelectorAll<HTMLElement>('.panel')];
+  const bar = page.querySelector<HTMLElement>('.steps')!;
+
+  // ---- steps: the address (#practice) decides which one is shown
+  const fromHash = () => {
+    const el = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    return { panel: el?.closest<HTMLElement>('.panel') ?? panels[0], el };
+  };
+  const show = (moved: boolean) => {
+    const { panel, el } = fromHash();
+    panels.forEach((p) => p.classList.toggle('is-active', p === panel));
+    bar.querySelectorAll('a').forEach((a) => (a.hash === `#${panel.id}` ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
+    setLast(unit.id, panel.id as Step);
+    if (!moved) { if (el && el !== panel) el.scrollIntoView(); return; }
+    if (el && el !== panel) { el.scrollIntoView(); return; }
+    const top = bar.offsetParent ? page.querySelector('.unit-main')!.getBoundingClientRect().top + scrollY + (bar.offsetTop - (page.querySelector('.unit-main') as HTMLElement).offsetTop) : 0;
+    const stick = parseFloat(getComputedStyle(bar).top) || 0;
+    if (scrollY > top - stick) scrollTo({ top: top - stick, behavior: 'instant' });
+    panel.querySelector<HTMLElement>('h2[tabindex]')?.focus({ preventScroll: true });
+  };
+  addEventListener('hashchange', () => show(true));
+  page.querySelector('[data-read]')?.addEventListener('click', () => setLessonDone(unit.id, true));
+  document.getElementById('watch')?.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a[data-yt]')) { markWatched(unit.id); mark(); }
+  }, true);
+
+  // ---- practice: one exercise at a time
+  const slides = [...page.querySelectorAll<HTMLElement>('.ex-slide')], dots = [...page.querySelectorAll<HTMLElement>('.ex-dot')];
+  const nextEx = document.getElementById('next-ex');
+  const status = (s: HTMLElement) => statusFrom(getResults()[s.dataset.ex!], Number(s.dataset.parts));
+  let at = Math.max(0, slides.findIndex((s) => status(s) !== 'solved'));
+  const go = (i: number, focus = false) => {
+    at = i;
+    slides.forEach((s, k) => s.classList.toggle('is-current', k === i));
+    dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    if (nextEx) nextEx.hidden = i === slides.length - 1;
+    if (focus) { dots[i].focus({ preventScroll: true }); dots[0].closest('.panel')!.scrollIntoView({ block: 'start' }); }
+  };
+  if (slides.length) { page.querySelector('.ex-slide')!.closest('.panel')!.classList.add('one-by-one'); go(at); }
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  nextEx?.addEventListener('click', () => go(Math.min(at + 1, slides.length - 1), true));
+
+  // ---- marks
+  const NAMES = { new: '', started: 'בתהליך', wrong: 'לא נכון עדיין', solved: 'נפתר' };
+  function mark() {
+    const s = stateOf(unit);
+    const text: Record<string, string> = {
+      read: s.read ? 'נקרא' : '', watch: s.watched ? 'נצפה' : '',
+      practice: s.solved ? `נפתרו ${s.solved} מתוך ${s.practice}` : '', quiz: s.score !== null ? `ציון ${s.score} מתוך ${s.quiz}` : '',
+    };
+    const done: Record<string, boolean> = { read: s.read, watch: s.watched, practice: s.practice > 0 && s.solved === s.practice, quiz: s.score !== null };
+    bar.querySelectorAll<HTMLElement>('[data-step]').forEach((li) => {
+      li.classList.toggle('is-done', done[li.dataset.step!]);
+      const out = li.querySelector('.step-state');
+      if (out) out.textContent = text[li.dataset.step!] ? ` (${text[li.dataset.step!]})` : '';
+    });
+    slides.forEach((sl, i) => {
+      const st = status(sl), base = dots[i].dataset.base ??= dots[i].getAttribute('aria-label')!;
+      dots[i].dataset.status = st;
+      dots[i].setAttribute('aria-label', NAMES[st] ? `${base}, ${NAMES[st]}` : base);
+    });
+  }
+  mark();
+  onProgressChange(mark);
+  show(false);
+</script>

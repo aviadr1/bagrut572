@@ -1,0 +1,93 @@
+---
+/** Lesson overview: a short introduction and the path of units. Lessons not yet split into units show as one page. */
+import type { CollectionEntry } from 'astro:content';
+import type { Exercise, Video } from '../../data/types';
+import type { Topic } from '../../data/curriculum';
+import { renderMath } from '../MathText';
+import { unitInfo } from '../../lib/unit-info';
+import Toc from './Toc.astro';
+import UnitList from '../site/UnitList.astro';
+import VideoCard from '../site/VideoCard.astro';
+import ExerciseCard from '../practice/ExerciseCard';
+interface Props {
+  lesson: CollectionEntry<'lessons'>; units: CollectionEntry<'lessons'>[]; topic: Topic; headings: { depth: number; slug: string; text: string }[];
+  videos: Video[]; practice: Exercise[]; quiz: Exercise[];
+}
+const { lesson, units, topic, headings, videos, practice } = Astro.props;
+const split = units.length > 0;
+const minutes = split ? units.reduce((s, u) => s + u.data.minutes, 0) : lesson.data.minutes;
+const toc = split ? [] : [
+  ...headings.filter((h) => h.depth === 2).map(({ slug, text }) => ({ slug, text })),
+  ...(videos.length ? [{ slug: 'videos', text: 'סרטונים' }] : []),
+  ...(practice.length ? [{ slug: 'practice', text: 'תרגול' }] : []),
+];
+---
+<div class="lesson" data-lesson-page={lesson.id}>
+  <div class="lesson-main">
+    <header class="lesson-head">
+      <h1 set:html={renderMath(lesson.data.title)} />
+      <p class="summary" set:html={renderMath(lesson.data.summary)} />
+      <p class="lesson-meta">
+        <span>שיעור {topic.lessons.indexOf(lesson.id) + 1} מתוך {topic.lessons.length}</span>
+        {split && <span>{units.length === 1 ? 'חלק אחד' : `${units.length} חלקים קצרים`}</span>}
+        <span>כ־{minutes} דקות</span>
+      </p>
+      {split && <p class="resume"><a class="btn btn-primary" id="resume" href={`/lessons/${units[0].id}/`} data-units={JSON.stringify(units.map(unitInfo))}>להתחיל בחלק הראשון</a> <span class="muted" id="resume-note"></span></p>}
+    </header>
+    {!split && lesson.data.goals.length > 0 && <section class="goals"><h2>מה נדע בסוף השיעור</h2><ul>{lesson.data.goals.map((g) => <li set:html={renderMath(g)} />)}</ul></section>}
+    {toc.length > 1 && <details class="toc toc-inline"><summary>תוכן השיעור</summary><Toc items={toc} /></details>}
+    <div class="prose"><slot /></div>
+    {split && <section class="lesson-section" id="units"><h2>חלקי השיעור, מהקל לקשה</h2><UnitList units={units} full /></section>}
+    {videos.length > 0 && <section class="lesson-section" id="videos"><h2>סרטונים</h2><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></section>}
+    {practice.length > 0 && <section class="lesson-section" id="practice"><h2>{split ? 'תרגול נוסף לשיעור כולו' : 'תרגול'}</h2>{practice.map((e) => <ExerciseCard client:visible exercise={e} />)}</section>}
+    <slot name="test" />
+    {!split && <div class="finish"><button class="btn" type="button" id="done" aria-pressed="false">סימון השיעור כהושלם</button><p class="muted">הסימון נשמר בדפדפן הזה בלבד.</p></div>}
+  </div>
+  {toc.length > 1 && <nav class="toc toc-side" aria-label="תוכן השיעור"><h2>תוכן השיעור</h2><Toc items={toc} /></nav>}
+</div>
+<script>
+  import { isLessonDone, setLessonDone, onProgressChange } from '../../lib/progress';
+  import { linkTo, resumeIn, stateOf, type UnitInfo } from '../../lib/unit-state';
+  const id = document.querySelector<HTMLElement>('[data-lesson-page]')!.dataset.lessonPage!;
+
+  const resume = document.getElementById('resume') as HTMLAnchorElement | null;
+  if (resume) {
+    const units: UnitInfo[] = JSON.parse(resume.dataset.units!);
+    const update = () => {
+      const done = units.filter((u) => stateOf(u).done).length, r = resumeIn(units);
+      if (r) { resume.href = linkTo(r); resume.textContent = `להמשיך מאיפה שעצרתי: ${r.unit.title.replace(/\$/g, '')}`; }
+      else if (done === units.length) resume.textContent = 'לחזור על החלק הראשון';
+      document.getElementById('resume-note')!.textContent = done ? `השלמתם ${done} מתוך ${units.length} חלקים.` : '';
+    };
+    update();
+    onProgressChange(update);
+  }
+
+  const button = document.getElementById('done');
+  if (button) {
+    const show = () => {
+      const done = isLessonDone(id);
+      button.setAttribute('aria-pressed', String(done));
+      button.textContent = done ? 'השיעור הושלם. ביטול הסימון' : 'סימון השיעור כהושלם';
+    };
+    button.addEventListener('click', () => { setLessonDone(id, !isLessonDone(id)); show(); });
+    show();
+  }
+
+  // Headings with formulas: the plain-text entry is garbled, so copy the rendered heading.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const target = (a: HTMLAnchorElement) => document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  links.forEach((a) => { const h = target(a); if (h?.matches('h2') && h.querySelector('.katex')) a.innerHTML = h.innerHTML; });
+  const side = links.filter((a) => a.closest('.toc-side'));
+  if (side.length) {
+    let queued = false;
+    const mark = () => {
+      queued = false;
+      let active = side[0];
+      for (const a of side) if ((target(a)?.getBoundingClientRect().top ?? Infinity) < 140) active = a;
+      side.forEach((a) => (a === active ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+    mark();
+  }
+</script>

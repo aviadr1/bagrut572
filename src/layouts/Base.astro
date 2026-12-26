@@ -41,6 +41,7 @@ const url = new URL(path, Astro.site);
       (function () {
         var root = document.documentElement, media = matchMedia('(prefers-color-scheme: dark)'), saved = null;
         try { saved = localStorage.getItem('theme'); } catch (e) {}
+        root.classList.add('js');
         root.dataset.theme = saved || (media.matches ? 'dark' : 'light');
         media.addEventListener('change', function (e) {
           if (saved) return;

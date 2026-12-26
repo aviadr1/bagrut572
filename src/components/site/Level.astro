@@ -1,0 +1,9 @@
+---
+/** Difficulty: always the word, plus four bars. */
+import { LEVEL_NAMES } from '../../lib/units';
+interface Props { level: number }
+const { level } = Astro.props;
+---
+<span class={`level level-${level}`}>
+  <svg viewBox="0 0 22 14" aria-hidden="true">{[1, 2, 3, 4].map((i) => <rect x={(i - 1) * 6} y={14 - 3.5 * i} width="4" height={3.5 * i} class={i <= level ? 'on' : ''} />)}</svg>{LEVEL_NAMES[level]}
+</span>

@@ -226,3 +226,37 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); width
   a { color: inherit; text-decoration: none; }
   h2, h3, h4, .block-title { break-after: avoid; }
 }
+
+/* ---------- levels and unit paths ---------- */
+.level { display: inline-flex; align-items: center; gap: .4em; white-space: nowrap; font-weight: 600; }
+.level svg { width: 1.35em; height: .85em; transform: scaleX(-1); }
+.level rect { fill: var(--line); }
+.level-1 { color: var(--good); } .level-2 { color: var(--accent-3); } .level-3 { color: var(--accent-2); } .level-4 { color: var(--bad); }
+.level rect.on { fill: currentColor; }
+
+.node { display: inline-grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--control); background: var(--bg); color: var(--fg); font-family: var(--font-display); font-weight: 700; font-size: 1rem; line-height: 1; }
+.is-started > a .node { border-color: var(--accent); color: var(--accent); }
+.is-done > a .node { background: var(--good); border-color: var(--good); color: var(--bg); font-size: 0; }
+.is-done > a .node::before { content: '\2713'; font-size: 1.05rem; }
+
+.units { list-style: none; margin: 0; padding: 0; }
+.units li { position: relative; margin: 0; }
+.units li:not(:last-child)::before { content: ''; position: absolute; inset-inline-start: calc(.5rem + 1rem - 1px); top: 1.5rem; bottom: -1rem; width: 2px; background: var(--line); }
+.units a { position: relative; display: flex; gap: .85rem; padding: .7rem .5rem; border-radius: var(--radius); color: var(--fg); text-decoration: none; line-height: 1.5; }
+.units a:hover { background: color-mix(in srgb, var(--surface-2) 70%, transparent); }
+.u-main { min-width: 0; }
+.u-title { display: block; font-weight: 600; }
+.units a:hover .u-title { text-decoration: underline; text-underline-offset: .22em; }
+.u-sum { display: block; color: var(--muted); }
+.u-meta { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: .9375rem; color: var(--muted); }
+.u-state { color: var(--good); font-weight: 600; }
+.u-state:empty { display: none; }
+.units-full .u-title { font-size: 1.1875rem; }
+.units-full a { padding-block: 1rem; }
+.units-compact { font-size: 1rem; }
+.units a[aria-current] { background: var(--accent-soft); }
+.units a[aria-current] .u-title { color: var(--accent); }
+
+.lesson-list details { margin: -.25rem 0 .75rem; padding-inline-start: 2.5rem; }
+.lesson-list summary { cursor: pointer; color: var(--accent); padding-block: .35rem; width: fit-content; }
+.lesson-list .units a { display: flex; }

@@ -96,3 +96,65 @@
   .reveal::details-content { content-visibility: visible; block-size: auto; }
   .sim-controls { display: none; }
 }
+
+/* ---------- unit page: read, watch, practise, quiz ---------- */
+.unit-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem clamp(2rem, 6vw, 5rem); }
+.unit-main { min-width: 0; max-width: 44rem; width: 100%; }
+@media (min-width: 62rem) {
+  .unit-page { grid-template-columns: minmax(0, 44rem) minmax(14rem, 19rem); justify-content: space-between; }
+  .siblings { position: sticky; top: 5rem; align-self: start; max-height: calc(100dvh - 6rem); overflow-y: auto; }
+}
+.siblings > h2 { font-size: 1.125rem; margin: 0 .5rem .5rem; }
+.siblings > h2 a { color: inherit; text-decoration: none; }
+.siblings > h2 a:hover { text-decoration: underline; }
+
+.unit-head h1 { font-size: clamp(1.75rem, 1.4rem + 1.7vw, 2.5rem); }
+.unit-head .summary { font-size: 1.1875rem; line-height: 1.6; color: var(--muted); margin: .5rem 0; }
+
+.steps { position: sticky; top: 3.8rem; z-index: 10; background: var(--bg); margin-block: 1.25rem 1.5rem; border-bottom: 1px solid var(--line); }
+.steps ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; }
+.steps li { position: relative; }
+.steps li + li::before { content: ''; position: absolute; top: 1.55rem; inset-inline: calc(-50% + 1.35rem) calc(50% + 1.35rem); height: 2px; background: var(--line); }
+.steps li.is-done + li::before { background: var(--good); }
+.steps a, .steps .off { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .55rem .25rem .5rem; color: var(--fg); text-decoration: none; font-size: 1rem; line-height: 1.4; border-bottom: 3px solid transparent; }
+.steps a:hover { background: linear-gradient(var(--surface), var(--surface)) content-box; text-decoration: underline; }
+.steps a[aria-current] { color: var(--accent); font-weight: 700; border-color: var(--accent); }
+.steps a[aria-current] .node { border-color: var(--accent); color: var(--accent); }
+.steps .is-done > a[aria-current] .node { color: var(--bg); border-color: var(--good); }
+.steps .off { color: var(--muted); }
+.steps .off .node { border-style: dashed; color: var(--muted); }
+@media (max-width: 61.99rem) {
+  body:has(.steps) .site-header { position: relative; }
+  .steps { top: 0; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+}
+html:has(.steps) { scroll-padding-top: 9rem; }
+
+.js .panel:not(.is-active) { display: none; }
+.panel + .panel { margin-top: 3rem; }
+.js .panel + .panel { margin-top: 0; }
+.panel > h2 { margin-bottom: 1rem; }
+.panel > h2:focus { outline: none; }
+.unit-goals { background: var(--accent-soft); border-radius: var(--radius); padding: .9rem 1.25rem; margin-bottom: 1.5rem; }
+.unit-goals ul { margin: .15rem 0 0; }
+.onward { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: 2.25rem 0 0; }
+.main-video .video h3 { font-size: 1.1875rem; }
+.more-videos { margin-top: 1.75rem; }
+.more-videos > summary { cursor: pointer; color: var(--accent); font-weight: 600; padding-block: .5rem; }
+.more-videos[open] > summary { margin-bottom: .75rem; }
+
+.ex-pick { display: none; flex-wrap: wrap; gap: .5rem; }
+.one-by-one .ex-pick { display: flex; }
+.one-by-one .ex-slide:not(.is-current) { display: none; }
+.ex-dot { width: 2.75rem; height: 2.75rem; border: 1px solid var(--control); border-radius: var(--radius); background: var(--bg); cursor: pointer; font-variant-numeric: tabular-nums; font-weight: 600; }
+.ex-dot:hover { background: var(--surface-2); }
+.ex-dot[data-status='solved'] { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.ex-dot[data-status='wrong'], .ex-dot[data-status='started'] { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+.ex-dot[aria-current] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+.resume { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1.25rem 0 0; }
+
+@media print {
+  .unit-page { display: block; }
+  .unit-main { max-width: none; }
+  .steps, .siblings, .onward, .panel:not(#read) { display: none !important; }
+  .js .panel#read { display: block; }
+}

@@ -1,0 +1,37 @@
+---
+/** Units of one lesson as an ordered path. "full" is for the lesson page, "compact" for sidebars and topic pages. */
+import type { CollectionEntry } from 'astro:content';
+import { renderMath } from '../MathText';
+import { unitInfo } from '../../lib/unit-info';
+import Level from './Level.astro';
+interface Props { units: CollectionEntry<'lessons'>[]; current?: string; full?: boolean }
+const { units, current, full = false } = Astro.props;
+---
+<ol class:list={['units', full ? 'units-full' : 'units-compact']}>
+  {units.map((u, i) => (
+    <li data-unit={JSON.stringify(unitInfo(u))}>
+      <a href={`/lessons/${u.id}/`} aria-current={u.id === current ? 'page' : undefined}>
+        <span class="node" aria-hidden="true">{i + 1}</span>
+        <span class="u-main">
+          <span class="u-title" set:html={renderMath(u.data.title)} />
+          {full && <span class="u-sum" set:html={renderMath(u.data.summary)} />}
+          <span class="u-meta">{u.data.level && <Level level={u.data.level} />}<span>{u.data.minutes} דק׳</span><span class="u-state"></span></span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ol>
+<script>
+  import { stateOf, type UnitInfo } from '../../lib/unit-state';
+  import { onProgressChange } from '../../lib/progress';
+  const items = [...document.querySelectorAll<HTMLElement>('[data-unit]')];
+  const show = () => items.forEach((li) => {
+    const s = stateOf(JSON.parse(li.dataset.unit!) as UnitInfo);
+    li.classList.toggle('is-done', s.done);
+    li.classList.toggle('is-started', s.started && !s.done);
+    const parts = [s.read && 'נקרא', s.solved > 0 && `תרגול ${s.solved} מתוך ${s.practice}`, s.score !== null && `מבחן ${s.score} מתוך ${s.quiz}`].filter(Boolean);
+    li.querySelector('.u-state')!.textContent = parts.join(', ');
+  });
+  show();
+  onProgressChange(show);
+</script>

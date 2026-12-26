@@ -5,6 +5,8 @@ import LessonList from '../../components/site/LessonList.astro';
 import TopicFigure from '../../components/site/TopicFigure.astro';
 import VideoCard from '../../components/site/VideoCard.astro';
 import { TOPICS } from '../../data/curriculum';
+import { unitsOf } from '../../lib/units';
+import { unitInfo } from '../../lib/unit-info';
 import { EXERCISES } from '../../data/exercises';
 import { VIDEOS } from '../../data/videos';
 export const getStaticPaths = () => TOPICS.map((topic) => ({ params: { topic: topic.id }, props: { topic } }));
@@ -12,9 +14,10 @@ const { topic } = Astro.props;
 const all = await getCollection('lessons');
 const lessons = topic.lessons.map((id) => all.find((l) => l.id === id)).filter((l) => l !== undefined);
 const missing = topic.lessons.length - lessons.length;
+const units = lessons.flatMap((l) => unitsOf(all, l.id));
 const exercises = EXERCISES.filter((e) => e.topic === topic.id).length;
 const videos = VIDEOS.filter((v) => v.topic === topic.id);
-const minutes = lessons.reduce((s, l) => s + l.data.minutes, 0);
+const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) => m + u.data.minutes, 0) || l.data.minutes), 0);
 ---
 <Base title={topic.title} description={topic.blurb} crumbs={[]}>
   <header class="topic-head">
@@ -31,7 +34,8 @@ const minutes = lessons.reduce((s, l) => s + l.data.minutes, 0);
   </header>
   <section>
     <h2>השיעורים</h2>
-    {lessons.length > 0 && <LessonList lessons={lessons} summaries />}
+    <p id="topic-resume" hidden data-units={JSON.stringify(units.map(unitInfo))}><a class="btn btn-primary"></a> <span class="muted"></span></p>
+    {lessons.length > 0 && <LessonList lessons={lessons} open />}
     {missing > 0 && (
       <p class="pending">
         {lessons.length === 0 ? 'השיעורים בנושא הזה עדיין בכתיבה.' : `עוד ${missing === 1 ? 'שיעור אחד' : `${missing} שיעורים`} בנושא הזה בכתיבה.`}
@@ -41,6 +45,17 @@ const minutes = lessons.reduce((s, l) => s + l.data.minutes, 0);
   </section>
   {videos.length > 0 && <section class="topic-videos"><h2>סרטונים</h2><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></section>}
 </Base>
+<script>
+  import { linkTo, resumeIn, stateOf, type UnitInfo } from '../../lib/unit-state';
+  const box = document.getElementById('topic-resume')!;
+  const units: UnitInfo[] = JSON.parse(box.dataset.units!);
+  const r = resumeIn(units), a = box.querySelector('a')!;
+  if (r) {
+    a.href = linkTo(r); a.textContent = `להמשיך מאיפה שעצרתי: ${r.unit.title.replace(/\$/g, '')}`;
+    box.querySelector('span')!.textContent = `${units.filter((u) => stateOf(u).done).length} מתוך ${units.length} חלקים הושלמו.`;
+    box.hidden = false;
+  }
+</script>
 <style>
   .topic-head { display: grid; gap: 1rem 3rem; margin-bottom: 2.5rem; }
   .topic-head :global(.figure) { max-width: 15rem; }

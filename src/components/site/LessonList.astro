@@ -1,24 +1,40 @@
 ---
-import { renderMath } from '../MathText';
+/** Lessons of a topic. With `open`, the units of each lesson unfold under it. */
 import type { CollectionEntry } from 'astro:content';
-interface Props { lessons: CollectionEntry<'lessons'>[]; summaries?: boolean }
-const { lessons, summaries = false } = Astro.props;
+import { getCollection } from 'astro:content';
+import { renderMath } from '../MathText';
+import { unitsOf } from '../../lib/units';
+import { unitInfo } from '../../lib/unit-info';
+import UnitList from './UnitList.astro';
+interface Props { lessons: CollectionEntry<'lessons'>[]; open?: boolean }
+const { lessons, open = false } = Astro.props;
+const all = await getCollection('lessons');
+const rows = lessons.map((l) => {
+  const units = unitsOf(all, l.id);
+  return { l, units, minutes: units.length ? units.reduce((s, u) => s + u.data.minutes, 0) : l.data.minutes };
+});
+const count = (n: number) => (n === 1 ? 'חלק אחד' : `${n} חלקים`);
 ---
 <ol class="lesson-list">
-  {lessons.map((l, i) => (
-    <li data-lesson={l.id}>
+  {rows.map(({ l, units, minutes }, i) => (
+    <li data-lesson={l.id} data-units={JSON.stringify(units.map(unitInfo))}>
       <a href={`/lessons/${l.id}/`}>
-        <span class="n">{i + 1}</span><span class="t" set:html={renderMath(l.data.title)} /><span class="m">{l.data.minutes} דק׳</span>
-        {summaries && <span class="s" set:html={renderMath(l.data.summary)} />}
+        <span class="n">{i + 1}</span><span class="t" set:html={renderMath(l.data.title)} /><span class="m">{units.length ? count(units.length) : `${minutes} דק׳`}</span>
+        {open && <span class="s" set:html={renderMath(l.data.summary)} />}
       </a>
+      {open && units.length > 0 && <details><summary>{count(units.length)}, כ־{minutes} דקות</summary><UnitList units={units} /></details>}
     </li>
   ))}
 </ol>
 <script>
-  import { isLessonDone } from '../../lib/progress';
-  document.querySelectorAll<HTMLElement>('[data-lesson]').forEach((li) => {
-    if (!isLessonDone(li.dataset.lesson!)) return;
-    li.classList.add('is-done');
-    li.querySelector('.t')?.insertAdjacentHTML('beforeend', '<span class="visually-hidden"> (הושלם)</span>');
+  import { isLessonDone, onProgressChange } from '../../lib/progress';
+  import { stateOf, type UnitInfo } from '../../lib/unit-state';
+  const show = () => document.querySelectorAll<HTMLElement>('[data-lesson]').forEach((li) => {
+    const units: UnitInfo[] = JSON.parse(li.dataset.units!);
+    const states = units.map(stateOf), done = states.filter((s) => s.done).length;
+    li.classList.toggle('is-done', units.length ? done === units.length : isLessonDone(li.dataset.lesson!));
+    if (states.some((s) => s.started)) li.querySelector('.m')!.textContent = done === units.length ? 'הושלם' : `${done} מתוך ${units.length} חלקים`;
   });
+  show();
+  onProgressChange(show);
 </script>

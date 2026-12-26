@@ -1,120 +1,53 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { renderMath } from '../../components/MathText';
-import Toc from '../../components/lesson/Toc.astro';
-import VideoCard from '../../components/site/VideoCard.astro';
-import ExerciseCard from '../../components/practice/ExerciseCard';
+import LessonView from '../../components/lesson/LessonView.astro';
+import UnitView from '../../components/lesson/UnitView.astro';
 import { EXERCISES } from '../../data/exercises';
 import { VIDEOS } from '../../data/videos';
 import { ALL_LESSONS, TOPICS } from '../../data/curriculum';
+import { unitsOf, lessonIdOf } from '../../lib/units';
 import '../../styles/lesson.css';
-import UnitQuiz from '../../components/practice/UnitQuiz';
-import { unitsOf, lessonIdOf, LEVEL_NAMES } from '../../lib/units';
 
 export async function getStaticPaths() {
   const all = await getCollection('lessons');
   const ordered = ALL_LESSONS.flatMap((id) => [all.find((l) => l.id === id), ...unitsOf(all, id)]).filter((l) => l !== undefined);
-  return ordered.map((lesson, i) => ({ params: { id: lesson.id }, props: { lesson, prev: ordered[i - 1], next: ordered[i + 1] } }));
+  return ordered.map((entry, i) => ({ params: { id: entry.id }, props: { entry, prev: ordered[i - 1], next: ordered[i + 1] } }));
 }
-const { lesson, prev, next } = Astro.props;
-const { Content, headings } = await render(lesson);
-const lessonId = lessonIdOf(lesson.id);
-const isUnit = lessonId !== lesson.id;
-const topic = TOPICS.find((t) => t.lessons.includes(lessonId))!;
-const position = topic.lessons.indexOf(lessonId) + 1;
+const { entry, prev, next } = Astro.props;
+const { Content, headings } = await render(entry);
+const lessonId = lessonIdOf(entry.id);
+const isUnit = lessonId !== entry.id;
+const topicOf = (id: string) => TOPICS.find((t) => t.lessons.includes(lessonIdOf(id)))!;
+const topic = topicOf(entry.id);
 const entries = await getCollection('lessons');
-const parent = entries.find((l) => l.id === lessonId);
 const units = unitsOf(entries, lessonId);
-const own = EXERCISES.filter((e) => (isUnit ? e.unit === lesson.id : e.lesson === lesson.id && !e.unit));
-const exercises = own.filter((e) => e.use !== 'quiz');
+const lesson = entries.find((l) => l.id === lessonId) ?? entry;
+const own = EXERCISES.filter((e) => (isUnit ? e.unit === entry.id : e.lesson === entry.id && !e.unit));
+const practice = own.filter((e) => e.use !== 'quiz');
 const quiz = own.filter((e) => e.use === 'quiz');
-const videos = VIDEOS.filter((v) => (isUnit ? v.units?.includes(lesson.id) : v.lessons?.includes(lesson.id) && !(units.length && v.units?.length)));
-const crumbs = [{ href: `/topics/${topic.id}/`, label: topic.title }];
-if (isUnit && parent) crumbs.push({ href: `/lessons/${lessonId}/`, label: parent.data.title });
-const toc = [
-  ...headings.filter((h) => h.depth === 2).map(({ slug, text }) => ({ slug, text })),
-  ...(videos.length ? [{ slug: 'videos', text: 'סרטונים' }] : []),
-  ...(exercises.length ? [{ slug: 'practice', text: 'תרגול' }] : []),
-  ...(quiz.length ? [{ slug: 'quiz', text: 'מבחן קצר' }] : []),
-];
-const topicName = (id: string) => TOPICS.find((t) => t.lessons.includes(lessonIdOf(id)))!;
-const where = (id: string) => (topicName(id).id === topic.id ? '' : ` ב${topicName(id).title}`);
+const videos = VIDEOS.filter((v) => (isUnit ? v.units?.includes(entry.id) : v.lessons?.includes(entry.id) && !(units.length && v.units?.length)));
+const crumbs = [{ href: `/topics/${topic.id}/`, label: topic.title }, ...(isUnit ? [{ href: `/lessons/${lessonId}/`, label: lesson.data.title }] : [])];
+
+const what = (id: string, which: string) => {
+  const place = topicOf(id).id === topic.id ? '' : ` ב${topicOf(id).title}`;
+  if (id === lessonId) return 'חזרה לעמוד השיעור';
+  return lessonIdOf(id) === lessonId ? `החלק ${which}` : `השיעור ${which}${place}`;
+};
+// The pager steps through units inside a lesson, and through lessons outside it.
+const prevEntry = isUnit ? prev : entries.find((l) => l.id === ALL_LESSONS[ALL_LESSONS.indexOf(lessonId) - 1]);
+const nextEntry = isUnit ? next : units.length ? undefined : next;
 ---
-<Base title={lesson.data.title} description={lesson.data.summary} crumbs={crumbs}>
-  <div class="lesson" data-lesson-page={lesson.id}>
-    <div class="lesson-main">
-      <article>
-        <header class="lesson-head">
-          <h1>{lesson.data.title}</h1>
-          <p class="summary" set:html={renderMath(lesson.data.summary)} />
-          <p class="lesson-meta">
-            <span>{isUnit ? `חלק ${units.findIndex((u) => u.id === lesson.id) + 1} מתוך ${units.length}` : `שיעור ${position} מתוך ${topic.lessons.length}`}</span>
-            {lesson.data.level && <span>רמה: {LEVEL_NAMES[lesson.data.level]}</span>}
-            <span>כ־{lesson.data.minutes} דקות</span>
-            <span class="done-note" hidden>השלמתם את השיעור</span>
-          </p>
-        </header>
-        {lesson.data.goals.length > 0 && (
-          <section class="goals"><h2>מה נדע בסוף השיעור</h2><ul>{lesson.data.goals.map((g) => <li set:html={renderMath(g)} />)}</ul></section>
-        )}
-        {toc.length > 1 && <details class="toc toc-inline"><summary>תוכן השיעור</summary><Toc items={toc} /></details>}
-        <div class="prose"><Content /></div>
-        {!isUnit && units.length > 0 && (
-          <section class="lesson-section" id="units"><h2>חלקי השיעור</h2><ol class="unit-list">{units.map((u) => <li><a href={`/lessons/${u.id}/`}>{u.data.title}</a> <small>{u.data.level && `${LEVEL_NAMES[u.data.level]}, `}כ־{u.data.minutes} דקות</small></li>)}</ol></section>
-        )}
-      </article>
-      {videos.length > 0 && (
-        <section class="lesson-section" id="videos"><h2>סרטונים</h2><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></section>
-      )}
-      {exercises.length > 0 && (
-        <section class="lesson-section" id="practice"><h2>תרגול</h2>{exercises.map((e) => <ExerciseCard client:visible exercise={e} />)}</section>
-      )}
-      {quiz.length > 0 && (
-        <section class="lesson-section" id="quiz"><h2>מבחן קצר</h2><UnitQuiz client:visible unitId={lesson.id} exercises={quiz} /></section>
-      )}
-      <div class="finish">
-        <button class="btn" type="button" id="done" aria-pressed="false">סימון השיעור כהושלם</button>
-        <p class="muted">הסימון נשמר בדפדפן הזה בלבד.</p>
-      </div>
-      <nav class="pager" aria-label="מעבר בין שיעורים">
-        {prev && <a class="prev" rel="prev" href={`/lessons/${prev.id}/`}><small>השיעור הקודם{where(prev.id)}</small><strong>{prev.data.title}</strong></a>}
-        {next && <a class="next" rel="next" href={`/lessons/${next.id}/`}><small>השיעור הבא{where(next.id)}</small><strong>{next.data.title}</strong></a>}
-      </nav>
-    </div>
-    {toc.length > 1 && <nav class="toc toc-side" aria-label="תוכן השיעור"><h2>תוכן השיעור</h2><Toc items={toc} /></nav>}
-  </div>
+<Base title={entry.data.title} description={entry.data.summary} crumbs={crumbs}>
+  {isUnit
+    ? <UnitView unit={entry} lesson={lesson} units={units} videos={videos} practice={practice} quiz={quiz} after={next && { id: next.id, title: next.data.title, sameLesson: lessonIdOf(next.id) === lessonId }}><Content /></UnitView>
+    : <LessonView lesson={entry} units={units} topic={topic} headings={headings} videos={videos} practice={practice} quiz={quiz}><Content /></LessonView>}
+  <nav class="pager" aria-label="מעבר בין שיעורים">
+    {prevEntry && <a class="prev" rel="prev" href={`/lessons/${prevEntry.id}/`}><small>{what(prevEntry.id, 'הקודם')}</small><strong>{prevEntry.data.title}</strong></a>}
+    {nextEntry && <a class="next" rel="next" href={`/lessons/${nextEntry.id}/`}><small>{what(nextEntry.id, 'הבא')}</small><strong>{nextEntry.data.title}</strong></a>}
+  </nav>
 </Base>
 <script>
-  import { isLessonDone, setLessonDone } from '../../lib/progress';
-  const id = document.querySelector<HTMLElement>('[data-lesson-page]')!.dataset.lessonPage!;
-  const button = document.getElementById('done')!;
-  const note = document.querySelector<HTMLElement>('.done-note')!;
-  const show = () => {
-    const done = isLessonDone(id);
-    button.setAttribute('aria-pressed', String(done));
-    button.textContent = done ? 'השיעור הושלם. ביטול הסימון' : 'סימון השיעור כהושלם';
-    note.hidden = !done;
-  };
-  button.addEventListener('click', () => { setLessonDone(id, !isLessonDone(id)); show(); });
-  show();
-
-  // Headings with formulas: the plain-text entry is garbled, so copy the rendered heading.
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
-  const target = (a: HTMLAnchorElement) => document.getElementById(decodeURIComponent(a.hash.slice(1)));
-  links.forEach((a) => { const h = target(a); if (h?.matches('h2') && h.querySelector('.katex')) a.innerHTML = h.innerHTML; });
-
-  const side = links.filter((a) => a.closest('.toc-side'));
-  let queued = false;
-  const mark = () => {
-    queued = false;
-    let active = side[0];
-    for (const a of side) if ((target(a)?.getBoundingClientRect().top ?? Infinity) < 140) active = a;
-    side.forEach((a) => (a === active ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-  };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
-  mark();
-
   let opened: HTMLDetailsElement[] = [];
   addEventListener('beforeprint', () => { opened = [...document.querySelectorAll<HTMLDetailsElement>('.reveal:not([open])')]; opened.forEach((d) => (d.open = true)); });
   addEventListener('afterprint', () => { opened.forEach((d) => (d.open = false)); });
