@@ -10,14 +10,16 @@ export interface Exercise {
   id: string;               // globally unique: "<topic>-<nn>"
   topic: TopicId;
   lesson: string;           // lesson id from curriculum.ts
+  unit?: string;            // unit id: "<lesson id>/<nn-slug>"
+  use?: 'practice' | 'quiz'; // default practice; quiz = short, one part, auto-checkable (never 'open')
   title: string;
-  level: 1 | 2 | 3 | 4;     // 1 warm-up, 2 standard, 3 hard, 4 full bagrut-style question
+  level: 1 | 2 | 3 | 4;    // 1 warm-up, 2 standard, 3 hard, 4 full bagrut-style question
   stem?: string;            // shared intro for multi-part questions
   parts: Part[];
 }
 export interface Video {
   youtubeId: string; title: string; channel: string; lang: 'he' | 'en'; topic: TopicId;
-  lessons?: string[]; minutes?: number; why: string;       // why: one Hebrew sentence on what it is good for
+  lessons?: string[]; units?: string[]; minutes?: number; why: string;       // why: one Hebrew sentence on what it is good for
 }
 export interface Resource {
   title: string; url: string; source: string; topic: TopicId | 'exam';

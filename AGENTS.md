@@ -23,6 +23,18 @@ Emphasis: sequences, complex, complex-sequences get the most depth.
 - Write original questions in the style of bagrut questions. Do not copy text of exams, books or sites; link to them.
 - Every numeric answer must be verified by a script (python `sympy`/`numpy` or node), not by eye. Leave verification code in `scripts/verify/<topic>.*`.
 
+## Units: how every lesson is built (user decision, overrides earlier lesson instructions)
+Long lessons are out. Each lesson is split into 3-8 short units (תת-שיעורים), ordered by difficulty. A unit = ONE technique that a student can read, watch, practise and be tested on in one sitting.
+- File: `src/content/lessons/<lesson id>/<nn-slug>.mdx`; its id is `<lesson id>/<nn-slug>`. Frontmatter: title (names the technique, e.g. "מציאת המנה משני איברים"), summary, minutes (at most 8), level 1-4, technique, goals (1-2).
+- Unit body, at most about 300 Hebrew words besides formulas: when to use it and how to recognise it > the idea with one visual or simulation > the technique in 3-5 Steps > 2-3 Examples from easy to hard, longer solutions inside Reveal > one Mistake. No long introductions, no repeated theory: link to the unit that has it. Proofs go in a Reveal or in their own unit.
+- `<lesson id>.mdx` stays as a short overview (under 120 words: opening question, what connects the units). The list of units is appended automatically.
+- The last unit of a lesson combines the techniques at bagrut level.
+- Exercises: set `unit`. Each unit has at least 4 practice exercises with rising level and 3-5 with `use: 'quiz'` (short, single part, auto-checkable, not copies of the practice). Emphasis topics: 6+ practice. Multi-part level-4 questions belong to the last unit.
+- Videos: `units` on each Video, best match per unit; one video may serve several.
+- The lesson test (מבחן שיעור) draws from the quiz items of all its units.
+
+`tests/content.test.ts` checks the links between lessons, units, exercises and videos.
+
 ## Hebrew style
 Direct, second person plural or neutral ("נחשב", "שימו לב"), short sentences. No marketing talk, no emoji. Explain why before how.
 

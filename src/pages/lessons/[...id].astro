@@ -9,27 +9,39 @@ import { EXERCISES } from '../../data/exercises';
 import { VIDEOS } from '../../data/videos';
 import { ALL_LESSONS, TOPICS } from '../../data/curriculum';
 import '../../styles/lesson.css';
+import UnitQuiz from '../../components/practice/UnitQuiz';
+import { unitsOf, lessonIdOf, LEVEL_NAMES } from '../../lib/units';
 
 export async function getStaticPaths() {
   const all = await getCollection('lessons');
-  const ordered = ALL_LESSONS.map((id) => all.find((l) => l.id === id)).filter((l) => l !== undefined);
+  const ordered = ALL_LESSONS.flatMap((id) => [all.find((l) => l.id === id), ...unitsOf(all, id)]).filter((l) => l !== undefined);
   return ordered.map((lesson, i) => ({ params: { id: lesson.id }, props: { lesson, prev: ordered[i - 1], next: ordered[i + 1] } }));
 }
 const { lesson, prev, next } = Astro.props;
 const { Content, headings } = await render(lesson);
-const topic = TOPICS.find((t) => t.lessons.includes(lesson.id))!;
-const position = topic.lessons.indexOf(lesson.id) + 1;
-const exercises = EXERCISES.filter((e) => e.lesson === lesson.id);
-const videos = VIDEOS.filter((v) => v.lessons?.includes(lesson.id));
+const lessonId = lessonIdOf(lesson.id);
+const isUnit = lessonId !== lesson.id;
+const topic = TOPICS.find((t) => t.lessons.includes(lessonId))!;
+const position = topic.lessons.indexOf(lessonId) + 1;
+const entries = await getCollection('lessons');
+const parent = entries.find((l) => l.id === lessonId);
+const units = unitsOf(entries, lessonId);
+const own = EXERCISES.filter((e) => (isUnit ? e.unit === lesson.id : e.lesson === lesson.id && !e.unit));
+const exercises = own.filter((e) => e.use !== 'quiz');
+const quiz = own.filter((e) => e.use === 'quiz');
+const videos = VIDEOS.filter((v) => (isUnit ? v.units?.includes(lesson.id) : v.lessons?.includes(lesson.id) && !(units.length && v.units?.length)));
+const crumbs = [{ href: `/topics/${topic.id}/`, label: topic.title }];
+if (isUnit && parent) crumbs.push({ href: `/lessons/${lessonId}/`, label: parent.data.title });
 const toc = [
   ...headings.filter((h) => h.depth === 2).map(({ slug, text }) => ({ slug, text })),
   ...(videos.length ? [{ slug: 'videos', text: 'סרטונים' }] : []),
   ...(exercises.length ? [{ slug: 'practice', text: 'תרגול' }] : []),
+  ...(quiz.length ? [{ slug: 'quiz', text: 'מבחן קצר' }] : []),
 ];
-const topicName = (id: string) => TOPICS.find((t) => t.lessons.includes(id))!;
+const topicName = (id: string) => TOPICS.find((t) => t.lessons.includes(lessonIdOf(id)))!;
 const where = (id: string) => (topicName(id).id === topic.id ? '' : ` ב${topicName(id).title}`);
 ---
-<Base title={lesson.data.title} description={lesson.data.summary} crumbs={[{ href: `/topics/${topic.id}/`, label: topic.title }]}>
+<Base title={lesson.data.title} description={lesson.data.summary} crumbs={crumbs}>
   <div class="lesson" data-lesson-page={lesson.id}>
     <div class="lesson-main">
       <article>
@@ -37,7 +49,8 @@ const where = (id: string) => (topicName(id).id === topic.id ? '' : ` ב${topicN
           <h1>{lesson.data.title}</h1>
           <p class="summary" set:html={renderMath(lesson.data.summary)} />
           <p class="lesson-meta">
-            <span>שיעור {position} מתוך {topic.lessons.length}</span>
+            <span>{isUnit ? `חלק ${units.findIndex((u) => u.id === lesson.id) + 1} מתוך ${units.length}` : `שיעור ${position} מתוך ${topic.lessons.length}`}</span>
+            {lesson.data.level && <span>רמה: {LEVEL_NAMES[lesson.data.level]}</span>}
             <span>כ־{lesson.data.minutes} דקות</span>
             <span class="done-note" hidden>השלמתם את השיעור</span>
           </p>
@@ -47,12 +60,18 @@ const where = (id: string) => (topicName(id).id === topic.id ? '' : ` ב${topicN
         )}
         {toc.length > 1 && <details class="toc toc-inline"><summary>תוכן השיעור</summary><Toc items={toc} /></details>}
         <div class="prose"><Content /></div>
+        {!isUnit && units.length > 0 && (
+          <section class="lesson-section" id="units"><h2>חלקי השיעור</h2><ol class="unit-list">{units.map((u) => <li><a href={`/lessons/${u.id}/`}>{u.data.title}</a> <small>{u.data.level && `${LEVEL_NAMES[u.data.level]}, `}כ־{u.data.minutes} דקות</small></li>)}</ol></section>
+        )}
       </article>
       {videos.length > 0 && (
         <section class="lesson-section" id="videos"><h2>סרטונים</h2><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></section>
       )}
       {exercises.length > 0 && (
         <section class="lesson-section" id="practice"><h2>תרגול</h2>{exercises.map((e) => <ExerciseCard client:visible exercise={e} />)}</section>
+      )}
+      {quiz.length > 0 && (
+        <section class="lesson-section" id="quiz"><h2>מבחן קצר</h2><UnitQuiz client:visible unitId={lesson.id} exercises={quiz} /></section>
       )}
       <div class="finish">
         <button class="btn" type="button" id="done" aria-pressed="false">סימון השיעור כהושלם</button>
