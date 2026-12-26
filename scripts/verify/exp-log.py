@@ -249,6 +249,29 @@ nm = lambda v: roots_n(ln(x)-v*x**2, 0, 1e-3, 60); c = N(1/(2*E))
 assert [nm(v) for v in (.02, .1, float(c)-.002, float(c)+.002, .3, .45)] == [2, 2, 2, 0, 0, 0]
 r = [v for v in (nsolve(ln(t)-t**2/E**2, t, g) for g in (1.2, 2.7))]; assert abs(r[1]-N(E)) < 1e-12 and r[0] < r[1]-1
 P(137, x0, av, simplify(tg(ln(x), x0).subs(x, 0)), Open([abs(best(t**2/(2*E)-ln(t), 1e-6, 9, 'min', 1.6)[1]) < 1e-9]), Choice([True, False, False, False]), E)
+f = exp(x)-ap*x; xm = one(solve(D(f), x)); mv = simplify(f.subs(x, xm)); f2 = f.subs(ap, 2)
+def zeros(v): return roots_n(f.subs(ap, v), 0, -9.0123, 9)
+assert [zeros(v) for v in (.5, 2, 2.7, 2.75, 4)] == [0, 0, 0, 2, 2]; fe = f.subs(ap, E); assert simplify(fe.subs(x, 1)) == 0 and D(fe, 2).subs(x, 1) > 0
+P(138, Choice(simplify(mv-o) == 0 for o in (ap-ln(ap), ap*(1-ln(ap)), 1-ln(ap), ln(ap))), Choice([False, False, False, True]), 1/best(exp(t)-2*t, -5, 5, 'min', .6)[1], roots_n(1/f2, 1, -9.01, 9),
+  Choice([all(limit(o, x, 1, d) == oo for d in '+-') and all(simplify(o.subs(x, v)*fe.subs(x, v)-1) == 0 for v in (0, 3)) for o in (1/(exp(x)-E), fe, 1/fe, 1/(E*x-exp(x)))]))
+f = 1/(ln(x)**2-a*ln(x)); av = one(solve(D(f).subs(x, E), a)); f = f.subs(a, av); assert D(f, 2).subs(x, E) < 0
+ds = [v for v in solve(ln(x)**2-av*ln(x), x)]; assert set(ds) == {Integer(1), exp(2)}
+assert [limit(f, x, *w) for w in ((1, '-'), (1, '+'), (exp(2), '-'), (exp(2), '+'))] == [oo, -oo, -oo, oo] and limit(1/f, x, oo) == oo
+br = lambda k: roots_n(f, k, 1e-7, .9999)+roots_n(f, k, 1.0001, 7.3885)+roots_n(f, k, 7.3895, 3000)
+assert [br(k) for k in (-3, -1.1, -.9, -.2, .5)] == [2, 2, 0, 0, 2]
+P(139, av, Choice([False, False, False, True]), 1/limit(1/f, x, 0, '+'), f.subs(x, E), Choice([True, False, False, False]), exp(max(solve(t**2-2*t-3, t))))
+f = x**2-a*ln(x**2); av = one(solve(D(f).subs(x, 2), a)); g = f.subs(a, av); mn = simplify(g.subs(x, 2)); assert D(g, 2).subs(x, 2) > 0
+nz = lambda h, k: roots_n(h, k, .001, 30)+roots_n(h, k, -30, -.001); kk = float(-mn)
+assert nz(Abs(g), kk-.01) == 8 and nz(Abs(g), kk+.01) == 4 and nz(g, kk) == 4
+P(140, Open([simplify(f.subs(x, -x)-f) == 0]), av, mn, nz(g, 0), -mn)
+f = x*exp(1-x); ip = one(real_roots(D(f, 2))); s = solve([1+b-3, a+c0*0-3], [a, b], dict=True)[0]; g = s[a]*f.subs(x, x-s[b])+2
+assert g.subs(x, 3) == 5 and D(g).subs(x, 3) == 0 and limit(g, x, oo) == 2; i2 = one(real_roots(D(g, 2)))
+assert [roots_n(g, k, -2, 60) for k in (.5, 1.9, 2.1, 4.9, 5.1)] == [1, 1, 2, 2, 0]
+P(141, f.subs(x, ip), s[b]+2, s[a], g.subs(x, i2), Choice([False, True, False, False]), roots_n(f.subs(x, Abs(x)), .5, -40.01, 40))
+f = exp(ap*x)/(x-1); av = one(solve(simplify(D(f).subs(x, Rat(3, 2))*exp(-ap*Rat(3, 2))), ap)); f = f.subs(ap, av); mv = simplify(f.subs(x, Rat(3, 2)))
+br = lambda k: roots_n(f, k, -30, .99999)+roots_n(f, k, 1.00001, 12); kk = float(mv)
+assert [br(k) for k in (-5, -.01, .01, kk-.1, kk+.1, 90)] == [1, 1, 0, 0, 2, 2]
+h = 1/f; P(142, av, mv, Choice([False, False, True, False]), 0 if f.subs(x, 0) == -1 and br(-1) == 1 else None, expand_log(ln(mv), force=True), Choice([limit(h, x, 1) in (oo, -oo), D(h, 2).subs(x, Rat(3, 2)) > 0, h.subs(x, 0) > 0, limit(h, x, 1) == 0 and D(h, 2).subs(x, Rat(3, 2)) < 0]))
 ok = check(load('src/data/exercises/exp-log.ts'), E1)
 
 # ---------- key numbers in the lessons ----------
