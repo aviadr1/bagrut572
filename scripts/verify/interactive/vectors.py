@@ -51,3 +51,47 @@ NN = on(S, u, R(1, 3)); eq(NN, u / 3 + 2 * w / 3); eq(M_ - NN, v / 3)
 sol = solve(list(on(S, u, k) - s * v - q * on(S, C, m)), [k, s, q], dict=True)[0]; assert simplify(sol[k] - m) == 0
 eq(on(S, C, m) - on(S, u, m), m * v)
 print('01-geometric-vectors ok')
+
+# ---------- 02-dot-product: every case is also placed in real coordinates
+def V(*c): return Matrix([list(c)])
+def dot(a, b): return simplify(a.dot(b))
+def ln(a): return sqrt(dot(a, a))
+def pair(a, b, d): return V(a, 0, 0), V(b * cos(d * pi / 180), b * sqrt(1 - cos(d * pi / 180)**2), 0)
+def angle(a, b): return acos(dot(a, b) / ln(a) / ln(b)) * 180 / pi
+# 01
+for d, want in [(120, -6), (60, 6), (90, 0), (180, -12), (0, 12)]: eq(dot(*pair(4, 3, d)), want, d)
+BA, BC = pair(6, 5, 60); eq(dot(-BA, BC), -15); eq(angle(-BA, BC), 120)
+eq(acos(R(-6, 12)) * 180 / pi, 120); a, b_ = pair(3, 2, 60); eq(dot(a, a + b_), 12); eq(dot(a, b_), 3)
+# 02
+a, b_ = pair(5, 3, 60); eq(ln(a + b_), 7); eq(ln(a - b_), sqrt(19)); eq(dot(a, b_), R(15, 2)); eq(ln(sum(pair(5, 3, 90), V(0, 0, 0))), sqrt(34)); eq(ln(sum(pair(5, 3, 0), V(0, 0, 0))), 8); eq(ln(sum(pair(5, 3, 180), V(0, 0, 0))), 2)
+assert [d for d in range(0, 181, 15) if abs(N(34 + 30 * cos(d * pi / 180)) - 49) < 1e-9] == [60]
+eq((2 * x - 3 * y)**2, 4 * x**2 - 12 * x * y + 9 * y**2)
+SA, SB, SC = V(1, -1 / sqrt(3), 2 * sqrt(R(2, 3))), V(4, 0, 0), V(2, 2 * sqrt(3), 0)
+assert [ln(SA), ln(SB), ln(SC)] == [2, 4, 4]; assert [dot(SA, SB), dot(SA, SC), dot(SB, SC)] == [4, 0, 8]
+KM = (SB + SC - SA) / 2; eq(dot(KM, KM), 11); eq(16 + 16 + 4 + 16 - 8, 44)
+a, b_ = pair(4, 1, 120); eq(dot(a, b_), -2); eq(ln(a - 2 * b_), sqrt(28)); assert abs(N(sqrt(28)) - 5.29) < .005 and abs(N(sqrt(20)) - 4.47) < .005
+# 03
+a, b_ = V(4, 0, 0), V(0, 2, 0); eq(dot(b_ + k * a, b_ - a), 4 - 16 * k); assert solve(4 - 16 * k) == [R(1, 4)]
+a = V(4, 0, 0); b_ = V(R(3, 2), sqrt(9 - R(9, 4)), 0); eq(dot(a, b_), 6); assert solve(dot(b_ + k * a, b_ - a)) == [R(3, 10)]
+assert solve(9 - 16 * k) == [R(9, 16)] and solve(9 + 6 + 6 * k - 16 * k) == [R(3, 2)] and solve(9 - 6 - 6 * k - 16 * k) == [R(3, 22)]
+eq((u + v - w).dot(v - u), 0, "A'C.BD"); eq(2 * 4 * R(1, 2) - 2 * 3 * R(1, 2), 1)
+# 04
+for p_ in range(-2, 3):
+    for q_ in range(-2, 3): eq(dot(V(p_, q_, 1), V(1, 1, 0)), p_ + q_)
+a, b_, c = V(2, 0, 0), V(0, 2, 0), V(1, 1, sqrt(7)); assert dot(a, c) == dot(b_, c) == 2 and ln(c) == 3
+OS = c - (a + b_) / 2; assert dot(OS, a) == dot(OS, b_) == 0
+c = V(R(1, 2), R(1, 2), 1); assert dot(a, c) == dot(b_, c) == 1 and solve(dot(c - k * (a + b_), a)) == [R(1, 4)] == solve(dot(c - k * (a + b_), b_))
+assert (v - u - w).dot(u + v) == (v - u - w).dot(v + w) == (v - u - w).dot(w - u) == 0
+# 05
+a, b_ = pair(10, 6, 60); eq(dot(a, b_), 30); assert solve(dot(t * a - b_, a)) == [R(3, 10)]; assert abs(N(ln(R(3, 10) * a - b_)) - 5.2) < .01
+a, b_ = pair(4, 6, 120); eq(dot(a, b_), -12); assert solve(dot(t * a - b_, a)) == [R(-3, 4)]
+SA, SB, SC = V(2, 1, 2), V(3, 0, 0), V(0, 3, 0); assert dot(SA, SB) == 6 and dot(SA, SC) == 3 and dot(SB, SC) == 0
+s_ = solve([dot(y * SB + z * SC - SA, SB), dot(y * SB + z * SC - SA, SC)]); assert s_ == {y: R(2, 3), z: R(1, 3)}; eq(s_[y] + s_[z], 1)
+# 06
+SA, SB, SC = V(2, 0, 0), V(1, sqrt(3), 0), 4 * V(R(1, 2), sqrt(3) / 6, sqrt(R(2, 3)))
+assert [ln(SA), ln(SB), ln(SC)] == [2, 2, 4] and [dot(SA, SB), dot(SA, SC), dot(SB, SC)] == [2, 4, 4]
+SM = (SA + SB) / 2; eq(ln(SM), sqrt(3)); eq(dot(SC, SM), 4); assert abs(N(angle(SC, SM)) - 54.7) < .05
+s_ = solve([dot(x * SA + y * SB - SC, SA), dot(x * SA + y * SB - SC, SB)]); assert s_ == {x: R(2, 3), y: R(2, 3)}
+SH = R(2, 3) * (SA + SB); eq(SH, R(4, 3) * SM); eq(dot(SH, SH), R(16, 3)); eq(dot(SC - SH, SC - SH), R(32, 3))
+vol = abs(Matrix([SA, SB, SC]).det()) / 6; eq(vol, 4 * sqrt(2) / 3); assert abs(N(vol) - 1.89) < .005
+print('02-dot-product ok')
