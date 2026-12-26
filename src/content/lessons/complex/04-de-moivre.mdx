@@ -1,0 +1,167 @@
+---
+title: כפל, חילוק ומשפט דה־מואבר
+summary: כפל במרוכב הוא סיבוב ומתיחה. מכאן מקבלים חזקות גבוהות בשורה אחת, ויודעים מתי חזקה היא ממשית או מדומה.
+minutes: 35
+goals:
+  - להוכיח שבכפל המודולים נכפלים והזוויות מתחברות
+  - לחשב חזקות בעזרת דה־מואבר, כולל חזקות שליליות
+  - למצוא עבור אילו n החזקה ממשית, מדומה או בכיוון נתון
+---
+import ComplexMultiply from '../../../components/sims/ComplexMultiply';
+import DeMoivre from '../../../components/sims/DeMoivre';
+import Callout from '../../../components/lesson/Callout.astro';
+import Theorem from '../../../components/lesson/Theorem.astro';
+import Example from '../../../components/lesson/Example.astro';
+import Steps from '../../../components/lesson/Steps.astro';
+import Mistake from '../../../components/lesson/Mistake.astro';
+import ExamTip from '../../../components/lesson/ExamTip.astro';
+import Reveal from '../../../components/lesson/Reveal.astro';
+
+## שאלה לפתיחה: מה עושה כפל לכל המישור?
+
+ראינו שכפל ב־$i$ מסובב ב־$90^\circ$. כפל ב־$2$ מרחיק כל נקודה פי שניים. ומה עושה כפל ב־$1+i$? נבדוק על כמה נקודות: $1\to1+i$, $\ i\to-1+i$, $\ 2\to2+2i$. כל נקודה הסתובבה ב־$45^\circ$ והתרחקה פי $\sqrt2$.
+
+ו־$1+i=\sqrt2\,\text{cis}\,45^\circ$. בדיוק המספרים האלה. נבדוק בסימולציה אם זה תמיד כך.
+
+<ComplexMultiply client:visible />
+
+## למה הזוויות מתחברות
+
+<Theorem title="כפל וחילוק בהצגה קוטבית">
+$$
+r_1\text{cis}\,\alpha\cdot r_2\text{cis}\,\beta=r_1r_2\,\text{cis}(\alpha+\beta),\qquad \frac{r_1\text{cis}\,\alpha}{r_2\text{cis}\,\beta}=\frac{r_1}{r_2}\,\text{cis}(\alpha-\beta)
+$$
+
+במילים: בכפל **המודולים נכפלים והזוויות מתחברות**. בחילוק מחלקים מודולים ומחסרים זוויות.
+</Theorem>
+
+**הוכחה לכפל.** פותחים סוגריים ומשתמשים ב־$i^2=-1$:
+
+$$
+(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)=\underbrace{(\cos\alpha\cos\beta-\sin\alpha\sin\beta)}_{\cos(\alpha+\beta)}+i\underbrace{(\sin\alpha\cos\beta+\cos\alpha\sin\beta)}_{\sin(\alpha+\beta)}
+$$
+
+הסוגריים הם בדיוק נוסחאות הסינוס והקוסינוס של סכום זוויות. נוסחת החילוק נובעת מהכפל, כי $\dfrac1{r_2\text{cis}\beta}=\dfrac1{r_2}\text{cis}(-\beta)$.
+
+<Example title="דוגמה 1: כפל וחילוק">
+$z=6\,\text{cis}\,100^\circ$, $w=2\,\text{cis}\,40^\circ$.
+
+$$
+zw=12\,\text{cis}\,140^\circ,\qquad\frac zw=3\,\text{cis}\,60^\circ=\frac32+\frac{3\sqrt3}2i
+$$
+</Example>
+
+## דה־מואבר: חזקה היא כפל חוזר
+
+אם כל כפל ב־$z$ מוסיף $\theta$ לזווית וכופל את המודול ב־$r$, אז אחרי $n$ כפלים:
+
+<Theorem title="משפט דה־מואבר">
+לכל $n$ שלם:
+
+$$
+(r\,\text{cis}\,\theta)^n=r^n\,\text{cis}(n\theta)
+$$
+</Theorem>
+
+<Steps title="הוכחה באינדוקציה עבור n טבעי">
+1. עבור $n=1$ שני הצדדים שווים ל־$r\,\text{cis}\,\theta$.
+2. נניח שהטענה נכונה עבור $n=k$: $\ (r\,\text{cis}\,\theta)^k=r^k\text{cis}(k\theta)$.
+3. נכפול פעם נוספת, לפי נוסחת הכפל:
+
+$$
+(r\,\text{cis}\,\theta)^{k+1}=r^k\text{cis}(k\theta)\cdot r\,\text{cis}\,\theta=r^{k+1}\text{cis}\big((k+1)\theta\big)
+$$
+
+4. עבור מעריך שלילי: $z^{-n}=\dfrac1{z^n}=\dfrac1{r^n}\text{cis}(-n\theta)$, וזו אותה נוסחה.
+</Steps>
+
+<DeMoivre client:visible />
+
+שימו לב בסימולציה: כש־$r>1$ החזקות מתרחקות בספירלה, כש־$r<1$ הן מתכנסות לראשית, וכש־$r=1$ הן נשארות על המעגל. הנקודות $z,z^2,z^3,\ldots$ הן **סדרה הנדסית עם מנה** $z$, וזה הבסיס לפרק הבא.
+
+<Example title="דוגמה 2: חזקה גבוהה">
+חשבו את $(1+i)^{20}$ ואת $(-\sqrt3+i)^{-5}$.
+
+**א.** $1+i=\sqrt2\,\text{cis}\,45^\circ$. $\ (\sqrt2)^{20}=2^{10}=1024$ ו־$20\cdot45^\circ=900^\circ=2\cdot360^\circ+180^\circ$:
+
+$$
+(1+i)^{20}=1024\,\text{cis}\,180^\circ=-1024
+$$
+
+**ב.** $-\sqrt3+i$ ברביע השני: $2\,\text{cis}\,150^\circ$. $\ -5\cdot150^\circ=-750^\circ$, ובתוספת $3\cdot360^\circ$ מקבלים $330^\circ$:
+
+$$
+(-\sqrt3+i)^{-5}=\frac1{32}\,\text{cis}\,330^\circ=\frac1{32}\left(\frac{\sqrt3}2-\frac12i\right)=\frac{\sqrt3-i}{64}
+$$
+</Example>
+
+## מתי החזקה ממשית? מתי מדומה?
+
+מספר שונה מאפס הוא ממשי כאשר הוא על הציר האופקי, כלומר הארגומנט הוא כפולה של $180^\circ$. לכן מתרגמים כל תנאי לתנאי על הזווית $n\theta$:
+
+| התנאי על $z^n$ | מה דורשים ($k$ שלם) |
+|---|---|
+| ממשי | $n\theta=180^\circ k$ |
+| ממשי חיובי | $n\theta=360^\circ k$ |
+| ממשי שלילי | $n\theta=180^\circ+360^\circ k$ |
+| מדומה טהור | $n\theta=90^\circ+180^\circ k$ |
+| על הקרן $y=x,\ x>0$ | $n\theta=45^\circ+360^\circ k$ |
+
+<Example title="דוגמה 3: מציאת n">
+נתון $z=\sqrt3+i$. עבור אילו $n$ טבעיים $z^n$ ממשי? מהו ה־$n$ הקטן ביותר שעבורו $z^n$ מדומה טהור, ומה ערכו?
+
+$z=2\,\text{cis}\,30^\circ$, ולכן $z^n=2^n\text{cis}(30^\circ n)$.
+
+**ממשי:** $30n=180k\Rightarrow n=6k$. כל כפולה של $6$.
+
+**מדומה טהור:** $30n=90+180k\Rightarrow n=3+6k$. הקטן ביותר הוא $n=3$, ו־$z^3=8\,\text{cis}\,90^\circ=8i$.
+</Example>
+
+<Example title="דוגמה 4: שילוב של כל הכלים">
+$z=\dfrac{(1+\sqrt3i)^{6}}{(1-i)^{8}}$. נחשב את $z$.
+
+$1+\sqrt3i=2\,\text{cis}\,60^\circ$, ולכן $(1+\sqrt3i)^6=64\,\text{cis}\,360^\circ=64$.
+
+$1-i=\sqrt2\,\text{cis}\,315^\circ$. $\ (\sqrt2)^8=16$ ו־$8\cdot315^\circ=2520^\circ=7\cdot360^\circ$, ולכן $(1-i)^8=16$.
+
+$$
+z=\frac{64}{16}=4
+$$
+
+כשהזווית שלילית נוחה יותר, משתמשים בה: $8\cdot(-45^\circ)=-360^\circ$.
+</Example>
+
+<Example title="דוגמה 5: זהות טריגונומטרית במתנה">
+נחשב את $(\text{cis}\,\theta)^3$ בשתי דרכים. לפי דה־מואבר זה $\cos3\theta+i\sin3\theta$. לפי פתיחת סוגריים, עם $c=\cos\theta$ ו־$s=\sin\theta$:
+
+$$
+(c+is)^3=c^3+3ic^2s-3cs^2-is^3=(c^3-3cs^2)+i(3c^2s-s^3)
+$$
+
+משווים חלקים ממשיים ומציבים $s^2=1-c^2$:
+
+$$
+\cos3\theta=c^3-3c(1-c^2)=4\cos^3\theta-3\cos\theta
+$$
+</Example>
+
+<Mistake title="טעויות נפוצות">
+- **לכפול את המודול ב־**$n$ במקום להעלות בחזקה: $(2\,\text{cis}\,30^\circ)^3=8\,\text{cis}\,90^\circ$, לא $6\,\text{cis}\,90^\circ$.
+- **להעלות את הזווית בחזקה.** הזווית נכפלת ב־$n$.
+- **להשתמש בדה־מואבר על סכום.** אין נוסחה ל־$(\text{cis}\,\alpha+\text{cis}\,\beta)^n$. קודם מאחדים למספר אחד.
+- **להשתמש כשאין הצגה קוטבית אמיתית.** $(\cos20^\circ-i\sin20^\circ)^3$ הוא $\text{cis}(-60^\circ)$.
+</Mistake>
+
+<ExamTip title="במבחן">
+אחרי כל חזקה, הורידו כפולות של $360^\circ$ מהזווית וכתבו זאת במפורש. בשאלת ״מצאו את כל ה־$n$״ כתבו תשובה כללית כמו $n=3+6k$ והוסיפו $k=0,1,2,\ldots$. לפעמים מבקשים רק את $n$ שבתחום מסוים.
+</ExamTip>
+
+<Reveal title="בדקו את עצמכם: מה גדול יותר, |(2+i) בחזקת 10| או |(1+2i) בחזקת 10|?">
+שווים. לשני המספרים מודול $\sqrt5$, ולכן לשתי החזקות מודול $5^5=3125$. רק הכיוונים שונים.
+</Reveal>
+
+## סיכום בשלוש שורות
+
+1. בכפל המודולים נכפלים והזוויות מתחברות. בחילוק מחלקים ומחסרים.
+2. $(r\,\text{cis}\,\theta)^n=r^n\text{cis}(n\theta)$ לכל $n$ שלם.
+3. ״ממשי״ פירושו $n\theta=180^\circ k$, ו״מדומה טהור״ פירושו $n\theta=90^\circ+180^\circ k$.
