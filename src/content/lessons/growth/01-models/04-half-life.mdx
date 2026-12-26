@@ -17,7 +17,7 @@ import Reveal from '../../../../components/lesson/Reveal.astro';
 
 **מתי משתמשים?** כשמופיעות המילים "זמן מחצית חיים", "הכמות נחצית" או "מוכפלת בכל...". הזמן הזה תלוי רק ב־$q$, ולא בכמות ולא ברגע שבו מתחילים למדוד. בדקו זאת בסימולציה: הזיזו את הנקודה על הגרף וראו מה קורה ל־$T$.
 
-<GrowthDecay client:visible initialM={80} initialRate={-15} />
+<GrowthDecay client:visible show="halflife" initialM={80} initialRate={-15} />
 
 <Definition title="זמן מחצית חיים">
 $T$ הוא הזמן שמקיים $q^T=\dfrac12$. לכן
