@@ -7,7 +7,9 @@ import './sim.css';
 
 /** Bold text that contains math: **a $x$ b** becomes **a** $x$ **b**, which is what MathText can render. */
 export const splitBold = (t: string): string => t.replace(/\*\*(.+?)\*\*/g, (_, s: string) => s.split(/(\$[^$]+\$)/).map((x) => (x.startsWith('$') || !x.trim() ? x : x.replace(/^(\s*)(.*?)(\s*)$/, '$1**$2**$3'))).join(''));
-const MathText = ({ text }: { text: string }) => <RawMath text={splitBold(text)} />;
+/** A formula that needs two lines breaks after = or ≈, never inside a sum, a product or a complex number. */
+export const keepTerms = (t: string): string => t.replace(/\$[^$]+\$/g, (f) => f.replace(/\\text\{[^}]*\}|\\(?:cdot|pm)(?![a-zA-Z])|[+-]/g, (m) => (m.startsWith('\\text') ? m : `${m}\\nobreak `)));
+const MathText = ({ text }: { text: string }) => <RawMath text={keepTerms(splitBold(text))} />;
 
 export function Sim({ name, title, ask, stage, children, embed = {} }: { name: string; title: string; ask: string; stage: ReactNode; children: ReactNode; embed?: Embed }) {
   const [ready, setReady] = useState(false); useEffect(() => setReady(true), []);

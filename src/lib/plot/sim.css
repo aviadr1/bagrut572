@@ -29,7 +29,9 @@
 .sim-dial { width: min(100%, 230px); margin-inline: auto; }
 .sim .sim-panel .sim-controls { display: grid; gap: .6rem; margin: 0; padding: 0; border: 0; min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .sim .sim-readout { margin: 0; min-width: 0; background: var(--surface); border-radius: var(--radius); padding: .6rem .85rem; overflow: hidden; }
-.sim-readout .katex, .sim-try .katex { white-space: nowrap; }
+/* A long formula continues on the next line, inside its own left-to-right box, so the parts stay in order. `keepTerms` in ui.tsx leaves only the breaks after = and ≈. */
+:is(.sim-line, .sim-try, .sim-ask) .katex { display: inline-block; max-width: 100%; }
+:is(.sim-line, .sim-try, .sim-ask) .katex-html { white-space: normal; }
 .sim-line { overflow-x: auto; overflow-y: hidden; padding-block: .15rem; scrollbar-width: thin; }
 .sim-slider { display: grid; grid-template-columns: 1fr auto; gap: 0 .6rem; align-items: baseline; }
 .sim-slider input { grid-column: 1 / -1; width: 100%; margin: 0; touch-action: pan-y; }

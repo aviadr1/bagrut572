@@ -30,7 +30,7 @@ Polar values are `{ r: 2, deg: 60 }` (whole degrees keep the exact statements su
 
 | Simulation | Own props (default) | `controls` | `move` | `lines` |
 |---|---|---|---|---|
-| GeometricSpiral | `initialZ1` {r:2,deg:30}, `initialQ` {r:0.85,deg:30}, `initialN` 14, `showTriangles` true, `showAxisMarks` true | dial, r, arg, n, presets, triangles, axes | z1 | 1 values, 2 formula, 3 formula with numbers, 4 kind of sequence, 5 similar triangles, 6 congruent triangles, 7 real / imaginary terms, 8 one step (`spiral`) |
+| GeometricSpiral | `initialZ1` {r:2,deg:30}, `initialQ` {r:0.85,deg:30}, `initialN` 14, `showTriangles` true, `showAxisMarks` true | dial, r, arg, n, presets, triangles, axes | z1 | 1 values, 2 formula, 3 modulus and argument with numbers, 4 kind of sequence, 5 similar triangles, 6 congruent triangles, 7 real / imaginary terms, 8 one step (`spiral`) |
 | ComplexSumPath | `initialA` {x:1.5,y:0}, `initialQ` {r:0.8,deg:50}, `initialN` 5, `showCentre` true | play, n, dial, r, arg, presets, centre | a1 | 1 values, 2 S_n, 3 convergence, 4 closed path |
 | ComplexMultiply | `initialZ` {x:2,y:1}, `initialW` {x:1,y:1}, `showGrid` true | play, progress, grid | z, w | 1 values, 2 modulus, 3 argument, 4 similar triangles |
 | DeMoivre | `initialZ` {r:1.1,deg:40}, `initialN` 3 | play, n, r, arg, presets | z | 1 z, 2 z^n polar, 3 full turns, 4 z^n algebraic |

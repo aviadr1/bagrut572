@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { SIMS } from '../src/lib/plot/registry';
 import { splitBold } from '../src/lib/plot/ui';
 const mods = import.meta.glob('../src/components/sims/*.tsx', { eager: true }) as Record<string, { default: ComponentType<Record<string, unknown>> }>;
-const html = (n: string, props = {}) => renderToString(createElement(mods[`../src/components/sims/${n}.tsx`].default, props));
+const html = (n: string, props = {}) => renderToString(createElement(mods[`../src/components/sims/${n}.tsx`].default, props)).replaceAll("\\nobreak ", ""); // breaks are layout, not content
 const clean = (h: string) => { for (const bad of ['NaN', 'undefined', 'Infinity', 'katex-error']) expect(h).not.toContain(bad); expect(h.replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, '')).not.toMatch(/\*\*|\$/); };
 describe('every simulation', () => {
   it('is in the gallery registry', () => expect(SIMS.map((s) => s.name).sort()).toEqual(Object.keys(mods).map((k) => k.split('/').pop()!.replace('.tsx', '')).sort()));
@@ -27,5 +27,6 @@ describe('every simulation', () => {
     ['GeometricSpiral', 'spiral', ['ממשיים', 'sim ', 'מצולע', 'triangle']], ['VectorAdd3D', 'add', ['tfrac', 'אמצע', '1:3']], ['DotProduct', 'angle', ['היטל', 'x_1', '(4,2)', 'dfrac']], ['ExpLogGraph', 'exp', ['לוגריתם באותו', '\\log']], ['GrowthDecay', 'model', ['\\ln', 'e^{kt}', '{T}', 'חצי']], ['GrowthDecay', 'halflife', ['e^{kt}']],
   ];
   for (const [n, show, later] of early) it(`${n} show=${show} has nothing that is taught later`, () => { const h = html(n, { show }).replace(/data-sim="[^"]*"/g, '').replace(/&#x27;/g, "'").replace(/<svg[\s\S]*?<\/svg>/g, (v) => v.replace(/<[^>]+>/g, ' ')); clean(html(n, { show })); for (const w of later) expect(h, w).not.toContain(w); });
+  it('AreaIntegral writes a sum in brackets and names ln 3', () => { const h = html('AreaIntegral', { initial: 'exp2', initialA: 0, initialB: Math.log(3) }); expect(h).toContain('(e^x-2)\\,dx'); expect(h).toContain('{\\ln3}'); });
   it('bold text around math', () => expect(splitBold('**אותו $T$**, וכן')).toBe('**אותו** $T$, וכן'));
 });

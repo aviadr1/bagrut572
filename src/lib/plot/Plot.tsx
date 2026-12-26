@@ -19,13 +19,15 @@ export function niceStep(span: number, slots: number): number {
   const raw = span / Math.max(1, slots); const e = 10 ** Math.floor(Math.log10(raw)); const m = raw / e;
   return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e;
 }
+/** On an axis named n (an index) only whole numbers mean something. */
+export const xStep = (span: number, w: number, name: string): number => Math.max(niceStep(span, w / 46), name === 'n' ? 1 : 0);
 const ticks = (a: number, b: number, s: number) => { const o: number[] = []; for (let i = Math.ceil(a / s); i <= Math.floor(b / s); i++) o.push(i); return o.slice(0, 80); };
 const tickText = (i: number, s: number) => { const d = Math.max(0, -Math.floor(Math.log10(s) + 1e-9)); return (i * s).toFixed(d).replace('-', '\u2212'); };
 
 export interface PlotProps {
   x: [number, number]; y?: [number, number];
   /** height / width */ aspect?: number;
-  xName?: string; yName?: string; label: string;
+  /** An axis named 'n' gets whole ticks only. */ xName?: string; yName?: string; label: string;
   axes?: boolean; grid?: boolean; xTicks?: (v: number) => string; children?: ReactNode; className?: string;
 }
 /** Without `y`, units are square and the plot is centred vertically on 0. */
@@ -37,7 +39,7 @@ export function Plot({ x, y, aspect = 1, xName = 'x', yName = 'y', label, axes =
   const uy = h / (yr[1] - yr[0]);
   const X = (v: number) => (v - x[0]) * ux; const Y = (v: number) => (yr[1] - v) * uy;
   const ctx: Ctx = { w, h, X, Y, inv: (sx, sy) => p(x[0] + sx / ux, yr[1] - sy / uy), ux, uy, x0: x[0], x1: x[1], y0: yr[0], y1: yr[1] };
-  const sx = niceStep(x[1] - x[0], w / 46); const sy = y ? niceStep(yr[1] - yr[0], h / 38) : sx;
+  const sx = xStep(x[1] - x[0], w, xName); const sy = y ? niceStep(yr[1] - yr[0], h / 38) : sx;
   const ax = clamp(X(0), 0, w); const ay = clamp(Y(0), 0, h);
   const tx = ticks(x[0], x[1], sx); const ty = ticks(yr[0], yr[1], sy);
   const lowLabels = ay > h - 18; const leftLabels = ax < 26;

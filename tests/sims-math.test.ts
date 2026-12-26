@@ -1,3 +1,4 @@
+import { xStep } from '../src/lib/plot/Plot';
 import { describe as group, expect, it } from 'vitest';
 import * as M from '../src/lib/plot/math';
 import { describe, implicit, lineTex, LOCI, sides } from '../src/lib/plot/loci';
@@ -67,4 +68,9 @@ group('formatting', () => {
     expect(M.cTex(p(0, -1))).toBe('-i'); expect(M.cTex(p(2, 1))).toBe('2+i'); expect(M.cTex(p(0, 0))).toBe('0'); expect(M.cTex(p(-1, -2.5))).toBe('-1-2.5i'); expect(M.cis({ r: 1, deg: 60 })).toBe('\\text{cis}\\,60^\\circ'); expect(M.sq('x', -2)).toBe('(x+2)^2');
   });
   it('polar snapping', () => { expect(M.snapPolar(M.toP({ r: 0.98, deg: 71 }))).toEqual({ r: 1, deg: 72 }); expect(M.snapPolar(p(0, 0)).r).toBe(0); expect(M.snapPolar(M.toP({ r: 1.5, deg: 359.6 })).deg).toBe(0); });
+});
+
+group('ticks of an index axis', () => {
+  for (const w of [260, 350, 560, 900]) for (const span of [2.6, 3.5, 4.6, 8.8]) it(`n axis of length ${span} at ${w}px has whole steps`, () => expect(xStep(span, w, 'n') % 1).toBe(0));
+  it('other axes keep fractions', () => expect(xStep(2.6, 560, 'x')).toBeLessThan(1));
 });

@@ -40,7 +40,7 @@ export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initial
       <Readout lines={[
         `$q ${'='} ${cis(q)}$, $\\;a_1 = ${cis(z1)}$`,
         `$a_n = a_1q^{n-1}$`,
-        `$a_n = ${fmt(z1.r)}\\cdot ${fmt(q.r)}^{\\,n-1}\\,\\text{cis}\\left(${fmt(z1.deg)}^\\circ+(n-1)\\cdot ${fmt(q.deg)}^\\circ\\right)$`,
+        `$|a_n| = ${fmt(z1.r)}\\cdot ${fmt(q.r)}^{\\,n-1}$, $\\;\\arg a_n = ${fmt(z1.deg)}^\\circ+(n-1)\\cdot ${fmt(q.deg)}^\\circ$`,
         kind,
         tri && live && q.r !== 1 && `משולשים דומים: $\\triangle Oa_2a_3 \\sim \\triangle Oa_1a_2$, יחס דמיון $|q|=${fmt(q.r)}$ ויחס שטחים $|q|^2 ${eq(q.r ** 2, 3)}$.`,
         tri && live && q.r === 1 && 'כל המשולשים $Oa_na_{n+1}$ חופפים.',

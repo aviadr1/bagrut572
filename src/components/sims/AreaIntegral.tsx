@@ -5,7 +5,8 @@ import type { Embed } from '../../lib/plot/embed';
 import { clamp, eq, fmt, near, p, riemann, snap } from '../../lib/plot/math';
 import { INTEGRANDS, trueArea } from '../../lib/plot/functions';
 
-const LN2 = Math.log(2); const name = (v: number) => (near(v, Math.E) ? 'e' : near(v, LN2) ? '\\ln2' : fmt(v));
+/** e and ln 2 .. ln 9 by name, other numbers rounded. */
+const name = (v: number) => { const k = Math.round(Math.exp(v)); return near(v, Math.E) ? 'e' : k > 1 && k < 10 && near(v, Math.log(k)) ? `\\ln${k}` : fmt(v); };
 export default function AreaIntegral({ initial = 'inv', initialA, initialB, initialN = 6, showRects = true, ...embed }: { initial?: string; initialA?: number; initialB?: number; initialN?: number; showRects?: boolean } & Embed) {
   const [id, setId] = useState(initial); const g = INTEGRANDS.find((q) => q.id === id) ?? INTEGRANDS[0]; const [a, setA] = useState(initialA ?? g.a); const [b, setB] = useState(initialB ?? g.b); const [n, setN] = useState(initialN); const [rect, setRect] = useState(showRects);
   const mag = (v: number) => g.magnets.find((m) => Math.abs(m - v) < 0.035) ?? snap(v, 0.05); const lim = g.x[1] - 0.1;
@@ -23,7 +24,7 @@ export default function AreaIntegral({ initial = 'inv', initialA, initialB, init
       }>
       <Pick k="f" label="הפונקציה:" value={id} onChange={(v) => { const q = INTEGRANDS.find((z) => z.id === v)!; setId(v); setA(q.a); setB(q.b); }} options={INTEGRANDS.map((q) => [q.id, `$${q.tex}$`] as const)} />
       <Readout lines={[
-        `$\\displaystyle\\int_{${name(a)}}^{${name(b)}} ${g.tex}\\,dx=\\Big[${g.Ftex}\\Big]_{${name(a)}}^{${name(b)}} ${eq(I, 4)}$`,
+        `$\\displaystyle\\int_{${name(a)}}^{${name(b)}} ${g.sum ? `(${g.tex})` : g.tex}\\,dx=\\Big[${g.Ftex}\\Big]_{${name(a)}}^{${name(b)}} ${eq(I, 4)}$`,
         rect && `סכום $${n}$ מלבנים: $${fmt(sum, 4)}$, הפרש $${fmt(Math.abs(sum - I), 4)}$`,
         a === b ? 'הגבולות שווים, ולכן האינטגרל $0$.' : mixed ? `**הגרף חוצה את הציר.** השטח הגאומטרי הוא $${fmt(area, 4)}$: מפצלים ב־$x=${g.zeros.map(name).join(',')}$ ומחברים ערכים מוחלטים.` : I < 0 ? `כל השטח מתחת לציר: האינטגרל שלילי, והשטח הוא $${fmt(area, 4)}$.` : 'הגרף מעל הציר בכל הקטע, ולכן האינטגרל הוא השטח.',
       ]} />

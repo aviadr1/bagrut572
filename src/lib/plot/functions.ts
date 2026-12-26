@@ -9,11 +9,11 @@ export const STUDIES: Study[] = [
   { id: 'x2e', tex: 'x^2e^{x}', f: (x) => x * x * exp(x), f1: (x) => (x * x + 2 * x) * exp(x), f2: (x) => (x * x + 4 * x + 2) * exp(x), t1: '(x^2+2x)e^{x}', t2: '(x^2+4x+2)e^{x}', x: [-7, 1.2], y: [-0.4, 1.5], y1: [-0.8, 1.5], y2: [-0.8, 2.2], ext: [{ x: -2, tex: '-2', kind: 'מקסימום' }, { x: 0, tex: '0', kind: 'מינימום' }], inf: [{ x: -2 - Math.SQRT2, tex: '-2-\\sqrt2' }, { x: -2 + Math.SQRT2, tex: '-2+\\sqrt2' }] },
   { id: 'xln', tex: 'x\\ln x', f: (x) => (x > 0 ? x * log(x) : NaN), f1: (x) => (x > 0 ? log(x) + 1 : NaN), f2: (x) => (x > 0 ? 1 / x : NaN), t1: '\\ln x+1', t2: '\\frac1x', x: [-0.3, 3.2], y: [-0.8, 2], y1: [-2, 2.6], y2: [-1, 4], from: 0.01, ext: [{ x: exp(-1), tex: '\\frac1e', kind: 'מינימום' }], inf: [] },
 ];
-export interface Integrand { id: string; tex: string; f: F; F: F; Ftex: string; x: [number, number]; y: [number, number]; min: number; a: number; b: number; magnets: number[]; zeros: number[] }
+export interface Integrand { /** A sum, written in brackets before dx. */ sum?: true; id: string; tex: string; f: F; F: F; Ftex: string; x: [number, number]; y: [number, number]; min: number; a: number; b: number; magnets: number[]; zeros: number[] }
 export const INTEGRANDS: Integrand[] = [
   { id: 'inv', tex: '\\frac1x', f: (x) => 1 / x, F: (x) => log(abs(x)), Ftex: '\\ln x', x: [-0.4, 6], y: [-0.4, 3], min: 0.2, a: 1, b: 4, magnets: [Math.E], zeros: [] },
   { id: 'exp', tex: 'e^x', f: exp, F: exp, Ftex: 'e^x', x: [-3, 2.4], y: [-1, 8], min: -3, a: -1, b: 1, magnets: [Math.log(2)], zeros: [] },
-  { id: 'exp2', tex: 'e^x-2', f: (x) => exp(x) - 2, F: (x) => exp(x) - 2 * x, Ftex: 'e^x-2x', x: [-1.6, 2.2], y: [-2.6, 4.6], min: -1.6, a: 0, b: 1.8, magnets: [Math.log(2)], zeros: [Math.log(2)] },
+  { id: 'exp2', tex: 'e^x-2', sum: true, f: (x) => exp(x) - 2, F: (x) => exp(x) - 2 * x, Ftex: 'e^x-2x', x: [-1.6, 2.2], y: [-2.6, 4.6], min: -1.6, a: 0, b: 1.8, magnets: [Math.log(2)], zeros: [Math.log(2)] },
   { id: 'odd', tex: 'xe^{-x^2}', f: (x) => x * exp(-x * x), F: (x) => -exp(-x * x) / 2, Ftex: '-\\frac12e^{-x^2}', x: [-2.6, 2.6], y: [-0.6, 0.6], min: -2.5, a: -0.5, b: 2, magnets: [], zeros: [0] },
 ];
 /** Area between the graph and the axis: the interval is split at the zeros. */
