@@ -1,0 +1,74 @@
+---
+title: "משוואות עם z והצמוד"
+summary: "מציבים $z=a+bi$ ומקבלים מערכת. כאן מספר הפתרונות אינו ידוע מראש."
+minutes: 7
+level: 2
+technique: "הצבה $z=a+bi$ ופתרון מערכת, גם לא לינארית"
+goals:
+  - "לפתור משוואה או מערכת שבה מופיע $\\overline z$"
+  - "לזהות מתי אין פתרון או שיש אינסוף"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשמופיעים $\overline z$ או $z\overline z$. אם המשוואה לינארית, זו [השוואת חלקים רגילה](/lessons/complex/01-algebraic-form/04-equate-parts/). כאן מופיעים גם מכפלות וריבועים.
+
+## הרעיון
+
+$\overline z$ אינו חזקה של $z$, ולכן אין נוסחה שמבודדת את $z$. אבל $a$ ו־$b$ הם מספרים ממשיים, ועליהם אפשר לכתוב שתי משוואות. הפתרון הוא החיתוך של שני קווים במישור:
+
+<Plot x={[-4.5, 3.5]} y={[-3.3, 3.3]} width={320} alt="מעגל וישר אופקי שנחתכים בשתי נקודות" caption="החלק הממשי נותן מעגל, המדומה נותן ישר, ולכן יש שני פתרונות."
+  curves={[{ x: (t) => -1 + Math.sqrt(8) * Math.cos(t), y: (t) => Math.sqrt(8) * Math.sin(t), t: [0, 2 * Math.PI], color: 1 }]}
+  lines={[{ abc: [0, 1, -2], color: 3 }]}
+  dots={[{ at: [1, 2], label: '1+2i', dx: 30 }, { at: [-3, 2], label: '−3+2i', dx: -22 }]} />
+
+## השיטה
+
+<Steps>
+1. מציבים $z=a+bi$, $\ \overline z=a-bi$, $\ z\overline z=a^2+b^2$, $\ z^2=a^2-b^2+2abi$.
+2. משווים חלקים ממשיים וחלקים מדומים.
+3. מתחילים מהמשוואה הפשוטה, בדרך כלל המדומה. אם יש בה מכפלה ששווה לאפס, מפצלים למקרים.
+4. פוסלים ערכים לא ממשיים של $a$ או $b$, ובודקים בהצבה.
+</Steps>
+
+## דוגמאות
+
+<Example title="הציור שלמעלה">
+$z\overline z+2z=7+4i$.
+
+המדומה: $2b=4$, $b=2$. הממשי: $a^2+4+2a=7$, ולכן $a=1$ או $a=-3$. הפתרונות: $1+2i$ ו־$-3+2i$.
+</Example>
+
+<Example title="פיצול למקרים">
+פתרו: $z^2-4\overline z=5$.
+
+<Reveal>
+$$
+\begin{aligned}
+a^2-b^2-4a&=5\\[4pt]
+2ab+4b&=0
+\end{aligned}
+$$
+
+המשוואה השנייה: $2b(a+2)=0$.
+
+**אם** $b=0$: $\ a^2-4a-5=0$, ולכן $a=5$ או $a=-1$.
+
+**אם** $a=-2$: $\ 4-b^2+8=5$, ולכן $b=\pm\sqrt7$.
+
+ארבעה פתרונות: $5,\ -1,\ -2\pm\sqrt7\,i$.
+</Reveal>
+</Example>
+
+<Example title="אין פתרון או אינסוף">
+$z+\overline z=6i$: אגף שמאל הוא $2a$, תמיד ממשי. **אין פתרון.**
+
+$z+\overline z=6$: רק $a=3$, ו־$b$ חופשי. **אינסוף** פתרונות, כל הישר $x=3$.
+</Example>
+
+<Mistake>
+לחלק במשוואה כמו $b(a+2)=0$ ב־$b$. כך נעלמים כל הפתרונות הממשיים. מכפלה ששווה לאפס מפצלים, לא מחלקים.
+</Mistake>

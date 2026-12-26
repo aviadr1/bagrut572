@@ -1,0 +1,76 @@
+---
+title: "משוואות עם |z|"
+summary: "$|z|$ הוא מספר ממשי. משתמשים בזה להשוואת חלקים, או לוקחים מודול של שני האגפים."
+minutes: 7
+level: 3
+technique: "השוואת מודולים והפרדת המקרה $z=0$"
+goals:
+  - "לפתור $z+|z|=w$ בהשוואת חלקים"
+  - "לפתור $z^n=k\\overline z$ ודומותיה בהשוואת מודולים"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשמופיע $|z|$, או כשבשני האגפים יש רק מכפלות וחזקות של $z$, $\overline z$ ו־$|z|$.
+
+## הרעיון
+
+שתי דרכים, לפי המבנה:
+
+- **יש חיבור** בין $z$ ל־$|z|$: כל החלק המדומה בא מ־$z$, כי $|z|$ ממשי. לכן $b$ ידוע מיד.
+- **רק כפל וחזקות:** לוקחים מודול של שני האגפים ומקבלים משוואה ב־$r$ בלבד. אחר כך מוצאים זווית.
+
+<Plot x={[-2.6, 2.6]} y={[-2.5, 2.5]} width={300} alt="ארבעת הפתרונות: הראשית ושלוש נקודות על מעגל שרדיוסו 2" caption="השוואת מודולים מצמצמת את החיפוש למעגל אחד ולנקודה אחת, הראשית."
+  curves={[{ x: (t) => 2 * Math.cos(t), y: (t) => 2 * Math.sin(t), t: [0, 2 * Math.PI], dash: true }]}
+  dots={[{ at: [0, 0], label: '0' }, { at: [2, 0], label: '2', dx: 14 }, { at: [-1, 1.732], label: '120°', dx: -16 }, { at: [-1, -1.732], label: '240°', dx: -16, dy: 20 }]} />
+
+## השיטה
+
+<Steps title="השוואת מודולים">
+1. לוקחים מודול: $|z^n|=r^n$, $\ |\overline z|=r$.
+2. פותרים ב־$r$. לא מחלקים ב־$r$ לפני שבודקים את $r=0$.
+3. מציבים את $r$ שנמצא. אם $\overline z$ מופיע, משתמשים ב־$\overline z=\dfrac{r^2}z$.
+4. נשארת משוואה מהצורה $z^m=w$, [ופותרים אותה](/lessons/complex/05-roots/01-nth-roots/).
+</Steps>
+
+## דוגמאות
+
+<Example title="חיבור עם מודול">
+$z+|z|=8+4i$. המדומה: $b=4$. הממשי:
+
+$$
+\begin{aligned}
+\sqrt{a^2+16}&=8-a\\[4pt]
+\Rightarrow\ 16&=64-16a\\[4pt]
+\Rightarrow\ a&=3
+\end{aligned}
+$$
+
+העלינו בריבוע ולכן בודקים: $3+5=8$. הפתרון $z=3+4i$.
+</Example>
+
+<Example title="רק כפל וחזקות">
+פתרו: $z^2=2\overline z$.
+
+<Reveal>
+$r^2=2r$, ולכן $r=0$ או $r=2$.
+
+$r=0$: $\ z=0$, פתרון. $\ r=2$: $\ \overline z=\frac4z$, ולכן $z^3=8$:
+
+$$
+\begin{aligned}
+z&=2,\quad2\,\text{cis}\,120^\circ\\[4pt]
+&2\,\text{cis}\,240^\circ
+\end{aligned}
+$$
+
+ארבעה פתרונות, אף שהמשוואה נראית ״ממעלה $2$״. אלה הנקודות שבציור.
+</Reveal>
+</Example>
+
+<Mistake>
+לא לבדוק אחרי העלאה בריבוע. במשוואה $\sqrt{a^2+16}=8-a$ דרוש גם $8-a\ge0$. פתרון שלא מקיים זאת נפסל.
+</Mistake>

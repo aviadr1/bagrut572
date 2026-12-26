@@ -217,6 +217,40 @@ V(5602, conj_eq(5)); R = roots(4, 6, 4, 1); assert all(abs((z + 1)**4 - z**4) < 
 z = 2 * s3 + 2j; R = nth(6, z**6); V(5604, z**6, poly_area(R), pr(R), sum(v + 1 + 1j for v in R))
 R = nth(3, 8j); M = [(R[1] + R[2]) / 2, (R[0] + R[2]) / 2, (R[0] + R[1]) / 2]; assert all(close(m**3, M[0]**3, 1e-7) for m in M); H = R + [2 * m for m in M]; assert all(close(h**6, H[0]**6, 1e-7) for h in H); V(5605, all(close(m, -r / 2, 1e-7) for m, r in zip(M, R)), M[0]**3, area(R) / area(M), H[0]**6)
 V(5651, sum(abs(z - 1) > 1e-6 for z in nth(4, 1))); V(5652, conj_eq(3)); V(5653, ch(*[close(v**6, (3 * cis(10))**6) for v in (3 * cis(130), 3 * cis(100), 3 * cis(55), 6 * cis(70))])); V(5654, bis(lambda R: poly_area(reg(4, R**0.25)) - 8, 1, 999))
+top_ = lambda R: max(R, key=lambda z: z.imag)
+def R2(f, box=12, n=90):  # all solutions in the box of f(z)=0, f real-analytic in x,y: Newton from a grid
+    out = []
+    for x0 in np.linspace(-box, box, n):
+        for y0 in np.linspace(-box, box, n):
+            z = complex(x0 + 0.0137, y0 + 0.0211)
+            for _ in range(40):
+                v = f(z)
+                if abs(v) < 1e-13: break
+                h = 1e-6; u, w_ = (f(z + h) - f(z - h)) / (2 * h), (f(z + 1j * h) - f(z - 1j * h)) / (2 * h); D = u.real * w_.imag - u.imag * w_.real
+                if abs(D) < 1e-14 or abs(z) > 1e4: break
+                z -= complex((v.real * w_.imag - v.imag * w_.real) / D, (u.real * v.imag - u.imag * v.real) / D)
+            if abs(f(z)) < 1e-10 and not any(abs(z - o) < 1e-4 for o in out): out.append(z)
+    return [complex(round(o.real, 9), round(o.imag, 9)) for o in out]
+V(6101, top_(roots(1, -2, 10))); V(6102, top_(roots(1, -2j, 8))); R = roots(1, -(2 + 2j), 2j); assert abs(R[0] - R[1]) < 1e-6; V(6103, sum(R) / 2); V(6104, one(roots(1, 1 - 3j, -8 + 1j), lambda z: z.real > 0)); V(6105, one(roots(1j, -(1 + 3j), 1 + 2j), lambda z: not real(z))); z = 1 + 1j; V(6106, -(z * z - (3 + 2j) * z))
+V(6151, top_(roots(1, 4, 5))); V(6152, sum(roots(1, -(3 - 2j), 7j))); R = roots(1, -6j, 7); V(6153, (R[0] - R[1])**2); V(6154, pr(roots(2, -1j, 6 - 4j)))
+V(6201, linsolve(lambda z: 3 * z + conj(z) - 8 + 4j)); V(6202, one(R2(lambda z: z * conj(z) - 4 * z - 1 + 8j, n=9), lambda z: z.real < 2)); V(6203, one([5 * cis(t) for t in [math.degrees(math.acos(14 / 50)) / 2 + 90 * k for k in range(4)] + [-math.degrees(math.acos(14 / 50)) / 2]], Q1)); assert close(A["6203/0"]**2 + conj(A["6203/0"])**2, 14)
+assert min(abs(1j * complex(x, y) + complex(x, -y) - 3 - 1j) for x in np.linspace(-9, 9, 181) for y in np.linspace(-9, 9, 181)) > 1; V(6204, 0)
+R = [z for z in R2(lambda z: z * z - 2 * conj(z) + 1, n=25)]; V(6205, len(R), one(R, lambda z: z.real < 0 < z.imag)); V(6206, linsolve(lambda w: conj(4 + 3j - conj(w)) + 1j * w - 2 - 1j))
+V(6251, linsolve(lambda z: z - 2 * conj(z) - 3 - 9j)); V(6252, one([3 * cis(t) for t in range(360)], lambda z: close(z + conj(z), 0) and z.imag > 0)); assert all(close(complex(x, 2) - complex(x, -2), 4j) for x in range(9)); V(6253, 3); V(6254, bis(lambda b: (complex(1, -b) - complex(1, b) - 6j).imag, -99, 99))
+S1 = lambda f, n=25: R2(f, 15, n)
+V(6301, one(S1(lambda z: z + abs(z) - 9 - 3j), lambda z: True)); V(6302, one(S1(lambda z: z - abs(z) + 1 - 5j), lambda z: True)); V(6303, one(S1(lambda z: z * abs(z) - 15 - 20j), lambda z: True))
+R = [z for z in S1(lambda z: z * z - 2j * abs(z)) if abs(z) > 1e-3]; V(6304, len(R) + 1, one(R, Q1))  # plus z=0, where the equation holds but is not smooth
+V(6351, one([z for z in S1(lambda z: z * abs(z) + 9j)], lambda z: True)); f = lambda z: abs(z + abs(z)) < 1e-12; pts = [0, 5, -5, -0.3, 2j, -1j, 1 + 1j]; V(6352, ch(*[all(f(z) == g(z) for z in pts) for g in (lambda z: z == 0, lambda z: complex(z).imag == 0 and complex(z).real <= 0, lambda z: complex(z).real == 0 and z != 0, lambda z: False)])); V(6353, max(abs(z) for z in R2(lambda z: z**3 - 9 * conj(z), 4, 15))); assert all(close(abs(z), 3) or abs(z) < 1e-6 for z in R2(lambda z: z**3 - 9 * conj(z), 4, 15)); R = S1(lambda z: 3 * abs(z) - z - 12 + 4j); assert R and max(z.imag for z in R) - min(z.imag for z in R) < 1e-9; V(6354, R[0].imag)
+V(6401, top_(roots(1, 0, 4, 0))); V(6402, top_(roots(1, 0, 10, 0, 9))); V(6403, one(roots(1, 0, 0, -9, 0, 0, 8), lambda z: z.real < 0 < z.imag and close(abs(z), 2, 1e-6))); V(6404, one(roots(1, 0, 1 - 1j, 0, -1j), Q1)); q = np.poly1d([1, 4, 0]); V(6405, top_([complex(z) for z in (q * q + 13 * q + 40).roots])); R = roots(1, 0, -4, 0, 16); V(6406, one(R, Q1), poly_area(R))
+V(6451, 2); assert all(abs((z**4)**2 - 5 * z**4 + 4) < 1e-8 for z in roots(1, 0, 0, 0, -5, 0, 0, 0, 4)); uniq = lambda R: len({(round(z.real, 5), round(z.imag, 5)) for z in R}); V(6452, uniq(roots(1, 0, 0, 7, 0, 0, -8))); V(6453, one(roots(1, 0, 0, 0, -81), lambda z: z.imag > 1e-6)); V(6454, uniq(roots(1, 0, 0, 0, -16, 0)))
+rp = lambda *R: [complex(v) for v in np.poly(R)]
+V(6501, rp(2 - 5j, 2 + 5j)[2]); V(6502, rp(3 + 1j, 3 - 1j)[1]); V(6503, one(roots(1, -4, 6, -4), lambda z: abs(z.imag) < 1e-6)); z = 2 + 1j; M_ = np.linalg.solve([[(z**2).real, z.real], [(z**2).imag, z.imag]], [(10 - z**3).real, (10 - z**3).imag]); V(6504, one(roots(1, M_[0], M_[1], -10), lambda z: abs(z.imag) < 1e-6), float(M_[1])); V(6505, one(roots(1, -2, 6, -2, 5), Q1)); V(6506, all(any(abs(conj(z) - w) < 1e-8 for w in roots(1, p, q, r_)) for p, q, r_ in ((1, 2, 3), (-4, 6, -4), (0, 6, 20)) for z in roots(1, p, q, r_)))
+V(6551, sum([2j, -2j, 1 - 1j, 1 + 1j])); V(6552, conj(1 + 4j)); R = roots(1, -(1 + 2j), 1j - 1); assert any(close(z, 1 + 1j, 1e-6) for z in R) and not any(close(z, 1 - 1j, 1e-6) for z in R); V(6553, 2)
+import random; random.seed(1); cnt = {sum(abs(z.imag) < 1e-7 for z in roots(1, *[random.randint(-9, 9) for _ in range(3)])) for _ in range(900)}; V(6554, ch(cnt <= {0, 2}, cnt == {1, 3}, cnt == {0, 1, 2, 3}, cnt == {3}))
+V(6601, area([0j] + roots(1, -6, 10))); V(6602, one(R2(lambda z: z * z + abs(z)**2 - 2 - 6j, 6, 15), lambda z: z.real > 0)); V(6603, one(roots(8, 4, 2, 1), lambda z: z.imag > 1e-6))
+Rm = lambda m: roots(1, -2 * m, m * m + 4); V(6604, top_(Rm(3)), one(range(1, 99), lambda m: close(area([0j] + Rm(m)), 10)), one(range(1, 99), lambda m: imag(Rm(m)[0] / Rm(m)[1])), first(lambda n: close(Rm(2)[0]**n, Rm(2)[1]**n)))
+R = roots(1, -(2 + 6j), -16 + 12j); a = one(R, Q1); b = one(R, lambda z: z.real < 0); V(6605, a, b / a, area([0j, a, b]), a + b)
+R = roots(1, -8, 25); V(6651, abs(R[0] - R[1])); V(6652, uniq(roots(*[1] * 10))); V(6653, poly_area([2 * z for z in roots(1, 0, 3, 0, -4)])); V(6654, 3); assert all(close(abs(z), 2) or abs(z) < 1e-6 for z in R2(lambda z: z**4 - 8 * conj(z), 4, 15))
 #NEW#
 
 # lesson facts
@@ -286,5 +320,11 @@ E["u52"] = close(poly_area(nth(4, 81)), 18) and close(side(nth(6, 64)), 2)
 E["u53"] = close((2 * cis(30))**5, -16 * s3 + 16j) and [n for n in range(3, 99) if close(area(reg(n, 2)), 12)] == [12] and least(3, 4) == 12 and len(U(3, 4)) == 6
 E["u54"] = close((1 + om) * (1 + om**2), 1) and close(cis(72)**23, cis(216))
 E["u56"] = conj_eq(4) == 6 and inn(roots(-3, 3, -1), 0.5 + s3 / 6 * 1j, 0.5 - s3 / 6 * 1j)
+E["u61"] = inn(roots(1, -4j, -13), 3 + 2j, -3 + 2j)
+E["u62"] = inn(R2(lambda z: z * conj(z) + 2 * z - 7 - 4j, 8, 15), 1 + 2j, -3 + 2j) and inn(R2(lambda z: z * z - 4 * conj(z) - 5, 8, 25), 5, -1, -2 + 7**0.5 * 1j, -2 - 7**0.5 * 1j)
+E["u63"] = inn(R2(lambda z: z * z - 2 * conj(z), 4, 25), 0, 2, 2 * cis(120), 2 * cis(240))
+E["u64"] = inn(roots(1, 0, -3, 0, -4), 2, -2, 1j, -1j) and inn([complex(z) for z in (np.poly1d([1, -2, 0])**2 + 7 * np.poly1d([1, -2, 0]) + 10).roots], 1 + 1j, 1 - 1j, 1 + 2j, 1 - 2j)
+E["u65"] = inn(roots(1, -1j, 2), 2j, -1j)
+E["u66"] = tri(0j, *roots(1, -6 * s3, 36)) == 0
 #FACTS#
 run("complex", A, E)

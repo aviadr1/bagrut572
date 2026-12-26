@@ -1,0 +1,73 @@
+---
+title: "משוואה ריבועית עם מקדמים מרוכבים"
+summary: "אותה נוסחת שורשים, אבל את $\\sqrt\\Delta$ מוצאים כשורש ריבועי של מספר מרוכב."
+minutes: 7
+level: 2
+technique: "נוסחת השורשים עם $\\sqrt\\Delta$ מרוכב"
+goals:
+  - "לפתור משוואה ריבועית עם כל סוג של מקדמים"
+  - "לבדוק בעזרת סכום ומכפלה"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשמופיעים $z^2$, $z$ וקבוע, בלי צמוד ובלי מודול.
+
+## הרעיון
+
+נוסחת השורשים מבוססת על השלמה לריבוע, וזו אלגברה רגילה. לכן היא נכונה גם במרוכבים. כש־$\Delta$ שלילי כותבים $\sqrt{-36}=6i$. כש־$\Delta$ מרוכב מוצאים [שורש ריבועי](/lessons/complex/01-algebraic-form/05-square-root/).
+
+<Plot x={[-1, 5]} y={[-4, 4]} width={260} alt="שני הפתרונות 2 ועוד 3i ו־2 פחות 3i, סימטריים ביחס לציר" caption="הפתרונות של המשוואה עם המקדמים ⁦−4⁩ ו־13. האמצע ביניהם הוא 2."
+  segments={[{ from: [2, -3], to: [2, 3], dash: true, color: 3 }]}
+  dots={[{ at: [2, 3], label: '2+3i', dx: 28 }, { at: [2, -3], label: '2−3i', dx: 28, dy: 14 }, { at: [2, 0], label: '2', color: 1 }]} />
+
+## השיטה
+
+<Steps>
+1. מחשבים $\Delta=b^2-4ac$ ומפשטים לצורה $p+qi$.
+2. מוצאים מספר $d$ אחד המקיים $d^2=\Delta$. מספיק אחד, כי ה־$\pm$ בנוסחה.
+3. $z=\dfrac{-b\pm d}{2a}$.
+4. בודקים: $z_1+z_2=-\dfrac ba$ ו־$z_1z_2=\dfrac ca$.
+</Steps>
+
+## דוגמאות
+
+<Example title="דיסקרימיננטה שלילית">
+$z^2-4z+13=0$:
+
+$$
+z=\frac{4\pm\sqrt{-36}}2=2\pm3i
+$$
+</Example>
+
+<Example title="מקדם מדומה">
+$z^2-4iz-13=0$. $\ \Delta=(-4i)^2+52=36$, ולכן $z=\dfrac{4i\pm6}2=\pm3+2i$.
+</Example>
+
+<Example title="דיסקרימיננטה מרוכבת">
+פתרו: $z^2-(3+i)z+4+3i=0$.
+
+<Reveal>
+$$
+\begin{aligned}
+\Delta&=(3+i)^2-4(4+3i)\\[4pt]
+&=-8-6i
+\end{aligned}
+$$
+
+$d^2=-8-6i$ נותן $d=1-3i$. לכן
+
+$$
+z=\frac{3+i\pm(1-3i)}2
+$$
+
+$z_1=2-i$, $z_2=1+2i$. בדיקה: הסכום $3+i$, והמכפלה $(2-i)(1+2i)=4+3i$.
+</Reveal>
+</Example>
+
+<Mistake>
+להניח שהפתרונות צמודים. זה נכון רק כשכל המקדמים ממשיים. בשתי הדוגמאות האחרונות הם אינם צמודים.
+</Mistake>

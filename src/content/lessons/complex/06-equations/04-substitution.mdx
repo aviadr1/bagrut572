@@ -1,0 +1,62 @@
+---
+title: "הצבה והורדת מעלה"
+summary: "$z^{2n}$, $z^n$ וקבוע: מציבים $t=z^n$, פותרים ריבועית, וחוזרים ל־$n$ פתרונות לכל $t$."
+minutes: 6
+level: 2
+technique: "הצבה $t=z^n$ או הוצאת גורם משותף"
+goals:
+  - "לפתור משוואה ממעלה $4$ או $6$ בעזרת הצבה"
+  - "לספור את הפתרונות ולא לאבד אף אחד"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשהמעריכים הם $2n$, $n$ ו־$0$, או כשביטוי שלם חוזר פעמיים.
+
+## הרעיון
+
+$z^6-7z^3-8=0$ היא משוואה ריבועית בתחפושת: $t^2-7t-8=0$ עם $t=z^3$. כל ערך של $t\ne0$ נותן שלושה ערכי $z$, ולכן בסך הכול שישה, כמו המעלה.
+
+<Plot x={[-2.6, 2.6]} y={[-2.4, 2.4]} width={300} alt="שני משולשים שווי צלעות על שני מעגלים, ברדיוס 1 וברדיוס 2" caption="הפתרונות: משולש אחד על מעגל שרדיוסו 2, ואחר על מעגל היחידה."
+  curves={[{ x: (t) => 2 * Math.cos(t), y: (t) => 2 * Math.sin(t), t: [0, 2 * Math.PI], dash: true }, { x: (t) => Math.cos(t), y: (t) => Math.sin(t), t: [0, 2 * Math.PI], dash: true, color: 3 }]}
+  segments={[{ from: [2, 0], to: [-1, 1.732], color: 1 }, { from: [-1, 1.732], to: [-1, -1.732], color: 1 }, { from: [-1, -1.732], to: [2, 0], color: 1 }, { from: [-1, 0], to: [0.5, 0.866], color: 3 }, { from: [0.5, 0.866], to: [0.5, -0.866], color: 3 }, { from: [0.5, -0.866], to: [-1, 0], color: 3 }]} />
+
+## השיטה
+
+<Steps>
+1. אם אין קבוע, מוציאים $z$ כגורם משותף. $z=0$ הוא פתרון.
+2. מציבים $t=z^n$ ופותרים את המשוואה הריבועית.
+3. לכל $t$ פותרים $z^n=t$ ומקבלים $n$ פתרונות.
+4. סופרים: המספר הכולל צריך להיות המעלה.
+</Steps>
+
+## דוגמאות
+
+<Example title="דו־ריבועית">
+$z^4-3z^2-4=0$. $\ t=4$ או $t=-1$, ולכן $z=\pm2$ או $z=\pm i$.
+</Example>
+
+<Example title="המשוואה שבציור">
+$z^6-7z^3-8=0$. $\ t=8$ או $t=-1$.
+
+$z^3=8$: $\ 2,\ -1\pm\sqrt3i$. $\quad z^3=-1$: $\ -1,\ \frac12\pm\frac{\sqrt3}2i$.
+</Example>
+
+<Example title="ביטוי שחוזר">
+פתרו: $(z^2-2z)^2+7(z^2-2z)+10=0$.
+
+<Reveal>
+$t=z^2-2z$: $\ t^2+7t+10=0$, ולכן $t=-2$ או $t=-5$.
+
+$z^2-2z+2=0$: $\ z=1\pm i$.
+
+$z^2-2z+5=0$: $\ z=1\pm2i$.
+</Reveal>
+</Example>
+
+<Mistake>
+לעצור ב־$t$, או לכתוב רק את השורש הממשי של $z^3=8$. כל ערך של $t$ חייב לתת $n$ ערכים של $z$.
+</Mistake>
