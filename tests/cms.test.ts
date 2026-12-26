@@ -42,6 +42,18 @@ describe('repairBody', () => {
     ['after a simulation', '<Sim name="GaussPlane" /> טקסט', '<Sim name="GaussPlane" />\n\nטקסט'],
     ['before a tag', 'טקסט <Example title="א">', 'טקסט\n\n<Example title="א">'],
   ])('moves text %s to its own paragraph', (_, before, after) => { expect(repairBody(before)).toBe(after); expect(repairBody(after)).toBe(after); });
+  it.each([
+    '<Mistake title="לתרגם ״עולה״ ל־q > 1">',
+    '<Mistake title="לתרגם ״עולה״ ל־$q > 1$">',
+    "<Example title='כאשר q > 1 וגם a < 0'>",
+    '<Sim name="GaussPlane" ask="מתי $|z| > 1$ ?" />',
+    '<Example title={"q > 1"} style={{ a: 1 }}>',
+    'אם $q > 1$ אז $a <Example> b$',
+    'כותבים `<Example title="א">` ואז טקסט',
+    '<Mistake> טקסט בשורה אחת </Mistake>',
+  ])('leaves %s alone', (s) => expect(repairBody(s)).toBe(s));
+  it('still splits text after a tag whose title has ">" in it', () =>
+    expect(repairBody('<Example title="q > 1"> טקסט עם $q > 1$')).toBe('<Example title="q > 1">\n\nטקסט עם $q > 1$'));
   it('leaves inline formulas, one-line display formulas and code alone', () => {
     for (const s of ['א $x$ ב', '$$x$$ ב', '```\n$$ x\n```', '$$\na\n$$\n\n$$\nb\n$$']) expect(repairBody(s)).toBe(s);
   });

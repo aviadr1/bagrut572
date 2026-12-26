@@ -1,9 +1,20 @@
 import katex from 'katex';
 import { BLOCKS } from './components';
 
-const TAG = `</?(?:${[...Object.keys(BLOCKS), 'Sim'].join('|')})(?=[\\s>/])[^>]*>`;
+// Attributes: a ">" inside quotes or braces does not end the tag. An attribute this cannot read means no match, so the line stays as it is.
+const ATTRS = String.raw`(?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}|[^<>"'{}])*`;
+const TAG = `</?(?:${[...Object.keys(BLOCKS), 'Sim'].join('|')})(?=[\\s>/])${ATTRS}>`;
+const TAGS = new RegExp(TAG, 'g');
 const AFTER_TAG = new RegExp(`^(\\s*${TAG})[ \\t]+(\\S.*)$`);
 const BEFORE_TAG = new RegExp(`^(\\s*(?!<)\\S.*?)[ \\t]+(${TAG})$`);
+
+/** Splits "tag text" or "text tag". Formulas and inline code are blanked first; a line with two tags is a block on one line, which is valid. */
+function splitAtTag(line: string): [string, string] | null {
+  const masked = line.replace(/\$[^$]*\$|`[^`]*`/g, (m) => 'x'.repeat(m.length));
+  if (masked.match(TAGS)?.length !== 1) return null;
+  const m = masked.match(AFTER_TAG) ?? masked.match(BEFORE_TAG);
+  return m && [line.slice(0, m[1]!.length), line.slice(line.length - m[2]!.length)];
+}
 
 /**
  * Text typed right before or after a display formula or a block tag ends up on the same line ("$$ text", "</Callout> text"),
@@ -24,8 +35,8 @@ export function repairBody(body: string): string {
       math = !math;
       continue;
     }
-    const m = math ? null : line.match(AFTER_TAG) ?? line.match(BEFORE_TAG);
-    if (m) out.push(m[1]!, '', m[2]!); else out.push(line);
+    const split = math ? null : splitAtTag(line);
+    if (split) out.push(split[0], '', split[1]); else out.push(line);
   }
   return out.join('\n');
 }
