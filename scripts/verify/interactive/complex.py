@@ -221,4 +221,47 @@ for w, q in ((5*I, z**2 + 25), (4 + 3*I, z**2 - 8*z + 25), (-4 + 3*I, z**2 + 8*z
 # 06-combined
 roots(1 + z + z**2 + z**3, [I, -1, -I]); v = solve(sum(z**j for j in range(6)), z); assert len(v) == 5 and simplify(sum(v)) == -1; roots(1 - z + z**2 - z**3, [1, I, -I])
 roots(z**2 - 2*k*z + 2*k**2, [k + k*I, k - k*I]); eq((1 + I)**2 / 2, I); assert near_(tri(3*s2*(1 + I), 3*s2*(1 - I)), 18); roots(z**2 + 4*z + 16, [-2 + 2*s3*I, -2 - 2*s3*I]); same(cis(120, 4), -2 + 2*s3*I); roots(z**2 - 6*z + 25, [3 + 4*I, 3 - 4*I])
+
+# ===== 07-loci
+ab = lambda w: abs(complex(S(w).evalf())); grid = lambda f_, xs, ys: [(a, b) for a in xs for b in ys if f_(complex(a, b))]
+def on_circle(cond, c_, r_, n=48):
+    """Every point of the circle c_, r_ satisfies cond (a function that should be 0), and nearby points do not."""
+    import cmath; c_ = complex(S(c_).evalf()); r_ = float(r_)
+    for j in range(n):
+        u = cmath.exp(2j*cmath.pi*(j + .3)/n); assert abs(cond(c_ + r_*u)) < 1e-9 and abs(cond(c_ + 1.01*r_*u)) > 1e-6
+# 01-circle
+assert set(grid(lambda w: near_(abs(w + 2 - 1j), 3), range(-5, 6), range(-4, 5))) == {(1, 1), (-5, 1), (-2, 4), (-2, -2)}
+on_circle(lambda w: abs(3*w - 6 + 9j) - 12, 2 - 3*I, 4); on_circle(lambda w: abs(w - 4 + 5j) - 2, 4 - 5*I, 2); on_circle(lambda w: abs(2*w - 8) - 6, 4, 3); on_circle(lambda w: abs(w)**2 - 6*w.real - 7, 3, 4); on_circle(lambda w: abs(1j*w - 2) - 3, -2*I, 3); assert ab(5 - 12*I) == 13
+# 02-perpendicular-bisector
+eq_ = lambda w, a, b: near_(abs(w - a), abs(w - b))
+for a in range(-9, 9): assert eq_(complex(a, 2 - 2*a), -1 - 1j, 3 + 1j) and eq_(complex(a, a), 5, 5j) and eq_(complex(a, -3*a - 8), 2j, -6)
+assert eq_(3 + 1j, 0, 6) and eq_(3 + 1j, 0, 2 + 4j) and near_(abs(3 + 1j), 10**.5) and eq_(-8j, 2j, -6) and eq_(2, -1 + 2j, 4 + 3j) and near_(abs(2 + 1 - 2j), 13**.5) and abs(-1) < abs(-1 - 6) and abs(2) < abs(2 + 6)
+# 03-lines-and-rays
+A_ = lambda w: round(math.degrees(math.atan2(w.imag, w.real)) % 360, 6)
+assert set(grid(lambda w: w != 1 + 1j and A_(w - 1 - 1j) == 135, range(-4, 5), range(-3, 4))) == {(0, 2), (-1, 3)}
+eq(re(expand((2 + I)*(X + Y*I))), 2*X - Y); eq((2 + I)*(-4*I), 4 - 8*I); assert A_(-3 - 3j) == 225 and A_(complex(6, 2*3**.5)) == 30 and A_(complex(1, 3**.5)) == 60 and A_(complex(-1, 3**.5)) == 120
+# 04-apollonius-circle
+on_circle(lambda w: abs(w - 5) - 2*abs(w + 1), -3, 4); assert set(grid(lambda w: near_(abs(w - 5), 2*abs(w + 1)), range(-7, 6), range(0, 7))) == {(1, 0), (-7, 0), (-3, 4)}
+on_circle(lambda w: abs(w - 5) - 3*abs(w + 1), R(1, 2)/2 - 2, R(9, 4)); on_circle(lambda w: abs(w - 9) - 2*abs(w), -3, 6); on_circle(lambda w: abs(w - 4j) - 3*abs(w), -I/2, R(3, 2)); on_circle(lambda w: abs(w) - 2*abs(w - 6), 8, 4)
+on_circle(lambda w: w.real**2 + (w.imag - 4)**2 - 3*abs(w)**2, -2*I, 12**.5)
+# 05-conics
+assert set(grid(lambda w: near_(abs(w - 4) + abs(w + 4), 10), range(-5, 6), range(0, 5))) == {(5, 0), (-5, 0), (0, 3)}
+for j in range(1, 40):
+    t = j / 7; C, Z = math.cos(t), math.sin(t); H, K = math.cosh(t/3), math.sinh(t/3)
+    assert near_(abs(complex(5*C, 3*Z) - 4) + abs(complex(5*C, 3*Z) + 4), 10) and near_(abs(complex(4 + 5*C, 4*Z) - 1) + abs(complex(4 + 5*C, 4*Z) - 7), 10) and near_(abs(complex(8*C, 10*Z) - 6j) + abs(complex(8*C, 10*Z) + 6j), 20)
+    assert abs(abs(abs(complex(5*H, 12*K) - 13) - abs(complex(5*H, 12*K) + 13)) - 10) < 1e-8 and abs(abs(complex(t*t/12, t) - 3) - (t*t/12 + 3)) < 1e-9
+assert abs(3 + 6j - 3) == 6
+# 06-extreme-modulus
+pt = lambda c_, r_, t: c_ + r_*complex(math.cos(math.radians(t)), math.sin(math.radians(t)))
+assert min(range(0, 360, 5), key=lambda t: abs(pt(4 + 4j, 2, t))) == 225 and max(range(0, 360, 5), key=lambda t: abs(pt(4 + 4j, 2, t))) == 45 and abs(4*2**.5 - 2 - 3.66) < .005
+ext = lambda c_, r_, w=0: tuple(round(g(abs(pt(c_, r_, t/50) - w) for t in range(18000)), 4) for g in (min, max))
+assert ext(5 - 12j, 4) == (9, 17) and ext(2, 1, -2 + 3j) == (4, 6) and ext(2j, 6) == (4, 8) and ext(8 + 6j, 5) == (5, 15) and ext(3 - 4j, 5)[0] < .001 and abs(3 - 4j) == 5 and ext(3, 4)[0] == 1 and ext(5, 3)[0] == 2 and abs(4 + 3j - 8 - 6j) == 5
+assert min(range(0, 360, 10), key=lambda t: A_(pt(4j, 2, t))) == 330 and max(range(0, 360, 10), key=lambda t: A_(pt(4j, 2, t))) == 210 and abs(pt(4j, 2, 330) - complex(3**.5, 3)) < 1e-12 and near_(A_(complex(3**.5, 3)), 60)
+# 07-combined
+for t in range(0, 360, 7): u = pt(0, 1, t); assert near_(abs(2j*u - 1 + 1j + 1 - 1j), 2) and near_(abs(1j*(2 + u) - 2j), 1) and near_(abs(1/(3 + u) - 3/8), 1/8) and (t % 180 == 0 or near_(((2*u + 2)/(2*u - 2)).real, 0))
+for u, w in ((1, -1 + 3j), (1j, -3 + 1j), (-1, -1 - 1j)): assert 2j*u - 1 + 1j == w
+hit = [(a, b, q_) for a in range(-3, 4) for b in range(-3, 4) for q_ in range(1, 5) if all(near_(abs(w - complex(a, b)), q_) for w in (-1 + 3j, -3 + 1j, -1 - 1j))]; assert hit == [(-1, 1, 2)]
+eq(re(expand((X + I*Y + 2)*(X - I*Y - 2))), X**2 + Y**2 - 4); eq(im(expand((X + I*Y + 2)*(X - I*Y - 2))), -4*Y)
+def meet(c_, r_): return len([1 for s_ in solve([X**2 + Y**2 - 4, (X - c_)**2 + Y**2 - r_**2], [X, Y]) if all(v.is_real for v in s_)])
+assert [meet(5, 3), meet(5, 1), meet(3, 2)] == [1, 0, 2]
 print('ok')
