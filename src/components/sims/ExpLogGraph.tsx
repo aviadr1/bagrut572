@@ -5,11 +5,11 @@ import type { Embed } from '../../lib/plot/embed';
 import { clamp, eq, fmt, near, p, snap } from '../../lib/plot/math';
 
 const E = Math.E; const magnet = (v: number) => { const s = clamp(snap(v, 0.05), 0.2, 4); return Math.abs(v - E) < 0.035 || s === 2.7 ? E : s; };
-export default function ExpLogGraph({ initialB = 2, initialX = 1.5, showLog = false, showTangent = true, ...embed }: { /** 2.7 means e */ initialB?: number; initialX?: number; showLog?: boolean; showTangent?: boolean } & Embed) {
+export default function ExpLogGraph({ initialB = 2, initialX = 1.5, showLog = false, showTangent = true, show = 'all', ...embed }: { show?: 'exp' | 'all'; /** 2.7 means e */ initialB?: number; initialX?: number; showLog?: boolean; showTangent?: boolean } & Embed) {
   const [b, setB] = useState(() => magnet(initialB)); const [x, setX] = useState(initialX); const [log, setLog] = useState(showLog); const [zero, setZero] = useState(showTangent);
   const isE = b === E; const one = near(b, 1); const L = Math.log(b); const y = b ** x; const m = y * L; const bt = isE ? 'e' : fmt(b); const logOn = log && !one; const base = isE ? '\\ln' : `\\log_{${bt}}`;
   return (
-    <Sim embed={embed} name="ExpLogGraph" title="הגרפים של מעריכית ולוגריתם" ask="כל גרף $b^x$ עובר ב־$(0,1)$, אבל בשיפוע אחר. לאיזה בסיס השיפוע שם הוא בדיוק $1$?"
+    <Sim embed={{ ...(show === 'exp' ? { controls: ['b', 'tangent', 'presets'], lines: [1, 2, 3], tasks: [1, 2] } : {}), ...embed }} name="ExpLogGraph" title="הגרפים של מעריכית ולוגריתם" ask="כל גרף $b^x$ עובר ב־$(0,1)$, אבל בשיפוע אחר. לאיזה בסיס השיפוע שם הוא בדיוק $1$?"
       stage={
         <Plot x={[-4, 4.6]} label="גרף מעריכי וגרף לוגריתמי">
           {logOn && <><Seg a={p(-6, -6)} b={p(6, 6)} stroke={C.muted} width={1.25} dash="5 5" /><Fn f={(t) => (t > 0 ? Math.log(t) / L : NaN)} from={0.0005} stroke={C.c} /></>}

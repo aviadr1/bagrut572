@@ -26,7 +26,7 @@ export function Solid({ verts, faces, view, pr, names, fill = C.a }: { verts: V3
   return <g>
     {faces.map((f, i) => <Poly key={i} pts={f.map((k) => pts[k])} close stroke="none" width={0} fill={fill} fillOpacity={0.05} />)}
     {e.map((s) => <Seg key={`${s.a}-${s.b}`} a={pts[s.a]} b={pts[s.b]} stroke={C.fg} width={s.hidden ? 1.25 : 2} dash={s.hidden ? '5 5' : undefined} opacity={s.hidden ? 0.6 : 1} />)}
-    {names?.map((n, i) => <Tag key={n} at={pts[i]} from={mid} text={n} />)}
+    {names?.map((n, i) => <Tag key={i} at={pts[i]} from={mid} text={n} />)}
   </g>;
 }
 /** Label pushed away from `from`, so it sits outside the drawing. */

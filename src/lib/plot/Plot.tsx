@@ -30,7 +30,7 @@ export interface PlotProps {
 }
 /** Without `y`, units are square and the plot is centred vertically on 0. */
 export function Plot({ x, y, aspect = 1, xName = 'x', yName = 'y', label, axes = true, grid = true, children, className = '' }: PlotProps) {
-  const [ref, w] = useWidth<HTMLDivElement>(480);
+  const [ref, w] = useWidth<HTMLDivElement>(350);
   const h = Math.round(w * aspect);
   const ux = w / (x[1] - x[0]);
   const yr: [number, number] = y ?? [-h / ux / 2, h / ux / 2];
@@ -132,7 +132,7 @@ export function richText(s: string): ReactNode[] {
   const out: ReactNode[] = []; const re = /\\bar\{([^}]*)\}|([_^])(?:\{([^}]*)\}|(.))|\\u\{([^}]*)\}|([^_^\\]+)/g; let m: RegExpExecArray | null; let shift = 0; let i = 0;
   while ((m = re.exec(s))) {
     if (m[1] !== undefined) out.push(<tspan key={i++} dy={-shift}>{m[1]}</tspan>, <tspan key={i++} dx="-0.47em">{'\u02c9'}</tspan>);
-    else if (m[2]) { const dy = m[2] === '_' ? 4 : -6; out.push(<tspan key={i++} dy={dy - shift} fontSize="0.72em">{m[3] ?? m[4]}</tspan>); shift = dy; continue; }
+    else if (m[2]) { const dy = m[2] === '_' ? 4 : -6; out.push(<tspan key={i++} dy={dy - shift} fontSize="0.8em">{m[3] ?? m[4]}</tspan>); shift = dy; continue; }
     else if (m[5] !== undefined) out.push(<tspan key={i++} dy={-shift} textDecoration="underline">{m[5]}</tspan>);
     else out.push(<tspan key={i++} dy={-shift}>{m[6]}</tspan>);
     shift = 0;
@@ -146,7 +146,7 @@ export function Label({ at, text, dx = 9, dy = -9, fill = C.fg, anchor = 'start'
   let lx = x + dx; let an = anchor;
   if (an === 'start' && lx > w - 10 - text.length * 5) { lx = Math.min(x - Math.abs(dx), w - 4); an = 'end'; }
   else if (an === 'end' && lx < 10 + text.length * 5) { lx = Math.max(x + Math.abs(dx), 4); an = 'start'; }
-  return <text className={he ? 'sim-label sim-label-he' : 'sim-label'} x={px(lx)} y={px(clamp(y + dy, 14, h - 6))} style={{ fill }} textAnchor={an} fontSize={size} direction="ltr">{he ? text : richText(text)}</text>;
+  return <text className={he ? 'sim-label sim-label-he' : 'sim-label'} x={px(lx)} y={px(clamp(y + dy, 14, h - 6))} style={{ fill }} textAnchor={an} fontSize={Math.max(15, size)} direction="ltr">{he ? text : richText(text)}</text>;
 }
 
 export interface HandleProps {

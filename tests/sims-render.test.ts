@@ -21,5 +21,11 @@ describe('every simulation', () => {
   });
   for (const [n, vals] of Object.entries({ LociExplorer: ['circle', 'bisector', 'apollonius', 'ellipse', 'hyperbola', 'parabola', 're', 'im', 'zzbar', 'resq', 'imagratio', 'ray'], ConicExplorer: ['circle', 'parabola', 'ellipse', 'hyperbola'], LocusBuilder: ['mid', 'direct', 'fold', 'press'], SolidAngles: ['pyramid', 'box', 'prism'], TransformLab: ['exp', 'ln', 'xe'], DerivativeLink: ['xe', 'gauss', 'lnx', 'x2e', 'xln'], AreaIntegral: ['inv', 'exp', 'exp2', 'odd'] }))
     it(`${n}: every value of initial renders`, () => { for (const initial of vals) clean(html(n, { initial, showShape: true, showSolution: true, initialMode: 'quiz' })); });
+  // Early units must not show symbols that are taught later. The LaTeX source is in the KaTeX annotation.
+  const early: [string, string, string[]][] = [
+    ['GeometricBars', 'ratio', ['S_', 'a_n', 'n-1', 'אינסופי', 'סכומים']], ['GeometricBars', 'sum', ['אינסופי', '1-q', 'האי־זוגיים']], ['InfiniteSquares', 'limit', ['\\dfrac', '1-q}']], ['GaussPlane', 'algebraic', ['|z|', 'cis', 'theta', 'θ', 'sqrt', 'ארגומנט', 'מודול']],
+    ['GeometricSpiral', 'spiral', ['ממשיים', 'sim ', 'מצולע', 'triangle']], ['VectorAdd3D', 'add', ['tfrac', 'אמצע', '1:3']], ['DotProduct', 'angle', ['היטל', 'x_1', '(4,2)', 'dfrac']], ['ExpLogGraph', 'exp', ['לוגריתם באותו', '\\log']], ['GrowthDecay', 'model', ['\\ln', 'e^{kt}', '{T}', 'חצי']], ['GrowthDecay', 'halflife', ['e^{kt}']],
+  ];
+  for (const [n, show, later] of early) it(`${n} show=${show} has nothing that is taught later`, () => { const h = html(n, { show }).replace(/data-sim="[^"]*"/g, '').replace(/&#x27;/g, "'").replace(/<svg[\s\S]*?<\/svg>/g, (v) => v.replace(/<[^>]+>/g, ' ')); clean(html(n, { show })); for (const w of later) expect(h, w).not.toContain(w); });
   it('bold text around math', () => expect(splitBold('**אותו $T$**, וכן')).toBe('**אותו** $T$, וכן'));
 });

@@ -30,17 +30,17 @@ Polar values are `{ r: 2, deg: 60 }` (whole degrees keep the exact statements su
 
 | Simulation | Own props (default) | `controls` | `move` | `lines` |
 |---|---|---|---|---|
-| GeometricSpiral | `initialZ1` {r:2,deg:30}, `initialQ` {r:0.85,deg:30}, `initialN` 14, `showTriangles` true, `showAxisMarks` true | dial, r, arg, n, presets, triangles, axes | z1 | 1 values, 2 formula, 3 formula with numbers, 4 kind of sequence, 5 similar triangles, 6 congruent triangles, 7 real / imaginary terms |
+| GeometricSpiral | `initialZ1` {r:2,deg:30}, `initialQ` {r:0.85,deg:30}, `initialN` 14, `showTriangles` true, `showAxisMarks` true | dial, r, arg, n, presets, triangles, axes | z1 | 1 values, 2 formula, 3 formula with numbers, 4 kind of sequence, 5 similar triangles, 6 congruent triangles, 7 real / imaginary terms, 8 one step (`spiral`) |
 | ComplexSumPath | `initialA` {x:1.5,y:0}, `initialQ` {r:0.8,deg:50}, `initialN` 5, `showCentre` true | play, n, dial, r, arg, presets, centre | a1 | 1 values, 2 S_n, 3 convergence, 4 closed path |
 | ComplexMultiply | `initialZ` {x:2,y:1}, `initialW` {x:1,y:1}, `showGrid` true | play, progress, grid | z, w | 1 values, 2 modulus, 3 argument, 4 similar triangles |
 | DeMoivre | `initialZ` {r:1.1,deg:40}, `initialN` 3 | play, n, r, arg, presets | z | 1 z, 2 z^n polar, 3 full turns, 4 z^n algebraic |
 | RootsOfUnity | `initialW` {r:1,deg:90}, `initialN` 3, `initialView` 'search' / 'seq' / 'sum' | view, n, arg, presets | w, z | 1 values, 2 z^n, 3 found, 4 formula, 5 sequence, 6 sum, 7 radius |
 | GaussPlane | `initialZ` {x:3,y:2}, `showConj` true, `showNeg` false, `showInv` false | conj, neg, inv, fine | z | 1 Re and Im, 2 modulus, 3 polar form, 4 calculator warning, 5 conjugate, 6 negative, 7 inverse |
 | LociExplorer | `initial` (ids below), `initialA`, `initialB` points, `initialK`, `showShape` false | locus, k, show | a, b, z | 1 z, 2 left side, 3 right side, 4 verdict, 5 shape, 6 equation |
-| GeometricBars | `initialA` 4, `initialQ` 0.75, `initialN` 8, `showSums` false, `showOdd` false | q, n, sums, odd, presets | a1, a2 | 1 formula, 2 a_n and S_n, 3 behaviour, 4 sign, 5 odd places |
-| InfiniteSquares | `initialMode` 'cut' / 'row', `initialQ` 0.5, `initialN` 3 | mode, n, q, play, line | q | 1 setup, 2 partial sum (row: S), 3 limit (row: areas) |
-| DotProduct | `initialU` {x:4,y:2}, `initialV` {x:1,y:3}, `showLevel` true | level | u, v | 1 vectors, 2 product, 3 projection, 4 angle, 5 meaning |
-| VectorAdd3D | `initialGoal` 'M' / 'K' / 'P' / 'MN', `initialCoef` [0.5,0.25,0], `initialShape` 'box' / 'skew' | goal, u, v, w, shape, view | u, v, w | 1 basis, 2 definition, 3 your path, 4 verdict |
+| GeometricBars | `initialA` 4, `initialQ` 0.75, `initialN` 8, `showSums` false, `showOdd` false | q, n, sums, odd, presets | a1, a2 | 1 formula, 2 a_n and S_n, 3 behaviour, 4 sign, 5 odd places. With `show` ratio: 1 a_1 and a_2, 2 q, 3 sign, 4 size. With sum: 1 values, 2 S_n, 3 hint |
+| InfiniteSquares | `initialMode` 'cut' / 'row', `initialQ` 0.5, `initialN` 3 | mode, n, q, play, line | q | 1 setup, 2 partial sum (row: S), 3 limit (row: areas), 4 limit in words (`limit`) |
+| DotProduct | `initialU` {x:4,y:2}, `initialV` {x:1,y:3}, `showLevel` true | level | u, v | 1 vectors, 2 product, 3 projection, 4 angle, 5 meaning, 6 lengths and angle, 7 definition (`angle`) |
+| VectorAdd3D | `initialGoal` 'M' / 'K' / 'P' / 'MN' (with `add`: 'AC' / 'DB' / "AC'"), `initialCoef` [0.5,0.25,0], `initialShape` 'box' / 'skew' | goal, u, v, w, shape, view | u, v, w | 1 basis, 2 definition, 3 your path, 4 verdict |
 | PlaneLine3D | `initialPlane` 'a' (2x+y+2z-4=0) / 'b' (x+z-2=0) / 'c' (z-1=0), `initialU` [1,2,-3], `initialHeight` 2, `showNormal` true, `showAngle` true | plane, u1, u2, u3, A, normal, angle, view | (rotate only) | 1 plane, 2 line, 3 n·u, 4 intersection, 5 angle, 6 parallel, 7 contained |
 | SolidAngles | `initial` 'pyramid' / 'box' / 'prism', `initialAngle` (below), `initialA` 6, `initialB` 8, `initialH` 7, `showTriangle` true | solid, angle, a, b, h, triangle | (rotate only) | 1 base of the prism, 2 where the angle is, 3 calculation |
 | ConicExplorer | `initial` 'circle' / 'parabola' / 'ellipse' / 'hyperbola', `initialA`, `initialB`, `initialP` 2, `initialR` 4, `initialCentre` {x:1,y:-1}, `showTangent` true | kind, r, p, a, b, tangent | M, O (circle centre) | 1 equation, then the rest in order |
@@ -54,6 +54,28 @@ Polar values are `{ r: 2, deg: 60 }` (whole degrees keep the exact statements su
 LociExplorer ids: `circle`, `bisector`, `apollonius`, `ellipse`, `hyperbola`, `parabola`, `re`, `im`, `zzbar`, `resq`, `imagratio`, `ray`. The built-in quiz of LociExplorer, LocusBuilder and DerivativeLink (mode `quiz`) opens the answer when it is solved.
 
 SolidAngles angles: pyramid `edge`, `face`; box `diag`, `plane`, `side`; prism `diag`, `plane`, `side`.
+
+## `show`: versions for early units
+
+A student must not meet symbols the course has not taught yet. These simulations take `show`; without it they show everything. `show` picks the text, challenges and controls. The generic props still override it.
+
+| Simulation | `show` | What the student sees | For |
+|---|---|---|---|
+| GeometricBars | `ratio` | a_1, a_2, q, sign and size of q. No a_n, S_n or infinite sum | sequences/01-basics/01-find-ratio |
+| GeometricBars | `sum` | adds S_n. No infinite sum, no odd places | sequences/02-finite-sum |
+| InfiniteSquares | `limit` | the white remainder shrinks to 0. No a_1/(1-q) | sequences/03-infinite-sum/01-convergence |
+| GaussPlane | `algebraic` | a, b, conjugate, negative, inverse. No modulus, argument or cis | complex/01-algebraic-form |
+| GeometricSpiral | `spiral` | rotation and stretch only. No polygons, real terms or similar triangles | complex-sequences/01-spirals/01 |
+| VectorAdd3D | `add` | goals AC, DB, AC' with whole coefficients. No ratios on edges | vectors/01-geometric-vectors/01 |
+| DotProduct | `angle` | lengths, angle and sign. No coordinates, no projection | vectors/02-dot-product/01 |
+| ExpLogGraph | `exp` | exponential only, no logarithm graph | exp-log/01-exponential |
+| GrowthDecay | `model` | M_0, q, M(t). No half-life, no ln | growth/01-models/01-model |
+| GrowthDecay | `halflife` | adds T. No e^{kt} | growth/01-models/04-half-life |
+
+Others, with the generic props:
+- SolidAngles, line and base: `controls={['solid','a','b','h','triangle']} tasks={[1]}`; angle between planes: `initialAngle="face" controls={['a','b','h','triangle']} tasks={[2]}`.
+- LocusBuilder in the parabola lesson: `initial="direct" controls={['play','p']}`.
+- ComplexMultiply before the polar form: `lines={[1,4]} tasks={[]}` with your own `challenge`.
 
 ## Changing a simulation
 

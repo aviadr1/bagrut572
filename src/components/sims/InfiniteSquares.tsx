@@ -18,14 +18,14 @@ export function cutSquare(q: number, n: number) {
 }
 const COL = [C.a, C.c, C.d, C.b];
 type Mode = 'cut' | 'row';
-export default function InfiniteSquares({ initialMode = 'cut' as Mode, initialQ = 0.5, initialN = 3, ...embed }: { initialMode?: Mode; initialQ?: number; initialN?: number } & Embed) {
+export default function InfiniteSquares({ initialMode = 'cut' as Mode, initialQ = 0.5, initialN = 3, show = 'all', ...embed }: { show?: 'limit' | 'all'; initialMode?: Mode; initialQ?: number; initialN?: number } & Embed) {
   const [mode, setMode] = useState<Mode>(initialMode); const [q, setQ] = useState(initialQ); const [n, setN] = useState(initialN); const [line, setLine] = useState(true);
   const { play, stop, playing } = usePlay((v) => setN(Math.round(v)));
   const { cuts, left } = cutSquare(q, n); const total = 1 / (1 - q); const W = useGlide(clamp(total * 1.12, 1.7, 7)); let s = 0;
   const row = Array.from({ length: n }, (_, i) => { const side = q ** i; const o = { x: s, side }; s += side; return o; });
   const rest = q ** n; const showQ = q === 0.5 ? '\\tfrac12' : fmt(q);
   return (
-    <Sim embed={embed} name="InfiniteSquares" title="סכום אינסופי כשטח" ask={mode === 'cut' ? 'מוסיפים עוד ועוד שטחים, בלי סוף. איך ייתכן שהסכום נשאר סופי?' : 'שורה אינסופית של ריבועים, כל אחד קטן פי $q$ מקודמו. איפה השורה נגמרת?'}
+    <Sim embed={{ ...(show === 'limit' ? { controls: ['n', 'q', 'play'], lines: [1, 2, 4] } : {}), ...embed }} name="InfiniteSquares" title="סכום אינסופי כשטח" ask={mode === 'cut' ? 'מוסיפים עוד ועוד שטחים, בלי סוף. איך ייתכן שהסכום נשאר סופי?' : 'שורה אינסופית של ריבועים, כל אחד קטן פי $q$ מקודמו. איפה השורה נגמרת?'}
       stage={mode === 'cut' ? (
         <Plot x={[-0.06, 1.06]} y={[-0.06, 1.06]} axes={false} grid={false} label="ריבוע יחידה שמתמלא">
           <Box x={0} y={0} w={1} h={1} fill={C.grid} opacity={0.5} />
@@ -48,6 +48,7 @@ export default function InfiniteSquares({ initialMode = 'cut' as Mode, initialQ 
         `בכל צעד צובעים $${fmt(1 - q)}$ ממה שנשאר: $a_1=${fmt(1 - q)}$, $\\;q=${showQ}$`,
         `$S_{${n}}=1-q^{${n}} ${eq(1 - rest, 4)}$, ונשאר לבן $q^{${n}} ${eq(rest, 5)}$`,
         `השטח הלבן שואף ל־$0$, ולכן $S=\\dfrac{a_1}{1-q}=\\dfrac{${fmt(1 - q)}}{1-${fmt(q)}}=1$.`,
+        show === 'limit' && 'השטח הלבן שואף ל־$0$, ולכן הסכום מתייצב: הוא מתקרב לשטח הריבוע השלם, $1$.',
       ] : [
         `צלעות: $1,\\,q,\\,q^2,\\dots$ עם $q=${fmt(q)}$. אורך השורה: $S_{${n}} ${eq((1 - rest) / (1 - q), 4)}$`,
         `$S=\\dfrac{1}{1-q} ${eq(total, 3)}$: הנקודה שבה הישר דרך הפינות פוגש את הציר.`,

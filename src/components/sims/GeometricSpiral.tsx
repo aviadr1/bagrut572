@@ -9,19 +9,19 @@ const O = p(0, 0);
 const PRESETS: [string, Polar][] = [['פנימה', { r: 0.85, deg: 30 }], ['על מעגל', { r: 1, deg: 60 }], ['החוצה', { r: 1.15, deg: 30 }], ['$q$ ממשי שלילי', { r: 0.8, deg: 180 }]];
 const listTex = (a: number[]) => (a.length > 8 ? `${a.slice(0, 7).join(',')},\\dots` : a.join(','));
 
-export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initialQ = { r: 0.85, deg: 30 }, initialN = 14, showTriangles = true, showAxisMarks = true, ...embed }: { initialZ1?: Polar; initialQ?: Polar; initialN?: number; showTriangles?: boolean; showAxisMarks?: boolean } & Embed) {
+export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initialQ = { r: 0.85, deg: 30 }, initialN = 14, show = 'all', showTriangles = show === 'all', showAxisMarks = show === 'all', ...embed }: { show?: 'spiral' | 'all'; initialZ1?: Polar; initialQ?: Polar; initialN?: number; showTriangles?: boolean; showAxisMarks?: boolean } & Embed) {
   const [z1, setZ1] = useState(initialZ1); const [q, setQ] = useState(initialQ); const [n, setN] = useState(initialN);
   const [tri, setTri] = useState(showTriangles); const [axesMark, setAxesMark] = useState(showAxisMarks); const [held, setHeld] = useState<number | null>(null);
-  const terms = geoTerms(z1, q, n); const pts = terms.map(toP);
+  const basic = show === 'spiral'; const terms = geoTerms(z1, q, n); const pts = terms.map(toP);
   const far = Math.max(...terms.map((t) => t.r));
   const R = useGlide(held ?? clamp(far * 1.25, 2.6, 40));
   const poly = polygonOf(q); const reals = terms.flatMap((t, i) => (isReal(t) ? [i + 1] : [])); const imags = terms.flatMap((t, i) => (isImag(t) ? [i + 1] : []));
   const T = (k: number) => geoTerm(z1, q, k); const live = z1.r > 0 && q.r > 0;
   const kind = !live ? 'כל האיברים (פרט אולי לראשון) הם 0.' : near(q.r, 1)
-    ? poly && poly.k > 2 ? `$|q|=1$: כל האיברים על מעגל ברדיוס $|z_1|=${fmt(z1.r)}$. הסדרה חוזרת כל $${poly.k}$ איברים: **קודקודי מצולע משוכלל בן ${poly.k} צלעות**${poly.turns > 1 ? ` (הקו המחבר קופץ ביניהם ומקיף את הראשית ${poly.turns} פעמים)` : ''}.` : poly?.k === 2 ? '$q=-1$: האיברים קופצים בין שתי נקודות נגדיות.' : '$q=1$: סדרה קבועה.'
+    ? basic ? '$|q|=1$: המרחק מהראשית לא משתנה, וכל האיברים על מעגל אחד.' : poly && poly.k > 2 ? `$|q|=1$: כל האיברים על מעגל ברדיוס $|z_1|=${fmt(z1.r)}$. הסדרה חוזרת כל $${poly.k}$ איברים: **קודקודי מצולע משוכלל בן ${poly.k} צלעות**${poly.turns > 1 ? ` (הקו המחבר קופץ ביניהם ומקיף את הראשית ${poly.turns} פעמים)` : ''}.` : poly?.k === 2 ? '$q=-1$: האיברים קופצים בין שתי נקודות נגדיות.' : '$q=1$: סדרה קבועה.'
     : q.r < 1 ? '$|q|<1$: המרחק מהראשית קטן בכל צעד, והספירלה נסגרת אל $0$.' : '$|q|>1$: המרחק מהראשית גדל בכל צעד, והספירלה נפתחת.';
   return (
-    <Sim embed={embed} name="GeometricSpiral" title="איברי סדרה הנדסית במישור גאוס" ask="כל כפל ב־$q$ מסובב ב־$\arg q$ ומותח פי $|q|$. איזו צורה מציירים האיברים, ומתי היא נסגרת?"
+    <Sim embed={{ ...(basic ? { controls: ['dial', 'r', 'arg', 'n'], lines: [1, 4, 8] } : {}), ...embed }} name="GeometricSpiral" title="איברי סדרה הנדסית במישור גאוס" ask={basic ? 'כל כפל ב־$q$ מסובב ב־$\\arg q$ ומותח פי $|q|$. מתי האיברים מתרחקים מהראשית, ומתי הם מתקרבים אליה?' : 'כל כפל ב־$q$ מסובב ב־$\\arg q$ ומותח פי $|q|$. איזו צורה מציירים האיברים, ומתי היא נסגרת?'}
       stage={<>
         <Plot x={[-R, R]} label="איברי הסדרה במישור גאוס" xName="Re" yName="Im">
           {near(q.r, 1) && <Ring at={O} r={z1.r} dash="5 5" />}
@@ -45,6 +45,7 @@ export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initial
         tri && live && q.r !== 1 && `משולשים דומים: $\\triangle Oz_2z_3 \\sim \\triangle Oz_1z_2$, יחס דמיון $|q|=${fmt(q.r)}$ ויחס שטחים $|q|^2 ${eq(q.r ** 2, 3)}$.`,
         tri && live && q.r === 1 && 'כל המשולשים $Oz_nz_{n+1}$ חופפים.',
         axesMark && live && `ממשיים: ${reals.length ? `$n=${listTex(reals)}$` : 'אין'}. מדומים טהורים: ${imags.length ? `$n=${listTex(imags)}$` : 'אין'}.`,
+        basic && live && `בכל צעד: סיבוב ב־$${q.deg}^\\circ$ ומתיחה פי $${fmt(q.r)}$.`,
       ]} />
       <Dial q={q} onChange={setQ} />
       <Controls>
@@ -55,7 +56,11 @@ export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initial
         <Check k="triangles" label="משולשים $Oz_nz_{n+1}$" on={tri} set={setTri} />
         <Check k="axes" label="סימון איברים על הצירים" on={axesMark} set={setAxesMark} />
       </Controls>
-      <Tasks items={[
+      <Tasks key={show} items={basic ? [
+        { ask: 'שנו רק את $|q|$ עד שכל האיברים יהיו באותו מרחק מהראשית.', ok: near(q.r, 1), why: 'המרחק מוכפל ב־$|q|$ בכל צעד, ולכן הוא נשאר קבוע רק כש־$|q|=1$.' },
+        { ask: 'בנו מנה שבכל צעד מסובבת **רבע סיבוב** נגד כיוון השעון ומקצרת את המרחק **לחצי**.', ok: q.deg === 90 && near(q.r, 0.5), why: '$|q|=\\frac12$ ו־$\\arg q=90^\\circ$, כלומר $q=\\frac12\\,\\text{cis}\\,90^\\circ=\\frac12i$.' },
+        { ask: 'גרמו לספירלה להסתובב **עם** כיוון השעון ולהיפתח החוצה.', ok: q.deg > 180 && q.r > 1, why: 'סיבוב ב־$330^\\circ$ נראה כמו סיבוב של $30^\\circ$ בכיוון ההפוך. זוויות בין $180^\\circ$ ל־$360^\\circ$ מסתובבות עם השעון, ו־$|q|>1$ פותח את הספירלה.' },
+      ] : [
         { ask: 'מצאו $q$ שעבורו האיברים הם קודקודי **מחומש משוכלל**.', ok: poly?.k === 5, why: 'צריך $|q|=1$ (כל האיברים באותו מרחק מהראשית) ו־$q^5=1$, כלומר $\\arg q$ הוא כפולה של $72^\\circ$ שאינה $360^\\circ$.' },
         { ask: 'מצאו $q$ שעבורו $z_4=-8z_1$.', ok: near(q.r, 2) && near(mod(3 * q.deg, 360), 180), why: '$z_4=z_1q^3$, ולכן $q^3=-8=8\\,\\text{cis}\\,180^\\circ$: $|q|=2$ ו־$\\arg q$ הוא $60^\\circ$, $180^\\circ$ או $300^\\circ$. שלוש תשובות, כי יש שלושה שורשים.' },
         { ask: 'הזיזו את $z_1$ ואת $q$ כך שהספירלה תיסגר פנימה, $z_3$ יהיה מדומה טהור ו־$z_5$ יהיה ממשי.', ok: live && q.r < 1 && isImag(T(3)) && isReal(T(5)), why: 'מ־$z_3$ ל־$z_5$ מסתובבים ב־$2\\arg q$. כדי לעבור מציר לציר צריך $2\\arg q = 90^\\circ+180^\\circ k$, כלומר $\\arg q$ הוא $45^\\circ$, $135^\\circ$ וכן הלאה. את הזווית של $z_1$ קובעים כך ש־$z_3$ יהיה על הציר המדומה.' },

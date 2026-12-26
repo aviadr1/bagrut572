@@ -11,6 +11,9 @@ const CORN: V3[] = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0
 const SHAPES: Record<'box' | 'skew', [V3, V3, V3]> = { box: [[3.4, 0, 0], [0, 2.6, 0], [0, 0, 2.4]], skew: [[3.2, 0, 0], [0.9, 2.5, 0], [0.7, 0.4, 2.3]] };
 /** Everything is given by coefficients of u, v, w. */
 const GOALS = [
+  { id: 'AC', add: true, from: [0, 0, 0] as V3, to: [1, 1, 0] as V3, s: 'A', e: 'C', def: '$C$ הוא הקודקוד הנגדי ל־$A$ בבסיס', why: '$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{BC}=\\underline u+\\underline v$, כי $\\overrightarrow{BC}=\\overrightarrow{AD}=\\underline v$.' },
+  { id: 'DB', add: true, from: [0, 1, 0] as V3, to: [1, 0, 0] as V3, s: 'D', e: 'B', def: 'האלכסון השני של הבסיס, מ־$D$ אל $B$', why: '$\\overrightarrow{DB}=\\overrightarrow{AB}-\\overrightarrow{AD}=\\underline u-\\underline v$: סוף פחות התחלה.' },
+  { id: "AC'", add: true, from: [0, 0, 0] as V3, to: [1, 1, 1] as V3, s: 'A', e: "C'", def: "$C'$ הוא הקודקוד שמעל $C$", why: "$\\overrightarrow{AC'}=\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CC'}=\\underline u+\\underline v+\\underline w$." },
   { id: 'M', from: [0, 0, 0] as V3, to: [1, 1, 0.5] as V3, s: 'A', e: 'M', def: '$M$ אמצע $CC\'$', why: '$\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{BC}+\\tfrac12\\overrightarrow{CC\'}=\\underline u+\\underline v+\\tfrac12\\underline w$.' },
   { id: 'K', from: [0, 0, 0] as V3, to: [1, 0.5, 0.5] as V3, s: 'A', e: 'K', def: '$K$ מפגש אלכסוני הפאה $BCC\'B\'$', why: 'מ־$B$ הולכים חצי מ־$\\underline v$ וחצי מ־$\\underline w$: $\\overrightarrow{AK}=\\underline u+\\tfrac12\\underline v+\\tfrac12\\underline w$.' },
   { id: 'P', from: [0, 0, 0] as V3, to: [0.25, 1, 1] as V3, s: 'A', e: 'P', def: '$P$ על $D\'C\'$, $D\'P:PC\'=1:3$', why: 'החלק הוא $\\tfrac14$ מהקטע (ולא $\\tfrac13$), כי $1+3=4$: $\\overrightarrow{AP}=\\tfrac14\\underline u+\\underline v+\\underline w$.' },
@@ -19,7 +22,7 @@ const GOALS = [
 const term = (k: number, s: string, first: boolean) => (near(k, 0) ? '' : `${k < 0 ? '-' : first ? '' : '+'}${near(Math.abs(k), 1) ? '' : fmt(Math.abs(k))}\\underline ${s}`);
 export const comboTex = (c: V3): string => { let o = ''; (['u', 'v', 'w'] as const).forEach((s, i) => { o += term(c[i], s, !o); }); return o || '\\underline 0'; };
 
-export default function VectorAdd3D({ initialGoal = 'M', initialCoef = [0.5, 0.25, 0], initialShape = 'box', ...embed }: { initialGoal?: string; initialCoef?: V3; initialShape?: 'box' | 'skew' } & Embed) {
+export default function VectorAdd3D({ show = 'all', initialGoal = show === 'add' ? 'AC' : 'M', initialCoef = [0.5, 0.25, 0], initialShape = 'box', ...embed }: { show?: 'add' | 'all'; initialGoal?: string; initialCoef?: V3; initialShape?: 'box' | 'skew' } & Embed) {
   const [shape, setShape] = useState<'box' | 'skew'>(initialShape); const [gi, setGi] = useState<string>(initialGoal); const [c, setC] = useState<V3>(initialCoef); const [view, setView] = useView(-28, 22);
   const [u, v, w] = SHAPES[shape]; const g = GOALS.find((x) => x.id === gi)!; const at = (k: V3): V3 => v3.add(v3.add(v3.mul(u, k[0]), v3.mul(v, k[1])), v3.mul(w, k[2]));
   const verts = CORN.map(at); const s = at(g.from); const e = at(g.to); const p1 = v3.add(s, v3.mul(u, c[0])); const p2 = v3.add(p1, v3.mul(v, c[1])); const p3 = v3.add(p2, v3.mul(w, c[2]));
@@ -34,7 +37,7 @@ export default function VectorAdd3D({ initialGoal = 'M', initialCoef = [0.5, 0.2
             return <Handle key={i} at={pr(b)} name={'uvw'[i]} r={7} color={cols[i]} valueText={`מקדם ${fmt(c[i])}`} onMove={(q) => { if (L > 0.05) set(i, dot(sub(q, A), dir) / L); }} onArrow={(dx, dy) => set(i, c[i] + Math.sign(dx + dy) * 0.25)} />;
           }).reverse()}>
           {(pr) => { const m = pr(mid); return <>
-            <Solid verts={verts} faces={FACES} view={view} pr={pr} names={NAMES} />
+            <Solid verts={verts} faces={FACES} view={view} pr={pr} names={NAMES.map((x) => (x === g.e || (x === g.s && x !== 'A') ? '' : x))} />
             {[u, v, w].map((d, i) => <g key={i} opacity="0.45"><Arrow a={pr([0, 0, 0])} b={pr(d)} stroke={cols[i]} width={5} head={12} /></g>)}
             {[u, v, w].map((d, i) => <Label key={i} at={pr(v3.mul(d, 0.5))} text={`\\u{${'uvw'[i]}}`} fill={cols[i]} dx={i === 2 ? -20 : 4} dy={i === 2 ? 5 : 20} size={18} />)}
             <Arrow a={pr(s)} b={pr(e)} stroke={C.d} width={2} dash="6 5" />
@@ -44,7 +47,7 @@ export default function VectorAdd3D({ initialGoal = 'M', initialCoef = [0.5, 0.2
           </>; }}
         </Scene>
       }>
-      <Pick k="goal" label="יעד:" value={gi} onChange={(x) => { setGi(x); setC([0, 0, 0]); }} options={GOALS.map((x) => [x.id, `$\\overrightarrow{${x.s}${x.e}}$`] as const)} />
+      <Pick k="goal" label="יעד:" value={gi} onChange={(x) => { setGi(x); setC([0, 0, 0]); }} options={GOALS.filter((x) => ('add' in x) === (show === 'add')).map((x) => [x.id, `$\\overrightarrow{${x.s}${x.e}}$`] as const)} />
       <Readout lines={[
         '$\\overrightarrow{AB}=\\underline u$, $\\;\\overrightarrow{AD}=\\underline v$, $\\;\\overrightarrow{AA\'}=\\underline w$', g.def,
         `המסלול שלכם: $${comboTex(c)}$`, done ? `**הגעתם:** $\\overrightarrow{${g.s}${g.e}}=${comboTex(c)}$` : `עדיין לא ב־$${g.e}$.`,
