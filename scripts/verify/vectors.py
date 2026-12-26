@@ -405,4 +405,50 @@ c.close("U47 pyr", aang(P3(V(0, 0, 3 * sqrt(3)), V(3, -3, 0), V(3, 3, 0)), w), 6
 A_, B_, C_, D_, S_ = O3, V(2, 0, 0), V(2, 4, 0), V(0, 4, 0), V(0, 0, 2); M_ = (S_ + D_) / 2; n = P3(A_, C_, M_)
 c.ok("U48", rel(A_, M_, S_, C_ - S_)[3] and par(n, V(2, -1, 2)) and (B_ - S_).dot(n) == 0 and B_.dot(n) != 0); c.close("U48 angle", aang(n, w), 48.2, .05)
 # ========== end 4 ==========
+# ========== lesson 5 units ==========
+plq = lambda p_: (V(*p_[:3]), p_[3])
+dpl = lambda P, p_: dist(V(*P), *plq(p_))
+ftpl = lambda P, p_: P - plq(p_)[0] * (P.dot(plq(p_)[0]) + p_[3]) / plq(p_)[0].dot(plq(p_)[0])
+skew = lambda P, d_, Q, e_: abs((Q - P).dot(d_.cross(e_))) / d_.cross(e_).norm()
+one = lambda sols, ok: [x_ for x_ in sols if ok(x_)][0]
+# 51
+c.num(5101, dpl((0, 0, 0), (2, -3, 6, -14))); c.num(5102, one(solve(abs(2 * k - 3) - 9, k), lambda x_: x_ > 0)); c.num(5103, abs(V(2, 0, 0).dot(P3(V(2, 0, 0), V(0, 2, 0), V(0, 0, 4)))) / P3(V(2, 0, 0), V(0, 2, 0), V(0, 0, 4)).norm())
+c.num(5104, solve((6 - 2 * k) / 3 - k, k)[0]); c.num(5151, dpl((1, 2, 3), (0, 0, 1, 1))); c.num(5152, dpl((0, 0, 0), (4, 0, 3, -5)))
+c.choice(5153, 0, [sp.simplify(dpl((1, 1, 1), (1, 2, 2, -8)) - o) == 0 for o in (sqrt(5), 1, R(13, 3), R(5, 3))]); c.num(5154, 3 * V(2, 2, 1).norm())
+# 52
+c.num(5201, (2 * ftpl(V(1, 0, 4), (0, 0, 1, -1)) - V(1, 0, 4))[2]); c.num(5202, ftpl(V(3, 1, 5), (1, -1, 2, -6))[2]); c.num(5203, -V(1, 2, -2).dot(V(1, 2, -2)))
+c.num(5204, (2 * ftpl(V(4, 1, 2), (2, 1, -2, 4)) - V(4, 1, 2))[2]); c.choice(5251, 0, [par(V(3, 0, -1), V(*o)) for o in ((3, -1, 2), (1, 0, 3), (3, 0, -1), (0, 1, 0))])
+c.num(5252, 2 * 2 - 1); c.num(5253, ftpl(O3, (1, 1, 1, -6))[0])
+# 53
+c.num(5301, pl(O3, V(2, 3, -1), V(0, 1, 1))); c.num(5302, pl(V(1, 0, 0), O3, V(1, 2, 2)))
+cr = V(1, k, 0).cross(V(1, 0, 1)); c.num(5303, one(solve(cr.dot(cr) / 2 - R(9, 2), k), lambda x_: x_ > 0)); c.num(5351, pl(V(7, 3, 4), O3, u)); c.choice(5352, 0, [True, False, False, False]); c.num(5353, solve((t * V(1, 1, 1) - V(3, 0, 0)).dot(V(1, 1, 1)), t)[0])
+# 54: a point of one plane against the other
+c.num(5401, dpl((1, 0, 0), (2, 4, 4, 10))); c.num(5402, one(solve(abs(m + 1) - 9, m), lambda x_: x_ > 0)); c.num(5451, dpl((-5, 0, 0), (1, -2, 2, -7))); c.num(5452, 3); c.num(5453, pl(V(6, 8, 1), O3, w))
+# 55
+c.num(5501, skew(O3, w, V(3, 0, 0), V(-3, 4, 0))); c.num(5502, skew(O3, V(1, 1, 1), V(3, 0, 0), V(0, 1, -1))); c.num(5503, skew(O3, V(2, 2, 0), V(0, 0, 2), V(2, 0, -2)))
+c.num(5551, 5); c.choice(5552, 0, [False, False, False, True]); c.num(5553, skew(O3, u, V(5, 3, 0), w))
+# 56: volumes on a generic affine solid
+S_, A_, B_, C_ = V(1, 2, 7), V(0, 0, 0), V(5, 1, 0), V(2, 6, 1); D_ = A_ + C_ - B_
+c.num(5601, 4); c.num(5602, vol((S_ + C_) / 2, B_, C_, D_) / (vol(S_, A_, B_, C_) + vol(S_, A_, C_, D_)))
+up = S_; full = 3 * vol(up, A_, B_, C_); c.num(5603, (vol(up, B_, C_, C_ + up) + vol(up, B_, C_ + up, B_ + up)) / full)
+c.num(5604, P3(V(2, 0, 0), V(0, 3, 0), V(0, 0, 6)).norm() / 2); rr = vol(S_, Cc(S_, A_, R(3, 4)), Cc(S_, B_, R(2, 3)), C_) / vol(S_, A_, B_, C_); c.num(5605, rr / (1 - rr))
+c.num(5651, 5); c.num(5652, vol(Cc(S_, A_, R(1, 3)), A_, B_, C_) / vol(S_, A_, B_, C_)); c.num(5653, 30 * vol(w, O3, u, v))
+# 57
+c.num(5701, vol(O3, V(8, 0, 0), V(0, 6, 0), V(0, 0, 4))); assert all(V(3, 4, 6).dot(V(*p_)) == 24 for p_ in ((8, 0, 0), (0, 6, 0), (0, 0, 4))); c.num(5702, dpl((4, 4, 6), (1, 2, 2, -9)) * 12 / 3)
+d1, d2 = V(1, 2, 2), V(2, 1, -2); n = d1.cross(d2); n = n / n.norm() * 9; n = n if n[2] > 0 else -n; assert d1.dot(d2) == 0; Bb, Dd = 2 * d1, d2; assert Bb.norm() == 6 and Dd.norm() == 3
+c.num(5703, n[2], 2 * vol(n, O3, Bb, Dd)); c.num(5704, solve([x + y - 6, x - y - 2], [x, y])[x]); c.choice(5751, 0, [False, True, False, False]); c.num(5752, 6); c.num(5753, solve(2 + 2 * y - 10, y)[0])
+# 58
+h0 = pos(9 * a**2 * 25 - 144 * (a**2 + 9)); S_, A_, B_, C_, D_ = V(0, 0, h0), O3, V(2, 0, 0), V(2, 3, 0), V(0, 3, 0); n = P3(S_, C_, D_); M_ = (S_ + B_) / 2
+c.num(5801, h0, skew(A_, B_, S_, D_ - S_), abs((M_ - S_).dot(n)) / n.norm(), vol(M_, S_, C_, D_)); c.close("5801", abs(S_.dot(n)) / n.norm(), 2.4)
+A_, B_, C_ = V(1, 1, 0), V(3, 0, 0), V(3, 5, -5); n = V(1, 2, 2); assert all(P_.dot(n) == 3 for P_ in (A_, B_, C_)) and (B_ - A_).dot(C_ - A_) == 0; ar = P3(A_, B_, C_).norm() / 2; hp = dpl((1, 1, 0), (1, 2, 2, -12))
+c.num(5802, ar, hp, ar * hp, ftpl(A_, (1, 2, 2, -12))[1])
+c.num(5851, 8); c.num(5852, 2); e_ = sqrt(3); c.num(5853, dist(V(e_, e_, 0), V(1, 1, 1), -e_))
+# worked examples
+c.close("U51 k", dpl((1, 9, 0), (2, -1, 2, 1)), 2); c.ok("U52", 2 * V(R(10, 3), R(7, 3), R(-7, 3)) - V(4, 1, -1) == V(R(8, 3), R(11, 3), R(-11, 3)) and ftpl(V(1, 0, 3), (2, 1, -2, -5)) == V(3, 1, 1))
+c.close("U54 planes", dpl((1, 0, 0), (2, 4, -4, 6)), R(4, 3)); c.close("U54 line", dpl((1, 1, 3), (1, 2, 2, -3)), 2); c.ok("U54 par", V(2, 0, -1).dot(V(1, 2, 2)) == 0)
+c.close("U56", dist(O3, P3(V(2, 0, 0), V(0, 2, 0), w), -V(2, 0, 0).dot(P3(V(2, 0, 0), V(0, 2, 0), w))), sqrt(6) / 3)
+c.ok("U57 A", all(V(4, 2, 0).dot(V(*n_)) == e for n_, e in (((1, -2, 1), 0), ((1, 1, 1), 6))) and all(P_.dot(V(1, -2, 1)) == 0 for P_ in (O3, V(0, 2, 4))) and all(P_.dot(V(1, 1, 1)) == 6 for P_ in (V(0, 6, 0), V(0, 2, 4))))
+c.ok("U57 S", ftpl(V(5, 3, 4), (2, 1, 2, -3)) == V(1, 1, 0)); c.close("U57 h", dpl((5, 3, 4), (2, 1, 2, -3)), 6)
+c.close("U58a", dpl((0, 0, 0), (1, 1, 2, -2)), sqrt(6) / 3); c.close("U58b", skew(O3, w, V(2, 0, 0), V(-2, 2, 0)), sqrt(2)); c.close("U58c", dpl((2, 0, 1), (1, 1, 2, -2)), sqrt(6) / 3); c.close("U58d", pl(O3, w, V(2, 0, -1)), 2 * sqrt(5) / 5)
+# ========== end 5 ==========
 c.done()

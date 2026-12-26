@@ -1,0 +1,78 @@
+---
+title: מרחק בין ישרים ומישורים מקבילים
+summary: כשמקבילים, המרחק קבוע, ולכן בוחרים נקודה אחת
+minutes: 6
+level: 2
+technique: צמצום לנקודה אחת
+goals:
+  - לחשב מרחק בין מישורים מקבילים, בין ישרים מקבילים ובין ישר למישור
+---
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+## מתי משתמשים
+
+קודם מוודאים [שיש מקבילות](/lessons/vectors/04-relations-and-angles/02-line-and-plane/). אם העצמים נחתכים, המרחק ביניהם הוא $0$.
+
+## הרעיון
+
+בין מקבילים המרחק אינו תלוי בנקודה. לכן בוחרים את הנקודה הנוחה ביותר:
+
+| בין | מצטמצם ל |
+|---|---|
+| ישר ומישור מקבילים | [נקודה מהישר](/lessons/vectors/05-distances/01-point-to-plane/) והמישור |
+| שני מישורים מקבילים | נקודה מאחד והמישור השני |
+| שני ישרים מקבילים | נקודה מאחד [והישר השני](/lessons/vectors/05-distances/03-point-to-line/) |
+
+<Solid points={{_a:[0,0,0],_b:[0,5,0],_c:[4,5,0],_d:[4,0,0],_e:[0,0,2.4],_f:[0,5,2.4],_g:[4,5,2.4],_h:[4,0,2.4],P:[2,2,2.4],H:[2,2,0]}} faces={[['_a','_b','_c','_d'],['_e','_f','_g','_h']]} shade={[{of:['_a','_b','_c','_d'],color:1},{of:['_e','_f','_g','_h'],color:3}]} segments={[{from:'P',to:'H',color:2}]} dots={['P','H']} el={20} width={340} alt="שני מישורים מקבילים והקטע המאונך PH ביניהם" />
+
+<Theorem title="מישורים מקבילים עם אותו נורמל">
+
+המרחק בין $ax+by+cz+d_1=0$ ובין $ax+by+cz+d_2=0$:
+
+$$
+\frac{|d_1-d_2|}{\sqrt{a^2+b^2+c^2}}
+$$
+
+</Theorem>
+
+<Steps title="שני מישורים">
+
+1. כותבים את שניהם עם **אותם** $a,b,c$. אם צריך, מחלקים משוואה במספר.
+2. מציבים בנוסחה.
+
+</Steps>
+
+## דוגמאות
+
+<Example title="שני מישורים">
+
+$x+2y-2z-1=0$ ו־$2x+4y-4z+6=0$.
+
+<Reveal>
+
+מחלקים את השנייה ב־$2$: $x+2y-2z+3=0$. המרחק: $\dfrac{|-1-3|}3=\dfrac43$.
+
+</Reveal>
+</Example>
+
+<Example title="ישר ומישור">
+
+$\underline{x}=(1,1,3)+t(2,0,-1)$ ו־$x+2y+2z-3=0$.
+
+<Reveal>
+
+$(2,0,-1)\cdot(1,2,2)=0$, ולכן מקביל או מוכל. נציב $(1,1,3)$: $\dfrac{|1+2+6-3|}3=2$. המרחק אינו $0$, ולכן הישר מקביל.
+
+</Reveal>
+</Example>
+
+<Mistake title="להשוות d בלי נורמל זהה">
+
+בדוגמה הראשונה $|-1-6|=7$ הוא חסר משמעות. $d$ ניתן להשוואה רק כש־$a,b,c$ זהים בשתי המשוואות.
+
+</Mistake>

@@ -1,0 +1,73 @@
+---
+title: מרחק של נקודה מישר
+summary: עקב האנך עם פרמטר, ומכפלה אפס עם כיוון הישר
+minutes: 7
+level: 2
+technique: פרמטר ומאונכות לישר
+goals:
+  - לחשב מרחק של נקודה מישר ולמצוא את העקב
+---
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+## מתי משתמשים
+
+"חשבו את המרחק של $B$ מהישר $SC$", "חשבו את הגובה במשולש במרחב". אין לכך נוסחה בדף, ולכן השיטה חייבת להיות אוטומטית.
+
+## הרעיון
+
+בכל נקודה על הישר, $\overrightarrow{PH}$ נוטה לצד כלשהו. רק בעקב האנך הוא מאונך לישר. זה אותו רעיון של [עקב האנך בלי שיעורים](/lessons/vectors/02-dot-product/05-foot-of-perpendicular/).
+
+<Solid points={{P:[0,3.2,3],H:[0,3.718,0.929],_a:[0,-0.5,-0.125],_b:[0,6,1.5],_c:[0,1.4,0.35],_d:[0,5.4,1.35]}} segments={[{from:'_a',to:'_b',color:1},{from:'P',to:'H',color:2},{from:'P',to:'_c',color:3,dash:true},{from:'P',to:'_d',color:3,dash:true}]} dots={['P','H']} angles={[{at:'H',from:'P',to:'_b',right:true}]} az={0} el={0} width={360} alt="נקודה P, ישר ועקב האנך H" caption="הקטעים המקווקווים ארוכים יותר מ־PH." />
+
+<Steps title="השיטה">
+
+1. $H$ היא נקודה כללית על הישר, עם $t$.
+2. $\overrightarrow{PH}=H-P$.
+3. $\overrightarrow{PH}\cdot\underline{u}=0$, ומוצאים $t$.
+4. המרחק הוא $|\overrightarrow{PH}|$.
+
+</Steps>
+
+## דוגמאות
+
+<Example title="נקודה וישר">
+
+$P(4,-1,4)$, $\ell:\underline{x}=(1,0,2)+t(2,1,0)$.
+
+<Reveal>
+
+$H(1+2t,\ t,\ 2)$, $\overrightarrow{PH}=(2t-3,\ t+1,\ -2)$.
+
+$2(2t-3)+(t+1)=5t-5=0$, ולכן $t=1$.
+
+$\overrightarrow{PH}=(-1,2,-2)$, והמרחק $3$.
+
+</Reveal>
+</Example>
+
+<Example title="בפירמידה">
+
+$B(4,0,0)$, $S(0,0,4)$, $C(4,3,0)$. חשבו את המרחק של $B$ מהישר $SC$.
+
+<Reveal>
+
+$H(4t,3t,4-4t)$, $\overrightarrow{BH}=(4t-4,3t,4-4t)$.
+
+$16t-16+9t-16+16t=0$, ולכן $t=\frac{32}{41}$.
+
+$BH=\dfrac{12\sqrt2}{\sqrt{41}}\approx2.65$.
+
+**בדיקה:** $\angle SBC=90^\circ$, ולכן $BH=\dfrac{SB\cdot BC}{SC}=\dfrac{4\sqrt2\cdot3}{\sqrt{41}}$.
+
+</Reveal>
+</Example>
+
+<Mistake title="מאונך לנקודה במקום לכיוון">
+
+התנאי הוא $\overrightarrow{PH}\cdot\underline{u}=0$, עם וקטור ה**כיוון**. מכפלה עם $\underline{a}$, נקודת ההתחלה של הישר, אינה אומרת דבר.
+
+</Mistake>

@@ -1,0 +1,57 @@
+---
+title: 'שילוב: מרחקים בגוף אחד'
+summary: 'מרחק ממישור, מרחק בין מצטלבים, מרחק מישר ונפח, בשאלה אחת'
+minutes: 8
+level: 4
+technique: בחירת הדרך הקצרה למרחק
+goals:
+  - לזהות איזה מרחק מבקשים ולנצל תוצאות קודמות
+---
+import Example from '../../../../components/lesson/Example.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+export const prismF = [['A','B','C'], ["A'","B'","C'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','A',"A'","C'"]];
+
+## איזה מרחק מבקשים?
+
+| בין | הדרך |
+|---|---|
+| נקודה ומישור | [נוסחה](/lessons/vectors/05-distances/01-point-to-plane/), או $\frac{3V}S$ |
+| נקודה וישר | [עקב האנך](/lessons/vectors/05-distances/03-point-to-line/) |
+| מקבילים | [נקודה אחת](/lessons/vectors/05-distances/04-parallel-lines-and-planes/) |
+| ישרים מצטלבים | [מישור עזר](/lessons/vectors/05-distances/05-skew-lines/) |
+
+לפני החישוב חפשו קיצור: האם הישר כבר מונח במישור מסעיף קודם? האם יש משולש ישר זווית?
+
+<Example title="מנסרה עם ארבעה מרחקים">
+
+$ABCA'B'C'$ מנסרה ישרה, $\angle BAC=90^\circ$, $AB=AC=2$, $AA'=1$. חשבו את המרחק: **א.** של $A$ מהמישור $A'BC$. **ב.** בין $BC$ ל־$AA'$. **ג.** של $B'$ מהמישור $A'BC$. **ד.** של $A$ מהישר $A'B$.
+
+<Solid points={{A:[0,0,0],B:[2,0,0],C:[0,2,0],"A'":[0,0,1],"B'":[2,0,1],"C'":[0,2,1],M:[1,1,0]}} faces={prismF} shade={[{of:["A'",'B','C'],color:3}]} segments={[{from:'A',to:'M',color:2,dash:true}]} dots={['M']} az={40} el={24} alt="מנסרה נמוכה עם המישור A'BC והקטע AM" />
+
+<Reveal title="פתרון א, ב">
+
+$A(0,0,0)$, $B(2,0,0)$, $C(0,2,0)$, $A'(0,0,1)$. המישור $A'BC$: $x+y+2z-2=0$.
+
+**א.** $\dfrac2{\sqrt6}=\dfrac{\sqrt6}3$.
+
+**ב.** $M$ אמצע $BC$. $AM\perp BC$ כי $AB=AC$, ו־$AM\perp AA'$ כי המנסרה ישרה. לכן $AM=\sqrt2$ הוא המרחק. אין צורך במישור עזר.
+
+</Reveal>
+
+<Reveal title="פתרון ג, ד">
+
+**ג.** $B'(2,0,1)$: $\dfrac{|2+0+2-2|}{\sqrt6}=\dfrac{\sqrt6}3$. אותו מרחק כמו של $A$, כי אמצע $AB'$ נמצא על $A'B$, כלומר במישור.
+
+**ד.** גובה ליתר במשולש $A'AB$: $\dfrac{2\cdot1}{\sqrt5}=\dfrac{2\sqrt5}5$.
+
+</Reveal>
+</Example>
+
+<Mistake title="חישוב ארוך במקום מבט בציור">
+
+כשיש משולש ישר זווית, הגובה ליתר הוא מכפלת הניצבים חלקי היתר. זו שורה אחת במקום פרמטר ומכפלה סקלרית.
+
+</Mistake>

@@ -1,0 +1,76 @@
+---
+title: 'נפח פירמידה: גובה, מרחק ויחס נפחים'
+summary: '$V=\frac13Sh$ בשני הכיוונים, ויחס נפחים בלי לחשב נפח'
+minutes: 8
+level: 3
+technique: נפח דרך מרחק
+goals:
+  - לחשב נפח בעזרת מרחק ממישור, ומרחק בעזרת נפח
+  - למצוא יחס נפחים של פירמידות עם בסיס או גובה משותף
+---
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+## מתי משתמשים
+
+- מבקשים נפח, והבסיס אינו מונח על $xy$: הגובה הוא [מרחק ממישור](/lessons/vectors/05-distances/01-point-to-plane/).
+- הנפח ידוע, ומבקשים מרחק: $h=\dfrac{3V}S$.
+- מבקשים **יחס** נפחים: משווים רק מה שהשתנה.
+
+## הרעיון
+
+לאותה פירמידה משולשת אפשר לבחור כל פאה כבסיס. $V=\frac13Sh$ נותן אותו נפח, ולכן פאה נוחה אחת מגלה את הגובה לפאה לא נוחה.
+
+<Solid points={{A:[0,0,0],B:[3,0,0],D:[0,4,0],"A'":[0,0,3]}} faces={[['A','B','D'],['A','B',"A'"],['A','D',"A'"],['B','D',"A'"]]} shade={[{of:['B','D',"A'"],color:3},{of:['A','B','D'],color:1}]} az={35} el={22} width={320} alt="פינה של תיבה: הפירמידה A'ABD" caption="עם הבסיס ABD הגובה הוא AA'. עם הבסיס BDA' הגובה הוא המרחק של A." />
+
+<Theorem title="יחס נפחים">
+
+בסיס משותף: יחס הנפחים הוא יחס הגבהים. גובה משותף: יחס הנפחים הוא יחס שטחי הבסיסים.
+
+</Theorem>
+
+<Steps title="השיטה">
+
+1. בוחרים בסיס ששטחו קל.
+2. מחשבים את הגובה אליו: מקצוע מאונך, או מרחק ממישור.
+3. ביחס נפחים: מחפשים מישור משותף או קודקוד משותף, ומצמצמים.
+
+</Steps>
+
+## דוגמאות
+
+<Example title="מרחק מתוך נפח">
+
+בתיבה $AB=AD=2$, $AA'=1$. מצאו את המרחק של $A$ מהמישור $BDA'$.
+
+<Reveal>
+
+$V=\frac13\cdot2\cdot1=\frac23$.
+
+$BD=2\sqrt2$, $A'B=A'D=\sqrt5$. הגובה מ־$A'$ ל־$BD$: $\sqrt{5-2}=\sqrt3$. שטח $BDA'$: $\sqrt6$.
+
+$h=\dfrac{3V}S=\dfrac2{\sqrt6}=\dfrac{\sqrt6}3$.
+
+</Reveal>
+</Example>
+
+<Example title="יחס נפחים">
+
+בפירמידה $SABC$: $K$ על $SA$ עם $SK=\frac12SA$, ו־$L$ על $SB$ עם $SL=\frac13SB$. מצאו את $\dfrac{V_{SKLC}}{V_{SABC}}$.
+
+<Reveal>
+
+לשתי הפירמידות גובה משותף מ־$C$ למישור $SAB$. יחס שטחי הבסיסים: למשולשים $SKL$ ו־$SAB$ אותה זווית ב־$S$, ולכן היחס $\frac12\cdot\frac13=\frac16$.
+
+</Reveal>
+</Example>
+
+<Mistake title="לשכוח את השליש">
+
+בתיבה ובמנסרה $V=Sh$, ורק בפירמידה מחלקים ב־$3$. הפירמידה $A'ABD$ היא $\frac16$ מהתיבה: חצי מהבסיס, ושליש.
+
+</Mistake>
