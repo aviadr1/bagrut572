@@ -11,5 +11,6 @@ import sequencesDrills from './drills/sequences';
 import complexDrills from './drills/complex';
 import complexSequencesDrills from './drills/complex-sequences';
 import expLogDrills from './drills/exp-log';
+import growthDrills from './drills/growth';
 export const EXERCISES: Exercise[] = [...sequences, ...complex, ...complexSequences, ...vectors, ...space, ...analytic, ...expLog, ...growth,
-  ...sequencesDrills, ...complexDrills, ...complexSequencesDrills, ...expLogDrills];
+  ...sequencesDrills, ...complexDrills, ...complexSequencesDrills, ...expLogDrills, ...growthDrills];

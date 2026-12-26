@@ -5,7 +5,10 @@ const chain = chainOf('complex');
 const A = (s: string) => `complex/01-algebraic-form/${s}`, G = (s: string) => `complex/02-gauss-plane/${s}`;
 const A1 = A('01-powers-of-i'), A3 = A('03-division'), A4 = A('04-equate-parts'), A5 = A('05-square-root');
 const G1 = G('01-points-and-vectors'), G2 = G('02-distance'), G4 = G('04-areas'), G5 = G('05-rotation-by-i');
-const P = 'complex/03-polar-form', M = 'complex/04-de-moivre', R = 'complex/05-roots', Q = 'complex/06-equations', L = 'complex/07-loci';
+const P = (s: string) => `complex/03-polar-form/${s}`, M = (s: string) => `complex/04-de-moivre/${s}`;
+const P1 = P('01-to-polar'), P3 = P('03-product-and-quotient'), P4 = P('04-special-forms'), P5 = P('05-rotation-by-angle'), P6 = P('06-ratio-and-angle'), P7 = P('07-inverse-quadrilateral'), P8 = P('08-combined');
+const M1 = M('01-theorem'), M2 = M('02-high-powers'), M3 = M('03-real-or-imaginary'), M5 = M('05-combined');
+const R = 'complex/05-roots', Q = 'complex/06-equations', L = 'complex/07-loci';
 const s2 = Math.SQRT2, s3 = Math.sqrt(3);
 
 export default [
@@ -64,62 +67,62 @@ export default [
       [r`$v=iu$: אותו אורך, וסיבוב של $90^\circ$.`, r`$2iu$ מאונך ל־$u$ אבל ארוך פי $2$. $|v|=|u|$ לא אומר דבר על הזווית. $-u$ נמצא על אותו ישר.`]],
   ]),
   // ---------- polar form ----------
-  ...chain('complex-15', P, [
+  ...chain('complex-15', P1, [
     ['27', 1, 'קודם רביע, אחר כך זווית', r`מהו הארגומנט של $-3+\sqrt3i$?`, pick(1, r`$30^\circ$`, r`$150^\circ$`, r`$210^\circ$`, r`$330^\circ$`),
       [r`הזווית החדה מקיימת $\tan\alpha=\dfrac{\sqrt3}3$, ולכן $\alpha=30^\circ$.`],
       [r`חלק ממשי שלילי ומדומה חיובי: רביע שני. $\theta=180^\circ-30^\circ=150^\circ$.`, r`$30^\circ$ מתעלם מהסימנים. $210^\circ$ הוא ברביע השלישי. $330^\circ$, כלומר $-30^\circ$, הוא מה שהמחשבון נותן ל־$\tan^{-1}$, והוא בכיוון ההפוך.`]],
-    ['28', 1, 'רביע רביעי', r`מהו הארגומנט של $2-2i$, בתחום $0^\circ\le\theta<360^\circ$?`, num(315), [r`הזווית החדה $45^\circ$. באיזה רביע הנקודה?`], [r`רביע רביעי: $360^\circ-45^\circ=315^\circ$.`]],
+    ['28', 1, 'רביע שלישי', r`מהו הארגומנט של $-3-3i$, בתחום $0^\circ\le\theta<360^\circ$?`, num(225), [r`הזווית החדה $45^\circ$. באיזה רביע הנקודה?`], [r`רביע שלישי: $180^\circ+45^\circ=225^\circ$.`]],
     ['29', 1, 'מספר ממשי שלילי', r`מהו הארגומנט של $-5$, במעלות?`, num(180), [r`סמנו את הנקודה על הציר.`], [r`הנקודה $(-5,0)$ על החלק השמאלי של הציר הממשי, ולכן $180^\circ$. המודול הוא $5$.`]],
   ]),
-  ...chain('complex-16', P, [
+  ...chain('complex-16', P4, [
     ['30', 1, 'מקדם שלילי לפני cis', r`מהו הארגומנט של $-3\,\text{cis}\,20^\circ$, בתחום $0^\circ\le\theta<360^\circ$?`, num(200), [r`$-1=\text{cis}\,180^\circ$.`], [r`$-3\,\text{cis}\,20^\circ=3\,\text{cis}(20^\circ+180^\circ)=3\,\text{cis}\,200^\circ$.`]],
     ['31', 1, 'מינוס לפני הסינוס', r`מהו הארגומנט של $\cos110^\circ-i\sin110^\circ$, בתחום $0^\circ\le\theta<360^\circ$?`, num(250), [r`זה הצמוד של $\text{cis}\,110^\circ$.`], [r`$\text{cis}(-110^\circ)=\text{cis}\,250^\circ$.`]],
     ['32', 2, 'סינוס וקוסינוס שהתחלפו', r`לאיזה מספר שווה $\sin40^\circ+i\cos40^\circ$?`, pick(3, r`$\text{cis}\,40^\circ$`, r`$\text{cis}(-40^\circ)$`, r`$\text{cis}\,140^\circ$`, r`$\text{cis}\,50^\circ$`),
       [r`$\sin40^\circ=\cos50^\circ$. ומהו $\cos40^\circ$?`],
       [r`$\sin40^\circ=\cos50^\circ$ ו־$\cos40^\circ=\sin50^\circ$, ולכן $\text{cis}\,50^\circ$.`, r`$\text{cis}\,40^\circ$ מתעלם מההחלפה. $\text{cis}(-40^\circ)$ הוא הצמוד: שם הסימן מתהפך, לא הסדר. ל־$\text{cis}\,140^\circ$ חלק ממשי שלילי, וכאן הוא חיובי.`]],
   ]),
-  ...chain('complex-18', P, [
+  ...chain('complex-18', P8, [
     ['33', 1, 'הכיוון של 1+w', r`מהו הארגומנט של $1+\text{cis}\,50^\circ$, במעלות?`, num(25), [r`$O,1,1+w,w$ הם קודקודי מעוין.`], [r`האלכסון מהראשית חוצה את הזווית $50^\circ$, ולכן $25^\circ$.`]],
-    ['34', 2, 'האורך של 1+w', r`חשבו את $|1+\text{cis}\,120^\circ|$.`, num(1), [r`$\text{cis}\,120^\circ=-\frac12+\frac{\sqrt3}2i$.`], [r`$1-\frac12+\frac{\sqrt3}2i=\frac12+\frac{\sqrt3}2i$, והמודול $1$.`, r`לפי הציור: מעוין עם זווית $120^\circ$ מורכב משני משולשים שווי צלעות.`]],
+    ['34', 2, 'האורך של 1+w', r`חשבו את $|1+\text{cis}\,60^\circ|$.`, num(s3, r`\sqrt{3}`), [r`$\text{cis}\,60^\circ=\frac12+\frac{\sqrt3}2i$.`], [r`$1+\frac12+\frac{\sqrt3}2i=\frac32+\frac{\sqrt3}2i$, והמודול $\sqrt{\frac94+\frac34}=\sqrt3$.`, r`לא $2$: האורכים מתחברים רק כששני המספרים באותו כיוון.`]],
     ['35', 1, 'איזה חץ הוא 1−w', r`$1-w$ מייצג את החץ:`, pick(0, r`מ־$w$ אל $1$`, r`מ־$1$ אל $w$`, r`מהראשית אל $1+w$`, r`מהראשית אל $-w$`),
       [r`החץ מ־$P$ אל $Q$ הוא $Q-P$.`],
       [r`סוף פחות התחלה: הסוף $1$ וההתחלה $w$.`, r`מ־$1$ אל $w$ הוא $w-1$, החץ ההפוך. $1+w$ הוא האלכסון השני במעוין. $-w$ חסר את ה־$1$.`]],
     ['36', 3, 'הכיוון של 1−w', r`$w=\text{cis}\,100^\circ$. מהו הארגומנט של $1-w$, בתחום $0^\circ\le\theta<360^\circ$?`, num(320), [r`$1-w$ מאונך ל־$1+w$, שכיוונו $50^\circ$.`, r`מה הסימן של החלק המדומה של $1-w$?`], [r`הכיוון הוא $50^\circ\pm90^\circ$, כלומר $140^\circ$ או $-40^\circ$.`, r`החלק המדומה $-\sin100^\circ<0$, ולכן $-40^\circ$, שהוא $320^\circ$.`]],
   ]),
-  ...chain('complex-19', P, [
+  ...chain('complex-19', P8, [
     ['37', 1, 'הזווית בין z לצמוד', r`$z=4\,\text{cis}\,35^\circ$. מהי הזווית בין $Oz$ ל־$O\overline z$, במעלות?`, num(70), [r`$\overline z=4\,\text{cis}(-35^\circ)$.`], [r`$35^\circ-(-35^\circ)=70^\circ$, כלומר $2\theta$.`]],
     ['38', 2, 'שטח משולש לפי ארגומנטים', r`$z=6\,\text{cis}\,15^\circ$. מהו שטח המשולש $O,z,\overline z$?`, num(9), [r`הזווית בראשית היא $30^\circ$.`], [r`$S=\frac12\cdot6\cdot6\cdot\sin30^\circ=9$.`]],
     ['39', 2, 'לבחור בין שתי זוויות', r`$z$ ברביע הראשון והארגומנט שלו הוא $20^\circ$ או $70^\circ$. ידוע ש־$\text{Im}(z)>\text{Re}(z)$. מהו הארגומנט?`, num(70), [r`השוו לישר $y=x$, שזוויתו $45^\circ$.`], [r`$\text{Im}>\text{Re}$ אומר שהנקודה מעל הישר $y=x$, ולכן $\theta>45^\circ$: $70^\circ$.`]],
   ]),
   // ---------- de Moivre ----------
-  ...chain('complex-23', M, [
-    ['40', 1, 'מתי החזקה ממשית', r`$z=\text{cis}\,36^\circ$. מהו $n$ הטבעי הקטן ביותר שעבורו $z^n$ ממשי?`, num(5), [r`הזווית צריכה להיות כפולה של $180^\circ$.`], [r`$36n=180k\Rightarrow n=5k$. הקטן ביותר: $5$.`]],
-    ['41', 1, 'ערך החזקה', r`$z=3\,\text{cis}\,45^\circ$. חשבו את $z^4$.`, num(-81), [r`$3^4$, והזווית $180^\circ$.`], [r`$81\,\text{cis}\,180^\circ=-81$.`]],
+  ...chain('complex-23', M3, [
+    ['40', 1, 'מתי החזקה ממשית', r`$z=\text{cis}\,12^\circ$. מהו $n$ הטבעי הקטן ביותר שעבורו $z^n$ ממשי?`, num(15), [r`הזווית צריכה להיות כפולה של $180^\circ$.`], [r`$12n=180k\Rightarrow n=15k$. הקטן ביותר: $15$.`]],
+    ['41', 1, 'ערך החזקה', r`$z=3\,\text{cis}\,45^\circ$. חשבו את $z^4$.`, num(-81), [r`$3^4$, והזווית $180^\circ$.`], [r`$81\,\text{cis}\,180^\circ=-81$.`], M1],
     ['42', 1, 'מתי החזקה מדומה טהורה', r`$z=\text{cis}\,30^\circ$. מהו $n$ הטבעי הקטן ביותר שעבורו $z^n$ מדומה טהור?`, num(3), [r`הזווית צריכה להיות $90^\circ+180^\circ k$.`], [r`$30n=90\Rightarrow n=3$, ואז $z^3=i$.`]],
     ['43', 3, 'בדיקת זוגיות של שני אגפים', r`עבור איזה מהמספרים יש $n$ טבעי כך ש־$z^n$ מדומה טהור?`, pick(2, r`$z=\text{cis}\,20^\circ$`, r`$z=\text{cis}\,40^\circ$`, r`$z=\text{cis}\,50^\circ$`, r`$z=\text{cis}\,60^\circ$`),
       [r`כתבו $\alpha n=90+180k$, חלקו בגורם המשותף ובדקו זוגי מול אי־זוגי.`],
       [r`$50n=90+180k\Rightarrow5n=9+18k$. אי־זוגי בשני האגפים, ו־$k=2$ נותן $n=9$. ואכן $450^\circ=360^\circ+90^\circ$.`, r`$20^\circ$: $2n=9+18k$. $40^\circ$: $4n=9+18k$. $60^\circ$: $2n=3+6k$. בשלושתם אגף שמאל זוגי ואגף ימין אי־זוגי, ולכן אין פתרון.`]],
   ]),
-  ...chain('complex-24', M, [
-    ['44', 1, 'חילוק: מחסרים זוויות', r`מהו הארגומנט של $\dfrac{\sqrt2\,\text{cis}\,45^\circ}{2\,\text{cis}(-60^\circ)}$, במעלות?`, num(105), [r`$45-(-60)$.`], [r`$45^\circ+60^\circ=105^\circ$. מחסרים זווית שלילית, ולכן היא מתווספת.`]],
-    ['45', 1, 'להמיר לפני שמעלים בחזקה', r`מהו הארגומנט של $\sqrt3-3i$, בתחום $0^\circ\le\theta<360^\circ$?`, num(300), [r`רביע רביעי. $\tan\alpha=\dfrac3{\sqrt3}=\sqrt3$.`], [r`$\alpha=60^\circ$, ולכן $\theta=360^\circ-60^\circ=300^\circ$.`], P],
+  ...chain('complex-24', M3, [
+    ['44', 1, 'חילוק: מחסרים זוויות', r`מהו הארגומנט של $\dfrac{\sqrt2\,\text{cis}\,45^\circ}{2\,\text{cis}(-60^\circ)}$, במעלות?`, num(105), [r`$45-(-60)$.`], [r`$45^\circ+60^\circ=105^\circ$. מחסרים זווית שלילית, ולכן היא מתווספת.`], P3],
+    ['45', 1, 'להמיר לפני שמעלים בחזקה', r`מהו הארגומנט של $-\sqrt3+3i$, בתחום $0^\circ\le\theta<360^\circ$?`, num(120), [r`רביע שני. $\tan\alpha=\dfrac3{\sqrt3}=\sqrt3$.`], [r`$\alpha=60^\circ$, ולכן $\theta=180^\circ-60^\circ=120^\circ$.`], P1],
     ['46', 2, 'צמצום לפני חיפוש n', r`$z=\text{cis}\,100^\circ$. מהו $n$ הטבעי הקטן ביותר שעבורו $z^n$ ממשי?`, num(9), [r`$100n=180k\Rightarrow5n=9k$.`], [r`$5$ ו־$9$ זרים, ולכן $n$ מתחלק ב־$9$. הקטן ביותר: $n=9$.`, r`בדיקה: $900^\circ=2\cdot360^\circ+180^\circ$, ולכן $z^9=-1$.`]],
-    ['47', 1, 'חזקה זוגית של שורש', r`חשבו את $\left(\dfrac{\sqrt3}3\right)^6$.`, num(1 / 27, r`\frac{1}{27}`), [r`$\left(\dfrac{\sqrt3}3\right)^2=\dfrac13$.`], [r`$\left(\dfrac13\right)^3=\dfrac1{27}$.`]],
+    ['47', 1, 'חזקה זוגית של שורש', r`חשבו את $\left(\dfrac{\sqrt3}3\right)^6$.`, num(1 / 27, r`\frac{1}{27}`), [r`$\left(\dfrac{\sqrt3}3\right)^2=\dfrac13$.`], [r`$\left(\dfrac13\right)^3=\dfrac1{27}$.`], M2],
   ]),
-  ...chain('complex-25', M, [
+  ...chain('complex-25', M5, [
     ['48', 2, 'מנה של חזקה וצמוד', r`$z=r\,\text{cis}\,\theta$. לאיזה ביטוי שווה $\dfrac{z^4}{\overline z}$?`, pick(1, r`$r^3\,\text{cis}\,3\theta$`, r`$r^3\,\text{cis}\,5\theta$`, r`$r^5\,\text{cis}\,3\theta$`, r`$r^4\,\text{cis}\,5\theta$`),
       [r`$\overline z=r\,\text{cis}(-\theta)$.`],
       [r`$\dfrac{r^4\,\text{cis}\,4\theta}{r\,\text{cis}(-\theta)}=r^3\,\text{cis}(4\theta+\theta)=r^3\,\text{cis}\,5\theta$.`, r`$3\theta$ מתקבל אם שוכחים שהזווית של הצמוד שלילית: זה $\dfrac{z^4}z$. $r^5\,\text{cis}\,3\theta$ הוא המכפלה $z^4\overline z$. ב־$r^4$ לא חילקו במודול של $\overline z$.`]],
     ['49', 1, 'שוויון מודולים', r`$r^3\,\text{cis}\,5\theta=8i$. מהו $r$?`, num(2), [r`$|8i|=8$.`], [r`$r^3=8$ ו־$r>0$, ולכן $r=2$.`]],
-    ['50', 2, 'שוויון זוויות', r`$0^\circ<\theta<90^\circ$ ו־$\text{cis}\,4\theta=-1$. מצאו את $\theta$, במעלות.`, num(45), [r`$4\theta=180^\circ+360^\circ k$.`], [r`$\theta=45^\circ+90^\circ k$. בתחום רק $45^\circ$.`]],
+    ['50', 2, 'שוויון זוויות', r`$0^\circ<\theta<90^\circ$ ו־$\text{cis}\,4\theta=-1$. מצאו את $\theta$, במעלות.`, num(45), [r`$4\theta=180^\circ+360^\circ k$.`], [r`$\theta=45^\circ+90^\circ k$. בתחום רק $45^\circ$.`], M1],
   ]),
-  ...chain('complex-26', M, [
+  ...chain('complex-26', M3, [
     ['51', 1, 'מנה של מספר בצמוד שלו', r`לאיזה ביטוי שווה $\dfrac{\cos\theta+i\sin\theta}{\cos\theta-i\sin\theta}$?`, pick(3, r`$1$`, r`$-1$`, r`$\text{cis}\,\theta$`, r`$\text{cis}\,2\theta$`),
       [r`המכנה הוא $\text{cis}(-\theta)$.`],
-      [r`$\dfrac{\text{cis}\,\theta}{\text{cis}(-\theta)}=\text{cis}(\theta+\theta)=\text{cis}\,2\theta$.`, r`$1$ מתקבל אם מתעלמים מהמינוס במכנה. $-1$ מתקבל אם מוציאים אותו החוצה, אבל הוא חל רק על מחובר אחד. $\text{cis}\,\theta$ שוכח להכפיל את הזווית.`]],
-    ['52', 1, 'הצבת זווית וחזקה', r`$z=\text{cis}\,2\theta$. חשבו את $z^9$ עבור $\theta=20^\circ$.`, num(1), [r`$z=\text{cis}\,40^\circ$.`], [r`$z^9=\text{cis}\,360^\circ=1$.`]],
+      [r`$\dfrac{\text{cis}\,\theta}{\text{cis}(-\theta)}=\text{cis}(\theta+\theta)=\text{cis}\,2\theta$.`, r`$1$ מתקבל אם מתעלמים מהמינוס במכנה. $-1$ מתקבל אם מוציאים אותו החוצה, אבל הוא חל רק על מחובר אחד. $\text{cis}\,\theta$ שוכח להכפיל את הזווית.`], P4],
+    ['52', 1, 'הצבת זווית וחזקה', r`$z=\text{cis}\,2\theta$. חשבו את $z^9$ עבור $\theta=20^\circ$.`, num(1), [r`$z=\text{cis}\,40^\circ$.`], [r`$z^9=\text{cis}\,360^\circ=1$.`], M1],
     ['53', 2, 'כמה זוויות בתחום', r`כמה זוויות $\theta$ בתחום $0^\circ<\theta<90^\circ$ מקיימות $\text{cis}\,16\theta=1$?`, num(3), [r`$16\theta=360^\circ k$. הקצוות אינם בתחום.`], [r`$\theta=22.5^\circ k$: $22.5^\circ,\ 45^\circ,\ 67.5^\circ$. הערכים $0^\circ$ ו־$90^\circ$ מחוץ לתחום. לכן $3$.`]],
-    ['54', 2, 'מתי שתי חזקות צמודות', r`$0^\circ<\theta<180^\circ$, והמספרים $\text{cis}\,\theta$ ו־$\text{cis}\,3\theta$ צמודים זה לזה. מצאו את $\theta$, במעלות.`, num(90), [r`$\text{cis}\,3\theta=\text{cis}(-\theta)$.`], [r`$3\theta=-\theta+360^\circ k\Rightarrow\theta=90^\circ k$. בתחום רק $90^\circ$.`, r`בדיקה: $\text{cis}\,90^\circ=i$ ו־$\text{cis}\,270^\circ=-i$.`]],
+    ['54', 2, 'מתי שתי חזקות צמודות', r`$0^\circ<\theta<180^\circ$, והמספרים $\text{cis}\,\theta$ ו־$\text{cis}\,3\theta$ צמודים זה לזה. מצאו את $\theta$, במעלות.`, num(90), [r`$\text{cis}\,3\theta=\text{cis}(-\theta)$.`], [r`$3\theta=-\theta+360^\circ k\Rightarrow\theta=90^\circ k$. בתחום רק $90^\circ$.`, r`בדיקה: $\text{cis}\,90^\circ=i$ ו־$\text{cis}\,270^\circ=-i$.`], M5],
   ]),
   // ---------- roots ----------
   ...chain('complex-30', R, [
@@ -207,5 +210,27 @@ export default [
       [r`$(x-2)^2+y^2=(x+2)^2$.`],
       [r`$-4x+y^2=4x\Rightarrow y^2=8x$.`, r`ב־$4x$ העבירו רק מחובר אחד. $-8x$ הוא טעות סימן: אז $x\le0$, והנקודה הייתה קרובה יותר למדריך מאשר למוקד. $x^2=8y$ מחליף בין הצירים.`]],
     ['94', 2, 'נקודה לפי המרחק מהמוקד', r`$|z-2|=\text{Re}(z)+2$, $z$ ברביע הראשון ו־$|z-2|=4$. מצאו את $z$.`, cx(2, 4, '2+4i'), [r`$\text{Re}(z)+2=4$.`], [r`$x=2$, ואז $|z-2|=|y|=4$. ברביע הראשון $y=4$, ולכן $z=2+4i$.`]],
+  ]),
+  ...chain('complex-3802', P8, [
+    ['95', 1, 'סיבוב עם כיוון השעון', r`את $3\,\text{cis}\,50^\circ$ מסובבים ב־$80^\circ$ **עם** כיוון השעון סביב הראשית. מהו הארגומנט של התוצאה, בתחום $0^\circ\le\theta<360^\circ$?`, num(330), [r`עם כיוון השעון מחסרים.`], [r`$50^\circ-80^\circ=-30^\circ$, כלומר $330^\circ$. המודול נשאר $3$.`], P5],
+    ['96', 1, 'שטח מתוך שני מודולים וזווית', r`$z_1=4\,\text{cis}\,25^\circ$ ו־$z_2=5\,\text{cis}\,55^\circ$. מהו שטח המשולש $Oz_1z_2$?`, num(5), [r`הזווית בראשית היא הפרש הארגומנטים.`], [r`$S=\frac12\cdot4\cdot5\cdot\sin30^\circ=5$.`]],
+    ['97', 2, 'כיוון הסכום', r`באיזה מקרה הארגומנט של $z_1+z_2$ הוא בדיוק $50^\circ$?`, pick(1, r`$z_1=\text{cis}\,20^\circ,\ z_2=4\,\text{cis}\,80^\circ$`, r`$z_1=3\,\text{cis}\,20^\circ,\ z_2=3\,\text{cis}\,80^\circ$`, r`$z_1=3\,\text{cis}\,20^\circ,\ z_2=3\,\text{cis}\,30^\circ$`, r`$z_1=2\,\text{cis}\,20^\circ,\ z_2=\text{cis}\,80^\circ$`),
+      [r`הסכום הוא אלכסון של מקבילית. מתי אלכסון חוצה את הזווית?`],
+      [r`כשהמודולים שווים המקבילית היא מעוין, והאלכסון חוצה את הזווית: $\dfrac{20^\circ+80^\circ}2=50^\circ$.`, r`בראשונה וברביעית המודולים שונים, והסכום נוטה לכיוון המספר הארוך. בשלישית הכיוון הוא $25^\circ$: מחברים ארגומנטים במכפלה, לא בסכום.`]],
+    ['98', 2, 'חלק ממשי מתוך ניצבות', r`$w=t+2i$, כאשר $t$ ממשי, ו־$Ow$ מאונך ל־$Ou$ עבור $u=1+2i$. מצאו את $t$.`, num(-4), [r`$\dfrac wu$ מדומה טהור, כלומר החלק הממשי של $w\overline u$ הוא $0$.`], [r`$(t+2i)(1-2i)=(t+4)+(2-2t)i$.`, r`$t+4=0\Rightarrow t=-4$. ואכן $w=-4+2i=2i\cdot u$.`], P6],
+  ]),
+  ...chain('complex-3803', P7, [
+    ['99', 1, 'מי באותו כיוון', r`$z=5\,\text{cis}\,70^\circ$. איזה מהמספרים נמצא על הקרן מהראשית דרך $z$?`, pick(2, r`$\dfrac1z$`, r`$\overline z$`, r`$\dfrac1{\overline z}$`, r`$-z$`),
+      [r`מצאו את הארגומנט של כל אחד.`],
+      [r`$\dfrac1{\overline z}=\dfrac15\,\text{cis}\,70^\circ$: הצמוד והחילוק הופכים את סימן הזווית פעמיים.`, r`ל־$\dfrac1z$ ול־$\overline z$ הארגומנט $-70^\circ$. ל־$-z$ הארגומנט $250^\circ$, אותו ישר אבל הקרן הנגדית.`]],
+    ['100', 2, 'משולש ישר זווית עם הצמוד', r`$z=r\,\text{cis}\,\theta$, $0^\circ<\theta<90^\circ$. עבור איזה $\theta$ המשולש $O,z,\overline z$ ישר זווית? (במעלות)`, num(45), [r`המשולש שווה שוקיים עם זווית ראש $2\theta$.`], [r`זוויות הבסיס שוות ולכן אינן ישרות. נשאר $2\theta=90^\circ\Rightarrow\theta=45^\circ$.`], P8],
+    ['101', 2, 'מרחק על אותה קרן', r`$|z|=r>1$, והמרחק בין $z$ ל־$\dfrac1{\overline z}$ הוא $\dfrac32$. מצאו את $r$.`, num(2), [r`שתי הנקודות על אותה קרן, במרחקים $r$ ו־$\dfrac1r$ מהראשית.`], [r`$r-\dfrac1r=\dfrac32\Rightarrow2r^2-3r-2=0$.`, r`$r=2$ או $r=-\dfrac12$. מודול חיובי, ולכן $r=2$.`]],
+    ['102', 2, 'קטע בין מספר לצמוד שלו', r`$w=\dfrac12\,\text{cis}\,30^\circ$. מהו המרחק בין $w$ ל־$\overline w$?`, num(0.5, r`\frac{1}{2}`), [r`הקטע אנכי, ואורכו $2|\text{Im}(w)|$.`], [r`$2\cdot\dfrac12\cdot\sin30^\circ=\dfrac12$.`], P8],
+  ]),
+  ...chain('complex-4504', M5, [
+    ['103', 1, 'זווית בין שתי חזקות', r`$z=\text{cis}\,35^\circ$. מהי הזווית בין הכיוונים של $z^2$ ושל $z^5$, במעלות?`, num(105), [r`כל כפל ב־$z$ מסובב ב־$35^\circ$.`], [r`$5\cdot35^\circ-2\cdot35^\circ=3\cdot35^\circ=105^\circ$.`], M1],
+    ['104', 2, 'שטח עם חזקה', r`$z=2\,\text{cis}\,30^\circ$. מהו שטח המשולש שקודקודיו $0,\ z,\ z^2$?`, num(2), [r`$|z^2|=4$, והזווית בין $z$ ל־$z^2$ היא $30^\circ$.`], [r`$S=\frac12\cdot2\cdot4\cdot\sin30^\circ=2$.`]],
+    ['105', 2, 'זווית קהה מתוך שטח', r`$z=2\,\text{cis}\,\theta$, כאשר $90^\circ<\theta<180^\circ$. שטח המשולש $0,z,z^2$ הוא $2\sqrt2$. מצאו את $\theta$, במעלות.`, num(135), [r`$S=\frac12\cdot2\cdot4\sin\theta$.`], [r`$4\sin\theta=2\sqrt2\Rightarrow\sin\theta=\dfrac{\sqrt2}2$.`, r`הפתרונות הם $45^\circ$ ו־$135^\circ$. בתחום הנתון: $135^\circ$.`]],
+    ['106', 2, 'שני תנאים על n', r`$z=3\,\text{cis}\,72^\circ$. מהו $n$ הטבעי הקטן ביותר שעבורו $z^n$ ממשי חיובי וגדול מ־$500$?`, num(10), [r`קודם מצאו אילו $n$ נותנים מספר ממשי חיובי.`], [r`$72n=360k\Rightarrow n=5k$.`, r`$3^5=243<500$ ו־$3^{10}>500$, ולכן $n=10$.`], M3],
   ]),
 ] satisfies Exercise[] as Exercise[];

@@ -61,7 +61,7 @@ P = [np.prod(seq(cis(3), cis(6), n)) for n in range(1, 12)]; A["d41"] = [all(eq(
 A["d42"] = smallest(lambda n: real(cis(5 * n * n)))
 q = A["d43"] = one(q for q in nth(-12 / 3, 2) if q.imag > 0); a = 3 / (1 + q); g = seq(a, q, 4); assert eq(g[0] + g[1], 3) and eq(g[2] + g[3], -12)
 A["d44"] = one(np.roots([1 + 2j, -5])); q = nth(-2, 2)[0]; A["d45"] = sum(seq(3 / (1 + q), q, 8))
-Q = np.roots([1, 1, 1]); A["d46"] = len(Q); A["d47"] = one(4 * q for q in Q if quad(4 * q) == 3)
+Q = np.roots([1, 1, 1]); A["d46"] = len(np.roots([1, 1, 1, 1])); A["d47"] = one(4 * q for q in Q if quad(4 * q) == 3)
 A["d48"] = sum(seq(5, cis(120), 20)); A["d49"] = area(*seq(4, cis(120), 3)); A["d50"] = np.prod(seq(1 + i, cis(120), 3))
 A["d51"] = sum(seq(4, -i / 2, 200)); g = seq(6, i / 3, 60); T = [area(0j, a, b) for a, b in zip(g, g[1:])]; A["d52"], A["d53"], A["d54"] = T[0], T[1] / T[0], sum(T)
 A["d55"] = smallest(lambda n: 5 * 0.5 ** (n - 1) < 0.01)

@@ -41,16 +41,16 @@ A["d23"] = area(0j, 4 + 1j, 1 + 3j)
 A["d24"] = [eq(cis(-90), v) for v in (i, -i, -1, 1 - i)]; A["d25"] = (3 + 1j) * cis(-90)
 def perp_equal(f): return all(eq(abs(f(u)), abs(u)) and eq((f(u) * u.conjugate()).real, 0) for u in Z)
 A["d26"] = [perp_equal(lambda u: 2 * i * u), perp_equal(lambda u: abs(u) * cis(17)), perp_equal(lambda u: i * u), perp_equal(lambda u: -u)]
-t = arg(-3 + math.sqrt(3) * i); A["d27"] = [eq(t, v) for v in (30, 150, 210, 330)]; A["d28"] = arg(2 - 2j); A["d29"] = arg(-5)
+t = arg(-3 + math.sqrt(3) * i); A["d27"] = [eq(t, v) for v in (30, 150, 210, 330)]; A["d28"] = arg(-3 - 3j); A["d29"] = arg(-5)
 A["d30"] = arg(-3 * cis(20)); c = lambda t: math.cos(math.radians(t)); s = lambda t: math.sin(math.radians(t)); A["d31"] = arg(c(110) - i * s(110))
 A["d32"] = [eq(s(40) + i * c(40), cis(v)) for v in (40, -40, 140, 50)]
-A["d33"] = arg(1 + cis(50)); A["d34"] = abs(1 + cis(120))
+A["d33"] = arg(1 + cis(50)); A["d34"] = abs(1 + cis(60))
 w = cis(77); A["d35"] = [eq(1 - w, q - p) for p, q in ((w, 1), (1, w), (0, 1 + w), (0, -w))]; A["d36"] = arg(1 - cis(100))
 z = 4 * cis(35); A["d37"] = arg(z / z.conjugate()); z = 6 * cis(15); A["d38"] = area(0j, z, z.conjugate())
 A["d39"] = one([t for t in (20, 70) if cis(t).imag > cis(t).real])
-A["d40"] = smallest(lambda n: real(cis(36 * n))); A["d41"] = (3 * cis(45)) ** 4; A["d42"] = smallest(lambda n: imag(cis(30 * n)))
+A["d40"] = smallest(lambda n: real(cis(12 * n))); A["d41"] = (3 * cis(45)) ** 4; A["d42"] = smallest(lambda n: imag(cis(30 * n)))
 A["d43"] = [any((t * n - 90) % 180 == 0 for n in range(1, 361)) for t in (20, 40, 50, 60)]
-A["d44"] = arg(math.sqrt(2) * cis(45) / (2 * cis(-60))); A["d45"] = arg(math.sqrt(3) - 3j); A["d46"] = smallest(lambda n: 100 * n % 180 == 0); A["d47"] = (math.sqrt(3) / 3) ** 6
+A["d44"] = arg(math.sqrt(2) * cis(45) / (2 * cis(-60))); A["d45"] = arg(-math.sqrt(3) + 3j); A["d46"] = smallest(lambda n: 100 * n % 180 == 0); A["d47"] = (math.sqrt(3) / 3) ** 6
 A["d48"] = same_z(lambda z: z**4 / z.conjugate(), [lambda z, m=m, k=k: abs(z) ** m * cis(k * arg(z)) for m, k in ((3, 3), (3, 5), (5, 3), (4, 5))])
 A["d49"] = one([v for v in K if v > 0 and v**3 == abs(8j)])
 grid = lambda top: [k / 2 for k in range(1, 2 * top)]
@@ -107,4 +107,15 @@ line = lambda z: min(abs(z - complex(-2, y / 100)) for y in range(-400, 401))
 A["d92"] = same_z(lambda z: z.real + 2, [lambda z: abs(z + 2), lambda z: abs(z - 2), lambda z: abs(z.real), line])
 pts = locus(lambda z: abs(z - 2) - z.real - 2); on = lambda g: all(abs(g(z.real, z.imag)) < 1e-6 for z in pts); A["d93"] = [on(lambda x, y: y * y - 4 * x), on(lambda x, y: y * y - 8 * x), on(lambda x, y: y * y + 8 * x), on(lambda x, y: x * x - 8 * y)]
 s0 = sp.solve([(X - 2) ** 2 + Y**2 - 16, X + 2 - 4], [X, Y]); A["d94"] = one([complex(a, b) for a, b in s0 if a > 0 and b > 0])
+A["d95"] = arg(3 * cis(50) * cis(-80)); A["d96"] = area(0j, 4 * cis(25), 5 * cis(55))
+A["d97"] = [abs(arg(a * cis(p) + b * cis(q)) - 50) < 1e-6 for a, p, b, q in ((1, 20, 4, 80), (3, 20, 3, 80), (3, 20, 3, 30), (2, 20, 1, 80))]
+A["d98"] = one([k for k in K if imag((k + 2j) / (1 + 2j))]); z = 5 * cis(70)
+A["d99"] = [abs(arg(v) - arg(z)) < 1e-6 for v in (1 / z, z.conjugate(), 1 / z.conjugate(), -z)]
+def rightangled(a, b, c): return any(abs(((q - p) * (s - p).conjugate()).real) < 1e-9 for p, q, s in ((a, b, c), (b, c, a), (c, a, b)))
+A["d100"] = one([t / 2 for t in range(1, 180) if rightangled(0, 3 * cis(t / 2), 3 * cis(-t / 2))])
+A["d101"] = one([k / 100 for k in range(101, 2000) if eq(abs(k / 100 * cis(33) - 1 / (k / 100 * cis(-33))), 1.5)])
+w = 0.5 * cis(30); A["d102"] = abs(w - w.conjugate()); A["d103"] = arg(cis(35) ** 5 / cis(35) ** 2)
+z = 2 * cis(30); A["d104"] = area(0j, z, z * z)
+A["d105"] = one([t for t in range(91, 180) if eq(area(0j, 2 * cis(t), 4 * cis(2 * t)), 2 * math.sqrt(2))])
+A["d106"] = smallest(lambda n: real((3 * cis(72)) ** n) and ((3 * cis(72)) ** n).real > 500)
 run("complex", A)

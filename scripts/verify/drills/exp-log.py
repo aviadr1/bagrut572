@@ -92,7 +92,7 @@ A["d52"] = near(log(1 / e**2), -2)
 A["d53"] = sameish(D(lambda z: log(z) / z), [lambda z: 1 / z, lambda z: (log(z) - 1) / z**2, lambda z: (1 - log(z)) / z**2, lambda z: (1 - log(z)) / z])
 A["d54"] = root(lambda z: (2 + log(z)) / z, 0.01, 4)
 [A["d55"]] = sp.solve(sp.diff((3 + q * sp.log(x)) / x, x).subs(x, 1), q)
-A["d56"] = sp.integrate(sp.log(x) / x, (x, 1, sp.exp(2)))
+A["d56"] = sp.integrate(sp.log(x) / x, (x, 1, sp.exp(4)))
 f = sp.log(x) / x; top = sp.exp(-1)
 def count(k):  # increasing branch from -oo to 1/e, decreasing branch from 1/e to 0+
     return (1 if k < top else 0) + (1 if k == top else 0) + (1 if 0 < k < top else 0)
@@ -136,4 +136,23 @@ A["d93"] = min(abs(exp(k / 100) - (k / 100 - 3)) for k in range(-500, 500))
 f = lambda z: (z - 2) ** 2; A["d94"] = [f(1.9) < f(2) > f(2.1), f(1.9) > f(2) < f(2.1), False, False]  # f' = 2(x-2) goes from below to above
 A["d95"] = 1 + quad(lambda z: 7.5 * z * (2 - z) / 2, 0, 2) - quad(lambda z: (3 * 6 / 64) * (z - 2) * (6 - z), 2, 6)
 assert isclose(quad(lambda z: 7.5 * z * (2 - z) / 2, 0, 2), 5) and isclose(quad(lambda z: (3 * 6 / 64) * (z - 2) * (6 - z), 2, 6), 3)
+def kind(f, x, h=0.01):
+    a, m, b = f(x - h), f(x), f(x + h)
+    return "max" if m > a and m > b else "min" if m < a and m < b else "none"
+f = lambda z: -5 - (z - 4) ** 2; g = lambda z: 1 / f(z); k = kind(g, 4); A["d96"] = [k == "min" and g(4) < 0, k == "max", k == "min" and g(4) > 0, abs(g(4)) > 1e6]
+A["d97"] = round(1 / (-2 + 1e-12), 9); f = lambda z: z * z - 2 * z - 3; A["d98"] = near(root(lambda z: f(z) - 5, 0.013, 50), 4)
+f = lambda z: z * z - 6; A["d99"] = [not roots(lambda z: f(z) - 1 / k, -9.01, 9.017) for k in (-1/3, -1/10, 1/2, -1)]
+A["d100"] = near(root(lambda z: log(z) - 3, 0.1, 99), exp(3)); h = lambda L: 3 * L / (L + 1); assert abs(h(-1e8) - 3) < 1e-6; A["d101"] = 3
+f = lambda z: log(z) / (log(z) + 1); A["d102"] = [all(abs(d(f, z) - g(z)) < 1e-5 for z in (0.8, 2, 5)) for g in (lambda z: 1, lambda z: 1 / (log(z) + 1) ** 2, lambda z: 1 / (z * (log(z) + 1) ** 2), lambda z: (2 * log(z) + 1) / (z * (log(z) + 1) ** 2))]
+f = lambda z: 1 / (log(z) - 1); dec = lambda P: all(f(p) > f(q) for p, q in zip(P, P[1:])); lo = [0.1 * k for k in range(1, 27)]; hi = [3 + 0.2 * k for k in range(40)]
+A["d103"] = [dec(lo + hi), dec(lo) and dec(hi) and not dec(lo + hi), abs(f(e + 1e-9)) < 1e6, not dec(lo)]
+lin = lambda F, z: d(F, z) / exp(z); A["d104"] = round(lin(lambda z: (2 * z - 5) * exp(z), 0), 7)
+s = sp.symbols("s t"); so = sp.solve([sp.diff((s[0] * X + s[1]) * sp.exp(X), X).subs(X, p) - (4 * p - 1) * sp.exp(p) for p in (0, 1)], s); A["d105"] = so[s[1]]
+f = lambda z: (z + 2) * exp(z); A["d106"] = [all(abs(d(F, z) - f(z)) < 1e-5 for z in (0, 1, 2)) for F in (lambda z: (z * z / 2 + 2 * z) * exp(z), lambda z: (z + 3) * exp(z), lambda z: (z + 1) * exp(z), f)]
+A["d107"] = near(quad(lambda z: (z - 2) * exp(z), 2, 3), exp(2))
+P = lambda fp, x0, u: quad(fp, x0, u, 400)  # f from its derivative
+fp = lambda z: 5 - (z - 3) ** 2; A["d108"] = [kind(lambda u: P(fp, 1, u), 3) == "max", d(fp, 2.9) * d(fp, 3.1) < 0, kind(lambda u: P(fp, 1, u), 3) == "min", False]
+fp = lambda z: (z - 2) ** 2; k = kind(lambda u: P(fp, 0, u), 2, 0.1); A["d109"] = [k == "min", k == "max", k == "none" and fp(2) == 0, False]
+fp = lambda z: (z + 2) * (z - 5); A["d110"] = [z for z in (-2, 5) if kind(lambda u: P(fp, 0, u), z) == "max"][0]
+fp = lambda z: z * (z - 3) ** 2 * (z - 6); A["d111"] = sum(kind(lambda u: P(fp, -1, u), z, 0.1) != "none" for z in (0, 3, 6))
 run("exp-log", A)
