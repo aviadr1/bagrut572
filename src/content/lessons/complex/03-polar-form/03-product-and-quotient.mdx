@@ -1,0 +1,100 @@
+---
+title: "כפל וחילוק בהצגה קוטבית"
+summary: "בכפל המודולים נכפלים והזוויות מתחברות. בחילוק מחלקים ומחסרים."
+minutes: 6
+level: 2
+technique: "כפל הוא סיבוב ומתיחה"
+goals:
+  - "לכפול ולחלק בלי לפתוח סוגריים"
+  - "להסביר למה הזוויות מתחברות"
+---
+import ComplexMultiply from '../../../../components/sims/ComplexMultiply';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** בכל מכפלה או מנה של מספרים בהצגה קוטבית, וכהכנה לחזקות.
+
+## הרעיון
+
+<Theorem title="מכפלה ומנה">
+$$
+\begin{aligned}
+&r_1\text{cis}\,\alpha\cdot r_2\text{cis}\,\beta\\[4pt]
+&=r_1r_2\,\text{cis}(\alpha+\beta)
+\end{aligned}
+$$
+
+$$
+\frac{r_1\text{cis}\,\alpha}{r_2\text{cis}\,\beta}=\frac{r_1}{r_2}\,\text{cis}(\alpha-\beta)
+$$
+</Theorem>
+
+כלומר, כפל ב־$w$ מסובב את כל המישור ב־$\arg w$ ומותח אותו פי $|w|$. הפעילו את הסימולציה: $1+i$ מסובב ב־$45^\circ$ ומותח פי $\sqrt2$.
+
+<ComplexMultiply client:visible lines={[1, 2, 3]} />
+
+<Reveal title="הוכחה">
+$$
+\begin{aligned}
+&(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)\\
+&=(\cos\alpha\cos\beta-\sin\alpha\sin\beta)\\
+&\quad+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)
+\end{aligned}
+$$
+
+אלה הנוסחאות של $\cos(\alpha+\beta)$ ושל $\sin(\alpha+\beta)$.
+</Reveal>
+
+## השיטה
+
+<Steps>
+1. עוברים להצגה קוטבית, אם צריך.
+2. כופלים מודולים ומחברים זוויות. בחילוק: מחלקים ומחסרים.
+3. מביאים את הזווית לתחום $0^\circ$ עד $360^\circ$.
+</Steps>
+
+## דוגמאות
+
+<Example title="מכפלה ומנה">
+$z=6\,\text{cis}\,100^\circ$, $w=2\,\text{cis}\,40^\circ$.
+
+$$
+\begin{aligned}
+zw&=12\,\text{cis}\,140^\circ\\[4pt]
+\frac zw&=3\,\text{cis}\,60^\circ
+\end{aligned}
+$$
+</Example>
+
+<Example title="זווית שלילית">
+$$
+\begin{aligned}
+\frac{10\,\text{cis}\,20^\circ}{5\,\text{cis}\,110^\circ}&=2\,\text{cis}(-90^\circ)\\[4pt]
+&=-2i
+\end{aligned}
+$$
+</Example>
+
+<Example title="ערך מדויק של סינוס">
+חשבו את $\sin15^\circ$ בעזרת המנה $\dfrac{1+i}{\sqrt3+i}$.
+
+<Reveal>
+בקוטבית: $\dfrac{\sqrt2\,\text{cis}\,45^\circ}{2\,\text{cis}\,30^\circ}=\dfrac{\sqrt2}2\,\text{cis}\,15^\circ$. באלגברית:
+
+$$
+\begin{aligned}
+&\frac{(1+i)(\sqrt3-i)}4\\[4pt]
+&=\frac{(\sqrt3+1)+(\sqrt3-1)i}4
+\end{aligned}
+$$
+
+משווים חלקים מדומים: $\dfrac{\sqrt2}2\sin15^\circ=\dfrac{\sqrt3-1}4$, ולכן $\sin15^\circ=\dfrac{\sqrt3-1}{2\sqrt2}=\dfrac{\sqrt6-\sqrt2}4$.
+</Reveal>
+</Example>
+
+<Mistake>
+לכפול את הזוויות או לחבר את המודולים. $2\,\text{cis}\,30^\circ\cdot3\,\text{cis}\,20^\circ$ הוא $6\,\text{cis}\,50^\circ$.
+</Mistake>

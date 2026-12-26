@@ -1,0 +1,69 @@
+---
+title: "סיבוב בכל זווית ומשולש שווה צלעות"
+summary: "כפל ב־$\\text{cis}\\,\\alpha$ מסובב ב־$\\alpha$. הקודקוד השלישי של משולש שווה צלעות מתקבל מסיבוב של $\\pm60^\\circ$."
+minutes: 7
+level: 3
+technique: "סיבוב סביב נקודה: $z'=c+(z-c)\\,\\text{cis}\\,\\alpha$"
+goals:
+  - "לסובב נקודה או צורה בזווית נתונה"
+  - "למצוא את שני הקודקודים האפשריים של משולש שווה צלעות"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשבשאלה יש משולש שווה צלעות, משושה, או צורה שמסתובבת סביב נקודה. סיבוב ב־$90^\circ$ הוא [המקרה הפרטי של כפל ב־i](/lessons/complex/02-gauss-plane/05-rotation-by-i/).
+
+## הרעיון
+
+ל־$\text{cis}\,\alpha$ מודול $1$, ולכן כפל בו רק מסובב. במשולש שווה צלעות $ABC$ החץ $AC$ הוא החץ $AB$ אחרי סיבוב של $60^\circ$, לכיוון אחד או לשני.
+
+<Plot x={[-0.8, 5.2]} y={[-3.2, 4]} width={300} alt="שני משולשים שווי צלעות על אותה צלע AB, אחד מעליה ואחד מתחתיה" caption="על אותה צלע יש שני משולשים שווי צלעות."
+  segments={[{ from: [0.5, 0], to: [4, 1], color: 1 }, { from: [0.5, 0], to: [1.384, 3.531], color: 2 }, { from: [4, 1], to: [1.384, 3.531], color: 2 }, { from: [0.5, 0], to: [3.116, -2.531], color: 3, dash: true }, { from: [4, 1], to: [3.116, -2.531], color: 3, dash: true }]}
+  dots={[{ at: [0.5, 0], label: 'A', dx: -10 }, { at: [4, 1], label: 'B' }, { at: [1.384, 3.531], label: 'C₁', dx: -14 }, { at: [3.116, -2.531], label: 'C₂', dx: 16, dy: 10 }]} />
+
+## השיטה
+
+<Steps title="הקודקוד השלישי">
+1. רושמים את החץ $B-A$.
+2. כופלים ב־$\text{cis}\,60^\circ=\frac12+\frac{\sqrt3}2i$ וגם ב־$\text{cis}(-60^\circ)=\frac12-\frac{\sqrt3}2i$.
+3. מוסיפים את $A$: $\ C=A+(B-A)\,\text{cis}(\pm60^\circ)$.
+4. בוחרים לפי נתון נוסף, או רושמים את שתי התשובות.
+</Steps>
+
+## דוגמאות
+
+<Example title="סיבוב סביב הראשית">
+$z=2\,\text{cis}\,70^\circ$. אחרי סיבוב של $50^\circ$ נגד כיוון השעון: $z'=2\,\text{cis}\,120^\circ=-1+\sqrt3i$.
+</Example>
+
+<Example title="משולש שווה צלעות מהראשית">
+$0$ ו־$4$ הם קודקודים של משולש שווה צלעות. השלישי:
+
+$$
+4\,\text{cis}(\pm60^\circ)=2\pm2\sqrt3\,i
+$$
+</Example>
+
+<Example title="צלע בכיוון כללי">
+$A=1$, $B=3+2i$. מצאו את $C$ כך ש־$ABC$ שווה צלעות ו־$C$ מעל הישר $AB$.
+
+<Reveal>
+$B-A=2+2i$. מעל הישר פירושו סיבוב נגד כיוון השעון:
+
+$$
+\begin{aligned}
+&(2+2i)\left(\tfrac12+\tfrac{\sqrt3}2i\right)\\[4pt]
+&=(1-\sqrt3)+(1+\sqrt3)i
+\end{aligned}
+$$
+
+$C=(2-\sqrt3)+(1+\sqrt3)i$. בדיקה: $|C-A|^2=(1-\sqrt3)^2+(1+\sqrt3)^2=8=|B-A|^2$.
+</Reveal>
+</Example>
+
+<Mistake>
+לרשום רק קודקוד אחד. אם השאלה לא אומרת באיזה צד או באיזה רביע, יש שתי תשובות, ושתיהן נדרשות.
+</Mistake>

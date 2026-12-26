@@ -1,0 +1,82 @@
+---
+title: "ההופכי והמרובע z, 1/z, −z, −1/z"
+summary: "$\\frac1z$ נמצא בכיוון ההפוך לשיקוף ובמרחק $\\frac1r$. ארבע הנקודות הן תמיד מקבילית."
+minutes: 7
+level: 3
+technique: "מיקום $\\frac1z$ וקביעת סוג המרובע לפי האלכסונים"
+goals:
+  - "למקם את $\\frac1z$ ואת $\\frac1{\\overline z}$ ביחס ל־$z$"
+  - "לקבוע מתי המרובע הוא מעוין, מלבן או ריבוע ולחשב את שטחו"
+---
+import GaussPlane from '../../../../components/sims/GaussPlane';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשבשאלה מופיעים יחד $z$, $\frac1z$, הצמודים והנגדיים שלהם כקודקודים.
+
+## הרעיון
+
+אם $z=r\,\text{cis}\,\theta$, אז:
+
+$$
+\begin{aligned}
+\frac1z&=\frac1r\,\text{cis}(-\theta)\\[4pt]
+\frac1{\overline z}&=\frac1r\,\text{cis}\,\theta
+\end{aligned}
+$$
+
+לכן $\frac1z$ נמצא על הקרן של $\overline z$, ואילו $\frac1{\overline z}$ נמצא על **אותה קרן** כמו $z$. גררו את $z$ לתוך מעגל היחידה והחוצה ממנו.
+
+<GaussPlane client:visible initialZ={{ x: 1.5, y: 1 }} showInv showNeg controls={['conj', 'neg', 'inv', 'fine']} lines={[2, 3, 7]} tasks={[3]} />
+
+## השיטה
+
+<Steps title="המרובע שקודקודיו z, 1/z, −z, −1/z">
+1. האלכסונים עוברים בראשית ונחצים בה, ולכן זו **מקבילית**. אורכיהם $2r$ ו־$\dfrac2r$.
+2. הזווית ביניהם היא $2\theta$, ולכן $S=\frac12\cdot2r\cdot\frac2r\cdot|\sin2\theta|=2|\sin2\theta|$.
+3. **מלבן:** אלכסונים שווים, $r=1$.
+4. **מעוין:** אלכסונים מאונכים, $2\theta=90^\circ+180^\circ k$, כלומר $z$ על $y=\pm x$.
+5. **ריבוע:** שני התנאים יחד.
+</Steps>
+
+$z$ אינו על הצירים, כי אז כל הנקודות על ישר אחד.
+
+## דוגמאות
+
+<Example title="חישוב ההופכי">
+$z=2-i$:
+
+$$
+\begin{aligned}
+\frac1z&=\frac{\overline z}{|z|^2}=\frac{2+i}5\\[4pt]
+\frac1{\overline z}&=\frac z{|z|^2}=\frac{2-i}5
+\end{aligned}
+$$
+</Example>
+
+<Example title="השטח לא תלוי במודול">
+עבור $z=4\,\text{cis}\,75^\circ$ השטח הוא $2\sin150^\circ=1$. גם עבור $z=100\,\text{cis}\,75^\circ$ השטח הוא $1$: אלכסון אחד גדל והשני קטן באותו יחס.
+</Example>
+
+<Example title="טרפז עם הצמודים">
+$z=3\,\text{cis}\,30^\circ$. מהו השטח של המרובע שקודקודיו $z,\ \frac1{\overline z},\ \frac1z,\ \overline z$?
+
+<Reveal>
+$z=\frac{3\sqrt3}2+\frac32i$, ו־$\frac1{\overline z}=\frac z9$. הצלעות $z\overline z$ ו־$\frac1{\overline z}\frac1z$ אנכיות, ואורכיהן $3$ ו־$\frac13$. זה טרפז שווה שוקיים.
+
+הגובה: $\frac{3\sqrt3}2\left(1-\frac19\right)=\frac{4\sqrt3}3$. השטח:
+
+$$
+\begin{aligned}
+S&=\frac{3+\frac13}2\cdot\frac{4\sqrt3}3\\[4pt]
+&=\frac{20\sqrt3}9
+\end{aligned}
+$$
+</Reveal>
+</Example>
+
+<Mistake>
+$\frac1z$ אינו על אותה קרן כמו $z$. הזווית מתהפכת. מי שנמצא על הקרן של $z$ הוא $\frac1{\overline z}$.
+</Mistake>

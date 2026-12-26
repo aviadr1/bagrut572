@@ -1,0 +1,73 @@
+---
+title: "מקוטבית לאלגברית"
+summary: "מציבים $\\cos\\theta$ ו־$\\sin\\theta$, והסימנים יוצאים מעצמם."
+minutes: 5
+level: 1
+technique: "$a=r\\cos\\theta$, $\\ b=r\\sin\\theta$"
+goals:
+  - "לעבור מ־$r\\,\\text{cis}\\,\\theta$ ל־$a+bi$ בלי מחשבון בזוויות מיוחדות"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשצריך לחבר או לחסר, או כשמבקשים תשובה בצורה $a+bi$.
+
+## הרעיון
+
+על מעגל היחידה, הנקודה בזווית $\theta$ היא בדיוק $(\cos\theta,\sin\theta)$, עם הסימנים הנכונים בכל רביע. $r$ מותח אותה. לכן בכיוון הזה אין בעיית רביעים.
+
+<Plot x={[-1.5, 1.5]} y={[-1.3, 1.3]} width={320} alt="הנקודה cis 120 על מעגל היחידה והיטליה על הצירים" caption="בזווית של 120 מעלות: חצי שמאלה, 0.87 למעלה."
+  curves={[{ x: (t) => Math.cos(t), y: (t) => Math.sin(t), t: [0, 2 * Math.PI], dash: true }]}
+  segments={[{ from: [0, 0], to: [-0.5, 0.866], color: 1 }, { from: [-0.5, 0], to: [-0.5, 0.866], color: 2, dash: true }]}
+  dots={[{ at: [-0.5, 0.866], label: 'cis120°', dx: -22 }, { at: [-0.5, 0], label: '−½', dy: 20, dx: 0, color: 2 }]} />
+
+ערכים שכדאי לזכור, לזווית החדה:
+
+| | $30^\circ$ | $45^\circ$ | $60^\circ$ |
+|---|---|---|---|
+| $\cos$ | $\frac{\sqrt3}2$ | $\frac{\sqrt2}2$ | $\frac12$ |
+| $\sin$ | $\frac12$ | $\frac{\sqrt2}2$ | $\frac{\sqrt3}2$ |
+
+## השיטה
+
+<Steps>
+1. מוצאים את הרביע ואת הזווית החדה עם הציר הממשי.
+2. רושמים $\cos$ ו־$\sin$ של הזווית החדה, ומוסיפים סימנים לפי הרביע.
+3. כופלים ב־$r$.
+</Steps>
+
+## דוגמאות
+
+<Example title="רביע שני">
+$$
+\begin{aligned}
+6\,\text{cis}\,120^\circ&=6\left(-\tfrac12+\tfrac{\sqrt3}2i\right)\\[4pt]
+&=-3+3\sqrt3\,i
+\end{aligned}
+$$
+</Example>
+
+<Example title="חיבור של שני מספרים קוטביים">
+חשבו: $2\,\text{cis}\,30^\circ+2\,\text{cis}\,150^\circ$.
+
+$$
+(\sqrt3+i)+(-\sqrt3+i)=2i
+$$
+</Example>
+
+<Example title="זווית שנתונה דרך הסינוס">
+$|z|=13$, הארגומנט קהה ו־$\sin\theta=\frac5{13}$. מצאו את $z$.
+
+<Reveal>
+$\cos^2\theta=1-\frac{25}{169}=\frac{144}{169}$. הזווית קהה, ולכן $\cos\theta=-\frac{12}{13}$.
+
+$z=13\left(-\frac{12}{13}+\frac5{13}i\right)=-12+5i$.
+</Reveal>
+</Example>
+
+<Mistake>
+$\text{cis}\,20^\circ+\text{cis}\,30^\circ$ אינו $\text{cis}\,50^\circ$. זוויות מתחברות רק בכפל. לחיבור צריך לעבור להצגה אלגברית.
+</Mistake>

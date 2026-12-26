@@ -34,7 +34,8 @@ $$
 
 המכפלה תמיד ממשית. היא שווה ל־$|z|^2$, כאשר $|z|=\sqrt{a^2+b^2}$ הוא המרחק של הנקודה מהראשית. בסימולציה הדליקו את הצמוד וראו את השיקוף ואת $z\overline z$.
 
-<GaussPlane client:visible initialZ={{ x: 1, y: -2 }} />
+<GaussPlane client:visible initialZ={{ x: 1, y: -2 }} controls={['conj']} lines={[1, 5]}
+  challenge="מצאו $z$ שאינו על הצירים ושעבורו $z\cdot\overline z=13$." answer="למשל $3+2i$, כי $9+4=13$." />
 
 ## השיטה
 

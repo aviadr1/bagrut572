@@ -1,0 +1,75 @@
+---
+title: "מאלגברית לקוטבית: הארגומנט לפי הרביע"
+summary: "מוצאים מרחק וכיוון. את הזווית קובעים לפי הרביע, לא רק לפי המחשבון."
+minutes: 7
+level: 1
+technique: "$r=\\sqrt{a^2+b^2}$, זווית חדה, והתאמה לרביע"
+goals:
+  - "למצוא מודול וארגומנט בכל ארבעת הרביעים"
+---
+import GaussPlane from '../../../../components/sims/GaussPlane';
+import Definition from '../../../../components/lesson/Definition.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** לפני כפל, חזקה או שורש של $a+bi$, וכששואלים על כיוון או זווית.
+
+## הרעיון
+
+<Definition title="הצגה קוטבית">
+$r=|z|$ הוא המרחק מהראשית. $\theta=\arg z$ הוא הזווית מהכיוון החיובי של הציר הממשי, נגד כיוון השעון. אז
+
+$$
+z=r(\cos\theta+i\sin\theta)=r\,\text{cis}\,\theta
+$$
+
+הארגומנט נקבע עד כדי כפולה של $360^\circ$. נוהגים לבחור $0^\circ\le\theta<360^\circ$. ל־$0$ אין ארגומנט.
+</Definition>
+
+$\tan\theta=\frac ba$, אבל השבר הזה זהה עבור $1+i$ ועבור $-1-i$. לכן צריך לדעת את הרביע. גררו את $z$ שמאלה וראו מתי המחשבון טועה.
+
+<GaussPlane client:visible initialZ={{ x: 2, y: 2 }} controls={[]} lines={[2, 3, 4]} showConj={false} tasks={[2]} />
+
+## השיטה
+
+<Steps>
+1. $r=\sqrt{a^2+b^2}$.
+2. מסמנים את הנקודה בציור ורושמים את הרביע. אם היא על ציר, קוראים את הזווית מהציור וסיימנו.
+3. זווית חדה: $\tan\alpha=\left|\dfrac ba\right|$, תמיד עם ערכים חיוביים.
+4. לפי הרביע, ראשון עד רביעי: $\ \alpha$, $\ 180^\circ-\alpha$, $\ 180^\circ+\alpha$, $\ 360^\circ-\alpha$.
+</Steps>
+
+## דוגמאות
+
+<Example title="ארבעה רביעים">
+בכולם $r=2$ ו־$\tan\alpha=\frac1{\sqrt3}$, כלומר $\alpha=30^\circ$:
+
+$$
+\begin{aligned}
+\sqrt3+i&=2\,\text{cis}\,30^\circ & -\sqrt3+i&=2\,\text{cis}\,150^\circ\\
+-\sqrt3-i&=2\,\text{cis}\,210^\circ & \sqrt3-i&=2\,\text{cis}\,330^\circ
+\end{aligned}
+$$
+</Example>
+
+<Example title="על הצירים">
+$-5i=5\,\text{cis}\,270^\circ$, $\ -7=7\,\text{cis}\,180^\circ$, $\ 4=4\,\text{cis}\,0^\circ$.
+</Example>
+
+<Example title="זווית שאינה יפה">
+מצאו את ההצגה הקוטבית של $5-12i$.
+
+<Reveal>
+$r=13$, רביע רביעי. $\tan\alpha=\frac{12}5$, ולכן $\alpha\approx67.4^\circ$ ו־$\theta\approx360^\circ-67.4^\circ=292.6^\circ$.
+
+$$
+5-12i\approx13\,\text{cis}\,292.6^\circ
+$$
+</Reveal>
+</Example>
+
+<Mistake>
+לסמוך על $\tan^{-1}$ במחשבון. עבור $-1+\sqrt3i$ הוא נותן $-60^\circ$, אבל הנקודה ברביע השני והארגומנט הוא $120^\circ$. ודאו גם שהמחשבון במעלות.
+</Mistake>

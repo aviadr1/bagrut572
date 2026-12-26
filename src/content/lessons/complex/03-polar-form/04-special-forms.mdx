@@ -1,0 +1,72 @@
+---
+title: "ביטויים שנראים כמו cis ואינם"
+summary: "מינוס לפני הביטוי, מינוס באמצע, או סינוס וקוסינוס שהתחלפו. לכל אחד תיקון קבוע."
+minutes: 6
+level: 2
+technique: "תיקון של $-r\\,\\text{cis}\\,\\theta$, $\\ \\cos\\theta-i\\sin\\theta$ ו־$\\sin\\theta+i\\cos\\theta$"
+goals:
+  - "לזהות אם ביטוי הוא הצגה קוטבית תקינה"
+  - "לתקן אותו בלי לחשב ערכים"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשנתון ביטוי עם $\sin$ ו־$\cos$ ורוצים להפעיל עליו כפל, חזקה או שורש. הנוסחאות עובדות רק על הצגה תקינה.
+
+## הרעיון
+
+הצגה תקינה היא $r(\cos\theta+i\sin\theta)$: $r>0$, פלוס באמצע, אותה זווית, והקוסינוס בחלק הממשי. כל סטייה היא שיקוף או סיבוב.
+
+<Plot x={[-1.5, 1.6]} y={[-1.3, 1.3]} width={330} alt="ארבע נקודות על מעגל היחידה: cis 25, הצמוד שלו, הנגדי שלו וההחלפה בין סינוס לקוסינוס" caption="הצמוד משקף למטה, המינוס עובר לצד השני, וההחלפה משקפת בישר האלכסוני."
+  curves={[{ x: (t) => Math.cos(t), y: (t) => Math.sin(t), t: [0, 2 * Math.PI], dash: true }]}
+  lines={[{ abc: [1, -1, 0], dash: true, color: 3 }]}
+  dots={[{ at: [0.906, 0.423], label: '25°', dx: 22 }, { at: [0.906, -0.423], label: '−25°', dx: 26, dy: 14 }, { at: [-0.906, -0.423], label: '205°', dx: -26, dy: 14 }, { at: [0.423, 0.906], label: '65°', dx: 8, dy: -12 }]} />
+
+## השיטה
+
+<Steps>
+1. **מינוס לפני:** $-r\,\text{cis}\,\theta=r\,\text{cis}(\theta+180^\circ)$.
+2. **מינוס באמצע:** $\cos\theta-i\sin\theta=\text{cis}(-\theta)$.
+3. **החלפה:** $\sin\theta+i\cos\theta=\text{cis}(90^\circ-\theta)$.
+4. **הופכי:** $\dfrac1{r\,\text{cis}\,\theta}=\dfrac1r\,\text{cis}(-\theta)$.
+5. אם יש שני שינויים, מתקנים אחד אחרי השני.
+</Steps>
+
+## דוגמאות
+
+<Example title="תיקון אחד">
+- $\cos40^\circ-i\sin40^\circ=\text{cis}(-40^\circ)=\text{cis}\,320^\circ$
+- $-3\,\text{cis}\,20^\circ=3\,\text{cis}\,200^\circ$
+- $\sin25^\circ+i\cos25^\circ=\text{cis}\,65^\circ$
+</Example>
+
+<Example title="שני תיקונים">
+מצאו את הארגומנט של $-5(\cos35^\circ-i\sin35^\circ)$.
+
+<Reveal>
+קודם הסוגריים: $\text{cis}(-35^\circ)$. אחר כך המינוס: $-35^\circ+180^\circ=145^\circ$. המספר הוא $5\,\text{cis}\,145^\circ$.
+</Reveal>
+</Example>
+
+<Example title="מינוס ליד הסינוס">
+מצאו את הארגומנט של $-\sin10^\circ+i\cos10^\circ$.
+
+<Reveal>
+הנקודה ברביע השני. מוציאים $i$ מחוץ לסוגריים:
+
+$$
+\begin{aligned}
+&i(\cos10^\circ+i\sin10^\circ)\\[4pt]
+&=\text{cis}(90^\circ+10^\circ)\\[4pt]
+&=\text{cis}\,100^\circ
+\end{aligned}
+$$
+</Reveal>
+</Example>
+
+<Mistake>
+לכתוב ש־$|-3\,\text{cis}\,20^\circ|=-3$. מודול הוא מרחק ולכן אינו שלילי. המינוס שייך לכיוון.
+</Mistake>

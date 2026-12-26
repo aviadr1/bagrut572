@@ -1,0 +1,80 @@
+---
+title: "מנה של שני מספרים: אותו ישר או ניצבים"
+summary: "$\\frac zw$ ממשי: הנקודות והראשית על ישר אחד. $\\frac zw$ מדומה טהור: הכיוונים מאונכים."
+minutes: 6
+level: 3
+technique: "קריאת הזווית $\\angle zOw$ מתוך $\\frac zw$"
+goals:
+  - "לתרגם ״על ישר אחד עם הראשית״ ו״מאונך״ לתנאי על המנה"
+  - "למצוא זווית בין שני כיוונים"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשכתוב ״הוכיחו ש־$z$, $w$ והראשית על ישר אחד״ או ״הוכיחו שהזווית ישרה״.
+
+## הרעיון
+
+$\dfrac zw=\dfrac{|z|}{|w|}\,\text{cis}(\arg z-\arg w)$. לכן הארגומנט של המנה הוא הזווית מ־$w$ אל $z$.
+
+<Theorem title="מה אומרת המנה, כששני המספרים שונים מאפס">
+- $\dfrac zw$ ממשי $\Leftrightarrow$ $\ 0,z,w$ על ישר אחד. **חיובי:** על אותה קרן. **שלילי:** על קרניים נגדיות.
+- $\dfrac zw$ מדומה טהור $\Leftrightarrow$ $\ Oz\perp Ow$.
+</Theorem>
+
+<Plot x={[-3.2, 4.4]} y={[-2.4, 4.2]} width={330} alt="w ועוד שלוש נקודות: פי 2 על אותה קרן, כפולה שלילית על הקרן הנגדית, וכפולה מדומה בכיוון מאונך" caption="כופלים את w במספר חיובי, במספר שלילי וב־i."
+  segments={[{ from: [0, 0], to: [4, 2], color: 1 }, { from: [0, 0], to: [-2.4, -1.2], color: 3 }, { from: [0, 0], to: [-1.5, 3], color: 2 }]}
+  dots={[{ at: [2, 1], label: 'w', dy: 20 }, { at: [4, 2], label: '2w', dx: -6 }, { at: [-2.4, -1.2], label: '−1.2w', dx: 14, dy: 22 }, { at: [-1.5, 3], label: '1.5iw', dx: 26 }]} />
+
+## השיטה
+
+<Steps>
+1. רושמים את המנה ומכפילים בצמוד של המכנה.
+2. ישר אחד: החלק המדומה הוא $0$. מאונך: החלק הממשי הוא $0$.
+3. בקודקוד $B$ שאינו הראשית משתמשים בחצים: $\dfrac{C-B}{A-B}$.
+4. לזווית אחרת: מוצאים את $\arg$ של המנה.
+</Steps>
+
+## דוגמאות
+
+<Example title="ישר אחד">
+$z=-3+6i$, $w=2-4i$. $\ \dfrac zw=-\dfrac32$: ממשי ושלילי. הנקודות על ישר דרך הראשית, משני צדיה.
+</Example>
+
+<Example title="זווית בין כיוונים">
+$z=2+4i$, $w=3+i$:
+
+$$
+\begin{aligned}
+\frac zw&=\frac{(2+4i)(3-i)}{10}\\[4pt]
+&=\frac{10+10i}{10}=1+i
+\end{aligned}
+$$
+
+הארגומנט הוא $45^\circ$, ולכן $\angle zOw=45^\circ$, אף שאף אחת מהזוויות של $z$ ושל $w$ אינה יפה.
+</Example>
+
+<Example title="הוכחה בלי מספרים">
+$|z|=|w|$ ו־$z\ne\pm w$. הוכיחו שהחצים $z+w$ ו־$z-w$ מאונכים.
+
+<Reveal>
+נחשב את החלק הממשי של $(z+w)\overline{(z-w)}$, שהוא המונה של המנה:
+
+$$
+\begin{aligned}
+(z+w)(\overline z-\overline w)&=|z|^2-|w|^2\\
+&\quad+(w\overline z-z\overline w)
+\end{aligned}
+$$
+
+$|z|^2-|w|^2=0$. ו־$w\overline z-z\overline w$ הוא מספר פחות הצמוד שלו, כלומר מדומה. לכן המנה מדומה טהורה. זה המשפט שאלכסוני מעוין מאונכים.
+</Reveal>
+</Example>
+
+<Mistake>
+$\dfrac zw$ ממשי לא אומר ש־$z$ ו־$w$ ממשיים. למשל $\dfrac{2+2i}{1+i}=2$. הוא אומר רק שהכיוונים זהים או הפוכים.
+</Mistake>
