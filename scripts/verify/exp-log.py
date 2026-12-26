@@ -272,6 +272,21 @@ f = exp(ap*x)/(x-1); av = one(solve(simplify(D(f).subs(x, Rat(3, 2))*exp(-ap*Rat
 br = lambda k: roots_n(f, k, -30, .99999)+roots_n(f, k, 1.00001, 12); kk = float(mv)
 assert [br(k) for k in (-5, -.01, .01, kk-.1, kk+.1, 90)] == [1, 1, 0, 0, 2, 2]
 h = 1/f; P(142, av, mv, Choice([False, False, True, False]), 0 if f.subs(x, 0) == -1 and br(-1) == 1 else None, expand_log(ln(mv), force=True), Choice([limit(h, x, 1) in (oo, -oo), D(h, 2).subs(x, Rat(3, 2)) > 0, h.subs(x, 0) > 0, limit(h, x, 1) == 0 and D(h, 2).subs(x, Rat(3, 2)) < 0]))
+Qd = lambda f, lo, hi: mp.quad(lambdify(x, f, 'mpmath'), [N(lo), N(hi)])
+close = lambda u, v: abs(N(u)-N(v)) < 1e-10
+f, g = exp(x), a-4*exp(-x); av = one(solve(f.subs(x, 0)-g.subs(x, 0), a)); h = g.subs(a, av)-f; r = exproots(t**2-av*t+4); assert r[0] == 0 and N(h.subs(x, .5)) > 0
+only = [v for v in solve(discriminant(t**2-a*t+4, t), a) if any(s > 0 for s in solve(t**2-v*t+4, t))]
+P(143, av, r[1], Qd(h, *r), Open([close(2*Qd(h, 0, ln(2)), Qd(h, *r))]), one(only))
+f = (x**2-1)*exp(-x); c = symbols('c'); s = one(solve(Poly(expand(simplify((D((a*x**2+b*x+c)*exp(-x))-f)*exp(x))), x).coeffs(), [a, b, c], dict=True)); F = (s[a]*x**2+s[b]*x+s[c])*exp(-x)
+P(144, Choice(simplify(F-o) == 0 for o in ((x+1)**2*exp(-x), -(x-1)**2*exp(-x), -(x+1)**2*exp(-x), -(x**2-1)*exp(-x))), Qd(-f, -1, 1), Open([close(Qd(f, -1, v), -(v+1)**2*N(exp(-v))) for v in (.5, 3, 8)]), Open([Qd(f, 1, v) < N(4/E) for v in (2, 5, 20)]+[close(Qd(f, 1, 60), 4/E)]), Qd(f, 0, 3))
+f = exp(-x**2); S0 = Qd(f, 0, 1); pk = lambda v, *o: Choice(close(v, w) for w in o)
+P(145, pk(Qd(1-f, -1, 1), 2-S0, 2-2*S0, 1-S0, 2*S0-1), pk(Qd(exp(2*x-x**2), 1, 2), S0, 2*S0, S0/N(E), N(E)*S0), pk(Qd(exp(-4*x**2), 0, .5), S0/2, S0, 2*S0, S0/4),
+  Open([1-N(exp(-1)) < S0 < 1, solveset(x-x**2 > 0, x, S.Reals) == Interval.open(0, 1)]), pk(Qd(2*x**2*f, 0, 1), S0, N(1/E)-S0, S0-N(1/E), 1-S0))
+f = ln(x)**2/x; cr = solve(D(f), x); mx = one([v for v in cr if N(D(f, 2).subs(x, v)) < 0]); kv = simplify(f.subs(x, mx)*mx); xs = [exp(v) for v in solve(t**2-kv, t)]; lo = one([v for v in xs if v != mx])
+P(146, mx, kv, lo, Qd((kv/x-f), lo, 1)+Qd((kv/x-f), 1, mx), one([exp(v) for v in solve(2*t**3/3-18, t) if v.is_real])); assert close(Qd(f, exp(-3), 1)+Qd(f, 1, exp(3)), 18)
+f = (exp(x)-a*exp(-x))/(exp(x)+a*exp(-x)); av = one(solve(numer(f).subs(x, ln(2)), a)); f = f.subs(a, av); assert limit(f, x, oo) == 1 and limit(f, x, -oo) == -1
+tt = mp.findroot(lambda v: Qd(1-f, ln(2), v)-mp.log(mp.mpf(8)/5), 1.2)
+P(147, av, Open([simplify(D(f)-1+f**2) == 0]), Qd(-f, 0, ln(2)), Qd(f**2, 0, ln(2)), tt)
 ok = check(load('src/data/exercises/exp-log.ts'), E1)
 
 # ---------- key numbers in the lessons ----------
