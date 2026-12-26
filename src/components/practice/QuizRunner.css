@@ -1,0 +1,15 @@
+.quiz { scroll-margin-top: 5rem; }
+.quiz h3:focus { outline: none; }
+.quiz-progress { width: 100%; height: 6px; margin-block: .75rem 1rem; accent-color: var(--accent); }
+.quiz-q p { margin-block: .5rem; }
+.quiz-problem:empty { margin: 0; }
+.quiz-problem { color: var(--warn); font-weight: 600; margin-block: .5rem; }
+.quiz-solutions { margin-block: 2rem .5rem; }
+.quiz-review { list-style: none; padding: 0; margin: 0; }
+.quiz-review > li { border-block-start: 1px solid var(--line); }
+.quiz-review summary { cursor: pointer; padding-block: .75rem; }
+.quiz-good, .quiz-bad { font-weight: 700; margin-inline-end: .35rem; }
+.quiz-good { color: var(--good); }
+.quiz-bad { color: var(--bad); }
+.quiz-units { width: 100%; max-width: 34rem; margin-block: 1rem; }
+.quiz-units td:last-child, .quiz-units th:last-child { text-align: end; }

@@ -11,9 +11,12 @@ export interface PartResult { correct: boolean; tries: number; at: number }
 export type ExerciseResults = Record<number, PartResult>;
 export type Results = Record<string, ExerciseResults>;
 export type ExerciseStatus = 'new' | 'started' | 'wrong' | 'solved';
-interface Store { version: number; results: Results; lessons: Record<string, number> }
+/** Scores are percentages, 0 to 100. The key is a unit id (short test) or a lesson id (lesson test). */
+export interface QuizResult { best: number; last: number; tries: number; at: number }
+export const PASS_MARK = 80;
+interface Store { version: number; results: Results; lessons: Record<string, number>; quizzes: Record<string, QuizResult> }
 
-const empty = (): Store => ({ version: PROGRESS_VERSION, results: {}, lessons: {} });
+const empty = (): Store => ({ version: PROGRESS_VERSION, results: {}, lessons: {}, quizzes: {} });
 let memory: Store | null = null; // used only when a write to localStorage failed
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -38,6 +41,11 @@ function sanitize(raw: unknown): Store | null {
   }
   if (isObj(raw.lessons)) for (const [id, at] of Object.entries(raw.lessons)) {
     if (SAFE_KEY.test(id) && typeof at === 'number' && Number.isFinite(at)) out.lessons[id] = at;
+  }
+  const score = (n: unknown): n is number => typeof n === 'number' && n >= 0 && n <= 100;
+  if (isObj(raw.quizzes)) for (const [id, q] of Object.entries(raw.quizzes)) {
+    if (!SAFE_KEY.test(id) || !isObj(q) || !score(q.best) || !score(q.last)) continue;
+    out.quizzes[id] = { best: Math.max(q.best, q.last), last: q.last, tries: typeof q.tries === 'number' && q.tries >= 1 ? Math.floor(q.tries) : 1, at: typeof q.at === 'number' && Number.isFinite(q.at) ? q.at : 0 };
   }
   return out;
 }
@@ -88,6 +96,16 @@ export function setLessonDone(id: string, done: boolean): void {
   write(store);
 }
 
+/** Saves a test score (percent) and keeps the best one. */
+export function saveQuiz(id: string, score: number): void {
+  const store = read(), old = store.quizzes[id];
+  const last = Math.round(Math.min(100, Math.max(0, score)));
+  store.quizzes[id] = { best: Math.max(old?.best ?? 0, last), last, tries: (old?.tries ?? 0) + 1, at: Date.now() };
+  write(store);
+}
+export function getQuiz(id: string): QuizResult | null { return read().quizzes[id] ?? null; }
+export function getQuizzes(): Record<string, QuizResult> { return read().quizzes; }
+
 export function exportProgress(): string { return JSON.stringify(read(), null, 2); }
 
 /** Merges a file made by exportProgress into the current progress; the newer answer wins. False if the file is not valid. */
@@ -104,6 +122,10 @@ export function importProgress(json: string): boolean {
     }
   }
   for (const [id, at] of Object.entries(incoming.lessons)) store.lessons[id] = Math.max(store.lessons[id] ?? 0, at);
+  for (const [id, q] of Object.entries(incoming.quizzes)) {
+    const mine = store.quizzes[id];
+    store.quizzes[id] = mine ? { ...(q.at > mine.at ? q : mine), best: Math.max(q.best, mine.best), tries: Math.max(q.tries, mine.tries) } : q;
+  }
   write(store);
   return true;
 }

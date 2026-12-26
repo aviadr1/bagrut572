@@ -1,19 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { TOPICS, type TopicId } from '../../data/curriculum';
-import { EXERCISES } from '../../data/exercises';
+import { EXERCISES as ALL } from '../../data/exercises';
 import type { Exercise } from '../../data/types';
-import { filterExercises, NO_FILTERS, parseQuery, progressByTopic, smartSet, toQuery, type Filters, type Level, type Query, type StatusFilter } from '../../lib/practice';
+import { filterExercises, forPractice, NO_FILTERS, parseQuery, progressByTopic, smartSet, toQuery, type Filters, type Level, type Query, type StatusFilter } from '../../lib/practice';
 import { exportProgress, getResults, importProgress, onProgressChange, resetProgress, type Results } from '../../lib/progress';
 import ExerciseCard from './ExerciseCard';
 import './PracticeHub.css';
 
+const EXERCISES = forPractice(ALL);
 const PAGE = 10;
 const LEVELS: [Level, string][] = [[1, 'חימום'], [2, 'רגיל'], [3, 'מאתגר'], [4, 'רמת בגרות']];
 const STATUSES: [StatusFilter, string][] = [['new', 'חדש'], ['wrong', 'טעיתי או לא סיימתי'], ['solved', 'נפתר']];
 const count = (n: number) => (n === 1 ? 'תרגיל אחד' : `${n} תרגילים`);
 const byId = new Map(EXERCISES.map((e) => [e.id, e]));
 
-/** lessonTitles: lesson id to its Hebrew title, from the content collection. */
+/** lessonTitles: lesson or unit id to its Hebrew title, from the content collection. */
 export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<string, string> }) {
   const [query, setQuery] = useState<Query>({ ...NO_FILTERS, set: null });
   // The list is fixed when the filters change, so a card does not disappear the moment it is solved.
@@ -42,7 +43,7 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
   const setFilter = (change: Partial<Filters>) => go({ ...query, ...change, set: null });
   const build = () => {
     const pool = query.topic ? EXERCISES.filter((e) => e.topic === query.topic) : EXERCISES;
-    go({ ...NO_FILTERS, topic: query.topic, set: smartSet(pool, getResults(), size).map((e) => e.id) });
+    go({ ...NO_FILTERS, topic: query.topic, set: smartSet(pool, getResults(), size, Math.random, ALL).map((e) => e.id) });
     requestAnimationFrame(() => listHead.current?.focus());
   };
   const more = () => {
@@ -54,6 +55,7 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
   const topics = useMemo(() => progressByTopic(EXERCISES, results), [results]);
   const total = EXERCISES.length, solved = topics.reduce((s, t) => s + t.solved, 0);
   const topic = TOPICS.find((t) => t.id === query.topic);
+  const units = useMemo(() => (query.lesson ? [...new Set(EXERCISES.filter((e) => e.lesson === query.lesson && e.unit).map((e) => e.unit!))].sort() : []), [query.lesson]);
   const filtered = query.topic || query.level || query.status;
   const inSet = query.set ? list.filter((e) => filterExercises([e], { ...NO_FILTERS, status: 'solved' }, results).length).length : 0;
 
@@ -76,7 +78,7 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
         <ul className="hub-topics">
           {topics.filter((t) => t.total > 0).map((t) => (
             <li key={t.id}>
-              <button type="button" className="hub-topic" aria-pressed={query.topic === t.id} onClick={() => setFilter({ topic: query.topic === t.id ? null : t.id, lesson: null })}>
+              <button type="button" className="hub-topic" aria-pressed={query.topic === t.id} onClick={() => setFilter({ topic: query.topic === t.id ? null : t.id, lesson: null, unit: null })}>
                 <span className="hub-topic-name">{t.title}</span>
                 <span className="num hub-topic-count">{t.solved} מתוך {t.total}{t.open > 0 && <span className="hub-open">{t.open} להשלמה</span>}</span>
                 <span className="hub-bar" aria-hidden="true"><span className="hub-bar-solved" style={{ inlineSize: `${(100 * t.solved) / t.total}%` }} /><span className="hub-bar-open" style={{ inlineSize: `${(100 * t.open) / t.total}%` }} /></span>
@@ -98,13 +100,18 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
           <div className="hub-filters">
             <div className="hub-row">
               <label className="field"><span>נושא</span>
-                <select value={query.topic ?? ''} onChange={(e) => setFilter({ topic: (e.target.value || null) as TopicId | null, lesson: null })}>
+                <select value={query.topic ?? ''} onChange={(e) => setFilter({ topic: (e.target.value || null) as TopicId | null, lesson: null, unit: null })}>
                   <option value="">כל הנושאים</option>{TOPICS.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}
                 </select>
               </label>
               {topic && <label className="field"><span>שיעור</span>
-                <select value={query.lesson ?? ''} onChange={(e) => setFilter({ lesson: e.target.value || null })}>
+                <select value={query.lesson ?? ''} onChange={(e) => setFilter({ lesson: e.target.value || null, unit: null })}>
                   <option value="">כל השיעורים</option>{topic.lessons.map((l) => <option key={l} value={l}>{lessonTitles[l] ?? l}</option>)}
+                </select>
+              </label>}
+              {units.length > 0 && <label className="field"><span>חלק</span>
+                <select value={query.unit ?? ''} onChange={(e) => setFilter({ unit: e.target.value || null })}>
+                  <option value="">כל החלקים</option>{units.map((u) => <option key={u} value={u}>{lessonTitles[u] ?? u}</option>)}
                 </select>
               </label>}
             </div>

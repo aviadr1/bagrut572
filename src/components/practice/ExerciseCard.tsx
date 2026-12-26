@@ -7,13 +7,13 @@ import './ExerciseCard.css';
 
 const LEVELS = { 1: 'חימום', 2: 'רגיל', 3: 'מאתגר', 4: 'רמת בגרות' } as const;
 const LETTERS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'י'];
-const KEYS: { show: string; put: string; name: string; complex?: boolean }[] = [
+export const KEYS: { show: string; put: string; name: string; complex?: boolean }[] = [
   { show: '√', put: '√(', name: 'שורש' }, { show: 'π', put: 'π', name: 'פאי' }, { show: 'xⁿ', put: '^', name: 'חזקה' },
   { show: 'i', put: 'i', name: 'i', complex: true }, { show: 'cis', put: 'cis(', name: 'cis', complex: true }, { show: '°', put: '°', name: 'מעלות', complex: true },
 ];
 
 /** Answers are LaTeX; a display that carries its own $ or is plain Hebrew is shown as text. */
-const shown = (d: string) => (d.includes('$') || (/[א-ת]/.test(d) && !d.includes('\\')) ? d : `$${d}$`);
+export const shown = (d: string) => (d.includes('$') || (/[א-ת]/.test(d) && !d.includes('\\')) ? d : `$${d}$`);
 
 interface Props { exercise: Exercise; onResult?: (exerciseId: string, partIndex: number, correct: boolean) => void }
 

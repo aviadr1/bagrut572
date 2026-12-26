@@ -46,6 +46,16 @@ describe('progress', () => {
     P.importProgress(older);
     expect(P.getResults()['a-1'][0].correct).toBe(true);
   });
+  it('keeps the best and the last quiz score', () => {
+    const id = 'space/01-angles-in-solids/01-a';
+    expect(P.getQuiz(id)).toBeNull();
+    P.saveQuiz(id, 100); P.saveQuiz(id, 66.6);
+    expect(P.getQuiz(id)).toMatchObject({ best: 100, last: 67, tries: 2 });
+    const file = P.exportProgress(); P.resetProgress(); P.saveQuiz(id, 20); P.importProgress(file);
+    expect(P.getQuiz(id)!.best).toBe(100);
+    P.importProgress('{"version":1,"quizzes":{"x":{"best":900,"last":1}}}');
+    expect(P.getQuiz('x')).toBeNull();
+  });
   it('rejects invalid files without touching progress', () => {
     P.recordResult('a-1', 0, true);
     for (const bad of ['', '{', 'null', '[]', '{"version":99}']) expect(P.importProgress(bad)).toBe(false);

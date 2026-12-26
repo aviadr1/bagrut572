@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TopicId } from '../src/data/curriculum';
 import type { Exercise } from '../src/data/types';
-import { filterExercises, NO_FILTERS, parseQuery, progressByTopic, smartSet, toQuery } from '../src/lib/practice';
+import { filterExercises, forPractice, NO_FILTERS, parseQuery, progressByTopic, smartSet, toQuery } from '../src/lib/practice';
 
 const ex = (id: string, topic: TopicId, lesson: string, level: Exercise['level'], parts = 1): Exercise =>
   ({ id, topic, lesson, level, title: id, parts: Array.from({ length: parts }, () => ({ prompt: 'p', answer: { kind: 'number', value: 1, display: '1' }, solution: ['s'] })) });
@@ -23,10 +23,19 @@ describe('practice', () => {
     expect(progressByTopic(all, results).find((t) => t.id === 'complex')).toMatchObject({ total: 3, solved: 1, open: 1 });
   });
   it('reads and writes deep links', () => {
-    expect(parseQuery('?topic=complex&level=3', all)).toEqual({ topic: 'complex', lesson: null, level: 3, status: null, set: null });
+    expect(parseQuery('?topic=complex&level=3', all)).toEqual({ topic: 'complex', lesson: null, unit: null, level: 3, status: null, set: null });
     expect(parseQuery('?lesson=vectors/02-dot-product', all).topic).toBe('vectors');
     expect(parseQuery('?topic=nope&level=9&status=x&lesson=a&set=zzz', all)).toEqual({ ...NO_FILTERS, set: null });
     for (const q of ['?topic=complex&level=3', '?set=c1,v2', '?topic=vectors&lesson=vectors/02-dot-product&status=new']) expect(toQuery(parseQuery(q, all))).toBe(q);
+  });
+  it('filters by unit, links to it, and leaves quiz items out', () => {
+    const unit = 'space/01-angles-in-solids/01-a';
+    const list = [{ ...ex('s1', 'space', 'space/01-angles-in-solids', 1), unit }, { ...ex('s2', 'space', 'space/01-angles-in-solids', 1), unit, use: 'quiz' as const }, ...all];
+    expect(ids(forPractice(list))).not.toContain('s2');
+    const q = parseQuery(`?unit=${unit}`, list);
+    expect(q).toMatchObject({ topic: 'space', lesson: 'space/01-angles-in-solids', unit });
+    expect(ids(filterExercises(forPractice(list), q, {}))).toEqual(['s1']);
+    expect(toQuery(q)).toBe(`?topic=space&unit=${unit}`);
   });
   it('builds a set of the requested size without repeats, easy to hard', () => {
     const set = smartSet(all, {}, 4);
