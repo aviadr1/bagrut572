@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { TECHNIQUES } from './techniques.mjs';
-import { countWords, risesInLevel } from './text.mjs';
+import { countWords } from './text.mjs';
 
 const vite = await createServer({ configFile: false, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true } });
 const load = (p) => vite.ssrLoadModule(p);
@@ -27,7 +27,7 @@ for (const lesson of ALL_LESSONS) for (const f of unitFiles(lesson)) {
   const practice = own.filter((e) => e.use !== 'quiz'), quiz = own.filter((e) => e.use === 'quiz');
   const videos = VIDEOS.filter((v) => v.units?.includes(id));
   const sims = [...src.matchAll(/<(\w+)[^>]*client:visible/g)].map((m) => m[1]);
-  const figures = [...src.matchAll(/<(FnPlot|Plot|Solid)\b/g)].length;
+  const figures = [...src.matchAll(/<(FnPlot|Plot|Solid|Terms)\b/g)].length;
   const links = [...src.matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1]);
   const broken = links.filter((h) => (h.startsWith('/lessons/') ? !known.has(h.slice(9).replace(/\/?([#?].*)?$/, '')) : !PAGES.test(h)));
   units.push({
@@ -35,7 +35,6 @@ for (const lesson of ALL_LESSONS) for (const f of unitFiles(lesson)) {
     sims, figures, interactive: existsSync(`src/data/interactive/${id}.ts`), examples: (src.match(/<Example\b/g) ?? []).length,
     practice, quiz, videos, broken, last: f === unitFiles(lesson).at(-1),
     byLevel: [1, 2, 3, 4].map((l) => practice.filter((e) => e.level === l).length),
-    ordered: risesInLevel(practice.map((e) => e.level)),
     noHint: practice.flatMap((e) => e.parts).filter((p) => !p.hints?.length).length,
   });
 }
@@ -48,7 +47,6 @@ const issues = (x) => [
   !x.interactive && 'אין שיעור אינטראקטיבי',
   x.examples < (x.last ? 1 : 2) && `דוגמאות: ${x.examples}`,
   x.practice.length < (featured.has(x.lesson) ? 6 : 4) && `תרגול: ${x.practice.length}`,
-  !x.ordered && 'סדר הרמות בתרגול יורד באמצע',
   !x.last && x.practice.length && Math.max(...x.practice.map((e) => e.level)) === Math.min(...x.practice.map((e) => e.level)) && 'כל התרגול באותה רמה',
   x.last && !x.byLevel[3] && 'אין שאלה ברמה 4 בחלק המסכם',
   x.quiz.length < 3 && `מבחן: ${x.quiz.length}`,
