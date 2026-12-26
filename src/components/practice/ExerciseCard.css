@@ -2,29 +2,29 @@
 .ex-head { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; }
 .ex-head h3 { margin: 0; }
 .ex-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
-.ex-done { color: var(--accent-3); }
+.ex-done { color: var(--good); }
 .ex-stem { margin-block: .75rem; }
 .ex-part { margin-block-start: 1rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); }
 .ex-prompt { display: flex; gap: .5rem; }
 .ex-prompt > div { min-width: 0; }
-.ex-solved { color: var(--accent-3); }
+.ex-solved { color: var(--good); }
 .ex-form { margin-block: .75rem; }
 .ex-form p { margin-block: .35rem; }
-.ex-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.ex-row .field { flex: 1 1 11rem; max-width: 22rem; min-width: 0; text-align: left; }
+.ex-row input { flex: 1 1 11rem; max-width: 22rem; min-width: 0; text-align: left; }
 .ex-keys { display: flex; flex-wrap: wrap; gap: .35rem; margin-block-start: .5rem; justify-content: flex-end; }
 .ex-key { min-width: 2.75rem; padding-inline: .5rem; }
 .ex-preview { min-height: 1.9em; overflow-x: auto; overflow-y: hidden; }
 .ex-muted { color: var(--muted); }
 .ex-feedback:empty { margin: 0; }
 .ex-feedback:not(:empty) { border-inline-start: 4px solid var(--line); padding-inline-start: .75rem; font-weight: 600; }
-.ex-feedback.is-correct { border-color: var(--accent-3); color: var(--accent-3); }
-.ex-feedback.is-near, .ex-feedback.is-wrong { border-color: var(--accent-2); color: var(--accent-2); }
+.ex-feedback.is-correct { border-color: var(--good); color: var(--good); }
+.ex-feedback.is-near { border-color: var(--warn); color: var(--warn); }
+.ex-feedback.is-wrong { border-color: var(--bad); color: var(--bad); }
 .ex-options { border: 0; padding: 0; margin: 0 0 .75rem; display: grid; gap: .4rem; }
 .ex-options label { display: flex; gap: .6rem; align-items: baseline; padding: .55rem .75rem; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
 .ex-options label.is-picked { border-color: var(--accent); }
 .ex-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .5rem; }
-.ex-hints, .ex-solution { margin-block: .75rem; padding: .75rem 1rem; background: var(--surface); border-radius: var(--radius); }
+.ex-hints, .ex-solution { margin-block: .75rem; padding: .75rem 1rem; background: var(--bg); border-radius: var(--radius); }
 .ex-hints { list-style: none; }
 .ex-solution { padding-inline-start: 2.25rem; }
 .ex-hints li, .ex-solution li { margin-block: .5rem; overflow-x: auto; overflow-y: hidden; }

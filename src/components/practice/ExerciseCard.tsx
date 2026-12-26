@@ -81,7 +81,7 @@ function PartView({ part, index, multi, solved, report }: { part: Part; index: n
         {hints < all.length && <button type="button" className="btn" onClick={hint}>{hints ? 'עוד רמז' : 'רמז'} ({hints + 1}/{all.length})</button>}
         {steps < total && <button type="button" className="btn" onClick={() => reveal(steps + 1)}>{steps ? 'הצעד הבא' : 'פתרון צעד אחר צעד'} ({steps + 1}/{total})</button>}
         {steps < total && <button type="button" className="btn" onClick={() => reveal(total)}>הפתרון המלא</button>}
-        {steps > 0 && <button type="button" className="btn" onClick={() => setSteps(0)}>הסתרת הפתרון</button>}
+        {steps > 0 && <button type="button" className="btn btn-quiet" onClick={() => setSteps(0)}>הסתרת הפתרון</button>}
       </div>
     </section>
   );
@@ -111,9 +111,9 @@ function FieldAnswer({ id, answer, report }: { id: string; answer: Extract<Part[
   };
   return (
     <form className="ex-form" noValidate onSubmit={(e) => { e.preventDefault(); submit(); }}>
-      <div className="ex-row">
+      <div className="field ex-row">
         <label htmlFor={`${id}-in`}>התשובה שלכם</label>
-        <input ref={input} id={`${id}-in`} className="field" dir="ltr" type="text" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
+        <input ref={input} id={`${id}-in`} dir="ltr" type="text" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
           placeholder={answer.kind === 'complex' ? '3+2i  /  2cis(30)' : '3/4  /  2√3'} value={text} aria-describedby={`${id}-q ${id}-pv`}
           onChange={(e) => { setText(e.target.value); setCheck(null); }} />
         <button type="submit" className="btn btn-primary">בדיקה</button>
