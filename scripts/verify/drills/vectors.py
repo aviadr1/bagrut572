@@ -110,4 +110,21 @@ assert dot(V(1, 2, 2), V(2, 1, -2)) == 0; A["d77"] = area(O, V(1, 2, 2), V(2, 1,
 a = V(1, 0, 2); assert dot(m, a) + 2 == 0; A["d79"] = rnd(foot(a, m, 20)[0])
 A["d80"] = one([k/4 for k in range(-80, 80) if 3*k/4 == 12]); A["d81"] = [ok(dot(V(1, 2, -1), x)) for x in (V(1, 2, -1), V(1, 0, 1), V(1, 1, 1), V(0, 1, 1))]
 A["d82"] = (V(1, 0, 2) + 2*V(1, 1, 0) + V(0, 2, 1))[1]; A["d83"] = min(n(V(6, 3, 8) - V(0, k/10, 0)) for k in range(100)); A["d84"] = rnd(dot(V(3, 0, 3), V(1, 2, 2)) / 9)
+# repetitions for the shorter units
+B, C = u, v; p = lines(O, mid(B, C), B, C/3 - B); A["d85"] = ratio(p, mid(B, C))
+C, B = V(1, 2, 0), V(4, 0, 3); a0 = V(0, 5, 1); online = lambda F: n(cross(F - C, B - C)) < 1e-9; q = cross(B - C, V(0, 0, 1))
+A["d86"] = [online(C + q * n(B - C) / n(q)), online(C + q), online(C + 2*(B - a0)), all(online(C + k*(B - C)) for k in (-2, .3, 5))]
+A["d87"] = ratio((u + v + w)/3, u + v + w); m1 = lines(u, mid(v, w) - u, v, mid(u, w) - v); assert n(m1 - (u + v + w)/3) < 1e-7
+P4 = [V(1, 0, 2), V(3, 1, 1), V(0, 5, 2), V(2, 2, 7)]; s = P4[1] - P4[0] + P4[3] - P4[2] + P4[2] - P4[1]; A["d88"] = [n(s - o) < 1e-9 for o in (P4[3] - P4[0], P4[0] - P4[3], P4[2] - P4[0], O)]
+A["d89"] = rnd(meet(O, V(0, 0, 1), (V(4, 0, 0), V(0, 6, 0), V(2, 3, 0) + V(0, -3, 1)))); assert all(3*x + 2*y + 6*z == 12 for x, y, z in ((4, 0, 0), (0, 6, 0), (2, 0, 1)))
+A["d90"] = rnd(np.linalg.lstsq(np.array([V(1, 1, 0), V(0, 0, 1)]).T, V(3, 2, 5) - V(1, 0, 4), rcond=None)[0][0]); assert n(V(1, 0, 4) + 2*V(1, 1, 0) + V(0, 0, 1) - V(3, 2, 5)) == 0
+rows = []
+for dd, nn in ((V(1, 2, 3), V(2, -1, 5)), (V(0, 3, 1), V(1, 1, 1)), (V(4, 1, 0), V(-1, 2, 2))):
+    pr = dd - dot(dd, nn)/dot(nn, nn)*nn; al = acos(dot(dd, pr)/n(dd)/n(pr)); c = abs(dot(dd, nn))/n(dd)/n(nn); rows.append([ok(cos(al) - c), ok(sin(al) - c), ok(sin(al) - abs(dot(dd, nn))), ok(sin(al)/cos(al) - c)])
+A["d91"] = [all(z) for z in zip(*rows)]
+dd, nn = V(0, 1, 1), V(1, 1, 0); A["d92"] = vang(dd, dd - dot(dd, nn)/2*nn)
+S = {rnd(dist(V(1, 1, 1) + t*V(2, 1, -2), V(1, 2, 2), 4)) for t in (-3, 0, 2)}; A["d93"] = one(sorted(S))
+bx = dict(A=O, B=V(3, 0, 0), C=V(3, 4, 0), A1=V(0, 0, 5), B1=V(3, 0, 5)); per = lambda a, b: ok(dot(bx[b] - bx[a], V(0, 0, 1))) and ok(dot(bx[b] - bx[a], V(0, 1, 0)))
+A["d94"] = [per(*z) for z in (("A", "C"), ("A1", "B"), ("A", "B"), ("B", "B1"))]
+p, q = V(1, 2, 3), V(5, 2, -1); A["d95"] = dist(p, q - p, -dot(q - p, mid(p, q))); A["d96"] = one([k/4 for k in range(1, 99) if ok(dist(V(0, 0, k/4), V(1, 2, 2), 0) - 4)])
 run("vectors", A)

@@ -114,4 +114,12 @@ A["d106"] = D(P(0, 6), P(8, 0)); A["d107"] = one(solve(Q(16, 25) + Q(81, 25) / k
 A["d109"] = sp.limit(sqrt((4 * x**2 - 100) / 25) / x, x, sp.oo); A["d110"] = sqrt(13**2 - 5**2); A["d111"] = one(solve((x - 4)**2 - (x + 2)**2)); A["d112"] = one({P(2, j).midpoint(P(6, 0)).x for j in (-3, 0, 8)})
 A["d113"] = [all(f(z * z, 2 * z) == 0 for z in (1, 2, -3)) for f in (lambda a, b: b - 2 * a, lambda a, b: b * b - 4 * a, lambda a, b: a * a - 4 * b, lambda a, b: b * b - 2 * a)]
 a, b = P(0, 0), P(6, 0); c = a.midpoint(b); A["d114"] = [D(c, a) != D(c, b), D(c, a) == D(a, b), Point.is_collinear(a, b, c), not Segment(a, b).perpendicular_bisector().contains(c)]
+# repetitions for the combined units
+T_ = P(10, 0); c = [P(s[x], s[y]) for s in sp.solve([circ(0, 0, 36), circ(5, 0, 25)], [x, y], dict=True)]; assert len(c) == 2 and all(same(D(q, T_), 8) for q in c); A["d115"] = area(O, c[0], T_, c[1])
+vals = set()
+for r_ in (3, 4, 6):  # centres on the ray through a contact point: distance from (-3,0) equals 10 - distance from (3,0)
+    for th in (Q(3, 5), Q(-4, 5), Q(5, 13)):
+        sn_ = sqrt(1 - th**2); q = sp.Symbol("q", positive=True); s = [z for z in sp.solve((3 + q*th + 3)**2 + (q*sn_)**2 - (10 - q)**2, q) if 0 < z < 10]
+        cen = P(3 + s[0]*th, s[0]*sn_); assert same(D(cen, P(3, 0)) + D(cen, P(-3, 0)), 10); vals.add(sp.simplify(D(cen, P(3, 0)) + D(cen, P(-3, 0))))
+A["d116"] = one(vals)
 run("analytic", {k_: (v_ if isinstance(v_, (list, tuple)) else complex(sp.N(v_, 20))) for k_, v_ in A.items()})

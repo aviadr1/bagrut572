@@ -155,4 +155,22 @@ fp = lambda z: 5 - (z - 3) ** 2; A["d108"] = [kind(lambda u: P(fp, 1, u), 3) == 
 fp = lambda z: (z - 2) ** 2; k = kind(lambda u: P(fp, 0, u), 2, 0.1); A["d109"] = [k == "min", k == "max", k == "none" and fp(2) == 0, False]
 fp = lambda z: (z + 2) * (z - 5); A["d110"] = [z for z in (-2, 5) if kind(lambda u: P(fp, 0, u), z) == "max"][0]
 fp = lambda z: z * (z - 3) ** 2 * (z - 6); A["d111"] = sum(kind(lambda u: P(fp, -1, u), z, 0.1) != "none" for z in (0, 3, 6))
+# repetitions for the combined units
+F = lambda a, b: (lambda z: a * exp(z) + b)
+fit = [(p, q) for p in range(-9, 10) for q in range(-9, 10) if isclose(p + q, 5) and abs(d(F(p, q), 0) - 3) < 1e-6]; f = F(*fit[0]); assert len(fit) == 1 and lineq(tangent(f, 0), lambda z: 3 * z + 5)
+nz = lambda u, v: abs(u - v) < 1e-5
+A["d112"] = [nz(f(0), 3) and nz(d(f, 0), 5), nz(f(0), 0) and nz(d(f, 0), 3), nz(f(0), 5) and nz(d(f, 0), 3), nz(d(f, 0), 5) and nz(dd(f, 0), 3)]
+fit = [q for p in range(-9, 10) for q in range(-9, 10) if lineq(tangent(F(p, q), 0), lambda z: 2 * z + 7)]; assert len(fit) == 1; A["d113"] = fit[0]
+A["d114"] = [abs(d(lambda z: log(z) + p / z, 2)) < 1e-7 for p in (2, -2 * log(2), 4, -2)]
+p = root(lambda p: d(lambda z: p * log(z), 2) - 4, 0.3, 40); q = 3 - p * log(1); A["d115"] = near(p * log(e) + q, 11)
+vals = set()
+for f in (lambda z: z, lambda z: z * z, lambda z: exp(z)):
+    s = 6 / quad(f, 1, 4); vals.add(round(quad(lambda z: 2 * s * f(z) + 1, 1, 4), 7))
+assert len(vals) == 1; A["d116"] = vals.pop()
+S = quad(lambda z: abs(exp(z) - e), 0, 1); A["d117"] = [abs(quad(g, 0, 1) - S) < 1e-8 for g in (lambda z: exp(z) - e, exp, lambda z: exp(z) + e, lambda z: e - exp(z))]
+A["d118"] = near(root(lambda t: quad(lambda z: 2 * exp(2 * z), 0, t, 200) - 8, 0.01, 3), log(3))
+g = lambda z: exp(-2 - (z - 1) ** 2); pk = all(g(1) > g(1 + s) for s in (-.1, -.01, .01, .1)); A["d119"] = [all(g(1) < g(1 + s) for s in (-.01, .01)), pk and isclose(g(1), exp(-2)), pk and isclose(g(1), -exp(2)), not pk]
+v = {round(d(lambda z: log(h(z)), 1), 6) for h in (lambda z: 4 + 6 * (z - 1), lambda z: 4 * exp(1.5 * (z - 1)), lambda z: 4 * z ** 1.5)}; assert len(v) == 1; A["d120"] = v.pop()
+t, h = argmax(lambda t: t * exp(-t / 2), 0, 40); t = root(lambda z: d(lambda t: t * exp(-t / 2), z), t - 3 * h, t + 2.5 * h); A["d121"] = near(t * exp(-t / 2), 2 / e)
+L = lambda z: exp(z) - 2 * z; t, h = argmax(lambda z: -L(z), -5, 5); t = root(lambda z: d(L, z), t - 3 * h, t + 2.5 * h); A["d122"] = near(L(t), 2 - 2 * log(2))
 run("exp-log", A)
