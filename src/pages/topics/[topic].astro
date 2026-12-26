@@ -3,6 +3,9 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import IdeaLink from '../../components/ideas/IdeaLink.astro';
 import LessonList from '../../components/site/LessonList.astro';
+import ShellMap, { type MapUnit } from '../../components/site/ShellMap.astro';
+import { renderMath } from '../../components/MathText';
+import { COMPLEX_SEQ_PATTERNS } from '../../data/exam-map';
 import TopicFigure from '../../components/site/TopicFigure.astro';
 import VideoCard from '../../components/site/VideoCard.astro';
 import BagrutQuestions from '../../components/site/BagrutQuestions.astro';
@@ -18,7 +21,11 @@ const { topic } = Astro.props;
 const all = await getCollection('lessons');
 const lessons = topic.lessons.map((id) => all.find((l) => l.id === id)).filter((l) => l !== undefined);
 const missing = topic.lessons.length - lessons.length;
-const units = lessons.flatMap((l) => unitsOf(all, l.id));
+const map: MapUnit[] = lessons.flatMap((l, k) => {
+  const list = unitsOf(all, l.id);
+  return (list.length ? list : [l]).map((u, i, own) => ({ ...unitInfo(u), lesson: l.data.title, lessonNo: k + 1, n: i + 1, of: own.length, level: u.data.level, minutes: u.data.minutes }));
+});
+const others = othersForTopic(topic.id);
 const exercises = EXERCISES.filter((e) => e.topic === topic.id && e.use !== 'quiz').length;
 const videos = VIDEOS.filter((v) => v.topic === topic.id);
 const bagrut = bagrutForTopic(topic.id), using = bagrutUsingTopic(topic.id);
@@ -30,18 +37,20 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
       <h1>{topic.title}</h1>
       <p class="page-intro">{topic.blurb}</p>
       <p class="facts">
-        {topic.chapter ? <span>פרק {topic.chapter}׳ בבחינה</span> : <span>רקע משאלון 571, נדרש לשאלות המשולבות</span>}
+        {topic.chapter ? <span>פרק {topic.chapter}׳ בבחינה</span> : <span>בסיס משאלון 571, נדרש לשאלה המשולבת</span>}
         {minutes > 0 && <span>כ־{minutes} דקות לימוד</span>}
         {exercises > 0 && <span>{exercises} תרגילים</span>}
       </p>
     </div>
-    <TopicFigure topic={topic.id} />
+    <span class="fig"><TopicFigure topic={topic.id} /></span>
   </header>
-  <IdeaLink id={topic.id} />
+  {map.length > 0 && <ShellMap topic={topic.id} units={map} />}
+  <p class="ways">
+    <a class="btn" href={`/practice/?topic=${topic.id}`}>לתרגל את הנושא</a>
+    {(bagrut.length > 0 || others.length > 0) && <a class="btn" href="#bagrut">שאלות מבגרויות</a>}
+  </p>
   <section>
     <h2>השיעורים</h2>
-    <p id="topic-resume" hidden data-units={JSON.stringify(units.map(unitInfo))}><a class="btn btn-primary"></a> <span class="muted"></span></p>
-    <p class="needs-js"><a class="btn" href={`/practice/?quick=1&topic=${topic.id}`}>שאלות קצרות בנושא</a></p>
     {lessons.length > 0 && <LessonList lessons={lessons} open />}
     {missing > 0 && (
       <p class="pending">
@@ -50,36 +59,35 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
       </p>
     )}
   </section>
-  <BagrutQuestions questions={bagrut} title={`שאלות בגרות ב${topic.title}`} others={othersForTopic(topic.id)} />
+  <IdeaLink id={topic.id} />
+  {topic.id === 'complex-sequences' && (
+    <section class="patterns">
+      <h2>דפוסים שחוזרים בבגרויות</h2>
+      {COMPLEX_SEQ_PATTERNS.map((p) => (
+        <details><summary><Fragment set:html={renderMath(p.pattern)} /></summary><p set:html={renderMath(p.how)} /><p class="muted">הופיע ב: {p.exams.join('; ')}.</p></details>
+      ))}
+    </section>
+  )}
+  <BagrutQuestions questions={bagrut} title={`שאלות בגרות ב${topic.title}`} others={others} topic={topic.id} />
   <BagrutQuestions questions={using} title={`שאלות בנושאים אחרים שצריך בהן גם ${topic.title}`} collapsed />
   {videos.length > 0 && <details class="topic-videos"><summary>סרטונים בנושא ({videos.length})</summary><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></details>}
 </Base>
-<script>
-  import { linkTo, resumeIn, stateOf, type UnitInfo } from '../../lib/unit-state';
-  const box = document.getElementById('topic-resume')!;
-  const units: UnitInfo[] = JSON.parse(box.dataset.units!);
-  const r = resumeIn(units), a = box.querySelector('a')!;
-  if (r) {
-    a.href = linkTo(r); a.textContent = `להמשיך מאיפה שעצרתי: ${r.unit.title.replace(/\$/g, '')}`;
-    const done = units.filter((u) => stateOf(u).done).length;
-    if (done) box.querySelector('span')!.textContent = `${done} מתוך ${units.length} חלקים הושלמו.`;
-    box.hidden = false;
-  }
-</script>
 <style>
-  .topic-head { --plot-1: var(--ink); --plot-2: var(--ink); --plot-axis: var(--ink); --bg: var(--topic); display: grid; gap: .5rem 3rem; margin: -1.5rem calc(-1 * var(--gutter)) 2rem; padding: 1.5rem var(--gutter) 1.75rem; }
-  @media (max-width: 47.99rem) { .topic-head::before { inset-block: auto 0; height: 9rem; inset-inline: 45% 0; } }
+  .topic-head { --plot-1: var(--ink); --plot-2: var(--ink); --plot-axis: var(--ink); --bg: var(--topic); display: grid; gap: .5rem 3rem; margin: 0 calc(-1 * var(--gutter)) 0; padding: 1.5rem var(--gutter) 1.75rem; }
   .topic-head :global(.figure) { max-width: 8rem; }
   .topic-head .page-intro { color: inherit; margin-block: .75rem 1rem; }
-  .topic-head h1 { font-size: clamp(3.75rem, 2.5rem + 6vw, 8rem); }
+  .topic-head h1 { font-size: clamp(3.25rem, 2.3rem + 4vw, 6rem); }
+  @media (max-width: 47.99rem) { .fig, .topic-head::before { display: none; } }
   .facts { display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; margin: 0; }
   section { max-width: none; }
   section h2 { margin-bottom: .75rem; }
   .pending { margin-top: 1.25rem; padding: 1rem 1.25rem; background: var(--surface); border-radius: var(--radius); }
-  :global(html:not(.js)) .needs-js { display: none; }
-  #topic-resume { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+  .ways { display: flex; flex-wrap: wrap; gap: .5rem .75rem; margin: 1.25rem 0 2.5rem; }
+  .patterns { margin-top: 2.5rem; max-width: 48rem; }
+  .patterns details { border-top: 1px solid var(--line); padding-block: .75rem; }
+  .patterns summary { cursor: pointer; font-weight: 600; }
   .topic-videos { margin-top: 2.5rem; border-block: 1px solid var(--line); }
   .topic-videos summary { padding-block: .9rem; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 1.125rem; }
   .topic-videos[open] { padding-bottom: 1.5rem; }
-  @media (min-width: 48rem) { .topic-head { --worn-from: calc(100% - 20rem); grid-template-columns: 1fr 17rem; align-items: center; margin-inline: 0; margin-top: 0; padding: 2rem 2.5rem 2.25rem; border-radius: var(--radius); } .topic-head :global(.figure) { max-width: none; } }
+  @media (min-width: 48rem) { .topic-head { --worn-from: calc(100% - 20rem); grid-template-columns: 1fr 17rem; align-items: center; margin-inline: 0; margin-bottom: 1rem; padding: 1.25rem 2.5rem 1.5rem; border-radius: var(--radius); } .topic-head :global(.figure) { max-width: 11rem; margin-inline-start: auto; } }
 </style>

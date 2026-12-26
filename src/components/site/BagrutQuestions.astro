@@ -15,8 +15,10 @@ interface Props {
   unit?: string;
   /** Questions from other official papers (571, 581, 472, 482), listed after the 572 ones. */
   others?: OtherQuestion[];
+  /** On a topic page: the link at the bottom opens the exam questions of this topic. */
+  topic?: string;
 }
-const { questions, title = 'שאלות בגרות בנושא הזה', limit = 6, collapsed = false, unit, others = [] } = Astro.props;
+const { questions, title = 'שאלות בגרות בנושא הזה', limit = 6, collapsed = false, unit, others = [], topic } = Astro.props;
 const ordered = [...questions].sort((a, b) => Number(Boolean(BAGRUT_SOLUTIONS[b.id])) - Number(Boolean(BAGRUT_SOLUTIONS[a.id])));
 const visible = ordered.slice(0, limit);
 // A unit page shows a few and links to the rest on the exam map.
@@ -44,7 +46,7 @@ const more = unit ? [] : ordered.slice(limit);
             </ul>
           </details>
         )}
-        <p class="bagrut-foot"><a href={unit ? `/exam-map/?unit=${unit}#sittings` : '/exam-map/'}>{unit && questions.length > limit ? `כל ${questions.length} השאלות על הטכניקה הזאת` : 'למפת כל הבגרויות והטכניקות'}</a></p>
+        <p class="bagrut-foot"><a href={unit ? `/exam-map/?unit=${unit}#sittings` : topic ? `/exam-map/?topic=${topic}#sittings` : '/exam-map/'}>{unit && questions.length > limit ? `כל ${questions.length} השאלות על הטכניקה הזאת` : 'לכל השאלות מבגרויות לפי טכניקה'}</a></p>
       </div>
     </details>
   ) : (
@@ -66,7 +68,7 @@ const more = unit ? [] : ordered.slice(limit);
           </ul>
         </details>
       )}
-      <p class="bagrut-foot"><a href={unit ? `/exam-map/?unit=${unit}#sittings` : '/exam-map/'}>{unit && questions.length > limit ? `כל ${questions.length} השאלות על הטכניקה הזאת` : 'למפת כל הבגרויות והטכניקות'}</a></p>
+      <p class="bagrut-foot"><a href={unit ? `/exam-map/?unit=${unit}#sittings` : topic ? `/exam-map/?topic=${topic}#sittings` : '/exam-map/'}>{unit && questions.length > limit ? `כל ${questions.length} השאלות על הטכניקה הזאת` : 'לכל השאלות מבגרויות לפי טכניקה'}</a></p>
       {others.length > 0 && <OtherExams questions={others} title={title} unit={unit} limit={Math.max(2, limit - visible.length)} alone={false} />}
     </section>
   )

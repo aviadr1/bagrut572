@@ -142,7 +142,8 @@ const LIST = [...new Set(NODES.map((n) => n.chapterLabel))].map((label) => ({
 
 const RING_R = 45;
 const RING_C = +(2 * Math.PI * RING_R).toFixed(2);
-const DEFAULT_TOPIC: TopicId = 'complex-sequences';
+/** Before anything was studied the map opens on the first topic of the exam. */
+const DEFAULT_TOPIC: TopicId = TOPICS[0].id;
 const initialNode = NODES.find((n) => n.id === DEFAULT_TOPIC) ?? NODES[0];
 const initialLinks = EDGES.filter((e) => e.from === initialNode.id || e.to === initialNode.id).map((e) => {
   const otherId = e.from === initialNode.id ? e.to : e.from;
@@ -295,7 +296,7 @@ const initialLinks = EDGES.filter((e) => e.from === initialNode.id || e.to === i
       <div class="progress-box">
         <div class="progress-row">
           <span class="muted">התקדמות בנושא</span>
-          <strong class="num" id="dp-progress">0 מתוך {initialNode.units.length} חלקים</strong>
+          <strong class="num" id="dp-progress">0 מתוך {initialNode.units.length} יחידות</strong>
         </div>
         <div class="progress-bar" aria-hidden="true">
           <span class="progress-bar-fill" id="dp-bar" style="width: 0%"></span>
@@ -646,6 +647,7 @@ const initialLinks = EDGES.filter((e) => e.from === initialNode.id || e.to === i
 
 <script>
   import { getLessonsDone, getResults, onProgressChange } from '../lib/progress';
+  import { getLast } from '../lib/unit-state';
 
   interface NodeData {
     id: string;
@@ -760,7 +762,7 @@ const initialLinks = EDGES.filter((e) => e.from === initialNode.id || e.to === i
 
       const p = progressMap.get(node.id) ?? { done: 0, total: node.units.length, solvedEx: 0, pct: 0 };
       const exNote = p.solvedEx > 0 ? ` (${p.solvedEx} תרגילים נפתרו)` : '';
-      dpProgress.textContent = `${p.done} מתוך ${p.total} חלקים${exNote}`;
+      dpProgress.textContent = `${p.done} מתוך ${p.total} יחידות${exNote}`;
       dpBar.style.width = `${p.pct}%`;
 
       dpTopicLink.href = `/topics/${node.id}/`;
@@ -812,7 +814,7 @@ const initialLinks = EDGES.filter((e) => e.from === initialNode.id || e.to === i
       });
     }
 
-    const fromParam = new URLSearchParams(location.search).get('topic') || location.hash.slice(1);
+    const fromParam = new URLSearchParams(location.search).get('topic') || location.hash.slice(1) || (getLast()?.id.split('/')[0] ?? '');
     computeProgress();
     renderSelection(fromParam && nodeById.has(fromParam) ? fromParam : selectedId);
 

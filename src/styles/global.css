@@ -326,7 +326,8 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); width
 .units a[aria-current] { background: var(--accent-soft); }
 .units a[aria-current] .u-title { font-weight: 700; }
 
-.lesson-units { margin: 0 0 1.5rem; }
+.lesson-units { margin: 0 0 1.25rem; }
+.lesson-units > summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: .3rem .25rem .6rem; }
 @media (min-width: 48rem) { .lesson-units .units { columns: 2; column-gap: 2rem; } .lesson-units .units li { break-inside: avoid; } .lesson-units .units li::before { display: none; } }
 
 /* sentences set by other components in the display face read better in the text face */

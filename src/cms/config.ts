@@ -54,11 +54,11 @@ import Steps from '~/components/lesson/Steps.astro';
 `;
 
 const lessonFields: Field[] = [
-  { name: 'title', label: 'כותרת', widget: 'string', hint: 'בתת־שיעור: שם הטכניקה, למשל "מציאת המנה משני איברים"' },
+  { name: 'title', label: 'כותרת', widget: 'string', hint: 'ביחידה: שם הטכניקה, למשל "מציאת המנה משני איברים"' },
   { name: 'summary', label: 'תקציר', widget: 'text' },
-  { name: 'minutes', label: 'משך בדקות', widget: 'number', value_type: 'int', min: 1, default: 8, hint: 'בתת־שיעור: עד 8 דקות' },
-  { name: 'level', label: 'רמה (רק בתת־שיעור)', widget: 'number', value_type: 'int', min: 1, max: 4, required: false, hint: '1 חימום, 2 רגיל, 3 מאתגר, 4 בגרות. בשיעור הראשי משאירים ריק.' },
-  { name: 'technique', label: 'טכניקה (רק בתת־שיעור)', widget: 'string', required: false, hint: 'הטכניקה האחת שנלמדת. בשיעור הראשי משאירים ריק.' },
+  { name: 'minutes', label: 'משך בדקות', widget: 'number', value_type: 'int', min: 1, default: 8, hint: 'ביחידה: עד 8 דקות' },
+  { name: 'level', label: 'רמה (רק ביחידה)', widget: 'number', value_type: 'int', min: 1, max: 4, required: false, hint: '1 חימום, 2 רגיל, 3 מאתגר, 4 בגרות. בשיעור הראשי משאירים ריק.' },
+  { name: 'technique', label: 'טכניקה (רק ביחידה)', widget: 'string', required: false, hint: 'הטכניקה האחת שנלמדת. בשיעור הראשי משאירים ריק.' },
   { name: 'goals', label: 'מטרות', widget: 'list', required: false, field: { name: 'goal', label: 'מטרה', widget: 'string' } },
   { name: 'body', label: 'תוכן', widget: 'richtext', format: 'mdx', math: true, modes: ['rich_text', 'raw'], default: UNIT_TEMPLATE },
 ];
@@ -79,7 +79,7 @@ export function cmsConfig(titles: Record<string, string>): CmsConfig {
     collections: [
       // One collection per topic. Files at the top are lesson overviews; the folder of a lesson holds its units.
       ...TOPICS.map((t) => ({
-        name: `lessons-${t.id}`, label: t.title, label_singular: 'תת־שיעור', icon: 'menu_book',
+        name: `lessons-${t.id}`, label: t.title, label_singular: 'יחידה', icon: 'menu_book',
         folder: `src/content/lessons/${t.id}`, extension: 'mdx' as const, format: 'yaml-frontmatter' as const,
         nested: { depth: 2, subfolders: false },
         meta: { path: {} },

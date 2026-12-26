@@ -35,16 +35,16 @@ const toc = split ? [] : [
       <p class="summary" set:html={renderMath(lesson.data.summary)} />
       <p class="lesson-meta">
         <span>שיעור {topic.lessons.indexOf(lesson.id) + 1} מתוך {topic.lessons.length}</span>
-        {split && <span>{units.length === 1 ? 'חלק אחד' : `${units.length} חלקים קצרים`}</span>}
+        {split && <span>{units.length === 1 ? 'יחידה אחת' : `${units.length} יחידות`}</span>}
         <span>כ־{minutes} דקות</span>
       </p>
-      {split && <p class="resume"><a class="btn btn-primary" id="resume" href={`/lessons/${units[0].id}/`} data-units={JSON.stringify(units.map(unitInfo))}>להתחיל בחלק הראשון</a> <span class="muted" id="resume-note"></span></p>}
+      {split && <p class="resume"><a class="btn btn-primary" id="resume" href={`/lessons/${units[0].id}/`} data-units={JSON.stringify(units.map(unitInfo))}>להתחיל ביחידה הראשונה</a> <span class="muted" id="resume-note"></span></p>}
     </header>
     {!split && lesson.data.goals.length > 0 && <section class="goals"><h2>מה נדע בסוף השיעור</h2><ul>{lesson.data.goals.map((g) => <li set:html={renderMath(g)} />)}</ul></section>}
     {toc.length > 1 && <details class="toc toc-inline"><summary>תוכן השיעור</summary><Toc items={toc} /></details>}
     <div class="prose"><slot /></div>
     <IdeaLink id={lesson.id} />
-    {split && <section class="lesson-section" id="units"><h2>חלקי השיעור, מהקל לקשה</h2><UnitList units={units} full /></section>}
+    {split && <section class="lesson-section" id="units"><h2>יחידות השיעור, מהקל לקשה</h2><UnitList units={units} full /></section>}
     {test.length > 0 && <section class="lesson-section" id="test"><h2>מבחן על כל השיעור</h2><LessonTest client:visible lessonId={lesson.id} title={lesson.data.title} exercises={test} unitTitles={Object.fromEntries(units.map((u) => [u.id, u.data.title]))} /></section>}
     <BagrutQuestions questions={bagrut} title="שאלות בגרות על השיעור הזה" limit={5} others={othersForLesson(lesson.id)} />
     {split ? (
@@ -73,8 +73,8 @@ const toc = split ? [] : [
     const update = () => {
       const done = units.filter((u) => stateOf(u).done).length, r = resumeIn(units);
       if (r) { resume.href = linkTo(r); resume.textContent = `להמשיך מאיפה שעצרתי: ${r.unit.title.replace(/\$/g, '')}`; }
-      else if (done === units.length) resume.textContent = 'לחזור על החלק הראשון';
-      document.getElementById('resume-note')!.textContent = done ? `השלמתם ${done} מתוך ${units.length} חלקים.` : '';
+      else if (done === units.length) resume.textContent = 'לחזור על היחידה הראשונה';
+      document.getElementById('resume-note')!.textContent = done ? `השלמתם ${done} מתוך ${units.length} יחידות.` : '';
     };
     update();
     onProgressChange(update);

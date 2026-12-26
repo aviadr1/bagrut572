@@ -1,42 +1,42 @@
 ---
-/** First screen: the shell of all units, with the chosen one written out beside it. The full list of links is further down the page. */
+/** The spiral of one topic: every chamber is a unit, and the chosen one is written out beside it. The full list of links is further down the page. */
 import type { UnitInfo } from '../../lib/unit-state';
 import { LEVEL_NAMES } from '../../lib/units';
-export interface MapUnit extends UnitInfo { topic: string; topicTitle: string; n: number; of: number; level?: number; minutes: number }
-interface Props { units: MapUnit[] }
-const { units } = Astro.props;
+import { plainMath as plain } from '../../lib/plain-math';
+/** `n` of `of`: place of the unit in its lesson. */
+export interface MapUnit extends UnitInfo { lesson: string; lessonNo: number; n: number; of: number; level?: number; minutes: number }
+interface Props { topic: string; units: MapUnit[] }
+const { topic, units } = Astro.props;
 const first = units[0];
-const plain = (s: string) => s.replace(/\$/g, '');
 ---
-<section class="stage" id="stage" data-topic={first.topic} aria-label="המפה">
+<section class="stage" id="stage" aria-label="היחידות בנושא">
   <canvas aria-hidden="true"></canvas>
   <div class="stage-text">
-    <h1>מתמטיקה 5 יחידות, שאלון 572</h1>
     <div class="mission" aria-live="polite">
-      <a class="tag plate" id="m-topic" href={`/topics/${first.topic}/`}>{first.topicTitle}, {first.n} מתוך {first.of}</a>
+      <p class="tag plate" id="m-lesson">שיעור {first.lessonNo}: {plain(first.lesson)}</p>
       <p class="m-title" id="m-title">{plain(first.title)}</p>
-      <p class="m-meta" id="m-meta">{first.level && `${LEVEL_NAMES[first.level]}, `}{first.minutes} דקות</p>
+      <p class="m-meta" id="m-meta">יחידה {first.n} מתוך {first.of}, {first.level && `${LEVEL_NAMES[first.level]}, `}{first.minutes} דקות</p>
     </div>
     <div class="m-go">
       <a class="btn btn-primary btn-big" id="m-go" href={`/lessons/${first.id}/`}>להתחיל</a>
-      <button class="btn btn-big m-step" type="button" id="m-prev" aria-label="החלק הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l9 8-9 8z" /></svg></button>
-      <button class="btn btn-big m-step" type="button" id="m-next" aria-label="החלק הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l-9 8 9 8z" /></svg></button>
+      <button class="btn btn-big m-step" type="button" id="m-prev" aria-label="היחידה הקודמת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l9 8-9 8z" /></svg></button>
+      <button class="btn btn-big m-step" type="button" id="m-next" aria-label="היחידה הבאה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l-9 8 9 8z" /></svg></button>
     </div>
-    <p class="m-how">כל לוח הוא טכניקה אחת, מהקל אל הבגרות שבמרכז. הסדר הוא המלצה, והכול פתוח.</p>
   </div>
-  <script is:inline type="application/json" id="map-data" set:html={JSON.stringify(units.map((u) => ({ ...u, title: plain(u.title), levelName: u.level ? LEVEL_NAMES[u.level] : '' }))).replace(/</g, '\\u003c')} />
+  <script is:inline type="application/json" id="map-data" data-topic-id={topic} set:html={JSON.stringify(units.map((u) => ({ ...u, title: plain(u.title), lesson: plain(u.lesson), levelName: u.level ? LEVEL_NAMES[u.level] : '' }))).replace(/</g, '\\u003c')} />
 </section>
 <script>
   import { Shell, type Theme } from '../../lib/shell';
   import { getLast, linkTo, resumeIn, stateOf, type UnitInfo } from '../../lib/unit-state';
   import { onProgressChange } from '../../lib/progress';
-  type U = UnitInfo & { topic: string; topicTitle: string; n: number; of: number; levelName: string; minutes: number };
-  const units: U[] = JSON.parse(document.getElementById('map-data')!.textContent!);
+  type U = UnitInfo & { lesson: string; lessonNo: number; n: number; of: number; levelName: string; minutes: number };
+  const data = document.getElementById('map-data')!, topic = data.dataset.topicId!;
+  const units: U[] = JSON.parse(data.textContent!);
   const stage = document.getElementById('stage')!, cv = stage.querySelector('canvas')!;
   const $ = (id: string) => document.getElementById(id)!;
   const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const theme = (): Theme => ({ bg: css('--hero'), ink: css('--ink'), bone: css('--bone'), fg: css('--fg'), light: document.documentElement.dataset.theme === 'light' });
-  const plates = () => units.map((u) => ({ color: css(`--t-${u.topic}`), label: String(u.n), done: stateOf(u).done, near: u.topic === units[now].topic }));
+  const theme = (): Theme => ({ bg: css('--surface'), ink: css('--ink'), bone: css('--bone'), fg: css('--fg'), light: document.documentElement.dataset.theme === 'light' });
+  const plates = () => units.map((u) => ({ color: css(`--t-${topic}`), label: String(u.n), done: stateOf(u).done, near: u.lessonNo === units[now].lessonNo }));
 
   const resume = resumeIn(units);
   let now = Math.max(0, units.findIndex((u) => u.id === (resume?.unit.id ?? '')));
@@ -46,16 +46,14 @@ const plain = (s: string) => s.replace(/\$/g, '');
   function choose(i: number, move = true) {
     now = Math.max(0, Math.min(units.length - 1, i));
     const u = units[now], s = stateOf(u), isLast = getLast()?.id === u.id;
-    stage.dataset.topic = u.topic;
-    $('m-topic').textContent = `${u.topicTitle}, ${u.n} מתוך ${u.of}`;
-    ($('m-topic') as HTMLAnchorElement).href = `/topics/${u.topic}/`;
+    $('m-lesson').textContent = `שיעור ${u.lessonNo}: ${u.lesson}`;
     $('m-title').textContent = u.title;
-    $('m-meta').textContent = [u.levelName, `${u.minutes} דקות`, s.learned || s.read ? 'נקרא' : '', s.solved ? `תרגול ${s.solved} מתוך ${s.practice}` : '', s.score !== null ? `ציון ${s.score}` : ''].filter(Boolean).join(', ');
+    $('m-meta').textContent = [`יחידה ${u.n} מתוך ${u.of}`, u.levelName, `${u.minutes} דקות`, s.learned || s.read ? 'נקרא' : '', s.solved ? `תרגול ${s.solved} מתוך ${s.practice}` : '', s.score !== null ? `ציון ${s.score}` : ''].filter(Boolean).join(', ');
     ($('m-go') as HTMLAnchorElement).href = resume?.unit.id === u.id ? linkTo(resume) : `/lessons/${u.id}/`;
     $('m-go').textContent = s.done ? 'לחזור על זה' : s.started || isLast ? 'להמשיך' : 'להתחיל';
     ($('m-prev') as HTMLButtonElement).disabled = now === 0;
     ($('m-next') as HTMLButtonElement).disabled = now === units.length - 1;
-    shell.plates.forEach((p, k) => (p.near = units[k].topic === u.topic));
+    shell.plates.forEach((p, k) => (p.near = units[k].lessonNo === u.lessonNo));
     if (move) shell.go(now);
   }
   choose(now, false);
@@ -92,27 +90,23 @@ const plain = (s: string) => s.replace(/\$/g, '');
   cv.addEventListener('pointercancel', end);
 </script>
 <style>
-  .stage { position: relative; background: var(--hero); overflow: hidden; }
-  canvas { display: block; width: 100%; height: 38svh; min-height: 16rem; touch-action: pan-y; cursor: grab; user-select: none; }
+  .stage { position: relative; background: var(--surface); overflow: hidden; border-radius: var(--radius); }
+  canvas { display: block; width: 100%; height: 15rem; touch-action: pan-y; cursor: grab; user-select: none; }
   canvas:active { cursor: grabbing; }
-  .stage-text { position: relative; padding: .25rem var(--gutter) 1.75rem; }
-  h1 { font-size: 1.5rem; line-height: 1; margin-bottom: .75rem; }
-  .mission { min-height: 9.75rem; }
-  .m-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 1.9rem + 5.2vw, 6.25rem); line-height: .86; margin: .6rem 0 .5rem; text-wrap: balance; }
+  .stage-text { position: relative; padding: .75rem 1rem 1.25rem; }
+  .mission { min-height: 8.5rem; }
+  .tag { margin: 0; }
+  .m-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.25rem, 1.6rem + 2.8vw, 4rem); line-height: .9; margin: .5rem 0 .4rem; text-wrap: balance; }
   .m-meta { margin: 0; font-weight: 600; }
-  .m-go { display: flex; gap: .6rem; margin-top: .9rem; }
+  .m-go { display: flex; gap: .6rem; margin-top: .8rem; }
   .m-step { padding-inline: 0; width: 3.75rem; }
   .m-step svg { width: 1.6rem; fill: currentColor; }
-  .m-how { margin: 1.25rem 0 0; max-width: 34rem; }
-  :global([data-theme='light']) .m-step { background: #fff; }
-  :global([data-theme='light']) .stage .tag { background: var(--ink); color: var(--topic); }
+  @media (max-width: 47.99rem) { .stage { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; } .stage-text { padding-inline: var(--gutter); } }
   @media (min-width: 62rem) {
-    .stage { height: calc(100svh - 3.75rem); min-height: 36rem; max-height: 58rem; }
+    .stage { height: 25rem; }
     canvas { position: absolute; inset: 0; height: 100%; }
-    .stage-text { pointer-events: none; height: 100%; width: 47%; max-width: 40rem; margin-inline-start: max(0px, calc((100vw - var(--page)) / 2 - var(--gutter))); display: flex; flex-direction: column; justify-content: center; }
+    .stage-text { pointer-events: none; height: 100%; width: 50%; padding: 1.5rem 2rem; display: flex; flex-direction: column; justify-content: center; }
     .stage-text :is(a, button) { pointer-events: auto; }
-    h1 { font-size: 2rem; margin-bottom: 1.75rem; }
-    .mission { min-height: 15rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; }
-    .m-title { font-size: clamp(4rem, 6vw, 7rem); }
+    .mission { min-height: 13rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; }
   }
 </style>

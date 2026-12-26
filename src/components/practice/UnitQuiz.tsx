@@ -18,7 +18,7 @@ export default function UnitQuiz({ unitId, exercises, next }: { unitId: string; 
         return <>
           <p>{passed ? 'שווה לעבור על מה שהתפספס:' : 'לפני מבחן חוזר, חזרו על הנושאים האלה:'}</p>
           <ul>{missed.map((o) => <li key={o.exercise.id}>{o.exercise.title}</li>)}</ul>
-          {!passed && <p>קראו שוב את <a href="#read">הדוגמאות בחלק הזה</a>, ופתרו <a href="#practice">עוד תרגיל אחד או שניים</a>.</p>}
+          {!passed && <p>קראו שוב את <a href="#read">הדוגמאות ביחידה הזאת</a>, ופתרו <a href="#practice">עוד תרגיל אחד או שניים</a>.</p>}
         </>;
       }}
     />

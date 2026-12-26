@@ -99,7 +99,7 @@ const DEFAULT_PLAN: SavedPlan = {
   examDate: '',
   startDate: '',
   settled: [],
-  topics: ['complex', 'complex-sequences', 'exp-log'],
+  topics: [],
   includeSequencesBg: true,
   showAllUnits: false,
   checked: {},

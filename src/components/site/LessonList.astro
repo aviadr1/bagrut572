@@ -13,7 +13,7 @@ const rows = lessons.map((l) => {
   const units = unitsOf(all, l.id);
   return { l, units, minutes: units.length ? units.reduce((s, u) => s + u.data.minutes, 0) : l.data.minutes };
 });
-const count = (n: number) => (n === 1 ? 'חלק אחד' : `${n} חלקים`);
+const count = (n: number) => (n === 1 ? 'יחידה אחת' : `${n} יחידות`);
 ---
 <ol class="lesson-list">
   {rows.map(({ l, units, minutes }, i) => (
@@ -22,19 +22,26 @@ const count = (n: number) => (n === 1 ? 'חלק אחד' : `${n} חלקים`);
         <span class="n">{i + 1}</span><span class="t" set:html={renderMath(l.data.title)} /><span class="m">{units.length ? count(units.length) : `${minutes} דק׳`}</span>
         {open && <span class="s" set:html={renderMath(l.data.summary)} />}
       </a>
-      {open && units.length > 0 && <div class="lesson-units"><UnitList units={units} /></div>}
+      {open && units.length > 0 && <details class="lesson-units" open={i === 0}><summary>היחידות בשיעור</summary><UnitList units={units} /></details>}
     </li>
   ))}
 </ol>
 <script>
   import { isLessonDone, onProgressChange } from '../../lib/progress';
-  import { stateOf, type UnitInfo } from '../../lib/unit-state';
+  import { getLast, stateOf, type UnitInfo } from '../../lib/unit-state';
   const show = () => document.querySelectorAll<HTMLElement>('[data-lesson]').forEach((li) => {
     const units: UnitInfo[] = JSON.parse(li.dataset.units!);
     const states = units.map(stateOf), done = states.filter((s) => s.done).length;
     li.classList.toggle('is-done', units.length ? done === units.length : isLessonDone(li.dataset.lesson!));
-    if (states.some((s) => s.started)) li.querySelector('.m')!.textContent = done === units.length ? 'הושלם' : `${done} מתוך ${units.length} חלקים`;
+    if (states.some((s) => s.started)) li.querySelector('.m')!.textContent = done === units.length ? 'הושלם' : `${done} מתוך ${units.length} יחידות`;
   });
   show();
+  // Wide screens have room for all units. On a phone only the lesson the student is in stays open.
+  const folds = [...document.querySelectorAll<HTMLDetailsElement>('details.lesson-units')];
+  if (matchMedia('(min-width: 62rem)').matches) folds.forEach((d) => (d.open = true));
+  else {
+    const last = getLast()?.id, on = folds.find((d) => last?.startsWith(`${d.closest<HTMLElement>('[data-lesson]')!.dataset.lesson}/`));
+    if (on) folds.forEach((d) => (d.open = d === on));
+  }
   onProgressChange(show);
 </script>

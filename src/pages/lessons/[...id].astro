@@ -32,7 +32,7 @@ const crumbs = [{ href: `/topics/${topic.id}/`, label: topic.title }, ...(isUnit
 const what = (id: string, which: string) => {
   const place = topicOf(id).id === topic.id ? '' : ` ב${topicOf(id).title}`;
   if (id === lessonId) return 'חזרה לעמוד השיעור';
-  return lessonIdOf(id) === lessonId ? `החלק ${which}` : `השיעור ${which}${place}`;
+  return lessonIdOf(id) === lessonId ? `היחידה ${which === 'הבא' ? 'הבאה' : 'הקודמת'}` : `השיעור ${which}${place}`;
 };
 // The pager steps through units inside a lesson, and through lessons outside it.
 const prevEntry = isUnit ? prev : entries.find((l) => l.id === ALL_LESSONS[ALL_LESSONS.indexOf(lessonId) - 1]);

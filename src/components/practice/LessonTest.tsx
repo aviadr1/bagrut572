@@ -22,7 +22,7 @@ export default function LessonTest({ lessonId, title, exercises, unitTitles = {}
       scoreId={lessonId}
       count={count}
       questions={() => drawTest(exercises)}
-      intro={<p>{count} שאלות מכל חלקי השיעור „{title}”, מהקל לקשה, בלי רמזים. בכל פעם נבחרות שאלות אחרות. {ruleText(allowedMistakes(count))}</p>}
+      intro={<p>{count} שאלות מכל יחידות השיעור „{title}”, מהקל לקשה, בלי רמזים. בכל פעם נבחרות שאלות אחרות. {ruleText(allowedMistakes(count))}</p>}
       summary={(outcomes) => {
         const units = byUnit(outcomes.map((o) => o.exercise), outcomes.map((o) => o.correct));
         const weak = units.filter((u) => percent(u.right, u.total) < PASS_MARK);

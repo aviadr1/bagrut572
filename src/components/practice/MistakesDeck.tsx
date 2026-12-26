@@ -49,7 +49,7 @@ function writeMistakesStore(store: MistakesStore): void {
   }
 }
 
-const WARMUP_TOPICS: TopicId[] = ['sequences', 'complex', 'exp-log'];
+const WARMUP_TOPICS: TopicId[] = ['analytic', 'complex', 'exp-log'];
 
 function pickWarmupExercises(): Exercise[] {
   const picked: Exercise[] = [];

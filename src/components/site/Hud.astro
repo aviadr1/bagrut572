@@ -24,7 +24,7 @@
     game.onGameChange(show);
     if (quiet) return;
 
-    const WHY: Record<string, string> = { solved: 'נכון', fixed: 'הטעות תוקנה', read: 'נקרא', quiz: 'שיפור במבחן', guided: 'השיעור הושלם' };
+    const WHY: Record<string, string> = { solved: 'נכון', fixed: 'הטעות תוקנה', read: 'נקרא', quiz: 'שיפור במבחן', guided: 'הלימוד הושלם' };
     let timer = 0, sum = 0;
     /** Put the plate in the lowest free band of the screen: never over a control, the answer line or a formula. False when there is none. */
     const place = () => {

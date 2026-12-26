@@ -33,7 +33,7 @@ export default function Guided({ unit, goal, minutes, count, next }: GuidedProps
         <button type="button" className="btn btn-primary" disabled={!saved || state === 'loading'} onClick={start}>
           {state === 'loading' ? 'טוען…' : middle ? `ממשיכים מצעד ${saved.at + 1}` : saved?.done ? 'עוד פעם' : 'מתחילים'}
         </button>
-        {saved?.done && <span className="gl-done">סיימתם את החלק הזה</span>}
+        {saved?.done && <span className="gl-done">סיימתם את היחידה הזאת</span>}
       </div>
       <p role="status" className="gl-status">{state === 'failed' ? 'הטעינה נכשלה. בדקו את החיבור ונסו שוב.' : ''}</p>
       <noscript><p>כדי ללמוד כאן צריך להפעיל JavaScript. ההסבר והדוגמאות נמצאים בהמשך העמוד.</p></noscript>

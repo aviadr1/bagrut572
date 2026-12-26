@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import type { Exercise, Video } from '../../data/types';
 import { renderMath } from '../MathText';
 import { LEVEL_NAMES } from '../../lib/units';
+import { plainMath } from '../../lib/plain-math';
 import { unitInfo } from '../../lib/unit-info';
 import Level from '../site/Level.astro';
 import UnitList from '../site/UnitList.astro';
@@ -37,12 +38,12 @@ const steps = [
   { id: 'quiz', name: 'להיבחן', next: 'למבחן הקצר', on: quiz.length > 0 },
 ];
 const following = (id: string) => steps.slice(steps.findIndex((s) => s.id === id) + 1).find((s) => s.on);
-const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}` : `לשיעור הבא: ${after.title}`);
+const nextLabel = after && (after.sameLesson ? `ליחידה הבאה: ${after.title}` : `לשיעור הבא: ${after.title}`);
 ---
 <div class="unit-page" data-at={guided ? 'learn' : 'read'} data-unit-page={JSON.stringify(unitInfo(unit))}>
   <div class="unit-main">
     <header class="unit-head">
-      <a class="tag plate" href={`/lessons/${lesson.id}/`}>{lesson.data.title}, {index + 1} מתוך {units.length}</a>
+      <a class="tag plate" href={`/lessons/${lesson.id}/`}>{plainMath(lesson.data.title)}, יחידה {index + 1} מתוך {units.length}</a>
       <h1 set:html={renderMath(unit.data.title)} />
       <p class="summary" set:html={renderMath(unit.data.summary)} />
       <p class="lesson-meta">
@@ -69,13 +70,13 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
     )}
     <section class:list={['panel', !guided && 'is-active']} id="read" aria-label="לקרוא">
       <Why unit={unit.id} />
-      {unit.data.goals.length > 0 && <div class="unit-goals"><strong>בסוף החלק הזה תדעו:</strong><ul>{unit.data.goals.map((g) => <li set:html={renderMath(g)} />)}</ul></div>}
+      {unit.data.goals.length > 0 && <div class="unit-goals"><strong>בסוף היחידה הזאת תדעו:</strong><ul>{unit.data.goals.map((g) => <li set:html={renderMath(g)} />)}</ul></div>}
       <div class="prose"><slot /></div>
       <p class="onward">
         <a class="btn btn-primary" data-read href={following('read') ? `#${following('read')!.id}` : after ? `/lessons/${after.id}/` : `/lessons/${lesson.id}/`}>
           קראתי, {following('read')?.next ?? nextLabel ?? 'חזרה לשיעור'}
         </a>
-        {!videos.length && following('read') && <span class="muted">עדיין אין סרטון לחלק הזה.</span>}
+        {!videos.length && following('read') && <span class="muted">עדיין אין סרטון ליחידה הזאת.</span>}
       </p>
     </section>
 

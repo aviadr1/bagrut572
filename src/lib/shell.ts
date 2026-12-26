@@ -1,5 +1,5 @@
 /**
- * The map of the site: a shell whose chambers are the units, in study order.
+ * The map of a topic: a shell whose chambers are its units, in study order.
  * Chamber k lies between terms k and k+1 of a_n = z q^n and the same terms one full turn later, so all chambers are
  * similar, and moving one unit forward is exactly one multiplication of the whole picture by 1/q.
  */

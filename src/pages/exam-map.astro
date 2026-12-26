@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { renderMath } from '../components/MathText';
 import { TOPICS } from '../data/curriculum';
-import { COMPLEX_SEQ_PATTERNS, EXAM_MAP } from '../data/exam-map';
+import { EXAM_MAP } from '../data/exam-map';
 import { BAGRUT_LINKS, solutionForSitting } from '../lib/bagrut-links';
 import { BAGRUT_SOLUTIONS } from '../data/bagrut-solutions';
 
@@ -64,6 +64,10 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
   <h2 id="sittings">כל המועדים</h2>
   <p class="muted">הקישור לשאלה פותח את השאלון בעמוד הנכון. התשובות של משרד החינוך הן סופיות, בלי דרך. שאלון 582 של 2023 עד 2026 כולל אותן חמש שאלות כמו 572 באותו מועד.</p>
   <div class="tools" hidden>
+    <div class="filters" role="group" aria-label="נושא">
+      <button class="chip" type="button" data-only="" aria-pressed="true">כל הנושאים</button>
+      {topics.map((t) => <button class="chip" type="button" data-only={t.id} aria-pressed="false">{t.title}</button>)}
+    </div>
     <div class="field"><label for="q">חיפוש טכניקה</label><input id="q" type="search" placeholder="למשל: מישור, קיצון" autocomplete="off" /></div>
     <div class="filters" role="group" aria-label="חיפושים נפוצים">{words.map(({ w, n }) => <button class="chip" type="button" data-word={w} aria-pressed="false">{show(w)} <span class="num">{n}</span></button>)}</div>
     <div class="filters" role="group" aria-label="שאלון">
@@ -124,14 +128,6 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
   </details>
   ))}
   <p id="none" class="card" hidden>לא נמצאו שאלות. נסו מילה אחרת.</p>
-
-  <section class="patterns">
-    <h2>סדרה הנדסית של מספרים מרוכבים</h2>
-    <p>הנושא הזה חוזר בכמה דפוסים קבועים.</p>
-    {COMPLEX_SEQ_PATTERNS.map((p) => (
-      <details><summary><Fragment set:html={renderMath(p.pattern)} /></summary><p set:html={renderMath(p.how)} /><p class="muted">הופיע ב: {p.exams.join('; ')}.</p></details>
-    ))}
-  </section>
 </Base>
 <style>
   h2 { margin-top: 2.75rem; }
@@ -167,9 +163,6 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
   .map li { margin: 0 0 .15rem; }
   .map :global(li.hit) { background: var(--warn-soft); font-weight: 600; }
   .map :global(td.dim) { opacity: .45; }
-  .patterns { max-width: 48rem; }
-  .patterns details { border-top: 1px solid var(--line); padding-block: .75rem; }
-  .patterns summary { cursor: pointer; font-weight: 600; }
   @media (max-width: 40rem) { .bar, .freq thead td { display: none; } .freq th, .freq td { padding-inline: .35rem; } }
   @media (max-width: 60rem) {
     .map thead { display: none; }
@@ -184,6 +177,7 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
 <script>
   const input = document.getElementById('q') as HTMLInputElement;
   const words = [...document.querySelectorAll<HTMLButtonElement>('[data-word]')];
+  const picks = [...document.querySelectorAll<HTMLButtonElement>('[data-only]')];
   const codes = [...document.querySelectorAll<HTMLButtonElement>('button[data-code]')];
   const rows = [...document.querySelectorAll<HTMLElement>('.map tr[data-code]')];
   const groups = [...document.querySelectorAll<HTMLDetailsElement>('[data-group]')].map((el) => ({ el, open: el.open }));
@@ -231,6 +225,7 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
       if (narrow) g.el.open = true; else if (searching) g.el.open = g.open;
     });
     searching = narrow;
+    picks.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.only === topic)));
     words.forEach((w) => w.setAttribute('aria-pressed', String(w.dataset.word!.toLowerCase() === q)));
     document.getElementById('count')!.textContent = narrow ? `${questions} שאלות ב־${papers} מועדים` : `${papers} מועדים`;
     document.getElementById('none')!.hidden = papers > 0;
@@ -238,13 +233,16 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
   input.addEventListener('input', apply);
   words.forEach((w) => w.addEventListener('click', () => { input.value = w.getAttribute('aria-pressed') === 'true' ? '' : w.dataset.word!; apply(); }));
   codes.forEach((c) => c.addEventListener('click', () => { code = c.dataset.code!; codes.forEach((x) => x.setAttribute('aria-pressed', String(x === c))); apply(); }));
-  if (unit || topic) {
-    const cell = (el: Element) => el.closest<HTMLElement>('[data-q]')!;
-    const name = unit
-      ? [...document.querySelectorAll('.teach a')].find((a) => a.getAttribute('href') === `/lessons/${unit}/`)
-      : [...document.querySelectorAll('.topic a')].find((a) => cell(a).dataset.topicId === topic);
-    if (name) { only.querySelector('strong')!.innerHTML = name.innerHTML; only.hidden = false; } else unit = topic = '';
+  if (topic && !picks.some((p) => p.dataset.only === topic)) topic = '';
+  if (unit) {
+    const name = [...document.querySelectorAll('.teach a')].find((a) => a.getAttribute('href') === `/lessons/${unit}/`);
+    if (name) { only.querySelector('strong')!.innerHTML = name.innerHTML; only.hidden = false; } else unit = '';
   }
+  picks.forEach((p) => p.addEventListener('click', () => {
+    topic = p.dataset.only!; unit = ''; only.hidden = true;
+    history.replaceState(null, '', location.pathname + (topic ? `?topic=${topic}` : ''));
+    apply();
+  }));
   only.querySelector('button')!.addEventListener('click', () => {
     unit = topic = ''; only.hidden = true; history.replaceState(null, '', location.pathname); apply(); input.focus();
   });
