@@ -1,0 +1,81 @@
+---
+title: "שילוב: חזקות, צמוד ומשולשים"
+summary: "שאלות שבהן החזקה היא רק שלב: משוואות עם $z^n$ ו־$\\overline z$, וצורות שקודקודיהן חזקות."
+minutes: 8
+level: 4
+technique: "מעבר לקוטבית של ביטוי שלם והשוואת מודולים וזוויות"
+goals:
+  - "לפתור משוואה עם חזקה וצמוד יחד"
+  - "לנתח משולש שקודקודיו $0,\\ z,\\ z^2$"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשבביטוי יש כמה סוגי פעולות על אותו $z$: חזקה, צמוד, הופכי.
+
+## הרעיון
+
+כל אחת מהפעולות פשוטה בקוטבית, ולכן הביטוי כולו הופך למספר קוטבי אחד:
+
+$$
+\begin{aligned}
+&z^n\to r^n,\ n\theta\qquad\overline z\to r,\ -\theta\\[4pt]
+&\tfrac1z\to\tfrac1r,\ -\theta
+\end{aligned}
+$$
+
+<Plot x={[-2.6, 2.4]} y={[-0.6, 3.9]} width={300} alt="משולש שקודקודיו הראשית, z ו־z בריבוע" caption="המשולש 0, z, z². הזווית בראשית היא שוב הארגומנט של z."
+  segments={[{ from: [0, 0], to: [1, 1.732], color: 1 }, { from: [0, 0], to: [-2, 3.464], color: 2 }, { from: [1, 1.732], to: [-2, 3.464], color: 3, dash: true }]}
+  dots={[{ at: [1, 1.732], label: 'z', dx: 14 }, { at: [-2, 3.464], label: 'z²', dx: 4, dy: -12 }]} />
+
+## השיטה
+
+<Steps>
+1. מציבים $z=r\,\text{cis}\,\theta$ בכל מקום ומאחדים למספר אחד.
+2. משווים מודולים ומקבלים את $r$.
+3. משווים זוויות **עם** $+360^\circ k$ ומקבלים את $\theta$.
+4. בוחרים לפי הרביע או התחום הנתון.
+</Steps>
+
+## דוגמאות
+
+<Example title="חזקה כפול צמוד">
+מצאו את כל המספרים $z\ne0$ המקיימים $z^4\,\overline z=32\,i$.
+
+<Reveal>
+$z^4\overline z=r^5\,\text{cis}\,3\theta$, ולכן $r=2$ ו־$3\theta=90^\circ+360^\circ k$.
+
+$\theta=30^\circ,150^\circ,270^\circ$:
+
+$$
+\begin{aligned}
+z&=\sqrt3+i,\qquad-\sqrt3+i\\[4pt]
+&-2i
+\end{aligned}
+$$
+</Reveal>
+</Example>
+
+<Example title="המשולש 0, z, z²">
+$|z|=2$ ו־$\arg z=60^\circ$. הראו שהזווית בקודקוד $z$ ישרה.
+
+<Reveal>
+$|z|=2$, $|z^2|=4$, והזווית בראשית היא $120^\circ-60^\circ=60^\circ$. לפי משפט הקוסינוסים
+
+$$
+\begin{aligned}
+|z^2-z|^2&=4+16-16\cdot\tfrac12\\[4pt]
+&=12
+\end{aligned}
+$$
+
+$4+12=16$, ולכן לפי המשפט ההפוך לפיתגורס הזווית שמול הצלע $4$ ישרה, והיא בקודקוד $z$.
+</Reveal>
+</Example>
+
+<Mistake>
+להשתמש בדה־מואבר על סכום. אין נוסחה ל־$(\text{cis}\,\alpha+\text{cis}\,\beta)^n$. קודם מאחדים את הסכום [להצגה קוטבית אחת](/lessons/complex/03-polar-form/08-combined/), ורק אז מעלים בחזקה.
+</Mistake>

@@ -1,0 +1,67 @@
+---
+title: "מתי החזקה ממשית או מדומה"
+summary: "מתרגמים ״ממשי״, ״שלילי״ או ״מדומה טהור״ לתנאי על הזווית $n\\theta$, ומוצאים את כל ה־$n$."
+minutes: 7
+level: 3
+technique: "פתרון $n\\theta=180^\\circ k$ במספרים שלמים"
+goals:
+  - "למצוא את כל ה־$n$ שעבורם $z^n$ ממשי, חיובי, שלילי או מדומה טהור"
+---
+import DeMoivre from '../../../../components/sims/DeMoivre';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשכתוב ״מצאו את $n$ הטבעי הקטן ביותר שעבורו $z^n$...״.
+
+## הרעיון
+
+ממשי פירושו על הציר האופקי. מדומה טהור פירושו על הציר האנכי. המודול לא משנה, רק הכיוון $n\theta$.
+
+| התנאי על $z^n$ | הדרישה, $k$ שלם |
+|---|---|
+| ממשי | $n\theta=180^\circ k$ |
+| ממשי חיובי | $n\theta=360^\circ k$ |
+| ממשי שלילי | $n\theta=180^\circ+360^\circ k$ |
+| מדומה טהור | $n\theta=90^\circ+180^\circ k$ |
+
+<DeMoivre client:visible initialZ={{ r: 1, deg: 40 }} initialN={4} controls={['n', 'arg']} move={[]} lines={[2, 3]}
+  challenge="עם $\theta=40^\circ$, מהו ה־$n$ הקטן ביותר שעבורו $z^n$ ממשי?" answer="$n=9$: $40n=180k$ נותן $2n=9k$, ולכן $n$ כפולה של $9$. $9\cdot40^\circ=360^\circ$." />
+
+## השיטה
+
+<Steps>
+1. מוצאים את $\arg z$. המודול לא נחוץ בשלב הזה.
+2. רושמים את התנאי מהטבלה ומצמצמים את המשוואה.
+3. מוצאים את כל השלמים שפותרים אותה, לפי מחלקים משותפים.
+4. רושמים תשובה כללית, למשל $n=3+6k$, ומציבים כדי למצוא את הקטן ביותר.
+</Steps>
+
+## דוגמאות
+
+<Example title="ממשי ומדומה">
+$z=\sqrt3+i=2\,\text{cis}\,30^\circ$.
+
+**ממשי:** $30n=180k$, ולכן $n=6k$.
+
+**מדומה טהור:** $30n=90+180k$, ולכן $n=3+6k$. הקטן ביותר: $n=3$, ו־$z^3=8i$.
+</Example>
+
+<Example title="צמצום עם מספרים זרים">
+$\arg z=75^\circ$. מתי $z^n$ ממשי?
+
+$75n=180k$, ולכן $5n=12k$. $\ 5$ ו־$12$ זרים, ולכן $n$ חייב להתחלק ב־$12$: $n=12,24,\ldots$
+</Example>
+
+<Example title="כשאין פתרון">
+$\arg z=20^\circ$. האם קיים $n$ שעבורו $z^n$ מדומה טהור?
+
+<Reveal>
+$20n=90+180k$, ולכן $2n=9+18k$. אגף שמאל זוגי ואגף ימין אי־זוגי לכל $k$. אין פתרון.
+</Reveal>
+</Example>
+
+<Mistake>
+לשכוח את ה־$k$. מהמשוואה $75n=180$ יוצא $n=2.4$, וזה לא אומר שאין פתרון. חייבים לאפשר סיבובים נוספים.
+</Mistake>

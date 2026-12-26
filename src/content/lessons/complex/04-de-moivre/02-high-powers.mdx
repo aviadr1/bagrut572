@@ -1,0 +1,77 @@
+---
+title: "חזקות גבוהות של a+bi"
+summary: "עוברים לקוטבית, מעלים בחזקה, מורידים סיבובים שלמים וחוזרים לאלגברית."
+minutes: 6
+level: 2
+technique: "$a+bi\\to r\\,\\text{cis}\\,\\theta\\to r^n\\,\\text{cis}\\,n\\theta\\to$ אלגברית"
+goals:
+  - "לחשב חזקה גבוהה או שלילית של $a+bi$"
+---
+import DeMoivre from '../../../../components/sims/DeMoivre';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשהבסיס נתון כ־$a+bi$ עם זווית מיוחדת והמעריך גדול מ־$3$.
+
+## הרעיון
+
+לזווית $900^\circ$ ולזווית $180^\circ$ אותו כיוון. לכן מכל $n\theta$ מורידים את הסיבובים השלמים, ונשארים עם זווית מיוחדת אחת.
+
+<DeMoivre client:visible initialZ={{ r: 1.1, deg: 45 }} initialN={5} controls={['n']} move={[]} lines={[2, 3]}
+  challenge="באיזה כיוון נמצאת $z^{5}$, ובאיזה כיוון תהיה $z^{13}$?" answer="שתיהן בכיוון $225^\circ$: $13\cdot45^\circ=585^\circ=360^\circ+225^\circ$." />
+
+## השיטה
+
+<Steps>
+1. כותבים את הבסיס בהצגה קוטבית, עם רביע נכון.
+2. מודול: $(\sqrt m)^n=m^{n/2}$. למשל $(\sqrt2)^{20}=2^{10}$.
+3. מחלקים את $n\theta$ ב־$360^\circ$ ושומרים את השארית.
+4. חוזרים להצגה אלגברית.
+</Steps>
+
+אם הזווית קרובה ל־$360^\circ$ נוח להשתמש בזווית שלילית: $1-i=\sqrt2\,\text{cis}(-45^\circ)$.
+
+## דוגמאות
+
+<Example title="עשרים צעדים">
+$1+i=\sqrt2\,\text{cis}\,45^\circ$, ו־$900^\circ=2\cdot360^\circ+180^\circ$:
+
+$$
+\begin{aligned}
+(1+i)^{20}&=1024\,\text{cis}\,900^\circ\\[4pt]
+&=1024\,\text{cis}\,180^\circ\\[4pt]
+&=-1024
+\end{aligned}
+$$
+</Example>
+
+<Example title="מעריך שלילי">
+חשבו: $(-\sqrt3+i)^{-5}$.
+
+<Reveal>
+$-\sqrt3+i=2\,\text{cis}\,150^\circ$. $\ -750^\circ+3\cdot360^\circ=330^\circ$.
+
+$$
+\begin{aligned}
+&\tfrac1{32}\,\text{cis}\,330^\circ\\[4pt]
+&=\tfrac1{32}\left(\tfrac{\sqrt3}2-\tfrac12i\right)=\tfrac{\sqrt3-i}{64}
+\end{aligned}
+$$
+</Reveal>
+</Example>
+
+<Example title="מנה של שתי חזקות">
+חשבו: $\dfrac{(1+\sqrt3i)^6}{(1-i)^8}$.
+
+<Reveal>
+מונה: $(2\,\text{cis}\,60^\circ)^6=64\,\text{cis}\,360^\circ=64$.
+
+מכנה: $(\sqrt2\,\text{cis}(-45^\circ))^8=16\,\text{cis}(-360^\circ)=16$. התוצאה: $4$.
+</Reveal>
+</Example>
+
+<Mistake>
+לטעות ברביע בשלב הראשון. טעות של $180^\circ$ בבסיס נעלמת בחזקה זוגית ומחליפה סימן בחזקה אי־זוגית, ולכן קשה לגלות אותה בסוף. סמנו את הנקודה בציור לפני הכול.
+</Mistake>

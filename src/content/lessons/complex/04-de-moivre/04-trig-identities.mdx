@@ -1,0 +1,85 @@
+---
+title: "זהויות טריגונומטריות מדה־מואבר"
+summary: "מחשבים את $(\\text{cis}\\,\\theta)^n$ בשתי דרכים ומשווים חלקים."
+minutes: 7
+level: 3
+technique: "חישוב אותה חזקה פעם בדה־מואבר ופעם בפתיחת סוגריים"
+goals:
+  - "לפתח נוסחאות ל־$\\cos3\\theta$ ול־$\\sin3\\theta$"
+  - "להשתמש ב־$z+\\frac1z=2\\cos\\theta$ כאשר $|z|=1$"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשמבקשים להוכיח זהות עם $\cos n\theta$, או כשנתון $z+\frac1z$ ומבקשים $z^n+\frac1{z^n}$.
+
+## הרעיון
+
+שני חישובים של אותו מספר חייבים לתת אותו חלק ממשי ואותו חלק מדומה. דה־מואבר נותן את הזווית הכפולה, ופתיחת סוגריים נותנת חזקות של $\cos\theta$ ו־$\sin\theta$.
+
+<Plot x={[-1.5, 1.7]} y={[-1.3, 1.3]} width={320} alt="cis תטא והצמוד שלו על מעגל היחידה, והסכום שלהם על הציר הממשי" caption="z ו־1/z הם צמודים, ולכן הסכום ממשי ושווה לפעמיים הקוסינוס."
+  curves={[{ x: (t) => Math.cos(t), y: (t) => Math.sin(t), t: [0, 2 * Math.PI], dash: true }]}
+  segments={[{ from: [0, 0], to: [0.707, 0.707], color: 1 }, { from: [0, 0], to: [0.707, -0.707], color: 1 }, { from: [0.707, 0.707], to: [1.414, 0], color: 3, dash: true }, { from: [0.707, -0.707], to: [1.414, 0], color: 3, dash: true }]}
+  dots={[{ at: [0.707, 0.707], label: 'z' }, { at: [0.707, -0.707], label: '1/z', dy: 20 }, { at: [1.414, 0], label: 'z+1/z', dy: -12, dx: 4 }]} />
+
+<Theorem title="עבור z = cisθ">
+$$
+\begin{aligned}
+z^n+\frac1{z^n}&=2\cos n\theta\\[4pt]
+z^n-\frac1{z^n}&=2i\sin n\theta
+\end{aligned}
+$$
+</Theorem>
+
+## השיטה
+
+<Steps>
+1. מסמנים $c=\cos\theta$, $s=\sin\theta$ ופותחים את $(c+is)^n$.
+2. מפרידים לחלק ממשי ולחלק מדומה.
+3. משווים ל־$\cos n\theta+i\sin n\theta$.
+4. מציבים $s^2=1-c^2$ או $c^2=1-s^2$, לפי מה שמבקשים.
+</Steps>
+
+## דוגמאות
+
+<Example title="זווית כפולה">
+$(c+is)^2=(c^2-s^2)+2sci$, ולכן $\cos2\theta=c^2-s^2$ ו־$\sin2\theta=2sc$. שתי נוסחאות בבת אחת.
+</Example>
+
+<Example title="קוסינוס של זווית משולשת">
+בטאו את $\cos3\theta$ בעזרת $\cos\theta$.
+
+<Reveal>
+$$
+\begin{aligned}
+&(c+is)^3\\[4pt]
+&=(c^3-3cs^2)+i(3c^2s-s^3)
+\end{aligned}
+$$
+
+החלק הממשי, אחרי הצבת $s^2=1-c^2$:
+
+$$
+\begin{aligned}
+\cos3\theta&=c^3-3c(1-c^2)\\[4pt]
+&=4c^3-3c
+\end{aligned}
+$$
+</Reveal>
+</Example>
+
+<Example title="מסכום לחזקה">
+$|z|=1$ ו־$z+\frac1z=\sqrt3$. חשבו את $z^6+\frac1{z^6}$.
+
+<Reveal>
+$2\cos\theta=\sqrt3$, ולכן $\theta=\pm30^\circ$. $\ z^6+\frac1{z^6}=2\cos180^\circ=-2$.
+</Reveal>
+</Example>
+
+<Mistake>
+$\cos3\theta$ אינו $3\cos\theta$ ואינו $\cos^3\theta$. בדקו כל זהות בהצבת זווית אחת, למשל $\theta=60^\circ$: $\ 4\cdot\frac18-3\cdot\frac12=-1=\cos180^\circ$.
+</Mistake>

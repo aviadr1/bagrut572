@@ -1,0 +1,94 @@
+---
+title: "המשפט והשימוש הישיר בו"
+summary: "$(r\\,\\text{cis}\\,\\theta)^n=r^n\\,\\text{cis}(n\\theta)$, לכל $n$ שלם, גם שלילי."
+minutes: 6
+level: 1
+technique: "העלאת מודול בחזקה וכפל הזווית ב־$n$"
+goals:
+  - "להעלות בחזקה מספר שנתון בהצגה קוטבית"
+  - "להוכיח את המשפט באינדוקציה"
+---
+import DeMoivre from '../../../../components/sims/DeMoivre';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשמספר בהצגה קוטבית מועלה בחזקה שלמה.
+
+## הרעיון
+
+[בכפל](/lessons/complex/03-polar-form/03-product-and-quotient/) המודולים נכפלים והזוויות מתחברות. אם כופלים את $z$ בעצמו $n$ פעמים:
+
+<Theorem title="דה־מואבר">
+$$
+(r\,\text{cis}\,\theta)^n=r^n\,\text{cis}(n\theta)
+$$
+</Theorem>
+
+הגדילו את $n$ צעד אחר צעד. כל נקודה מתקבלת מקודמתה באותו סיבוב ובאותה מתיחה.
+
+<DeMoivre client:visible initialZ={{ r: 1.2, deg: 30 }} initialN={3} controls={['play', 'n']} move={['z']} lines={[1, 2, 3]}
+  challenge="עם $\arg z=30^\circ$, עבור איזה $n$ החזקה מגיעה לראשונה לציר הממשי?" answer="$n=6$, כי $6\cdot30^\circ=180^\circ$." />
+
+<Reveal title="הוכחה באינדוקציה">
+עבור $n=1$ השוויון מיידי. נניח שהוא נכון עבור $n=k$ ונכפול ב־$z$:
+
+$$
+\begin{aligned}
+&r^k\text{cis}(k\theta)\cdot r\,\text{cis}\,\theta\\[4pt]
+&=r^{k+1}\text{cis}\big((k+1)\theta\big)
+\end{aligned}
+$$
+
+זה השוויון עבור $k+1$. למעריך שלילי: $z^{-n}=\dfrac1{z^n}=r^{-n}\text{cis}(-n\theta)$, אותה נוסחה.
+</Reveal>
+
+## השיטה
+
+<Steps>
+1. מוודאים שההצגה תקינה. אם לא, [מתקנים](/lessons/complex/03-polar-form/04-special-forms/).
+2. מעלים את המודול בחזקה.
+3. כופלים את הזווית ב־$n$ ומורידים כפולות של $360^\circ$.
+</Steps>
+
+## דוגמאות
+
+<Example title="חזקה חיובית">
+$$
+\begin{aligned}
+(2\,\text{cis}\,40^\circ)^3&=8\,\text{cis}\,120^\circ\\[4pt]
+&=-4+4\sqrt3\,i
+\end{aligned}
+$$
+</Example>
+
+<Example title="מעריך שלילי">
+$$
+\begin{aligned}
+&(3\,\text{cis}\,70^\circ)^{-3}\\[4pt]
+&=\tfrac1{27}\,\text{cis}(-210^\circ)\\[4pt]
+&=\tfrac1{27}\,\text{cis}\,150^\circ
+\end{aligned}
+$$
+</Example>
+
+<Example title="קודם מתקנים">
+חשבו: $(\cos20^\circ-i\sin20^\circ)^6$.
+
+<Reveal>
+הסימן באמצע שלילי, ולכן הבסיס הוא $\text{cis}(-20^\circ)$.
+
+$$
+\begin{aligned}
+\text{cis}(-120^\circ)&=\text{cis}\,240^\circ\\[4pt]
+&=-\tfrac12-\tfrac{\sqrt3}2i
+\end{aligned}
+$$
+</Reveal>
+</Example>
+
+<Mistake>
+לכפול את המודול ב־$n$: $(2\,\text{cis}\,30^\circ)^3$ הוא $8\,\text{cis}\,90^\circ$, לא $6\,\text{cis}\,90^\circ$. החזקה פועלת על המודול, והכפל על הזווית.
+</Mistake>

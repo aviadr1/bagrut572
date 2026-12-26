@@ -178,6 +178,22 @@ V(3751, quadrant(1 / cis(33))); V(3752, deg(1 / (5 * cis(40)))); z = 3 * cis(28)
 z = cis(20) + cis(80); V(3801, deg(z), abs(z)); a = s3 + 1j; b = rot(a, 60); V(3802, b, area([0j, a, b]), deg(a + b), bis(lambda t: ((t + 3j) / (a + b)).real, -99, 99))
 z = 1.7 * cis(33); r = bis(lambda r: r - 1 / r - 8 / 3, 1, 99); V(3803, all(close(1 / conj(u) / u, 1 / abs(u)**2) for u in (z, 5 + 2j)), one(range(1, 90), lambda t: tri(0j, 2 * cis(t), 2 * cis(-t)) == 0), r, per(trap(r * cis(30))))
 V(3851, area([0j, 2 * cis(10), 3 * cis(100)])); V(3852, abs(1 + cis(120))); V(3853, abs(cis(70) - cis(10))); V(3854, deg(cis(80) * conj(cis(30))))
+V(4101, prod(2 * cis(20), 3)); V(4102, deg(prod(cis(50), 8))); V(4103, prod(2**0.5 * cis(15), 6)); V(4104, deg(1 / prod(cis(100) / 2, 2))); V(4105, prod(complex(c_(10), -s_(10)), 9)); V(4106, prod(complex(s_(20), c_(20)), 6))
+V(4151, abs(prod(3 * cis(40), 4))); V(4152, ch(*[close(prod(2 * cis(25), 3), v) for v in (6 * cis(75), 8 * cis(28), 8 * cis(75), 6 * cis(28))])); V(4153, deg(prod(cis(200), 2))); V(4154, prod(cis(18), 5))
+V(4201, (1 + 1j)**8); V(4202, (1 - 1j)**6); V(4203, prod(s3 + 1j, 9)); V(4204, ((1 + s3 * 1j) / 2)**2027); V(4205, prod(s3 - 1j, 4) / (1 + 1j)**6)
+V(4251, (-1 + 1j)**4); V(4252, abs((3 + 4j)**3)); V(4253, deg(prod(1 + s3 * 1j, 10))); V(4254, prod(s3 - 1j, 6))
+pos = lambda z: real(z) and z.real > 0
+neg = lambda z: real(z) and z.real < 0
+V(4301, first(lambda n: pos(cis(45)**n))); V(4302, first(lambda n: imag(cis(18)**n))); z = 1 + s3 * 1j; n = first(lambda n: real(z**n)); V(4303, n, z**n); V(4304, sum(real((1 + 1j)**n) for n in range(1, 101))); V(4305, first(lambda n: neg(cis(50)**n))); V(4306, first(lambda n: close(cis(75)**n, cis(45))))
+S_ = [{(90 + 360 * k) % 360 for k in range(9)}, {(90 + 180 * k) % 360 for k in range(9)}, {180 * k % 360 for k in range(9)}, {90 * k % 360 for k in range(9)}]; V(4351, ch(*[s == {t for t in range(360) if imag(cis(t))} for s in S_])); V(4352, first(lambda n: close(cis(24)**n, 1))); V(4353, first(lambda n: real(cis(36)**n))); V(4354, first(lambda n: imag(cis(150)**n)))
+idn = lambda f, g: all(close(f(t), g(t)) for t in range(1, 90))
+V(4401, ch(*[idn(lambda t: cis(t)**3 + cis(t)**-3, g) for g in (lambda t: 2 * c_(3 * t), lambda t: 2 * c_(t)**3, lambda t: 2j * s_(3 * t), lambda t: 6 * c_(t))]))
+V(4402, ch(*[idn(lambda t: s_(3 * t), g) for g in (lambda t: 4 * s_(t)**3 - 3 * s_(t), lambda t: 3 * s_(t), lambda t: 3 * s_(t) - s_(t)**3, lambda t: 3 * s_(t) - 4 * s_(t)**3)]))
+V(4403, math.cos(3 * math.acos(1 / 3))); z = roots(1, -2**0.5, 1)[0]; V(4404, z**4 + z**-4); V(4405, math.cos(4 * math.acos(3**-0.5))); V(4406, idn(lambda t: 8 * c_(t)**4, lambda t: c_(4 * t) + 4 * c_(2 * t) + 3), c_(15)**4)
+V(4451, ch(*[idn(lambda t: cis(t) - 1 / cis(t), g) for g in (lambda t: 2 * c_(t), lambda t: 2 * s_(t), lambda t: 2j * s_(t), lambda t: 0)])); V(4452, ch(*[idn(lambda t: (cis(t)**2).real, g) for g in (lambda t: c_(t)**2, lambda t: c_(t)**2 - s_(t)**2, lambda t: 2 * s_(t) * c_(t), lambda t: 1)])); V(4453, cis(15)**2 + cis(15)**-2); V(4454, math.sin(3 * math.asin(0.5)))
+V(4501, one(range(181, 270), lambda t: close((2 * cis(t))**3 * conj(2 * cis(t)), 16 * cis(80)))); V(4502, deg((1 + cis(40))**12)); V(4503, one([2 * cis(t) for t in range(1, 91)], lambda z: close(z**3, 4 * conj(z))))
+t = one(range(1, 90), lambda t: close(area([0j, 2 * cis(t), 4 * cis(2 * t)]), 2 * s3)); z = 2 * cis(t); V(4504, t, abs(z * z - z), first(lambda n: pos(z**n) and (z**n).real > 1000), (z * z - z)**2)
+V(4551, cis(10)**9 * cis(15)**6); V(4552, (2 * cis(31))**3 * conj(2 * cis(31))**3); V(4553, (1 + 1j)**5 * (1 - 1j)**3); z = 3 * cis(30); V(4554, area([0j, z, z * z]))
 #NEW#
 
 # lesson facts
@@ -238,5 +254,9 @@ E["u35"] = close(rot(2 * cis(70), 50), -1 + s3 * 1j) and tri(1 + 0j, 3 + 2j, com
 E["u36"] = close((-3 + 6j) / (2 - 4j), -1.5) and close((2 + 4j) / (3 + 1j), 1 + 1j) and all(imag((z + w) / (z - w)) for z in (3 * cis(20),) for w in (3 * cis(95), 3 * cis(300)))
 E["u37"] = close(1 / (2 - 1j), (2 + 1j) / 5) and close(area(par4(4 * cis(75))), 1) and close(area(par4(100 * cis(75))), 1) and close(area(trap(3 * cis(30))), 20 * s3 / 9)
 E["u38"] = all(close(1 + cis(t), 2 * c_(t / 2) * cis(t / 2)) for t in range(360)) and close(abs(1 + cis(120)), 1)
+E["u41"] = close((2 * cis(40))**3, -4 + 4 * s3 * 1j) and close((3 * cis(70))**-3, cis(150) / 27) and close(complex(c_(20), -s_(20))**6, cis(240))
+E["u43"] = first(lambda n: real(cis(40)**n)) == 9 and [n for n in range(1, 40) if real(cis(75)**n)] == [12, 24, 36] and not any(imag(cis(20)**n) for n in range(1, 400))
+E["u44"] = idn(lambda t: c_(3 * t), lambda t: 4 * c_(t)**3 - 3 * c_(t)) and close(cis(30)**6 + cis(30)**-6, -2)
+E["u45"] = all(close(z**4 * conj(z), 32j) for z in (s3 + 1j, -s3 + 1j, -2j)) and imag((0 - 2 * cis(60)) / (4 * cis(120) - 2 * cis(60)))
 #FACTS#
 run("complex", A, E)
