@@ -135,6 +135,28 @@ V(1551, sqr(-7 - 24j)); V(1552, one(nth(2, (4 - 1j)**2), lambda z: z.real < 0));
 V(1601, ((3 + 1j) / (1 - 1j))**2); V(1602, one(roots(1, -6, 25), lambda z: z.imag < 0)); z = 2 + 1j; V(1603, all(real((cis(t) * 3)**2 + conj(cis(t) * 3)**2) for t in range(360)), z / conj(z) + conj(z) / z)
 w = sqr(-8 + 6j); z = w / (1 - 1j); V(1604, w, z, first(lambda n: real((w / z)**n)), first(lambda k: real(z + k / z)))
 V(1651, (4 - 2j) / (1 + 1j)); V(1652, one(range(-99, 99), lambda t: real((t + 2j) / (1 + 1j)))); V(1653, 1j**15 * (2 - 3j)); z = cis(37); V(1654, ch(*[close(1 / z, v) for v in (z, -z, conj(z), 1)]))
+V(2101, (3 - 2j + 7 + 6j) / 2); V(2102, -1 + 4j - (2 - 1j)); V(2103, 3 + 1j + 1 + 4j); a, b, c = -1 + 2j, 3 + 1j, 5 + 5j; V(2104, a + (c - b)); V(2105, linsolve(lambda z: (z - 1 + 5j) / 2 - 2 - 3j)); V(2106, linsolve(lambda z: (1 + 2j + 4 - 1j + z) / 3 - 3 - 1j))
+quadrant = lambda z: int(deg(z) // 90)
+z, w = 3 + 2j, -1 + 5j; V(2151, quadrant(-3 + 2j)); V(2152, (1 + 1j - 5 + 3j) / 2); V(2153, ch(close(z - w, (z + w) / 2), close(z + (z - w), w), close(z - w, abs(z - w)), close(w + (z - w), z))); V(2154, 2 * 0 - (2 - 5j))
+V(2201, abs(-5 + 12j)); V(2202, abs(2 + 3j - 5 + 1j)); V(2203, abs(4 + 3j) + abs(1 + 1j - 1 - 4j) + abs(5 + 4j - 1 - 4j)); V(2204, one(range(1, 99), lambda x: close(abs(x + 3j - 1), 5)))
+def tri(a, b, c):  # 0 equilateral, 1 right isosceles, 2 right, 3 isosceles
+    x, y, z = sorted(abs(p - q)**2 for p, q in ((a, b), (b, c), (a, c))); iso = close(x, y) or close(y, z); rt = close(x + y, z)
+    return 0 if close(x, z) else 1 if iso and rt else 2 if rt else 3 if iso else None
+V(2205, tri(1 + 1j, 4 + 2j, 3 + 5j)); V(2206, one(range(-99, 99), lambda x: close(abs(x - 1 - 3j), abs(x - 5 - 1j))))
+V(2251, abs(1 - 7j - 4 + 3j)); V(2252, abs(6 - 8j)); L = [4 + 4j, 5 - 2j, -6 + 1j, -3 - 5j]; V(2253, L.index(max(L, key=abs))); V(2254, abs(-3j * 4 * cis(77)))
+def refl(z, t): return cis(2 * t) * conj(z)  # reflection in the line at angle t
+V(2301, refl(4 - 7j, 0)); V(2302, refl(3 + 2j, 90)); per = lambda ps: sum(abs(p - q) for p, q in zip(ps, ps[1:] + ps[:1])); rect = lambda z: [z, conj(z), -z, -conj(z)]
+V(2303, per(rect(4 + 3j))); V(2304, area([0j, 5 + 2j, 5 - 2j])); V(2305, complex(3, one(range(1, 99), lambda b: close(area(rect(3 + b * 1j)), 48)))); V(2306, 4 * cis(one(range(1, 90), lambda t: tri(0j, 4 * cis(t), 4 * cis(-t)) == 0)))
+z = 1 + 2j; V(2351, ch(*[close(-conj(z), v) for v in (refl(z, 90), refl(z, 0), -z, 1j * z)])); V(2352, abs(-2 + 5j - conj(-2 + 5j))); r_ = rect(2 + 5j); right = all(imag((r_[i - 1] - r_[i]) / (r_[(i + 1) % 4] - r_[i])) for i in range(4)); eqs = close(abs(r_[0] - r_[1]), abs(r_[1] - r_[2])); V(2353, ch(right and eqs, eqs and not right, right and not eqs, False)); V(2354, ch(close(conj(2), -2), close(conj(2j), -2j), close(conj(1 + 1j), -1 - 1j), False))
+V(2401, area([0j, 4 + 0j, 3 + 5j])); V(2402, area([0j, 2 + 3j, -1 + 4j])); V(2403, one(range(1, 99), lambda k: close(area([0j, 3 + k * 1j, 5 - 1j]), 9))); V(2404, one(range(-99, 99), lambda t: close(area([1 + 2j, 3 + 5j, 7 + t * 1j]), 0))); V(2405, area([0j, 6 + 1j, 5 + 5j, 1 + 4j]))
+V(2451, area([0j, 3 + 0j, 3 + 4j])); V(2452, ch(False, area([0j, 1 + 1j, 2 + 2j]) == 0, area([0j, 1 + 1j, 2 + 2j]) == 2, False)); V(2453, area([0j, 2 + 1j, 1 + 3j])); a, b = 7 + 0j, 3 + 2j; assert area([0j, a, b]) == 7; V(2454, area([0j, a, a + b, b]))
+rot = lambda z, t, c=0: c + cis(t) * (z - c)
+V(2501, rot(3 - 2j, 90)); V(2502, rot(1 + 5j, -90)); V(2503, rot(1 + 1j, -90, 4 + 2j)); V(2504, rot(2 + 6j, 180, 1 + 2j)); V(2505, one([rot(6 + 2j, t, 2 + 1j) for t in (90, -90)], lambda z: z.imag > 0)); V(2506, one(range(-99, 99), lambda t: imag((t + 7j - 1 - 1j) / (4 + 2j - 1 - 1j))))
+V(2551, quadrant(rot(cis(33), 90))); V(2552, rot(4j, 90)); V(2553, rot(2 - 3j, 270)); V(2554, area([0j, 6 * cis(20), rot(6 * cis(20), 90)]))
+V(2601, one([rot(4 + 2j, t) for t in (90, -90)], lambda z: z.real < 0 < z.imag)); a = 7 - 3j; b, c = 6 + 2j, 4 + 8j; V(2602, close((a + c) / 2 - (a + b) / 2, (c - b) / 2), abs((a + c) / 2 - (a + b) / 2))
+a, b = 1 + 2j, 5 + 4j; d = rot(b, 90, a); V(2603, d, (b + d) / 2, area([0j, b, d]), rot((b + d) / 2, 90))
+a, b = 4, 2 + 3j; V(2604, rot(b, 90), abs(b - rot(a, -90)), all(close(rot(u, 90) - v, 1j * (u - rot(v, -90))) for u in (2 + 3j, -1 + 5j) for v in (4, 3 - 2j)))
+V(2651, area([0j, 2 + 1j, (2 + 1j) * (1 + 1j), 1j * (2 + 1j)])); assert imag((-2 + 6j) / (3 + 1j)); V(2652, 3 + 1j - 2 + 6j); V(2653, ch(*[close(deg(2j), v) for v in (45, 60, 90, 180)])); z, w = 3 * cis(10), 3 * cis(80); q = [0j, z, z + w, w]; assert close(per(q), 12) and not close(area(q), 9); V(2654, 0)
 #NEW#
 
 # lesson facts
@@ -182,5 +204,10 @@ E["u13"] = close((3 - 8j) / 1j, -8 - 3j) and close(linsolve(lambda z: z + 3 - 2j
 E["u14"] = [k for k in range(-50, 50) if imag(complex(k * k - 4, k + 2))] == [2] and (6 - 3j) * (2 + 1j) == 15
 E["u15"] = (1 - 3j)**2 == -8 - 6j and inn([u - 1j for u in nth(2, 24 - 10j)], 5 - 2j, -5)
 E["u16"] = (2 + 4j) * (2 - 4j) == 20 and close(1j, (1j - 1) / (1j + 1))
+E["u21"] = (-2 + 1j + 4 + 5j) / 2 == 1 + 3j and 2 + 1j + 7 + 5j - 6 - 2j == 3 + 4j and (5 + 2j + 1 - 4j) / 2 == 3 - 1j
+E["u22"] = abs(3 + 1j + 2 - 13j) == 13 and close(abs(1.5j - 4 - 1j), abs(1.5j - 2 - 5j)) and tri(1 + 1j, 5 + 3j, 3 + 7j) == 1
+E["u23"] = close(per(rect(-2 + 5j)), 28) and area([0j, 2 + 6j, 2 - 6j]) == 12 and tri(0j, 5 + 5j, 5 - 5j) == 1 and close(abs(5 + 5j), 5 * 2**0.5)
+E["u24"] = area([1 + 1j, 5 + 2j, 2 + 4j]) == 5.5 and area([0j, 4 + 1j, 2 + 6j]) == 11 and area([0j, 5 - 1j, 6 + 4j, 1 + 3j]) == 20
+E["u25"] = close(rot(5 - 2j, 90), 2 + 5j) and imag((4 + 6j - 2 - 3j) / (5 + 1j - 2 - 3j))
 #FACTS#
 run("complex", A, E)

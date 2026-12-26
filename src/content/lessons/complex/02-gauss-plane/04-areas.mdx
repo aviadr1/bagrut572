@@ -1,0 +1,86 @@
+---
+title: "שטחי משולשים ומצולעים"
+summary: "מזיזים קודקוד אחד לראשית, ומחשבים $\\frac12|a_1b_2-a_2b_1|$."
+minutes: 6
+level: 2
+technique: "שטח משולש בעזרת שני וקטורים מקודקוד אחד"
+goals:
+  - "לחשב שטח של משולש בכל מקום במישור"
+  - "לחשב שטח מקבילית ומצולע, ולבדוק אם נקודות על ישר אחד"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשהקודקודים ידועים ואף צלע אינה מקבילה לציר. אם יש צלע כזאת, בסיס כפול גובה קצר יותר.
+
+## הרעיון
+
+<Theorem title="שטח המשולש שקודקודיו בראשית וב־z₁, z₂">
+$$
+S=\tfrac12\,|a_1b_2-a_2b_1|
+$$
+</Theorem>
+
+<Plot x={[-1, 6]} y={[-1, 5]} width={330} alt="משולש שקודקודיו 1 ועוד i, 5 ועוד 2i, 2 ועוד 4i" caption="שני החצים מ־A הם 4+i ו־1+3i. השטח: ½·|4·3−1·1|=5.5."
+  segments={[{ from: [1, 1], to: [5, 2], color: 1 }, { from: [1, 1], to: [2, 4], color: 1 }, { from: [5, 2], to: [2, 4], color: 3, dash: true }]}
+  dots={[{ at: [1, 1], label: 'A', dx: -12, dy: 14 }, { at: [5, 2], label: 'B' }, { at: [2, 4], label: 'C' }]} />
+
+<Reveal title="למה זה נכון?">
+המלבן שצלעותיו מקבילות לצירים וחוסם את המשולש שטחו ידוע. אם מחסרים ממנו את שלושת המשולשים ישרי הזווית שבפינות, נשאר בדיוק הביטוי הזה. הוא גם מחצית החלק המדומה של $\overline{z_1}z_2$, ובפרק על ההצגה הקוטבית רואים שזה $|z_1||z_2|\sin\theta$.
+</Reveal>
+
+## השיטה
+
+<Steps>
+1. בוחרים קודקוד ומחסרים אותו משני האחרים.
+2. מציבים את שני ההפרשים בנוסחה. לא שוכחים ערך מוחלט וחצי.
+3. מקבילית: בלי החצי. מצולע: מחלקים למשולשים מקודקוד אחד.
+4. אם יצא $0$, שלוש הנקודות על ישר אחד.
+</Steps>
+
+## דוגמאות
+
+<Example title="משולש עם קודקוד בראשית">
+$0,\ 4+i,\ 2+6i$:
+
+$$
+S=\tfrac12|4\cdot6-2\cdot1|=11
+$$
+</Example>
+
+<Example title="משולש כללי">
+$A=1+2i$, $B=4+3i$, $C=2+6i$. החצים: $B-A=3+i$, $C-A=1+4i$.
+
+$$
+S=\tfrac12|3\cdot4-1\cdot1|=\tfrac{11}2
+$$
+</Example>
+
+<Example title="מרובע">
+מצאו את שטח המרובע $ABCD$: $A=0$, $B=5-i$, $C=6+4i$, $D=1+3i$.
+
+<Reveal>
+האלכסון $AC$ מחלק אותו לשני משולשים מהראשית.
+
+$$
+\begin{aligned}
+S_{ABC}&=\tfrac12|5\cdot4-6\cdot(-1)|\\[4pt]
+&=13
+\end{aligned}
+$$
+
+$$
+S_{ACD}=\tfrac12|6\cdot3-1\cdot4|=7
+$$
+
+סך הכול $20$.
+</Reveal>
+</Example>
+
+<Mistake>
+מציבים בנוסחה **הפרשים**, לא את הקודקודים עצמם, אלא אם אחד הקודקודים הוא הראשית.
+</Mistake>

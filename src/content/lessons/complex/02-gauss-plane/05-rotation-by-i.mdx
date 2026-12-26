@@ -1,0 +1,78 @@
+---
+title: "כפל ב־i הוא סיבוב ב־90 מעלות"
+summary: "$iz$ הוא $z$ אחרי רבע סיבוב נגד כיוון השעון. כך משלימים ריבועים ומשולשים ישרי זווית."
+minutes: 7
+level: 2
+technique: "סיבוב סביב נקודה: $z'=c+i(z-c)$"
+goals:
+  - "לסובב נקודה ב־$90^\\circ$ סביב כל מרכז"
+  - "להשלים ריבוע או משולש ישר זווית ושווה שוקיים"
+---
+import ComplexMultiply from '../../../../components/sims/ComplexMultiply';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשבשאלה מופיע ריבוע, זווית ישרה או משולש ישר זווית ושווה שוקיים.
+
+## הרעיון
+
+$$
+i(a+bi)=-b+ai
+$$
+
+הנקודה $(a,b)$ עברה ל־$(-b,a)$. האורך נשמר, והשיפוע $\frac ba$ הפך ל־$-\frac ab$. מכפלת השיפועים היא $-1$, ולכן זה סיבוב ב־$90^\circ$, **נגד כיוון השעון**. ולכן $i^2=-1$ הוא המשפט ״שני רבעי סיבוב הם חצי סיבוב״.
+
+<ComplexMultiply client:visible initialW={{ x: 0, y: 1 }} />
+
+## השיטה
+
+<Steps title="סיבוב סביב מרכז c">
+1. רושמים את החץ מהמרכז אל הנקודה: $z-c$.
+2. כופלים ב־$i$ (נגד השעון) או ב־$-i$ (עם השעון).
+3. מוסיפים חזרה את המרכז: $z'=c+i(z-c)$.
+4. אם הכיוון לא נתון, יש **שתי** תשובות: $c\pm i(z-c)$.
+</Steps>
+
+## דוגמאות
+
+<Example title="סיבוב סביב הראשית">
+$5-2i$ עובר בסיבוב נגד השעון ל־$i(5-2i)=2+5i$.
+</Example>
+
+<Example title="השלמת ריבוע">
+$ABCD$ ריבוע, קודקודיו מסומנים נגד כיוון השעון, $A=2+i$, $B=5+2i$.
+
+החץ $AB$ הוא $3+i$. החץ $AD$ הוא אותו חץ אחרי סיבוב: $i(3+i)=-1+3i$. לכן
+
+$$
+\begin{aligned}
+D&=2+i-1+3i\\[4pt]
+&=1+4i
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+C&=B+(-1+3i)\\[4pt]
+&=4+5i
+\end{aligned}
+$$
+
+בדיקה: $\dfrac{A+C}2=3+3i=\dfrac{B+D}2$.
+</Example>
+
+<Example title="בדיקת זווית ישרה">
+עבור איזה $t$ ממשי הזווית $ABC$ ישרה, אם $A=5+i$, $B=2+3i$, $C=4+ti$?
+
+<Reveal>
+צריך ש־$C-B$ יהיה כפולה ממשית של $i(A-B)$.
+
+$A-B=3-2i$, ולכן $i(A-B)=2+3i$. $\ C-B=2+(t-3)i$, ולכן $t-3=3$ ו־$t=6$.
+</Reveal>
+</Example>
+
+<Mistake>
+$i\cdot B$ מסובב את $B$ סביב **הראשית**. כדי לסובב סביב $A$, מסובבים את $B-A$ ואז מוסיפים את $A$.
+</Mistake>

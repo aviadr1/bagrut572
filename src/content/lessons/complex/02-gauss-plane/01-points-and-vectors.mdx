@@ -1,0 +1,65 @@
+---
+title: "נקודה, וקטור ואמצע קטע"
+summary: "$z$ הוא נקודה וגם חץ מהראשית. חיבור הוא מקבילית, וחיסור הוא החץ מנקודה לנקודה."
+minutes: 5
+level: 1
+technique: "הווקטור מ־$w$ ל־$z$ הוא $z-w$"
+goals:
+  - "לסמן מספר מרוכב כנקודה וכווקטור"
+  - "למצוא אמצע קטע וקודקוד רביעי של מקבילית"
+---
+import Plot from '../../../../components/figures/Plot.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** כשנתונים קודקודים של צורה כמספרים מרוכבים ומחפשים קודקוד, אמצע או מרכז.
+
+## הרעיון
+
+$z=a+bi$ הוא הנקודה $(a,b)$ ב**מישור גאוס**. הציר האופקי הוא הציר הממשי והאנכי הוא הציר המדומה. אפשר לחשוב על $z$ גם כעל החץ מהראשית $O$ אל הנקודה, ואז הפעולות מקבלות צורה:
+
+<Plot x={[-1, 6]} y={[-1, 5.5]} width={330} alt="מקבילית שקודקודיה הראשית, z, w ו־z ועוד w" caption="החץ מ־w אל z+w זהה לחץ מהראשית אל z."
+  segments={[{ from: [0, 0], to: [4, 1], color: 1 }, { from: [0, 0], to: [1, 3], color: 3 }, { from: [4, 1], to: [5, 4], color: 3, dash: true }, { from: [1, 3], to: [5, 4], color: 1, dash: true }]}
+  dots={[{ at: [4, 1], label: 'z', color: 1 }, { at: [1, 3], label: 'w', color: 3, dx: -10 }, { at: [5, 4], label: 'z+w' }]} />
+
+## השיטה
+
+<Steps>
+1. **חץ מנקודה לנקודה:** סוף פחות התחלה. מ־$w$ אל $z$ זה $z-w$.
+2. **אמצע קטע:** ממוצע, $\dfrac{z+w}2$.
+3. **מקבילית** $ABCD$: החצים $\overrightarrow{AB}$ ו־$\overrightarrow{DC}$ שווים, ולכן $D=A+C-B$.
+</Steps>
+
+## דוגמאות
+
+<Example title="חץ ואמצע">
+$A=-2+i$, $B=4+5i$. החץ מ־$A$ אל $B$ הוא $B-A=6+4i$. אמצע הקטע הוא $\dfrac{2+6i}2=1+3i$.
+</Example>
+
+<Example title="קודקוד רביעי">
+במקבילית $ABCD$ נתונים $A=2+i$, $B=6+2i$, $C=7+5i$.
+
+$$
+\begin{aligned}
+D&=A+C-B\\[4pt]
+&=9+6i-6-2i\\[4pt]
+&=3+4i
+\end{aligned}
+$$
+
+בדיקה: לשני האלכסונים אותו אמצע, $4.5+3i$.
+</Example>
+
+<Example title="קצה חסר">
+$M=3-i$ הוא אמצע הקטע $AB$, ו־$A=5+2i$. מצאו את $B$.
+
+<Reveal>
+$\dfrac{A+B}2=M$, ולכן $B=2M-A=6-2i-5-2i=1-4i$.
+</Reveal>
+</Example>
+
+<Mistake>
+$z-w$ הוא החץ **אל** $z$, לא אל $w$. וסדר האותיות חשוב: במקבילית $ABCD$ הקודקוד מול $B$ הוא $D$. לסדר אחר יש קודקוד רביעי אחר.
+</Mistake>

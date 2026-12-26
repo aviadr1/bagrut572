@@ -1,0 +1,88 @@
+---
+title: "מודול ומרחק"
+summary: "$|z-w|$ הוא המרחק בין שתי נקודות. כך מחשבים צלעות, היקפים וסוג משולש."
+minutes: 6
+level: 1
+technique: "מרחק בין נקודות בעזרת $|z-w|$"
+goals:
+  - "לחשב מרחק בין שתי נקודות"
+  - "לקבוע סוג משולש לפי אורכי הצלעות"
+---
+import GaussPlane from '../../../../components/sims/GaussPlane';
+import Definition from '../../../../components/lesson/Definition.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+
+**מתי משתמשים:** בכל שאלה על אורך, היקף, רדיוס או סוג משולש.
+
+## הרעיון
+
+<Definition title="מודול">
+$|z|=\sqrt{a^2+b^2}$ הוא המרחק של $z$ מהראשית.
+</Definition>
+
+זה פיתגורס במשולש שניצביו $a$ ו־$b$. גררו את $z$ וחפשו עוד נקודות על אותו מעגל. מאחר ש־$z-w$ הוא החץ מ־$w$ אל $z$, המודול שלו הוא המרחק ביניהן.
+
+<GaussPlane client:visible initialZ={{ x: 4, y: 3 }} />
+
+$$
+\begin{aligned}
+&|z_1-z_2|\\[4pt]
+&=\sqrt{(a_1-a_2)^2+(b_1-b_2)^2}
+\end{aligned}
+$$
+
+## השיטה
+
+<Steps>
+1. מחסרים את שני המספרים. הסדר לא משנה, כי $|w-z|=|z-w|$.
+2. מחשבים מודול של ההפרש.
+3. לסוג משולש: משווים את **ריבועי** הצלעות. כך אין שורשים, וקל לבדוק את פיתגורס.
+</Steps>
+
+כדאי לזכור גם: $|zw|=|z||w|$ ו־$\left|\dfrac zw\right|=\dfrac{|z|}{|w|}$.
+
+## דוגמאות
+
+<Example title="מרחק">
+המרחק בין $3+i$ ל־$-2+13i$ הוא $|5-12i|=\sqrt{25+144}=13$.
+</Example>
+
+<Example title="סוג המשולש">
+קודקודי משולש הם $A=1+i$, $B=5+3i$, $C=3+7i$. ריבועי הצלעות:
+
+$$
+\begin{aligned}
+|B-A|^2&=20\\[4pt]
+|C-B|^2&=20\\[4pt]
+|C-A|^2&=40
+\end{aligned}
+$$
+
+שתי צלעות שוות ו־$20+20=40$, ולכן המשולש ישר זווית ושווה שוקיים, והזווית הישרה ב־$B$.
+</Example>
+
+<Example title="נקודה על ציר במרחקים שווים">
+מצאו נקודה על הציר המדומה שמרחקה מ־$4+i$ שווה למרחקה מ־$2+5i$.
+
+<Reveal>
+הנקודה היא $ti$. נשווה ריבועי מרחקים:
+
+$$
+\begin{aligned}
+&16+(t-1)^2\\[4pt]
+&=4+(t-5)^2\\[4pt]
+\Rightarrow\ 17-2t&=29-10t\\[4pt]
+\Rightarrow\ t&=1.5
+\end{aligned}
+$$
+
+הנקודה היא $1.5i$.
+</Reveal>
+</Example>
+
+<Mistake>
+$|z_1-z_2|$ אינו $|z_1|-|z_2|$. קודם מחסרים, ורק אז מחשבים מודול. למשל המרחק בין $3$ ל־$4i$ הוא $5$, לא $1$.
+</Mistake>
