@@ -29,5 +29,25 @@ near('alternating', 1 / (1 + .5), 2 / 3); near('partial 4', 1 - .5 + .25 - .125,
 near('perpetuity', (4 / 1.04) / (1 - 1 / 1.04), 100); near('after 100y', 100 / 1.04 ** 100, 2, .03); near('at 2%', 4 / .02, 200)
 near('0.2727', .27 / .99, 3 / 11)
 same('sum', sum(a * q ** i for i in range(6)), a * (q ** 6 - 1) / (q - 1))
+# ---- complex
+c = lambda z, w, name, t=1e-9: near(name, abs(z - w), 0, t)
+c(1j ** 3, -1j, 'i^3', 1e-12); near('2027 mod 4', 2027 % 4, 3); c(sum(1j ** (k % 4) for k in range(1, 2028)), -1, 'sum i^k', 1e-9); near('stepper', 7.2 / 4, 1.8); near('teeth', 360 / 50, 7.2)
+c((3 + 2j) * (3 - 2j), 13, '13'); near('z=4+3i', abs(4 + 3j) ** 2, 25)
+near('qam', abs(2.3 + .6j - (3 + 1j)), .81, .005); near('qam2', abs(2.3 + .6j - (1 + 1j)), 1.36, .005)
+assert min([complex(u, v) for u in (-3, -1, 1, 3) for v in (-3, -1, 1, 3)], key=lambda w: abs(w - (2.3 + .6j))) == 3 + 1j
+c(1j * (4 + 3j), -3 + 4j, 'turn'); near('sqrt50', abs(-7 + 1j) ** 2, 50)
+near('robot', degrees(atan2(-3, -3)) % 360, 225); c(2 * cis(120), -1 + sqrt(3) * 1j, '2cis120'); near('53', degrees(atan2(4, 3)), 53, .2)
+c((2 + 1j) * (1 + 1j), 1 + 3j, '(2+i)z'); c(.707 * cis(95) / (.5 * cis(-40)), -1 + 1j, 'wifi', .001)
+for v, w in ((8 ** .5 * cis(105), -.73 + 2.73j), (8 ** .5 * cis(-15), 2.73 - .73j)): c(v, w, 'equilateral', .005); near('eq side', abs(v - (2 + 2j)), 8 ** .5)
+near('Z', abs(3 + 4j), 5); near('I', 230 / 5, 46); near('lag', degrees(atan2(4, 3)), 53.1, .05); assert 1 / 7 < 53.13 / 360 < 1 / 6.5
+near('iss 16', 22.9 * 16, 366.4); near('iss 3', 22.9 * 3, 68.7); c((sqrt(3) + 1j) ** 6, -64, '-64')
+for d in (30, 150, 270): c((2 * cis(d)) ** 3, 8j, 'root')
+near('bolts', 2 * 57.15 * sin(radians(36)), 67.2, .05); near('bolt r', 114.3 / 2, 57.15)
+for d in (60, 180, 300): c((2 * cis(d)) ** 3, -8, 'root -8')
+poly = lambda m, r=1: m / 2 * r * r * sin(2 * pi / m)
+for m, v, t in ((6, 2.598, 5e-4), (12, 3, 1e-12), (96, 3.1394, 5e-5), (192, 3.1410, 5e-5), (3072, 3.14159, 5e-6)): near(f'polygon {m}', poly(m), v, t)
+near('hexagon', poly(6, 2), 10.39, .005); near('z^8=16', poly(8, 16 ** .125), 5.66, .005); assert poly(6, 64) > 10000
+near('bisector', abs(2 + 1j), abs(2 + 1j - (4 + 2j))); near('2x+y', 2 * 2 + 1, 5)
+
 
 print(count, 'checks,', len(bad), 'bad'); raise SystemExit(bool(bad))
