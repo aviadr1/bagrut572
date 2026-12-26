@@ -1,0 +1,35 @@
+/* The rest of the page steps aside while quick practice is open. */
+body:has(.quick) :is(main > h1, main > .page-intro, .site-footer) { display: none; }
+body:has(.quick) main.wrap { padding: 0; max-width: none; }
+/* The reward plate would cover the button for the next question. */
+body:has(.quick) .reward { bottom: auto; top: 4.5rem; }
+
+.quick { display: flex; flex-direction: column; min-height: calc(100svh - 3.75rem - 2px); }
+.quick-top { display: flex; align-items: center; gap: .5rem .75rem; padding: .5rem var(--gutter); width: 100%; max-width: 46rem; margin-inline: auto; }
+.quick-top h1 { font-size: 1.75rem; line-height: 1; white-space: nowrap; }
+.quick-top .field { flex: 1; min-width: 0; justify-content: flex-end; }
+.quick-top select { min-width: 0; max-width: 100%; }
+.quick-top .btn { margin: 0; padding-inline: .5rem; }
+
+.quick-panel { flex: 1; display: flex; flex-direction: column; padding: .75rem max(var(--gutter), calc(50% - 23rem)) max(1.25rem, env(safe-area-inset-bottom)); }
+.quick-panel.is-right { background: var(--t-vectors); color: var(--ink); }
+.quick-card { background: var(--surface); color: var(--fg); border-radius: var(--radius); padding: clamp(1rem, 4vw, 1.75rem); min-width: 0; }
+.quick-card > :last-child { margin-bottom: 0; }
+.quick-q { font-size: 1.25rem; line-height: 1.6; }
+.quick-q:focus, .quick .ex-solution:focus { outline: none; }
+.quick .ex-solution { padding-block: .5rem; }
+
+.quick-end { margin-top: auto; padding-top: 1rem; }
+.quick-end p { margin: 0; }
+.quick-result { min-height: 1.7em; font-weight: 600; }
+.is-wrong .quick-result { color: var(--bad); }
+.is-right .quick-result { font: 700 3.5rem/1 var(--font-display); }
+.quick-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: .75rem; }
+.quick-buttons .btn-big { flex: 1 1 100%; }
+.is-right .btn-primary { background: var(--ink); color: var(--t-vectors); box-shadow: 0 5px 0 rgb(18 20 15 / .45); }
+@media (prefers-reduced-motion: no-preference) {
+  .quick-panel { transition: background-color .15s; }
+  .quick-card { animation: quick-in .22s ease-out; }
+  @keyframes quick-in { from { translate: 0 1.5rem; opacity: 0; } }
+}
+@media (min-width: 48rem) { .quick-end { margin-top: 0; } }

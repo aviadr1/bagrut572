@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { Exercise } from '../../data/types';
-import { checkAnswer, parseAnswer, preview } from '../../lib/answers';
 import { getQuiz, onProgressChange, allowedMistakes, passMark, saveTest } from '../../lib/progress';
 import { percent, ruleText } from '../../lib/quiz';
 import MathText from '../MathText';
-import { KEYS, shown } from './ExerciseCard';
+import AnswerField, { grade, NO_DRAFT, type Draft } from './AnswerField';
+import { shown } from './ExerciseCard';
 import Figure from './Figure';
 import './ExerciseCard.css';
 import './QuizRunner.css';
@@ -81,27 +81,14 @@ export default function QuizRunner({ scoreId, questions, count, intro, summary }
 
 function Question({ exercise, last, onAnswer }: { exercise: Exercise; last: boolean; onAnswer: (o: Outcome) => void }) {
   const id = useId();
-  const part = exercise.parts[0]!, answer = part.answer;
-  const [text, setText] = useState('');
-  const [pick, setPick] = useState<number | null>(null);
+  const part = exercise.parts[0]!;
+  const [draft, setDraft] = useState<Draft>(NO_DRAFT);
   const [problem, setProblem] = useState('');
   const input = useRef<HTMLInputElement>(null);
-  const parsed = text.trim() ? parseAnswer(text) : null;
-
   const submit = () => {
-    if (answer.kind === 'choice') {
-      if (pick === null) return setProblem('בחרו תשובה, או דלגו.');
-      return onAnswer({ exercise, given: answer.options[pick]!, correct: pick === answer.correct });
-    }
-    if (answer.kind === 'open') return;
-    const check = checkAnswer(text, answer);
-    if (check.status === 'unparseable' || !parsed?.ok) { setProblem(check.message || 'כתבו תשובה, או דלגו.'); input.current?.focus(); return; }
-    onAnswer({ exercise, given: `$${preview(parsed)}$`, correct: check.status === 'correct', note: check.status === 'near' ? check.message : undefined });
-  };
-  const put = (s: string) => {
-    const el = input.current!, a = el.selectionStart ?? text.length, b = el.selectionEnd ?? a;
-    setText(text.slice(0, a) + s + text.slice(b)); setProblem('');
-    requestAnimationFrame(() => { el.focus(); el.setSelectionRange(a + s.length, a + s.length); });
+    const g = grade(part, draft);
+    if (g.problem === undefined) return onAnswer({ exercise, given: g.given, correct: g.correct, note: g.note });
+    setProblem(`${g.problem.replace(/\.$/, '')}, או דלגו.`); input.current?.focus();
   };
   return (
     <form noValidate onSubmit={(e) => { e.preventDefault(); submit(); }}>
@@ -111,29 +98,7 @@ function Question({ exercise, last, onAnswer }: { exercise: Exercise; last: bool
         <p><MathText text={part.prompt} /></p>
         {part.figure && <Figure figure={part.figure} />}
       </div>
-      {answer.kind === 'choice' ? (
-        <fieldset className={`ex-options${part.optionFigures ? ' has-figures' : ''}`} aria-labelledby={`${id}-q`}>
-          {answer.options.map((o, i) => (
-            <label key={i} className={pick === i ? 'is-picked' : undefined}>
-              <input type="radio" name={id} checked={pick === i} onChange={() => { setPick(i); setProblem(''); }} /> <MathText text={o} />
-              {part.optionFigures?.[i] && <Figure figure={part.optionFigures[i]!} small />}
-            </label>
-          ))}
-        </fieldset>
-      ) : (
-        <>
-          <div className="field ex-row">
-            <label htmlFor={`${id}-in`}>התשובה שלכם</label>
-            <input ref={input} id={`${id}-in`} dir="ltr" type="text" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
-              placeholder={answer.kind === 'complex' ? '3+2i  /  2cis(30)' : '3/4  /  2√3'} value={text} aria-describedby={`${id}-q ${id}-pv`}
-              onChange={(e) => { setText(e.target.value); setProblem(''); }} />
-          </div>
-          <div className="ex-keys" role="group" aria-label="סימנים מתמטיים" dir="ltr">
-            {KEYS.filter((k) => !k.complex || answer.kind === 'complex').map((k) => <button key={k.show} type="button" className="btn ex-key" aria-label={`הוספת ${k.name}`} onClick={() => put(k.put)}>{k.show}</button>)}
-          </div>
-          <p className="ex-preview" id={`${id}-pv`}>{parsed && (parsed.ok ? <>הבנו: <MathText text={`$${preview(parsed)}$`} /></> : <span className="ex-muted">{parsed.error}</span>)}</p>
-        </>
-      )}
+      <AnswerField id={id} part={part} labelledBy={`${id}-q`} draft={draft} input={input} onChange={(d) => { setDraft(d); setProblem(''); }} />
       <p className="quiz-problem" role="status">{problem}</p>
       <div className="ex-actions">
         <button type="submit" className="btn btn-primary">{last ? 'סיום המבחן' : 'לשאלה הבאה'}</button>

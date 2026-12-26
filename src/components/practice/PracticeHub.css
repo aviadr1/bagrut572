@@ -5,6 +5,7 @@
 .hub-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-block: .75rem; }
 .hub-row select { max-width: 100%; }
 .hub-smart { background: var(--accent-soft); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.75rem); }
+.hub-quick p { max-width: var(--measure); }
 .hub-smart p { max-width: var(--measure); }
 .hub-smart > :last-child { margin-block-end: 0; }
 
@@ -19,7 +20,7 @@
 .hub-topic-count { color: var(--muted); font-size: .9375rem; }
 .hub-open { color: var(--warn); margin-inline-start: .6rem; }
 .hub-bar { grid-column: 1 / -1; display: flex; block-size: 6px; border-radius: 3px; overflow: hidden; background: var(--surface-2); }
-.hub-bar-solved { background: var(--good); }
+.hub-bar-solved { background: var(--topic); }
 .hub-bar-open { background: var(--warn); }
 
 .hub-chips { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: .6rem; }

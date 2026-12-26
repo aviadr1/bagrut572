@@ -5,6 +5,7 @@ import type { Exercise } from '../../data/types';
 import { filterExercises, forBrowsing, forPractice, NO_FILTERS, parseQuery, progressByTopic, smartSet, stepsOf, toQuery, type Filters, type Level, type Query, type StatusFilter } from '../../lib/practice';
 import { exportProgress, getResults, importProgress, onProgressChange, resetProgress, type Results } from '../../lib/progress';
 import ExerciseCard from './ExerciseCard';
+import QuickPractice from './QuickPractice';
 import './PracticeHub.css';
 
 const EXERCISES = forBrowsing(ALL);
@@ -41,7 +42,7 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
   }, []);
 
   const go = (q: Query) => { show(q); history.pushState(null, '', location.pathname + toQuery(q)); };
-  const setFilter = (change: Partial<Filters>) => go({ ...query, ...change, set: null });
+  const setFilter = (change: Partial<Filters>) => go({ ...query, ...change, set: null, quick: false });
   const build = () => {
     const pool = query.topic ? POOL.filter((e) => e.topic === query.topic) : POOL;
     go({ ...NO_FILTERS, topic: query.topic, set: smartSet(pool, getResults(), size, Math.random, ALL).map((e) => e.id) });
@@ -61,8 +62,18 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
   const filtered = query.topic || query.level || query.status;
   const inSet = query.set ? list.filter((e) => filterExercises([e], { ...NO_FILTERS, status: 'solved' }, results).length).length : 0;
 
+  if (query.quick) return (
+    <QuickPractice all={POOL} topic={query.topic} onExit={() => go({ ...NO_FILTERS, topic: query.topic, set: null })}
+      onTopic={(t) => { const q = { ...NO_FILTERS, topic: t, set: null, quick: true }; setQuery(q); history.replaceState(null, '', location.pathname + toQuery(q)); }} />
+  );
   return (
     <div className="hub">
+      <section className="hub-quick" aria-labelledby="hub-quick">
+        <h2 id="hub-quick">תרגול מהיר</h2>
+        <p>שאלה קצרה אחת בכל מסך. שאלה שטעיתם בה תחזור אחרי כמה שאלות.</p>
+        <button type="button" className="btn btn-primary btn-big" onClick={() => { go({ ...NO_FILTERS, topic: query.topic, set: null, quick: true }); scrollTo({ top: 0, behavior: 'instant' }); }}>מתחילים{topic ? ` ב${topic.title}` : ''}</button>
+      </section>
+
       <section className="hub-smart" aria-labelledby="hub-smart">
         <h2 id="hub-smart">תרגול חכם</h2>
         <p>נרכיב לכם סט קצר: קודם תרגילים שטעיתם בהם, אחר כך חדשים מהשיעורים שבהם היו טעויות. לסדרות ולמרוכבים יש משקל כפול.</p>
@@ -80,7 +91,7 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
         <ul className="hub-topics">
           {topics.filter((t) => t.total > 0).map((t) => (
             <li key={t.id}>
-              <button type="button" className="hub-topic" aria-pressed={query.topic === t.id} onClick={() => setFilter({ topic: query.topic === t.id ? null : t.id, lesson: null, unit: null })}>
+              <button type="button" className="hub-topic" data-topic={t.id} aria-pressed={query.topic === t.id} onClick={() => setFilter({ topic: query.topic === t.id ? null : t.id, lesson: null, unit: null })}>
                 <span className="hub-topic-name">{t.title}</span>
                 <span className="num hub-topic-count">{t.solved} מתוך {t.total}{t.open > 0 && <span className="hub-open">{t.open} להשלמה</span>}</span>
                 <span className="hub-bar" aria-hidden="true"><span className="hub-bar-solved" style={{ inlineSize: `${(100 * t.solved) / t.total}%` }} /><span className="hub-bar-open" style={{ inlineSize: `${(100 * t.open) / t.total}%` }} /></span>

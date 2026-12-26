@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TopicId } from '../src/data/curriculum';
 import type { Exercise } from '../src/data/types';
-import { filterExercises, forBrowsing, forPractice, NO_FILTERS, parseQuery, progressByTopic, smartSet, stepsOf, toQuery } from '../src/lib/practice';
+import { filterExercises, forBrowsing, forPractice, forQuick, nextQuick, NO_FILTERS, parseQuery, progressByTopic, type QuickAnswer, smartSet, stepsOf, toQuery } from '../src/lib/practice';
 
 const ex = (id: string, topic: TopicId, lesson: string, level: Exercise['level'], parts = 1): Exercise =>
   ({ id, topic, lesson, level, title: id, parts: Array.from({ length: parts }, () => ({ prompt: 'p', answer: { kind: 'number', value: 1, display: '1' }, solution: ['s'] })) });
@@ -36,6 +36,30 @@ describe('practice', () => {
     expect(q).toMatchObject({ topic: 'space', lesson: 'space/01-angles-in-solids', unit });
     expect(ids(filterExercises(forPractice(list), q, {}))).toEqual(['s1']);
     expect(toQuery(q)).toBe(`?topic=space&unit=${unit}`);
+  });
+  it('takes only short single questions with a checked answer into quick practice', () => {
+    const base = ex('a', 'space', 'l', 1), part = base.parts[0]!;
+    const pool: Exercise[] = [base, ex('two', 'space', 'l', 1, 2), { ...base, id: 'quiz', use: 'quiz' }, { ...base, id: 'long', stem: 'x'.repeat(200) },
+      { ...base, id: 'open', parts: [{ ...part, answer: { kind: 'open', display: 'x' } }] }, { ...base, id: 'drawn', figure: { kind: 'solid', alt: 'x', points: {} } }];
+    expect(ids(forQuick(pool))).toEqual(['a']);
+    expect(parseQuery('?quick=1&topic=space', all)).toMatchObject({ quick: true, topic: 'space', set: null });
+    expect(toQuery({ ...NO_FILTERS, topic: 'space', set: null, quick: true })).toBe('?quick=1&topic=space');
+    expect(parseQuery('?topic=space', all).quick).toBeUndefined();
+  });
+  it('goes through all quick questions before repeating, and brings back a wrong one after three', () => {
+    const pool = Array.from({ length: 7 }, (_, i) => ex(`k${i}`, 'space', `l${i}`, 1));
+    for (let run = 0; run < 50; run++) {
+      const h: QuickAnswer[] = [];
+      for (let i = 0; i < 21; i++) h.push({ id: nextQuick(pool, {}, h)!.id, correct: true });
+      for (const at of [0, 7, 14]) expect(new Set(h.slice(at, at + 7).map((x) => x.id)).size).toBe(7);
+      expect(h.every((x, i) => i === 0 || x.id !== h[i - 1]!.id)).toBe(true);
+      const w: QuickAnswer[] = [{ id: 'k3', correct: false }];
+      while (w.length < 4) w.push({ id: nextQuick(pool, {}, w)!.id, correct: true });
+      expect(w.slice(1).some((x) => x.id === 'k3')).toBe(false);
+      expect(nextQuick(pool, {}, w)!.id).toBe('k3');
+    }
+    expect(nextQuick([], {}, [])).toBeNull();
+    expect(nextQuick([pool[0]!], {}, [{ id: 'k0', correct: true }])!.id).toBe('k0');
   });
   it('keeps split steps out of browsing and prefers them when the full exercise went wrong', () => {
     const full = ex('f', 'space', 'space/01-angles-in-solids', 1), step = { ...ex('d1', 'space', 'space/01-angles-in-solids', 1), from: 'f' };

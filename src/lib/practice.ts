@@ -7,7 +7,8 @@ export type Level = Exercise['level'];
 /** "wrong" in the filter also covers exercises that were started and not finished. */
 export type StatusFilter = 'new' | 'wrong' | 'solved';
 export interface Filters { topic: TopicId | null; lesson: string | null; unit: string | null; level: Level | null; status: StatusFilter | null }
-export interface Query extends Filters { set: string[] | null }
+/** quick: one short question per screen. */
+export interface Query extends Filters { set: string[] | null; quick?: boolean }
 
 export const NO_FILTERS: Filters = { topic: null, lesson: null, unit: null, level: null, status: null };
 export const statusOf = (e: Exercise, results: Results): ExerciseStatus => statusFrom(results[e.id], e.parts.length);
@@ -34,7 +35,27 @@ export const forPractice = (all: Exercise[]) => all.filter((e) => e.use !== 'qui
 export const forBrowsing = (all: Exercise[]) => all.filter((e) => e.use !== 'quiz' && !e.from);
 export const stepsOf = (all: Exercise[], id: string) => all.filter((e) => e.from === id && e.use !== 'quiz');
 
-/** Reads ?topic=&lesson=&unit=&level=&status=&set=. Unknown values are ignored, never an error. */
+const letters = (s: string) => s.replace(/\\[a-z]+|[{}$\\]/gi, '').length;
+/** Questions that fit one phone screen: a single part that is checked automatically, a short text and no drawing. */
+export const forQuick = (all: Exercise[]) => all.filter((e) => {
+  const [p, more] = e.parts;
+  return e.use !== 'quiz' && p && !more && p.answer.kind !== 'open' && !e.figure && !p.figure && !p.optionFigures && letters((e.stem ?? '') + p.prompt) <= 170;
+});
+/** correct: null for a skipped question. */
+export interface QuickAnswer { id: string; correct: boolean | null }
+/** The next quick question. One that went wrong returns after three others; the rest come by weak spots, without repeats until all were asked. */
+export function nextQuick(pool: Exercise[], results: Results, history: QuickAnswer[], random: () => number = Math.random): Exercise | null {
+  const due = history.length >= 4 ? history[history.length - 4]! : null;
+  const back = due && due.correct === false && !history.slice(-3).some((h) => h.id === due.id) ? pool.find((e) => e.id === due.id) : undefined;
+  if (back) return back;
+  const asked = new Set<string>(), last = history.at(-1)?.id;
+  for (const h of history) { asked.add(h.id); if (asked.size >= pool.length) asked.clear(); }
+  const fresh = pool.filter((e) => !asked.has(e.id) && e.id !== last);
+  const from = fresh.length ? fresh : pool.length > 1 ? pool.filter((e) => e.id !== last) : pool;
+  return smartSet(from, results, 1, random, pool)[0] ?? null;
+}
+
+/** Reads ?quick=1&topic=&lesson=&unit=&level=&status=&set=. Unknown values are ignored, never an error. */
 export function parseQuery(search: string, all: Exercise[]): Query {
   const q = new URLSearchParams(search);
   const unit = all.find((e) => e.unit !== undefined && e.unit === q.get('unit'))?.unit ?? null;
@@ -50,10 +71,11 @@ export function parseQuery(search: string, all: Exercise[]): Query {
     level: level === 1 || level === 2 || level === 3 || level === 4 ? level : null,
     status: status === 'new' || status === 'wrong' || status === 'solved' ? status : null,
     set: set.length ? set : null,
+    ...(q.get('quick') === '1' && { quick: true }),
   };
 }
-export function toQuery({ topic, lesson, unit, level, status, set }: Query): string {
-  const q: string[] = [];
+export function toQuery({ topic, lesson, unit, level, status, set, quick }: Query): string {
+  const q: string[] = quick ? ['quick=1'] : [];
   if (set) q.push(`set=${set.join(',')}`);
   if (topic) q.push(`topic=${topic}`);
   if (unit) q.push(`unit=${unit}`); else if (lesson) q.push(`lesson=${lesson}`);
