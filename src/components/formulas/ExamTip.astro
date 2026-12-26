@@ -1,0 +1,9 @@
+---
+/** Like lesson/ExamTip, but the title may contain $math$. */
+import { renderMath } from '../MathText';
+interface Props { title: string }
+---
+<section class="block block-examtip">
+  <p class="block-title"><span class="block-kind">לבחינה</span><span set:html={renderMath(Astro.props.title)} /></p>
+  <slot />
+</section>

@@ -24,4 +24,20 @@ const ideas = defineCollection({
     sources: z.array(z.object({ title: z.string(), url: z.url() })).min(1),
   }),
 });
-export const collections = { lessons, ideas };
+/** "Why is it true?": one page per formula, or per small family that shares one idea. Id is the slug of /formulas/<slug>/. */
+const formulas = defineCollection({
+  loader: glob({ pattern: '*.mdx', base: './src/content/formulas' }),
+  schema: z.object({
+    title: z.string(),
+    /** the puzzle that the page solves; $math$ allowed */
+    question: z.string(),
+    /** titles of the formulas in data/formulas.ts that the page explains */
+    formulas: z.array(z.string()).min(1),
+    /** the unit that teaches how to use it; gives the topic, the practice and the idea page */
+    unit: z.string(),
+    order: z.number(),
+    /** for claims about the world */
+    sources: z.array(z.object({ title: z.string(), url: z.url() })).default([]),
+  }),
+});
+export const collections = { lessons, ideas, formulas };

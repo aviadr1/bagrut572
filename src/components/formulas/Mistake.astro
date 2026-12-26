@@ -1,0 +1,9 @@
+---
+/** Like lesson/Mistake, but the title may contain $math$. */
+import { renderMath } from '../MathText';
+interface Props { title: string }
+---
+<section class="block block-mistake">
+  <p class="block-title"><span class="block-kind">טעות נפוצה</span><span set:html={renderMath(Astro.props.title)} /></p>
+  <slot />
+</section>

@@ -1,0 +1,104 @@
+---
+/** Why one formula is true, how to rebuild it, and where it works in the world. The text is free-form MDX; the frame comes from the data. */
+import katex from 'katex';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { renderMath } from '../../components/MathText';
+import Fig from '../../components/formulas/Fig';
+import { inOrder, topicIdOf } from '../../components/formulas/pages';
+import TermRow from '../../components/figures/TermRow';
+import Solid from '../../components/figures/Solid.astro';
+import FnPlot from '../../components/plots/FnPlot.astro';
+import Try from '../../components/ideas/Try.astro';
+import Callout from '../../components/lesson/Callout.astro';
+import Example from '../../components/lesson/Example.astro';
+import ExamTip from '../../components/formulas/ExamTip.astro';
+import Mistake from '../../components/formulas/Mistake.astro';
+import Reveal from '../../components/lesson/Reveal.astro';
+import { TOPICS } from '../../data/curriculum';
+import { FORMULAS } from '../../data/formulas';
+import { lessonIdOf } from '../../lib/units';
+import '../../styles/lesson.css';
+
+export async function getStaticPaths() {
+  const ordered = inOrder(await getCollection('formulas'));
+  return ordered.map((page, i) => ({ params: { slug: page.id }, props: { page, ordered, prev: ordered[i - 1], next: ordered[i + 1] } }));
+}
+const { page, ordered, prev, next } = Astro.props;
+const { Content } = await render(page);
+const { title, question, unit: unitId, sources } = page.data;
+const topic = TOPICS.find((t) => t.id === topicIdOf(page))!;
+const all = FORMULAS.flatMap((g) => g.items);
+const items = page.data.formulas.map((t) => all.find((f) => f.title === t)!);
+const lessons = await getCollection('lessons');
+const unit = lessons.find((l) => l.id === unitId) ?? lessons.find((l) => l.id === lessonIdOf(unitId));
+const idea = (await getCollection('ideas')).find((i) => i.id === lessonIdOf(unitId));
+const family = ordered.filter((p) => topicIdOf(p) === topic.id);
+const tex = (s: string) => s.split('\\qquad').map((p) => katex.renderToString(p, { displayMode: true, throwOnError: true, strict: false })).join('');
+const plain = (s: string) => s.replace(/[$\\{}]/g, '');
+// available in every page without an import; interactive components are imported in the MDX with client:visible
+const blocks = { Fig, TermRow, Solid, FnPlot, Try, Callout, Example, ExamTip, Mistake, Reveal };
+---
+<Base title={plain(title)} description={plain(question)} crumbs={[{ href: '/formulas/', label: 'נוסחאות' }, { href: `/formulas/#${topic.id}`, label: topic.title }]}>
+  <div class="lesson" data-topic={topic.id}>
+    <article class="lesson-main">
+      <header class="lesson-head">
+        <h1 set:html={renderMath(title)} />
+        <p class="summary" set:html={renderMath(question)} />
+      </header>
+      <dl class="says">
+        {items.map((f) => (
+          <div>
+            <dt>{f.title}<span class:list={['mark', f.official && 'is-official']}>{f.official ? 'בדף הנוסחאות' : 'לא בדף הנוסחאות'}</span></dt>
+            <dd set:html={tex(f.tex)} />
+          </div>
+        ))}
+      </dl>
+      <div class="prose"><Content components={blocks} /></div>
+      <section class="more">
+        <h2>להשתמש בזה</h2>
+        <p class="onward">
+          {unit && <a class="btn btn-primary" href={`/lessons/${unit.id}/`}><span>לשיעור: <span set:html={renderMath(unit.data.title)} /></span></a>}
+          {unit && <a class="btn" href={`/lessons/${unit.id}/#practice`}>לתרגול</a>}
+        </p>
+        {idea && <p>הרעיון הגדול: <a href={`/ideas/${idea.id}/`}>{idea.data.title}</a></p>}
+      </section>
+      {sources.length > 0 && <section class="sources">
+        <h2>מקורות</h2>
+        <ul>{sources.map((s) => <li><a href={s.url} rel="noopener"><bdi>{s.title}</bdi></a></li>)}</ul>
+      </section>}
+    </article>
+    <nav class="family" aria-label="עוד נוסחאות בנושא">
+      <h2>{topic.title}</h2>
+      <ul>{family.map((p) => <li><a href={`/formulas/${p.id}/`} aria-current={p.id === page.id ? 'page' : undefined} set:html={renderMath(p.data.title)} /></li>)}</ul>
+    </nav>
+  </div>
+  <nav class="pager" aria-label="מעבר בין נוסחאות">
+    {prev && <a class="prev" rel="prev" href={`/formulas/${prev.id}/`}><small>הנוסחה הקודמת</small><strong set:html={renderMath(prev.data.title)} /></a>}
+    {next && <a class="next" rel="next" href={`/formulas/${next.id}/`}><small>הנוסחה הבאה</small><strong set:html={renderMath(next.data.title)} /></a>}
+  </nav>
+</Base>
+<style>
+  .says { margin: 0 0 2.25rem; border-block: 5px solid var(--topic); }
+  .says > div { padding-block: .8rem .5rem; min-width: 0; }
+  .says > div + div { border-top: 1px solid var(--line); }
+  .says dt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-weight: 600; }
+  .says dd { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2.5rem; direction: ltr; }
+  .says dd :global(.katex-display) { margin-block: .5rem; max-width: 100%; }
+  .mark { color: var(--accent-2); font-size: .9375rem; }
+  .mark.is-official { color: var(--muted); font-weight: 400; }
+  .more { margin-top: 3rem; }
+  .more .onward { margin: .75rem 0 1rem; }
+  .sources { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1.25rem; font-size: 1rem; }
+  .sources h2 { font-size: 1.15rem; margin-bottom: .5rem; }
+  .sources ul { margin: 0; }
+  .sources li { overflow-wrap: anywhere; }
+  .family { margin-top: 3rem; font-size: .9688rem; }
+  .family h2 { font-size: 1rem; margin-bottom: .4rem; }
+  .family ul { list-style: none; margin: 0; padding: 0; }
+  .family a { display: block; padding: .4rem .75rem; border-inline-start: 2px solid var(--line); color: var(--muted); text-decoration: none; line-height: 1.45; }
+  .family a:hover { color: var(--fg); }
+  .family a[aria-current] { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+  @media (min-width: 62rem) { .family { margin-top: 0; position: sticky; top: 5rem; align-self: start; max-height: calc(100dvh - 6rem); overflow-y: auto; } }
+  @media print { .family, .more { display: none; } }
+</style>

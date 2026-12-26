@@ -1,0 +1,15 @@
+.fig-f { margin: 1.75rem 0; text-align: center; }
+.fig-f svg { height: auto; max-width: 100%; overflow: visible; }
+.fig-f figcaption { color: var(--muted); font-size: 1rem; line-height: 1.55; margin-top: .5rem; }
+.fig-f .ax line { stroke: var(--plot-axis); stroke-width: 1.2; }
+.fig-f .ax polygon { fill: var(--plot-axis); }
+.fig-f .area { fill: var(--c); stroke: none; }
+.fig-f .cur { stroke: var(--c); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.fig-f polyline.cur:not(.area) { fill: none; }
+.fig-f .thin { stroke-width: 1.5; }
+.fig-f .dash { stroke-dasharray: 5 6; stroke-width: 1.6; }
+.fig-f .solid { fill: var(--c); }
+.fig-f .open { fill: var(--bg); stroke: var(--c); stroke-width: 2; }
+.fig-f .right { fill: none; stroke: var(--plot-label); stroke-width: 1.4; }
+.fig-f text { font-family: var(--font-math); font-size: 17px; font-style: italic; text-anchor: middle; fill: var(--plot-label); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.fig-f text.he { font-family: var(--font-text); font-style: normal; font-size: 15px; direction: rtl; }
