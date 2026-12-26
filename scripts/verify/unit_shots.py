@@ -1,15 +1,19 @@
 """Screenshots of the reading step of units. Build first, then:
 uv run --with playwright python scripts/verify/unit_shots.py [--dark] <lesson or unit id> ...   (pictures in shots/units)"""
-import pathlib, subprocess, sys, time
+import functools, http.server, pathlib, sys, threading
 from playwright.sync_api import sync_playwright
 ids = []
 for a in [a for a in sys.argv[1:] if not a.startswith('--')]:
     d = pathlib.Path('src/content/lessons') / a
     ids += [f.relative_to('src/content/lessons').with_suffix('').as_posix() for f in sorted(d.rglob('*.mdx')) if len(f.relative_to('src/content/lessons').parts) == 3] if d.is_dir() else [a]
 out = pathlib.Path('shots/units'); out.mkdir(parents=True, exist_ok=True)
-server = subprocess.Popen([sys.executable, '-m', 'http.server', '4632', '--directory', 'dist'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+# in this process and on a free port, so that parallel clones never see each other's build
+server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory='dist'))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+PORT = server.server_port
 try:
-    time.sleep(1.5)
     with sync_playwright() as p:
         b = p.chromium.launch(channel='chrome')
         for w in (390, 1280):
@@ -17,7 +21,7 @@ try:
             errors = []
             page.on('console', lambda m: m.type == 'error' and errors.append(m.text)); page.on('pageerror', lambda e: errors.append(str(e)))
             for i in ids:
-                page.goto(f'http://localhost:4632/lessons/{i}/#read', wait_until='networkidle')
+                page.goto(f'http://127.0.0.1:{PORT}/lessons/{i}/#read', wait_until='networkidle')
                 prose = page.locator('.unit-page .prose').first
                 if not prose.is_visible(): page.get_by_text('לקרוא', exact=True).first.click()
                 page.evaluate("document.querySelectorAll('.prose details').forEach(d => d.open = true)")
@@ -29,5 +33,5 @@ try:
                 errors.clear()
         b.close()
 finally:
-    server.terminate()
+    server.shutdown()
 print('done', len(ids))
