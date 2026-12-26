@@ -251,7 +251,47 @@ V(6601, area([0j] + roots(1, -6, 10))); V(6602, one(R2(lambda z: z * z + abs(z)*
 Rm = lambda m: roots(1, -2 * m, m * m + 4); V(6604, top_(Rm(3)), one(range(1, 99), lambda m: close(area([0j] + Rm(m)), 10)), one(range(1, 99), lambda m: imag(Rm(m)[0] / Rm(m)[1])), first(lambda n: close(Rm(2)[0]**n, Rm(2)[1]**n)))
 R = roots(1, -(2 + 6j), -16 + 12j); a = one(R, Q1); b = one(R, lambda z: z.real < 0); V(6605, a, b / a, area([0j, a, b]), a + b)
 R = roots(1, -8, 25); V(6651, abs(R[0] - R[1])); V(6652, uniq(roots(*[1] * 10))); V(6653, poly_area([2 * z for z in roots(1, 0, 3, 0, -4)])); V(6654, 3); assert all(close(abs(z), 2) or abs(z) < 1e-6 for z in R2(lambda z: z**4 - 8 * conj(z), 4, 15))
-#NEW#
+rays = lambda g, c=0j: [p for p in on_rays(g, c, 200, 144)]  # sampled points of the locus g=0
+def loc(g, c=0j): return circle(rays(g, c))
+ring = lambda c, r, n=36000: [c + r * cis(360 * k / n) for k in range(n)]
+top = lambda f, ps: round(max(map(f, ps)), 6)
+low = lambda f, ps: round(min(map(f, ps)), 6)
+def const(f, ps):  # f takes one value on all sampled points
+    v = [f(p) for p in ps]; assert v and max(v) - min(v) < 1e-7, v; return round(v[0], 8)
+rnd = lambda z: complex(round(z.real, 7), round(z.imag, 7))
+V(7101, rnd(loc(lambda z: abs(z - 5 + 2j) - 3, 5.5 - 2.3j)[0])); V(7102, round(loc(lambda z: abs(2 * z + 10j) - 8, -4j)[1], 7)); V(7103, abs(0 - 8 + 6j)); V(7104, round(loc(lambda z: (z * conj(z) - 3 * z - 3 * conj(z)).real - 7, 1 + 0j)[1], 7))
+c = (2 - 1j + 8 + 7j) / 2; V(7105, c, abs(c - 2 + 1j)); V(7106, rnd(loc(lambda z: abs(1j * z + 2 - 4j) - 3, 3 + 2j)[0])); V(7107, 1j * round(bis(lambda y: abs(1j * y - 2 - 1j) - 5**0.5, 0.5, 9), 8))
+V(7151, ch(*[close(loc(lambda z: abs(z + 4j) - 2, -3.5j)[0], v, 1e-6) for v in (4j, -4j, 4, -4)])); q = ring(-1 + 3j, 2, 90); V(7152, ch(*[all(abs(f(z)) < 1e-9 for z in q) for f in (lambda z: abs(z + 1 - 3j) - 2, lambda z: abs(z - 1 + 3j) - 2, lambda z: abs(z + 1 - 3j) - 4, lambda z: abs(z - 1 - 3j) - 2)])); V(7153, round(loc(lambda z: abs(3 * z - 12) - 6, 4.5 + 0j)[1], 7)); d = abs(1 + 1j - 4 - 5j) - 6; V(7154, ch(-6 < d < 0, d == 0, d > 0, d == -6))
+eqd = lambda a, b: rays(lambda z: abs(z - a) - abs(z - b), a)
+V(7201, const(lambda z: z.real, eqd(2, 8))); V(7202, const(lambda z: z.imag, eqd(1 + 1j, 1 + 7j))); V(7203, which([lambda x, y: y - 3 * x - 4, lambda x, y: y - x / 3 - 1, lambda x, y: y + 3 * x - 4, lambda x, y: y + 3 * x + 4], eqd(-3, 1j))); V(7204, round(bis(lambda x: abs(x) - abs(x - 2 - 4j), -50, 50), 8))
+z = R2(lambda z: complex(abs(z)**2 - abs(z - 6)**2, abs(z)**2 - abs(z - 2 - 4j)**2), 8, 15); V(7205, rnd(z[0])); assert len(z) == 1
+P = eqd(3 + 1j, -1 + 5j); u, v = P[0], P[-1]; V(7206, area([0j, u, v]) * 2 / abs(u - v)); V(7207, max(n for n in range(-99, 99) if abs(n - 1 - 3j) < abs(n - 9 - 3j)))
+P = eqd(1j, -1j); V(7251, ch(all(abs(p.imag) < 1e-6 for p in P), all(abs(p.real) < 1e-6 for p in P), False, len(P) == 1)); V(7252, const(lambda z: z.real, eqd(0, 10))); V(7253, ch(*[close(abs(z - 2), abs(z - 2j)) for z in (3 + 3j, 3 - 3j, 2, 3 + 2j)])); P = eqd(0, 3 + 1j); V(7254, round((P[-1] - P[0]).imag / (P[-1] - P[0]).real, 7))
+V(7301, one(range(-99, 99), lambda m: all((m + t * 1j + conj(m + t * 1j)) == 8 for t in range(9)))); V(7302, one(range(-99, 99), lambda m: (5 + m * 1j) - conj(5 + m * 1j) == 6j)); z = 4 * 2**0.5 * cis(135); V(7303, z); V(7304, 1j * round(bis(lambda y: ((2 - 1j) * 1j * y).real - 4, -50, 50), 8))
+V(7305, rnd(2 + bis(lambda t: (2 + t * cis(45)).imag - 3, 0, 99) * cis(45))); V(7306, bis(lambda t: ((t * cis(60) - 4) * cis(-120)).imag, 1, 99) * cis(60)); V(7307, 1j * bis(lambda t: (-1 + t * cis(30)).real, 0, 99) / 2)
+V(7351, ch(deg(-1j) == 90, deg(1j) == 90 and deg(-1j) != 90, False, deg(1 + 0j) == 90)); V(7352, ch(complex(-3, 0).imag == -3, all(complex(x, -3).imag == -3 for x in range(-9, 9)), False, False)); V(7353, ch(*[deg(z) == 225 for z in (1 + 1j, -2 - 2j, -2 + 2j, 2 - 2j)])); z = 5 + 3j; assert deg(z - 3j) == 0; V(7354, z)
+V(7401, round(loc(lambda z: abs(z - 6) - 2 * abs(z - 3), 3 + 0j)[1], 7)); f = lambda x: abs(x - 9) - 2 * abs(x); u, v = bis(f, 0, 9), bis(f, -99, 0); V(7402, round(u, 8), round(v, 8), round(loc(lambda z: abs(z - 9) - 2 * abs(z))[1], 7)); V(7403, rnd(loc(lambda z: abs(z) - 3 * abs(z - 8), 8 + 0j)[0]))
+V(7404, rnd(loc(lambda z: abs(z - 5j) - 2 * abs(z + 1j), -1j)[0])); V(7405, rnd(loc(lambda z: abs(z - 1 - 4j) - 2**0.5 * abs(z - 2 - 1j), 2 + 1j)[0])); V(7406, abs(3j - 6) / abs(3j))
+def fits(k):
+    try: loc(lambda z: abs(z - 1) - k * abs(z + 1), (-1 if k > 1 else 1) + 0j); return True
+    except AssertionError: return False
+V(7451, one((0.5, 1, 2, 3), lambda k: not fits(k))); z = 1.7 - 0.6j; V(7452, ch(*[close((3 * abs(z))**2, v) for v in (3 * abs(z)**2, 9 * abs(z)**2, 9 * z.real**2 + z.imag**2, 3 * z.real**2 + 9 * z.imag**2)])); f = lambda x: abs(x - 12) - 3 * abs(x); V(7453, round(bis(f, 0, 12), 8)); assert close(f(-6), 0); V(7454, round(loc(lambda z: abs(z - 12) - 3 * abs(z))[1], 7))
+two = lambda a, b, s: lambda z: abs(z - a) + abs(z - b) - s
+V(7501, bis(lambda y: two(5, -5, 26)(1j * y), 0, 99)); V(7502, bis(two(3j, -3j, 10), 0, 99)); V(7503, 5 + 1j * bis(lambda y: abs(5 + 1j * y - 5) - 10, 0, 99))
+hyp = lambda g, b: [complex(bis(lambda x: g(complex(x, y)), b, 200), y) for y in np.linspace(-9, 9, 19)]
+P = hyp(lambda z: abs(abs(z - 5) - abs(z + 5)) - 8, 0); V(7504, which([ell(16, 9), ell(64, -25), ell(16, -9), lambda x, y: y * y / 16 - x * x / 9 - 1], P))
+s_a = (abs(2 + 3j - 2) + abs(2 + 3j + 2)); V(7505, s_a / 2, bis(lambda y: two(2, -2, s_a)(1j * y), 0, 99)); assert abs(min(map(abs, rays(two(2, -2, s_a), 0.01j))) - 12**0.5) < 1e-2; [z] = [z for z in R2(lambda z: complex(abs(z - 4j) - z.imag - 4, abs(z - 4j) - 8), 9, 15) if Q1(z)]; V(7506, rnd(z))
+P = rays(two(2, -2, 10)); V(7551, ch(which([ell(25, 21)], P) == 0, False, max(map(abs, P)) - min(map(abs, P)) < 1e-6, False)); seg = [z for z in (x / 4 + 1j * y / 4 for x in range(-20, 21) for y in range(-20, 21)) if close(two(3, -3, 6)(z), 0)]; V(7552, ch(any(z.imag for z in seg), len(seg) == 25 and not any(z.imag for z in seg), len(seg) == 2, not seg)); V(7553, bis(lambda y: two(4, -4, 10)(1j * y), 0, 99))
+P = [complex(bis(lambda x: abs(complex(x, y) - 1) - x - 1, -0.9, 200), y) for y in np.linspace(-9, 9, 18)]; V(7554, which([lambda x, y: y * y - x, lambda x, y: y * y - 2 * x, lambda x, y: y * y - 4 * x, lambda x, y: x * x - 4 * y], P))
+V(7601, round(top(abs, ring(6 + 8j, 4)), 5)); V(7602, low(abs, ring(5j, 2))); z = min(ring(8 - 6j, 5, 360000), key=abs); assert abs(z - 4 + 3j) < 1e-3 and close(abs(4 - 3j - 8 + 6j), 5); V(7603, 4 - 3j); V(7604, low(abs, ring(3, 5))); V(7605, top(lambda z: abs(z + 5 - 12j), [2 * cis(t / 1000) for t in range(360000)])); V(7606, round(max(deg(z) for z in ring(6, 3) if z.imag > 0), 3)); q = ring(0, 1, 720000); w = min(abs(z - 6 - 8j) for z in q) - 3; V(7607, round(w, 6))
+V(7651, top(abs, ring(12 - 5j, 1, 360000))); V(7652, low(abs, ring(2j, 2))); z = max(ring(3 + 4j, 5, 360000), key=abs); assert abs(z - 6 - 8j) < 1e-3 and close(abs(3 + 4j), 5); V(7653, 6 + 8j); P = eqd(0, 6); V(7654, round(area([0j, P[0], P[-1]]) * 2 / abs(P[0] - P[-1]), 7))
+def img(f, ps): c, r = circle([f(p) for p in ps]); return rnd(c), round(r, 7)
+V(7701, *img(lambda z: 3 * z - 2j, ring(0, 5, 30))); g = lambda z: ((z - 6j) * conj(z)).real; c, r = loc(g, 2j); V(7702, rnd(c), ch(False, False, close(abs(3 - 3j), 3), close(abs(0 - 3j), 3) and close(abs(6j - 3j), 3)))
+V(7703, max((z for z in R2(lambda z: complex(z.real - z.imag, abs(z - 4)**2 - 10), 6, 15) if z.real > 0), key=abs)); V(7704, const(lambda z: (1 / z).real, [z for z in ring(1, 1, 60) if abs(z) > 1e-6]))
+g = lambda z: abs(z - 10) - 3 * abs(z - 2); c, r = loc(g, 2 + 0j); y = bis(lambda y: g(1j * y), 0.5, 99); P = ring(rnd(c), r); V(7705, rnd(c), 1j * y, top(abs, P), area([1j * y, -1j * y, 4 + 0j]), round(r, 7) * abs(1 + 1j)); assert close(img(lambda z: (1 + 1j) * z, P[::999])[1], 3 * 2**0.5, 1e-6); assert close(g(4), 0)
+g = two(3, -3, 10); y = bis(lambda y: g(3 + 1j * y), 0, 99); P = rays(g); V(7706, const(lambda z: per([-3 + 0j, 3 + 0j, z]), P), 3 + 1j * y, area([-3 + 0j, 3 + 0j, 3 + 1j * y]), which([ell(25, 16), ell(16, 25), ell(25, 9), ell(16, -25)], [1j * p for p in P]))
+P = [z for z in rays(lambda z: abs(z) - 2) if not real(z)]; assert all(real(z + 4 / z) for z in P) and not any(real(z + 4 / z) for z in (1 + 1j, 3j, 2.5 - 1j)); q = [z for z in R2(lambda z: z + 4 / z - 2 * s3 if abs(z) > 1e-9 else 9, 4, 24) if Q1(z)]; V(7707, True, q[0], const(lambda z: abs(z * z), P), one({2**2, (-2)**2}, lambda w: True)); assert all(not real(nth(2, 4 * cis(t))[0]) for t in range(1, 360)) and real(nth(2, 4)[0])
+V(7751, img(lambda z: 1j * z, ring(4, 1, 30))[0]); V(7752, rnd(loc(lambda z: ((z - 6) * conj(z + 2)).real, 1 + 0j)[0])); const(lambda z: abs(2 / z), ring(0, 3, 30)); V(7753, abs(2 / ring(0, 3, 30)[7])); P = ring(0, 2); V(7754, sum(close(abs(z - 5), 3, 1e-9) for z in P))
 
 # lesson facts
 inn = lambda zs, *want: len(zs) == len(want) and all(any(abs(z - w) < 1e-6 for z in zs) for w in want)
@@ -326,5 +366,13 @@ E["u63"] = inn(R2(lambda z: z * z - 2 * conj(z), 4, 25), 0, 2, 2 * cis(120), 2 *
 E["u64"] = inn(roots(1, 0, -3, 0, -4), 2, -2, 1j, -1j) and inn([complex(z) for z in (np.poly1d([1, -2, 0])**2 + 7 * np.poly1d([1, -2, 0]) + 10).roots], 1 + 1j, 1 - 1j, 1 + 2j, 1 - 2j)
 E["u65"] = inn(roots(1, -1j, 2), 2j, -1j)
 E["u66"] = tri(0j, *roots(1, -6 * s3, 36)) == 0
-#FACTS#
+c, r = loc(lambda z: abs((1 + 1j) * z - 4) - 4, 2 - 1.9j); E["u71"] = close(c, 2 - 2j, 1e-6) and close(r, 8**0.5, 1e-6)
+c, r = loc(lambda z: (z * conj(z) + 2 * z + 2 * conj(z)).real - 5); E["u71b"] = close(c, -2, 1e-6) and close(r, 3, 1e-6) and (1 * 1 + 2 + 2 == 5)
+E["u72"] = all(abs(p.imag - 2 * p.real + 3) < 1e-6 for p in eqd(4, 2j)) and close(abs(2 + 3j), abs(2 + 3j - 4)) and close(abs(2 + 3j), abs(2 + 3j - 6j)) and close(abs(2 + 3j)**2, 13)
+E["u73"] = all(close(((1 - 2j) * complex(6 - 2 * y, y)).real, 6) for y in range(9)) and deg(6 + 6j) == 45 and deg(6j) == 90 and close(4 * cis(60), 2 + 2 * s3 * 1j)
+f1, f2 = loc(lambda z: abs(z - 3) - 2 * abs(z)), loc(lambda z: abs(z - 8) - 3 * abs(z)); f3 = loc(lambda z: abs(z - 6j) - 2 * abs(z - 3), 3 + 0j)
+E["u74"] = close(f1[0], -1, 1e-6) and close(f1[1], 2, 1e-6) and close(f2[0], -1, 1e-6) and close(f2[1], 3, 1e-6) and close(f3[0], 4 - 2j, 1e-6) and close(f3[1], 20**0.5, 1e-6)
+E["u75"] = which([ell(25, 16)], rays(two(3, -3, 10))) == 0 and all(close(abs(z - 2), z.real + 2) for z in (y * y / 8 + 1j * y for y in range(-9, 9))) and all(close(abs(abs(z - 5j) - abs(z + 5j)), 6) for z in (x + 3j * (1 + x * x / 16)**0.5 for x in range(-9, 9)))
+E["u76"] = close(abs(1.8 + 2.4j), 3) and close(abs(4.2 + 5.6j), 7) and close(abs(1.8 + 2.4j - 3 - 4j), 2) and close(abs(4.2 + 5.6j - 3 - 4j), 2) and top(lambda z: abs(z - 3 + 4j), ring(0, 2, 360000)) == 7 and abs(max(deg(z) for z in ring(4, 2) if z.imag > 0) - 30) < 1e-3 and close(abs(2 * s3 * cis(30) - 4), 2)
+E["u77"] = img(lambda z: 2 * z + 1 - 1j, ring(0, 3, 30)) == (1 - 1j, 6) and all(imag((z - 4) / z) for z in ring(2, 2, 48) if abs(z) > 1e-6 and abs(z - 4) > 1e-6) and const(lambda z: (1 / z).real, [z for z in ring(2, 2, 60) if abs(z) > 1e-6]) == 0.25 and close(abs(3 + 4j - 6), 5)
 run("complex", A, E)
