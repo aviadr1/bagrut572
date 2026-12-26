@@ -7,64 +7,81 @@ technique: שילוב כל הזיהויים
 goals:
   - לפתור שאלה עם כמה סעיפים ולנמק כל זיהוי
 ---
-import Definition from '../../../../components/lesson/Definition.astro';
-import Theorem from '../../../../components/lesson/Theorem.astro';
-import Example from '../../../../components/lesson/Example.astro';
-import Steps from '../../../../components/lesson/Steps.astro';
-import Mistake from '../../../../components/lesson/Mistake.astro';
-import ExamTip from '../../../../components/lesson/ExamTip.astro';
-import Reveal from '../../../../components/lesson/Reveal.astro';
-import Solid from '../../../../components/figures/Solid.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+import ExamTip from '~/components/lesson/ExamTip.astro';
+import Solid from '~/components/figures/Solid.astro';
 
-בשאלת בגרות כל סעיף מבקש זיהוי אחר, וסעיף אחד מספק אורך לסעיף הבא.
+בסיס הפירמידה $SABC$ הוא משולש ישר זווית: $\angle ACB=90^\circ$, $AC=6$, $BC=8$, ו־$SA=SB=SC$. הזווית בין הפאה $SBC$ לבסיס היא $60^\circ$. מצאו:
 
-<Steps title="איך ניגשים">
+- **א.** את גובה הפירמידה.
+- **ב.** את הזווית בין $SC$ לבסיס.
+- **ג.** את הזווית בין הפאה $SAC$ לבסיס.
 
-1. מסמנים בשרטוט כל אנך לבסיס וכל זווית ישרה בבסיס.
-2. לכל סעיף שואלים: ישר ומישור, או שני מישורים?
-3. כותבים משפט זיהוי: "הזווית בין ... לבין ... היא ... כי ...".
-4. מציירים בצד את המשולש ישר הזווית ומחשבים.
+לפני שמחשבים משהו: אפשר לסדר את שלוש הזוויות, זו שנתונה ושתי אלה שמבקשים, מהגדולה לקטנה?
 
-</Steps>
+## לקרוא את הנתונים אחד אחד
 
-<Example title="דוגמה 1">
+כל נתון בשאלה כזאת אומר דבר אחד על עקב הגובה או על משולש ישר זווית.
 
-בסיס הפירמידה $SABC$ הוא משולש ישר זווית: $\angle ACB=90^\circ$, $AC=6$, $BC=8$, ו־$SA=SB=SC$. הזווית בין הפאה $SBC$ לבסיס היא $60^\circ$. מצאו: **א.** את הגובה. **ב.** את הזווית בין $SC$ לבסיס. **ג.** את הזווית בין הפאה $SAC$ לבסיס.
+- **$SA=SB=SC$.** המקצועות שווים, ולכן [העקב $O$ נמצא במרחק שווה מהקודקודים](/lessons/space/01-angles-in-solids/05-foot-of-height/). הבסיס ישר זווית, ולכן $O$ הוא אמצע היתר $AB$.
+- **הפאה $SBC$ בזווית $60^\circ$.** השדרה היא $BC$. צריך אנך אליה מ־$O$.
 
-<Solid points={{C:[0,0,0],A:[6,0,0],B:[0,8,0],S:[3,4,5.196],O:[3,4,0],M:[0,4,0]}} faces={[['A','B','C'],['S','A','B'],['S','B','C'],['S','C','A']]} segments={[{from:'S',to:'O',color:2},{from:'O',to:'M',color:1},{from:'S',to:'M',color:1}]} dots={['O','M']} angles={[{at:'M',from:'S',to:'O'}]} az={215} el={20} alt="פירמידה מעל משולש ישר זווית, עקב הגובה באמצע היתר" caption="O הוא אמצע היתר AB, ו־M הוא אמצע BC." />
+<Solid points={{C:[0,0,0],A:[6,0,0],B:[0,8,0],S:[3,4,5.196],O:[3,4,0],M:[0,4,0],N:[3,0,0]}} faces={[['A','B','C'],['S','A','B'],['S','B','C'],['S','C','A']]} segments={[{from:'S',to:'O',color:2},{from:'O',to:'M',color:1},{from:'S',to:'M',color:1},{from:'O',to:'N',color:3},{from:'O',to:'C',color:4,dash:true}]} dots={['O','M','N']} az={215} el={26} alt="פירמידה מעל משולש ישר זווית. O אמצע היתר, M אמצע BC ו-N אמצע AC" caption="מ־O יוצאים שלושה קטעים בבסיס: אל M, אל N ואל C. לכל אחד מהם זווית אחת בשאלה." />
 
-<Reveal title="פתרון א">
+$M$ היא אמצע $BC$. הקטע $OM$ מחבר אמצעי צלעות, ולכן הוא מקביל ל־$AC$ ושווה למחציתו: $OM=3$. $AC\perp BC$, ולכן גם $OM\perp BC$. באותו אופן $N$ היא אמצע $AC$, $ON\perp AC$ ו־$ON=\frac{BC}{2}=4$.
 
-מקצועות שווים, ולכן העקב $O$ הוא מרכז המעגל החוסם, כלומר אמצע היתר.
+## התכנית
 
-$M$ אמצע $BC$. $OM$ קטע אמצעים במשולש $ABC$: $OM\parallel AC$ ו־$OM=3$. לכן $OM\perp BC$, ולפי משפט שלושת האנכים $SM\perp BC$.
+לכל שלוש הזוויות אותו גובה $SO$. ההבדל ביניהן הוא רק המרחק מ־$O$:
 
-$\angle SMO=60^\circ$, ולכן $SO=3\sqrt3\approx5.2$.
+| הזווית | המשולש | המרחק מ־$O$ |
+|---|---|---|
+| $SBC$ עם הבסיס | $SOM$ | $OM=3$ |
+| $SAC$ עם הבסיס | $SON$ | $ON=4$ |
+| $SC$ עם הבסיס | $SOC$ | $OC=5$ |
 
-</Reveal>
+ככל שהמרחק גדול יותר, הזווית קטנה יותר. לכן הסדר ידוע עוד לפני המחשבון: $60^\circ$, אחריה סעיף ג, והקטנה ביותר היא סעיף ב.
+
+<Example title="סעיף א, כמו שכותבים בבחינה">
+
+$SA=SB=SC$, ולכן עקב הגובה $O$ הוא מרכז המעגל החוסם את $ABC$. $\angle ACB=90^\circ$, ולכן $O$ אמצע היתר $AB$.
+
+$M$ אמצע $BC$. $OM$ קטע אמצעים, ולכן $OM\parallel AC$, $OM=3$ ו־$OM\perp BC$. לפי משפט שלושת האנכים $SM\perp BC$. לכן $\angle SMO$ היא הזווית בין $SBC$ לבסיס, והיא $60^\circ$.
+
+$$
+SO=3\tan60^\circ=3\sqrt3\approx5.2
+$$
+
+</Example>
+
+נסו עכשיו לבד את שני הסעיפים האחרים. התחילו ממשפט זיהוי, ורק אחריו מספר.
 
 <Reveal title="פתרון ב">
 
-ההיטל של $SC$ הוא $OC=\frac{AB}{2}=5$. $\tan\angle SCO=\frac{3\sqrt3}{5}$, ומתקבל $46.1^\circ$.
+ההיטל של $SC$ על הבסיס הוא $OC$, כי $SO$ מאונך לבסיס. $OC$ הוא תיכון ליתר, ולכן $OC=\frac{AB}{2}=5$.
+
+$\tan\angle SCO=\frac{3\sqrt3}{5}$, והזווית $46.1^\circ$.
 
 </Reveal>
 
 <Reveal title="פתרון ג">
 
-$N$ אמצע $AC$, $ON=\frac{BC}{2}=4$. באותו נימוק הזווית היא $\angle SNO$. $\tan\angle SNO=\frac{3\sqrt3}{4}$, ומתקבל $52.4^\circ$.
+$ON\perp AC$, ולפי משפט שלושת האנכים גם $SN\perp AC$. לכן הזווית היא $\angle SNO$.
+
+$\tan\angle SNO=\frac{3\sqrt3}{4}$, והזווית $52.4^\circ$. היא בין שתי האחרות, כמו שחזינו.
 
 </Reveal>
 
-</Example>
+<ExamTip title="מה מקבל ניקוד">
 
-<ExamTip title="בבחינה">
-
-הזיהוי והנימוק מקבלים ניקוד גם אם החישוב שגוי. כתבו אותם במילים, לא רק בשרטוט.
+הזיהוי והנימוק מקבלים ניקוד גם כשהחישוב שגוי. התבנית קבועה: "הזווית בין ... לבין ... היא $\angle$..., כי ...". בסימון בציור בלבד הבוחן לא רואה נימוק. והשאירו $3\sqrt3$ ולא $5.2$ עד הסעיף האחרון, כדי שהעיגול לא יעבור הלאה.
 
 </ExamTip>
 
-<Mistake title="טעות נפוצה">
+<Mistake title="לקרוא מידות מהציור">
 
-לחשב לפי מה שנראה בציור. זווית ישרה במרחב כמעט אף פעם לא נראית ישרה בשרטוט.
+בציור $OM$ ו־$ON$ לא נראים מאונכים לצלעות, ו־$OC$ נראה קצר מ־$ON$. ציור של גוף מעוות אורכים וזוויות, והעין בכל זאת מאמינה לו. לכן מציירים את הבסיס פעם נוספת לבדו, שטוח, ובו מסמנים את $O$, $M$ ו־$N$. שם $3$, $4$ ו־$5$ נראים כמו שהם.
 
 </Mistake>

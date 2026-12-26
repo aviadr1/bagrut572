@@ -204,13 +204,34 @@ S, *b = sq(R(1, 2)); assert near(pang(nrm(S, b[0], b[1]), Z), 45); Q(68, solid(S
 QC(69, expr([lambda v: mt.cos(v) / 2, lambda v: .5 / mt.cos(v), lambda v: .5 / mt.sin(v), lambda v: mt.tan(v) / 2], lambda v: mt.hypot(H_f[v], .5))); S, *b = sq(r3 / 2); assert near(1 + lateral(S, *b), 3); Q(70, pang(nrm(S, b[0], b[1]), Z))
 
 # ---------- numbers in the units ----------
-c.close("A1.1", lang(O0, V(6, 8, 5), Z), 26.6, .05); S, *b = straight(8, 8, 4); c.close("A1.2", lang(S, b[0], Z), 35.3, .05); c.close("A4.1", pang(nrm(S, b[0], b[1]), Z), 45)
-c.close("A2.1", lang(O0, V(6, 4, 3), X_), 50.2, .05); A, B, C, S = O0, V(3, 0, 0), V(3, 4, 0), 3 * r3 * Z; c.close("A2.2", lang(S, C, nrm(S, A, B)), 33.7, .05)
-A, B, C = iso(5, 6); c.ok("A2.3", (A - (B + C) / 2).cross(nrm(B, C, B + Z)).norm() == 0)
-c.ok("A3.1", tri(4 * Z, V(3, 0, 0), V(3, 6, 0)) == 15); c.close("A3.2", tri(4 * Z, B, C), 12 * r2); c.close("A4.2", pang(nrm(4 * r3 * Z, B, C), Z), 60)
-T = sp.Triangle(sss=(13, 14, 15)); c.close("A5.2", T.inradius * r3, 4 * r3); c.ok("A5.2 area", abs(T.area) == 84)
-C, A, B = O0, V(6, 0, 0), V(0, 8, 0); S = V(3, 4, 3 * r3); c.close("A6 given", pang(nrm(S, B, C), Z), 60); c.ok("A6 edges", (S - A).norm() == (S - B).norm() == (S - C).norm())
-c.close("A6b", lang(S, C, Z), 46.1, .05); c.close("A6c", pang(nrm(S, A, C), Z), 52.4, .05)
+# Lesson 1. dl: angle between two lines through p. cl: rounded to one decimal, as printed in the text.
+cl = lambda name, got, want: c.close(name, got, want, .0501)
+dl = ang
+C1, P, Q_ = V(6, 8, 5), V(6, 0, 0), V(0, 8, 0)
+cl("A1 AB", dl(O0, P, C1), 57.5); cl("A1 AD", dl(O0, Q_, C1), 44.3); cl("A1 AC", dl(O0, V(6, 8, 0), C1), 26.6); cl("A1 plane", lang(O0, C1, Z), 26.6)
+c.ok("A1 C' is at least 5 from floor lines", ld(C1, O0, V(6, 8, 0)) == 5 and ld(C1, O0, P) > 5 and ld(C1, O0, Q_) > 5)
+S, *b = straight(8, 8, 4); O = V(4, 4, 0); K = b[2]; cl("A1 SC", lang(S, K, Z), 35.3); c.close("A1 SC len", (S - K).norm(), 6.93, .005); cl("A1 SCO", dl(K, S, O), 35.3); cl("A1 SCB", dl(K, S, b[1]), 54.7); cl("A1 h=8", lang(*(lambda s: (s[0], s[1]))(straight(8, 8, 8)), Z), 54.7)
+N1 = V(6, 4, 5); c.close("A1 AN", V(6, 4, 0).norm(), 7.21, .005); cl("A1 AN'", lang(O0, N1, Z), 34.7)
+C1 = V(6, 4, 3); c.ok("A2 lengths", (C1 - 6 * X_).norm() == 5 and C1.norm() == sqrt(61)); cl("A2.0", lang(O0, C1, X_), 50.2); cl("A2 ACB", dl(V(6, 4, 0), O0, 6 * X_), 56.3)
+A, B, C, S = O0, V(3, 0, 0), V(3, 4, 0), 3 * r3 * Z; cl("A2.1", lang(S, C, nrm(S, A, B)), 33.7); c.ok("A2.1 foot", (S - B).norm() == 6 and (C - B).cross(nrm(S, A, B)).norm() == 0)
+A, B, C = iso(5, 6); Mm = (B + C) / 2; B1 = B + 4 * Z; cl("A2.2", lang(A, B1, nrm(B, C, B1)), 38.7); c.ok("A2.2 foot", (A - Mm).norm() == 4 and (Mm - B1).norm() == 5 and (B1 - A).norm() == sqrt(41) and (A - Mm).cross(nrm(B, C, B1)).norm() == 0)
+S = 3 * Z; K = Mm; w = (C - B) / 6                                              # the ant: X = K + t w
+for t_, ax, sx in ((0, 4, 5), (1, 4.12, 5.10), (2, 4.47, 5.39), (3, 5, 5.83)): X = K + t_ * w; c.close(f"A3 AX {t_}", X.norm(), ax, .0051); c.close(f"A3 SX {t_}", (S - X).norm(), sx, .0051)
+c.ok("A3 perpendicular", (S - K).dot(w) == 0 and K.dot(w) == 0)
+A, B, C, S = O0, V(3, 0, 0), V(3, 8, 0), 4 * Z; c.ok("A3.1", tri(S, B, C) == 20 and (S - C).norm()**2 == 89 and C.norm()**2 == 73 and (S - B).norm() == 5)
+B, C, S = 6 * X_, 8 * Y_, R(18, 5) * Z; K = proj(O0, B, C, B + Z); c.ok("A3.2", tri(S, B, C) == 30 and K.norm() == R(24, 5) and (S - K).norm() == 6 and (B - K).norm() == R(18, 5) and ((B + C) / 2).norm() == 5 and tri(O0, B, C) == 24 and (S - K).dot(B - C) == 0)
+S, *b = straight(8, 8, 4); cl("A4.0", pang(nrm(S, b[1], b[2]), Z), 45); cl("A4 edge", lang(S, b[1], Z), 35.3); c.close("A4 OB", 4 * r2, 5.7, .05)
+for bb in (3, 8, 12): S, *b = straight(8, bb, 4); cl(f"A4 b={bb}", pang(nrm(S, b[1], b[2]), Z), 45)
+A, B, C = iso(5, 6); cl("A4.1", pang(nrm(4 * r3 * Z, B, C), Z), 60)
+S = 5 * r3 * Z; c.close("A4.2 SA", 5 * r3, 8.66, .005)
+for bc in (2, 7): B, C = 5 * X_, V(5, bc, 0); cl("A4.2", pang(nrm(S, B, C), Z), 60); cl("A4.2 SAB", pang(nrm(S, O0, B), Z), 90)
+C, A, B = O0, 6 * X_, 8 * Y_; G = (A + B + C) / 3; [c.close("A5 centroid", (G - p).norm(), w_, .005) for p, w_ in ((A, 4.81), (B, 5.70), (C, 3.33))]
+O = (A + B) / 2; S = O + 12 * Z; c.ok("A5.0", all((O - p).norm() == 5 and (S - p).norm() == 13 for p in (A, B, C)))
+A, B, C, O = V(5, 12, 0), O0, 14 * X_, V(6, 4, 0); S = O + 4 * r3 * Z; c.ok("A5.1", [(A - B).norm(), (B - C).norm(), (C - A).norm()] == [13, 14, 15] and tri(A, B, C) == 84 and all(near(pang(nrm(S, P, Q_), Z), 60) for P, Q_ in ((A, B), (B, C), (C, A)))); c.close("A5.1 h", 4 * r3, 6.93, .005)
+A, B, S = O0, 8 * X_, V(4, 0, 3); c.ok("A5.2", (S - A).norm() == (S - B).norm() == 5)
+C, A, B = O0, 6 * X_, 8 * Y_; O = V(3, 4, 0); S = O + 3 * r3 * Z; cl("A6 given", pang(nrm(S, B, C), Z), 60); c.ok("A6 edges", (S - A).norm() == (S - B).norm() == (S - C).norm() and ld(O, B, C) == 3 and ld(O, A, C) == 4 and O.norm() == 5)
+cl("A6 b", lang(S, C, Z), 46.1); cl("A6 c", pang(nrm(S, A, C), Z), 52.4); c.close("A6 h", 3 * r3, 5.2, .05)
+# Lesson 2
 A, B, C = iso(5, 6); c.ok("B1.1", tri(A, B, C) == 12 and 16 * 10 + 24 == 184); c.ok("B1.2", 50 + 20 * 6 == 170)
 S, *b = straight(12, 12, 2 * sqrt(7)); c.ok("B2.1", (S - b[0]).norm() == 10 and 144 + lateral(S, *b) == 336); c.close("B2.1 V", solid(S, *b), 96 * sqrt(7))
 S, *b = straight(6, 16, 15); c.ok("B2.2", 2 * tri(S, b[0], b[1]) == 102)
@@ -224,5 +245,4 @@ C2 = sp.Circle(sp.Point(0, 0), sp.Point(12, 0), sp.Point(0, 12)); c.ok("T2", C2.
 S, *b = sq(H_e[float(al[0])]); c.close("Lt1", solid(S, *b), mt.sqrt(2) / 6 * mt.tan(al[0]), 1e-7)
 va, vb_ = .5, .8; p = mt.cos(vb_); A, B, C, S = O0, V(p * mt.cos(va), 0, 0), V(p * mt.cos(va), p * mt.sin(va), 0), mt.sin(vb_) * Z
 c.close("Lt2 SC", (S - C).norm(), 1); c.close("Lt2", vol(A, B, C, S), mt.cos(vb_)**2 * mt.sin(vb_) * mt.sin(2 * va) / 12)
-A, B, C, O = V(5, 12, 0), V(0, 0, 0), V(14, 0, 0), V(6, 4, 0); S = O + 4 * r3 * Z; c.ok("A5 figure", [(A - B).norm(), (B - C).norm(), (C - A).norm()] == [13, 14, 15] and all(near(pang(nrm(S, P, Q_), Z), 60) for P, Q_ in ((A, B), (B, C), (C, A))))
 c.done()

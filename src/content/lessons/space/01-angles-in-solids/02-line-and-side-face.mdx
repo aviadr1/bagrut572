@@ -1,74 +1,91 @@
 ---
 title: זווית בין ישר לפאה צדדית
 summary: מחפשים מי מאונך לפאה, וכך מוצאים את ההיטל עליה
-minutes: 7
+minutes: 8
 level: 2
 technique: היטל על פאה צדדית
 goals:
   - למצוא ישר שמאונך לפאה צדדית ולזהות בעזרתו את הזווית
 ---
-import Definition from '../../../../components/lesson/Definition.astro';
-import Theorem from '../../../../components/lesson/Theorem.astro';
-import Example from '../../../../components/lesson/Example.astro';
-import Steps from '../../../../components/lesson/Steps.astro';
-import Mistake from '../../../../components/lesson/Mistake.astro';
-import ExamTip from '../../../../components/lesson/ExamTip.astro';
-import Reveal from '../../../../components/lesson/Reveal.astro';
-import Solid from '../../../../components/figures/Solid.astro';
+import Theorem from '~/components/lesson/Theorem.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+import Solid from '~/components/figures/Solid.astro';
 
-**מתי:** מבקשים זווית של ישר עם פאה שאינה הבסיס. ההגדרה זהה ל[זווית עם הבסיס](/lessons/space/01-angles-in-solids/01-line-and-base/), אבל האנך כבר לא מצויר "למטה".
+בתיבה $AB=6$, $BC=4$, $AA'=3$. הפעם מבקשים את הזווית בין האלכסון $AC'$ לפאה **הצדדית** $BCC'B'$. איפה הצל עכשיו?
 
-השאלה המרכזית: **איזה ישר מאונך לפאה?** מספיק להראות שהוא מאונך לשני ישרים נחתכים בה.
+ההרגל אומר להוריד אנך למטה. אבל אנך כזה מגיע לבסיס, והבסיס לא מופיע בשאלה. אז נשכיב את התיבה על הפאה $BCC'B'$. עכשיו היא הרצפה, וקל לענות: מעל איזו נקודה ברצפה נמצאת $A$? מעל $B$, כי המקצוע $AB$ עומד זקוף.
 
-<Steps title="השיטה">
+<Solid points={{A:[0,0,0],B:[6,0,0],C:[6,4,0],D:[0,4,0],"A'":[0,0,3],"B'":[6,0,3],"C'":[6,4,3],"D'":[0,4,3]}} faces={[['A','B','C','D'],["A'","B'","C'","D'"],['A','B',"B'","A'"],['B','C',"C'","B'"],['C','D',"D'","C'"],['D','A',"A'","D'"]]} shade={[{of:['B','C',"C'","B'"],color:1},{of:['A','B',"C'"],color:2}]} segments={[{from:'A',to:"C'",color:2},{from:'A',to:'B',color:3},{from:'B',to:"C'",color:1}]} angles={[{at:'B',from:'A',to:"C'",right:true},{at:"C'",from:'A',to:'B',color:4}]} az={-50} el={20} alt="תיבה עם הפאה BCC'B', האלכסון AC' וההיטל שלו BC'" caption="התאורה באה הפעם מהצד, לאורך AB. הצל של AC' על הפאה הוא BC'." />
 
-1. מוצאים את הנקודה שבה הישר פוגש את הפאה.
-2. מהקצה השני מחפשים ישר שמאונך לשני ישרים נחתכים בפאה.
-3. הנקודה שבה הוא פוגש את הפאה היא עקב האנך.
-4. מחברים, ומחשבים במשולש ישר הזווית.
+האלכסון פוגש את הפאה ב־$C'$, והצל שלו עליה הוא $BC'=\sqrt{16+9}=5$. האנך הוא $AB=6$, ולכן
+
+$$
+\tan\angle AC'B=\frac65\ \Rightarrow\ \angle AC'B\approx50.2^\circ
+$$
+
+בדיקה בדרך אחרת: אורך האלכסון הוא $\sqrt{36+16+9}=\sqrt{61}$, ו־$\sin\angle AC'B=\frac{6}{\sqrt{61}}$ נותן אותה זווית.
+
+ההגדרה לא השתנתה. מה שהשתנה הוא השאלה הראשונה: לא "מה נמצא מתחת", אלא **איזה ישר עומד זקוף על הפאה**.
+
+## איך יודעים שישר עומד זקוף על פאה
+
+בבחינה אי אפשר לסובב את הדף, וזווית ישרה במרחב כמעט אף פעם לא נראית ישרה בציור. צריך נימוק.
+
+העמידו עיפרון על השולחן ודרשו שיהיה מאונך לקו אחד שעל השולחן. הוא עדיין יכול ליפול: להישען ימינה ושמאלה ולהישאר מאונך לאותו קו. קו שני, בכיוון אחר, מבטל גם את החופש הזה, והעיפרון חייב לעמוד זקוף. לכן **שני ישרים נחתכים מספיקים**, ואחד לא מספיק.
+
+<Theorem title="ישר מאונך למישור">
+
+ישר שמאונך לשני ישרים נחתכים במישור, מאונך למישור כולו, כלומר לכל ישר שבו.
+
+</Theorem>
+
+בתיבה: $AB\perp BC$ ו־$AB\perp BB'$, ושני הישרים האלה נחתכים בפאה $BCC'B'$. זה כל הנימוק הדרוש.
+
+<Steps title="כשהמישור אינו הבסיס">
+
+1. איפה הישר פוגש את הפאה? שם קודקוד הזווית.
+2. מהקצה השני מחפשים ישר שמאונך לפאה. מועמדים טובים: מקצוע, צלע בסיס, או גובה במשולש הבסיס.
+3. מנמקים עם שני ישרים נחתכים בפאה.
+4. מחברים את עקב האנך עם קודקוד הזווית, ומחשבים במשולש ישר הזווית.
 
 </Steps>
 
-<Example title="דוגמה 1: תיבה">
-
-$AB=6$, $BC=4$, $AA'=3$. מצאו את הזווית בין $AC'$ לפאה $BCC'B'$.
-
-$AB$ מאונך ל־$BC$ ול־$BB'$, ולכן לכל הפאה. ההיטל של $AC'$ הוא $BC'=\sqrt{16+9}=5$.
-
-$\tan\angle AC'B=\frac{6}{5}$, ומתקבל $50.2^\circ$.
-
-</Example>
-
-<Example title="דוגמה 2: פירמידה">
+<Example title="מי זקוף על הפאה">
 
 $SA$ מאונך לבסיס $ABC$, $\angle ABC=90^\circ$, $AB=3$, $BC=4$, $SA=3\sqrt3$. מצאו את הזווית בין $SC$ לפאה $SAB$.
 
-<Solid points={{A:[0,0,0],B:[3,0,0],C:[3,4,0],S:[0,0,5.196]}} faces={[['A','B','C'],['S','A','B'],['S','B','C'],['S','C','A']]} shade={[{of:['S','A','B'],color:1}]} segments={[{from:'S',to:'C',color:2},{from:'S',to:'B',color:1}]} angles={[{at:'B',from:'C',to:'S',right:true},{at:'S',from:'B',to:'C',color:2}]} az={62} alt="פירמידה שבה SA מאונך לבסיס, עם ההיטל SB של SC" />
+<Solid points={{A:[0,0,0],B:[3,0,0],C:[3,4,0],S:[0,0,5.196]}} faces={[['A','B','C'],['S','A','B'],['S','B','C'],['S','C','A']]} shade={[{of:['S','A','B'],color:1}]} segments={[{from:'S',to:'C',color:2},{from:'S',to:'B',color:1},{from:'B',to:'C',color:3}]} angles={[{at:'B',from:'C',to:'S',right:true},{at:'S',from:'B',to:'C'}]} az={62} alt="פירמידה שבה SA מאונך לבסיס, עם ההיטל SB של SC על הפאה SAB" />
 
-<Reveal>
+$SC$ פוגש את הפאה ב־$S$, ולכן מחפשים אנך מהקצה השני, $C$. מ־$C$ יוצאים $CA$ ו־$CB$. מי מהם זקוף על $SAB$? $CA$ יוצר עם $AB$ זווית חדה, ולכן נפסל. נבדוק את $CB$:
 
-$BC\perp AB$ (נתון) וגם $BC\perp SA$ (כי $SA$ מאונך לבסיס). לכן $BC$ מאונך לפאה $SAB$, וההיטל של $SC$ הוא $SB$.
+- $BC\perp AB$, נתון.
+- $BC\perp SA$, כי $SA$ מאונך לבסיס ו־$BC$ נמצא בבסיס.
 
-$SB=\sqrt{9+27}=6$, $\tan\angle CSB=\frac{4}{6}$, ומתקבל $33.7^\circ$.
+לכן $BC$ מאונך לפאה, עקב האנך הוא $B$, והצל של $SC$ הוא $SB=\sqrt{27+9}=6$. מקבלים $\tan\angle CSB=\frac46$ והזווית $33.7^\circ$. שימו לב שהקודקוד הוא $S$: שם המשופע נוגע בפאה.
+
+</Example>
+
+<Example title="כשאף מקצוע לא מתאים">
+
+בסיס המנסרה הישרה $ABCA'B'C'$ הוא משולש שבו $AB=AC=5$, $BC=6$, והגובה $4$. מצאו את הזווית בין $AB'$ לפאה $BCC'B'$.
+
+<Reveal title="פתרון">
+
+$B'$ בפאה, ולכן צריך אנך מ־$A$. המקצועות $AB$ ו־$AC$ לא מאונכים ל־$BC$, ולכן נבנה אנך: $M$ אמצע $BC$. $AM\perp BC$, כי במשולש שווה שוקיים התיכון לבסיס הוא גם גובה. $AM\perp BB'$, כי $BB'$ מאונך לבסיס. לכן $AM$ מאונך לפאה.
+
+$AM=\sqrt{25-9}=4$, והצל הוא $MB'=\sqrt{9+16}=5$. $\tan\angle AB'M=\frac45$ והזווית $38.7^\circ$.
+
+בדיקה: $AB'=\sqrt{25+16}=\sqrt{41}$, ו־$\sin\angle AB'M=\frac{4}{\sqrt{41}}$ נותן אותו דבר.
 
 </Reveal>
 
 </Example>
 
-<Example title="דוגמה 3: האנך אינו מקצוע">
+<Mistake title="AC יוצא מהפאה, אז הוא האנך">
 
-בסיס מנסרה ישרה הוא משולש שבו $AB=AC$. מיהו האנך מ־$A$ לפאה $BCC'B'$?
-
-<Reveal>
-
-$M$ אמצע $BC$. $AM\perp BC$, כי המשולש שווה שוקיים. $AM\perp BB'$, כי $BB'$ מאונך לבסיס. לכן $AM$ הוא האנך.
-
-</Reveal>
-
-</Example>
-
-<Mistake title="טעות נפוצה">
-
-"$AC$ יוצא מהפאה, ולכן הוא האנך." לא. בתיבה $AC$ אינו מאונך ל־$BC$. בדקו תמיד שני ישרים בפאה.
+בתיבה $AC$ באמת יוצא מהפאה $BCC'B'$ החוצה, ולכן מתחשק להשתמש בו במקום לחפש. אבל במלבן $ABCD$ הזווית $\angle ACB$ היא $56.3^\circ$. הוא נכשל כבר בישר הראשון. לכן כותבים תמיד שני ישרים. אם מצאתם רק אחד, עוד לא הוכחתם.
 
 </Mistake>
