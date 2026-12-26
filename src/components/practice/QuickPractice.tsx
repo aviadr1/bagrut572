@@ -33,7 +33,7 @@ export default function QuickPractice({ all, topic, onTopic, onExit }: Props) {
   return (
     <div className="quick">
       <div className="quick-top">
-        <h1>תרגול מהיר</h1>
+        <h1>שאלות קצרות</h1>
         <label className="field"><span className="visually-hidden">נושא</span>
           <select value={topic ?? ''} onChange={(e) => onTopic((e.target.value || null) as TopicId | null)}>
             <option value="">כל הנושאים</option>{TOPICS.filter((t) => forQuick(all).some((e) => e.topic === t.id)).map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}

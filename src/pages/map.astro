@@ -151,11 +151,11 @@ const initialLinks = EDGES.filter((e) => e.from === initialNode.id || e.to === i
 });
 ---
 <Base
-  title="מפת קשרים"
+  title="איך הנושאים קשורים"
   description="מפת קשרים חזותית של כל שמונת הנושאים בשאלון 572, הקשרים ביניהם, וההתקדמות האישית בכל נושא."
   crumbs={[]}
 >
-  <h1>מפת קשרים — שאלון 572</h1>
+  <h1>איך הנושאים קשורים</h1>
   <p class="page-intro">
     איך הנושאים בשאלון 572 נשענים זה על זה, ואיפה אתם עומדים בכל נושא. לחצו על כל נושא כדי לראות את הקשרים שלו, ההתקדמות והשיעורים.
   </p>
@@ -304,7 +304,7 @@ const initialLinks = EDGES.filter((e) => e.from === initialNode.id || e.to === i
 
       <div class="detail-actions">
         <a class="btn btn-primary" id="dp-topic-link" href={`/topics/${initialNode.id}/`}>לדף הנושא</a>
-        <a class="btn" id="dp-practice-link" href={`/practice/?quick=1&topic=${initialNode.id}`}>תרגול מהיר</a>
+        <a class="btn" id="dp-practice-link" href={`/practice/?quick=1&topic=${initialNode.id}`}>שאלות קצרות</a>
       </div>
 
       <section class="detail-sec" id="dp-links-sec">

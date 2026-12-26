@@ -4,6 +4,7 @@ import { EXERCISES as ALL } from '../../data/exercises';
 import type { Exercise } from '../../data/types';
 import { filterExercises, forBrowsing, forPractice, NO_FILTERS, parseQuery, progressByTopic, smartSet, stepsOf, toQuery, type Filters, type Level, type Query, type StatusFilter } from '../../lib/practice';
 import { exportProgress, getResults, importProgress, onProgressChange, resetProgress, type Results } from '../../lib/progress';
+import { SECTIONS } from '../../lib/site';
 import ExerciseCard from './ExerciseCard';
 import QuickPractice from './QuickPractice';
 import './PracticeHub.css';
@@ -11,6 +12,7 @@ import './PracticeHub.css';
 const EXERCISES = forBrowsing(ALL);
 const POOL = forPractice(ALL);
 const PAGE = 10;
+const MORE = SECTIONS.find((s) => s.id === 'practice')!.pages;
 const LEVELS: [Level, string][] = [[1, 'חימום'], [2, 'רגיל'], [3, 'מאתגר'], [4, 'רמת בגרות']];
 const STATUSES: [StatusFilter, string][] = [['new', 'חדש'], ['wrong', 'טעיתי או לא סיימתי'], ['solved', 'נפתר']];
 const count = (n: number) => (n === 1 ? 'תרגיל אחד' : `${n} תרגילים`);
@@ -43,6 +45,10 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
 
   const go = (q: Query) => { show(q); history.pushState(null, '', location.pathname + toQuery(q)); };
   const setFilter = (change: Partial<Filters>) => go({ ...query, ...change, set: null, quick: false });
+  const pick = (topic: TopicId | null) => {
+    setFilter({ topic, lesson: null, unit: null });
+    if (topic) requestAnimationFrame(() => { listHead.current?.scrollIntoView({ block: 'start' }); listHead.current?.focus({ preventScroll: true }); });
+  };
   const build = () => {
     const pool = query.topic ? POOL.filter((e) => e.topic === query.topic) : POOL;
     go({ ...NO_FILTERS, topic: query.topic, set: smartSet(pool, getResults(), size, Math.random, ALL).map((e) => e.id) });
@@ -68,30 +74,13 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
   );
   return (
     <div className="hub">
-      <section className="hub-quick" aria-labelledby="hub-quick">
-        <h2 id="hub-quick">תרגול מהיר</h2>
-        <p>שאלה קצרה אחת בכל מסך. שאלה שטעיתם בה תחזור אחרי כמה שאלות.</p>
-        <button type="button" className="btn btn-primary btn-big" onClick={() => { go({ ...NO_FILTERS, topic: query.topic, set: null, quick: true }); scrollTo({ top: 0, behavior: 'instant' }); }}>מתחילים{topic ? ` ב${topic.title}` : ''}</button>
-      </section>
-
-      <section className="hub-smart" aria-labelledby="hub-smart">
-        <h2 id="hub-smart">תרגול חכם</h2>
-        <p>נרכיב לכם סט קצר: קודם תרגילים שטעיתם בהם, אחר כך חדשים מהשיעורים שבהם היו טעויות. לסדרות ולמרוכבים יש משקל כפול.</p>
-        <div className="hub-row">
-          <label className="field"><span>מספר תרגילים</span>
-            <select value={size} onChange={(e) => setSize(Number(e.target.value))}>{[5, 6, 7, 8, 9, 10].map((n) => <option key={n}>{n}</option>)}</select>
-          </label>
-          <button type="button" className="btn btn-primary" onClick={build}>{query.set ? 'סט חדש' : 'הרכבת סט'}{topic ? ` ב${topic.title}` : ''}</button>
-        </div>
-      </section>
-
       <section aria-labelledby="hub-progress">
-        <h2 id="hub-progress">ההתקדמות שלכם</h2>
-        <p>{solved === 0 ? `באתר ${count(total)}. כאן תראו כמה פתרתם בכל נושא.` : <>פתרתם <strong>{solved}</strong> מתוך {total}.</>}</p>
+        <h2 id="hub-progress">תרגול לפי נושא</h2>
+        <p>{solved === 0 ? `באתר ${count(total)}. כאן יסומן כמה פתרתם בכל נושא.` : <>פתרתם <strong>{solved}</strong> מתוך {total}.</>}</p>
         <ul className="hub-topics">
           {topics.filter((t) => t.total > 0).map((t) => (
             <li key={t.id}>
-              <button type="button" className="hub-topic" data-topic={t.id} aria-pressed={query.topic === t.id} onClick={() => setFilter({ topic: query.topic === t.id ? null : t.id, lesson: null, unit: null })}>
+              <button type="button" className="hub-topic" data-topic={t.id} aria-pressed={query.topic === t.id} onClick={() => pick(query.topic === t.id ? null : t.id)}>
                 <span className="hub-topic-name">{t.title}</span>
                 <span className="num hub-topic-count">{t.solved} מתוך {t.total}{t.open > 0 && <span className="hub-open">{t.open} להשלמה</span>}</span>
                 <span className="hub-bar" aria-hidden="true"><span className="hub-bar-solved" style={{ inlineSize: `${(100 * t.solved) / t.total}%` }} /><span className="hub-bar-open" style={{ inlineSize: `${(100 * t.open) / t.total}%` }} /></span>
@@ -99,11 +88,10 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
             </li>
           ))}
         </ul>
-        <Backup hasProgress={Object.keys(results).length > 0} onReset={() => show(query)} />
       </section>
 
-      <section aria-labelledby="hub-list">
-        <h2 id="hub-list" ref={listHead} tabIndex={-1}>{query.set ? 'הסט שלכם' : 'כל התרגילים'}</h2>
+      {(filtered || query.set) && <section aria-labelledby="hub-list">
+        <h2 id="hub-list" ref={listHead} tabIndex={-1}>{query.set ? 'הסט שלכם' : topic ? topic.title : 'תרגילים'}</h2>
         {query.set ? (
           <p className="hub-row">
             <span role="status">נפתרו {inSet} מתוך {list.length}.</span>
@@ -117,17 +105,13 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
                   <option value="">כל הנושאים</option>{TOPICS.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}
                 </select>
               </label>
-              {topic && <label className="field"><span>שיעור</span>
-                <select value={query.lesson ?? ''} onChange={(e) => setFilter({ lesson: e.target.value || null, unit: null })}>
-                  <option value="">כל השיעורים</option>{topic.lessons.map((l) => <option key={l} value={l}>{lessonTitles[l] ?? l}</option>)}
-                </select>
-              </label>}
-              {units.length > 0 && <label className="field"><span>חלק</span>
+              {units.length > 0 && <label className="field"><span>יחידה</span>
                 <select value={query.unit ?? ''} onChange={(e) => setFilter({ unit: e.target.value || null })}>
-                  <option value="">כל החלקים</option>{units.map((u) => <option key={u} value={u}>{lessonTitles[u] ?? u}</option>)}
+                  <option value="">כל היחידות</option>{units.map((u) => <option key={u} value={u}>{lessonTitles[u] ?? u}</option>)}
                 </select>
               </label>}
             </div>
+            {topic && topic.lessons.length > 1 && <Chips label="שיעור" options={topic.lessons.map((l): [string, string] => [l, (lessonTitles[l] ?? l).replace(/\$/g, '')])} value={query.lesson} onPick={(lesson) => setFilter({ lesson, unit: null })} />}
             <Chips label="רמה" options={LEVELS} value={query.level} onPick={(level) => setFilter({ level })} />
             <Chips label="מצב" options={STATUSES} value={query.status} onPick={(status) => setFilter({ status })} />
             <p className="hub-row"><span role="status">{list.length ? `נמצאו ${count(list.length)}.` : 'אין תרגילים שמתאימים לבחירה.'}</span>
@@ -145,6 +129,26 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
           );
         })}</div>
         {shown < list.length && <p className="hub-more"><button type="button" className="btn" onClick={more}>עוד {Math.min(PAGE, list.length - shown)} תרגילים</button><span className="muted num">מוצגים {shown} מתוך {list.length}</span></p>}
+      </section>}
+
+      <section className="hub-links" aria-labelledby="hub-more">
+        <h2 id="hub-more">עוד דרכים לתרגל</h2>
+        <ul>{MORE.map((p) => <li key={p.href}><a href={p.href}><strong>{p.name}</strong><span>{p.text}</span></a></li>)}</ul>
+      </section>
+
+      <section className="hub-smart" aria-labelledby="hub-smart">
+        <h2 id="hub-smart">סט לפי הטעויות שלכם</h2>
+        <p>נרכיב לכם סט קצר: קודם תרגילים שטעיתם בהם, אחר כך חדשים מהשיעורים שבהם היו טעויות.</p>
+        <div className="hub-row">
+          <label className="field"><span>מספר תרגילים</span>
+            <select value={size} onChange={(e) => setSize(Number(e.target.value))}>{[5, 6, 7, 8, 9, 10].map((n) => <option key={n}>{n}</option>)}</select>
+          </label>
+          <button type="button" className="btn btn-primary" onClick={build}>{query.set ? 'סט חדש' : 'הרכבת סט'}{topic ? ` ב${topic.title}` : ''}</button>
+        </div>
+      </section>
+
+      <section>
+        <Backup hasProgress={Object.keys(results).length > 0} onReset={() => show(query)} />
       </section>
     </div>
   );

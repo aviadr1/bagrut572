@@ -1,0 +1,10 @@
+---
+/** The rest of a section, on its hub page: a name and one plain sentence each. */
+import { SECTIONS, type Section } from '../../lib/site';
+interface Props { of: Section['id']; title: string }
+const { of, title } = Astro.props;
+---
+<section class="hub-links" aria-labelledby={`more-${of}`}>
+  <h2 id={`more-${of}`}>{title}</h2>
+  <ul>{SECTIONS.find((s) => s.id === of)!.pages.map((p) => <li><a href={p.href}><strong>{p.name}</strong><span>{p.text}</span></a></li>)}</ul>
+</section>

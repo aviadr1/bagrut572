@@ -6,11 +6,13 @@ import Base from '../layouts/Base.astro';
 import { renderMath } from '../components/MathText';
 import { TOPICS } from '../data/curriculum';
 import { FORMULAS } from '../data/formulas';
-import { pageByFormula } from '../components/formulas/pages';
+import HubLinks from '../components/site/HubLinks.astro';
+import { inOrder, pageByFormula } from '../components/formulas/pages';
 import { RESOURCES } from '../data/resources';
 import { lessonIdOf } from '../lib/units';
 
-const explained = pageByFormula(await getCollection('formulas'));
+const pages = await getCollection('formulas');
+const explained = pageByFormula(pages);
 const entries = await getCollection('lessons');
 /** The unit; its lesson if the unit was renamed; the topic page if the lesson is not written yet. */
 const target = (id: string) => {
@@ -26,7 +28,7 @@ const topics = TOPICS.map((t) => ({ t, groups: FORMULAS.filter((g) => g.topic ==
 const all = FORMULAS.flatMap((g) => g.items);
 const count = all.length, own = all.filter((f) => !f.official).length;
 ---
-<Base title="נוסחאות" description="דף נוסחאות לשאלון 572 עם חיפוש, הסבר למה כל נוסחה נכונה, וסימון של מה שמופיע בדף הנוסחאות הרשמי." crumbs={[]}>
+<Base title="נוסחאות" description="דף נוסחאות לשאלון 572 עם חיפוש, הסבר למה כל נוסחה נכונה, וסימון של מה שמופיע בדף הנוסחאות הרשמי.">
   <h1>נוסחאות</h1>
   <p class="page-intro no-print">{count} נוסחאות לשאלון 572. {own} מהן אינן בדף הנוסחאות שמקבלים בבחינה, ואותן צריך לזכור או לדעת לפתח.{' '}
     {sheet && <a href={sheet.url} target="_blank" rel="noopener">דף הנוסחאות הרשמי (PDF)</a>}
@@ -74,8 +76,19 @@ const count = all.length, own = all.filter((f) => !f.official).length;
       ))}
     </div>
   ))}
+  <div class="no-print">
+    <HubLinks of="formulas" title="עוד על נוסחאות" />
+    <section class="whys" id="why">
+      <h2>למה הנוסחאות נכונות</h2>
+      <ul>{inOrder(pages).map((p) => <li><a href={`/formulas/${p.id}/`} set:html={renderMath(p.data.title)} /><span class="muted" set:html={renderMath(p.data.question)} /></li>)}</ul>
+    </section>
+  </div>
 </Base>
 <style>
+  .whys { margin-top: 3rem; }
+  .whys h2 { margin-bottom: .75rem; }
+  .whys a { font-weight: 700; }
+
   .tools { display: flex; flex-wrap: wrap; gap: .6rem .75rem; align-items: center; margin-bottom: 1.25rem; }
   .tools input { flex: 1 1 18rem; min-height: 2.75rem; padding: .35rem .9rem; border: 1px solid var(--control); border-radius: var(--radius); background: var(--bg); min-width: 0; }
   .set { display: flex; flex-wrap: wrap; gap: .4rem; }

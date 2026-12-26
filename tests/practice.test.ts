@@ -76,7 +76,7 @@ describe('practice', () => {
     expect(smartSet(all, {}, 10)).toHaveLength(5);
     expect(smartSet([], {}, 5)).toEqual([]);
   });
-  it('prefers mistakes over solved exercises, and the emphasis topics', () => {
+  it('prefers mistakes over solved exercises, and no topic over another', () => {
     let seed = 1; const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const many = Array.from({ length: 40 }, (_, i) => ex(`${i % 2 ? 'c' : 'v'}${i}`, i % 2 ? 'complex' : 'vectors', `l${i}`, 1));
     let complex = 0, wrong = 0, solved = 0;
@@ -87,7 +87,8 @@ describe('practice', () => {
       if (set.some((e) => e.id === 'v0')) wrong++;
       if (set.some((e) => e.id === 'v2')) solved++;
     }
-    expect(complex / 2400).toBeGreaterThan(0.58);
+    expect(complex / 2400).toBeGreaterThan(0.4);
+    expect(complex / 2400).toBeLessThan(0.55);
     expect(wrong).toBeGreaterThan(solved * 4);
   });
 });

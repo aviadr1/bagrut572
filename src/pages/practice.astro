@@ -4,14 +4,8 @@ import Base from '../layouts/Base.astro';
 import PracticeHub from '../components/practice/PracticeHub';
 const lessonTitles = Object.fromEntries((await getCollection('lessons')).map((l) => [l.id, l.data.title]));
 ---
-<Base title="תרגול" description="תרגילים לשאלון 572 עם רמזים ופתרונות מלאים, לפי נושא, רמה ומצב, וסט אישי לפי נקודות החולשה.">
-  <h1>תרגול</h1>
-  <p class="page-intro">בחרו נושא ורמה, או תנו לנו להרכיב סט. לכל תרגיל יש רמזים, בדיקת תשובה ופתרון מלא.</p>
-  <p class="filters" aria-label="מצבי תרגול נוספים">
-    <a class="chip" href="/triage/">זיהוי טכניקה ב־60 שניות</a>
-    <a class="chip" href="/mistakes/">הטעויות שלי</a>
-    <a class="chip" href="/plan/">תוכנית לימוד לבגרות</a>
-    <a class="chip" href="/cheatsheets/">דפי סיכום להדפסה</a>
-  </p>
+<Base title="לתרגל" description="תרגילים לשאלון 572 עם רמזים ופתרונות מלאים, לפי נושא, שיעור ורמה, ושאלות קצרות.">
+  <h1>לתרגל</h1>
+  <p class="page-intro">בוחרים נושא ומקבלים תרגילים מהקל לקשה. לכל תרגיל יש רמזים, בדיקת תשובה ופתרון מלא.</p>
   <PracticeHub client:load lessonTitles={lessonTitles} />
 </Base>

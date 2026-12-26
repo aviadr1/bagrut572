@@ -1,5 +1,6 @@
 /* The rest of the page steps aside while quick practice is open. */
 body:has(.quick) :is(main > h1, main > .page-intro, .site-footer) { display: none; }
+@media (max-width: 47.99rem) { body:has(.quick) .site-nav { display: none; } }
 body:has(.quick) main.wrap { padding: 0; max-width: none; }
 /* The reward plate would cover the button for the next question. */
 body:has(.quick) .reward { bottom: auto; top: 4.5rem; }

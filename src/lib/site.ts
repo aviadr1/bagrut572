@@ -1,0 +1,34 @@
+/** The structure of the site: four sections, each with one hub page. The header, breadcrumbs, hub lists and scripts/check-links.mjs all read it. */
+export interface SitePage { href: string; name: string; text: string }
+export interface Section { id: 'learn' | 'practice' | 'exam' | 'formulas'; href: string; label: string; /** the hub's list, besides its own main action */ pages: SitePage[] }
+export const SECTIONS: Section[] = [
+  { id: 'learn', href: '/topics/', label: 'ללמוד', pages: [
+    { href: '/map/', name: 'איך הנושאים קשורים', text: 'מפה אחת: על מה כל נושא נשען, ולאן הוא מוביל.' },
+    { href: '/ideas/', name: 'הרעיונות הגדולים', text: 'קריאה קצרה על כל שיעור: למה זה עובד, ואיפה זה קורה בעולם.' },
+    { href: '/simulations/', name: 'סימולציות', text: 'מזיזים נקודות וגרפים, ורואים מה משתנה.' },
+    { href: '/videos/', name: 'סרטונים', text: 'סרטוני הסבר נבחרים, לפי נושא.' },
+  ] },
+  { id: 'practice', href: '/practice/', label: 'לתרגל', pages: [
+    { href: '/practice/?quick=1', name: 'שאלות קצרות', text: 'שאלה אחת בכל מסך, בלי שעון.' },
+    { href: '/triage/', name: 'באיזו טכניקה פותרים?', text: 'קוראים שאלה ובוחרים רק את הצעד הראשון.' },
+    { href: '/mistakes/', name: 'הטעויות שלי', text: 'תרגילים שטעיתם בהם, עד שהם יושבים.' },
+  ] },
+  { id: 'exam', href: '/exam/', label: 'בחינה', pages: [
+    { href: '/exam-map/', name: 'שאלות מבגרויות לפי טכניקה', text: 'מה נשאל בכל מועד מאז 2017, עם קישור לשאלה ולפתרון.' },
+    { href: '/resources/', name: 'שאלונים קודמים', text: 'השאלונים הרשמיים עם פתרונות, וגם מתכונות ודפי עבודה מאתרים אחרים.' },
+    { href: '/plan/', name: 'תוכנית לימוד', text: 'מה ללמוד בכל יום, לפי התאריך והנושאים שבחרתם.' },
+    { href: '/exam/#dates', name: 'מועדים, מבנה וחומר', text: 'מתי הבחינה, איך היא בנויה, ומה ירד השנה.' },
+  ] },
+  { id: 'formulas', href: '/formulas/', label: 'נוסחאות', pages: [
+    { href: '/formulas/#why', name: 'למה הנוסחאות נכונות', text: 'מאיפה באה כל נוסחה, ואיך לשחזר אותה בבחינה.' },
+    { href: '/cheatsheets/', name: 'דפי סיכום להדפסה', text: 'עמוד אחד לכל נושא: נוסחאות, בחירת כלי וטעויות נפוצות.' },
+  ] },
+];
+const OWNS: Record<Section['id'], RegExp> = {
+  learn: /^\/(topics|lessons|map|ideas|simulations|videos)\//,
+  practice: /^\/(practice|triage|mistakes)\//,
+  exam: /^\/(exam|exam-map|bagrut|resources|plan)\//,
+  formulas: /^\/(formulas|cheatsheets)\//,
+};
+/** The section a page belongs to; none for the home page and 404. */
+export const sectionOf = (path: string) => SECTIONS.find((s) => OWNS[s.id].test(path));

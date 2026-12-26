@@ -1,0 +1,69 @@
+---
+/** All topics by exam chapter. Every topic gets the same plate. */
+import { getCollection } from 'astro:content';
+import { TOPICS, type Topic } from '../../data/curriculum';
+import { unitsOf } from '../../lib/units';
+import { unitInfo } from '../../lib/unit-info';
+import TopicFigure from './TopicFigure.astro';
+interface Props { /** heading level of the chapter names */ level?: 2 | 3; blurbs?: boolean }
+const { level = 3, blurbs = false } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+const all = await getCollection('lessons');
+const units = (t: Topic) => t.lessons.flatMap((id) => { const u = unitsOf(all, id); return u.length ? u : all.filter((l) => l.id === id); }).map(unitInfo);
+const GROUPS: { name: string; note: string; chapter: Topic['chapter'] }[] = [
+  { name: 'פרק א', note: 'גאומטרייה, וקטורים ומספרים מרוכבים', chapter: 'א' },
+  { name: 'פרק ב', note: 'פונקציות', chapter: 'ב' },
+  { name: 'בסיס', note: 'נדרש לשאלה שמשלבת מרוכבים וסדרה', chapter: null },
+];
+---
+<div class="groups">
+  {GROUPS.map((g) => (
+    <section class:list={['group', g.chapter === 'א' && 'is-wide']}>
+      <H>{g.name}<small>{g.note}</small></H>
+      <ul>{TOPICS.filter((t) => t.chapter === g.chapter).map((t) => {
+        const list = units(t);
+        return (
+          <li><a class="topic-plate" href={`/topics/${t.id}/`} data-topic={t.id} data-count={JSON.stringify(list)}>
+            <span class="tp-fig"><TopicFigure topic={t.id} /></span>
+            <span class="tp-text">
+              <strong>{t.title}</strong>
+              {blurbs && <span class="tp-blurb">{t.blurb}</span>}
+              <span class="tp-count">{list.length} יחידות</span>
+            </span>
+          </a></li>
+        );
+      })}</ul>
+    </section>
+  ))}
+</div>
+<script>
+  import { stateOf, type UnitInfo } from '../../lib/unit-state';
+  document.querySelectorAll<HTMLElement>('.topic-plate').forEach((el) => {
+    const units: UnitInfo[] = JSON.parse(el.dataset.count!), done = units.filter((u) => stateOf(u).done).length;
+    if (!done) return;
+    el.querySelector('.tp-count')!.textContent = `הושלמו ${done} מתוך ${units.length} יחידות`;
+    el.style.setProperty('--done', String(done / units.length));
+  });
+</script>
+<style>
+  .groups { display: grid; gap: 1.75rem .5rem; }
+  .group :is(h2, h3) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75rem; margin-bottom: .6rem; font-size: 1.9rem; }
+  small { font: 400 1rem/1.4 var(--font-text); color: var(--muted); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  li { display: grid; }
+  .topic-plate { --plot-1: var(--ink); --plot-2: var(--ink); --plot-axis: var(--ink); --bg: var(--topic); --done: 0;
+    position: relative; display: grid; grid-template-columns: 3.5rem 1fr; align-items: center; gap: .9rem; padding: .7rem .9rem .85rem; border-radius: var(--radius); background: var(--topic); color: var(--ink); text-decoration: none; overflow: hidden; }
+  .topic-plate::after { content: ''; position: absolute; inset-inline-start: 0; bottom: 0; height: 6px; width: calc(var(--done) * 100%); background: var(--ink); }
+  .topic-plate:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }
+  strong { display: block; font-family: var(--font-display); font-size: clamp(1.75rem, 1.5rem + .9vw, 2.25rem); line-height: .9; }
+  .tp-text > span { display: block; line-height: 1.4; }
+  .tp-count { margin-top: .3rem; font-size: .9375rem; }
+  .tp-blurb { margin-top: .35rem; }
+  @media (min-width: 48rem) {
+    .groups { grid-template-columns: repeat(3, 1fr); }
+    .is-wide { grid-column: 1 / -1; }
+    .is-wide ul { grid-template-columns: repeat(3, 1fr); }
+    .group:nth-child(2) { grid-column: span 2; }
+    .group:nth-child(2) ul { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

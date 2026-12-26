@@ -104,16 +104,6 @@ th { font-weight: 600; border-bottom-color: var(--control); }
   font-size: 1.18em; line-height: 1.2; text-align: start;
   -webkit-font-smoothing: antialiased;
 }
-/* Gentle tint and breathing room around inline math so Hebrew prose and LTR formulas never fuse visually. */
-:is(.prose, .block, .gl, .exercise, .summary, .note) .katex {
-  padding: .04em .18em;
-  margin-inline: .08em;
-  border-radius: var(--radius-s);
-  background: color-mix(in srgb, var(--fg) 5.5%, transparent);
-}
-:is(.prose, .block, .gl, .exercise, .summary, .note) .katex-display > .katex {
-  display: block; padding: 0; margin: 0; background: none; border-radius: 0;
-}
 .katex-display {
   direction: ltr; overflow-x: auto; overflow-y: hidden;
   margin-block: 1.45em; padding: .95rem 1.35rem;
@@ -223,10 +213,11 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); width
 }
 
 /* ---------- site header and footer ---------- */
+:root { --bar: 3.75rem; } /* the part of the header that stays on screen */
 .skip { position: absolute; inset-inline-start: 1rem; top: -4rem; z-index: 30; background: var(--accent); color: var(--on-accent); padding: .6rem 1rem; border-radius: var(--radius); }
 .skip:focus { top: .5rem; }
 .site-header { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 2px solid var(--line); }
-.site-header .wrap { display: flex; align-items: center; gap: .5rem 1.25rem; min-height: 3.75rem; }
+.site-header .wrap { display: flex; align-items: center; gap: .5rem 1.25rem; min-height: var(--bar); }
 .brand { display: flex; align-items: center; gap: .55rem; color: var(--fg); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1; min-height: 2.75rem; }
 .brand svg { width: 2.5rem; height: 2rem; color: var(--accent); }
 .site-nav a { color: var(--fg); text-decoration: none; }
@@ -238,17 +229,17 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); width
 .theme-btn .moon { display: none; }
 :root[data-theme='dark'] .theme-btn .moon { display: block; }
 :root[data-theme='dark'] .theme-btn .sun { display: none; }
-@media (min-width: 78rem) {
-  .menu-btn { display: none; }
-  .site-nav { display: flex; position: static; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
-  .site-nav a { display: flex; align-items: center; height: 3.75rem; padding-inline: .6rem; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; white-space: nowrap; }
-  .site-nav a:hover { background: var(--surface); }
-}
-@media (max-width: 77.99rem) {
-  .site-nav { position: fixed; inset: 3.75rem 0 auto; width: 100%; max-height: calc(100dvh - 3.75rem); overflow-y: auto; margin: 0; padding: .5rem var(--gutter) 1rem; border: 0; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--fg); box-shadow: var(--shadow); }
-  .site-nav a { display: block; padding: .55rem .25rem .7rem; font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; line-height: 1.1; border-bottom: 2px solid var(--line); }
-  .site-nav a:last-child { border-bottom: 0; }
-  .site-nav a[aria-current] { box-shadow: none; }
+.site-nav { display: flex; }
+.site-nav a { display: flex; align-items: center; justify-content: center; height: var(--bar); padding-inline: 1rem; font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1; white-space: nowrap; }
+.site-nav a:hover { background: var(--surface); }
+/* Phones: the four sections get a row of their own. The first row scrolls away, the sections stay. */
+@media (max-width: 47.99rem) {
+  :root { --bar: 3rem; }
+  .site-header { top: -3.25rem; }
+  .site-header .wrap { flex-wrap: wrap; row-gap: 0; min-height: 0; }
+  .brand, .header-end { height: 3.25rem; }
+  .site-nav { order: 3; flex: 0 0 calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); }
+  .site-nav a { flex: 1 1 auto; padding-inline: .5rem; }
 }
 .site-footer { border-top: 1px solid var(--line); padding-block: 1.75rem 2.5rem; color: var(--muted); font-size: .9375rem; }
 .site-footer p { max-width: 48rem; margin: 0 0 .5rem; }
@@ -262,6 +253,16 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); width
 .filters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: 0 1.75rem; }
 .filters + .filters { margin-top: -1rem; }
 .filters > span { margin-inline-end: .25rem; color: var(--muted); }
+
+/* ---------- hub pages: the rest of a section ---------- */
+.hub-links { margin-top: 3.5rem; max-width: 48rem; }
+.hub-links h2 { margin-bottom: .75rem; }
+.hub-links ul { list-style: none; margin: 0; padding: 0; border-bottom: 2px solid var(--line); }
+.hub-links li { border-top: 2px solid var(--line); }
+.hub-links a { display: block; padding: .8rem .25rem .9rem; color: var(--fg); text-decoration: none; }
+.hub-links a:hover { background: var(--surface); }
+.hub-links strong { display: block; font-family: var(--font-display); font-size: 1.75rem; line-height: 1; color: var(--accent); }
+.hub-links span { display: block; margin-top: .2rem; color: var(--muted); }
 
 /* ---------- lesson lists, with completion marks ---------- */
 .lesson-list { list-style: none; margin: 0; padding: 0; }

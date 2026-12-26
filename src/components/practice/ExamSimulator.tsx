@@ -55,14 +55,18 @@ export default function ExamSimulator({ links }: Props) {
   );
 }
 
+/** How many exams the page lists before the rest are asked for. */
+const FIRST = 3;
 function Picker({ start, view, print }: { start: (id: string, extra: boolean) => void; view: (id: string) => void; print: (e: MockExam) => void }) {
   const [extra, setExtra] = useState(false);
   const scores = useMemo(loadScores, []);
+  const [all, setAll] = useState(false);
+  const list = all ? MOCK_EXAMS : MOCK_EXAMS.slice(0, FIRST);
   return (
-    <section aria-label="בחירת בחינה">
+    <section aria-label="בחירת מתכונת">
       <label className="exam-extra"><input type="checkbox" checked={extra} onChange={(e) => setExtra(e.target.checked)} /> תוספת זמן של 25% ({clock(limit({ extra: true })).slice(0, 4)} שעות במקום {clock(limit({ extra: false })).slice(0, 4)})</label>
       <ul className="exam-list">
-        {MOCK_EXAMS.map((e) => (
+        {list.map((e) => (
           <li key={e.id}>
             <h2>{e.title}</h2>
             <p>{e.blurb}</p>
@@ -75,6 +79,7 @@ function Picker({ start, view, print }: { start: (id: string, extra: boolean) =>
           </li>
         ))}
       </ul>
+      {!all && <button type="button" className="btn" onClick={() => setAll(true)}>עוד {MOCK_EXAMS.length - FIRST} מתכונות</button>}
     </section>
   );
 }
@@ -268,7 +273,7 @@ function Review({ exam, state, set, links, quit }: { exam: MockExam; state: Exam
       <ul className="exam-sums">{chosen.map((q) => <li key={q.number}><a href={`#exam-q${q.number}`}>שאלה {q.number}</a>: <span className="num">{pts(result.byQuestion[q.number].got)}</span> מתוך <span className="num">{pts(result.byQuestion[q.number].of)}</span></li>)}</ul>
       {review.length > 0 && <>
         <h3>על מה לחזור</h3>
-        <ul className="exam-review">{review.map((r) => <li key={r.id}><a href={links[r.id]?.href ?? '/#topics'}>{links[r.id]?.title ?? 'שיעורים'}</a> <span className="muted">(ירדו {pts(r.lost)} נק')</span></li>)}</ul>
+        <ul className="exam-review">{review.map((r) => <li key={r.id}><a href={links[r.id]?.href ?? '/topics/'}>{links[r.id]?.title ?? 'שיעורים'}</a> <span className="muted">(ירדו {pts(r.lost)} נק')</span></li>)}</ul>
       </>}
       {chosen.map((q) => <Graded key={q.number} q={q} state={state} set={set} />)}
       <div className="ex-actions">

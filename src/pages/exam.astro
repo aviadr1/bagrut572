@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import HubLinks from '../components/site/HubLinks.astro';
 import ExamSimulator from '../components/practice/ExamSimulator';
 import { EXAM_INFO, EXAM_SCHEDULE_PAGE } from '../data/exam-info';
 import { MOCK_EXAMS } from '../data/mock-exams';
@@ -18,21 +19,21 @@ const links = Object.fromEntries(MOCK_EXAMS.flatMap((e) => e.questions.flatMap((
 
 type Fact = { value: string; source: string; asOf?: string; note?: string };
 const I: Record<string, Fact> = EXAM_INFO as never;
+const removed = I.removed.value.split(': ')[1].replace(/\.$/, '').split('; ');
 const day = (iso: string) => iso.split('-').reverse().map(Number).join('.');
 const dates: [string, string, boolean][] = [['חורף 2027', 'winter', false], ['קיץ 2027, מועד א', 'summerA', true], ['קיץ 2027, מועד ב', 'summerB', true]];
 const rules: [string, string][] = [['משך', 'duration'], ['מבנה', 'structure'], ['ניקוד', 'points'], ['תוכן', 'chapters'], ['חומר עזר', 'aids'], ['שאלון מותאם', 'adapted'], ['משקל בציון', 'weight']];
 ---
-<Base title="סימולציית בחינה" description="שבע בחינות תרגול מלאות לשאלון 572 עם שעון, בדיקה, ציון ופתרונות, ומועדי הבחינה הרשמיים.">
+<Base title="בחינה" description="שבע מתכונות לשאלון 572 עם שעון, בדיקה, ציון ופתרונות, שאלות אמיתיות מבגרויות, תוכנית לימוד ומועדי הבחינה הרשמיים.">
   <div class="exam-about">
-    <h1>סימולציית בחינה</h1>
-    <p class="page-intro">שבע בחינות תרגול במבנה של שאלון 572. אפשר לפתור עם שעון (עם ציון ורשימת חזרה בסוף), או ללחוץ <strong>״צפייה בפתרונות״</strong> בכל מתכונת כדי לראות מיד את הפתרונות המלאים שלב־אחר־שלב והגרפים.</p>
-    <p>בוחרים שלוש שאלות מתוך חמש, לפחות אחת מכל פרק. פותרים במחברת וכותבים כאן את התשובה הסופית. השעון עוצר כשהדף סגור.</p>
+    <h1>בחינה</h1>
+    <p class="page-intro">מתכונת היא בחינה שלמה במבנה של שאלון 572: בוחרים שלוש שאלות מתוך חמש, לפחות אחת מכל פרק. פותרים במחברת וכותבים כאן את התשובה הסופית. השעון עוצר כשהדף סגור, ובסוף מקבלים ציון ורשימה לחזרה.</p>
   </div>
   <ExamSimulator client:load links={links} />
-  <noscript><p class="card">הסימולציה דורשת JavaScript. אפשר לתרגל עם <a href="/resources/">הבחינות הרשמיות</a>.</p></noscript>
+  <noscript><p class="card">המתכונות דורשות JavaScript. אפשר לתרגל עם <a href="/resources/">השאלונים הרשמיים</a>.</p></noscript>
 
+  <HubLinks of="exam" title="עוד הכנה לבחינה" />
   <div class="exam-about more">
-    <p>רוצים לדעת מה נשאל בפועל? <a href="/exam-map/">מה נשאל בבגרויות</a> מסכם כל מועד מאז 2017. השאלונים עצמם נמצאים ב<a href="/resources/">מבחנים ודפי עבודה</a>.</p>
     <h2 id="dates">מועדי הבחינה</h2>
     <dl>
       {dates.map(([name, key, draft]) => (
@@ -48,11 +49,15 @@ const rules: [string, string][] = [['משך', 'duration'], ['מבנה', 'structu
         <div><dt>{name}</dt><dd>{I[key].value}<span class="src">{I[key].note} <a href={I[key].source} target="_blank" rel="noopener">מקור</a></span></dd></div>
       ))}
     </dl>
+    <h2 id="syllabus">מה ירד במיקוד 2027</h2>
+    <ul>{removed.map((r) => <li>{r}</li>)}</ul>
+    <p>{I.removed.note} <a href={I.removed.source} target="_blank" rel="noopener">מסמך המיקוד הרשמי</a></p>
   </div>
 </Base>
 <style>
   .exam-about { max-width: 48rem; margin-bottom: 1.5rem; }
   .more { margin-top: 3rem; }
+  .more h2 { margin-top: 2.5rem; margin-bottom: .75rem; }
   dl { margin: 0; }
   dl > div { display: grid; gap: .1rem 1.5rem; padding-block: .8rem; border-top: 1px solid var(--line); }
   @media (min-width: 40rem) { dl > div { grid-template-columns: 11rem 1fr; } }

@@ -41,12 +41,12 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
   <section>
     <h2>השיעורים</h2>
     <p id="topic-resume" hidden data-units={JSON.stringify(units.map(unitInfo))}><a class="btn btn-primary"></a> <span class="muted"></span></p>
-    <p class="needs-js"><a class="btn" href={`/practice/?quick=1&topic=${topic.id}`}>תרגול מהיר בנושא</a></p>
+    <p class="needs-js"><a class="btn" href={`/practice/?quick=1&topic=${topic.id}`}>שאלות קצרות בנושא</a></p>
     {lessons.length > 0 && <LessonList lessons={lessons} open />}
     {missing > 0 && (
       <p class="pending">
         {lessons.length === 0 ? 'השיעורים בנושא הזה עדיין בכתיבה.' : `עוד ${missing === 1 ? 'שיעור אחד' : `${missing} שיעורים`} בנושא הזה בכתיבה.`}
-        {' '}בינתיים אפשר <a href="/practice/">לתרגל</a> או להיעזר ב<a href="/resources/">מבחנים ודפי עבודה</a>.
+        {' '}בינתיים אפשר <a href="/practice/">לתרגל</a> או להיעזר ב<a href="/resources/">שאלונים קודמים</a>.
       </p>
     )}
   </section>

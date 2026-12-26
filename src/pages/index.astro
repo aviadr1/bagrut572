@@ -1,117 +1,76 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import ShellMap, { type MapUnit } from '../components/site/ShellMap.astro';
-import TopicSlab from '../components/site/TopicSlab.astro';
+import TopicGroups from '../components/site/TopicGroups.astro';
 import { TOPICS } from '../data/curriculum';
-import { unitsOf } from '../lib/units';
+import { lessonIdOf, unitsOf } from '../lib/units';
 import { unitInfo } from '../lib/unit-info';
-import { EXERCISES } from '../data/exercises';
-import { VIDEOS } from '../data/videos';
-import { EXAM_INFO, EXAM_SCHEDULE_PAGE } from '../data/exam-info';
-import { RESOURCES } from '../data/resources';
+import { EXAM_INFO } from '../data/exam-info';
 const all = await getCollection('lessons');
-// Everything that can be studied, in order: units where a lesson is split, otherwise the lesson itself.
-const map: MapUnit[] = TOPICS.flatMap((t) => {
-  const list = t.lessons.flatMap((id) => { const units = unitsOf(all, id); return units.length ? units : all.filter((l) => l.id === id); });
-  return list.map((u, i) => ({ ...unitInfo(u), topic: t.id, topicTitle: t.title, n: i + 1, of: list.length, level: u.data.level, minutes: u.data.minutes }));
-});
-const chapters = EXAM_INFO.chapters.value.split(/(?=פרק [אב]:)/).map((c) => c.trim().replace(/\.$/, '').split(': '));
-const removed = EXAM_INFO.removed.value.split(': ')[1].replace(/\.$/, '').split('; ');
-const hasMap = Object.keys(import.meta.glob('./exam-map.astro')).length > 0;
-const n = (count: number, text: string) => (count > 0 ? `${count} ${text}` : '');
-const tools = [
-  ['/plan/', 'תוכנית לימוד ומשימות', 'תוכנית יומית לפי תאריך הבחינה ו־3 הנושאים שלכם, או קישור משימה לכיתה.', ''],
-  ['/triage/', 'זיהוי טכניקה ב־60 שניות', 'ספרינט זיהוי מהלך פתיחה לשאלות בגרות, עם אתגר משותף לחברים.', ''],
-  ['/mistakes/', 'הטעויות שלי', 'חזרה ממוקדת על תרגילים שטעיתם בהם עד שתי תשובות נכונות ברצף.', ''],
-  ['/map/', 'מפת קשרים', 'איך כל 8 הנושאים מתחברים זה לזה, עם התקדמות אישית חיה.', ''],
-  ['/cheatsheets/', 'דפי סיכום להדפסה', 'דף אחד מרוכז לכל נושא: נוסחאות, בחירת כלי וטעויות נפוצות.', ''],
-  ['/practice/?quick=1', 'תרגול מהיר', 'שאלה קצרה אחת בכל מסך.', ''],
-  ['/practice/', 'תרגול', 'תרגילים עם רמזים, בדיקת תשובה ופתרון מלא.', n(EXERCISES.filter((e) => e.use !== 'quiz').length, 'תרגילים')],
-  ['/exam/', 'סימולציית בחינה', 'שאלון שלם עם שעון, כמו בבחינה.', ''],
-  ...(hasMap ? [['/exam-map/', 'מה נשאל בבגרויות', 'אילו נושאים הופיעו בכל בחינה, עם פתרון מפורט וקישור לשיעור.', '']] : []),
-  ['/ideas/', 'רעיונות גדולים', 'למה זה עובד, ואיפה זה קורה בעולם.', ''],
-  ['/simulations/', 'סימולציות', 'מזיזים נקודות ופרמטרים ורואים מה קורה.', ''],
-  ['/videos/', 'סרטונים', 'הסברים נבחרים בעברית ובאנגלית.', n(VIDEOS.length, 'סרטונים')],
-  ['/resources/', 'מבחנים ודפי עבודה', 'בחינות קודמות, מתכונות וסיכומים ברשת.', n(RESOURCES.length, 'קישורים')],
-  ['/formulas/', 'נוסחאות', 'כל הנוסחאות במקום אחד, לפי נושא.', ''],
-];
+const plain = (s: string) => s.replace(/\$/g, '');
+// Every unit with the names above it, so the browser can find the one to go on with.
+const units = TOPICS.flatMap((t) => t.lessons.flatMap((id) => unitsOf(all, id)).map((u) => ({
+  ...unitInfo(u), title: plain(u.data.title), topic: t.id, topicTitle: t.title, lesson: plain(all.find((l) => l.id === lessonIdOf(u.id))?.data.title ?? ''),
+})));
+const sittings = [['חורף 2027', EXAM_INFO.winter], ['קיץ 2027, מועד א', EXAM_INFO.summerA], ['קיץ 2027, מועד ב', EXAM_INFO.summerB]] as const;
+const dates = sittings.map(([name, f]) => ({ name, date: f.slot.date, text: f.slot.date.split('-').reverse().map(Number).join('.'), draft: f !== EXAM_INFO.winter }));
 ---
-<Base title="שאלון 572: מתמטיקה 5 יחידות לפי מיקוד 2027" bleed>
-  <ShellMap units={map} />
-
-  <section class="wrap band" id="topics">
-    <h2>כל הנושאים</h2>
-    <div class="slabs">{TOPICS.map((t) => <TopicSlab topic={t} units={map.filter((u) => u.topic === t.id).map(({ id, title, practice, quiz }) => ({ id, title, practice, quiz }))} />)}</div>
+<Base title="שאלון 572: מתמטיקה 5 יחידות לפי מיקוד 2027">
+  <section class="go-on" id="go-on" aria-labelledby="go-title" hidden>
+    <p class="go-where"></p>
+    <h2 id="go-title"></h2>
+    <a class="btn btn-primary btn-big" id="go-link" href="/topics/">להמשיך</a>
+    <script is:inline type="application/json" id="units" set:html={JSON.stringify(units).replace(/</g, '\\u003c')} />
   </section>
-
-  <section class="wrap band exam" id="exam">
-    <h2>איך נראית הבחינה</h2>
-    <p class="lead">{EXAM_INFO.duration.value}. {EXAM_INFO.structure.value} {EXAM_INFO.points.value}, כלומר כ־50 דקות לשאלה.</p>
-    <dl class="dates">
-      <dt>חורף 2027</dt>
-      <dd><strong>{EXAM_INFO.winter.value}</strong> <span id="days" data-date={EXAM_INFO.winter.slot.date} hidden></span></dd>
-      <dt>קיץ 2027</dt>
-      <dd>מועד א: {EXAM_INFO.summerA.value}<br />{EXAM_INFO.summerB.value}</dd>
-    </dl>
-    <p class="muted src">לפי <a href={EXAM_INFO.winter.source}>לוח הבחינות של משרד החינוך</a>. תאריכי הקיץ הם טיוטה ועשויים להשתנות. כדאי לוודא <a href={EXAM_SCHEDULE_PAGE}>באתר הבחינות</a>.</p>
-    <div class="focus">
-      <div>
-        <h3>מה בחומר</h3>
-        <dl>{chapters.map(([name, text]) => <><dt>{name}</dt><dd>{text}</dd></>)}</dl>
-      </div>
-      <div>
-        <h3>מה ירד במיקוד 2027</h3>
-        <ul>{removed.map((r) => <li>{r}</li>)}</ul>
-        <p>{EXAM_INFO.removed.note}</p>
-      </div>
-    </div>
-    <p class="muted src">לפי <a href={EXAM_INFO.removed.source}>מסמך המיקוד הרשמי</a>.</p>
+  <div class="hello">
+    <h1>מתמטיקה 5 יחידות, שאלון 572</h1>
+    <p class="page-intro">כל החומר לבחינה, ביחידות קצרות של הסבר, תרגול ומבחן קטן. בחינם ובלי הרשמה.</p>
+  </div>
+  <section id="topics" aria-labelledby="h-topics">
+    <div class="pick"><h2 id="h-topics">בוחרים נושא</h2><p>לא בטוחים איפה להתחיל? <a href="/plan/">בנו תוכנית לימוד</a></p></div>
+    <TopicGroups />
   </section>
-
-  <section class="wrap band last">
-    <h2>תרגול וחומרים</h2>
-    <ul class="tools">
-      {tools.map(([href, title, text, count]) => <li><a href={href}>{title}</a><span>{text}</span><span class="muted num">{count}</span></li>)}
-    </ul>
-  </section>
+  <p class="next-exam" id="exam"><span id="when" data-dates={JSON.stringify(dates)}>הבחינה הקרובה: {dates[0].name}, {dates[0].text}.</span> <a href="/exam/">להתכונן לבחינה</a></p>
 </Base>
 <script>
-  // Days until the winter sitting, by the calendar in Israel. Nothing is shown once it has passed.
-  const days = document.getElementById('days')!;
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
-  const left = Math.round((Date.parse(days.dataset.date!) - Date.parse(today)) / 86_400_000);
-  if (left >= 0) {
-    days.textContent = left === 0 ? 'הבחינה היום. בהצלחה.' : left === 1 ? 'הבחינה מחר.' : left === 2 ? 'נשארו יומיים.' : left <= 10 ? `נשארו ${left} ימים.` : `נשארו ${left} יום.`;
-    days.hidden = false;
+  import { linkTo, resumeIn, stateOf, type UnitInfo } from '../lib/unit-state';
+  type U = UnitInfo & { topic: string; topicTitle: string; lesson: string };
+  const units: U[] = JSON.parse(document.getElementById('units')!.textContent!);
+  // The unit left in the middle. If it is unknown, go on inside a topic that was started, not at the top of the list.
+  const last = localStorage.getItem('bagrut572:last-unit');
+  const started = last ? undefined : units.findLast((u) => stateOf(u).started);
+  const next = resumeIn(started ? units.filter((u) => u.topic === started.topic) : units);
+  if (next) {
+    const u = next.unit as U, box = document.getElementById('go-on')!;
+    box.dataset.topic = u.topic;
+    box.querySelector('.go-where')!.textContent = `${u.topicTitle}, ${u.lesson}`;
+    document.getElementById('go-title')!.textContent = u.title;
+    (document.getElementById('go-link') as HTMLAnchorElement).href = linkTo(next);
+    box.hidden = false;
+    document.body.classList.add('is-back');
   }
+
+  // The next sitting, by the calendar in Israel.
+  const when = document.getElementById('when')!;
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
+  const exam = (JSON.parse(when.dataset.dates!) as { name: string; date: string; text: string; draft: boolean }[]).find((d) => d.date >= today);
+  if (exam) {
+    const left = Math.round((Date.parse(exam.date) - Date.parse(today)) / 86_400_000);
+    const days = left === 0 ? 'היום. בהצלחה' : left === 1 ? 'מחר' : left === 2 ? 'בעוד יומיים' : left <= 10 ? `בעוד ${left} ימים` : `בעוד ${left} יום`;
+    when.textContent = `הבחינה הקרובה: ${exam.name}, ${exam.text}${exam.draft ? ' (טיוטה)' : ''}, ${days}.`;
+  } else when.textContent = '';
 </script>
 <style>
-  .band { padding-block: clamp(2.5rem, 6vw, 4.5rem) 0; }
-  .band > h2 { font-size: clamp(2.75rem, 2rem + 3.5vw, 5rem); margin-bottom: 1.25rem; }
-  .band.last { padding-bottom: 6rem; }
-
-  .lead { font-size: 1.25rem; max-width: 44rem; margin-bottom: 1.5rem; }
-  .dates { margin-bottom: .75rem; font-size: 1.125rem; }
-  .src { font-size: .9375rem; }
-  .dates + .src { margin-bottom: 2.5rem; }
-  .focus + .src { margin: 1.5rem 0 0; }
-  .focus p { margin: .6rem 0 0; }
-  .focus { display: grid; gap: 2rem 4rem; }
-  .focus h3 { padding-bottom: .5rem; border-bottom: 2px solid var(--fg); margin-bottom: .75rem; }
-  .focus > :last-child h3 { border-color: var(--control); }
-  dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .6rem 1.25rem; }
-  dt { font-weight: 700; color: var(--accent); white-space: nowrap; }
-  dd { margin: 0; }
-  .focus ul { margin: 0; color: var(--muted); }
-  @media (min-width: 48rem) { .focus { grid-template-columns: 1.2fr 1fr; } }
-
-  .slabs { display: grid; gap: .5rem; }
-
-  .tools { list-style: none; margin: 1.25rem 0 0; padding: 0; max-width: 56rem; }
-  .tools li { display: grid; grid-template-columns: 1fr auto; gap: 0 1.5rem; padding-block: .75rem; border-top: 1px solid var(--line); align-items: baseline; }
-  .tools a { font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; line-height: 1; }
-  .tools span:nth-child(2) { grid-column: 1; }
-  .tools span:nth-child(3) { grid-column: 2; grid-row: 1; }
-  @media (min-width: 48rem) { .tools li { grid-template-columns: 14rem 1fr auto; } .tools span:nth-child(n) { grid-column: auto; grid-row: auto; } }
+  h1 { font-size: clamp(3rem, 2.1rem + 3.4vw, 5rem); }
+  .page-intro { margin-block: .6rem 2rem; }
+  .go-on { margin-bottom: 2.5rem; padding: 1.25rem 1.25rem 1.4rem; background: var(--topic); color: var(--ink); border-radius: var(--radius); }
+  .go-where { margin: 0 0 .5rem; font-weight: 600; }
+  .go-on h2 { font-size: clamp(2.5rem, 2rem + 2.6vw, 4.25rem); line-height: .88; margin-bottom: 1.1rem; }
+  .go-on .btn { background: var(--ink); color: var(--topic); box-shadow: 0 5px 0 rgb(18 20 15 / .45); }
+  :global(body.is-back) .hello { display: none; }
+  .pick { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 2rem; margin-bottom: 1.25rem; }
+  .pick p { margin: 0; }
+  .next-exam { margin: 3rem 0 0; padding-top: 1.25rem; border-top: 2px solid var(--line); font-size: 1.125rem; }
+  .next-exam a { white-space: nowrap; font-weight: 600; }
+  @media (min-width: 48rem) { .go-on { padding: 1.75rem 2rem 2rem; } }
 </style>

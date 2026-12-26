@@ -7,7 +7,7 @@
 .exam-list p { margin: 0 0 .5rem; }
 
 /* Sits under the sticky site header (3.75rem and its border). */
-.exam-bar { position: sticky; top: calc(3.75rem + 1px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; padding-block: .6rem; margin-block-end: 1rem; background: var(--bg); border-block-end: 1px solid var(--line); }
+.exam-bar { position: sticky; top: calc(var(--bar) + 1px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; padding-block: .6rem; margin-block-end: 1rem; background: var(--bg); border-block-end: 1px solid var(--line); }
 .exam-clock { margin-inline-end: auto; font-size: 1.35rem; font-weight: 700; }
 .exam-clock.is-over { color: var(--bad); }
 @media (max-width: 30rem) { .exam-name { display: none; } }

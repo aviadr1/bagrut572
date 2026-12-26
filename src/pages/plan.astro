@@ -49,16 +49,16 @@ const bagrutByTopic = Object.fromEntries(
 ) as Record<TopicId, BagrutItem[]>;
 ---
 <Base
-  title="תוכנית לימוד ומשימות"
+  title="תוכנית לימוד"
   description="בניית תוכנית לימוד יומית לבגרות 572 לפי הימים שנותרו ו־3 נושאי היעד, ומצב מורה ליצירת קישור משימה לשיתוף ללא הרשמה."
   crumbs={[]}
 >
-  <h1>תוכנית לימוד ומשימות</h1>
+  <h1>תוכנית לימוד</h1>
   <p class="page-intro">
     בונים לוח עבודה יומי לפי התאריך ו־3 הנושאים שלכם לבחינה, או מרכיבים משימת לימוד בקישור אחד לשיתוף עם תלמידים ושותפים ללמידה.
   </p>
   <StudyPlan client:load catalog={catalog} bagrutByTopic={bagrutByTopic} />
   <noscript>
-    <p class="card">תוכנית הלימוד ושיתוף המשימות דורשים JavaScript. אפשר לבחור שיעורים ישירות מ<a href="/#topics">רשימת הנושאים</a>.</p>
+    <p class="card">תוכנית הלימוד ושיתוף המשימות דורשים JavaScript. אפשר לבחור שיעורים ישירות מ<a href="/topics/">רשימת הנושאים</a>.</p>
   </noscript>
 </Base>

@@ -1,0 +1,54 @@
+// Walks the built site (dist/) from the four section hubs, following only links in the content of a page (not the header or footer).
+// Fails on a page nobody can reach, a broken internal link or #anchor, and a hub that does not list its own pages.
+// Usage: bun run build && bun run check:links
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { SECTIONS, sectionOf } from '../src/lib/site.ts';
+
+const DIST = 'dist', ORIGIN = 'https://x';
+const NOT_LISTED = [/^\/$/, /^\/404/, /^\/admin\//];
+const pages = new Map();
+const scan = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+  const path = join(dir, e.name);
+  if (e.isDirectory()) return scan(path);
+  if (!e.name.endsWith('.html')) return;
+  const url = `/${path.slice(DIST.length + 1).replaceAll('\\', '/').replace(/index\.html$/, '')}`;
+  const html = readFileSync(path, 'utf8');
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<nav class="crumbs"[\s\S]*?<\/nav>/, '');
+  const links = (s) => [...s.matchAll(/<a\s[^>]*?href="([^"]*)"/g)].map((m) => m[1].replaceAll('&#38;', '&').replaceAll('&amp;', '&'));
+  pages.set(url, { ids: new Set([...html.matchAll(/\sid="([^"]*)"/g)].map((m) => m[1])), content: links(main), all: links(html.replace(/<script[\s\S]*?<\/script>/g, '')), header: html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)?.[0] ?? '' });
+});
+scan(DIST);
+
+const problems = [];
+const inside = (href, from) => { const u = new URL(href, ORIGIN + from); return u.origin === ORIGIN ? u : null; };
+for (const [from, page] of pages) for (const href of new Set(page.all)) {
+  const u = inside(href, from);
+  if (!u || u.protocol !== 'https:') continue;
+  const to = pages.get(u.pathname);
+  if (!to) { if (!existsSync(join(DIST, u.pathname))) problems.push(`broken link: ${from} -> ${href}`); continue; }
+  const id = decodeURIComponent(u.hash.slice(1));
+  if (id && !to.ids.has(id)) problems.push(`broken anchor: ${from} -> ${href}`);
+}
+
+const reached = new Map(SECTIONS.map((s) => [s.href, 0]));
+const queue = [...reached.keys()];
+for (let at; (at = queue.shift());) for (const href of pages.get(at)?.content ?? []) {
+  const u = inside(href, at);
+  if (u && pages.has(u.pathname) && !reached.has(u.pathname)) { reached.set(u.pathname, reached.get(at) + 1); queue.push(u.pathname); }
+}
+for (const url of pages.keys()) if (!reached.has(url) && !NOT_LISTED.some((r) => r.test(url))) problems.push(`orphan page: ${url}`);
+
+for (const s of SECTIONS) {
+  const listed = new Set(pages.get(s.href)?.content);
+  for (const p of s.pages) if (!listed.has(p.href)) problems.push(`hub ${s.href} does not list ${p.href}`);
+}
+for (const [url, page] of pages) {
+  if (NOT_LISTED.some((r) => r.test(url))) continue;
+  const section = sectionOf(url);
+  if (!section) problems.push(`no section: ${url}`);
+  else if (!new RegExp(`href="${section.href}"[^>]*aria-current`).test(page.header)) problems.push(`header does not mark ${section.href} on ${url}`);
+}
+
+if (problems.length) { console.error(`${problems.slice(0, 60).join('\n')}\n${problems.length} problems`); process.exit(1); }
+console.log(`${pages.size} pages, all reachable from the four sections (at most ${Math.max(...reached.values())} links deep), no broken internal link.`);

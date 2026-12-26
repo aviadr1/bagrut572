@@ -11,6 +11,7 @@ import '../styles/global.css';
 import Hud from '../components/site/Hud.astro';
 import FocusToggle from '../components/site/FocusToggle.astro';
 import Mark from '../components/site/Mark.astro';
+import { SECTIONS, sectionOf } from '../lib/site';
 import { plainMath } from '../lib/plain-math';
 
 interface Props {
@@ -26,12 +27,10 @@ const {
   title, crumbs, topic, bleed = false,
   description = 'שיעורים, תרגילים עם פתרונות מלאים וסימולציות לשאלון 572, מתמטיקה 5 יחידות, לפי מיקוד 2027.',
 } = Astro.props;
-const NAV = [
-  ['/#topics', 'שיעורים'], ['/practice/', 'תרגול'], ['/triage/', 'זיהוי טכניקה'], ['/exam/', 'בחינה'], ['/exam-map/', 'מה נשאל בבגרויות'], ['/plan/', 'תוכנית לימוד'], ['/ideas/', 'רעיונות גדולים'], ['/simulations/', 'סימולציות'],
-  ['/resources/', 'מבחנים ודפי עבודה'], ['/formulas/', 'נוסחאות'],
-];
 const path = Astro.url.pathname;
-const current = (href: string) => (href === '/#topics' ? /^\/(topics|lessons)\//.test(path) : path.startsWith(href));
+const section = sectionOf(path);
+// Breadcrumbs start at the section of the page, so they always agree with the header.
+const trail = section && crumbs?.[0]?.href !== section.href ? [{ href: section.href, label: section.label }, ...(crumbs ?? [])] : crumbs;
 const heading = plainMath(title);
 const fullTitle = path === '/' ? heading : `${heading} | שאלון 572`;
 const plain = plainMath(description);
@@ -85,8 +84,8 @@ const url = new URL(path, Astro.site);
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/" aria-label="שאלון 572, דף הבית"><Mark /><span>572</span></a>
-        <nav class="site-nav" id="site-nav" popover aria-label="ראשי">
-          {NAV.map(([href, label]) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}
+        <nav class="site-nav" aria-label="ראשי">
+          {SECTIONS.map((s) => <a href={s.href} aria-current={s !== section ? undefined : path === s.href ? 'page' : 'true'}>{s.label}</a>)}
         </nav>
         <div class="header-end">
           <Hud />
@@ -95,17 +94,14 @@ const url = new URL(path, Astro.site);
             <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
             <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /></svg>
           </button>
-          <button class="icon-btn menu-btn" type="button" popovertarget="site-nav" aria-label="תפריט">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-          </button>
         </div>
       </div>
     </header>
     <main id="main" class:list={{ wrap: !bleed }}>
-      {crumbs && (
+      {crumbs && trail && (
         <nav class="crumbs" aria-label="מיקום באתר"><ol>
           <li><a href="/">בית</a></li>
-          {crumbs.map((c) => <li><a href={c.href}>{plainMath(c.label)}</a></li>)}
+          {trail.map((c) => <li><a href={c.href}>{plainMath(c.label)}</a></li>)}
           <li aria-current="page">{heading}</li>
         </ol></nav>
       )}
@@ -166,9 +162,6 @@ const url = new URL(path, Astro.site);
       document.addEventListener('layoutchange', refit);
       new MutationObserver((m) => { if (m.some((r) => [...r.addedNodes].some((n) => !(n as Element).classList?.contains('scroll-cue')))) refit(); }).observe(document.getElementById('main')!, { childList: true, subtree: true });
 
-      const nav = document.getElementById('site-nav')!;
-      nav.addEventListener('click', (e) => { if ((e.target as Element).closest('a') && nav.matches(':popover-open')) nav.hidePopover(); });
-    
       // Formulas in a hidden step do not load their fonts, and would print blank. Fetch them once the page is quiet.
       addEventListener('load', () => (window.requestIdleCallback ?? setTimeout)(() => {
         if (!document.querySelector('main .katex')) return;

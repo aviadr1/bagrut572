@@ -85,11 +85,10 @@ export function toQuery({ topic, lesson, unit, level, status, set, quick }: Quer
 }
 
 const STATUS_WEIGHT: Record<ExerciseStatus, number> = { wrong: 5, started: 4, new: 2, solved: 0.25 };
-const FEATURED = new Set(TOPICS.filter((t) => t.featured).map((t) => t.id));
 
 /**
- * A set by weak spots: exercises that went wrong first, then new ones from lessons with mistakes, with double weight for the
- * emphasis topics. The level follows the student: easy until something in the lesson is solved, harder after that.
+ * A set by weak spots: exercises that went wrong first, then new ones from lessons with mistakes.
+ * All topics weigh the same. The level follows the student: easy until something in the lesson is solved, harder after that.
  * `signals` are the exercises whose results count for the weak spots; it can include quiz items that are not in the pool.
  * At most two exercises (three if the pool is small) come from one lesson. The set is ordered from easy to hard.
  */
@@ -113,7 +112,7 @@ export function smartSet(all: Exercise[], results: Results, size: number, random
     const weak = answers ? 1 + 2 * (l.wrong / answers) : 1.2;
     const step = e.level - (l.best || 1);
     const fit = step <= 0 ? 1 : step === 1 ? 1.2 : step === 2 ? 0.5 : 0.2;
-    return STATUS_WEIGHT[statusOf(e, results)] * weak * fit * asStep * (FEATURED.has(e.topic) ? 2 : 1);
+    return STATUS_WEIGHT[statusOf(e, results)] * weak * fit * asStep;
   };
   const pool = all.map((e) => ({ e, key: Math.pow(random(), 1 / weight(e)) })).sort((a, b) => b.key - a.key).map((x) => x.e);
   const picked: Exercise[] = [];

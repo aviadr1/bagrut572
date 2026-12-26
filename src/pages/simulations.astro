@@ -25,7 +25,7 @@ import TransformLab from '../components/sims/TransformLab';
 import GrowthDecay from '../components/sims/GrowthDecay';
 const groups = TOPICS.map((t) => ({ t, sims: SIMS.filter((s) => s.topic === t.id) })).filter((g) => g.sims.length);
 ---
-<Base title="סימולציות" description="סימולציות אינטראקטיביות לשאלון 572: סדרות, מרוכבים, וקטורים, הנדסה אנליטית ופונקציות">
+<Base title="סימולציות" description="סימולציות אינטראקטיביות לשאלון 572: סדרות, מרוכבים, וקטורים, הנדסה אנליטית ופונקציות" crumbs={[]}>
   <h1>סימולציות</h1>
   <p class="intro">בחרו נושא. כל סימולציה מראה רעיון אחד: גוררים את הנקודות העבות (או בוחרים אותן ב־Tab ומזיזים בחצים), ומנסים לפתור את האתגר שמתחת.</p>
   <div class="topic-pick" role="group" aria-label="בחירת נושא">

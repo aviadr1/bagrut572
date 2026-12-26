@@ -2,10 +2,11 @@
 .hub > section { min-width: 0; }
 .hub h2 { margin-block-end: .5rem; }
 .hub h2:focus { outline: none; }
+#hub-list { scroll-margin-top: 5rem; }
 .hub-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-block: .75rem; }
 .hub-row select { max-width: 100%; }
 .hub-smart { background: var(--accent-soft); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.75rem); }
-.hub-quick p { max-width: var(--measure); }
+.hub .hub-links { margin-top: 0; }
 .hub-smart p { max-width: var(--measure); }
 .hub-smart > :last-child { margin-block-end: 0; }
 
