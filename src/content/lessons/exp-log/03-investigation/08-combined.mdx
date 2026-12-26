@@ -52,8 +52,8 @@ $f'(x)=-e^{-x}(x-3)(x+1)$. בין $-1$ ל־$3$ הנגזרת חיובית, ומח
 בציור שני הגרפים על אותם צירים. לפני שקוראים הלאה, נסו לענות ממנו: היכן ל־$g$ אין גרף בכלל? ומה קורה ל־$g$ במקומות שבהם $f$ חותכת את הציר?
 
 <FnPlot alt="הגרף של f והגרף של לן f על אותם צירים. לן f קיים רק כאשר f חיובית, יורד למינוס אינסוף באפסים של f, ומגיע למקסימום באותו x שבו f מגיעה למקסימום" x={[-3.2, 7.2]} y={[-6.2, 5]} height={440} vlines={[-Math.sqrt(3), Math.sqrt(3)]} xticks={[-3, -1, 1, 3, 5]} yticks={[-4, -2, 2, 4]}
-  curves={[{ f: (x) => (x * x - 3) * Math.exp(-x), color: 1, label: 'f', at: 0.35, dx: 14, dy: 4 }, { f: (x) => Math.log((x * x - 3) * Math.exp(-x)), color: 2, label: 'g = ln f', at: 5.6, dx: 4, dy: 24 }]}
-  segments={[{ from: [3, 6 / Math.E ** 3], to: [3, Math.log(6) - 3], color: 5 }]}
+  curves={[{ f: (x) => (x * x - 3) * Math.exp(-x), color: 1, label: 'f', at: 0.35, dx: 14, dy: 4 }, { f: (x) => Math.log((x * x - 3) * Math.exp(-x)), color: 2, to: -Math.sqrt(3) - 1e-5 }, { f: (x) => Math.log((x * x - 3) * Math.exp(-x)), color: 2, from: Math.sqrt(3) + 1e-4, label: 'g = ln f', at: 5, dx: -26, dy: 34 }]}
+  segments={[{ from: [3, -0.7], to: [3, Math.log(6) - 3], color: 5 }]}
   points={[{ x: -Math.sqrt(3), y: 0 }, { x: Math.sqrt(3), y: 0 }, { x: -1, y: -2 * Math.E, label: '(−1, −2e)', dx: 12, dy: 6 }, { x: 3, y: 6 / Math.E ** 3, label: 'max f', dx: 0, dy: -12 }, { x: 3, y: Math.log(6) - 3, label: 'max g', dx: 0, dy: 22, color: 2 }]}>
 הקווים האנכיים עוברים באפסים של $f$. ביניהם $f$ שלילית, ול־$g$ אין שם גרף. שני המקסימומים באותו $x$.
 </FnPlot>

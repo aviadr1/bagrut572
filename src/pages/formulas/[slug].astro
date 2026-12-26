@@ -35,11 +35,10 @@ const unit = lessons.find((l) => l.id === unitId) ?? lessons.find((l) => l.id ==
 const idea = (await getCollection('ideas')).find((i) => i.id === lessonIdOf(unitId));
 const family = ordered.filter((p) => topicIdOf(p) === topic.id);
 const tex = (s: string) => s.split('\\qquad').map((p) => katex.renderToString(p, { displayMode: true, throwOnError: true, strict: false })).join('');
-const plain = (s: string) => s.replace(/[$\\{}]/g, '');
 // available in every page without an import; interactive components are imported in the MDX with client:visible
 const blocks = { Fig, TermRow, Solid, FnPlot, Try, Callout, Example, ExamTip, Mistake, Reveal };
 ---
-<Base title={plain(title)} description={plain(question)} crumbs={[{ href: '/formulas/', label: 'נוסחאות' }, { href: `/formulas/#${topic.id}`, label: topic.title }]}>
+<Base title={title} description={question} crumbs={[{ href: '/formulas/', label: 'נוסחאות' }, { href: `/formulas/#${topic.id}`, label: topic.title }]}>
   <div class="lesson" data-topic={topic.id}>
     <article class="lesson-main">
       <header class="lesson-head">

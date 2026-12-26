@@ -17,7 +17,7 @@ import AreaIntegral from '~/components/sims/AreaIntegral';
 
 אינטגרל מסכם פסים דקים. כל פס תורם **גובה כפול רוחב**, והגובה הוא $f(x)$, עם הסימן שלו. פס שמעל הציר מוסיף, ופס שמתחתיו גורע. בדוגמה הגרף מתחת לציר עד $\ln2$ ומעליו אחר כך, והחלקים קיזזו זה את זה. הנה אותה פונקציה בדיוק, חתוכה לשישה פסים:
 
-<AreaIntegral client:visible initial="exp2" initialA={0} initialB={Math.log(3)} controls={['n', 'rects']} tasks={[1]}
+<AreaIntegral client:visible initial="exp2" initialA={0} initialB={Math.log(3)} controls={['n', 'rects']} lines={[2, 3]} tasks={[1]}
   ask="האינטגרל יצא שלילי. אילו פסים גורעים ואילו מוסיפים? וכמה הוא **השטח**?" />
 
 כששואלים על שטח, הגובה של כל פס צריך להיות חיובי. כדי להבטיח זאת, מודדים אותו מלמעלה למטה: **עליון פחות תחתון**. אם $f$ היא הגרף העליון ו־$g$ התחתון:
@@ -64,7 +64,8 @@ $$
 \begin{aligned}
 S&=\int_0^1\left(e^{2-x}-e^x\right)dx\\
 &=\Big[-e^{2-x}-e^x\Big]_0^1\\
-&=-2e+e^2+1=(e-1)^2\approx2.95
+&=-2e+e^2+1\\
+&=(e-1)^2\approx2.95
 \end{aligned}
 $$
 
