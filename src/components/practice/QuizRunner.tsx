@@ -19,12 +19,14 @@ interface Props {
   /** How many questions a test has, for the passing rule. */
   count: number;
   intro: ReactNode;
+  /** Where to go after passing. */
+  next?: { href: string; label: string };
   /** Shown under the score: what to review. */
   summary: (outcomes: Outcome[], passed: boolean) => ReactNode;
 }
 
 /** A test: one question at a time, no hints and no feedback until the end, then the score with full solutions. */
-export default function QuizRunner({ scoreId, questions, count, intro, summary }: Props) {
+export default function QuizRunner({ scoreId, questions, count, intro, next, summary }: Props) {
   const [items, setItems] = useState<Exercise[] | null>(null);
   const [outcomes, setOutcomes] = useState<Outcome[]>([]);
   const [best, setBest] = useState<number | null>(null);
@@ -70,7 +72,10 @@ export default function QuizRunner({ scoreId, questions, count, intro, summary }
       <h3 ref={head} tabIndex={-1}>הציון שלכם: <span className="num">{score}</span></h3>
       <p>עניתם נכון על {right} מתוך {items.length}. {passed ? 'עברתם את המבחן.' : ruleText(allowedMistakes(items.length))}{best !== null && best > score && <> הציון הטוב ביותר נשאר <span className="num">{best}</span>.</>}</p>
       {summary(outcomes, passed)}
-      <button type="button" className={`btn${passed ? '' : ' btn-primary'}`} onClick={start}>מבחן חוזר</button>
+      <div className="quiz-onward">
+        {passed && next && <a className="btn btn-primary" href={next.href}>{next.label}</a>}
+        <button type="button" className={`btn${passed ? '' : ' btn-primary'}`} onClick={start}>מבחן חוזר</button>
+      </div>
       <h4 className="quiz-solutions">פתרונות מלאים</h4>
       <ol className="quiz-review">
         {outcomes.map((o, i) => <Review key={o.exercise.id} n={i + 1} outcome={o} />)}

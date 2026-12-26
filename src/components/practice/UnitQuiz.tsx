@@ -4,10 +4,11 @@ import { ruleText } from '../../lib/quiz';
 import QuizRunner from './QuizRunner';
 
 /** The short test at the end of a unit page. */
-export default function UnitQuiz({ unitId, exercises }: { unitId: string; exercises: Exercise[] }) {
+export default function UnitQuiz({ unitId, exercises, next }: { unitId: string; exercises: Exercise[]; next?: { href: string; label: string } }) {
   return (
     <QuizRunner
       scoreId={unitId}
+      next={next}
       count={exercises.length}
       questions={() => [...exercises].sort((a, b) => a.level - b.level)}
       intro={<p>{exercises.length} שאלות קצרות בלי רמזים. הציון והפתרונות מופיעים בסוף. {ruleText(allowedMistakes(exercises.length))}</p>}

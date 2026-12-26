@@ -14,3 +14,4 @@
 .quiz-units { width: 100%; max-width: 34rem; margin-block: 1rem; }
 .quiz-units td:last-child, .quiz-units th:last-child { text-align: end; }
 .quiz-units td.num { white-space: nowrap; }
+.quiz-onward { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-block-start: 1rem; }
