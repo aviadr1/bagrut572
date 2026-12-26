@@ -164,6 +164,15 @@ const url = new URL(path, Astro.site);
 
       const nav = document.getElementById('site-nav')!;
       nav.addEventListener('click', (e) => { if ((e.target as Element).closest('a') && nav.matches(':popover-open')) nav.hidePopover(); });
-    </script>
+    
+      // Formulas in a hidden step do not load their fonts, and would print blank. Fetch them once the page is quiet.
+      addEventListener('load', () => (window.requestIdleCallback ?? setTimeout)(() => {
+        if (!document.querySelector('.panel .katex')) return;
+        const faces = ['KaTeX_Main', 'KaTeX_Size1', 'KaTeX_Size2', 'KaTeX_Size3', 'KaTeX_Size4'].map((f) => `1em ${f}`).concat('italic 1em KaTeX_Math');
+        if (document.querySelector('.panel .amsrm, .panel .mathbb')) faces.push('1em KaTeX_AMS');
+        if (document.querySelector('.panel .mathbf, .panel .textbf')) faces.push('bold 1em KaTeX_Main');
+        faces.forEach((f) => document.fonts.load(f));
+      }));
+</script>
   </body>
 </html>
