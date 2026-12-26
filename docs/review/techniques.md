@@ -105,13 +105,13 @@
 
 | # | טכניקה | נשאלה ב־ | לפני הפיצול | חלק שמלמד | תרגול | מבחן |
 |---|---|---|---|---|---|---|
-| P1 | זיהוי זווית ישר־מישור בתיבה, במנסרה ובפירמידה | בתוך וקטורים | היה מלא | `01-angles-in-solids/01-line-and-base`<br>`01-angles-in-solids/02-line-and-side-face` | 11 | 10 |
-| P2 | זווית בין מישורים (אנך משותף, שלושת האנכים) | בתוך וקטורים | היה מלא | `01-angles-in-solids/03-three-perpendiculars`<br>`01-angles-in-solids/04-angle-between-planes` | 10 | 10 |
-| P3 | עקב הגובה: מקצועות שווים (חוסם), פאות שוות זווית (חסום) | מיקוד | היה חלקי | `01-angles-in-solids/05-foot-of-height` | 5 | 5 |
-| P4 | בסיס משולש חד זווית: סינוסים וקוסינוסים | מיקוד | **לא היה** | `02-areas-and-volumes/03-trig-in-the-base` | 5 | 5 |
-| P5 | שטח מעטפת, שטח פנים, נפח | מיקוד | היה מלא | `02-areas-and-volumes/01-prism`<br>`02-areas-and-volumes/02-pyramid` | 8 | 10 |
-| P6 | ביטוי לפי a ו־α, זהויות | מיקוד | **לא היה** | `02-areas-and-volumes/05-letters-and-angles` | 6 | 5 |
-| P7 | נפח כדרך למרחק; חתך מקביל ודמיון | 2026ב | היה מלא | `02-areas-and-volumes/06-distance-by-volume`<br>`02-areas-and-volumes/07-similar-solids` | 8 | 10 |
+| P1 | זיהוי זווית ישר־מישור בתיבה, במנסרה ובפירמידה | בתוך וקטורים | היה מלא | `01-angles-in-solids/01-line-and-base`<br>`01-angles-in-solids/02-line-and-side-face` | 17 | 10 |
+| P2 | זווית בין מישורים (אנך משותף, שלושת האנכים) | בתוך וקטורים | היה מלא | `01-angles-in-solids/03-three-perpendiculars`<br>`01-angles-in-solids/04-angle-between-planes` | 22 | 10 |
+| P3 | עקב הגובה: מקצועות שווים (חוסם), פאות שוות זווית (חסום) | מיקוד | היה חלקי | `01-angles-in-solids/05-foot-of-height` | 10 | 5 |
+| P4 | בסיס משולש חד זווית: סינוסים וקוסינוסים | מיקוד | **לא היה** | `02-areas-and-volumes/03-trig-in-the-base` | 7 | 5 |
+| P5 | שטח מעטפת, שטח פנים, נפח | מיקוד | היה מלא | `02-areas-and-volumes/01-prism`<br>`02-areas-and-volumes/02-pyramid` | 14 | 10 |
+| P6 | ביטוי לפי a ו־α, זהויות | מיקוד | **לא היה** | `02-areas-and-volumes/05-letters-and-angles` | 12 | 5 |
+| P7 | נפח כדרך למרחק; חתך מקביל ודמיון | 2026ב | היה מלא | `02-areas-and-volumes/06-distance-by-volume`<br>`02-areas-and-volumes/07-similar-solids` | 19 | 10 |
 
 ## הנדסה אנליטית
 
