@@ -90,4 +90,48 @@ eq(d2(0, 3 + I), 10); eq(I * (z + I*z/2), I*z - z/2); eq((I*z + z/2) - z, I*z - 
 eq(25 / d2(0, 1 + I/2), 20); eq(d2(0, 1 + I/2), R(5, 4)); eq((5 / R(3, 2))**2, R(100, 9))
 A, B = 3 + I, S(1); eq(rot(A, B, -I), 2 - 2*I); eq(rot(A, B, I), 2*I); eq(-I * (2 + I), 1 - 2*I)
 roots(z + I*z - (4 + 2*I), [3 - I]); eq((4 + 2*I) * (1 - I), 6 - 2*I); eq(d2(0, 4 + 2*I), 20); eq(d2(0, 3 - I), 10)
+
+# ===== 03-polar-form
+def cis(t, r=1): return r * (cos(pi * R(t) / 180) + I * sin(pi * R(t) / 180))
+def arg(w):
+    """Exact argument in [0, 360) of a number with a special angle; picked numerically and confirmed exactly by the caller."""
+    a = im(expand(w, complex=True)), re(expand(w, complex=True)); import math; return round(math.degrees(math.atan2(float(a[0]), float(a[1]))) % 360, 6) % 360
+def same(a, b, what=''): assert abs(complex((a - b).evalf() if hasattr(a - b, 'evalf') else a - b)) < 1e-10, (what, a, b)
+s3, s2 = sqrt(3), sqrt(2)
+# 01-to-polar
+assert arg(-2 + 2*I) == 135 and [arg(w) for w in (2 + 2*s3*I, -2 + 2*s3*I, -2 - 2*s3*I, 2 - 2*s3*I)] == [60, 120, 240, 300]
+same(-2*s3 - 2*I, cis(210, 4)); same(-6*I, cis(270, 6)); same(3 - s3*I, cis(330, 2*s3)); eq((2*s3)**2, 12); eq(s3 / 3, 1 / s3)
+# 02-to-algebraic
+assert [t for t in range(0, 360, 15) if abs(cos(pi*t/180) + R(1, 2)).evalf() < 1e-9 and sin(pi*t/180) < 0] == [240]; same(cis(240), -R(1, 2) - s3/2*I)
+same(cis(210, 8), -4*s3 - 4*I); same(cis(135, 6*s2), -6 + 6*I); same(cis(0, 3) + cis(90, 4), 3 + 4*I)
+same(cis(60, 4) + cis(180, 4), -2 + 2*s3*I); same(cis(120, 4), -2 + 2*s3*I); same(cis(240, 8), -4 - 4*s3*I); eq(1 - R(64, 289), R(225, 289)); eq(R(15, 17)**2, R(225, 289))
+# 03-product-and-quotient
+same(cis(40, R(3, 2)) * cis(60, 2), cis(100, 3)); same(cis(70, 4) * cis(50, 3), -6 + 6*s3*I); same(1 + I, cis(45, s2)); assert (25 - 160) % 360 == 225 and 25 + 160 == 185
+same(cis(40, 6) / cis(100, 3), 1 - s3*I); same(cis(60, 2), 1 + s3*I); same(cis(50, 2) * cis(310, R(1, 2)), 1); same((1 + s3*I) * (-2 + 2*I), cis(195, 4*s2)); assert arg(1 + s3*I) + arg(-2 + 2*I) == 195
+# 04-special-forms
+c, s = lambda t: cos(pi*t/180), lambda t: sin(pi*t/180)
+same(-cis(35), cis(215)); same(c(70) - I*s(70), cis(290)); same(s(15) + I*c(15), cis(75)); same(-cis(10), cis(190)); same(c(10) - I*s(10), cis(350)); same(s(10) + I*c(10), cis(80)); same(-s(10) + I*c(10), cis(100))
+same(-4 * (c(25) - I*s(25)), cis(155, 4)); same(-cis(10, 2) * cis(50, 3), cis(240, 6)); same(cis(240, 6), -cis(60, 6)); same(-(s(35) + I*c(35)), cis(235))
+# 05-rotation-by-angle
+def equi(a, b, q): L = [abs(complex(v.evalf())) for v in (a - b, b - q, q - a)]; assert max(L) - min(L) < 1e-10, (a, b, q)
+O = S(0); equi(O, cis(20, 3), cis(80, 3)); equi(O, cis(20, 3), cis(320, 3)); equi(O, 4*I, -2*s3 + 2*I); equi(O, 4*I, 2*s3 + 2*I); same(4*I*cis(60), -2*s3 + 2*I)
+equi(S(-1), S(5), 2 + 3*s3*I); equi(S(-1), S(5), 2 - 3*s3*I); same(cis(60, 6), 3 + 3*s3*I); equi(cis(10, 2), cis(130, 2), cis(250, 2)); equi(S(1), S(3), 2 + s3*I); same(3 * cis(60), R(3, 2) + 3*s3/2*I)
+# 06-ratio-and-angle
+assert [t for t in range(0, 360, 5) if abs(cos(pi*(t - 25)/180).evalf()) < 1e-9] == [115, 295]
+eq((4 + 2*I) * (1 - 3*I), 10 - 10*I); same(1 - I, cis(315, s2)); assert solve(re(expand((X + 4*I) * (2 + 5*I))), X) == [10] and solve(im(expand((X + 4*I) * (2 + 5*I))), X) == [-R(8, 5)]
+eq(I * (2 - 5*I), 5 + 2*I); A, B, C = 4 + 2*I, 1 + I, -1 + 7*I; eq(C - B, -2 + 6*I); eq(A - B, 3 + I); eq((-2 + 6*I) * (3 - I), 20*I)
+A, B, C = 1 + I, 2 + 3*I, 4 + 7*I; eq((2 + 3*I) * (1 - I), 5 + I); eq(C - A, 3 * (B - A)); eq(B - A, 1 + 2*I)
+# 07-inverse-quadrilateral
+same(1 / cis(40, 2), cis(320, R(1, 2))); same(1 / (1 + 3*I), (1 - 3*I) / 10); same(1 / (1 - 3*I), (1 + 3*I) / 10)
+def quad(w):
+    v = [complex(w.evalf())]; v += [1 / v[0], -v[0], -1 / v[0]]; return abs(sum((v[j].conjugate() * v[(j + 1) % 4]).imag for j in range(4))) / 2, v
+def sides(v): return [abs(v[j] - v[(j + 1) % 4]) for j in range(4)]
+L = sides(quad(cis(45, 2))[1]); assert max(L) - min(L) < 1e-12
+v = quad(cis(25))[1]; assert abs(((v[1] - v[0]) * (v[2] - v[1]).conjugate()).real) < 1e-12 and abs(sides(v)[0] - sides(v)[1]) > .1
+assert abs(quad(cis(30, 7))[0] - 3**.5) < 1e-12 and abs(quad(cis(30, 100))[0] - 3**.5) < 1e-12 and abs(quad(cis(20, 3))[0] - 1.29) < .005
+# 08-combined
+def tri(a, b): return abs((complex(a.evalf()).conjugate() * complex(b.evalf())).imag) / 2
+assert abs(tri(cis(17, 3), cis(107, 5)) - 7.5) < 1e-12 and abs(tri(cis(35, 4), cis(155, 7)) - 7 * 3**.5) < 1e-12 and abs(abs(complex((cis(25, 3) - cis(85, 8)).evalf())) - 7) < 1e-12
+assert [t for t in range(10, 180, 10) if abs(abs(complex((1 + cis(t)).evalf())) - 1) < 1e-12] == [120]; assert abs(abs(complex((1 - cis(60)).evalf())) - 1) < 1e-12
+same(1 + cis(100), cis(50, 2*c(50))); same(cis(10) + cis(70), cis(40, s3)); same(1 + cis(240), cis(300)); same(1 + cis(240), 2*c(120)*cis(120)); same(cis(300), R(1, 2) - s3/2*I)
 print('ok')
