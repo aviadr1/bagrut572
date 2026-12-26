@@ -1,4 +1,4 @@
-import type { Answer, Exercise } from '../types';
+import type { Answer, Curve, Exercise, PlotFigure } from '../types';
 
 const n = (value: number, display: string, tol?: number): Answer => (tol === undefined ? { kind: 'number', value, display } : { kind: 'number', value, display, tol });
 const pick = (correct: number, ...options: string[]): Answer => ({ kind: 'choice', options, correct });
@@ -14,6 +14,10 @@ const short = (id: string, use: Exercise['use'], [, lesson, unit, level, title, 
   ({ id, topic, lesson, unit: `${lesson}/${unit}`, use, level, title, parts: [{ prompt, answer, hints: [hint], solution }] });
 const p = (...a: Args) => short(`exp-log-${a[0]}`, 'practice', a);
 const q = (...a: Args) => short(`exp-log-q${String(a[0]).padStart(2, '0')}`, 'quiz', a);
+
+const plot = (alt: string, x: [number, number], y: [number, number], curves: Curve[], numbers = true): PlotFigure => ({ kind: 'plot', alt, x, y, curves, numbers });
+/** f' whose areas on [0, 2] and [2, 4] are 5 and 3. */
+const AREA_F = '2.8293*(2-x)*e^(-0.1916*x)';
 
 const all = [
   // ---------- 01 exponential ----------
@@ -534,6 +538,43 @@ const all = [
   p(116, L4, '03-area', 3, 'שני אזורים', R`חשבו את סכום השטחים שבין $y=e^x-2$ לציר $x$, מ־$x=0$ עד $x=\ln4$.`, n(1, '1'), 'היכן הגרף חוצה את הציר?', R`הגרף חוצה ב־$x=\ln2$: מתחת לציר לפני, ומעליו אחרי.`, R`$\displaystyle\int_0^{\ln2}(2-e^x)dx=2\ln2-1$, ו־$\displaystyle\int_{\ln2}^{\ln4}(e^x-2)dx=2-2\ln2$.`, R`הסכום: $1$.`),
   p(117, L4, '06-combined', 3, 'פרמטר משטח בצד השלילי', R`השטח בין $y=\dfrac kx$ ($k>0$) לציר $x$, מ־$x=-e^2$ עד $x=-1$, הוא $6$. מצאו את $k$.`, n(3, '3'), R`$\ln|-e^2|=2$`, R`$-\Big[k\ln|x|\Big]_{-e^2}^{-1}=-(0-2k)=2k$.`, R`$2k=6$, ולכן $k=3$.`),
   q(87, L4, '06-combined', 2, 'גבול שלילי', R`השטח בין $y=\dfrac1x$ לציר $x$, מ־$x=-a$ עד $x=-1$ ($a>1$), הוא $2$. מצאו את $a$.`, n(E ** 2, 'e^2'), 'סימטריה ביחס לראשית.', R`השטח שווה ל־$\ln a$, ולכן $a=e^2$.`),
+
+  // ---------- reading and choosing graphs ----------
+  { id: 'exp-log-121', topic, lesson: L5, unit: L5 + '/01-read-derivative', level: 2, title: 'איזה גרף הוא הנגזרת', figure: plot('גרף של פונקציה שעולה עד x=1, ואז יורדת ומתקרבת לציר x מלמעלה', [-1, 5], [-2, 2], [{ f: 'x*e^(-x)', from: -0.85 }]), parts: [
+    { prompt: R`בסרטוט הגרף של $f$. איזה מהגרפים הוא הגרף של $f'$?`, answer: pick(2, 'גרף 1', 'גרף 2', 'גרף 3', 'גרף 4'),
+      optionFigures: [['(x-1)*e^(-x)', 0.05], ['e^(-x)', -0.65], ['(1-x)*e^(-x)', -0.3], ['-x*e^(-x)', -0.85]].map(([f, from], i) => plot(`גרף אפשרי מספר ${i + 1}`, [-1, 5], [-2, 2], [{ f: f as string, from: Math.max(from as number, -0.35) }], false)),
+      hints: [R`היכן $f$ עולה? שם $f'$ חיובית.`], solution: [R`$f$ עולה עד $x=1$ ויורדת אחריו, ולכן $f'$ חיובית לפני $1$, מתאפסת ב־$1$ ושלילית אחריו.`, 'רק גרף 3 מתאים. בגרף 1 הסימנים הפוכים, גרף 2 תמיד חיובי, וגרף 4 מתאפס במקום אחר.'] },
+  ] },
+  { id: 'exp-log-122', topic, lesson: L5, unit: L5 + '/01-read-derivative', level: 3, title: 'קריאה מתוך גרף הנגזרת', stem: R`בסרטוט הגרף של הנגזרת $f'$. אין ל־$f'$ אפסים או נקודות קיצון מחוץ לתחום שבסרטוט.`, figure: plot("הגרף של f': חותך את ציר x פעמיים ומתקרב אליו מלמעלה מימין", [-2, 10], [-2.5, 2.5], [{ f: '(x^2-2x-3)*e^(-x/2)/2', from: -1.5, label: "f'", labelAt: [7.5, 0.9] }]), parts: [
+    { prompt: R`באיזה $x$ יש ל־$f$ מקסימום?`, answer: n(-1, '-1'), hints: ['חפשו מעבר מחיובי לשלילי.'], solution: [R`ב־$x=-1$ הגרף של $f'$ חוצה את הציר מלמעלה למטה.`] },
+    { prompt: R`באיזה $x$ יש ל־$f$ מינימום?`, answer: n(3, '3'), hints: ['חפשו מעבר משלילי לחיובי.'], solution: [R`ב־$x=3$ הגרף של $f'$ חוצה את הציר מלמטה למעלה.`] },
+    { prompt: R`כמה נקודות פיתול יש ל־$f$?`, answer: n(2, '2'), hints: [R`פיתול של $f$ הוא קיצון של $f'$.`], solution: [R`ל־$f'$ מינימום אחד ומקסימום אחד, ולכן שתי נקודות פיתול.`] },
+  ] },
+  { id: 'exp-log-123', topic, lesson: L5, unit: L5 + '/02-area-under-derivative', level: 2, title: 'שטחים מתחת לגרף הנגזרת', stem: R`בסרטוט הגרף של $f'$. השטח $S_1$ הוא $5$ והשטח $S_2$ הוא $3$. נתון $f(0)=1$.`,
+    figure: { ...plot("הגרף של f' בין 0 ל-4: השטח S1 מעל ציר x מ-0 עד 2, והשטח S2 מתחתיו מ-2 עד 4", [-0.5, 4.5], [-3, 7], [{ f: AREA_F, from: 0, to: 4 }]), areas: [{ f: AREA_F, a: 0, b: 2 }, { f: AREA_F, a: 2, b: 4, color: 2 as const }], points: [{ at: [0.6, 1.2] as [number, number], label: 'S₁' }, { at: [3.2, -0.7] as [number, number], label: 'S₂' }] }, parts: [
+    { prompt: R`חשבו את $f(2)$.`, answer: n(6, '6'), hints: [R`$\displaystyle\int_0^2f'(x)\,dx=f(2)-f(0)$`], solution: [R`$f(2)=1+5=6$.`] },
+    { prompt: R`חשבו את $f(4)$.`, answer: n(3, '3'), hints: ['מתחת לציר האינטגרל שלילי.'], solution: [R`$f(4)=6-3=3$.`] },
+  ] },
+  { id: 'exp-log-124', topic, lesson: L3, unit: L3 + '/06-reciprocal', level: 2, title: 'איזה גרף הוא ההופכית', figure: { ...plot('גרף עולה שחותך את ציר x פעם אחת, ומשמאל מתקרב לישר y=-2', [-3, 3], [-4, 4], [{ f: 'e^x-2', to: 1.78 }]), asymptotes: [{ y: -2 }] }, parts: [
+    { prompt: R`בסרטוט הגרף של $f$. איזה מהגרפים הוא הגרף של $\dfrac1{f(x)}$?`, answer: pick(1, 'גרף 1', 'גרף 2', 'גרף 3', 'גרף 4'),
+      optionFigures: [
+        plot('גרף אפשרי מספר 1', [-3, 3], [-4, 4], [{ f: 'e^(-x)-2', from: -1.78 }], false),
+        plot('גרף אפשרי מספר 2', [-3, 3], [-4, 4], [{ f: '1/(e^x-2)', to: 0.56 }, { f: '1/(e^x-2)', from: 0.82 }], false),
+        plot('גרף אפשרי מספר 3', [-3, 3], [-4, 4], [{ f: '1/(2-e^x)', to: 0.56 }, { f: '1/(2-e^x)', from: 0.82 }], false),
+        plot('גרף אפשרי מספר 4', [-3, 3], [-4, 4], [{ f: '2-e^x', to: 1.78 }], false),
+      ],
+      hints: [R`מה קורה בנקודה שבה $f(x)=0$, ומה הסימן מימין לה?`], solution: ['באפס של הפונקציה יש להופכית אסימפטוטה אנכית: נשארים גרפים 2 ו־3.', R`מימין לאפס $f$ חיובית, ולכן גם $\frac1f$ חיובית: גרף 2.`] },
+  ] },
+  { id: 'exp-log-125', topic, lesson: L3, unit: L3 + '/05-transformations', level: 1, title: 'איזו הזזה', figure: plot('הגרף של ln x', [-4, 5], [-4, 4], [{ f: 'ln(x)', from: 0.02, label: 'ln x', labelAt: [4.2, 2] }]), parts: [
+    { prompt: R`בסרטוט הגרף של $\ln x$. איזה מהגרפים הוא הגרף של $\ln(x+2)$?`, answer: pick(3, 'גרף 1', 'גרף 2', 'גרף 3', 'גרף 4'),
+      optionFigures: ([['ln(x-2)', 2.02], ['ln(x)+2', 0.003], ['-ln(x)', 0.02], ['ln(x+2)', -1.98]] as [string, number][]).map(([f, from], i) => plot(`גרף אפשרי מספר ${i + 1}`, [-4, 5], [-4, 4], [{ f, from }], false)),
+      hints: [R`היכן $x+2=1$?`], solution: [R`הגרף זז $2$ שמאלה: האסימפטוטה ב־$x=-2$ והחיתוך עם ציר $x$ ב־$x=-1$. זה גרף 4.`] },
+  ] },
+  { id: 'exp-log-126', topic, lesson: L3, unit: L3 + '/04-symmetry-and-absolute', level: 2, title: 'שני סוגי ערך מוחלט', figure: { ...plot('גרף עולה שחותך את ציר x פעם אחת, ומשמאל מתקרב לישר y=-2', [-2.5, 2.5], [-4, 4], [{ f: 'e^x-2', to: 1.78 }]), asymptotes: [{ y: -2 }] }, parts: [
+    { prompt: R`בסרטוט הגרף של $f$. איזה מהגרפים הוא הגרף של $f(|x|)$?`, answer: pick(0, 'גרף 1', 'גרף 2', 'גרף 3', 'גרף 4'),
+      optionFigures: ([['e^(abs(x))-2', -1.78, 1.78], ['abs(e^x-2)', -2.5, 1.78], ['e^(-x)-2', -1.78, 2.5], ['2-e^x', -2.5, 1.78]] as [string, number, number][]).map(([f, from, to], i) => plot(`גרף אפשרי מספר ${i + 1}`, [-2.5, 2.5], [-4, 4], [{ f, from, to }], false)),
+      hints: ['הפונקציה החדשה חייבת להיות זוגית.'], solution: [R`משאירים את החלק של $x\ge0$ ומשקפים אותו שמאלה. מתקבל גרף סימטרי: גרף 1.`, R`גרף 2 הוא $|f(x)|$.`] },
+  ] },
 ] satisfies Exercise[] as Exercise[];
 
 /** Rising level inside every unit. */

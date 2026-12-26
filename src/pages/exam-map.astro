@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import { renderMath } from '../components/MathText';
+import { TOPICS } from '../data/curriculum';
+import { COMPLEX_SEQ_PATTERNS, EXAM_MAP } from '../data/exam-map';
+
+const SEASON = { winter: 'חורף', summer: 'קיץ' } as const;
+const name = (id: string) => TOPICS.find((t) => t.id === id)!.title;
+const NUMBERS = [1, 2, 3, 4, 5];
+const codes = [...new Set(EXAM_MAP.map((s) => s.exam))];
+const label = (s: (typeof EXAM_MAP)[number]) => `${SEASON[s.season]} ${s.year}${s.moed && s.moed !== SEASON[s.season] ? `, ${s.moed}` : ''}`;
+// How many papers had at least one question on the topic.
+const topics = TOPICS.map((t) => ({
+  id: t.id, title: t.title,
+  per: codes.map((c) => EXAM_MAP.filter((s) => s.exam === c && s.questions.some((q) => q.topic === t.id)).length),
+})).filter((t) => t.per.some(Boolean));
+const totals = codes.map((c) => EXAM_MAP.filter((s) => s.exam === c).length);
+const max = Math.max(...topics.map((t) => t.per.reduce((a, b) => a + b, 0)));
+
+const WORDS = ['מקום גאומטרי', 'משיק', 'פרמטר', 'שטח', 'נפח', 'זווית', 'מרחק', 'שורשים', 'סדרה', 'אסימפטוט', 'גרף הנגזרת', 'הופכית', 'תחום', 'ln'];
+const all = EXAM_MAP.flatMap((s) => s.questions.map((q) => q.skills.join(' | ')));
+const words = WORDS.map((w) => ({ w, n: all.filter((x) => x.includes(w)).length })).filter((x) => x.n > 1).sort((a, b) => b.n - a.n);
+const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' : w === 'הופכית' ? 'פונקציה הופכית' : w);
+---
+<Base title="מה נשאל בבגרויות" description="כל מועדי הבגרות בשאלון 572 ובשאלון הקודם 582: הנושא והטכניקות בכל שאלה, שכיחות וקישור לשאלון הרשמי." crumbs={[]}>
+  <h1>מה נשאל בבגרויות</h1>
+  <p class="page-intro">{EXAM_MAP.length} מועדים: {totals[0]} של שאלון {codes[0]} ו־{totals[1]} של השאלון הקודם, {codes[1]}. בכל שאלה רשום מה צריך היה לדעת לעשות.</p>
+  <p>המבנה כמעט קבוע: שאלה 1 בגאומטרייה אנליטית, 2 בווקטורים, 3 במרוכבים, ו־4 ו־5 בפונקציות. עכשיו אפשר <a href="/exam/">לנסות בחינה שלמה</a>.</p>
+
+  <h2>שכיחות הנושאים</h2>
+  <p class="muted">בכמה שאלונים הופיעה לפחות שאלה אחת בנושא.</p>
+  <div class="table-wrap">
+    <table class="freq">
+      <thead><tr><th scope="col">נושא</th>{codes.map((c) => <th scope="col">{c}</th>)}<td></td></tr></thead>
+      <tbody>{topics.map((t) => (
+        <tr><th scope="row"><a href={`/topics/${t.id}/`}>{t.title}</a></th>
+          {t.per.map((n, i) => <td class="num">{n} מתוך {totals[i]}</td>)}
+          <td class="bar" aria-hidden="true"><span style={`inline-size:${(100 * t.per.reduce((a, b) => a + b, 0)) / max}%`}></span></td></tr>
+      ))}</tbody>
+    </table>
+  </div>
+
+  <h2 id="sittings">כל המועדים</h2>
+  <div class="tools" hidden>
+    <div class="field"><label for="q">חיפוש טכניקה</label><input id="q" type="search" placeholder="למשל: מישור, קיצון" autocomplete="off" /></div>
+    <div class="filters" role="group" aria-label="חיפושים נפוצים">{words.map(({ w, n }) => <button class="chip" type="button" data-word={w} aria-pressed="false">{show(w)} <span class="num">{n}</span></button>)}</div>
+    <div class="filters" role="group" aria-label="שאלון">
+      <button class="chip" type="button" data-code="" aria-pressed="true">שני השאלונים</button>
+      {codes.map((c) => <button class="chip" type="button" data-code={c} aria-pressed="false">רק {c}</button>)}
+    </div>
+    <p id="count" role="status" class="muted"></p>
+  </div>
+  <table class="map">
+    <thead><tr><th scope="col">מועד</th>{NUMBERS.map((n) => <th scope="col">שאלה {n}</th>)}</tr></thead>
+    <tbody>{EXAM_MAP.map((s) => (
+      <tr data-code={s.exam}>
+        <th scope="row">{label(s)}<span class="code">שאלון {s.exam}</span><a href={s.url} target="_blank" rel="noopener" aria-label={`השאלון הרשמי, ${s.exam} ${label(s)}`}>לשאלון</a></th>
+        {s.questions.map((q) => (
+          <td data-q><span class="topic"><span class="n">{q.n}. </span>{name(q.topic)}</span><ul>{q.skills.map((k) => <li set:html={renderMath(k)} data-skill={k} />)}</ul></td>
+        ))}
+      </tr>
+    ))}</tbody>
+  </table>
+  <p id="none" class="card" hidden>לא נמצאו שאלות. נסו מילה אחרת.</p>
+
+  <section class="patterns">
+    <h2>סדרה הנדסית של מספרים מרוכבים</h2>
+    <p>הנושא הזה חוזר בכמה דפוסים קבועים.</p>
+    {COMPLEX_SEQ_PATTERNS.map((p) => (
+      <details><summary><Fragment set:html={renderMath(p.pattern)} /></summary><p set:html={renderMath(p.how)} /><p class="muted">הופיע ב: {p.exams.join('; ')}.</p></details>
+    ))}
+  </section>
+</Base>
+<style>
+  h2 { margin-top: 2.75rem; }
+  .freq { width: 100%; max-width: 48rem; }
+  .freq td.num { white-space: nowrap; }
+  .bar { width: 30%; }
+  .bar span { display: block; height: .75rem; background: var(--accent); }
+  .tools { margin-block: 1rem; display: grid; gap: .75rem; }
+  .tools[hidden] { display: none; }
+  .tools input { flex: 1 1 14rem; max-width: 24rem; }
+  #count { margin: 0; min-height: 1.6em; }
+  .map { width: 100%; font-size: .9375rem; line-height: 1.5; }
+  .map th, .map td { vertical-align: top; padding: .75rem .6rem; }
+  .map tbody th { width: 9rem; }
+  .map tbody th a { display: block; font-weight: 400; }
+  .code { display: block; font-weight: 400; color: var(--muted); }
+  .topic { display: block; font-weight: 600; }
+  .n { display: none; }
+  .map ul { list-style: none; margin: .2rem 0 0; padding: 0; }
+  .map li { margin: 0 0 .15rem; }
+  .map :global(li.hit) { background: var(--warn-soft); font-weight: 600; }
+  .map :global(td.dim) { opacity: .45; }
+  .patterns { max-width: 48rem; }
+  .patterns details { border-top: 1px solid var(--line); padding-block: .75rem; }
+  .patterns summary { cursor: pointer; font-weight: 600; }
+  .chip[aria-pressed='true']:hover { background: var(--accent); }
+  @media (max-width: 40rem) { .bar, .freq thead td { display: none; } .freq th, .freq td { padding-inline: .35rem; } }
+  @media (max-width: 60rem) {
+    .map thead { display: none; }
+    .map, .map tbody, .map tr, .map th, .map td { display: block; width: auto; }
+    .map tr[hidden], .map :global(td.dim) { display: none; }
+    .map tbody th { width: auto; font-size: 1.1rem; padding: 1.25rem 0 .25rem; border: 0; border-top: 2px solid var(--control); }
+    .map tbody th a, .code { display: inline; font-size: .9375rem; margin-inline-start: .75rem; }
+    .map td { padding: .5rem 0; }
+    .n { display: inline; }
+  }
+</style>
+<script>
+  const input = document.getElementById('q') as HTMLInputElement;
+  const words = [...document.querySelectorAll<HTMLButtonElement>('[data-word]')];
+  const codes = [...document.querySelectorAll<HTMLButtonElement>('button[data-code]')];
+  const rows = [...document.querySelectorAll<HTMLElement>('.map tr[data-code]')];
+  let code = '';
+  const apply = () => {
+    const q = input.value.trim().replace(/\s+/g, ' ').toLowerCase();
+    let questions = 0, papers = 0;
+    rows.forEach((r) => {
+      let hits = 0;
+      r.querySelectorAll<HTMLElement>('[data-q]').forEach((td) => {
+        let hit = !q || td.querySelector('.topic')!.textContent!.includes(q);
+        td.querySelectorAll<HTMLElement>('[data-skill]').forEach((li) => {
+          const on = !!q && li.dataset.skill!.toLowerCase().includes(q);
+          li.classList.toggle('hit', on);
+          hit ||= on;
+        });
+        td.classList.toggle('dim', !hit);
+        if (hit) hits++;
+      });
+      r.hidden = (!!code && r.dataset.code !== code) || !hits;
+      if (!r.hidden) { papers++; questions += hits; }
+    });
+    words.forEach((w) => w.setAttribute('aria-pressed', String(w.dataset.word!.toLowerCase() === q)));
+    document.getElementById('count')!.textContent = q ? `${questions} שאלות ב־${papers} מועדים` : `${papers} מועדים`;
+    document.getElementById('none')!.hidden = papers > 0;
+  };
+  input.addEventListener('input', apply);
+  words.forEach((w) => w.addEventListener('click', () => { input.value = w.getAttribute('aria-pressed') === 'true' ? '' : w.dataset.word!; apply(); }));
+  codes.forEach((c) => c.addEventListener('click', () => { code = c.dataset.code!; codes.forEach((x) => x.setAttribute('aria-pressed', String(x === c))); apply(); }));
+  document.querySelector<HTMLElement>('.tools')!.hidden = false;
+  apply();
+</script>

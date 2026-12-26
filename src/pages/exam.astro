@@ -1,4 +1,63 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import ExamSimulator from '../components/practice/ExamSimulator';
+import { EXAM_INFO, EXAM_SCHEDULE_PAGE } from '../data/exam-info';
+import { MOCK_EXAMS } from '../data/mock-exams';
+import { TOPICS } from '../data/curriculum';
+import { lessonIdOf } from '../lib/units';
+
+const all = await getCollection('lessons');
+const link = (id: string) => {
+  const page = all.find((l) => l.id === id) ?? all.find((l) => l.id === lessonIdOf(id));
+  if (page) return { href: `/lessons/${page.id}/`, title: page.data.title };
+  const topic = TOPICS.find((t) => id.startsWith(`${t.id}/`))!;
+  return { href: `/topics/${topic.id}/`, title: topic.title };
+};
+const links = Object.fromEntries(MOCK_EXAMS.flatMap((e) => e.questions.flatMap((q) => q.parts.map((p) => p.review ?? q.unit ?? q.lesson))).map((id) => [id, link(id)]));
+
+type Fact = { value: string; source: string; asOf?: string; note?: string };
+const I: Record<string, Fact> = EXAM_INFO as never;
+const day = (iso: string) => iso.split('-').reverse().map(Number).join('.');
+const dates: [string, string, boolean][] = [['חורף 2027', 'winter', false], ['קיץ 2027, מועד א', 'summerA', true], ['קיץ 2027, מועד ב', 'summerB', true]];
+const rules: [string, string][] = [['משך', 'duration'], ['מבנה', 'structure'], ['ניקוד', 'points'], ['תוכן', 'chapters'], ['חומר עזר', 'aids'], ['שאלון מותאם', 'adapted'], ['משקל בציון', 'weight']];
 ---
-<Base title="סימולציית-בחינה"><h1>סימולציית-בחינה</h1></Base>
+<Base title="סימולציית בחינה" description="חמש בחינות תרגול מלאות לשאלון 572 עם שעון, בדיקה, ציון ופתרונות, ומועדי הבחינה הרשמיים.">
+  <div class="exam-about">
+    <h1>סימולציית בחינה</h1>
+    <p class="page-intro">חמש בחינות תרגול במבנה של שאלון 572. השעון רץ, התשובות נשמרות בדפדפן הזה, ובסוף יש ציון, פתרונות מלאים ורשימה של מה לחזור עליו.</p>
+    <p>בוחרים שלוש שאלות מתוך חמש, לפחות אחת מכל פרק. פותרים במחברת וכותבים כאן את התשובה הסופית. השעון עוצר כשהדף סגור.</p>
+  </div>
+  <ExamSimulator client:load links={links} />
+  <noscript><p class="card">הסימולציה דורשת JavaScript. אפשר לתרגל עם <a href="/resources/">הבחינות הרשמיות</a>.</p></noscript>
+
+  <div class="exam-about more">
+    <p>רוצים לדעת מה נשאל בפועל? <a href="/exam-map/">מה נשאל בבגרויות</a> מסכם כל מועד מאז 2017. השאלונים עצמם נמצאים ב<a href="/resources/">מבחנים ודפי עבודה</a>.</p>
+    <h2 id="dates">מועדי הבחינה</h2>
+    <dl>
+      {dates.map(([name, key, draft]) => (
+        <div><dt>{name}{draft && <span class="draft">טיוטה, לא סופי</span>}</dt>
+          <dd>{I[key].value}
+            <span class="src">{I[key].note} <a href={I[key].source} target="_blank" rel="noopener">מסמך משרד החינוך{I[key].asOf && `, ${day(I[key].asOf!)}`}</a></span></dd></div>
+      ))}
+    </dl>
+    <p>לפני הבחינה בדקו את <a href={EXAM_SCHEDULE_PAGE} target="_blank" rel="noopener">הלוח העדכני באתר המשרד</a>.</p>
+    <h2 id="rules">איך בנויה הבחינה</h2>
+    <dl>
+      {rules.map(([name, key]) => (
+        <div><dt>{name}</dt><dd>{I[key].value}<span class="src">{I[key].note} <a href={I[key].source} target="_blank" rel="noopener">מקור</a></span></dd></div>
+      ))}
+    </dl>
+  </div>
+</Base>
+<style>
+  .exam-about { max-width: 48rem; margin-bottom: 1.5rem; }
+  .more { margin-top: 3rem; }
+  dl { margin: 0; }
+  dl > div { display: grid; gap: .1rem 1.5rem; padding-block: .8rem; border-top: 1px solid var(--line); }
+  @media (min-width: 40rem) { dl > div { grid-template-columns: 11rem 1fr; } }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+  .draft { display: block; color: var(--warn); font-size: .9375rem; }
+  .src { display: block; color: var(--muted); font-size: .9375rem; }
+</style>

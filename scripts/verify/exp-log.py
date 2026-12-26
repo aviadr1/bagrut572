@@ -196,6 +196,14 @@ i1, j1 = N(I(exp(-x), 0, 1)), mp.quad(lambda s: mp.exp(-s*s), [0, 1]); P(113, Ch
 s = N(I(ln(x), Rat(1, 3), 1)); Q(84, Choice([s > 0, s < 0, s == 0, False])); Q(85, 2*4); i1, j1 = N(I(ln(x), 1, 2)), N(I(ln(x)**2, 1, 2)); Q(86, Choice([i1 > j1, i1 < j1, i1 == j1, False]))
 P(115, mp.quad(lambda s: abs(3/s), [-6, -2])); P(116, mp.quad(lambda s: abs(mp.exp(s)-2), [0, mp.log(2), mp.log(4)])); P(117, 6/mp.quad(lambda s: abs(1/s), [-mp.e**2, -1])); Q(87, exp(2))
 
+AREA_C, AREA_K = 2.8293, 0.1916
+# ---------- graphs: the drawn expressions, in the order of the options ----------
+P(121, Choice(simplify(D(x*exp(-x))-o) == 0 for o in ((x-1)*exp(-x), exp(-x), (1-x)*exp(-x), -x*exp(-x))))
+fp = (x**2-2*x-3)*exp(-x/2)/2; r = solve(fp, x); P(122, one([s for s in r if D(fp).subs(x, s) < 0]), one([s for s in r if D(fp).subs(x, s) > 0]), len(solve(D(fp), x)))
+drawn = lambda s: AREA_C*(2-s)*mp.exp(-AREA_K*s); assert abs(mp.quad(drawn, [0, 2])-5) < .01 and abs(mp.quad(drawn, [2, 4])+3) < .01; P(123, 1+5, 1+5-3)
+P(124, Choice(simplify(1/(exp(x)-2)-o) == 0 for o in (exp(-x)-2, 1/(exp(x)-2), 1/(2-exp(x)), 2-exp(x))))
+P(125, Choice(simplify(ln(x+2)-o) == 0 for o in (ln(x-2), ln(x)+2, -ln(x), ln(x+2)))); P(126, Choice(simplify(exp(Abs(x))-2-o) == 0 for o in (exp(Abs(x))-2, Abs(exp(x)-2), exp(-x)-2, 2-exp(x))))
+
 ok = check(load('src/data/exercises/exp-log.ts'), E1)
 
 # ---------- key numbers in the lessons ----------
