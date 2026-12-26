@@ -1,4 +1,128 @@
 ---
+/** Searchable formula sheet. Works without JS as a plain list, and prints in two columns. */
+import katex from 'katex';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { renderMath } from '../components/MathText';
+import { TOPICS } from '../data/curriculum';
+import { FORMULAS } from '../data/formulas';
+import { RESOURCES } from '../data/resources';
+import { lessonIdOf } from '../lib/units';
+
+const entries = await getCollection('lessons');
+/** The unit; its lesson if the unit was renamed; the topic page if the lesson is not written yet. */
+const target = (id: string) => {
+  const e = entries.find((x) => x.id === id) ?? entries.find((x) => x.id === lessonIdOf(id));
+  const topic = TOPICS.find((t) => t.lessons.includes(lessonIdOf(id)))!;
+  return e ? { href: `/lessons/${e.id}/`, title: e.data.title } : { href: `/topics/${topic.id}/`, title: topic.title };
+};
+/** Pieces separated by \qquad wrap to separate lines on a narrow screen. */
+const tex = (s: string) => s.split('\\qquad').map((p) => katex.renderToString(p, { displayMode: true, throwOnError: true, strict: false })).join('');
+const words = (...s: (string | undefined)[]) => s.filter(Boolean).join(' ').replace(/[$\\{}*]/g, ' ');
+const sheet = RESOURCES.find((r) => r.kind === 'formula-sheet' && r.topic === 'exam');
+const all = FORMULAS.flatMap((g) => g.items);
+const count = all.length, own = all.filter((f) => !f.official).length;
 ---
-<Base title="נוסחאות"><h1>נוסחאות</h1></Base>
+<Base title="נוסחאות" description="דף נוסחאות לשאלון 572 עם חיפוש, קישור לשיעור שמסביר כל נוסחה, וסימון של מה שמופיע בדף הנוסחאות הרשמי." crumbs={[]}>
+  <h1>נוסחאות</h1>
+  <p class="page-intro no-print">{count} נוסחאות לשאלון 572. {own} מהן אינן בדף הנוסחאות שמקבלים בבחינה, ואותן צריך לזכור או לדעת לפתח.{' '}
+    {sheet && <a href={sheet.url} target="_blank" rel="noopener">דף הנוסחאות הרשמי (PDF)</a>}
+  </p>
+
+  <div class="tools no-print" id="tools" hidden>
+    <label class="visually-hidden" for="q">חיפוש נוסחה</label>
+    <input type="search" id="q" placeholder="חיפוש, למשל: משיק, ln, שורשים" autocomplete="off" />
+    <div class="set" role="group" aria-label="אילו נוסחאות להציג">
+      <button class="chip" type="button" data-show="all" aria-pressed="true">הכול</button>
+      <button class="chip" type="button" data-show="own" aria-pressed="false">רק מה שצריך לזכור</button>
+      <button class="chip" type="button" data-show="official" aria-pressed="false">רק מהדף הרשמי</button>
+    </div>
+    <button class="btn" type="button" id="print">הדפסה</button>
+  </div>
+  <nav class="jump no-print" aria-label="נושאים">{FORMULAS.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}</nav>
+  <p class="visually-hidden" id="status" role="status"></p>
+  <p class="card" id="none" hidden>לא נמצאה נוסחה מתאימה. נסו מילה אחרת, או <button class="btn btn-quiet" type="button" id="reset">הציגו הכול</button></p>
+
+  {FORMULAS.map((g) => (
+    <section class="group" id={g.id}>
+      <h2>{g.title}</h2>
+      <ul>
+        {g.items.map((f) => {
+          const to = target(f.link);
+          return (
+            <li data-kind={f.official ? 'official' : 'own'} data-text={words(f.title, f.keys, f.note, g.title, f.tex)}>
+              <h3>{f.title}</h3>
+              <div class="tex" set:html={tex(f.tex)} />
+              {f.note && <p class="note" set:html={renderMath(f.note)} />}
+              <p class="meta">
+                <span class:list={['mark', f.official && 'is-official']}>{f.official ? 'מופיע בדף הנוסחאות הרשמי' : 'לזכור'}</span>
+                <a class="no-print" href={to.href}><span class="visually-hidden">הסבר: </span>{to.title}</a>
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</Base>
+<style>
+  .tools { display: flex; flex-wrap: wrap; gap: .6rem .75rem; align-items: center; margin-bottom: 1.25rem; }
+  .tools input { flex: 1 1 18rem; min-height: 2.75rem; padding: .35rem .9rem; border: 1px solid var(--control); border-radius: var(--radius); background: var(--bg); min-width: 0; }
+  .set { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .jump { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
+  .jump a { padding-block: .25rem; }
+  .group { margin-top: 3rem; }
+  .group h2 { margin-bottom: 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 3rem; }
+  @media (min-width: 56rem) { ul { grid-template-columns: 1fr 1fr; } }
+  li { display: flex; flex-direction: column; min-width: 0; padding-block: 1rem; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.0625rem; }
+  .tex { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 2.5rem; direction: ltr; min-width: 0; margin-block: auto; }
+  .tex :global(.katex-display) { margin-block: .35rem; max-width: 100%; padding-inline: .2rem; }
+  .tex :global(.katex-display > .katex) { font-size: 1.15em; }
+  .note { margin: 0 0 .35rem; font-size: .9688rem; }
+  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.25rem; margin: 0; font-size: .9375rem; }
+  .mark { color: var(--accent-2); font-weight: 600; }
+  .mark.is-official { color: var(--muted); font-weight: 400; }
+  @media print {
+    h1 { font-size: 18pt; }
+    .group { margin-top: 5mm; }
+    .group h2 { font-size: 13pt; margin-bottom: 1mm; }
+    ul { grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+    li { padding-block: 1.5mm; break-inside: avoid; }
+    h3 { font-size: 10pt; }
+    .tex { font-size: 9pt; column-gap: 6mm; }
+    .tex :global(.katex-display) { margin-block: .5mm; overflow: visible; }
+    .note, .meta { font-size: 8.5pt; line-height: 1.35; }
+    .mark, .mark.is-official { color: inherit; }
+  }
+</style>
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-show]')];
+  const rows = [...document.querySelectorAll<HTMLElement>('li[data-text]')];
+  const norm = (s: string) => s.toLowerCase().replace(/[\u0591-\u05C7]/g, '').replace(/[־\-]/g, ' ').replace(/["'״׳]/g, '').replace(/\s+/g, ' ').trim();
+  const text = new Map(rows.map((r) => [r, norm(r.dataset.text!)]));
+  let show = 'all';
+  const apply = () => {
+    const terms = norm(q.value).split(' ').filter(Boolean);
+    let n = 0;
+    for (const r of rows) {
+      r.hidden = !((show === 'all' || r.dataset.kind === show) && terms.every((t) => text.get(r)!.includes(t)));
+      if (!r.hidden) n++;
+    }
+    document.querySelectorAll<HTMLElement>('.group').forEach((g) => {
+      g.hidden = !g.querySelector('li:not([hidden])');
+      document.querySelector<HTMLElement>(`.jump a[href="#${g.id}"]`)!.hidden = g.hidden;
+    });
+    document.getElementById('none')!.hidden = n > 0;
+    document.getElementById('status')!.textContent = n === rows.length ? '' : n === 1 ? 'נמצאה נוסחה אחת' : `נמצאו ${n} נוסחאות`;
+  };
+  const choose = (v: string) => { show = v; chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.show === v))); apply(); };
+  q.addEventListener('input', apply);
+  chips.forEach((c) => c.addEventListener('click', () => choose(c.dataset.show!)));
+  document.getElementById('reset')!.addEventListener('click', () => { q.value = ''; choose('all'); q.focus(); });
+  document.getElementById('print')!.addEventListener('click', () => print());
+  document.getElementById('tools')!.hidden = false;
+  if (q.value) apply();
+</script>

@@ -1,11 +1,17 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
 import type { Exercise } from '../src/data/types';
 import expLog from '../src/data/exercises/exp-log';
 import growth from '../src/data/exercises/growth';
 import { MOCK_EXAMS } from '../src/data/mock-exams';
+import { FORMULAS } from '../src/data/formulas';
 import { checkAnswer } from '../src/lib/answers';
+import { lessonIdOf } from '../src/lib/units';
 import { ALL_LESSONS } from '../src/data/curriculum';
+
+/** A lesson, or a unit that has a file. */
+const isPage = (id: string) => ALL_LESSONS.includes(id) || existsSync(`src/content/lessons/${id}.mdx`);
 
 /** Every string is valid LaTeX, and the displayed answer is the value that is checked. */
 export function checkExercise(ex: Exercise) {
@@ -43,7 +49,7 @@ describe('mock exams', () => {
         expect(q.parts.length, q.id).toBeGreaterThanOrEqual(3);
         expect(q.parts.length, q.id).toBeLessThanOrEqual(6);
         expect(q.parts.reduce((s, p) => s + p.points, 0), q.id).toBeCloseTo(100 / 3, 9);
-        for (const p of q.parts) if (p.review) expect(ALL_LESSONS).toContain(p.review);
+        for (const p of q.parts) if (p.review) expect(isPage(p.review), `${q.id}: ${p.review}`).toBe(true);
       }
     }
     expect(MOCK_EXAMS.filter((e) => e.questions.some((q) => q.topic === 'complex-sequences')).length).toBeGreaterThanOrEqual(3);
@@ -51,4 +57,15 @@ describe('mock exams', () => {
   const all = MOCK_EXAMS.flatMap((e) => e.questions);
   it('have unique ids', () => expect(new Set(all.map((q) => q.id)).size).toBe(25));
   it.each(all.map((q) => [q.id, q] as const))('%s', (_, q) => checkExercise(q));
+});
+
+describe('formula sheet', () => {
+  const all = FORMULAS.flatMap((g) => g.items);
+  it('has unique titles', () => expect(new Set(all.map((f) => f.title)).size).toBe(all.length));
+  it.each(all.map((f) => [f.title, f] as const))('%s', (_, f) => {
+    // the page falls back to the lesson, so a renamed unit does not break the build
+    expect(ALL_LESSONS, f.link).toContain(lessonIdOf(f.link));
+    katex.renderToString(f.tex, { throwOnError: true, strict: false });
+    for (const m of (f.note ?? '').matchAll(/\$([^$]+?)\$/g)) katex.renderToString(m[1], { throwOnError: true, strict: false });
+  });
 });
