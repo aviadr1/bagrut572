@@ -1,15 +1,19 @@
 [
   {
-    "youtubeId": "4saO_FQl9QE",
-    "title": "סדרה הנדסית 5 יחידות-שיעור 1 -האיבר הכללי של סדרה הנדסית",
-    "channel": "עובד לב ארי",
+    "youtubeId": "QtnWD41jS7U",
+    "title": "סדרה הנדסית: איך מוצאים את המנה ואיבר רחוק בסדרה | 5 יחידות",
+    "channel": "מתמטיקה בהנפשה",
     "lang": "he",
     "topic": "sequences",
     "lessons": [
       "sequences/01-basics"
     ],
-    "minutes": 17,
-    "why": "שיעור פתיחה ברמת 5 יחידות: הגדרת המנה, נוסחת האיבר הכללי ופירוק איברים וחילוק משוואות כשיש חזקות גבוהות."
+    "units": [
+      "sequences/01-basics/01-find-ratio",
+      "sequences/01-basics/02-general-term"
+    ],
+    "minutes": 3,
+    "why": "הנפשה של שלוש דקות: מוצאים את המנה משלושת האיברים הראשונים, ומחשבים איבר רחוק בלי לכפול שוב ושוב."
   },
   {
     "youtubeId": "_QyLWLC8FEk",
@@ -19,6 +23,9 @@
     "topic": "sequences",
     "lessons": [
       "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/01-find-ratio"
     ],
     "minutes": 7,
     "why": "היכרות קצרה עם סדרה הנדסית שעוצרת לשאלות, ומתקדמת מאיברים מספריים לאיבר כללי."
@@ -32,8 +39,285 @@
     "lessons": [
       "sequences/01-basics"
     ],
+    "units": [
+      "sequences/01-basics/01-find-ratio"
+    ],
     "minutes": 11,
     "why": "באנגלית: Khan Academy מסבירה מאפס מהי סדרה הנדסית ומהי מנה, עם דוגמאות מספריות."
+  },
+  {
+    "youtubeId": "jpPnXxV8VA8",
+    "title": "סדרה הנדסית-שיעור 3 -מציאת מקומו הסידורי של איבר בסדרה הנדסית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/02-general-term"
+    ],
+    "minutes": 14,
+    "why": "מציאת המקום הסידורי של איבר נתון, בפתרון משוואה מעריכית בלי לוגריתם."
+  },
+  {
+    "youtubeId": "U1rskQfqGBA",
+    "title": "סדרה הנדסית: איך מוצאים את המנה משני איברים רחוקים בחילוק משוואות | 5 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/03-two-terms"
+    ],
+    "minutes": 2,
+    "why": "נתונים $a_3$ ו־$a_6$: כותבים שתי משוואות, מחלקים, ומוצאים את המנה ואת האיבר הראשון."
+  },
+  {
+    "youtubeId": "SAvrAv4kcJg",
+    "title": "סדרה הנדסית 5 יחידות - האיבר הרביעי גדול פי 9 מהאיבר השני",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/03-two-terms"
+    ],
+    "minutes": 4,
+    "why": "מתרגמים \"גדול פי 9\" למשוואה, מקבלים שתי מנות אפשריות ובוחרים לפי הנתון שהסדרה אינה עולה ואינה יורדת."
+  },
+  {
+    "youtubeId": "4saO_FQl9QE",
+    "title": "סדרה הנדסית 5 יחידות-שיעור 1 -האיבר הכללי של סדרה הנדסית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/03-two-terms"
+    ],
+    "minutes": 17,
+    "why": "שיעור פתיחה ברמת 5 יחידות: הגדרת המנה, נוסחת האיבר הכללי ופירוק איברים וחילוק משוואות כשיש חזקות גבוהות."
+  },
+  {
+    "youtubeId": "E7wAAhudqkY",
+    "title": "סדרה הנדסית: מערכת משוואות עם סכומים, גורם משותף וחילוק משוואות | 5 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/04-system"
+    ],
+    "minutes": 3,
+    "why": "נתונים שני סכומים של איברים: מוציאים גורם משותף, מחלקים משוואה במשוואה ומוצאים את המנה."
+  },
+  {
+    "youtubeId": "Rf9hVqRHeeg",
+    "title": "3סדרה הנדסית איברים חלוקת משוואות",
+    "channel": "זמיר בן מנשה",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/04-system"
+    ],
+    "minutes": 5,
+    "why": "מתרגמים שני הפרשים בין איברים למשוואות ב־$a_1$ וב־$q$, מוציאים גורם משותף ומחלקים."
+  },
+  {
+    "youtubeId": "bUvx6UWIPg8",
+    "title": "סדרה הנדסית: שלושה איברים עוקבים עם x והתכונה b בריבוע שווה a כפול c | 5 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/05-middle-term"
+    ],
+    "minutes": 2,
+    "why": "שלושה ביטויים עם $x$ הם איברים עוקבים: מבינים מאיפה התכונה, מציבים ומוצאים את $x$."
+  },
+  {
+    "youtubeId": "e4b1UDo6oos",
+    "title": "סדרה הנדסית שיעור מס' 3,כלל בין איברים סמוכים",
+    "channel": "Cesar Gabriel Seidler “‫חוכמטיקה‬‎” Hochmatica",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/05-middle-term"
+    ],
+    "minutes": 2,
+    "why": "שתי דקות על הכלל עצמו: ריבוע האיבר האמצעי שווה למכפלת שכניו, עם בדיקה במספרים."
+  },
+  {
+    "youtubeId": "e4RAvzqDgoI",
+    "title": "סדרה הנדסית - תרגיל בגרות 13 | 5 יחידות מתמטיקה | שאלון 581 (806) | שאלון 571",
+    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/05-middle-term"
+    ],
+    "minutes": 8,
+    "why": "תרגיל ברמת בגרות: שלושה איברים שמכפלתם 125, ואחרי שינוי שלהם מתקבלת שוב סדרה הנדסית."
+  },
+  {
+    "youtubeId": "clA7Zfi3EZ0",
+    "title": "כיצד מוכיחים שסדרה כלשהי היא סדרה הנדסית?",
+    "channel": "Racheli Yanchuk | רחלי יאנצ׳וק ",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/06-prove-geometric"
+    ],
+    "minutes": 7,
+    "why": "מה בדיוק צריך להראות בהוכחה: מחלקים איבר כללי בקודמו ובודקים שיוצא מספר קבוע."
+  },
+  {
+    "youtubeId": "JQaO7trMX34",
+    "title": "איך מוכיחים שסדרה היא סדרה הנדסית -חשוב!",
+    "channel": "אמיתי סער",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/06-prove-geometric"
+    ],
+    "minutes": 14,
+    "why": "איך כותבים נכון את האיבר הבא ואת הקודם, ומגיעים בעזרת חוקי חזקות ליחס שלא תלוי ב־$n$."
+  },
+  {
+    "youtubeId": "cC4Q3uDzHBo",
+    "title": "תרגול סדרה הנדסית 5 יחידות-מסדרה הנדסית בונים סדרה חדשה,נוכיח כי הסדרה החדשה היא סדרה הנדסית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics",
+      "sequences/04-recursion-and-subsequences"
+    ],
+    "units": [
+      "sequences/01-basics/06-prove-geometric",
+      "sequences/04-recursion-and-subsequences/02-derived-sequences"
+    ],
+    "minutes": 4,
+    "why": "הוכחה קצרה שסדרת ההופכיים של סדרה הנדסית היא הנדסית, ומנתה $\\frac{1}{q}$."
+  },
+  {
+    "youtubeId": "XRtL5TkWB6M",
+    "title": "הוכחת סדרה הנדסית וחישוב ביטויים בסדרה- תרגול 5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics",
+      "sequences/04-recursion-and-subsequences"
+    ],
+    "units": [
+      "sequences/01-basics/07-combined",
+      "sequences/04-recursion-and-subsequences/02-derived-sequences"
+    ],
+    "minutes": 7,
+    "why": "סדרה חדשה מריבועי האיברים: מוכיחים שהיא הנדסית, מביעים את המנה שלה ומשתמשים בקשר בין שתי הסדרות."
+  },
+  {
+    "youtubeId": "vbzvTwbqBc0",
+    "title": "✏️פתרון בגרות 571 (581) חורף 2025 שאלה 2-סדרה הנדסית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/07-combined"
+    ],
+    "minutes": 20,
+    "why": "פתרון בגרות 571 חורף 2025 עם פרמטר: מנה, עלייה או ירידה והוכחה; סעיף התכנסות נשען על הסכום האינסופי, שנלמד בהמשך."
+  },
+  {
+    "youtubeId": "Cf0-6ngH2gs",
+    "title": "Finite geometric series formula justification | High School Math | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/01-formula"
+    ],
+    "minutes": 7,
+    "why": "באנגלית: הוכחת נוסחת הסכום הסופי בכפל במנה ובחיסור, כך שאפשר לשחזר אותה גם בלי דף נוסחאות."
+  },
+  {
+    "youtubeId": "ef8XXJCQ1TM",
+    "title": "סדרות הנדסיות - הוכחת הנוסחה לסכום האיברים הראשונים",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/01-formula"
+    ],
+    "minutes": 5,
+    "why": "הוכחה מסודרת של נוסחת הסכום מקורס ההכנה של הטכניון, כולל למה חייבים $q\\neq 1$."
+  },
+  {
+    "youtubeId": "0IuMS8orzMs",
+    "title": "סדרה הנדסית: איך מוצאים את מספר האיברים n מתוך הסכום | 5 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/02-number-of-terms"
+    ],
+    "minutes": 2,
+    "why": "בפחות משתי דקות: מציבים סכום ידוע, מבודדים את החזקה ומוצאים כמה איברים יש."
+  },
+  {
+    "youtubeId": "Tqo75LC37y8",
+    "title": "🎓קורס סדרה הנדסית| 4 יחידות|שיעור 9-סכום סדרה הנדסית,מציאת מספר האיברים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/02-number-of-terms"
+    ],
+    "minutes": 6,
+    "why": "שתי דוגמאות מספריות למציאת $n$ מתוך הסכום, בקצב איטי."
   },
   {
     "youtubeId": "v_B9tCrGl5o",
@@ -44,8 +328,161 @@
     "lessons": [
       "sequences/02-finite-sum"
     ],
+    "units": [
+      "sequences/02-finite-sum/02-number-of-terms"
+    ],
     "minutes": 18,
     "why": "נוסחת הסכום של $n$ איברים, ואיך מוצאים ממנה את $a_1$ או את $n$ במערכות משוואות."
+  },
+  {
+    "youtubeId": "KutEgiLJ_dA",
+    "title": "סדרה הנדסית - שאלון 581 (806) - סכום איברים אחרונים",
+    "channel": "מתמטיקס",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/03-partial-sum"
+    ],
+    "minutes": 6,
+    "why": "סרטון קצר שמוקדש לסכום האיברים האחרונים בסדרה הנדסית."
+  },
+  {
+    "youtubeId": "WmcHoT9mg_U",
+    "title": "✏️סדרה הנדסית 5 יחידות | סכום n-2 איברים אחרונים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/03-partial-sum"
+    ],
+    "minutes": 12,
+    "why": "סכום $n-2$ האיברים הראשונים מול סכום $n-2$ האחרונים: איפה כל קטע מתחיל, ואיך מחלקים ביניהם."
+  },
+  {
+    "youtubeId": "29au_l1UTyA",
+    "title": "🎓סדרה הנדסית-שיעור 9-סכום n איברים אחרונים של סדרה הנדסית בדרך טובה יותר.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/03-partial-sum"
+    ],
+    "minutes": 13,
+    "why": "מסתכלים על האיברים האחרונים כעל סדרה חדשה, ומחשבים את היחס בינם לבין הראשונים בשתי דוגמאות."
+  },
+  {
+    "youtubeId": "Jd2g1FFTIp4",
+    "title": "סדרה הנדסית: נוסחת הסכום למתחילים | שאלה 1 | מוצאים את המנה ואת האיבר הראשון",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/04-ratio-from-sums"
+    ],
+    "minutes": 8,
+    "why": "נתון קשר בין שני סכומים: מצמצמים, מציבים משתנה עזר, ומחליטים איזו מנה פוסלים."
+  },
+  {
+    "youtubeId": "stlHhuiBEGM",
+    "title": "✏️סדרה הנדסית 5 יחידות: מציאת מנה ואיבר ראשון דרך סכומי חלקים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/04-ratio-from-sums"
+    ],
+    "minutes": 13,
+    "why": "נתון הסכום בלי האיבר הראשון ובלי האיבר האחרון: בונים שתי משוואות, מחלקים ומוצאים מנה ואיבר ראשון."
+  },
+  {
+    "youtubeId": "gh55yHD8NrE",
+    "title": "סדרה הנדסית: איך מוצאים את האיבר הכללי מתוך נוסחת הסכום | 5 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/05-term-from-sum"
+    ],
+    "minutes": 3,
+    "why": "מ־$S_n=5^n-1$ אל האיבר הכללי בשלוש דקות, כולל בדיקה של $n=1$ והוכחה שהסדרה הנדסית."
+  },
+  {
+    "youtubeId": "5Cv8JxgU2go",
+    "title": "תרגול סדרה הנדסית 5 יחידות-מנוסחת סכום נגיע לנוסחת איבר ונוכיח כי הסדרה הנדסית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/05-term-from-sum"
+    ],
+    "minutes": 11,
+    "why": "דוגמה מלאה עם $S_n=2\\cdot 3^n-2$: מוצאים את $a_1$, את האיבר הכללי ומוכיחים שהמנה 3."
+  },
+  {
+    "youtubeId": "ZvZO0AIOCfI",
+    "title": "בעיה מילולית בסדרה הנדסית: צופים ביוטיוב, מתי איבר ומתי סכום | 5 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/06-combined"
+    ],
+    "minutes": 3,
+    "why": "שאלה מילולית קצרה שמלמדת להבחין מתי שואלים על איבר ומתי על סכום."
+  },
+  {
+    "youtubeId": "nm1VRnbeFDo",
+    "title": "סדרה הנדסית - איברים אחרונים מול ראשונים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/06-combined"
+    ],
+    "minutes": 11,
+    "why": "שאלה מלאה: משווים את סכום האיברים האחרונים לסכום הראשונים, ומוצאים מנה ומספר איברים."
+  },
+  {
+    "youtubeId": "oi2t59kIEP0",
+    "title": "סדרה הנדסית - תרגיל בגרות 18 | 5 יחידות מתמטיקה | שאלון 581 (806) | שאלון 571",
+    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/06-combined"
+    ],
+    "minutes": 11,
+    "why": "תרגיל ברמת בגרות: סדרה עם $2n$ איברים, ויחס בין הסכום כולו לסכום המקומות הזוגיים."
   },
   {
     "youtubeId": "Bw004NeYVJk",
@@ -60,18 +497,6 @@
     "why": "איך מחשבים את סכום $n$ האיברים האחרונים: מסתכלים עליהם כעל סדרה הנדסית חדשה במקום לחסר סכומים."
   },
   {
-    "youtubeId": "Cf0-6ngH2gs",
-    "title": "Finite geometric series formula justification | High School Math | Khan Academy",
-    "channel": "Khan Academy",
-    "lang": "en",
-    "topic": "sequences",
-    "lessons": [
-      "sequences/02-finite-sum"
-    ],
-    "minutes": 7,
-    "why": "באנגלית: הוכחת נוסחת הסכום הסופי בכפל במנה ובחיסור, כך שאפשר לשחזר אותה גם בלי דף נוסחאות."
-  },
-  {
     "youtubeId": "kVpds-6SGTA",
     "title": "קורס סדרה הנדסית-שיעור 12-סדרה הנדסית אינסופית יורדת/מתכנסת-שיעור אחרון,סיימנו",
     "channel": "עובד לב ארי",
@@ -79,6 +504,9 @@
     "topic": "sequences",
     "lessons": [
       "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/01-convergence"
     ],
     "minutes": 20,
     "why": "ההבדל בין סדרה יורדת לסדרה מתכנסת, התנאי על $q$ ונוסחת הסכום האינסופי, כולל מקומות זוגיים ואי־זוגיים."
@@ -92,8 +520,86 @@
     "lessons": [
       "sequences/03-infinite-sum"
     ],
+    "units": [
+      "sequences/03-infinite-sum/02-formula"
+    ],
     "minutes": 2,
     "why": "באנגלית: אנימציה של פחות משתי דקות שמוכיחה גאומטרית את נוסחת הטור האינסופי למנה חיובית קטנה מ־1."
+  },
+  {
+    "youtubeId": "ZTxIJv7syCM",
+    "title": "טור הנדסי אינסופי מתכנס: מוצאים את המנה מהסכום ומהאיבר השני, שתי אפשרויות | 5 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/03-find-ratio"
+    ],
+    "minutes": 3,
+    "why": "נתונים הסכום והאיבר השני: מגיעים למשוואה ריבועית ולשתי מנות אפשריות."
+  },
+  {
+    "youtubeId": "ZIAz2MD00Cc",
+    "title": "Determine the Values of x For Which the Series Converges and Find the Sum of the Geometric Series",
+    "channel": "The Math Sorcerer",
+    "lang": "en",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/05-parameter"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: מוצאים לאילו ערכי $x$ הטור מתכנס, ואז מביעים את הסכום בעזרת $x$."
+  },
+  {
+    "youtubeId": "oKk9FmcTuoo",
+    "title": "11a) For which x value will converge | Try",
+    "channel": "Kevinmathscience",
+    "lang": "en",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/05-parameter"
+    ],
+    "minutes": 2,
+    "why": "באנגלית: תרגיל של פחות משתי דקות שבו המנה תלויה בפרמטר ופותרים $-1<q<1$."
+  },
+  {
+    "youtubeId": "9wooeDJQwnI",
+    "title": "סדרה הנדסית אינסופית מתכנסת-תרגול עבור 5 יח\"ל.סכום הסדרה וסכום ריבועי הסדרה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/06-combined"
+    ],
+    "minutes": 8,
+    "why": "יחס בין סכום הסדרה לסכום ריבועי איבריה, ופסילת מנה שאינה מקיימת את תנאי ההתכנסות."
+  },
+  {
+    "youtubeId": "23VAFiVqkGo",
+    "title": "Infinite Triangles Inside a Triangle… But Finite Area?! 🤯 Can You Find the Area?",
+    "channel": "Logic Quest",
+    "lang": "en",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/06-combined"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: משולשים שהולכים וקטנים בתוך משולש, וסכום השטחים כסכום הנדסי אינסופי."
   },
   {
     "youtubeId": "cvIXMXikjc0",
@@ -104,8 +610,26 @@
     "lessons": [
       "sequences/03-infinite-sum"
     ],
+    "units": [
+      "sequences/03-infinite-sum/06-combined"
+    ],
     "minutes": 14,
     "why": "פתרון שאלת בגרות 571: מוכיחים שסדרת מכפלות היא הנדסית ומשתמשים בסכום אינסופי כדי להגיע למשוואה ריבועית."
+  },
+  {
+    "youtubeId": "iSD7iJZ4FR0",
+    "title": "סדרה הנדסית: סכום האיברים במקומות הזוגיים והאי זוגיים, והיחס ביניהם | 5 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/04-recursion-and-subsequences"
+    ],
+    "units": [
+      "sequences/04-recursion-and-subsequences/01-even-odd"
+    ],
+    "minutes": 3,
+    "why": "מפרידים סדרה של שמונה איברים לזוגיים ולאי־זוגיים, ומגלים שיחס הסכומים שווה למנה."
   },
   {
     "youtubeId": "Kh4yxKniqXc",
@@ -116,8 +640,41 @@
     "lessons": [
       "sequences/04-recursion-and-subsequences"
     ],
+    "units": [
+      "sequences/04-recursion-and-subsequences/01-even-odd"
+    ],
     "minutes": 27,
     "why": "למה האיברים במקומות הזוגיים והאי־זוגיים הם סדרות הנדסיות עם מנה $q^2$, ואיך סופרים כמה איברים יש בכל אחת."
+  },
+  {
+    "youtubeId": "dYXqvNObRtU",
+    "title": "סדרה הנדסית אינסופית - תרגיל בגרות 20 | 5 יחידות מתמטיקה | שאלון 581 (806) | שאלון 571",
+    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/04-recursion-and-subsequences"
+    ],
+    "units": [
+      "sequences/04-recursion-and-subsequences/01-even-odd"
+    ],
+    "minutes": 10,
+    "why": "תרגיל ברמת בגרות: שני סכומים של תת־סדרות בסדרה אינסופית, ומהם המנה והסכום."
+  },
+  {
+    "youtubeId": "14PfN6JO_Gs",
+    "title": "כלל נסיגה שאינו הנדסי: מוצאים בתוכו סדרה הנדסית ונוסחה לאיבר הכללי | 5 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/04-recursion-and-subsequences"
+    ],
+    "units": [
+      "sequences/04-recursion-and-subsequences/03-recursion"
+    ],
+    "minutes": 4,
+    "why": "מכלל הנסיגה $a_{n+1}=3a_n-8$ אל סדרת עזר הנדסית ואל האיבר הכללי, בארבע דקות."
   },
   {
     "youtubeId": "nRRDAkZEQpk",
@@ -127,6 +684,9 @@
     "topic": "sequences",
     "lessons": [
       "sequences/04-recursion-and-subsequences"
+    ],
+    "units": [
+      "sequences/04-recursion-and-subsequences/03-recursion"
     ],
     "minutes": 8,
     "why": "דוגמה קצרה: מוכיחים מכלל נסיגה שתתי־הסדרות במקומות הזוגיים והאי־זוגיים הנדסיות, אף שהסדרה כולה לא בהכרח כזו."
@@ -140,8 +700,41 @@
     "lessons": [
       "sequences/04-recursion-and-subsequences"
     ],
+    "units": [
+      "sequences/04-recursion-and-subsequences/04-combined"
+    ],
     "minutes": 12,
     "why": "שאלת מתכונת: מכלל נסיגה בונים סדרת עזר $b_n$ ומוכיחים שהיא הנדסית."
+  },
+  {
+    "youtubeId": "V1wvT3g3NZQ",
+    "title": "🎓 פתרון בגרות 571 קיץ 2026 מועד ב שאלה 2-סדרה הנדסית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/04-recursion-and-subsequences"
+    ],
+    "units": [
+      "sequences/04-recursion-and-subsequences/04-combined"
+    ],
+    "minutes": 19,
+    "why": "פתרון בגרות 571 קיץ 2026 מועד ב: בונים סדרה חדשה מסכומי שלישיות ומוכיחים שהיא הנדסית."
+  },
+  {
+    "youtubeId": "ZJyoHmPVZp4",
+    "title": "מרוכבים בתצוגה האלגברית -מעריכים שונים ל I (פרק 5) #מרוכבים #מספריםמרוכבים #בגרותבמתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/01-powers-of-i"
+    ],
+    "minutes": 4,
+    "why": "חזקות שונות של $i$ בארבע דקות, עם חמישה תרגילים קצרים."
   },
   {
     "youtubeId": "0Jkb-YD8GwY",
@@ -152,8 +745,162 @@
     "lessons": [
       "complex/01-algebraic-form"
     ],
+    "units": [
+      "complex/01-algebraic-form/01-powers-of-i"
+    ],
     "minutes": 12,
     "why": "למה צריך את $i$, מהם החלק הממשי והחלק המדומה, ואיך פותרים משוואה ריבועית עם דיסקרימיננטה שלילית."
+  },
+  {
+    "youtubeId": "jB1lyIiZbSk",
+    "title": "מרוכבים בתצוגה האלגברית - פעולות בסיסיות ( פרק 4) #מספריםמרוכבים #מרוכבים #מספרדמיוני",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/02-add-multiply"
+    ],
+    "minutes": 2,
+    "why": "פעולות בסיסיות בהצגה האלגברית, בשתי דקות."
+  },
+  {
+    "youtubeId": "HOZqFSyxzt0",
+    "title": "מספרים מרוכבים #3 - פעולות החשבון על מספרים מרוכבים",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/02-add-multiply"
+    ],
+    "minutes": 4,
+    "why": "חיבור, חיסור וכפל של מספרים מרוכבים בפחות מחמש דקות."
+  },
+  {
+    "youtubeId": "3vGI_31ffQ4",
+    "title": "מספרים מרוכבים #5 - חילוק מספרים מרוכבים",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/03-division"
+    ],
+    "minutes": 4,
+    "why": "פחות מחמש דקות שמוקדשות לחילוק מספרים מרוכבים."
+  },
+  {
+    "youtubeId": "iqUBiwP8grw",
+    "title": "חילוק מספרים מרוכבים - דוגמה",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/03-division"
+    ],
+    "minutes": 9,
+    "why": "דוגמה אחת מפורטת לחילוק, מקורס ההכנה של הטכניון."
+  },
+  {
+    "youtubeId": "-vV20ANEjsc",
+    "title": "מרוכבים בתצוגה האלגברית - פתרון משוואות מסוגים  (פרק 6) שונים #מרוכבים #מספריםמרוכבים #בגרותבמתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/04-equate-parts"
+    ],
+    "minutes": 10,
+    "why": "משוואות עם מספרים מרוכבים: ארבעה תרגילים בעשר דקות."
+  },
+  {
+    "youtubeId": "ts-wCMAQw5E",
+    "title": "מספרים מרוכבים #4 - המספר הצמוד",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/04-equate-parts"
+    ],
+    "minutes": 11,
+    "why": "המספר הצמוד, ומשוואות מתקדמות יותר שבהן הוא מופיע."
+  },
+  {
+    "youtubeId": "tMiAsWg0wWM",
+    "title": "הוצאת שורש ריבועי של מספר מרוכב- ( ללא הצגה טריגונומטרית)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/05-square-root"
+    ],
+    "minutes": 14,
+    "why": "הוצאת שורש ריבועי של מספר מרוכב בלי הצגה טריגונומטרית."
+  },
+  {
+    "youtubeId": "MBxQHwNh40s",
+    "title": "מספרים מרוכבים-שיעור 8-הוצאת שורש ריבועי של מספר מרוכב",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/06-equations",
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/05-square-root"
+    ],
+    "minutes": 20,
+    "why": "איך מוצאים את שני השורשים הריבועיים של מספר מרוכב: מציבים $x+yi$ ומשווים חלק ממשי וחלק מדומה."
+  },
+  {
+    "youtubeId": "MUP5ShWjaGA",
+    "title": "מרוכבים בתצוגה האלגברית- המספר הצמוד וטכניקות סידור (פרק 7) #מרוכבים #מספרדמיוני #מתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/06-combined"
+    ],
+    "minutes": 11,
+    "why": "המספר הצמוד וטכניקות סידור של ביטויים, בארבעה תרגילים."
+  },
+  {
+    "youtubeId": "91Ol99LGMMU",
+    "title": "צמוד של מספר מרוכב - תכונות הצמוד",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/06-combined"
+    ],
+    "minutes": 7,
+    "why": "תכונות הצמוד, אחת אחת, מקורס ההכנה של הטכניון."
   },
   {
     "youtubeId": "XFtmTNEoRA4",
@@ -180,6 +927,36 @@
     "why": "באנגלית: הפרק הראשון של Welch Labs, שמסביר למה המספרים המדומים הם הרחבה טבעית של ציר המספרים."
   },
   {
+    "youtubeId": "P91_OnpKr8Q",
+    "title": "מספרים מרוכבים למתחילים-נמצא מספר רביעי כך שתיווצר מקבילית במישור גאוס.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/02-gauss-plane"
+    ],
+    "units": [
+      "complex/02-gauss-plane/01-points-and-vectors"
+    ],
+    "minutes": 5,
+    "why": "נתונות שלוש נקודות במישור גאוס, ומוצאים רביעית שמשלימה אותן למקבילית."
+  },
+  {
+    "youtubeId": "XAORzTtex_w",
+    "title": "Complex Numbers as Vectors (2 of 3: Subtraction)",
+    "channel": "Eddie Woo",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/02-gauss-plane"
+    ],
+    "units": [
+      "complex/02-gauss-plane/01-points-and-vectors"
+    ],
+    "minutes": 7,
+    "why": "באנגלית: Eddie Woo מסביר למה חיסור מרוכבים הוא החץ מנקודה אחת לשנייה."
+  },
+  {
     "youtubeId": "1a1gPposyV4",
     "title": "מספרים מרוכבים-שיעור 10 -מישור גאוס ומה הערך המוחלט של מספר מרוכב",
     "channel": "עובד לב ארי",
@@ -188,8 +965,71 @@
     "lessons": [
       "complex/02-gauss-plane"
     ],
+    "units": [
+      "complex/02-gauss-plane/02-distance"
+    ],
     "minutes": 15,
     "why": "מספר מרוכב כווקטור במישור גאוס, חישוב הערך המוחלט והארגומנט, והתאמת הזווית לרביע הנכון."
+  },
+  {
+    "youtubeId": "Efoeqb6tC88",
+    "title": "Midpoint and distance on complex plane | Imaginary and complex numbers | Precalculus | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/02-gauss-plane"
+    ],
+    "units": [
+      "complex/02-gauss-plane/02-distance"
+    ],
+    "minutes": 6,
+    "why": "באנגלית: Khan Academy מחשבת מרחק ונקודת אמצע בין שני מספרים מרוכבים."
+  },
+  {
+    "youtubeId": "4GaJmqf9PmY",
+    "title": "Complex Numbers - Reflection in the Real Axis | ExamSolutions - maths problems answered",
+    "channel": "ExamSolutions",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/02-gauss-plane"
+    ],
+    "units": [
+      "complex/02-gauss-plane/03-conjugate-symmetry"
+    ],
+    "minutes": 3,
+    "why": "באנגלית: פחות משלוש דקות על הצמוד כשיקוף בציר הממשי, עם נקודות בכמה רביעים."
+  },
+  {
+    "youtubeId": "cSBdqFW9NVM",
+    "title": "How to calculate the area of a triangle formed by complex numbers",
+    "channel": "Tick, Boom!",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/02-gauss-plane"
+    ],
+    "units": [
+      "complex/02-gauss-plane/04-areas"
+    ],
+    "minutes": 15,
+    "why": "באנגלית: שטח של משולש ששלושת קודקודיו מספרים מרוכבים, דרך אורכי צלעות וזווית."
+  },
+  {
+    "youtubeId": "2CZhtdzUAi8",
+    "title": "Visualizing Multiplication by i in the Complex Plane",
+    "channel": "James Elliott",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/02-gauss-plane"
+    ],
+    "units": [
+      "complex/02-gauss-plane/05-rotation-by-i"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: כופלים שוב ושוב ב־$i$ ורואים כל פעם סיבוב של $90^\\circ$."
   },
   {
     "youtubeId": "m9D51NjnDYU",
@@ -200,8 +1040,26 @@
     "lessons": [
       "complex/02-gauss-plane"
     ],
+    "units": [
+      "complex/02-gauss-plane/05-rotation-by-i"
+    ],
     "minutes": 8,
     "why": "תרגיל קצר: מקודקוד אחד של ריבוע חסום במעגל שמרכזו בראשית מוצאים את שאר הקודקודים בעזרת סיבוב."
+  },
+  {
+    "youtubeId": "b_izAu9GCMA",
+    "title": "Using Complex Analysis to Find a Buried Treasure",
+    "channel": "Dave's Math Channel",
+    "lang": "en",
+    "topic": "complex",
+    "lessons": [
+      "complex/02-gauss-plane"
+    ],
+    "units": [
+      "complex/02-gauss-plane/06-combined"
+    ],
+    "minutes": 10,
+    "why": "באנגלית: תעלומת האוצר של גאמוב, נפתרת בעזרת סיבובים של מספרים מרוכבים."
   },
   {
     "youtubeId": "5PcpBw5Hbwo",
@@ -337,18 +1195,6 @@
     "why": "נוסחת השורשים למשוואה ריבועית במרוכבים, כולל המקרה שבו צריך להוציא שורש ממספר מרוכב."
   },
   {
-    "youtubeId": "MBxQHwNh40s",
-    "title": "מספרים מרוכבים-שיעור 8-הוצאת שורש ריבועי של מספר מרוכב",
-    "channel": "עובד לב ארי",
-    "lang": "he",
-    "topic": "complex",
-    "lessons": [
-      "complex/06-equations"
-    ],
-    "minutes": 20,
-    "why": "איך מוצאים את שני השורשים הריבועיים של מספר מרוכב: מציבים $x+yi$ ומשווים חלק ממשי וחלק מדומה."
-  },
-  {
     "youtubeId": "OpfjaXB_T3A",
     "title": "מספרים מרוכבים למתקדמים-פתרון משוואה ריבועית.נשלב גם מצולע משוכלל החסום במעגל.",
     "channel": "עובד לב ארי",
@@ -409,6 +1255,21 @@
     "why": "פתרון בגרות חורף 2026: משוואה עם ערך מוחלט שנותנת פרבולה במישור גאוס, ועליה קודקודים של ריבוע ומעוין."
   },
   {
+    "youtubeId": "HozImwsr2ho",
+    "title": "Why Complex Multiplication Produces Rotation",
+    "channel": "Mathimaginatio",
+    "lang": "en",
+    "topic": "complex-sequences",
+    "lessons": [
+      "complex-sequences/01-spirals"
+    ],
+    "units": [
+      "complex-sequences/01-spirals/01-rotate-and-stretch"
+    ],
+    "minutes": 6,
+    "why": "באנגלית: אנימציה שמסבירה למה כפל במספר מרוכב מסובב את הווקטור ומותח אותו."
+  },
+  {
     "youtubeId": "EdZvmkkTmHg",
     "title": "פתרון בגרות 582 חורף 2016 שאלה 3-מספרים מרוכבים עם סדרה הנדסית.",
     "channel": "עובד לב ארי",
@@ -416,6 +1277,10 @@
     "topic": "complex-sequences",
     "lessons": [
       "complex-sequences/01-spirals"
+    ],
+    "units": [
+      "complex-sequences/01-spirals/01-rotate-and-stretch",
+      "complex-sequences/01-spirals/07-combined"
     ],
     "minutes": 12,
     "why": "פתרון בגרות חורף 2016 עם מנה $2\\,\\text{cis}\\,60^\\circ$: רואים איך כל איבר מסתובב ומתרחק, ומחשבים שטח משולש בין איברים."
@@ -429,8 +1294,28 @@
     "lessons": [
       "complex-sequences/01-spirals"
     ],
+    "units": [
+      "complex-sequences/01-spirals/02-general-term",
+      "complex-sequences/01-spirals/06-rays-and-polygons"
+    ],
     "minutes": 17,
     "why": "שאלת מתכונת: מוצאים את הארגומנט של האיבר הכללי ומוכיחים שאיברים מסוימים בסדרה נמצאים על ישר אחד דרך הראשית."
+  },
+  {
+    "youtubeId": "VScLiINn4Jw",
+    "title": "פתרון בגרות 572 חורף 2024 שאלה 3 -מספרים מרוכבים כולל סדרה הנדסית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex-sequences",
+    "lessons": [
+      "complex-sequences/04-exam-strategy",
+      "complex-sequences/01-spirals"
+    ],
+    "units": [
+      "complex-sequences/01-spirals/03-find-q"
+    ],
+    "minutes": 21,
+    "why": "פתרון בגרות 572 חורף 2024: מעגל במישור גאוס, ארבע אפשרויות למנה וסכום של מכפלות מספר בצמוד שלו."
   },
   {
     "youtubeId": "Vh6W9elA8wg",
@@ -441,6 +1326,9 @@
     "lessons": [
       "complex-sequences/01-spirals",
       "complex-sequences/02-sums"
+    ],
+    "units": [
+      "complex-sequences/01-spirals/04-moduli"
     ],
     "minutes": 4,
     "why": "באנגלית: סדרה עם מנה $\\tfrac{3}{4}i$ מצוירת כספירלה, ואורך המסלול כולו מחושב כסכום הנדסי אינסופי."
@@ -453,10 +1341,29 @@
     "topic": "complex-sequences",
     "lessons": [
       "complex-sequences/02-sums",
-      "complex-sequences/04-exam-strategy"
+      "complex-sequences/04-exam-strategy",
+      "complex-sequences/01-spirals"
+    ],
+    "units": [
+      "complex-sequences/01-spirals/05-real-or-imaginary"
     ],
     "minutes": 23,
     "why": "פתרון בגרות 572 קיץ 2023 מועד ב: אילו איברים ממשיים ואילו מדומים, וחישוב סכום של 64 איברים."
+  },
+  {
+    "youtubeId": "91CnGt94kHE",
+    "title": "מספרים מרוכבים - תרגיל בגרות 6 | 5 יחידות מתמטיקה | שאלון 582 (807) | שאלון 572",
+    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "lang": "he",
+    "topic": "complex-sequences",
+    "lessons": [
+      "complex-sequences/01-spirals"
+    ],
+    "units": [
+      "complex-sequences/01-spirals/06-rays-and-polygons"
+    ],
+    "minutes": 12,
+    "why": "חזקות של $i$ כקודקודי ריבוע במעגל היחידה, ואחריהן סדרה שאיבריה קודקודי מצולע משוכלל."
   },
   {
     "youtubeId": "UuD6GVCR0EM",
@@ -520,18 +1427,6 @@
     "why": "פתרון בגרות 572 קיץ 2025 מועד א: מסובבים ריבוע ובודקים מתי כל הקודקודים הם פתרונות של משוואה אחת $z^n=b$."
   },
   {
-    "youtubeId": "VScLiINn4Jw",
-    "title": "פתרון בגרות 572 חורף 2024 שאלה 3 -מספרים מרוכבים כולל סדרה הנדסית.",
-    "channel": "עובד לב ארי",
-    "lang": "he",
-    "topic": "complex-sequences",
-    "lessons": [
-      "complex-sequences/04-exam-strategy"
-    ],
-    "minutes": 21,
-    "why": "פתרון בגרות 572 חורף 2024: מעגל במישור גאוס, ארבע אפשרויות למנה וסכום של מכפלות מספר בצמוד שלו."
-  },
-  {
     "youtubeId": "QwcGbw0O5gg",
     "title": "📘 פתרון מלא ומוסבר | מספרים מרוכבים + סדרה הנדסית | שאלת בגרות 2009 קיץ מועד א׳ | שאלון 572",
     "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
@@ -556,6 +1451,247 @@
     "why": "פתרון בגרות 572 קיץ 2024 מועד ב: תרגול של שורשים, סיבוב מרובע ב־$45^\\circ$ ומכפלת קודקודים, הכלים שחוזרים בשאלות המשולבות."
   },
   {
+    "youtubeId": "99MzECR3fRc",
+    "title": "קורס הוקטור הגיאומטרי - חיבור וחיסור וקטורים #וקטור #וקטורים #מתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/01-add-and-scale"
+    ],
+    "minutes": 3,
+    "why": "חיבור וחיסור של וקטורים בשלוש דקות, על דוגמאות מצוירות."
+  },
+  {
+    "youtubeId": "5y5kHIAxnCw",
+    "title": "קורס הוקטור הגיאומטרי - כפל בסקלר #וקטור #וקטורים #מתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/01-add-and-scale"
+    ],
+    "minutes": 3,
+    "why": "כפל במספר כשינוי קנה מידה: מה עושים מספר שלילי ושבר לאורך ולכיוון."
+  },
+  {
+    "youtubeId": "fNk_zzaMoSs",
+    "title": "Vectors | Chapter 1, Essence of linear algebra",
+    "channel": "3Blue1Brown",
+    "lang": "en",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/01-add-and-scale"
+    ],
+    "minutes": 10,
+    "why": "באנגלית: 3Blue1Brown מחברים בין וקטור כחץ לבין וקטור כרשימת מספרים, ומראים מה חיבור וכפל בסקלר עושים."
+  },
+  {
+    "youtubeId": "ve0i7F_fPM8",
+    "title": "קורס הוקטור הגיאומטרי - תרגיל יסודי #מתמטיקה #וקטור #וקטורים",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/02-basis-in-solid"
+    ],
+    "minutes": 3,
+    "why": "תרגיל יסודי בגוף: מביעים אלכסונים בעזרת $\\underline{u},\\underline{v},\\underline{w}$ במסלול על המקצועות."
+  },
+  {
+    "youtubeId": "DzqznihQ0DA",
+    "title": "וקטורים #5 - תרגיל חיבור וקטורים וכפל בסקלר",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/02-basis-in-solid"
+    ],
+    "minutes": 16,
+    "why": "שני תרגילים בצורה תלת־ממדית: חיבור, חיסור וכפל בסקלר יחד."
+  },
+  {
+    "youtubeId": "i3C87Kc2gNA",
+    "title": "הרכבת וקטורים, חיבור וחיסור ובניית מסלול | שאלונים 472 ו־572 | מתמטיקה 4 ו־5 יח״ל 📐",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/02-basis-in-solid"
+    ],
+    "minutes": 10,
+    "why": "בניית וקטור כמסלול כשיש גם נקודות שמחלקות מקצועות ביחס נתון."
+  },
+  {
+    "youtubeId": "lnJSV_1l0Qo",
+    "title": "קורס הוקטור הגיאומטרי- וקטורים שמוצאם באותה נקודה וסופם על אותו ישר",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/03-divide-segment"
+    ],
+    "minutes": 7,
+    "why": "וקטור מנקודה אל הצלע שמולה: למה סכום המקדמים הוא 1, איך קוראים מהם את היחס, והוכחה."
+  },
+  {
+    "youtubeId": "nLuXmdLpdCg",
+    "title": "תרגול וקטורים חלוקת קטע ביחס הנתון א: האתגר 5",
+    "channel": "מטח המרכז לטכנולוגיה חינוכית",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/03-divide-segment"
+    ],
+    "minutes": 7,
+    "why": "תרגול של האתגר 5 שמוקדש לחלוקת קטע ביחס נתון."
+  },
+  {
+    "youtubeId": "B6yvKY9JWRA",
+    "title": "קורס וקטורים-שיעור 14-נוכיח בעזרת וקטורים כי 3 נקודות נמצאות על ישר אחד.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/04-parallel-and-collinear"
+    ],
+    "minutes": 11,
+    "why": "מוכיחים ששלוש נקודות על ישר אחד: מביעים שני וקטורים ומוצאים את המספר שקושר ביניהם."
+  },
+  {
+    "youtubeId": "2VLwGLGgOz4",
+    "title": "קורס הוקטור הגיאומטרי - תלות לינארית #וקטור #וקטורים #מתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/04-parallel-and-collinear"
+    ],
+    "minutes": 4,
+    "why": "תלות לינארית בארבע דקות: מתי וקטור הוא כפולה של אחר, ומה זה אומר על נקודות על ישר."
+  },
+  {
+    "youtubeId": "yQNepG_UX1w",
+    "title": "וקטורים #4 - כפל בסקלר ווקטורים מקבילים",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/04-parallel-and-collinear"
+    ],
+    "minutes": 3,
+    "why": "שלוש דקות על כפל בסקלר ועל וקטורים מקבילים."
+  },
+  {
+    "youtubeId": "SbRn4hMk-Hw",
+    "title": "וקטורים - תרגיל בגרות 3 | 5 יחידות מתמטיקה | שאלון 582 (807) | שאלון 572",
+    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/05-segments-intersection"
+    ],
+    "minutes": 12,
+    "why": "תרגיל ברמת בגרות בטרפז: מוצאים את נקודת החיתוך של שני קטעים בעזרת שני מקדמים לא ידועים."
+  },
+  {
+    "youtubeId": "0XJu_WPNEmw",
+    "title": "📐 וקטורים – יחידות ההצגה | הסבר מלא עם דוגמאות | 5 יחידות מתמטיקה | שאלון 572 | הכנה לבגרות",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/05-segments-intersection"
+    ],
+    "minutes": 10,
+    "why": "יחידות ההצגה: מביעים אותו וקטור בשתי דרכים ומשווים מקדמים."
+  },
+  {
+    "youtubeId": "mJZXnZlQGac",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 23- יחידות ההצגה .",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/05-segments-intersection",
+      "vectors/01-geometric-vectors/06-line-meets-plane"
+    ],
+    "minutes": 11,
+    "why": "השוואת מקדמים בתוך גוף: כותבים וקטור אחד בשתי דרכים ובונים מערכת משוואות עם $s$ ו־$t$."
+  },
+  {
+    "youtubeId": "t8g5_4PTVio",
+    "title": "וקטורים #9 - וקטורים שסופם על מישור או בתוך טטראדר",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/06-line-meets-plane"
+    ],
+    "minutes": 7,
+    "why": "סרטון שמוקדש לווקטורים שסופם על מישור או בתוך טטראדר, הרעיון שעליו נשען חיתוך עם מישור."
+  },
+  {
+    "youtubeId": "w4_1dUTfW3o",
+    "title": "וקטורים #14 - תרגיל מסכם הוקטור הגיאומטרי",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/07-combined"
+    ],
+    "minutes": 14,
+    "why": "תרגיל מסכם אחד על כל הווקטור הגאומטרי, מסדרת הווקטורים של רגב."
+  },
+  {
     "youtubeId": "HARcm5Ezp-w",
     "title": "קורס וקטורים-שיעור 1-מהו וקטור ? חיבור וקטורים , ואיך לבטא וקטור בעזרת וקטורים אחרים.",
     "channel": "עובד לב ארי",
@@ -568,16 +1704,19 @@
     "why": "מהו וקטור, חיבור כ\"מסלול\", ואיך מבטאים וקטורים במקבילית בעזרת $\\underline{u}$ ו־$\\underline{v}$."
   },
   {
-    "youtubeId": "fNk_zzaMoSs",
-    "title": "Vectors | Chapter 1, Essence of linear algebra",
-    "channel": "3Blue1Brown",
-    "lang": "en",
+    "youtubeId": "C4PTLh4nWus",
+    "title": "קורס הוקטור הגיאומטרי - מכפלה סקלרית מזה? #וקטור #וקטורים #מתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
     "topic": "vectors",
     "lessons": [
-      "vectors/01-geometric-vectors"
+      "vectors/02-dot-product"
     ],
-    "minutes": 10,
-    "why": "באנגלית: 3Blue1Brown מחברים בין וקטור כחץ לבין וקטור כרשימת מספרים, ומראים מה חיבור וכפל בסקלר עושים."
+    "units": [
+      "vectors/02-dot-product/01-definition-and-angle"
+    ],
+    "minutes": 1,
+    "why": "דקה וחצי על המשמעות: מכפלה סקלרית כמידת ההתאמה בין הכיוונים של שני וקטורים."
   },
   {
     "youtubeId": "wErBaaXJqFQ",
@@ -588,8 +1727,146 @@
     "lessons": [
       "vectors/02-dot-product"
     ],
+    "units": [
+      "vectors/02-dot-product/01-definition-and-angle"
+    ],
     "minutes": 6,
     "why": "אורך וקטור, זווית בין וקטורים והגדרת המכפלה הסקלרית, עם דוגמה מספרית אחת."
+  },
+  {
+    "youtubeId": "X100jpdHO1E",
+    "title": "🚀 מכפלה סקלרית בין וקטורים – מציאת זווית בין וקטורים | הסבר מלא לבגרות 4 ו־5 יחידות מתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/01-definition-and-angle"
+    ],
+    "minutes": 11,
+    "why": "חישוב מכפלה סקלרית ומציאת זווית בין וקטורים, עם תרגול."
+  },
+  {
+    "youtubeId": "FJAO1Fly1lM",
+    "title": "וקטורים #11 - אורך וקטור",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/02-length"
+    ],
+    "minutes": 5,
+    "why": "חמש דקות שמוקדשות לאורך של וקטור, מסדרת הווקטורים של רגב."
+  },
+  {
+    "youtubeId": "LPb6jv1gYOI",
+    "title": "הוכחת וקטורים מאונכים בתיבה | קורס וקטורים 4 יחידות - שיעור 14 | בגרות 472",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/03-perpendicular-vectors"
+    ],
+    "minutes": 7,
+    "why": "תיבה שבסיסה ריבוע: כופלים שני וקטורים, מראים שהתוצאה אפס ומשתמשים בצלעות השוות."
+  },
+  {
+    "youtubeId": "1Cy2ZrYi-UM",
+    "title": "הוקטור הגיאומטרי-פירמידה משולשת-מכפלה של וקטורים ווקטורים מאונכים זה לזה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/03-perpendicular-vectors"
+    ],
+    "minutes": 13,
+    "why": "פירמידה משולשת: מכפלה שאינה תלויה ב־$t$, והוכחה ששני וקטורים מאונכים."
+  },
+  {
+    "youtubeId": "MSDwL8ak2G0",
+    "title": "הוכחה שווקטור מאונך למישור | קורס וקטורים 4 יחידות - שיעור 20 | בגרות 472",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/04-perpendicular-to-plane"
+    ],
+    "minutes": 6,
+    "why": "הכלל בפעולה: וקטור שמאונך לשני וקטורים שונים במישור מאונך לכל המישור."
+  },
+  {
+    "youtubeId": "KXJULchFQO0",
+    "title": "וקטורים #13 - וקטור ניצב למישור",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/04-perpendicular-to-plane"
+    ],
+    "minutes": 15,
+    "why": "רבע שעה שמוקדשת לווקטור ניצב למישור בווקטור הגאומטרי."
+  },
+  {
+    "youtubeId": "Qd5ki2cSzD0",
+    "title": "From Geometry to Vectors (EP 04)｜The Shortest Distance from a Point to a Line",
+    "channel": "Ximo Yang",
+    "lang": "en",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/05-foot-of-perpendicular"
+    ],
+    "minutes": 5,
+    "why": "באנגלית: נקודה זזה על ישר לפי פרמטר, ומכפלה אפס קובעת מתי הקטע הקצר ביותר."
+  },
+  {
+    "youtubeId": "brmfw3KTn8U",
+    "title": "Vector Equation of a Line #6 - The Closest Point On A Line | IB Math AA HL",
+    "channel": "math4son",
+    "lang": "en",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/05-foot-of-perpendicular"
+    ],
+    "minutes": 3,
+    "why": "באנגלית: מציאת עקב האנך מנקודה לישר בשלוש דקות, כולל שלוש טעויות נפוצות."
+  },
+  {
+    "youtubeId": "avlDi0d3RPc",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 37- בעיות במרחב -פירמידה שבסיסה משולש שו\"צ.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/06-combined"
+    ],
+    "minutes": 19,
+    "why": "פירמידה עם פרמטר: משווים שתי זוויות ומקבלים את $t$."
   },
   {
     "youtubeId": "LyGKycYT2v0",
@@ -712,53 +1989,154 @@
     "why": "באנגלית: Khan Academy מפתחת את נוסחת המרחק של נקודה ממישור מתוך הנורמל."
   },
   {
-    "youtubeId": "fWAmEosXyhI",
-    "title": "קורס טריגונומטריה במרחב 5 יח\"ל-שיעור 22-פירמידה ישרה ומשוכללת וזוית בין שני מישורים.",
-    "channel": "עובד לב ארי",
+    "youtubeId": "EmF-Th7R84A",
+    "title": "גיאומטריה אנליטית - משוואת ישר באמצעות נקודה ושיפוע",
+    "channel": "לומדים ברשת",
     "lang": "he",
-    "topic": "space",
+    "topic": "analytic",
     "lessons": [
-      "space/01-angles-in-solids"
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 5,
+    "why": "מציאת משוואת ישר משיפוע ונקודה בשלבים קבועים, כולל משוואת גובה במשולש."
+  },
+  {
+    "youtubeId": "GhLdRaQ6R08",
+    "title": "גיאומטריה אנליטית - ישרים מאונכים במשולש",
+    "channel": "לומדים ברשת",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
     ],
     "minutes": 12,
-    "why": "פירמידה משולשת משוכללת: איפה בדיוק נמצאת הזווית בין פאה צדדית לבסיס ואיך מחשבים אותה."
+    "why": "ישרים מאונכים במשולש: משוואות של גבהים ושל אנך אמצעי."
   },
   {
-    "youtubeId": "C5RcalCFdKs",
-    "title": "קורס טריגונומטריה במרחב-5 יחידות-שיעור 12-מנסרה ישרה-זוית בין שני מישורים ושטח מעטפת.",
+    "youtubeId": "kTQDmiRhV6U",
+    "title": "גיאומטריה אנליטית | משוואת הישר | משולש: אנך אמצעי והוכחת זווית ישרה",
+    "channel": "שיעורטונים מתמטיים",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 11,
+    "why": "שאלת בגרות (שאלון 803): משוואת אנך אמצעי והוכחה שזווית במשולש ישרה."
+  },
+  {
+    "youtubeId": "SXAbtg8j93E",
+    "title": "מרחק נקודה מישר #אנליטית #582 #מתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/02-point-line-distance"
+    ],
+    "minutes": 9,
+    "why": "הסבר הנוסחה, חישוב מרחק, וגם הכיוון ההפוך: מציאת נקודה לפי מרחק נתון."
+  },
+  {
+    "youtubeId": "rKEolyf5NP4",
+    "title": "גיאומטריה אנליטית מרחק בין ישרים מקבילים #אנליטית #גיאומטריהאנליטית #חמשיחל",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/02-point-line-distance"
+    ],
+    "minutes": 10,
+    "why": "מרחק בין ישרים מקבילים: ההיגיון שבנוסחה, מתי משתמשים בה ושני תרגילים."
+  },
+  {
+    "youtubeId": "TT8F_lSgPro",
+    "title": "גיאומטריה אנליטית 5 יחידות-מציאת משוואת מעגל ע\"י מרחק נקודה מישר",
     "channel": "עובד לב ארי",
     "lang": "he",
-    "topic": "space",
+    "topic": "analytic",
     "lessons": [
-      "space/01-angles-in-solids",
-      "space/02-areas-and-volumes"
+      "analytic/01-line-and-circle"
     ],
-    "minutes": 18,
-    "why": "מנסרה משולשת ישרה: בחירת נקודה נוחה על ישר החיתוך, זווית בין מישורים וחישוב שטח המעטפת."
+    "units": [
+      "analytic/01-line-and-circle/02-point-line-distance"
+    ],
+    "minutes": 8,
+    "why": "מאורך מיתר אל משוואת המעגל: מרחק המרכז מהישר ומשפט פיתגורס."
   },
   {
-    "youtubeId": "nkZHn9YYVFc",
-    "title": "הנדסת המרחב - תרגיל בגרות 5 - מנסרה | 5 יחידות מתמטיקה | שאלון 582 (807) | שאלון 572",
-    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "youtubeId": "DtGJuwA_0gM",
+    "title": "גיאומטריה אנליטית 5 יח\"ל למתחילים-מרתון המעגל תרגול 1-משוואת מעגל שאינה מסודרת.",
+    "channel": "עובד לב ארי",
     "lang": "he",
-    "topic": "space",
+    "topic": "analytic",
     "lessons": [
-      "space/02-areas-and-volumes"
+      "analytic/01-line-and-circle"
     ],
-    "minutes": 13,
-    "why": "מנסרה משולשת משוכללת עם פרמטרים: מוצאים גובה מתוך זווית נתונה, ואז נפח, שטח פנים ויחס שטחים."
+    "units": [
+      "analytic/01-line-and-circle/03-circle-equation"
+    ],
+    "minutes": 4,
+    "why": "השלמה לריבוע פעם ב־$x$ ופעם ב־$y$, עד שרואים מרכז ורדיוס, בארבע דקות."
   },
   {
-    "youtubeId": "L8u5zt9DD8U",
-    "title": "הוכחה לנוסחת הנפח של פירמידה",
-    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
-    "lang": "he",
-    "topic": "space",
+    "youtubeId": "JbEfcJyOd2Y",
+    "title": "How to find the center and radius of a circle in standard form",
+    "channel": "Brian McLogan",
+    "lang": "en",
+    "topic": "analytic",
     "lessons": [
-      "space/02-areas-and-volumes"
+      "analytic/01-line-and-circle"
     ],
-    "minutes": 14,
-    "why": "למי ששואל מאיפה השליש: סרטון שמוקדש להוכחת נוסחת הנפח של פירמידה."
+    "units": [
+      "analytic/01-line-and-circle/03-circle-equation"
+    ],
+    "minutes": 5,
+    "why": "באנגלית: מורה בכיתה מעביר משוואה פתוחה לצורה עם מרכז ורדיוס, צעד אחר צעד."
+  },
+  {
+    "youtubeId": "yPokDH0FbGc",
+    "title": "גיאומטריה אנליטית | מעגל: משוואת המשיק לנקודה על המעגל",
+    "channel": "שיעורטונים מתמטיים",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/04-tangent-at-point"
+    ],
+    "minutes": 6,
+    "why": "משיק בנקודה שעל המעגל: שיפוע הרדיוס, שיפוע הופכי ונגדי, ומשוואת הישר."
+  },
+  {
+    "youtubeId": "xq6DiSuzi3c",
+    "title": "ישרים ומעגלים - משוואת משיק למעגל",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/04-tangent-at-point"
+    ],
+    "minutes": 5,
+    "why": "חמש דקות על משוואת משיק למעגל, מקורס ההכנה של הטכניון."
   },
   {
     "youtubeId": "Nn6DLAM6E5E",
@@ -769,8 +2147,131 @@
     "lessons": [
       "analytic/01-line-and-circle"
     ],
+    "units": [
+      "analytic/01-line-and-circle/05-tangent-from-point"
+    ],
     "minutes": 10,
     "why": "דרכים יעילות למצוא משוואת משיק למעגל, כולל שימוש במרחק נקודה מישר."
+  },
+  {
+    "youtubeId": "F4IoRTcB1jE",
+    "title": "פתרון בוחן 3- שאלון 582-איך לבטא אורך של משיק למעגל.חשוב!!",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/05-tangent-from-point"
+    ],
+    "minutes": 5,
+    "why": "אורך המשיק מנקודה חיצונית בלי למצוא את נקודת ההשקה: רדיוס, מרחק מהמרכז ופיתגורס."
+  },
+  {
+    "youtubeId": "qZyiAHkhC9w",
+    "title": "✏️גיאומטריה אנליטית 5 יחידות | שני משיקים למעגל שמאונכים זה לזה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/05-tangent-from-point"
+    ],
+    "minutes": 7,
+    "why": "שני משיקים מאונכים מנקודה חיצונית: השלמה לריבוע, מרחקים ואורך המשיק."
+  },
+  {
+    "youtubeId": "9-2CEuAdNDs",
+    "title": "מצבים הדדיים של 2 מעגלים ומה אפשר לומר על קטע המרכזים",
+    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/06-two-circles"
+    ],
+    "minutes": 2,
+    "why": "שתי דקות על כל המצבים ההדדיים של שני מעגלים, לפי סכום הרדיוסים והפרשם."
+  },
+  {
+    "youtubeId": "sWHF3ViOFKE",
+    "title": "Common chord of 2 circles | ZJ learning | Circles#13",
+    "channel": "ZJ learning",
+    "lang": "en",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/06-two-circles"
+    ],
+    "minutes": 6,
+    "why": "באנגלית: מחסרים משוואת מעגל ממשוואת מעגל ומקבלים את משוואת המיתר המשותף."
+  },
+  {
+    "youtubeId": "e0EM4smA91Q",
+    "title": "גיאומטריה אנליטית 4-5 יחידות-מציאת משוואת מעגל המשיק לציר ה- X",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/07-circle-from-conditions"
+    ],
+    "minutes": 7,
+    "why": "מעגל שמשיק לציר $x$ ועובר בנקודה נתונה: מתרגמים את ההשקה לתנאי על המרכז."
+  },
+  {
+    "youtubeId": "i4nOm2OP2z8",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 13-מציאת משוואת מעגל ע\"פ משוואת משיק.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/07-circle-from-conditions"
+    ],
+    "minutes": 11,
+    "why": "מרכז על ישר נתון, השקה לישר ונקודה על המעגל: מביעים הכול בנעלם אחד ומקבלים שני מעגלים."
+  },
+  {
+    "youtubeId": "4yCyWCGKiYY",
+    "title": "Equation of a Circle Through Three Points",
+    "channel": "turksvids",
+    "lang": "en",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/07-circle-from-conditions"
+    ],
+    "minutes": 7,
+    "why": "באנגלית: מעגל דרך שלוש נקודות, בעזרת חיתוך של אנכים אמצעיים."
+  },
+  {
+    "youtubeId": "x7lBGAOTiC4",
+    "title": "🎓גיאומטריה אנליטית 5 יחידות-מעגל למתחילים.נמצא משוואות שני מעגלים ומשיקים משותפים למעגלים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/08-combined"
+    ],
+    "minutes": 9,
+    "why": "שאלה בכמה סעיפים: משוואות של שני מעגלים, סרטוט ומשיק משותף."
   },
   {
     "youtubeId": "Ggz3d-Fonik",
@@ -786,6 +2287,36 @@
     "why": "פתרון בגרות 572 קיץ 2026 מועד א: משיק לפרבולה, מעגל שמשיק לציר $y$ ולישר, ומקום גאומטרי לסיום."
   },
   {
+    "youtubeId": "5zrB9itobQM",
+    "title": "✏️כל מה צריך לדעת על פרבולה קנונית-5 יחידות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/01-definition"
+    ],
+    "minutes": 3,
+    "why": "סיכום של שלוש דקות: הפרמטר $p$, המוקד, המדריך וההגדרה; בסוף גם משוואת המשיק."
+  },
+  {
+    "youtubeId": "60kYc4idHCY",
+    "title": "הוכחה לנוסחת פרבולה קנונית #אנליטית #בגרות #הוכחה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/01-definition"
+    ],
+    "minutes": 2,
+    "why": "הוכחה קצרה: מההגדרה של פרבולה כמקום גאומטרי אל המשוואה."
+  },
+  {
     "youtubeId": "rJZvR6cJwIM",
     "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 1",
     "channel": "עובד לב ארי",
@@ -794,8 +2325,177 @@
     "lessons": [
       "analytic/02-parabola"
     ],
+    "units": [
+      "analytic/02-parabola/01-definition"
+    ],
     "minutes": 9,
     "why": "המשוואה $y^2=2px$, המוקד, המדריך וההגדרה של פרבולה לפי מרחקים שווים."
+  },
+  {
+    "youtubeId": "3mdrAe4vv_k",
+    "title": "גיאומטריה אנליטית 5 יחידות-פרבולה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/02-find-p"
+    ],
+    "minutes": 10,
+    "why": "נקודה על הפרבולה ומרחקה מהמוקד: עוברים למרחק מהמדריך ומקבלים שתי פרבולות מתאימות."
+  },
+  {
+    "youtubeId": "WQtiz5N8OeI",
+    "title": "גיאומטריה אנליטית 5 יחידות-הפרבולה-מציאת משוואת פרבולה על ידי מיתר של הפרבולה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/02-find-p",
+      "analytic/02-parabola/04-parabola-and-line"
+    ],
+    "minutes": 8,
+    "why": "מיתר שעובר במוקד ואמצעו נתון: מביעים את השיפוע בעזרת $p$ ומוצאים את הפרבולה."
+  },
+  {
+    "youtubeId": "hjAIiiPYEH0",
+    "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 6-משוואת המשיק לפרבולה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/03-tangent-at-point"
+    ],
+    "minutes": 12,
+    "why": "משוואת המשיק בשלוש דוגמאות: מנקודה, משיפוע נתון, ומקרה הקצה של הקודקוד."
+  },
+  {
+    "youtubeId": "qolHidA10rQ",
+    "title": "גיאומטריה אנליטית #20 - תרגול המשיק לפרבולה",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/03-tangent-at-point"
+    ],
+    "minutes": 11,
+    "why": "תרגול שמוקדש למשיק לפרבולה, מסדרת הגאומטריה האנליטית של רגב."
+  },
+  {
+    "youtubeId": "wy533vH0Mcw",
+    "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 5",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/04-parabola-and-line"
+    ],
+    "minutes": 14,
+    "why": "ישר שחותך פרבולה, ומרחק מהמוקד שמחושב דרך המדריך במקום בנוסחת מרחק."
+  },
+  {
+    "youtubeId": "_ME-WCwOsrQ",
+    "title": "גיאומטריה אנליטית 5 יחידות-פרבולה ומעגל,משוואת משיק למעגל ולפרבולה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/05-parabola-and-circle"
+    ],
+    "minutes": 10,
+    "why": "פרבולה שנוגעת במעגל נתון: הרדיוס מאונך למשיק, ומכאן משוואת הפרבולה ונקודות המגע."
+  },
+  {
+    "youtubeId": "J4OTvswKOK4",
+    "title": "גיאומטריה אנליטית #22 - תרגול פרבולה ומעגל",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/05-parabola-and-circle"
+    ],
+    "minutes": 6,
+    "why": "תרגיל קצר שמוקדש לפרבולה ומעגל יחד."
+  },
+  {
+    "youtubeId": "ge80Z-tpt_Q",
+    "title": "פתרון בגרות 572 (35572) קיץ מועד א 2026 שאלה 1 – פרבולה, משיק ומעגל",
+    "channel": "פשוט להצליח במתמטיקה ",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/06-combined"
+    ],
+    "minutes": 10,
+    "why": "פתרון בגרות 572 קיץ 2026 מועד א צעד אחר צעד: משיק לפרבולה, מעגל ומקום גאומטרי."
+  },
+  {
+    "youtubeId": "4AlM5wInETk",
+    "title": "🎓 בגרות 572 קיץ 2026 מועד ב - שאלה 1 - פרבולה ומעגל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/06-combined"
+    ],
+    "minutes": 20,
+    "why": "פתרון בגרות 572 קיץ 2026 מועד ב: ישר, משיק ומעגל עם פרמטר, ושתי דרכים לסעיף האחרון."
+  },
+  {
+    "youtubeId": "0maahsJQOJE",
+    "title": "Ellipse (string and optical properties)",
+    "channel": "Ms. Edge",
+    "lang": "en",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/01-definition"
+    ],
+    "minutes": 2,
+    "why": "באנגלית: משרטטים אליפסה בעזרת חוט ושתי נעיצות, ורואים למה סכום המרחקים קבוע."
+  },
+  {
+    "youtubeId": "32_qQcuNLvM",
+    "title": "Ellipses Explained: The String Trick, Foci & a Solved Example!",
+    "channel": "Renee's Math Classroom - Calculus & Algebra",
+    "lang": "en",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/01-definition"
+    ],
+    "minutes": 5,
+    "why": "באנגלית: ההגדרה דרך תרגיל החוט, ואחריה קריאת מוקדים, קודקודים וצירים מהמשוואה."
   },
   {
     "youtubeId": "JaTWYG5Q16c",
@@ -806,8 +2506,161 @@
     "lessons": [
       "analytic/03-ellipse"
     ],
+    "units": [
+      "analytic/03-ellipse/02-canonical-equation"
+    ],
     "minutes": 19,
     "why": "קודקודים, צירים ומוקדים, הקשר בין $a, b, c$, ומציאת משוואת אליפסה מתוך נתונים."
+  },
+  {
+    "youtubeId": "s1_uJKYp3dg",
+    "title": "משוואת אליפסה - המוקדים",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/02-canonical-equation"
+    ],
+    "minutes": 5,
+    "why": "חמש דקות מקורס ההכנה של הטכניון שמוקדשות למוקדים במשוואת האליפסה."
+  },
+  {
+    "youtubeId": "tcjTryAyig0",
+    "title": "גיאומטריה אנליטית-קורס אליפסה קנונית-שיעור 7-אליפסה שצירה הארוך על ציר Y.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/02-canonical-equation"
+    ],
+    "minutes": 11,
+    "why": "אליפסה שצירה הארוך על ציר $y$: מה משתנה בקשר בין $a,b,c$ ואיפה המוקדים."
+  },
+  {
+    "youtubeId": "oQqac9THMwg",
+    "title": "גיאומטריה אנליטית-קורס אליפסה קנונית-שיעור 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/03-find-equation"
+    ],
+    "minutes": 7,
+    "why": "שני תרגילים קצרים: משוואת אליפסה מאורכי הצירים, ומהציר הגדול יחד עם מרחק המוקדים."
+  },
+  {
+    "youtubeId": "w9Y7QpOwP-Q",
+    "title": "מציאת משוואה של אליפסה - דוגמה",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/03-find-equation"
+    ],
+    "minutes": 2,
+    "why": "דוגמה אחת של שתי דקות למציאת משוואת אליפסה, מקורס ההכנה של הטכניון."
+  },
+  {
+    "youtubeId": "_DoF2fHo_NU",
+    "title": "גיאומטריה אנליטית-קורס אליפסה קנונית-שיעור 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/03-find-equation"
+    ],
+    "minutes": 19,
+    "why": "המוקד מחלק את הציר הגדול ביחס נתון: מביעים את $c$ בעזרת $a$ ומציבים נקודה."
+  },
+  {
+    "youtubeId": "5TPPH1Zbouw",
+    "title": "גיאומטריה אנליטית-קורס אליפסה קנונית-שיעור 5",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/04-focal-triangle"
+    ],
+    "minutes": 8,
+    "why": "מאילו נקודות על האליפסה רואים את קטע המוקדים בזווית ישרה."
+  },
+  {
+    "youtubeId": "f0stc6luZ90",
+    "title": "גיאומטריה אנליטית-קורס אליפסה קנונית-שיעור 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/04-focal-triangle"
+    ],
+    "minutes": 15,
+    "why": "נקודה שמרחקה ממוקד אחד כפול ממרחקה מהשני: משתמשים בסכום המרחקים הקבוע."
+  },
+  {
+    "youtubeId": "qtwWxdfkJyg",
+    "title": "✏️גיאומטריה אנליטית 5 יחידות-אליפסה-סעיף חשיבה שניתן למצא בכל שאלה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/04-focal-triangle"
+    ],
+    "minutes": 8,
+    "why": "מרובע שנוצר משני המוקדים ושתי נקודות: למה היקפו קבוע ומתי שטחו מקסימלי."
+  },
+  {
+    "youtubeId": "__f2ING2zbs",
+    "title": "הנדסה אנליטית - תרגיל בגרות 29 - אליפסה | 5 יחידות מתמטיקה | שאלון 582 (807) | שאלון 572",
+    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/05-stretch-and-shift"
+    ],
+    "minutes": 15,
+    "why": "תרגיל ברמת בגרות: משוואה, היקף ושטח של משולש המוקדים, ובסוף אליפסה חדשה ממתיחה לאורך ציר $y$."
+  },
+  {
+    "youtubeId": "_JrQF8Rkaio",
+    "title": "Ellipse standard equation from graph | Precalculus | High School Math | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/05-stretch-and-shift"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: Khan Academy קוראת מהגרף משוואה של אליפסה שמרכזה אינו בראשית."
   },
   {
     "youtubeId": "N1kBwSuiw1Q",
@@ -818,8 +2671,41 @@
     "lessons": [
       "analytic/03-ellipse"
     ],
+    "units": [
+      "analytic/03-ellipse/06-combined"
+    ],
     "minutes": 20,
     "why": "פתרון בגרות 572 חורף 2026: משוואת אליפסה ממוקד ונקודה, מקום גאומטרי של אמצע קטע ומעגל משיק."
+  },
+  {
+    "youtubeId": "-Ks35wIS7Wo",
+    "title": "✏️פתרון בגרות 572 קיץ 2025 מועד א שאלה 1-גיאומטריה אנליטית,מעגל,אליפסה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/06-combined"
+    ],
+    "minutes": 23,
+    "why": "פתרון בגרות 572 קיץ 2025 מועד א: מעגל ואליפסה יחד, כולל שימוש בסכום המרחקים מהמוקדים."
+  },
+  {
+    "youtubeId": "952j3TLThxE",
+    "title": "גיאומטריה אנליטית-קורס אליפסה קנונית-שיעור 9-מעגל וריבוע חסומים באליפסה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/06-combined"
+    ],
+    "minutes": 11,
+    "why": "אליפסה עם מעגל וריבוע חסומים בה: נקודות המפגש נותנות את $a$ ואת $b$."
   },
   {
     "youtubeId": "MYfvi0P2Usg",
@@ -883,6 +2769,432 @@
     "why": "פתרון בגרות קיץ 2020 מועד א: מעגל שמשיק לשני ישרים ומקומות גאומטריים שנובעים ממנו."
   },
   {
+    "youtubeId": "2TXI4rKY9lc",
+    "title": "קורס טריגונומטריה במרחב-5 יחידות-שיעור 1-זוית בין ישר למישור.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/01-line-and-base"
+    ],
+    "minutes": 7,
+    "why": "כלל פשוט לאיתור הזווית בין ישר למישור: יורדים באנך, סוגרים משולש ומחשבים את ההיטל."
+  },
+  {
+    "youtubeId": "IIel1rB5r9Q",
+    "title": "קורס טריגונומטריה במרחב 4 יחידות-שיעור 8-תיבה שבסיסה מלבן.זוית בין ישר ובין פאה צדדית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/02-line-and-side-face"
+    ],
+    "minutes": 9,
+    "why": "תיבה שבסיסה מלבן: מזהים ומחשבים את הזווית בין אלכסון לפאה צדדית, המקרה שקשה יותר לראות."
+  },
+  {
+    "youtubeId": "L40xicdIwy4",
+    "title": "קורס טריגונומטריה במרחב-5 יחידות-שיעור 14-מנסרה-זוית בין ישר למישור שוב נפגוש את משפט \"שלושת האנכים\"",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/02-line-and-side-face"
+    ],
+    "minutes": 11,
+    "why": "מנסרה ישרה: זווית בין אלכסון לפאה צדדית, עם נימוק מלא במשפט שלושת האנכים."
+  },
+  {
+    "youtubeId": "vJUdNsQ7q-4",
+    "title": "קורס טריגונומטריה במרחב-5 יחידות-שיעור 4-משפט שלושת האנכים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/03-three-perpendiculars"
+    ],
+    "minutes": 6,
+    "why": "המשפט בשפה פשוטה, עם משופע והיטל, ושאלת הוכחה אחת שמשתמשת בו."
+  },
+  {
+    "youtubeId": "mno8p4g_iBQ",
+    "title": "צורות במרחב - משפט שלושת האנכים #טריגובמרחב #וקטורים #בגרות",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/03-three-perpendiculars"
+    ],
+    "minutes": 4,
+    "why": "ארבע דקות על ההיגיון שמאחורי משפט שלושת האנכים."
+  },
+  {
+    "youtubeId": "4jrHB-ZQiEQ",
+    "title": "קורס טריגונומטריה במרחב-5 יחידות-שיעור 13-מנסרה-זוית בין שני ישרים ושוב נפגוש את משפט \"שלושת האנכים\"",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids",
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/01-angles-in-solids/03-three-perpendiculars",
+      "space/02-areas-and-volumes/04-from-angle-to-volume"
+    ],
+    "minutes": 9,
+    "why": "מנסרה עם זווית נתונה בין שני ישרים: מוכיחים שהמשולש ישר זווית, ומשם מגיעים לגובה ולנפח."
+  },
+  {
+    "youtubeId": "fWAmEosXyhI",
+    "title": "קורס טריגונומטריה במרחב 5 יח\"ל-שיעור 22-פירמידה ישרה ומשוכללת וזוית בין שני מישורים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/04-angle-between-planes"
+    ],
+    "minutes": 12,
+    "why": "פירמידה משולשת משוכללת: איפה בדיוק נמצאת הזווית בין פאה צדדית לבסיס ואיך מחשבים אותה."
+  },
+  {
+    "youtubeId": "zDADrP7g3-M",
+    "title": "תרגול זווית בין פאה צדדית לבסיס: האתגר 5",
+    "channel": "מטח המרכז לטכנולוגיה חינוכית",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/04-angle-between-planes"
+    ],
+    "minutes": 8,
+    "why": "האתגר 5: פירמידה משולשת משוכללת, והוכחת קשר בין הזווית שבין פאה לבסיס לבין זווית הראש."
+  },
+  {
+    "youtubeId": "C5RcalCFdKs",
+    "title": "קורס טריגונומטריה במרחב-5 יחידות-שיעור 12-מנסרה ישרה-זוית בין שני מישורים ושטח מעטפת.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids",
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/01-angles-in-solids/04-angle-between-planes"
+    ],
+    "minutes": 18,
+    "why": "מנסרה משולשת ישרה: בחירת נקודה נוחה על ישר החיתוך, זווית בין מישורים וחישוב שטח המעטפת."
+  },
+  {
+    "youtubeId": "4iqGXDtPUYg",
+    "title": "קורס טריגונומטריה במרחב 4 יחידות-שיעור 11-פירמידה ישרה שבסיסה ריבוע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/05-foot-of-height"
+    ],
+    "minutes": 8,
+    "why": "לאן יורד הגובה בפירמידה ישרה ולמה, ואיך משתמשים בזה כדי למצוא זווית בין מקצוע לבסיס."
+  },
+  {
+    "youtubeId": "reA0VRPdQiI",
+    "title": "הנדסת המרחב - תרגיל בגרות 12 - פירמידה | 5 יחידות מתמטיקה | שאלון 582 (807) | שאלון 572",
+    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/05-foot-of-height"
+    ],
+    "minutes": 14,
+    "why": "תרגיל ברמת בגרות: הוכחה שהגובה יורד למרכז המעגל החוסם, ואז הבעת הנפח בפרמטרים."
+  },
+  {
+    "youtubeId": "tHyNUZzj0Fc",
+    "title": "הנדסת המרחב - תרגיל בגרות 10 - פירמידה | 5 יחידות מתמטיקה | שאלון 582 (807) | שאלון 572",
+    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/06-exam-angles"
+    ],
+    "minutes": 17,
+    "why": "פירמידה משולשת עם אורכים נתונים: זווית בין מקצוע לבסיס, נפח וזווית בין שתי פאות."
+  },
+  {
+    "youtubeId": "Ib1r7q5DoO8",
+    "title": "הנדסת המרחב - תרגיל בגרות 11 - פירמידה | 5 יחידות מתמטיקה | שאלון 582 (807) | שאלון 572",
+    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids",
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/01-angles-in-solids/06-exam-angles",
+      "space/02-areas-and-volumes/05-letters-and-angles"
+    ],
+    "minutes": 22,
+    "why": "פירמידה מרובעת ישרה: מביעים זווית בין מישורים ונפח בעזרת $a$ ו־$\\alpha$."
+  },
+  {
+    "youtubeId": "UyvA27jtGKE",
+    "title": "מנסרה משולשת ישרה - שטח פנים ונפח (הסבר ויזואלי)",
+    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/01-prism"
+    ],
+    "minutes": 5,
+    "why": "הסבר תלת־ממדי ברמת חטיבה: פריסה של מנסרה משולשת, ולמה הנפח הוא שטח הבסיס כפול הגובה."
+  },
+  {
+    "youtubeId": "nkZHn9YYVFc",
+    "title": "הנדסת המרחב - תרגיל בגרות 5 - מנסרה | 5 יחידות מתמטיקה | שאלון 582 (807) | שאלון 572",
+    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/01-prism",
+      "space/02-areas-and-volumes/08-exam-volumes"
+    ],
+    "minutes": 13,
+    "why": "מנסרה משולשת משוכללת עם פרמטרים: מוצאים גובה מתוך זווית נתונה, ואז נפח, שטח פנים ויחס שטחים."
+  },
+  {
+    "youtubeId": "L8u5zt9DD8U",
+    "title": "הוכחה לנוסחת הנפח של פירמידה",
+    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/02-pyramid"
+    ],
+    "minutes": 14,
+    "why": "למי ששואל מאיפה השליש: סרטון שמוקדש להוכחת נוסחת הנפח של פירמידה."
+  },
+  {
+    "youtubeId": "fD52yzLF8DA",
+    "title": "Volume of pyramids intuition | Solid geometry | High school geometry | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/02-pyramid"
+    ],
+    "minutes": 8,
+    "why": "באנגלית: Khan Academy חותכת תיבה לפירמידות ומראה מאיפה מגיע השליש בנוסחת הנפח."
+  },
+  {
+    "youtubeId": "nPfKRv-sYtI",
+    "title": "טריגונומטריה במרחב- 4יחידות-פירמידה ישרה שבסיסה משולש שווה שוקיים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/03-trig-in-the-base"
+    ],
+    "minutes": 12,
+    "why": "פירמידה שבסיסה משולש שווה שוקיים: רדיוס המעגל החוסם במשפט הסינוסים, ומשם הגובה."
+  },
+  {
+    "youtubeId": "IPSWu6VuUOw",
+    "title": "קורס טריגונומטריה במרחב 4 יחידות-שיעור 12-פירמידה ישרה שבסיסה ריבוע.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/04-from-angle-to-volume"
+    ],
+    "minutes": 6,
+    "why": "פירמידה ישרה שבסיסה ריבוע: מהזווית שבין מקצוע לבסיס אל הגובה, ומשם אל הנפח."
+  },
+  {
+    "youtubeId": "fuT6qbFbJO8",
+    "title": "קורס טריגונומטריה במרחב-5 יחידות-שיעור 9-שימוש בזהויות טריגונומטריות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/05-letters-and-angles"
+    ],
+    "minutes": 15,
+    "why": "תיבה ריבועית עם זווית $\\alpha$: מביעים גובה ונפח באותיות ומפשטים בעזרת זהויות."
+  },
+  {
+    "youtubeId": "OqA-U6OqDEE",
+    "title": "טריגונומטריה במרחב-פירמידה ישרה שבסיסה ריבוע-הבעה עם פרמטרים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/05-letters-and-angles"
+    ],
+    "minutes": 22,
+    "why": "פירמידה שכל מקצועותיה $a$: מביעים זוויות, שטח פנים ונפח בעזרת $a$."
+  },
+  {
+    "youtubeId": "1Y5_J6U87Ew",
+    "title": "Volume of a frustum  | GCSE Maths | Mr Mathematics",
+    "channel": "Jonathan Robinson",
+    "lang": "en",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/07-similar-solids"
+    ],
+    "minutes": 2,
+    "why": "באנגלית: שתי דקות על נפח של פירמידה קטומה, כהפרש בין פירמידה גדולה לפירמידה הדומה לה שנחתכה."
+  },
+  {
+    "youtubeId": "MzemGwUfJ0g",
+    "title": "geo 11.7 - volumes of similar solids #1",
+    "channel": "RUSSELL CHAPPELL",
+    "lang": "en",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/07-similar-solids"
+    ],
+    "minutes": 6,
+    "why": "באנגלית: למה יחס הנפחים של גופים דומים הוא יחס הדמיון בשלישית, על שתי מנסרות משולשות."
+  },
+  {
+    "youtubeId": "02FW8F3viB0",
+    "title": "הנדסת המרחב - תרגיל בגרות 7 - פירמידה | 5 יחידות מתמטיקה | שאלון 582 (807) | שאלון 572",
+    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/08-exam-volumes"
+    ],
+    "minutes": 18,
+    "why": "מישור שמחלק פירמידה לשני גופים שווי נפח: מוצאים את הזווית שלו עם הבסיס, ואורך מתוך שטח פנים."
+  },
+  {
+    "youtubeId": "R0tkVfHPm4g",
+    "title": "פוקנציות מעריכיות #4 - משוואות ריבועיות",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/01-equations"
+    ],
+    "minutes": 4,
+    "why": "ארבע דקות שמוקדשות למשוואות מעריכיות שהן משוואות ריבועיות."
+  },
+  {
+    "youtubeId": "b_TIujg4tDw",
+    "title": "פוקנציות מעריכיות #5 - משוואות הנפתרות על-ידי הוצאת גורם משותף",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/01-equations"
+    ],
+    "minutes": 4,
+    "why": "משוואות מעריכיות שנפתרות בהוצאת גורם משותף."
+  },
+  {
+    "youtubeId": "k58_c8ETQnI",
+    "title": "4 5 solving exponential equations with quadratic form",
+    "channel": "Keith Hubbard",
+    "lang": "en",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/01-equations"
+    ],
+    "minutes": 3,
+    "why": "באנגלית: שלוש דקות על משוואה עם $4^{2x}$ ו־$4^x$ שהופכת לריבועית, ולמה פוסלים פתרון שלילי."
+  },
+  {
+    "youtubeId": "fqYds-feWcw",
+    "title": "Exponential functions differentiation | Advanced derivatives | AP Calculus AB | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/02-derivative"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: Khan Academy גוזרת פונקציה שבה הבסיס אינו $e$ והמעריך הוא ביטוי, בעזרת כלל השרשרת."
+  },
+  {
     "youtubeId": "EZNxIOhky2Q",
     "title": "שיעור 3-פונקציה מעריכית-גזירה של פונקציה מעריכית",
     "channel": "עובד לב ארי",
@@ -891,20 +3203,103 @@
     "lessons": [
       "exp-log/01-exponential"
     ],
+    "units": [
+      "exp-log/01-exponential/02-derivative"
+    ],
     "minutes": 16,
     "why": "גזירת $e^{f(x)}$, מכפלה ומנה, ולמה $e^x$ לא משפיע על סימן הנגזרת."
   },
   {
-    "youtubeId": "m2MIpDrF7Es",
-    "title": "What's so special about Euler's number e? | Chapter 5, Essence of calculus",
-    "channel": "3Blue1Brown",
-    "lang": "en",
+    "youtubeId": "i-HvCUcog5I",
+    "title": "פונקציה מעריכית 5 יחידות- מציאת נקודות השקה על פונקציה מעריכית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
     "topic": "exp-log",
     "lessons": [
       "exp-log/01-exponential"
     ],
-    "minutes": 14,
-    "why": "באנגלית: 3Blue1Brown מסבירים למה $e$ הוא הבסיס המיוחד שבו הנגזרת שווה לפונקציה."
+    "units": [
+      "exp-log/01-exponential/03-tangent"
+    ],
+    "minutes": 7,
+    "why": "משיק לפונקציה מעריכית שעובר בנקודה נתונה על ציר $x$ ולא בנקודת ההשקה."
+  },
+  {
+    "youtubeId": "GY6I9sp81DA",
+    "title": "582 (807) - חשבון דיפרנציאלי - חקירת פונקציה מעריכית E - משוואת משיק",
+    "channel": "מתמטיקס",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/03-tangent"
+    ],
+    "minutes": 4,
+    "why": "סרטון קצר שמוקדש למשוואת משיק בפונקציה מעריכית, ברמת שאלון 582."
+  },
+  {
+    "youtubeId": "jsNF3r1aVdg",
+    "title": "✏️חקירת פונקיה מעריכית 5 יחידות | מציאת פרמטר בתחילת שאלה.|",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential",
+      "exp-log/06-optimization"
+    ],
+    "units": [
+      "exp-log/01-exponential/04-combined",
+      "exp-log/06-optimization/03-combined"
+    ],
+    "minutes": 9,
+    "why": "מוצאים פרמטר מתוך שטח המשולש שהמשיק יוצר עם הצירים; החלק של משיק ומשולש חוזר גם בבעיות קיצון."
+  },
+  {
+    "youtubeId": "zHE2z1ul9OA",
+    "title": "מציאת פרמטר בתחילת שאלה.פונקציה מעריכית 5 יחידות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/04-combined"
+    ],
+    "minutes": 4,
+    "why": "פונקציה מעריכית שהמעריך שלה הוא פונקציה עם פרמטר: מוצאים את הפרמטר מנקודת חיתוך של הנגזרות."
+  },
+  {
+    "youtubeId": "uSkzjVvbfOo",
+    "title": "הגדרת הלוגריתם: תחום ההגדרה  ",
+    "channel": "Lior Rabi (ליאור רבי)",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/01-domain"
+    ],
+    "minutes": 2,
+    "why": "שתי דקות: למה הביטוי שבתוך הלוגריתם חייב להיות חיובי, ואיך זה נובע מההגדרה."
+  },
+  {
+    "youtubeId": "JJRVfYnjlpk",
+    "title": "פונקציות לוגריתמיות #1 - הגדרת הלוגריתם",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/01-domain"
+    ],
+    "minutes": 7,
+    "why": "סרטון שמוקדש להגדרת הלוגריתם, הפתיחה של סדרת הלוגריתמים של רגב."
   },
   {
     "youtubeId": "w81z4ng-Hfw",
@@ -915,8 +3310,86 @@
     "lessons": [
       "exp-log/02-logarithmic"
     ],
+    "units": [
+      "exp-log/02-logarithmic/01-domain"
+    ],
     "minutes": 22,
     "why": "תחום הגדרה של פונקציות $\\ln$ דרך אי־שוויונים: לינאריים, ריבועיים ועם מנה."
+  },
+  {
+    "youtubeId": "4WMlqJILubc",
+    "title": "חוקי LAN ( לוג בבסיס e ) שצריך בחקירת פונקציית לן.נוסחאות ה- Ln",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 4,
+    "why": "כל חוקי ה־$\\ln$ בארבע דקות: חזקה, מכפלה, מנה והמרת בסיס."
+  },
+  {
+    "youtubeId": "FinGRooDazU",
+    "title": "פתרון משוואות לוגריתמיות 5 יחידות שיעור 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 3,
+    "why": "משוואות לוגריתמיות מהגדרת הלוג ועד משוואה ריבועית, ולמה חייבים לבדוק מול תחום ההגדרה."
+  },
+  {
+    "youtubeId": "YdfS74EYbJ4",
+    "title": "פתרון משוואות לן ( lan) בסיסיות #לוגריתמים #אלגברה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 6,
+    "why": "משוואות $\\ln$ בסיסיות: הגדרה, איחוד בעזרת החוקים ושלושה תרגילים."
+  },
+  {
+    "youtubeId": "yqzwQoDS5mc",
+    "title": "נגזרת של פונקציית ln (לוגריתם טבעי) – כל הכללים עם תרגילים | שאלונים 472 ו-572 ",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/03-derivative"
+    ],
+    "minutes": 7,
+    "why": "כל כללי הגזירה עם $\\ln$ בשבע דקות: פונקציה פנימית, מכפלה, חזקה של לוגריתם ומנה."
+  },
+  {
+    "youtubeId": "WZPpbkVESVk",
+    "title": "Logarithmic functions differentiation | Advanced derivatives | AP Calculus AB | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/03-derivative"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: Khan Academy גוזרת לוגריתם בבסיס 4 של ביטוי, בעזרת כלל השרשרת."
   },
   {
     "youtubeId": "iqSS99SVzts",
@@ -927,20 +3400,176 @@
     "lessons": [
       "exp-log/02-logarithmic"
     ],
+    "units": [
+      "exp-log/02-logarithmic/03-derivative"
+    ],
     "minutes": 16,
     "why": "גזירת $\\ln(f(x))$ על פולינומים, מנות ומכפלות, וסידור הנגזרת לקראת השוואה לאפס."
   },
   {
-    "youtubeId": "MMSvdassqfM",
-    "title": "🎓 פתרון בגרות 572 קיץ 2025 מועד א שאלה 5-חקירת פונקציית לן.",
+    "youtubeId": "lER2mMt_gmc",
+    "title": "פונקצית ln -תרגול 1- תחום הגדרה ,אסימפטוטה אופקית כאשר יש פרמטר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/04-combined"
+    ],
+    "minutes": 6,
+    "why": "פונקציית $\\ln$ עם פרמטר: מראים שהביטוי שבפנים תמיד חיובי, ובודקים אסימפטוטות אופקיות."
+  },
+  {
+    "youtubeId": "9BwIf11PyKU",
+    "title": "פונקציית Ln חמש יחידות -מציאת פרמטר ונקודות קיצון",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/04-combined"
+    ],
+    "minutes": 15,
+    "why": "$\\ln$ בחזקת פרמטר $m$: מוצאים את $m$ מנקודת קיצון, ואז מזיזים את הגרף עד שהוא משיק לציר $x$."
+  },
+  {
+    "youtubeId": "ufiDKe29pGg",
+    "title": "פונקציית e אסימפטוטה אופקית ואנכית #פונקציות #פונקציה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/01-asymptotes"
+    ],
+    "minutes": 14,
+    "why": "אסימפטוטות של פונקציות עם $e$: אופקיות, אנכיות, ומתי מתקבל חור ולא אסימפטוטה."
+  },
+  {
+    "youtubeId": "c2V_WrirbKg",
+    "title": "איך נקבע בפונקציית ln אם זה \" חור\" או אסימפטוטה !",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "exp-log",
     "lessons": [
       "exp-log/03-investigation"
     ],
-    "minutes": 26,
-    "why": "פתרון בגרות 572 קיץ 2025 מועד א על פונקציית $\\ln$, עם שתי דרכים: חישוב טכני וחשיבה על הגרף."
+    "units": [
+      "exp-log/03-investigation/01-asymptotes"
+    ],
+    "minutes": 9,
+    "why": "איך יודעים אם ליד 0 יש אסימפטוטה או חור: משווים בין $\\ln x$ ל־$x\\ln x$ בעזרת הצבה."
+  },
+  {
+    "youtubeId": "euXctu55WGA",
+    "title": "שיעור 5-נקודות קיצון ועלייה ירידה של פונקציה מעריכית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/02-extrema"
+    ],
+    "minutes": 18,
+    "why": "חקירה של שתי פונקציות עם $e$, בדגש על קיצון ועל תחומי עלייה וירידה."
+  },
+  {
+    "youtubeId": "VZPFKRZYcIc",
+    "title": "נקודות פיתול וקשר בין גרף הפונקציה לגרף הנגזרת השנייה #מתמטיקה #פונקציות #בגרות",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/02-extrema"
+    ],
+    "minutes": 12,
+    "why": "מהי נקודת פיתול, איך מוצאים אותה בנגזרת השנייה, ומה הקשר לתחומי הקעירות."
+  },
+  {
+    "youtubeId": "_rOaOeOgFY4",
+    "title": "סעיפים אחרונים בחקירת פונקציה-שיעור 26-למצא את טווח של a על מנת שיהיו שני פתרונות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/03-sketch"
+    ],
+    "minutes": 4,
+    "why": "מספר הפתרונות של $f(x)=1$ לפי גובה המקסימום, כשיש פרמטר, בארבע דקות."
+  },
+  {
+    "youtubeId": "4HMo_tPdsGo",
+    "title": "פונקציות מעריכיות #10 - תרגול (חקירה)",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/03-sketch"
+    ],
+    "minutes": 16,
+    "why": "תרגול חקירה של פונקציה מעריכית, מסדרת הפונקציות המעריכיות של רגב."
+  },
+  {
+    "youtubeId": "jJsExhMiEGo",
+    "title": "פונקציה זוגית ואי זוגית #מתמטיקה #בגרות #פונקציות",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/04-symmetry-and-absolute"
+    ],
+    "minutes": 11,
+    "why": "פונקציה זוגית, אי־זוגית וכללית: מה רואים בגרף, איך מוכיחים ומה שואלים על זה."
+  },
+  {
+    "youtubeId": "AOElGwaGbAk",
+    "title": "פונקציה זוגית ואי זוגית - הסבר ודרכי הוכחה",
+    "channel": "אמיתי סער",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/04-symmetry-and-absolute"
+    ],
+    "minutes": 9,
+    "why": "הסבר גרפי ודרך כתיבה מסודרת של הוכחת זוגיות, בהצבה של $-t$."
+  },
+  {
+    "youtubeId": "gXX1lzmgAac",
+    "title": "טרנספורמציית ערך מוחלט בפונקציות 📈 | הזזות ושיקופים של גרפים | הסבר ותרגול",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/04-symmetry-and-absolute"
+    ],
+    "minutes": 5,
+    "why": "ההבדל בין $|f(x)|$ ל־$f(|x|)$: איזה חלק של הגרף משתקף ומה קורה לקיצון."
   },
   {
     "youtubeId": "xzQ0UfHae1k",
@@ -951,8 +3580,329 @@
     "lessons": [
       "exp-log/03-investigation"
     ],
+    "units": [
+      "exp-log/03-investigation/05-transformations"
+    ],
     "minutes": 13,
     "why": "הזזות, מתיחות ושיקופים, ואיך מטפלים בכמה טרנספורמציות יחד."
+  },
+  {
+    "youtubeId": "8qUhajx0I_o",
+    "title": "קדם אנליזה 4-5 יחידות-טרנספורמציה של פונקציות (הזזות)-מתיחה וכיווץ של גרף הפונקציה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/05-transformations"
+    ],
+    "minutes": 11,
+    "why": "מתיחה וכיווץ אופקיים: מה קורה לגרף כשעוברים מ־$f(x)$ ל־$f(2x)$ או ל־$f(\\frac{x}{2})$."
+  },
+  {
+    "youtubeId": "SpXaYQ4U1iQ",
+    "title": "טרנספורמציות (הזזות,מתיחות,כיווצים,שיקופים)",
+    "channel": "אמיתי סער",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/05-transformations"
+    ],
+    "minutes": 17,
+    "why": "סקירה אחת של כל הטרנספורמציות: הזזות, שיקופים, מתיחות וכיווצים."
+  },
+  {
+    "youtubeId": "7z2HP1XtTqw",
+    "title": "סעיפים אחרונים בחקירת פונקציה |שיעור 57 |1 חלקי f(x) ועוד משהו קטן...",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation",
+      "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/03-investigation/06-reciprocal",
+      "exp-log/05-derivative-graphs/03-combined"
+    ],
+    "minutes": 7,
+    "why": "מסרטטים את $\\frac{1}{f(x)}$ מתוך הגרף של $f$ בלבד, ומוצאים כמה פתרונות יש ל־$\\frac{1}{f(x)}=f(x)$."
+  },
+  {
+    "youtubeId": "aICrS3D84pI",
+    "title": "טרנספורמציות - אחת חלקי fx #מתמטיקה #פונקציות",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/06-reciprocal"
+    ],
+    "minutes": 17,
+    "why": "מגרף של $f$ לגרף של $\\frac{1}{f}$: מה נשאר, מה מתהפך ואיפה נוצרות אסימפטוטות."
+  },
+  {
+    "youtubeId": "KZpLMIWwGBw",
+    "title": "💡פונקציה מעריכית 5 יחל.מימין  X=0 הוא אסימפטוטה אבל משמאל X=0 הוא \"חור\".(מקרה מיוחד) שיעור 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/07-log-in-denominator"
+    ],
+    "minutes": 10,
+    "why": "פונקציה עם $e^{1/x}$: מימין ל־0 יש אסימפטוטה ומשמאל חור, ואיך רואים את זה בהצבה."
+  },
+  {
+    "youtubeId": "pqsF-VpIY7w",
+    "title": "✏️חקירת פונקציה מעריכית 5 יחידות-חור מימין ואסימפטוטה.הכנה לבגרות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/07-log-in-denominator"
+    ],
+    "minutes": 12,
+    "why": "חקירה של $\\frac{e^{a/x}}{x^2}$ עם פרמטר, כולל התנהגות שונה משני צדי האפס."
+  },
+  {
+    "youtubeId": "IOjb5_RgV78",
+    "title": "חקירת פונקציות | טרנספורמציה -ln(fx)",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/08-combined"
+    ],
+    "minutes": 8,
+    "why": "מה קורה ל־$\\ln(f(x))$ לפי הגרף של $f$: תחום, עלייה וירידה ונקודות קיצון."
+  },
+  {
+    "youtubeId": "w2c44XAIhM4",
+    "title": "🎓פתרון בגרות 572 קיץ 2026 מועד ב שאלה 4-חקירת פונקציה מעריכית כולל אינטגרל.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals",
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/08-combined"
+    ],
+    "minutes": 23,
+    "why": "פתרון בגרות 572 קיץ 2026 מועד ב: חקירה עם פרמטר, הצגה אחרת של הפונקציה וחישוב שטח באינטגרל."
+  },
+  {
+    "youtubeId": "MMSvdassqfM",
+    "title": "🎓 פתרון בגרות 572 קיץ 2025 מועד א שאלה 5-חקירת פונקציית לן.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/08-combined"
+    ],
+    "minutes": 26,
+    "why": "פתרון בגרות 572 קיץ 2025 מועד א על פונקציית $\\ln$, עם שתי דרכים: חישוב טכני וחשיבה על הגרף."
+  },
+  {
+    "youtubeId": "hkkRXAoIgaA",
+    "title": "האינטגרל הלא מסויים פונקציית e #מתמטיקה #בגרות #אינטגרלים",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/01-basic"
+    ],
+    "minutes": 2,
+    "why": "פחות משתי דקות: אינטגרל של $e$ לפי זיהוי תבנית."
+  },
+  {
+    "youtubeId": "995njRi4dSg",
+    "title": "הפונקציה המעריכית #11 - אינטגרל",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/01-basic"
+    ],
+    "minutes": 5,
+    "why": "חמש דקות שמוקדשות לאינטגרל של הפונקציה המעריכית."
+  },
+  {
+    "youtubeId": "y35vKb5MEzs",
+    "title": "שיעור 7-אינטגרלים עם פונקציות לוגריתמיות 5 יח\"ל-שימוש ב-Ln",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/01-basic"
+    ],
+    "minutes": 10,
+    "why": "מאינטגרל של $\\frac{1}{x}$ אל מכנה לינארי, כולל חלוקה במקדם הפנימי ופירוק שברים."
+  },
+  {
+    "youtubeId": "VPwfcrbW06E",
+    "title": "אינטגרלים עם ‎e – כל הטכניקות וזיהוי נגזרת פנימית | 5 יחידות | שאלון 572",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/02-inner-derivative"
+    ],
+    "minutes": 4,
+    "why": "ארבע דקות על אינטגרלים עם $e$ שבהם הנגזרת הפנימית כבר נמצאת בביטוי."
+  },
+  {
+    "youtubeId": "namr8HpHDaY",
+    "title": "✏️כל האינטגרלים שצריך בפונקציית לן -5 יחידות.(ע\"פ הבגרויות שהיו).",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/02-inner-derivative"
+    ],
+    "minutes": 10,
+    "why": "סקירה של האינטגרלים מסוג $\\ln$ שהופיעו בבגרויות, בשיטת ניחוש, גזירה ותיקון."
+  },
+  {
+    "youtubeId": "RsXp45fPJMU",
+    "title": "אינטגרלים -שטח כלוא בין פונקציות ושטח מפוצל #אינטגרל #אינטגרלים #מתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/03-area"
+    ],
+    "minutes": 6,
+    "why": "שטח בין שתי פונקציות, ומתי חייבים לפצל את השטח לשני אינטגרלים."
+  },
+  {
+    "youtubeId": "5cMpXiYKGvg",
+    "title": "מציאת שטחים עם משיק -פונקציה מעריכית 4 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/03-area"
+    ],
+    "minutes": 9,
+    "why": "השטח בין $e^{-x}$, המשיק לה וישר מאונך לציר: ממשוואת המשיק ועד הצבת הגבולות."
+  },
+  {
+    "youtubeId": "fJqck9Cvqi8",
+    "title": "איך מחשבים שטח בין גרף למשיק? | שיעור 13 בקורס אינטגרלים לבגרות | מתמטיקה עם רגב",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/03-area"
+    ],
+    "minutes": 10,
+    "why": "איך בונים אינטגרל לשטח שבין גרף למשיק, כולל מציאת משוואת המשיק."
+  },
+  {
+    "youtubeId": "6_mAcjRG8Xk",
+    "title": "Differentiate, Hence Integrate | O-Level A-Math (Video 4 of 8)",
+    "channel": "Mr Gan Math Tuition Singapore",
+    "lang": "en",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/04-given-primitive"
+    ],
+    "minutes": 2,
+    "why": "באנגלית: גוזרים קודם ואז משתמשים בתוצאה לחישוב אינטגרל, עם $xe^{2x}$. שתי דקות."
+  },
+  {
+    "youtubeId": "rWbG1qrS3qg",
+    "title": "סעיפים אחרונים בחקירת פונקציה-שיעור 16-האם השטח הכלוא בין הפונקציה וציר X גדול קטן או שווה מ....",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/05-without-computing"
+    ],
+    "minutes": 4,
+    "why": "חוסמים שטח בין משולש למלבן ומוכיחים שהוא בין שני מספרים, בלי אינטגרל."
+  },
+  {
+    "youtubeId": "qy-YLsHgiJo",
+    "title": "סעיפים אחרונים בחקירת פונקציה ( שני השאלונים)-שיעור 25-להראות ששטח נמצא בין שני ערכים ,ללא חישוב",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/05-without-computing"
+    ],
+    "minutes": 4,
+    "why": "מראים שערך של אינטגרל נמצא בין שני מספרים בעזרת מלבנים חוסמים וחסומים."
+  },
+  {
+    "youtubeId": "tJwn2CsVrS0",
+    "title": "סעיפי חשיבה ראשונים ומציאת פרמטר-שיעור 6-מציאת פרמטר על ידי אינטגרל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/06-combined"
+    ],
+    "minutes": 7,
+    "why": "מוצאים פרמטר מתוך שטח שנתון ליד גרף הנגזרת השנייה, כי האינטגרל שלה הוא הנגזרת הראשונה."
   },
   {
     "youtubeId": "Tgp7RQx1HP4",
@@ -967,18 +3917,6 @@
     "why": "אינטגרל של $e$ עם ביטוי בחזקה, כולל פירוק שבר שנראה מסובך לכמה שברים פשוטים."
   },
   {
-    "youtubeId": "namr8HpHDaY",
-    "title": "✏️כל האינטגרלים שצריך בפונקציית לן -5 יחידות.(ע\"פ הבגרויות שהיו).",
-    "channel": "עובד לב ארי",
-    "lang": "he",
-    "topic": "exp-log",
-    "lessons": [
-      "exp-log/04-integrals"
-    ],
-    "minutes": 10,
-    "why": "סקירה של האינטגרלים מסוג $\\ln$ שהופיעו בבגרויות, בשיטת ניחוש, גזירה ותיקון."
-  },
-  {
     "youtubeId": "FnJqaIESC2s",
     "title": "What does area have to do with slope? | Chapter 9, Essence of calculus",
     "channel": "3Blue1Brown",
@@ -991,17 +3929,19 @@
     "why": "באנגלית: 3Blue1Brown מסבירים דרך ערך ממוצע למה אינטגרל ונגזרת הם פעולות הפוכות; הדוגמה בסרטון היא סינוס."
   },
   {
-    "youtubeId": "w2c44XAIhM4",
-    "title": "🎓פתרון בגרות 572 קיץ 2026 מועד ב שאלה 4-חקירת פונקציה מעריכית כולל אינטגרל.",
-    "channel": "עובד לב ארי",
+    "youtubeId": "wLf6MSZuuwc",
+    "title": "קשר בין גרף הפונקציה לגרף הנגזרת #מתמטיקה #בגרות #פונקציות",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
     "lang": "he",
     "topic": "exp-log",
     "lessons": [
-      "exp-log/04-integrals",
-      "exp-log/03-investigation"
+      "exp-log/05-derivative-graphs"
     ],
-    "minutes": 23,
-    "why": "פתרון בגרות 572 קיץ 2026 מועד ב: חקירה עם פרמטר, הצגה אחרת של הפונקציה וחישוב שטח באינטגרל."
+    "units": [
+      "exp-log/05-derivative-graphs/01-read-derivative"
+    ],
+    "minutes": 16,
+    "why": "מפונקציה לנגזרת ומנגזרת לפונקציה, צעד אחר צעד על ציורים."
   },
   {
     "youtubeId": "lxzXqEhCIEY",
@@ -1011,6 +3951,9 @@
     "topic": "exp-log",
     "lessons": [
       "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/05-derivative-graphs/01-read-derivative"
     ],
     "minutes": 4,
     "why": "מגרף הנגזרת בלבד מסיקים קיצון, פיתול ותחומי קעירות, בארבע דקות."
@@ -1024,8 +3967,117 @@
     "lessons": [
       "exp-log/05-derivative-graphs"
     ],
+    "units": [
+      "exp-log/05-derivative-graphs/01-read-derivative"
+    ],
     "minutes": 6,
     "why": "באנגלית: Khan Academy מקבלת שלושה גרפים ומזהה מי מהם $f$, מי $f'$ ומי $f''$."
+  },
+  {
+    "youtubeId": "l3MG0s3Er6A",
+    "title": "אינטגרל צובר שטח – ההסבר המלא | 5 יחידות מתמטיקה | שאלונים 571 ו־572",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/05-derivative-graphs/02-area-under-derivative"
+    ],
+    "minutes": 5,
+    "why": "אינטגרל כשטח שנצבר: מתי הצבירה גדלה, מתי היא קטנה ואיפה מתקבל קיצון."
+  },
+  {
+    "youtubeId": "Ap5NqBOgD7s",
+    "title": "Use the FTOC to find values of F(x) given the graph of f(x)",
+    "channel": "Bob Martinez",
+    "lang": "en",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/05-derivative-graphs/02-area-under-derivative"
+    ],
+    "minutes": 5,
+    "why": "באנגלית: מוצאים ערכים של $F$ מתוך שטחים בגרף של $f=F'$, כולל שטח שמתחת לציר."
+  },
+  {
+    "youtubeId": "CG4N6wl13gU",
+    "title": "🎓 פתרון בגרות 572 דוגמה מספר 1 (גבע) שאלה 5-חקירת פונקציית Ln על סמך הגרף בלבד",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/05-derivative-graphs/03-combined"
+    ],
+    "minutes": 30,
+    "why": "שאלת בחינה לדוגמה: נתון רק הגרף של $\\ln f(x)$, וממנו מסיקים תחומי חיוביות, אסימפטוטות וקיצון של $f$."
+  },
+  {
+    "youtubeId": "JwtgFciRkxE",
+    "title": "קורס בעיות קיצון פרק 1 - היגיון וסדר פעולות #בעיותקיצון #מתמטיקה #פונקציות",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/06-optimization"
+    ],
+    "units": [
+      "exp-log/06-optimization/01-objective"
+    ],
+    "minutes": 7,
+    "why": "סדר הפעולות בבעיית קיצון, משלב הנתונים ועד פונקציית המטרה."
+  },
+  {
+    "youtubeId": "gN_m_pdNFDw",
+    "title": "Determine Maximum Area of a Rectangle under Exponential Curve",
+    "channel": "Anil Kumar",
+    "lang": "en",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/06-optimization"
+    ],
+    "units": [
+      "exp-log/06-optimization/01-objective"
+    ],
+    "minutes": 8,
+    "why": "באנגלית: שטח מרבי של מלבן מתחת לגרף $y=e^{-x^2}$, מבניית פונקציית המטרה עד הוכחת המקסימום."
+  },
+  {
+    "youtubeId": "3F_z_0lAK6Y",
+    "title": "שיעור 1-בעיות קיצון בפונקציות וגרפים.פולינומים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/06-optimization"
+    ],
+    "units": [
+      "exp-log/06-optimization/01-objective"
+    ],
+    "minutes": 9,
+    "why": "מלבן מתחת לפרבולה: בונים פונקציית מטרה משיעורי נקודה על הגרף, ואותו רעיון עובד גם עם $e^x$."
+  },
+  {
+    "youtubeId": "6SwWI6F4B4k",
+    "title": "✏️מציאת פרמטר בבעיית קיצון: פונקציה מעריכית וישר (תכנית בר אילן)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/06-optimization"
+    ],
+    "units": [
+      "exp-log/06-optimization/02-distance",
+      "exp-log/06-optimization/03-combined"
+    ],
+    "minutes": 9,
+    "why": "קטע אנכי בין פונקציה מעריכית לישר עם פרמטר: מוצאים מתי הוא מינימלי, ומהאורך המינימלי מגיעים לפרמטר."
   },
   {
     "youtubeId": "XNAn0EgsfEw",
@@ -1040,16 +4092,35 @@
     "why": "שיעור בעברית שמוקדש לבעיות קיצון עם פונקציה מעריכית, חלק ראשון."
   },
   {
-    "youtubeId": "gN_m_pdNFDw",
-    "title": "Determine Maximum Area of a Rectangle under Exponential Curve",
-    "channel": "Anil Kumar",
+    "youtubeId": "m2MIpDrF7Es",
+    "title": "What's so special about Euler's number e? | Chapter 5, Essence of calculus",
+    "channel": "3Blue1Brown",
     "lang": "en",
     "topic": "exp-log",
     "lessons": [
-      "exp-log/06-optimization"
+      "exp-log/01-exponential",
+      "growth/01-models"
     ],
-    "minutes": 8,
-    "why": "באנגלית: שטח מרבי של מלבן מתחת לגרף $y=e^{-x^2}$, מבניית פונקציית המטרה עד הוכחת המקסימום."
+    "units": [
+      "growth/01-models/07-rate-of-change"
+    ],
+    "minutes": 14,
+    "why": "באנגלית: 3Blue1Brown מסבירים למה $e$ הוא הבסיס המיוחד שבו הנגזרת שווה לפונקציה."
+  },
+  {
+    "youtubeId": "DdPZ2PeWLRU",
+    "title": "גדילה ודעיכה: טלפון שערכו יורד ב־20% בשנה – מציאת q וחישוב הערך | 4 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/01-model"
+    ],
+    "minutes": 3,
+    "why": "טלפון שערכו יורד ב־20% בשנה: מזהים דעיכה, מוצאים את $q$ ומחשבים את הערך שנה אחר שנה."
   },
   {
     "youtubeId": "Lo2BKaepc90",
@@ -1060,8 +4131,266 @@
     "lessons": [
       "growth/01-models"
     ],
+    "units": [
+      "growth/01-models/01-model"
+    ],
     "minutes": 18,
     "why": "הנוסחה ומשמעות כל אות בה, מעבר מאחוזים ל־$q$, ושאלת בגרות על חומר דועך."
+  },
+  {
+    "youtubeId": "pbjepNPjV9g",
+    "title": "גדילה ודעיכה: כמה תושבים יהיו בעיר בעוד 6 שנים? | 4 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/01-model"
+    ],
+    "minutes": 2,
+    "why": "תרגול ראשון של $f(t)=f(0)q^t$ בפחות משתי דקות: כמה תושבים יהיו בעוד 6 שנים."
+  },
+  {
+    "youtubeId": "ClZKzE__E4o",
+    "title": "גדילה ודעיכה: איך מחשבים את מקדם הגדילה והדעיכה q מאחוזים | 4 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/02-percent-to-factor"
+    ],
+    "minutes": 4,
+    "why": "מאחוזים ל־$q$ בגדילה ובדעיכה, כולל הטעות הנפוצה עם אחוזים קטנים."
+  },
+  {
+    "youtubeId": "qQHWwDBRWl8",
+    "title": "גדילה ודעיכה: איך מוצאים את q כשכתוב כמה נשאר ולא בכמה ירד | 4 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/02-percent-to-factor"
+    ],
+    "minutes": 4,
+    "why": "ההבדל בין \"נשארו 85%\" לבין \"ירד ב־4%\", ואיך מזהים את $q$ מתוך הניסוח."
+  },
+  {
+    "youtubeId": "mGm3DvOBt8Q",
+    "title": "גדילה ודעיכה: עלייה של חצי אחוז בחודש – בכמה אחוזים בשנה? | 4 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/02-percent-to-factor"
+    ],
+    "minutes": 2,
+    "why": "חצי אחוז בחודש אינו 6% בשנה: מחשבים שינוי כולל כ־$q^{12}$."
+  },
+  {
+    "youtubeId": "EalfDZ8xwHY",
+    "title": "גדילה ודעיכה: איך מוצאים את הזמן t כשהוא בחזקה | 4 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/03-time"
+    ],
+    "minutes": 2,
+    "why": "מבודדים את החזקה ומוצאים את $t$ בעזרת לוג, בדוגמה של חיידקים שמכפילים את עצמם."
+  },
+  {
+    "youtubeId": "hHn_gBoDlOQ",
+    "title": "גדילה ודעיכה: סוללת רכב חשמלי – אחרי כמה שנים מחליפים אותה? | 4 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/03-time"
+    ],
+    "minutes": 3,
+    "why": "מתי סוללה יורדת מתחת ל־70%: מוצאים זמן גם כשהכמות ההתחלתית לא נתונה."
+  },
+  {
+    "youtubeId": "yA2nqsF0nQQ",
+    "title": "גדילה ודעיכה: למה t יצא שלילי? מציאת זמן בעבר | 4 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/03-time"
+    ],
+    "minutes": 2,
+    "why": "מה המשמעות של $t$ שלילי, כששואלים לפני כמה זמן הייתה כמות מסוימת."
+  },
+  {
+    "youtubeId": "wq6sC9vFRwE",
+    "title": "גדילה ודעיכה: מה זה זמן מחצית חיים ואיך מוצאים ממנו את q | 4 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/04-half-life"
+    ],
+    "minutes": 2,
+    "why": "מהו זמן מחצית חיים, ואיך מוצאים ממנו את $q$ בלי לדעת את הכמות ההתחלתית."
+  },
+  {
+    "youtubeId": "shC2AZdyiGw",
+    "title": "גדילה ודעיכה: זמן הכפלה – אחרי כמה שנים הסכום יוכפל? | 4 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/04-half-life"
+    ],
+    "minutes": 2,
+    "why": "זמן הכפלה של השקעה שגדלה ב־7% בשנה, ולמה הוא לא תלוי בסכום."
+  },
+  {
+    "youtubeId": "kaxfCiP9d0w",
+    "title": "Constructing exponential models: half life | Mathematics II | High School Math | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/04-half-life"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: Khan Academy בונה פונקציה לדעיכת פחמן־14 מתוך זמן מחצית החיים."
+  },
+  {
+    "youtubeId": "_DRdrDHFTgY",
+    "title": "גדילה ודעיכה: איך מוצאים את q ואת אחוז הגדילה משתי מדידות | 4 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/05-two-measurements"
+    ],
+    "minutes": 3,
+    "why": "שתי מדידות של אותה כמות: מחלקים, מוציאים שורש ומתרגמים את $q$ לאחוז שנתי."
+  },
+  {
+    "youtubeId": "50DeWTvrZeo",
+    "title": "גדילה ודעיכה: שני נעלמים ושתי משוואות – מציאת הריבית והסכום שהופקד | 4 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/05-two-measurements"
+    ],
+    "minutes": 3,
+    "why": "גם $q$ וגם $f(0)$ לא ידועים: כותבים שתי משוואות ומחלקים אחת בשנייה."
+  },
+  {
+    "youtubeId": "Vdy_okwshcU",
+    "title": "גדילה ודעיכה: שתי ערים שגדלות בקצב שונה – מתי הן משתוות? | 4 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/06-compare"
+    ],
+    "minutes": 4,
+    "why": "שתי ערים שגדלות בקצב שונה: משווים שתי פונקציות מעריכיות ומוצאים מתי הן שוות."
+  },
+  {
+    "youtubeId": "smxztKSQ6HY",
+    "title": "גדילה ודעיכה - תרגיל בגרות 8 | 5 יחידות מתמטיקה | שאלון 582 (807) | שאלון 572",
+    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/06-compare"
+    ],
+    "minutes": 8,
+    "why": "תרגיל ברמת בגרות: שני חומרים עם זמני מחצית חיים שונים, מתי הכמויות שוות ומתי היחס 1.5."
+  },
+  {
+    "youtubeId": "gKiyOfYqUM0",
+    "title": "גדילה ודעיכה: מה עושים כשמשהו משתנה באמצע התהליך? | 4 יחידות",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/08-bagrut"
+    ],
+    "minutes": 3,
+    "why": "תהליך בשני שלבים: הכמות אחרי השינוי היא הכמות ההתחלתית של השלב הבא."
+  },
+  {
+    "youtubeId": "Qzb07IOVPfs",
+    "title": "גדילה ודעיכה - תרגיל בגרות 5 | 5 יחידות מתמטיקה | שאלון 582 (807) | שאלון 572",
+    "channel": "Emath VOD - הכנה לבגרות במתמטיקה",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/08-bagrut"
+    ],
+    "minutes": 8,
+    "why": "דעיכה, תוספת חומר באמצע ודעיכה נוספת: תרגיל ברמת בגרות עם נעלמים."
+  },
+  {
+    "youtubeId": "AhK8nPdkyAg",
+    "title": "✏️בעיות גידול ודעיכה 5 יחידות שאלת מתכונת.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/08-bagrut"
+    ],
+    "minutes": 16,
+    "why": "שאלת מתכונת לחמש יחידות בארבעה סעיפים, על חיסכון עם ריבית שנתית."
   },
   {
     "youtubeId": "iwRX6shp6w4",
@@ -1074,17 +4403,5 @@
     ],
     "minutes": 16,
     "why": "זמן מחצית חיים בלי נוסחה מיוחדת, על שני חומרים דועכים."
-  },
-  {
-    "youtubeId": "kaxfCiP9d0w",
-    "title": "Constructing exponential models: half life | Mathematics II | High School Math | Khan Academy",
-    "channel": "Khan Academy",
-    "lang": "en",
-    "topic": "growth",
-    "lessons": [
-      "growth/01-models"
-    ],
-    "minutes": 4,
-    "why": "באנגלית: Khan Academy בונה פונקציה לדעיכת פחמן־14 מתוך זמן מחצית החיים."
   }
 ]
