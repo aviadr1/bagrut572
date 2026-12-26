@@ -154,4 +154,6 @@ f = exp(-x/2); tan = diff(f, x).subs(x, t)*(x - t) + f.subs(x, t); eq(tan.subs(x
 T = (x + 2)**2*exp(-x/2)/4; eq(T.subs(x, t), (t + 2)*tan.subs(x, 0)/2); eq(diff(T, x), exp(-x/2)*(x + 2)*(2 - x)/8); ext(T, 2, 'max'); eq(T.subs(x, 2), 4/E)
 for v, w in ((2, 1.47), (1.5, 1.45), (2.5, 1.45), (3, 1.39), (6, .80)): near(T.subs(x, v), w)
 T = a*x*exp(-x/2); eq(diff(T, x), a*exp(-x/2)*(1 - x/2)); eq(T.subs(x, 2).subs(a, 5), 10/E)
+# --- review fixes: 03-sketch second solution, 01-basic sum of the values
+g = x - 2*log(x); eq(g.subs(x, 1), 1); near(nsolve(g - 1, x, 3.5), 3.51); eq(expand_log(3*log(2) + 3*log(8) - 3*log(16), force=True), 0)
 print('exp-log ok')
