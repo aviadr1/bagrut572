@@ -21,19 +21,23 @@ interface Props { /** lesson or unit id -> the page to review */ links: Links }
 export default function ExamSimulator({ links }: Props) {
   const [ready, setReady] = useState(false);
   const [state, setState] = useState<ExamState | null>(null);
+  const [viewing, setViewing] = useState<string | null>(null);
   const [printing, setPrinting] = useState<MockExam | null>(null);
   const [stored, setStored] = useState(true);
   const top = useRef<HTMLDivElement>(null);
   const exam = MOCK_EXAMS.find((e) => e.id === state?.examId);
+  const viewed = MOCK_EXAMS.find((e) => e.id === viewing);
 
   useEffect(() => { setState(load(MOCK_EXAMS)); setReady(true); }, []);
   useEffect(() => { if (ready) setStored(save(state)); }, [state, ready]);
   useEffect(() => {
-    if (state) document.body.dataset.exam = state.phase; else delete document.body.dataset.exam;
+    const mode = state?.phase ?? (viewed ? 'view' : undefined);
+    if (mode) document.body.dataset.exam = mode; else delete document.body.dataset.exam;
     return () => { delete document.body.dataset.exam; };
-  }, [state?.phase, !state]);
+  }, [state?.phase, !state, !!viewed]);
 
-  const go = (next: ExamState | null) => { setState(next); requestAnimationFrame(() => { top.current?.scrollIntoView(); top.current?.focus({ preventScroll: true }); }); };
+  const go = (next: ExamState | null) => { setViewing(null); setState(next); requestAnimationFrame(() => { top.current?.scrollIntoView(); top.current?.focus({ preventScroll: true }); }); };
+  const openSolutions = (id: string) => { setViewing(id); requestAnimationFrame(() => { top.current?.scrollIntoView(); top.current?.focus({ preventScroll: true }); }); };
   const print = (e: MockExam) => { flushSync(() => setPrinting(e)); window.print(); };
 
   return (
@@ -41,7 +45,8 @@ export default function ExamSimulator({ links }: Props) {
       <div className="exam-screen">
         {!stored && state && <p className="card" role="status">הדפדפן חוסם שמירה. אל תרעננו את הדף: התשובות יימחקו.</p>}
         {!ready ? <p className="muted">טוען את הבחינות...</p>
-          : !state || !exam ? <Picker start={(id, extra) => go(newExam(id, extra))} print={print} />
+          : (!state || !exam) && viewed ? <SolutionsView exam={viewed} links={links} back={() => setViewing(null)} start={(extra) => go(newExam(viewed.id, extra))} />
+          : !state || !exam ? <Picker start={(id, extra) => go(newExam(id, extra))} view={openSolutions} print={print} />
           : state.phase === 'run' ? <Run exam={exam} state={state} set={setState} submit={() => go({ ...state, phase: 'review' })} quit={() => go(null)} print={print} />
           : <Review exam={exam} state={state} set={setState} links={links} quit={() => go(null)} />}
       </div>
@@ -50,7 +55,7 @@ export default function ExamSimulator({ links }: Props) {
   );
 }
 
-function Picker({ start, print }: { start: (id: string, extra: boolean) => void; print: (e: MockExam) => void }) {
+function Picker({ start, view, print }: { start: (id: string, extra: boolean) => void; view: (id: string) => void; print: (e: MockExam) => void }) {
   const [extra, setExtra] = useState(false);
   const scores = useMemo(loadScores, []);
   return (
@@ -64,11 +69,49 @@ function Picker({ start, print }: { start: (id: string, extra: boolean) => void;
             {scores[e.id] !== undefined && <p className="muted">הציון האחרון: <strong className="num">{scores[e.id]}</strong></p>}
             <div className="ex-actions">
               <button type="button" className="btn btn-primary" onClick={() => start(e.id, extra)} aria-label={`התחלת ${e.title}`}>התחלה</button>
+              <button type="button" className="btn" onClick={() => view(e.id)} aria-label={`צפייה בפתרונות של ${e.title}`}>צפייה בפתרונות</button>
               <button type="button" className="btn" onClick={() => print(e)} aria-label={`הדפסת ${e.title}`}>הדפסה</button>
             </div>
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+function SolutionsView({ exam, links, back, start }: { exam: MockExam; links: Links; back: () => void; start: (extra: boolean) => void }) {
+  return (
+    <section aria-label={`פתרונות ${exam.title}`}>
+      <div className="exam-bar">
+        <strong className="exam-name">{exam.title} — פתרונות מלאים</strong>
+        <button type="button" className="btn" onClick={back}>חזרה לרשימה</button>
+        <button type="button" className="btn btn-primary" onClick={() => start(false)}>פתרון עם שעון</button>
+      </div>
+      <p>{exam.blurb}</p>
+      <ul className="exam-sums">{exam.questions.map((q) => <li key={q.number}><a href={`#sol-q${q.number}`}>שאלה {q.number}</a></li>)}</ul>
+      {exam.questions.map((q) => (
+        <article key={q.number} className="exam-q" id={`sol-q${q.number}`}>
+          <h2>שאלה {q.number}: {q.title} <span className="muted exam-pts">(פרק {q.chapter})</span></h2>
+          {q.stem && <p><MathText text={q.stem} /></p>}
+          {q.figure && <Figure figure={q.figure} />}
+          {q.parts.map((p, i) => {
+            const a = p.answer, target = links[p.review ?? q.unit ?? q.lesson];
+            return (
+              <section key={i} className="ex-part" aria-label={`סעיף ${label(p, i)}`}>
+                <div className="ex-prompt"><strong>{label(p, i)}.</strong><div><MathText text={p.prompt} /> <span className="muted exam-pts">({pts(p.points)} נק')</span></div></div>
+                {p.figure && <Figure figure={p.figure} />}
+                <p className="ex-scroll"><strong>התשובה: </strong><MathText text={a.kind === 'choice' ? a.options[a.correct] : shown(a.display)} /></p>
+                <ol className="ex-solution">{p.solution.map((s, k) => <li key={k}><MathText className="ex-scroll" text={s} /></li>)}</ol>
+                {p.solutionFigure && <Figure figure={p.solutionFigure} />}
+                {target && <p className="muted"><a href={target.href}>חזרה לנושא: {target.title}</a></p>}
+              </section>
+            );
+          })}
+        </article>
+      ))}
+      <div className="ex-actions">
+        <button type="button" className="btn btn-primary" onClick={back}>חזרה לרשימת המתכונות</button>
+      </div>
     </section>
   );
 }

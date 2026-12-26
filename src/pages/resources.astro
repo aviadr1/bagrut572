@@ -42,7 +42,8 @@ const FIRST = 8;
 ---
 <Base title="מבחנים ודפי עבודה" description="כל בחינות הבגרות בשאלונים 572 ו־582 עם הפתרונות הרשמיים, מתכונות, דפי עבודה וסיכומים." crumbs={[]}>
   <h1>מבחנים ודפי עבודה</h1>
-  <p class="page-intro">קודם הבחינות הרשמיות, אחר כך חומרים מאתרים אחרים. כל הקישורים מובילים אל מחוץ לאתר.</p>
+  <p class="page-intro">כאן מרוכזות גם המתכונות של האתר (עם פתרון מלא שלב־אחר־שלב וגרפים) וגם קישורים החוצה לבחינות הרשמיות ולפתרונות ברשת.</p>
+  <p class="card"><strong>מחפשים פתרונות מפורטים עם דרך מלאה וסרטוטים?</strong> בעמוד <a href="/exam/">מתכונות וסימולציית בחינה</a> מחכות <strong>7 מתכונות מקוריות במבנה 572</strong> — אפשר לפתור עם שעון או ללחוץ ישר על <strong>״צפייה בפתרונות״</strong> בכל מתכונת כדי לראות את כל הדרך והגרפים.</p>
   {RESOURCES.length === 0 && <p class="card">הרשימה עדיין בהכנה. בינתיים אפשר <a href="/practice/">לתרגל באתר</a>.</p>}
   {RESOURCES.length > 0 && (
     <nav class="jump" aria-label="בעמוד הזה">
@@ -57,7 +58,7 @@ const FIRST = 8;
     {tables.map((t) => (
       <section id={`p${t.code}`}>
         <h2>בחינות בגרות {t.code}</h2>
-        <p class="muted">{t.code === '572' ? 'השאלון הנוכחי. מקור: משרד החינוך.' : 'השאלון הקודם, על אותם נושאים ברובו. מקור: משרד החינוך.'}</p>
+        <p class="muted">{t.code === '572' ? 'השאלון הנוכחי. מקור: משרד החינוך (חלק מקובצי הפתרון הרשמיים כוללים תשובות סופיות או דרך תמציתית בלבד).' : 'השאלון הקודם, על אותם נושאים ברובו. מקור: משרד החינוך.'}</p>
         <table>
           <thead><tr><th scope="col">שנה</th>{COLUMNS.map((c) => <th scope="col">{c}</th>)}</tr></thead>
           <tbody>
@@ -99,6 +100,10 @@ const FIRST = 8;
       <ul>
         {[...new Set(mocks.map((m) => m.source))].map((source) => {
           const list = mocks.filter((m) => m.source === source);
+          if (list.length === 1) {
+            const m = list[0];
+            return <li><a href={m.url} target="_blank" rel="noopener">{m.title}</a><span class="src"><bdi>{m.source}</bdi></span>{m.note && <span class="note">{m.note}</span>}</li>;
+          }
           return (
             <li>
               <strong>מתכונות 572{list.every((m) => m.solved) && ' עם פתרון'}</strong>
