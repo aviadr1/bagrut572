@@ -72,3 +72,12 @@ export const box = (a: number, b: number, c: number): Points => ({
 });
 export const BOX_FRONT = "B-C C-D B-B' C-C' D-D' A'-B' B'-C' C'-D' D'-A'";
 export const BOX_BACK = "A-B A-D A-A'";
+
+/** Coordinate axes for a scene whose points include the corners of the wanted view. */
+export function axes(S: ReturnType<typeof scene>, x: number, y: number, z: number): Mark[] {
+  const tip = (p: P3, n: string): Mark[] => {
+    const [a, b] = [S.at([0, 0, 0]), S.at(p)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [{ m: 'arrow', a, b, color: 'muted', width: 1.4 }, { m: 'text', at: [b[0] + ((b[0] - a[0]) / L) * 0.3, b[1] + ((b[1] - a[1]) / L) * 0.3 - 0.1], text: n, color: 'muted', size: 14 }];
+  };
+  return [...tip([x, 0, 0], 'x'), ...tip([0, y, 0], 'y'), ...tip([0, 0, z], 'z')];
+}

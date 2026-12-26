@@ -6,7 +6,7 @@ const pts: Record<string, P3> = { S: [0, 0, 0], A: [2, 0, 0], B: [1, 1.732, 0], 
 const M = mid(pts.A, pts.B), H: P3 = [2, 1.1547, 0];
 const Z = scene({ ...pts, H }, -20, 24);
 const t = (p: P3, s: string, dx: number, dy: number): Mark => ({ m: 'text', at: [Z.at(p)[0] + dx, Z.at(p)[1] + dy], text: s, color: 'b' });
-const base = [...Z.edges('S-A A-B S-C C-A C-B'), ...Z.edges('S-B', { dash: true }), ...Z.names('S A B C'), Z.seg('S', M, { color: 'a' }), Z.dot(M, 'a'), t(M, 'M', -0.06, 0.2)];
+const base = [...Z.edges('S-A A-B S-C C-A C-B'), ...Z.edges('S-B', { dash: true }), ...Z.names('S A B C'), Z.seg('S', M, { color: 'a' }), Z.dot(M, 'a'), t(M, 'M', -0.12, 0.1)];
 const first = figure(Z.frame('פירמידה שבסיסה SAB והקודקוד C מעליו. M אמצע AB'), base);
 const full = figure(Z.frame('אותה פירמידה, והגובה CH נופל מחוץ למשולש SAB, מעבר ל־AB'), base, Z.seg('C', H, { color: 'b', dash: true }), Z.seg(M, H, { color: 'a', dash: true }), Z.dot(H), t(H, 'H', 0.2, 0));
 

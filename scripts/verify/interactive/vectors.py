@@ -95,3 +95,46 @@ s_ = solve([dot(x * SA + y * SB - SC, SA), dot(x * SA + y * SB - SC, SB)]); asse
 SH = R(2, 3) * (SA + SB); eq(SH, R(4, 3) * SM); eq(dot(SH, SH), R(16, 3)); eq(dot(SC - SH, SC - SH), R(32, 3))
 vol = abs(Matrix([SA, SB, SC]).det()) / 6; eq(vol, 4 * sqrt(2) / 3); assert abs(N(vol) - 1.89) < .005
 print('02-dot-product ok')
+
+# ---------- 03-lines-and-planes
+def normal(a, b): return a.cross(b)
+def par(a, b): return simplify(a.cross(b)) == O
+def plane(co, *pts):
+    """co = (a, b, c, d); every point given lies in the plane."""
+    for p_ in pts: eq(dot(V(*co[:3]), p_) + co[3], 0, (co, p_))
+def dirs(co, *ds):
+    for d_ in ds: eq(dot(V(*co[:3]), d_), 0, (co, d_))
+# 01
+eq(V(1, 3, 2) - V(2, 1, 0), V(-1, 2, 2)); eq(V(1, 4, -2) - V(3, -1, 2), V(-2, 5, -4)); eq(ln(V(3, -1, 5) - V(1, 2, -1)), 7)
+u1 = V(1, 2, -1); assert [dot(u1, V(*c)) for c in [(3, 0, 1), (2, -1, 0), (0, -1, 1), (-2, -4, 2)]] == [2, 0, -3, -12]; eq(-2 * u1, V(-2, -4, 2))
+a, b_ = V(3, 1, 3) - V(1, 0, 1), V(3, 2, 2) - V(1, 0, 1); assert dot(a, b_) == 8 and ln(a) == ln(b_) == 3 and abs(N(angle(a, b_)) - 27.3) < .05
+eq(V(2, 0, 1) + V(4, 3, 3) - V(5, 1, 1), V(1, 2, 3)); eq(V(4, 3, 3) - V(-1, 2, 2), V(5, 1, 1))
+# 02
+eq(V(1, 0, 2) + 2 * V(1, 2, -1), V(3, 4, 0)); L2 = lambda t_: V(2, -1, 3) + t_ * V(2, 3, -1)
+eq(L2(1), V(4, 2, 2)); eq(L2(-2), V(-2, -7, 5)); eq(-2 * V(2, 3, -1), V(-4, -6, 2)); eq(L2(R(1, 3)), V(R(8, 3), 0, R(8, 3))); eq(L2(2), V(6, 5, 1))
+# 03
+eq(V(1, 0, 1) + 2 * V(1, 1, 0) - V(0, 1, 2), V(3, 1, -1)); A_, B_, C_ = V(2, 0, 1), V(3, 2, 1), V(2, 1, 4); P3_ = lambda s_, t_: A_ + s_ * (B_ - A_) + t_ * (C_ - A_)
+eq(P3_(-1, 3), V(1, 1, 10)); eq(P3_(2, -1), V(4, 3, -2)); assert par(V(1, -2, 3), V(-2, 4, -6)) and not par(V(1, 2, 3), V(1, 2, 4)) and not par(V(2, 1, 0), V(4, 2, 1))
+eq(V(3, 5, 2) - V(1, 1, 0), 2 * (V(2, 3, 1) - V(1, 1, 0))); eq(V(1, 1, 0) + V(1, 2, 1) + V(2, 4, 2), V(4, 7, 3))
+# 04
+dirs((-1, 1, 1, 0), V(1, 0, 1), V(0, 1, -1)); plane((2, 1, 3, -1), V(1, 2, -1)); plane((2, 5, -1, 1), V(3, -1, 2))
+plane((2, 1, -3, 4), V(1, 0, 2), V(2, 1, 3), V(0, 2, 2)); plane((-2, 4, 1, -5), V(0, 1, 1), V(1, 1, 3), V(2, 2, 1)); plane((-2, -4, 1, 3), V(0, 1, 1)); assert -4 - 8 + 1 + 3 != 0
+# 05
+dirs((1, -2, 2, 0), V(2, 1, 0), V(0, 1, 1)); plane((1, -2, 2, -1), V(3, 1, 0), V(5, 4, 2), V(1, 0, 0))
+dirs((-3, 1, -2, 0), V(1, 3, 0), V(0, 2, 1)); plane((-3, 1, -2, 1), V(1, 2, 0), V(2, 7, 1))
+dirs((2, -1, 1, 0), V(1, 2, 0), V(0, 1, 1)); plane((2, -1, 1, -4), V(0, -4, 0)); dirs((1, 4, -3, 0), V(-4, 1, 0), V(3, 0, 1)); plane((1, 4, -3, -2), V(2, 0, 0)); eq(dot(V(1, 4, -3), V(3, 0, 0)), 3)
+# 06
+B, C, C1, D1 = V(2, 0, 0), V(2, 4, 0), V(2, 4, 4), V(0, 4, 4); eq(D1 - C, V(-2, 0, 4)); eq(C1 - B, V(0, 4, 4)); eq(D1, C1 - B)
+dirs((2, -1, 1, 0), D1 - C, C1 - B); plane((2, -1, 1, 0), C, D1, O); assert dot(V(2, -1, 1), B) != 0
+dirs((0, 1, -1, 0), V(2, 1, 1), V(3, -1, -1)); plane((0, 1, -1, 1), V(0, 1, 2), V(3, 0, 1))
+dirs((3, 1, -1, 0), V(1, -1, 2), V(1, -2, 1)); plane((3, 1, -1, -5), V(1, 2, 0), V(2, 0, 1))
+dirs((-2, 1, 2, 0), V(1, 0, 1), V(1, 2, 0)); plane((-2, 1, 2, 3), V(2, 1, 0), V(3, 1, 1)); plane((-2, 1, 2, -5), V(5, 5, 5))
+# 07
+A_, B_, C_ = V(0, 4, 0), V(3, 0, 0), V(-3, 0, 0); assert ln(A_ - B_) == ln(A_ - C_) == 5 and ln(B_ - C_) == 6
+D_ = V(-1, sqrt(3), 0); eq(ln(D_), 2); eq(angle(D_, V(4, 0, 0)), 120); eq(D_ + V(4, 0, 0), V(3, sqrt(3), 0)); C_ = V(2, 2 * sqrt(3), 0); eq(ln(C_), 4); eq(ln(C_ - V(4, 0, 0)), 4); eq(ln(V(4, -4, 0)), sqrt(32))
+# 08
+M_, N_, C1 = V(4, 0, 3), V(0, 4, 3), V(4, 4, 6); eq(N_, C1 - M_); dirs((3, 3, -4, 0), M_, N_); plane((3, 3, -4, 0), O, M_, N_, C1)
+X = V(4, 0, 0) + t * V(-4, 4, 6); assert solve(dot(V(3, 3, -4), X)) == [R(1, 2)]; eq(X.subs(t, R(1, 2)), C1 / 2)
+assert ln(M_) == ln(N_) == 5 and dot(M_, N_) == 9 and dot(C1, N_ - M_) == 0; eq(ln(M_.cross(N_)), 4 * sqrt(34)); eq(ln(C1) * ln(N_ - M_) / 2, 4 * sqrt(34)); assert abs(N(4 * sqrt(34)) - 23.3) < .05
+eq(dot(V(3, 3, -4), V(4, 4, 3)), 12)
+print('03-lines-and-planes ok')
