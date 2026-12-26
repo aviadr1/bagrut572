@@ -234,6 +234,49 @@
   font-size: .9375rem;
 }
 
+.sp-known,
+.sp-left-out {
+  margin-top: .9rem;
+}
+
+.sp-known summary,
+.sp-left-out summary {
+  min-height: 2.75rem;
+  padding-block: .6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sp-known fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: .25rem 1rem;
+  margin: .5rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.sp-known legend {
+  color: var(--muted);
+}
+
+.sp-known label {
+  min-height: 2.75rem;
+}
+
+.sp-left-out ul {
+  display: grid;
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-left-out li > .muted {
+  display: block;
+  font-size: .9375rem;
+}
+
 .sp-fit p {
   margin: .5rem 0 0;
   max-width: 44rem;

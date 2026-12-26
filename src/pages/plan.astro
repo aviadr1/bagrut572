@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import StudyPlan, { type BagrutItem, type CatalogUnit } from '../components/study/StudyPlan';
 import { TOPICS, type TopicId } from '../data/curriculum';
-import { bagrutForTopic } from '../lib/bagrut-links';
+import { askedAbout, bagrutForTopic, examWeight, yearWeight } from '../lib/bagrut-links';
 import { othersForTopic } from '../data/exam-questions-other';
 import { unitInfo } from '../lib/unit-info';
 import { unitTime } from '../lib/unit-time';
@@ -23,8 +23,10 @@ for (const topic of TOPICS) {
         lessonId,
         lessonTitle,
         topicId: topic.id,
+        asked: askedAbout(lessonId),
+        weight: examWeight(unit.id),
         quiz: unitInfo(unit).quiz,
-        ...(await unitTime(unit.id, unit.data.minutes)),
+        ...(await unitTime(unit.id, unit.data.minutes, unit.data.level)),
       });
     }
   }
@@ -37,7 +39,6 @@ const bagrutByTopic = Object.fromEntries(
       ...bagrutForTopic(topic.id),
       ...othersForTopic(topic.id).map((q) => ({ ...q, sittingLabel: q.moed.replace(/^\S+?(?=,|$)/, (season) => `${season} ${q.year}`), examUrl: q.paper, solutionUrl: q.solution })),
     ]
-      .slice(0, 12)
       .map(
         (q): BagrutItem => ({
           id: q.id,
@@ -46,6 +47,8 @@ const bagrutByTopic = Object.fromEntries(
           n: q.n,
           examUrl: q.examUrl,
           solutionUrl: q.solutionUrl,
+          parts: q.parts.map((p) => p.units),
+          weight: yearWeight(q.year),
         }),
       ),
   ]),

@@ -210,6 +210,16 @@ export const bagrutForTopic = (topicId: TopicId) => focusFirst(BAGRUT_LINKS.filt
 export const bagrutUsingTopic = (topicId: TopicId) => focusFirst(BAGRUT_LINKS.filter((q) => q.topic !== topicId && q.topics.includes(topicId)));
 export const bagrutForLesson = (lessonId: string) => focusFirst(BAGRUT_LINKS.filter((q) => q.lessons.includes(lessonId)));
 
+/** How many of the mapped questions have a part that the lesson teaches. */
+export const askedAbout = (lessonId: string) => REAL_QUESTIONS.filter((q) => q.parts.some((p) => p.units.some((u) => lessonOf(u) === lessonId))).length;
+
+/** Sittings from this year on count twice when units are ranked: the exam of today is closer to them. */
+const RECENT_FROM = 2024;
+export const yearWeight = (year: number) => (year >= RECENT_FROM ? 2 : 1);
+/** How much the mapped exams use a unit: the weights of the questions with a part that it teaches. */
+export const examWeight = (unitId: string) =>
+  REAL_QUESTIONS.reduce((s, q) => s + (q.parts.some((p) => p.units.includes(unitId)) ? yearWeight(q.year) : 0), 0);
+
 /** Units about whole questions of the topic rather than one technique. */
 const WHOLE_TOPIC: Record<string, TopicId> = {
   'complex-sequences/04-exam-strategy/01-recognise': 'complex-sequences',
