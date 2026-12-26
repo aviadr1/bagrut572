@@ -42,17 +42,17 @@ export default guided({
       kind: 'choice', title: 'מ־q² אל q',
       text: r`$q^2=-\dfrac14$. אילו מנות אפשריות, **לפני** הסינון?`,
       options: [
-        { text: r`$\dfrac i2$ ו־$-\dfrac i2$`, ok: true, say: r`$\left(\pm\frac i2\right)^2=-\frac14$.` },
-        { text: r`$\dfrac12$ ו־$-\dfrac12$`, say: r`הריבוע שלהם $+\frac14$.` },
+        { text: r`$\dfrac i2,\quad -\dfrac i2$`, ok: true, say: r`$\left(\pm\frac i2\right)^2=-\frac14$.` },
+        { text: r`$\dfrac12,\quad -\dfrac12$`, say: r`הריבוע שלהם $+\frac14$.` },
         { text: r`רק $\dfrac i2$`, say: r`זו המנה שתישאר בסוף. קודם רושמים את שתיהן.` },
-        { text: r`$\dfrac i4$ ו־$-\dfrac i4$`, say: r`גם מהמודול מוציאים שורש: $\sqrt{\frac14}$.` },
+        { text: r`$\dfrac i4,\quad -\dfrac i4$`, say: r`גם מהמודול מוציאים שורש: $\sqrt{\frac14}$.` },
       ],
       help: { nudge: r`לכל ריבוע שני שורשים נגדיים.`, explain: r`$-\frac14=\frac14\,\text{cis}\,180^\circ$, ולכן $q=\frac12\,\text{cis}\,90^\circ$ או $\frac12\,\text{cis}\,270^\circ$.` },
       done: r`החלק המדומה חיובי, ולכן $q=\frac i2$. גם רואים ש־$|q|=\frac12<1$, כלומר יש סכום אינסופי.`,
     },
     {
       kind: 'blanks', title: 'האיבר הראשון והסכום',
-      text: r`$q=\dfrac i2$ ו־$a_1+a_2=8+4i$.`,
+      text: r`$q=\dfrac i2,\quad a_1+a_2=8+4i$`,
       lines: [r`$a_1\left([[1]]\right)=8+4i$`, r`$a_1=[[2]]$`, r`$S=\dfrac8{1-\frac i2}=\dfrac{16}{[[3]]}=\dfrac{32+16i}5$`],
       blanks: [
         { answer: r`1+\frac i2`, others: [{ tex: r`\frac i2`, say: r`זה רק $a_2$. גם $a_1$ עצמו בסכום.` }, { tex: r`1-\frac i2`, say: r`$1-q$ שייך לנוסחת הסכום האינסופי. כאן $a_1+a_1q$.` }] },
@@ -108,7 +108,7 @@ export default guided({
       text: r`אותה שאלה **בלי** הנתון על החלק המדומה. תלמיד המשיך כך:`,
       figure: { label: 'המסלול של הסדרה כאשר q שווה i חלקי 2', x: [-1, 10], y: [-1.6, 6.1], aspect: 0.7, xName: 'Re', yName: 'Im', draw: walk([8, 0], [0.5, 90], 6) },
       lines: [
-        { text: r`$q=\dfrac i2$ או $q=-\dfrac i2$`, say: r`השורה הזו תקינה: בלי נתון נוסף שתיהן נשארות.` },
+        { text: r`$q=\dfrac i2\quad\text{או}\quad q=-\dfrac i2$`, say: r`השורה הזו תקינה: בלי נתון נוסף שתיהן נשארות.` },
         { text: r`$a_1(1+q)=8+4i$`, say: r`השורה הזו תקינה לשתי המנות.` },
         { text: r`לכן $a_1=8$ בשני המקרים`, wrong: true, say: r`$1+q$ שונה בין שני המקרים.` },
         { text: r`$|a_3|=8\cdot\dfrac14=2$ בשני המקרים`, say: r`נובע מהשורה שלפניה. במקרה גם נכון, כי המודול של $a_1$ זהה.` },
