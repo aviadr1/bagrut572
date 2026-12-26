@@ -1,0 +1,65 @@
+---
+title: 'שילוב: חתך של גוף במישור'
+summary: 'שיעורים, משוואת מישור, נקודה על מקצוע ושטח החתך'
+minutes: 8
+level: 4
+technique: פתרון שאלה מלאה עם שיעורים
+goals:
+  - לעבור מגוף לשיעורים, למישור ולחתך
+---
+import Callout from '../../../../components/lesson/Callout.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+export const pyrF = [['A','B','C','D'], ['S','A','B'], ['S','B','C'], ['S','C','D'], ['S','D','A']];
+
+## סדר העבודה
+
+[מערכת צירים](/lessons/vectors/03-lines-and-planes/07-solid-in-axes/), אחר כך [משוואת מישור](/lessons/vectors/03-lines-and-planes/04-plane-equation/), ואז נקודות החיתוך עם המקצועות. נקודה על מקצוע $SB$ כותבים עם פרמטר, $S+t\overrightarrow{SB}$, ומציבים במשוואת המישור.
+
+<Example title="חתך בפירמידה">
+
+בסיס הפירמידה $SABCD$ הוא מלבן: $A(0,0,0)$, $B(4,0,0)$, $C(4,6,0)$, $D(0,6,0)$, ו־$S(2,0,4)$. $M$ אמצע $SC$. המישור $ADM$ חותך את $SB$ ב־$N$.
+
+**א.** מצאו את משוואת המישור $ADM$. **ב.** מצאו את $N$. **ג.** חשבו את שטח המרובע $ANMD$.
+
+<Solid points={{A:[0,0,0],B:[4,0,0],C:[4,6,0],D:[0,6,0],S:[2,0,4],M:[3,3,2],N:[3,0,2]}} faces={pyrF} shade={[{of:['A','N','M','D'],color:3}]} segments={[{from:'A',to:'N',color:3},{from:'N',to:'M',color:3},{from:'M',to:'D',color:3}]} dots={['M','N']} alt="פירמידה עם המישור ADM שחותך את SB בנקודה N" />
+
+<Reveal title="פתרון א, ב">
+
+**א.** $M(3,3,2)$. $\overrightarrow{AD}=(0,6,0)$, $\overrightarrow{AM}=(3,3,2)$. לכן $b=0$ ו־$3a+2c=0$. נבחר $a=2$, $c=-3$, והמישור עובר בראשית: $2x-3z=0$.
+
+**ב.** על $SB$: $(2+2t,0,4-4t)$. נציב:
+
+$$
+2(2+2t)-3(4-4t)=0\ \Longrightarrow\ t=\tfrac12
+$$
+
+$N(3,0,2)$, אמצע $SB$.
+
+</Reveal>
+
+<Reveal title="פתרון ג">
+
+$\overrightarrow{NM}=(0,3,0)=\frac12\overrightarrow{AD}$, ולכן המרובע הוא טרפז.
+
+$\overrightarrow{AN}\cdot\overrightarrow{AD}=(3,0,2)\cdot(0,6,0)=0$, ולכן $AN$ הוא הגובה, ואורכו $\sqrt{13}$.
+
+$S=\frac{(6+3)\sqrt{13}}2=\frac{9\sqrt{13}}2\approx16.2$.
+
+</Reveal>
+</Example>
+
+<Callout title="שטח של משולש בלי גובה">
+
+$S=\frac12|\underline{u}||\underline{v}|\sin\alpha$, ולכן $S=\frac12\sqrt{|\underline{u}|^2|\underline{v}|^2-(\underline{u}\cdot\underline{v})^2}$.
+
+</Callout>
+
+<Mistake title="לא בודקים את המישור">
+
+הציבו במשוואה את **כל** הנקודות שיצרו אותה. חצי דקה, וכמעט כל טעות סימן מתגלה לפני שהיא עוברת לסעיפים הבאים.
+
+</Mistake>

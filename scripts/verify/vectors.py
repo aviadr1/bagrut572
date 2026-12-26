@@ -292,4 +292,64 @@ c.ok("U25 t", solve(Gr(5, 4, 1, 60).ip(t * u - v, u), t)[0] == R(2, 5))
 G = Gr(6, 4, 4, 60, 60, 90); H = R(3, 4) * (v + w); c.ok("U26", G.ip(H - u, v) == G.ip(H - u, w) == 0 and G.len((v + w) / 2) == 2 * sqrt(2) and G.len(H - u) == 3 * sqrt(2)); c.close("U26 angle", G.ang(u, v + w), 45); c.close("U26 V", G.vol(u, v, w), 8 * sqrt(2))
 A_ = V(3, 3, 3 * sqrt(2)); c.ok("U26 figure", A_.norm() == 6 and A_.dot(V(4, 0, 0)) == 12)
 # ========== end 2 ==========
+# ========== lesson 3 units ==========
+P3 = lambda A, B, C: (B - A).cross(C - A)
+def scaled(n, i, val): return n * R(val) / n[i]
+def plane(n, P, i, val):
+    """a, b, c, d scaled so that entry i equals val."""
+    n = scaled(n, i, val); return list(n) + [-n.dot(P)]
+# 31
+c.num(3101, (V(5, 1, -3) - V(2, -1, 3)).norm()); c.num(3102, (V(1, 0, 2) + V(4, 4, 0) - V(3, 1, 1))[1]); c.num(3103, Cc(V(1, 4, -2), V(7, 1, 4), R(2, 3))[0])
+c.choice(3151, 0, [V(1, 2, 4) - V(3, 0, -1) == V(*o) for o in ((4, 2, 3), (-2, 2, 5), (2, -2, -5), (-2, 2, 3))])
+c.num(3152, V(1, 2, -1).dot(V(3, 0, 4))); c.num(3153, V(2, -3, 6).norm()); c.num(3154, solve(V(m, 1, 2).dot(V(2, -4, 1)), m)[0])
+# 32
+sol = F_(V(2, 1, 0) + t * V(1, -2, 3) - V(5, -5, k), t, k); c.num(3201, sol[k])
+c.num(3202, F_(V(1, 1, 2) + t * V(2, -3, 4) - V(m, r, 10), t, m, r)[m]); c.num(3203, F_(Cc(V(3, 1, 4), V(5, 0, 2), t) - V(m, r, 0), t, m, r)[m])
+c.num(3204, [(V(1, 0, 2) + e * V(2, -1, 2))[0] for e in solve((t * V(2, -1, 2)).dot(t * V(2, -1, 2)) - 36, t) if 1 + 2 * e > 0][0])
+c.choice(3251, 0, [par(V(-1, 2, 0), V(*o)) for o in ((4, 0, 1), (3, 2, 1), (2, -4, 0), (-1, 2, 1))])
+c.choice(3252, 0, [rel(V(1, 2, 3), V(1, -2, 1), V(*p_), V(*d_))[1] for p_, d_ in (((2, 0, 4), (-2, 4, -2)), ((2, 0, 3), (1, -2, 1)), ((1, 2, 3), (1, 2, 1)), ((1, -2, 1), (1, 2, 3)))])
+c.num(3253, F_(Cc(V(1, 3, 2), V(4, 3, 0), t) - V(10, 3, k), t, k)[k]); c.num(3254, solve(V(1, -1, -3).cross(V(k, 2, 6)), k)[k])
+# 33
+Pl = V(1, 0, 2) + s * V(1, 1, 0) + t * V(0, 1, 3); c.num(3301, Pl.subs({s: 2, t: -1})[2]); c.num(3302, F_(Pl - V(4, 4, k), s, t, k)[k])
+tri = [V(1, 0, 0), V(2, 1, 0), V(1, 3, 2)]
+inpl = lambda p_, a_, b_, pts: a_.cross(b_).norm() != 0 and all((q_ - p_).dot(a_.cross(b_)) == 0 for q_ in pts)
+c.choice(3303, 0, [inpl(V(*o[0]), V(*o[1]), V(*o[2]), tri) for o in (((1, 0, 0), (2, 1, 0), (1, 3, 2)), ((1, 1, 0), (1, 0, 0), (0, 3, 2)), ((1, 0, 0), (1, 1, 0), (2, 2, 0)), ((1, 0, 0), (1, 1, 0), (0, 3, 2)))])
+c.num(3304, solve((V(5, 5, k) - V(0, 1, 1)).dot(P3(V(0, 1, 1), V(2, 1, 0), V(1, 3, 1))), k)[0])
+c.choice(3351, 0, [par(V(*a_), V(*b_)) for a_, b_ in (((1, 0, 0), (0, 1, 0)), ((1, -1, 2), (-2, 2, -4)), ((1, -1, 2), (1, -1, 0)), ((0, 1, 1), (1, 0, 1)))]); c.choice(3352, 0, [False, False, True, False])
+c.num(3353, F_(V(1, 1, 0) + s * V(1, 0, 1) + t * V(0, 0, 1) - V(3, 1, 4), s, t)[t])
+# 34
+c.num(3401, plane(P3(V(2, 0, 0), V(0, 3, 0), V(0, 0, 6)), V(2, 0, 0), 0, 3)[1]); c.num(3402, plane(V(2, 4, 1) - V(0, 1, 2), V(1, 2, 1), 0, 2)[3])
+c.num(3403, plane(P3(V(1, 1, 1), V(2, 3, 1), V(0, 2, 4)), V(1, 1, 1), 0, 2)[3])
+c.choice(3451, 0, [par(V(3, 0, -2), V(*o)) for o in ((3, -2, 7), (3, 0, -2), (3, -2, 0), (0, 3, -2))]); c.num(3452, solve(3 * k - 1 + 2 - 7, k)[0]); c.num(3453, -V(2, 3, -1).dot(V(1, 1, 1)))
+c.choice(3454, 0, [par(v, w), par(v, u), par(v, V(0, 1, 0)), False])
+# 35
+dirs = lambda n, *ds: all(n.dot(V(*d_)) == 0 for d_ in ds)
+c.num(3501, solve(V(2, -1, 1).dot(V(1, 0, k)), k)[0]); c.num(3502, plane(V(1, 0, 1).cross(V(0, 2, 1)), V(2, 1, 0), 0, 2)[3])
+c.choice(3503, 0, [sum(p_) == 3 and dirs(V(1, 1, 1), a_, b_) and not par(V(*a_), V(*b_)) for p_, a_, b_ in (((1, 1, 1), (1, -1, 0), (0, 1, -1)), ((1, 1, 1), (1, 1, 1), (1, -1, 0)), ((1, 1, 0), (1, -1, 0), (0, 1, -1)), ((3, 0, 0), (1, -1, 0), (-2, 2, 0)))])
+c.choice(3551, 0, [dirs(V(*o), (1, 0, 2), (0, 1, -1)) for o in ((1, 1, 1), (2, 1, 1), (-2, 1, -1), (-2, 1, 1))]); c.num(3552, solve(V(1, k, 1).dot(V(2, -1, 0)), k)[0])
+c.choice(3553, 0, [sp.expand(s - 3 * t + z_ - 5) == 0 for z_ in (5 + s - 3 * t, 5 - s + 3 * t, -5 - s + 3 * t, 5 - s - 3 * t)])
+# 36
+c.num(3601, plane(V(1, 1, 0).cross(V(0, 1, 1)), V(1, 0, 2), 0, 1)[3]); c.num(3602, plane(V(1, 2, 1).cross(V(-1, 1, 1)), V(1, 0, 0), 0, 1)[2])
+c.num(3603, plane(V(-2, 4, 0).cross(V(2, 4, 4)), V(2, 0, 0), 0, 2)[2]); c.num(3604, plane(V(2, 0, 1).cross(V(0, 3, 1) - V(1, 1, 0)), V(1, 1, 0), 0, 2)[3])
+c.choice(3651, 0, [True, False, False, False]); c.choice(3652, 0, [False, True, False, False]); c.num(3653, plane(V(1, 0, 1).cross(V(0, 1, 0)), O3, 0, 1)[2])
+# 37
+c.num(3701, V(4, 2, 4).norm()); c.num(3702, ((V(2, 2, 6) + V(4, 4, 0)) / 2).norm()); c.num(3703, plane(P3(V(4, 0, 0), V(0, 3, 0), V(0, 0, 12)), V(4, 0, 0), 0, 3)[2])
+hh = sqrt(25 - 9); A_, B_, C_, up = V(0, hh, 0), V(3, 0, 0), V(-3, 0, 0), V(0, 0, 2); c.num(3704, (B_ - A_ - up).dot(C_ + up - A_))
+c.num(3705, (V(6 * sp.cos(pi / 3), 6 * sp.sin(pi / 3), 3) - V(4, 0, 0)).norm())
+c.choice(3751, 0, [V(3, 0, 0) + V(0, 2, 0) + V(0, 0, 5) == V(*o) for o in ((3, 0, 5), (0, 2, 5), (3, 2, 5), (3, 2, 0))]); c.num(3752, sqrt(3)); c.num(3753, 4)
+# 38
+A_, B_, C_, up = O3, V(2, 0, 0), V(0, 4, 0), V(0, 0, 4); M_, N_ = B_ + up / 2, C_ + V(0, 0, 1); n = P3(A_, M_, N_)
+c.num(3801, scaled(n, 0, 4)[1], cut(B_, C_ - B_, A_, M_, N_), cut(up, B_, A_, M_, N_), n.norm() / 2)
+A_, B_, C_, D_, S_ = V(6, 0, 0), V(0, 4, 0), V(-6, 0, 0), V(0, -4, 0), V(0, 0, 6); n = scaled(P3(S_, A_, B_), 0, 2); M_ = (S_ + C_) / 2; kk = solve((S_ + t * (D_ - S_) - M_).dot(n), t)[0]
+c.num(3802, n[1], -n.dot(M_), kk, (Cc(S_, D_, kk) - M_).norm())
+A_, B_ = V(2, 0, 0), V(0, 2, 0); f = P3(A_, B_, V(0, 0, k)); k0 = [x_ for x_ in solve(f.dot(f) - 144, k) if x_ > 0][0]; C_ = V(0, 0, k0); n = scaled(f.subs(k, k0), 0, 2); D_ = B_ + C_ - A_
+c.num(3803, k0, n[2], (D_ - n * D_[2] / n[2])[0])
+c.num(3851, plane(V(1, 1, 0).cross(V(0, 1, 1)), O3, 0, 1)[2]); c.num(3852, R(6 * 3 * 2, 6)); c.num(3853, 1 + 5 - 2)
+# worked examples
+c.close("U31 angle", ang(V(0, 1, 2) - V(2, 3, 3), V(1, 1, 0) - V(2, 3, 3)), 36.7, .05); c.ok("U31 D", V(1, 2, 0) + V(5, 3, 3) - V(4, 1, 2) == V(2, 4, 1))
+c.ok("U32", V(2, 1, -1) + V(3, -2, 4) / 4 == V(R(11, 4), R(1, 2), 0)); c.ok("U33", V(1, 0, 2) + 2 * V(1, 1, 0) - V(0, 3, -2) == V(3, -1, 4))
+c.ok("U34", V(3, 1, 4).dot(V(2, 0, -1)) == 2); c.ok("U35", dirs(V(1, -1, 2), (1, 1, 0), (0, 2, 1)) and V(1, -1, 2).dot(V(2, 0, 1)) == 4)
+c.ok("U36 par", dirs(V(3, -1, -1), (1, 1, 2), (1, 3, 0)) and V(3, -1, -1).dot(V(1, 0, 1)) == 2 == V(3, -1, -1).dot(V(2, 3, 1)))
+c.ok("U36 box", dirs(V(1, 1, -3), (-3, 3, 0), (3, 3, 2))); c.close("U37 BC'", (V(2, 2 * sqrt(3), 3) - V(5, 0, 0)).norm(), sqrt(30))
+# ========== end 3 ==========
 c.done()

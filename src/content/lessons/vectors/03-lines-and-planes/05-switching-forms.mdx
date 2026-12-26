@@ -1,0 +1,75 @@
+---
+title: מעבר בין הצגה פרמטרית למשוואה
+summary: מפרמטרים לנורמל, וממשוואה לנקודה ושני כיוונים
+minutes: 6
+level: 2
+technique: החלפת הצגה של מישור
+goals:
+  - לעבור מהצגה פרמטרית למשוואה ובחזרה
+---
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+## מתי משתמשים
+
+- המישור נתון עם $s,t$ וצריך זווית, מרחק או חיתוך: עוברים ל**משוואה**.
+- המישור נתון במשוואה וצריך נקודה כללית או כיוון בתוכו: עוברים ל**הצגה פרמטרית**.
+
+## הרעיון
+
+<Solid points={{P:[0,0,0],_n:[-0.5,-0.3,2.4],_1:[2.4,0,0.5],_2:[0,2.4,0.3],_p:[-1.5,-1.5,-0.5],_q:[4,-1.5,0.6458],_r:[4,4,1.3333],_s:[-1.5,4,0.1875]}} faces={[['_p','_q','_r','_s']]} shade={[{of:['_p','_q','_r','_s'],color:1}]} segments={[{from:'P',to:'_n',label:'n',arrow:true,color:2},{from:'P',to:'_1',label:'u',arrow:true,color:3},{from:'P',to:'_2',label:'v',arrow:true,color:3}]} el={30} width={360} alt="מישור עם נורמל n ושני כיוונים u ו-v בתוכו" />
+
+אותו מישור נקבע על ידי הנורמל, או על ידי שני כיוונים שבתוכו. הכיוונים מאונכים לנורמל, וזה הקשר היחיד שצריך.
+
+<Steps title="מפרמטרים למשוואה">
+
+1. $\underline{n}\cdot\underline{u}=0$, $\underline{n}\cdot\underline{v}=0$. בוחרים ערך לאחד הנעלמים.
+2. מציבים את נקודת הכניסה ומוצאים $d$.
+
+</Steps>
+
+<Steps title="ממשוואה לפרמטרים">
+
+1. מבודדים משתנה אחד, למשל $z$.
+2. מסמנים $x=s$, $y=t$, ומפרידים לשלושה טורים: מספרים, $s$, $t$.
+
+</Steps>
+
+## דוגמאות
+
+<Example title="מפרמטרים למשוואה">
+
+$\underline{x}=(2,0,1)+s(1,1,0)+t(0,2,1)$. מצאו משוואה.
+
+<Reveal>
+
+$a+b=0$, $2b+c=0$. נבחר $b=-1$: $\underline{n}=(1,-1,2)$.
+
+$2-0+2+d=0$, ולכן $x-y+2z-4=0$.
+
+</Reveal>
+</Example>
+
+<Example title="ממשוואה לפרמטרים">
+
+כתבו את $x+2y-z+3=0$ בהצגה פרמטרית.
+
+<Reveal>
+
+$z=x+2y+3$. עם $x=s$, $y=t$:
+
+$\underline{x}=(0,0,3)+s(1,0,1)+t(0,1,2)$.
+
+בדיקה: $(1,0,1)\cdot(1,2,-1)=0$ וגם $(0,1,2)\cdot(1,2,-1)=0$.
+
+</Reveal>
+</Example>
+
+<Mistake title="לקרוא את הכיוון כנורמל">
+
+$(1,1,0)$ שליד $s$ נמצא **בתוך** המישור. הוא אינו הנורמל, ואסור להציב אותו כמקדמים במשוואה.
+
+</Mistake>
