@@ -1,0 +1,70 @@
+---
+title: שאלת נפחים ברמת בגרות
+summary: זווית, גובה, נפח, שטח ומרחק באותה שאלה
+minutes: 8
+level: 4
+technique: שילוב כל השיטות
+goals:
+  - לתכנן מסלול פתרון שבו כל סעיף משרת את הבא
+---
+import Definition from '../../../../components/lesson/Definition.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import ExamTip from '../../../../components/lesson/ExamTip.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+ברוב השאלות המסלול קבוע: נתון של זווית נותן גובה, הגובה נותן נפח ושטחים, והנפח נותן מרחק.
+
+<Steps title="איך ניגשים">
+
+1. פותרים את הבסיס לבדו: גבהים, אלכסונים, שטח.
+2. ממקמים את עקב הגובה ומנמקים.
+3. מחשבים את הגובה מתוך הזווית.
+4. משאירים שורשים ופרמטרים מדויקים עד הסוף.
+
+</Steps>
+
+<Example title="דוגמה 1">
+
+בסיס הפירמידה $SABC$ הוא משולש שבו $AB=AC=5a$, $BC=6a$. המקצוע $SA$ מאונך לבסיס, והזווית בין הפאה $SBC$ לבסיס היא $60^\circ$. **א.** הביעו את הנפח. **ב.** הביעו את שטח הפאה $SBC$. **ג.** הביעו את המרחק של $A$ מהפאה $SBC$.
+
+<Solid points={{A:[0,0,0],B:[4,-3,0],C:[4,3,0],S:[0,0,6.928],K:[4,0,0]}} faces={[['A','B','C'],['S','A','B'],['S','B','C'],['S','C','A']]} shade={[{of:['S','B','C'],color:1}]} segments={[{from:'A',to:'K',color:2},{from:'S',to:'K',color:2}]} dots={['K']} angles={[{at:'K',from:'S',to:'A'}]} az={62} alt="פירמידה שבה SA מאונך לבסיס והזווית SKA היא 60 מעלות" />
+
+<Reveal title="פתרון א">
+
+$K$ אמצע $BC$: $AK\perp BC$, $AK=\sqrt{25a^2-9a^2}=4a$. לפי משפט שלושת האנכים $SK\perp BC$, ולכן $\angle SKA=60^\circ$.
+
+$SA=4a\sqrt3$. שטח הבסיס $\frac{6a\cdot4a}{2}=12a^2$. לכן $V=\frac{12a^2\cdot4a\sqrt3}{3}=16\sqrt3\,a^3$.
+
+</Reveal>
+
+<Reveal title="פתרון ב">
+
+$SK=\frac{4a}{\cos60^\circ}=8a$, והשטח הוא $\frac{6a\cdot8a}{2}=24a^2$.
+
+</Reveal>
+
+<Reveal title="פתרון ג">
+
+$d=\frac{3V}{S}=\frac{48\sqrt3\,a^3}{24a^2}=2\sqrt3\,a$.
+
+בדיקה: האנך מ־$A$ נופל על $SK$, ולכן $d=AK\sin60^\circ=2\sqrt3\,a$.
+
+</Reveal>
+
+</Example>
+
+<ExamTip title="בבחינה">
+
+גליל, חרוט וכדור ירדו במיקוד, גם אם הנוסחאות שלהם עדיין בדף. הגופים הם תיבה, מנסרה משולשת ופירמידה שבסיסה מלבן, משולש ישר זווית או משולש חד זווית.
+
+</ExamTip>
+
+<Mistake title="טעות נפוצה">
+
+לעגל את הגובה באמצע. שגיאה קטנה בגובה גדלה בנפח ובמרחק. עגלו רק בתשובה הסופית.
+
+</Mistake>

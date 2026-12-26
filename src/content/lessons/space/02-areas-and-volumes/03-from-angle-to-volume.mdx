@@ -1,0 +1,65 @@
+---
+title: מזווית לנפח
+summary: הזווית הנתונה נותנת את הגובה, גם כשיש פרמטר במקום מספר
+minutes: 7
+level: 3
+technique: גובה מתוך זווית
+goals:
+  - להביע גובה, מעטפת ונפח בעזרת צלע וזווית
+---
+import Definition from '../../../../components/lesson/Definition.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import ExamTip from '../../../../components/lesson/ExamTip.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+**מתי:** במקום גובה נתונה זווית עם הבסיס, ולפעמים הצלע היא פרמטר $a$.
+
+הזווית הנתונה היא בין משהו נטוי לבין ההיטל שלו. לכן הגובה הוא תמיד **היטל כפול טנגנס**. השאלה היחידה היא איזה היטל:
+
+| הזווית הנתונה | ההיטל בפירמידה ישרה שבסיסה ריבוע |
+|---|---|
+| מקצוע צדדי עם הבסיס | מחצית האלכסון, $\frac{a\sqrt2}{2}$ |
+| פאה צדדית עם הבסיס | מחצית הצלע, $\frac{a}{2}$ |
+
+<Steps title="השיטה">
+
+1. מזהים את הזווית: של מקצוע או של פאה?
+2. מביעים את ההיטל בעזרת נתוני הבסיס.
+3. $h=\text{היטל}\cdot\tan\alpha$.
+4. מציבים בנפח, ובודקים שיצא $a^3$.
+
+</Steps>
+
+<Example title="דוגמה 1: זווית של מקצוע">
+
+הבסיס ריבוע שצלעו $6$, והזווית בין מקצוע צדדי לבסיס היא $60^\circ$. מצאו את הנפח.
+
+ההיטל הוא $3\sqrt2$, ולכן $h=3\sqrt2\cdot\sqrt3=3\sqrt6$. $V=\frac{36\cdot3\sqrt6}{3}=36\sqrt6\approx88.2$.
+
+</Example>
+
+<Example title="דוגמה 2: זווית של פאה, עם פרמטרים">
+
+הבסיס ריבוע שצלעו $a$, והזווית בין פאה צדדית לבסיס היא $\alpha$. שטח המעטפת גדול פי $2$ משטח הבסיס, והנפח $36\sqrt3$. מצאו את $\alpha$ ואת $a$.
+
+<Reveal>
+
+$SO=\frac{a}{2}\tan\alpha$, וגובה הפאה הוא $SM=\frac{a}{2\cos\alpha}$.
+
+המעטפת: $4\cdot\frac{a\cdot SM}{2}=\frac{a^2}{\cos\alpha}$. מהנתון $\frac{a^2}{\cos\alpha}=2a^2$, ולכן $\cos\alpha=\frac{1}{2}$ ו־$\alpha=60^\circ$.
+
+$V=\frac{1}{3}a^2\cdot\frac{a\sqrt3}{2}=\frac{a^3\sqrt3}{6}=36\sqrt3$, ולכן $a^3=216$ ו־$a=6$.
+
+</Reveal>
+
+</Example>
+
+<Mistake title="טעות נפוצה">
+
+להשתמש במחצית הצלע כשנתונה זווית של **מקצוע**. המקצוע מגיע לפינה, ולכן ההיטל הוא מחצית האלכסון.
+
+</Mistake>

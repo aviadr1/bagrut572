@@ -33,7 +33,7 @@ class Checker:
         self.topic, self.ex, self.seen, self.bad = topic, load(topic), set(), []
 
     def _part(self, no, i):
-        eid = f"{self.topic}-{no:02d}"
+        eid = f"{self.topic}-{no:02d}" if isinstance(no, int) else f"{self.topic}-{no}"
         self.seen.add((eid, i))
         return eid, self.ex[eid]["parts"][i]["answer"]
 

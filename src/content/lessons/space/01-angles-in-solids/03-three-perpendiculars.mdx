@@ -1,0 +1,71 @@
+---
+title: משפט שלושת האנכים
+summary: מעבירים זווית ישרה מההיטל למשופע, ומגלים זוויות ישרות בפאות
+minutes: 7
+level: 2
+technique: משפט שלושת האנכים
+goals:
+  - להוכיח שמשופע מאונך לישר בבסיס
+---
+import Definition from '../../../../components/lesson/Definition.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import ExamTip from '../../../../components/lesson/ExamTip.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+**מתי:** צריך זווית ישרה בתוך פאה נטויה: כדי לחשב את שטחה, או כדי לבנות זווית בין מישורים.
+
+<Theorem title="משפט שלושת האנכים">
+
+$SO$ מאונך למישור, ו־$OM$ הוא ההיטל של $SM$. ישר במישור שעובר ב־$M$ מאונך ל־$SM$ **אם ורק אם** הוא מאונך ל־$OM$.
+
+</Theorem>
+
+<Solid points={{A:[0,0,0],B:[4,-3,0],C:[4,3,0],S:[0,0,4],K:[4,0,0]}} faces={[['A','B','C'],['S','A','B'],['S','B','C'],['S','C','A']]} shade={[{of:['S','A','K'],color:2}]} segments={[{from:'S',to:'A',color:2},{from:'A',to:'K',color:1},{from:'S',to:'K',color:2}]} dots={['K']} angles={[{at:'K',from:'A',to:'C',right:true,color:1},{at:'K',from:'S',to:'B',right:true}]} az={62} el={20} alt="פירמידה שבה SA מאונך לבסיס ו-K עקב האנך מ-A ל-BC" caption="AK מאונך ל־BC, ולכן גם SK מאונך ל־BC." />
+
+<Reveal title="למה זה נכון?">
+
+אם $BC\perp AK$, אז $BC$ מאונך גם ל־$SA$, כי $SA$ מאונך לכל הבסיס. הישר $BC$ מאונך לשני ישרים נחתכים במישור $SAK$, ולכן לכל ישר בו, ובפרט ל־$SK$. בכיוון ההפוך הנימוק זהה.
+
+</Reveal>
+
+<Steps title="השיטה">
+
+1. מזהים אנך לבסיס: $SA$ או $SO$.
+2. מוצאים בבסיס ישר שמאונך **להיטל**.
+3. מסיקים: הוא מאונך גם **למשופע**, באותה נקודה.
+
+</Steps>
+
+<Example title="דוגמה 1: זווית ישרה מוכנה">
+
+$SA$ מאונך לבסיס, $\angle ABC=90^\circ$, $SA=4$, $AB=3$, $BC=6$. מצאו את שטח $SBC$.
+
+$BC\perp AB$, ו־$AB$ הוא ההיטל של $SB$. לכן $BC\perp SB$.
+
+$SB=5$, והשטח הוא $\frac{6\cdot5}{2}=15$.
+
+</Example>
+
+<Example title="דוגמה 2: צריך להוריד אנך">
+
+$SA$ מאונך לבסיס, $AB=AC=5$, $BC=6$, $SA=4$. מצאו את שטח $SBC$.
+
+<Reveal>
+
+$K$ אמצע $BC$, ולכן $AK\perp BC$ ו־$AK=4$. לפי המשפט $SK\perp BC$.
+
+$SK=\sqrt{16+16}=4\sqrt2$, והשטח הוא $\frac{6\cdot4\sqrt2}{2}=12\sqrt2\approx17$.
+
+</Reveal>
+
+</Example>
+
+<Mistake title="טעות נפוצה">
+
+המשפט דורש ש־$SA$ יהיה מאונך **לבסיס**. אם זה לא נתון, קודם מוכיחים.
+
+</Mistake>

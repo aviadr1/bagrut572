@@ -1,0 +1,61 @@
+---
+title: חתך מקביל לבסיס
+summary: פירמידות דומות, יחס שטחים בריבוע ויחס נפחים בשלישית
+minutes: 6
+level: 3
+technique: יחסי דמיון
+goals:
+  - לעבור בין יחס גבהים, יחס שטחים ויחס נפחים
+---
+import Definition from '../../../../components/lesson/Definition.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import ExamTip from '../../../../components/lesson/ExamTip.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+**מתי:** מישור מקביל לבסיס חותך את הפירמידה, או שמבקשים את נפח הגוף שנשאר מתחתיו.
+
+החתך יוצר פירמידה קטנה **דומה** למקורית. אם יחס האורכים הוא $k$, אז בשטח מכפילים שני אורכים ובנפח שלושה:
+
+$$
+\text{גבהים ומקצועות: } k,\qquad \text{שטחים: } k^2,\qquad \text{נפחים: } k^3
+$$
+
+<Solid points={{A:[0,0,0],B:[6,0,0],C:[6,6,0],D:[0,6,0],S:[3,3,7],P:[1.5,1.5,3.5],Q:[4.5,1.5,3.5],R:[4.5,4.5,3.5],T:[1.5,4.5,3.5]}} faces={[['A','B','C','D'],['S','A','B'],['S','B','C'],['S','C','D'],['S','D','A']]} shade={[{of:['P','Q','R','T'],color:2}]} segments={[{from:'P',to:'Q'},{from:'Q',to:'R'},{from:'R',to:'T'},{from:'T',to:'P'}]} alt="פירמידה עם חתך מקביל לבסיס באמצע הגובה" caption="חתך באמצע הגובה: שטחו רבע מהבסיס, והפירמידה הקטנה היא שמינית מהנפח." />
+
+<Steps title="השיטה">
+
+1. מוצאים את $k$, **מהקודקוד**: $k=\frac{SP}{SA}$.
+2. מחשבים את הפירמידה הקטנה בעזרת $k^2$ או $k^3$.
+3. לגוף שנשאר: מחסרים מהשלם.
+
+</Steps>
+
+<Example title="דוגמה 1">
+
+נפח פירמידה $250$. חותכים במישור מקביל לבסיס כך ש־$SP:PA=2:3$. מצאו את נפח הגוף שנשאר.
+
+$k=\frac{2}{5}$, ולכן הפירמידה הקטנה היא $250\cdot\frac{8}{125}=16$. נשאר $234$.
+
+</Example>
+
+<Example title="דוגמה 2: בכיוון ההפוך">
+
+שטח החתך הוא $\frac{4}{9}$ משטח הבסיס, וגובה הפירמידה $12$. מה מרחק החתך מהבסיס?
+
+<Reveal>
+
+$k^2=\frac{4}{9}$, ולכן $k=\frac{2}{3}$. המרחק מהקודקוד הוא $8$, והמרחק **מהבסיס** הוא $4$.
+
+</Reveal>
+
+</Example>
+
+<Mistake title="טעות נפוצה">
+
+אם $SP:PA=1:2$, אז $k=\frac{1}{3}$ ולא $\frac{1}{2}$. היחס הוא לחלק השלם $SA$.
+
+</Mistake>

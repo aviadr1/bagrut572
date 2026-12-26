@@ -1,0 +1,71 @@
+---
+title: שטח ונפח של תיבה ומנסרה
+summary: מעטפת היא היקף הבסיס כפול הגובה, ונפח הוא שטח הבסיס כפול הגובה
+minutes: 6
+level: 1
+technique: נוסחאות המנסרה
+goals:
+  - לחשב מעטפת, שטח פנים ונפח של מנסרה ישרה
+---
+import Definition from '../../../../components/lesson/Definition.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import ExamTip from '../../../../components/lesson/ExamTip.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+**מתי:** הגוף הוא תיבה או מנסרה ישרה. תיבה היא מנסרה שבסיסה מלבן.
+
+<Theorem title="מנסרה ישרה">
+
+$$
+V=S\cdot h,\qquad M=P\cdot h
+$$
+
+$S$ הוא שטח הבסיס, $P$ הוא היקפו, $h$ הוא הגובה ו־$M$ הוא שטח המעטפת. שטח הפנים הוא $M+2S$.
+
+</Theorem>
+
+**למה המעטפת היא $P\cdot h$?** גוזרים לאורך מקצוע צדדי ופורשים. מתקבל מלבן אחד: אורכו היקף הבסיס וגובהו $h$.
+
+<Solid points={{A:[0,0,0],B:[4,-3,0],C:[4,3,0],"A'":[0,0,6],"B'":[4,-3,6],"C'":[4,3,6]}} faces={[['A','B','C'],["A'","B'","C'"],['A','B',"B'","A'"],['B','C',"C'","B'"],['C','A',"A'","C'"]]} shade={[{of:['A','B','C'],color:2},{of:['B','C',"C'","B'"],color:1}]} az={50} alt="מנסרה ישרה שבסיסה משולש" caption="הבסיס הוא המשולש. כל פאה צדדית היא מלבן." />
+
+<Steps title="השיטה">
+
+1. מזהים את הבסיס: שתי הפאות המקבילות והחופפות.
+2. מחשבים את שטחו ואת היקפו.
+3. מציבים. בשטח פנים זוכרים **שני** בסיסים.
+
+</Steps>
+
+<Example title="דוגמה 1">
+
+בסיס מנסרה ישרה הוא משולש שצלעותיו $5,5,6$, וגובהה $10$. מצאו נפח ושטח פנים.
+
+הגובה לצלע $6$ הוא $\sqrt{25-9}=4$, ולכן $S=12$. $P=16$.
+
+$V=120$, $M=160$, ושטח הפנים הוא $160+24=184$.
+
+</Example>
+
+<Example title="דוגמה 2: בכיוון ההפוך">
+
+בסיס תיבה הוא ריבוע שצלעו $5$, ושטח הפנים $170$. מצאו את הנפח.
+
+<Reveal>
+
+$2\cdot25+20h=170$, ולכן $h=6$.
+
+$V=25\cdot6=150$.
+
+</Reveal>
+
+</Example>
+
+<Mistake title="טעות נפוצה">
+
+במנסרה שוכבת הבסיס אינו הפאה שלמטה. הבסיס הוא המשולש, גם אם הוא בצד.
+
+</Mistake>

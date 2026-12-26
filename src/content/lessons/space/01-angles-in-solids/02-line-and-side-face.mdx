@@ -1,0 +1,74 @@
+---
+title: זווית בין ישר לפאה צדדית
+summary: מחפשים מי מאונך לפאה, וכך מוצאים את ההיטל עליה
+minutes: 7
+level: 2
+technique: היטל על פאה צדדית
+goals:
+  - למצוא ישר שמאונך לפאה צדדית ולזהות בעזרתו את הזווית
+---
+import Definition from '../../../../components/lesson/Definition.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import ExamTip from '../../../../components/lesson/ExamTip.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+**מתי:** מבקשים זווית של ישר עם פאה שאינה הבסיס. ההגדרה זהה ל[זווית עם הבסיס](/lessons/space/01-angles-in-solids/01-line-and-base/), אבל האנך כבר לא מצויר "למטה".
+
+השאלה המרכזית: **איזה ישר מאונך לפאה?** מספיק להראות שהוא מאונך לשני ישרים נחתכים בה.
+
+<Steps title="השיטה">
+
+1. מוצאים את הנקודה שבה הישר פוגש את הפאה.
+2. מהקצה השני מחפשים ישר שמאונך לשני ישרים נחתכים בפאה.
+3. הנקודה שבה הוא פוגש את הפאה היא עקב האנך.
+4. מחברים, ומחשבים במשולש ישר הזווית.
+
+</Steps>
+
+<Example title="דוגמה 1: תיבה">
+
+$AB=6$, $BC=4$, $AA'=3$. מצאו את הזווית בין $AC'$ לפאה $BCC'B'$.
+
+$AB$ מאונך ל־$BC$ ול־$BB'$, ולכן לכל הפאה. ההיטל של $AC'$ הוא $BC'=\sqrt{16+9}=5$.
+
+$\tan\angle AC'B=\frac{6}{5}$, ומתקבל $50.2^\circ$.
+
+</Example>
+
+<Example title="דוגמה 2: פירמידה">
+
+$SA$ מאונך לבסיס $ABC$, $\angle ABC=90^\circ$, $AB=3$, $BC=4$, $SA=3\sqrt3$. מצאו את הזווית בין $SC$ לפאה $SAB$.
+
+<Solid points={{A:[0,0,0],B:[3,0,0],C:[3,4,0],S:[0,0,5.196]}} faces={[['A','B','C'],['S','A','B'],['S','B','C'],['S','C','A']]} shade={[{of:['S','A','B'],color:1}]} segments={[{from:'S',to:'C',color:2},{from:'S',to:'B',color:1}]} angles={[{at:'B',from:'C',to:'S',right:true},{at:'S',from:'B',to:'C',color:2}]} az={62} alt="פירמידה שבה SA מאונך לבסיס, עם ההיטל SB של SC" />
+
+<Reveal>
+
+$BC\perp AB$ (נתון) וגם $BC\perp SA$ (כי $SA$ מאונך לבסיס). לכן $BC$ מאונך לפאה $SAB$, וההיטל של $SC$ הוא $SB$.
+
+$SB=\sqrt{9+27}=6$, $\tan\angle CSB=\frac{4}{6}$, ומתקבל $33.7^\circ$.
+
+</Reveal>
+
+</Example>
+
+<Example title="דוגמה 3: האנך אינו מקצוע">
+
+בסיס מנסרה ישרה הוא משולש שבו $AB=AC$. מיהו האנך מ־$A$ לפאה $BCC'B'$?
+
+<Reveal>
+
+$M$ אמצע $BC$. $AM\perp BC$, כי המשולש שווה שוקיים. $AM\perp BB'$, כי $BB'$ מאונך לבסיס. לכן $AM$ הוא האנך.
+
+</Reveal>
+
+</Example>
+
+<Mistake title="טעות נפוצה">
+
+"$AC$ יוצא מהפאה, ולכן הוא האנך." לא. בתיבה $AC$ אינו מאונך ל־$BC$. בדקו תמיד שני ישרים בפאה.
+
+</Mistake>

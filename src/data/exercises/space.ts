@@ -1,11 +1,38 @@
 import type { Exercise } from '../types';
 const r = String.raw;
 const A = { angles: 'space/01-angles-in-solids', area: 'space/02-areas-and-volumes' };
+const U = {
+  A1: 'space/01-angles-in-solids/01-line-and-base',
+  A2: 'space/01-angles-in-solids/02-line-and-side-face',
+  A3: 'space/01-angles-in-solids/03-three-perpendiculars',
+  A4: 'space/01-angles-in-solids/04-angle-between-planes',
+  A5: 'space/01-angles-in-solids/05-foot-of-height',
+  A6: 'space/01-angles-in-solids/06-exam-angles',
+  B1: 'space/02-areas-and-volumes/01-prism',
+  B2: 'space/02-areas-and-volumes/02-pyramid',
+  B3: 'space/02-areas-and-volumes/03-from-angle-to-volume',
+  B4: 'space/02-areas-and-volumes/04-distance-by-volume',
+  B5: 'space/02-areas-and-volumes/05-similar-solids',
+  B6: 'space/02-areas-and-volumes/06-exam-volumes',
+};
+
+type Answer = Exercise['parts'][number]['answer'];
+type Unit = keyof typeof U;
+const lessonOf = (u: Unit) => (u.startsWith('A') ? A.angles : A.area);
+const num = (value: number, display: string, tol?: number): Answer => ({ kind: 'number', value, display, ...(tol ? { tol } : {}) });
+const deg = (value: number, display: string): Answer => ({ kind: 'number', value, display: `${display}^\\circ`, tol: 0.1 });
+const pick = (correct: number, ...options: string[]): Answer => ({ kind: 'choice', options, correct });
+/** One-part exercise; ids "space-qNN" are quiz items. */
+const one = (id: string, u: Unit, level: Exercise['level'], title: string, prompt: string, answer: Answer, solution: string[], hints?: string[]): Exercise => ({
+  id: `space-${id}`, topic: 'space', lesson: lessonOf(u), unit: U[u], level, title, ...(id.startsWith('q') ? { use: 'quiz' as const } : {}),
+  parts: [{ prompt, answer, solution, ...(hints ? { hints } : {}) }],
+});
+const DEG = ' במעלות (דייקו לעשירית המעלה)';
 
 const exercises: Exercise[] = [
   // ---------- 1. angles ----------
   {
-    id: 'space-01', topic: 'space', lesson: A.angles, level: 1, title: 'אלכסון של תיבה',
+    id: 'space-01', topic: 'space', lesson: A.angles, unit: U.A1, level: 1, title: 'אלכסון של תיבה',
     stem: r`בתיבה $ABCDA'B'C'D'$ נתון $AB=3$, $BC=4$, $AA'=12$.`,
     parts: [
       { prompt: r`חשבו את אורך האלכסון $AC'$.`, answer: { kind: 'number', value: 13, display: '13' },
@@ -17,21 +44,17 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'space-02', topic: 'space', lesson: A.angles, level: 1, title: 'לזהות את הזווית',
+    id: 'space-02', topic: 'space', lesson: A.angles, unit: U.A1, level: 1, title: 'לזהות את הזווית',
     stem: r`בסיס הפירמידה הישרה $SABCD$ הוא ריבוע, $SO$ הוא גובה הפירמידה, ו־$M$ היא אמצע $BC$.`,
     parts: [
       { prompt: r`מהי הזווית בין המקצוע $SC$ ובין הבסיס?`,
         answer: { kind: 'choice', options: [r`$\angle SCB$`, r`$\angle SCO$`, r`$\angle CSO$`, r`$\angle SMO$`], correct: 1 },
         hints: [r`מהו ההיטל של $SC$ על הבסיס?`],
         solution: [r`$SO$ מאונך לבסיס, ולכן ההיטל של $SC$ הוא $OC$. הזווית בין ישר להיטל שלו היא $\angle SCO$.`] },
-      { prompt: r`מהי הזווית בין הפאה $SBC$ ובין הבסיס?`,
-        answer: { kind: 'choice', options: [r`$\angle SBO$`, r`$\angle SCO$`, r`$\angle SMO$`, r`$\angle MSO$`], correct: 2 },
-        hints: [r`חפשו בשני המישורים אנכים לישר החיתוך $BC$ באותה נקודה.`],
-        solution: [r`ישר החיתוך הוא $BC$. במשולש שווה השוקיים $SBC$ התיכון $SM$ מאונך ל־$BC$, וגם $OM\perp BC$.`, r`לכן הזווית היא $\angle SMO$.`] },
     ],
   },
   {
-    id: 'space-03', topic: 'space', lesson: A.angles, level: 2, title: 'שתי זוויות בפירמידה ישרה',
+    id: 'space-03', topic: 'space', lesson: A.angles, unit: U.A4, level: 2, title: 'שתי זוויות בפירמידה ישרה',
     stem: r`בסיס הפירמידה הישרה $SABCD$ הוא ריבוע שצלעו $6$. גובה הפירמידה הוא $4$.`,
     parts: [
       { prompt: r`חשבו את הזווית בין מקצוע צדדי לבסיס במעלות (דייקו לעשירית המעלה).`, answer: { kind: 'number', value: 43.3139, tol: 0.1, display: r`43.3^\circ` },
@@ -41,7 +64,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'space-04', topic: 'space', lesson: A.angles, level: 2, title: 'מישור נטוי במנסרה',
+    id: 'space-04', topic: 'space', lesson: A.angles, unit: U.A4, level: 2, title: 'מישור נטוי במנסרה',
     stem: r`בסיס המנסרה הישרה $ABCA'B'C'$ הוא משולש ישר זווית: $\angle BAC=90^\circ$, $AB=6$, $AC=8$. גובה המנסרה הוא $AA'=6$.`,
     parts: [
       { prompt: r`הנקודה $K$ על $BC$ מקיימת $AK\perp BC$. חשבו את $AK$.`, answer: { kind: 'number', value: 4.8, display: '4.8' },
@@ -52,7 +75,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'space-05', topic: 'space', lesson: A.angles, level: 2, title: 'זווית בין אלכסון לפאה צדדית',
+    id: 'space-05', topic: 'space', lesson: A.angles, unit: U.A2, level: 2, title: 'זווית בין אלכסון לפאה צדדית',
     stem: r`בתיבה $ABCDA'B'C'D'$ נתון $AB=6$, $BC=8$, $AA'=6$.`,
     parts: [
       { prompt: r`חשבו את הזווית בין האלכסון $AC'$ ובין הפאה $BCC'B'$ במעלות (דייקו לעשירית המעלה).`, answer: { kind: 'number', value: 30.9638, tol: 0.1, display: r`31.0^\circ` },
@@ -61,7 +84,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'space-06', topic: 'space', lesson: A.angles, level: 3, title: 'פירמידה שמקצוע שלה מאונך לבסיס',
+    id: 'space-06', topic: 'space', lesson: A.angles, unit: U.A4, level: 3, title: 'פירמידה שמקצוע שלה מאונך לבסיס',
     stem: r`בסיס הפירמידה $SABCD$ הוא מלבן, $AB=4$, $AD=3$. המקצוע $SA$ מאונך לבסיס. הזווית בין $SC$ לבסיס היא $45^\circ$.`,
     parts: [
       { prompt: r`חשבו את $SA$.`, answer: { kind: 'number', value: 5, display: '5' },
@@ -74,7 +97,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'space-07', topic: 'space', lesson: A.angles, level: 3, title: 'מקצועות צדדיים שווים מעל משולש חד זווית',
+    id: 'space-07', topic: 'space', lesson: A.angles, unit: U.A5, level: 3, title: 'מקצועות צדדיים שווים מעל משולש חד זווית',
     stem: r`בסיס הפירמידה $SABC$ הוא משולש שווה שוקיים: $AB=AC=13$, $BC=10$. כל המקצועות הצדדיים יוצרים עם הבסיס זווית של $60^\circ$.`,
     parts: [
       { prompt: r`עקב הגובה של הפירמידה הוא:`,
@@ -89,7 +112,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'space-08', topic: 'space', lesson: A.angles, level: 4, title: 'פירמידה מעל משולש ישר זווית',
+    id: 'space-08', topic: 'space', lesson: A.angles, unit: U.A6, level: 4, title: 'פירמידה מעל משולש ישר זווית',
     stem: r`בסיס הפירמידה $SABC$ הוא משולש ישר זווית: $\angle ACB=90^\circ$, $AC=6$, $BC=8$. נתון $SA=SB=SC=13$.`,
     parts: [
       { prompt: r`הראו שעקב הגובה הוא אמצע $AB$, וחשבו את גובה הפירמידה.`, answer: { kind: 'number', value: 12, display: '12' },
@@ -108,7 +131,7 @@ const exercises: Exercise[] = [
   },
   // ---------- 2. areas and volumes ----------
   {
-    id: 'space-09', topic: 'space', lesson: A.area, level: 1, title: 'שטח ונפח של תיבה',
+    id: 'space-09', topic: 'space', lesson: A.area, unit: U.B1, level: 1, title: 'שטח ונפח של תיבה',
     stem: r`מידות תיבה הן $5$, $4$ ו־$3$.`,
     parts: [
       { prompt: r`חשבו את הנפח.`, answer: { kind: 'number', value: 60, display: '60' }, solution: [r`$V=5\cdot4\cdot3=60$.`] },
@@ -117,7 +140,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'space-10', topic: 'space', lesson: A.area, level: 2, title: 'מגובה פאה לנפח',
+    id: 'space-10', topic: 'space', lesson: A.area, unit: U.B2, level: 2, title: 'מגובה פאה לנפח',
     stem: r`בסיס הפירמידה הישרה $SABCD$ הוא ריבוע שצלעו $10$. הגובה של כל פאה צדדית לצלע הבסיס הוא $13$.`,
     parts: [
       { prompt: r`חשבו את נפח הפירמידה.`, answer: { kind: 'number', value: 400, display: '400' },
@@ -128,7 +151,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'space-11', topic: 'space', lesson: A.area, level: 2, title: 'מנסרה ישרה מעל משולש ישר זווית',
+    id: 'space-11', topic: 'space', lesson: A.area, unit: U.B1, level: 2, title: 'מנסרה ישרה מעל משולש ישר זווית',
     stem: r`בסיס מנסרה ישרה הוא משולש ישר זווית שניצביו $6$ ו־$8$. גובה המנסרה הוא $5$.`,
     parts: [
       { prompt: r`חשבו את שטח המעטפת.`, answer: { kind: 'number', value: 120, display: '120' },
@@ -140,7 +163,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'space-12', topic: 'space', lesson: A.area, level: 3, title: 'פירמידה מעל משולש חד זווית',
+    id: 'space-12', topic: 'space', lesson: A.area, unit: U.B3, level: 3, title: 'פירמידה מעל משולש חד זווית',
     stem: r`בסיס הפירמידה $SABC$ הוא משולש שצלעותיו $AB=13$, $BC=14$, $AC=15$. המקצוע $SA$ מאונך לבסיס, והזווית בין הפאה $SBC$ לבסיס היא $45^\circ$.`,
     parts: [
       { prompt: r`חשבו את הגובה $AK$ לצלע $BC$ בבסיס.`, answer: { kind: 'number', value: 12, display: '12' },
@@ -155,7 +178,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'space-13', topic: 'space', lesson: A.area, level: 3, title: 'חתך מקביל לבסיס',
+    id: 'space-13', topic: 'space', lesson: A.area, unit: U.B5, level: 3, title: 'חתך מקביל לבסיס',
     stem: r`נפח הפירמידה $SABC$ הוא $54$. מישור מקביל לבסיס חותך את המקצועות הצדדיים, ואת $SA$ בנקודה $P$ כך ש־$SP:PA=1:2$.`,
     parts: [
       { prompt: r`חשבו את נפח הפירמידה הקטנה שקודקודה $S$.`, answer: { kind: 'number', value: 2, display: '2' },
@@ -166,7 +189,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'space-14', topic: 'space', lesson: A.area, level: 3, title: 'תיבה עם פרמטר',
+    id: 'space-14', topic: 'space', lesson: A.area, unit: U.B3, level: 3, title: 'תיבה עם פרמטר',
     stem: r`בסיס התיבה הוא מלבן שצלעותיו $a$ ו־$2a$. הזווית בין אלכסון התיבה לבסיס היא $60^\circ$.`,
     parts: [
       { prompt: r`נפח התיבה הוא $k\cdot a^3$. מצאו את $k$.`, answer: { kind: 'number', value: 2 * Math.sqrt(15), tol: 0.01, display: r`2\sqrt{15}` },
@@ -176,7 +199,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'space-15', topic: 'space', lesson: A.area, level: 4, title: 'פירמידה ישרה מעל מלבן',
+    id: 'space-15', topic: 'space', lesson: A.area, unit: U.B6, level: 4, title: 'פירמידה ישרה מעל מלבן',
     stem: r`בסיס הפירמידה הישרה $SABCD$ הוא מלבן: $AB=6$, $BC=8$. הזווית בין כל מקצוע צדדי לבסיס היא $45^\circ$. $O$ היא מפגש אלכסוני הבסיס.`,
     parts: [
       { prompt: r`חשבו את נפח הפירמידה.`, answer: { kind: 'number', value: 80, display: '80' },
@@ -192,7 +215,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'space-16', topic: 'space', lesson: A.area, level: 4, title: 'מישור דרך צלע בסיס במנסרה',
+    id: 'space-16', topic: 'space', lesson: A.area, unit: U.B6, level: 4, title: 'מישור דרך צלע בסיס במנסרה',
     stem: r`בסיס המנסרה הישרה $ABCA'B'C'$ הוא משולש שווה שוקיים: $AB=AC=10$, $BC=12$. הזווית בין המישור $A'BC$ לבסיס $ABC$ היא $60^\circ$. $M$ היא אמצע $BC$.`,
     parts: [
       { prompt: r`חשבו את גובה המנסרה.`, answer: { kind: 'number', value: 8 * Math.sqrt(3), tol: 0.01, display: r`8\sqrt{3}` },
@@ -207,5 +230,223 @@ const exercises: Exercise[] = [
         solution: [r`הזווית היא $\angle BA'M$. $BM=6$, $A'M=\frac{8}{\cos60^\circ}=16$.`, r`$\tan\angle BA'M=\frac{6}{16}$, ומתקבל $20.6^\circ$.`] },
     ],
   },
+  // ---------- more practice: angles ----------
+  one('17', 'A1', 1, 'אלכסון של קובייה', r`חשבו את הזווית בין אלכסון של קובייה ובין הבסיס שלה,${DEG}.`, deg(35.2644, '35.3'),
+    [r`נסמן את הצלע ב־$a$. ההיטל הוא אלכסון הבסיס, שאורכו $a\sqrt2$.`, r`$\tan\alpha=\frac{a}{a\sqrt2}=\frac{1}{\sqrt2}$, ולכן $\alpha\approx35.3^\circ$. התוצאה אינה תלויה ב־$a$.`], [r`בחרו צלע $a$ וחשבו את אלכסון הבסיס.`]),
+  one('18', 'A1', 2, 'מקצוע מאונך לבסיס', r`בסיס הפירמידה $SABC$ הוא משולש ישר זווית, $\angle ABC=90^\circ$, $AB=8$, $BC=6$. המקצוע $SA$ מאונך לבסיס ו־$SA=10$. חשבו את הזווית בין $SC$ לבסיס,${DEG}.`, deg(45, '45'),
+    [r`עקב האנך מ־$S$ הוא $A$, ולכן ההיטל של $SC$ הוא $AC$ והזווית היא $\angle SCA$.`, r`$AC=\sqrt{64+36}=10$, ולכן $\tan\angle SCA=1$ והזווית היא $45^\circ$.`], [r`מי עקב האנך מ־$S$ לבסיס?`]),
+  one('19', 'A1', 2, 'מהזווית לגובה', r`צלעות הבסיס של תיבה הן $5$ ו־$12$. הזווית בין אלכסון התיבה לבסיס היא $30^\circ$. חשבו את גובה התיבה.`, num(13 / Math.sqrt(3), r`\frac{13}{\sqrt{3}}`, 0.01),
+    [r`אלכסון הבסיס: $\sqrt{25+144}=13$.`, r`הגובה: $13\tan30^\circ=\frac{13}{\sqrt3}\approx7.51$.`]),
+  one('20', 'A1', 3, 'קטע לאמצע מקצוע', r`במנסרה ישרה $ABCA'B'C'$ הבסיס הוא משולש ישר זווית, $\angle BAC=90^\circ$, $AB=6$, $AC=8$, וגובה המנסרה $10$. $M$ היא אמצע $BC$. חשבו את הזווית בין $A'M$ לבסיס $ABC$,${DEG}.`, deg(63.4349, '63.4'),
+    [r`ההיטל של $A'M$ על הבסיס הוא $AM$.`, r`$BC=10$. $AM$ הוא תיכון ליתר, ולכן $AM=5$.`, r`$\tan\angle A'MA=\frac{10}{5}=2$, ומתקבל $63.4^\circ$.`], [r`מהו אורך התיכון ליתר?`]),
+
+  one('21', 'A2', 1, 'היטל על פאה צדדית', r`בתיבה $ABCDA'B'C'D'$, מהו ההיטל של האלכסון $AC'$ על הפאה $ABB'A'$?`, pick(2, r`$AB$`, r`$AC$`, r`$AB'$`, r`$A'B$`),
+    [r`$B'C'$ מאונך לפאה $ABB'A'$, ולכן עקב האנך מ־$C'$ הוא $B'$.`, r`$A$ כבר בפאה. ההיטל הוא $AB'$.`], [r`איזה מקצוע יוצא מ־$C'$ ומאונך לפאה?`]),
+  one('22', 'A2', 2, 'זווית עם פאה בפירמידה', r`בסיס הפירמידה $SABCD$ הוא מלבן, $AB=6$, $BC=5$, והמקצוע $SA$ מאונך לבסיס, $SA=8$. חשבו את הזווית בין $SC$ לפאה $SAB$,${DEG}.`, deg(26.5651, '26.6'),
+    [r`$BC\perp AB$ וגם $BC\perp SA$, ולכן $BC$ מאונך לפאה $SAB$. ההיטל של $SC$ הוא $SB$.`, r`$SB=\sqrt{36+64}=10$, $\tan\angle CSB=\frac{5}{10}$, ומתקבל $26.6^\circ$.`], [r`הוכיחו ש־$BC$ מאונך לפאה $SAB$.`]),
+  one('23', 'A2', 3, 'זווית עם פאה במנסרה', r`בסיס המנסרה הישרה $ABCA'B'C'$ הוא משולש שבו $\angle ACB=90^\circ$, $AC=3$, $BC=5$. גובה המנסרה $4$. חשבו את הזווית בין $A'B$ לפאה $ACC'A'$,${DEG}.`, deg(45, '45'),
+    [r`$BC\perp AC$ וגם $BC\perp CC'$, ולכן $BC$ מאונך לפאה $ACC'A'$. ההיטל של $A'B$ הוא $A'C$.`, r`$A'C=\sqrt{9+16}=5$, $\tan\angle BA'C=\frac{5}{5}=1$, והזווית היא $45^\circ$.`], [r`מה ההיטל של הנקודה $B$ על הפאה?`]),
+  one('24', 'A2', 3, 'אנך שאינו מקצוע', r`בסיס המנסרה הישרה $ABCA'B'C'$ הוא משולש שבו $AB=AC=5$, $BC=6$. גובה המנסרה $4$. חשבו את הזווית בין $AB'$ לפאה $BCC'B'$,${DEG}.`, deg(38.6598, '38.7'),
+    [r`$M$ אמצע $BC$. $AM\perp BC$ וגם $AM\perp BB'$, ולכן $AM$ מאונך לפאה. $AM=4$.`, r`ההיטל של $AB'$ הוא $MB'$, ו־$MB'=\sqrt{3^2+4^2}=5$.`, r`$\tan\angle AB'M=\frac{4}{5}$, ומתקבל $38.7^\circ$.`], [r`איזה קטע בבסיס מאונך ל־$BC$? האם הוא מאונך לכל הפאה?`]),
+
+  one('25', 'A3', 1, 'היכן הזווית הישרה', r`$SA$ מאונך למישור הבסיס $ABC$, ובמשולש $ABC$ מתקיים $\angle ACB=90^\circ$. איזו זווית ישרה לפי משפט שלושת האנכים?`, pick(1, r`$\angle SBC$`, r`$\angle SCB$`, r`$\angle CSB$`, r`$\angle SBA$`),
+    [r`ההיטל של $SC$ הוא $AC$. הישר $BC$ מאונך להיטל, ולכן הוא מאונך גם למשופע $SC$.`, r`לכן $\angle SCB=90^\circ$.`], [r`איזה ישר בבסיס מאונך להיטל?`]),
+  one('26', 'A3', 2, 'שטח פאה נטויה', r`$SA$ מאונך לבסיס $ABC$, $\angle ABC=90^\circ$, $SA=12$, $AB=5$, $BC=4$. חשבו את שטח הפאה $SBC$.`, num(26, '26'),
+    [r`$BC\perp AB$, ולכן $BC\perp SB$ לפי משפט שלושת האנכים.`, r`$SB=\sqrt{144+25}=13$, והשטח הוא $\frac{4\cdot13}{2}=26$.`], [r`איזו זווית במשולש $SBC$ ישרה?`]),
+  one('27', 'A3', 2, 'מרחק הקודקוד מצלע', r`$SA$ מאונך לבסיס $ABC$. במשולש הבסיס $AB=AC=17$, $BC=16$. נתון $SA=8$. חשבו את המרחק של $S$ מהישר $BC$.`, num(17, '17'),
+    [r`$M$ אמצע $BC$. $AM\perp BC$, ולכן $SM\perp BC$, והמרחק הוא $SM$.`, r`$AM=\sqrt{17^2-8^2}=15$, $SM=\sqrt{15^2+8^2}=17$.`], [r`הורידו אנך מ־$A$ ל־$BC$.`]),
+  { id: 'space-28', topic: 'space', lesson: A.angles, unit: U.A3, level: 3, title: 'ארבע פאות ישרות זווית',
+    stem: r`בסיס הפירמידה $SABCD$ הוא מלבן, והמקצוע $SA$ מאונך לבסיס.`,
+    parts: [
+      { prompt: r`הוכיחו שכל ארבע הפאות הצדדיות הן משולשים ישרי זווית.`, answer: { kind: 'open', display: r`\angle SAB=\angle SAD=\angle SBC=\angle SDC=90^\circ` },
+        hints: [r`בשתי פאות הזווית הישרה ב־$A$. מה קורה בשתי האחרות?`],
+        solution: [r`$SA$ מאונך לבסיס, ולכן $\angle SAB=\angle SAD=90^\circ$.`, r`$BC\perp AB$, ו־$AB$ הוא ההיטל של $SB$, ולכן $\angle SBC=90^\circ$.`, r`$DC\perp AD$, ו־$AD$ הוא ההיטל של $SD$, ולכן $\angle SDC=90^\circ$.`] },
+      { prompt: r`נתון $AB=9$, $AD=5$, $SA=12$. חשבו את סכום השטחים של הפאות $SBC$ ו־$SDC$.`, answer: { kind: 'number', value: 96, display: '96' },
+        solution: [r`$SB=\sqrt{81+144}=15$, ולכן $S_{SBC}=\frac{5\cdot15}{2}=37.5$.`, r`$SD=\sqrt{25+144}=13$, ולכן $S_{SDC}=\frac{9\cdot13}{2}=58.5$.`, r`הסכום הוא $96$.`] },
+    ] },
+  one('29', 'A3', 3, 'משולש חד זווית', r`$SA$ מאונך לבסיס $ABC$. במשולש $ABC$: $\angle ABC=60^\circ$, $AB=8$, $BC=10$. נתון $SA=4$. חשבו את שטח הפאה $SBC$.`, num(40, '40'),
+    [r`נוריד $AK\perp BC$. $AK=8\sin60^\circ=4\sqrt3$.`, r`לפי משפט שלושת האנכים $SK\perp BC$, ו־$SK=\sqrt{48+16}=8$.`, r`השטח: $\frac{10\cdot8}{2}=40$.`], [r`חשבו את הגובה $AK$ לצלע $BC$ בעזרת הזווית $60^\circ$.`]),
+
+  { id: 'space-30', topic: 'space', lesson: A.angles, unit: U.A4, level: 1, title: 'לזהות זווית בין פאה לבסיס',
+    stem: r`בסיס הפירמידה הישרה $SABCD$ הוא ריבוע, $SO$ הוא גובה הפירמידה, ו־$M$ היא אמצע $BC$.`,
+    parts: [
+      { prompt: r`מהי הזווית בין הפאה $SBC$ ובין הבסיס?`,
+        answer: { kind: 'choice', options: [r`$\angle SBO$`, r`$\angle SCO$`, r`$\angle SMO$`, r`$\angle MSO$`], correct: 2 },
+        hints: [r`חפשו בשני המישורים אנכים לישר החיתוך $BC$ באותה נקודה.`],
+        solution: [r`ישר החיתוך הוא $BC$. במשולש שווה השוקיים $SBC$ התיכון $SM$ מאונך ל־$BC$, וגם $OM\perp BC$.`, r`לכן הזווית היא $\angle SMO$.`] },
+    ] },
+  one('31', 'A4', 2, 'מישור דרך שלושה קודקודים בקובייה', r`בקובייה $ABCDA'B'C'D'$, חשבו את הזווית בין המישור $A'BD$ לבסיס $ABCD$,${DEG}.`, deg(54.7356, '54.7'),
+    [r`ישר החיתוך הוא $BD$. $O$ מפגש אלכסוני הבסיס: $AO\perp BD$ ו־$A'O\perp BD$. הזווית היא $\angle A'OA$.`, r`אם הצלע $a$, אז $AO=\frac{a\sqrt2}{2}$, $\tan\angle A'OA=\frac{a}{AO}=\sqrt2$, ומתקבל $54.7^\circ$.`], [r`ישר החיתוך הוא $BD$. איזו נקודה עליו נוחה?`]),
+
+  one('32', 'A5', 1, 'מקצועות שווים מעל משולש ישר זווית', r`בפירמידה $SABC$ מתקיים $SA=SB=SC$, ובבסיס $\angle ACB=90^\circ$. היכן עקב הגובה?`, pick(3, r`בקודקוד $C$`, 'במפגש התיכונים', 'במרכז המעגל החסום', r`באמצע $AB$`),
+    [r`מקצועות שווים: העקב הוא מרכז המעגל החוסם.`, r`במשולש ישר זווית היתר הוא קוטר, ולכן המרכז הוא אמצע היתר $AB$.`]),
+  one('33', 'A5', 2, 'מלבן ומקצועות שווים', r`בסיס הפירמידה הוא מלבן שצלעותיו $12$ ו־$16$, וכל המקצועות הצדדיים באורך $26$. חשבו את גובה הפירמידה.`, num(24, '24'),
+    [r`העקב הוא מפגש האלכסונים. האלכסון $20$, ומחציתו $10$.`, r`$h=\sqrt{26^2-10^2}=24$.`]),
+  one('34', 'A5', 2, 'פאות בזוויות שוות', r`בסיס הפירמידה הוא משולש ישר זווית שצלעותיו $9,12,15$. עקב הגובה בתוך הבסיס, וכל הפאות הצדדיות יוצרות עם הבסיס זווית של $45^\circ$. חשבו את גובה הפירמידה.`, num(3, '3'),
+    [r`העקב במרחק שווה מכל הצלעות, ולכן הוא מרכז המעגל החסום.`, r`$r=\frac{2S}{P}=\frac{108}{36}=3$.`, r`$h=r\tan45^\circ=3$.`], [r`$S=\frac{r\cdot P}{2}$, כאשר $P$ הוא היקף המשולש.`]),
+  { id: 'space-35', topic: 'space', lesson: A.angles, unit: U.A5, level: 3, title: 'פאה שמאונכת לבסיס',
+    stem: r`בסיס הפירמידה $SABCD$ הוא מלבן, $AB=6$, $BC=4$. הפאה $SAB$ מאונכת לבסיס, ו־$SA=SB=5$.`,
+    parts: [
+      { prompt: r`חשבו את גובה הפירמידה.`, answer: { kind: 'number', value: 4, display: '4' }, hints: [r`הגובה מוכל בפאה $SAB$.`],
+        solution: [r`הגובה מוכל בפאה $SAB$, והוא גם הגובה לבסיס $AB$ במשולש שווה השוקיים. העקב $H$ הוא אמצע $AB$.`, r`$SH=\sqrt{25-9}=4$.`] },
+      { prompt: r`חשבו את הזווית בין הפאה $SCD$ לבסיס, במעלות.`, answer: { kind: 'number', value: 45, display: r`45^\circ`, tol: 0.1 },
+        solution: [r`$N$ אמצע $CD$. $HN\perp CD$ ו־$HN=4$, ולכן גם $SN\perp CD$.`, r`$\tan\angle SNH=\frac{4}{4}=1$, והזווית היא $45^\circ$.`] },
+    ] },
+
+  { id: 'space-36', topic: 'space', lesson: A.angles, unit: U.A6, level: 4, title: 'ארבע זוויות בפירמידה אחת',
+    stem: r`בסיס הפירמידה $SABCD$ הוא מלבן, $AB=3$, $AD=4$. המקצוע $SA$ מאונך לבסיס. הזווית בין הפאה $SBC$ לבסיס היא $45^\circ$.`,
+    parts: [
+      { prompt: r`חשבו את $SA$.`, answer: { kind: 'number', value: 3, display: '3' }, solution: [r`$SB\perp BC$ לפי משפט שלושת האנכים, ולכן $\angle SBA=45^\circ$ ו־$SA=AB=3$.`] },
+      { prompt: r`חשבו את הזווית בין $SC$ לבסיס,${DEG}.`, answer: deg(30.9638, '31.0'), solution: [r`$AC=5$, $\tan\angle SCA=\frac{3}{5}$, ומתקבל $31.0^\circ$.`] },
+      { prompt: r`חשבו את הזווית בין $SC$ לפאה $SAB$,${DEG}.`, answer: deg(43.3139, '43.3'), solution: [r`$BC$ מאונך לפאה $SAB$, ולכן הזווית היא $\angle CSB$.`, r`$SB=3\sqrt2$, $\tan\angle CSB=\frac{4}{3\sqrt2}$, ומתקבל $43.3^\circ$.`] },
+      { prompt: r`חשבו את הזווית בין המישור $SBD$ לבסיס,${DEG}.`, answer: deg(51.3402, '51.3'), hints: [r`הורידו אנך מ־$A$ ל־$BD$.`],
+        solution: [r`$AK\perp BD$, ולכן $SK\perp BD$ והזווית היא $\angle SKA$.`, r`$AK=\frac{3\cdot4}{5}=2.4$, $\tan\angle SKA=\frac{3}{2.4}=1.25$, ומתקבל $51.3^\circ$.`] },
+    ] },
+  { id: 'space-37', topic: 'space', lesson: A.angles, unit: U.A6, level: 4, title: 'תיבה עם מישור נתון',
+    stem: r`בסיס התיבה $ABCDA'B'C'D'$ הוא ריבוע שצלעו $4$. הזווית בין המישור $A'BD$ לבסיס היא $60^\circ$.`,
+    parts: [
+      { prompt: r`חשבו את גובה התיבה.`, answer: { kind: 'number', value: 2 * Math.sqrt(6), tol: 0.01, display: r`2\sqrt{6}` }, solution: [r`$O$ מפגש האלכסונים. $AO\perp BD$, $A'O\perp BD$, ולכן $\angle A'OA=60^\circ$.`, r`$AO=2\sqrt2$, $AA'=2\sqrt2\cdot\sqrt3=2\sqrt6\approx4.90$.`] },
+      { prompt: r`חשבו את הזווית בין האלכסון $A'C$ לבסיס,${DEG}.`, answer: deg(40.8934, '40.9'), solution: [r`$AC=4\sqrt2$, $\tan\angle A'CA=\frac{2\sqrt6}{4\sqrt2}=\frac{\sqrt3}{2}$, ומתקבל $40.9^\circ$.`] },
+      { prompt: r`חשבו את הזווית בין האלכסון $AC'$ לפאה $ABB'A'$,${DEG}.`, answer: deg(32.3115, '32.3'), solution: [r`$B'C'$ מאונך לפאה, ולכן הזווית היא $\angle C'AB'$.`, r`$AB'=\sqrt{16+24}=2\sqrt{10}$, $\tan\angle C'AB'=\frac{4}{2\sqrt{10}}$, ומתקבל $32.3^\circ$.`] },
+    ] },
+  { id: 'space-38', topic: 'space', lesson: A.angles, unit: U.A6, level: 3, title: 'ישר ומישור במנסרה אחת',
+    stem: r`בסיס המנסרה הישרה $ABCA'B'C'$ הוא משולש שבו $AB=AC=13$, $BC=10$. גובה המנסרה $12$.`,
+    parts: [
+      { prompt: r`חשבו את הזווית בין המישור $A'BC$ לבסיס $ABC$, במעלות.`, answer: { kind: 'number', value: 45, display: r`45^\circ`, tol: 0.1 }, solution: [r`$M$ אמצע $BC$. $AM\perp BC$ ו־$A'M\perp BC$. $AM=\sqrt{169-25}=12$.`, r`$\tan\angle A'MA=\frac{12}{12}=1$, והזווית היא $45^\circ$.`] },
+      { prompt: r`חשבו את הזווית בין $A'B$ לבסיס,${DEG}.`, answer: deg(42.7094, '42.7'), solution: [r`$\tan\angle A'BA=\frac{12}{13}$, ומתקבל $42.7^\circ$.`] },
+    ] },
+
+  // ---------- more practice: areas and volumes ----------
+  { id: 'space-39', topic: 'space', lesson: A.area, unit: U.B1, level: 2, title: 'מאלכסון התיבה לנפח',
+    stem: r`בסיס התיבה הוא ריבוע שצלעו $4$, ואורך אלכסון התיבה הוא $9$.`,
+    parts: [
+      { prompt: r`חשבו את נפח התיבה.`, answer: { kind: 'number', value: 112, display: '112' }, solution: [r`אלכסון הבסיס בריבוע: $32$. לכן $h=\sqrt{81-32}=7$.`, r`$V=16\cdot7=112$.`] },
+      { prompt: r`חשבו את שטח הפנים.`, answer: { kind: 'number', value: 144, display: '144' }, solution: [r`$2\cdot16+16\cdot7=144$. ה־$16$ השני הוא היקף הבסיס.`] },
+    ] },
+  { id: 'space-40', topic: 'space', lesson: A.area, unit: U.B1, level: 3, title: 'משטח הפנים לנפח',
+    stem: r`בסיס מנסרה ישרה הוא משולש שצלעותיו $10,10,12$. שטח הפנים שלה הוא $416$.`,
+    parts: [
+      { prompt: r`חשבו את גובה המנסרה.`, answer: { kind: 'number', value: 10, display: '10' }, solution: [r`הגובה לצלע $12$ הוא $8$, ושטח הבסיס $48$. היקף הבסיס $32$.`, r`$2\cdot48+32h=416$, ולכן $h=10$.`] },
+      { prompt: r`חשבו את הנפח.`, answer: { kind: 'number', value: 480, display: '480' }, solution: [r`$V=48\cdot10=480$.`] },
+    ] },
+  one('41', 'B2', 1, 'נפח לפי הנוסחה', r`בסיס פירמידה הוא ריבוע שצלעו $6$, וגובהה $5$. חשבו את הנפח.`, num(60, '60'), [r`$V=\frac{36\cdot5}{3}=60$.`]),
+  { id: 'space-42', topic: 'space', lesson: A.area, unit: U.B2, level: 2, title: 'ממקצוע צדדי',
+    stem: r`בפירמידה ישרה שבסיסה ריבוע, צלע הבסיס $16$ והמקצוע הצדדי $17$.`,
+    parts: [
+      { prompt: r`חשבו את שטח הפנים.`, answer: { kind: 'number', value: 736, display: '736' }, solution: [r`גובה פאה: $\sqrt{17^2-8^2}=15$.`, r`$256+4\cdot\frac{16\cdot15}{2}=736$.`] },
+      { prompt: r`חשבו את גובה הפירמידה.`, answer: { kind: 'number', value: Math.sqrt(161), tol: 0.01, display: r`\sqrt{161}` }, solution: [r`$h=\sqrt{15^2-8^2}=\sqrt{161}\approx12.69$.`] },
+    ] },
+  one('43', 'B2', 3, 'בסיס מלבני, שני סוגי פאות', r`בסיס הפירמידה הישרה הוא מלבן שצלעותיו $10$ ו־$18$, וגובהה $12$. חשבו את שטח המעטפת.`, num(384, '384'),
+    [r`מול הצלע $18$ המרחק מהמרכז הוא $5$, וגובה הפאה הוא $\sqrt{144+25}=13$.`, r`מול הצלע $10$ המרחק הוא $9$, וגובה הפאה הוא $\sqrt{144+81}=15$.`, r`המעטפת: $2\cdot\frac{18\cdot13}{2}+2\cdot\frac{10\cdot15}{2}=234+150=384$.`], [r`לכל זוג פאות גובה משלו. המרחק מהמרכז לצלע הוא חצי מהצלע **השנייה**.`]),
+  one('44', 'B3', 2, 'מזווית המקצוע', r`בפירמידה ישרה שבסיסה ריבוע, צלע הבסיס $6$ והזווית בין מקצוע צדדי לבסיס היא $45^\circ$. חשבו את הנפח.`, num(36 * Math.SQRT2, r`36\sqrt{2}`, 0.05),
+    [r`מחצית אלכסון הבסיס היא $3\sqrt2$, ולכן $h=3\sqrt2\tan45^\circ=3\sqrt2$.`, r`$V=\frac{36\cdot3\sqrt2}{3}=36\sqrt2\approx50.9$.`]),
+  one('45', 'B3', 2, 'מקצוע מאונך וזווית נתונה', r`בסיס הפירמידה $SABCD$ הוא מלבן שצלעותיו $3$ ו־$4$. המקצוע $SA$ מאונך לבסיס, והזווית בין $SC$ לבסיס היא $60^\circ$. חשבו את הנפח.`, num(20 * Math.sqrt(3), r`20\sqrt{3}`, 0.05),
+    [r`$AC=5$, ולכן $SA=5\tan60^\circ=5\sqrt3$.`, r`$V=\frac{12\cdot5\sqrt3}{3}=20\sqrt3\approx34.6$.`]),
+  one('46', 'B4', 1, 'הנוסחה ההפוכה', r`נפח פירמידה משולשת $SABC$ הוא $40$, ושטח הפאה $SBC$ הוא $24$. חשבו את המרחק של $A$ מהמישור $SBC$.`, num(5, '5'), [r`$h=\frac{3V}{S}=\frac{120}{24}=5$.`]),
+  { id: 'space-47', topic: 'space', lesson: A.area, unit: U.B4, level: 2, title: 'מרחק של קודקוד בתיבה',
+    stem: r`בתיבה $ABCDA'B'C'D'$ נתון $AB=AD=2$, $AA'=1$.`,
+    parts: [
+      { prompt: r`חשבו את נפח הפירמידה $A'ABD$.`, answer: { kind: 'number', value: 2 / 3, display: r`\frac{2}{3}`, tol: 0.005 }, solution: [r`הבסיס $ABD$ בשטח $2$, והגובה $AA'=1$. $V=\frac{2}{3}$.`] },
+      { prompt: r`חשבו את שטח המשולש $A'BD$.`, answer: { kind: 'number', value: Math.sqrt(6), display: r`\sqrt{6}`, tol: 0.01 }, solution: [r`$A'B=A'D=\sqrt5$, $BD=2\sqrt2$. הגובה: $\sqrt{5-2}=\sqrt3$.`, r`$S=\frac{2\sqrt2\cdot\sqrt3}{2}=\sqrt6\approx2.45$.`] },
+      { prompt: r`חשבו את המרחק של $A$ מהמישור $A'BD$.`, answer: { kind: 'number', value: 2 / Math.sqrt(6), display: r`\frac{\sqrt{6}}{3}`, tol: 0.01 }, solution: [r`$d=\frac{3V}{S}=\frac{2}{\sqrt6}=\frac{\sqrt6}{3}\approx0.82$.`] },
+    ] },
+  { id: 'space-48', topic: 'space', lesson: A.area, unit: U.B4, level: 3, title: 'שתי דרכים לאותו מרחק',
+    stem: r`$SA$ מאונך לבסיס $ABC$, $\angle ABC=90^\circ$, $AB=3$, $BC=5$, $SA=4$.`,
+    parts: [
+      { prompt: r`חשבו בעזרת נפח את המרחק של $A$ מהמישור $SBC$.`, answer: { kind: 'number', value: 2.4, display: '2.4' }, hints: [r`$\angle SBC=90^\circ$ לפי משפט שלושת האנכים.`],
+        solution: [r`$V=\frac{1}{3}\cdot\frac{15}{2}\cdot4=10$.`, r`$SB=5$, $S_{SBC}=\frac{5\cdot5}{2}=12.5$.`, r`$d=\frac{30}{12.5}=2.4$.`] },
+      { prompt: r`הראו שזהו גם הגובה ליתר במשולש $SAB$.`, answer: { kind: 'open', display: r`\frac{3\cdot4}{5}=2.4` },
+        solution: [r`במשולש ישר הזווית $SAB$ הגובה ליתר הוא $\frac{3\cdot4}{5}=2.4$.`, r`זה לא מקרה: $BC$ מאונך למישור $SAB$, ולכן האנך מ־$A$ ל־$SB$ מאונך גם ל־$BC$, כלומר למישור $SBC$.`] },
+    ] },
+  { id: 'space-49', topic: 'space', lesson: A.area, unit: U.B4, level: 3, title: 'שני גבהים באותה פירמידה',
+    stem: r`בפירמידה $SABC$ המקצוע $SA$ מאונך לבסיס, $AB=AC=5$, $BC=6$, $SA=3$.`,
+    parts: [
+      { prompt: r`חשבו את נפח הפירמידה.`, answer: { kind: 'number', value: 12, display: '12' }, solution: [r`הגובה לצלע $BC$ בבסיס הוא $4$, ושטח הבסיס $12$. $V=\frac{12\cdot3}{3}=12$.`] },
+      { prompt: r`חשבו את המרחק של $C$ מהמישור $SAB$.`, answer: { kind: 'number', value: 4.8, display: '4.8' }, hints: [r`הפאה $SAB$ היא משולש ישר זווית.`], solution: [r`$S_{SAB}=\frac{5\cdot3}{2}=7.5$, ולכן $d=\frac{36}{7.5}=4.8$.`] },
+      { prompt: r`חשבו את המרחק של $A$ מהמישור $SBC$.`, answer: { kind: 'number', value: 2.4, display: '2.4' }, solution: [r`$SM=\sqrt{4^2+3^2}=5$, $S_{SBC}=\frac{6\cdot5}{2}=15$, ולכן $d=\frac{36}{15}=2.4$.`] },
+    ] },
+  one('50', 'B5', 1, 'חתך באמצע', r`מישור מקביל לבסיס עובר באמצעי המקצועות הצדדיים של פירמידה שנפחה $72$. חשבו את נפח הפירמידה הקטנה.`, num(9, '9'), [r`יחס הדמיון $\frac{1}{2}$, ויחס הנפחים $\frac{1}{8}$.`, r`$\frac{72}{8}=9$.`]),
+  one('51', 'B5', 2, 'הגוף שנשאר', r`בסיס פירמידה הוא ריבוע שצלעו $9$, וגובהה $12$. חותכים אותה במישור מקביל לבסיס, במרחק $4$ מהקודקוד. חשבו את נפח הגוף שנשאר בין החתך לבסיס.`, num(312, '312'),
+    [r`$V=\frac{81\cdot12}{3}=324$.`, r`יחס הדמיון $\frac{4}{12}=\frac{1}{3}$, ולכן נפח הפירמידה הקטנה הוא $\frac{324}{27}=12$.`, r`נשאר $324-12=312$.`]),
+  one('52', 'B5', 3, 'חתך שמחלק את הנפח לחצי', r`מישור מקביל לבסיס מחלק פירמידה שגובהה $10$ לשני גופים שווי נפח. חשבו את מרחק המישור מהקודקוד (דייקו לשתי ספרות אחרי הנקודה).`, num(10 / Math.cbrt(2), '7.94', 0.02),
+    [r`יחס הנפחים $k^3=\frac{1}{2}$, ולכן $k=\sqrt[3]{\frac{1}{2}}\approx0.794$.`, r`המרחק הוא $10k\approx7.94$.`], [r`הפירמידה הקטנה היא חצי מהנפח.`]),
+  { id: 'space-53', topic: 'space', lesson: A.area, unit: U.B6, level: 4, title: 'פירמידה עם פרמטר מעל משולש ישר זווית',
+    stem: r`בסיס הפירמידה $SABC$ הוא משולש ישר זווית ושווה שוקיים: $\angle ACB=90^\circ$, $AC=BC=a$. נתון $SA=SB=SC$, והזווית בין $SC$ לבסיס היא $60^\circ$.`,
+    parts: [
+      { prompt: r`גובה הפירמידה הוא $k\cdot a$. מצאו את $k$.`, answer: { kind: 'number', value: Math.sqrt(6) / 2, display: r`\frac{\sqrt{6}}{2}`, tol: 0.01 }, hints: [r`העקב הוא אמצע היתר.`],
+        solution: [r`העקב $O$ הוא אמצע $AB$, ו־$OC=\frac{AB}{2}=\frac{a\sqrt2}{2}$.`, r`$SO=\frac{a\sqrt2}{2}\cdot\sqrt3=\frac{a\sqrt6}{2}$, ולכן $k=\frac{\sqrt6}{2}\approx1.22$.`] },
+      { prompt: r`נפח הפירמידה הוא $18\sqrt6$. מצאו את $a$.`, answer: { kind: 'number', value: 6, display: '6' }, solution: [r`$V=\frac{1}{3}\cdot\frac{a^2}{2}\cdot\frac{a\sqrt6}{2}=\frac{a^3\sqrt6}{12}$.`, r`$a^3=216$, ולכן $a=6$.`] },
+      { prompt: r`חשבו את הזווית בין הפאה $SBC$ לבסיס,${DEG}.`, answer: deg(67.7923, '67.8'), solution: [r`$M$ אמצע $BC$. $OM$ קטע אמצעים, $OM=\frac{a}{2}$ ו־$OM\perp BC$. גם $SM\perp BC$.`, r`$\tan\angle SMO=\frac{a\sqrt6/2}{a/2}=\sqrt6$, ומתקבל $67.8^\circ$.`] },
+      { prompt: r`עבור $a=6$, חשבו את המרחק של $A$ מהמישור $SBC$.`, answer: { kind: 'number', value: 6 * Math.sqrt(6 / 7), display: r`\frac{6\sqrt{42}}{7}`, tol: 0.01 }, hints: [r`$d=\frac{3V}{S_{SBC}}$.`],
+        solution: [r`$SO=3\sqrt6$, $OM=3$, ולכן $SM=\sqrt{54+9}=3\sqrt7$ ו־$S_{SBC}=\frac{6\cdot3\sqrt7}{2}=9\sqrt7$.`, r`$d=\frac{54\sqrt6}{9\sqrt7}=\frac{6\sqrt6}{\sqrt7}=\frac{6\sqrt{42}}{7}\approx5.55$.`] },
+    ] },
+  { id: 'space-54', topic: 'space', lesson: A.area, unit: U.B6, level: 3, title: 'פינה שנחתכה מתיבה',
+    stem: r`מידות תיבה $ABCDA'B'C'D'$ הן $AB=4$, $BC=5$, $AA'=6$. המישור $AB'C$ חותך מהתיבה את הפירמידה $B'ABC$.`,
+    parts: [
+      { prompt: r`חשבו את נפח הפירמידה.`, answer: { kind: 'number', value: 20, display: '20' }, solution: [r`$V=\frac{1}{3}\cdot\frac{4\cdot5}{2}\cdot6=20$.`] },
+      { prompt: r`פי כמה גדול נפח הגוף שנשאר מנפח הפירמידה?`, answer: { kind: 'number', value: 5, display: '5' }, solution: [r`נפח התיבה $120$, ונשאר $100$. היחס הוא $5$, בכל תיבה.`] },
+    ] },
+
+  // ---------- quiz items ----------
+  one('q01', 'A1', 1, 'היטל של אלכסון התיבה', r`בתיבה $ABCDA'B'C'D'$, מהו ההיטל של $AC'$ על הבסיס $ABCD$?`, pick(0, r`$AC$`, r`$AB$`, r`$CC'$`, r`$BD$`), [r`עקב האנך מ־$C'$ הוא $C$, ולכן ההיטל הוא $AC$.`]),
+  one('q02', 'A1', 1, 'זווית מאלכסון וגובה', r`בתיבה, אלכסון הבסיס הוא $12$ והגובה הוא $12$. מהי הזווית בין אלכסון התיבה לבסיס, במעלות?`, deg(45, '45'), [r`$\tan\alpha=\frac{12}{12}=1$, ולכן $45^\circ$.`]),
+  one('q03', 'A1', 2, 'זווית בתיבה', r`צלעות הבסיס של תיבה הן $6$ ו־$8$, והגובה $10\sqrt3$. חשבו את הזווית בין אלכסון התיבה לבסיס, במעלות.`, deg(60, '60'), [r`אלכסון הבסיס $10$. $\tan\alpha=\sqrt3$, ולכן $60^\circ$.`]),
+  one('q04', 'A1', 2, 'מקצוע וגובה בפירמידה', r`גובה פירמידה הוא $7$, ואורך אחד המקצועות הצדדיים הוא $14$. מהי הזווית בין המקצוע הזה לבסיס, במעלות?`, deg(30, '30'), [r`המקצוע הוא היתר: $\sin\alpha=\frac{7}{14}$, ולכן $30^\circ$.`]),
+  one('q05', 'A1', 3, 'גובה לפי זווית', r`בסיס פירמידה ישרה הוא ריבוע שצלעו $4$. הזווית בין מקצוע צדדי לבסיס היא $45^\circ$. חשבו את גובה הפירמידה.`, num(2 * Math.SQRT2, r`2\sqrt{2}`, 0.01), [r`מחצית אלכסון הבסיס היא $2\sqrt2$, ולכן גם הגובה הוא $2\sqrt2$.`]),
+  one('q06', 'A2', 1, 'מי מאונך לפאה', r`בתיבה $ABCDA'B'C'D'$, איזה ישר מאונך לפאה $BCC'B'$?`, pick(1, r`$BD$`, r`$AB$`, r`$AC$`, r`$AC'$`), [r`$AB$ מאונך ל־$BC$ ול־$BB'$, ולכן לכל הפאה.`]),
+  one('q07', 'A2', 2, 'היטל על פאה', r`בתיבה $ABCDA'B'C'D'$, מהו ההיטל של $AC'$ על הפאה $BCC'B'$?`, pick(3, r`$CC'$`, r`$B'C$`, r`$BC$`, r`$BC'$`), [r`ההיטל של $A$ הוא $B$, ו־$C'$ בפאה. ההיטל הוא $BC'$.`]),
+  one('q08', 'A2', 2, 'אלכסון ופאה', r`בתיבה $AB=5$, $BC=3$, $AA'=4$. חשבו את הזווית בין $AC'$ לפאה $BCC'B'$, במעלות.`, deg(45, '45'), [r`$BC'=5$, $\tan\alpha=\frac{AB}{BC'}=1$, ולכן $45^\circ$.`]),
+  one('q09', 'A2', 2, 'לזהות בפירמידה', r`בסיס הפירמידה $SABCD$ הוא מלבן, ו־$SA$ מאונך לבסיס. מהי הזווית בין $SC$ לפאה $SAD$?`, pick(0, r`$\angle CSD$`, r`$\angle SCD$`, r`$\angle CSA$`, r`$\angle SCA$`), [r`$CD\perp AD$ ו־$CD\perp SA$, ולכן $CD$ מאונך לפאה. ההיטל של $SC$ הוא $SD$.`]),
+  one('q10', 'A2', 3, 'לחשב בפירמידה', r`בסיס הפירמידה $SABCD$ הוא מלבן, $SA$ מאונך לבסיס, $SA=4$, $AD=3$, $AB=5\sqrt3$. חשבו את הזווית בין $SC$ לפאה $SAD$, במעלות.`, deg(60, '60'), [r`$SD=5$, $CD=5\sqrt3$. $\tan\angle CSD=\sqrt3$, ולכן $60^\circ$.`]),
+  one('q11', 'A3', 1, 'זווית ישרה בפאה', r`$SA$ מאונך לבסיס $ABC$, ו־$\angle ABC=90^\circ$. איזו זווית ישרה?`, pick(2, r`$\angle SCB$`, r`$\angle BSC$`, r`$\angle SBC$`, r`$\angle SCA$`), [r`$BC\perp AB$, ו־$AB$ היטל של $SB$, ולכן $BC\perp SB$.`]),
+  one('q12', 'A3', 2, 'שטח פאה', r`$SA$ מאונך לבסיס $ABC$, $\angle ABC=90^\circ$, $SA=6$, $AB=8$, $BC=5$. חשבו את שטח $SBC$.`, num(25, '25'), [r`$SB=10$ ו־$SB\perp BC$, ולכן השטח הוא $\frac{5\cdot10}{2}=25$.`]),
+  one('q13', 'A3', 2, 'התנאי למאונכות', r`$SO$ הוא גובה פירמידה, ו־$M$ נקודה על צלע הבסיס $BC$. איזה נתון מספיק כדי להסיק $SM\perp BC$?`, pick(1, r`$SO\perp OM$`, r`$OM\perp BC$`, r`$OM=MC$`, r`$SM=BC$`), [r`ההיטל $OM$ מאונך ל־$BC$, ולכן גם המשופע $SM$.`]),
+  one('q14', 'A3', 3, 'גובה פאה', r`$SA$ מאונך לבסיס $ABC$, $AB=AC=10$, $BC=12$, $SA=6$. חשבו את אורך הגובה מ־$S$ לצלע $BC$.`, num(10, '10'), [r`הגובה מ־$A$ ל־$BC$ הוא $8$, ולפי משפט שלושת האנכים הגובה מ־$S$ מגיע לאותה נקודה: $\sqrt{64+36}=10$.`]),
+  one('q15', 'A3', 3, 'פאה מעל מלבן', r`בסיס הפירמידה $SABCD$ הוא מלבן, $SA$ מאונך לבסיס, $SA=12$, $AD=5$, $CD=4$. חשבו את שטח הפאה $SCD$.`, num(26, '26'), [r`$CD\perp AD$, ולכן $CD\perp SD$. $SD=13$, והשטח הוא $\frac{4\cdot13}{2}=26$.`]),
+  one('q16', 'A4', 1, 'זווית בין פאה לבסיס', r`בסיס הפירמידה $SABCD$ הוא מלבן, ו־$SA$ מאונך לבסיס. מהי הזווית בין הפאה $SBC$ לבסיס?`, pick(3, r`$\angle SCA$`, r`$\angle SBC$`, r`$\angle ASB$`, r`$\angle SBA$`), [r`ישר החיתוך $BC$. $AB\perp BC$ וגם $SB\perp BC$, ולכן הזווית היא $\angle SBA$.`]),
+  one('q17', 'A4', 2, 'פירמידה ישרה', r`בסיס פירמידה ישרה הוא ריבוע שצלעו $10$, וגובהה $5$. חשבו את הזווית בין פאה צדדית לבסיס, במעלות.`, deg(45, '45'), [r`המרחק מהמרכז לצלע הוא $5$. $\tan\alpha=\frac{5}{5}$, ולכן $45^\circ$.`]),
+  one('q18', 'A4', 2, 'מקצוע מאונך', r`בסיס הפירמידה $SABCD$ הוא מלבן, $SA$ מאונך לבסיס, $AB=3$, $SA=3\sqrt3$. חשבו את הזווית בין הפאה $SBC$ לבסיס, במעלות.`, deg(60, '60'), [r`$\tan\angle SBA=\sqrt3$, ולכן $60^\circ$.`]),
+  one('q19', 'A4', 2, 'מישור במנסרה', r`בסיס המנסרה הישרה $ABCA'B'C'$ הוא משולש שבו $AB=AC=5$, $BC=6$, וגובהה $4$. חשבו את הזווית בין המישור $A'BC$ לבסיס, במעלות.`, deg(45, '45'), [r`הגובה בבסיס מ־$A$ ל־$BC$ הוא $4$. $\tan\alpha=\frac{4}{4}$, ולכן $45^\circ$.`]),
+  one('q20', 'A4', 3, 'מישור אלכסוני בתיבה', r`בתיבה $ABCDA'B'C'D'$ נתון $AB=6$, $AA'=2\sqrt3$. חשבו את הזווית בין המישור $A'BCD'$ לבסיס $ABCD$, במעלות.`, deg(30, '30'), [r`ישר החיתוך $BC$. $AB\perp BC$ ו־$A'B\perp BC$. $\tan\angle A'BA=\frac{2\sqrt3}{6}=\frac{1}{\sqrt3}$, ולכן $30^\circ$.`]),
+  one('q21', 'A5', 1, 'מקצועות שווים', r`בפירמידה $SABC$ מתקיים $SA=SB=SC$. עקב הגובה הוא:`, pick(2, 'מפגש התיכונים בבסיס', 'מרכז המעגל החסום בבסיס', 'מרכז המעגל החוסם את הבסיס', 'מפגש הגבהים בבסיס'), [r`$OA=OB=OC$, ולכן זהו מרכז המעגל החוסם.`]),
+  one('q22', 'A5', 2, 'גובה מעל משולש ישר זווית', r`בסיס פירמידה הוא משולש ישר זווית שניצביו $10$ ו־$24$. כל מקצוע צדדי באורך $85$. חשבו את גובה הפירמידה.`, num(84, '84'), [r`היתר $26$ והעקב באמצעו, במרחק $13$ מהקודקודים. $h=\sqrt{85^2-13^2}=84$.`]),
+  one('q23', 'A5', 2, 'מרחק העקב מהצלעות', r`בסיס פירמידה הוא משולש שצלעותיו $6,8,10$. העקב בתוך הבסיס, והפאות הצדדיות יוצרות זוויות שוות עם הבסיס. מהו המרחק של העקב מכל צלע?`, num(2, '2'), [r`העקב הוא מרכז המעגל החסום. $r=\frac{2S}{P}=\frac{48}{24}=2$.`]),
+  one('q24', 'A5', 2, 'פאה מאונכת', r`בפירמידה $SABC$ הפאה $SAB$ מאונכת לבסיס. מה תמיד נכון לגבי עקב הגובה?`, pick(0, r`הוא על הישר $AB$`, r`הוא אמצע $AB$`, r`הוא הקודקוד $A$`, 'הוא מפגש התיכונים בבסיס'), [r`הגובה מוכל במישור $SAB$, ולכן העקב על ישר החיתוך $AB$. אמצע $AB$ מתקבל רק אם $SA=SB$.`]),
+  one('q25', 'A5', 3, 'גובה מעל מלבן', r`בסיס פירמידה הוא מלבן שצלעותיו $6$ ו־$8$, וכל המקצועות הצדדיים באורך $5\sqrt5$. חשבו את הגובה.`, num(10, '10'), [r`העקב במפגש האלכסונים, במרחק $5$ מהקודקודים. $h=\sqrt{125-25}=10$.`]),
+  one('q26', 'A6', 2, 'מקצוע מעל מלבן', r`בסיס הפירמידה הישרה הוא מלבן שצלעותיו $6$ ו־$8$, וגובהה $5$. חשבו את הזווית בין מקצוע צדדי לבסיס, במעלות.`, deg(45, '45'), [r`מחצית האלכסון היא $5$, ולכן $\tan\alpha=1$ והזווית $45^\circ$.`]),
+  one('q27', 'A6', 3, 'פאה מעל מלבן', r`בסיס הפירמידה הישרה $SABCD$ הוא מלבן, $AB=6$, $BC=8$, וגובהה $3\sqrt3$. חשבו את הזווית בין הפאה $SBC$ לבסיס, במעלות.`, deg(60, '60'), [r`המרחק מהמרכז ל־$BC$ הוא $\frac{AB}{2}=3$. $\tan\alpha=\sqrt3$, ולכן $60^\circ$.`]),
+  one('q28', 'A6', 3, 'מזווית עם פאה לגובה', r`$SA$ מאונך לבסיס $ABC$, $\angle ABC=90^\circ$, $AB=3$, $BC=4$. הזווית בין $SC$ לפאה $SAB$ היא $45^\circ$. חשבו את $SA$.`, num(Math.sqrt(7), r`\sqrt{7}`, 0.01), [r`$BC$ מאונך לפאה $SAB$, ולכן $\angle CSB=45^\circ$ ו־$SB=4$.`, r`$SA=\sqrt{16-9}=\sqrt7\approx2.65$.`]),
+  one('q29', 'A6', 3, 'מזווית בין מישורים לגובה', r`בסיס המנסרה הישרה $ABCA'B'C'$ הוא משולש ישר זווית, $\angle BAC=90^\circ$, $AB=3$, $AC=4$. הזווית בין המישור $A'BC$ לבסיס היא $45^\circ$. חשבו את גובה המנסרה.`, num(2.4, '2.4'), [r`הגובה ליתר בבסיס: $\frac{3\cdot4}{5}=2.4$. הזווית $45^\circ$, ולכן גם $AA'=2.4$.`]),
+  one('q30', 'A6', 3, 'ישרים מצטלבים בקובייה', r`בקובייה $ABCDA'B'C'D'$, חשבו את הזווית בין הישרים המצטלבים $A'B$ ו־$AC$, במעלות.`, deg(60, '60'), [r`$AC\parallel A'C'$, ולכן מחפשים את $\angle BA'C'$.`, r`המשולש $A'BC'$ בנוי משלושה אלכסוני פאות, ולכן הוא שווה צלעות והזווית היא $60^\circ$.`]),
+  one('q31', 'B1', 1, 'שטח פנים של תיבה', r`מידות תיבה הן $2,3,4$. חשבו את שטח הפנים.`, num(52, '52'), [r`$2(6+8+12)=52$.`]),
+  one('q32', 'B1', 1, 'נפח מנסרה', r`שטח הבסיס של מנסרה הוא $15$ וגובהה $6$. חשבו את הנפח.`, num(90, '90'), [r`$V=15\cdot6=90$.`]),
+  one('q33', 'B1', 2, 'מעטפת של מנסרה', r`בסיס מנסרה ישרה הוא משולש שצלעותיו $3,4,5$, וגובהה $10$. חשבו את שטח המעטפת.`, num(120, '120'), [r`$M=12\cdot10=120$.`]),
+  one('q34', 'B1', 2, 'משטח לנפח', r`שטח הפנים של קובייה הוא $150$. חשבו את נפחה.`, num(125, '125'), [r`שטח פאה $25$, ולכן הצלע $5$ והנפח $125$.`]),
+  one('q35', 'B1', 3, 'מנפח לשטח', r`בסיס תיבה הוא ריבוע שצלעו $4$, ונפחה $48$. חשבו את שטח הפנים.`, num(80, '80'), [r`$h=\frac{48}{16}=3$. שטח הפנים: $2\cdot16+16\cdot3=80$.`]),
+  one('q36', 'B2', 1, 'נפח פירמידה', r`שטח הבסיס של פירמידה הוא $30$ וגובהה $7$. חשבו את הנפח.`, num(70, '70'), [r`$\frac{30\cdot7}{3}=70$.`]),
+  one('q37', 'B2', 2, 'מגובה פאה לגובה', r`בפירמידה ישרה שבסיסה ריבוע, צלע הבסיס $8$ וגובה הפאה $5$. חשבו את גובה הפירמידה.`, num(3, '3'), [r`$\sqrt{25-16}=3$.`]),
+  one('q38', 'B2', 2, 'מעטפת של פירמידה', r`בפירמידה ישרה שבסיסה ריבוע, צלע הבסיס $8$ וגובה הפאה $5$. חשבו את שטח המעטפת.`, num(80, '80'), [r`$4\cdot\frac{8\cdot5}{2}=80$.`]),
+  one('q39', 'B2', 2, 'מנפח לגובה', r`בסיס פירמידה הוא ריבוע שצלעו $5$, ונפחה $100$. חשבו את גובהה.`, num(12, '12'), [r`$h=\frac{3\cdot100}{25}=12$.`]),
+  one('q40', 'B2', 3, 'ממקצוע לנפח', r`בפירמידה ישרה שבסיסה ריבוע, צלע הבסיס $6$ והמקצוע הצדדי $5$. חשבו את הנפח.`, num(12 * Math.sqrt(7), r`12\sqrt{7}`, 0.02), [r`גובה הפאה $\sqrt{25-9}=4$. גובה הפירמידה $\sqrt{16-9}=\sqrt7$.`, r`$V=\frac{36\sqrt7}{3}=12\sqrt7\approx31.75$.`]),
+  one('q41', 'B3', 2, 'מזווית הפאה', r`בפירמידה ישרה שבסיסה ריבוע, צלע הבסיס $4$ והזווית בין פאה צדדית לבסיס $45^\circ$. חשבו את הנפח.`, num(32 / 3, r`\frac{32}{3}`, 0.01), [r`$h=2\tan45^\circ=2$, $V=\frac{16\cdot2}{3}=\frac{32}{3}$.`]),
+  one('q42', 'B3', 2, 'מקצוע מאונך', r`בסיס הפירמידה $SABCD$ הוא ריבוע שצלעו $6$, ו־$SA$ מאונך לבסיס. הזווית בין הפאה $SBC$ לבסיס היא $45^\circ$. חשבו את הנפח.`, num(72, '72'), [r`$\angle SBA=45^\circ$, ולכן $SA=6$ ו־$V=\frac{36\cdot6}{3}=72$.`]),
+  one('q43', 'B3', 3, 'מעטפת לפי זווית', r`כל הפאות הצדדיות של פירמידה ישרה שבסיסה ריבוע יוצרות עם הבסיס זווית של $60^\circ$. שטח הבסיס הוא $S$. מהו שטח המעטפת?`, pick(1, r`$S$`, r`$2S$`, r`$\sqrt3\,S$`, r`$3S$`), [r`ההיטל של כל פאה הוא רבע מהבסיס, ולכן $S=M\cos60^\circ$ ו־$M=2S$.`]),
+  one('q44', 'B3', 3, 'נפח עם פרמטר', r`בפירמידה ישרה שבסיסה ריבוע שצלעו $a$, הזווית בין מקצוע צדדי לבסיס היא $45^\circ$. הנפח הוא $k\cdot a^3$. מצאו את $k$.`, num(Math.SQRT2 / 6, r`\frac{\sqrt{2}}{6}`, 0.002), [r`$h=\frac{a\sqrt2}{2}$, ולכן $V=\frac{a^3\sqrt2}{6}$ ו־$k\approx0.236$.`]),
+  one('q45', 'B3', 3, 'תיבה עם פרמטר', r`בסיס תיבה הוא ריבוע שצלעו $a$, והזווית בין אלכסון התיבה לבסיס היא $45^\circ$. הנפח הוא $k\cdot a^3$. מצאו את $k$.`, num(Math.SQRT2, r`\sqrt{2}`, 0.01), [r`$h=a\sqrt2$, ולכן $V=\sqrt2\,a^3$.`]),
+  one('q46', 'B4', 1, 'מרחק מנפח', r`נפח פירמידה משולשת הוא $20$, ושטח אחת הפאות הוא $12$. מהו המרחק של הקודקוד שמול הפאה הזאת ממנה?`, num(5, '5'), [r`$\frac{3\cdot20}{12}=5$.`]),
+  one('q47', 'B4', 1, 'הנוסחה למרחק', r`$V$ הוא נפח פירמידה ו־$S$ שטח פאה. מהו המרחק של הקודקוד שמול הפאה ממנה?`, pick(2, r`$\frac{V}{S}$`, r`$\frac{V}{3S}$`, r`$\frac{3V}{S}$`, r`$\frac{S}{3V}$`), [r`מ־$V=\frac{Sh}{3}$ מקבלים $h=\frac{3V}{S}$.`]),
+  one('q48', 'B4', 2, 'להחליף בסיס', r`$SA$ מאונך לבסיס $ABC$ ו־$SA=4$. שטח $ABC$ הוא $9$ ושטח $SBC$ הוא $15$. חשבו את המרחק של $A$ מהמישור $SBC$.`, num(2.4, '2.4'), [r`$V=\frac{9\cdot4}{3}=12$, $d=\frac{36}{15}=2.4$.`]),
+  one('q49', 'B4', 2, 'נפח של פינה', r`מידות תיבה $ABCDA'B'C'D'$ הן $AB=3$, $AD=4$, $AA'=5$. חשבו את נפח הפירמידה $A'ABD$.`, num(10, '10'), [r`$\frac{1}{3}\cdot6\cdot5=10$, שישית מנפח התיבה.`]),
+  one('q50', 'B4', 3, 'מרחק בקובייה', r`צלע קובייה $ABCDA'B'C'D'$ היא $6$. חשבו את המרחק של $A$ מהמישור $A'BD$.`, num(2 * Math.sqrt(3), r`2\sqrt{3}`, 0.01), [r`$V=\frac{1}{6}\cdot216=36$. המשולש שווה צלעות שצלעו $6\sqrt2$, ושטחו $18\sqrt3$.`, r`$d=\frac{108}{18\sqrt3}=2\sqrt3\approx3.46$.`]),
+  one('q51', 'B5', 1, 'יחס שטחים', r`מישור מקביל לבסיס עובר באמצע הגובה של פירמידה. מהו היחס בין שטח החתך לשטח הבסיס?`, num(1 / 4, r`\frac{1}{4}`), [r`$k=\frac{1}{2}$, יחס השטחים $k^2=\frac{1}{4}$.`]),
+  one('q52', 'B5', 2, 'יחס נפחים', r`מישור מקביל לבסיס חותך את המקצוע $SA$ בנקודה $P$ כך ש־$SP:PA=2:1$. מהו היחס בין נפח הפירמידה הקטנה לנפח הפירמידה כולה?`, num(8 / 27, r`\frac{8}{27}`, 0.002), [r`$k=\frac{2}{3}$, יחס הנפחים $k^3=\frac{8}{27}$.`]),
+  one('q53', 'B5', 2, 'נפח הגוף התחתון', r`נפח פירמידה הוא $81$. מישור מקביל לבסיס חותך אותה בשליש הגובה, קרוב לקודקוד. מהו נפח הגוף שבין החתך לבסיס?`, num(78, '78'), [r`הפירמידה הקטנה: $\frac{81}{27}=3$. נשאר $78$.`]),
+  one('q54', 'B5', 2, 'משטח החתך למרחק', r`שטח הבסיס של פירמידה הוא $100$, ושטח חתך מקביל לבסיס הוא $16$. גובה הפירמידה $15$. מהו מרחק החתך מהקודקוד?`, num(6, '6'), [r`$k^2=0.16$, ולכן $k=0.4$ והמרחק הוא $0.4\cdot15=6$.`]),
+  one('q55', 'B5', 3, 'מיחס נפחים לגובה', r`מישור מקביל לבסיס מחלק פירמידה שגובהה $12$. נפח הגוף התחתון גדול פי $7$ מנפח הפירמידה הקטנה. מהו מרחק המישור מהקודקוד?`, num(6, '6'), [r`הפירמידה הקטנה היא $\frac{1}{8}$ מהכול, ולכן $k=\frac{1}{2}$ והמרחק הוא $6$.`]),
+  one('q56', 'B6', 2, 'מזווית המקצוע לנפח', r`בסיס הפירמידה $SABCD$ הוא מלבן שצלעותיו $6$ ו־$8$. $SA$ מאונך לבסיס, והזווית בין $SC$ לבסיס היא $45^\circ$. חשבו את הנפח.`, num(160, '160'), [r`$AC=10$, ולכן $SA=10$ ו־$V=\frac{48\cdot10}{3}=160$.`]),
+  one('q57', 'B6', 3, 'שטח פנים של מנסרה', r`בסיס מנסרה ישרה הוא משולש ישר זווית ושווה שוקיים שניצביו $4$, וגובהה $3$. חשבו את שטח הפנים.`, num(40 + 12 * Math.SQRT2, r`40+12\sqrt{2}`, 0.05), [r`היקף הבסיס $8+4\sqrt2$, והמעטפת $24+12\sqrt2$. שני הבסיסים: $16$.`, r`בסך הכול $40+12\sqrt2\approx56.97$.`]),
+  one('q58', 'B6', 3, 'משטח פנים לנפח', r`בפירמידה ישרה שבסיסה ריבוע, צלע הבסיס $6$ ושטח הפנים $96$. חשבו את הנפח.`, num(48, '48'), [r`המעטפת $60$, ולכן שטח כל פאה $15$ וגובהה $5$.`, r`$h=\sqrt{25-9}=4$, $V=\frac{36\cdot4}{3}=48$.`]),
+  one('q59', 'B6', 2, 'פינה של תיבה', r`נפח תיבה $ABCDA'B'C'D'$ הוא $72$. חשבו את נפח הפירמידה $B'ABC$.`, num(12, '12'), [r`הבסיס $ABC$ הוא חצי מבסיס התיבה והגובה משותף: $\frac{1}{3}\cdot\frac{1}{2}\cdot72=12$.`]),
+  one('q60', 'B6', 3, 'כל המקצועות שווים', r`בסיס פירמידה הוא ריבוע, וכל שמונת המקצועות באורך $6$. חשבו את הנפח.`, num(36 * Math.SQRT2, r`36\sqrt{2}`, 0.05), [r`מחצית אלכסון הבסיס $3\sqrt2$, ולכן $h=\sqrt{36-18}=3\sqrt2$.`, r`$V=\frac{36\cdot3\sqrt2}{3}=36\sqrt2\approx50.9$.`]),
 ];
 export default exercises;

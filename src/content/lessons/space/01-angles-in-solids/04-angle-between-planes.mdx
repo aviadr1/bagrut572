@@ -1,0 +1,69 @@
+---
+title: זווית בין שני מישורים
+summary: שני אנכים לישר החיתוך, מאותה נקודה
+minutes: 8
+level: 2
+technique: אנכים לישר החיתוך
+goals:
+  - לבנות ולחשב זווית בין פאה או מישור נטוי לבסיס
+---
+import Definition from '../../../../components/lesson/Definition.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import ExamTip from '../../../../components/lesson/ExamTip.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+import SolidAngles from '../../../../components/sims/SolidAngles';
+
+**מתי:** מבקשים זווית בין פאה צדדית לבסיס, או בין מישור שעובר דרך צלע בסיס לבין הבסיס.
+
+הרעיון הוא של ספר פתוח: את הזווית בין הדפים מודדים בניצב לשדרה.
+
+<Definition title="זווית בין מישורים">
+
+בוחרים נקודה על ישר החיתוך, ומעלים ממנה אנך לישר החיתוך בכל אחד מהמישורים. הזווית בין האנכים היא הזווית בין המישורים.
+
+</Definition>
+
+<Steps title="השיטה">
+
+1. מהו ישר החיתוך?
+2. מעקב הגובה מורידים אנך לישר החיתוך.
+3. לפי [משפט שלושת האנכים](/lessons/space/01-angles-in-solids/03-three-perpendiculars/), גם המשופע לאותה נקודה מאונך.
+4. $\tan\alpha=\dfrac{\text{גובה}}{\text{אנך בבסיס}}$.
+
+</Steps>
+
+<Example title="דוגמה 1: פירמידה ישרה">
+
+בסיס הפירמידה ריבוע שצלעו $8$, והגובה $SO=4$. מצאו את הזווית בין הפאה $SBC$ לבסיס.
+
+$M$ אמצע $BC$. $OM\perp BC$, ולכן $SM\perp BC$. $OM=4$, ולכן $\tan\angle SMO=1$ והזווית $45^\circ$.
+
+</Example>
+
+<Example title="דוגמה 2: מנסרה">
+
+בסיס מנסרה ישרה הוא משולש שבו $AB=AC=5$, $BC=6$. הגובה $4\sqrt3$. מצאו את הזווית בין המישור $A'BC$ לבסיס.
+
+<Solid points={{A:[0,0,0],B:[4,-3,0],C:[4,3,0],"A'":[0,0,6.93],"B'":[4,-3,6.93],"C'":[4,3,6.93],M:[4,0,0]}} faces={[['A','B','C'],["A'","B'","C'"],['A','B',"B'","A'"],['B','C',"C'","B'"],['C','A',"A'","C'"]]} shade={[{of:["A'",'B','C'],color:1}]} segments={[{from:"A'",to:'B',color:1},{from:"A'",to:'C',color:1},{from:'A',to:'M',color:2},{from:"A'",to:'M',color:2}]} dots={['M']} angles={[{at:'M',from:'A',to:"A'"}]} az={62} alt="מנסרה עם המישור A'BC והזווית A'MA" />
+
+<Reveal>
+
+$M$ אמצע $BC$. $AM\perp BC$ ו־$AA'$ מאונך לבסיס, ולכן $A'M\perp BC$. הזווית היא $\angle A'MA$.
+
+$AM=4$, $\tan\angle A'MA=\sqrt3$, והזווית היא $60^\circ$.
+
+</Reveal>
+
+</Example>
+
+<SolidAngles client:visible />
+
+<Mistake title="טעות נפוצה">
+
+$\angle SBO$ אינה הזווית בין $SBC$ לבסיס, כי $OB$ אינו מאונך ל־$BC$. הזווית הזאת היא של המקצוע $SB$, והיא קטנה יותר.
+
+</Mistake>
