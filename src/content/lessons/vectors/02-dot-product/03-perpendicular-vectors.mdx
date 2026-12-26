@@ -16,15 +16,27 @@ import Solid from '../../../../components/figures/Solid.astro';
 
 export const boxF = [['A','B','C','D'], ["A'","B'","C'","D'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','D',"D'","C'"], ['D','A',"A'","D'"]];
 
+## מקרה פתיחה: צל באורך אפס
+
+בצהריים, כשהשמש בדיוק מעל, למוט אנכי אין צל על הרצפה. אף חלק ממנו לא הולך בכיוון הרצפה. בשפה של [החלק הראשון](/lessons/vectors/02-dot-product/01-definition-and-angle/): ההיטל הוא $0$, ולכן המכפלה היא $0$.
+
+גם הכיוון ההפוך נכון. $|\underline{u}||\underline{v}|\cos\alpha=0$, והאורכים אינם אפס. לכן האשם היחיד הוא $\cos\alpha=0$, כלומר $\alpha=90^\circ$. קיבלנו מבחן שעובד בשני הכיוונים:
+
+$$
+\underline{u}\perp\underline{v}\quad\Longleftrightarrow\quad \underline{u}\cdot\underline{v}=0
+$$
+
+**למה זה שימושי?** בגאומטריה רגילה, כדי להוכיח מאונכות מחפשים משולשים חופפים או זוויות. כאן מחשבים מספר אחד ובודקים אם הוא אפס.
+
+**ומה אם הקטעים לא נפגשים?** גם אז אפשר לשאול. לווקטור אין מקום קבוע, ולכן אפשר להזיז חץ אחד עד שיצא מאותה נקודה של השני. בקובייה $AB'$ מאונך ל־$CD'$ אף שהם בפאות נפרדות:
+
+<Solid points={{A:[0,0,0],B:[3,0,0],C:[3,3,0],D:[0,3,0],"A'":[0,0,3],"B'":[3,0,3],"C'":[3,3,3],"D'":[0,3,3]}} faces={boxF} segments={[{from:'A',to:"B'",color:1},{from:'C',to:"D'",color:2}]} az={35} alt="קובייה עם האלכסונים AB' ו-CD' בפאות נגדיות" />
+
+**ומה אם יש פרמטר?** "מאונך" הוא משוואה אחת: המכפלה שווה ל־$0$. משוואה אחת מספיקה כדי למצוא נעלם אחד.
+
 ## מתי משתמשים
 
 "הוכיחו ש־$AB\perp SC$", "מצאו לאיזה $k$ הזווית ישרה", או "איזה מרובע זה?".
-
-## הרעיון
-
-$\cos90^\circ=0$. לכן שני וקטורים שונים מאפס מאונכים **אם ורק אם** $\underline{u}\cdot\underline{v}=0$. הקטעים לא חייבים להיפגש: בקובייה $AB'$ מאונך ל־$CD'$ אף שהם בפאות נפרדות.
-
-<Solid points={{A:[0,0,0],B:[3,0,0],C:[3,3,0],D:[0,3,0],"A'":[0,0,3],"B'":[3,0,3],"C'":[3,3,3],"D'":[0,3,3]}} faces={boxF} segments={[{from:'A',to:"B'",color:1},{from:'C',to:"D'",color:2}]} az={35} alt="קובייה עם האלכסונים AB' ו-CD' בפאות נגדיות" />
 
 <Steps title="השיטה">
 
@@ -40,11 +52,15 @@ $\cos90^\circ=0$. לכן שני וקטורים שונים מאפס מאונכי�
 
 $|\underline{u}|=|\underline{v}|=|\underline{w}|=a$, וכל שניים מאונכים. הוכיחו ש־$AB'\perp CD'$.
 
-<Reveal>
+מה ידוע על קובייה? כל המקצועות שווים, וכל שניים שנפגשים מאונכים. לכן כל מכפלה מעורבת היא $0$. נביע את האלכסונים במקצועות:
 
-$\overrightarrow{AB'}=\underline{u}+\underline{w}$, $\overrightarrow{CD'}=\underline{w}-\underline{u}$. לכן $\overrightarrow{AB'}\cdot\overrightarrow{CD'}=|\underline{w}|^2-|\underline{u}|^2=a^2-a^2=0$.
+$\overrightarrow{AB'}=\underline{u}+\underline{w}$, כי הולכים ימינה ולמעלה. $\overrightarrow{CD'}=\underline{w}-\underline{u}$, כי עולים וחוזרים שמאלה.
 
-</Reveal>
+$$
+\begin{aligned}(\underline{u}+\underline{w})\cdot(\underline{w}-\underline{u})&=|\underline{w}|^2-|\underline{u}|^2\\&=a^2-a^2=0\end{aligned}
+$$
+
+האיברים המעורבים התבטלו, ונשאר הפרש של ריבועים. לכן המאונכות נובעת מכך שהפאה היא **ריבוע**. בתיבה שבה $AA'\neq AB$ היא לא הייתה נכונה.
 </Example>
 
 <Example title="זיהוי מרובע">
@@ -68,11 +84,15 @@ $|\underline{u}|=3$, $|\underline{v}|=2$, $\underline{u}\cdot\underline{v}=3$. �
 
 $(\underline{v}-k\underline{u})\cdot\underline{u}=3-9k=0$, ולכן $k=\frac13$.
 
+**מה עשינו?** הורדנו מ־$\underline{v}$ את החלק שהולך בכיוון $\underline{u}$. מה שנשאר מאונך ל־$\underline{u}$. ברעיון הזה נשתמש שוב כשנחפש [עקב של אנך](/lessons/vectors/02-dot-product/05-foot-of-perpendicular/).
+
 </Reveal>
 </Example>
 
 <Mistake title="להניח מאונכות שלא נתונה">
 
 $\underline{u}\cdot\underline{v}=0$ נכון בתיבה, כי המקצועות מאונכים. בפירמידה או במקבילית כללית חייבים לחשב או לקבל זאת בנתון.
+
+מתרגלים לתיבות, ושם המכפלות המעורבות תמיד נעלמות. בכל שאלה חדשה שאלו: מאיפה אני יודע שהזווית ישרה?
 
 </Mistake>

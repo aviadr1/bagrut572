@@ -18,15 +18,31 @@ export const boxF = [['A','B','C','D'], ["A'","B'","C'","D'"], ['A','B',"B'","A'
 export const prism = { A: [0,0,0], B: [3,0,0], C: [0.6,3.6,0], "A'": [0,0,3], "B'": [3,0,3], "C'": [0.6,3.6,3] };
 export const prismF = [['A','B','C'], ["A'","B'","C'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','A',"A'","C'"]];
 
+## מקרה פתיחה: 56 חצים, שלוש אותיות
+
+בתיבה יש $8$ קודקודים. אפשר למתוח ביניהם $8\cdot7=56$ חצים. האם צריך $56$ סימונים?
+
+<Solid points={box} faces={boxF} segments={[{from:'A',to:'B',label:'u',arrow:true,color:1},{from:'A',to:'D',label:'v',arrow:true,color:3},{from:'A',to:"A'",label:'w',arrow:true,color:2}]} alt="תיבה עם שלושה וקטורים שיוצאים מהקודקוד A" caption="כל מקצוע בתיבה שווה לאחד משלושת החצים שיוצאים מ־A." />
+
+הביטו רק במקצועות. יש $12$ כאלה, אבל רק **שלושה כיוונים**: ימינה, לעומק ולמעלה. הפאות הן מלבנים, ולכן מקצועות נגדיים הם אותו וקטור:
+
+$$
+\begin{aligned}\overrightarrow{AB}&=\overrightarrow{DC}\\ &=\overrightarrow{A'B'}\\ &=\overrightarrow{D'C'}\\ &=\underline{u}\end{aligned}
+$$
+
+באותו אופן ארבעה מקצועות הם $\underline{v}$, וארבעה הם $\underline{w}$. עכשיו כל חץ בתיבה הוא טיול על מקצועות, ובכל צעד רושמים אחת משלוש האותיות. למשל, מ־$A$ אל $C'$ הולכים $A\to B\to C\to C'$ ומקבלים $\underline{u}+\underline{v}+\underline{w}$.
+
+## למה בדיוק שלושה
+
+עם $\underline{u}$ ו־$\underline{v}$ בלבד נישאר תמיד על הרצפה. כל צירוף שלהם הוא תנועה אופקית, ולא נגיע ל־$A'$. הווקטור $\underline{w}$ מוסיף את הגובה. וקטור רביעי מיותר, כי כבר אפשר להגיע לכל מקום.
+
+מה שחשוב הוא ששלושת הווקטורים **אינם במישור אחד**. הם לא חייבים להיות מאונכים או שווים באורכם. לכן אותה שיטה עובדת גם במנסרה ובפירמידה.
+
 ## מתי משתמשים
 
 זה הסעיף הראשון כמעט בכל שאלת וקטורים: "הביעו באמצעות $\underline{u},\underline{v},\underline{w}$". שלושה וקטורים שאינם במישור אחד מספיקים לכל הגוף. הביטוי $x\underline{u}+y\underline{v}+z\underline{w}$ נקרא **צירוף לינארי**.
 
-## הרעיון
-
-<Solid points={box} faces={boxF} segments={[{from:'A',to:'B',label:'u',arrow:true,color:1},{from:'A',to:'D',label:'v',arrow:true,color:3},{from:'A',to:"A'",label:'w',arrow:true,color:2}]} alt="תיבה עם שלושה וקטורים שיוצאים מהקודקוד A" caption="כל מקצוע בתיבה שווה לאחד משלושת החצים שיוצאים מ־A." />
-
-בתיבה $\overrightarrow{AB}=\overrightarrow{DC}=\overrightarrow{A'B'}=\overrightarrow{D'C'}=\underline{u}$. לכן אפשר לטייל על המקצועות ולרשום אות בכל צעד.
+המסלול שבחרתם אינו משנה את התשובה. כל מסלול מ־$A$ ל־$C'$ מסתיים באותה נקודה, ולכן אחרי כינוס איברים מתקבל אותו ביטוי. זו גם דרך טובה לבדוק את עצמכם.
 
 <Steps title="השיטה">
 
@@ -43,17 +59,21 @@ export const prismF = [['A','B','C'], ["A'","B'","C'"], ['A','B',"B'","A'"], ['B
 
 הביעו את $\overrightarrow{B'D}$ ואת $\overrightarrow{CA'}$ בתיבה שבציור.
 
-<Reveal>
+נתחיל ב־$\overrightarrow{B'D}$. אנחנו ב־$B'$, למעלה, והיעד $D$ למטה. לכן נרד קודם, ואז נלך על הרצפה דרך $A$, כי משם יוצאים החצים הנתונים:
 
 $$
 \begin{aligned}\overrightarrow{B'D}&=\overrightarrow{B'B}+\overrightarrow{BA}+\overrightarrow{AD}\\ &=-\underline{w}-\underline{u}+\underline{v}\end{aligned}
 $$
 
+הירידה היא נגד $\underline{w}$, וההליכה מ־$B$ ל־$A$ היא נגד $\underline{u}$. לכן שני מינוסים.
+
+עכשיו $\overrightarrow{CA'}$. גם כאן חוזרים אל $A$ ואז עולים:
+
 $$
 \begin{aligned}\overrightarrow{CA'}&=\overrightarrow{CB}+\overrightarrow{BA}+\overrightarrow{AA'}\\ &=-\underline{v}-\underline{u}+\underline{w}\end{aligned}
 $$
 
-</Reveal>
+**בדיקה במסלול אחר:** $C\to C'\to B'\to A'$ נותן $\underline{w}-\underline{v}-\underline{u}$. אותה תוצאה.
 </Example>
 
 <Example title="מנסרה משולשת">
@@ -83,5 +103,7 @@ $\overrightarrow{B'C}=\overrightarrow{B'B}+\overrightarrow{BA}+\overrightarrow{A
 <Mistake title="אות זהה למקצועות לא מקבילים">
 
 בפירמידה $\overrightarrow{SA}\neq\overrightarrow{SB}$, גם אם אורכיהם שווים. רק מקצועות **מקבילים, שווים ובאותו כיוון** הם אותו וקטור.
+
+הטעות מגיעה מהתיבה, שבה מקצועות "דומים" באמת שווים. בפירמידה המקצועות הצדדיים נפגשים בקודקוד, ולכן אינם מקבילים.
 
 </Mistake>

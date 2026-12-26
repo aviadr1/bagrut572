@@ -13,19 +13,35 @@ import Mistake from '../../../../components/lesson/Mistake.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
 import Solid from '../../../../components/figures/Solid.astro';
 
+## מקרה פתיחה: פיתגורס עם תיקון
+
+שני קטעים באורך $3$ ו־$4$ מחוברים בזה אחר זה. כמה רחוק הקצה מההתחלה?
+
+אם הם מאונכים, פיתגורס נותן $\sqrt{9+16}=5$. ומה אם הזווית בין החצים אחרת? אם הם פונים לכיוונים קרובים, הקצה יתרחק יותר מ־$5$. אם השני חוזר לאחור, פחות.
+
+המכפלה הסקלרית מודדת בדיוק את זה. הזווית בין וקטור לעצמו היא $0^\circ$, ולכן $\underline{x}\cdot\underline{x}=|\underline{x}|^2$. זה הופך כל שאלה על אורך לפתיחת סוגריים:
+
+$$
+\begin{aligned}|\underline{u}+\underline{v}|^2&=(\underline{u}+\underline{v})\cdot(\underline{u}+\underline{v})\\&=|\underline{u}|^2+2\,\underline{u}\cdot\underline{v}+|\underline{v}|^2\end{aligned}
+$$
+
+נחשב עם $|\underline{u}|=3$, $|\underline{v}|=4$:
+
+| הזווית בין $\underline{u}$ ל־$\underline{v}$ | $2\underline{u}\cdot\underline{v}$ | $\lvert \underline{u}+\underline{v}\rvert^2$ | האורך |
+|---|---|---|---|
+| $60^\circ$ | $12$ | $37$ | $6.08$ |
+| $90^\circ$ | $0$ | $25$ | $5$ |
+| $120^\circ$ | $-12$ | $13$ | $3.61$ |
+
+האיבר האמצעי הוא התיקון לפיתגורס. כשהווקטורים עוזרים זה לזה הוא חיובי, וכשהם מתנגדים הוא שלילי.
+
+<Solid points={{A:[0,0,0],B:[0,5,0],C:[0,4,1.73],D:[0,-1,1.73]}} faces={[['A','B','C','D']]} segments={[{from:'A',to:'B',label:'u',arrow:true,color:1},{from:'A',to:'D',label:'v',arrow:true,color:3},{from:'A',to:'C',arrow:true,color:2}]} az={0} el={0} width={330} alt="מקבילית שבה הזווית בין u ל-v היא 120 מעלות, והאלכסון u+v" caption="הזווית בין u ל־v קהה, המכפלה שלילית, והאלכסון קצר מסכום הצלעות." />
+
+אותו רעיון עובד עם שלושה וקטורים. בפתיחת הסוגריים יש אז שלושה ריבועים ושלוש מכפלות מעורבות, ולכן כדאי להכין את כולם מראש בטבלה.
+
 ## מתי משתמשים
 
 כשמבקשים אורך של קטע שאינו מקצוע: אלכסון, תיכון, קטע בין שתי פאות. קודם מביעים אותו באמצעות הבסיס, ואז מעלים בריבוע.
-
-## הרעיון
-
-הזווית בין וקטור לעצמו היא $0^\circ$, ולכן $\underline{x}\cdot\underline{x}=|\underline{x}|^2$. פתיחת סוגריים נותנת
-
-$$
-|\underline{u}+\underline{v}|^2=|\underline{u}|^2+2\,\underline{u}\cdot\underline{v}+|\underline{v}|^2
-$$
-
-<Solid points={{A:[0,0,0],B:[0,5,0],C:[0,4,1.73],D:[0,-1,1.73]}} faces={[['A','B','C','D']]} segments={[{from:'A',to:'B',label:'u',arrow:true,color:1},{from:'A',to:'D',label:'v',arrow:true,color:3},{from:'A',to:'C',arrow:true,color:2}]} az={0} el={0} width={330} alt="מקבילית שבה הזווית בין u ל-v היא 120 מעלות, והאלכסון u+v" caption="הזווית בין u ל־v קהה, המכפלה שלילית, והאלכסון קצר מסכום הצלעות." />
 
 <Steps title="השיטה">
 
@@ -42,11 +58,15 @@ $$
 
 $|\underline{u}|=5$, $|\underline{v}|=2$, הזווית $120^\circ$. מצאו את $|\underline{u}+2\underline{v}|$.
 
-<Reveal>
+אי אפשר לחבר $5+4$, כי הווקטורים אינם באותו כיוון. לכן מעלים בריבוע. המקדם $2$ נכנס גם לאיבר האמצעי וגם לאחרון:
 
-$\underline{u}\cdot\underline{v}=-5$, ולכן $|\underline{u}+2\underline{v}|^2=25+4\cdot(-5)+4\cdot4=21$, והאורך $\sqrt{21}\approx4.58$.
+$$
+|\underline{u}+2\underline{v}|^2=|\underline{u}|^2+4\,\underline{u}\cdot\underline{v}+4|\underline{v}|^2
+$$
 
-</Reveal>
+חסרה המכפלה: $\underline{u}\cdot\underline{v}=5\cdot2\cdot\left(-\frac12\right)=-5$. נציב: $25-20+16=21$, והאורך $\sqrt{21}\approx4.58$.
+
+**בדיקת היגיון:** אורך $2\underline{v}$ הוא $4$. לו היו מאונכים היינו מקבלים $\sqrt{25+16}\approx6.4$. הזווית קהה, ולכן התוצאה קטנה יותר.
 </Example>
 
 <Example title="תיכון בפאה של פירמידה">
@@ -71,5 +91,7 @@ $AM=\sqrt{10}\approx3.16$.
 <Mistake title="אורך של סכום">
 
 $|\underline{u}+\underline{v}|$ אינו $|\underline{u}|+|\underline{v}|$, אלא אם הווקטורים באותו כיוון. גם $|\underline{u}|^2+|\underline{v}|^2$ נכון רק כשהם מאונכים.
+
+הטעות מגיעה מפתיחה חפוזה של הריבוע, כמו $(a+b)^2=a^2+b^2$. האיבר $2\underline{u}\cdot\underline{v}$ הוא המקום היחיד שבו הזווית נכנסת. בלעדיו כל הזוויות היו נותנות אותו אורך.
 
 </Mistake>

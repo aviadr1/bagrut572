@@ -15,17 +15,39 @@ import Reveal from '../../../../components/lesson/Reveal.astro';
 import Solid from '../../../../components/figures/Solid.astro';
 import VectorAdd3D from '../../../../components/sims/VectorAdd3D';
 
-## מתי משתמשים
+## מקרה פתיחה: שני צעדים או חץ אחד
 
-בכל פעם שצריך לעבור מנקודה לנקודה. **וקטור** הוא חץ: יש לו אורך וכיוון, והמקום שלו אינו חשוב. לכן במקבילית $ABCD$ מתקיים $\overrightarrow{AB}=\overrightarrow{DC}$: שני קטעים, וקטור אחד.
+יוצאים מהנקודה $A$. הולכים $3$ ק"מ מזרחה ומגיעים ל־$B$, ואז $4$ ק"מ צפונה ומגיעים ל־$C$. איפה אנחנו ביחס להתחלה?
 
-## הרעיון
+אפשר לענות בשתי דרכים: לספר את שני הצעדים, או להצביע ישר מ־$A$ אל $C$. שתי התשובות מובילות לאותו מקום, ולכן נאמר שהן שוות:
+
+$$
+\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}
+$$
+
+שימו לב מה **לא** טענו. הדרך הישירה היא $5$ ק"מ, ולא $7$. חיבור חצים אומר לאן הגענו, ולא כמה הלכנו.
+
+חץ כזה נקרא **וקטור**. הוא הוראה: "לך כך וכך, בכיוון הזה". ההוראה "$3$ ק"מ מזרחה" היא אותה הוראה גם אם מתחילים ברחוב אחר. לכן לווקטור יש אורך וכיוון, אבל אין לו מקום קבוע. מכאן שבמקבילית $ABCD$ מתקיים $\overrightarrow{AB}=\overrightarrow{DC}$: שתי צלעות שונות, אותה הוראה בדיוק.
+
+## למה הכללים נראים כך
 
 <VectorAdd3D show="add" client:visible />
 
-החיבור הוא הליכה בזה אחר זה, והתוצאה היא הדרך הישירה מההתחלה לסוף. סדר החיבור אינו משנה את נקודת הסיום.
+נסו לבנות את אותו חץ בשני סדרים שונים של צעדים. הסיום זהה, כי שני הסדרים הם שני מסלולים סביב אותה מקבילית.
 
-<Steps title="הכללים">
+**היפוך.** אם הולכים מ־$A$ ל־$B$ וחוזרים, לא זזנו: $\overrightarrow{AB}+\overrightarrow{BA}=\underline{0}$. לכן $\overrightarrow{BA}$ חייב להיות $-\overrightarrow{AB}$.
+
+**חיסור.** נניח שיש לנו רק חצים מנקודה אחת $O$, ורוצים להגיע מ־$A$ ל־$B$. אין חץ ישיר, אז עוברים דרך $O$: חוזרים מ־$A$ אל $O$, ומשם אל $B$.
+
+$$
+\begin{aligned}\overrightarrow{AB}&=\overrightarrow{AO}+\overrightarrow{OB}\\ &=\overrightarrow{OB}-\overrightarrow{OA}\end{aligned}
+$$
+
+קיבלנו את הכלל "סוף פחות התחלה". אין צורך לזכור אותו בעל פה: המינוס הוא החלק שבו הולכים לאחור.
+
+**כפל במספר.** $3\underline{u}$ הוא אותו צעד שלוש פעמים, ולכן הכיוון נשמר והאורך משולש. $-2\underline{u}$ הוא שני צעדים לאחור.
+
+<Steps title="לסיכום, ארבעה כללים">
 
 1. **חיבור:** $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$. סוף הראשון הוא תחילת השני.
 2. **היפוך:** $\overrightarrow{BA}=-\overrightarrow{AB}$.
@@ -42,7 +64,9 @@ $$
 \begin{aligned}\overrightarrow{AB}-\overrightarrow{CB}+\overrightarrow{CD}&=\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}\\&=\overrightarrow{AD}\end{aligned}
 $$
 
-הפכנו את $-\overrightarrow{CB}$ ל־$\overrightarrow{BC}$, ואז האותיות נסגרו בשרשרת.
+איך חשבנו? רצינו שרשרת, שבה כל חץ מתחיל היכן שהקודם נגמר. אחרי $\overrightarrow{AB}$ אנחנו ב־$B$, ולכן מחפשים חץ שיוצא מ־$B$. יש לנו $-\overrightarrow{CB}$, וזה בדיוק $\overrightarrow{BC}$. עכשיו השרשרת $A\to B\to C\to D$ סגורה.
+
+בדיקה: האות הראשונה והאחרונה בשרשרת הן $A$ ו־$D$, כמו בתשובה.
 
 </Example>
 
@@ -75,5 +99,7 @@ $\overrightarrow{BD}=\overrightarrow{AD}-\overrightarrow{AB}=\underline{v}-\unde
 <Mistake title="חיסור הפוך">
 
 $\overrightarrow{AB}$ אינו $\overrightarrow{OA}-\overrightarrow{OB}$. הנקודה $A$ היא ההתחלה, ולכן **אותה** מחסרים.
+
+הטעות קורית כי קוראים את האותיות משמאל לימין, ו־$A$ מופיעה ראשונה. בדיקה מהירה: $\overrightarrow{OA}+\overrightarrow{AB}$ צריך לתת $\overrightarrow{OB}$.
 
 </Mistake>

@@ -14,11 +14,29 @@ import Mistake from '../../../../components/lesson/Mistake.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
 import Solid from '../../../../components/figures/Solid.astro';
 
-## מתי משתמשים
+## מקרה פתיחה: אותה נקודה, שתי דרכים
 
-שני קטעים במקבילית, במשולש או בחתך של גוף נפגשים ב־$P$, ושואלים על היחס $AP:PE$. הסימן: אין מידות, רק יחסים.
+במקבילית $ABCD$ הנקודה $E$ היא אמצע $BC$. הקטעים $AE$ ו־$BD$ נפגשים ב־$P$. איזה חלק מ־$AE$ הוא $AP$? אין אף אורך בשאלה, ובכל זאת יש תשובה.
 
-## הרעיון
+נסמן $\overrightarrow{AB}=\underline{u}$ ו־$\overrightarrow{AD}=\underline{v}$, ונלך מ־$A$ אל $P$ בשתי דרכים.
+
+**דרך ראשונה, על $AE$.** לא ידוע כמה להתקדם, אז קוראים לחלק הזה $t$:
+
+$$
+\begin{aligned}\overrightarrow{AP}&=t\left(\underline{u}+\tfrac12\underline{v}\right)\\ &=t\underline{u}+\tfrac t2\underline{v}\end{aligned}
+$$
+
+**דרך שנייה, דרך $B$ ואז על $BD$.** גם כאן ההתקדמות לא ידועה, ואין סיבה שתהיה זהה, ולכן אות אחרת, $s$:
+
+$$
+\begin{aligned}\overrightarrow{AP}&=\underline{u}+s\left(\underline{v}-\underline{u}\right)\\ &=(1-s)\underline{u}+s\underline{v}\end{aligned}
+$$
+
+שתי הדרכים מגיעות לאותה נקודה. לכן כמות ה־$\underline{u}$ חייבת להיות זהה, וגם כמות ה־$\underline{v}$: $t=1-s$ ו־$\frac t2=s$. מכאן $t=\frac23$. כלומר $AP$ הוא שני שלישים מ־$AE$.
+
+## למה מותר להשוות מקדמים
+
+כשהכיוונים $\underline{u}$ ו־$\underline{v}$ שונים, הם יוצרים רשת על המישור, כמו רחובות בעיר. לכל נקודה יש כתובת אחת: כמה צעדי $\underline{u}$ וכמה צעדי $\underline{v}$. לא ייתכן שלאותה נקודה יהיו שתי כתובות.
 
 <Theorem title="יחידות ההצגה במישור">
 
@@ -26,13 +44,13 @@ import Solid from '../../../../components/figures/Solid.astro';
 
 </Theorem>
 
-<Reveal title="למה?">
+ההוכחה קצרה. נעביר אגפים: $(x_1-x_2)\underline{u}=(y_2-y_1)\underline{v}$. אילו $x_1\neq x_2$, היה אפשר לחלק ולקבל ש־$\underline{u}$ הוא כפולה של $\underline{v}$. אבל נתון שאינם מקבילים. לכן $x_1=x_2$, ואז גם $y_1=y_2$.
 
-נעביר אגפים: $(x_1-x_2)\underline{u}=(y_2-y_1)\underline{v}$. אילו $x_1\neq x_2$, היה אפשר לחלק, ו־$\underline{u}$ היה כפולה של $\underline{v}$. זה סותר את הנתון.
+אם $\underline{u}\parallel\underline{v}$ זה נכשל: שני "הרחובות" הם אותו רחוב, ואפשר להחליף צעד מסוג אחד בצעד מהסוג השני. לכן בבחינה כותבים את התנאי לפני שמשווים.
 
-</Reveal>
+## מתי משתמשים
 
-נגיע ל־$P$ פעמיים, פעם לאורך כל קטע. קיבלנו שתי הצגות לאותו וקטור, ולכן המקדמים שווים.
+שני קטעים במקבילית, במשולש או בחתך של גוף נפגשים ב־$P$, ושואלים על היחס $AP:PE$. הסימן: אין מידות, רק יחסים.
 
 <Steps title="השיטה">
 
@@ -51,21 +69,25 @@ import Solid from '../../../../components/figures/Solid.astro';
 
 <Solid points={{A:[0,0,0],B:[0,5,0],C:[0,1.5,3.6],D:[0,2.5,0],E:[0,1,2.4],P:[0,2,1.8]}} faces={[['A','B','C']]} segments={[{from:'B',to:'E',color:1},{from:'C',to:'D',color:2}]} dots={['D','E','P']} az={0} el={0} width={340} alt="משולש ABC והקטעים BE ו-CD שנחתכים בנקודה P" />
 
-<Reveal>
+שני הקטעים יוצאים מ־$B$ ומ־$C$. נבחר מוצא $A$, כי ממנו יוצאים $\underline{u}$ ו־$\underline{v}$, ונגיע ל־$P$ פעם דרך $B$ ופעם דרך $C$.
+
+**דרך $B$**, חלק $t$ מהקטע $BE$. כאן $\overrightarrow{BE}=\frac23\underline{v}-\underline{u}$:
 
 $$
 \begin{aligned}\overrightarrow{AP}&=\underline{u}+t\left(\tfrac23\underline{v}-\underline{u}\right)\\ &=(1-t)\underline{u}+\tfrac{2t}{3}\underline{v}\end{aligned}
 $$
 
+**דרך $C$**, חלק $s$ מהקטע $CD$. כאן $\overrightarrow{CD}=\frac12\underline{u}-\underline{v}$:
+
 $$
 \begin{aligned}\overrightarrow{AP}&=\underline{v}+s\left(\tfrac12\underline{u}-\underline{v}\right)\\ &=\tfrac s2\underline{u}+(1-s)\underline{v}\end{aligned}
 $$
 
-$\underline{u},\underline{v}$ אינם מקבילים, ולכן $1-t=\frac s2$ ו־$\frac{2t}3=1-s$. מהראשונה $s=2-2t$. נציב: $\frac{2t}3=2t-1$, ומכאן $t=\frac34$.
+$\underline{u},\underline{v}$ אינם מקבילים, ולכן משווים: $1-t=\frac s2$ ו־$\frac{2t}3=1-s$. מהראשונה $s=2-2t$. נציב בשנייה: $\frac{2t}3=2t-1$, ומכאן $t=\frac34$.
 
-$\frac{BP}{BE}=\frac34$. בנוסף $s=\frac12$, כלומר $P$ אמצע $CD$.
+**מה מצאנו?** הגדרנו את $t$ כחלק של $BP$ מתוך $BE$, ולכן $\frac{BP}{BE}=\frac34$ בלי חישוב נוסף.
 
-</Reveal>
+**בדיקה:** $s=2-\frac32=\frac12$. בשתי הדרכים $\overrightarrow{AP}=\frac14\underline{u}+\frac12\underline{v}$.
 </Example>
 
 <Example title="מפגש התיכונים">

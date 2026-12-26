@@ -18,19 +18,34 @@ import Solid from '../../../../components/figures/Solid.astro';
 export const tet = { S: [1.2,1.8,3.6], A: [0,0,0], B: [3.4,1.2,0], C: [0.4,4,0] };
 export const tetF = [['A','B','C'], ['S','A','B'], ['S','B','C'], ['S','C','A']];
 
-## מתי משתמשים
+## מקרה פתיחה: קטע של 10 ס"מ
 
-כשנקודה נמצאת על קטע והיחס נתון: אמצע, שליש, או $AP:PB=m:n$.
+הנקודה $P$ על קטע $AB$ שאורכו $10$ ס"מ, ומתקיים $AP:PB=2:3$. כמה הוא $AP$?
 
-## הרעיון
-
-הקטע כולו הוא $m+n$ חלקים, ו־$AP$ הוא $m$ מהם. לכן
+היחס אומר: $2$ חלקים כאן ו־$3$ חלקים שם. ביחד $5$ חלקים שווים, כל אחד $2$ ס"מ. לכן $AP=4$ ס"מ, שהם $\frac25$ מהקטע השלם. האורך $10$ לא באמת חשוב. בכל קטע $AP$ הוא שתי חמישיות, ובאותו כיוון:
 
 $$
-\overrightarrow{AP}=\frac{m}{m+n}\overrightarrow{AB}
+\overrightarrow{AP}=\tfrac25\overrightarrow{AB}
 $$
+
+## ומה אם יוצאים מנקודה אחרת?
+
+בדרך כלל כל החצים בשאלה יוצאים מנקודה אחת $O$, למשל מקודקוד הפירמידה.
 
 <Solid points={{O:[0,1.2,0],A:[0,0,3],B:[0,5,2],P:[0,2,2.6]}} segments={[{from:'A',to:'B',color:1},{from:'O',to:'A',arrow:true,color:3},{from:'O',to:'B',arrow:true,color:3},{from:'O',to:'P',arrow:true,color:2}]} dots={['P']} az={0} el={0} width={360} alt="נקודה P על הקטע AB וחצים מנקודה O" caption="כאן AP:PB=2:3. הנקודה קרובה ל־A, והמקדם של OA גדול יותר." />
+
+כדי להגיע ל־$P$ הולכים קודם ל־$A$, ומשם שתי חמישיות מהדרך ל־$B$:
+
+$$
+\begin{aligned}\overrightarrow{OP}&=\overrightarrow{OA}+\tfrac25\left(\overrightarrow{OB}-\overrightarrow{OA}\right)\\&=\tfrac35\overrightarrow{OA}+\tfrac25\overrightarrow{OB}\end{aligned}
+$$
+
+שני דברים כדאי לראות כאן:
+
+- **סכום המקדמים הוא $1$.** לקחנו $\frac25$ מ־$\overrightarrow{OA}$ ונתנו בדיוק אותו $\frac25$ ל־$\overrightarrow{OB}$.
+- **הקצה הקרוב מקבל מקדם גדול יותר.** $P$ קרובה ל־$A$, ולכן היא "דומה יותר" ל־$A$. אם $P$ הייתה ממש ב־$A$, המקדמים היו $1$ ו־$0$.
+
+אותו חישוב עם $m$ ו־$n$ נותן את הנוסחה:
 
 <Theorem title="נוסחת החלוקה">
 
@@ -41,6 +56,10 @@ $$
 בפרט, לאמצע $M$: $\overrightarrow{OM}=\frac12\left(\overrightarrow{OA}+\overrightarrow{OB}\right)$. סכום המקדמים הוא תמיד $1$.
 
 </Theorem>
+
+## מתי משתמשים
+
+כשנקודה נמצאת על קטע והיחס נתון: אמצע, שליש, או $AP:PB=m:n$.
 
 <Steps title="השיטה">
 
@@ -58,15 +77,19 @@ $$
 
 <Solid points={{...tet,M:[1.9,2.6,0],K:[0.9,1.35,2.7]}} faces={tetF} segments={[{from:'K',to:'M',arrow:true}]} dots={['K','M']} az={8} el={20} alt="פירמידה משולשת עם הקטע KM" />
 
-<Reveal>
+היעד הוא חץ בין שתי נקודות שאינן קודקודים. לכן נכתוב כל אחת מהן מהמוצא $S$, ונחסר.
 
-$\overrightarrow{SM}=\frac12\underline{v}+\frac12\underline{w}$ ו־$\overrightarrow{SK}=\frac14\underline{u}$. לכן
+**הנקודה $M$.** אמצע, ולכן חצי מכל קצה: $\overrightarrow{SM}=\frac12\underline{v}+\frac12\underline{w}$.
+
+**הנקודה $K$.** היחס $SK:KA=1:3$, כלומר $4$ חלקים, ו־$SK$ הוא אחד מהם: $\overrightarrow{SK}=\frac14\underline{u}$.
+
+**החיסור.** סוף פחות התחלה, והסוף הוא $M$:
 
 $$
-\overrightarrow{KM}=-\tfrac14\underline{u}+\tfrac12\underline{v}+\tfrac12\underline{w}
+\begin{aligned}\overrightarrow{KM}&=\overrightarrow{SM}-\overrightarrow{SK}\\ &=-\tfrac14\underline{u}+\tfrac12\underline{v}+\tfrac12\underline{w}\end{aligned}
 $$
 
-</Reveal>
+**בדיקת היגיון:** $K$ קרובה ל־$S$, ולכן החץ כמעט שווה ל־$\overrightarrow{SM}$, עם תיקון קטן נגד $\underline{u}$. זה מה שקיבלנו.
 </Example>
 
 <Example title="מפגש תיכונים">
@@ -98,5 +121,7 @@ $\overrightarrow{OP}=\frac38\overrightarrow{OA}+\frac58\overrightarrow{OB}$. מ�
 <Mistake title="חלק מתוך חלק">
 
 $AP:PB=2:3$ פירושו $AP=\frac25AB$, ולא $\frac23AB$. היחס $\frac23$ משווה בין שני החלקים, לא לקטע השלם.
+
+הטעות מפתה כי המספרים $2$ ו־$3$ כתובים בשאלה, והמספר $5$ לא. תמיד שאלו קודם: כמה חלקים יש בקטע כולו?
 
 </Mistake>

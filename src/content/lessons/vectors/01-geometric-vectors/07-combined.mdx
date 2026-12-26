@@ -16,7 +16,13 @@ import Solid from '../../../../components/figures/Solid.astro';
 export const prism = { A: [0,0,0], B: [3,0,0], C: [0.6,3.6,0], "A'": [0,0,3], "B'": [3,0,3], "C'": [0.6,3.6,3] };
 export const prismF = [['A','B','C'], ["A'","B'","C'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','A',"A'","C'"]];
 
-## איך מזהים מה לעשות
+## איך חושבים לפני שמתחילים
+
+שאלת בגרות בווקטורים בנויה כמו סולם. סעיף א מבקש "הביעו", והוא קל בכוונה: הביטוי שתמצאו בו ישמש אתכם בסעיפים הבאים. לכן לפני החישוב קוראים את **כל** הסעיפים ושואלים בכל אחד: מה סוג המשפט שאני צריך להגיע אליו?
+
+- "באיזה יחס" הוא מספר לא ידוע אחד. צריך פרמטר, וצריך שתי דרכים לאותה נקודה.
+- "הוכיחו שמקבילים" אינו מבקש מספר, אלא משפט מהצורה $\underline{a}=k\underline{b}$.
+- "מקביל למישור" דורש שני דברים: כיוון שבנוי מכיווני המישור, ונקודה שאינה בו.
 
 | בשאלה כתוב | הכלי |
 |---|---|
@@ -43,19 +49,19 @@ export const prismF = [['A','B','C'], ["A'","B'","C'"], ['A','B',"B'","A'"], ['B
 
 <Reveal title="פתרון א, ב">
 
-$\overrightarrow{AM}=\frac12\underline{u}+\frac12\underline{v}$ ו־$\overrightarrow{AN}=\underline{w}+\frac12\underline{v}$. לכן $\overrightarrow{MN}=-\frac12\underline{u}+\underline{w}$.
+**א.** $M$ ו־$N$ אינן קודקודים, ולכן נכתוב כל אחת מ־$A$. $M$ אמצע $BC$: $\overrightarrow{AM}=\frac12\underline{u}+\frac12\underline{v}$. אל $N$ עולים ל־$A'$ והולכים חצי $\underline{v}$: $\overrightarrow{AN}=\underline{w}+\frac12\underline{v}$. סוף פחות התחלה: $\overrightarrow{MN}=-\frac12\underline{u}+\underline{w}$.
 
-$\overrightarrow{MN}$ הוא צירוף של $\overrightarrow{AB}$ ו־$\overrightarrow{AA'}$ בלבד, ו־$M$ אינה במישור $ABB'A'$. לכן $MN$ מקביל למישור.
+**ב.** נביט בתוצאה: $\underline{v}$ נעלם. $\underline{u}$ ו־$\underline{w}$ הם בדיוק כיווני הפאה $ABB'A'$. לכן $\overrightarrow{MN}$ הוא צירוף של $\overrightarrow{AB}$ ו־$\overrightarrow{AA'}$ בלבד, ו־$M$ אינה במישור $ABB'A'$. לכן $MN$ מקביל למישור.
 
 </Reveal>
 
 <Reveal title="פתרון ג, ד">
 
-**ג.** $M$ על $BC$, ולכן היא כבר במישור $BNC$. הישר $AM$ פוגש אותו ב־$M$. לא כל סעיף דורש חישוב.
+**ג.** $M$ על $BC$, ולכן היא כבר במישור $BNC$. הישר $AM$ פוגש אותו ב־$M$. לפני שפותחים מערכת משוואות, בודקים אם אחת הנקודות כבר נמצאת בשני העצמים.
 
-**ד.** $\overrightarrow{AT}=\underline{w}+k\left(\frac12\underline{u}+\frac12\underline{v}-\underline{w}\right)$, וגם $\overrightarrow{AT}=s\underline{u}+r\left(\frac12\underline{v}+\underline{w}\right)$.
+**ד.** נקודה על ישר ובמישור: שתי דרכים מ־$A$. על הישר נכנסים ב־$A'$. במישור $ABN$ כבר נמצאת $A$, ולכן אין צורך בנקודת כניסה: $\overrightarrow{AT}=\underline{w}+k\left(\frac12\underline{u}+\frac12\underline{v}-\underline{w}\right)$, וגם $\overrightarrow{AT}=s\underline{u}+r\left(\frac12\underline{v}+\underline{w}\right)$.
 
-$\underline{u},\underline{v},\underline{w}$ אינם במישור אחד, ולכן $\frac k2=s$, $\frac k2=\frac r2$, $1-k=r$. מכאן $r=k$ ו־$k=\frac12$: $T$ היא אמצע $A'M$.
+$\underline{u},\underline{v},\underline{w}$ אינם במישור אחד, ולכן $\frac k2=s$, $\frac k2=\frac r2$, $1-k=r$. מכאן $r=k$ ו־$k=\frac12$: $T$ היא אמצע $A'M$. בדיקה: אמצע $A'M$ הוא $\frac14\underline{u}+\frac14\underline{v}+\frac12\underline{w}$, וזה גם $\frac14\underline{u}+\frac12\overrightarrow{AN}$.
 
 </Reveal>
 </Example>
@@ -63,5 +69,7 @@ $\underline{u},\underline{v},\underline{w}$ אינם במישור אחד, ולכ
 <Mistake title="לא מנצלים סעיף קודם">
 
 אם סעיף א ביקש להביע וקטור, הוא יופיע שוב. חפשו אותו בסעיפים הבאים לפני שמתחילים חישוב חדש.
+
+זה קורה כי כל סעיף נראה כשאלה חדשה. מחברי הבחינה בונים את הסעיפים זה על זה, וגם מאפשרים להשתמש בתוצאה של סעיף שלא הצלחתם להוכיח.
 
 </Mistake>

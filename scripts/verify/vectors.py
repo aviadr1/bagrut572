@@ -239,6 +239,8 @@ c.ok("U14 m", par(2 * u - v + 3 * w, -6 * u + 3 * v - 9 * w)); c.ok("U12 S", u +
 sol = F_(Cc(u, R(2, 3) * v, t) - Cc(v, u / 2, s), t, s); c.ok("U15 ex1", sol[t] == R(3, 4) and sol[s] == R(1, 2))
 sol = F_(t * (u + v) / 2 - Cc(u, v / 2, s), t, s); c.ok("U15 medians", sol[t] == sol[s] == R(2, 3))
 c.ok("U17 MN", (w + v / 2) - (u + v) / 2 == -u / 2 + w); c.ok("U17 T", cut(w, (u + v) / 2 - w, O3, u, w + v / 2) == R(1, 2))
+sol = F_(t * (u + v / 2) - Cc(u, v, s), t, s); c.ok("U15 opening", sol[t] == R(2, 3) and sol[s] == R(1, 3))
+c.ok("U13 opening", Cc(u, v, R(2, 5)) == R(3, 5) * u + R(2, 5) * v); c.ok("U14 opening", 3 * u + 6 * v == R(3, 2) * (2 * u + 4 * v))
 # ========== end 1 ==========
 # ========== lesson 2 units ==========
 rad_ = lambda d: sp.Integer(d) * pi / 180
@@ -294,6 +296,10 @@ G = Gr(4, 4, 4, 60, 60, 90); c.ok("U24 AM", G.ip((v + w) / 2 - u, v) == G.ip((v 
 c.ok("U25 t", solve(Gr(5, 4, 1, 60).ip(t * u - v, u), t)[0] == R(2, 5))
 G = Gr(6, 4, 4, 60, 60, 90); H = R(3, 4) * (v + w); c.ok("U26", G.ip(H - u, v) == G.ip(H - u, w) == 0 and G.len((v + w) / 2) == 2 * sqrt(2) and G.len(H - u) == 3 * sqrt(2)); c.close("U26 angle", G.ang(u, v + w), 45); c.close("U26 V", G.vol(u, v, w), 8 * sqrt(2))
 A_ = V(3, 3, 3 * sqrt(2)); c.ok("U26 figure", A_.norm() == 6 and A_.dot(V(4, 0, 0)) == 12)
+c.ok("U21 opening", Gr(5, 4, 1, 60).ip(u, v) == 10 and Gr(5, 4, 1, 120).ip(u, v) == -10)
+c.ok("U22 opening", [Gr(3, 4, 1, d).ip(u + v, u + v) for d in (60, 90, 120)] == [37, 25, 13])
+G = Gr(5, 4, 1, 60); c.ok("U25 opening", G.ip(-v, u) == -10 and G.ip(u - v, u) == 15)
+G = Gr(6, 8, 1, 60); c.ok("U25 ex1", G.ip(R(2, 3) * u - v, u) == 0 and G.len(R(2, 3) * u - v) == 4 * sqrt(3))
 # ========== end 2 ==========
 # ========== lesson 3 units ==========
 P3 = lambda A, B, C: (B - A).cross(C - A)

@@ -13,13 +13,18 @@ import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
 import DotProduct from '../../../../components/sims/DotProduct';
 
-## מתי משתמשים
+## מקרה פתיחה: כמה מההליכה הייתה מזרחה?
 
-כשבשאלה יש אורכים וזוויות, או כשמבקשים זווית בין שני קטעים.
+$\underline{u}$ מצביע מזרחה ואורכו $5$. $\underline{v}$ אורכו $4$, והזווית בינו ובין $\underline{u}$ היא $60^\circ$. מי שהולך לאורך $\underline{v}$, כמה הוא מתקדם **מזרחה**?
 
-## הרעיון
+<Solid points={{O:[0,0,0],_U:[0,5,0],_V:[0,2,3.464],H:[0,2,0]}} segments={[{from:'O',to:'_U',label:'u',arrow:true,color:1},{from:'O',to:'_V',label:'v',arrow:true,color:3},{from:'_V',to:'H',color:4,dash:true},{from:'O',to:'H',color:2}]} dots={['H']} angles={[{at:'H',from:'_V',to:'_U',right:true},{at:'O',from:'_U',to:'_V',label:'60°'}]} az={0} el={0} width={340} alt="וקטור v, הזווית בינו ובין u היא 60 מעלות, והאנך מקצה v אל u" caption="OH הוא החלק של v שהולך בכיוון של u. אורכו כאן 2." />
+
+מורידים אנך מקצה $\underline{v}$ אל הישר של $\underline{u}$. במשולש ישר הזווית $OH=4\cos60^\circ=2$. המספר הזה נקרא **ההיטל** של $\underline{v}$ על $\underline{u}$: הצל שלו, או החלק ממנו שפועל בכיוון $\underline{u}$.
+
+עכשיו כופלים באורך של $\underline{u}$: $5\cdot2=10$. זו המכפלה הסקלרית. היא אומרת כמה שני הווקטורים **עובדים יחד**: ארוכים ובאותו כיוון נותנים מספר גדול.
 
 <Definition title="מכפלה סקלרית">
 
@@ -31,9 +36,31 @@ $\alpha$ היא הזווית בין הווקטורים כשהם יוצאים **�
 
 </Definition>
 
+**למה $\cos\alpha$?** כי הוא מה שהופך את $|\underline{v}|$ לאורך ההיטל. **למה התוצאה מספר?** כי כפלנו אורך באורך. לא נשאר כיוון.
+
+## מה אומר הסימן
+
+סובבו את $\underline{v}$ וראו מה קורה להיטל.
+
 <DotProduct show="angle" client:visible />
 
-הסימן מספר על הזווית: מכפלה חיובית בזווית חדה, אפס בזווית ישרה, שלילית בזווית קהה.
+- בזווית חדה מתקדמים בכיוון $\underline{u}$: המכפלה חיובית.
+- ב־$90^\circ$ לא מתקדמים ולא נסוגים: המכפלה $0$.
+- בזווית קהה הולכים **נגד** $\underline{u}$, וההיטל נספר במינוס: המכפלה שלילית.
+
+## למה מותר לפתוח סוגריים
+
+נניח ש־$\underline{v}+\underline{w}$ הוא הליכה בשני צעדים. ההתקדמות מזרחה בהליכה כולה היא ההתקדמות בצעד הראשון ועוד ההתקדמות בצעד השני. כלומר ההיטל של סכום הוא סכום ההיטלים. כופלים ב־$|\underline{u}|$ ומקבלים
+
+$$
+\underline{u}\cdot(\underline{v}+\underline{w})=\underline{u}\cdot\underline{v}+\underline{u}\cdot\underline{w}
+$$
+
+לכן פותחים סוגריים כמו באלגברה. גם הסדר לא משנה, כי $|\underline{u}||\underline{v}|\cos\alpha$ נראה אותו דבר משני הצדדים. ומכפלה של וקטור בעצמו היא $\underline{u}\cdot\underline{u}=|\underline{u}|^2$, כי הזווית היא $0^\circ$.
+
+## מתי משתמשים
+
+כשבשאלה יש אורכים וזוויות, או כשמבקשים זווית בין שני קטעים.
 
 <Steps title="למצוא זווית">
 
@@ -47,7 +74,11 @@ $\alpha$ היא הזווית בין הווקטורים כשהם יוצאים **�
 
 <Example title="חישוב ישיר">
 
-$|\underline{u}|=5$, $|\underline{v}|=4$, הזווית $120^\circ$. לכן $\underline{u}\cdot\underline{v}=5\cdot4\cdot\left(-\frac12\right)=-10$.
+$|\underline{u}|=5$, $|\underline{v}|=4$, והפעם הזווית $120^\circ$. לפני החישוב ננחש את הסימן: זווית קהה, ולכן שלילי.
+
+$\underline{u}\cdot\underline{v}=5\cdot4\cdot\left(-\frac12\right)=-10$.
+
+האורכים כמו במקרה הפתיחה, והתוצאה נגדית. $\underline{v}$ מתקדם $2$ יחידות, אבל הפעם נגד הכיוון של $\underline{u}$.
 
 </Example>
 
@@ -84,5 +115,7 @@ $\cos\alpha=\frac{6}{12}=\frac12$, ולכן $\alpha=60^\circ$.
 <Mistake title="חילוק בווקטור">
 
 מ־$\underline{u}\cdot\underline{v}=\underline{u}\cdot\underline{w}$ לא נובע ש־$\underline{v}=\underline{w}$. נובע רק ש־$\underline{u}\cdot(\underline{v}-\underline{w})=0$, כלומר $\underline{u}$ מאונך להפרש או שההפרש אפס.
+
+במספרים מצמצמים בלי לחשוב, ולכן הטעות טבעית. אבל המכפלה רואה רק את ההיטל על $\underline{u}$. לווקטורים שונים מאוד יכול להיות אותו היטל.
 
 </Mistake>

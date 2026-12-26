@@ -17,16 +17,32 @@ import Solid from '../../../../components/figures/Solid.astro';
 export const box = { A: [0,0,0], B: [3,0,0], C: [3,4,0], D: [0,4,0], "A'": [0,0,2.6], "B'": [3,0,2.6], "C'": [3,4,2.6], "D'": [0,4,2.6] };
 export const boxF = [['A','B','C','D'], ["A'","B'","C'","D'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','D',"D'","C'"], ['D','A',"A'","D'"]];
 
+## מקרה פתיחה: לזהות כיוון מתוך מקדמים
+
+האם $\underline{a}=2\underline{u}+4\underline{v}$ ו־$\underline{b}=3\underline{u}+6\underline{v}$ מצביעים לאותו כיוון?
+
+חשבו על $\underline{a}$ כהוראה: "על כל $2$ צעדי $\underline{u}$, עשו $4$ צעדי $\underline{v}$". ב־$\underline{b}$ יש $6$ על כל $3$. בשתי ההוראות מספר צעדי $\underline{v}$ הוא פי שניים ממספר צעדי $\underline{u}$. זה אותו שיפוע, ולכן אותו כיוון. $\underline{b}$ פשוט ארוך יותר: $\underline{b}=\frac32\underline{a}$.
+
+זה המבחן כולו. כפל במספר מותח חץ בלי לסובב אותו, ולכן:
+
+$$
+\underline{a}\parallel\underline{b}\quad\Longleftrightarrow\quad \underline{a}=k\,\underline{b}
+$$
+
+כשכופלים ב־$k$, **כל** המקדמים נכפלים ב־$k$. לכן בודקים שהיחס זהה בכולם. ההבטחה ההפוכה נכונה כי לווקטור מסוים יש הצגה אחת בלבד באמצעות $\underline{u},\underline{v},\underline{w}$, כפי שנוכיח בחלק הבא.
+
+## מווקטורים מקבילים לנקודות על ישר
+
+$\underline{a}=k\underline{b}$ מדבר על כיוונים. מה הוא אומר על הקטעים עצמם? זה תלוי בשאלה אם יש נקודה משותפת.
+
+- **אין נקודה משותפת.** אם $\overrightarrow{MN}=k\overrightarrow{AC}$ והקטעים אינם על אותו ישר, הם מקבילים, ויחס האורכים הוא $|k|$.
+- **יש נקודה משותפת.** אם $\overrightarrow{AB}=k\overrightarrow{AC}$, שני החצים יוצאים מ־$A$ באותו כיוון או בכיוון הפוך. דרך $A$ עובר רק ישר אחד בכיוון הזה, ולכן $A,B,C$ על ישר אחד.
+
+זו הסיבה שבהוכחה חייבים לכתוב "$A$ נקודה משותפת". בלי המשפט הזה הוכחנו רק מקבילות.
+
 ## מתי משתמשים
 
 בשאלות "הוכיחו ש־$MN\parallel AC$" או "הוכיחו שהנקודות $A,N,K$ על ישר אחד". בשני המקרים מחפשים מספר $k$.
-
-## הרעיון
-
-כפל במספר מותח חץ בלי לסובב אותו. לכן שני וקטורים שונים מאפס מקבילים בדיוק כאשר $\underline{a}=k\underline{b}$.
-
-- אם $\overrightarrow{MN}=k\overrightarrow{AC}$ והקטעים אינם על אותו ישר, הם מקבילים, ויחס האורכים הוא $|k|$.
-- אם $\overrightarrow{AB}=k\overrightarrow{AC}$, הנקודה $A$ **משותפת**, ולכן שלוש הנקודות על ישר אחד.
 
 <Steps title="השיטה">
 
@@ -42,11 +58,17 @@ export const boxF = [['A','B','C','D'], ["A'","B'","C'","D'"], ['A','B',"B'","A'
 
 בפירמידה $SABC$: $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$. $M$ אמצע $SA$ ו־$N$ אמצע $SC$. הראו ש־$MN\parallel AC$.
 
-<Reveal>
+צריך להשוות את $\overrightarrow{MN}$ ל־$\overrightarrow{AC}$, ולכן נביע את שניהם באותן אותיות. הכול יוצא מ־$S$, אז בכל פעם סוף פחות התחלה.
 
-$\overrightarrow{MN}=\frac12\underline{w}-\frac12\underline{u}=\frac12(\underline{w}-\underline{u})=\frac12\overrightarrow{AC}$. לכן $MN\parallel AC$ ו־$MN$ הוא חצי מ־$AC$.
+$\overrightarrow{AC}=\underline{w}-\underline{u}$.
 
-</Reveal>
+$\overrightarrow{SM}=\frac12\underline{u}$ ו־$\overrightarrow{SN}=\frac12\underline{w}$, ולכן
+
+$$
+\begin{aligned}\overrightarrow{MN}&=\tfrac12\underline{w}-\tfrac12\underline{u}\\ &=\tfrac12\left(\underline{w}-\underline{u}\right)\\ &=\tfrac12\overrightarrow{AC}\end{aligned}
+$$
+
+הוצאת הגורם המשותף $\frac12$ היא הרגע שבו רואים את התשובה: מה שנשאר בסוגריים הוא $\overrightarrow{AC}$. לכן $MN\parallel AC$, ו־$MN$ הוא חצי מ־$AC$. קיבלנו את משפט קטע האמצעים, בלי להשתמש בו.
 </Example>
 
 <Example title="שלוש נקודות על ישר בתיבה">
@@ -82,5 +104,7 @@ $A$ משותפת, ולכן $A,P,C'$ על ישר אחד, ו־$AP=\frac13AC'$.
 <Mistake title="מקדם אחד אינו מספיק">
 
 $\underline{u}+2\underline{v}$ ו־$2\underline{u}+3\underline{v}$ אינם מקבילים, אף שהמקדם של $\underline{u}$ הוכפל ב־$2$. **כל** המקדמים צריכים להיכפל באותו מספר.
+
+מתפתים לעצור כי הבדיקה הראשונה הצליחה. אבל מקדם אחד תמיד אפשר להתאים. רק השני אומר אם הכיוון באמת זהה.
 
 </Mistake>

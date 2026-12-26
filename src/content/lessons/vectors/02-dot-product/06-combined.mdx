@@ -12,7 +12,11 @@ import Mistake from '../../../../components/lesson/Mistake.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
 import Solid from '../../../../components/figures/Solid.astro';
 
-## איך מזהים מה לעשות
+## איך חושבים לפני שמתחילים
+
+כל אורך, זווית או מאונכות בשאלה כזו יוצאים מאותם **שישה מספרים**: שלושה ריבועי אורכים ושלוש מכפלות מעורבות. אחרי שהם כתובים, הגאומטריה נגמרה ונשארה אלגברה. לכן הטבלה באה לפני סעיף א, גם אם אף אחד לא ביקש אותה.
+
+אחר כך מתרגמים כל סעיף לשאלה על וקטור אחד או שניים:
 
 | בשאלה כתוב | הכלי |
 |---|---|
@@ -21,7 +25,7 @@ import Solid from '../../../../components/figures/Solid.astro';
 | "הוכיחו מאונך למישור" | [שתי מכפלות אפס](/lessons/vectors/02-dot-product/04-perpendicular-to-plane/) |
 | "גובה", "עקב", "היטל" | [פרמטר ותנאי](/lessons/vectors/02-dot-product/05-foot-of-perpendicular/) |
 
-הנתונים כוללים זוויות שאינן ישרות? זה סימן שעדיף לעבוד עם $\underline{u},\underline{v},\underline{w}$ ולא עם מערכת צירים.
+**ומתי לא מניחים צירים?** כשהזוויות הנתונות אינן ישרות. שיעורי הקודקודים יוצאים אז מסורבלים, ואילו שש המכפלות נקראות ישירות מהנתונים.
 
 <Example title="פירמידה עם זוויות של 60 מעלות">
 
@@ -35,6 +39,8 @@ import Solid from '../../../../components/figures/Solid.astro';
 
 $|\underline{u}|^2=36$, $|\underline{v}|^2=|\underline{w}|^2=16$, $\underline{u}\cdot\underline{v}=\underline{u}\cdot\underline{w}=12$, $\underline{v}\cdot\underline{w}=0$.
 
+נסמן $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$, כי כל הזוויות הנתונות נמצאות ב־$S$.
+
 $\overrightarrow{SM}=\frac12(\underline{v}+\underline{w})$, ולכן $SM^2=\frac14(16+16)=8$ ו־$SM=2\sqrt2$.
 
 $\underline{u}\cdot\overrightarrow{SM}=12$, ולכן $\cos\angle ASM=\frac{12}{6\cdot2\sqrt2}=\frac1{\sqrt2}$ והזווית $45^\circ$.
@@ -43,11 +49,11 @@ $\underline{u}\cdot\overrightarrow{SM}=12$, ולכן $\cos\angle ASM=\frac{12}{6
 
 <Reveal title="סעיפים ב, ג">
 
-**ב.** $\overrightarrow{SH}=x\underline{v}+y\underline{w}$. מ־$(\overrightarrow{SH}-\underline{u})\cdot\underline{v}=0$: $16x=12$. מ־$(\overrightarrow{SH}-\underline{u})\cdot\underline{w}=0$: $16y=12$.
+**ב.** $H$ בפאה $SBC$, ולכן יש לה רק רכיבים של $\underline{v}$ ו־$\underline{w}$: $\overrightarrow{SH}=x\underline{v}+y\underline{w}$. הגובה $\overrightarrow{AH}=\overrightarrow{SH}-\underline{u}$ מאונך לשני כיווני הפאה. מ־$(\overrightarrow{SH}-\underline{u})\cdot\underline{v}=0$: $16x=12$. מ־$(\overrightarrow{SH}-\underline{u})\cdot\underline{w}=0$: $16y=12$.
 
 $\overrightarrow{SH}=\frac34(\underline{v}+\underline{w})=\frac32\overrightarrow{SM}$. סכום המקדמים גדול מ־$1$, ולכן $H$ מעבר ל־$BC$.
 
-**ג.** $SH=\frac32\cdot2\sqrt2=3\sqrt2$, ולכן $AH^2=36-18=18$ ו־$AH=3\sqrt2$.
+**ג.** הבסיס $SBC$ ישר זווית, ולכן נוח. חסר הגובה $AH$, ואותו נותן פיתגורס במשולש $SHA$. $SH=\frac32\cdot2\sqrt2=3\sqrt2$, ולכן $AH^2=36-18=18$ ו־$AH=3\sqrt2$.
 
 $V=\frac13\cdot\frac{4\cdot4}2\cdot3\sqrt2=8\sqrt2$.
 
@@ -56,6 +62,6 @@ $V=\frac13\cdot\frac{4\cdot4}2\cdot3\sqrt2=8\sqrt2$.
 
 <Mistake title="לחשב כל מכפלה מחדש">
 
-כתבו את שש המכפלות **לפני** סעיף א. בלי הטבלה כל סעיף הופך להזדמנות לטעות סימן.
+כתבו את שש המכפלות **לפני** סעיף א. בלי הטבלה כל סעיף הופך להזדמנות לטעות סימן, ובסעיף האחרון, כשהזמן לוחץ, זה מה שקורה.
 
 </Mistake>
