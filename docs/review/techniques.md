@@ -4,26 +4,69 @@
 "לפני הפיצול" = האם השיעורים הארוכים והתרגילים הישנים כיסו את הטכניקה. "חלק שמלמד" מתמלא אחרי שקראתי את החלק.
 לא במיקוד, ולכן לא ברשימה: נפח גוף סיבוב, אסימפטוטה משופעת, סדרה חשבונית עם מרוכבים, גליל, חרוט, כדור, טריגונומטריה או שורש בתוך חקירה.
 
-## סדרות הנדסיות
+## הנדסה אנליטית
 
 | # | טכניקה | נשאלה ב־ | לפני הפיצול | חלק שמלמד | תרגול | מבחן |
 |---|---|---|---|---|---|---|
-| S1 | זיהוי סדרה הנדסית ומציאת q | בסיס | היה מלא | `01-basics/01-find-ratio` | 6 | 3 |
-| S2 | איבר כללי, מציאת n, האם מספר שייך לסדרה | בסיס | היה מלא | `01-basics/02-general-term` | 11 | 3 |
-| S3 | a1 ו־q משני איברים, כולל ± | חורף 2024 | היה מלא | `01-basics/03-two-terms` | 7 | 3 |
-| S4 | מערכת: הוצאת גורם משותף וחילוק משוואות | בסיס | היה מלא | `01-basics/04-system` | 13 | 3 |
-| S5 | שלושה איברים עוקבים: y²=xz | 582 2017א | היה מלא | `01-basics/05-middle-term` | 12 | 3 |
-| S6 | הוכחה שסדרה הנדסית, גם סדרה שבנויה מאחרת | 2023ב | היה מלא | `01-basics/06-prove-geometric` | 10 | 3 |
-| S7 | סכום סופי והוכחתו (גם q שלילי, שבר, q=1) | 582 2019ב | היה מלא | `02-finite-sum/01-formula` | 10 | 3 |
-| S8 | מציאת n מסכום, אי־שוויון | בסיס | היה מלא | `02-finite-sum/02-number-of-terms` | 7 | 3 |
-| S9 | סכום של קטע | בסיס | היה מלא | `02-finite-sum/03-partial-sum` | 9 | 3 |
-| S10 | S₂ₙ/Sₙ=qⁿ+1 | בסיס | היה מלא | `02-finite-sum/04-ratio-from-sums` | 10 | 3 |
-| S11 | מ־Sₙ אל aₙ | בסיס | היה מלא | `02-finite-sum/05-term-from-sum` | 17 | 3 |
-| S12 | תנאי התכנסות וסכום אינסופי | בסיס | היה מלא | `03-infinite-sum/01-convergence`<br>`03-infinite-sum/02-formula`<br>`03-infinite-sum/05-parameter` | 34 | 9 |
-| S13 | סכום הסדרה מול סכום הריבועים, וזנב הסדרה | בסיס | היה מלא | `03-infinite-sum/03-find-ratio`<br>`03-infinite-sum/04-tail` | 23 | 6 |
-| S14 | צורות חוזרות: אורכים k, שטחים k² | בסיס לשטחים במרוכבים | היה מלא | `03-infinite-sum/06-combined` | 6 | 3 |
-| S15 | תת־סדרות: מקומות זוגיים, ריבועים, הופכיים, סימנים | 2023ב, חורף 2024 | היה מלא | `04-recursion-and-subsequences/01-even-odd`<br>`04-recursion-and-subsequences/02-derived-sequences` | 30 | 7 |
-| S16 | כלל נסיגה עם סדרת עזר | בסיס (571) | היה מלא | `04-recursion-and-subsequences/03-recursion` | 24 | 3 |
+| A1 | ישר, ניצבות, מרחק נקודה מישר | בסיס | היה מלא | `01-line-and-circle/01-line-equation`<br>`01-line-and-circle/02-point-line-distance` | 20 | 8 |
+| A2 | משוואת מעגל, השלמה לריבוע, מיתר | בסיס | היה מלא | `01-line-and-circle/03-circle-equation` | 7 | 4 |
+| A3 | משיק בנקודה ומנקודה חיצונית | 2025א, 2025ב | היה מלא | `01-line-and-circle/04-tangent-at-point`<br>`01-line-and-circle/05-tangent-from-point` | 21 | 8 |
+| A4 | שני מעגלים: השקה, חיתוך, משיקים משותפים | 2024ב, 582 2022א, 2021 | היה חלקי | `01-line-and-circle/06-two-circles` | 9 | 4 |
+| A5 | מעגל לפי תנאים, משיק לשני ישרים או לישר ולציר | חורף 2026, 2023א+ב | היה חלקי | `01-line-and-circle/07-circle-from-conditions` | 8 | 4 |
+| A6 | פרבולה: מוקד, מדריך, הגדרה | כל שנה | היה מלא | `02-parabola/01-definition`<br>`02-parabola/02-find-p` | 13 | 8 |
+| A7 | משיק לפרבולה בנקודה; לפי שיפוע | 2026א+ב | היה מלא | `02-parabola/03-tangent-at-point` | 13 | 4 |
+| A8 | שני משיקים לפרבולה: מאונכים, מקבילים, נקודת חיתוך | חורף 2025, 582 2018, 2017 | היה חלקי | `02-parabola/06-combined` | 7 | 4 |
+| A9 | אליפסה: פרמטרים, הגדרה, משולש המוקדים | 2025ב, חורף 2026 | היה מלא | `03-ellipse/01-definition`<br>`03-ellipse/02-canonical-equation`<br>`03-ellipse/03-find-equation`<br>`03-ellipse/04-focal-triangle` | 28 | 16 |
+| A10 | היפרבולה: אסימפטוטות, הגדרה | מיקוד | היה מלא | `04-hyperbola/01-definition`<br>`04-hyperbola/02-canonical-equation`<br>`04-hyperbola/03-find-equation` | 23 | 12 |
+| A11 | שילוב עקומות עם מוקד משותף, גם פרבולה ואליפסה | 2023א, 582 2022ח | היה חלקי | `03-ellipse/06-combined`<br>`04-hyperbola/04-combined` | 12 | 8 |
+| A12 | הזזת עקומה ומתיחת מעגל לאליפסה | 2025א, 2023ב, חורף 2023 | **לא היה** | `03-ellipse/05-stretch-and-shift` | 10 | 4 |
+| A13 | מקום גאומטרי מהגדרה: מרחקים שווים, יחס, סכום, הפרש | כמעט כל מועד | היה מלא | `05-loci/01-condition-to-equation`<br>`05-loci/03-by-definition` | 15 | 8 |
+| A14 | מקום גאומטרי של נקודה תלויה (אמצע, חלוקה) | חורף 2026, 582 2020ח | היה מלא | `05-loci/05-moving-point` | 7 | 4 |
+| A15 | מקום גאומטרי של מרכזי מעגלים משיקים | 2026ב, 2023ב | היה מלא | `05-loci/03-by-definition` | 9 | 4 |
+| A16 | אורך משיק כמקום גאומטרי; משיקים שווים לשני מעגלים | 2026א, 2024א, 582 2020ב | **לא היה** | `05-loci/04-tangents-and-bisectors` | 8 | 4 |
+| A17 | זווית ישרה כמקום גאומטרי (תאלס) | חורף 2025 | **לא היה** | `05-loci/07-excluded-points` | 7 | 4 |
+| A18 | שטח מקסימלי של משולש או מלבן חסום | חורף 2025, חורף 2023 | **לא היה** | `03-ellipse/06-combined` | 6 | 4 |
+| A19 | מרובעים: מעוין עם מעגל חסום, יחס שטחים | 2024ב, 2025ב | היה חלקי | - | - | - |
+
+## וקטורים
+
+| # | טכניקה | נשאלה ב־ | לפני הפיצול | חלק שמלמד | תרגול | מבחן |
+|---|---|---|---|---|---|---|
+| V1 | חיבור, חיסור, כפל; הבעת וקטור לפי u,v,w | כל מועד | היה מלא | `01-geometric-vectors/01-add-and-scale`<br>`01-geometric-vectors/02-basis-in-solid` | 13 | 8 |
+| V2 | חלוקת קטע ביחס נתון | כל מועד | היה מלא | `01-geometric-vectors/03-divide-segment` | 10 | 4 |
+| V3 | נקודות על ישר אחד ויחס | 2025ב | היה מלא | `01-geometric-vectors/04-parallel-and-collinear` | 12 | 4 |
+| V4 | יחידות ההצגה: חיתוך קטעים, ישר ומישור | 2025א | היה מלא | `01-geometric-vectors/05-segments-intersection`<br>`01-geometric-vectors/06-line-meets-plane` | 19 | 7 |
+| V5 | ארבע נקודות במישור אחד (גאומטרי), ישר מקביל למישור | 2026א, 2023ב | היה חלקי | `01-geometric-vectors/02-basis-in-solid`<br>`01-geometric-vectors/06-line-meets-plane` | 20 | 7 |
+| V6 | הוכחת מקבילית, מעוין, מלבן | 2025א | **לא היה** | `02-dot-product/03-perpendicular-vectors` | 7 | 3 |
+| V7 | מכפלה סקלרית: אורך, זווית, מאונכות | כל מועד | היה מלא | `02-dot-product/01-definition-and-angle`<br>`02-dot-product/02-length`<br>`02-dot-product/03-perpendicular-vectors` | 26 | 11 |
+| V8 | ישר מאונך למישור (שני וקטורים), עקב אנך | 2023א, חורף 2025 | היה מלא | `02-dot-product/04-perpendicular-to-plane`<br>`02-dot-product/05-foot-of-perpendicular` | 13 | 6 |
+| V9 | הצבת גוף במערכת צירים, גם בסיס שאינו מלבן | 2026ב, 2025א | היה חלקי | `03-lines-and-planes/07-solid-in-axes` | 6 | 3 |
+| V10 | הצגה פרמטרית של ישר ושל מישור | כל מועד | היה מלא | `03-lines-and-planes/02-parametric-line`<br>`03-lines-and-planes/03-parametric-plane` | 13 | 7 |
+| V11 | משוואת מישור: 3 נקודות, נורמל, מעבר מפרמטרית | כל מועד | היה מלא | `03-lines-and-planes/04-plane-equation`<br>`03-lines-and-planes/05-switching-forms` | 14 | 7 |
+| V12 | מישור דרך שני ישרים; מישור שמכיל ישר ומקביל לישר | 2025א, 2024א, 2023ב | היה חלקי | `03-lines-and-planes/06-plane-through-lines` | 6 | 3 |
+| V13 | חיתוך ישר ומישור | כל מועד | היה מלא | `04-relations-and-angles/02-line-and-plane` | 10 | 4 |
+| V14 | מצב הדדי של שני ישרים | 2024א | היה מלא | `04-relations-and-angles/01-two-lines` | 7 | 4 |
+| V15 | מצב הדדי ישר ומישור עם פרמטר | חורף 2024 | היה מלא | `04-relations-and-angles/02-line-and-plane` | 10 | 4 |
+| V16 | שני מישורים: מצב הדדי עם פרמטר, ישר חיתוך | חורף 2023, 2023א | היה חלקי | `04-relations-and-angles/03-two-planes` | 8 | 4 |
+| V17 | זוויות: ישר־ישר, ישר־מישור, מישור־מישור | 2024ב, חורף 2023 | היה מלא | `04-relations-and-angles/04-angle-between-lines`<br>`04-relations-and-angles/05-angle-line-plane`<br>`04-relations-and-angles/06-angle-between-planes` | 22 | 9 |
+| V18 | מרחק: נקודה־מישור, נקודה־ישר, מקבילים, מישורים | 2026א, 2025ב | היה מלא | `05-distances/01-point-to-plane`<br>`05-distances/03-point-to-line`<br>`05-distances/04-parallel-lines-and-planes` | 19 | 10 |
+| V19 | מרחק ישרים מצטלבים | מיקוד | היה מלא | `05-distances/05-skew-lines` | 6 | 3 |
+| V20 | היטל ושיקוף נקודה | מיקוד | היה מלא | `05-distances/02-foot-and-reflection` | 8 | 3 |
+| V21 | נפח בעזרת מרחק; יחס נפחים | 2026ב, חורף 2025 | היה חלקי | `05-distances/06-volume` | 9 | 3 |
+| V22 | גוף שנתון במשוואות מישורים | חורף 2026 | **לא היה** | `05-distances/07-solid-from-equations` | 6 | 3 |
+| V23 | אורך מקצוע כפרמטר שנמצא מתנאי | 2026ב, חורף 2026 | היה חלקי | `04-relations-and-angles/07-unknown-length` | 6 | 3 |
+
+## הנדסת המרחב
+
+| # | טכניקה | נשאלה ב־ | לפני הפיצול | חלק שמלמד | תרגול | מבחן |
+|---|---|---|---|---|---|---|
+| P1 | זיהוי זווית ישר־מישור בתיבה, במנסרה ובפירמידה | בתוך וקטורים | היה מלא | `01-angles-in-solids/01-line-and-base`<br>`01-angles-in-solids/02-line-and-side-face` | 17 | 10 |
+| P2 | זווית בין מישורים (אנך משותף, שלושת האנכים) | בתוך וקטורים | היה מלא | `01-angles-in-solids/03-three-perpendiculars`<br>`01-angles-in-solids/04-angle-between-planes` | 22 | 10 |
+| P3 | עקב הגובה: מקצועות שווים (חוסם), פאות שוות זווית (חסום) | מיקוד | היה חלקי | `01-angles-in-solids/05-foot-of-height` | 10 | 5 |
+| P4 | בסיס משולש חד זווית: סינוסים וקוסינוסים | מיקוד | **לא היה** | `02-areas-and-volumes/03-trig-in-the-base` | 7 | 5 |
+| P5 | שטח מעטפת, שטח פנים, נפח | מיקוד | היה מלא | `02-areas-and-volumes/01-prism`<br>`02-areas-and-volumes/02-pyramid` | 14 | 10 |
+| P6 | ביטוי לפי a ו־α, זהויות | מיקוד | **לא היה** | `02-areas-and-volumes/05-letters-and-angles` | 12 | 5 |
+| P7 | נפח כדרך למרחק; חתך מקביל ודמיון | 2026ב | היה מלא | `02-areas-and-volumes/06-distance-by-volume`<br>`02-areas-and-volumes/07-similar-solids` | 19 | 10 |
 
 ## מספרים מרוכבים
 
@@ -73,70 +116,6 @@
 | K12 | סדרות חדשות: aₙ·ā ₙ, aₙ/|aₙ| | חורף 2024, 2023ב | היה מלא | `04-exam-strategy/03-derived-sequences` | 14 | 4 |
 | K13 | שאלה מלאה: זיהוי הדפוס ובחירת סעיפים | כל המועדים | היה מלא | `04-exam-strategy/01-recognise`<br>`04-exam-strategy/05-full-questions` | 14 | 10 |
 
-## וקטורים
-
-| # | טכניקה | נשאלה ב־ | לפני הפיצול | חלק שמלמד | תרגול | מבחן |
-|---|---|---|---|---|---|---|
-| V1 | חיבור, חיסור, כפל; הבעת וקטור לפי u,v,w | כל מועד | היה מלא | `01-geometric-vectors/01-add-and-scale`<br>`01-geometric-vectors/02-basis-in-solid` | 13 | 8 |
-| V2 | חלוקת קטע ביחס נתון | כל מועד | היה מלא | `01-geometric-vectors/03-divide-segment` | 10 | 4 |
-| V3 | נקודות על ישר אחד ויחס | 2025ב | היה מלא | `01-geometric-vectors/04-parallel-and-collinear` | 12 | 4 |
-| V4 | יחידות ההצגה: חיתוך קטעים, ישר ומישור | 2025א | היה מלא | `01-geometric-vectors/05-segments-intersection`<br>`01-geometric-vectors/06-line-meets-plane` | 19 | 7 |
-| V5 | ארבע נקודות במישור אחד (גאומטרי), ישר מקביל למישור | 2026א, 2023ב | היה חלקי | `01-geometric-vectors/02-basis-in-solid`<br>`01-geometric-vectors/06-line-meets-plane` | 20 | 7 |
-| V6 | הוכחת מקבילית, מעוין, מלבן | 2025א | **לא היה** | `02-dot-product/03-perpendicular-vectors` | 7 | 3 |
-| V7 | מכפלה סקלרית: אורך, זווית, מאונכות | כל מועד | היה מלא | `02-dot-product/01-definition-and-angle`<br>`02-dot-product/02-length`<br>`02-dot-product/03-perpendicular-vectors` | 26 | 11 |
-| V8 | ישר מאונך למישור (שני וקטורים), עקב אנך | 2023א, חורף 2025 | היה מלא | `02-dot-product/04-perpendicular-to-plane`<br>`02-dot-product/05-foot-of-perpendicular` | 13 | 6 |
-| V9 | הצבת גוף במערכת צירים, גם בסיס שאינו מלבן | 2026ב, 2025א | היה חלקי | `03-lines-and-planes/07-solid-in-axes` | 6 | 3 |
-| V10 | הצגה פרמטרית של ישר ושל מישור | כל מועד | היה מלא | `03-lines-and-planes/02-parametric-line`<br>`03-lines-and-planes/03-parametric-plane` | 13 | 7 |
-| V11 | משוואת מישור: 3 נקודות, נורמל, מעבר מפרמטרית | כל מועד | היה מלא | `03-lines-and-planes/04-plane-equation`<br>`03-lines-and-planes/05-switching-forms` | 14 | 7 |
-| V12 | מישור דרך שני ישרים; מישור שמכיל ישר ומקביל לישר | 2025א, 2024א, 2023ב | היה חלקי | `03-lines-and-planes/06-plane-through-lines` | 6 | 3 |
-| V13 | חיתוך ישר ומישור | כל מועד | היה מלא | `04-relations-and-angles/02-line-and-plane` | 10 | 4 |
-| V14 | מצב הדדי של שני ישרים | 2024א | היה מלא | `04-relations-and-angles/01-two-lines` | 7 | 4 |
-| V15 | מצב הדדי ישר ומישור עם פרמטר | חורף 2024 | היה מלא | `04-relations-and-angles/02-line-and-plane` | 10 | 4 |
-| V16 | שני מישורים: מצב הדדי עם פרמטר, ישר חיתוך | חורף 2023, 2023א | היה חלקי | `04-relations-and-angles/03-two-planes` | 8 | 4 |
-| V17 | זוויות: ישר־ישר, ישר־מישור, מישור־מישור | 2024ב, חורף 2023 | היה מלא | `04-relations-and-angles/04-angle-between-lines`<br>`04-relations-and-angles/05-angle-line-plane`<br>`04-relations-and-angles/06-angle-between-planes` | 22 | 9 |
-| V18 | מרחק: נקודה־מישור, נקודה־ישר, מקבילים, מישורים | 2026א, 2025ב | היה מלא | `05-distances/01-point-to-plane`<br>`05-distances/03-point-to-line`<br>`05-distances/04-parallel-lines-and-planes` | 19 | 10 |
-| V19 | מרחק ישרים מצטלבים | מיקוד | היה מלא | `05-distances/05-skew-lines` | 6 | 3 |
-| V20 | היטל ושיקוף נקודה | מיקוד | היה מלא | `05-distances/02-foot-and-reflection` | 8 | 3 |
-| V21 | נפח בעזרת מרחק; יחס נפחים | 2026ב, חורף 2025 | היה חלקי | `05-distances/06-volume` | 9 | 3 |
-| V22 | גוף שנתון במשוואות מישורים | חורף 2026 | **לא היה** | `05-distances/07-solid-from-equations` | 6 | 3 |
-| V23 | אורך מקצוע כפרמטר שנמצא מתנאי | 2026ב, חורף 2026 | היה חלקי | `04-relations-and-angles/07-unknown-length` | 6 | 3 |
-
-## הנדסת המרחב
-
-| # | טכניקה | נשאלה ב־ | לפני הפיצול | חלק שמלמד | תרגול | מבחן |
-|---|---|---|---|---|---|---|
-| P1 | זיהוי זווית ישר־מישור בתיבה, במנסרה ובפירמידה | בתוך וקטורים | היה מלא | `01-angles-in-solids/01-line-and-base`<br>`01-angles-in-solids/02-line-and-side-face` | 17 | 10 |
-| P2 | זווית בין מישורים (אנך משותף, שלושת האנכים) | בתוך וקטורים | היה מלא | `01-angles-in-solids/03-three-perpendiculars`<br>`01-angles-in-solids/04-angle-between-planes` | 22 | 10 |
-| P3 | עקב הגובה: מקצועות שווים (חוסם), פאות שוות זווית (חסום) | מיקוד | היה חלקי | `01-angles-in-solids/05-foot-of-height` | 10 | 5 |
-| P4 | בסיס משולש חד זווית: סינוסים וקוסינוסים | מיקוד | **לא היה** | `02-areas-and-volumes/03-trig-in-the-base` | 7 | 5 |
-| P5 | שטח מעטפת, שטח פנים, נפח | מיקוד | היה מלא | `02-areas-and-volumes/01-prism`<br>`02-areas-and-volumes/02-pyramid` | 14 | 10 |
-| P6 | ביטוי לפי a ו־α, זהויות | מיקוד | **לא היה** | `02-areas-and-volumes/05-letters-and-angles` | 12 | 5 |
-| P7 | נפח כדרך למרחק; חתך מקביל ודמיון | 2026ב | היה מלא | `02-areas-and-volumes/06-distance-by-volume`<br>`02-areas-and-volumes/07-similar-solids` | 19 | 10 |
-
-## הנדסה אנליטית
-
-| # | טכניקה | נשאלה ב־ | לפני הפיצול | חלק שמלמד | תרגול | מבחן |
-|---|---|---|---|---|---|---|
-| A1 | ישר, ניצבות, מרחק נקודה מישר | בסיס | היה מלא | `01-line-and-circle/01-line-equation`<br>`01-line-and-circle/02-point-line-distance` | 20 | 8 |
-| A2 | משוואת מעגל, השלמה לריבוע, מיתר | בסיס | היה מלא | `01-line-and-circle/03-circle-equation` | 7 | 4 |
-| A3 | משיק בנקודה ומנקודה חיצונית | 2025א, 2025ב | היה מלא | `01-line-and-circle/04-tangent-at-point`<br>`01-line-and-circle/05-tangent-from-point` | 21 | 8 |
-| A4 | שני מעגלים: השקה, חיתוך, משיקים משותפים | 2024ב, 582 2022א, 2021 | היה חלקי | `01-line-and-circle/06-two-circles` | 9 | 4 |
-| A5 | מעגל לפי תנאים, משיק לשני ישרים או לישר ולציר | חורף 2026, 2023א+ב | היה חלקי | `01-line-and-circle/07-circle-from-conditions` | 8 | 4 |
-| A6 | פרבולה: מוקד, מדריך, הגדרה | כל שנה | היה מלא | `02-parabola/01-definition`<br>`02-parabola/02-find-p` | 13 | 8 |
-| A7 | משיק לפרבולה בנקודה; לפי שיפוע | 2026א+ב | היה מלא | `02-parabola/03-tangent-at-point` | 13 | 4 |
-| A8 | שני משיקים לפרבולה: מאונכים, מקבילים, נקודת חיתוך | חורף 2025, 582 2018, 2017 | היה חלקי | `02-parabola/06-combined` | 7 | 4 |
-| A9 | אליפסה: פרמטרים, הגדרה, משולש המוקדים | 2025ב, חורף 2026 | היה מלא | `03-ellipse/01-definition`<br>`03-ellipse/02-canonical-equation`<br>`03-ellipse/03-find-equation`<br>`03-ellipse/04-focal-triangle` | 28 | 16 |
-| A10 | היפרבולה: אסימפטוטות, הגדרה | מיקוד | היה מלא | `04-hyperbola/01-definition`<br>`04-hyperbola/02-canonical-equation`<br>`04-hyperbola/03-find-equation` | 23 | 12 |
-| A11 | שילוב עקומות עם מוקד משותף, גם פרבולה ואליפסה | 2023א, 582 2022ח | היה חלקי | `03-ellipse/06-combined`<br>`04-hyperbola/04-combined` | 12 | 8 |
-| A12 | הזזת עקומה ומתיחת מעגל לאליפסה | 2025א, 2023ב, חורף 2023 | **לא היה** | `03-ellipse/05-stretch-and-shift` | 10 | 4 |
-| A13 | מקום גאומטרי מהגדרה: מרחקים שווים, יחס, סכום, הפרש | כמעט כל מועד | היה מלא | `05-loci/01-condition-to-equation`<br>`05-loci/03-by-definition` | 15 | 8 |
-| A14 | מקום גאומטרי של נקודה תלויה (אמצע, חלוקה) | חורף 2026, 582 2020ח | היה מלא | `05-loci/05-moving-point` | 7 | 4 |
-| A15 | מקום גאומטרי של מרכזי מעגלים משיקים | 2026ב, 2023ב | היה מלא | `05-loci/03-by-definition` | 9 | 4 |
-| A16 | אורך משיק כמקום גאומטרי; משיקים שווים לשני מעגלים | 2026א, 2024א, 582 2020ב | **לא היה** | `05-loci/04-tangents-and-bisectors` | 8 | 4 |
-| A17 | זווית ישרה כמקום גאומטרי (תאלס) | חורף 2025 | **לא היה** | `05-loci/07-excluded-points` | 7 | 4 |
-| A18 | שטח מקסימלי של משולש או מלבן חסום | חורף 2025, חורף 2023 | **לא היה** | `03-ellipse/06-combined` | 6 | 4 |
-| A19 | מרובעים: מעוין עם מעגל חסום, יחס שטחים | 2024ב, 2025ב | היה חלקי | - | - | - |
-
 ## פונקציות מעריכיות ולוגריתמיות
 
 | # | טכניקה | נשאלה ב־ | לפני הפיצול | חלק שמלמד | תרגול | מבחן |
@@ -174,3 +153,24 @@
 | G4 | קצב שינוי רגעי וממוצע | מיקוד | היה מלא | `01-models/07-rate-of-change` | 12 | 4 |
 | G5 | השוואת שני תהליכים, תהליך בשני שלבים | מיקוד | היה מלא | `01-models/06-compare`<br>`01-models/08-bagrut` | 20 | 8 |
 | G6 | מעבר בין יחידות זמן | מיקוד | היה מלא | `01-models/05-two-measurements` | 9 | 4 |
+
+## סדרות הנדסיות
+
+| # | טכניקה | נשאלה ב־ | לפני הפיצול | חלק שמלמד | תרגול | מבחן |
+|---|---|---|---|---|---|---|
+| S1 | זיהוי סדרה הנדסית ומציאת q | בסיס | היה מלא | `01-basics/01-find-ratio` | 6 | 3 |
+| S2 | איבר כללי, מציאת n, האם מספר שייך לסדרה | בסיס | היה מלא | `01-basics/02-general-term` | 11 | 3 |
+| S3 | a1 ו־q משני איברים, כולל ± | חורף 2024 | היה מלא | `01-basics/03-two-terms` | 7 | 3 |
+| S4 | מערכת: הוצאת גורם משותף וחילוק משוואות | בסיס | היה מלא | `01-basics/04-system` | 13 | 3 |
+| S5 | שלושה איברים עוקבים: y²=xz | 582 2017א | היה מלא | `01-basics/05-middle-term` | 12 | 3 |
+| S6 | הוכחה שסדרה הנדסית, גם סדרה שבנויה מאחרת | 2023ב | היה מלא | `01-basics/06-prove-geometric` | 10 | 3 |
+| S7 | סכום סופי והוכחתו (גם q שלילי, שבר, q=1) | 582 2019ב | היה מלא | `02-finite-sum/01-formula` | 10 | 3 |
+| S8 | מציאת n מסכום, אי־שוויון | בסיס | היה מלא | `02-finite-sum/02-number-of-terms` | 7 | 3 |
+| S9 | סכום של קטע | בסיס | היה מלא | `02-finite-sum/03-partial-sum` | 9 | 3 |
+| S10 | S₂ₙ/Sₙ=qⁿ+1 | בסיס | היה מלא | `02-finite-sum/04-ratio-from-sums` | 10 | 3 |
+| S11 | מ־Sₙ אל aₙ | בסיס | היה מלא | `02-finite-sum/05-term-from-sum` | 17 | 3 |
+| S12 | תנאי התכנסות וסכום אינסופי | בסיס | היה מלא | `03-infinite-sum/01-convergence`<br>`03-infinite-sum/02-formula`<br>`03-infinite-sum/05-parameter` | 34 | 9 |
+| S13 | סכום הסדרה מול סכום הריבועים, וזנב הסדרה | בסיס | היה מלא | `03-infinite-sum/03-find-ratio`<br>`03-infinite-sum/04-tail` | 23 | 6 |
+| S14 | צורות חוזרות: אורכים k, שטחים k² | בסיס לשטחים במרוכבים | היה מלא | `03-infinite-sum/06-combined` | 6 | 3 |
+| S15 | תת־סדרות: מקומות זוגיים, ריבועים, הופכיים, סימנים | 2023ב, חורף 2024 | היה מלא | `04-recursion-and-subsequences/01-even-odd`<br>`04-recursion-and-subsequences/02-derived-sequences` | 30 | 7 |
+| S16 | כלל נסיגה עם סדרת עזר | בסיס (571) | היה מלא | `04-recursion-and-subsequences/03-recursion` | 24 | 3 |
