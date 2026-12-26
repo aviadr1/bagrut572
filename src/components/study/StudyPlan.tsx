@@ -99,6 +99,7 @@ const DEFAULT_PLAN: SavedPlan = {
   examDate: '',
   startDate: '',
   settled: [],
+  // No topic is preferred: the student chooses.
   topics: [],
   includeSequencesBg: true,
   showAllUnits: false,
@@ -295,6 +296,10 @@ export function selectUnitsForBudget(allUnits: CatalogUnit[], days: number, show
   return { units: ordered, trimmed: ordered.length < allUnits.length };
 }
 
+/** The place of a question in the 572 exam. Papers with another numbering count by topic. */
+const examSlot = (q: BagrutItem, topic: TopicId): string =>
+  String(q.exam === '572' || q.exam === '582' ? q.n : (TOPIC_QUESTIONS[topic]?.[0] ?? topic));
+
 export function buildSchedule(
   units: CatalogUnit[],
   days: number,
@@ -304,45 +309,51 @@ export function buildSchedule(
   settled: string[] = [],
 ): PlanDay[] {
   const safeDays = Math.max(1, Math.min(90, days));
-  // The last day before the exam gets no new units, only a real question.
-  const lastUnitDay = Math.max(0, safeDays - 2);
+  // The last days get no new units, only a real question: one day in a week, two in two weeks.
+  const lastUnitDay = Math.max(0, safeDays - 1 - Math.max(1, Math.floor(safeDays / 7)));
   const queue = [...units];
 
-  // Pair 1 real Bagrut question on review days (every 3rd day + final day, or empty trailing days; not on the day before the final one)
   const usedBagrut = new Set<string>(settled.filter((k) => k.startsWith('bagrut:')).map((k) => k.slice('bagrut:'.length)));
-  const topicPool = selectedTopics.length > 0 ? selectedTopics : (['complex', 'exp-log'] as TopicId[]);
-  let topicCursor = 0;
+  const candidates = selectedTopics.flatMap((topic) => (bagrutByTopic[topic] ?? []).map((q) => ({ q, topic, slot: examSlot(q, topic) })));
+  const timesAsked = new Map(candidates.map((c) => [c.slot, 0]));
+  // Questions solved before the plan was divided again still count as asked.
+  for (const c of candidates) if (usedBagrut.has(c.q.id)) timesAsked.set(c.slot, timesAsked.get(c.slot)! + 1);
+  const chapterOf = (topic: TopicId) => (CHAPTER_B_TOPICS.includes(topic) ? 'ב' : 'א');
+  const chaptersAsked = new Set(candidates.filter((c) => usedBagrut.has(c.q.id)).map((c) => chapterOf(c.topic)));
 
+  /** The places in the exam that were asked least so far. No place comes again before all the others had their turn. */
+  const nextInTurn = () => {
+    const left = candidates.filter((c) => !usedBagrut.has(c.q.id));
+    const least = Math.min(...left.map((c) => timesAsked.get(c.slot)!));
+    return left.filter((c) => timesAsked.get(c.slot) === least);
+  };
   /** A question comes only from a topic with no units left in the queue, so its material always comes first. */
   const pickBagrut = (): BagrutItem | null => {
-    for (let tries = 0; tries < topicPool.length; tries++) {
-      const tid = topicPool[(topicCursor + tries) % topicPool.length];
-      if (queue.some((u) => u.topicId === tid)) continue;
-      const list = bagrutByTopic[tid] ?? [];
-      const candidate = list.find((q) => !usedBagrut.has(q.id));
-      if (candidate) {
-        usedBagrut.add(candidate.id);
-        topicCursor = (topicCursor + tries + 1) % topicPool.length;
-        return candidate;
-      }
-    }
-    return null;
+    const ready = nextInTurn().filter((c) => !queue.some((u) => u.topicId === c.topic));
+    const pick = ready.find((c) => !chaptersAsked.has(chapterOf(c.topic))) ?? ready[0];
+    if (!pick) return null;
+    usedBagrut.add(pick.q.id);
+    timesAsked.set(pick.slot, timesAsked.get(pick.slot)! + 1);
+    chaptersAsked.add(chapterOf(pick.topic));
+    return pick.q;
   };
 
+  let lastQuestionDay = -2;
   const result: PlanDay[] = [];
   for (let d = 0; d < safeDays; d++) {
-    const isReviewDay =
-      queue.length === 0 ||
-      d === safeDays - 1 ||
-      (safeDays >= 4 && (d + 1) % 3 === 0 && d < lastUnitDay);
+    // While there are new units, a question comes as soon as its topic is finished, but not on two days in a row.
+    const isReviewDay = queue.length === 0 || d > lastUnitDay || (safeDays >= 4 && d - lastQuestionDay >= 2);
     let bagrut = isReviewDay && safeDays > 1 ? pickBagrut() : null;
+    if (bagrut) lastQuestionDay = d;
 
-    // An even share of what is left. A day with a question gets fewer units, because the question takes most of its time.
+    // An even share of what is left, with the time of the questions that will join the units on the way.
+    // The topic that ends the queue is asked about only after the units.
     const remaining = queue.reduce((s, u) => s + u.minutes, 0);
     const daysForUnits = Math.max(1, lastUnitDay - d + 1);
-    const target = bagrut
-      ? (remaining + EXAM_QUESTION_MINUTES) / daysForUnits - EXAM_QUESTION_MINUTES
-      : Math.max(20, remaining / daysForUnits);
+    const endTopic = queue.at(-1)?.topicId;
+    const onTheWay = safeDays >= 4 ? new Set(nextInTurn().filter((c) => c.topic !== endTopic).map((c) => c.slot)).size : 0;
+    const share = (remaining + (onTheWay + (bagrut ? 1 : 0)) * EXAM_QUESTION_MINUTES) / daysForUnits;
+    const target = bagrut ? share - EXAM_QUESTION_MINUTES : Math.max(20, share);
     const dayUnits: CatalogUnit[] = [];
     let unitMinutes = 0;
     while (queue.length > 0 && (d >= lastUnitDay || dayUnits.length === 0 || unitMinutes + queue[0].minutes / 2 <= target)) {
@@ -436,14 +447,14 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
   // Build eligible units for Tab 1
   const allPlanUnits = useMemo(() => {
     const orderedTopics: TopicId[] = [];
-    if (hasComplexSeq && plan.includeSequencesBg) {
-      orderedTopics.push('sequences');
-    }
     for (const t of TOPICS) {
-      if (plan.topics.includes(t.id)) orderedTopics.push(t.id);
+      if (!plan.topics.includes(t.id)) continue;
+      // The background comes right before the topic that needs it, not before all the others.
+      if (t.id === 'complex-sequences' && plan.includeSequencesBg) orderedTopics.push('sequences');
+      orderedTopics.push(t.id);
     }
     return orderedTopics.flatMap((tid) => catalog.filter((u) => u.topicId === tid));
-  }, [catalog, plan.topics, hasComplexSeq, plan.includeSequencesBg]);
+  }, [catalog, plan.topics, plan.includeSequencesBg]);
 
   const openPlanUnits = useMemo(() => {
     const settled = new Set(plan.settled);
@@ -973,7 +984,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
             {/* Live validation pill */}
             {plan.topics.length === 0 ? (
               <div className="sp-pill sp-pill-warn" role="status">
-                בחרו לפחות נושא אחד כדי לבנות לוח יומי. מומלץ לבחור 3 נושאים משני הפרקים.
+                בחרו נושאים כדי לבנות לוח יומי: עד 3, ולפחות אחד מכל פרק.
               </div>
             ) : !hasChapterA || !hasChapterB ? (
               <div className="sp-pill sp-pill-bad" role="status">
@@ -1001,7 +1012,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                     checked={plan.includeSequencesBg}
                     onChange={(e) => changeContent((p) => ({ ...p, includeSequencesBg: e.target.checked }))}
                   />
-                  <span>לשלב יחידות רקע בסדרות הנדסיות בתחילת התוכנית</span>
+                  <span>לשלב יחידות רקע בסדרות הנדסיות לפני הנושא</span>
                 </label>
               </div>
             )}

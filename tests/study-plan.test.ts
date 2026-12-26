@@ -1,6 +1,9 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { buildSchedule, describeCoverage, parseSavedPlan, planStatus, replan, selectUnitsForBudget, TOPIC_QUESTIONS, type CatalogUnit } from '../src/components/study/StudyPlan';
-import type { TopicId } from '../src/data/curriculum';
+import { TOPICS, type TopicId } from '../src/data/curriculum';
+import { bagrutForTopic } from '../src/lib/bagrut-links';
+import { othersForTopic } from '../src/data/exam-questions-other';
 import { EXAM_MAP } from '../src/data/exam-map';
 
 const lesson = (topicId: TopicId, name: string, units: number): CatalogUnit[] =>
@@ -90,24 +93,49 @@ describe('dates', () => {
 });
 
 describe('exam questions in the plan', () => {
-  const topics: TopicId[] = ['complex', 'complex-sequences', 'growth'];
-  const pool = Object.fromEntries(topics.map((t) => [t, Array.from({ length: 12 }, (_, i) => ({ id: `${t}-${i}`, sittingLabel: '', exam: '572', n: 3, examUrl: '', solutionUrl: '' }))])) as never;
-  const planOf = (days: number) => buildSchedule(selectUnitsForBudget(units, days, false).units, days, topics, pool);
+  const read = (id: string) => ({ id, minutes: Number(readFileSync(`src/content/lessons/${id}.mdx`, 'utf8').match(/^minutes: (\d+)/m)![1]) });
+  /** The units of the site, in the order of the page. */
+  const unitsFor = (topics: TopicId[]) => TOPICS.filter((t) => topics.includes(t.id)).flatMap((t) => t.lessons.flatMap((lessonId) =>
+    readdirSync(`src/content/lessons/${lessonId}`).filter((f) => f.endsWith('.mdx')).sort().map((f): CatalogUnit => ({ ...read(`${lessonId}/${f.slice(0, -4)}`), title: '', lessonId, lessonTitle: '', topicId: t.id }))));
+  const questionsOf = (t: TopicId): { id: string; exam: string; n: number }[] => [...bagrutForTopic(t), ...othersForTopic(t)].slice(0, 12); // as in plan.astro
+  const pool = Object.fromEntries(TOPICS.map((t) => [t.id, questionsOf(t.id)])) as never;
+  const A: TopicId[] = ['analytic', 'vectors', 'space', 'complex', 'complex-sequences'];
+  const pairs = A.flatMap((a, i) => A.slice(i + 1).map((b): TopicId[] => [a, b, 'exp-log']));
+  /** Question numbers in the 572 paper. The solids of other papers stand for question 2. */
+  const numbers = (plan: ReturnType<typeof buildSchedule>) => plan.flatMap((d) => (!d.bagrut ? [] : /^5[78]2$/.test(d.bagrut.exam) ? [d.bagrut.n] : questionsOf('space').some((q) => q.id === d.bagrut!.id) ? [2] : [0]));
+  const planOf = (topics: TopicId[], days: number) => { const chosen = selectUnitsForBudget(unitsFor(topics), days, false).units; return { chosen, plan: buildSchedule(chosen, days, topics, pool) }; };
+  const cases = pairs.flatMap((topics) => [1, 2, 3, 5, 7, 10, 14, 30].map((days) => ({ topics, days, name: `${topics.join(' + ')}, ${days} days` })));
 
-  it.each([1, 2, 3, 7, 10, 14, 30])('in %i days come only after all the units of their topic, and no unit is lost', (days) => {
-    const plan = planOf(days);
-    expect(plan.flatMap((d) => d.units)).toEqual(selectUnitsForBudget(units, days, false).units);
+  it.each(cases)('$name: only after all the units of the topic, and no unit is lost', ({ topics, days }) => {
+    const { chosen, plan } = planOf(topics, days);
+    expect(plan.flatMap((d) => d.units)).toEqual(chosen);
     plan.forEach((day, i) => {
       if (!day.bagrut) return;
-      const topic = day.bagrut.id.replace(/-\d+$/, '');
-      expect(plan.slice(i + 1).flatMap((d) => d.units).filter((u) => u.topicId === topic), `day ${i + 1}`).toEqual([]);
+      const id = day.bagrut.id, from = topics.filter((t) => questionsOf(t).some((q) => q.id === id));
+      const later = plan.slice(i + 1).flatMap((d) => d.units);
+      expect(from.some((t) => !later.some((u) => u.topicId === t)), `day ${i + 1}`).toBe(true);
     });
   });
-  it.each([3, 7, 10, 14])('leave the last of %i days without new units and not the heaviest', (days) => {
-    const plan = planOf(days), last = plan.at(-1)!;
-    expect(last.units).toEqual([]);
-    expect(last.bagrut).not.toBeNull();
-    expect(Math.max(...plan.map((d) => d.totalMinutes))).toBeLessThanOrEqual(75);
-    expect(last.totalMinutes).toBeLessThanOrEqual(Math.max(...plan.slice(0, -1).map((d) => d.totalMinutes)) + 10);
+  it.each(cases.filter((c) => c.days >= 7))('$name: no exam question number comes again before the others, and both chapters are there', ({ topics, days }) => {
+    const n = numbers(planOf(topics, days).plan);
+    const all = new Set(topics.flatMap((t) => TOPIC_QUESTIONS[t]!)).size;
+    expect(new Set(n.slice(0, all)).size, n.join()).toBe(Math.min(n.length, all));
+    expect(n.some((x) => x <= 3) && n.some((x) => x >= 4), n.join()).toBe(true);
   });
+  it.each(cases.filter((c) => c.days >= 3))('$name: the last day has no new units, and no day is overloaded', ({ topics, days }) => {
+    const { plan } = planOf(topics, days);
+    expect(plan.at(-1)!.units).toEqual([]);
+    expect(plan.at(-1)!.bagrut).not.toBeNull();
+    expect(Math.max(...plan.map((d) => d.totalMinutes))).toBeLessThanOrEqual(75);
+  });
+  it('do not repeat a number that was solved before the plan was divided again', () => {
+    const topics: TopicId[] = ['complex', 'exp-log'];
+    const solved = questionsOf('complex')[0].id;
+    expect(numbers(buildSchedule([], 2, topics, pool, '', [`bagrut:${solved}`])).every((x) => x >= 4)).toBe(true);
+  });
+});
+
+it('no topic is chosen in advance, and a saved choice is kept', () => {
+  expect(parseSavedPlan(null, '2027-01-01').topics).toEqual([]);
+  expect(parseSavedPlan('{"topics":["space","growth"]}', '2027-01-01').topics).toEqual(['space', 'growth']);
 });
