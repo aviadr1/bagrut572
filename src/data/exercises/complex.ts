@@ -1,2 +1,367 @@
-import type { Exercise } from '../types';
-export default [] as Exercise[];
+import type { Answer, Exercise } from '../types';
+const r = String.raw;
+const num = (value: number, display = String(value), tol?: number): Answer => ({ kind: 'number', value, display, tol });
+const cx = (re: number, im: number, display: string): Answer => ({ kind: 'complex', re, im, display });
+const pick = (correct: number, ...options: string[]): Answer => ({ kind: 'choice', options, correct });
+const open = (display: string): Answer => ({ kind: 'open', display });
+const topic = 'complex' as const;
+const s2 = Math.SQRT2, s3 = Math.sqrt(3);
+
+export default [
+  // ---------- 01-algebraic-form ----------
+  {
+    id: 'complex-01', topic, lesson: 'complex/01-algebraic-form', level: 1, title: 'פעולות בסיסיות',
+    stem: r`נתונים $z=4-3i$ ו־$w=-2+5i$.`,
+    parts: [
+      { prompt: r`חשבו את $z+2w$.`, answer: cx(0, 7, '7i'), hints: [r`$2w=-4+10i$.`], solution: [r`$z+2w=4-3i-4+10i=7i$.`] },
+      { prompt: r`חשבו את $z\cdot w$.`, answer: cx(7, 26, '7+26i'), hints: [r`פתחו סוגריים, ארבע מכפלות.`, r`$-15i^2=+15$.`], solution: [r`$(4-3i)(-2+5i)=-8+20i+6i-15i^2$.`, r`$i^2=-1$, ולכן $-15i^2=15$, והתוצאה $7+26i$.`] },
+      { prompt: r`חשבו את $|z|$.`, answer: num(5), hints: [r`$|a+bi|=\sqrt{a^2+b^2}$.`], solution: [r`$|z|=\sqrt{4^2+(-3)^2}=\sqrt{25}=5$.`] },
+    ],
+  },
+  {
+    id: 'complex-02', topic, lesson: 'complex/01-algebraic-form', level: 1, title: 'חזקות של i',
+    parts: [
+      { prompt: r`חשבו את $i^{58}$.`, answer: num(-1), hints: [r`מה השארית של $58$ בחלוקה ב־$4$?`], solution: [r`$58=4\cdot14+2$, ולכן $i^{58}=i^2=-1$.`] },
+      { prompt: r`חשבו את $i+i^2+i^3+\cdots+i^{10}$.`, answer: cx(-1, 1, '-1+i'), hints: [r`מהו הסכום של ארבע חזקות עוקבות?`, r`$i-1-i+1=0$.`], solution: [r`כל ארבע חזקות עוקבות מסתכמות ל־$0$, ולכן שמונה הראשונות נותנות $0$.`, r`נשארים $i^9+i^{10}=i+i^2=-1+i$.`] },
+    ],
+  },
+  {
+    id: 'complex-03', topic, lesson: 'complex/01-algebraic-form', level: 1, title: 'חילוק',
+    parts: [{ prompt: r`חשבו את $\dfrac{7-i}{3+i}$.`, answer: cx(2, -1, '2-i'), hints: [r`הכפילו מונה ומכנה בצמוד של המכנה, $3-i$.`], solution: [r`$\dfrac{(7-i)(3-i)}{(3+i)(3-i)}=\dfrac{21-7i-3i+i^2}{10}$.`, r`$=\dfrac{20-10i}{10}=2-i$.`, r`בדיקה: $(2-i)(3+i)=6+2i-3i+1=7-i$.`] }],
+  },
+  {
+    id: 'complex-04', topic, lesson: 'complex/01-algebraic-form', level: 2, title: 'משוואה עם צמוד',
+    parts: [{ prompt: r`פתרו: $3z-2\overline z=4+15i$.`, answer: cx(4, 3, '4+3i'), hints: [r`הציבו $z=a+bi$, $\overline z=a-bi$.`, r`השוו חלקים ממשיים ומדומים בנפרד.`], solution: [r`$3a+3bi-2a+2bi=a+5bi$.`, r`$a=4$ ו־$5b=15$, כלומר $b=3$.`, r`$z=4+3i$.`] }],
+  },
+  {
+    id: 'complex-05', topic, lesson: 'complex/01-algebraic-form', level: 2, title: 'שורש ריבועי',
+    parts: [{ prompt: r`למשוואה $z^2=-15-8i$ יש שני פתרונות. מצאו את זה שהחלק הממשי שלו חיובי.`, answer: cx(1, -4, '1-4i'), hints: [r`$a^2-b^2=-15$, $2ab=-8$.`, r`משוואה נוספת: $a^2+b^2=|-15-8i|=17$.`], solution: [r`מחיבור: $2a^2=2$, $a^2=1$, ולכן $b^2=16$.`, r`$ab=-4<0$, ולכן הסימנים הפוכים: $1-4i$ או $-1+4i$.`, r`החלק הממשי חיובי: $z=1-4i$.`] }],
+  },
+  {
+    id: 'complex-06', topic, lesson: 'complex/01-algebraic-form', level: 3, title: 'ממשי או מדומה, עם פרמטר',
+    stem: r`נתון $w=\dfrac{m+6i}{2-3i}$, כאשר $m$ ממשי.`,
+    parts: [
+      { prompt: r`עבור איזה $m$ המספר $w$ ממשי?`, answer: num(-4), hints: [r`הביאו את $w$ לצורה $a+bi$.`, r`המונה אחרי הכפלה בצמוד: $(2m-18)+(3m+12)i$.`], solution: [r`$w=\dfrac{(m+6i)(2+3i)}{13}=\dfrac{(2m-18)+(3m+12)i}{13}$.`, r`$w$ ממשי כאשר $3m+12=0$, כלומר $m=-4$.`] },
+      { prompt: r`מהו $w$ במקרה הזה?`, answer: num(-2), hints: [r`הציבו $m=-4$.`], solution: [r`$w=\dfrac{-8-18}{13}=-2$. ואכן $-4+6i=-2(2-3i)$.`] },
+      { prompt: r`עבור איזה $m$ המספר $w$ מדומה טהור?`, answer: num(9), hints: [r`החלק הממשי צריך להתאפס, והמדומה לא.`], solution: [r`$2m-18=0\Rightarrow m=9$, ואז $w=\dfrac{39i}{13}=3i\ne0$.`] },
+    ],
+  },
+  {
+    id: 'complex-07', topic, lesson: 'complex/01-algebraic-form', level: 3, title: 'על מעגל היחידה',
+    stem: r`$z$ הוא מספר מרוכב המקיים $|z|=1$.`,
+    parts: [
+      { prompt: r`הוכיחו ש־$z+\dfrac1z$ הוא מספר ממשי.`, answer: open(r`z+\frac1z=z+\overline z=2\,\text{Re}(z)`), hints: [r`$z\overline z=|z|^2=1$. מה זה אומר על $\dfrac1z$?`], solution: [r`$z\overline z=|z|^2=1$, ו־$z\ne0$, ולכן $\dfrac1z=\overline z$.`, r`$z+\dfrac1z=z+\overline z=2\,\text{Re}(z)$, וזה מספר ממשי.`] },
+      { prompt: r`חשבו את $z+\dfrac1z$ עבור $z=\dfrac{5-12i}{13}$.`, answer: num(10 / 13, r`\frac{10}{13}`), hints: [r`בדקו ש־$|z|=1$ והשתמשו בסעיף הקודם.`], solution: [r`$|z|=\dfrac{\sqrt{25+144}}{13}=1$, ולכן $z+\dfrac1z=2\cdot\dfrac5{13}=\dfrac{10}{13}$.`] },
+      { prompt: r`מצאו את $z$ שעבורו $z+\dfrac1z=1$ והחלק המדומה שלו חיובי.`, answer: cx(0.5, s3 / 2, r`\frac{1}{2}+\frac{\sqrt{3}}{2}i`), hints: [r`$2\,\text{Re}(z)=1$ וגם $|z|=1$.`], solution: [r`$a=\frac12$.`, r`$a^2+b^2=1\Rightarrow b^2=\frac34\Rightarrow b=\frac{\sqrt3}2$.`, r`$z=\frac12+\frac{\sqrt3}2i=\text{cis}\,60^\circ$.`] },
+    ],
+  },
+  // ---------- 02-gauss-plane ----------
+  {
+    id: 'complex-08', topic, lesson: 'complex/02-gauss-plane', level: 1, title: 'מרחק ואמצע',
+    stem: r`הנקודות $A$ ו־$B$ מייצגות את המספרים $-1+2i$ ו־$5-6i$.`,
+    parts: [
+      { prompt: r`מהו אורך הקטע $AB$?`, answer: num(10), hints: [r`$|z_B-z_A|$.`], solution: [r`$z_B-z_A=6-8i$, ולכן $AB=\sqrt{36+64}=10$.`] },
+      { prompt: r`איזה מספר מייצג את אמצע הקטע?`, answer: cx(2, -2, '2-2i'), hints: [r`ממוצע של שני המספרים.`], solution: [r`$\dfrac{(-1+2i)+(5-6i)}2=\dfrac{4-4i}2=2-2i$.`] },
+    ],
+  },
+  {
+    id: 'complex-09', topic, lesson: 'complex/02-gauss-plane', level: 2, title: 'סיבוב סביב נקודה',
+    parts: [
+      { prompt: r`מסובבים את הנקודה $4+2i$ ב־$90^\circ$ נגד כיוון השעון סביב הנקודה $1+i$. לאיזה מספר היא עוברת?`, answer: cx(0, 4, '4i'), hints: [r`מסובבים את הווקטור מהמרכז אל הנקודה, לא את הנקודה.`, r`$z'=c+i(z-c)$.`], solution: [r`הווקטור מהמרכז: $(4+2i)-(1+i)=3+i$.`, r`אחרי סיבוב: $i(3+i)=-1+3i$.`, r`מחזירים למרכז: $1+i-1+3i=4i$.`] },
+    ],
+  },
+  {
+    id: 'complex-10', topic, lesson: 'complex/02-gauss-plane', level: 2, title: 'שטחי משולשים',
+    parts: [
+      { prompt: r`מהו שטח המשולש שקודקודיו $0,\ 5+i,\ 2+4i$?`, answer: num(9), hints: [r`$S=\frac12|a_1b_2-a_2b_1|$.`], solution: [r`$S=\frac12|5\cdot4-2\cdot1|=9$.`] },
+      { prompt: r`מהו שטח המשולש שקודקודיו $2-i,\ 5+3i,\ -1+4i$?`, answer: num(13.5, r`\frac{27}{2}`), hints: [r`הזיזו קודקוד אחד לראשית.`], solution: [r`נחסר $2-i$: הווקטורים הם $3+4i$ ו־$-3+5i$.`, r`$S=\frac12|3\cdot5-(-3)\cdot4|=\frac{27}2$.`] },
+    ],
+  },
+  {
+    id: 'complex-11', topic, lesson: 'complex/02-gauss-plane', level: 3, title: 'ריבוע לפי אלכסון',
+    stem: r`$A=1+2i$ ו־$C=7+4i$ הם קודקודים **נגדיים** של ריבוע.`,
+    parts: [
+      { prompt: r`מהו שטח הריבוע?`, answer: num(20), hints: [r`שטח ריבוע הוא מחצית ריבוע האלכסון.`], solution: [r`$|C-A|^2=|6+2i|^2=40$.`, r`$S=\dfrac{40}2=20$.`] },
+      { prompt: r`מצאו את הקודקוד שהחלק המדומה שלו הוא הגדול ביותר.`, answer: cx(3, 6, '3+6i'), hints: [r`מצאו את מרכז הריבוע ואת הווקטור מהמרכז ל־$C$.`, r`סובבו אותו ב־$90^\circ$.`], solution: [r`המרכז: $M=4+3i$. הווקטור $\overrightarrow{MC}=3+i$.`, r`סיבוב ב־$90^\circ$: $i(3+i)=-1+3i$.`, r`שני הקודקודים הנותרים הם $M\pm(-1+3i)$, כלומר $3+6i$ ו־$5$. המבוקש: $3+6i$.`] },
+    ],
+  },
+  {
+    id: 'complex-12', topic, lesson: 'complex/02-gauss-plane', level: 2, title: 'מקבילית',
+    stem: r`$ABCD$ מקבילית שבה $A=1+i$, $B=6+2i$, $C=8+6i$.`,
+    parts: [
+      { prompt: r`מצאו את $D$.`, answer: cx(3, 5, '3+5i'), hints: [r`$\overrightarrow{AD}=\overrightarrow{BC}$.`], solution: [r`$D-A=C-B=2+4i$.`, r`$D=1+i+2+4i=3+5i$.`] },
+      { prompt: r`מהו שטח המקבילית?`, answer: num(18), hints: [r`פעמיים שטח המשולש $ABD$.`], solution: [r`$B-A=5+i$, $D-A=2+4i$.`, r`שטח המקבילית: $|5\cdot4-2\cdot1|=18$.`] },
+    ],
+  },
+  {
+    id: 'complex-13', topic, lesson: 'complex/02-gauss-plane', level: 3, title: 'משולש שבנוי מ־z אחד',
+    stem: r`הנקודות $z,\ iz,\ -z$ הן קודקודי משולש ששטחו $25$.`,
+    parts: [
+      { prompt: r`מצאו את $|z|$.`, answer: num(5), hints: [r`ציירו. מה הזווית שבין $Oz$ ל־$O(iz)$?`, r`הצלע שבין $z$ ל־$-z$ עוברת בראשית.`], solution: [r`הבסיס בין $z$ ל־$-z$ אורכו $2|z|$ ועובר בראשית.`, r`$iz$ מתקבל מסיבוב ב־$90^\circ$, ולכן הגובה לבסיס הוא $|iz|=|z|$.`, r`$S=\dfrac{2|z|\cdot|z|}2=|z|^2=25$, ולכן $|z|=5$.`] },
+      { prompt: r`נתון ש־$\text{Re}(z)=3$ ו־$z$ ברביע הרביעי. מצאו את $iz$.`, answer: cx(4, 3, '4+3i'), hints: [r`מצאו קודם את $z$ מתוך $|z|=5$.`], solution: [r`$9+b^2=25$ ו־$b<0$, ולכן $z=3-4i$.`, r`$iz=3i-4i^2=4+3i$.`] },
+    ],
+  },
+  // ---------- 03-polar-form ----------
+  {
+    id: 'complex-14', topic, lesson: 'complex/03-polar-form', level: 1, title: 'מקוטבית לאלגברית',
+    parts: [
+      { prompt: r`כתבו את $4\,\text{cis}\,300^\circ$ בהצגה אלגברית.`, answer: cx(2, -2 * s3, r`2-2\sqrt{3}i`), hints: [r`$\cos300^\circ=\frac12$. ומה הסימן של $\sin300^\circ$?`], solution: [r`$4\left(\frac12-\frac{\sqrt3}2i\right)=2-2\sqrt3i$.`] },
+      { prompt: r`כתבו את $10\,\text{cis}\,225^\circ$ בהצגה אלגברית.`, answer: cx(-5 * s2, -5 * s2, r`-5\sqrt{2}-5\sqrt{2}i`), hints: [r`רביע שלישי: שני הסימנים שליליים.`], solution: [r`$\cos225^\circ=\sin225^\circ=-\frac{\sqrt2}2$.`, r`$10\left(-\frac{\sqrt2}2-\frac{\sqrt2}2i\right)=-5\sqrt2-5\sqrt2i$.`] },
+    ],
+  },
+  {
+    id: 'complex-15', topic, lesson: 'complex/03-polar-form', level: 1, title: 'מאלגברית לקוטבית',
+    stem: r`בכל סעיף כתבו ארגומנט בתחום $0^\circ\le\theta<360^\circ$, במעלות.`,
+    parts: [
+      { prompt: r`מהו הארגומנט של $-2+2\sqrt3i$?`, answer: num(120), hints: [r`באיזה רביע הנקודה?`, r`$\tan\alpha=\sqrt3$, $\alpha=60^\circ$.`], solution: [r`רביע שני, זווית חדה $60^\circ$.`, r`$\theta=180^\circ-60^\circ=120^\circ$. (המודול הוא $4$.)`] },
+      { prompt: r`מהו הארגומנט של $-3-3i$?`, answer: num(225), hints: [r`רביע שלישי.`], solution: [r`$\alpha=45^\circ$, רביע שלישי: $\theta=180^\circ+45^\circ=225^\circ$.`] },
+      { prompt: r`מהו הארגומנט של $-6i$?`, answer: num(270), hints: [r`הנקודה על ציר. אין צורך בטנגנס.`], solution: [r`הנקודה $(0,-6)$ על החלק התחתון של הציר המדומה, ולכן $\theta=270^\circ$.`] },
+    ],
+  },
+  {
+    id: 'complex-16', topic, lesson: 'complex/03-polar-form', level: 2, title: 'תחפושות של הצגה קוטבית',
+    stem: r`הביטויים הבאים אינם בהצגה קוטבית תקינה. מצאו את הארגומנט של כל מספר, בתחום $0^\circ\le\theta<360^\circ$.`,
+    parts: [
+      { prompt: r`$-4(\cos50^\circ+i\sin50^\circ)$`, answer: num(230), hints: [r`מודול חייב להיות חיובי. מה עושה הכפל ב־$-1$ לכיוון?`], solution: [r`כפל ב־$-1$ מסובב ב־$180^\circ$, ולכן המספר הוא $4\,\text{cis}\,230^\circ$.`] },
+      { prompt: r`$\cos70^\circ-i\sin70^\circ$`, answer: num(290), hints: [r`זה הצמוד של $\text{cis}\,70^\circ$.`], solution: [r`$\text{cis}(-70^\circ)=\text{cis}\,290^\circ$.`] },
+      { prompt: r`$\sin10^\circ+i\cos10^\circ$`, answer: num(80), hints: [r`$\sin\alpha=\cos(90^\circ-\alpha)$.`], solution: [r`$\sin10^\circ=\cos80^\circ$, $\cos10^\circ=\sin80^\circ$, ולכן המספר הוא $\text{cis}\,80^\circ$.`] },
+    ],
+  },
+  {
+    id: 'complex-17', topic, lesson: 'complex/03-polar-form', level: 2, title: 'טריגונומטריה במישור גאוס',
+    parts: [
+      { prompt: r`$z_1=5\,\text{cis}\,40^\circ$, $z_2=8\,\text{cis}\,190^\circ$. מהו שטח המשולש $Oz_1z_2$?`, answer: num(10), hints: [r`הזווית בראשית היא הפרש הארגומנטים.`], solution: [r`הזווית היא $190^\circ-40^\circ=150^\circ$.`, r`$S=\frac12\cdot5\cdot8\cdot\sin150^\circ=20\cdot\frac12=10$.`] },
+      { prompt: r`$z_1=3\,\text{cis}\,50^\circ$, $z_2=5\,\text{cis}\,170^\circ$. מהו המרחק $|z_1-z_2|$?`, answer: num(7), hints: [r`משפט הקוסינוסים עם זווית של $120^\circ$.`], solution: [r`$|z_1-z_2|^2=9+25-2\cdot3\cdot5\cdot\cos120^\circ=34+15=49$.`, r`המרחק הוא $7$.`] },
+    ],
+  },
+  {
+    id: 'complex-18', topic, lesson: 'complex/03-polar-form', level: 3, title: 'אלכסוני מעוין',
+    stem: r`נתון $w=\text{cis}\,80^\circ$.`,
+    parts: [
+      { prompt: r`מהו הארגומנט של $1+w$? (במעלות)`, answer: num(40), hints: [r`$O,1,1+w,w$ הם קודקודי מעוין.`, r`או: $1+\cos80^\circ=2\cos^240^\circ$.`], solution: [r`$|1|=|w|=1$, ולכן $O,1,1+w,w$ הם קודקודי מעוין, והאלכסון מ־$O$ חוצה את הזווית.`, r`הארגומנט הוא $\dfrac{80^\circ}2=40^\circ$.`] },
+      { prompt: r`מהו $|1+w|$? רשמו מספר עשרוני.`, answer: num(2 * Math.cos((40 * Math.PI) / 180), r`2\cos(40)`), hints: [r`אלכסוני מעוין מאונכים וחוצים זה את זה.`], solution: [r`חצי האלכסון הוא $1\cdot\cos40^\circ$, ולכן $|1+w|=2\cos40^\circ\approx1.532$.`] },
+      { prompt: r`מהו הארגומנט של $1-w$ בתחום $0^\circ\le\theta<360^\circ$?`, answer: num(310), hints: [r`$1-w$ הוא האלכסון השני, מ־$w$ אל $1$.`, r`הוא מאונך לאלכסון הראשון.`], solution: [r`$1-w$ הוא הווקטור מ־$w$ אל $1$, כלומר האלכסון השני. הוא מאונך לכיוון $40^\circ$, ולכן כיוונו $130^\circ$ או $-50^\circ$.`, r`החלק המדומה הוא $-\sin80^\circ<0$, ולכן הכיוון $-50^\circ$, כלומר $310^\circ$.`] },
+    ],
+  },
+  {
+    id: 'complex-19', topic, lesson: 'complex/03-polar-form', level: 3, title: 'מספר והצמוד שלו',
+    stem: r`$z$ נמצא ברביע הראשון, $|z|=6$, והשטח של המשולש שקודקודיו $O,\ z,\ \overline z$ הוא $9\sqrt3$. ידוע גם ש־$\text{Re}(z)>\text{Im}(z)$.`,
+    parts: [{ prompt: r`מצאו את $z$.`, answer: cx(3 * s3, 3, r`3\sqrt{3}+3i`), hints: [r`הזווית בראשית היא $2\theta$.`, r`$\frac12\cdot36\cdot\sin2\theta=9\sqrt3$.`, r`יש שתי זוויות מתאימות. הנתון האחרון מבדיל ביניהן.`], solution: [r`$\overline z=6\,\text{cis}(-\theta)$, ולכן הזווית בראשית היא $2\theta$.`, r`$18\sin2\theta=9\sqrt3\Rightarrow\sin2\theta=\frac{\sqrt3}2\Rightarrow2\theta=60^\circ$ או $120^\circ$.`, r`$\theta=30^\circ$ או $60^\circ$. מאחר ש־$\text{Re}(z)>\text{Im}(z)$, $\theta<45^\circ$ ולכן $\theta=30^\circ$.`, r`$z=6\,\text{cis}\,30^\circ=3\sqrt3+3i$.`] }],
+  },
+  // ---------- 04-de-moivre ----------
+  {
+    id: 'complex-20', topic, lesson: 'complex/04-de-moivre', level: 1, title: 'כפל וחילוק קוטביים',
+    parts: [
+      { prompt: r`חשבו: $2\,\text{cis}\,25^\circ\cdot3\,\text{cis}\,65^\circ$.`, answer: cx(0, 6, '6i'), hints: [r`כופלים מודולים, מחברים זוויות.`], solution: [r`$6\,\text{cis}\,90^\circ=6i$.`] },
+      { prompt: r`חשבו: $\dfrac{8\,\text{cis}\,200^\circ}{2\,\text{cis}\,80^\circ}$.`, answer: cx(-2, 2 * s3, r`-2+2\sqrt{3}i`), hints: [r`מחלקים מודולים, מחסרים זוויות.`], solution: [r`$4\,\text{cis}\,120^\circ=4\left(-\frac12+\frac{\sqrt3}2i\right)=-2+2\sqrt3i$.`] },
+    ],
+  },
+  {
+    id: 'complex-21', topic, lesson: 'complex/04-de-moivre', level: 2, title: 'חזקה שביעית',
+    parts: [{ prompt: r`חשבו את $(1-\sqrt3i)^7$.`, answer: cx(64, -64 * s3, r`64-64\sqrt{3}i`), hints: [r`רביע רביעי: $2\,\text{cis}\,300^\circ$.`, r`$7\cdot300^\circ=2100^\circ$. הורידו כפולות של $360^\circ$.`], solution: [r`$1-\sqrt3i=2\,\text{cis}\,300^\circ$.`, r`$2^7=128$, $2100^\circ-5\cdot360^\circ=300^\circ$.`, r`$128\,\text{cis}\,300^\circ=64-64\sqrt3i$.`] }],
+  },
+  {
+    id: 'complex-22', topic, lesson: 'complex/04-de-moivre', level: 2, title: 'מעריך שלילי',
+    parts: [{ prompt: r`חשבו את $(-1+i)^{-6}$.`, answer: cx(0, -1 / 8, r`-\frac{1}{8}i`), hints: [r`$-1+i=\sqrt2\,\text{cis}\,135^\circ$.`, r`$(\sqrt2)^{-6}=\frac18$.`], solution: [r`$-1+i=\sqrt2\,\text{cis}\,135^\circ$.`, r`$(\sqrt2)^{-6}=2^{-3}=\frac18$, והזווית $-810^\circ+3\cdot360^\circ=270^\circ$.`, r`$\frac18\,\text{cis}\,270^\circ=-\frac18i$.`] }],
+  },
+  {
+    id: 'complex-23', topic, lesson: 'complex/04-de-moivre', level: 2, title: 'מתי ממשי?',
+    stem: r`נתון $z=2\,\text{cis}\,20^\circ$.`,
+    parts: [
+      { prompt: r`מהו ה־$n$ הטבעי הקטן ביותר שעבורו $z^n$ ממשי?`, answer: num(9), hints: [r`$20n=180k$.`], solution: [r`$20n=180k\Rightarrow n=9k$. הקטן ביותר: $n=9$.`] },
+      { prompt: r`מהו $z^n$ עבור ה־$n$ הזה?`, answer: num(-512), hints: [r`$9\cdot20^\circ=180^\circ$. מה הסימן?`], solution: [r`$z^9=512\,\text{cis}\,180^\circ=-512$.`] },
+      { prompt: r`עבור איזה $n$ טבעי $z^n$ מדומה טהור?`, answer: pick(3, r`$n=4$`, r`$n=9$`, r`$n=18$`, 'אין כזה'), hints: [r`$20n=90+180k$. חלקו ב־$10$ ובדקו זוגיות.`], solution: [r`$20n=90+180k\Rightarrow2n=9+18k$.`, r`צד שמאל זוגי, וצד ימין אי־זוגי לכל $k$ שלם. לכן אין $n$ מתאים.`] },
+    ],
+  },
+  {
+    id: 'complex-24', topic, lesson: 'complex/04-de-moivre', level: 3, title: 'מנה בחזקה',
+    stem: r`נתון $z=\dfrac{1+i}{\sqrt3-i}$.`,
+    parts: [
+      { prompt: r`מהו הארגומנט של $z$, בתחום $0^\circ\le\theta<360^\circ$?`, answer: num(75), hints: [r`עברו לקוטבית במונה ובמכנה בנפרד.`, r`$\sqrt3-i=2\,\text{cis}(-30^\circ)$.`], solution: [r`$1+i=\sqrt2\,\text{cis}\,45^\circ$, $\sqrt3-i=2\,\text{cis}(-30^\circ)$.`, r`$z=\dfrac{\sqrt2}2\,\text{cis}\,75^\circ$.`] },
+      { prompt: r`מצאו את $n$ הטבעי הקטן ביותר שעבורו $z^n$ ממשי.`, answer: num(12), hints: [r`$75n=180k\Rightarrow5n=12k$.`], solution: [r`$75n=180k\Rightarrow5n=12k$. $5$ ו־$12$ זרים, ולכן $n$ מתחלק ב־$12$.`, r`$n=12$.`] },
+      { prompt: r`חשבו את $z^{12}$.`, answer: num(-1 / 64, r`-\frac{1}{64}`), hints: [r`$\left(\frac{\sqrt2}2\right)^{12}=\left(\frac12\right)^6$.`], solution: [r`המודול: $\left(\frac12\right)^6=\frac1{64}$. הזווית: $900^\circ=2\cdot360^\circ+180^\circ$.`, r`$z^{12}=-\frac1{64}$.`] },
+    ],
+  },
+  {
+    id: 'complex-25', topic, lesson: 'complex/04-de-moivre', level: 3, title: 'חזקה וצמוד יחד',
+    parts: [{ prompt: r`$z$ ברביע הראשון (לא על הצירים) ומקיים $\dfrac{z^5}{\overline z}=-16$. מצאו את $z$.`, answer: cx(s3, 1, r`\sqrt{3}+i`), hints: [r`כתבו $z=r\,\text{cis}\,\theta$, $\overline z=r\,\text{cis}(-\theta)$.`, r`מתקבל $r^4\,\text{cis}\,6\theta=16\,\text{cis}\,180^\circ$.`], solution: [r`$\dfrac{r^5\text{cis}\,5\theta}{r\,\text{cis}(-\theta)}=r^4\text{cis}\,6\theta$.`, r`$r^4=16\Rightarrow r=2$. $\ 6\theta=180^\circ+360^\circ k\Rightarrow\theta=30^\circ+60^\circ k$.`, r`הערכים הם $30^\circ, 90^\circ, 150^\circ,\ldots$ רק $30^\circ$ בתוך הרביע הראשון.`, r`$z=2\,\text{cis}\,30^\circ=\sqrt3+i$.`] }],
+  },
+  {
+    id: 'complex-26', topic, lesson: 'complex/04-de-moivre', level: 4, title: 'טנגנס בהצגה קוטבית',
+    stem: r`נתון $z=\dfrac{1+i\tan\theta}{1-i\tan\theta}$, כאשר $0^\circ<\theta<90^\circ$.`,
+    parts: [
+      { prompt: r`הוכיחו ש־$z=\text{cis}\,2\theta$.`, answer: open(r`z=\text{cis}\,2\theta`), hints: [r`כפלו מונה ומכנה ב־$\cos\theta$.`, r`$\cos\theta-i\sin\theta=\text{cis}(-\theta)$.`], solution: [r`$\cos\theta\ne0$ בתחום. נכפול בו מונה ומכנה: $z=\dfrac{\cos\theta+i\sin\theta}{\cos\theta-i\sin\theta}$.`, r`$z=\dfrac{\text{cis}\,\theta}{\text{cis}(-\theta)}=\text{cis}\,2\theta$.`] },
+      { prompt: r`חשבו את $z^6$ עבור $\theta=15^\circ$.`, answer: num(-1), hints: [r`$z=\text{cis}\,30^\circ$.`], solution: [r`$z^6=\text{cis}\,180^\circ=-1$.`] },
+      { prompt: r`כמה זוויות $\theta$ בתחום הנתון מקיימות $z^5=1$?`, answer: num(2), hints: [r`$10\theta=360^\circ k$.`], solution: [r`$z^5=\text{cis}\,10\theta=1\Rightarrow\theta=36^\circ k$.`, r`בתחום $0^\circ<\theta<90^\circ$: $36^\circ$ ו־$72^\circ$. שתי זוויות.`] },
+      { prompt: r`מצאו את $\theta$ (במעלות) שעבורה $z$ ו־$z^2$ צמודים זה לזה.`, answer: num(60), hints: [r`$\text{cis}\,4\theta=\text{cis}(-2\theta)$.`], solution: [r`$4\theta=-2\theta+360^\circ k\Rightarrow\theta=60^\circ k$.`, r`בתחום רק $\theta=60^\circ$. ואכן $\text{cis}\,120^\circ$ ו־$\text{cis}\,240^\circ$ צמודים.`] },
+    ],
+  },
+  // ---------- 05-roots ----------
+  {
+    id: 'complex-27', topic, lesson: 'complex/05-roots', level: 1, title: 'שורש שלישי של מספר שלילי',
+    stem: r`נתונה המשוואה $z^3=-27$.`,
+    parts: [
+      { prompt: r`כמה פתרונות יש למשוואה במספרים מרוכבים?`, answer: num(3), hints: [r`מעלה $n$ וצד ימין שונה מאפס.`], solution: [r`ל־$z^n=w$ עם $w\ne0$ יש בדיוק $n$ פתרונות, ולכן $3$.`] },
+      { prompt: r`מצאו את הפתרון שהחלק המדומה שלו חיובי.`, answer: cx(1.5, (3 * s3) / 2, r`\frac{3}{2}+\frac{3\sqrt{3}}{2}i`), hints: [r`$-27=27\,\text{cis}\,180^\circ$.`, r`הזוויות: $60^\circ+120^\circ k$.`], solution: [r`$z=3\,\text{cis}(60^\circ+120^\circ k)$: הזוויות $60^\circ,180^\circ,300^\circ$.`, r`חלק מדומה חיובי רק ב־$60^\circ$: $3\,\text{cis}\,60^\circ=\frac32+\frac{3\sqrt3}2i$.`] },
+    ],
+  },
+  {
+    id: 'complex-28', topic, lesson: 'complex/05-roots', level: 2, title: 'ריבוע של שורשים',
+    stem: r`נתונה המשוואה $z^4=-4$.`,
+    parts: [
+      { prompt: r`מצאו את הפתרון ברביע הראשון.`, answer: cx(1, 1, '1+i'), hints: [r`$-4=4\,\text{cis}\,180^\circ$, $\sqrt[4]4=\sqrt2$.`], solution: [r`$z_0=\sqrt2\,\text{cis}\,45^\circ=1+i$. יתר הפתרונות: $-1+i,-1-i,1-i$.`] },
+      { prompt: r`מהו שטח המרובע שקודקודיו הם כל הפתרונות?`, answer: num(4), hints: [r`האלכסון הוא $2\sqrt2$.`], solution: [r`זה ריבוע שצלעו $|(1+i)-(-1+i)|=2$, ושטחו $4$.`] },
+    ],
+  },
+  {
+    id: 'complex-29', topic, lesson: 'complex/05-roots', level: 2, title: 'שורשים בזווית לא שגרתית',
+    stem: r`נתונה המשוואה $z^3=4\sqrt2(-1+i)$.`,
+    parts: [
+      { prompt: r`מצאו את הפתרון ברביע הראשון.`, answer: cx(s2, s2, r`\sqrt{2}+\sqrt{2}i`), hints: [r`$|-1+i|=\sqrt2$, ולכן המודול של צד ימין הוא $8$.`, r`הארגומנט הוא $135^\circ$.`], solution: [r`$4\sqrt2(-1+i)=8\,\text{cis}\,135^\circ$.`, r`$z_0=2\,\text{cis}\,45^\circ=\sqrt2+\sqrt2i$.`] },
+      { prompt: r`מהו הארגומנט של הפתרון ברביע הרביעי, בתחום $0^\circ\le\theta<360^\circ$?`, answer: num(285), hints: [r`הוסיפו $120^\circ$ פעמיים.`], solution: [r`הארגומנטים: $45^\circ, 165^\circ, 285^\circ$. ברביע הרביעי: $285^\circ$.`] },
+    ],
+  },
+  {
+    id: 'complex-30', topic, lesson: 'complex/05-roots', level: 3, title: 'מפתרון אחד לכל הפתרונות',
+    stem: r`$3-i$ הוא אחד מפתרונות המשוואה $z^4=w$.`,
+    parts: [
+      { prompt: r`מצאו את הפתרון שנמצא ברביע הראשון.`, answer: cx(1, 3, '1+3i'), hints: [r`עוברים מפתרון לפתרון בסיבוב של $90^\circ$, כלומר בכפל ב־$i$.`], solution: [r`הפתרונות: $3-i,\ i(3-i)=1+3i,\ -3+i,\ -1-3i$.`, r`ברביע הראשון: $1+3i$.`] },
+      { prompt: r`מצאו את $w$.`, answer: cx(28, -96, '28-96i'), hints: [r`$(3-i)^4=\left((3-i)^2\right)^2$.`], solution: [r`$(3-i)^2=8-6i$.`, r`$(8-6i)^2=64-36-96i=28-96i$.`] },
+      { prompt: r`מהו שטח המרובע שקודקודיו הם ארבעת הפתרונות?`, answer: num(20), hints: [r`הריבוע חסום במעגל שרדיוסו $|3-i|$.`], solution: [r`$r^2=10$. שטח ריבוע שאלכסונו $2r$ הוא $2r^2=20$.`] },
+    ],
+  },
+  {
+    id: 'complex-31', topic, lesson: 'complex/05-roots', level: 3, title: 'משושה מוזז',
+    stem: r`נתונה המשוואה $(z-2+i)^6=64$.`,
+    parts: [
+      { prompt: r`מהו סכום כל הפתרונות?`, answer: cx(12, -6, '12-6i'), hints: [r`הציבו $u=z-2+i$. מהו סכום פתרונות $u^6=64$?`], solution: [r`$z=u+(2-i)$, וסכום ששת ערכי $u$ הוא $0$.`, r`לכן סכום הפתרונות הוא $6(2-i)=12-6i$.`] },
+      { prompt: r`מהו הפתרון שהחלק הממשי שלו הגדול ביותר?`, answer: cx(4, -1, '4-i'), hints: [r`$u=2\,\text{cis}(60^\circ k)$.`], solution: [r`החלק הממשי של $u$ גדול ביותר עבור $u=2$, ולכן $z=2+2-i=4-i$.`] },
+      { prompt: r`כמה מהפתרונות ממשיים?`, answer: num(0), hints: [r`$\text{Im}(z)=\text{Im}(u)-1$. אילו ערכים מקבל $\text{Im}(u)$?`], solution: [r`$\text{Im}(u)\in\{0,\sqrt3,-\sqrt3\}$, ולכן $\text{Im}(z)\in\{-1,\sqrt3-1,-\sqrt3-1\}$. אף אחד מהם אינו $0$.`] },
+    ],
+  },
+  {
+    id: 'complex-32', topic, lesson: 'complex/05-roots', level: 4, title: 'מחומש משוכלל',
+    stem: r`נתונה המשוואה $z^5=-32$. פתרונותיה הם $z_1,\ldots,z_5$.`,
+    parts: [
+      { prompt: r`מהו הארגומנט החיובי הקטן ביותר של פתרון? (במעלות)`, answer: num(36), hints: [r`$-32=32\,\text{cis}\,180^\circ$.`], solution: [r`$z=2\,\text{cis}(36^\circ+72^\circ k)$, והקטן ביותר הוא $36^\circ$.`] },
+      { prompt: r`מהי מכפלת כל הפתרונות?`, answer: num(-32), hints: [r`חברו את כל הארגומנטים: $36+108+180+252+324$.`], solution: [r`מכפלת המודולים: $2^5=32$. סכום הזוויות: $900^\circ=2\cdot360^\circ+180^\circ$.`, r`המכפלה: $32\,\text{cis}\,180^\circ=-32$.`] },
+      { prompt: r`הוכיחו ש־$z_1^2+z_2^2+\cdots+z_5^2=0$.`, answer: open(r`z_1^2+\cdots+z_5^2=0`), hints: [r`מהם המודול והארגומנט של כל $z_k^2$?`, r`הפתרונות הם סדרה הנדסית. מהי מנת סדרת הריבועים?`], solution: [r`הפתרונות הם סדרה הנדסית עם מנה $q=\text{cis}\,72^\circ$, ולכן הריבועים הם סדרה הנדסית עם מנה $q^2=\text{cis}\,144^\circ\neq1$.`, r`הסכום הוא $\dfrac{z_1^2\left((q^2)^5-1\right)}{q^2-1}$, ו־$(q^2)^5=\text{cis}\,720^\circ=1$.`, r`המונה מתאפס, ולכן הסכום $0$.`] },
+      { prompt: r`מהו שטח המחומש שקודקודיו הם הפתרונות? עגלו לשתי ספרות אחרי הנקודה.`, answer: num(10 * Math.sin((72 * Math.PI) / 180), r`10\sin(72)`, 0.01), hints: [r`חמישה משולשים שווי שוקיים עם זווית ראש $72^\circ$.`], solution: [r`$S=5\cdot\frac12\cdot2^2\cdot\sin72^\circ=10\sin72^\circ\approx9.51$.`] },
+    ],
+  },
+  // ---------- 06-equations ----------
+  {
+    id: 'complex-33', topic, lesson: 'complex/06-equations', level: 1, title: 'ריבועית בלי פתרון ממשי',
+    parts: [{ prompt: r`פתרו $z^2+6z+25=0$ וכתבו את הפתרון שהחלק המדומה שלו חיובי.`, answer: cx(-3, 4, '-3+4i'), hints: [r`$\Delta=36-100=-64$.`], solution: [r`$z=\dfrac{-6\pm\sqrt{-64}}2=\dfrac{-6\pm8i}2=-3\pm4i$.`, r`המבוקש: $-3+4i$. בדיקה: הסכום $-6$, המכפלה $9+16=25$.`] }],
+  },
+  {
+    id: 'complex-34', topic, lesson: 'complex/06-equations', level: 2, title: 'ריבועית עם מקדמים מרוכבים',
+    stem: r`נתונה המשוואה $z^2-(4-i)z+5-5i=0$.`,
+    parts: [
+      { prompt: r`מצאו את הפתרון שהחלק המדומה שלו חיובי.`, answer: cx(3, 1, '3+i'), hints: [r`$\Delta=(4-i)^2-4(5-5i)=-5+12i$.`, r`$\sqrt{-5+12i}=\pm(2+3i)$.`], solution: [r`$\Delta=15-8i-20+20i=-5+12i$.`, r`$(a+bi)^2=-5+12i$: $a^2-b^2=-5$, $a^2+b^2=13$, $ab=6$, ולכן $\pm(2+3i)$.`, r`$z=\dfrac{4-i\pm(2+3i)}2$, כלומר $3+i$ או $1-2i$. המבוקש: $3+i$.`] },
+      { prompt: r`מהו הפתרון השני?`, answer: cx(1, -2, '1-2i'), hints: [r`סכום הפתרונות הוא $4-i$.`], solution: [r`$4-i-(3+i)=1-2i$. בדיקת מכפלה: $(3+i)(1-2i)=5-5i$.`] },
+    ],
+  },
+  {
+    id: 'complex-35', topic, lesson: 'complex/06-equations', level: 2, title: 'דו־ריבועית',
+    stem: r`נתונה המשוואה $z^4+3z^2-4=0$.`,
+    parts: [
+      { prompt: r`כמה פתרונות שונים יש למשוואה?`, answer: num(4), hints: [r`הציבו $t=z^2$.`], solution: [r`$t^2+3t-4=0\Rightarrow t=1$ או $t=-4$.`, r`$z^2=1\Rightarrow z=\pm1$; $z^2=-4\Rightarrow z=\pm2i$. ארבעה פתרונות.`] },
+      { prompt: r`מהו שטח המרובע שקודקודיו הם הפתרונות?`, answer: num(4), hints: [r`האלכסונים מונחים על הצירים.`], solution: [r`זה מעוין שאלכסוניו $2$ ו־$4$, ולכן $S=\dfrac{2\cdot4}2=4$.`] },
+    ],
+  },
+  {
+    id: 'complex-36', topic, lesson: 'complex/06-equations', level: 3, title: 'מעלה שלישית עם שורש נתון',
+    stem: r`למשוואה $z^3+pz+20=0$, שבה $p$ ממשי, יש פתרון $1-3i$.`,
+    parts: [
+      { prompt: r`מצאו את הפתרון הממשי.`, answer: num(-2), hints: [r`המקדמים ממשיים, ולכן גם $1+3i$ פתרון.`, r`אין איבר $z^2$, ולכן סכום הפתרונות הוא $0$.`], solution: [r`גם $1+3i$ פתרון. סכום שלושת הפתרונות הוא מינוס המקדם של $z^2$, כלומר $0$.`, r`$2+z_3=0\Rightarrow z_3=-2$. בדיקה: המכפלה $10\cdot(-2)=-20$, כנדרש.`] },
+      { prompt: r`מצאו את $p$.`, answer: num(6), hints: [r`הציבו את הפתרון הממשי במשוואה.`], solution: [r`$-8-2p+20=0\Rightarrow p=6$.`] },
+    ],
+  },
+  {
+    id: 'complex-37', topic, lesson: 'complex/06-equations', level: 3, title: 'ריבוע מול צמוד',
+    stem: r`נתונה המשוואה $z^2+2\overline z=0$.`,
+    parts: [
+      { prompt: r`כמה פתרונות יש למשוואה?`, answer: num(4), hints: [r`העבירו אגף והשוו מודולים.`, r`אם $|z|=2$ אז $\overline z=\dfrac4z$.`], solution: [r`$z^2=-2\overline z\Rightarrow|z|^2=2|z|\Rightarrow|z|=0$ או $|z|=2$.`, r`$|z|=0$ נותן $z=0$. אם $|z|=2$, אז $\overline z=\dfrac4z$ והמשוואה היא $z^3=-8$, עם שלושה פתרונות.`, r`בסך הכול $4$.`] },
+      { prompt: r`מצאו את הפתרון ברביע הראשון.`, answer: cx(1, s3, r`1+\sqrt{3}i`), hints: [r`$z^3=8\,\text{cis}\,180^\circ$.`], solution: [r`$z=2\,\text{cis}(60^\circ+120^\circ k)$. ברביע הראשון: $2\,\text{cis}\,60^\circ=1+\sqrt3i$.`] },
+    ],
+  },
+  {
+    id: 'complex-38', topic, lesson: 'complex/06-equations', level: 3, title: 'משוואה עם מודול',
+    stem: r`למשוואה $2|z|-z=7-4i$ יש שני פתרונות.`,
+    parts: [
+      { prompt: r`מהו החלק המדומה של שני הפתרונות?`, answer: num(4), hints: [r`$|z|$ ממשי. השוו חלקים מדומים.`], solution: [r`$-b=-4\Rightarrow b=4$.`] },
+      { prompt: r`מצאו את הפתרון שהחלק הממשי שלו שלם.`, answer: cx(3, 4, '3+4i'), hints: [r`$2\sqrt{a^2+16}=7+a$. העלו בריבוע.`, r`$3a^2-14a+15=0$.`], solution: [r`$4(a^2+16)=(7+a)^2\Rightarrow3a^2-14a+15=0$.`, r`$a=3$ או $a=\frac53$. בשניהם $7+a>0$, ולכן שניהם תקפים.`, r`הפתרון עם חלק ממשי שלם: $3+4i$.`] },
+      { prompt: r`מהו המודול של הפתרון השני?`, answer: num(13 / 3, r`\frac{13}{3}`), hints: [r`$z=\frac53+4i$.`], solution: [r`$|z|=\sqrt{\frac{25}9+16}=\sqrt{\frac{169}9}=\frac{13}3$.`] },
+    ],
+  },
+  {
+    id: 'complex-39', topic, lesson: 'complex/06-equations', level: 4, title: 'סכום הנדסי עם סימנים מתחלפים',
+    stem: r`נתונה המשוואה $1-z+z^2-z^3+z^4-z^5=0$.`,
+    parts: [
+      { prompt: r`הוכיחו שכל פתרון של המשוואה מקיים $z^6=1$.`, answer: open(r`\frac{1-z^6}{1+z}=0`), hints: [r`זה סכום של סדרה הנדסית. מהי המנה?`, r`המנה היא $-z$ ויש $6$ איברים.`], solution: [r`הצד השמאלי הוא סכום $6$ איברים של סדרה הנדסית עם $a_1=1$, $q=-z$.`, r`$z=-1$ נותן $6\ne0$, ולכן אינו פתרון, ומותר להשתמש בנוסחה: $\dfrac{1-(-z)^6}{1+z}=\dfrac{1-z^6}{1+z}=0$.`, r`לכן $z^6=1$.`] },
+      { prompt: r`כמה פתרונות יש למשוואה?`, answer: num(5), hints: [r`איזה שורש של $z^6=1$ נפסל?`], solution: [r`ל־$z^6=1$ יש $6$ פתרונות. פוסלים את $z=-1$, ונשארים $5$.`] },
+      { prompt: r`מהו סכום הפתרונות?`, answer: num(1), hints: [r`סכום ששת השורשים הוא $0$.`], solution: [r`סכום כל שורשי $z^6=1$ הוא $0$. הורדנו את $-1$, ולכן הסכום הוא $0-(-1)=1$.`] },
+      { prompt: r`מהו שטח המצולע שקודקודיו הם הפתרונות?`, answer: num((5 * s3) / 4, r`\frac{5\sqrt{3}}{4}`), hints: [r`זה משושה משוכלל שנחתך ממנו משולש אחד בקודקוד $-1$.`, r`במשולש שנחתך שתי צלעות באורך $1$ וזווית $120^\circ$.`], solution: [r`שטח המשושה: $\dfrac62\cdot1\cdot\sin60^\circ=\dfrac{3\sqrt3}2$.`, r`שטח המשולש שנחתך: $\dfrac12\cdot1\cdot1\cdot\sin120^\circ=\dfrac{\sqrt3}4$.`, r`$\dfrac{3\sqrt3}2-\dfrac{\sqrt3}4=\dfrac{5\sqrt3}4$.`] },
+    ],
+  },
+  // ---------- 07-loci ----------
+  {
+    id: 'complex-40', topic, lesson: 'complex/07-loci', level: 1, title: 'קריאת מעגל',
+    stem: r`נתון המקום הגאומטרי $|z+3-2i|=4$.`,
+    parts: [
+      { prompt: r`איזה מספר מרוכב מייצג את מרכז המעגל?`, answer: cx(-3, 2, '-3+2i'), hints: [r`כתבו בצורה $|z-(\ldots)|$.`], solution: [r`$|z-(-3+2i)|=4$, ולכן המרכז הוא $-3+2i$.`] },
+      { prompt: r`כמה נקודות של המעגל נמצאות על הציר הממשי?`, answer: num(2), hints: [r`השוו את הרדיוס למרחק המרכז מהציר.`], solution: [r`המרחק של המרכז מהציר הממשי הוא $2$, קטן מהרדיוס $4$. לכן יש $2$ נקודות חיתוך.`] },
+    ],
+  },
+  {
+    id: 'complex-41', topic, lesson: 'complex/07-loci', level: 2, title: 'אנך אמצעי',
+    stem: r`נתון המקום הגאומטרי $|z-6|=|z+2i|$.`,
+    parts: [
+      { prompt: r`מהי משוואתו?`, answer: pick(1, r`$y=3x-8$`, r`$y=-3x+8$`, r`$y=-\frac13x+8$`, r`$(x-6)^2+(y+2)^2=4$`), hints: [r`הנקודות הן $(6,0)$ ו־$(0,-2)$.`], solution: [r`$(x-6)^2+y^2=x^2+(y+2)^2$.`, r`$-12x+36=4y+4\Rightarrow y=-3x+8$.`, r`בדיקה: אמצע הקטע $(3,-1)$ מקיים $-1=-9+8$.`] },
+      { prompt: r`מהו הערך הקטן ביותר של $|z|$ עבור $z$ על המקום הגאומטרי?`, answer: num(8 / Math.sqrt(10), r`\frac{4\sqrt{10}}{5}`), hints: [r`זה המרחק של הראשית מהישר.`], solution: [r`הישר $3x+y-8=0$, והמרחק מהראשית $\dfrac{8}{\sqrt{10}}=\dfrac{4\sqrt{10}}5\approx2.53$.`] },
+    ],
+  },
+  {
+    id: 'complex-42', topic, lesson: 'complex/07-loci', level: 2, title: 'מודול קיצוני',
+    stem: r`$z$ מקיים $|z-12-5i|=3$.`,
+    parts: [
+      { prompt: r`מהו הערך הקטן ביותר של $|z|$?`, answer: num(10), hints: [r`מרחק המרכז מהראשית פחות הרדיוס.`], solution: [r`המרכז $(12,5)$ במרחק $13$ מהראשית, ולכן המינימום $13-3=10$.`] },
+      { prompt: r`מהו הערך הגדול ביותר של $|z-12|$?`, answer: num(8), hints: [r`עכשיו מודדים מרחק מהנקודה $(12,0)$.`], solution: [r`המרחק מ־$(12,0)$ למרכז הוא $5$, ולכן המקסימום $5+3=8$.`] },
+    ],
+  },
+  {
+    id: 'complex-43', topic, lesson: 'complex/07-loci', level: 3, title: 'סכום מרחקים',
+    stem: r`נתון המקום הגאומטרי $|z-4|+|z+4|=12$.`,
+    parts: [
+      { prompt: r`מהי משוואתו?`, answer: pick(2, r`$\dfrac{x^2}{144}+\dfrac{y^2}{16}=1$`, r`$\dfrac{x^2}{36}+\dfrac{y^2}{16}=1$`, r`$\dfrac{x^2}{36}+\dfrac{y^2}{20}=1$`, r`$\dfrac{x^2}{36}-\dfrac{y^2}{20}=1$`), hints: [r`$2a=12$, $c=4$.`, r`$b^2=a^2-c^2$.`], solution: [r`אליפסה שמוקדיה $(\pm4,0)$, עם $a=6$ ו־$b^2=36-16=20$.`, r`$\dfrac{x^2}{36}+\dfrac{y^2}{20}=1$.`] },
+      { prompt: r`מהו השטח הגדול ביותר של משולש שקודקודיו $4,\ -4,\ z$?`, answer: num(8 * Math.sqrt(5), r`8\sqrt{5}`), hints: [r`הבסיס קבוע, $8$. מתי הגובה גדול ביותר?`], solution: [r`הגובה הוא $|y|$, והגדול ביותר הוא $b=\sqrt{20}=2\sqrt5$.`, r`$S=\frac12\cdot8\cdot2\sqrt5=8\sqrt5$.`] },
+    ],
+  },
+  {
+    id: 'complex-44', topic, lesson: 'complex/07-loci', level: 3, title: 'יחס מרחקים',
+    stem: r`נתון המקום הגאומטרי $|z+6|=2|z|$.`,
+    parts: [
+      { prompt: r`זהו מעגל. איזה מספר מייצג את מרכזו?`, answer: num(2), hints: [r`העלו בריבוע. גם את ה־$2$.`, r`$3x^2+3y^2-12x-36=0$.`], solution: [r`$(x+6)^2+y^2=4x^2+4y^2\Rightarrow x^2+y^2-4x-12=0$.`, r`$(x-2)^2+y^2=16$. המרכז $2$.`] },
+      { prompt: r`מהו הרדיוס?`, answer: num(4), hints: [r`השלימו לריבוע.`], solution: [r`מהמשוואה $(x-2)^2+y^2=16$ הרדיוס הוא $4$.`] },
+    ],
+  },
+  {
+    id: 'complex-45', topic, lesson: 'complex/07-loci', level: 4, title: 'זווית ישרה והעתקה של מעגל',
+    stem: r`$z$ הוא מספר מרוכב שעבורו $\dfrac{z-8}{z}$ מדומה טהור.`,
+    parts: [
+      { prompt: r`הוכיחו ש־$z$ נמצא על מעגל, וכתבו את משוואתו.`, answer: open(r`(x-4)^2+y^2=16`), hints: [r`הכפילו מונה ומכנה ב־$\overline z$.`, r`החלק הממשי של $|z|^2-8\overline z$ מתאפס.`], solution: [r`$\dfrac{z-8}z=\dfrac{(z-8)\overline z}{|z|^2}=\dfrac{|z|^2-8\overline z}{|z|^2}$. המכנה ממשי.`, r`החלק הממשי של המונה מתאפס: $x^2+y^2-8x=0$.`, r`$(x-4)^2+y^2=16$.`] },
+      { prompt: r`אילו נקודות של המעגל אינן שייכות למקום הגאומטרי?`, answer: pick(2, r`אין כאלה`, r`רק $0$`, r`$0$ ו־$8$`, r`$4+4i$ ו־$4-4i$`), hints: [r`מתי המכנה מתאפס? מתי הביטוי שווה $0$?`], solution: [r`$z=0$ מאפס את המכנה. $z=8$ נותן $0$, שאינו מדומה טהור. לכן שתי הנקודות יוצאות.`] },
+      { prompt: r`$w=\dfrac{iz}2+1$. המספר $w$ נע על מעגל. מהו מרכזו?`, answer: cx(1, 2, '1+2i'), hints: [r`מה קורה למרכז, $4$, תחת אותה פעולה?`, r`או בודדו את $z$ והציבו ב־$|z-4|=4$.`], solution: [r`$z=\dfrac{2(w-1)}i$, ולכן $\left|\dfrac{2(w-1)-4i}i\right|=4$.`, r`$|2(w-1)-4i|=4\Rightarrow|w-1-2i|=2$. המרכז $1+2i$ והרדיוס $2$.`] },
+      { prompt: r`מהו הערך הגדול ביותר של $|w|$?`, answer: num(2 + Math.sqrt(5), r`2+\sqrt{5}`), hints: [r`מרחק המרכז מהראשית ועוד הרדיוס. ודאו שהנקודה אינה אחת מאלה שיצאו.`], solution: [r`$|1+2i|=\sqrt5$, ולכן המקסימום $\sqrt5+2\approx4.24$.`, r`הנקודות שיצאו הן $z=0\to w=1$ ו־$z=8\to w=1+4i$. $|1+4i|=\sqrt{17}\approx4.12$, ולכן זו לא נקודת המקסימום, והערך מתקבל.`] },
+    ],
+  },
+  {
+    id: 'complex-46', topic, lesson: 'complex/07-loci', level: 3, title: 'פרבולה במישור גאוס',
+    stem: r`נתון המקום הגאומטרי $|z-3|=\text{Re}(z)+3$.`,
+    parts: [
+      { prompt: r`מהי משוואתו?`, answer: pick(0, r`$y^2=12x$`, r`$y^2=6x$`, r`$x^2=12y$`, r`$(x-3)^2+y^2=9$`), hints: [r`העלו בריבוע: $(x-3)^2+y^2=(x+3)^2$.`], solution: [r`$x^2-6x+9+y^2=x^2+6x+9\Rightarrow y^2=12x$.`, r`פרבולה שמוקדה $(3,0)$ ומדריכה $x=-3$.`] },
+      { prompt: r`מצאו את $z$ על המקום הגאומטרי, ברביע הראשון, שעבורו $|z-3|=6$.`, answer: cx(3, 6, '3+6i'), hints: [r`לפי המשוואה הנתונה, $\text{Re}(z)+3=6$.`], solution: [r`$x+3=6\Rightarrow x=3$.`, r`$y^2=36$ ו־$y>0$, ולכן $z=3+6i$.`] },
+    ],
+  },
+] as Exercise[];

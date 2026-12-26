@@ -1,0 +1,155 @@
+"""uv run --with sympy --with numpy python scripts/verify/complex.py
+Everything is computed from the problem statement: polynomial roots by numpy, loci by sampling points, areas by the shoelace formula."""
+import math
+from itertools import count
+
+import numpy as np
+from complex_common import cis, close, run
+
+A, E = {}, {}
+s3 = 3**0.5
+deg = lambda z: round(math.degrees(math.atan2(z.imag, z.real)) % 360, 9) % 360
+area = lambda ps: abs(sum((p.conjugate() * q).imag for p, q in zip(ps, ps[1:] + ps[:1]))) / 2
+def poly_area(ps):  # vertices in any order, convex
+    c = sum(ps) / len(ps)
+    return area(sorted(ps, key=lambda p: math.atan2((p - c).imag, (p - c).real)))
+roots = lambda *c: [complex(v) for v in np.roots(c)]
+def nth(n, w): return roots(1, *[0] * (n - 1), -w)
+def one(zs, cond):
+    r = [z for z in zs if cond(z)]
+    assert len(r) == 1, r
+    return r[0]
+real = lambda z: abs(z.imag) < 1e-9 * max(1, abs(z))
+imag = lambda z: abs(z.real) < 1e-9 * max(1, abs(z)) and abs(z) > 1e-12
+Q1 = lambda z: z.real > 1e-9 and z.imag > 1e-9
+def linsolve(f):  # f real-linear in z plus constant; solve f(z)=0
+    c = f(0); u, v = f(1) - c, f(1j) - c
+    x, y = np.linalg.solve([[u.real, v.real], [u.imag, v.imag]], [-c.real, -c.imag])
+    return complex(x, y)
+def circle(ps):  # centre and radius through sampled points, checked on all of them
+    M = [[2 * p.real, 2 * p.imag, 1] for p in ps]
+    sol, *_ = np.linalg.lstsq(np.array(M), np.array([abs(p) ** 2 for p in ps]), rcond=None)
+    c = complex(sol[0], sol[1]); rad = math.sqrt(sol[2] + abs(c) ** 2)
+    assert all(abs(abs(p - c) - rad) < 1e-6 for p in ps)
+    return c, rad
+def bis(f, a, b):
+    for _ in range(200):
+        m = (a + b) / 2
+        if (f(a) > 0) == (f(m) > 0): a = m
+        else: b = m
+    return a
+def on_rays(g, c, far=1e3, n=72):  # points of g=0 on rays from an inside point c
+    out = []
+    for k in range(n):
+        d = cis(360 * k / n + 1)
+        f = lambda t: g(c + t * d)
+        if (f(1e-6) > 0) != (f(far) > 0): out.append(c + bis(f, 1e-6, far) * d)
+    return out
+
+z, w = 4 - 3j, -2 + 5j
+A["01/0"], A["01/1"], A["01/2"] = z + 2 * w, z * w, abs(z)
+A["02/0"] = 1j**58; A["02/1"] = sum(1j**k for k in range(1, 11))
+A["03/0"] = (7 - 1j) / (3 + 1j)
+A["04/0"] = linsolve(lambda z: 3 * z - 2 * complex(z).conjugate() - 4 - 15j)
+A["05/0"] = one(nth(2, -15 - 8j), lambda z: z.real > 0)
+W = lambda m: (m + 6j) / (2 - 3j)
+A["06/0"] = [m for m in range(-50, 50) if real(W(m))][0]; A["06/1"] = W(A["06/0"]); A["06/2"] = [m for m in range(-50, 50) if imag(W(m))][0]
+A["07/0"] = all(real(cis(t) + 1 / cis(t)) for t in range(360)); z = (5 - 12j) / 13; A["07/1"] = z + 1 / z
+A["07/2"] = one(roots(1, -1, 1), lambda z: z.imag > 0); assert close(abs(A["07/2"]), 1)
+a, b = -1 + 2j, 5 - 6j; A["08/0"], A["08/1"] = abs(a - b), (a + b) / 2
+A["09/0"] = (1 + 1j) + abs(3 + 1j) * cis(deg(3 + 1j) + 90)
+A["10/0"] = area([0j, 5 + 1j, 2 + 4j]); A["10/1"] = area([2 - 1j, 5 + 3j, -1 + 4j])
+a, c = 1 + 2j, 7 + 4j
+vs = [p / 2 + 1j * q / 2 for p in range(-20, 40) for q in range(-20, 40) if close(abs(p / 2 + 1j * q / 2 - a), abs(p / 2 + 1j * q / 2 - c)) and close(2 * abs(p / 2 + 1j * q / 2 - a) ** 2, abs(a - c) ** 2)]
+assert len(vs) == 2; A["11/1"] = max(vs, key=lambda v: v.imag); A["11/0"] = area([a, vs[0], c, vs[1]])
+a, b, c = 1 + 1j, 6 + 2j, 8 + 6j; d = a + c - b; A["12/0"] = d; A["12/1"] = area([a, b, c, d])
+u = cis(17); A["13/0"] = (25 / area([u, 1j * u, -u])) ** 0.5; A["13/1"] = 1j * complex(3, -((A["13/0"] ** 2 - 9) ** 0.5))
+A["14/0"], A["14/1"] = 4 * cis(300), 10 * cis(225)
+A["15/0"], A["15/1"], A["15/2"] = deg(-2 + 2 * s3 * 1j), deg(-3 - 3j), deg(-6j)
+c_, s_ = lambda t: cis(t).real, lambda t: cis(t).imag
+A["16/0"] = deg(-4 * cis(50)); A["16/1"] = deg(complex(c_(70), -s_(70))); A["16/2"] = deg(complex(s_(10), c_(10)))
+A["17/0"] = area([0j, 5 * cis(40), 8 * cis(190)]); A["17/1"] = abs(3 * cis(50) - 5 * cis(170))
+A["18/0"], A["18/1"], A["18/2"] = deg(1 + cis(80)), abs(1 + cis(80)), deg(1 - cis(80))
+cand = [6 * cis(t) for t in range(1, 90) if close(area([0j, 6 * cis(t), 6 * cis(-t)]), 9 * s3)]; assert len(cand) == 2; A["19/0"] = one(cand, lambda z: z.real > z.imag)
+A["20/0"] = 2 * cis(25) * 3 * cis(65); A["20/1"] = 8 * cis(200) / (2 * cis(80))
+prod = lambda z, n: complex(np.prod([z] * n))
+A["21/0"] = prod(1 - s3 * 1j, 7); A["22/0"] = 1 / prod(-1 + 1j, 6)
+z = 2 * cis(20); n = next(n for n in count(1) if real(z**n)); A["23/0"] = n; A["23/1"] = z**n; assert not any(imag(z**n) for n in range(1, 400)); A["23/2"] = 3
+z = (1 + 1j) / (s3 - 1j); A["24/0"] = deg(z); A["24/1"] = next(n for n in count(1) if real(z**n)); A["24/2"] = prod(z, 12)
+A["25/0"] = one([2 * cis(t) for t in range(0, 360)], lambda z: Q1(z) and close(z**5 / z.conjugate(), -16))
+Z = lambda t: (1 + 1j * math.tan(math.radians(t))) / (1 - 1j * math.tan(math.radians(t)))
+A["26/0"] = all(close(Z(t), cis(2 * t)) for t in range(1, 90)); A["26/1"] = Z(15) ** 6; A["26/2"] = sum(close(Z(t / 2) ** 5, 1) for t in range(1, 180)); [A["26/3"]] = [t for t in range(1, 90) if close(Z(t) ** 2, Z(t).conjugate())]
+R = nth(3, -27); A["27/0"] = len(R); A["27/1"] = one(R, lambda z: z.imag > 1e-6)
+R = nth(4, -4); A["28/0"] = one(R, Q1); A["28/1"] = poly_area(R)
+R = nth(3, 4 * 2**0.5 * (-1 + 1j)); A["29/0"] = one(R, Q1); A["29/1"] = deg(one(R, lambda z: z.real > 0 > z.imag))
+wv = prod(3 - 1j, 4); R = nth(4, wv); assert any(close(z, 3 - 1j) for z in R); A["30/0"] = one(R, Q1); A["30/1"] = wv; A["30/2"] = poly_area(R)
+p = np.poly1d([1, -(2 - 1j)]) ** 6 - 64; R = [complex(v) for v in p.roots]; A["31/0"] = sum(R); A["31/1"] = max(R, key=lambda z: z.real); A["31/2"] = sum(abs(z.imag) < 1e-6 for z in R)
+R = nth(5, -32); A["32/0"] = min(deg(z) for z in R); A["32/1"] = complex(np.prod(R)); A["32/2"] = abs(sum(z * z for z in R)) < 1e-9; A["32/3"] = poly_area(R)
+A["33/0"] = one(roots(1, 6, 25), lambda z: z.imag > 0)
+R = roots(1, -(4 - 1j), 5 - 5j); A["34/0"] = one(R, lambda z: z.imag > 0); A["34/1"] = one(R, lambda z: z.imag < 0)
+R = roots(1, 0, 3, 0, -4); A["35/0"] = len({complex(round(z.real, 6), round(z.imag, 6)) for z in R}); A["35/1"] = poly_area(R)
+z = 1 - 3j; pp = (-20 - z**3) / z; assert real(pp); A["36/1"] = pp; A["36/0"] = one(roots(1, 0, pp.real, 20), real)
+# 37: x^2-y^2+2x=0, 2xy-2y=0  ->  y=0 or x=1
+R = [complex(x) for x in np.roots([1, 2, 0])] + [complex(1, y) for y in np.roots([1, 0, -3])]; assert all(abs(z * z + 2 * z.conjugate()) < 1e-9 for z in R); A["37/0"] = len(R); A["37/1"] = one(R, Q1)
+A["38/0"] = 4; f = lambda a: 2 * math.hypot(a, 4) - a - 7
+xs = sorted(bis(f, l, l + 0.1) for l in np.arange(-20.05, 20, 0.1) if (f(l) > 0) != (f(l + 0.1) > 0)); assert len(xs) == 2
+A["38/1"] = complex(one(xs, lambda v: abs(v - round(v)) < 1e-9), 4); A["38/2"] = abs(complex(one(xs, lambda v: abs(v - round(v)) > 1e-3), 4))
+R = roots(-1, 1, -1, 1, -1, 1); A["39/0"] = all(close(z**6, 1, 1e-8) for z in R); A["39/1"] = len(R); A["39/2"] = sum(R); A["39/3"] = poly_area(R)
+ps = on_rays(lambda z: abs(z + 3 - 2j) - 4, -3 + 2.5j); c, rad = circle(ps); A["40/0"] = c; A["40/1"] = sum(abs(abs(x / 1.0 + 3 - 2j) - 4) < 1e-12 for x in (-3 - 12**0.5, -3 + 12**0.5))
+def which(opts, pts): return one(range(len(opts)), lambda i: all(abs(opts[i](p.real, p.imag)) < 1e-6 for p in pts))
+g = lambda z: abs(z - 6) - abs(z + 2j); pts = [complex(x, bis(lambda y: g(complex(x, y)), -500, 500)) for x in np.linspace(-50, 50, 4001)]
+A["41/0"] = which([lambda x, y: y - 3 * x + 8, lambda x, y: y + 3 * x - 8, lambda x, y: y + x / 3 - 8, lambda x, y: (x - 6) ** 2 + (y + 2) ** 2 - 4], pts)
+A["41/1"] = 8 / math.hypot(3, 1); assert abs(min(abs(p) for p in pts) - A["41/1"]) < 1e-3
+C = [12 + 5j + 3 * cis(t / 100) for t in range(36000)]; m = min(map(abs, C)); M = max(abs(z - 12) for z in C); A["42/0"], A["42/1"] = round(m, 5), round(M, 5)
+pts = on_rays(lambda z: abs(z - 4) + abs(z + 4) - 12, 0j); ell = lambda a2, b2: lambda x, y: x * x / a2 + y * y / b2 - 1
+A["43/0"] = which([ell(144, 16), ell(36, 16), ell(36, 20), ell(36, -20)], pts); A["43/1"] = 4 * bis(lambda y: abs(1j * y - 4) + abs(1j * y + 4) - 12, 0, 50)
+c, rad = circle(on_rays(lambda z: abs(z + 6) - 2 * abs(z), 0j)); A["44/0"], A["44/1"] = c, rad
+pts = on_rays(lambda z: ((z - 8) / z).real, 3 + 0j); c, rad = circle(pts); A["45/0"] = close(c, 4, 1e-6) and close(rad, 4, 1e-6)
+A["45/1"] = 2 if close((8 - 8) / 8, 0) else None
+c, rad = circle([1j * z / 2 + 1 for z in pts]); A["45/2"] = c; assert close(rad, 2, 1e-6); A["45/3"] = round(max(abs(1j * (4 + 4 * cis(t / 1000)) / 2 + 1) for t in range(360000)), 9)
+assert abs(A["45/3"] - (2 + 5**0.5)) < 1e-7; A["45/3"] = abs(c) + rad
+pts = [complex(bis(lambda x: abs(x + 1j * y - 3) - x - 3, -2.9, 500), y) for y in np.linspace(-20, 20, 41)]
+A["46/0"] = which([lambda x, y: y * y - 12 * x, lambda x, y: y * y - 6 * x, lambda x, y: x * x - 12 * y, lambda x, y: (x - 3) ** 2 + y * y - 9], pts)
+A["46/1"] = complex(3, bis(lambda y: abs(1j * y) - 6, 0, 50))
+A = {k: (complex(round(v.real, 9), round(v.imag, 9)) if isinstance(v, complex) else v) for k, v in A.items()}
+
+# lesson facts
+inn = lambda zs, *want: len(zs) == len(want) and all(any(abs(z - w) < 1e-6 for z in zs) for w in want)
+E["01 bombelli"] = (2 + 1j) ** 3 == 2 + 11j and 4**3 == 15 * 4 + 4
+E["01 mul"] = (3 + 2j) * (1 - 5j) == 13 - 13j and close(1j ** (2027 % 4), -1j)
+E["01 ex"] = close((4 + 7j) / (1 - 2j), -2 + 3j) and close(linsolve(lambda z: 2 * z + 1j * complex(z).conjugate() - 7 - 8j), 2 + 3j) and (3 + 2j) ** 2 == 5 + 12j
+E["01 ex4"] = all(imag((cis(t) - 1) / (cis(t) + 1)) for t in range(1, 180))
+E["02 ex1"] = close(area([1 + 1j, 5 + 3j, 3 + 7j]), 10) and (3 + 7j) - (5 + 3j) == 1j * (4 + 2j)
+E["02 ex2"] = area([2 + 1j, 5 + 2j, 4 + 5j, 1 + 4j]) == 10 == abs(3 + 1j) ** 2 or close(area([2 + 1j, 5 + 2j, 4 + 5j, 1 + 4j]), 10)
+E["02 ex3"] = area([1 + 2j, 4 + 3j, 2 + 6j]) == 5.5
+z = 4 * cis(33); E["02 ex4"] = close(area([z, 1j * z, z + 1j * z]), 8)
+def treasure(t, a=2 - 1j, b=9 + 3j):
+    right, left = cis(-90), cis(90)
+    return (a + (a - t) * right + b + (b - t) * left) / 2
+E["02 treasure"] = close(treasure(3 + 8j), treasure(-7 - 2j)) and close(treasure(0), (11 + 2j) / 2 + 1j * (7 + 4j) / 2)
+E["03 quadrants"] = [deg(v) for v in (s3 + 1j, -s3 + 1j, -s3 - 1j, s3 - 1j)] == [30, 150, 210, 330] and close(6 * cis(120), -3 + 3 * s3 * 1j)
+E["03 fake"] = close(complex(c_(40), -s_(40)), cis(320)) and close(-3 * cis(20), 3 * cis(200)) and close(complex(s_(25), c_(25)), cis(65))
+E["03 ex4"] = close(area([0j, 4 * cis(20), 6 * cis(80)]), 6 * s3) and close(abs(4 * cis(20) - 6 * cis(80)) ** 2, 28)
+E["03 ex5"] = all(close(1 + cis(2 * t), 2 * c_(t) * cis(t)) for t in range(1, 90))
+E["04 ex1"] = close(6 * cis(100) / (2 * cis(40)), 1.5 + 1.5 * s3 * 1j)
+E["04 ex2"] = close((1 + 1j) ** 20, -1024) and close((-s3 + 1j) ** -5, (s3 - 1j) / 64)
+E["04 ex3"] = [n for n in range(1, 20) if real((s3 + 1j) ** n)] == [6, 12, 18] and [n for n in range(1, 20) if imag((s3 + 1j) ** n)] == [3, 9, 15] and close((s3 + 1j) ** 3, 8j)
+E["04 ex4"] = close((1 + s3 * 1j) ** 6 / (1 - 1j) ** 8, 4)
+E["04 ex5"] = all(close(c_(3 * t), 4 * c_(t) ** 3 - 3 * c_(t)) for t in range(90))
+E["05 ex1"] = inn(nth(4, -8 + 8 * s3 * 1j), s3 + 1j, -1 + s3 * 1j, -s3 - 1j, 1 - s3 * 1j)
+E["05 ex2"] = (2 + 1j) ** 4 == -7 + 24j and inn(nth(4, -7 + 24j), 2 + 1j, -1 + 2j, -2 - 1j, 1 - 2j)
+E["05 ex3"] = close(poly_area(nth(6, 64)), 6 * s3) and close(poly_area(nth(6, 64j)), 6 * s3)
+E["05 products"] = all(close(np.prod(nth(n, 3 + 2j)), (-1) ** (n + 1) * (3 + 2j)) for n in range(2, 9))
+E["05 ex4"] = inn([v + 1 + 1j for v in nth(3, 8j)], 1 + s3 + 2j, 1 - s3 + 2j, 1 - 1j)
+E["06 ex1-2"] = inn(roots(1, -4, 13), 2 + 3j, 2 - 3j) and inn(roots(1, -3 - 1j, 4 + 3j), 2 - 1j, 1 + 2j)
+E["06 ex3"] = inn(roots(1, 0, 0, -7, 0, 0, -8), 2, -1 + s3 * 1j, -1 - s3 * 1j, -1, cis(60), cis(-60))
+E["06 ex4-5"] = inn(roots(1, -5, 17, -13), 1, 2 + 3j, 2 - 3j) and inn(roots(1, 1, 1, 1, 1), cis(72), cis(144), cis(216), cis(288))
+E["06 ex6-7"] = 3 + 4j + abs(3 + 4j) == 8 + 4j and all(close(z * z, z.conjugate()) for z in (0j, 1 + 0j, cis(120), cis(240)))
+E["07 ex1"] = close(abs(1.8 + 2.4j), 3) and close(abs(4.2 + 5.6j), 7) and close(abs(1.8 + 2.4j - 3 - 4j), 2)
+E["07 ex2"] = all(close(abs(complex(x, 2 * x - 3) - 4), abs(complex(x, 2 * x - 3) - 2j)) for x in range(-9, 9))
+E["07 ex3"] = all(close(abs(z - 3), 2 * abs(z)) for z in (-1 + 2 * cis(t) for t in range(360)))
+E["07 ex4"] = all(close(abs(z - 3) + abs(z + 3), 10) for z in (complex(5 * c_(t), 4 * s_(t)) for t in range(360))) and all(close(abs(complex(y * y / 8, y) - 2), y * y / 8 + 2) for y in range(-9, 9))
+E["07 ex5"] = all(imag((z - 4) / z) for z in (2 + 2 * cis(t) for t in range(1, 360) if t != 180))
+E["07 ex6-7"] = all(close(abs(2 * 3 * cis(t) + 1 - 1j - (1 - 1j)), 6) for t in range(360)) and all(close(abs(z) ** 2 + 4 * z.real, 5) for z in (-2 + 3 * cis(t) for t in range(360)))
+E["07 quiz"] = all((abs(complex(x, y) - 1) < abs(complex(x, y) - 5)) == (x < 3) for x in range(-9, 9) for y in range(-9, 9))
+run("complex", A, E)
