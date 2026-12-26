@@ -50,10 +50,10 @@
 | C19 | שורשים צמודים, מעלה שלישית עם שורש ידוע | 2023א | היה מלא | `06-equations/05-conjugate-roots` | 10 | 4 |
 | C20 | משוואות עם צמוד או מודול; zⁿ=z̄ כולל z=0 | 2026א, 2024א, 582 2019ח | היה חלקי | `06-equations/02-conjugate-equations`<br>`06-equations/03-modulus-equations` | 18 | 8 |
 | C21 | משוואת מנה ופסילת פתרונות | 2024ב | **לא היה** | `05-roots/06-combined` | 7 | 4 |
-| C22 | מקום גאומטרי: מעגל, אנך אמצעי, אפולוניוס, אליפסה, פרבולה | חורף 2026, 2025א, חורף 2024 | היה מלא | - | - | - |
-| C23 | arg z = θ כקרן | 2026א | היה חלקי | - | - | - |
-| C24 | מנה מדומה או ממשית כמקום גאומטרי (תאלס) | 582 2018ב | היה מלא | - | - | - |
-| C25 | מקום גאומטרי של w=f(z); מודול קיצוני | 2023ב | היה מלא | - | - | - |
+| C22 | מקום גאומטרי: מעגל, אנך אמצעי, אפולוניוס, אליפסה, פרבולה | חורף 2026, 2025א, חורף 2024 | היה מלא | `07-loci/01-circle`<br>`07-loci/02-perpendicular-bisector`<br>`07-loci/04-apollonius-circle`<br>`07-loci/05-conics` | 48 | 16 |
+| C23 | arg z = θ כקרן | 2026א | היה חלקי | `07-loci/03-lines-and-rays` | 7 | 4 |
+| C24 | מנה מדומה או ממשית כמקום גאומטרי (תאלס) | 582 2018ב | היה מלא | `07-loci/07-combined` | 19 | 4 |
+| C25 | מקום גאומטרי של w=f(z); מודול קיצוני | 2023ב | היה מלא | `07-loci/06-extreme-modulus`<br>`07-loci/07-combined` | 29 | 8 |
 
 ## מרוכבים בסדרה הנדסית
 
@@ -77,16 +77,16 @@
 
 | # | טכניקה | נשאלה ב־ | לפני הפיצול | חלק שמלמד | תרגול | מבחן |
 |---|---|---|---|---|---|---|
-| V1 | חיבור, חיסור, כפל; הבעת וקטור לפי u,v,w | כל מועד | היה מלא | `01-geometric-vectors/01-add-and-scale`<br>`01-geometric-vectors/02-basis-in-solid` | 12 | 8 |
+| V1 | חיבור, חיסור, כפל; הבעת וקטור לפי u,v,w | כל מועד | היה מלא | `01-geometric-vectors/01-add-and-scale`<br>`01-geometric-vectors/02-basis-in-solid` | 13 | 8 |
 | V2 | חלוקת קטע ביחס נתון | כל מועד | היה מלא | `01-geometric-vectors/03-divide-segment` | 10 | 4 |
 | V3 | נקודות על ישר אחד ויחס | 2025ב | היה מלא | `01-geometric-vectors/04-parallel-and-collinear` | 12 | 4 |
-| V4 | יחידות ההצגה: חיתוך קטעים, ישר ומישור | 2025א | היה מלא | `01-geometric-vectors/05-segments-intersection`<br>`01-geometric-vectors/06-line-meets-plane` | 18 | 7 |
-| V5 | ארבע נקודות במישור אחד (גאומטרי), ישר מקביל למישור | 2026א, 2023ב | היה חלקי | - | - | - |
+| V4 | יחידות ההצגה: חיתוך קטעים, ישר ומישור | 2025א | היה מלא | `01-geometric-vectors/05-segments-intersection`<br>`01-geometric-vectors/06-line-meets-plane` | 19 | 7 |
+| V5 | ארבע נקודות במישור אחד (גאומטרי), ישר מקביל למישור | 2026א, 2023ב | היה חלקי | `01-geometric-vectors/02-basis-in-solid`<br>`01-geometric-vectors/06-line-meets-plane` | 20 | 7 |
 | V6 | הוכחת מקבילית, מעוין, מלבן | 2025א | **לא היה** | `02-dot-product/03-perpendicular-vectors` | 7 | 3 |
 | V7 | מכפלה סקלרית: אורך, זווית, מאונכות | כל מועד | היה מלא | `02-dot-product/01-definition-and-angle`<br>`02-dot-product/02-length`<br>`02-dot-product/03-perpendicular-vectors` | 26 | 11 |
 | V8 | ישר מאונך למישור (שני וקטורים), עקב אנך | 2023א, חורף 2025 | היה מלא | `02-dot-product/04-perpendicular-to-plane`<br>`02-dot-product/05-foot-of-perpendicular` | 13 | 6 |
 | V9 | הצבת גוף במערכת צירים, גם בסיס שאינו מלבן | 2026ב, 2025א | היה חלקי | `03-lines-and-planes/07-solid-in-axes` | 6 | 3 |
-| V10 | הצגה פרמטרית של ישר ושל מישור | כל מועד | היה מלא | `03-lines-and-planes/02-parametric-line`<br>`03-lines-and-planes/03-parametric-plane` | 12 | 7 |
+| V10 | הצגה פרמטרית של ישר ושל מישור | כל מועד | היה מלא | `03-lines-and-planes/02-parametric-line`<br>`03-lines-and-planes/03-parametric-plane` | 13 | 7 |
 | V11 | משוואת מישור: 3 נקודות, נורמל, מעבר מפרמטרית | כל מועד | היה מלא | `03-lines-and-planes/04-plane-equation`<br>`03-lines-and-planes/05-switching-forms` | 14 | 7 |
 | V12 | מישור דרך שני ישרים; מישור שמכיל ישר ומקביל לישר | 2025א, 2024א, 2023ב | היה חלקי | `03-lines-and-planes/06-plane-through-lines` | 6 | 3 |
 | V13 | חיתוך ישר ומישור | כל מועד | היה מלא | `04-relations-and-angles/02-line-and-plane` | 10 | 4 |
@@ -94,8 +94,8 @@
 | V15 | מצב הדדי ישר ומישור עם פרמטר | חורף 2024 | היה מלא | `04-relations-and-angles/02-line-and-plane` | 10 | 4 |
 | V16 | שני מישורים: מצב הדדי עם פרמטר, ישר חיתוך | חורף 2023, 2023א | היה חלקי | `04-relations-and-angles/03-two-planes` | 8 | 4 |
 | V17 | זוויות: ישר־ישר, ישר־מישור, מישור־מישור | 2024ב, חורף 2023 | היה מלא | `04-relations-and-angles/04-angle-between-lines`<br>`04-relations-and-angles/05-angle-line-plane`<br>`04-relations-and-angles/06-angle-between-planes` | 22 | 9 |
-| V18 | מרחק: נקודה־מישור, נקודה־ישר, מקבילים, מישורים | 2026א, 2025ב | היה מלא | `05-distances/01-point-to-plane`<br>`05-distances/03-point-to-line`<br>`05-distances/04-parallel-lines-and-planes` | 18 | 10 |
-| V19 | מרחק ישרים מצטלבים | מיקוד | היה מלא | `05-distances/05-skew-lines` | 5 | 3 |
+| V18 | מרחק: נקודה־מישור, נקודה־ישר, מקבילים, מישורים | 2026א, 2025ב | היה מלא | `05-distances/01-point-to-plane`<br>`05-distances/03-point-to-line`<br>`05-distances/04-parallel-lines-and-planes` | 19 | 10 |
+| V19 | מרחק ישרים מצטלבים | מיקוד | היה מלא | `05-distances/05-skew-lines` | 6 | 3 |
 | V20 | היטל ושיקוף נקודה | מיקוד | היה מלא | `05-distances/02-foot-and-reflection` | 8 | 3 |
 | V21 | נפח בעזרת מרחק; יחס נפחים | 2026ב, חורף 2025 | היה חלקי | `05-distances/06-volume` | 9 | 3 |
 | V22 | גוף שנתון במשוואות מישורים | חורף 2026 | **לא היה** | `05-distances/07-solid-from-equations` | 6 | 3 |
@@ -148,7 +148,7 @@
 | E5 | חקירה: תחום, חיתוכים, קיצון, פיתול | כל מועד | היה מלא | `03-investigation/02-extrema`<br>`03-investigation/03-sketch` | 21 | 6 |
 | E6 | אסימפטוטות משני צדדים, חור מול אסימפטוטה | 2026ב, 2025ב | היה מלא | `03-investigation/01-asymptotes` | 10 | 3 |
 | E7 | ln x במכנה, 1/x במעריך: גבולות חד־צדדיים | חורף 2026, 2025ב | **לא היה** | `03-investigation/07-log-in-denominator` | 9 | 4 |
-| E8 | פרמטר מתנאי; תנאי למספר נקודות קיצון; משפחה לפי זוגיות n | 2026א, 2023א | היה חלקי | `01-exponential/04-combined` | 4 | 3 |
+| E8 | פרמטר מתנאי; תנאי למספר נקודות קיצון; משפחה לפי זוגיות n | 2026א, 2023א | היה חלקי | `01-exponential/04-combined` | 6 | 3 |
 | E9 | מספר פתרונות של f(x)=k | 2024ב | היה מלא | `03-investigation/03-sketch` | 6 | 3 |
 | E10 | זוגיות ואי־זוגיות | חורף 2023 | היה מלא | `03-investigation/04-symmetry-and-absolute` | 13 | 3 |
 | E11 | ערך מוחלט: |f(x)|, f(|x|) | חורף 2025, 2023א | היה חלקי | `03-investigation/04-symmetry-and-absolute` | 13 | 3 |
@@ -161,8 +161,8 @@
 | E18 | פונקציה קדומה נתונה: הראו F′=f והשתמשו | חורף 2026, 2025ב, חורף 2023 | **לא היה** | `04-integrals/04-given-primitive` | 9 | 3 |
 | E19 | שטח: בין גרפים, מעל ומתחת לציר, פרמטר | כל מועד | היה חלקי | `04-integrals/03-area` | 9 | 3 |
 | E20 | שטח של f′ בלי חישוב; שחזור f מ־f′ | 2025א, 2024ב, חורף 2025 | היה מלא | `05-derivative-graphs/02-area-under-derivative` | 7 | 3 |
-| E21 | אינטגרל בלי חישוב: סימן, השוואה, חסם, סימטריה, הזזה | 2025א+ב, 2024א, 2023ב, חורף 2023 | **לא היה** | `04-integrals/05-without-computing` | 5 | 4 |
-| E22 | בעיות קיצון: מלבן, מרחק, משיק ומשולש, פרמטר | מיקוד | היה מלא | `06-optimization/01-objective`<br>`06-optimization/02-distance`<br>`06-optimization/03-combined` | 20 | 9 |
+| E21 | אינטגרל בלי חישוב: סימן, השוואה, חסם, סימטריה, הזזה | 2025א+ב, 2024א, 2023ב, חורף 2023 | **לא היה** | `04-integrals/05-without-computing` | 6 | 4 |
+| E22 | בעיות קיצון: מלבן, מרחק, משיק ומשולש, פרמטר | מיקוד | היה מלא | `06-optimization/01-objective`<br>`06-optimization/02-distance`<br>`06-optimization/03-combined` | 22 | 9 |
 
 ## גדילה ודעיכה
 
