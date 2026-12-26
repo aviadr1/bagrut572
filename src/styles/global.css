@@ -139,8 +139,9 @@ th { font-weight: 600; border-bottom-color: var(--control); }
 .katex.math-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding-block: .3em; scrollbar-width: thin; }
 .math-glue { white-space: nowrap; }
 .math-glue.is-loose { white-space: normal; }
-.math-glue.has-maqaf > .katex { margin-inline-start: .28em; }
-.math-glue.has-after > .katex { margin-inline-end: .04em; }
+/* Physical sides: .katex itself is LTR, but the maqaf stands on its right and the punctuation on its left. */
+.math-glue.has-maqaf > .katex { margin-right: .28em; }
+.math-glue.has-after > .katex { margin-left: .04em; }
 
 /* Wide formulas and tables: Base.astro first shrinks a formula to 80%, then marks the sides where content is hidden. */
 .hides-left, .hides-right { --l: 0px; --r: 0px; mask-image: linear-gradient(to right, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent); }
