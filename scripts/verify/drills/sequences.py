@@ -159,4 +159,16 @@ A["d102"] = same(lambda v: v / v**2, [lambda v: v, lambda v: 1 / v, lambda v: -1
 P = [k / 10 for k in range(-40, 41) if k]; conv = {v for v in P if abs(1 / v) < 1}
 A["d103"] = [conv == {v for v in P if f(v)} for f in (lambda v: -1 < v < 1, lambda v: v > 1, lambda v: -1 < v < 1, lambda v: v > 1 or v < -1)]
 r = [v for v in sol(x**2 - 4 * (x - 1)) if abs(1 / v) < 1]; assert len(r) == 1 and math.isclose(inf(big(2, F(1, 2))), 4); A["d104"] = r[0]
+# lesson 4
+w = [F(50)]  # daily story: evaporation first, then 50 litres
+for _ in range(5): w.append(w[-1] - w[-1] / 5 + 50)
+A["d105"] = [all(f(p) == q for p, q in zip(w, w[1:])) for f in (lambda v: v / 5 + 50, lambda v: F(4, 5) * (v + 50), lambda v: v + 50 - 20, lambda v: F(4, 5) * v + 50)]
+A["d106"] = round(float(rec(7, lambda v: F(4, 5) * v + 40, 150)[-1]), 9)
+A["d107"] = smallest(lambda n: 200 - 160 * F(4, 5) ** (n - 1) > 150)
+t = [v - 2 for v in geo(3, 3, 6)]; assert t[0] == 1; A["d108"] = [all(f(n) == t[n - 1] for n in range(1, 7)) for f in (lambda n: 3**n - 2, lambda n: 3**n + 2, lambda n: 3 ** (n - 1) - 2, lambda n: 3 * 3**n - 2)]
+A["d109"] = sum(3**n - 1 for n in (2, 4, 6))
+A["d110"] = inf(1 / v for v in big(6, 3))
+g = big(F(32, 3), F(1, 3)); assert math.isclose(inf(g[::2]), 12) and math.isclose(inf(g[1::2]), 4); A["d111"] = g[1] / g[0]
+A["d112"] = 16 / inf(big(1, F(1, 2))[::2])
+g = big(F(40, 3), F(1, 3)); assert math.isclose(inf(g[::2]), 15) and math.isclose(inf(g[1::2]), 5); A["d113"] = inf(v * (-1) ** i for i, v in enumerate(g))
 run("sequences", A)
