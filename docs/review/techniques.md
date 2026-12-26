@@ -120,27 +120,27 @@
 
 | # | טכניקה | נשאלה ב־ | לפני הפיצול | חלק שמלמד | תרגול | מבחן |
 |---|---|---|---|---|---|---|
-| E1 | נגזרת eˣ, aˣ, הרכבה, מכפלה, מנה | כל מועד | היה מלא | `01-exponential/02-derivative` | 11 | 3 |
-| E2 | משוואות מעריכיות ולוגריתמיות, הצבה, תחום | כל מועד | היה מלא | `01-exponential/01-equations`<br>`02-logarithmic/01-domain`<br>`02-logarithmic/02-rules-and-equations` | 25 | 9 |
-| E3 | נגזרת ln, logₐ, ln|x| | כל מועד | היה מלא | `02-logarithmic/03-derivative` | 17 | 3 |
-| E4 | משיק: בנקודה, לפי שיפוע, מנקודה חיצונית | מיקוד | היה מלא | `01-exponential/03-tangent` | 9 | 3 |
+| E1 | נגזרת eˣ, aˣ, הרכבה, מכפלה, מנה | כל מועד | היה מלא | `01-exponential/02-derivative` | 12 | 3 |
+| E2 | משוואות מעריכיות ולוגריתמיות, הצבה, תחום | כל מועד | היה מלא | `01-exponential/01-equations`<br>`02-logarithmic/01-domain`<br>`02-logarithmic/02-rules-and-equations` | 28 | 9 |
+| E3 | נגזרת ln, logₐ, ln|x| | כל מועד | היה מלא | `02-logarithmic/03-derivative` | 18 | 3 |
+| E4 | משיק: בנקודה, לפי שיפוע, מנקודה חיצונית | מיקוד | היה מלא | `01-exponential/03-tangent` | 10 | 3 |
 | E5 | חקירה: תחום, חיתוכים, קיצון, פיתול | כל מועד | היה מלא | `03-investigation/02-extrema`<br>`03-investigation/03-sketch` | 21 | 6 |
 | E6 | אסימפטוטות משני צדדים, חור מול אסימפטוטה | 2026ב, 2025ב | היה מלא | `03-investigation/01-asymptotes` | 10 | 3 |
-| E7 | ln x במכנה, 1/x במעריך: גבולות חד־צדדיים | חורף 2026, 2025ב | **לא היה** | `03-investigation/07-log-in-denominator` | 9 | 4 |
-| E8 | פרמטר מתנאי; תנאי למספר נקודות קיצון; משפחה לפי זוגיות n | 2026א, 2023א | היה חלקי | `01-exponential/04-combined` | 6 | 3 |
+| E7 | ln x במכנה, 1/x במעריך: גבולות חד־צדדיים | חורף 2026, 2025ב | **לא היה** | `03-investigation/07-log-in-denominator` | 10 | 4 |
+| E8 | פרמטר מתנאי; תנאי למספר נקודות קיצון; משפחה לפי זוגיות n | 2026א, 2023א | היה חלקי | `01-exponential/04-combined` | 8 | 3 |
 | E9 | מספר פתרונות של f(x)=k | 2024ב | היה מלא | `03-investigation/03-sketch` | 6 | 3 |
-| E10 | זוגיות ואי־זוגיות | חורף 2023 | היה מלא | `03-investigation/04-symmetry-and-absolute` | 13 | 3 |
-| E11 | ערך מוחלט: |f(x)|, f(|x|) | חורף 2025, 2023א | היה חלקי | `03-investigation/04-symmetry-and-absolute` | 13 | 3 |
-| E12 | הזזות, מתיחות, שיקופים | 2025א, 2024ב | היה מלא | `03-investigation/05-transformations` | 12 | 3 |
-| E13 | הופכית כפלית 1/f | 2026א, 2025ב, 2024א+ב, 2023א+ב, חורף 2023 | היה חלקי | `03-investigation/06-reciprocal` | 9 | 4 |
-| E14 | הרכבות: ln f, e^f, f² | 2026א+ב, 2025א, 2023ב | היה חלקי | `03-investigation/08-combined` | 6 | 3 |
-| E15 | גרף f, f′, f″: זיהוי, התאמה וסקיצה | כמעט כל מועד | היה חלקי | `05-derivative-graphs/01-read-derivative` | 14 | 4 |
+| E10 | זוגיות ואי־זוגיות | חורף 2023 | היה מלא | `03-investigation/04-symmetry-and-absolute` | 14 | 3 |
+| E11 | ערך מוחלט: |f(x)|, f(|x|) | חורף 2025, 2023א | היה חלקי | `03-investigation/04-symmetry-and-absolute` | 14 | 3 |
+| E12 | הזזות, מתיחות, שיקופים | 2025א, 2024ב | היה מלא | `03-investigation/05-transformations` | 13 | 3 |
+| E13 | הופכית כפלית 1/f | 2026א, 2025ב, 2024א+ב, 2023א+ב, חורף 2023 | היה חלקי | `03-investigation/06-reciprocal` | 10 | 4 |
+| E14 | הרכבות: ln f, e^f, f² | 2026א+ב, 2025א, 2023ב | היה חלקי | `03-investigation/08-combined` | 7 | 3 |
+| E15 | גרף f, f′, f″: זיהוי, התאמה וסקיצה | כמעט כל מועד | היה חלקי | `05-derivative-graphs/01-read-derivative` | 15 | 4 |
 | E16 | אינטגרלי יסוד, 1/(mx+b), פירוק שבר | כל מועד | היה מלא | `04-integrals/01-basic` | 7 | 3 |
-| E17 | ניחוש נגזרת: f′e^f, f′/f, f′fⁿ | כל מועד | היה מלא | `04-integrals/02-inner-derivative` | 9 | 3 |
-| E18 | פונקציה קדומה נתונה: הראו F′=f והשתמשו | חורף 2026, 2025ב, חורף 2023 | **לא היה** | `04-integrals/04-given-primitive` | 9 | 3 |
-| E19 | שטח: בין גרפים, מעל ומתחת לציר, פרמטר | כל מועד | היה חלקי | `04-integrals/03-area` | 9 | 3 |
-| E20 | שטח של f′ בלי חישוב; שחזור f מ־f′ | 2025א, 2024ב, חורף 2025 | היה מלא | `05-derivative-graphs/02-area-under-derivative` | 7 | 3 |
-| E21 | אינטגרל בלי חישוב: סימן, השוואה, חסם, סימטריה, הזזה | 2025א+ב, 2024א, 2023ב, חורף 2023 | **לא היה** | `04-integrals/05-without-computing` | 6 | 4 |
+| E17 | ניחוש נגזרת: f′e^f, f′/f, f′fⁿ | כל מועד | היה מלא | `04-integrals/02-inner-derivative` | 10 | 3 |
+| E18 | פונקציה קדומה נתונה: הראו F′=f והשתמשו | חורף 2026, 2025ב, חורף 2023 | **לא היה** | `04-integrals/04-given-primitive` | 10 | 3 |
+| E19 | שטח: בין גרפים, מעל ומתחת לציר, פרמטר | כל מועד | היה חלקי | `04-integrals/03-area` | 10 | 3 |
+| E20 | שטח של f′ בלי חישוב; שחזור f מ־f′ | 2025א, 2024ב, חורף 2025 | היה מלא | `05-derivative-graphs/02-area-under-derivative` | 9 | 3 |
+| E21 | אינטגרל בלי חישוב: סימן, השוואה, חסם, סימטריה, הזזה | 2025א+ב, 2024א, 2023ב, חורף 2023 | **לא היה** | `04-integrals/05-without-computing` | 7 | 4 |
 | E22 | בעיות קיצון: מלבן, מרחק, משיק ומשולש, פרמטר | מיקוד | היה מלא | `06-optimization/01-objective`<br>`06-optimization/02-distance`<br>`06-optimization/03-combined` | 22 | 9 |
 
 ## גדילה ודעיכה
@@ -171,6 +171,6 @@
 | S11 | מ־Sₙ אל aₙ | בסיס | היה מלא | `02-finite-sum/05-term-from-sum` | 17 | 3 |
 | S12 | תנאי התכנסות וסכום אינסופי | בסיס | היה מלא | `03-infinite-sum/01-convergence`<br>`03-infinite-sum/02-formula`<br>`03-infinite-sum/05-parameter` | 34 | 9 |
 | S13 | סכום הסדרה מול סכום הריבועים, וזנב הסדרה | בסיס | היה מלא | `03-infinite-sum/03-find-ratio`<br>`03-infinite-sum/04-tail` | 23 | 6 |
-| S14 | צורות חוזרות: אורכים k, שטחים k² | בסיס לשטחים במרוכבים | היה מלא | `03-infinite-sum/06-combined` | 6 | 3 |
+| S14 | צורות חוזרות: אורכים k, שטחים k² | בסיס לשטחים במרוכבים | היה מלא | `03-infinite-sum/06-combined` | 10 | 3 |
 | S15 | תת־סדרות: מקומות זוגיים, ריבועים, הופכיים, סימנים | 2023ב, חורף 2024 | היה מלא | `04-recursion-and-subsequences/01-even-odd`<br>`04-recursion-and-subsequences/02-derived-sequences` | 30 | 7 |
 | S16 | כלל נסיגה עם סדרת עזר | בסיס (571) | היה מלא | `04-recursion-and-subsequences/03-recursion` | 24 | 3 |
