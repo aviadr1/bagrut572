@@ -127,6 +127,9 @@ th { font-weight: 600; border-bottom-color: var(--control); }
    Base.astro adds .math-wide to a formula wider than its line, which then scrolls in place. */
 .katex-html { white-space: nowrap; }
 .katex.math-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding-block: .3em; scrollbar-width: thin; }
+/* Fractions hold tall transparent boxes that would catch clicks meant for the option above. A click on a formula goes to
+   the button or label around it. A .math-wide formula clips its boxes and must still scroll. Check: scripts/verify/option_clicks.py */
+:is(button, label, a, summary) .katex:not(.math-wide) { pointer-events: none; }
 .math-glue { white-space: nowrap; }
 .math-glue.is-loose { white-space: normal; }
 /* Physical sides: .katex itself is LTR, but the maqaf stands on its right and the punctuation on its left. */
