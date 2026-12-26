@@ -9,8 +9,8 @@ export const PROGRESS_VERSION = 1;
 /** Fired on window after every change in this tab. Changes from other tabs arrive through onProgressChange too. */
 export const PROGRESS_EVENT = 'bagrut572:progress';
 
-/** correct: the latest answer. won: it was right at least once. level: weight for points (0 for test questions, whose points come from the score). */
-export interface PartResult { correct: boolean; tries: number; at: number; won?: true; level?: number }
+/** correct: the latest answer. won: it was right at least once. missed: when it was last answered wrong. level: weight for points (0 for test questions, whose points come from the score). */
+export interface PartResult { correct: boolean; tries: number; at: number; won?: true; missed?: number; level?: number }
 export type ExerciseResults = Record<number, PartResult>;
 export type Results = Record<string, ExerciseResults>;
 export type ExerciseStatus = 'new' | 'started' | 'wrong' | 'solved';
@@ -45,6 +45,7 @@ function sanitize(raw: unknown): Store | null {
         tries: typeof r.tries === 'number' && r.tries >= 1 ? Math.floor(r.tries) : 1,
         at: typeof r.at === 'number' && Number.isFinite(r.at) ? r.at : 0,
         ...(r.won === true && { won: true as const }),
+        ...(typeof r.missed === 'number' && Number.isFinite(r.missed) && { missed: r.missed }),
         ...(LEVELS.includes(r.level as number) && { level: r.level as number }),
       };
     }
@@ -90,7 +91,8 @@ function put(store: Store, id: string, i: number, correct: boolean, level?: numb
   const parts = (store.results[id] ??= {}), old = parts[i], hadWon = !!old && (old.correct || !!old.won);
   // The weight is set by a right answer and never goes down, so points never go down either.
   const weight = !correct ? old?.level : hadWon ? Math.max(old!.level ?? 1, level ?? 0) : level;
-  parts[i] = { correct, tries: (old?.tries ?? 0) + 1, at: Date.now(), ...((hadWon || correct) && { won: true as const }), ...(weight !== undefined && { level: weight }) };
+  const at = Date.now(), missed = correct ? old?.missed ?? (old && !old.correct ? old.at : undefined) : at;
+  parts[i] = { correct, tries: (old?.tries ?? 0) + 1, at, ...(missed !== undefined && { missed }), ...((hadWon || correct) && { won: true as const }), ...(weight !== undefined && { level: weight }) };
 }
 /** Saves a finished test in one change: the answers to its questions and the score. */
 export function saveTest(id: string, score: number, answers: { id: string; correct: boolean }[]): void {
@@ -173,7 +175,8 @@ export function importProgress(json: string): boolean {
       const a = mine[i], b = parts[i];
       if (!a) { mine[i] = b; continue; }
       const won = a.correct || a.won || b.correct || b.won, known = [a, b].filter((r) => r.correct || r.won || r.level !== undefined).map((r) => r.level ?? 1), level = known.length ? Math.max(...known) : -1;
-      mine[i] = { ...(b.at > a.at ? b : a), ...(won && { won: true as const }), ...(level >= 0 && { level }) };
+      const missed = Math.max(...[a, b].map((r) => r.missed ?? (r.correct ? -1 : r.at)));
+      mine[i] = { ...(b.at > a.at ? b : a), ...(won && { won: true as const }), ...(missed >= 0 && { missed }), ...(level >= 0 && { level }) };
     }
   }
   for (const [id, at] of Object.entries(incoming.lessons)) store.lessons[id] = Math.max(store.lessons[id] ?? 0, at);

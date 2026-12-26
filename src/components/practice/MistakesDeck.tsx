@@ -1,19 +1,21 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EXERCISES } from '../../data/exercises';
 import { TOPICS, type TopicId } from '../../data/curriculum';
 import type { Exercise } from '../../data/types';
-import { getResults, onProgressChange, type Results } from '../../lib/progress';
-import ExerciseCard from './ExerciseCard';
+import { getResults, onProgressChange, type ExerciseResults, type Results } from '../../lib/progress';
+import ExerciseCard, { LETTERS } from './ExerciseCard';
 import './MistakesDeck.css';
 
 const MISTAKES_KEY = 'bagrut572:mistakes:v1';
 const TARGET_STREAK = 2;
 
-interface MistakeRecord {
+export interface MistakeRecord {
   streak: number;
   lastAt: number;
+  /** Parts already answered right in the current round. A round ends when every part is in. */
+  round?: number[];
 }
-type MistakesStore = Record<string, MistakeRecord>;
+export type MistakesStore = Record<string, MistakeRecord>;
 
 function readMistakesStore(): MistakesStore {
   if (typeof window === 'undefined') return {};
@@ -28,7 +30,8 @@ function readMistakesStore(): MistakesStore {
         const r = rec as Record<string, unknown>;
         const streak = typeof r.streak === 'number' && Number.isFinite(r.streak) && r.streak >= 0 ? Math.floor(r.streak) : 0;
         const lastAt = typeof r.lastAt === 'number' && Number.isFinite(r.lastAt) ? r.lastAt : 0;
-        out[id] = { streak, lastAt };
+        const round = Array.isArray(r.round) ? r.round.filter((i): i is number => Number.isInteger(i) && i >= 0) : [];
+        out[id] = { streak, lastAt, ...(round.length > 0 && { round }) };
       }
     }
     return out;
@@ -70,6 +73,67 @@ interface QueueItem {
   lastTouched: number;
 }
 
+/** When some part was last answered wrong, or null if there is no sign that it ever was. Several tries alone are not a mistake. */
+function lastMissed(parts: ExerciseResults, rec: MistakeRecord | undefined): number | null {
+  const times = Object.values(parts).flatMap((r) => (r.missed !== undefined ? [r.missed] : r.correct ? [] : [r.at]));
+  // A record exists only for exercises that were already worked on in this deck.
+  if (times.length === 0) return rec ? 0 : null;
+  return Math.max(...times);
+}
+
+/** Closed rounds count only if nothing was missed after them, for example in the regular practice. */
+const streakOf = (missed: number, rec: MistakeRecord | undefined) => (rec && rec.lastAt >= missed ? rec.streak : 0);
+
+export function sortMistakes(exercises: Exercise[], results: Results, deck: MistakesStore) {
+  const open: QueueItem[] = [];
+  let mastered = 0;
+  const counts: Partial<Record<TopicId, number>> = {};
+
+  for (const ex of exercises) {
+    const parts = results[ex.id];
+    if (!parts) continue;
+    const entries = Object.values(parts);
+    if (entries.length === 0) continue;
+
+    const missed = lastMissed(parts, deck[ex.id]);
+    if (missed === null) continue;
+
+    const hasCurrentWrong = entries.some((r) => r.correct === false);
+    const effectiveStreak = hasCurrentWrong ? 0 : streakOf(missed, deck[ex.id]);
+
+    if (effectiveStreak >= TARGET_STREAK) {
+      mastered++;
+      continue;
+    }
+
+    const lastTouched = Math.max(
+      deck[ex.id]?.lastAt ?? 0,
+      ...entries.map((r) => r.at ?? 0),
+    );
+    open.push({ exercise: ex, streak: effectiveStreak, hasCurrentWrong, lastTouched });
+    counts[ex.topic] = (counts[ex.topic] ?? 0) + 1;
+  }
+
+  // Prioritize exercises with latest wrong answer first, then streak 0 before streak 1, oldest reviewed first
+  open.sort((a, b) => {
+    if (a.hasCurrentWrong !== b.hasCurrentWrong) return a.hasCurrentWrong ? -1 : 1;
+    if (a.streak !== b.streak) return a.streak - b.streak;
+    return a.lastTouched - b.lastTouched;
+  });
+
+  return { openItems: open, masteredCount: mastered, topicCounts: counts };
+}
+
+/** The record after one answer in the deck. parts: the saved results, already with this answer. */
+export function answerInDeck(rec: MistakeRecord | undefined, parts: ExerciseResults, partCount: number, partIndex: number, correct: boolean, now: number): { rec: MistakeRecord; roundDone: boolean } {
+  const others = (rec?.round ?? []).filter((i) => i !== partIndex && i < partCount);
+  if (!correct) return { rec: { streak: 0, lastAt: now, ...(others.length > 0 && { round: others }) }, roundDone: false };
+  const streak = streakOf(lastMissed(parts, rec) ?? 0, rec);
+  const round = [...others, partIndex];
+  if (round.length < partCount) return { rec: { streak, lastAt: now, round }, roundDone: false };
+  return { rec: { streak: Math.min(TARGET_STREAK, streak + 1), lastAt: now }, roundDone: true };
+}
+
 export default function MistakesDeck() {
   const [ready, setReady] = useState(false);
   const [results, setResults] = useState<Results>({});
@@ -94,46 +158,7 @@ export default function MistakesDeck() {
     return onProgressChange(sync);
   }, []);
 
-  const { openItems, masteredCount, topicCounts } = useMemo(() => {
-    const open: QueueItem[] = [];
-    let mastered = 0;
-    const counts: Partial<Record<TopicId, number>> = {};
-
-    for (const ex of EXERCISES) {
-      const parts = results[ex.id];
-      if (!parts) continue;
-      const entries = Object.values(parts);
-      if (entries.length === 0) continue;
-
-      const hasCurrentWrong = entries.some((r) => r.correct === false);
-      const everMissed = hasCurrentWrong || entries.some((r) => r.tries > 1);
-      if (!everMissed) continue;
-
-      const savedStreak = deck[ex.id]?.streak ?? 0;
-      const effectiveStreak = hasCurrentWrong ? 0 : savedStreak;
-
-      if (!hasCurrentWrong && effectiveStreak >= TARGET_STREAK) {
-        mastered++;
-        continue;
-      }
-
-      const lastTouched = Math.max(
-        deck[ex.id]?.lastAt ?? 0,
-        ...entries.map((r) => r.at ?? 0),
-      );
-      open.push({ exercise: ex, streak: effectiveStreak, hasCurrentWrong, lastTouched });
-      counts[ex.topic] = (counts[ex.topic] ?? 0) + 1;
-    }
-
-    // Prioritize exercises with latest wrong answer first, then streak 0 before streak 1, oldest reviewed first
-    open.sort((a, b) => {
-      if (a.hasCurrentWrong !== b.hasCurrentWrong) return a.hasCurrentWrong ? -1 : 1;
-      if (a.streak !== b.streak) return a.streak - b.streak;
-      return a.lastTouched - b.lastTouched;
-    });
-
-    return { openItems: open, masteredCount: mastered, topicCounts: counts };
-  }, [results, deck]);
+  const { openItems, masteredCount, topicCounts } = useMemo(() => sortMistakes(EXERCISES, results, deck), [results, deck]);
 
   const filteredItems = useMemo(
     () => (topicFilter === 'all' ? openItems : openItems.filter((item) => item.exercise.topic === topicFilter)),
@@ -172,32 +197,20 @@ export default function MistakesDeck() {
     return filteredItems[0] ?? null;
   }, [activeId, filteredItems, passNotice]);
 
-  const handleResult = useCallback((exerciseId: string, _partIndex: number, correct: boolean) => {
+  const passed = useRef(passNotice);
+  passed.current = passNotice;
+  const handleResult = useCallback((exerciseId: string, partIndex: number, correct: boolean) => {
     const ex = EXERCISES.find((e) => e.id === exerciseId);
     if (!ex) return;
+    // The next round starts on a clean card. Sending the same right answer again is not a second solution.
+    if (correct && passed.current?.id === exerciseId) return;
 
-    const latestResults = getResults();
-    const parts = latestResults[exerciseId] ?? {};
     const store = readMistakesStore();
-    const prevStreak = store[exerciseId]?.streak ?? 0;
-
-    if (!correct) {
-      store[exerciseId] = { streak: 0, lastAt: Date.now() };
-      writeMistakesStore(store);
-      setDeck({ ...store });
-      setPassNotice(null);
-      return;
-    }
-
-    // Only advance streak once all parts of this exercise are currently solved
-    const allSolved = ex.parts.every((_, idx) => parts[idx]?.correct === true);
-    if (!allSolved) return;
-
-    const nextStreak = Math.min(TARGET_STREAK, prevStreak + 1);
-    store[exerciseId] = { streak: nextStreak, lastAt: Date.now() };
+    const { rec, roundDone } = answerInDeck(store[exerciseId], getResults()[exerciseId] ?? {}, ex.parts.length, partIndex, correct, Date.now());
+    store[exerciseId] = rec;
     writeMistakesStore(store);
     setDeck({ ...store });
-    setPassNotice({ id: exerciseId, streak: nextStreak });
+    setPassNotice(roundDone ? { id: exerciseId, streak: rec.streak } : null);
   }, []);
 
   const goNext = useCallback(() => {
@@ -233,6 +246,10 @@ export default function MistakesDeck() {
   }
 
   const activeTopics = TOPICS.filter((t) => (topicCounts[t.id] ?? 0) > 0);
+  const roundParts = currentItem ? (deck[currentItem.exercise.id]?.round ?? []) : [];
+  const partsLeft = currentItem && roundParts.length > 0
+    ? currentItem.exercise.parts.flatMap((p, i) => (roundParts.includes(i) ? [] : [p.label ?? LETTERS[i] ?? String(i + 1)]))
+    : [];
   const currentPos = currentItem ? Math.max(1, filteredItems.findIndex((i) => i.exercise.id === currentItem.exercise.id) + 1) : 0;
 
   return (
@@ -373,6 +390,12 @@ export default function MistakesDeck() {
                 ? 'נסגר! פתרתם פעמיים ברצף והטעות הועברה לרשימת הטעויות שנסגרו.'
                 : 'יפה. נשאר עוד פתרון נכון אחד כדי לסגור את הטעות.'}
             </div>
+          )}
+
+          {partsLeft.length > 0 && (
+            <p className="mistakes-round muted" role="status">
+              כדי להשלים את הפתרון הזה פתרו שוב גם את {partsLeft.length === 1 ? 'סעיף' : 'הסעיפים'} {partsLeft.join(', ')}.
+            </p>
           )}
 
           <ExerciseCard
