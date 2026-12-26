@@ -68,7 +68,7 @@ export default guided({
       widget: {
         label: 'איברי הסדרה כעמודות עד המקום שנבחר, וקו בגובה 1000', x: [0.2, 9], y: [-120, 1700], aspect: 0.62, xName: 'n', yName: '', grid: false,
         params: [{ id: 'n', label: '$n$', min: 1, max: 9, step: 1, init: 2 }],
-        draw: ({ n }) => [...bars(terms(2, 3, n), (i) => (i === n ? 'a' : 'muted')), ...line(1000, 8.8, '1000')],
+        draw: ({ n }) => [...bars(terms(2, 3, n), (i) => (i === n ? 'a' : 'muted')), ...line(1000, 8.8, '')],
         read: ({ n }) => [r`$a_{${n}}=2\cdot3^{${n - 1}}=${2 * 3 ** (n - 1)}$`],
       },
       goal: ({ n }) => n === 7, solution: { n: 7 },

@@ -46,6 +46,7 @@ with sync_playwright() as p:
     for unit in a.units:
         errors = []
         ctx = b.new_context(viewport={'width': a.width, 'height': 800}, color_scheme='dark' if a.dark else 'light', has_touch=a.width < 600)
+        ctx.add_init_script(f"localStorage.setItem('theme', '{'dark' if a.dark else 'light'}')")
         page = ctx.new_page(); page.on('console', lambda m: errors.append(m.text) if m.type == 'error' and '404' not in m.text else None); page.on('pageerror', lambda e: errors.append(str(e)))
         name = unit.replace('/', '_') + f"-{a.width}{'-dark' if a.dark else ''}{'-kb' if a.keyboard else ''}"
         i = -1

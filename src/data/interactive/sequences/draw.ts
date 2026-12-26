@@ -11,8 +11,9 @@ export const chain = (labels: string[], label: string, hi: number[] = [], step =
 });
 export const bars = (values: number[], color: (i: number) => Color = () => 'a', label?: (i: number) => string | undefined): Mark[] =>
   values.map((y, i) => ({ m: 'bar', x: i + 1, y, color: color(i + 1), label: label?.(i + 1) }));
-export const line = (y: number, to: number, text: string): Mark[] => [
-  { m: 'seg', a: [0.3, y], b: [to, y], color: 'b', dash: true }, { m: 'text', at: [0.75, y], text, color: 'b', anchor: 'start', dy: -7 },
+/** Dashed level. Leave the text empty when the axis already shows the number. */
+export const line = (y: number, to: number, text: string, x = 2): Mark[] => [
+  { m: 'seg', a: [0.3, y], b: [to, y], color: 'b', dash: true }, { m: 'text', at: [x, y], text, color: 'b', anchor: 'start', dy: -7 },
 ];
 export const terms = (a: number, q: number, n: number) => Array.from({ length: n }, (_, i) => a * q ** i);
 /** At most 3 decimals, no trailing zeros. */

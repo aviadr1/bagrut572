@@ -30,7 +30,7 @@ export default guided({
       widget: {
         label: 'הסכומים החלקיים כעמודות, וקו בגובה 2000', x: [0.2, 8.6], y: [-150, 2500], aspect: 0.62, xName: 'n', yName: '', grid: false,
         params: [{ id: 'n', label: '$n$', min: 1, max: 8, step: 1, init: 3 }],
-        draw: ({ n }) => [...bars(Array.from({ length: n }, (_, i) => Math.min(2500, 3 ** (i + 1) - 1)), (i) => (i === n ? 'a' : 'muted')), ...line(2000, 8.4, '2000')],
+        draw: ({ n }) => [...bars(Array.from({ length: n }, (_, i) => Math.min(2500, 3 ** (i + 1) - 1)), (i) => (i === n ? 'a' : 'muted')), ...line(2000, 8.4, '')],
         read: ({ n }) => [r`$S_{${n}}=\dfrac{2(3^{${n}}-1)}{2}=${3 ** n - 1}$`],
       },
       goal: ({ n }) => n === 7, solution: { n: 7 },

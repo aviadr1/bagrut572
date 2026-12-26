@@ -20,7 +20,7 @@ export default guided({
       widget: {
         label: 'שלושת האיברים הראשונים כעמודות, וקו מסומן בגובה 9', x: [0.3, 3.8], y: [-1.5, 18], aspect: 0.6, xName: 'n', yName: '', grid: false,
         params: [{ id: 'q', label: '$q$', min: 0.25, max: 2, step: 0.25, init: 1 }],
-        draw: ({ q }) => [...line(9, 3.6, '9'), ...bars(terms(4, q, 3), (i) => (i === 3 ? 'a' : 'muted'), (i) => `a_${i}`)],
+        draw: ({ q }) => [...line(9, 3.6, '9', 0.75), ...bars(terms(4, q, 3), (i) => (i === 3 ? 'a' : 'muted'), (i) => `a_${i}`)],
         read: ({ q }) => [r`$4,\ ${f(4 * q)},\ ${f(4 * q * q)}$`],
       },
       goal: ({ q }) => q === 1.5, solution: { q: 1.5 },

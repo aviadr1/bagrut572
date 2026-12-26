@@ -90,3 +90,76 @@ money = R(0)
 for _ in range(3): money = (money + 500) * R(104, 100)
 assert round(float(money)) == 1623 and [float(500 * R(104, 100)**k) for k in (1, 2, 3)] == [520, 540.8, 562.432]
 print('lesson 2 ok')
+
+def inf(a, r): assert abs(r) < 1, r; return R(a) / (1 - R(r))
+def alg(lhs, rhs=0): return sorted(solve(lhs - rhs, x))
+# --- 03-infinite-sum/01-convergence
+assert 2.5e-5 < 0.9**100 < 3e-5 and [k for k in range(1, 99) if 0.9**k < 0.1][0] == 22
+assert R(-6, 18) == R(2, -6) == R(-1, 3) and R(22, 20) == R(242, 220) == R(11, 10) and alg(2 * x**2 + 3 * x - 2) == [-2, R(1, 2)]
+assert [float(v) for v in geo(1, R(-6, 5), 4)] == [1, -1.2, 1.44, -1.728]
+# --- 03/02-formula
+assert inf(R(1, 2), R(1, 2)) == 1 and inf(6, R(1, 2)) == 12
+assert [k for k in range(1, 20) if 12 - S(6, R(1, 2), k) < R(1, 10)][0] == 7 and 12 - S(6, R(1, 2), 6) == R(3, 16)
+assert inf(10, R(-1, 5)) == R(25, 3) and inf(10, R(1, 5)) == R(25, 2) and [S(10, R(-1, 5), k) for k in (2, 3)] == [8, R(42, 5)]
+assert inf(R(27, 100), R(1, 100)) == R(3, 11) and R(1, 1 - 3) == R(-1, 2)
+# --- 03/03-find-ratio
+assert alg(25 * (1 - x) * x, 4) == [R(1, 5), R(4, 5)]
+for r, a in ((R(1, 5), 20), (R(4, 5), 5)): assert inf(a, r) == 25 and a * r == 4
+assert max(25 * (1 - R(k, 10)) * R(k, 10) for k in range(1, 10)) == R(25, 4) and inf(1, R(1, 4)) == R(4, 3)
+assert alg((6 * (1 - x))**2 / (1 - x**2), 12) == [R(1, 2)] and inf(3, R(1, 2)) == 6 and inf(9, R(1, 4)) == 12
+# --- 03/04-tail
+assert inf(R(1, 2), R(1, 2)) == 1 and alg(3 * x / (1 - x), 1) == [R(1, 4)] and inf(R(3, 4), R(3, 4)) == 3
+s = geo(48, R(1, 4), 4); assert [inf(v, R(1, 4)) for v in s] == [64, 16, 4, 1] and s[2] == 3
+assert [k for k in range(1, 20) if 20 - S(10, R(1, 2), k) < R(1, 10)][0] == 8 and inf(10, R(1, 2)) == 20
+# --- 03/05-parameter
+def ok(f): return [k for k in range(-40, 41) if (v := f(R(k, 4))) is not None and abs(v) < 1]
+span = lambda t: [k for k in range(-40, 41) if t(R(k, 4))]
+assert ok(lambda t: (t - 2) / 3) == span(lambda t: -1 < t < 5) and max(k for k in range(-9, 9) if abs(R(k - 2, 3)) < 1) == 4
+eq(1 / (1 - (x - 2) / 3), 3 / (5 - x), 'S(x)'); assert alg(3 / (5 - x), 6) == [R(9, 2)]
+assert ok(lambda t: 3 / t if t else None) == span(lambda t: t > 3 or t < -3)
+assert ok(lambda t: t / 2) == span(lambda t: -2 < t < 2) and ok(lambda t: 2 * t) == span(lambda t: -R(1, 2) < t < R(1, 2))
+assert ok(lambda t: 2 / t if t else None) == span(lambda t: t > 2 or t < -2) and ok(lambda t: t - 3) == span(lambda t: 2 < t < 4)
+# --- 03/06-combined
+P = [(R(-6), R(0)), (R(6), R(0)), (R(0), 6 * sqrt(3))]
+area = lambda t: abs((t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[2][0] - t[0][0]) * (t[1][1] - t[0][1])) / 2
+side = lambda t: sqrt((t[1][0] - t[0][0])**2 + (t[1][1] - t[0][1])**2)
+M = [tuple((P[i][k] + P[(i + 1) % 3][k]) / 2 for k in (0, 1)) for i in range(3)]
+assert side(P) == 12 and simplify(side(M)) == 6 and simplify(area(M) / area(P)) == R(1, 4) and area(P) == 36 * sqrt(3)
+assert inf(36, R(1, 2)) == 72 and inf(12, R(1, 2)) == 24 and inf(36, R(1, 4)) == 48 and R(8, 10)**2 == R(64, 100)
+assert alg(18 * (1 - x) * (1 + x), 16) == [R(-1, 3), R(1, 3)]
+for a, r in ((12, R(1, 3)), (24, R(-1, 3))): assert inf(a, r) == 18 and a + a * r == 16
+print('lesson 3 ok')
+
+# --- 04-recursion-and-subsequences/01-even-odd
+s = geo(1, 3, 6); assert R(sum(s[1::2]), sum(s[::2])) == 3
+s = geo(1, 2, 6); assert (sum(s[::2]), sum(s[1::2])) == (21, 42)
+s = geo(5, 2, 8); assert (sum(s[1::2]), sum(s[::2]), sum(s)) == (850, 425, 1275) and S(10, 4, 8) == 218450 and S(10, 2, 4) == 150
+assert inf(R(80, 3), R(1, 3)) == 40 and inf(R(80, 9), R(1, 9)) == 10
+s = geo(3, 2, 7); assert sum(s[::2]) == s[0] + 2 * sum(s[1::2])
+# --- 04/02-derived-sequences
+inv = [R(1, v) for v in geo(2, 3, 4)]; assert all(b / a == R(1, 3) for a, b in zip(inv, inv[1:]))
+s = geo(R(2), -3, 5)
+for t, want in ((lambda k, v: v * v, 9), (lambda k, v: 1 / v, R(-1, 3)), (lambda k, v: (-1)**k * v, 3), (lambda k, v: 5 * v, -3)):
+    b = [t(k, v) for k, v in enumerate(s)]; assert all(j / i == want for i, j in zip(b, b[1:]))
+assert inf(36, R(1, 9)) == R(81, 2) and inf(6, R(1, 3)) == 9 and inf(36, R(1, 3)) == 54 and inf(6, R(1, 9)) == R(27, 4)
+assert inf(8, R(3, 5)) == 20 and inf(8, R(-3, 5)) == 5 and alg((1 + x) / (1 - x), 4) == [R(3, 5)]
+assert 1 + R(1, 3) + R(1, 9) == R(13, 9)
+# --- 04/03-recursion
+def rec(a, f, k):
+    s = [R(a)]
+    while len(s) < k: s.append(f(s[-1]))
+    return s
+s = rec(1, lambda a: 2 * a + 3, 7); assert s == [1, 5, 13, 29, 61, 125, 253] and [v + 3 for v in s] == geo(4, 2, 7) and sum(s[:5]) == 109 and S(4, 2, 5) == 124
+assert [c for c in range(8) if R(5 + c, 1 + c) == R(13 + c, 5 + c) == R(29 + c, 13 + c)] == [3] and alg(2 * x + 3, x) == [-3] and alg(4 * x - 9, x) == [3]
+for c in range(8):  # the reactions: ratios fall for c<3, rise for c>3
+    a, b, d = R(5 + c, 1 + c), R(13 + c, 5 + c), R(29 + c, 13 + c); assert (a > b > d) if c < 3 else (a < b < d) if c > 3 else a == d
+assert [v - 3 for v in rec(6, lambda a: 4 * a - 9, 5)] == geo(3, 4, 5)
+# --- 04/04-combined
+lake = lambda a: R(3, 2) * a - 100
+s = rec(280, lake, 9); assert s[1] == 320 and s[2] == 380 and s == [200 + 80 * R(3, 2)**k for k in range(9)]
+assert [i + 1 for i, v in enumerate(s) if v > 1000][0] == 7 and round(s[5]) in (807, 808) and alg(R(3, 2) * x - 100, x) == [200]
+assert R(3, 2)**5 < 10 < R(3, 2)**6 and rec(150, lake, 3) == [150, 125, R(175, 2)] and rec(100, lake, 2)[1] == 50
+s = [R(7)]
+for k in range(1, 8): s.append(2 * R(9)**k / s[-1])
+assert all(s[k + 2] / s[k] == 9 for k in range(6)) and s[1] / s[0] != s[2] / s[1]
+print('lesson 4 ok')

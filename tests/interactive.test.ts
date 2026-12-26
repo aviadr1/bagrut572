@@ -20,6 +20,7 @@ function textProblems(t: string): string[] {
   const rest = t.replace(MATH, '');
   if (rest.includes('$')) out.push(`unbalanced $: ${t}`);
   if (/\\[a-z]|\\u05/i.test(rest)) out.push(`LaTeX outside $...$: ${t}`);
+  if (/\*\*[^*]*@[^*]*\*\*/.test(t.replace(MATH, '@').replace(/\*\*[^*@]+\*\*/g, ''))) out.push(`a formula inside bold is not rendered: ${t}`);
   if (/NaN|undefined|Infinity/.test(t)) out.push(`bad value: ${t}`);
   return out;
 }
