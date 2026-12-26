@@ -27,7 +27,7 @@
 .toc-inline ol { padding-bottom: 1rem; }
 
 /* ---------- prose ---------- */
-.prose { font-size: 1.1875rem; line-height: 1.8; }
+.prose { font-size: 1.1875rem; line-height: 1.9; }
 .prose > h2 { margin: 3.25rem 0 1rem; }
 .prose > h3 { margin: 2.25rem 0 .6rem; }
 .prose > h2:first-child { margin-top: 0; }
@@ -71,7 +71,7 @@
 .reveal { margin-block: 1.25rem; border: 1px solid var(--control); border-radius: var(--radius); background: var(--bg); }
 .reveal > summary { padding: .65rem 1.1rem; cursor: pointer; font-weight: 600; color: var(--accent); border-radius: inherit; }
 .reveal > summary:hover { background: var(--surface-2); }
-.reveal-body { padding: .5rem 1.1rem 1.1rem; }
+.reveal-body { padding: .6rem 1.2rem 1.2rem; line-height: 1.85; }
 
 /* ---------- after the text ---------- */
 .lesson-section { margin-top: 3.5rem; }

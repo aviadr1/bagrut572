@@ -21,7 +21,8 @@
 .ex-feedback.is-near { border-color: var(--warn); color: var(--warn); }
 .ex-feedback.is-wrong { border-color: var(--bad); color: var(--bad); }
 .ex-options { border: 0; padding: 0; margin: 0 0 .75rem; display: grid; gap: .4rem; }
-.ex-options label { display: flex; gap: .6rem; align-items: baseline; padding: .55rem .75rem; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+.ex-options label { display: flex; gap: .6rem; align-items: baseline; padding: .65rem .85rem; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+.ex-options .katex { font-size: 1.22em; background: none; }
 .ex-options label.is-picked { border-color: var(--accent); }
 .ex-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .5rem; }
 .ex-hints, .ex-solution { margin-block: .75rem; padding: .75rem 1rem; background: var(--bg); border-radius: var(--radius); }

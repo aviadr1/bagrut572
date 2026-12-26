@@ -99,9 +99,39 @@ th { font-weight: 600; border-bottom-color: var(--control); }
 .muted { color: var(--muted); }
 
 /* ---------- math ---------- */
-.katex { direction: ltr; unicode-bidi: isolate; font-size: 1.12em; line-height: 1.2; text-align: start; }
-.katex-display { direction: ltr; overflow-x: auto; overflow-y: hidden; margin-block: 1.1em; padding-block: .35em; scrollbar-width: thin; }
-.katex-display > .katex { font-size: 1.22em; }
+.katex {
+  direction: ltr; unicode-bidi: isolate;
+  font-size: 1.18em; line-height: 1.2; text-align: start;
+  -webkit-font-smoothing: antialiased;
+}
+/* Gentle tint and breathing room around inline math so Hebrew prose and LTR formulas never fuse visually. */
+:is(.prose, .block, .gl, .exercise, .summary, .note) .katex {
+  padding: .04em .18em;
+  margin-inline: .08em;
+  border-radius: var(--radius-s);
+  background: color-mix(in srgb, var(--fg) 5.5%, transparent);
+}
+:is(.prose, .block, .gl, .exercise, .summary, .note) .katex-display > .katex {
+  display: block; padding: 0; margin: 0; background: none; border-radius: 0;
+}
+.katex-display {
+  direction: ltr; overflow-x: auto; overflow-y: hidden;
+  margin-block: 1.45em; padding: .95rem 1.35rem;
+  background: color-mix(in srgb, var(--surface) 80%, var(--bg));
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--topic, var(--accent));
+  border-radius: var(--radius);
+  scrollbar-width: thin;
+}
+.katex-display > .katex { font-size: 1.34em; line-height: 1.45; }
+:is(.card, .block-example, .gl, .gl-derive) .katex-display { background: var(--bg); }
+.reveal .katex-display { background: var(--surface); }
+.sim .katex { background: none; padding: 0; margin: 0; }
+.sim .katex-display { background: none; border: 0; padding: .35em 0; margin-block: .6em; }
+@media (max-width: 40rem) {
+  .katex-display { padding: .75rem .9rem; }
+  .katex-display > .katex { font-size: 1.2em; }
+}
 
 /* An inline formula never breaks in the middle: in RTL text the halves would read in the wrong order.
    Base.astro adds .math-wide to a formula wider than its line, which then scrolls in place. */
@@ -109,7 +139,8 @@ th { font-weight: 600; border-bottom-color: var(--control); }
 .katex.math-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding-block: .3em; scrollbar-width: thin; }
 .math-glue { white-space: nowrap; }
 .math-glue.is-loose { white-space: normal; }
-.math-glue.has-maqaf > .katex { margin-inline-start: .14em; }
+.math-glue.has-maqaf > .katex { margin-inline-start: .28em; }
+.math-glue.has-after > .katex { margin-inline-end: .04em; }
 
 /* Wide formulas and tables: Base.astro first shrinks a formula to 80%, then marks the sides where content is hidden. */
 .hides-left, .hides-right { --l: 0px; --r: 0px; mask-image: linear-gradient(to right, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent); }
@@ -251,6 +282,7 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); width
   main.wrap { padding: 0; max-width: none; }
   a { color: inherit; text-decoration: none; }
   h2, h3, h4, .block-title { break-after: avoid; }
+  .katex, .katex-display { background: none !important; border: 0 !important; padding: 0 !important; }
 }
 
 /* Choose a topic first: a grid of plates. Each button has data-topic (its colour) and aria-pressed. */

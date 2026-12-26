@@ -55,8 +55,10 @@
 .gl-keys .btn { min-width: 2.75rem; padding-inline: .5rem; }
 .gl-preview { min-height: 2em; overflow-x: auto; overflow-y: hidden; }
 
-.gl-derive { background: var(--bg); border-radius: var(--radius); padding: .75rem 1rem; margin-bottom: .75rem; display: grid; gap: .3rem; }
+.gl-derive { background: var(--bg); border: 1px solid var(--line); border-inline-start: 4px solid var(--topic, var(--accent)); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: .85rem; display: grid; gap: .55rem; }
 .gl-derive > div { overflow-x: auto; overflow-y: hidden; padding-block: .25rem; }
+.gl-derive .katex { font-size: 1.24em; background: none; padding-inline: 0; margin-inline: 0; }
+.gl-option .katex, .gl-left .katex, .gl-slot .katex { font-size: 1.22em; background: none; }
 .gl .katex [style*='color:green'] { color: var(--good) !important; }
 .gl .katex [style*='color:orange'] { color: var(--accent-2) !important; border-color: var(--accent-2) !important; }
 
