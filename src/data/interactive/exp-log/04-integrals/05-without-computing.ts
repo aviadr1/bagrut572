@@ -55,7 +55,7 @@ export default guided({
     },
     {
       kind: 'choice', title: 'מי גדול יותר?',
-      text: r`$A=\displaystyle\int_1^2e^{-x}dx$ ו־$B=\displaystyle\int_1^2e^{-x^2}dx$.`,
+      text: r`$A=\displaystyle\int_1^2e^{-x}dx,\qquad B=\displaystyle\int_1^2e^{-x^2}dx$`,
       options: [
         { text: r`$A>B$`, ok: true, say: r`כש־$x>1$ מתקיים $x^2>x$, ולכן $-x^2\lt-x$.` },
         { text: r`$A\lt B$`, say: r`$x^2$ אכן גדול יותר, אבל לפניו מינוס. מה קורה ל־$e^{-4}$ לעומת $e^{-2}$?` },
