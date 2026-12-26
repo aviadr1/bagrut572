@@ -138,3 +138,48 @@ X = V(4, 0, 0) + t * V(-4, 4, 6); assert solve(dot(V(3, 3, -4), X)) == [R(1, 2)]
 assert ln(M_) == ln(N_) == 5 and dot(M_, N_) == 9 and dot(C1, N_ - M_) == 0; eq(ln(M_.cross(N_)), 4 * sqrt(34)); eq(ln(C1) * ln(N_ - M_) / 2, 4 * sqrt(34)); assert abs(N(4 * sqrt(34)) - 23.3) < .05
 eq(dot(V(3, 3, -4), V(4, 4, 3)), 12)
 print('03-lines-and-planes ok')
+
+# ---------- 04-relations-and-angles
+def close(a, b, tol=.06): assert abs(float(N(a)) - b) < tol, (N(a), b)
+def lineangle(a, b): return acos(abs(dot(a, b)) / ln(a) / ln(b)) * 180 / pi
+def common(a, b, *p): return solve(list(a - b), p, dict=True)
+# 01
+eq(V(-4, 2, -2), -2 * V(2, -1, 1)); eq(V(1, 2, 3) + 2 * V(2, -1, 1), V(5, 0, 5))
+l1, l2 = V(2, 0, 1) + t * V(1, 1, 2), V(5, 1, 8) + s * V(1, -1, 3); assert common(l1, l2, t, s) == [{t: 2, s: -1}]; eq(l1.subs(t, 2), V(4, 2, 5))
+assert common(l1, l2 + V(0, 0, 1), t, s) == [] and common(l1[:, :2], l2[:, :2], t, s) == [{t: 2, s: -1}]
+assert common(V(4 - 4 * t, 4 * t, 0), V(4 * s, 4 * s, 3), t, s) == []
+# 02
+plane((1, 2, 2, -2), V(-1, R(5, 2), -1), V(4, 0, -1), V(1, R(-5, 2), 3), V(-4, 0, 3), V(0, 0, 1)); assert solve(dot(V(2, 0, k), V(1, 2, 2))) == [-1] and dot(V(1, 2, 2), V(0, 0, 3)) != 2; assert simplify(solve(dot(V(2 * t, 0, 3 + k * t), V(1, 2, 2)) - 2, t)[0] + 2 / (1 + k)) == 0
+X = V(1 + 2 * t, 2 - t, t); assert solve(sum(X) - 7) == [2]; eq(X.subs(t, 2), V(5, 0, 2)); eq(dot(V(1, -2, 1), V(3, 2, 1)), 0)
+X = V(1, m, 2) + t * V(k, 1, -1); from sympy import Poly
+assert solve(Poly(X.dot(V(2, 1, 3)) - 9, t).coeffs(), [k, m]) in ({k: 1, m: 1}, [{k: 1, m: 1}], [(1, 1)])
+dirs((1, 1, 1, 0), V(1, 1, -2)); plane((1, 1, 1, -4), V(3, 1, 0))
+# 03
+eq(2 * V(1, 2, -2), V(2, 4, -4)); eq(2 * V(0, 1, -2), V(0, 2, -4)); eq(dot(V(0, 1, -2), V(0, 2, 1)), 0); assert dot(V(0, 1, -2), V(0, 1, 2)) != 0 and not par(V(0, 1, -2), V(0, 1, 2))
+for co in [(1, 1, -1, -3), (1, -1, 3, -1)]: plane(co, V(2, 1, 0)); dirs(co, V(-1, 2, 1))
+eq(-3 * V(2, -3, 1), V(-6, 9, -3)); assert 4 * -3 == -12
+for co in [(1, 1, 1, -2), (2, 1, -1, -1)]: plane(co, V(-1, 3, 0)); dirs(co, V(2, -3, 1))
+# 04
+a, b_ = V(1, 2, 2), V(2, -2, -1); assert dot(a, b_) == -4 and ln(a) == ln(b_) == 3; close(lineangle(a, b_), 63.6); close(angle(a, b_), 116.4); close(90 - lineangle(a, b_), 26.4)
+a, b_ = V(2, 2, 1), V(2, 0, -1); eq(dot(a, b_), 3); eq(ln(a) * ln(b_), 3 * sqrt(5)); close(lineangle(a, b_), 63.4)
+eq(angle(V(1, 1, 0), V(-1, 0, 1)), 120); eq(lineangle(V(1, 1, 0), V(-1, 0, 1)), 60)
+# 05
+eq(90 - lineangle(V(2, 1, -2), V(1, 1, 0)), 45); a, b_ = V(1, 2, 2), V(2, 1, 2); eq(dot(a, b_), 8); close(90 - lineangle(a, b_), 62.7); close(lineangle(a, b_), 27.3)
+a = V(3, 4, 12); eq(ln(a), 13); close(90 - lineangle(a, V(0, 0, 1)), 67.4); close(90 - lineangle(a, V(0, 1, 0)), 17.9); from sympy import atan
+close(atan(R(12, 5)) * 180 / pi, 67.4)
+# 06
+B, C, S = V(2, 0, 0), V(0, 2, 0), V(0, 0, sqrt(6)); plane((sqrt(6), sqrt(6), 2, -2 * sqrt(6)), B, C, S); n1 = V(sqrt(6), sqrt(6), 2); eq(ln(n1), 4); eq(lineangle(n1, V(0, 0, 1)), 60)
+X = on(B, C, k); eq(X.dot(C - B), 8 * k - 4); vals = {j: float(N(atan(sqrt(6) / ln(X.subs(k, R(j, 10)))))) for j in range(11)}; assert max(vals, key=vals.get) == 5; close(vals[5] * 180 / 3.14159265, 60)
+close(lineangle(V(2, -1, 2), V(1, 2, 2)), 63.6); close(atan(3 / (3 * sqrt(2))) * 180 / pi, 35.3)
+A_, B, C, S = V(-1, -1, 0), V(1, -1, 0), V(1, 1, 0), V(0, 0, 1); dirs((0, -1, 1, 0), B - A_, S - A_); dirs((1, 0, 1, 0), C - B, S - B); eq(lineangle(V(0, -1, 1), V(1, 0, 1)), 60); eq(lineangle(V(1, 0, 1), V(0, 0, 1)), 45)
+SB = S - B; perp = lambda w_: w_ - SB * dot(w_, SB) / dot(SB, SB); eq(angle(perp(A_ - B), perp(C - B)), 120, 'inside')
+# 07
+h = symbols('h', positive=True); eq(V(-2, 4, h).dot(V(2, 2, -h)), 4 - h**2); assert solve(4 - h**2) == [2]
+eq(V(2, 0, h).dot(V(0, 2, h)), h**2); assert solve(h**2 - R(4, 5) * (4 + h**2)) == [4]; assert solve(h / sqrt(8 + h**2) - 1 / sqrt(2)) == [2 * sqrt(2)]
+for k_ in (0, -4): eq(lineangle(V(1, 1, 0), V(k_, 1, 1)), 60)
+assert set(solve(4 * (k + 1)**2 - 2 * (k**2 + 2))) == {0, -4}
+# 08
+A_, B, C, D, S = O, V(2, 0, 0), V(2, 2, 0), V(0, 2, 0), V(0, 0, 2); M_ = (S + B) / 2; NN = V(0, 0, 1); eq(M_, V(1, 0, 1)); CM, SD = M_ - C, D - S; eq(CM, V(-1, -2, 1)); eq(SD, V(0, 2, -2))
+assert common(C + t * CM, S + s * SD, t, s) == [] and common((C + t * CM)[:, :2], (S + s * SD)[:, :2], t, s) == [{t: 2, s: -1}]; eq((S - SD)[2], 4)
+eq(lineangle(CM, SD), 30); plane((0, 1, 2, -2), C, D, M_, NN); close(lineangle(V(0, 1, 2), V(0, 0, 1)), 26.6); close(atan(R(1, 2)) * 180 / pi, 26.6); assert par(NN - M_, D - C) and dot(D - C, NN - D) == 0
+print('04-relations-and-angles ok')
