@@ -416,5 +416,50 @@ Ms = [((10 + X) / R(2), Yv / R(2)) for X, Yv in ((6, 0), (-6, 0), (0, 6))]; C = 
 c.ok("ladder", expand((R(3, 2) * x)**2 + (3 * y)**2 - 36 - 36 * ell(16, 4)) == 0 and abs(math.hypot(math.sqrt(18) / 2, math.sqrt(18) / 2) - 3) < 1e-12)
 c.ok("right angle", R(3, 4 - 1) * R(3, 4 - 7) == -1 and area((0, 0), (6, 0), (2, 4)) == 12 and expand(circ(3, 0, 9) - (x**2 - 6 * x + y**2)) == 0)
 c.ok("combined locus", D((1, 0), (-4, 0)) - D((1, 0), (4, 0)) == 2 and solve(k**2 + 64 - (k + 2)**2, k) == [15] and (2 * R(5, 2) - 4)**2 == 1)
+# 136-142 exam-style questions. Points come from intersecting the given curves; claims "for every m / P" are tested on several values
+eL = lambda p_, q_: x**2 / sp.sympify(p_) + y**2 / sp.sympify(q_) - 1; hY = lambda p_, q_: eL(p_, -sp.sympify(q_))
+K = 5; E_ = lambda kk: eL(4 * kk**2, kk**2); xB = only([v for v in solve(E_(1).subs(y, x + 2), x) if v != -2]); B = (xB, xB + 2); C = (xB, -B[1]); A = (-2, 0)
+c.choice(136, 0, [B == (R(u, 5), R(v, 5)) for u, v in ((-4, 6), (-2, 8), (-6, 4), (-8, 2))])
+c.choice(136, 1, [all(expand(e).subs({x: v[0], y: v[1]}) == 0 for v in (A, B, C)) for e in (circ(-R(4, 5), 0, R(36, 25)), circ(-R(6, 5), 0, R(16, 25)), circ(R(6, 5), 0, R(16, 25)), circ(-R(6, 5), 0, R(4, 5)))])
+cc = Circle(Pt(*A), Pt(*B), Pt(*C)); tl = sqrt(cc.center.distance(Pt(2, 0))**2 - cc.radius**2); K = sp.simplify(4 * sqrt(15) / tl); c.num(136, None, None, K, 2 * (K * cc.radius) * 4 * sqrt(15) / 2)
+gap = float(abs(-foci_ellipse(4 * K**2, K**2) - K * cc.center.x) - K * cc.radius); c.choice(136, 4, [gap < 0, gap == 0, gap > 0])
+def ext(v, a2, b2):
+    """Q on the ray F1P with PQ = PF2."""
+    cf = math.sqrt(a2 - b2); r1, r2 = math.hypot(v[0] + cf, v[1]), math.hypot(v[0] - cf, v[1]); return (v[0] + (v[0] + cf) * r2 / r1, v[1] * (1 + r2 / r1))
+Qs = [ext((7 * math.cos(v), math.sqrt(24) * math.sin(v)), 49, 24) for v in (.2, 1, 2, 3, 4.4, 5.5)]
+c.choice(137, 0, [all(abs(math.hypot(q[0] - u, q[1]) - r_) < 1e-9 for q in Qs) for u, r_ in ((5, 14), (-5, 7), (0, 14), (-5, 14))])
+P = (R(7, 5), R(24, 5)); assert eL(49, 24).subs({x: P[0], y: P[1]}) == 0; r1, r2 = D(P, (-5, 0)), D(P, (5, 0)); Q = tuple(P[i] + (P[i] - (-5, 0)[i]) * r2 / r1 for i in (0, 1)); N = ((5 + Q[0]) / 2, Q[1] / 2)
+c.num(137, None, r1, Q[0], D(N, (0, 0))); c.open(137, 4, D(P, Q) == r2, solve(eL(49, 24).subs(y, P[1] + (N[1] - P[1]) / (N[0] - P[0]) * (x - P[0])), x) == [P[0]])
+b2 = symbols("b2", positive=True); b0 = only(solve(eL(3 * b2, b2).subs({x: 3, y: 1}), b2)); G = eL(3 * b0, b0)
+def right_at_O(mm):
+    X1 = max(solve(G.subs(y, mm * x), x)); X2 = min(solve(G.subs(y, -x / mm), x)); return (X1, mm * X1), (X2, -X2 / mm)
+ms = [R(1, 3), R(1, 2), 1, 2, 5]; prs = [right_at_O(v) for v in ms]; hs = {sp.nsimplify(sp.simplify(Line(Pt(*a_), Pt(*b_)).distance(Pt(0, 0)))**2) for a_, b_ in prs}; assert hs == {3}, hs
+c.num(138, 3 * b0, None, sqrt(only(hs))); c.choice(138, 1, [all(sp.simplify(D(a_, (0, 0))**2 - f_(v**2)) == 0 for v, (a_, _) in zip(ms, prs)) for f_ in (lambda w: 12 * (1 + w) / (3 + w), lambda w: 12 * (1 + w) / (1 + 3 * w), lambda w: 12 / (1 + 3 * w), lambda w: 4 * (1 + w) / (1 + 3 * w))])
+S_m = lambda v: area((0, 0), *right_at_O(v)); iso = [v for v, (a_, b_) in zip(ms, prs) if D(a_, (0, 0)) == D(b_, (0, 0))]; assert iso == [1]; c.num(138, None, None, None, S_m(1))
+w_ = symbols("w_", positive=True); c.open(138, 4, all(S_m(v) >= 3 for v in ms), sp.factor(12**2 * (1 + w_)**2 - 36 * (1 + 3 * w_) * (w_ + 3)) == 36 * (w_ - 1)**2)
+# 139: right angle placed at the origin, legs 4 and 3; F2 on the leg AB is found from equal sums of distances at A and at B
+s2 = only(solve(4 + s - (5 + 3 - s), s)); a1 = (4 + s2) / 2; c1 = sqrt(16 + s2**2) / 2; c.choice(139, 0, [a1 == v for v in (3, 6, R(7, 2), 4)]); c.choice(139, 2, [a1**2 == u and a1**2 - c1**2 == v for u, v in ((9, 5), (36, 16), (9, 4), (9, 8))])
+K = sqrt(54 / R(4 * 3, 2)); G = eL(9 * K**2, 4 * K**2); cf = c1 * K; cand = []
+for mm in (2, -2):
+    p1, p2 = [(v, mm * (v - cf)) for v in solve(G.subs(y, mm * (x - cf)), x)]; A, B = (p1, p2) if p1[1] > 0 else (p2, p1)
+    if sp.simplify((A[0] + cf) * (B[0] - A[0]) + A[1] * (B[1] - A[1])) == 0: cand.append((A, B, sp.simplify(-mm * cf)))
+A, B, n0 = only(cand); assert sp.simplify(D(A, (-cf, 0)) - 4 * K) == 0 and sp.simplify(D(A, B) - 3 * K) == 0 and sp.simplify(area(A, B, (-cf, 0))) == 54
+c.num(139, None, sp.simplify(D(A, (cf, 0)) / D(B, (cf, 0))), None, K, n0)
+b0 = only(solve(eL(36, b2).subs({x: R(18, 5), y: R(16, 5)}), b2)); G = eL(36, b0); Ps = [(v, sqrt(b0 * (1 - v**2 / 36))) for v in (R(1, 2), R(1), R(18, 5), R(5))]
+KL = [(6 * v[1] / (v[0] + 6), 6 * v[1] / (6 - v[0])) for v in Ps]; assert KL[2] == (2, 8)
+assert all(float(area((-6, 0), v, (0, k_)) + area((6, 0), v, (0, l_))) < 1e-9 for v, (k_, l_) in zip(Ps, KL))
+c.open(140, 2, all(sp.simplify(k_ * l_) == 16 for k_, l_ in KL)); r_ = symbols("r_", positive=True)
+touch = [solve([k**2 + (k_ - r_)**2 - r_**2, k**2 + (l_ - r_)**2 - r_**2], [k, r_], dict=True) for k_, l_ in KL]; touch = [only([q for q in t_ if q[k] > 0]) for t_ in touch]
+c.num(140, b0, only({sp.simplify(v[1]**2 / (v[0]**2 - 36)) for v in Ps}), None, touch[2][r_], only({sp.simplify(t_[k]) for t_ in touch}))
+asy = lambda e, sl: sp.limit(sqrt(solve(e, y**2)[0]) / x, x, sp.oo) == sl; opts = [hY(9, 4), hY(9, 36), hY(9, 18), hY(36, 9)]
+c.choice(141, 0, [e.subs({x: 3, y: 0}) == 0 and asy(e, 2) for e in opts]); yP = lambda v: max(solve(opts[1].subs(x, v), y)); c.open(141, 2, all(sp.simplify((2 * v - yP(v)) * (yP(v) + 2 * v)) == 36 for v in (4, 5, 7, 11)))
+cc = Circle(Pt(0, 0), Pt(5, 10), Pt(5, -10)); K = 25 / cc.radius; M, Q = cc.center * K, Pt(5, 10) * K; S0 = Line(Q, M).perpendicular_line(Q).intersection(Line(Pt(0, 0), Pt(0, 1)))[0]; c.num(141, None, (yP(5) + 10) / (10 - yP(5)), None, K, S0.distance(Q))
+a2 = R(4, 2)**2; b0 = only(solve(sqrt(b2) / sqrt(a2) - 3, b2)); G = hY(a2, b0); assert asy(G, 3)
+def on_line(mm):
+    b_, a_ = sorted(solve(G.subs(y, x + mm), x)); return a_, b_, only(solve(3 * x - x - mm, x)), only(solve(-3 * x - x - mm, x))
+ms = [R(1, 2), 1, 2, 3, 10]; L4 = [on_line(v) for v in ms]; assert all(q[0] > 0 > q[1] for q in L4)
+c.num(142, b0, only({sp.simplify(((q[0] + q[1]) / 2 + v) / ((q[0] + q[1]) / 2)) for v, q in zip(ms, L4)})); c.open(142, 2, all(sp.simplify(abs(q[0] - q[2]) - abs(q[1] - q[3])) == 0 for q in L4))
+third = [v for v, q in zip(ms, L4) if sp.simplify(q[0] - q[1] - 3 * (q[2] - q[3])) == 0]; q = on_line(symbols("mp", positive=True)); mp = symbols("mp", positive=True); m0 = only(solve(q[0] - q[1] - 3 * (q[2] - q[3]), mp)); assert third == [m0]
+a_, b_, *_r = on_line(m0); c.num(142, None, None, None, m0, area((0, 0), (a_, a_ + m0), (b_, b_ + m0)))
 # next lesson
 c.done()
