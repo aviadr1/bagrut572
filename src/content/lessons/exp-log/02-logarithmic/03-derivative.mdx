@@ -1,0 +1,70 @@
+---
+title: גזירת לוגריתם
+summary: נגזרת של לוגריתם בכל בסיס, פירוק לפני גזירה, ומשיקים
+minutes: 7
+level: 2
+technique: נגזרת הפנימית חלקי הפנימית
+goals: ["לגזור לוגריתם עם פונקציה פנימית", "לפשט לפני שגוזרים"]
+---
+import Theorem from '../../../../../components/lesson/Theorem.astro';
+import Example from '../../../../../components/lesson/Example.astro';
+import Steps from '../../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../../components/lesson/Reveal.astro';
+import ExpLogGraph from '../../../../../components/sims/ExpLogGraph';
+
+## מתי משתמשים
+
+כשהביטוי מכיל $\ln u(x)$ או $\log_au(x)$.
+
+## הרעיון
+
+הגרף של $\ln x$ תלול ליד $0$ והולך ומשתטח. השיפוע שלו בנקודה $x$ הוא $\frac1x$: גדול כש־$x$ קטן, וקטן כש־$x$ גדול.
+
+<ExpLogGraph client:visible />
+
+<Theorem title="נגזרות">
+$$
+(\ln u)'=\frac{u'}{u} \qquad (\log_au)'=\frac{u'}{u\ln a} \qquad (\ln|x|)'=\frac1x
+$$
+</Theorem>
+
+<Reveal title="למה דווקא 1 חלקי איקס">
+גוזרים את שני אגפי הזהות $e^{\ln x}=x$. משמאל, לפי כלל השרשרת: $(\ln x)'\cdot e^{\ln x}=(\ln x)'\cdot x$. מימין: $1$. לכן $(\ln x)'=\frac1x$.
+
+עבור $x\lt0$: $\left(\ln(-x)\right)'=\frac{-1}{-x}=\frac1x$, ולכן הערך המוחלט לא משנה את הנגזרת.
+</Reveal>
+
+## השיטה
+
+<Steps>
+1. אם יש בתוך הלוגריתם מכפלה, מנה או חזקה, מפרקים קודם לפי החוקים.
+2. גוזרים את הפנימית וכותבים אותה במונה. הפנימית עצמה במכנה.
+3. מצמצמים.
+</Steps>
+
+## דוגמאות
+
+<Example title="ישירות">
+$\left(\ln(x^2+1)\right)'=\dfrac{2x}{x^2+1}$, $\quad(x\ln x)'=\ln x+x\cdot\frac1x=\ln x+1$.
+</Example>
+
+<Example title="פירוק לפני גזירה">
+$\ln\dfrac{x-1}{x+1}$ עבור $x>1$.
+
+<Reveal>
+$\ln(x-1)-\ln(x+1)$, ולכן הנגזרת היא $\dfrac1{x-1}-\dfrac1{x+1}=\dfrac2{x^2-1}$.
+</Reveal>
+</Example>
+
+<Example title="משיק שעובר בראשית">
+מצאו משיק ל־$y=\ln x$ שעובר בראשית.
+
+<Reveal>
+נקודת ההשקה $(t,\ln t)$. $\dfrac1t=\dfrac{\ln t}t$, ולכן $\ln t=1$ ו־$t=e$. המשיק: $y=\dfrac xe$.
+</Reveal>
+</Example>
+
+<Mistake>
+$(\ln5x)'$ אינה $\frac1{5x}$. חסרה הנגזרת הפנימית: $\frac5{5x}=\frac1x$.
+</Mistake>

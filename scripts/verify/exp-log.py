@@ -113,6 +113,67 @@ r, v = best(exp(t)-2*t, -5, 10, 'min', .5); E1['exp-log-48'] = [v]
 r, v = best(t-t*ln(t), 0, 10, 'max', 1.2); E1['exp-log-49'] = [Open([simplify((exp(x)-t*x).subs(x, ln(t))-(t-t*ln(t))) == 0]), r]
 Tn = x/t+ln(t)-1; xi = solve(Tn, x)[0]; yi = Tn.subs(x, 0); SS = simplify(abs(1)*xi*(-yi)/2)
 r, v = best(SS, 0, float(E), 'max', .4); E1['exp-log-50'] = [Open([simplify(xi-t*(1-ln(t))) == 0, simplify(yi-ln(t)+1) == 0]), SS.subs(t, 1), r, v]
+# ---------- short items ----------
+def P(k, *v): E1[f'exp-log-{k}'] = list(v)
+def Q(k, v): E1[f'exp-log-q{k:02d}'] = [v]
+def ext(f, dom=None, kind=None):
+    r = [s for s in solve(D(f), x) if s.is_real is not False and (dom is None or dom(N(s)))]
+    if kind: r = [s for s in r if (N(D(f, 2).subs(x, s)) < 0) == (kind == 'max') and N(D(f, 2).subs(x, s)) != 0]
+    return one(r)
+def anti(f, opts): return Choice(simplify(D(o)-f) == 0 for o in opts)
+def tg(f, at): return expand(f.subs(x, at)+D(f).subs(x, at)*(x-at))
+Rat = Rational
+P(51, one(exproots(t**2-4*t))); P(52, max(ln(s)/ln(2) for s in solve(t**2-10*t+16, t)))
+Q(1, one(solve(3**(x+1)-27, x))); Q(2, len(exproots(t**2+3*t-10))); Q(3, ln(real_root(8, 3)))
+P(53, D(exp(x**2)).subs(x, 1)); Q(4, D(x*exp(x)).subs(x, 0)); Q(6, D(exp(-x)).subs(x, 0))
+Q(5, Choice(simplify(D(2**(3*x))-o) == 0 for o in (3*2**(3*x), 3*2**(3*x)*ln(2), 3*x*2**(3*x-1), 2**(3*x)*ln(2))))
+P(54, one(solve(tg(exp(3*x), 0), x))); P(55, one(solve(D(exp(x)+2*x)-7, x)))
+Q(7, D(exp(x)+x).subs(x, 0)); Q(8, tg(exp(x), 2).subs(x, 0)); Q(9, one(solve(exp(t)-t*exp(t), t)))
+P(56, one(solve(D((x+a)*exp(x)).subs(x, 1), a))); al = symbols('al', positive=True); P(57, one(solve(D(al**x).subs(x, 0)-2, al)))
+Q(10, one(solve(D(a*exp(x)-x).subs(x, 0), a))); Q(11, one(solve(D(exp(a*x)+3).subs(x, 0)-5, a))); Q(12, one(real_roots(D(exp(2*x)-6*exp(x)))))
+P(58, one(solve(ln(x)-2, x))); P(59, one(solve(ln(x)-1, x)))
+dm = solveset(x**2-9 > 0, x, S.Reals)
+Q(13, Choice([dm == Interval.open(3, oo), dm == Interval.open(-3, 3), dm == Union(Interval.open(-oo, -3), Interval.open(3, oo)), dm == S.Reals-FiniteSet(3, -3)]))
+Q(14, solveset(5*x+10 > 0, x, S.Reals).inf); Q(15, ln(81)/ln(3))
+P(60, exp(2*ln(3)+ln(4))); P(61, max([exp(s) for s in solve(t**2-5*t+6, t)], key=N)); Q(16, ln(exp(3))+ln(1)); Q(17, Rat(2)**-1)
+v = Rat(-3); Q(18, Choice([False, N(ln(Abs(v))**2-ln(v**2)) == 0, False, abs(N(2*ln(Abs(v))-ln(v**2))) < 1e-12]))
+P(62, simplify(D(ln((x+1)/(x+3))).subs(x, 0))); Q(19, D(ln(4*x)).subs(x, 2)); Q(21, D(x**3*ln(x)).subs(x, 1))
+Q(20, Choice(simplify(D(ln(x)/ln(5))-o) == 0 for o in (1/(x*ln(5)), ln(5)/x, 1/(5*x), 5/x)))
+P(63, one(solve(D(ln(x**2+a)).subs(x, 1)-Rat(1, 2), a))); P(64, one(solve(D(a*ln(x)-x**2).subs(x, 2), a)))
+Q(22, one(solve(D(ln(x)-a*x).subs(x, 4), a))); f = ln(x**2+2*x+2); Q(23, simplify(f.subs(x, ext(f)))); Q(24, ext(ln(x)-2*x))
+P(65, solveset(x-3 > 0, x, S.Reals).inf); f = (2*exp(x)+1)/(exp(x)+4); P(66, limit(f, x, -oo), limit(f, x, oo))
+Q(25, limit(2-exp(-x), x, oo)); w = limit(x**2*exp(x), x, -oo); Q(26, Choice([w == oo, w == 0, w == -oo, w == 1])); Q(27, one(solve(ln(x)-1, x)))
+P(67, ext(x-ln(x))); P(68, ext(x**2*exp(x), kind='max')); f = ln(x)/x**2; r = ext(f, pos, 'max'); P(69, r, simplify(f.subs(x, r)))
+Q(28, ext(exp(x)-2*x)); f = x*exp(-x); c2 = D(f, 2).subs(x, 1); assert D(f).subs(x, 1) == 0; Q(29, Choice([c2 < 0, c2 > 0, False, False])); Q(30, one(real_roots(D((x-5)*exp(-x)))))
+P(70, limit(exp(x)-3, x, -oo)); P(71, crossings(x*exp(-x), .2, -5, 60)); f = x**2*exp(x); m = f.subs(x, ext(f, kind='max')); P(72, m)
+assert crossings(f, .3, -40, 5) == 3 and crossings(f, .6, -40, 5) == 1
+Q(31, crossings(ln(x), -7, 1e-6, 50)); Q(32, crossings(x**2-4*x+7, 5, -30, 30)); Q(33, crossings(ln(x)/x, 1, 1e-6, 500))
+P(73, one(real_roots(exp(x)-2))); P(74, -ln(5)); Q(35, len({N(exp(s)) for s in (3, -3)})); Q(36, (exp(Abs(x))-3).subs(x, -ln(4)))
+Q(34, Choice(simplify(o+o.subs(x, -x)) == 0 for o in (exp(x)+exp(-x), ln(x**2+1), exp(x)-exp(-x), exp(x))))
+P(75, Choice(simplify(o-exp(x).subs(x, x-3)) == 0 for o in (exp(x)+3, exp(x-3), exp(x+3), exp(3*x)))); P(76, -2*-1)
+P(77, simplify(expand_log(ln(5*x)-ln(x), force=True)), simplify(exp(x-1)/exp(x)))
+Q(37, one(solve(3*x-6, x))); Q(38, 4-7); Q(39, one(solve(-x-5, x)))
+f = (x-a)*exp(-x); av = one(solve(D(f).subs(x, 3), a)); P(78, av, ln(f.subs(a, av).subs(x, 3)))
+Q(40, one(solve(D((x+a)*exp(x)).subs(x, 4), a))); Q(41, ln(E)); Q(42, Rat(1, 4))
+P(79, I(exp(x), 0, ln(5))); P(80, I(8/(4*x+1), 0, 1)); Q(43, I(1/x, 1, E**2)); Q(45, I(2**x, 0, 1)); y = symbols('y', positive=True)
+Q(44, anti(exp(5*x), (exp(5*x)/5, 5*exp(5*x), exp(5*x), exp(5*x+1)/(5*x+1))))
+P(81, mp.quad(lambda s: (2*s+1)*mp.exp(s*s+s), [0, 1])); P(82, I(expand(exp(x)*(exp(x)+1)**2), 0, ln(2)))
+Q(46, anti(2*x/(x**2+4), (ln(2*x), x**2/(x**2+4), 2*ln(x**2+4), ln(x**2+4)))); Q(47, I(ln(x)/x, 1, E**2)); Q(48, x**2*exp(x**3)/D(exp(x**3)))
+P(83, I(1/x, 2, 6)); Q(49, I(exp(x), 0, 1)); Q(50, I(exp(x)-1, 0, ln(3))); Q(51, abs(-3))
+P(84, I(x*exp(x), 0, 1)); P(85, one(solve(2*ln(y)-6, y))); Q(52, one(solve(exp(t)-1-9, t))); Q(53, 7/I(1/x, 1, E)); Q(54, I(exp(x)-exp(-x), -3, 3))
+fp = (x+4)*exp(x); r = one(real_roots(fp)); assert D(fp).subs(x, r) > 0; P(86, r)
+fp = x**2*exp(x); P(87, 0 if sgn(fp, -.1) == sgn(fp, .1) and real_roots(fp) == [0] else 1)
+fp = 3-x; Q(55, Choice([False, sgn(fp, 2) > 0 > sgn(fp, 4), False, False])); fp = 5-(x-1)**2; Q(56, Choice([False, False, D(fp).subs(x, 1) == 0 and sgn(D(fp), 0) > 0 > sgn(D(fp), 2), False]))
+fp = (x-1)*(x-6)/x; Q(57, one([r for r in solve(fp, x) if D(fp).subs(x, r) < 0]))
+P(88, 11-2); P(89, 1+I(exp(2*x), 0, ln(3))); Q(58, 4+I(2/x, 1, E)); Q(59, 3-7); Q(60, I(expand(D(x*exp(x))), 0, 1))
+P(90, ln(exp(3)), ln(exp(3))-ln(E)); Q(61, exp(0)); Q(62, ln(10)-ln(2)); f = x**2-1; g = D(f)*exp(f); Q(63, Choice([solve(g, x) == solve(D(f), x), solve(g, x) == solve(f, x), False, False]))
+r, v = best(t*exp(-3*t), 0, 20, 'max', .2); P(91, r); r, v = best(-t*ln(t), 0, 1, 'max', .3); P(92, v); r, v = best(t+4*exp(-t), 0, 20, 'min', 1); P(93, v)
+Q(64, best(t**2*exp(-t), 0, 40, 'max', 1.5)[0]); Q(65, best(8*t*exp(-2*t), 0, 20, 'max', .4)[1]); Q(66, Choice([False, False, True, False]))
+P(94, best(exp(t)-t, -5, 5, 'min', .2)[1]); P(95, best(exp(t)+9*exp(-t), -5, 8, 'min', 1)[1])
+Q(67, best(t**2-2*ln(t), 0, 9, 'min', 1.3)[0]); Q(68, best(exp(2*t)-2*t, -5, 5, 'min', .1)[1]); Q(69, best(2*t-ln(t), 0, 9, 'min', .4)[0])
+P(96, 3/best(t*exp(-t), 0, 40, 'max', .8)[1])
+def arg(S0, lo, hi, pickf): gr = np.linspace(lo, hi, 30001); return Rat(str(round(float(gr[pickf(lambdify(t, S0, 'numpy')(gr))]), 9)))
+Q(70, arg(t*exp(-t), 2, 5, np.argmax)); Q(71, one(solve(diff(t*exp(-a*t), t).subs(t, 5), a))); Q(72, arg((t+1)**2*exp(-t), 0, 3, np.argmin))
 ok = check(load('src/data/exercises/exp-log.ts'), E1)
 
 # ---------- key numbers in the lessons ----------
@@ -133,6 +194,7 @@ L = {
  '4.ex5': [I(ln(x)/x, 1, E), I(ln(x)/x, E, E**2), I(ln(x)/x, 1/E, 1)] == [Rational(1, 2), Rational(3, 2), -Rational(1, 2)],
  '5.ex1': simplify(D((3-x)*exp(x))-(2-x)*exp(x)) == 0 and q(E**2-3, 4.39),
  '5.ex4': (lambda f: simplify(D(f)-ln(x)*(ln(x)-2)/x) == 0 and f.subs(x, 1) == 2 and simplify(f.subs(x, E**2)) == Rational(2, 3) and crossings(f, 1, .01, 60) == 3)(ln(x)**3/3-ln(x)**2+2),
+ 'units': one(solve(8**x-4, x)) == Rational(2, 3) and exproots(t**2+2*t-8) == [ln(2)] and simplify(ln(8)/ln(2)+ln(8)/ln(8)) == 4 and I(ln(x), 1, E) == 1 and q(best(t*(ln(6)-ln(t)), 0, 6, 'max', 2)[1], 2.21) and q(best(exp(2*t)-2*exp(t)+3, -5, 5, 'min', .1)[1], 2, 1e-9),
  '6.open': all(q(v*exp(-v), w, 6e-4) for v, w in ((.25, .195), (1, .368), (3, .149))),
  '6.ex2': q(best(t**2-ln(t), 0, 9, 'min', .6)[1], .847, 6e-4),
  '6.ex3': (lambda f: solve(D(f), x) == [2] and simplify(f.subs(x, 2)) == 2)(x*(ln(2*E)-ln(x))),

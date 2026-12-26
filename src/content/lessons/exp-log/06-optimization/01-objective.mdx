@@ -1,0 +1,60 @@
+---
+title: בניית פונקציית מטרה
+summary: נקודה כללית על הגרף, שטח מלבן כפונקציה של משתנה אחד, ונימוק לקיצון
+minutes: 8
+level: 2
+technique: נקודה כללית במשתנה אחד
+goals: ["לתרגם בעיה גאומטרית לפונקציה של משתנה אחד", "לנמק שהקיצון מוחלט"]
+---
+import Example from '../../../../../components/lesson/Example.astro';
+import Steps from '../../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../../components/lesson/Reveal.astro';
+import FnPlot from '../../../../../components/plots/FnPlot.astro';
+
+## מתי משתמשים
+
+כשמופיע "הגדול ביותר" או "הקטן ביותר", ונקודה **נעה** על גרף.
+
+## הרעיון
+
+<FnPlot alt="שלושה מלבנים חסומים מתחת לגרף של e בחזקת מינוס איקס" x={[-0.4, 4]} y={[-0.12, 1.15]}
+  curves={[{ f: (x) => Math.exp(-x) }]}
+  shade={[{ top: () => Math.exp(-0.25), from: 0, to: 0.25, color: 3 }, { top: () => Math.exp(-1), from: 0, to: 1, color: 2 }, { top: () => Math.exp(-3), from: 0, to: 3, color: 4 }]}
+  points={[{ x: 0.25, y: Math.exp(-0.25), color: 3 }, { x: 1, y: Math.exp(-1), color: 2, label: '(t, e⁻ᵗ)' }, { x: 3, y: Math.exp(-3), color: 4 }]}>
+שלושה מיקומים של הקודקוד. השטחים: $0.195$, $0.368$, $0.149$.
+</FnPlot>
+
+הנקודה על הגרף, ולכן מספיק משתנה אחד: אם $x=t$, אז $y=e^{-t}$.
+
+## השיטה
+
+<Steps>
+1. מסמנים $\left(t,f(t)\right)$ וכותבים את התחום של $t$.
+2. כותבים את הגודל המבוקש, $S(t)$.
+3. גוזרים, מפרקים לגורמים ומשווים לאפס.
+4. מנמקים: "קיצון יחיד בתחום, הנגזרת עוברת מחיובית לשלילית, ולכן זה המקסימום המוחלט".
+5. עונים על מה ששאלו: $t$, השטח או הנקודה.
+</Steps>
+
+## דוגמאות
+
+<Example title="המלבן">
+$S(t)=t\,e^{-t}$, $t>0$. $\;S'(t)=e^{-t}(1-t)$, ולכן $t=1$. חיובית לפניה ושלילית אחריה: מקסימום. השטח: $\dfrac1e\approx0.368$.
+</Example>
+
+<Example title="לוגריתם">
+$P$ על הגרף $y=\ln\dfrac6x$ ברביע הראשון. ממנה מורידים אנכים לצירים. מהו שטח המלבן הגדול ביותר?
+
+<Reveal>
+$0\lt t\lt6$, $\;S(t)=t(\ln6-\ln t)$.
+
+$S'(t)=\ln6-\ln t-1$, מתאפסת ב־$t=\dfrac6e$: מחיובית לשלילית, מקסימום.
+
+$S\left(\frac6e\right)=\dfrac6e\cdot\ln e=\dfrac6e\approx2.21$.
+</Reveal>
+</Example>
+
+<Mistake>
+להשאיר גם $x$ וגם $y$ בפונקציית המטרה. לפני שגוזרים צריך להישאר משתנה אחד.
+</Mistake>

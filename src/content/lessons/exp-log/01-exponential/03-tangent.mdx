@@ -1,0 +1,58 @@
+---
+title: משיק לגרף מעריכי
+summary: משיק בנקודה שעל הגרף, ומשיק שעובר בנקודה מחוץ לגרף
+minutes: 7
+level: 2
+technique: השוואת שני ביטויים לשיפוע
+goals: ["לכתוב משוואת משיק", "למצוא נקודת השקה כשהמשיק יוצא מנקודה חיצונית"]
+---
+import Example from '../../../../../components/lesson/Example.astro';
+import Steps from '../../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../../components/lesson/Reveal.astro';
+import FnPlot from '../../../../../components/plots/FnPlot.astro';
+
+## מתי משתמשים
+
+כשמבקשים משיק, או כשנותנים מידע עליו: שיפוע, מקביל לישר, עובר בנקודה. קודם כול בודקים: **האם הנקודה הנתונה נמצאת על הגרף?** מציבים אותה ורואים.
+
+## הרעיון
+
+<FnPlot alt="הגרף של e בחזקת שני איקס והמשיק העובר בראשית" x={[-1.6, 1.4]} y={[-1.2, 6.2]}
+  curves={[{ f: (x) => Math.exp(2 * x), label: 'y = e²ˣ', at: 0.8, dx: -76, dy: -4 }, { f: (x) => 2 * Math.E * x, color: 2, dash: true, label: 'y = 2ex', at: 0.95, dx: 12, dy: 12 }]}
+  points={[{ x: 0.5, y: Math.E, label: '(½, e)', dx: 12, dy: 8 }]}>
+המשיק עובר בראשית, אבל נוגע בגרף במקום אחר.
+</FnPlot>
+
+## השיטה
+
+<Steps>
+1. **הנקודה על הגרף:** מציבים את $x$ ב־$f'$ ומקבלים את השיפוע. ממשיכים עם $y-y_1=m(x-x_1)$.
+2. **הנקודה $(p,q)$ מחוץ לגרף:** מסמנים את נקודת ההשקה $\left(t,f(t)\right)$.
+3. כותבים את השיפוע פעמיים: $f'(t)$ לפי הנגזרת, ו־$\dfrac{f(t)-q}{t-p}$ לפי שתי הנקודות.
+4. משווים, מוצאים את $t$ וכותבים את המשוואה.
+</Steps>
+
+## דוגמאות
+
+<Example title="נקודה על הגרף">
+משיק ל־$f(x)=e^{2x}$ ב־$x=0$: $f(0)=1$ ו־$f'(0)=2$, ולכן $y=2x+1$.
+</Example>
+
+<Example title="נקודה מחוץ לגרף">
+משיק ל־$f(x)=e^{2x}$ שעובר בראשית.
+
+<Reveal>
+$f(0)=1$, ולכן הראשית לא על הגרף. נקודת ההשקה: $\left(t,e^{2t}\right)$.
+
+$$
+2e^{2t}=\frac{e^{2t}-0}{t-0}\;\Rightarrow\;2t=1\;\Rightarrow\;t=\tfrac12
+$$
+
+הנקודה $\left(\frac12,e\right)$, השיפוע $2e$, והמשיק $y=2e\,x$.
+</Reveal>
+</Example>
+
+<Mistake>
+אם הנקודה הנתונה לא על הגרף, אסור להציב את שיעור ה־$x$ שלה בנגזרת. זה השיפוע במקום אחר.
+</Mistake>

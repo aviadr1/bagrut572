@@ -1,0 +1,62 @@
+---
+title: תחום הגדרה של לוגריתם
+summary: מהו לוגריתם, איך נראה הגרף שלו, ואילו תנאים כותבים לפני שמתחילים לפתור
+minutes: 7
+level: 1
+technique: רישום כל אילוצי התחום ופתרונם יחד
+goals: ["להבין מהו לוגריתם", "למצוא תחום הגדרה גם כשיש כמה אילוצים"]
+---
+import Definition from '../../../../../components/lesson/Definition.astro';
+import Example from '../../../../../components/lesson/Example.astro';
+import Steps from '../../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../../components/lesson/Reveal.astro';
+import FnPlot from '../../../../../components/plots/FnPlot.astro';
+
+## מתי משתמשים
+
+**תמיד** כשמופיע $\ln$ או $\log$. זו השורה הראשונה בפתרון, גם אם לא ביקשו.
+
+<Definition title="לוגריתם">
+$\log_ax$ הוא המעריך שבו מעלים את $a$ כדי לקבל $x$: $\;y=\log_ax\iff a^y=x$. הבסיס $a$ חיובי ושונה מ־$1$. $\;\ln x$ הוא $\log_ex$.
+</Definition>
+
+## הרעיון
+
+<FnPlot alt="הגרפים של e בחזקת איקס ושל לן איקס כשיקוף ביחס לישר y שווה איקס" x={[-3, 5]} y={[-3, 5]} width={460} height={460}
+  curves={[{ f: (x) => Math.exp(x), color: 2, label: 'eˣ', at: 1.2, dx: -30, dy: 0 }, { f: (x) => Math.log(x), color: 1, from: 0.001, label: 'ln x', at: 3.6, dx: 0, dy: 24 }, { f: (x) => x, color: 5, dash: true, label: 'y = x', at: 3.9, dx: 8, dy: 12 }]}
+  points={[{ x: 0, y: 1, label: '(0,1)', dx: -46, dy: -4 }, { x: 1, y: 0, label: '(1,0)', dx: 4, dy: 20, color: 1 }]}>
+הגרף של $\ln x$ הוא שיקוף של $e^x$. התוצאות של $e^x$ תמיד חיוביות, ולכן ל־$\ln$ אפשר להכניס רק מספרים חיוביים.
+</FnPlot>
+
+$\ln x$ שלילי עבור $0\lt x\lt1$, מתאפס ב־$x=1$ וחיובי אחר כך. הישר $x=0$ הוא אסימפטוטה אנכית.
+
+## השיטה
+
+<Steps>
+1. לכל לוגריתם: מה שבתוכו **גדול ממש** מאפס.
+2. לכל מכנה: שונה מאפס. אם במכנה $\ln u$, אז $u\neq1$.
+3. פותרים כל תנאי בנפרד ולוקחים את מה שמקיים את כולם.
+</Steps>
+
+## דוגמאות
+
+<Example title="אילוץ אחד">
+$\ln(x^2-4)$: דרוש $x^2-4>0$, ולכן $x\lt-2$ או $x>2$.
+</Example>
+
+<Example title="שני אילוצים">
+$\dfrac1{\ln x}$: דרוש $x>0$ וגם $\ln x\neq0$. התחום: $x>0$, $x\neq1$.
+</Example>
+
+<Example title="לוגריתם בתוך לוגריתם">
+$\ln(\ln x)$.
+
+<Reveal>
+הלוגריתם החיצוני דורש $\ln x>0$, כלומר $x>1$. ממילא גם $x>0$. התחום: $x>1$.
+</Reveal>
+</Example>
+
+<Mistake>
+התחום נקבע מהביטוי **המקורי**. $\ln(x^2)$ מוגדרת לכל $x\neq0$, גם אם אחר כך כותבים אותה אחרת.
+</Mistake>

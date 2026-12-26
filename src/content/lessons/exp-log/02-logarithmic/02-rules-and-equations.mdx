@@ -1,0 +1,70 @@
+---
+title: חוקי לוגריתמים ומשוואות
+summary: איחוד לוגריתמים, מעבר בין בסיסים, ופסילת פתרונות מחוץ לתחום
+minutes: 7
+level: 2
+technique: איחוד ללוגריתם אחד ובדיקת תחום
+goals: ["לפתור משוואה לוגריתמית ולבדוק את הפתרונות"]
+---
+import Theorem from '../../../../../components/lesson/Theorem.astro';
+import Example from '../../../../../components/lesson/Example.astro';
+import Steps from '../../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../../components/lesson/Reveal.astro';
+
+## מתי משתמשים
+
+כשהנעלם נמצא בתוך לוגריתם, או כשיש סכום או הפרש של לוגריתמים שאפשר לאחד.
+
+## הרעיון
+
+לוגריתם הוא מעריך. כשכופלים חזקות מחברים מעריכים, ולכן **מכפלה הופכת לסכום**: $e^{\ln x+\ln y}=e^{\ln x}\cdot e^{\ln y}=xy$.
+
+<Theorem title="חוקים, עבור מספרים חיוביים">
+$$
+\ln x+\ln y=\ln(xy) \qquad \ln x-\ln y=\ln\frac xy
+$$
+
+$$
+\ln\left(x^b\right)=b\ln x \qquad \log_ax=\frac{\ln x}{\ln a}
+$$
+</Theorem>
+
+## השיטה
+
+<Steps>
+1. רושמים תחום.
+2. מעבירים לבסיס אחד ומאחדים ללוגריתם יחיד בכל אגף. אם מופיע $\ln^2x$, מציבים $t=\ln x$.
+3. $\ln u=\ln v$ נותן $u=v$. $\;\ln u=c$ נותן $u=e^c$.
+4. בודקים כל פתרון מול התחום.
+</Steps>
+
+## דוגמאות
+
+<Example title="איחוד">
+$\ln x+\ln(x-3)=\ln10$. התחום: $x>3$.
+
+$x(x-3)=10$, ולכן $x=5$ או $x=-2$. הפתרון $-2$ נפסל. נשאר $x=5$.
+</Example>
+
+<Example title="הצבה">
+$\ln^2x-3\ln x+2=0$.
+
+<Reveal>
+$t^2-3t+2=0$, ולכן $t=1$ או $t=2$. $x=e$ או $x=e^2$. שניהם חיוביים.
+
+כאן $t$ יכול להיות גם שלילי: $\ln x$ מקבל כל ערך.
+</Reveal>
+</Example>
+
+<Example title="שני בסיסים">
+$\log_2x+\log_8x=4$.
+
+<Reveal>
+$\log_8x=\dfrac{\log_2x}{\log_28}=\frac13\log_2x$. לכן $\frac43\log_2x=4$, $\;\log_2x=3$ ו־$x=8$.
+</Reveal>
+</Example>
+
+<Mistake>
+$\ln(x+y)$ **אינו** $\ln x+\ln y$. ו־$\ln^2x=(\ln x)^2$ אינו $\ln(x^2)=2\ln|x|$.
+</Mistake>

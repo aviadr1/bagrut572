@@ -1,0 +1,70 @@
+---
+title: זיהוי נגזרת פנימית
+summary: שלוש תבניות שבהן הנגזרת כבר נמצאת בתוך האינטגרל
+minutes: 8
+level: 2
+technique: זיהוי פונקציה ונגזרתה באינטגרל
+goals: ["לזהות את שלוש התבניות ולתקן קבוע חסר"]
+---
+import Theorem from '../../../../../components/lesson/Theorem.astro';
+import Example from '../../../../../components/lesson/Example.astro';
+import Steps from '../../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../../components/lesson/Reveal.astro';
+
+## מתי משתמשים
+
+כשהפנימית **אינה** ליניארית: $e^{x^2}$, $\;\dfrac{\ldots}{x^2+5}$, $\;\ln^2x\cdot\dfrac1x$. מחפשים את הנגזרת שלה ככופל.
+
+## הרעיון
+
+כלל השרשרת מהסוף להתחלה: בגזירה של $e^{x^2}$ מתקבל $2x\,e^{x^2}$. לכן כשרואים $2x\,e^{x^2}$ באינטגרל, הקדומה היא $e^{x^2}$.
+
+<Theorem title="שלוש התבניות">
+$$
+\int f'\,e^{f}\,dx=e^{f}+C \qquad \int\frac{f'}f\,dx=\ln|f|+C
+$$
+
+$$
+\int f'\cdot f^{\,n}\,dx=\frac{f^{\,n+1}}{n+1}+C \quad (n\neq-1)
+$$
+</Theorem>
+
+## השיטה
+
+<Steps>
+1. מה "כלוא" במעריך, במכנה או בחזקה? זה $f$.
+2. גוזרים אותו בצד.
+3. $f'$ מופיעה ככופל, עד כדי **מספר**? מתקנים את המספר.
+4. כותבים קדומה ובודקים בגזירה.
+</Steps>
+
+## דוגמאות
+
+<Example title="חסר קבוע">
+$\displaystyle\int x\,e^{x^2}dx$. הנגזרת של $x^2$ היא $2x$, ויש לנו חצי ממנה: $\frac12e^{x^2}+C$.
+</Example>
+
+<Example title="נגזרת חלקי פונקציה">
+$\displaystyle\int\frac{2x+3}{x^2+3x+5}\,dx=\ln(x^2+3x+5)+C$. המכנה חיובי תמיד, ולכן אין צורך בערך מוחלט.
+</Example>
+
+<Example title="לוגריתם כפונקציה פנימית">
+$\displaystyle\int\frac{\ln x}x\,dx$
+
+<Reveal>
+$\ln x\cdot\frac1x$: הפונקציה כפול הנגזרת שלה, $n=1$. התוצאה $\dfrac{\ln^2x}2+C$.
+</Reveal>
+</Example>
+
+<Example title="אינטגרל מסוים">
+$\displaystyle\int_0^{\ln3}\frac{e^x}{e^x+1}\,dx$
+
+<Reveal>
+$\Big[\ln(e^x+1)\Big]_0^{\ln3}=\ln4-\ln2=\ln2$.
+</Reveal>
+</Example>
+
+<Mistake>
+$\displaystyle\int e^{x^2}dx$ **אינו** $\dfrac{e^{x^2}}{2x}$. מותר לחלק רק במספר, לא בביטוי עם $x$.
+</Mistake>

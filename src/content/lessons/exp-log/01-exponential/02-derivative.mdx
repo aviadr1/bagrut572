@@ -1,0 +1,68 @@
+---
+title: גזירת פונקציה מעריכית
+summary: למה הנגזרת בבסיס e שווה לפונקציה עצמה, ואיך גוזרים בכל בסיס ועם פונקציה פנימית
+minutes: 8
+level: 1
+technique: כלל השרשרת לפונקציה מעריכית
+goals: ["לגזור כל פונקציה מעריכית, גם במכפלה ובמנה"]
+---
+import Theorem from '../../../../../components/lesson/Theorem.astro';
+import Example from '../../../../../components/lesson/Example.astro';
+import Steps from '../../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../../components/lesson/Reveal.astro';
+import ExpLogGraph from '../../../../../components/sims/ExpLogGraph';
+
+## מתי משתמשים
+
+כשהמשתנה במעריך: $e^{3x-1}$, $\;5^{2x}$, $\;x^2e^x$. כלל החזקה $(x^n)'=nx^{n-1}$ **לא** מתאים כאן, כי בו המשתנה בבסיס.
+
+## הרעיון
+
+הזיזו את הבסיס וראו איך משתנה השיפוע בנקודה $(0,1)$:
+
+<ExpLogGraph client:visible />
+
+השיפוע של $a^x$ בכל נקודה הוא הערך של הפונקציה כפול מספר קבוע, שהוא השיפוע ב־$(0,1)$. עבור $a=2$ הקבוע הוא בערך $0.693$, ועבור $a=3$ בערך $1.099$. הבסיס שבו הקבוע הוא בדיוק $1$ נקרא $e\approx2.718$. בכל בסיס אחר הקבוע הוא $\ln a$.
+
+<Theorem title="נגזרות">
+$$
+\left(e^{u}\right)'=u'\,e^{u} \qquad\qquad \left(a^{u}\right)'=u'\,a^{u}\ln a
+$$
+</Theorem>
+
+<Reveal title="מאיפה זה מגיע">
+לפי הגדרת הנגזרת $\dfrac{a^{x+h}-a^x}{h}=a^x\cdot\dfrac{a^h-1}{h}$. השבר לא תלוי ב־$x$, ולכן הוא שואף לקבוע.
+
+$a=e^{\ln a}$, ולכן $a^x=e^{x\ln a}$. הנגזרת הפנימית היא $\ln a$, וזה הקבוע.
+</Reveal>
+
+## השיטה
+
+<Steps>
+1. מזהים את המעריך $u(x)$ וגוזרים אותו בצד.
+2. מעתיקים את הפונקציה המעריכית **כמו שהיא** וכופלים ב־$u'$. בבסיס שאינו $e$ כופלים גם ב־$\ln a$.
+3. במכפלה או במנה מפעילים את הכלל המתאים, ומוציאים את $e^{u}$ גורם משותף.
+</Steps>
+
+## דוגמאות
+
+<Example title="פונקציה פנימית">
+$\left(e^{3x-1}\right)'=3e^{3x-1}$, $\quad\left(5^{2x}\right)'=2\cdot5^{2x}\ln5$.
+</Example>
+
+<Example title="מכפלה">
+$\left(x^2e^x\right)'=2x\,e^x+x^2e^x=e^x(x^2+2x)$.
+</Example>
+
+<Example title="מנה">
+גזרו את $\dfrac{e^x}{x}$.
+
+<Reveal>
+$\dfrac{e^x\cdot x-e^x\cdot1}{x^2}=\dfrac{e^x(x-1)}{x^2}$.
+</Reveal>
+</Example>
+
+<Mistake>
+$\left(e^{-x}\right)'=-e^{-x}$. הנגזרת של המעריך היא $-1$, והמינוס נשכח בקלות.
+</Mistake>

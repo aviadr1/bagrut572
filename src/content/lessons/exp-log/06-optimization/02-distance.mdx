@@ -1,0 +1,60 @@
+---
+title: מרחק אנכי בין גרפים
+summary: הקטע הקצר ביותר בין שני גרפים, ובדיקה מי נמצא למעלה
+minutes: 6
+level: 2
+technique: הפרש עליון פחות תחתון כפונקציית מטרה
+goals: ["למצוא את הקטע האנכי הקצר או הארוך ביותר בין גרפים"]
+---
+import Example from '../../../../../components/lesson/Example.astro';
+import Steps from '../../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../../components/lesson/Reveal.astro';
+import FnPlot from '../../../../../components/plots/FnPlot.astro';
+
+## מתי משתמשים
+
+כשישר המקביל לציר $y$ חותך שני גרפים, או כשלשתי נקודות יש אותו שיעור $x$.
+
+## הרעיון
+
+<FnPlot alt="הקטע האנכי הקצר ביותר בין איקס בריבוע ללן איקס" x={[-0.4, 2.2]} y={[-2, 3]} yticks={[-1, 1, 2]}
+  segments={[{ from: [Math.SQRT1_2, 0.5], to: [Math.SQRT1_2, Math.log(Math.SQRT1_2)] }]}
+  curves={[{ f: (x) => x * x, color: 2, label: 'y = x²', at: 1.4, dx: -58, dy: -2 }, { f: (x) => Math.log(x), color: 1, from: 0.01, label: 'y = ln x', at: 1.7, dx: -4, dy: 26 }]}
+  points={[{ x: Math.SQRT1_2, y: 0.5, label: 'A', dx: -18, dy: -6 }, { x: Math.SQRT1_2, y: Math.log(Math.SQRT1_2), label: 'B', dx: 10, dy: 12 }]}>
+האורך של $AB$ הוא ההפרש בין שני הגבהים.
+</FnPlot>
+
+ליד המרחק הקצר ביותר המשיקים לשני הגרפים מקבילים: הנגזרת של ההפרש מתאפסת כשהשיפועים שווים.
+
+## השיטה
+
+<Steps>
+1. $d(x)=\text{עליון}-\text{תחתון}$, עם התחום המשותף.
+2. מוצאים את המינימום של $d$.
+3. אם $d_{\min}>0$, ההפרש חיובי תמיד. זה מאשר שבחרנו נכון מי למעלה.
+</Steps>
+
+## דוגמאות
+
+<Example title="פרבולה ולוגריתם">
+$y=x^2$ ו־$y=\ln x$.
+
+$d(x)=x^2-\ln x$, $x>0$. $\;d'(x)=\dfrac{2x^2-1}x$, ולכן $x=\dfrac1{\sqrt2}$, מינימום.
+
+$d=\frac12+\frac12\ln2\approx0.847>0$.
+</Example>
+
+<Example title="שתי פונקציות מעריכיות">
+$y=e^{2x}$ ו־$y=2e^x-3$.
+
+<Reveal>
+$d(x)=e^{2x}-2e^x+3$. $\;d'(x)=2e^x(e^x-1)$, מתאפסת ב־$x=0$, משלילית לחיובית: מינימום.
+
+$d(0)=1-2+3=2$.
+</Reveal>
+</Example>
+
+<Mistake>
+אם $d_{\min}$ יצא שלילי, הגרפים נחתכים. אז המרחק הקטן ביותר הוא $0$, והשאלה כנראה נשאלה על קטע מוגבל.
+</Mistake>

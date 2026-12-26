@@ -1,0 +1,69 @@
+---
+title: מציאת אסימפטוטות
+summary: אנכיות בקצות התחום, אופקיות בכל צד בנפרד, ומי גדל מהר יותר
+minutes: 8
+level: 2
+technique: בדיקת הקצוות של התחום
+goals: ["למצוא אסימפטוטות אנכיות ואופקיות", "לקבוע גבול כששני גורמים מתחרים"]
+---
+import Theorem from '../../../../../components/lesson/Theorem.astro';
+import Example from '../../../../../components/lesson/Example.astro';
+import Steps from '../../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../../components/lesson/Reveal.astro';
+import FnPlot from '../../../../../components/plots/FnPlot.astro';
+
+## מתי משתמשים
+
+אחרי התחום ולפני הסקיצה. אסימפטוטות נמצאות רק ב**קצוות**: נקודות שהוצאו מהתחום, גבול של התחום, ואינסוף משני הצדדים.
+
+## הרעיון
+
+<FnPlot alt="פונקציה עם שתי אסימפטוטות אופקיות שונות ואסימפטוטה אנכית" x={[-4, 5]} y={[-4, 5]} vlines={[Math.log(2)]} hlines={[1]}
+  curves={[{ f: (x) => Math.exp(x) / (Math.exp(x) - 2) }]}>
+$f(x)=\dfrac{e^x}{e^x-2}$: משמאל $y=0$, מימין $y=1$. בפונקציות מעריכיות שני הצדדים שונים.
+</FnPlot>
+
+כששני גורמים מתחרים, הסדר קבוע:
+
+<Theorem title="מי גדל מהר יותר">
+כש־$x\to\infty$: $\;\ln x$ מפסיד לכל חזקה של $x$, וכל חזקה מפסידה ל־$e^x$.
+
+$$
+\frac{\ln x}x\to0 \qquad \frac{x^n}{e^x}\to0
+$$
+
+כש־$x\to-\infty$: $\;x^ne^x\to0$. $\;$ כש־$x\to0^+$: $\;x\ln x\to0$.
+</Theorem>
+
+בבחינה מספיק להציב ערך קיצוני במחשבון. למשל $\dfrac{\ln100}{100}\approx0.046$.
+
+## השיטה
+
+<Steps>
+1. **אנכית:** מציבים ערך קרוב לנקודה שהוצאה. אם הערכים גדלים בלי גבול, זו אסימפטוטה.
+2. **אופקית:** בודקים $x\to\infty$ ו־$x\to-\infty$ בנפרד, רק אם התחום מגיע לשם.
+3. במנה של ביטויים מעריכיים כש־$x\to\infty$: מחלקים מונה ומכנה ב־$e^x$.
+</Steps>
+
+## דוגמאות
+
+<Example title="מנה מעריכית">
+בפונקציה שבגרף: $e^x=2$ ב־$x=\ln2$, והמונה שם $2\neq0$. לכן $x=\ln2$ אנכית.
+
+משמאל $\dfrac0{0-2}=0$. מימין $\dfrac1{1-2e^{-x}}\to1$.
+</Example>
+
+<Example title="שני גבולות שונים באותה פונקציה">
+$f(x)=\dfrac{\ln x}x$, $x>0$.
+
+<Reveal>
+כש־$x\to\infty$: $f\to0$, ולכן $y=0$ אופקית.
+
+כש־$x\to0^+$: המונה שואף ל־$-\infty$ והמכנה לאפס מהצד החיובי. אין כאן תחרות: $f\to-\infty$ ו־$x=0$ אנכית.
+</Reveal>
+</Example>
+
+<Mistake>
+לא כל אפס של המכנה הוא אסימפטוטה. ב־$\dfrac{e^x-1}x$ גם המונה מתאפס ב־$x=0$, והערכים מתקרבים ל־$1$: זה "חור".
+</Mistake>

@@ -1,0 +1,68 @@
+---
+title: אינטגרלים ישירים
+summary: הטבלה הבסיסית ופונקציה פנימית ליניארית
+minutes: 7
+level: 1
+technique: חלוקה במקדם של הפנימית הליניארית
+goals: ["לחשב אינטגרלים של פונקציות מעריכיות ושל אחת חלקי ביטוי ליניארי"]
+---
+import Theorem from '../../../../../components/lesson/Theorem.astro';
+import Example from '../../../../../components/lesson/Example.astro';
+import Steps from '../../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../../components/lesson/Reveal.astro';
+
+## מתי משתמשים
+
+כשבתוך המעריך או המכנה יש ביטוי **ליניארי** $mx+b$, או סתם $x$.
+
+## הרעיון
+
+אינטגרציה היא גזירה הפוכה. $(\ln|x|)'=\frac1x$, ולכן הקדומה של $\frac1x$ היא $\ln|x|$. כשגוזרים $e^{mx+b}$ כופלים ב־$m$, ולכן באינטגרציה מחלקים ב־$m$.
+
+<Theorem title="הטבלה">
+$$
+\int e^{mx+b}dx=\frac{e^{mx+b}}m+C \qquad \int a^x\,dx=\frac{a^x}{\ln a}+C
+$$
+
+$$
+\int\frac1{mx+b}\,dx=\frac{\ln|mx+b|}m+C
+$$
+</Theorem>
+
+## השיטה
+
+<Steps>
+1. מפרקים לסכום של איברים שמופיעים בטבלה. מנה שבה המונה "גדול מדי" מפרקים קודם.
+2. לכל איבר כותבים קדומה ומחלקים ב־$m$.
+3. בודקים בגזירה.
+4. באינטגרל מסוים: ערך בגבול העליון פחות ערך בגבול התחתון.
+</Steps>
+
+## דוגמאות
+
+<Example title="מהטבלה">
+$\displaystyle\int\left(e^{2x}+3^x\right)dx=\frac{e^{2x}}2+\frac{3^x}{\ln3}+C$
+
+$\displaystyle\int\frac4{2x-1}\,dx=2\ln|2x-1|+C$
+</Example>
+
+<Example title="פירוק של מנה">
+$\displaystyle\int\frac x{x+1}\,dx$
+
+<Reveal>
+$\dfrac x{x+1}=\dfrac{(x+1)-1}{x+1}=1-\dfrac1{x+1}$, ולכן התוצאה היא $x-\ln|x+1|+C$.
+</Reveal>
+</Example>
+
+<Example title="פתיחת סוגריים">
+$\displaystyle\int\frac{(e^x+1)^2}{e^x}\,dx$
+
+<Reveal>
+מחלקים איבר איבר: $\displaystyle\int\left(e^x+2+e^{-x}\right)dx=e^x+2x-e^{-x}+C$.
+</Reveal>
+</Example>
+
+<Mistake>
+לא כל שבר נותן $\ln$. $\displaystyle\int\frac1{x^2}\,dx=-\frac1x+C$ לפי כלל החזקה.
+</Mistake>

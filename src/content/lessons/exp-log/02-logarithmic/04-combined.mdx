@@ -1,0 +1,57 @@
+---
+title: "שילוב: לוגריתם עם פרמטר"
+summary: תחום שתלוי בפרמטר, קיצון, פיתול ומשיק בשאלה אחת
+minutes: 8
+level: 4
+technique: תחום, פרמטר ואז חקירה
+goals: ["לפתור שאלת בגרות עם לוגריתם של פולינום"]
+---
+import Example from '../../../../../components/lesson/Example.astro';
+import Steps from '../../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../../components/lesson/Reveal.astro';
+import FnPlot from '../../../../../components/plots/FnPlot.astro';
+
+## איך מזהים
+
+$\ln$ של ביטוי שיש בו פרמטר. שתי שאלות נפרדות: לאילו ערכים של הפרמטר הפונקציה מוגדרת, ומהו הערך שמקיים את הנתון.
+
+<Steps>
+1. "מוגדרת לכל $x$": הביטוי הפנימי חיובי תמיד. בפרבולה מחייכת זה אומר דיסקרימיננטה שלילית.
+2. מוצאים את הפרמטר מהנתון ומוודאים שהוא בתחום שמצאנו.
+3. ב־$f'=\dfrac{u'}u$ המכנה חיובי, כי הוא הביטוי שבתוך הלוגריתם. הסימן נקבע רק לפי $u'$.
+</Steps>
+
+<Example title="שאלה מלאה">
+נתונה $f(x)=\ln(x^2-4x+a)$.
+
+**א.** לאילו ערכי $a$ הפונקציה מוגדרת לכל $x$?
+
+<Reveal>
+$16-4a\lt0$, ולכן $a>4$.
+</Reveal>
+
+**ב.** שיפוע המשיק ב־$x=3$ הוא $1$. מצאו את $a$.
+
+<Reveal>
+$f'(x)=\dfrac{2x-4}{x^2-4x+a}$ ו־$f'(3)=\dfrac2{a-3}=1$. לכן $a=5$, וזה מקיים $a>4$.
+</Reveal>
+
+**ג.** מצאו קיצון ונקודות פיתול.
+
+<Reveal>
+סימן $f'$ הוא סימן $2x-4$: מינימום ב־$x=2$, $f(2)=\ln1=0$.
+
+$f''(x)=\dfrac{2(x^2-4x+5)-(2x-4)^2}{(x^2-4x+5)^2}=\dfrac{-2(x-1)(x-3)}{(x^2-4x+5)^2}$. נקודות פיתול: $(1,\ln2)$, $(3,\ln2)$.
+</Reveal>
+
+<FnPlot alt="הגרף של לן של איקס בריבוע פחות ארבע איקס ועוד חמש" x={[-3, 7]} y={[-1, 4]}
+  curves={[{ f: (x) => Math.log(x * x - 4 * x + 5) }, { f: (x) => x - 3 + Math.log(2), color: 3, dash: true }]}
+  points={[{ x: 2, y: 0, label: '(2,0)', dx: -46, dy: 22 }, { x: 1, y: Math.log(2), label: '(1, ln2)', dx: 6, dy: -10, color: 5 }, { x: 3, y: Math.log(2), label: '(3, ln2)', dx: 10, dy: 14, color: 5 }]}>
+בקו מקווקו: המשיק ב־$x=3$, $\;y=x-3+\ln2$.
+</FnPlot>
+</Example>
+
+<Mistake>
+אין לכתוב $\ln(x^2-4x+5)=\ln x^2-\ln4x+\ln5$. אין חוק ללוגריתם של סכום.
+</Mistake>

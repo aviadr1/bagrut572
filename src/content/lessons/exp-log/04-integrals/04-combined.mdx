@@ -1,0 +1,62 @@
+---
+title: "שילוב: פרמטר משטח וקדומה נתונה"
+summary: מציאת גבול או פרמטר מתוך שטח, ושימוש בנגזרת מסעיף קודם
+minutes: 8
+level: 4
+technique: כתיבת השטח כפונקציה של הנעלם
+goals: ["למצוא פרמטר מתוך שטח נתון", "להשתמש בגזירה מסעיף קודם כדי לחשב אינטגרל"]
+---
+import Example from '../../../../../components/lesson/Example.astro';
+import Steps from '../../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../../components/lesson/Reveal.astro';
+import FnPlot from '../../../../../components/plots/FnPlot.astro';
+
+## איך מזהים
+
+- **"השטח הוא ... מצאו את $t$":** מחשבים את האינטגרל עם האות ומשווים לנתון.
+- **"גזרו את ... ובעזרת זאת חשבו":** הסעיף הראשון נותן את הקדומה. אין צורך בשיטה חדשה.
+
+<Steps>
+1. כותבים את השטח כאינטגרל עם הנעלם בגבול.
+2. מחשבים ומאחדים לוגריתמים.
+3. משווים לנתון, ופוסלים ערכים שלא בתחום.
+</Steps>
+
+<Example title="גבול מתוך שטח">
+השטח מתחת ל־$y=\dfrac6{2x+1}$ מ־$x=0$ עד $x=t$ הוא $3\ln5$.
+
+$\Big[3\ln|2x+1|\Big]_0^t=3\ln(2t+1)=3\ln5$, ולכן $t=2$.
+</Example>
+
+<Example title="קדומה מסעיף קודם">
+גזרו את $x\ln x-x$ וחשבו את $\displaystyle\int_1^e\ln x\,dx$.
+
+<Reveal>
+$(x\ln x-x)'=\ln x+1-1=\ln x$. לכן $\Big[x\ln x-x\Big]_1^e=0-(-1)=1$.
+</Reveal>
+</Example>
+
+<Example title="שאלה מלאה">
+$f(x)=\dfrac{\ln x}x$, ונקודת המקסימום היא $\left(e,\frac1e\right)$.
+
+<FnPlot alt="השטחים מתחת לגרף של לן איקס חלקי איקס" x={[-0.4, 8.6]} y={[-1.4, 0.7]}
+  curves={[{ f: (x) => Math.log(x) / x, from: 0.02 }]}
+  shade={[{ top: (x) => Math.log(x) / x, from: 1, to: Math.E }, { top: (x) => Math.log(x) / x, from: Math.E, to: Math.E ** 2, color: 2 }]} />
+
+**א.** חשבו את השטח בין הגרף, ציר $x$ והישר $x=e$.
+
+<Reveal>
+$\left[\dfrac{\ln^2x}2\right]_1^e=\dfrac12$.
+</Reveal>
+
+**ב.** השטח בין $x=e$ לבין $x=b$ ($b>e$) גדול ממנו פי $3$. מצאו את $b$.
+
+<Reveal>
+$\dfrac{\ln^2b}2-\dfrac12=\dfrac32$, ולכן $\ln^2b=4$. $b>e$ ולכן $\ln b=2$ ו־$b=e^2$.
+</Reveal>
+</Example>
+
+<Mistake>
+לעבור לעשרוני באמצע. $3\ln(2t+1)=4.83$ מסתיר את הצמצום שנותן $t=2$ מיד.
+</Mistake>
