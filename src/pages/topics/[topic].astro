@@ -52,7 +52,8 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
   const r = resumeIn(units), a = box.querySelector('a')!;
   if (r) {
     a.href = linkTo(r); a.textContent = `להמשיך מאיפה שעצרתי: ${r.unit.title.replace(/\$/g, '')}`;
-    box.querySelector('span')!.textContent = `${units.filter((u) => stateOf(u).done).length} מתוך ${units.length} חלקים הושלמו.`;
+    const done = units.filter((u) => stateOf(u).done).length;
+    if (done) box.querySelector('span')!.textContent = `${done} מתוך ${units.length} חלקים הושלמו.`;
     box.hidden = false;
   }
 </script>
@@ -63,6 +64,7 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
   section { max-width: 46rem; }
   section h2 { margin-bottom: .75rem; }
   .pending { margin-top: 1.25rem; padding: 1rem 1.25rem; background: var(--surface); border-radius: var(--radius); }
+  #topic-resume { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
   .topic-videos { max-width: none; margin-top: 3.5rem; }
   @media (min-width: 48rem) { .topic-head { grid-template-columns: 1fr 15rem; align-items: center; } }
 </style>

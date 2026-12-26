@@ -208,17 +208,18 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); width
 
 /* ---------- lesson lists, with completion marks ---------- */
 .lesson-list { list-style: none; margin: 0; padding: 0; }
-.lesson-list li { border-top: 1px solid var(--line); }
-.lesson-list a { display: grid; grid-template-columns: 1.5rem 1fr auto; gap: 0 .75rem; align-items: baseline; padding: .7rem .25rem; color: var(--fg); text-decoration: none; }
-.lesson-list a:hover { background: var(--surface); }
+.lesson-list > li { border-top: 1px solid var(--line); }
+.lesson-list > li > a { display: grid; grid-template-columns: 1.5rem 1fr auto; gap: 0 .75rem; align-items: baseline; padding: .7rem .25rem; color: var(--fg); text-decoration: none; }
+.lesson-list > li > a:hover { background: var(--surface); }
 .lesson-list .n { font-family: var(--font-display); font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
 .lesson-list .t { font-weight: 600; }
 .lesson-list a:hover .t { text-decoration: underline; text-underline-offset: .22em; }
 .lesson-list .s { grid-column: 2 / -1; color: var(--muted); font-size: .9688rem; }
 .lesson-list .m { color: var(--muted); font-size: .9375rem; white-space: nowrap; }
-.lesson-list .is-done .n { color: var(--good); font-size: 0; }
-.lesson-list .is-done .n::before { content: '\2713'; font-size: 1.125rem; }
+.lesson-list > .is-done .n { color: var(--good); font-size: 0; }
+.lesson-list > .is-done .n::before { content: '\2713'; font-size: 1.125rem; }
 
+@page { margin: 16mm; }
 @media print {
   .site-header, .site-footer, .crumbs, .skip, .no-print { display: none !important; }
   body { font-size: 11pt; display: block; background: none; }
@@ -259,4 +260,3 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); width
 
 .lesson-list details { margin: -.25rem 0 .75rem; padding-inline-start: 2.5rem; }
 .lesson-list summary { cursor: pointer; color: var(--accent); padding-block: .35rem; width: fit-content; }
-.lesson-list .units a { display: flex; }

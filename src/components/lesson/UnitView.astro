@@ -87,7 +87,6 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
       <section class="panel" id="quiz" aria-labelledby="h-quiz">
         <h2 id="h-quiz" tabindex="-1">להיבחן</h2>
         <UnitQuiz client:visible unitId={unit.id} exercises={quiz} />
-        {after && <p class="onward"><a class="btn" href={`/lessons/${after.id}/`}>{nextLabel}</a></p>}
       </section>
     )}
   </div>
@@ -117,9 +116,9 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
     setLast(unit.id, panel.id as Step);
     if (!moved) { if (el && el !== panel) el.scrollIntoView(); return; }
     if (el && el !== panel) { el.scrollIntoView(); return; }
-    const top = bar.offsetParent ? page.querySelector('.unit-main')!.getBoundingClientRect().top + scrollY + (bar.offsetTop - (page.querySelector('.unit-main') as HTMLElement).offsetTop) : 0;
-    const stick = parseFloat(getComputedStyle(bar).top) || 0;
-    if (scrollY > top - stick) scrollTo({ top: top - stick, behavior: 'instant' });
+    // Keep the step bar in place and start the new step right under it.
+    const top = panel.getBoundingClientRect().top + scrollY - bar.offsetHeight - (parseFloat(getComputedStyle(bar).top) || 0) - 20;
+    if (scrollY > top) scrollTo({ top, behavior: 'instant' });
     panel.querySelector<HTMLElement>('h2[tabindex]')?.focus({ preventScroll: true });
   };
   addEventListener('hashchange', () => show(true));
