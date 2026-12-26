@@ -1,4 +1,87 @@
 ---
 import Base from '../layouts/Base.astro';
+import { TOPICS } from '../data/curriculum';
+import { RESOURCES } from '../data/resources';
+import type { Resource } from '../data/types';
+const KINDS: [Resource['kind'], string, string][] = [
+  ['exam', 'בחינות בגרות', 'השאלונים המקוריים. לפני שפותרים, בדקו אילו שאלות עדיין במיקוד.'],
+  ['solution', 'פתרונות לבחינות', 'פתרו קודם לבד, ורק אחר כך השוו.'],
+  ['matkonet', 'מתכונות', 'מבחנים מלאים במתכונת הבגרות.'],
+  ['worksheet', 'דפי עבודה', 'תרגול ממוקד לפי נושא.'],
+  ['summary', 'סיכומים', 'לחזרה מהירה לפני הבחינה.'],
+  ['course', 'קורסים', 'לימוד רציף של נושא שלם.'],
+  ['formula-sheet', 'דפי נוסחאות', 'מה מקבלים בבחינה.'],
+];
+const topicName = (id: string) => (id === 'exam' ? 'כל החומר' : TOPICS.find((t) => t.id === id)?.title);
+const groups = KINDS.map(([kind, title, note]) => ({
+  kind, title, note,
+  items: RESOURCES.filter((r) => r.kind === kind).sort((a, b) => (b.year ?? '').localeCompare(a.year ?? '')),
+})).filter((g) => g.items.length);
+const topics = [...TOPICS.filter((t) => RESOURCES.some((r) => r.topic === t.id)).map((t) => [t.id, t.title]), ...(RESOURCES.some((r) => r.topic === 'exam') ? [['exam', 'כל החומר']] : [])];
 ---
-<Base title="מבחנים-ודפי-עבודה"><h1>מבחנים-ודפי-עבודה</h1></Base>
+<Base title="מבחנים ודפי עבודה" description="קישורים לבחינות בגרות, פתרונות, מתכונות, דפי עבודה וסיכומים לשאלון 572." crumbs={[]}>
+  <h1>מבחנים ודפי עבודה</h1>
+  <p class="page-intro">קישורים לחומרים חופשיים באתרים אחרים. בחינות ישנות כוללות גם נושאים שירדו במיקוד 2027.</p>
+  {groups.length === 0 ? <p class="card">הרשימה עדיין בהכנה. בינתיים אפשר <a href="/practice/">לתרגל באתר</a>.</p> : (
+    <>
+      <div class="filters" role="group" aria-label="סינון לפי נושא">
+        <span>נושא:</span>
+        <button class="chip" type="button" data-topic="" aria-pressed="true">הכול</button>
+        {topics.map(([id, title]) => <button class="chip" type="button" data-topic={id} aria-pressed="false">{title}</button>)}
+      </div>
+      <div class="filters"><label class="chip"><input class="visually-hidden" type="checkbox" id="solved" />רק עם פתרון</label></div>
+      <p id="none" class="card" hidden>אין חומרים שמתאימים לסינון הזה.</p>
+      {groups.map((g) => (
+        <section class="group" id={g.kind}>
+          <h2>{g.title}</h2><p class="muted">{g.note}</p>
+          <ul>
+            {g.items.map((r) => (
+              <li data-row={r.topic} data-solved={String(!!r.solved || r.kind === 'solution')}>
+                <a href={r.url} target="_blank" rel="noopener"><bdi>{r.title}</bdi><span class="visually-hidden"> (נפתח בלשונית חדשה)</span></a>
+                <span class="year num">{r.year}</span>
+                <span class="solved">{r.solved && 'כולל פתרון'}</span>
+                <span class="src"><bdi>{r.source}</bdi><span>{topicName(r.topic)}</span></span>
+                {r.note && <span class="note">{r.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </>
+  )}
+</Base>
+<style>
+  .group { padding-block: 1.5rem 1rem; }
+  .group > p { margin-bottom: .75rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding-block: .8rem; border-top: 1px solid var(--line); }
+  li > a { font-weight: 600; justify-self: start; overflow-wrap: anywhere; }
+  .year { text-align: end; }
+  .solved { color: var(--good); font-size: .9375rem; grid-column: 2; text-align: end; white-space: nowrap; }
+  .src { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--muted); font-size: .9375rem; }
+  .note { grid-column: 1 / -1; font-size: .9688rem; max-width: var(--measure); }
+  label:has(:focus-visible) { outline: 3px solid var(--accent-3); outline-offset: 2px; }
+</style>
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-topic]')];
+  const solved = document.getElementById('solved') as HTMLInputElement | null;
+  let topic = '';
+  const apply = () => {
+    let total = 0;
+    document.querySelectorAll<HTMLElement>('.group').forEach((g) => {
+      let any = 0;
+      g.querySelectorAll<HTMLElement>('[data-row]').forEach((r) => {
+        r.hidden = (!!topic && r.dataset.row !== topic) || (!!solved?.checked && r.dataset.solved !== 'true');
+        if (!r.hidden) any++;
+      });
+      g.hidden = !any; total += any;
+    });
+    document.getElementById('none')!.hidden = total > 0;
+  };
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    topic = chip.dataset.topic!;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    apply();
+  }));
+  solved?.addEventListener('change', apply);
+</script>

@@ -1,10 +1,53 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import LessonList from '../../components/site/LessonList.astro';
+import TopicFigure from '../../components/site/TopicFigure.astro';
+import VideoCard from '../../components/site/VideoCard.astro';
 import { TOPICS } from '../../data/curriculum';
+import { EXERCISES } from '../../data/exercises';
+import { VIDEOS } from '../../data/videos';
 export const getStaticPaths = () => TOPICS.map((topic) => ({ params: { topic: topic.id }, props: { topic } }));
 const { topic } = Astro.props;
 const all = await getCollection('lessons');
 const lessons = topic.lessons.map((id) => all.find((l) => l.id === id)).filter((l) => l !== undefined);
+const missing = topic.lessons.length - lessons.length;
+const exercises = EXERCISES.filter((e) => e.topic === topic.id).length;
+const videos = VIDEOS.filter((v) => v.topic === topic.id);
+const minutes = lessons.reduce((s, l) => s + l.data.minutes, 0);
 ---
-<Base title={topic.title}><h1>{topic.title}</h1><p>{topic.blurb}</p><ol>{lessons.map((l) => <li><a href={`/lessons/${l.id}/`}>{l.data.title}</a></li>)}</ol></Base>
+<Base title={topic.title} description={topic.blurb} crumbs={[]}>
+  <header class="topic-head">
+    <div>
+      <h1>{topic.title}</h1>
+      <p class="page-intro">{topic.blurb}</p>
+      <p class="facts">
+        {topic.chapter ? <span>פרק {topic.chapter}׳ בבחינה</span> : <span>רקע משאלון 571, נדרש לשאלות המשולבות</span>}
+        {minutes > 0 && <span>כ־{minutes} דקות לימוד</span>}
+        {exercises > 0 && <span>{exercises} תרגילים</span>}
+      </p>
+    </div>
+    <TopicFigure topic={topic.id} />
+  </header>
+  <section>
+    <h2>השיעורים</h2>
+    {lessons.length > 0 && <LessonList lessons={lessons} summaries />}
+    {missing > 0 && (
+      <p class="pending">
+        {lessons.length === 0 ? 'השיעורים בנושא הזה עדיין בכתיבה.' : `עוד ${missing === 1 ? 'שיעור אחד' : `${missing} שיעורים`} בנושא הזה בכתיבה.`}
+        {' '}בינתיים אפשר <a href="/practice/">לתרגל</a> או להיעזר ב<a href="/resources/">מבחנים ודפי עבודה</a>.
+      </p>
+    )}
+  </section>
+  {videos.length > 0 && <section class="topic-videos"><h2>סרטונים</h2><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></section>}
+</Base>
+<style>
+  .topic-head { display: grid; gap: 1rem 3rem; margin-bottom: 2.5rem; }
+  .topic-head :global(.figure) { max-width: 15rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; margin: 0; }
+  section { max-width: 46rem; }
+  section h2 { margin-bottom: .75rem; }
+  .pending { margin-top: 1.25rem; padding: 1rem 1.25rem; background: var(--surface); border-radius: var(--radius); }
+  .topic-videos { max-width: none; margin-top: 3.5rem; }
+  @media (min-width: 48rem) { .topic-head { grid-template-columns: 1fr 15rem; align-items: center; } }
+</style>

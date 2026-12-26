@@ -1,5 +1,169 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { TOPICS } from '../data/curriculum';
+import HeroSpiral from '../components/site/HeroSpiral.astro';
+import TopicFigure from '../components/site/TopicFigure.astro';
+import LessonList from '../components/site/LessonList.astro';
+import { TOPICS, ALL_LESSONS, type Topic } from '../data/curriculum';
+import { EXERCISES } from '../data/exercises';
+import { VIDEOS } from '../data/videos';
+import { RESOURCES } from '../data/resources';
+const all = await getCollection('lessons');
+const lessonsOf = (t: Topic) => t.lessons.map((id) => all.find((l) => l.id === id)).filter((l) => l !== undefined);
+const order = ALL_LESSONS.map((id) => all.find((l) => l.id === id)).filter((l) => l !== undefined).map((l) => ({ id: l.id, title: l.data.title }));
+const featured = TOPICS.filter((t) => t.featured);
+const others = TOPICS.filter((t) => !t.featured);
+const why: Record<string, string> = {
+  sequences: 'מתחילים כאן. הנוסחאות של סדרה הנדסית הן הבסיס לשאלה המשולבת.',
+  complex: 'השפה: הצגה קוטבית, דה־מואבר ושורשים. כפל במספר מרוכב הוא סיבוב ומתיחה.',
+  'complex-sequences': 'השילוב: מנה מרוכבת. כאן הסיבוב והנוסחאות נפגשים בשאלה אחת.',
+};
+const n = (count: number, text: string) => (count > 0 ? `${count} ${text}` : '');
+const tools = [
+  ['/practice/', 'תרגול', 'תרגילים עם רמזים, בדיקת תשובה ופתרון מלא.', n(EXERCISES.length, 'תרגילים')],
+  ['/exam/', 'סימולציית בחינה', 'שאלון שלם עם שעון, כמו בבחינה.', ''],
+  ['/simulations/', 'סימולציות', 'מזיזים נקודות ופרמטרים ורואים מה קורה.', ''],
+  ['/videos/', 'סרטונים', 'הסברים נבחרים בעברית ובאנגלית.', n(VIDEOS.length, 'סרטונים')],
+  ['/resources/', 'מבחנים ודפי עבודה', 'בחינות קודמות, מתכונות וסיכומים ברשת.', n(RESOURCES.length, 'קישורים')],
+  ['/formulas/', 'נוסחאות', 'כל הנוסחאות במקום אחד, לפי נושא.', ''],
+];
 ---
-<Base title="572"><h1>מתמטיקה 5 יחידות</h1><ul>{TOPICS.map(t => <li><a href={`/topics/${t.id}/`}>{t.title}</a></li>)}</ul></Base>
+<Base title="שאלון 572: מתמטיקה 5 יחידות לפי מיקוד 2027" bleed>
+  <section class="hero"><div class="wrap">
+    <div class="hero-text">
+      <h1>מתמטיקה 5 יחידות, שאלון 572</h1>
+      <p>שיעורים, תרגילים עם פתרון מלא וסימולציות, לפי מיקוד 2027. הדגש: סדרות הנדסיות, מספרים מרוכבים והשילוב ביניהם.</p>
+      <p>האתר חופשי, בלי הרשמה.</p>
+      <div class="go">
+        <a class="btn btn-primary" id="start" href={order[0] ? `/lessons/${order[0].id}/` : '#topics'}>להתחיל מהשיעור הראשון</a>
+        <a class="btn" href="/practice/">ישר לתרגול</a>
+      </div>
+      <p id="resume" class="muted" hidden></p>
+    </div>
+    <HeroSpiral />
+  </div></section>
+
+  <section class="wrap band exam">
+    <h2>איך נראית הבחינה</h2>
+    <p class="lead">שעתיים וחצי, 5 שאלות בשני פרקים. עונים על 3 שאלות, לפחות אחת מכל פרק. כל שאלה שווה ⅓33 נקודות, ויש לה בממוצע 50 דקות.</p>
+    <div class="focus">
+      <div>
+        <h3>מה נשאר במיקוד 2027</h3>
+        <dl>
+          <dt>פרק א׳</dt><dd>הנדסה אנליטית, וקטורים, הנדסת המרחב, מספרים מרוכבים, וגם מרוכבים בשילוב סדרה הנדסית.</dd>
+          <dt>פרק ב׳</dt><dd>גדילה ודעיכה, וחשבון דיפרנציאלי ואינטגרלי של פונקציות מעריכיות ולוגריתמיות.</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>מה ירד</h3>
+        <ul>
+          <li>מרוכבים בשילוב סדרה חשבונית</li>
+          <li>גליל, חרוט וכדור</li>
+          <li>פונקציות מעריכיות ולוגריתמיות בשילוב טריגונומטריה או שורשים</li>
+          <li>בעיות קיצון עם טריגונומטריה או אינטגרלים</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="route" id="topics"><div class="wrap band">
+    <h2>שלושת נושאי הדגש, לפי הסדר</h2>
+    {featured.map((t) => (
+      <article class="stop">
+        <TopicFigure topic={t.id} />
+        <div class="stop-text">
+          <h3><a href={`/topics/${t.id}/`}>{t.title}</a></h3>
+          <p>{why[t.id]}</p>
+        </div>
+        <div class="stop-list">
+          {lessonsOf(t).length > 0 ? <LessonList lessons={lessonsOf(t)} /> : <p class="muted">השיעורים בכתיבה.</p>}
+        </div>
+      </article>
+    ))}
+  </div></section>
+
+  <section class="wrap band">
+    <h2>שאר נושאי הבחינה</h2>
+    <ul class="others">
+      {others.map((t) => (
+        <li><a href={`/topics/${t.id}/`}>
+          <TopicFigure topic={t.id} />
+          <span><strong>{t.title}</strong><span class="blurb">{t.blurb}</span><span class="muted">פרק {t.chapter}׳{lessonsOf(t).length > 0 && `, ${lessonsOf(t).length === 1 ? 'שיעור אחד' : `${lessonsOf(t).length} שיעורים`}`}</span></span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap band last">
+    <h2>תרגול וחומרים</h2>
+    <ul class="tools">
+      {tools.map(([href, title, text, count]) => <li><a href={href}>{title}</a><span>{text}</span><span class="muted num">{count}</span></li>)}
+    </ul>
+  </section>
+</Base>
+<script is:inline type="application/json" id="order" set:html={JSON.stringify(order)} />
+<script>
+  import { isLessonDone } from '../lib/progress';
+  const order: { id: string; title: string }[] = JSON.parse(document.getElementById('order')!.textContent!);
+  const done = order.filter((l) => isLessonDone(l.id)).length;
+  if (done) {
+    const next = order.find((l) => !isLessonDone(l.id));
+    const start = document.getElementById('start') as HTMLAnchorElement, note = document.getElementById('resume')!;
+    if (next) { start.href = `/lessons/${next.id}/`; start.textContent = `להמשיך: ${next.title}`; }
+    note.textContent = `השלמתם ${done} מתוך ${order.length} שיעורים.`;
+    note.hidden = false;
+  }
+</script>
+<style>
+  .hero { border-bottom: 1px solid var(--line); overflow: hidden; }
+  .hero .wrap { display: grid; gap: 1.5rem 3rem; padding-block: 2.25rem 1.5rem; }
+  .hero h1 { font-size: clamp(2.35rem, 1.6rem + 3.4vw, 4rem); line-height: 1.08; margin-bottom: 1.25rem; }
+  .hero-text p { font-size: 1.1875rem; max-width: 31rem; margin-bottom: .6rem; }
+  .go { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem .75rem; }
+  .hero-text #resume { font-size: 1rem; }
+  @media (min-width: 62rem) { .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; padding-block: 1.5rem; } }
+
+  .band { padding-block: clamp(3rem, 7vw, 5rem); }
+  .band > h2 { font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.35rem); margin-bottom: 1rem; }
+  .band.last { padding-bottom: 6rem; }
+
+  .lead { font-size: 1.25rem; max-width: 44rem; margin-bottom: 2.25rem; }
+  .focus { display: grid; gap: 2rem 4rem; }
+  .focus h3 { padding-bottom: .5rem; border-bottom: 2px solid var(--fg); margin-bottom: .75rem; }
+  .focus > :last-child h3 { border-color: var(--control); }
+  dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .6rem 1.25rem; }
+  dt { font-weight: 700; color: var(--accent); white-space: nowrap; }
+  dd { margin: 0; }
+  .focus ul { margin: 0; color: var(--muted); }
+  @media (min-width: 48rem) { .focus { grid-template-columns: 1.2fr 1fr; } }
+
+  .route { background: var(--surface); }
+  .route :global(.lesson-list a:hover) { background: var(--surface-2); }
+  .stop { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem 1.25rem; align-items: center; padding-block: 2rem; }
+  .stop + .stop { border-top: 1px solid var(--line); }
+  .stop h3 { font-size: 1.6rem; margin-bottom: .35rem; }
+  .stop h3 a { color: inherit; text-decoration: none; }
+  .stop h3 a:hover { text-decoration: underline; }
+  .stop p { margin: 0; max-width: 26rem; }
+  .stop-list { grid-column: 1 / -1; }
+  @media (min-width: 62rem) {
+    .stop { grid-template-columns: 12rem minmax(0, 1fr) minmax(0, 1.25fr); gap: 2.5rem; align-items: start; }
+    .stop-list { grid-column: auto; }
+    .stop-text { padding-top: .5rem; }
+  }
+
+  .others { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0 3rem; }
+  .others a { display: grid; grid-template-columns: 6rem 1fr; gap: 1.25rem; align-items: center; padding-block: 1.1rem; border-top: 1px solid var(--line); color: var(--fg); text-decoration: none; height: 100%; }
+  .others strong { display: block; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.35; }
+  .others a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+  .others .blurb, .others .muted { display: block; }
+  .others .muted { font-size: .9375rem; }
+  @media (min-width: 56rem) { .others { grid-template-columns: 1fr 1fr; } }
+
+  .tools { list-style: none; margin: 1.25rem 0 0; padding: 0; max-width: 56rem; }
+  .tools li { display: grid; grid-template-columns: 1fr auto; gap: 0 1.5rem; padding-block: .75rem; border-top: 1px solid var(--line); align-items: baseline; }
+  .tools a { font-weight: 600; font-size: 1.125rem; }
+  .tools span:nth-child(2) { grid-column: 1; }
+  .tools span:nth-child(3) { grid-column: 2; grid-row: 1; }
+  @media (min-width: 48rem) { .tools li { grid-template-columns: 14rem 1fr auto; } .tools span:nth-child(n) { grid-column: auto; grid-row: auto; } }
+</style>

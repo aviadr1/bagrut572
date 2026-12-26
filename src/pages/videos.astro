@@ -1,4 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
+import VideoCard from '../components/site/VideoCard.astro';
+import { TOPICS } from '../data/curriculum';
+import { VIDEOS } from '../data/videos';
+const groups = TOPICS.map((t) => ({ t, videos: VIDEOS.filter((v) => v.topic === t.id).sort((a, b) => (a.lang === b.lang ? 0 : a.lang === 'he' ? -1 : 1)) })).filter((g) => g.videos.length);
 ---
-<Base title="סרטונים"><h1>סרטונים</h1></Base>
+<Base title="סרטונים" description="סרטוני הסבר נבחרים לשאלון 572, מסודרים לפי נושא." crumbs={[]}>
+  <h1>סרטונים</h1>
+  <p class="page-intro">סרטוני הסבר נבחרים מיוטיוב, לפי נושא. לכל סרטון כתבנו במה הוא עוזר. סרטונים שמתאימים לשיעור מסוים מופיעים גם בסוף השיעור.</p>
+  {groups.length === 0 ? <p class="card">הרשימה עדיין בהכנה. בינתיים אפשר להתחיל ב<a href="/#topics">שיעורים</a>.</p> : (
+    <>
+      <div class="filters" role="group" aria-label="סינון לפי שפה">
+        <span>שפה:</span>
+        <button class="chip" type="button" data-filter="" aria-pressed="true">הכול</button>
+        <button class="chip" type="button" data-filter="he" aria-pressed="false">עברית</button>
+        <button class="chip" type="button" data-filter="en" aria-pressed="false">אנגלית</button>
+      </div>
+      <nav class="jump" aria-label="מעבר לנושא">{groups.map(({ t }) => <a href={`#${t.id}`}>{t.title}</a>)}</nav>
+      {groups.map(({ t, videos }) => (
+        <section class="group" id={t.id}><h2>{t.title}</h2><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></section>
+      ))}
+    </>
+  )}
+</Base>
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-bottom: 1rem; }
+  .group { padding-block: 1.75rem 1rem; }
+  .group h2 { margin-bottom: 1.1rem; }
+</style>
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    document.querySelectorAll<HTMLElement>('.group').forEach((g) => {
+      let any = false;
+      g.querySelectorAll<HTMLElement>('.video').forEach((v) => { v.hidden = !!chip.dataset.filter && v.dataset.lang !== chip.dataset.filter; any ||= !v.hidden; });
+      g.hidden = !any;
+      const link = document.querySelector<HTMLElement>(`.jump a[href="#${g.id}"]`);
+      if (link) link.hidden = !any;
+    });
+  }));
+</script>

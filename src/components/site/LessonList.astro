@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { lessons: CollectionEntry<'lessons'>[]; summaries?: boolean }
+const { lessons, summaries = false } = Astro.props;
+---
+<ol class="lesson-list">
+  {lessons.map((l, i) => (
+    <li data-lesson={l.id}>
+      <a href={`/lessons/${l.id}/`}>
+        <span class="n">{i + 1}</span><span class="t">{l.data.title}</span><span class="m">{l.data.minutes} דק׳</span>
+        {summaries && <span class="s">{l.data.summary}</span>}
+      </a>
+    </li>
+  ))}
+</ol>
+<script>
+  import { isLessonDone } from '../../lib/progress';
+  document.querySelectorAll<HTMLElement>('[data-lesson]').forEach((li) => {
+    if (!isLessonDone(li.dataset.lesson!)) return;
+    li.classList.add('is-done');
+    li.querySelector('.t')?.insertAdjacentHTML('beforeend', '<span class="visually-hidden"> (הושלם)</span>');
+  });
+</script>

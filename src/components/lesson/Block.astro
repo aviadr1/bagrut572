@@ -1,0 +1,16 @@
+---
+/** Shared shell of the lesson blocks: a kind ("הגדרה") and an optional title. */
+interface Props { kind: string; label?: string; title?: string }
+const { kind, label, title } = Astro.props;
+// Authors sometimes repeat the label inside the title ("דוגמה 1"); do not print it twice.
+const repeated = !!label && !!title && title.trim().startsWith(label);
+---
+<section class={`block block-${kind}`}>
+  {(label || title) && (
+    <p class="block-title">
+      {label && !repeated && <span class="block-kind">{label}</span>}
+      {title && <span>{title}</span>}
+    </p>
+  )}
+  <slot />
+</section>

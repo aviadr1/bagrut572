@@ -1,0 +1,7 @@
+---
+import { terms, triangles } from '../../lib/spiral';
+const t = triangles(terms([15, 0], 0.84, 45, 9));
+---
+<svg viewBox="-16 -16 32 32" aria-hidden="true" fill="currentColor" stroke="var(--bg)" stroke-width=".9" stroke-linejoin="round">
+  <g transform="translate(0 2)">{t.map((d) => <path d={d} />)}</g>
+</svg>

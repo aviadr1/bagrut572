@@ -1,0 +1,4 @@
+---
+interface Props { items: { slug: string; text: string }[] }
+---
+<ol>{Astro.props.items.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>

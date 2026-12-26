@@ -1,0 +1,99 @@
+/* Lesson page: article column, sticky contents, lesson blocks. */
+.lesson { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 clamp(2rem, 6vw, 5rem); }
+.lesson-main { min-width: 0; max-width: 44rem; }
+@media (min-width: 62rem) {
+  .lesson { grid-template-columns: minmax(0, 44rem) minmax(12rem, 17rem); justify-content: space-between; }
+  .toc-inline { display: none; }
+}
+@media (max-width: 61.99rem) { .toc-side { display: none; } }
+
+.lesson-head { margin-bottom: 2rem; }
+.lesson-head .summary { font-size: 1.25rem; line-height: 1.6; color: var(--muted); margin: .75rem 0 .5rem; }
+.lesson-meta { display: flex; flex-wrap: wrap; gap: .1rem 1.25rem; margin: 0; font-size: .9688rem; color: var(--muted); }
+.lesson-meta .done-note { color: var(--good); font-weight: 600; }
+
+.goals { background: var(--accent-soft); border-radius: var(--radius); padding: 1.1rem 1.35rem; margin-bottom: 1.5rem; }
+.goals h2 { font-size: 1.15rem; margin-bottom: .4rem; }
+.goals ul { margin: 0; }
+
+.toc h2 { font-size: 1rem; margin-bottom: .4rem; }
+.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9688rem; line-height: 1.45; }
+.toc a { display: block; padding: .4rem .75rem; border-inline-start: 2px solid var(--line); color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--fg); }
+.toc a[aria-current] { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.toc-side { position: sticky; top: 5rem; align-self: start; max-height: calc(100dvh - 6rem); overflow-y: auto; }
+.toc-inline { border-block: 1px solid var(--line); margin-bottom: 2rem; }
+.toc-inline summary { padding: .7rem 0; cursor: pointer; font-weight: 600; }
+.toc-inline ol { padding-bottom: 1rem; }
+
+/* ---------- prose ---------- */
+.prose { font-size: 1.1875rem; line-height: 1.8; }
+.prose > h2 { margin: 3.25rem 0 .9rem; }
+.prose > h3 { margin: 2.25rem 0 .6rem; }
+.prose > h2:first-child { margin-top: 0; }
+.prose li + li { margin-top: .35em; }
+.prose table { font-size: 1.0625rem; }
+.prose > table { display: block; overflow-x: auto; width: max-content; max-width: 100%; }
+@media (max-width: 40rem) { .prose { font-size: 1.125rem; } }
+.math-nowrap { white-space: nowrap; }
+
+/* ---------- blocks ---------- */
+.block { margin-block: 1.75rem; }
+.block > :last-child, .reveal-body > :last-child { margin-bottom: 0; }
+.block-title { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; line-height: 1.4; margin: 0 0 .5rem; }
+.block-kind::after { content: ': '; }
+.block-kind:last-child::after { content: none; }
+
+/* definition: a dictionary entry between two rules */
+.block-definition { border-block: 2px solid var(--fg); padding: 1rem 0 1.1rem; }
+
+/* theorem: the boxed result, as in a textbook */
+.block-theorem { border: 2px solid var(--accent); border-radius: var(--radius); padding: 1.1rem 1.35rem; }
+.block-theorem .block-title { color: var(--accent); }
+
+/* example: a worked page, set on its own sheet */
+.block-example { background: var(--surface); border-radius: var(--radius); padding: 1.25rem 1.35rem; }
+.block-example .block-kind { color: var(--accent); }
+
+/* steps: a numbered route */
+.block-steps ol { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+.block-steps ol > li { counter-increment: step; position: relative; padding-inline-start: 3rem; padding-bottom: 1.1rem; margin: 0; }
+.block-steps ol > li::before { content: counter(step); position: absolute; inset-inline-start: 0; top: .05em; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; line-height: 1; z-index: 1; }
+.block-steps ol > li:not(:last-child)::after { content: ''; position: absolute; inset-inline-start: calc(1rem - 1px); top: 1.5rem; bottom: 0; width: 2px; background: var(--line); }
+.block-steps ol > li > :last-child { margin-bottom: 0; }
+
+.block-mistake { background: var(--bad-soft); border-radius: var(--radius); padding: 1.1rem 1.35rem; }
+.block-mistake .block-title { color: var(--bad); }
+.block-examtip { background: var(--warn-soft); border-radius: var(--radius); padding: 1.1rem 1.35rem; }
+.block-examtip .block-title { color: var(--warn); }
+.block-callout { border: 1px solid var(--control); border-radius: var(--radius); padding: 1.1rem 1.35rem; }
+@media (max-width: 40rem) { .block:not(.block-definition, .block-steps) { padding-inline: 1rem; } }
+
+.reveal { margin-block: 1.25rem; border: 1px solid var(--control); border-radius: var(--radius); background: var(--bg); }
+.reveal > summary { padding: .65rem 1.1rem; cursor: pointer; font-weight: 600; color: var(--accent); border-radius: inherit; }
+.reveal > summary:hover { background: var(--surface-2); }
+.reveal-body { padding: .5rem 1.1rem 1.1rem; }
+
+/* ---------- after the text ---------- */
+.lesson-section { margin-top: 3.5rem; }
+.lesson-section > h2 { margin-bottom: 1rem; }
+.finish { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 3rem; padding-block: 1.25rem; border-block: 1px solid var(--line); }
+.finish p { margin: 0; }
+.finish .btn[aria-pressed='true'] { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+.pager a { display: block; padding: .9rem 1.1rem; border: 1px solid var(--control); border-radius: var(--radius); color: var(--fg); text-decoration: none; line-height: 1.45; }
+.pager a:hover { background: var(--surface-2); }
+.pager .next { grid-column: 2; text-align: end; }
+.pager small { display: block; color: var(--muted); font-size: .9375rem; }
+.pager strong { font-weight: 600; color: var(--accent); }
+
+@media print {
+  .lesson { display: block; }
+  .lesson-main { max-width: none; }
+  .toc, .finish, .pager, .lesson-section { display: none !important; }
+  .prose { font-size: 11pt; line-height: 1.6; }
+  .block, .katex-display, .sim, figure { break-inside: avoid; }
+  .block, .goals { print-color-adjust: exact; }
+  .reveal::details-content { content-visibility: visible; block-size: auto; }
+  .sim-controls { display: none; }
+}

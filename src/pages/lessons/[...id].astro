@@ -1,15 +1,101 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Toc from '../../components/lesson/Toc.astro';
+import VideoCard from '../../components/site/VideoCard.astro';
 import ExerciseCard from '../../components/practice/ExerciseCard';
 import { EXERCISES } from '../../data/exercises';
 import { VIDEOS } from '../../data/videos';
-export async function getStaticPaths() { return (await getCollection('lessons')).map((lesson) => ({ params: { id: lesson.id }, props: { lesson } })); }
-const { lesson } = Astro.props;
-const { Content } = await render(lesson);
+import { ALL_LESSONS, TOPICS } from '../../data/curriculum';
+import '../../styles/lesson.css';
+
+export async function getStaticPaths() {
+  const all = await getCollection('lessons');
+  const ordered = ALL_LESSONS.map((id) => all.find((l) => l.id === id)).filter((l) => l !== undefined);
+  return ordered.map((lesson, i) => ({ params: { id: lesson.id }, props: { lesson, prev: ordered[i - 1], next: ordered[i + 1] } }));
+}
+const { lesson, prev, next } = Astro.props;
+const { Content, headings } = await render(lesson);
+const topic = TOPICS.find((t) => t.lessons.includes(lesson.id))!;
+const position = topic.lessons.indexOf(lesson.id) + 1;
 const exercises = EXERCISES.filter((e) => e.lesson === lesson.id);
 const videos = VIDEOS.filter((v) => v.lessons?.includes(lesson.id));
+const toc = [
+  ...headings.filter((h) => h.depth === 2).map(({ slug, text }) => ({ slug, text })),
+  ...(videos.length ? [{ slug: 'videos', text: 'סרטונים' }] : []),
+  ...(exercises.length ? [{ slug: 'practice', text: 'תרגול' }] : []),
+];
+const topicName = (id: string) => TOPICS.find((t) => t.lessons.includes(id))!;
+const where = (id: string) => (topicName(id).id === topic.id ? '' : ` ב${topicName(id).title}`);
 ---
-<Base title={lesson.data.title} description={lesson.data.summary}><article><h1>{lesson.data.title}</h1><Content /></article>
-{videos.length > 0 && <section><h2>סרטונים</h2><ul>{videos.map((v) => <li><a href={`https://www.youtube.com/watch?v=${v.youtubeId}`}>{v.title}</a></li>)}</ul></section>}
-<section><h2>תרגול</h2>{exercises.map((e) => <ExerciseCard client:visible exercise={e} />)}</section></Base>
+<Base title={lesson.data.title} description={lesson.data.summary} crumbs={[{ href: `/topics/${topic.id}/`, label: topic.title }]}>
+  <div class="lesson" data-lesson-page={lesson.id}>
+    <div class="lesson-main">
+      <article>
+        <header class="lesson-head">
+          <h1>{lesson.data.title}</h1>
+          <p class="summary">{lesson.data.summary}</p>
+          <p class="lesson-meta">
+            <span>שיעור {position} מתוך {topic.lessons.length}</span>
+            <span>כ־{lesson.data.minutes} דקות</span>
+            <span class="done-note" hidden>השלמתם את השיעור</span>
+          </p>
+        </header>
+        {lesson.data.goals.length > 0 && (
+          <section class="goals"><h2>מה נדע בסוף השיעור</h2><ul>{lesson.data.goals.map((g) => <li>{g}</li>)}</ul></section>
+        )}
+        {toc.length > 1 && <details class="toc toc-inline"><summary>תוכן השיעור</summary><Toc items={toc} /></details>}
+        <div class="prose"><Content /></div>
+      </article>
+      {videos.length > 0 && (
+        <section class="lesson-section" id="videos"><h2>סרטונים</h2><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></section>
+      )}
+      {exercises.length > 0 && (
+        <section class="lesson-section" id="practice"><h2>תרגול</h2>{exercises.map((e) => <ExerciseCard client:visible exercise={e} />)}</section>
+      )}
+      <div class="finish">
+        <button class="btn" type="button" id="done" aria-pressed="false">סימון השיעור כהושלם</button>
+        <p class="muted">הסימון נשמר בדפדפן הזה בלבד.</p>
+      </div>
+      <nav class="pager" aria-label="מעבר בין שיעורים">
+        {prev && <a class="prev" rel="prev" href={`/lessons/${prev.id}/`}><small>השיעור הקודם{where(prev.id)}</small><strong>{prev.data.title}</strong></a>}
+        {next && <a class="next" rel="next" href={`/lessons/${next.id}/`}><small>השיעור הבא{where(next.id)}</small><strong>{next.data.title}</strong></a>}
+      </nav>
+    </div>
+    {toc.length > 1 && <nav class="toc toc-side" aria-label="תוכן השיעור"><h2>תוכן השיעור</h2><Toc items={toc} /></nav>}
+  </div>
+</Base>
+<script>
+  import { isLessonDone, setLessonDone } from '../../lib/progress';
+  const id = document.querySelector<HTMLElement>('[data-lesson-page]')!.dataset.lessonPage!;
+  const button = document.getElementById('done')!;
+  const note = document.querySelector<HTMLElement>('.done-note')!;
+  const show = () => {
+    const done = isLessonDone(id);
+    button.setAttribute('aria-pressed', String(done));
+    button.textContent = done ? 'השיעור הושלם. ביטול הסימון' : 'סימון השיעור כהושלם';
+    note.hidden = !done;
+  };
+  button.addEventListener('click', () => { setLessonDone(id, !isLessonDone(id)); show(); });
+  show();
+
+  // Headings with formulas: the plain-text entry is garbled, so copy the rendered heading.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const target = (a: HTMLAnchorElement) => document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  links.forEach((a) => { const h = target(a); if (h?.querySelector('.katex')) a.innerHTML = h.innerHTML; });
+
+  const side = links.filter((a) => a.closest('.toc-side'));
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    let active = side[0];
+    for (const a of side) if ((target(a)?.getBoundingClientRect().top ?? Infinity) < 140) active = a;
+    side.forEach((a) => (a === active ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+
+  let opened: HTMLDetailsElement[] = [];
+  addEventListener('beforeprint', () => { opened = [...document.querySelectorAll<HTMLDetailsElement>('.reveal:not([open])')]; opened.forEach((d) => (d.open = true)); });
+  addEventListener('afterprint', () => { opened.forEach((d) => (d.open = false)); });
+</script>
