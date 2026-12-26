@@ -1,0 +1,86 @@
+---
+title: וקטורים מקבילים ונקודות על ישר אחד
+summary: 'מראים ש־$\underline{a}=k\underline{b}$, ומסיקים מקבילות או מיקום על ישר משותף'
+minutes: 7
+level: 2
+technique: 'כפולה של וקטור'
+goals:
+  - להוכיח שקטעים מקבילים ולמצוא את יחס האורכים
+  - להוכיח ששלוש נקודות על ישר אחד
+---
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+export const box = { A: [0,0,0], B: [3,0,0], C: [3,4,0], D: [0,4,0], "A'": [0,0,2.6], "B'": [3,0,2.6], "C'": [3,4,2.6], "D'": [0,4,2.6] };
+export const boxF = [['A','B','C','D'], ["A'","B'","C'","D'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','D',"D'","C'"], ['D','A',"A'","D'"]];
+
+## מתי משתמשים
+
+בשאלות "הוכיחו ש־$MN\parallel AC$" או "הוכיחו שהנקודות $A,N,K$ על ישר אחד". בשני המקרים מחפשים מספר $k$.
+
+## הרעיון
+
+כפל במספר מותח חץ בלי לסובב אותו. לכן שני וקטורים שונים מאפס מקבילים בדיוק כאשר $\underline{a}=k\underline{b}$.
+
+- אם $\overrightarrow{MN}=k\overrightarrow{AC}$ והקטעים אינם על אותו ישר, הם מקבילים, ויחס האורכים הוא $|k|$.
+- אם $\overrightarrow{AB}=k\overrightarrow{AC}$, הנקודה $A$ **משותפת**, ולכן שלוש הנקודות על ישר אחד.
+
+<Steps title="השיטה">
+
+1. מביעים את שני הווקטורים באמצעות אותם $\underline{u},\underline{v},\underline{w}$.
+2. משווים את יחסי המקדמים. כולם חייבים להיות אותו $k$.
+3. כותבים $\underline{a}=k\underline{b}$, ומציינים אם יש נקודה משותפת.
+
+</Steps>
+
+## דוגמאות
+
+<Example title="קטע שמחבר אמצעים">
+
+בפירמידה $SABC$: $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$. $M$ אמצע $SA$ ו־$N$ אמצע $SC$. הראו ש־$MN\parallel AC$.
+
+<Reveal>
+
+$\overrightarrow{MN}=\frac12\underline{w}-\frac12\underline{u}=\frac12(\underline{w}-\underline{u})=\frac12\overrightarrow{AC}$. לכן $MN\parallel AC$ ו־$MN$ הוא חצי מ־$AC$.
+
+</Reveal>
+</Example>
+
+<Example title="שלוש נקודות על ישר בתיבה">
+
+בתיבה $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. $O$ מרכז הבסיס $ABCD$, ו־$P$ על $A'O$ מקיימת $A'P:PO=2:1$. הוכיחו ש־$A,P,C'$ על ישר אחד.
+
+<Solid points={{...box,O:[1.5,2,0],P:[1,4/3,2.6/3]}} faces={boxF} segments={[{from:"A'",to:'O',color:1},{from:'A',to:"C'",color:2}]} dots={['P','O']} alt="תיבה עם הקטע A'O והאלכסון AC'" />
+
+<Reveal>
+
+$\overrightarrow{AO}=\frac12(\underline{u}+\underline{v})$. לפי נוסחת החלוקה:
+
+$$
+\begin{aligned}\overrightarrow{AP}&=\tfrac13\overrightarrow{AA'}+\tfrac23\overrightarrow{AO}\\ &=\tfrac13\underline{w}+\tfrac13\underline{u}+\tfrac13\underline{v}\\ &=\tfrac13\overrightarrow{AC'}\end{aligned}
+$$
+
+$A$ משותפת, ולכן $A,P,C'$ על ישר אחד, ו־$AP=\frac13AC'$.
+
+</Reveal>
+</Example>
+
+<Example title="מציאת פרמטר">
+
+לאיזה $m$ הווקטורים $2\underline{u}-\underline{v}+3\underline{w}$ ו־$-6\underline{u}+3\underline{v}+m\underline{w}$ מקבילים?
+
+<Reveal>
+
+משני המקדמים הראשונים $k=-3$. לכן $m=-3\cdot3=-9$.
+
+</Reveal>
+</Example>
+
+<Mistake title="מקדם אחד אינו מספיק">
+
+$\underline{u}+2\underline{v}$ ו־$2\underline{u}+3\underline{v}$ אינם מקבילים, אף שהמקדם של $\underline{u}$ הוכפל ב־$2$. **כל** המקדמים צריכים להיכפל באותו מספר.
+
+</Mistake>

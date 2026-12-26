@@ -1,0 +1,79 @@
+---
+title: חיבור, חיסור וכפל במספר
+summary: 'שלוש הפעולות שמהן בנוי הכול: סוף אל התחלה, סוף פחות התחלה, ומתיחה'
+minutes: 6
+level: 1
+technique: חיבור וחיסור וקטורים לפי אותיות
+goals:
+  - לקצר סכום של חצים לחץ אחד
+  - לכתוב כל חץ כהפרש של שני חצים מנקודה משותפת
+---
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+import VectorAdd3D from '../../../../components/sims/VectorAdd3D';
+
+## מתי משתמשים
+
+בכל פעם שצריך לעבור מנקודה לנקודה. **וקטור** הוא חץ: יש לו אורך וכיוון, והמקום שלו אינו חשוב. לכן במקבילית $ABCD$ מתקיים $\overrightarrow{AB}=\overrightarrow{DC}$: שני קטעים, וקטור אחד.
+
+## הרעיון
+
+<VectorAdd3D client:visible />
+
+שנו את המקדמים. החיבור הוא הליכה בזה אחר זה, והתוצאה היא הדרך הישירה מההתחלה לסוף. סדר החיבור אינו משנה את נקודת הסיום.
+
+<Steps title="הכללים">
+
+1. **חיבור:** $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$. סוף הראשון הוא תחילת השני.
+2. **היפוך:** $\overrightarrow{BA}=-\overrightarrow{AB}$.
+3. **חיסור:** $\overrightarrow{AB}=\overrightarrow{OB}-\overrightarrow{OA}$ לכל נקודה $O$. סוף פחות התחלה.
+4. **כפל במספר:** $k\underline{u}$ ארוך פי $|k|$. אם $k<0$, הכיוון מתהפך.
+
+</Steps>
+
+## דוגמאות
+
+<Example title="קיצור לפי אותיות">
+
+$$
+\begin{aligned}\overrightarrow{AB}-\overrightarrow{CB}+\overrightarrow{CD}&=\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}\\&=\overrightarrow{AD}\end{aligned}
+$$
+
+הפכנו את $-\overrightarrow{CB}$ ל־$\overrightarrow{BC}$, ואז האותיות נסגרו בשרשרת.
+
+</Example>
+
+<Example title="אלכסוני מקבילית">
+
+במקבילית $ABCD$ נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$. הביעו את $\overrightarrow{AC}$ ואת $\overrightarrow{BD}$.
+
+<Solid points={{A:[0,0,0],B:[0,4,0],C:[0,5.2,2.4],D:[0,1.2,2.4]}} faces={[['A','B','C','D']]} segments={[{from:'A',to:'B',label:'u',arrow:true,color:1},{from:'A',to:'D',label:'v',arrow:true,color:3},{from:'A',to:'C',arrow:true,color:2},{from:'B',to:'D',arrow:true,color:4}]} az={0} el={0} width={320} alt="מקבילית ABCD עם שני האלכסונים AC ו-BD" />
+
+<Reveal>
+
+$\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{BC}=\underline{u}+\underline{v}$, כי $\overrightarrow{BC}=\overrightarrow{AD}$.
+
+$\overrightarrow{BD}=\overrightarrow{AD}-\overrightarrow{AB}=\underline{v}-\underline{u}$. אלכסון אחד הוא הסכום, והשני הוא ההפרש.
+
+</Reveal>
+</Example>
+
+<Example title="משוואה עם וקטורים">
+
+מצאו את $\underline{x}$ אם $3(\underline{x}-\underline{u})=\underline{x}+\underline{u}-2\underline{v}$.
+
+<Reveal>
+
+פותחים סוגריים ומכנסים, כמו באלגברה רגילה: $3\underline{x}-3\underline{u}=\underline{x}+\underline{u}-2\underline{v}$, ולכן $2\underline{x}=4\underline{u}-2\underline{v}$ ו־$\underline{x}=2\underline{u}-\underline{v}$.
+
+</Reveal>
+</Example>
+
+<Mistake title="חיסור הפוך">
+
+$\overrightarrow{AB}$ אינו $\overrightarrow{OA}-\overrightarrow{OB}$. הנקודה $A$ היא ההתחלה, ולכן **אותה** מחסרים.
+
+</Mistake>

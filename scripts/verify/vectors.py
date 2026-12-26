@@ -156,4 +156,83 @@ c.close("L5.3", abs((Q - P).dot(n)) / n.norm(), 3); c.ok("L5.3 KL", (Q - b) - (P
 A, B, C, D, S = V(0, 0, 0), V(4, 0, 0), V(4, 3, 0), V(0, 3, 0), V(0, 0, 4); n = (B - A).cross(D - S)
 c.close("L5.4a", abs((S - A).dot(n)) / n.norm(), 2.4); n = (C - S).cross(D - S); c.close("L5.4b", abs((S - A).dot(n)) / n.norm(), 2.4)
 c.close("L5.4c", pl(B, S, C - S), 12 * sp.sqrt(2) / sp.sqrt(41)); K = V(0, R(48, 25), R(36, 25)); c.ok("L5.4 K", K.dot(D - S) == 0 and (K - S).cross(D - S).norm() == 0)
+# ========== lesson 1 units ==========
+F_ = lambda expr, *var: solve(list(expr), list(var), dict=True)[0]
+def cut(P0, d, K, L, N):
+    """Parameter k where P0 + k d meets the plane K L N."""
+    return solve((P0 + k * d - K).dot((L - K).cross(N - K)), k)[0]
+O3 = sp.zeros(3, 1); vv, ww = v, w; Cc = lambda a, b, l: a + l * (b - a)  # point at fraction l of segment ab
+par = lambda a, b: a.cross(b).norm() == 0
+# 11
+B_, C_, D_ = V(2, 5, 1), V(7, 1, 3), V(4, 4, 9); A_ = V(1, 1, 1)
+c.choice(1101, 0, [(B_ - A_) + (C_ - B_) - (C_ - D_) == o for o in (C_ - A_, D_ - A_, A_ - D_, D_ - B_)])
+c.num(1102, (3 * (2 * u - v) - 2 * (u - 4 * v))[1])
+hx = [V(sp.cos(i * pi / 3), sp.sin(i * pi / 3), 0) for i in range(6)]; hu, hv, AE = hx[1] - hx[0], hx[2] - hx[1], hx[4] - hx[0]
+c.choice(1103, 0, [sp.simplify(AE - o) == O3 for o in (hu + hv, 2 * hv + hu, 2 * hv - hu, hv - 2 * hu)])
+c.choice(1104, 0, [2 * (x_ - u) == x_ + v for x_ in (2 * u + v, u + v, 2 * u - v, v - 2 * u)])
+c.num(1105, (-v - u)[0])
+c.choice(1151, 0, [A_ - B_ == o for o in (A_ + B_, B_ - A_, -A_ - B_, A_ - B_)])
+c.choice(1152, 0, [(B_ - A_) - (C_ - A_) == o for o in (B_ - C_, C_ - B_, B_ - A_, A_ - C_)])  # M=A_, N=B_, K=C_
+c.choice(1153, 0, [d_ != u for d_ in (g["C"] - g["D"], g["B1"] - g["A1"], g["D1"] - g["C1"], g["C1"] - g["D1"])])
+c.num(1154, (5 * u - 2 * (u - 3 * v))[0])
+# 12: prism / pyramid with A at the origin
+pr = dict(A=O3, B=u, C=v, A1=w, B1=u + w, C1=v + w)
+c.choice(1201, 0, [pr["C1"] - pr["B"] == o for o in (u + v + w, -u + v + w, u - v + w, v + w)])
+c.choice(1202, 0, [u + v - w == o for o in (u + v + w, u - w, w - u - v, u + v - w)])
+c.num(1203, (pr["B1"] - pr["C"] + pr["A"] - pr["C1"])[1])
+c.num(1204, F_(g["C1"] - k * (g["C"] + g["B1"] + g["D1"]), k)[k])
+c.choice(1251, 0, [g["B1"] - g["C"] == o for o in (w - v, v + w, u + w, v - w)])
+c.choice(1252, 0, [pr["C"] - pr["A1"] == o for o in (v + w, w - v, v - w, v - u)])
+c.choice(1253, 0, [u - w == o for o in (w - u, u - w, u + w, v - u)])
+c.num(1254, (g["B1"] - g["D"])[1])
+# 13
+c.num(1301, R(3, 4)); c.num(1302, (Cc(g["C"], g["C1"], R(2, 3)) - g["A1"])[2])
+MN = u / 4 - (v + w) / 2; c.choice(1303, 0, [MN == o for o in (u / 3 - v / 2 - w / 2, u / 4 - v / 2 - w / 2, u / 4 + v / 2 - w / 2, -u / 4 + v / 2 + w / 2)])
+c.num(1304, (R(3, 4) * (u + v + w) / 3)[0])
+rat = lambda A, B, P: (P - A).norm() / (B - P).norm()
+c.num(1305, rat(A_, B_, (2 * A_ + 5 * B_) / 7)); c.num(1351, 2 / R(7))
+c.choice(1352, 0, [Cc(u, v, R(1, 2)) == o for o in (u + v, v / 2 - u / 2, u + v / 2, u / 2 + v / 2)])
+c.num(1353, rat(A_, B_, R(3, 4) * A_ + B_ / 4)); c.num(1354, (B_ + (B_ - A_) / 2 - A_).norm() / (B_ - A_).norm())
+# 14
+c.num(1401, solve((2 * u - 3 * v).cross(-4 * u + m * v)[2], m)[0])
+c.num(1402, solve((2 * u - 2 * v).cross(4 * u + k * v - u - v)[2], k)[0])
+G1, G2 = (u + v) / 3, (u + w) / 3; assert par(G2 - G1, w - v); c.num(1403, (G2 - G1).norm() / (w - v).norm())
+c.choice(1451, 0, [par(2 * u - 4 * v, o) for o in (u + 2 * v, 4 * u - 2 * v, -u + 2 * v, 2 * u - 3 * v)])
+c.num(1452, 3 + 1); c.num(1453, solve((u - 2 * v + 3 * w).cross(k * u + 4 * v - 6 * w)[2], k)[0])
+c.choice(1454, 0, [True, False, False, False])  # counterexamples: isosceles triangle; any translate; any triangle
+# 15
+sol = F_(V(m + 1 - 3, 2 * r - m), m, r); c.num(1501, sol[r])
+sol = F_(Cc(v, R(3, 4) * u, t) - Cc(u, v / 2, s), t, s); c.num(1502, sol[t], sol[s])
+c.num(1503, F_(t * (u / 2 + v) - Cc(v, u + v / 2, s), t, s)[t])
+c.num(1504, F_(t * g["C1"] - Cc(g["A1"], g["C"] * R(2, 3), s), t, s)[t])
+c.num(1551, solve(2 * m - 1 - 5, m)[0]); c.choice(1552, 0, [False, True, False, False])
+c.choice(1553, 0, [sp.expand(Cc(u, v, s) - o) == O3 for o in (s * u + s * v, s * u + (1 - s) * v, (1 - s) * u + s * v, u + s * v)])
+c.num(1554, F_(t * u + t / 2 * v - Cc(u, v, s), t, s)[t])
+# 16
+c.num(1601, cut(O3, (g["B"] + g["C1"]) / 2, g["A1"], g["B"], g["D"]))
+Lp, Mp = w / 3, (pr["B"] + pr["C1"]) / 2; c.num(1602, cut(Lp, Mp - Lp, O3, pr["B1"], pr["C1"]))
+c.num(1603, cut(w, u + v - w, O3, (u + w) / 2, (v + w) / 2)); c.num(1604, cut(g["D"], w, u / 2, g["C"], g["A1"]))
+pl_ = lambda P: sp.expand((P - u).dot((v - u).cross(w - u)))  # S origin, plane ABC
+c.choice(1651, 0, [pl_(P) == 0 and rk for P, rk in ((s * (v - u) + r * (w - u), True), (u + s * (v - u) + r * (w - u), True), (u + s * (v - u), False), (s * u + r * v, True))])
+c.num(1652, solve(pl_(u / 2 + v / 3 + k * w), k)[0]); c.num(1653, solve(pl_(k * (u + v + 2 * w)), k)[0])
+# 17
+N = u + w / 3; d = N - pr["C1"]; F1 = pr["C1"] + cut(pr["C1"], d, O3, u, v) * d; G_ = w + cut(w, N - w, O3, u, v) * (N - w)
+assert par(F1 - v, u - v) and par(G_, u) and par(G_ - F1, v)
+c.num(1701, d[2], (F1 - v).norm() / (u - v).norm(), G_.norm() / u.norm(), (G_ - F1).norm() / v.norm())
+Mm = (u + v + w) / 2; n = Mm.cross(v - u); kk = solve((w + k * (u - w)).dot(n), k)[0]; kl = solve((w + k * (v - w)).dot(n), k)[0]
+K, L = Cc(w, u, kk), Cc(w, v, kl); assert par(L - K, v - u)
+c.num(1702, Mm[0], kk, (L - K).norm() / (v - u).norm(), F_(t * Mm - Cc(K, L, s), t, s)[t])
+T_ = (R(2, 3) * u + (v + w) / 2) / 2; kq = solve(pl_(k * T_), k)[0]; Q_ = kq * T_; Mb = (v + w) / 2; assert par(Q_ - u, Mb - u)
+c.num(1703, T_[0], kq, (Q_ - u).norm() / (Mb - Q_).norm())
+c.choice(1751, 0, [g["A1"] + u / 2 - g["D"] == o for o in (u / 2 - v + w, u / 2 + v + w, u - v + w, -u / 2 + v - w)])
+c.num(1752, solve((R(2, 7) * (u + v) + m * w).cross(u + v + w)[0], m)[0])
+c.num(1753, cut(O3, (u + v + w) / 3, u / 2, v / 2, w / 2))
+# worked examples
+c.ok("U11 eq", 3 * ((2 * u - v) - u) == (2 * u - v) + u - 2 * v)
+c.ok("U13 ratio", rat(A_, B_, R(3, 8) * A_ + R(5, 8) * B_) == R(5, 3)); c.ok("U14 P", Cc(w, (u + v) / 2, R(2, 3)) == (u + v + w) / 3)
+c.ok("U14 m", par(2 * u - v + 3 * w, -6 * u + 3 * v - 9 * w)); c.ok("U12 S", u + (w - v) == u - v + w)
+sol = F_(Cc(u, R(2, 3) * v, t) - Cc(v, u / 2, s), t, s); c.ok("U15 ex1", sol[t] == R(3, 4) and sol[s] == R(1, 2))
+sol = F_(t * (u + v) / 2 - Cc(u, v / 2, s), t, s); c.ok("U15 medians", sol[t] == sol[s] == R(2, 3))
+c.ok("U17 MN", (w + v / 2) - (u + v) / 2 == -u / 2 + w); c.ok("U17 T", cut(w, (u + v) / 2 - w, O3, u, w + v / 2) == R(1, 2))
+# ========== end 1 ==========
 c.done()

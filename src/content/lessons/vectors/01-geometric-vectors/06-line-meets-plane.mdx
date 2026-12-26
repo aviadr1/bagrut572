@@ -1,0 +1,93 @@
+---
+title: נקודת חיתוך של ישר ומישור
+summary: 'פרמטר אחד לישר, שניים למישור, והשוואה של שלושה מקדמים'
+minutes: 8
+level: 3
+technique: יחידות ההצגה במרחב
+goals:
+  - למצוא היכן ישר חותך מישור שעובר דרך שלוש נקודות
+---
+import Callout from '../../../../components/lesson/Callout.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+export const box = { A: [0,0,0], B: [3,0,0], C: [3,4,0], D: [0,4,0], "A'": [0,0,2.6], "B'": [3,0,2.6], "C'": [3,4,2.6], "D'": [0,4,2.6] };
+export const boxF = [['A','B','C','D'], ["A'","B'","C'","D'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','D',"D'","C'"], ['D','A',"A'","D'"]];
+export const prism = { A: [0,0,0], B: [3,0,0], C: [0.6,3.6,0], "A'": [0,0,3], "B'": [3,0,3], "C'": [0.6,3.6,3] };
+export const prismF = [['A','B','C'], ["A'","B'","C'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','A',"A'","C'"]];
+
+## מתי משתמשים
+
+מישור עובר דרך שלוש נקודות בגוף, וישר או מקצוע פוגש אותו ב־$P$. שואלים על היחס. זה הסעיף המרכזי בשאלות על וקטורים גאומטריים.
+
+## הרעיון
+
+למישור נכנסים בנקודה אחת, ואז נעים בשני כיוונים שבתוכו. נקודה כללית במישור $KLN$:
+
+$$
+\overrightarrow{AP}=\overrightarrow{AK}+s\,\overrightarrow{KL}+r\,\overrightarrow{KN}
+$$
+
+אם $\underline{u},\underline{v},\underline{w}$ אינם במישור אחד, ההצגה של $\overrightarrow{AP}$ באמצעותם יחידה, ומותר להשוות **שלושה** מקדמים. שלוש משוואות, שלושה נעלמים.
+
+<Steps title="השיטה">
+
+1. $P$ על הישר: פרמטר $k$.
+2. $P$ במישור: פרמטרים $s,r$.
+3. כותבים: "הווקטורים אינם במישור אחד ולכן ההצגה יחידה", ומשווים.
+4. פותרים את המערכת ומתרגמים את $k$ ליחס.
+
+</Steps>
+
+## דוגמאות
+
+<Example title="אלכסון התיבה והמישור BDA'">
+
+$\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. היכן המישור $BDA'$ פוגש את $AC'$?
+
+<Solid points={{...box, P: [1, 4/3, 2.6/3]}} faces={boxF} shade={[{of:['B','D',"A'"],color:1}]} segments={[{from:'A',to:"C'",color:2},{from:'B',to:'D',color:1},{from:'D',to:"A'",color:1},{from:"A'",to:'B',color:1}]} dots={['P']} alt="אלכסון התיבה חותך את המישור BDA' בנקודה P" />
+
+<Reveal>
+
+על הישר: $\overrightarrow{AP}=k(\underline{u}+\underline{v}+\underline{w})$. במישור: $\overrightarrow{AP}=\underline{u}+s(\underline{v}-\underline{u})+r(\underline{w}-\underline{u})$.
+
+נשווה: $1-s-r=k$, $s=k$, $r=k$. מכאן $1-2k=k$ ו־$k=\frac13$.
+
+המישור חותך את האלכסון בשליש הדרך מ־$A$, בכל תיבה.
+
+</Reveal>
+</Example>
+
+<Example title="מישור שחותך המשך של מקצוע">
+
+במנסרה $ABCA'B'C'$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. $D$ אמצע $BB'$, ו־$\overrightarrow{CE}=\frac13\underline{w}$. המישור $A'DE$ חותך את המשך $AB$ בנקודה $F$. מצאו את $\frac{AF}{AB}$.
+
+<Solid points={{...prism,D:[3,0,1.5],E:[0.6,3.6,1]}} faces={prismF} shade={[{of:["A'",'D','E'],color:3}]} segments={[{from:"A'",to:'D',color:3},{from:'D',to:'E',color:3},{from:'E',to:"A'",color:3}]} dots={['D','E']} alt="מנסרה משולשת עם המישור A'DE" />
+
+<Reveal>
+
+$\overrightarrow{AF}=x\underline{u}$, וגם
+
+$$
+\overrightarrow{AF}=\underline{w}+s\left(\underline{u}-\tfrac12\underline{w}\right)+r\left(\underline{v}-\tfrac23\underline{w}\right)
+$$
+
+מקדם $\underline{v}$: $r=0$. מקדם $\underline{w}$: $1-\frac s2=0$, ולכן $s=2$. מקדם $\underline{u}$: $x=2$. כלומר $B$ היא אמצע $AF$.
+
+</Reveal>
+</Example>
+
+<Callout title="קיצור לבדיקה">
+
+אם $\overrightarrow{SP}=x\overrightarrow{SA}+y\overrightarrow{SB}+z\overrightarrow{SC}$, אז $P$ במישור $ABC$ בדיוק כאשר $x+y+z=1$. זו נוסחת החלוקה, עם נקודה נוספת.
+
+</Callout>
+
+<Mistake title="השוואה בלי נימוק">
+
+בלי המשפט "הווקטורים אינם במישור אחד" השוואת המקדמים אינה מוצדקת. כתבו אותו לפני המשוואות.
+
+</Mistake>

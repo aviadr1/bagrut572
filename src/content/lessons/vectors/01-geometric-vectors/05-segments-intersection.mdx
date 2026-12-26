@@ -1,0 +1,86 @@
+---
+title: נקודת חיתוך של שני קטעים
+summary: מתארים את נקודת החיתוך בשתי דרכים ומשווים מקדמים
+minutes: 8
+level: 3
+technique: יחידות ההצגה במישור
+goals:
+  - למצוא באיזה יחס שני קטעים מחלקים זה את זה
+---
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+## מתי משתמשים
+
+שני קטעים במקבילית, במשולש או בחתך של גוף נפגשים ב־$P$, ושואלים על היחס $AP:PE$. הסימן: אין מידות, רק יחסים.
+
+## הרעיון
+
+<Theorem title="יחידות ההצגה במישור">
+
+אם $\underline{u},\underline{v}$ אינם מקבילים ו־$x_1\underline{u}+y_1\underline{v}=x_2\underline{u}+y_2\underline{v}$, אז $x_1=x_2$ וגם $y_1=y_2$.
+
+</Theorem>
+
+<Reveal title="למה?">
+
+נעביר אגפים: $(x_1-x_2)\underline{u}=(y_2-y_1)\underline{v}$. אילו $x_1\neq x_2$, היה אפשר לחלק, ו־$\underline{u}$ היה כפולה של $\underline{v}$. זה סותר את הנתון.
+
+</Reveal>
+
+נגיע ל־$P$ פעמיים, פעם לאורך כל קטע. קיבלנו שתי הצגות לאותו וקטור, ולכן המקדמים שווים.
+
+<Steps title="השיטה">
+
+1. בוחרים נקודת מוצא. עדיף קצה של אחד הקטעים.
+2. הקטע הראשון: $\overrightarrow{AP}=t\overrightarrow{AE}$.
+3. הקטע השני: $\overrightarrow{AP}=\overrightarrow{AB}+s\overrightarrow{BD}$, עם פרמטר **אחר**.
+4. משווים מקדמים, פותרים, ומתרגמים ליחס.
+
+</Steps>
+
+## דוגמאות
+
+<Example title="משולש עם שני קטעים">
+
+במשולש $ABC$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$. $D$ אמצע $AB$, ו־$E$ על $AC$ מקיימת $AE:EC=2:1$. $BE$ ו־$CD$ נחתכים ב־$P$. מצאו את $\frac{BP}{BE}$.
+
+<Solid points={{A:[0,0,0],B:[0,5,0],C:[0,1.5,3.6],D:[0,2.5,0],E:[0,1,2.4],P:[0,2,1.8]}} faces={[['A','B','C']]} segments={[{from:'B',to:'E',color:1},{from:'C',to:'D',color:2}]} dots={['D','E','P']} az={0} el={0} width={340} alt="משולש ABC והקטעים BE ו-CD שנחתכים בנקודה P" />
+
+<Reveal>
+
+$$
+\begin{aligned}\overrightarrow{AP}&=\underline{u}+t\left(\tfrac23\underline{v}-\underline{u}\right)\\ &=(1-t)\underline{u}+\tfrac{2t}{3}\underline{v}\end{aligned}
+$$
+
+$$
+\begin{aligned}\overrightarrow{AP}&=\underline{v}+s\left(\tfrac12\underline{u}-\underline{v}\right)\\ &=\tfrac s2\underline{u}+(1-s)\underline{v}\end{aligned}
+$$
+
+$\underline{u},\underline{v}$ אינם מקבילים, ולכן $1-t=\frac s2$ ו־$\frac{2t}3=1-s$. מהראשונה $s=2-2t$. נציב: $\frac{2t}3=2t-1$, ומכאן $t=\frac34$.
+
+$\frac{BP}{BE}=\frac34$. בנוסף $s=\frac12$, כלומר $P$ אמצע $CD$.
+
+</Reveal>
+</Example>
+
+<Example title="מפגש התיכונים">
+
+הראו שהתיכון $AM$ והתיכון $BN$ במשולש נחתכים בנקודה שמחלקת אותם ביחס $2:1$.
+
+<Reveal>
+
+$\overrightarrow{AP}=\frac t2(\underline{u}+\underline{v})$ וגם $\overrightarrow{AP}=\underline{u}+s\left(\frac12\underline{v}-\underline{u}\right)$. לכן $\frac t2=1-s$ ו־$\frac t2=\frac s2$. מכאן $s=t=\frac23$, ולכן $AP:PM=BP:PN=2:1$.
+
+</Reveal>
+</Example>
+
+<Mistake title="אותו פרמטר לשני הקטעים">
+
+$t$ מודד התקדמות על $AE$, ו־$s$ מודד התקדמות על $BD$. אין סיבה שיהיו שווים. אם כתבתם $t$ פעמיים, תקבלו מערכת שגויה.
+
+</Mistake>

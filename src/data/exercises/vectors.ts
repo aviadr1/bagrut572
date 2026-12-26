@@ -1,11 +1,38 @@
-import type { Exercise } from '../types';
+import type { Answer, Exercise, Part } from '../types';
 const r = String.raw;
 const A = { linear: 'vectors/01-geometric-vectors', dot: 'vectors/02-dot-product', planes: 'vectors/03-lines-and-planes', angles: 'vectors/04-relations-and-angles', dist: 'vectors/05-distances' };
+/** Units by number: first digit lesson, second digit unit. Exercise number = unit, then 01.. practice or 51.. quiz. */
+const U: Record<number, string> = {
+  11: `${A.linear}/01-add-and-scale`, 12: `${A.linear}/02-basis-in-solid`, 13: `${A.linear}/03-divide-segment`, 14: `${A.linear}/04-parallel-and-collinear`,
+  15: `${A.linear}/05-segments-intersection`, 16: `${A.linear}/06-line-meets-plane`, 17: `${A.linear}/07-combined`,
+  21: `${A.dot}/01-definition-and-angle`, 22: `${A.dot}/02-length`, 23: `${A.dot}/03-perpendicular-vectors`, 24: `${A.dot}/04-perpendicular-to-plane`,
+  25: `${A.dot}/05-foot-of-perpendicular`, 26: `${A.dot}/06-combined`,
+  31: `${A.planes}/01-coordinates`, 32: `${A.planes}/02-parametric-line`, 33: `${A.planes}/03-parametric-plane`, 34: `${A.planes}/04-plane-equation`,
+  35: `${A.planes}/05-switching-forms`, 36: `${A.planes}/06-line-plane-intersection`, 37: `${A.planes}/07-solid-in-axes`, 38: `${A.planes}/08-combined`,
+  41: `${A.angles}/01-two-lines`, 42: `${A.angles}/02-line-and-plane`, 43: `${A.angles}/03-two-planes`, 44: `${A.angles}/04-angle-between-lines`,
+  45: `${A.angles}/05-angle-line-plane`, 46: `${A.angles}/06-angle-between-planes`, 47: `${A.angles}/07-parameters`, 48: `${A.angles}/08-combined`,
+  51: `${A.dist}/01-point-to-plane`, 52: `${A.dist}/02-foot-and-reflection`, 53: `${A.dist}/03-point-to-line`, 54: `${A.dist}/04-parallel-lines-and-planes`,
+  55: `${A.dist}/05-skew-lines`, 56: `${A.dist}/06-volume`, 57: `${A.dist}/07-combined`,
+};
+const lessonOf = (u: number) => U[u]!.split('/').slice(0, 2).join('/');
+type Level = Exercise['level'];
+const num = (value: number, display = String(value), tol?: number): Answer => ({ kind: 'number', value, display, ...(tol ? { tol } : {}) });
+const fr = (a: number, b: number): Answer => num(a / b, `${a < 0 ? '-' : ''}\\frac{${Math.abs(a)}}{${b}}`, 0.004);
+/** k times the square root of n. */
+const rt = (k: number, n: number): Answer => num(k * Math.sqrt(n), `${k === 1 ? '' : k}\\sqrt{${n}}`, 0.01);
+const deg = (value: number): Answer => num(value, `${value.toFixed(1)}^\\circ`, 0.1);
+const ch = (correct: number, ...options: string[]): Answer => ({ kind: 'choice', options, correct });
+const part = (prompt: string, answer: Answer, solution: string[], hints?: string[]): Part => ({ prompt, answer, solution, ...(hints ? { hints } : {}) });
+const base = (n: number, level: Level, title: string) => ({ id: `vectors-${n}`, topic: 'vectors' as const, lesson: lessonOf(Math.floor(n / 100)), unit: U[Math.floor(n / 100)], level, title });
+/** Practice with one part, practice with several parts, quiz item. */
+const P = (n: number, level: Level, title: string, prompt: string, answer: Answer, solution: string[], hints?: string[]): Exercise => ({ ...base(n, level, title), parts: [part(prompt, answer, solution, hints)] });
+const F = (n: number, level: Level, title: string, stem: string, ...parts: Part[]): Exercise => ({ ...base(n, level, title), stem, parts });
+const Q = (n: number, level: Level, title: string, prompt: string, answer: Answer, solution: string[]): Exercise => ({ ...P(n, level, title, prompt, answer, solution), use: 'quiz' });
 
 const exercises: Exercise[] = [
   // ---------- 1. geometric vectors ----------
   {
-    id: 'vectors-01', topic: 'vectors', lesson: A.linear, level: 1, title: 'אלכסונים בתיבה',
+    id: 'vectors-01', topic: 'vectors', lesson: lessonOf(12), unit: U[12], level: 1, title: 'אלכסונים בתיבה',
     stem: r`נתונה תיבה $ABCDA'B'C'D'$. נסמן: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$.`,
     parts: [
       { prompt: r`איזה ביטוי שווה ל־$\overrightarrow{AC'}$?`,
@@ -19,7 +46,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'vectors-02', topic: 'vectors', lesson: A.linear, level: 1, title: 'חלוקת קטע ביחס נתון',
+    id: 'vectors-02', topic: 'vectors', lesson: lessonOf(13), unit: U[13], level: 1, title: 'חלוקת קטע ביחס נתון',
     stem: r`במשולש $ABC$ הנקודה $P$ על הצלע $AB$ מקיימת $AP:PB=2:3$. רושמים $\overrightarrow{CP}=\alpha\,\overrightarrow{CA}+\beta\,\overrightarrow{CB}$.`,
     parts: [
       { prompt: r`מצאו את $\alpha$.`, answer: { kind: 'number', value: 3 / 5, display: r`\frac{3}{5}` },
@@ -31,7 +58,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'vectors-03', topic: 'vectors', lesson: A.linear, level: 2, title: 'נקודה בתוך מנסרה',
+    id: 'vectors-03', topic: 'vectors', lesson: lessonOf(14), unit: U[14], level: 2, title: 'נקודה בתוך מנסרה',
     stem: r`במנסרה משולשת $ABCA'B'C'$ נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. הנקודה $M$ היא אמצע $BC$. הנקודה $N$ על הקטע $A'M$ מקיימת $A'N=2\,NM$.`,
     parts: [
       { prompt: r`רושמים $\overrightarrow{AN}=x\underline{u}+y\underline{v}+z\underline{w}$. מצאו את $x$.`, answer: { kind: 'number', value: 1 / 3, display: r`\frac{1}{3}` },
@@ -45,7 +72,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'vectors-04', topic: 'vectors', lesson: A.linear, level: 2, title: 'פירמידה שבסיסה מקבילית',
+    id: 'vectors-04', topic: 'vectors', lesson: lessonOf(14), unit: U[14], level: 2, title: 'פירמידה שבסיסה מקבילית',
     stem: r`בסיס הפירמידה $SABCD$ הוא מקבילית $ABCD$. נסמן $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$.`,
     parts: [
       { prompt: r`הביעו את $\overrightarrow{SD}$.`,
@@ -58,7 +85,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'vectors-05', topic: 'vectors', lesson: A.linear, level: 3, title: 'מפגש קטעים במקבילית',
+    id: 'vectors-05', topic: 'vectors', lesson: lessonOf(15), unit: U[15], level: 3, title: 'מפגש קטעים במקבילית',
     stem: r`במקבילית $ABCD$ נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$. הנקודה $E$ על $BC$ מקיימת $BE:EC=1:2$. הקטעים $AE$ ו־$BD$ נחתכים בנקודה $P$.`,
     parts: [
       { prompt: r`נסמן $\overrightarrow{AP}=t\,\overrightarrow{AE}$. מצאו את $t$.`, answer: { kind: 'number', value: 0.75, display: r`\frac{3}{4}` },
@@ -69,7 +96,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'vectors-06', topic: 'vectors', lesson: A.linear, level: 3, title: 'ישר חותך מישור בפירמידה',
+    id: 'vectors-06', topic: 'vectors', lesson: lessonOf(16), unit: U[16], level: 3, title: 'ישר חותך מישור בפירמידה',
     stem: r`בפירמידה משולשת $SABC$ נסמן $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$. הנקודה $G$ היא מפגש התיכונים במשולש $ABC$. הנקודה $N$ על $SC$ מקיימת $SN:NC=1:2$. הישר $SG$ חותך את המישור $ABN$ בנקודה $P$.`,
     parts: [
       { prompt: r`נסמן $\overrightarrow{SP}=k\,\overrightarrow{SG}$. מצאו את $k$.`, answer: { kind: 'number', value: 0.6, display: r`\frac{3}{5}` },
@@ -80,7 +107,7 @@ const exercises: Exercise[] = [
     ],
   },
   {
-    id: 'vectors-07', topic: 'vectors', lesson: A.linear, level: 4, title: 'אלכסון שנחתך בשני מישורים',
+    id: 'vectors-07', topic: 'vectors', lesson: lessonOf(17), unit: U[17], level: 4, title: 'אלכסון שנחתך בשני מישורים',
     stem: r`נתונה תיבה $ABCDA'B'C'D'$. נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. האלכסון $AC'$ חותך את המישור $BDA'$ בנקודה $P$ ואת המישור $CB'D'$ בנקודה $Q$.`,
     parts: [
       { prompt: r`מצאו את היחס $\frac{AP}{AC'}$.`, answer: { kind: 'number', value: 1 / 3, display: r`\frac{1}{3}` },
@@ -404,5 +431,107 @@ const exercises: Exercise[] = [
         solution: [r`$PP'=12$. הגובה מ־$A$ הוא $AH=|(8,2,-2)|=\sqrt{72}=6\sqrt2$.`, r`$S=\frac{12\cdot6\sqrt2}{2}=36\sqrt2\approx50.9$.`] },
     ],
   },
+  // ---------- lesson 1: units ----------
+  // 11: add, subtract, scale
+  P(1101, 1, 'שרשרת של חצים', r`איזה וקטור שווה ל־$\overrightarrow{AB}+\overrightarrow{BC}-\overrightarrow{DC}$?`, ch(1, r`$\overrightarrow{AC}$`, r`$\overrightarrow{AD}$`, r`$\overrightarrow{DA}$`, r`$\overrightarrow{BD}$`),
+    [r`$-\overrightarrow{DC}=\overrightarrow{CD}$.`, r`$\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}=\overrightarrow{AD}$.`], [r`הפכו את החץ שלפניו מינוס.`]),
+  P(1102, 1, 'כינוס איברים', r`נתון $3(2\underline{u}-\underline{v})-2(\underline{u}-4\underline{v})=x\underline{u}+y\underline{v}$. מצאו את $y$.`, num(5),
+    [r`$6\underline{u}-3\underline{v}-2\underline{u}+8\underline{v}=4\underline{u}+5\underline{v}$.`, r`לכן $y=5$.`], [r`שימו לב לסימן: $-2\cdot(-4\underline{v})=+8\underline{v}$.`]),
+  P(1103, 2, 'משושה משוכלל', r`במשושה משוכלל $ABCDEF$ נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{BC}=\underline{v}$. איזה ביטוי שווה ל־$\overrightarrow{AE}$?`,
+    ch(2, r`$\underline{u}+\underline{v}$`, r`$2\underline{v}+\underline{u}$`, r`$2\underline{v}-\underline{u}$`, r`$\underline{v}-2\underline{u}$`),
+    [r`האלכסון $AD$ מקביל ל־$BC$ וארוך ממנו פי $2$, ולכן $\overrightarrow{AD}=2\underline{v}$.`, r`$\overrightarrow{DE}=-\overrightarrow{AB}=-\underline{u}$.`, r`$\overrightarrow{AE}=\overrightarrow{AD}+\overrightarrow{DE}=2\underline{v}-\underline{u}$.`],
+    [r`במשושה משוכלל $\overrightarrow{AD}=2\overrightarrow{BC}$.`, r`$DE$ מקביל ל־$AB$ ובכיוון הפוך.`]),
+  P(1104, 2, 'משוואה וקטורית', r`נתון $2(\underline{x}-\underline{u})=\underline{x}+\underline{v}$. איזה ביטוי שווה ל־$\underline{x}$?`, ch(0, r`$2\underline{u}+\underline{v}$`, r`$\underline{u}+\underline{v}$`, r`$2\underline{u}-\underline{v}$`, r`$\underline{v}-2\underline{u}$`),
+    [r`$2\underline{x}-2\underline{u}=\underline{x}+\underline{v}$.`, r`$\underline{x}=2\underline{u}+\underline{v}$.`]),
+  P(1105, 2, 'אלכסוני מקבילית', r`האלכסונים במקבילית $ABCD$ נפגשים ב־$O$. נסמן $\overrightarrow{OA}=\underline{p}$, $\overrightarrow{OB}=\underline{q}$. נתון $\overrightarrow{AD}=x\underline{p}+y\underline{q}$. מצאו את $x$.`, num(-1),
+    [r`$O$ היא אמצע $BD$, ולכן $\overrightarrow{OD}=-\underline{q}$.`, r`$\overrightarrow{AD}=\overrightarrow{OD}-\overrightarrow{OA}=-\underline{q}-\underline{p}$, ולכן $x=-1$.`], [r`$O$ היא אמצע של כל אחד מהאלכסונים.`]),
+  Q(1151, 1, 'סוף פחות התחלה', r`נתון $\overrightarrow{OK}=\underline{a}$, $\overrightarrow{OL}=\underline{b}$. מהו $\overrightarrow{LK}$?`, ch(3, r`$\underline{a}+\underline{b}$`, r`$\underline{b}-\underline{a}$`, r`$-\underline{a}-\underline{b}$`, r`$\underline{a}-\underline{b}$`), [r`סוף פחות התחלה: $\overrightarrow{LK}=\overrightarrow{OK}-\overrightarrow{OL}=\underline{a}-\underline{b}$.`]),
+  Q(1152, 1, 'קיצור הפרש', r`איזה וקטור שווה ל־$\overrightarrow{MN}-\overrightarrow{MK}$?`, ch(0, r`$\overrightarrow{KN}$`, r`$\overrightarrow{NK}$`, r`$\overrightarrow{MN}$`, r`$\overrightarrow{KM}$`), [r`שני החצים יוצאים מ־$M$. ההפרש הולך מ־$K$ אל $N$.`]),
+  Q(1153, 1, 'וקטורים שווים בתיבה', r`בתיבה $ABCDA'B'C'D'$, איזה וקטור **אינו** שווה ל־$\overrightarrow{AB}$?`, ch(2, r`$\overrightarrow{DC}$`, r`$\overrightarrow{A'B'}$`, r`$\overrightarrow{C'D'}$`, r`$\overrightarrow{D'C'}$`), [r`$\overrightarrow{C'D'}=-\overrightarrow{AB}$. האורך זהה, הכיוון הפוך.`]),
+  Q(1154, 1, 'מקדם אחרי כינוס', r`נתון $5\underline{u}-2(\underline{u}-3\underline{v})=x\underline{u}+y\underline{v}$. מצאו את $x$.`, num(3), [r`$5\underline{u}-2\underline{u}+6\underline{v}=3\underline{u}+6\underline{v}$.`]),
+  // 12: basis in a solid
+  P(1201, 1, 'אלכסון בפאה של מנסרה', r`במנסרה משולשת $ABCA'B'C'$ נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. איזה ביטוי שווה ל־$\overrightarrow{BC'}$?`,
+    ch(1, r`$\underline{u}+\underline{v}+\underline{w}$`, r`$-\underline{u}+\underline{v}+\underline{w}$`, r`$\underline{u}-\underline{v}+\underline{w}$`, r`$\underline{v}+\underline{w}$`), [r`המסלול $B\to A\to C\to C'$.`, r`$\overrightarrow{BC'}=-\underline{u}+\underline{v}+\underline{w}$.`]),
+  P(1202, 2, 'פירמידה מקודקוד הבסיס', r`בסיס הפירמידה $SABCD$ הוא מלבן. נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AS}=\underline{w}$. איזה ביטוי שווה ל־$\overrightarrow{SC}$?`,
+    ch(3, r`$\underline{u}+\underline{v}+\underline{w}$`, r`$\underline{u}-\underline{w}$`, r`$\underline{w}-\underline{u}-\underline{v}$`, r`$\underline{u}+\underline{v}-\underline{w}$`), [r`המסלול $S\to A\to B\to C$.`, r`$\overrightarrow{SC}=-\underline{w}+\underline{u}+\underline{v}$.`]),
+  P(1203, 2, 'סכום של שני אלכסונים', r`במנסרה משולשת $ABCA'B'C'$ נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. נתון $\overrightarrow{CB'}+\overrightarrow{C'A}=x\underline{u}+y\underline{v}+z\underline{w}$. מצאו את $y$.`, num(-2),
+    [r`$\overrightarrow{CB'}=-\underline{v}+\underline{u}+\underline{w}$.`, r`$\overrightarrow{C'A}=-\underline{w}-\underline{v}$.`, r`הסכום הוא $\underline{u}-2\underline{v}$, ולכן $y=-2$.`], [r`הביעו כל אלכסון לחוד, ורק אז חברו.`]),
+  P(1204, 3, 'אלכסוני הפאות כבסיס', r`בתיבה $ABCDA'B'C'D'$ נסמן את אלכסוני הפאות: $\overrightarrow{AC}=\underline{a}$, $\overrightarrow{AB'}=\underline{b}$, $\overrightarrow{AD'}=\underline{c}$. נתון $\overrightarrow{AC'}=k(\underline{a}+\underline{b}+\underline{c})$. מצאו את $k$.`, fr(1, 2),
+    [r`נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. אז $\underline{a}=\underline{u}+\underline{v}$, $\underline{b}=\underline{u}+\underline{w}$, $\underline{c}=\underline{v}+\underline{w}$.`, r`$\underline{a}+\underline{b}+\underline{c}=2(\underline{u}+\underline{v}+\underline{w})=2\overrightarrow{AC'}$.`, r`לכן $k=\frac{1}{2}$.`],
+    [r`עברו למקצועות $\underline{u},\underline{v},\underline{w}$, וסכמו את שלושת האלכסונים.`]),
+  Q(1251, 1, 'אלכסון של פאה', r`בתיבה $ABCDA'B'C'D'$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. מהו $\overrightarrow{CB'}$?`, ch(0, r`$\underline{w}-\underline{v}$`, r`$\underline{v}+\underline{w}$`, r`$\underline{u}+\underline{w}$`, r`$\underline{v}-\underline{w}$`), [r`$\overrightarrow{CB'}=\overrightarrow{CB}+\overrightarrow{BB'}=-\underline{v}+\underline{w}$.`]),
+  Q(1252, 1, 'ירידה במנסרה', r`במנסרה משולשת: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. מהו $\overrightarrow{A'C}$?`, ch(2, r`$\underline{v}+\underline{w}$`, r`$\underline{w}-\underline{v}$`, r`$\underline{v}-\underline{w}$`, r`$\underline{v}-\underline{u}$`), [r`$\overrightarrow{A'C}=\overrightarrow{A'A}+\overrightarrow{AC}=-\underline{w}+\underline{v}$.`]),
+  Q(1253, 1, 'צלע בסיס', r`בפירמידה $SABC$: $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$. מהו $\overrightarrow{CA}$?`, ch(1, r`$\underline{w}-\underline{u}$`, r`$\underline{u}-\underline{w}$`, r`$\underline{u}+\underline{w}$`, r`$\underline{v}-\underline{u}$`), [r`סוף פחות התחלה: $\overrightarrow{SA}-\overrightarrow{SC}=\underline{u}-\underline{w}$.`]),
+  Q(1254, 2, 'מקדם באלכסון', r`בתיבה $ABCDA'B'C'D'$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. נתון $\overrightarrow{DB'}=x\underline{u}+y\underline{v}+z\underline{w}$. מצאו את $y$.`, num(-1), [r`$\overrightarrow{DB'}=\overrightarrow{DA}+\overrightarrow{AB}+\overrightarrow{BB'}=-\underline{v}+\underline{u}+\underline{w}$.`]),
+  // 13: dividing a segment
+  P(1301, 1, 'מיחס למקדם', r`הנקודה $P$ על הקטע $AB$ ומתקיים $AP:PB=3:1$. נתון $\overrightarrow{AP}=k\overrightarrow{AB}$. מצאו את $k$.`, fr(3, 4), [r`הקטע $AB$ הוא $4$ חלקים, ו־$AP$ הוא $3$ מהם.`, r`$k=\frac{3}{4}$.`]),
+  P(1302, 2, 'נקודה על מקצוע צדדי', r`בתיבה $ABCDA'B'C'D'$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. הנקודה $K$ על $CC'$ ומתקיים $CK:KC'=2:1$. נתון $\overrightarrow{A'K}=x\underline{u}+y\underline{v}+z\underline{w}$. מצאו את $z$.`, fr(-1, 3),
+    [r`$\overrightarrow{AK}=\underline{u}+\underline{v}+\frac{2}{3}\underline{w}$.`, r`$\overrightarrow{A'K}=\overrightarrow{AK}-\overrightarrow{AA'}=\underline{u}+\underline{v}-\frac{1}{3}\underline{w}$.`], [r`$\overrightarrow{CK}=\frac{2}{3}\underline{w}$.`]),
+  P(1303, 2, 'אמצע ורבע', r`בפירמידה $SABC$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$, $\overrightarrow{AS}=\underline{w}$. $M$ אמצע $SC$, ו־$N$ על $AB$ מקיימת $AN:NB=1:3$. איזה ביטוי שווה ל־$\overrightarrow{MN}$?`,
+    ch(1, r`$\frac{1}{3}\underline{u}-\frac{1}{2}\underline{v}-\frac{1}{2}\underline{w}$`, r`$\frac{1}{4}\underline{u}-\frac{1}{2}\underline{v}-\frac{1}{2}\underline{w}$`, r`$\frac{1}{4}\underline{u}+\frac{1}{2}\underline{v}-\frac{1}{2}\underline{w}$`, r`$-\frac{1}{4}\underline{u}+\frac{1}{2}\underline{v}+\frac{1}{2}\underline{w}$`),
+    [r`$\overrightarrow{AM}=\frac{1}{2}\underline{v}+\frac{1}{2}\underline{w}$, $\overrightarrow{AN}=\frac{1}{4}\underline{u}$.`, r`$\overrightarrow{MN}=\overrightarrow{AN}-\overrightarrow{AM}=\frac{1}{4}\underline{u}-\frac{1}{2}\underline{v}-\frac{1}{2}\underline{w}$.`]),
+  P(1304, 3, 'נקודה על קטע אל מפגש התיכונים', r`בפירמידה $SABC$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$, $\overrightarrow{AS}=\underline{w}$. $G$ היא מפגש התיכונים במשולש $SBC$, ו־$T$ על $AG$ מקיימת $AT:TG=3:1$. נתון $\overrightarrow{AT}=m(\underline{u}+\underline{v}+\underline{w})$. מצאו את $m$.`, fr(1, 4),
+    [r`$\overrightarrow{AG}=\frac{1}{3}(\underline{u}+\underline{v}+\underline{w})$.`, r`$\overrightarrow{AT}=\frac{3}{4}\overrightarrow{AG}=\frac{1}{4}(\underline{u}+\underline{v}+\underline{w})$.`], [r`$\overrightarrow{AG}$ הוא ממוצע של $\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AS}$.`]),
+  P(1305, 3, 'מהמקדמים אל היחס', r`נתון $7\overrightarrow{OP}=2\overrightarrow{OA}+5\overrightarrow{OB}$. מצאו את היחס $\frac{AP}{PB}$.`, fr(5, 2),
+    [r`$\overrightarrow{OP}=\frac{2}{7}\overrightarrow{OA}+\frac{5}{7}\overrightarrow{OB}$. סכום המקדמים $1$, ולכן $P$ על הקטע $AB$.`, r`$AP=\frac{5}{7}AB$, $PB=\frac{2}{7}AB$, והיחס $\frac{5}{2}$.`], [r`המקדם של $\overrightarrow{OB}$ הוא החלק של $AP$ מתוך $AB$.`]),
+  Q(1351, 1, 'חלק מהקטע השלם', r`$P$ על הקטע $AB$ ומתקיים $AP:PB=2:5$. נתון $\overrightarrow{AP}=k\overrightarrow{AB}$. מצאו את $k$.`, fr(2, 7), [r`$2$ חלקים מתוך $7$.`]),
+  Q(1352, 1, 'אמצע קטע', r`$M$ אמצע $BC$. נתון $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$. מהו $\overrightarrow{AM}$?`, ch(3, r`$\underline{u}+\underline{v}$`, r`$\frac{1}{2}\underline{v}-\frac{1}{2}\underline{u}$`, r`$\underline{u}+\frac{1}{2}\underline{v}$`, r`$\frac{1}{2}\underline{u}+\frac{1}{2}\underline{v}$`), [r`אמצע הוא ממוצע של שני הקצוות: $\frac{1}{2}(\underline{u}+\underline{v})$.`]),
+  Q(1353, 2, 'קריאת יחס', r`נתון $\overrightarrow{OP}=\frac{3}{4}\overrightarrow{OA}+\frac{1}{4}\overrightarrow{OB}$. מצאו את $\frac{AP}{PB}$.`, fr(1, 3), [r`$AP=\frac{1}{4}AB$ ו־$PB=\frac{3}{4}AB$.`]),
+  Q(1354, 2, 'נקודה על ההמשך', r`הנקודה $P$ על המשך $AB$ מעבר ל־$B$, ומתקיים $BP=\frac{1}{2}AB$. נתון $\overrightarrow{AP}=k\overrightarrow{AB}$. מצאו את $k$.`, fr(3, 2), [r`$\overrightarrow{AP}=\overrightarrow{AB}+\frac{1}{2}\overrightarrow{AB}=\frac{3}{2}\overrightarrow{AB}$.`]),
+  // 14: parallel, collinear
+  P(1401, 1, 'פרמטר למקבילות', r`הווקטורים $2\underline{u}-3\underline{v}$ ו־$-4\underline{u}+m\underline{v}$ מקבילים ($\underline{u},\underline{v}$ אינם מקבילים). מצאו את $m$.`, num(6), [r`ממקדם $\underline{u}$: $k=-2$.`, r`$m=-2\cdot(-3)=6$.`]),
+  P(1402, 2, 'שלוש נקודות על ישר', r`נתון $\overrightarrow{OA}=\underline{u}+\underline{v}$, $\overrightarrow{OB}=3\underline{u}-\underline{v}$, $\overrightarrow{OC}=4\underline{u}+k\underline{v}$. הנקודות $A,B,C$ על ישר אחד. מצאו את $k$.`, num(-2),
+    [r`$\overrightarrow{AB}=2\underline{u}-2\underline{v}$, $\overrightarrow{AC}=3\underline{u}+(k-1)\underline{v}$.`, r`$\overrightarrow{AC}=\frac{3}{2}\overrightarrow{AB}$, ולכן $k-1=-3$ ו־$k=-2$.`], [r`חשבו את $\overrightarrow{AB}$ ואת $\overrightarrow{AC}$, שיוצאים מנקודה משותפת.`]),
+  P(1403, 3, 'שני מפגשי תיכונים', r`בפירמידה $SABC$: $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$. $G_1$ היא מפגש התיכונים במשולש $SAB$, ו־$G_2$ מפגש התיכונים במשולש $SAC$. הראו ש־$G_1G_2\parallel BC$, ומצאו את היחס $\frac{G_1G_2}{BC}$.`, fr(1, 3),
+    [r`$\overrightarrow{SG_1}=\frac{1}{3}(\underline{u}+\underline{v})$, $\overrightarrow{SG_2}=\frac{1}{3}(\underline{u}+\underline{w})$.`, r`$\overrightarrow{G_1G_2}=\frac{1}{3}(\underline{w}-\underline{v})=\frac{1}{3}\overrightarrow{BC}$.`, r`הקטעים מקבילים והיחס הוא $\frac{1}{3}$.`],
+    [r`במשולש $SAB$ הקודקוד $S$ הוא נקודת המוצא, ולכן $\overrightarrow{SG_1}=\frac{1}{3}\left(\underline{0}+\overrightarrow{SA}+\overrightarrow{SB}\right)$.`]),
+  Q(1451, 1, 'זיהוי מקבילים', r`איזה וקטור מקביל ל־$2\underline{u}-4\underline{v}$?`, ch(2, r`$\underline{u}+2\underline{v}$`, r`$4\underline{u}-2\underline{v}$`, r`$-\underline{u}+2\underline{v}$`, r`$2\underline{u}-3\underline{v}$`), [r`$-\underline{u}+2\underline{v}=-\frac{1}{2}(2\underline{u}-4\underline{v})$.`]),
+  Q(1452, 2, 'יחס על ישר', r`נתון $\overrightarrow{AB}=3\overrightarrow{BC}$. לכן $\overrightarrow{AC}=k\overrightarrow{BC}$. מצאו את $k$.`, num(4), [r`$\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{BC}=4\overrightarrow{BC}$.`]),
+  Q(1453, 2, 'פרמטר בשלושה מקדמים', r`הווקטורים $\underline{u}-2\underline{v}+3\underline{w}$ ו־$k\underline{u}+4\underline{v}-6\underline{w}$ מקבילים. מצאו את $k$.`, num(-2), [r`מהמקדמים של $\underline{v}$ ו־$\underline{w}$ הכפולה היא $-2$, ולכן $k=-2$.`]),
+  Q(1454, 2, 'מה מספיק להוכחה', r`איזה שוויון מספיק כדי להסיק ש־$A,B,C$ על ישר אחד?`, ch(0, r`$\overrightarrow{AB}=\frac{2}{5}\overrightarrow{AC}$`, r`$|\overrightarrow{AB}|=|\overrightarrow{AC}|$`, r`$\overrightarrow{AB}=\overrightarrow{CD}$`, r`$\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$`), [r`כפולה עם נקודה משותפת $A$. השוויון $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$ נכון לכל שלוש נקודות.`]),
+  // 15: two segments
+  P(1501, 1, 'השוואת מקדמים', r`$\underline{u},\underline{v}$ אינם מקבילים, ו־$(a+1)\underline{u}+2b\underline{v}=3\underline{u}+a\underline{v}$. מצאו את $b$.`, num(1), [r`$a+1=3$, ולכן $a=2$.`, r`$2b=a=2$, ולכן $b=1$.`]),
+  F(1502, 2, 'תיכון וקטע במשולש', r`במשולש $ABC$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$. $M$ אמצע $AC$, ו־$D$ על $AB$ מקיימת $AD:DB=3:1$. הקטעים $CD$ ו־$BM$ נחתכים ב־$P$.`,
+    part(r`מצאו את $\frac{CP}{CD}$.`, fr(4, 5), [r`$\overrightarrow{AP}=\underline{v}+t\left(\frac{3}{4}\underline{u}-\underline{v}\right)$ וגם $\overrightarrow{AP}=\underline{u}+s\left(\frac{1}{2}\underline{v}-\underline{u}\right)$.`, r`$\frac{3t}{4}=1-s$ וגם $1-t=\frac{s}{2}$.`, r`מהשנייה $s=2-2t$. נציב: $\frac{3t}{4}=2t-1$, ולכן $t=\frac{4}{5}$.`], [r`כתבו את $\overrightarrow{AP}$ פעם דרך $C$ ופעם דרך $B$, עם שני פרמטרים שונים.`]),
+    part(r`מצאו את $\frac{BP}{BM}$.`, fr(2, 5), [r`$s=2-2\cdot\frac{4}{5}=\frac{2}{5}$.`])),
+  P(1503, 3, 'שני קטעים במקבילית', r`במקבילית $ABCD$: $E$ אמצע $BC$, ו־$F$ אמצע $CD$. הקטעים $AF$ ו־$DE$ נחתכים ב־$P$. מצאו את $\frac{AP}{AF}$.`, fr(4, 5),
+    [r`נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$. אז $\overrightarrow{AF}=\frac{1}{2}\underline{u}+\underline{v}$, $\overrightarrow{DE}=\underline{u}-\frac{1}{2}\underline{v}$.`, r`$t\left(\frac{1}{2}\underline{u}+\underline{v}\right)=\underline{v}+s\left(\underline{u}-\frac{1}{2}\underline{v}\right)$.`, r`$\frac{t}{2}=s$, $t=1-\frac{s}{2}=1-\frac{t}{4}$. לכן $t=\frac{4}{5}$.`], [r`בחרו $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$.`]),
+  P(1504, 3, 'שני קטעים בחתך של תיבה', r`בתיבה $ABCDA'B'C'D'$ הנקודה $K$ על $AC$ מקיימת $AK:KC=2:1$. הקטעים $AC'$ ו־$A'K$ נחתכים ב־$P$. מצאו את $\frac{AP}{AC'}$.`, fr(2, 5),
+    [r`הכול קורה במישור $ACC'A'$. נסמן $\overrightarrow{AC}=\underline{a}$, $\overrightarrow{AA'}=\underline{w}$.`, r`$t(\underline{a}+\underline{w})=\underline{w}+s\left(\frac{2}{3}\underline{a}-\underline{w}\right)$.`, r`$t=\frac{2s}{3}$, $t=1-s$. לכן $s=\frac{3}{5}$ ו־$t=\frac{2}{5}$.`], [r`שני הקטעים במישור $ACC'A'$. מספיקים שני וקטורים: $\overrightarrow{AC}$ ו־$\overrightarrow{AA'}$.`]),
+  Q(1551, 1, 'השוואה ישירה', r`$\underline{u},\underline{v}$ אינם מקבילים, ו־$(2x-1)\underline{u}+3\underline{v}=5\underline{u}+y\underline{v}$. מצאו את $x$.`, num(3), [r`$2x-1=5$.`]),
+  Q(1552, 2, 'תנאי להשוואת מקדמים', r`מתי מותר להסיק מ־$x_1\underline{u}+y_1\underline{v}=x_2\underline{u}+y_2\underline{v}$ ש־$x_1=x_2$ ו־$y_1=y_2$?`, ch(1, r`תמיד`, r`כאשר $\underline{u},\underline{v}$ אינם מקבילים`, r`רק כאשר $\underline{u}\perp\underline{v}$`, r`כאשר $\underline{u}=2\underline{v}$`), [r`אם הווקטורים מקבילים, למשל $\underline{u}=2\underline{v}$, אז $\underline{u}+0\cdot\underline{v}=0\cdot\underline{u}+2\underline{v}$ והמקדמים שונים. מאונכות אינה נדרשת.`]),
+  Q(1553, 2, 'נקודה על אלכסון', r`במקבילית $ABCD$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$. $P$ על $BD$ ומתקיים $\overrightarrow{BP}=s\overrightarrow{BD}$. מהו $\overrightarrow{AP}$?`, ch(2, r`$s\underline{u}+s\underline{v}$`, r`$s\underline{u}+(1-s)\underline{v}$`, r`$(1-s)\underline{u}+s\underline{v}$`, r`$\underline{u}+s\underline{v}$`), [r`$\overrightarrow{AP}=\underline{u}+s(\underline{v}-\underline{u})=(1-s)\underline{u}+s\underline{v}$.`]),
+  Q(1554, 3, 'משוואה עם פרמטר', r`$\underline{u},\underline{v}$ אינם מקבילים, ו־$t\underline{u}+\frac{t}{2}\underline{v}=(1-s)\underline{u}+s\underline{v}$. מצאו את $t$.`, fr(2, 3), [r`$s=\frac{t}{2}$ ו־$t=1-\frac{t}{2}$, ולכן $t=\frac{2}{3}$.`]),
+  // 16: line and plane
+  P(1601, 2, 'קטע אל מרכז פאה', r`בתיבה $ABCDA'B'C'D'$ הנקודה $K$ היא מרכז הפאה $BCC'B'$. הישר $AK$ חותך את המישור $A'BD$ בנקודה $P$. מצאו את $\frac{AP}{AK}$.`, fr(1, 2),
+    [r`נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. אז $\overrightarrow{AK}=\underline{u}+\frac{1}{2}\underline{v}+\frac{1}{2}\underline{w}$.`, r`$k\left(\underline{u}+\frac{1}{2}\underline{v}+\frac{1}{2}\underline{w}\right)=\underline{u}+s(\underline{v}-\underline{u})+r(\underline{w}-\underline{u})$.`, r`$s=r=\frac{k}{2}$, $1-s-r=k$. לכן $1-k=k$ ו־$k=\frac{1}{2}$.`], [r`$K$ היא אמצע $BC'$.`]),
+  P(1602, 2, 'מישור במנסרה', r`במנסרה משולשת $ABCA'B'C'$ הנקודה $L$ על $AA'$ מקיימת $AL:LA'=1:2$. הישר $LM$, כאשר $M$ מרכז הפאה $BCC'B'$, חותך את המישור $AB'C'$ בנקודה $P$. מצאו את $\frac{LP}{LM}$.`, fr(2, 5),
+    [r`$\overrightarrow{AL}=\frac{1}{3}\underline{w}$, $\overrightarrow{AM}=\frac{1}{2}(\underline{u}+\underline{v}+\underline{w})$, ולכן $\overrightarrow{LM}=\frac{1}{2}\underline{u}+\frac{1}{2}\underline{v}+\frac{1}{6}\underline{w}$.`, r`$\frac{1}{3}\underline{w}+k\overrightarrow{LM}=s(\underline{u}+\underline{w})+r(\underline{v}+\underline{w})$.`, r`$s=r=\frac{k}{2}$, $\frac{1}{3}+\frac{k}{6}=s+r=k$. לכן $\frac{5k}{6}=\frac{1}{3}$ ו־$k=\frac{2}{5}$.`], [r`$\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. המישור $AB'C'$ עובר ב־$A$, ולכן אין צורך בנקודת כניסה.`]),
+  P(1603, 3, 'חתך דרך אמצעי מקצועות', r`בסיס הפירמידה $SABCD$ הוא מקבילית. $K$ אמצע $SB$, $L$ אמצע $SD$. המישור $AKL$ חותך את $SC$ בנקודה $P$. מצאו את $\frac{SP}{SC}$.`, fr(1, 3),
+    [r`נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AS}=\underline{w}$. $\overrightarrow{AP}=\underline{w}+k(\underline{u}+\underline{v}-\underline{w})$.`, r`במישור: $\overrightarrow{AP}=\frac{s}{2}(\underline{u}+\underline{w})+\frac{r}{2}(\underline{v}+\underline{w})$.`, r`$\frac{s}{2}=k$, $\frac{r}{2}=k$, $1-k=\frac{s}{2}+\frac{r}{2}=2k$. לכן $k=\frac{1}{3}$.`], [r`בחרו את $A$ כנקודת מוצא: היא במישור.`]),
+  P(1604, 3, 'מישור והמשך של מקצוע', r`בתיבה $ABCDA'B'C'D'$ הנקודה $K$ היא אמצע $AB$. המישור $KCA'$ חותך את הישר $DD'$ בנקודה $P$, מעבר ל־$D'$. מצאו את $\frac{DP}{DD'}$.`, num(2),
+    [r`$\overrightarrow{AP}=\underline{v}+t\underline{w}$.`, r`$\overrightarrow{AP}=\frac{1}{2}\underline{u}+s\left(\frac{1}{2}\underline{u}+\underline{v}\right)+r\left(\underline{w}-\frac{1}{2}\underline{u}\right)$.`, r`מקדם $\underline{v}$: $s=1$. מקדם $\underline{u}$: $\frac{1}{2}+\frac{1}{2}-\frac{r}{2}=0$, ולכן $r=2$. מקדם $\underline{w}$: $t=r=2$.`], [r`$\overrightarrow{KC}=\frac{1}{2}\underline{u}+\underline{v}$, $\overrightarrow{KA'}=\underline{w}-\frac{1}{2}\underline{u}$.`]),
+  Q(1651, 2, 'נקודה כללית במישור', r`בפירמידה $SABC$, איזה ביטוי מתאר נקודה $P$ כלשהי במישור $ABC$?`, ch(1, r`$\overrightarrow{SP}=s\overrightarrow{AB}+r\overrightarrow{AC}$`, r`$\overrightarrow{SP}=\overrightarrow{SA}+s\overrightarrow{AB}+r\overrightarrow{AC}$`, r`$\overrightarrow{SP}=\overrightarrow{SA}+s\overrightarrow{AB}$`, r`$\overrightarrow{SP}=s\overrightarrow{SA}+r\overrightarrow{SB}$`), [r`נקודת כניסה ($A$) ושני כיוונים במישור. האפשרות הראשונה מתארת מישור מקביל דרך $S$.`]),
+  Q(1652, 2, 'סכום מקדמים', r`בפירמידה $SABC$ הנקודה $P$ במישור $ABC$, ו־$\overrightarrow{SP}=\frac{1}{2}\overrightarrow{SA}+\frac{1}{3}\overrightarrow{SB}+z\overrightarrow{SC}$. מצאו את $z$.`, fr(1, 6), [r`סכום המקדמים הוא $1$: $z=1-\frac{1}{2}-\frac{1}{3}=\frac{1}{6}$.`]),
+  Q(1653, 3, 'מתיחה עד המישור', r`בפירמידה $SABC$ הנקודה $P$ במישור $ABC$, ו־$\overrightarrow{SP}=k\left(\overrightarrow{SA}+\overrightarrow{SB}+2\overrightarrow{SC}\right)$. מצאו את $k$.`, fr(1, 4), [r`$k+k+2k=1$, ולכן $k=\frac{1}{4}$.`]),
+  // 17: combined
+  F(1701, 4, 'מנסרה: שני חיתוכים וקטע מקביל', r`במנסרה משולשת $ABCA'B'C'$ נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. הנקודה $N$ על $BB'$ מקיימת $BN:NB'=1:2$. הישר $C'N$ חותך את מישור הבסיס $ABC$ בנקודה $F$, והישר $A'N$ חותך את הישר $AB$ בנקודה $G$.`,
+    part(r`נתון $\overrightarrow{C'N}=x\underline{u}+y\underline{v}+z\underline{w}$. מצאו את $z$.`, fr(-2, 3), [r`$\overrightarrow{AN}=\underline{u}+\frac{1}{3}\underline{w}$, $\overrightarrow{AC'}=\underline{v}+\underline{w}$.`, r`$\overrightarrow{C'N}=\underline{u}-\underline{v}-\frac{2}{3}\underline{w}$.`], [r`$\overrightarrow{BN}=\frac{1}{3}\underline{w}$.`]),
+    part(r`הראו ש־$F$ על הישר $CB$, ומצאו את $\frac{CF}{CB}$.`, fr(3, 2), [r`$\overrightarrow{AF}=\underline{v}+\underline{w}+t\left(\underline{u}-\underline{v}-\frac{2}{3}\underline{w}\right)$. במישור הבסיס מקדם $\underline{w}$ הוא $0$, ולכן $t=\frac{3}{2}$.`, r`$\overrightarrow{AF}=\frac{3}{2}\underline{u}-\frac{1}{2}\underline{v}$, ולכן $\overrightarrow{CF}=\frac{3}{2}(\underline{u}-\underline{v})=\frac{3}{2}\overrightarrow{CB}$.`, r`$C$ משותפת, ולכן $F$ על הישר $CB$.`], [r`נקודה במישור $ABC$ היא צירוף של $\underline{u}$ ו־$\underline{v}$ בלבד.`]),
+    part(r`מצאו את $\frac{AG}{AB}$.`, fr(3, 2), [r`$\overrightarrow{AG}=\underline{w}+t\left(\underline{u}-\frac{2}{3}\underline{w}\right)$. מקדם $\underline{w}$ מתאפס ב־$t=\frac{3}{2}$.`, r`$\overrightarrow{AG}=\frac{3}{2}\underline{u}$.`]),
+    part(r`הוכיחו ש־$FG\parallel AC$, ומצאו את $\frac{FG}{AC}$.`, fr(1, 2), [r`$\overrightarrow{FG}=\frac{3}{2}\underline{u}-\left(\frac{3}{2}\underline{u}-\frac{1}{2}\underline{v}\right)=\frac{1}{2}\underline{v}=\frac{1}{2}\overrightarrow{AC}$.`, r`$G$ אינה על $AC$, ולכן הישרים מקבילים והיחס הוא $\frac{1}{2}$.`])),
+  F(1702, 4, 'חתך בפירמידה שמקביל לאלכסון', r`בסיס הפירמידה $SABCD$ הוא מקבילית. נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AS}=\underline{w}$. $M$ אמצע $SC$. מישור שעובר דרך $AM$ ומקביל ל־$BD$ חותך את $SB$ בנקודה $K$ ואת $SD$ בנקודה $L$.`,
+    part(r`נתון $\overrightarrow{AM}=m(\underline{u}+\underline{v}+\underline{w})$. מצאו את $m$.`, fr(1, 2), [r`$\overrightarrow{AM}=\frac{1}{2}\left(\overrightarrow{AS}+\overrightarrow{AC}\right)=\frac{1}{2}(\underline{w}+\underline{u}+\underline{v})$.`]),
+    part(r`מצאו את $\frac{SK}{SB}$.`, fr(2, 3), [r`$\overrightarrow{AK}=\underline{w}+k(\underline{u}-\underline{w})$ וגם $\overrightarrow{AK}=\frac{s}{2}(\underline{u}+\underline{v}+\underline{w})+r(\underline{v}-\underline{u})$.`, r`מקדם $\underline{v}$: $r=-\frac{s}{2}$. מקדם $\underline{u}$: $k=\frac{s}{2}-r=s$. מקדם $\underline{w}$: $1-k=\frac{s}{2}$.`, r`$1-k=\frac{k}{2}$, ולכן $k=\frac{2}{3}$.`], [r`כיווני המישור הם $\overrightarrow{AM}$ ו־$\overrightarrow{BD}$.`]),
+    part(r`הראו ש־$KL\parallel BD$, ומצאו את $\frac{KL}{BD}$.`, fr(2, 3), [r`באותו חישוב על $SD$ (מחליפים בין $\underline{u}$ ל־$\underline{v}$): $\frac{SL}{SD}=\frac{2}{3}$.`, r`$\overrightarrow{KL}=\overrightarrow{SL}-\overrightarrow{SK}=\frac{2}{3}\left(\overrightarrow{SD}-\overrightarrow{SB}\right)=\frac{2}{3}\overrightarrow{BD}$.`]),
+    part(r`$AM$ ו־$KL$ נחתכים ב־$P$. מצאו את $\frac{AP}{AM}$.`, fr(2, 3), [r`$\overrightarrow{AK}=\frac{2}{3}\underline{u}+\frac{1}{3}\underline{w}$, $\overrightarrow{AL}=\frac{2}{3}\underline{v}+\frac{1}{3}\underline{w}$.`, r`אמצע $KL$: $\frac{1}{3}(\underline{u}+\underline{v}+\underline{w})=\frac{2}{3}\overrightarrow{AM}$. הנקודה על שני הקטעים, ולכן זו $P$, והיחס הוא $\frac{2}{3}$.`], [r`נסו את אמצע $KL$.`])),
+  F(1703, 4, 'קרן מקודקוד הפירמידה', r`בפירמידה משולשת $SABC$ נסמן $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$. $M$ אמצע $BC$. $K$ על $SA$ מקיימת $SK:KA=2:1$. $T$ אמצע $KM$. הישר $ST$ חותך את המישור $ABC$ בנקודה $Q$.`,
+    part(r`נתון $\overrightarrow{ST}=x\underline{u}+y\underline{v}+z\underline{w}$. מצאו את $x$.`, fr(1, 3), [r`$\overrightarrow{SK}=\frac{2}{3}\underline{u}$, $\overrightarrow{SM}=\frac{1}{2}(\underline{v}+\underline{w})$.`, r`$\overrightarrow{ST}=\frac{1}{3}\underline{u}+\frac{1}{4}\underline{v}+\frac{1}{4}\underline{w}$.`]),
+    part(r`מצאו את $\frac{SQ}{ST}$.`, fr(6, 5), [r`$\overrightarrow{SQ}=k\overrightarrow{ST}$, וגם $\overrightarrow{SQ}=\underline{u}+s(\underline{v}-\underline{u})+r(\underline{w}-\underline{u})$.`, r`$s=r=\frac{k}{4}$, $1-s-r=\frac{k}{3}$. לכן $1=\frac{k}{3}+\frac{k}{2}=\frac{5k}{6}$ ו־$k=\frac{6}{5}$.`]),
+    part(r`הוכיחו ש־$A,Q,M$ על ישר אחד, ומצאו את $\frac{AQ}{QM}$.`, fr(3, 2), [r`$\overrightarrow{SQ}=\frac{2}{5}\underline{u}+\frac{3}{10}\underline{v}+\frac{3}{10}\underline{w}$, ולכן $\overrightarrow{AQ}=-\frac{3}{5}\underline{u}+\frac{3}{10}\underline{v}+\frac{3}{10}\underline{w}$.`, r`$\overrightarrow{AM}=-\underline{u}+\frac{1}{2}\underline{v}+\frac{1}{2}\underline{w}$, ולכן $\overrightarrow{AQ}=\frac{3}{5}\overrightarrow{AM}$.`, r`$A$ משותפת, ולכן שלוש הנקודות על ישר אחד. $AQ:QM=3:2$.`])),
+  Q(1751, 2, 'הבעה עם אמצע', r`בתיבה $ABCDA'B'C'D'$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. $M$ אמצע $A'B'$. מהו $\overrightarrow{DM}$?`, ch(0, r`$\frac{1}{2}\underline{u}-\underline{v}+\underline{w}$`, r`$\frac{1}{2}\underline{u}+\underline{v}+\underline{w}$`, r`$\underline{u}-\underline{v}+\underline{w}$`, r`$-\frac{1}{2}\underline{u}+\underline{v}-\underline{w}$`), [r`$\overrightarrow{DM}=\overrightarrow{DA}+\overrightarrow{AA'}+\overrightarrow{A'M}=-\underline{v}+\underline{w}+\frac{1}{2}\underline{u}$.`]),
+  Q(1752, 3, 'על אלכסון התיבה', r`בתיבה $ABCDA'B'C'D'$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. הנקודה $P$ על $AC'$, ו־$\overrightarrow{AP}=\frac{2}{7}(\underline{u}+\underline{v})+m\underline{w}$. מצאו את $m$.`, fr(2, 7), [r`$\overrightarrow{AP}=k(\underline{u}+\underline{v}+\underline{w})$, ולכן כל המקדמים שווים.`]),
+  Q(1753, 3, 'מישור דרך אמצעים', r`בפירמידה $SABC$ הנקודה $G$ היא מפגש התיכונים של $ABC$. המישור שעובר דרך אמצעי $SA,SB,SC$ חותך את $SG$ בנקודה $P$. מצאו את $\frac{SP}{SG}$.`, fr(1, 2), [r`$\overrightarrow{SP}=\frac{k}{3}(\underline{u}+\underline{v}+\underline{w})=\frac{2k}{3}\left(\frac{1}{2}\underline{u}+\frac{1}{2}\underline{v}+\frac{1}{2}\underline{w}\right)$.`, r`סכום המקדמים לפי שלושת האמצעים הוא $1$: $3\cdot\frac{2k}{3}=1$, ולכן $k=\frac{1}{2}$.`]),
+  // ---------- end of lesson 1 units ----------
 ];
 export default exercises;

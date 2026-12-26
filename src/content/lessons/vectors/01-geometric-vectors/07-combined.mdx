@@ -1,0 +1,67 @@
+---
+title: 'שילוב: שאלה מלאה בווקטורים גאומטריים'
+summary: 'הבעה, חיתוך עם מישור והוכחת מקבילות, בשאלה אחת ברמת בגרות'
+minutes: 8
+level: 4
+technique: תכנון שאלה מרובת סעיפים
+goals:
+  - לבחור את הכלי המתאים לכל סעיף
+---
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+export const prism = { A: [0,0,0], B: [3,0,0], C: [0.6,3.6,0], "A'": [0,0,3], "B'": [3,0,3], "C'": [0.6,3.6,3] };
+export const prismF = [['A','B','C'], ["A'","B'","C'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','A',"A'","C'"]];
+
+## איך מזהים מה לעשות
+
+| בשאלה כתוב | הכלי |
+|---|---|
+| "הביעו באמצעות" | מסלול על מקצועות, [חלק 2](/lessons/vectors/01-geometric-vectors/02-basis-in-solid/) |
+| "באיזה יחס מחלקת הנקודה" | שתי הצגות והשוואה, [חלק 5](/lessons/vectors/01-geometric-vectors/05-segments-intersection/) או [חלק 6](/lessons/vectors/01-geometric-vectors/06-line-meets-plane/) |
+| "הוכיחו שמקבילים", "על ישר אחד" | $\underline{a}=k\underline{b}$, [חלק 4](/lessons/vectors/01-geometric-vectors/04-parallel-and-collinear/) |
+| "ישר מקביל למישור" | כיוון הישר הוא צירוף של שני כיווני המישור |
+
+<Steps title="לפני הסעיף הראשון">
+
+1. בוחרים נקודת מוצא אחת לכל השאלה.
+2. כותבים לפיה את כל הנקודות שבנתונים.
+3. כל חץ בהמשך הוא חיסור של שתי שורות שכבר כתבתם.
+
+</Steps>
+
+<Example title="מנסרה, חיתוך ומקבילות">
+
+במנסרה $ABCA'B'C'$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. $M$ אמצע $BC$, ו־$N$ אמצע $A'C'$.
+
+**א.** הביעו את $\overrightarrow{MN}$. **ב.** הוכיחו ש־$MN$ מקביל למישור $ABB'A'$. **ג.** הישר $AM$ והמישור $BNC$: באיזו נקודה הם נפגשים? **ד.** $T$ היא נקודת החיתוך של $A'M$ עם המישור $ABN$. מצאו את $\frac{A'T}{A'M}$.
+
+<Solid points={{...prism,M:[1.8,1.8,0],N:[0.3,1.8,3]}} faces={prismF} segments={[{from:'M',to:'N',arrow:true,color:2},{from:"A'",to:'M',color:1}]} shade={[{of:['A','B','N'],color:3}]} dots={['M','N']} alt="מנסרה משולשת עם הקטע MN והמישור ABN" />
+
+<Reveal title="פתרון א, ב">
+
+$\overrightarrow{AM}=\frac12\underline{u}+\frac12\underline{v}$ ו־$\overrightarrow{AN}=\underline{w}+\frac12\underline{v}$. לכן $\overrightarrow{MN}=-\frac12\underline{u}+\underline{w}$.
+
+$\overrightarrow{MN}$ הוא צירוף של $\overrightarrow{AB}$ ו־$\overrightarrow{AA'}$ בלבד, ו־$M$ אינה במישור $ABB'A'$. לכן $MN$ מקביל למישור.
+
+</Reveal>
+
+<Reveal title="פתרון ג, ד">
+
+**ג.** $M$ על $BC$, ולכן היא כבר במישור $BNC$. הישר $AM$ פוגש אותו ב־$M$. לא כל סעיף דורש חישוב.
+
+**ד.** $\overrightarrow{AT}=\underline{w}+k\left(\frac12\underline{u}+\frac12\underline{v}-\underline{w}\right)$, וגם $\overrightarrow{AT}=s\underline{u}+r\left(\frac12\underline{v}+\underline{w}\right)$.
+
+$\underline{u},\underline{v},\underline{w}$ אינם במישור אחד, ולכן $\frac k2=s$, $\frac k2=\frac r2$, $1-k=r$. מכאן $r=k$ ו־$k=\frac12$: $T$ היא אמצע $A'M$.
+
+</Reveal>
+</Example>
+
+<Mistake title="לא מנצלים סעיף קודם">
+
+אם סעיף א ביקש להביע וקטור, הוא יופיע שוב. חפשו אותו בסעיפים הבאים לפני שמתחילים חישוב חדש.
+
+</Mistake>

@@ -1,0 +1,102 @@
+---
+title: חלוקת קטע ביחס נתון
+summary: 'מ־$AP:PB=m:n$ אל וקטור, ובחזרה מהמקדמים אל היחס'
+minutes: 7
+level: 2
+technique: נוסחת החלוקה
+goals:
+  - לתרגם יחס על קטע למקדם
+  - לקרוא יחס מתוך המקדמים
+---
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+export const tet = { S: [1.2,1.8,3.6], A: [0,0,0], B: [3.4,1.2,0], C: [0.4,4,0] };
+export const tetF = [['A','B','C'], ['S','A','B'], ['S','B','C'], ['S','C','A']];
+
+## מתי משתמשים
+
+כשנקודה נמצאת על קטע והיחס נתון: אמצע, שליש, או $AP:PB=m:n$.
+
+## הרעיון
+
+הקטע כולו הוא $m+n$ חלקים, ו־$AP$ הוא $m$ מהם. לכן
+
+$$
+\overrightarrow{AP}=\frac{m}{m+n}\overrightarrow{AB}
+$$
+
+<Solid points={{O:[0,1.2,0],A:[0,0,3],B:[0,5,2],P:[0,2,2.6]}} segments={[{from:'A',to:'B',color:1},{from:'O',to:'A',arrow:true,color:3},{from:'O',to:'B',arrow:true,color:3},{from:'O',to:'P',arrow:true,color:2}]} dots={['P']} az={0} el={0} width={360} alt="נקודה P על הקטע AB וחצים מנקודה O" caption="כאן AP:PB=2:3. הנקודה קרובה ל־A, והמקדם של OA גדול יותר." />
+
+<Theorem title="נוסחת החלוקה">
+
+$$
+\overrightarrow{OP}=\frac{n}{m+n}\overrightarrow{OA}+\frac{m}{m+n}\overrightarrow{OB}
+$$
+
+בפרט, לאמצע $M$: $\overrightarrow{OM}=\frac12\left(\overrightarrow{OA}+\overrightarrow{OB}\right)$. סכום המקדמים הוא תמיד $1$.
+
+</Theorem>
+
+<Steps title="השיטה">
+
+1. מתרגמים את היחס לחלק מהקטע **השלם**.
+2. כותבים את הנקודה מנקודת מוצא אחת.
+3. חץ בין שתי נקודות: סוף פחות התחלה.
+
+</Steps>
+
+## דוגמאות
+
+<Example title="שתי נקודות בפירמידה">
+
+בפירמידה $SABC$: $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$. $M$ אמצע $BC$, ו־$SK:KA=1:3$. הביעו את $\overrightarrow{KM}$.
+
+<Solid points={{...tet,M:[1.9,2.6,0],K:[0.9,1.35,2.7]}} faces={tetF} segments={[{from:'K',to:'M',arrow:true}]} dots={['K','M']} az={8} el={20} alt="פירמידה משולשת עם הקטע KM" />
+
+<Reveal>
+
+$\overrightarrow{SM}=\frac12\underline{v}+\frac12\underline{w}$ ו־$\overrightarrow{SK}=\frac14\underline{u}$. לכן
+
+$$
+\overrightarrow{KM}=-\tfrac14\underline{u}+\tfrac12\underline{v}+\tfrac12\underline{w}
+$$
+
+</Reveal>
+</Example>
+
+<Example title="מפגש תיכונים">
+
+$G$ היא מפגש התיכונים במשולש $ABC$. הביעו את $\overrightarrow{OG}$ באמצעות $\overrightarrow{OA},\overrightarrow{OB},\overrightarrow{OC}$.
+
+<Reveal>
+
+$G$ מחלקת את התיכון $AM$ ביחס $2:1$ מהקודקוד:
+
+$$
+\begin{aligned}\overrightarrow{OG}&=\tfrac13\overrightarrow{OA}+\tfrac23\overrightarrow{OM}\\&=\tfrac13\left(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}\right)\end{aligned}
+$$
+
+</Reveal>
+</Example>
+
+<Example title="מהמקדמים אל היחס">
+
+$\overrightarrow{OP}=\frac38\overrightarrow{OA}+\frac58\overrightarrow{OB}$. מצאו את $AP:PB$.
+
+<Reveal>
+
+סכום המקדמים $1$, ולכן $P$ על הישר $AB$. המקדם של $\overrightarrow{OB}$ הוא החלק של $AP$: $AP=\frac58AB$ ו־$AP:PB=5:3$.
+
+</Reveal>
+</Example>
+
+<Mistake title="חלק מתוך חלק">
+
+$AP:PB=2:3$ פירושו $AP=\frac25AB$, ולא $\frac23AB$. היחס $\frac23$ משווה בין שני החלקים, לא לקטע השלם.
+
+</Mistake>
