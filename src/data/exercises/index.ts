@@ -7,4 +7,6 @@ import space from './space';
 import analytic from './analytic';
 import expLog from './exp-log';
 import growth from './growth';
-export const EXERCISES: Exercise[] = [...sequences, ...complex, ...complexSequences, ...vectors, ...space, ...analytic, ...expLog, ...growth];
+import sequencesDrills from './drills/sequences';
+export const EXERCISES: Exercise[] = [...sequences, ...complex, ...complexSequences, ...vectors, ...space, ...analytic, ...expLog, ...growth,
+  ...sequencesDrills];

@@ -11,6 +11,7 @@ export interface Exercise {
   topic: TopicId;
   lesson: string;           // lesson id from curriculum.ts
   unit?: string;            // unit id: "<lesson id>/<nn-slug>"
+  from?: string;            // id of the exercise this short one was split from (see exercises/drills)
   use?: 'practice' | 'quiz'; // default practice; quiz = short, one part, auto-checkable (never 'open')
   title: string;
   level: 1 | 2 | 3 | 4;    // 1 warm-up, 2 standard, 3 hard, 4 full bagrut-style question
