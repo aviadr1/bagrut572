@@ -1,0 +1,51 @@
+---
+title: הכול ביחד, סדרה אינסופית
+summary: שאלות גאומטריות ורב־סעיפיות על סדרה מתכנסת.
+minutes: 8
+level: 4
+technique: בניית סדרת אורכים וסדרת שטחים
+goals: [לפתור שאלה רב־סעיפית על סדרה אינסופית]
+---
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import ExamTip from '~/components/lesson/ExamTip.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+## איזה כלי מתאים
+
+| כתוב בשאלה | הכלי |
+|---|---|
+| ״מתכנסת״ | [$\vert q\vert<1$](/lessons/sequences/03-infinite-sum/01-convergence/), פוסל פתרונות |
+| סכום ועוד נתון | [הצבת $a_1=S(1-q)$](/lessons/sequences/03-infinite-sum/03-find-ratio/) |
+| ״הבאים אחריו״, ״החל מ־״ | [זנב](/lessons/sequences/03-infinite-sum/04-tail/) |
+| צורות בתוך צורות | אורכים פי $k$, שטחים פי $k^2$ |
+
+<Example title="שאלה לדוגמה">
+בריבוע שצלעו $8$ מחברים את אמצעי הצלעות ומקבלים ריבוע פנימי, וכך עד אינסוף.
+
+**א.** הוכיחו שאורכי הצלעות הם סדרה הנדסית. **ב.** מצאו את סכום ההיקפים. **ג.** מצאו את סכום השטחים.
+
+<Reveal title="פתרון א">
+אם צלע אחת היא $s$, הצלע הבאה היא יתר במשולש שניצביו $\frac s2$: $\ \sqrt{\frac{s^2}4+\frac{s^2}4}=\dfrac s{\sqrt2}$. היחס $\dfrac1{\sqrt2}$ אינו תלוי בשלב, ולכן הסדרה הנדסית.
+</Reveal>
+
+<Reveal title="פתרון ב">
+$q=\dfrac1{\sqrt2}<1$, איבר ראשון $32$:
+
+$$
+S=\frac{32}{1-\frac1{\sqrt2}}=\frac{32\sqrt2}{\sqrt2-1}=64+32\sqrt2\approx109.25
+$$
+</Reveal>
+
+<Reveal title="פתרון ג">
+שטח מתנהג כמו ריבוע האורך, ולכן המנה $\left(\frac1{\sqrt2}\right)^2=\frac12$: $\ \dfrac{64}{1-\frac12}=128$.
+</Reveal>
+</Example>
+
+<ExamTip>
+כתבו בתחילת הפתרון ״הסדרה מתכנסת ולכן $|q|<1$״. בסוף, כשיש שני ערכי $q$, חזרו למשפט הזה.
+</ExamTip>
+
+<Mistake>
+להשתמש באותה מנה לאורכים ולשטחים.
+</Mistake>

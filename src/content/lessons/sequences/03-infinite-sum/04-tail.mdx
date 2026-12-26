@@ -1,0 +1,63 @@
+---
+title: זנב הסדרה וסכומי חלקים
+summary: מה שנשאר אחרי n איברים הוא סדרה מתכנסת בפני עצמה.
+minutes: 7
+level: 3
+technique: סכום מ־a_k ואילך הוא a_k/(1 − q)
+goals: [להשוות איבר לסכום הבאים אחריו, להעריך כמה נשאר]
+---
+import Theorem from '~/components/lesson/Theorem.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+## מתי משתמשים
+
+״סכום כל האיברים החל מהשלישי״, ״כל איבר גדול פי… מסכום הבאים אחריו״, או ״מתי הסכום קרוב עד כדי״.
+
+## הרעיון
+
+מתחילים לספור מ־$a_k$: אותה מנה, איבר ראשון אחר.
+
+<Theorem>
+$$
+a_k+a_{k+1}+\cdots=\frac{a_k}{1-q},\qquad S-S_n=S\cdot q^n
+$$
+</Theorem>
+
+## הדרך
+
+<Steps>
+1. מזהים את האיבר הראשון בזנב. ״הבאים אחרי $a_n$״ מתחילים ב־$a_nq$.
+2. כותבים את סכום הזנב ומשווים לפי הנתון.
+3. $a_n$ מצטמצם, ונשארת משוואה ב־$q$.
+</Steps>
+
+<Example title="דוגמה 1">
+$a_1=24$, $q=\frac12$. סכום כל האיברים החל מ־$a_3=6$: $\ \dfrac6{1-\frac12}=12$.
+</Example>
+
+<Example title="דוגמה 2: איבר מול הבאים">
+כל איבר שווה לסכום כל הבאים אחריו. מהי $q$?
+
+<Reveal title="פתרון">
+$$
+a_n=\frac{a_nq}{1-q}\;\Rightarrow\;1-q=q\;\Rightarrow\;q=\frac12
+$$
+
+חילקנו ב־$a_n\ne0$. התוצאה לא תלויה ב־$n$, ולכן התנאי מתקיים לכל איבר.
+</Reveal>
+</Example>
+
+<Example title="דוגמה 3: עד כמה קרוב">
+$a_1=8$, $q=\frac12$. אחרי כמה איברים ההפרש מהסכום האינסופי קטן מ־$0.01$?
+
+<Reveal title="פתרון">
+$S=16$. $\ 16\cdot\left(\frac12\right)^n<0.01\Rightarrow2^n>1600$. $\ 2^{10}=1024$, $2^{11}=2048$, ולכן $n=11$.
+</Reveal>
+</Example>
+
+<Mistake>
+להתחיל את הזנב באיבר הלא נכון. ״הבאים אחרי $a_3$״ מתחילים ב־$a_4$.
+</Mistake>

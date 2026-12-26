@@ -1,6 +1,7 @@
 import type { Answer, Exercise } from '../types';
 import basics from './sequences/basics';
 import finite from './sequences/finite';
+import infinite from './sequences/infinite';
 const r = String.raw;
 const num = (value: number, display = String(value), tol?: number): Answer => ({ kind: 'number', value, display, tol });
 const open = (display: string): Answer => ({ kind: 'open', display });
@@ -9,6 +10,7 @@ const topic = 'sequences' as const;
 export default [
   ...basics,
   ...finite,
+  ...infinite,
   // ---------- 01-basics ----------
   {
     id: 'sequences-01', topic, lesson: 'sequences/01-basics', unit: 'sequences/01-basics/02-general-term', level: 1, title: 'איבר כללי',
@@ -111,14 +113,14 @@ export default [
   },
   // ---------- 03-infinite-sum ----------
   {
-    id: 'sequences-13', topic, lesson: 'sequences/03-infinite-sum', level: 1, title: 'סכום אינסופי',
+    id: 'sequences-13', topic, lesson: 'sequences/03-infinite-sum', unit: 'sequences/03-infinite-sum/02-formula', level: 1, title: 'סכום אינסופי',
     parts: [
       { prompt: r`חשבו: $27+9+3+1+\cdots$`, answer: num(40.5, r`\frac{81}{2}`), hints: [r`$q = \frac13$.`], solution: [r`$|q| = \frac13<1$, ולכן $S = \dfrac{27}{1-\frac13} = \dfrac{27}{\frac23} = 40.5$.`] },
       { prompt: r`חשבו: $10-4+1.6-\cdots$`, answer: num(50 / 7, r`\frac{50}{7}`), hints: [r`$q=-0.4$. מה הסימן במכנה?`], solution: [r`$q = \dfrac{-4}{10} = -0.4$, ולכן $S = \dfrac{10}{1+0.4} = \dfrac{10}{1.4} = \dfrac{50}{7}$.`] },
     ],
   },
   {
-    id: 'sequences-14', topic, lesson: 'sequences/03-infinite-sum', level: 1, title: 'שבר מחזורי',
+    id: 'sequences-14', topic, lesson: 'sequences/03-infinite-sum', unit: 'sequences/03-infinite-sum/02-formula', level: 1, title: 'שבר מחזורי',
     parts: [{
       prompt: r`כתבו את המספר $0.454545\ldots$ כשבר מצומצם.`, answer: num(5 / 11, r`\frac{5}{11}`),
       hints: [r`$0.45+0.0045+0.000045+\cdots$`, r`המנה היא $\frac1{100}$.`],
@@ -126,7 +128,7 @@ export default [
     }],
   },
   {
-    id: 'sequences-15', topic, lesson: 'sequences/03-infinite-sum', level: 2, title: 'תחום התכנסות',
+    id: 'sequences-15', topic, lesson: 'sequences/03-infinite-sum', unit: 'sequences/03-infinite-sum/05-parameter', level: 2, title: 'תחום התכנסות',
     stem: r`נתונה סדרה הנדסית שבה $a_1 = 3$ והמנה היא $q = \dfrac{2x+1}{5}$.`,
     parts: [
       { prompt: r`עבור אילו ערכי $x$ הסדרה מתכנסת?`, answer: { kind: 'choice', options: [r`$-3<x<2$, $x\ne-\frac12$`, r`$x<2$`, r`$-2<x<3$, $x\ne-\frac12$`, r`$-3\le x\le2$`], correct: 0 }, hints: [r`$-1<\dfrac{2x+1}{5}<1$.`, r`בסדרה הנדסית גם $q\ne0$.`], solution: [r`$-5<2x+1<5 \Rightarrow -6<2x<4 \Rightarrow -3<x<2$.`, r`בנוסף $q\neq0$, כלומר $x\neq-\frac12$. בקצוות $|q|=1$ ואין התכנסות.`] },
@@ -134,7 +136,7 @@ export default [
     ],
   },
   {
-    id: 'sequences-16', topic, lesson: 'sequences/03-infinite-sum', level: 3, title: 'סכום וסכום ריבועים',
+    id: 'sequences-16', topic, lesson: 'sequences/03-infinite-sum', unit: 'sequences/03-infinite-sum/03-find-ratio', level: 3, title: 'סכום וסכום ריבועים',
     stem: r`בסדרה הנדסית אינסופית מתכנסת סכום האיברים הוא $6$, וסכום ריבועי האיברים הוא $\dfrac{36}{5}$.`,
     parts: [
       { prompt: r`מצאו את $q$.`, answer: num(2 / 3, r`\frac{2}{3}`), hints: [r`הריבועים הם סדרה הנדסית עם איבר ראשון $a_1^2$ ומנה $q^2$.`, r`הציבו $a_1 = 6(1-q)$ ופרקו $1-q^2$.`], solution: [r`$\dfrac{a_1}{1-q} = 6$, $\dfrac{a_1^2}{1-q^2} = \dfrac{36}5$.`, r`מציבים $a_1=6(1-q)$: $\dfrac{36(1-q)^2}{(1-q)(1+q)} = \dfrac{36}{5}$.`, r`$\dfrac{1-q}{1+q} = \dfrac15 \Rightarrow 5-5q = 1+q \Rightarrow q=\dfrac23$. מתקיים $|q|<1$.`] },
@@ -142,7 +144,7 @@ export default [
     ],
   },
   {
-    id: 'sequences-17', topic, lesson: 'sequences/03-infinite-sum', level: 3, title: 'איבר מול הבאים אחריו',
+    id: 'sequences-17', topic, lesson: 'sequences/03-infinite-sum', unit: 'sequences/03-infinite-sum/04-tail', level: 3, title: 'איבר מול הבאים אחריו',
     stem: r`בסדרה הנדסית אינסופית מתכנסת כל איבר גדול פי $3$ מסכום כל האיברים שאחריו.`,
     parts: [
       { prompt: r`מצאו את $q$.`, answer: num(0.25, r`\frac{1}{4}`), hints: [r`סכום האיברים שאחרי $a_n$ הוא $\dfrac{a_nq}{1-q}$.`], solution: [r`האיבר הראשון אחרי $a_n$ הוא $a_nq$, ולכן סכום הזנב הוא $\dfrac{a_nq}{1-q}$.`, r`$a_n = 3\cdot\dfrac{a_nq}{1-q}$. $a_n\ne0$, ולכן $1-q = 3q$.`, r`$q=\dfrac14$, ומתקיים $|q|<1$.`] },
@@ -150,7 +152,7 @@ export default [
     ],
   },
   {
-    id: 'sequences-18', topic, lesson: 'sequences/03-infinite-sum', level: 3, title: 'משולשים בתוך משולשים',
+    id: 'sequences-18', topic, lesson: 'sequences/03-infinite-sum', unit: 'sequences/03-infinite-sum/06-combined', level: 3, title: 'משולשים בתוך משולשים',
     stem: r`נתון משולש שווה צלעות שצלעו $12$. מחברים את אמצעי הצלעות ומקבלים משולש שווה צלעות פנימי, וחוזרים על כך בלי סוף.`,
     parts: [
       { prompt: r`מהו סכום ההיקפים של כל המשולשים?`, answer: num(72), hints: [r`קטע אמצעים שווה למחצית הצלע.`], solution: [r`היקף ראשון $36$. כל צלע קטנה פי $2$, ולכן $q=\frac12$.`, r`$S = \dfrac{36}{1-\frac12} = 72$.`] },

@@ -1,5 +1,6 @@
 """uv run --with sympy --with numpy python scripts/verify/sequences.py
 Answers are computed by listing terms, brute force, or solving the original conditions, not by the closed formulas of the solutions."""
+import math
 from fractions import Fraction as F
 from itertools import count
 
@@ -183,5 +184,53 @@ A["252/0"] = sum(geo(1, 2, 10)) - sum(geo(1, 2, 9)); A["253/0"] = 5 * pick(range
 E["u2"] = sum(geo(2, 3, 7)) == 2186 and geo(2, 3, 7)[6] == 1458 and set(seqs(T(1) - 2, SS(3) - 26)) == {(2, 3), (2, -4)} and sum(geo(2, 3, 3)) == 26 and sum(geo(2, 3, 7)[4:]) == 2106
 E["u2b"] = seqs(SS(2) - 8, SS(4) - 80, ok=pos) == [(2, 3)] and sum(geo(2, 3, 8)[3:]) == 6534 and least(lambda n: sum(geo(2, 3, n)) > 50000) == 10
 t = geo(F(2), F(3, 2), 9); E["u2 S=3a-4"] = all(sum(t[:n]) == 3 * t[n - 1] - 4 for n in range(1, 10))
+
+# lesson 3: infinite sums are added up term by term, unknown ratios are found on a grid or from the original equation
+inf = lambda a1, k: sum(geo(float(a1), float(k), 4000))
+conv = lambda k: abs(k) < 1
+inside = lambda e: [v for v in sp.real_roots(sp.Poly(e, q)) if 0 < abs(v) < 1]
+[A["301/0"]] = [i for i, k in enumerate([1.2, -0.7, -1, -3]) if conv(k)]; A["302/0"] = F(-60, 100); assert 36 == -60 * F(-60, 100); A["302/1"] = 0
+A["303/0"] = len(inside(4 * q**2 - 1)); [A["304/0"]] = inside(2 * q**2 - 7 * q + 3)
+grid = [k / 20 for k in range(-19, 20) if k]
+[A["305/0"]] = [i for i, f in enumerate([lambda k: 1 / k, lambda k: 2 * k, lambda k: k * k]) if all(conv(f(k)) for k in grid)]; assert not isgeo([v + 1 for v in geo(F(1), F(1, 2), 5)])
+A["306/0"] = least(lambda n: 0.8**n < 0.01); A["307/0"] = sum(map(conv, [0.99, -0.99, 1, -1.01])); A["308/0"] = 2; [A["309/0"]] = inside(4 * q**2 - 9 * q + 2)
+A["310/0"] = inf(6, 0.25); A["311/0"] = inf(6 * 3, 1 / 3)
+h, way = 10.0, 10.0
+for _ in range(300): h *= 0.6; way += 2 * h
+A["312/0"] = way; A["313/0"] = inf(2 * 2**0.5, 2**-0.5); assert close(2 * 2**0.5 * 2**-0.5, 2) and close(2 * 2**-0.5, 2**0.5)
+A["314/0"] = inf(5, 0.2); A["315/0"] = inf(0.7, 0.1); A["316/0"] = inf(12, -0.5); A["350/0"] = 0.1 + inf(0.02, 0.1)
+[A["317/0"]] = inside(20 * (1 - q) - 5); [k] = [v for v in inside(27 * (1 - q) * q - 6) if v > sp.Rational(1, 2)]; A["318/0"] = 6 / k; assert close(inf(6 / k, k), 27)
+A["319/0"] = sp.solve(a / (1 + sp.Rational(1, 5)) - 10, a)[0]
+[k] = [v for v in inside(8 * (1 - q) * (1 + q) - 6) if v > 0]; A["320/0"] = 8 * (1 - k); assert close(inf(8 * (1 - k), k), 8)
+ks = [v for v in inside(sp.numer(sp.cancel((3 * (1 - q)) ** 3 / (1 - q**3) - sp.Rational(108, 13))))]; [A["321/0"]] = ks; assert close(inf((3 * (1 - ks[0])) ** 3, ks[0] ** 3), 108 / 13)
+A["322/0"] = sp.solve(a / (1 - sp.Rational(1, 3)) - 12, a)[0]; [A["323/0"]] = inside(6 * (1 - q) - 9); A["324/0"] = sum(v * v for v in geo(3, 0.5, 200))
+A["325/0"] = sum(geo(54, 1 / 3, 200)[3:]); [A["326/0"]] = inside(2 * (1 - q) - q); assert close(1, 0.5 * inf(2 / 3, 2 / 3))
+A["327/0"] = sum(geo(20, 0.5, 200)[3:]); [A["328/0"]] = [k for k in grid if k > 0 and close(1 + k, 3 * sum(geo(1, k, 900)[2:]))]
+A["329/0"] = least(lambda n: sum(geo(1, 0.7, n)) > 0.99 * inf(1, 0.7)); A["330/0"] = sum(geo(10, 0.5, 200)[1:]); A["331/0"] = sum(geo(90, 0.1, 200)[2:])
+[A["332/0"]] = [i for i, f in enumerate([lambda t, k: t[2] / (1 - k), lambda t, k: t[0] * k / (1 - k), lambda t, k: t[2] * k / (1 - k), lambda t, k: t[2] * k]) if all(close(f(geo(5, k, 3), k), sum(geo(5, k, 3000)[3:])) for k in (0.5, -0.3, 0.8))]
+
+
+def domain(ratio, *opts):
+    """index of the option that agrees with |ratio(x)| < 1 on a grid (points with ratio 0 or undefined are skipped)"""
+    pts = [v / 8 + 0.01 for v in range(-60, 60)]
+    [hit] = [i for i, o in enumerate(opts) if all(o(v) == conv(ratio(v)) for v in pts)]
+    return hit
+
+
+A["333/0"] = domain(lambda v: 3 * v, lambda v: -1 / 3 < v < 1 / 3, lambda v: -3 < v < 3, lambda v: v < 1 / 3, lambda v: -1 < v < 1)
+A["334/0"] = max(v for v in range(-20, 20) if conv(v / 4)); A["334/1"] = inf(1, -4 / 3 / 4); A["335/0"] = sp.solve(1 / (1 - x) - 5, x)[0]
+A["336/0"] = domain(lambda v: 1 / (v + 1), lambda v: -2 < v < 0, lambda v: v > 0, lambda v: v > 1, lambda v: v > 0 or v < -2)
+pts = [v / 40 + 0.001 for v in range(1, 200)]; [A["337/0"]] = [i for i, (lo, hi) in enumerate([(0, 2), (2**0.5, 2), (3**0.5, 2), (2, 4)]) if all((lo < v < hi) == conv(v * v - 3) for v in pts)]
+A["338/0"] = sum(1 for v in range(-20, 20) if v and conv(v / 3)); A["339/0"] = sp.solve(1 / (1 - 2 * x) - 3, x)[0]; assert conv(2 * A["339/0"])
+A["340/0"] = domain(lambda v: (v + 1) / 2, lambda v: -1 < v < 1, lambda v: -2 < v < 2, lambda v: -3 < v < 1, lambda v: v < 1)
+rad = geo(6, 2 / 3, 400); A["341/0"] = sum(2 * math.pi * v for v in rad); A["341/1"] = sum(math.pi * v * v for v in rad); A["341/2"] = least(lambda n: math.pi * rad[n - 1] ** 2 < 1)
+[k] = [k for k in grid if close(sum(geo(1, k, 3)), 7 / 8 * inf(1, k))]; A["342/0"] = k; t = geo(12, k, 200); A["342/1"] = sum(t); A["342/2"] = sum(v * v for v in t); A["342/3"] = all(close(t[i], sum(t[i + 1 :])) for i in range(9))
+A["343/0"] = inf(4, math.cos(math.pi / 6)); A["344/0"] = domain(lambda v: 1 / v, lambda v: -1 < v < 1, lambda v: v > 1, lambda v: v > 1 or v < -1, lambda v: v > 0)
+s = [v for v in sp.solve(x / (1 - 1 / x) - sp.Rational(9, 2), x)]; [A["344/1"]] = [v for v in s if v.is_integer]; [k] = [1 / v for v in s if not v.is_integer]; A["344/2"] = k; assert close(inf(1 / k, k), 4.5) and close(inf(3, 1 / 3), 4.5)
+[A["345/0"]] = [v for v in inside(18 * (1 - q) ** 2 - 8)]; A["345/1"] = 18 * (1 - A["345/0"]); assert close(inf(12, 1 / 3), 18)
+A["347/0"] = inf(10, 0.5); A["348/0"] = F(1, 3) ** 2; [k] = inside(9 * (1 - q) - 6); A["349/0"] = 6 * k**2
+
+E["u3"] = close(inf(9, -1 / 3), 6.75) and close(inf(0.36, 0.01), 4 / 11) and close(sum(v * v for v in geo(6, 0.5, 200)), 48) and inf(6, 0.5) == 12 and close(sum(geo(24, 0.5, 200)[2:]), 12)
+E["u3b"] = least(lambda n: 16 - sum(geo(8, 0.5, n)) < 0.01) == 11 and close(inf(32, 2**-0.5), 64 + 32 * 2**0.5) and close(inf(1, 0.75), 4) and all(close(a1 + a1 * k, 5) and close(inf(a1, k), 9) for a1, k in ((3, 2 / 3), (15, -2 / 3)))
 
 run("sequences", A, E)

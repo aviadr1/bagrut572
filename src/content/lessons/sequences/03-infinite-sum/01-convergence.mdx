@@ -1,0 +1,58 @@
+---
+title: מתי סדרה הנדסית מתכנסת
+summary: רק כאשר q בין 1− ל־1. אז האיברים מתקרבים לאפס והסכום מתייצב.
+minutes: 5
+level: 1
+technique: בדיקת התנאי |q| < 1
+goals: [לקבוע אם לסדרה הנדסית אינסופית יש סכום]
+---
+import Definition from '~/components/lesson/Definition.astro';
+import InfiniteSquares from '~/components/sims/InfiniteSquares';
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+## מתי משתמשים
+
+לפני **כל** שימוש בסכום אינסופי, וגם כשכתוב ״הסדרה מתכנסת״: זה נתון על $q$.
+
+## הרעיון
+
+ב־$S_n=\dfrac{a_1(1-q^n)}{1-q}$ רק $q^n$ משתנה כש־$n$ גדל:
+
+| $q$ | $q^{10}$ | $q^{100}$ | |
+|---|---|---|---|
+| $0.5$ | $0.00098$ | $8\cdot10^{-31}$ | שואף ל־$0$ |
+| $-0.9$ | $0.35$ | $0.000027$ | שואף ל־$0$ |
+| $1.1$ | $2.59$ | $13{,}781$ | גדל בלי גבול |
+| $-1$ | $1$ | $1$ | קופץ בין $1$ ל־$-1$ |
+
+<Definition title="סדרה הנדסית מתכנסת">
+$-1<q<1$ ו־$q\ne0$. בקיצור $|q|<1$.
+</Definition>
+
+<InfiniteSquares client:visible />
+
+## הדרך
+
+<Steps>
+1. מוצאים את $q$.
+2. בודקים $|q|<1$. הסימן של $q$ לא חשוב, רק הגודל.
+3. כותבים במפורש: ״$|q|<1$ ולכן הסדרה מתכנסת״.
+</Steps>
+
+<Example title="דוגמה 1">
+$9,-3,1,\ldots$: $\ q=-\dfrac13$, $|q|=\dfrac13<1$. מתכנסת.
+</Example>
+
+<Example title="דוגמה 2: קטן מ־1 אבל לא מתכנס">
+$1,-2,4,-8,\ldots$: $\ q=-2$. אמנם $-2<1$, אבל $|q|=2$. לא מתכנסת.
+</Example>
+
+<Example title="דוגמה 3: שני ערכים, אחד נפסל">
+במשוואה על סדרה מתכנסת קיבלנו $q=\dfrac12$ או $q=2$. הנתון ״מתכנסת״ פוסל את $2$.
+</Example>
+
+<Mistake>
+לבדוק רק $q<1$. צריך גם $q>-1$.
+</Mistake>

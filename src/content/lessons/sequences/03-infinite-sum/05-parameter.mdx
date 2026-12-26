@@ -1,0 +1,57 @@
+---
+title: תחום התכנסות עם פרמטר
+summary: המנה תלויה ב־x. התנאי |q| < 1 הופך לאי־שוויון.
+minutes: 7
+level: 3
+technique: פתרון −1 < q(x) < 1
+goals: [למצוא עבור אילו ערכים של x הסדרה מתכנסת, לבטא את הסכום לפי x]
+---
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+## מתי משתמשים
+
+איברי הסדרה כוללים $x$ או פרמטר, ושואלים ״עבור אילו ערכים הסדרה מתכנסת״.
+
+## הדרך
+
+<Steps>
+1. מוצאים את $q$ כביטוי ב־$x$, על ידי חלוקת איברים סמוכים.
+2. פותרים $-1<q<1$. אם $q$ הוא ריבוע או שורש, חלק מהתנאי מתקיים מעצמו.
+3. מוציאים ערכים שבהם $q=0$ או $a_1=0$.
+4. סכום: $S=\dfrac{a_1}{1-q}$, ומפשטים.
+</Steps>
+
+<Example title="דוגמה 1">
+$1,\ \dfrac{x-1}2,\ \left(\dfrac{x-1}2\right)^2,\ldots$
+
+$$
+-1<\frac{x-1}2<1\;\Rightarrow\;-1<x<3
+$$
+
+בנוסף $x\ne1$. הסכום: $\dfrac1{1-\frac{x-1}2}=\dfrac2{3-x}$.
+</Example>
+
+<Example title="דוגמה 2: x במכנה">
+$1,\ \dfrac2x,\ \dfrac4{x^2},\ldots$
+
+<Reveal title="פתרון">
+$q=\dfrac2x$. $\ \left|\dfrac2x\right|<1\Rightarrow|x|>2$, כלומר $x>2$ או $x<-2$.
+
+$S=\dfrac1{1-\frac2x}=\dfrac x{x-2}$. למשל עבור $x=4$: $q=\frac12$ ו־$S=2$.
+</Reveal>
+</Example>
+
+<Example title="דוגמה 3: משוואה עם הסכום">
+בדוגמה 1, עבור איזה $x$ הסכום הוא $4$?
+
+<Reveal title="פתרון">
+$\dfrac2{3-x}=4\Rightarrow x=2.5$. בתחום $-1<x<3$, ולכן תקף. ($q=\frac34$.)
+</Reveal>
+</Example>
+
+<Mistake>
+לכפול אי־שוויון ב־$x$ בלי לדעת את סימנו. כש־$x$ במכנה עדיף לעבור לערך מוחלט: $|2|<|x|$.
+</Mistake>

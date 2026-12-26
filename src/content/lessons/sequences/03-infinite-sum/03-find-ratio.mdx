@@ -1,0 +1,60 @@
+---
+title: מציאת הסדרה מתוך סכום אינסופי
+summary: מבודדים את a_1 מנוסחת הסכום ומציבים בנתון השני.
+minutes: 7
+level: 2
+technique: הצבת a_1 = S(1 − q)
+goals: [למצוא a_1 ו־q מתוך סכום ונתון נוסף, כולל סכום ריבועים]
+---
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+## מתי משתמשים
+
+נתון הסכום האינסופי ועוד נתון אחד: איבר, הפרש, או סכום הריבועים.
+
+## הרעיון
+
+$S=\dfrac{a_1}{1-q}$ היא משוואה שממנה קל לבודד: $\ a_1=S(1-q)$. אחרי ההצבה נשאר רק $q$.
+
+## הדרך
+
+<Steps>
+1. כותבים $a_1=S(1-q)$.
+2. מציבים בנתון השני.
+3. פותרים עבור $q$ ופוסלים כל ערך עם $|q|\geq1$.
+</Steps>
+
+<Example title="דוגמה 1: סכום ואיבר">
+$S=16$, $a_2=4$.
+
+$16(1-q)q=4\Rightarrow4q^2-4q+1=0\Rightarrow(2q-1)^2=0\Rightarrow q=\dfrac12$, $\ a_1=8$.
+</Example>
+
+<Example title="דוגמה 2: סכום הריבועים">
+$S=12$, וסכום ריבועי האיברים $48$.
+
+<Reveal title="פתרון">
+הריבועים $a_1^2,a_1^2q^2,\ldots$ הם סדרה הנדסית עם מנה $q^2$, ולכן סכומם $\dfrac{a_1^2}{1-q^2}$. נציב $a_1=12(1-q)$:
+
+$$
+\frac{144(1-q)^2}{(1-q)(1+q)}=48\;\Rightarrow\;3(1-q)=1+q\;\Rightarrow\;q=\frac12,\ a_1=6
+$$
+
+בדיקה: $\dfrac{36}{1-\frac14}=48$.
+</Reveal>
+</Example>
+
+<Example title="דוגמה 3: ערך שנפסל">
+$a_1+a_2=5$, $S=9$.
+
+<Reveal title="פתרון">
+$9(1-q)(1+q)=5\Rightarrow q^2=\dfrac49\Rightarrow q=\pm\dfrac23$. שני הערכים בתחום: $a_1=3$ או $a_1=15$. כאן שתי סדרות מתאימות, וצריך נתון נוסף.
+</Reveal>
+</Example>
+
+<Mistake>
+לחשוב שסכום הריבועים הוא ריבוע הסכום. בדוגמה 2: $48\ne144$.
+</Mistake>
