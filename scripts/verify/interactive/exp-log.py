@@ -26,7 +26,7 @@ eq(diff(exp(5*x + 2), x), 5*exp(5*x + 2)); eq(diff(exp(1 - x**2), x), -2*x*exp(1
 eq(diff(3**x, x), 3**x*log(3)); near(exp(3), 20.1, .05)
 g = diff(x**3*exp(2*x), x); eq(g, x**2*exp(2*x)*(3 + 2*x)); eq(sols(3 + 2*x), [-Q(3, 2)])
 # --- 01-exponential/03-tangent
-eq(sols(t - 1 - 1, v=t), [2]); eq(exp(t).subs(t, 2) * (1 - 2) + exp(2), 0, 'tangent at 2 through P'); near(exp(2), 7.39)
+eq(sols(exp(t)*(t + 1) - exp(t), v=t), [0]); eq(exp(0)*(-1 - 0) + 1, 0, 'tangent at 0 through P')
 f = 3 + exp(-x); eq(f.subs(x, 0), 4); eq(diff(f, x).subs(x, 0), -1)
 f = exp(x/2); eq(diff(f, x).subs(x, 2), E/2); eq(f.subs(x, 2), E/2*2)
 f = exp(x) - 2*x; eq(diff(f, x).subs(x, log(5)), 3); eq(f.subs(x, log(5)), 5 - 2*log(5)); near(5 - 2*log(5), 1.78)
@@ -52,7 +52,7 @@ eq(diff(log(x), x).subs(x, 4), Q(1, 4)); near(exp(4), 54.6, .05); eq(diff(log(6*
 eq(diff(log(x**2 + 3*x), x).subs(x, 1), Q(5, 4)); X = symbols('X', positive=True)
 eq(diff(log(X**3), X), 3/X); eq(diff(log(X)**2, X), 2*log(X)/X); eq(diff(log(X)/log(2), X), 1/(X*log(2)))
 eq(diff(log((x - 2)**3/x), x), 3/(x - 2) - 1/x)
-f = x**2*log(x); eq(diff(f, x), x*(2*log(x) + 1)); ext(f, exp(-Q(1, 2)), 'min'); near(exp(-.5), .61)
+f = x**4*log(x); eq(diff(f, x), x**3*(4*log(x) + 1)); ext(f, exp(-Q(1, 4)), 'min'); near(exp(-.25), .78)
 # --- 02-logarithmic/04-combined
 u = x**2 - 6*x + a; eq(discriminant(u, x), 36 - 4*a); eq(u.subs(x, 3), a - 9)
 s = solve(diff(log(u), x).subs(x, 5) - Q(1, 2), a); eq(s, [13]); eq(1/(Q(7) - 5), Q(1, 2)); f = log(u.subs(a, 13)); ext(f, 3, 'min'); eq(f.subs(x, 3), log(4)); near(log(4), 1.39)
@@ -61,14 +61,14 @@ eq(discriminant(x**2 - 6*x + 13, x), -16); eq(discriminant(x**2 - 6*x + 12, x), 
 
 # --- 03-investigation/01-asymptotes
 near(4/exp(2), .54); near(25/exp(5), .17); near(400/exp(20)*10**7, 8.2, .1); near(100/exp(10), .005, 1e-3); near(exp(10), 22026, 1)
-f = (4*exp(x) + 6)/(exp(x) - 3); eq(limit(f, x, -oo), -2); eq(limit(f, x, oo), 4); assert limit(f, x, log(3), '+') == oo; near(4*exp(8), 11924, 1); eq(4*3 + 6, 18); near(log(3), 1.10)
+f = (4*exp(x) + 10)/(exp(x) - 5); eq(limit(f, x, -oo), -2); eq(limit(f, x, oo), 4); assert limit(f, x, log(5), '+') == oo; near(4*exp(8), 11924, 1); eq(4*5 + 10, 30); near(log(5), 1.61)
 h = (exp(2*x) - 1)/(exp(x) - 1); eq(limit(h, x, 0), 2); near(h.subs(x, .01), 2.01); near(h.subs(x, -.01), 1.99)
 eq(limit(x*exp(x), x, -oo), 0); assert limit(exp(x)/x**2, x, oo) == oo; eq(limit(5 - log(x)/x, x, oo), 5); near(log(.001), -6.9, .02)
 g = 1 + 3*x*exp(-x); eq(limit(g, x, oo), 1); assert limit(g, x, -oo) == -oo; near(g.subs(x, -5), -2225, 1)
 # --- 03-investigation/02-extrema
 f = 2*x**2*exp(-x); eq(diff(f, x), 2*x*exp(-x)*(2 - x)); ext(f, 0, 'min'); ext(f, 2, 'max'); eq(f.subs(x, 2), 8/E**2); near(8/E**2, 1.08)
 kk = (x - 3)**2*exp(x); assert sign(kk, 2) == sign(kk, 4) == 1
-g = log(x)/x**2; eq(diff(g, x), (1 - 2*log(x))/x**3); ext(g, exp(Q(1, 2)), 'max'); eq(g.subs(x, exp(Q(1, 2))), 1/(2*E))
+g = log(x)/x**3; eq(diff(g, x), (1 - 3*log(x))/x**4); ext(g, exp(Q(1, 3)), 'max'); eq(g.subs(x, exp(Q(1, 3))), 1/(3*E))
 h = x*exp(-x/2); eq(diff(h, x), exp(-x/2)*(1 - x/2)); eq(diff(h, x, 2), exp(-x/2)*(x/4 - 1)); assert sign(diff(h, x, 2), 3) == -1 and sign(diff(h, x, 2), 5) == 1
 p = (x**2 - 3*x + 3)*exp(x); eq(diff(p, x), exp(x)*(x**2 - x)); ext(p, 0, 'max'); ext(p, 1, 'min'); eq(p.subs(x, 0), 3); eq(p.subs(x, 1), E)
 # --- 03-investigation/03-sketch
@@ -81,5 +81,37 @@ g = x - 2*log(x); ext(g, 2, 'min'); near(g.subs(x, 2), .61); G = lambda z: z - 2
 # --- 03-investigation/04-symmetry-and-absolute
 f = x*exp(x**2); eq(f.subs(x, -x), -f); h = (exp(x) - 1)/(exp(x) + 1); eq(h.subs(x, -x) + h, 0); near(h.subs(x, 1), .46)
 eq(abs(exp(0) - 3), 2); eq([abs(exp(log(v)) - 3) for v in (2, 4)], [1, 1]); near(log(2), .69)
-m1 = log(x) - 1; eq(m1.subs(x, E), 0); eq(diff(m1, x), 1/x); eq(diff(-m1, x), -1/x)
+m1 = log(x) - 2; eq(m1.subs(x, E**2), 0); near(E**2, 7.39); eq(diff(m1, x), 1/x); eq(diff(-m1, x), -1/x)
+
+# --- 03-investigation/05-transformations
+f = 3*x*exp(1 - x); ext(f, 1, 'max'); eq(f.subs(x, 1), 3); g = f.subs(x, x - 2) - 2; ext(g, 3, 'max'); eq(g.subs(x, 3), 1); ext(f.subs(x, 2*x), Q(1, 2), 'max')
+g = 2*f.subs(x, x + 4) - 1; ext(g, -3, 'max'); eq(g.subs(x, -3), 5); eq(4 - 2*5, -6)
+f = 6*x/2*exp(1 - x/2); ext(f, 2, 'max'); eq(f.subs(x, 2), 6)  # a function with maximum (2, 6)
+for new, at in ((f + 2, (2, 8)), (f.subs(x, x + 2), (0, 6)), (f.subs(x, 2*x), (1, 6)), (2*f, (2, 12))): ext(new, at[0], 'max'); eq(new.subs(x, at[0]), at[1])
+h = -f.subs(x, -x); ext(h, -2, 'min'); eq(h.subs(x, -2), -6); g = 3*f.subs(x, 2*x - 4) - 1; ext(g, 3, 'max'); eq(g.subs(x, 3), 17); eq(3*1 - 1, 2)
+# --- 03-investigation/06-reciprocal
+f = 2*(3 - x)*exp(x - 2); ext(f, 2, 'max'); eq(f.subs(x, 2), 2); ext(1/f, 2, 'min'); assert limit(1/f, x, 3, '-') == oo and limit(1/f, x, 3, '+') == -oo and limit(1/f, x, -oo) == oo; eq(limit(1/f, x, oo), 0); assert N(f.subs(x, 10)) < 0
+grid = [Q(j, 4) for j in range(0, 12)]; eq(min(grid, key=lambda v: N(1/f.subs(x, v))), 2)
+f = x*exp(x); ext(f, -1, 'min'); eq(f.subs(x, -1), -1/E); ext(1/f, -1, 'max'); eq(1/f.subs(x, -1), -E); near(-E, -2.72)
+f = 1/(exp(x) - 1); near(f.subs(x, -1), -1.58); near(f.subs(x, 1), .58); assert sign(diff(f, x), -1) == sign(diff(f, x), 1) == -1
+f = 1/(log(x) + 1); eq(limit(f, x, 0, '+'), 0); eq(limit(f, x, oo), 0); assert limit(f, x, 1/E, '+') == oo
+# --- 03-investigation/07-log-in-denominator
+f = x**3/log(x); grid = [Q(j, 10) for j in range(1, 20) if j != 10]; eq(min(grid, key=lambda v: N(f.subs(x, v))), Q(9, 10)); near(f.subs(x, .9), -6.92); near(f.subs(x, 1.1), 14, .04); near(log(.9), -.105, 1e-3)
+eq(limit(f, x, 0, '+'), 0); assert limit(f, x, 1, '-') == -oo and limit(f, x, 1, '+') == oo; near(f.subs(x, .1)*1000, -.43, .01); near(f.subs(x, .01)*10**7, -2.2, .05); assert all(N(f.subs(x, v)) > 0 for v in grid if v > 1)
+eq(diff(f, x), x**2*(3*log(x) - 1)/log(x)**2); c = exp(Q(1, 3)); ext(f, c, 'min'); eq(f.subs(x, c), 3*E); near(c, 1.40); assert sign(diff(f, x), .5) == sign(diff(f, x), 1.2) == -1
+g = exp(-1/x); eq(limit(g, x, 0, '+'), 0); assert limit(g, x, 0, '-') == oo; eq(limit(g, x, oo), 1); eq(limit(g, x, -oo), 1); near(exp(-10)*10**5, 4.54, .05)
+# --- 03-investigation/08-combined
+F = (a - x)*exp(x/2); eq(diff(F, x), exp(x/2)*(a - 2 - x)/2); eq(solve(diff(F, x).subs(x, 2), a), [4]); f = F.subs(a, 4); ext(f, 2, 'max'); eq(f.subs(x, 2), 2*E); near(2*E, 5.44)
+eq(limit(f, x, -oo), 0); assert limit(f, x, oo) == -oo; eq(f.subs(x, -1), 5*exp(-Q(1, 2))); assert sign(f, 5) == -1; g = log(f); ext(g, 2, 'max'); near(1 + log(2), 1.69); eq(N(g.subs(x, 2) - 1 - log(2), 30).round(20), 0)
+assert limit(log(4 - x) + x/2, x, 4, '-') == -oo and limit(1/f, x, 4, '-') == oo; eq(limit(exp(f), x, 4), 1)
+
+# --- 04-integrals/01-basic
+eq(diff(exp(4*x)/4, x), exp(4*x)); eq(diff(4*exp(4*x), x), 16*exp(4*x)); eq(diff(-3*exp(-2*x), x), 6*exp(-2*x)); eq(diff(5**x/log(5), x), 5**x); eq(diff(log(3*x + 2)/3, x), 1/(3*x + 2))
+eq(expand_log(area(3/x, -8, -2) + 3*log(4), force=True), 0); near(-3*log(4), -4.16); eq(diff(-1/(2*x**2), x), x**-3); eq(diff(3*x + 2*log(x + 1), x), (3*x + 5)/(x + 1)); eq(diff(-2*log(1 - 2*x), x), 4/(1 - 2*x)); eq(area(4*exp(2*x), 0, log(2)), 6)
+# --- 04-integrals/02-inner-derivative
+eq(diff(exp(x**4)/4, x), x**3*exp(x**4)); eq(diff(Q(3, 2)*log(x**2 + 4), x), 3*x/(x**2 + 4)); v = area(3*x/(x**2 + 4), 0, 2); near(v, float(1.5*log(2)), 1e-9); near(v, 1.04)
+eq(diff(log(x)**5/5, x), log(x)**4/x); eq(diff(-exp(1/x), x), exp(1/x)/x**2); eq((log(x)**5/5).subs(x, E), Q(1, 5)); eq(diff(log(x)**3, x), 3*log(x)**2/x); assert simplify(diff(log(x**2 + 1)/(2*x), x) - 1/(x**2 + 1)) != 0
+# --- 04-integrals/03-area
+eq(sols(x**2 - 5*x + 4), [1, 4]); v = area(5 - x - 4/x, 1, 4); near(v, float(7.5 - 4*log(4)), 1e-9); near(v, 1.95); f = exp(x) - 4; v = -area(f, 0, log(4)); eq(v, 4*log(4) - 3); near(v, 2.55)
+w = area(f, log(4), log(8)); near(w, float(4 - 4*log(2)), 1e-9); near(v + w, float(4*log(2) + 1), 1e-9); near(v + w, 3.77); near(area(f, 0, log(8)), -1.32); near(7 - 4*log(8), -1.32); eq(-1/(3 - S(2)) + 1/(1 - S(2)), -2); assert limit((x - 2)**-2, x, 2) == oo
 print('exp-log ok')
