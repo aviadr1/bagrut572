@@ -18,7 +18,7 @@
 | מקור | רישיון | תנאים |
 |---|---|---|
 | GeoGebra | [רישיון GeoGebra](https://www.geogebra.org/license). קובצי השפה ב־CC BY-NC-SA 4.0 | שימוש לא מסחרי, עם שם וקישור ל־geogebra.org. יישומון של משתמש אחר: לבדוק גם את העמוד שלו |
-| Khan Academy | לא אומת. עמוד התנאים לא נפתח לבדיקה אוטומטית | לפתוח את [עמוד התנאים](https://www.khanacademy.org/about/tos) בדפדפן לפני כל שימוש שהוא יותר מקישור |
+| Khan Academy | CC BY-NC-SA לסרטונים ולתרגילים של Khan עצמה, לפי [מרכז העזרה](https://support.khanacademy.org/hc/en-us/articles/202262954-Can-I-use-Khan-Academy-s-videos-name-materials-links-). ראינו זאת דרך תוצאות חיפוש. גרסת הרישיון לא אומתה | שימוש לא מסחרי, קרדיט ושיתוף באותו רישיון. [סרטונים של שותפים לא כלולים](https://blog.khanacademy.org/terms-of-service-update). לפני שימוש לקרוא את [התנאים](https://www.khanacademy.org/about/tos) בדפדפן |
 
 לשום מקור של שאלות בגרות, מתכונות או פתרונות בעברית לא נמצא רישיון פתוח.
 
