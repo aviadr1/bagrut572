@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import StudyPlan, { type BagrutItem, type CatalogUnit } from '../components/study/StudyPlan';
 import { TOPICS, type TopicId } from '../data/curriculum';
 import { bagrutForTopic } from '../lib/bagrut-links';
+import { othersForTopic } from '../data/exam-questions-other';
 import { unitsOf } from '../lib/units';
 
 const allLessons = await getCollection('lessons');
@@ -29,7 +30,10 @@ for (const topic of TOPICS) {
 const bagrutByTopic = Object.fromEntries(
   TOPICS.map((topic) => [
     topic.id,
-    bagrutForTopic(topic.id)
+    [
+      ...bagrutForTopic(topic.id),
+      ...othersForTopic(topic.id).map((q) => ({ ...q, sittingLabel: q.moed.replace(/^\S+?(?=,|$)/, (season) => `${season} ${q.year}`), examUrl: q.paper, solutionUrl: q.solution })),
+    ]
       .slice(0, 12)
       .map(
         (q): BagrutItem => ({

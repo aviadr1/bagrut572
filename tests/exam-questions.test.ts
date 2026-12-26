@@ -1,12 +1,14 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
-import { BAGRUT_LINKS, bagrutForUnit } from '../src/lib/bagrut-links';
+import { BAGRUT_LINKS, bagrutForTopic, bagrutForUnit } from '../src/lib/bagrut-links';
+import { OTHER_QUESTIONS, othersForUnit } from '../src/data/exam-questions-other';
 import { ALL_LESSONS } from '../src/data/curriculum';
 import { EXAM_MAP } from '../src/data/exam-map';
 import { REAL_QUESTIONS } from '../src/data/exam-questions';
 import { GUYAI_SITTINGS, LESSON_LINKS, MELUMAD_SITTINGS } from '../src/data/melumad';
 
+const ALL = [...REAL_QUESTIONS, ...OTHER_QUESTIONS];
 const sittings = new Set(REAL_QUESTIONS.map((q) => q.id.split('-').slice(0, 3).join('-')));
 
 describe('real exam questions', () => {
@@ -17,17 +19,24 @@ describe('real exam questions', () => {
     }
   });
   it('have unique ids and point to units that exist', () => {
-    expect(new Set(REAL_QUESTIONS.map((q) => q.id)).size).toBe(REAL_QUESTIONS.length);
-    const units = REAL_QUESTIONS.flatMap((q) => q.parts.flatMap((p) => p.units));
+    expect(new Set(ALL.map((q) => q.id)).size).toBe(ALL.length);
+    const units = ALL.flatMap((q) => q.parts.flatMap((p) => p.units));
     expect(units.filter((u) => !existsSync(`src/content/lessons/${u}.mdx`))).toEqual([]);
   });
   it('have formulas that parse', () => {
     const bad: string[] = [];
-    for (const q of REAL_QUESTIONS) for (const t of [q.asks, ...q.parts.map((p) => p.technique)]) {
+    for (const q of ALL) for (const t of [q.asks, ...q.parts.map((p) => p.technique)]) {
       if ((t.match(/\$/g) ?? []).length % 2) bad.push(t);
       for (const m of t.matchAll(/\$([^$]+)\$/g)) try { katex.renderToString(m[1]!); } catch { bad.push(t); }
     }
     expect(bad).toEqual([]);
+  });
+  it('a topic page lists only questions on that topic', () => {
+    expect(bagrutForTopic('complex-sequences').map((q) => q.id)).not.toContain('572-2025-8-q3');
+    expect(bagrutForTopic('complex-sequences')).toHaveLength(7);
+  });
+  it('other papers cover sequences and growth, which 572 does not ask alone', () => {
+    for (const u of ['sequences/01-basics/01-find-ratio', 'sequences/03-infinite-sum/03-find-ratio', 'growth/01-models/03-time', 'growth/01-models/08-bagrut']) expect(othersForUnit(u).length, u).toBeGreaterThan(1);
   });
   it('put the newest first and questions outside the focus last', () => {
     const list = bagrutForUnit('vectors/05-distances/06-volume');

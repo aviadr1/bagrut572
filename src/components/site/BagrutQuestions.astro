@@ -1,6 +1,8 @@
 ---
 /** Lists official Bagrut questions matching a topic, lesson, or unit, with links to the dedicated full graphical solution page (/bagrut/<id>/), exam PDF, and official answers. */
 import BagrutItem from './BagrutItem.astro';
+import OtherExams from './OtherExams.astro';
+import type { OtherQuestion } from '../../data/exam-questions-other';
 import type { BagrutLink } from '../../lib/bagrut-links';
 import { BAGRUT_SOLUTIONS } from '../../data/bagrut-solutions';
 
@@ -11,13 +13,16 @@ interface Props {
   collapsed?: boolean;
   /** The unit that is open: its parts are shown first, and the other units a question needs are listed. */
   unit?: string;
+  /** Questions from other official papers (571, 581, 472, 482), listed after the 572 ones. */
+  others?: OtherQuestion[];
 }
-const { questions, title = 'שאלות בגרות בנושא הזה', limit = 6, collapsed = false, unit } = Astro.props;
+const { questions, title = 'שאלות בגרות בנושא הזה', limit = 6, collapsed = false, unit, others = [] } = Astro.props;
 const ordered = [...questions].sort((a, b) => Number(Boolean(BAGRUT_SOLUTIONS[b.id])) - Number(Boolean(BAGRUT_SOLUTIONS[a.id])));
 const visible = ordered.slice(0, limit);
 // A unit page shows a few and links to the rest on the exam map.
 const more = unit ? [] : ordered.slice(limit);
 ---
+{ordered.length === 0 && others.length > 0 && <section class="bagrut-wrap" id="bagrut" aria-labelledby="h-bagrut"><OtherExams questions={others} title={title} unit={unit} limit={limit} alone /></section>}
 {ordered.length > 0 && (
   collapsed ? (
     <details class="bagrut-wrap bagrut-fold">
@@ -31,7 +36,7 @@ const more = unit ? [] : ordered.slice(limit);
         </ul>
         {more.length > 0 && (
           <details class="bagrut-more">
-            <summary>עוד {more.length} שאלות בגרות</summary>
+            <summary>{more.length === 1 ? 'עוד שאלה אחת' : `עוד ${more.length} שאלות בגרות`}</summary>
             <ul class="bagrut-list">
               {more.map((q) => (
                 <BagrutItem question={q} unit={unit} />
@@ -53,7 +58,7 @@ const more = unit ? [] : ordered.slice(limit);
       </ul>
       {more.length > 0 && (
         <details class="bagrut-more">
-          <summary>עוד {more.length} שאלות בגרות</summary>
+          <summary>{more.length === 1 ? 'עוד שאלה אחת' : `עוד ${more.length} שאלות בגרות`}</summary>
           <ul class="bagrut-list">
             {more.map((q) => (
               <BagrutItem question={q} unit={unit} />
@@ -62,6 +67,7 @@ const more = unit ? [] : ordered.slice(limit);
         </details>
       )}
       <p class="bagrut-foot"><a href={unit ? `/exam-map/?unit=${unit}#sittings` : '/exam-map/'}>{unit && questions.length > limit ? `כל ${questions.length} השאלות על הטכניקה הזאת` : 'למפת כל הבגרויות והטכניקות'}</a></p>
+      {others.length > 0 && <OtherExams questions={others} title={title} unit={unit} limit={Math.max(2, limit - visible.length)} alone={false} />}
     </section>
   )
 )}

@@ -7,7 +7,8 @@ import TopicFigure from '../../components/site/TopicFigure.astro';
 import VideoCard from '../../components/site/VideoCard.astro';
 import BagrutQuestions from '../../components/site/BagrutQuestions.astro';
 import { TOPICS } from '../../data/curriculum';
-import { bagrutForTopic } from '../../lib/bagrut-links';
+import { bagrutForTopic, bagrutUsingTopic } from '../../lib/bagrut-links';
+import { othersForTopic } from '../../data/exam-questions-other';
 import { unitsOf } from '../../lib/units';
 import { unitInfo } from '../../lib/unit-info';
 import { EXERCISES } from '../../data/exercises';
@@ -20,7 +21,7 @@ const missing = topic.lessons.length - lessons.length;
 const units = lessons.flatMap((l) => unitsOf(all, l.id));
 const exercises = EXERCISES.filter((e) => e.topic === topic.id && e.use !== 'quiz').length;
 const videos = VIDEOS.filter((v) => v.topic === topic.id);
-const bagrut = bagrutForTopic(topic.id);
+const bagrut = bagrutForTopic(topic.id), using = bagrutUsingTopic(topic.id);
 const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) => m + u.data.minutes, 0) || l.data.minutes), 0);
 ---
 <Base title={topic.title} description={topic.blurb} crumbs={[]} topic={topic.id}>
@@ -49,7 +50,8 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
       </p>
     )}
   </section>
-  <BagrutQuestions questions={bagrut} title={`שאלות בגרות ב${topic.title}`} />
+  <BagrutQuestions questions={bagrut} title={`שאלות בגרות ב${topic.title}`} others={othersForTopic(topic.id)} />
+  <BagrutQuestions questions={using} title={`שאלות בנושאים אחרים שצריך בהן גם ${topic.title}`} collapsed />
   {videos.length > 0 && <details class="topic-videos"><summary>סרטונים בנושא ({videos.length})</summary><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></details>}
 </Base>
 <script>

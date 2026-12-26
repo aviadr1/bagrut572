@@ -14,6 +14,7 @@ import GuidedLesson from '../interactive/GuidedLesson.astro';
 import Why from '../ideas/Why.astro';
 import { hasGuided } from '../../lib/interactive';
 import { bagrutForUnit } from '../../lib/bagrut-links';
+import { othersForUnit } from '../../data/exam-questions-other';
 import ExerciseCard from '../practice/ExerciseCard';
 import UnitQuiz from '../practice/UnitQuiz';
 interface Props {
@@ -96,7 +97,7 @@ const nextLabel = after && (after.sameLesson ? `לחלק הבא: ${after.title}`
           {practice.length > 1 && <button type="button" class="btn" id="next-ex">לתרגיל הבא</button>}
           {following('practice') && <a class="btn" href={`#${following('practice')!.id}`}>{following('practice')!.next}</a>}
         </p>
-        <BagrutQuestions questions={bagrut} title="שאלות בגרות אמיתיות על הטכניקה הזאת" limit={5} unit={unit.id} />
+        <BagrutQuestions questions={bagrut} title="שאלות בגרות אמיתיות על הטכניקה הזאת" limit={5} unit={unit.id} others={othersForUnit(unit.id)} />
         <LessonLinks lesson={lesson.id} />
       </section>
     )}

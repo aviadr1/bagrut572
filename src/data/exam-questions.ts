@@ -117,7 +117,7 @@ export const REAL_QUESTIONS: RealQuestion[] = [
       ['ה', 'נפח תיבה ממרחק נקודה למישור', 'vectors/05-distances/01-point-to-plane', 'vectors/05-distances/06-volume'],
     ] },
     { n: 3, topic: 'complex', level: 3, asks: 'פרבולה במישור גאוס, מצולע של שורשים רביעיים ומרובע של w, ההופכי והנגדיים', parts: [
-      ['א', 'תנאי עם מודול וחלק מדומה שמתאר פרבולה', 'complex/07-loci/05-conics', 'analytic/05-loci/03-by-definition'],
+      ['א', 'תנאי עם מודול וחלק מדומה שמתאר פרבולה', 'complex/07-loci/05-conics', 'analytic/02-parabola/01-definition'],
       ['ב', 'פתרונות משוואה ממעלה 4 עם פרמטרים', 'complex/05-roots/01-nth-roots'],
       ['ג,ד', 'המרובע של w, ההופכי והנגדיים, ומתי הוא מעוין', 'complex/03-polar-form/07-inverse-quadrilateral', 'complex/03-polar-form/06-ratio-and-angle'],
       ['ה', 'יחס שטחים בין שני מצולעים', 'complex/05-roots/02-regular-polygon', 'complex/02-gauss-plane/04-areas'],
@@ -208,7 +208,7 @@ export const REAL_QUESTIONS: RealQuestion[] = [
       ['א', 'ניצבות מתוך שוויון אורכים של סכום והפרש', 'vectors/02-dot-product/03-perpendicular-vectors', 'vectors/02-dot-product/02-length'],
       ['ב', 'שיעורי קודקודים מתוך אמצע וגובה', 'vectors/03-lines-and-planes/01-coordinates', 'vectors/03-lines-and-planes/07-solid-in-axes'],
       ['ג', 'הצגה פרמטרית של ישר ונקודת חיתוך עם מישור', 'vectors/03-lines-and-planes/02-parametric-line', 'vectors/04-relations-and-angles/02-line-and-plane', 'vectors/01-geometric-vectors/06-line-meets-plane'],
-      ['ד', 'יחס נפחים בלי לחשב כל נפח', 'vectors/05-distances/06-volume', 'space/02-areas-and-volumes/06-distance-by-volume', 'space/02-areas-and-volumes/07-similar-solids'],
+      ['ד', 'יחס נפחים בלי לחשב כל נפח', 'vectors/05-distances/06-volume'],
     ] },
     { n: 3, topic: 'complex', level: 3, asks: 'ההופכי בהצגה קוטבית, שטח משולש ומצולע שנבנה משתי משוואות ממעלה 8', parts: [
       ['א', 'ההופכי בהצגה קוטבית', 'complex/03-polar-form/03-product-and-quotient', 'complex/03-polar-form/07-inverse-quadrilateral'],
@@ -243,7 +243,7 @@ export const REAL_QUESTIONS: RealQuestion[] = [
       ['ה', 'קודקוד לפי מרחק וניצבות', 'vectors/02-dot-product/02-length', 'vectors/02-dot-product/03-perpendicular-vectors', 'vectors/03-lines-and-planes/01-coordinates'],
     ] },
     { n: 3, topic: 'complex', level: 3, asks: 'שורשים מסדר 6, פסילת פתרונות שמאפסים מכנה וסיבוב של מלבן', parts: [
-      ['א', 'שורשים מסדר 6 ופסילת מי שמאפס את המכנה', 'complex/05-roots/01-nth-roots', 'complex/06-equations/04-substitution', 'complex-sequences/03-roots-as-sequence/03-polynomial-by-sum'],
+      ['א', 'שורשים מסדר 6 ופסילת מי שמאפס את המכנה', 'complex/05-roots/01-nth-roots', 'complex/06-equations/06-combined', 'complex-sequences/03-roots-as-sequence/03-polynomial-by-sum'],
       ['ב', 'שטח המרובע שנשאר', 'complex/02-gauss-plane/04-areas', 'complex/05-roots/02-regular-polygon'],
       ['ג,ד', 'מכפלת הקודקודים אחרי סיבוב: כל קודקוד תורם את הזווית', 'complex/03-polar-form/05-rotation-by-angle', 'complex/03-polar-form/03-product-and-quotient', 'complex/04-de-moivre/03-real-or-imaginary'],
     ] },
@@ -320,7 +320,7 @@ export const REAL_QUESTIONS: RealQuestion[] = [
       ['א', 'תחום, חיתוך ואסימפטוטה מתוך הגרף של ln', 'exp-log/02-logarithmic/01-domain', 'exp-log/03-investigation/01-asymptotes'],
       ['ב', 'הסבר מהגרף על מיקום הנקודה', 'exp-log/03-investigation/03-sketch'],
       ['ג,ד', 'קיצון, עלייה וסקיצה', 'exp-log/02-logarithmic/03-derivative', 'exp-log/03-investigation/02-extrema', 'exp-log/03-investigation/03-sketch', 'exp-log/03-investigation/07-log-in-denominator'],
-      ['ה', 'סקיצה של מעריכית של הפונקציה', 'exp-log/03-investigation/08-combined', 'exp-log/05-derivative-graphs/03-combined'],
+      ['ה', 'סקיצה של מעריכית של הפונקציה', 'exp-log/03-investigation/08-combined'],
     ] },
   ]),
   ...paper('572', 2023, 8, [2,3,3,4,4], [2,2,2,2,3], [

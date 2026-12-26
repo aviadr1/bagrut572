@@ -204,7 +204,10 @@ export const BAGRUT_LINKS: BagrutLink[] = EXAM_MAP
 
 /** Questions with a part outside the 2027 focus go last. */
 const focusFirst = (list: BagrutLink[]) => [...list.filter((q) => !q.outside), ...list.filter((q) => q.outside)];
-export const bagrutForTopic = (topicId: TopicId) => BAGRUT_LINKS.filter((q) => q.topics.includes(topicId));
+/** Questions whose main topic this is. Sequences, space and growth are never the main topic of a 572 question. */
+export const bagrutForTopic = (topicId: TopicId) => focusFirst(BAGRUT_LINKS.filter((q) => q.topic === topicId));
+/** Questions on another topic with a part that this topic teaches. */
+export const bagrutUsingTopic = (topicId: TopicId) => focusFirst(BAGRUT_LINKS.filter((q) => q.topic !== topicId && q.topics.includes(topicId)));
 export const bagrutForLesson = (lessonId: string) => focusFirst(BAGRUT_LINKS.filter((q) => q.lessons.includes(lessonId)));
 
 /** Units about whole questions of the topic rather than one technique. */

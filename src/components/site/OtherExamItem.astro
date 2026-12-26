@@ -1,0 +1,47 @@
+---
+/** One question from another official paper (571, 581, 472, 482): what it asks for, the paper at the right page, solutions, and the units it needs. */
+import { getCollection } from 'astro:content';
+import { renderMath } from '../MathText';
+import type { OtherQuestion } from '../../data/exam-questions-other';
+interface Props { question: OtherQuestion; unit?: string }
+const { question: q, unit } = Astro.props;
+const mine = unit ? q.parts.filter((p) => p.units.includes(unit)) : [];
+const titles = new Map((await getCollection('lessons')).map((l) => [l.id, l.data.title]));
+const others = [...new Set(q.parts.flatMap((p) => p.units))].filter((u) => u !== unit && titles.has(u));
+const [season, moed] = q.moed.split(', ');
+const sitting = `${season} ${q.year}${moed ? `, ${moed}` : ''}`;
+const name = `שאלון ${q.exam}, ${sitting}, שאלה ${q.n}`;
+const labels = (parts: string) => (parts.includes(',') ? 'סעיפים ' : 'סעיף ') + parts.replace(/,/g, ', ');
+const out = { target: '_blank', rel: 'noopener' };
+---
+<li class="other-item">
+  <p class="other-head"><span class="other-code">{q.exam}</span> <strong>{sitting} · שאלה {q.n}</strong> <span class="muted">{q.exam[0] === '4' ? '4 יחידות' : '5 יחידות, שאלון ראשון'}</span></p>
+  {mine.length > 0
+    ? <ul class="other-parts">{mine.map((p) => <li><span class="muted">{labels(p.parts)}:</span> <span set:html={renderMath(p.technique)} /></li>)}</ul>
+    : <p class="other-asks" set:html={renderMath(q.asks)} />}
+  <div class="other-links">
+    <a class="chip" href={q.paper} {...out} aria-label={`לשאלון הרשמי, עמוד ${q.page}: ${name}`}>לשאלה (עמוד {q.page})</a>
+    <a class="chip" href={q.solution} {...out} aria-label={`פתרון מלא במלומד: ${name}`}>פתרון מלא (מלומד, פתוח לכולם)</a>
+    {q.answers && <a class="chip" href={q.answers} {...out} aria-label={`תשובות סופיות של משרד החינוך: ${name}`}>תשובות סופיות (משרד החינוך)</a>}
+  </div>
+  {q.outside && <p class="other-out">יש בשאלה גם סעיפים על סדרה חשבונית, שלא נלמדת באתר.</p>}
+  {others.length > 0 && (
+    <details>
+      <summary>{unit ? 'מה עוד צריך לדעת לשאלה הזאת' : 'איפה לומדים את מה שצריך'} ({others.length})</summary>
+      <ul>{others.map((u) => <li><a href={`/lessons/${u}/`} set:html={renderMath(titles.get(u)!)} /></li>)}</ul>
+    </details>
+  )}
+</li>
+<style>
+  .other-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .85rem 1rem; display: grid; gap: .45rem; }
+  p { margin: 0; }
+  .other-head { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .5rem; }
+  .other-code { padding: .1rem .45rem; border-radius: var(--radius-s); background: var(--surface-2); color: var(--muted); font-size: .875rem; font-weight: 700; }
+  .other-asks { color: var(--muted); font-size: .9688rem; }
+  .other-parts { list-style: none; margin: 0; padding: 0; line-height: 1.6; }
+  .other-links { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .other-links .chip { min-height: 2.1rem; font-size: .9rem; }
+  .other-out { color: var(--muted); font-size: .9375rem; }
+  summary { cursor: pointer; font-size: .9375rem; font-weight: 600; color: var(--accent); }
+  details ul { margin: .5rem 0 0; padding-inline-start: 1.35rem; line-height: 1.75; }
+</style>

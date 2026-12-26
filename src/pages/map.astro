@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import { TOPICS, type TopicId } from '../data/curriculum';
 import { EXERCISES } from '../data/exercises';
 import { bagrutForTopic } from '../lib/bagrut-links';
+import { othersForTopic } from '../data/exam-questions-other';
 import { unitsOf } from '../lib/units';
 
 const allLessons = await getCollection('lessons');
@@ -122,7 +123,7 @@ const NODES: NodeMeta[] = TOPICS.map((t) => {
     units,
     exByUnit,
     lessons: lessonEntries,
-    bagrutCount: bagrutForTopic(t.id).length,
+    bagrutCount: bagrutForTopic(t.id).length + othersForTopic(t.id).length,
   };
 });
 

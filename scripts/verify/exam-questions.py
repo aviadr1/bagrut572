@@ -1,5 +1,5 @@
 """Opens every paper and checks that question n really starts on the page we link to.
-Run: node -e "import('./src/data/exam-questions.ts').then(m=>console.log(JSON.stringify(m.REAL_QUESTIONS)))" > q.json
+Run: node -e "import('./src/data/exam-questions.ts').then(m=>console.log(JSON.stringify(m.REAL_QUESTIONS)))" > q.json   (or exam-questions-other.ts and OTHER_QUESTIONS)
      uv run --with pymupdf python -I scripts/verify/exam-questions.py q.json <empty folder for the downloads>"""
 import json, pathlib, re, sys, urllib.request
 import pymupdf

@@ -13,6 +13,7 @@ import ExerciseCard from '../practice/ExerciseCard';
 import IdeaLink from '../ideas/IdeaLink.astro';
 import LessonTest from '../practice/LessonTest';
 import { bagrutForLesson } from '../../lib/bagrut-links';
+import { othersForLesson } from '../../data/exam-questions-other';
 interface Props {
   lesson: CollectionEntry<'lessons'>; units: CollectionEntry<'lessons'>[]; topic: Topic; headings: { depth: number; slug: string; text: string }[];
   videos: Video[]; practice: Exercise[]; test: Exercise[];
@@ -45,7 +46,7 @@ const toc = split ? [] : [
     <IdeaLink id={lesson.id} />
     {split && <section class="lesson-section" id="units"><h2>חלקי השיעור, מהקל לקשה</h2><UnitList units={units} full /></section>}
     {test.length > 0 && <section class="lesson-section" id="test"><h2>מבחן על כל השיעור</h2><LessonTest client:visible lessonId={lesson.id} title={lesson.data.title} exercises={test} unitTitles={Object.fromEntries(units.map((u) => [u.id, u.data.title]))} /></section>}
-    <BagrutQuestions questions={bagrut} title="שאלות בגרות על השיעור הזה" limit={5} />
+    <BagrutQuestions questions={bagrut} title="שאלות בגרות על השיעור הזה" limit={5} others={othersForLesson(lesson.id)} />
     {split ? (
       <div class="extras">
         {practice.length > 0 && <details><summary>תרגול נוסף לשיעור כולו ({practice.length})</summary>{practice.map((e) => <ExerciseCard client:visible exercise={e} />)}</details>}
