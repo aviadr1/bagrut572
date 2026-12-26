@@ -9,6 +9,7 @@ import digits from '../assets/barlow-digits.woff2?url';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import Hud from '../components/site/Hud.astro';
+import FocusToggle from '../components/site/FocusToggle.astro';
 import Mark from '../components/site/Mark.astro';
 
 interface Props {
@@ -25,8 +26,8 @@ const {
   description = 'שיעורים, תרגילים עם פתרונות מלאים וסימולציות לשאלון 572, מתמטיקה 5 יחידות, לפי מיקוד 2027.',
 } = Astro.props;
 const NAV = [
-  ['/#topics', 'שיעורים'], ['/practice/', 'תרגול'], ['/exam/', 'בחינה'], ['/exam-map/', 'מה נשאל בבגרויות'], ['/ideas/', 'רעיונות גדולים'], ['/simulations/', 'סימולציות'],
-  ['/videos/', 'סרטונים'], ['/resources/', 'מבחנים ודפי עבודה'], ['/formulas/', 'נוסחאות'],
+  ['/#topics', 'שיעורים'], ['/practice/', 'תרגול'], ['/triage/', 'זיהוי טכניקה'], ['/exam/', 'בחינה'], ['/exam-map/', 'מה נשאל בבגרויות'], ['/plan/', 'תוכנית לימוד'], ['/ideas/', 'רעיונות גדולים'], ['/simulations/', 'סימולציות'],
+  ['/resources/', 'מבחנים ודפי עבודה'], ['/formulas/', 'נוסחאות'],
 ];
 const path = Astro.url.pathname;
 const current = (href: string) => (href === '/#topics' ? /^\/(topics|lessons)\//.test(path) : path.startsWith(href));
@@ -87,6 +88,7 @@ const url = new URL(path, Astro.site);
         </nav>
         <div class="header-end">
           <Hud />
+          <FocusToggle />
           <button class="icon-btn theme-btn" type="button" onclick="toggleTheme()" aria-label="החלפה בין תצוגה בהירה לכהה">
             <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
             <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /></svg>
