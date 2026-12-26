@@ -75,4 +75,51 @@ q = A["d59"] = one(q for q in nth((3 + 6j) / 3 - 1, 2) if quad(q) == 1); assert 
 A["d60"] = one(np.roots([2 + i, -5])); A["d61"] = 5 / (1 + (-1 - 1j)); A["d62"] = one(n for n in range(1, 60) if eq(sum(seq(1, 1 + i, n)), 5j)); A["d63"] = sum(abs(z) ** 2 for z in seq(1, 1 + i, 6))
 A["d64"] = [False, False, eq(abs(i), 1) and eq(sum(seq(1, i, 5)), 1) and eq(sum(seq(1, i, 4)), 0), not abs(i / 2) < 1]
 q = 0.8 + 0.8j; A["d65"] = [abs(q) < 1, abs(q) > 1 and eq(abs(q), math.sqrt(1.28)), abs(q) < 1, not abs(q) > 1]
+def order(w, n): return sorted(nth(w, n), key=lambda z: arg(z) if arg(z) < 359.9999 else 0)
+def near(w, zs): return min(abs(w - z) for z in zs) < 1e-6
+def lost(big, small):  # solutions of z^n=w that do not solve the polynomial
+    return one([z for z in big if abs(np.polyval(small, z)) > 1e-6])
+A["d66"] = arg(order(-64, 6)[0]); g = order(3 - 5j, 9); A["d67"] = arg(g[3] / g[2]); A["d68"] = seq(1 + 2j, i, 3)[2]
+z0 = 0.7 - 0.3j; ti = [16, 8 * z0, 4 * z0**2, 2 * z0**3, z0**4]; A["d69"] = [all(eq(b, a * q) for a, b in zip(ti, ti[1:])) for q in (2 * z0, z0 / 2, z0, 0.5)]
+A["d70"] = one(sorted({round(abs(z), 7) for z in np.roots([1, 2, 4, 8, 16])})); A["d71"] = lost(nth(81, 4), [1, 3, 9, 27])
+ti = [z0**3, i * z0**2, -z0, -i]; A["d72"] = [all(eq(b, a * q) for a, b in zip(ti, ti[1:])) for q in (i * z0, z0 / i, -i / z0, i / z0)]
+A["d73"] = lost(nth(1, 4), [1, i, -1, -i]); A["d74"] = one([z for z in np.roots([1, i, -1, -i]) if imag(z)])
+A["d75"] = arg(seq(cis(-20), cis(40), 4)[3]); A["d76"] = area(*[3 * cis(30 * k) for k in range(12)]); A["d77"] = np.prod([1 + i] * 12)
+A["d78"] = one([n for n in range(5, 60) if eq(2 * cis(360 / n) ** 4, -2)]); A["d79"] = sum(seq(2, cis(60), 14)); A["d80"] = np.prod([2j] * 5)
+g = seq(1.7, cis(45), 2026); A["d81"] = one([k for k in range(1, 9) if abs(g[-1] - g[k - 1]) < 1e-6])
+g = seq(1 + i, cis(33), 3); A["d82"] = abs((g[1] / 9) / (g[0] / 3)); A["d83"] = sum(seq(i, i / 2, 200)); A["d84"] = sum(seq(3, i, 2025))
+A["d85"] = one(sorted({round(abs(q / 3j), 9) for q in nth(1, 5)})); A["d85"] = 1 / 3 if abs(A["d85"] - 1 / 3) < 1e-8 else None; A["d86"] = one(np.roots([3j, -1]))
+A["d87"] = round(min(arg(z) for z in np.roots([-1, i, 1])), 6); A["d88"] = sum(np.roots([1, -3j, 2, 1 - i, 5]))
+A["d89"] = one([n for n in range(3, 400) if eq(area(0j, 4, 4 * cis(360 / n)), 4 * math.sqrt(2))])
+T = []
+for w in (1, 5 - 2j):
+    g = seq(nth(w, 9)[0], cis(40), 9); a, b, c0 = g[0], g[3], g[6]; e = sorted((abs(a - b), abs(b - c0), abs(a - c0))); T.append((eq(e[0]**2 + e[1]**2, e[2]**2), eq(e[0], e[2]), eq(e[0], e[1]) and not eq(e[1], e[2])))
+A["d90"] = [all(t[0] for t in T), all(t[1] for t in T), all(t[2] for t in T), T[0] != T[1]]; A["d91"] = (2j * cis(120)) ** 3
+pts = [3 * cis(t) - 1 + 2j for t in range(0, 360, 25)]; A["d92"] = [all(eq(f(z), r0) for z in pts) for f, r0 in ((lambda z: abs(z - 1 + 2j), 3), (abs, 3), (lambda z: abs(z + 1 - 2j), 9), (lambda z: abs(z + 1 - 2j), 3))]
+A["d93"] = sum(z + 1 + i for z in nth(4 - 7j, 5)); A["d94"] = sum(abs(z + 3j) ** 2 for z in nth(16, 4)); A["d95"] = 2j * (2j / (1 + i))
+g = seq(1, 3 * cis(50), 4); assert eq(area(0j, g[2], g[3]) / area(0j, g[0], g[1]), 81); A["d96"] = round((405 / 5) ** 0.25, 9)
+A["d97"] = sum(eq(area(0j, 2, 2 * cis(t)), 2) for t in range(360))
+def tri2(h): return all(eq(area(0j, a, a * r0 * cis(t)), h(abs(a), r0, math.radians(t))) for a, r0, t in ((2 + i, 1.7, 50), (3j, 0.6, 130)))
+A["d98"] = [tri2(h) for h in (lambda a, q, t: a * q * math.sin(t) / 2, lambda a, q, t: a*a*q*q * math.sin(t) / 2, lambda a, q, t: a*a*q * math.sin(t) / 2, lambda a, q, t: a*a*q * math.cos(t) / 2)]
+A["d99"] = arg((2 * cis(40)) ** 3); g = seq(2 + 3j, 1 - i, 4); A["d100"] = (g[1] * g[2]) / (g[0] * g[1])
+def geo(g): return all(eq(g[k] ** 2, g[k - 1] * g[k + 1]) for k in range(1, len(g) - 1))
+g = seq(2 + i, 1 - 2j, 5); A["d101"] = [geo(x) for x in ([z + 1 for z in g], [a + b for a, b in zip(g, g[1:])], [k * z for k, z in enumerate(g, 1)], [z + z * z for z in g])]
+z = 2 * cis(35); A["d102"] = arg(z / z.conjugate()); A["d103"] = abs(z * z.conjugate() ** 2); A["d104"] = one([z for z in [k / 2 * cis(t) for k in range(1, 20) for t in range(0, 360, 10)] if abs(z * z.conjugate() ** 2 - 27j) < 1e-6])
+A["d105"] = one([z for z in np.roots([1, -(3 + i), 2 + 2j]) if abs(z - 2) > 1e-6]); A["d106"] = one(np.roots([1 - i, -(3 + i)]))
+g = seq(1, 1 + 2j, 4); ar = [area(0j, a, b) for a, b in zip(g, g[1:])]; A["d107"] = 3 * sum(ar) / ar[0]
+A["d108"] = one([q for q in [math.sqrt(2) * cis(t) for t in range(0, 360)] if real((1 + i) * q) and ((1 + i) * q).real > 0])
+A["d109"] = first(seq(math.sqrt(3) - i, 1.1 * cis(30), 40), lambda z: real(z) and z.real < 0); g = seq(1 + 3j, 3 + i, 3); A["d110"] = area(0j, g[1], g[2]) / area(0j, g[0], g[1])
+def ndist(zs):
+    out = []
+    for z in zs:
+        if not out or min(abs(z - o) for o in out) > 1e-6: out.append(z)
+    return len(out)
+A["d111"] = ndist([z * z for z in seq(1 + 2j, cis(45), 50)]); A["d112"] = ndist([z * z for z in nth(2 - 3j, 9)])
+g = seq(1 + 2j, cis(30), 40); A["d113"] = one([k for k in range(1, 13) if abs(sum(g) - sum(g[:k])) < 1e-6])
+A["d114"] = max((4 + 3j + 10 * cmath.exp(1j * (math.atan2(3, 4) + math.radians(t))) for t in range(360)), key=abs)
+A["d115"] = one([z for z in nth(i / 8, 3) if imag(z)]); A["d116"] = sum(abs(z) ** 2 for z in seq(6 * cis(12), cis(70) / 2, 200)); g = seq(4 * cis(20), 0.75j, 400); A["d117"] = abs(g[0] - g[1])
+A["d118"] = len(range(6, -1, -1)); A["d119"] = sum(z for z in nth(-27, 3) if abs(z + 3) > 1e-6); A["d120"] = max(abs(2 * 3 * cis(t) + i - i) for t in range(0, 360, 7))
+g = [arg(z) for z in seq(cis(7), cis(14), 6)]; A["d121"] = [all(abs(g[n - 1] - h(n) * 7) < 1e-6 for n in range(1, 7)) for h in (lambda n: 3 ** (n - 1), lambda n: n, lambda n: 2 * n + 1, lambda n: 2 * n - 1)]
+A["d122"] = sum(abs(sum(seq(1, cis(2 * t / 2), 6))) < 1e-9 for t in range(1, 180)); q = 1.3 * cis(17); A["d123"] = np.prod([cis(36) * q ** k for k in range(-2, 3)])
+A["d124"] = seq(8, (1 + i) / 2, 3)[2]; A["d125"] = sum(seq(5, i / 2, 200)); g = seq(4 * cis(20), 0.75j, 400); A["d126"] = sum(abs(a - b) for a, b in zip(g, g[1:]))
 run("complex-sequences", A)

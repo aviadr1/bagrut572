@@ -118,4 +118,26 @@ w = 0.5 * cis(30); A["d102"] = abs(w - w.conjugate()); A["d103"] = arg(cis(35) *
 z = 2 * cis(30); A["d104"] = area(0j, z, z * z)
 A["d105"] = one([t for t in range(91, 180) if eq(area(0j, 2 * cis(t), 4 * cis(2 * t)), 2 * math.sqrt(2))])
 A["d106"] = smallest(lambda n: real((3 * cis(72)) ** n) and ((3 * cis(72)) ** n).real > 500)
+def uniq(ws):
+    out = []
+    for w in ws:
+        if all(abs(w - x) > 1e-6 for x in out): out.append(w)
+    return out
+P1 = np.poly1d; A["d107"] = len(uniq((P1([1, -2]) ** 5 - P1([1, 0]) ** 5).roots)); A["d108"] = one(np.roots([1 + 1j, 2]))
+rs = uniq((P1([1, -1]) ** 6 - P1([1, 0]) ** 6).roots); by = [1 / (1 - e) for e in nth(1, 6)[1:]]
+A["d109"] = [len(rs) == 0, len(rs) == 5 and all(min(abs(a - b) for b in by) < 1e-6 for a in rs), len(rs) == 1, min(map(abs, rs)) < 1e-6]
+A["d110"] = one([x / 4 for x in range(-40, 40) if all(eq(abs(x / 4 + y * i + 4), abs(x / 4 + y * i)) for y in (0, 1, 5))])
+A["d111"] = arg((2 * cis(50)) ** 5); A["d112"] = area(*[math.sqrt(2) * cis(17 + 60 * k) for k in range(6)])
+w = 3 - 7j; p = np.prod(nth(w, 6)); A["d113"] = [eq(p, x) for x in (w, -w, 0, w ** 6)]
+A["d114"] = sum(3 - 1j + 5 * cis(23 + 90 * k) for k in range(4)); t = 1.3 - 0.4j; A["d115"] = (t + (-(4 - 2j) - t)) / 2
+A["d116"] = one(uniq([(-z / 2) ** 3 for z in nth(64, 3)])); A["d117"] = area(*[6 * cis(120 * k) for k in range(3)]) / area(*[2 * cis(120 * k) for k in range(3)])
+A["d118"] = one(uniq([z ** 6 for z in nth(27, 3) + nth(-27, 3)])); assert len(uniq(nth(27, 3) + nth(-27, 3))) == 6
+A["d119"] = one([z for z in np.roots([1, -8, 25]) if z.imag > 0]); A["d120"] = one([k for k in K if k > 0 and eq(area(0j, k + 3j, k - 3j), 12)])
+z = math.sqrt(3) + 1j; A["d121"] = smallest(lambda n: abs(z ** n - z.conjugate() ** n) < 1e-6)
+z1 = 1 + 2j; c0 = -(z1 ** 2 - (3 + 1j) * z1); A["d122"] = one([z for z in np.roots([1, -(3 + 1j), c0]) if abs(z - z1) > 1e-6])
+z1 = 2 + 5j; z2 = i * z1; sides = sorted((abs(z1), abs(z2), abs(z1 - z2))); right = eq(sides[0] ** 2 + sides[1] ** 2, sides[2] ** 2); iso = eq(sides[0], sides[1])
+A["d123"] = [right and iso, eq(sides[0], sides[2]), right and not iso, eq(area(0j, z1, z2), 0)]
+z1, z2 = 3 + 1j, -1 + 3j; assert eq(z2, i * z1); A["d124"] = z1 + (z2 - 0); assert eq(abs(A["d124"] - z1), abs(z1)) and eq(((A["d124"] - z1) * z1.conjugate()).real, 0)
+A["d125"] = area(0j, 1 + 4j, i * (1 + 4j))
+A["d57"] = (3 + 1j) ** 4; A["d65"] = sum(z ** 3 for z in nth(8, 3))
 run("complex", A)
