@@ -127,7 +127,7 @@ def tri3(A, B, C): return tri(B - A, C - A)
 isset(roots(512 + 0j, 9), [geo(2, cis(1, 40), n) for n in range(1, 10)])
 assert [n for n in range(3, 15) if isclose(15 + 2 * 360 / n, 87)] == [10] and isclose(15 + 360 / 5, 87)
 assert isclose(abs(roots(32 + 0j, 5)[0]), 2) and isclose(abs(roots(243j, 5)[0]), 3)
-a, q = 1 + 3j, cis(1, 45); same(geo(a, q, 43), -3 + 1j); same(geo(a, q, 5), -1 - 3j); same(geo(a, cis(1, -45), 43), 3 - 1j); same(geo(a, q, 41), a)
+a, q = 1 + 3j, cis(1, 45); same(geo(a, q, 43), -3 + 1j); same(geo(a, q, 4), -2 * s2 - s2 * 1j); same(geo(a, q, 2), -s2 + 2 * s2 * 1j); same(geo(a, q, 5), -1 - 3j); same(geo(a, cis(1, -45), 43), 3 - 1j); same(geo(a, q, 41), a)
 a, q = 1.2 + 0.7j, cis(1, 30)
 for idx in ([1, 5, 9], [1, 4, 7, 10], [1, 7], [1, 3, 5, 7, 9, 11]):
     z = [geo(a, q, n) for n in idx]; [same(x ** len(idx), z[0] ** len(idx)) for x in z]
