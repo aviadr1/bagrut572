@@ -117,6 +117,9 @@ th { font-weight: 600; border-bottom-color: var(--control); }
 .scroll-cue { display: flex; align-items: center; justify-content: center; gap: .5em; margin: -.35rem 0 1rem; color: var(--muted); font-size: .9375rem; line-height: 1.4; }
 @media print { .hides-left, .hides-right { mask-image: none; } .scroll-cue { display: none; } }
 
+/* tight display lines need a little air before running text */
+:where(h1, h2, h3) + :where(p, ul, ol, dl) { margin-top: .5rem; }
+
 /* ---------- controls ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5em;
@@ -248,6 +251,15 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); width
   a { color: inherit; text-decoration: none; }
   h2, h3, h4, .block-title { break-after: avoid; }
 }
+
+/* Choose a topic first: a grid of plates. Each button has data-topic (its colour) and aria-pressed. */
+.topic-pick { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; margin-block: 0 1.5rem; }
+.topic-pick button { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: .4rem; min-height: 5.25rem; padding: .7rem .8rem .75rem; border: 0; border-radius: var(--radius); background: var(--topic); color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: .92; text-align: start; cursor: pointer; }
+.topic-pick button small { font: 600 .9375rem/1.2 var(--font-text); }
+.topic-pick button:hover { background: color-mix(in srgb, var(--topic) 85%, white); }
+.topic-pick button:active { translate: 0 3px; }
+.topic-pick:has([aria-pressed='true']) button:not([aria-pressed='true']) { background: color-mix(in srgb, var(--topic) 28%, var(--bg)); color: var(--fg); box-shadow: inset 0 0 0 2px var(--topic); }
+@media (min-width: 48rem) { .topic-pick { grid-template-columns: repeat(4, 1fr); } }
 
 /* ---------- levels and unit paths ---------- */
 .level { display: inline-flex; align-items: center; gap: .4em; white-space: nowrap; font-weight: 600; }

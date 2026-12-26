@@ -7,37 +7,47 @@ const groups = TOPICS.map((t) => ({ t, videos: VIDEOS.filter((v) => v.topic === 
 ---
 <Base title="סרטונים" description="סרטוני הסבר נבחרים לשאלון 572, מסודרים לפי נושא." crumbs={[]}>
   <h1>סרטונים</h1>
-  <p class="page-intro">סרטוני הסבר נבחרים מיוטיוב, לפי נושא. לכל סרטון כתבנו במה הוא עוזר. סרטונים שמתאימים לשיעור מסוים מופיעים גם בסוף השיעור.</p>
+  <p class="page-intro">בחרו נושא. לכל סרטון כתבנו במה הוא עוזר. סרטונים שמתאימים לשיעור מסוים מופיעים גם בסוף השיעור.</p>
   {groups.length === 0 ? <p class="card">הרשימה עדיין בהכנה. בינתיים אפשר להתחיל ב<a href="/#topics">שיעורים</a>.</p> : (
     <>
-      <div class="filters" role="group" aria-label="סינון לפי שפה">
+      <div class="topic-pick" role="group" aria-label="בחירת נושא">
+        <div class="filters" id="langs" role="group" aria-label="סינון לפי שפה">
         <span>שפה:</span>
         <button class="chip" type="button" data-filter="" aria-pressed="true">הכול</button>
         <button class="chip" type="button" data-filter="he" aria-pressed="false">עברית</button>
         <button class="chip" type="button" data-filter="en" aria-pressed="false">אנגלית</button>
       </div>
-      <nav class="jump" aria-label="מעבר לנושא">{groups.map(({ t }) => <a href={`#${t.id}`}>{t.title}</a>)}</nav>
+      {groups.map(({ t, videos }) => <button type="button" data-topic={t.id} data-pick={t.id} aria-pressed="false">{t.title}<small>{videos.length} סרטונים</small></button>)}
+      </div>
       {groups.map(({ t, videos }) => (
-        <section class="group" id={t.id}><h2>{t.title}</h2><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></section>
+        <section class="group" id={t.id} data-topic={t.id}><h2>{t.title}</h2><div class="video-grid">{videos.map((v) => <VideoCard video={v} />)}</div></section>
       ))}
     </>
   )}
 </Base>
 <style>
-  .jump { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-bottom: 1rem; }
-  .group { padding-block: 1.75rem 1rem; }
+  .group { padding-block: 1rem; }
   .group h2 { margin-bottom: 1.1rem; }
+  :global(.js) .group:not(.is-on), :global(.js) #langs:not(.is-on) { display: none; }
 </style>
 <script>
-  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-  chips.forEach((chip) => chip.addEventListener('click', () => {
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-    document.querySelectorAll<HTMLElement>('.group').forEach((g) => {
-      let any = false;
-      g.querySelectorAll<HTMLElement>('.video').forEach((v) => { v.hidden = !!chip.dataset.filter && v.dataset.lang !== chip.dataset.filter; any ||= !v.hidden; });
-      g.hidden = !any;
-      const link = document.querySelector<HTMLElement>(`.jump a[href="#${g.id}"]`);
-      if (link) link.hidden = !any;
-    });
+  const picks = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')], chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const groups = [...document.querySelectorAll<HTMLElement>('.group')], langs = document.getElementById('langs');
+  let lang = '';
+  const show = () => {
+    const id = location.hash.slice(1), on = groups.find((g) => g.id === id);
+    picks.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.pick === id)));
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === lang)));
+    groups.forEach((g) => g.classList.toggle('is-on', g === on));
+    langs?.classList.toggle('is-on', !!on);
+    on?.querySelectorAll<HTMLElement>('.video').forEach((v) => (v.hidden = !!lang && v.dataset.lang !== lang));
+  };
+  picks.forEach((p) => p.addEventListener('click', () => {
+    history.replaceState(null, '', `#${p.dataset.pick}`);
+    show();
+    langs?.scrollIntoView({ block: 'start' });
   }));
+  chips.forEach((c) => c.addEventListener('click', () => { lang = c.dataset.filter!; show(); }));
+  addEventListener('hashchange', show);
+  show();
 </script>

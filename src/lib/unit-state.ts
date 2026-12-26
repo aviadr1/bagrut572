@@ -1,6 +1,6 @@
 /** What the student has done in a unit, worked out from the progress store. Browser only. */
 import { isGuidedDone } from './interactive-progress';
-import { PASS_MARK, getQuiz, getResults, isLessonDone, statusFrom } from './progress';
+import { passMark, getQuiz, getResults, isLessonDone, statusFrom } from './progress';
 
 /** Exercises are [id, number of parts]. */
 export interface UnitInfo { id: string; title: string; practice: [string, number][]; quiz: number }
@@ -25,7 +25,7 @@ export function stateOf(u: UnitInfo): UnitState {
   const results = getResults();
   const solved = (list: [string, number][]) => list.filter(([id, n]) => statusFrom(results[id], n) === 'solved').length;
   const read = isLessonDone(u.id);
-  const score = getQuiz(u.id)?.best ?? null, passed = score !== null && score >= PASS_MARK;
+  const score = getQuiz(u.id)?.best ?? null, passed = score !== null && score >= passMark(u.quiz);
   const learned = isGuidedDone(u.id);
   const practised = solved(u.practice);
   return {
