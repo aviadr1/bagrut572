@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
 import type { Exercise } from '../src/data/types';
@@ -9,9 +8,6 @@ import { FORMULAS } from '../src/data/formulas';
 import { checkAnswer } from '../src/lib/answers';
 import { lessonIdOf } from '../src/lib/units';
 import { ALL_LESSONS } from '../src/data/curriculum';
-
-/** A lesson, or a unit that has a file. */
-const isPage = (id: string) => ALL_LESSONS.includes(id) || existsSync(`src/content/lessons/${id}.mdx`);
 
 /** Every string is valid LaTeX, and the displayed answer is the value that is checked. */
 export function checkExercise(ex: Exercise) {
@@ -49,7 +45,7 @@ describe('mock exams', () => {
         expect(q.parts.length, q.id).toBeGreaterThanOrEqual(3);
         expect(q.parts.length, q.id).toBeLessThanOrEqual(6);
         expect(q.parts.reduce((s, p) => s + p.points, 0), q.id).toBeCloseTo(100 / 3, 9);
-        for (const p of q.parts) if (p.review) expect(isPage(p.review), `${q.id}: ${p.review}`).toBe(true);
+        for (const p of q.parts) if (p.review) expect(ALL_LESSONS, `${q.id}: ${p.review}`).toContain(lessonIdOf(p.review));
       }
     }
     expect(MOCK_EXAMS.filter((e) => e.questions.some((q) => q.topic === 'complex-sequences')).length).toBeGreaterThanOrEqual(3);

@@ -1,7 +1,7 @@
 import type { Answer, Exercise, Part } from './types';
 
 /** Points of one part. The parts of a question add up to 33⅓. */
-export interface ExamPart extends Part { points: number; /** lesson to review if this part went wrong; defaults to the question's lesson */ review?: string }
+export interface ExamPart extends Part { points: number; /** lesson or unit id to review if this part went wrong; defaults to the question's lesson */ review?: string }
 export interface ExamQuestion extends Omit<Exercise, 'parts'> { number: 1 | 2 | 3 | 4 | 5; chapter: 'א' | 'ב'; parts: ExamPart[] }
 export interface MockExam { id: string; title: string; blurb: string; questions: ExamQuestion[] }
 
@@ -58,11 +58,11 @@ export const MOCK_EXAMS: MockExam[] = [
         ] }),
       question(4, { id: 'mock-1-q4', topic: 'growth', lesson: 'growth/01-models', title: 'שתי אפליקציות',
         stem: R`לאפליקציה א היו בתחילת השנה $40$ אלף משתמשים, ומספרם גדל באופן מעריכי. כעבור חודשיים היו לה $57.6$ אלף. לאפליקציה ב היו בתחילת השנה $200$ אלף משתמשים, ומספרם קטן ב־$10\%$ בכל חודש.`, parts: [
-          { points: 5, prompt: 'בכמה אחוזים גדל מספר המשתמשים של אפליקציה א בכל חודש?', answer: n(20, R`20\%`), hints: [R`$40q^2=57.6$`], solution: [R`$q^2=1.44$, ולכן $q=1.2$: גידול של $20\%$ בחודש.`] },
-          { points: 6, prompt: 'כעבור כמה חודשים מתחילת השנה יוכפל מספר המשתמשים של אפליקציה א?', answer: n(LN2 / log(1.2), R`\frac{\ln2}{\ln1.2}\approx3.80`, 0.02), hints: [R`$1.2^t=2$`], solution: [R`$t=\dfrac{\ln2}{\ln1.2}\approx3.80$ חודשים.`] },
-          { points: 7, prompt: 'כעבור כמה חודשים מתחילת השנה יהיה מספר המשתמשים בשתי האפליקציות שווה?', answer: n(log(5) / log(4 / 3), R`\frac{\ln5}{\ln\frac43}\approx5.59`, 0.03), hints: ['רכזו את החזקות באגף אחד.'], solution: [R`$40\cdot1.2^t=200\cdot0.9^t$.`, R`$\left(\dfrac{1.2}{0.9}\right)^t=5$, ולכן $t=\dfrac{\ln5}{\ln\frac43}\approx5.59$.`] },
-          { points: 6, prompt: R`מהו קצב הגידול הרגעי של אפליקציה א כעבור חודשיים? (באלפי משתמשים לחודש)`, answer: n(57.6 * log(1.2), R`57.6\ln1.2\approx10.5`, 0.05), hints: [R`$f'(t)=f(t)\ln q$`], solution: [R`$f'(2)=57.6\cdot\ln1.2\approx10.5$ אלף משתמשים לחודש.`] },
-          { points: 9, prompt: 'כעבור כמה חודשים יהיה הסכום של מספרי המשתמשים בשתי האפליקציות הקטן ביותר?', answer: n(log((-5 * log(0.9)) / log(1.2)) / log(4 / 3), R`3.69`, 0.03), hints: ['כתבו את פונקציית הסכום וגזרו.', R`$\ln0.9$ שלילי.`],
+          { points: 5, review: 'growth/01-models/05-two-measurements', prompt: 'בכמה אחוזים גדל מספר המשתמשים של אפליקציה א בכל חודש?', answer: n(20, R`20\%`), hints: [R`$40q^2=57.6$`], solution: [R`$q^2=1.44$, ולכן $q=1.2$: גידול של $20\%$ בחודש.`] },
+          { points: 6, review: 'growth/01-models/04-half-life', prompt: 'כעבור כמה חודשים מתחילת השנה יוכפל מספר המשתמשים של אפליקציה א?', answer: n(LN2 / log(1.2), R`\frac{\ln2}{\ln1.2}\approx3.80`, 0.02), hints: [R`$1.2^t=2$`], solution: [R`$t=\dfrac{\ln2}{\ln1.2}\approx3.80$ חודשים.`] },
+          { points: 7, review: 'growth/01-models/06-compare', prompt: 'כעבור כמה חודשים מתחילת השנה יהיה מספר המשתמשים בשתי האפליקציות שווה?', answer: n(log(5) / log(4 / 3), R`\frac{\ln5}{\ln\frac43}\approx5.59`, 0.03), hints: ['רכזו את החזקות באגף אחד.'], solution: [R`$40\cdot1.2^t=200\cdot0.9^t$.`, R`$\left(\dfrac{1.2}{0.9}\right)^t=5$, ולכן $t=\dfrac{\ln5}{\ln\frac43}\approx5.59$.`] },
+          { points: 6, review: 'growth/01-models/07-rate-of-change', prompt: R`מהו קצב הגידול הרגעי של אפליקציה א כעבור חודשיים? (באלפי משתמשים לחודש)`, answer: n(57.6 * log(1.2), R`57.6\ln1.2\approx10.5`, 0.05), hints: [R`$f'(t)=f(t)\ln q$`], solution: [R`$f'(2)=57.6\cdot\ln1.2\approx10.5$ אלף משתמשים לחודש.`] },
+          { points: 9, review: 'growth/01-models/08-bagrut', prompt: 'כעבור כמה חודשים יהיה הסכום של מספרי המשתמשים בשתי האפליקציות הקטן ביותר?', answer: n(log((-5 * log(0.9)) / log(1.2)) / log(4 / 3), R`3.69`, 0.03), hints: ['כתבו את פונקציית הסכום וגזרו.', R`$\ln0.9$ שלילי.`],
             solution: [R`$S(t)=40\cdot1.2^t+200\cdot0.9^t$.`, R`$S'(t)=40\cdot1.2^t\ln1.2+200\cdot0.9^t\ln0.9=0$.`, R`$\left(\dfrac43\right)^t=\dfrac{-5\ln0.9}{\ln1.2}\approx2.889$, ולכן $t\approx3.69$.`, R`לפני הרגע הזה $S'\lt0$ ואחריו $S'>0$, ולכן זה מינימום.`] },
         ] }),
       question(5, { id: 'mock-1-q5', topic: 'exp-log', lesson: 'exp-log/03-investigation', title: 'פונקציה מעריכית זוגית',
@@ -156,12 +156,12 @@ export const MOCK_EXAMS: MockExam[] = [
         ] }),
       question(4, { id: 'mock-3-q4', topic: 'growth', lesson: 'growth/01-models', title: 'שני חומרים דועכים',
         stem: R`כמותו של חומר א דועכת באופן מעריכי. בתחילת המדידה היו ממנו $500$ גרם, ובכל $4$ ימים הכמות קטנה ב־$20\%$.`, parts: [
-          { points: 6, prompt: 'בכמה אחוזים קטנה הכמות של חומר א בכל יום?', answer: n(100 * (1 - 0.8 ** 0.25), R`5.43\%`, 0.03), hints: [R`$q^4=0.8$`], solution: [R`$q=0.8^{1/4}\approx0.9457$.`, R`הדעיכה היא כ־$5.43\%$ ביום.`] },
-          { points: 6, prompt: 'מהו זמן מחצית החיים של חומר א, בימים?', answer: n((4 * log(0.5)) / log(0.8), R`12.43`, 0.03), hints: [R`$0.8^{T/4}=0.5$`], solution: [R`$T=4\cdot\dfrac{\ln0.5}{\ln0.8}\approx12.43$ ימים.`] },
-          { points: 6, prompt: R`כעבור כמה ימים יישארו $100$ גרם מחומר א?`, answer: n((4 * log(0.2)) / log(0.8), R`28.85`, 0.05), hints: [R`$500\cdot0.8^{t/4}=100$`], solution: [R`$0.8^{t/4}=0.2$, ולכן $t=4\cdot\dfrac{\ln0.2}{\ln0.8}\approx28.85$.`] },
-          { points: 8, prompt: R`בתחילת המדידה היו $300$ גרם של חומר ב, שזמן מחצית החיים שלו $20$ ימים. כעבור כמה ימים היו הכמויות שוות?`, answer: n(log(5 / 3) / (log(0.5) / 20 - log(0.8) / 4), R`24.18`, 0.06), hints: [R`הפעילו $\ln$ על שני האגפים וקבלו משוואה ליניארית ב־$t$.`],
+          { points: 6, review: 'growth/01-models/05-two-measurements', prompt: 'בכמה אחוזים קטנה הכמות של חומר א בכל יום?', answer: n(100 * (1 - 0.8 ** 0.25), R`5.43\%`, 0.03), hints: [R`$q^4=0.8$`], solution: [R`$q=0.8^{1/4}\approx0.9457$.`, R`הדעיכה היא כ־$5.43\%$ ביום.`] },
+          { points: 6, review: 'growth/01-models/04-half-life', prompt: 'מהו זמן מחצית החיים של חומר א, בימים?', answer: n((4 * log(0.5)) / log(0.8), R`12.43`, 0.03), hints: [R`$0.8^{T/4}=0.5$`], solution: [R`$T=4\cdot\dfrac{\ln0.5}{\ln0.8}\approx12.43$ ימים.`] },
+          { points: 6, review: 'growth/01-models/03-time', prompt: R`כעבור כמה ימים יישארו $100$ גרם מחומר א?`, answer: n((4 * log(0.2)) / log(0.8), R`28.85`, 0.05), hints: [R`$500\cdot0.8^{t/4}=100$`], solution: [R`$0.8^{t/4}=0.2$, ולכן $t=4\cdot\dfrac{\ln0.2}{\ln0.8}\approx28.85$.`] },
+          { points: 8, review: 'growth/01-models/06-compare', prompt: R`בתחילת המדידה היו $300$ גרם של חומר ב, שזמן מחצית החיים שלו $20$ ימים. כעבור כמה ימים היו הכמויות שוות?`, answer: n(log(5 / 3) / (log(0.5) / 20 - log(0.8) / 4), R`24.18`, 0.06), hints: [R`הפעילו $\ln$ על שני האגפים וקבלו משוואה ליניארית ב־$t$.`],
             solution: [R`$500\cdot0.8^{t/4}=300\cdot0.5^{t/20}$.`, R`$\ln\frac53=t\left(\dfrac{\ln0.5}{20}-\dfrac{\ln0.8}4\right)$.`, R`$t\approx\dfrac{0.5108}{0.02113}\approx24.18$ ימים.`] },
-          { points: 7, prompt: 'ברגע שבו הכמויות שוות, פי כמה גדול קצב הדעיכה הרגעי של חומר א מזה של חומר ב?', answer: n(log(0.8) / 4 / (log(0.5) / 20), R`1.61`, 0.01), hints: [R`$f'(t)=f(t)\ln q$`], solution: [R`הכמויות שוות, ולכן היחס הוא $\dfrac{\ln q_1}{\ln q_2}=\dfrac{\frac14\ln0.8}{\frac1{20}\ln0.5}\approx1.61$.`] },
+          { points: 7, review: 'growth/01-models/07-rate-of-change', prompt: 'ברגע שבו הכמויות שוות, פי כמה גדול קצב הדעיכה הרגעי של חומר א מזה של חומר ב?', answer: n(log(0.8) / 4 / (log(0.5) / 20), R`1.61`, 0.01), hints: [R`$f'(t)=f(t)\ln q$`], solution: [R`הכמויות שוות, ולכן היחס הוא $\dfrac{\ln q_1}{\ln q_2}=\dfrac{\frac14\ln0.8}{\frac1{20}\ln0.5}\approx1.61$.`] },
         ] }),
       question(5, { id: 'mock-3-q5', topic: 'exp-log', lesson: 'exp-log/02-logarithmic', title: 'לוגריתם של מנה',
         stem: R`נתונה הפונקציה $f(x)=\ln\dfrac{x+a}{x-a}$, כאשר $a>0$ פרמטר. הגרף עובר בנקודה $(4,\ln3)$.`, parts: [
@@ -254,11 +254,11 @@ export const MOCK_EXAMS: MockExam[] = [
         ] }),
       question(4, { id: 'mock-5-q4', topic: 'growth', lesson: 'growth/01-models', title: 'חיסכון מול ירידת ערך',
         stem: R`נועה הפקידה $20000$ שקלים בחיסכון בריבית שנתית קבועה של $5\%$. באותו יום מחירו של רכב מסוים היה $90000$ שקלים, והמחיר יורד ב־$12\%$ בכל שנה.`, parts: [
-          { points: 5, prompt: R`בכמה אחוזים בסך הכול יירד מחיר הרכב במשך $3$ שנים?`, answer: n(100 * (1 - 0.88 ** 3), R`31.85\%`, 0.05), hints: [R`לא $36\%$.`], solution: [R`$0.88^3\approx0.6815$, ולכן הירידה היא כ־$31.85\%$.`] },
-          { points: 8, prompt: 'כעבור כמה שנים יהיה סכום החיסכון שווה למחיר הרכב?', answer: n(log(4.5) / log(1.05 / 0.88), R`\frac{\ln4.5}{\ln\frac{1.05}{0.88}}\approx8.52`, 0.03), hints: [R`$20000\cdot1.05^t=90000\cdot0.88^t$`], solution: [R`$\left(\dfrac{1.05}{0.88}\right)^t=4.5$.`, R`$t=\dfrac{\ln4.5}{\ln\frac{1.05}{0.88}}\approx8.52$ שנים.`] },
-          { points: 5, prompt: 'מה יהיה מחיר הרכב ברגע זה? (בשקלים)', answer: n(20000 * 1.05 ** (log(4.5) / log(1.05 / 0.88)), R`30302`, 60), hints: ['הציבו באחד משני המודלים, עם ערך לא מעוגל של הזמן.'], solution: [R`$20000\cdot1.05^{8.5157}\approx30302$ שקלים.`] },
-          { points: 7, prompt: 'מהו קצב השינוי הרגעי של מחיר הרכב ביום ההפקדה? (שקלים לשנה, עם סימן)', answer: n(90000 * log(0.88), R`90000\ln0.88\approx-11505`, 10), hints: [R`$g'(0)=g(0)\ln q$`], solution: [R`$g'(0)=90000\ln0.88\approx-11505$ שקלים לשנה.`] },
-          { points: 8, prompt: R`נועה רוצה שהסכומים ישתוו כעבור $6$ שנים בדיוק. איזו ריבית שנתית היא צריכה? (באחוזים)`, answer: n(100 * (0.88 * 4.5 ** (1 / 6) - 1), R`13.07\%`, 0.05), hints: [R`עכשיו הנעלם הוא המקדם של החיסכון.`], solution: [R`$20000q^6=90000\cdot0.88^6$, ולכן $q^6=4.5\cdot0.88^6$.`, R`$q=0.88\cdot\sqrt[6]{4.5}\approx1.1307$: ריבית של כ־$13.07\%$.`] },
+          { points: 5, review: 'growth/01-models/02-percent-to-factor', prompt: R`בכמה אחוזים בסך הכול יירד מחיר הרכב במשך $3$ שנים?`, answer: n(100 * (1 - 0.88 ** 3), R`31.85\%`, 0.05), hints: [R`לא $36\%$.`], solution: [R`$0.88^3\approx0.6815$, ולכן הירידה היא כ־$31.85\%$.`] },
+          { points: 8, review: 'growth/01-models/06-compare', prompt: 'כעבור כמה שנים יהיה סכום החיסכון שווה למחיר הרכב?', answer: n(log(4.5) / log(1.05 / 0.88), R`\frac{\ln4.5}{\ln\frac{1.05}{0.88}}\approx8.52`, 0.03), hints: [R`$20000\cdot1.05^t=90000\cdot0.88^t$`], solution: [R`$\left(\dfrac{1.05}{0.88}\right)^t=4.5$.`, R`$t=\dfrac{\ln4.5}{\ln\frac{1.05}{0.88}}\approx8.52$ שנים.`] },
+          { points: 5, review: 'growth/01-models/01-model', prompt: 'מה יהיה מחיר הרכב ברגע זה? (בשקלים)', answer: n(20000 * 1.05 ** (log(4.5) / log(1.05 / 0.88)), R`30302`, 60), hints: ['הציבו באחד משני המודלים, עם ערך לא מעוגל של הזמן.'], solution: [R`$20000\cdot1.05^{8.5157}\approx30302$ שקלים.`] },
+          { points: 7, review: 'growth/01-models/07-rate-of-change', prompt: 'מהו קצב השינוי הרגעי של מחיר הרכב ביום ההפקדה? (שקלים לשנה, עם סימן)', answer: n(90000 * log(0.88), R`90000\ln0.88\approx-11505`, 10), hints: [R`$g'(0)=g(0)\ln q$`], solution: [R`$g'(0)=90000\ln0.88\approx-11505$ שקלים לשנה.`] },
+          { points: 8, review: 'growth/01-models/06-compare', prompt: R`נועה רוצה שהסכומים ישתוו כעבור $6$ שנים בדיוק. איזו ריבית שנתית היא צריכה? (באחוזים)`, answer: n(100 * (0.88 * 4.5 ** (1 / 6) - 1), R`13.07\%`, 0.05), hints: [R`עכשיו הנעלם הוא המקדם של החיסכון.`], solution: [R`$20000q^6=90000\cdot0.88^6$, ולכן $q^6=4.5\cdot0.88^6$.`, R`$q=0.88\cdot\sqrt[6]{4.5}\approx1.1307$: ריבית של כ־$13.07\%$.`] },
         ] }),
       question(5, { id: 'mock-5-q5', topic: 'exp-log', lesson: 'exp-log/03-investigation', title: 'לוגריתם של ביטוי מעריכי',
         stem: R`נתונה הפונקציה $f(x)=\ln\left(e^{2x}-4e^x+a\right)$, כאשר $a$ פרמטר. הישר $y=\ln5$ הוא אסימפטוטה אופקית של הפונקציה כש־$x\to-\infty$.`, parts: [
