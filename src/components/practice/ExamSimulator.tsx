@@ -253,7 +253,7 @@ function Graded({ q, state, set }: { q: ExamQuestion; state: ExamState; set: Set
             {p.figure && <Figure figure={p.figure} />}
             <p className={`ex-feedback is-${tone}`}>{VERDICT[auto]}{raw.trim() !== '' && auto !== 'open' && <span className="exam-mine">. כתבתם: {mine ? <MathText text={mine} /> : <bdi dir="ltr">{raw}</bdi>}</span>}</p>
             <p className="ex-scroll"><strong>התשובה: </strong><MathText text={a.kind === 'choice' ? a.options[a.correct] : shown(a.display)} /></p>
-            <details><summary>פתרון מלא</summary><ol className="ex-solution">{p.solution.map((s, k) => <li key={k}><MathText className="ex-scroll" text={s} /></li>)}</ol></details>
+            <details><summary>פתרון מלא</summary><ol className="ex-solution">{p.solution.map((s, k) => <li key={k}><MathText className="ex-scroll" text={s} /></li>)}</ol>{p.solutionFigure && <Figure figure={p.solutionFigure} />}</details>
             {auto !== 'correct' && (
               <fieldset className="exam-self">
                 <legend>{auto === 'open' ? 'כמה מגיע לכם?' : 'נקודות על הדרך'}</legend>

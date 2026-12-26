@@ -53,7 +53,7 @@ describe('mock exams', () => {
   });
   const all = MOCK_EXAMS.flatMap((e) => e.questions);
   it('have unique ids', () => expect(new Set(all.map((q) => q.id)).size).toBe(35));
-  it('have figures that can be drawn', () => expect(all.flatMap((q) => [q, ...q.parts].flatMap((x) => (x.figure ? figureProblems(x.figure).map((m) => `${q.id}: ${m}`) : [])))).toEqual([]));
+  it('have figures that can be drawn', () => expect(all.flatMap((q) => [q, ...q.parts].flatMap((x) => [x.figure, 'solutionFigure' in x ? x.solutionFigure : undefined].flatMap((f) => (f ? figureProblems(f).map((m) => `${q.id}: ${m}`) : []))))).toEqual([]));
   it.each(all.map((q) => [q.id, q] as const))('%s', (_, q) => checkExercise(q));
 });
 

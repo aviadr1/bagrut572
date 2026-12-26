@@ -35,7 +35,7 @@ export interface SolidFigure {
 export type Figure = PlotFigure | SolidFigure;
 export interface Part {
   label?: string; prompt: string; answer: Answer; hints?: string[]; solution: string[];
-  figure?: Figure; optionFigures?: Figure[];                                  // optionFigures: only with a choice answer, one per option
+  figure?: Figure; solutionFigure?: Figure; optionFigures?: Figure[];                  // solutionFigure: shown only inside the revealed solution; optionFigures: only with a choice answer, one per option
 }
 export interface Exercise {
   id: string;               // globally unique: "<topic>-<nn>"
