@@ -1,10 +1,11 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { Exercise } from '../../data/types';
 import { checkAnswer, parseAnswer, preview } from '../../lib/answers';
-import { getQuiz, onProgressChange, PASS_MARK, recordResult, saveQuiz } from '../../lib/progress';
+import { getQuiz, onProgressChange, PASS_MARK, saveTest } from '../../lib/progress';
 import { percent } from '../../lib/quiz';
 import MathText from '../MathText';
 import { KEYS, shown } from './ExerciseCard';
+import Figure from './Figure';
 import './ExerciseCard.css';
 import './QuizRunner.css';
 
@@ -39,8 +40,7 @@ export default function QuizRunner({ scoreId, questions, intro, summary }: Props
     const all = [...outcomes, o];
     setOutcomes(all);
     if (items && all.length === items.length) {
-      all.forEach((x) => recordResult(x.exercise.id, 0, x.correct));
-      saveQuiz(scoreId, percent(all.filter((x) => x.correct).length, all.length));
+      saveTest(scoreId, percent(all.filter((x) => x.correct).length, all.length), all.map((x) => ({ id: x.exercise.id, correct: x.correct })));
     }
     focusHead();
   };
@@ -105,13 +105,16 @@ function Question({ exercise, last, onAnswer }: { exercise: Exercise; last: bool
     <form noValidate onSubmit={(e) => { e.preventDefault(); submit(); }}>
       <div id={`${id}-q`} className="quiz-q">
         {exercise.stem && <p><MathText text={exercise.stem} /></p>}
+        {exercise.figure && <Figure figure={exercise.figure} />}
         <p><MathText text={part.prompt} /></p>
+        {part.figure && <Figure figure={part.figure} />}
       </div>
       {answer.kind === 'choice' ? (
-        <fieldset className="ex-options" aria-labelledby={`${id}-q`}>
+        <fieldset className={`ex-options${part.optionFigures ? ' has-figures' : ''}`} aria-labelledby={`${id}-q`}>
           {answer.options.map((o, i) => (
             <label key={i} className={pick === i ? 'is-picked' : undefined}>
               <input type="radio" name={id} checked={pick === i} onChange={() => { setPick(i); setProblem(''); }} /> <MathText text={o} />
+              {part.optionFigures?.[i] && <Figure figure={part.optionFigures[i]!} small />}
             </label>
           ))}
         </fieldset>
@@ -145,9 +148,12 @@ function Review({ n, outcome: { exercise, given, correct, note } }: { n: number;
       <details open={!correct}>
         <summary><span className={correct ? 'quiz-good' : 'quiz-bad'}>{correct ? 'נכון' : given === null ? 'דילגתם' : 'לא נכון'}</span> שאלה {n}: {exercise.title}</summary>
         {exercise.stem && <p><MathText text={exercise.stem} /></p>}
+        {exercise.figure && <Figure figure={exercise.figure} />}
         <p><MathText text={part.prompt} /></p>
+        {part.figure && <Figure figure={part.figure} />}
         {given !== null && !correct && <p>עניתם: <MathText text={given} />{note && <> ({note})</>}</p>}
         <p><strong>התשובה: </strong><MathText text={answer.kind === 'choice' ? answer.options[answer.correct]! : shown(answer.display)} /></p>
+        {answer.kind === 'choice' && part.optionFigures?.[answer.correct] && <Figure figure={part.optionFigures[answer.correct]!} small />}
         <ol className="ex-solution">{part.solution.map((s, i) => <li key={i}><MathText text={s} /></li>)}</ol>
       </details>
     </li>
