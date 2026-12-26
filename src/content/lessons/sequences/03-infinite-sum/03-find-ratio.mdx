@@ -1,10 +1,10 @@
 ---
 title: מציאת הסדרה מתוך סכום אינסופי
-summary: מבודדים את a_1 מנוסחת הסכום ומציבים בנתון השני.
+summary: מבודדים את $a_1$ מנוסחת הסכום ומציבים בנתון השני.
 minutes: 7
 level: 2
 technique: הצבת a_1 = S(1 − q)
-goals: [למצוא a_1 ו־q מתוך סכום ונתון נוסף, כולל סכום ריבועים]
+goals: [למצוא $a_1$ ו־$q$ מתוך סכום ונתון נוסף, כולל סכום ריבועים]
 ---
 import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -40,7 +40,12 @@ $S=12$, וסכום ריבועי האיברים $48$.
 הריבועים $a_1^2,a_1^2q^2,\ldots$ הם סדרה הנדסית עם מנה $q^2$, ולכן סכומם $\dfrac{a_1^2}{1-q^2}$. נציב $a_1=12(1-q)$:
 
 $$
-\frac{144(1-q)^2}{(1-q)(1+q)}=48\;\Rightarrow\;3(1-q)=1+q\;\Rightarrow\;q=\frac12,\ a_1=6
+\begin{aligned}
+\frac{144(1-q)^2}{(1-q)(1+q)}&=48 \\[4pt]
+3(1-q)&=1+q \\[4pt]
+q&=\frac12 \\[4pt]
+a_1&=6
+\end{aligned}
 $$
 
 בדיקה: $\dfrac{36}{1-\frac14}=48$.
@@ -48,10 +53,14 @@ $$
 </Example>
 
 <Example title="דוגמה 3: ערך שנפסל">
-$a_1+a_2=5$, $S=9$.
+$S=9$, $a_2=-4$.
 
 <Reveal title="פתרון">
-$9(1-q)(1+q)=5\Rightarrow q^2=\dfrac49\Rightarrow q=\pm\dfrac23$. שני הערכים בתחום: $a_1=3$ או $a_1=15$. כאן שתי סדרות מתאימות, וצריך נתון נוסף.
+$9(1-q)q=-4\Rightarrow9q^2-9q-4=0\Rightarrow q=\dfrac43$ או $q=-\dfrac13$.
+
+הסדרה מתכנסת, ולכן $q=\dfrac43$ **נפסל**. נשאר $q=-\dfrac13$, ו־$a_1=9\cdot\dfrac43=12$.
+
+בדיקה: $a_2=12\cdot\left(-\dfrac13\right)=-4$.
 </Reveal>
 </Example>
 

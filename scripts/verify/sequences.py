@@ -231,7 +231,7 @@ s = [v for v in sp.solve(x / (1 - 1 / x) - sp.Rational(9, 2), x)]; [A["344/1"]] 
 A["347/0"] = inf(10, 0.5); A["348/0"] = F(1, 3) ** 2; [k] = inside(9 * (1 - q) - 6); A["349/0"] = 6 * k**2
 
 E["u3"] = close(inf(9, -1 / 3), 6.75) and close(inf(0.36, 0.01), 4 / 11) and close(sum(v * v for v in geo(6, 0.5, 200)), 48) and inf(6, 0.5) == 12 and close(sum(geo(24, 0.5, 200)[2:]), 12)
-E["u3b"] = least(lambda n: 16 - sum(geo(8, 0.5, n)) < 0.01) == 11 and close(inf(32, 2**-0.5), 64 + 32 * 2**0.5) and close(inf(1, 0.75), 4) and all(close(a1 + a1 * k, 5) and close(inf(a1, k), 9) for a1, k in ((3, 2 / 3), (15, -2 / 3)))
+E["u3b"] = least(lambda n: 16 - sum(geo(8, 0.5, n)) < 0.01) == 11 and close(inf(32, 2**-0.5), 64 + 32 * 2**0.5) and close(inf(1, 0.75), 4) and inside(9 * (1 - q) * q + 4) == [sp.Rational(-1, 3)] and close(inf(12, -1 / 3), 9)
 
 # lesson 4: recursions are iterated from the rule, sums are added term by term
 A["401/0"] = sum(geo(3, 2, 7)[0::2]); t = geo(1, 2, 11)[1::2]; A["402/0"], A["402/1"] = len(t), sum(t)

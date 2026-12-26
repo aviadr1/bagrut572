@@ -6,6 +6,7 @@ level: 4
 technique: בניית סדרת אורכים וסדרת שטחים
 goals: [לפתור שאלה רב־סעיפית על סדרה אינסופית]
 ---
+import Figure from '~/components/practice/Figure';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import ExamTip from '~/components/lesson/ExamTip.astro';
@@ -23,6 +24,9 @@ import Mistake from '~/components/lesson/Mistake.astro';
 <Example title="שאלה לדוגמה">
 בריבוע שצלעו $8$ מחברים את אמצעי הצלעות ומקבלים ריבוע פנימי, וכך עד אינסוף.
 
+<Figure figure={{ kind: 'plot', square: true, axes: false, alt: 'ריבוע, ובתוכו ריבועים שקודקודי כל אחד הם אמצעי הצלעות של הקודם', x: [-4.3, 4.3], y: [-4.3, 4.3],
+  polygons: [{ of: [[4, 4], [-4, 4], [-4, -4], [4, -4]] }, { of: [[4, 0], [0, 4], [-4, 0], [0, -4]], color: 2 }, { of: [[2, 2], [-2, 2], [-2, -2], [2, -2]] }, { of: [[2, 0], [0, 2], [-2, 0], [0, -2]], color: 2 }, { of: [[1, 1], [-1, 1], [-1, -1], [1, -1]] }] }} />
+
 **א.** הוכיחו שאורכי הצלעות הם סדרה הנדסית. **ב.** מצאו את סכום ההיקפים. **ג.** מצאו את סכום השטחים.
 
 <Reveal title="פתרון א">
@@ -33,7 +37,11 @@ import Mistake from '~/components/lesson/Mistake.astro';
 $q=\dfrac1{\sqrt2}<1$, איבר ראשון $32$:
 
 $$
-S=\frac{32}{1-\frac1{\sqrt2}}=\frac{32\sqrt2}{\sqrt2-1}=64+32\sqrt2\approx109.25
+\begin{aligned}
+S&=\frac{32}{1-\frac1{\sqrt2}} \\[4pt]
+&=\frac{32\sqrt2}{\sqrt2-1} \\[4pt]
+&=64+32\sqrt2\approx109.25
+\end{aligned}
 $$
 </Reveal>
 

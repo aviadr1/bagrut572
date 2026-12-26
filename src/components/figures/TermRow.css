@@ -1,0 +1,5 @@
+.term-row { margin: 1rem 0; text-align: center; }
+.term-row svg { max-width: 100%; height: auto; }
+.term-row text { font-family: var(--font-math); font-size: 16px; text-anchor: middle; }
+.term-row text:not(.arc-label) { fill: var(--plot-label); }
+.term-row figcaption { color: var(--muted); font-size: .9375rem; }
