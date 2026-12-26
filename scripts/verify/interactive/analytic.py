@@ -127,4 +127,45 @@ eq(solve(400 - 2 * p * 20, p), [10], 'p'); s, q0 = tangent_par(10, (20, 20)); as
 F = (5, 0); eq(sqrt(d2(F, (20, 20))), 25, 'PF'); eq(5 + 20, 25, 'FT'); eq(R(25 * 20, 2), 250, 'S'); eq(R(25 * 25, 2), R(625, 2), 'w'); eq(slope(F, (0, 10)) * s, -1, 'FM')
 for yb in range(-20, 0):
     s2, q2 = tangent_par(10, (R(yb * yb, 20), yb)); X = (q2 - q0) / (s - s2); eq(X, yb, 'N x'); eq(s * X + q0, R(20 + yb, 2), 'N y'); assert (s * s2 == -1) == (yb == -5)
+# === 03-ellipse
+def el(a2, b2): return x**2 / R(a2) + y**2 / R(b2) - 1
+def on(P, e, what): eq(e.subs({x: P[0], y: P[1]}, simultaneous=True), 0, what)
+def summ(P, c_): return sqrt((P[0] + c_)**2 + R(P[1])**2) + sqrt((P[0] - c_)**2 + R(P[1])**2)
+def from_sum(c_, L):   # x^2, y^2 coefficients of the locus d1 + d2 = L, without the canonical formula
+    u, v = expand((x + c_)**2 + y**2), expand((x - c_)**2 + y**2); return expand((R(L)**2 - u - v)**2 - 4 * u * v)   # zero on the locus
+def same(e, a2, b2, what): assert simplify(e / (el(a2, b2) * e.subs({x: 0, y: 0}) / -1)) == 1, what
+# 01-definition
+eq(sqrt(R(81 + 144)), 15, '15'); eq(sqrt(R(25 + 144)), 13, '13')
+for P in ((2, 12), (7, R(21, 2)), (11, R(15, 2)), (13, R(9, 2)), (14, 0)): eq(summ(P, 7), 28, 'string 28')
+same(from_sum(7, 28), 196, 147, '147'); same(from_sum(2, 28), 196, 192, '192'); same(from_sum(5, 26), 169, 144, 'top 12'); same(from_sum(12, 26), 169, 25, 'top 5')
+eq(sqrt(R(17**2 - 8**2)), 15, 'b'); eq(289 + 64, 353, 'w'); same(from_sum(20, 50), 625, 225, 'perimeter 90'); eq(solve(2 * m + 4 - 18, m), [7], 'm')
+# 02-canonical-equation
+on((7, 0), el(49, 9), 'e'); on((0, 3), el(49, 9), 'e'); same(5 * x**2 + 9 * y**2 - 405, 81, 45, 'tidy'); same(from_sum(6, 18), 81, 45, 'c = 6')
+on((6, 5), el(81, 45), 'P'); eq(summ((6, 5), 6), 18, 'P sum'); assert abs(126**.5 - 11.225) < 1e-3
+for b2, c_ in ((99, 1), (84, 4), (51, 7), (19, 9)): same(from_sum(c_, 20), 100, b2, f'c {c_}')
+d1 = 9 + R(2, 3) * x; eq(expand((x + 6)**2 - (x - 6)**2), 24 * x, '24x'); eq(expand(d1**2 - (18 - d1)**2), 24 * x, 'd1'); eq(expand((x + 6)**2 + y**2 - d1**2), expand(R(5, 9) * x**2 + y**2 - 45), 'derived')
+same(7 * x**2 + 16 * y**2 - 448, 64, 28, 'find'); same(from_sum(6, 16), 64, 28, 'foci 6')
+# 03-find-equation
+eq(summ((6, 9), 6), 24, 'L'); same(from_sum(6, 24), 144, 108, 'e'); on((6, 9), el(144, 108), 'P'); same(from_sum(5, 12), 36, 11, 'c5')
+eq(solve(R(36, 100) + 16 / t - 1, t), [25], 'b2'); eq(R(1600, 64), 25, 'b2'); eq(sqrt(16 * R(64, 100)), R(16, 5), 'w')
+s_ = solve([4 * m + 9 * n - 1, 36 * m + n - 1], [m, n]); eq(s_[m], R(1, 40), 'u'); eq(s_[n], R(1, 10), 'v'); same(from_sum(3, 16), 64, 55, 'find')
+# 04-focal-triangle
+same(from_sum(7, 18), 81, 32, 'e')
+def area(a_, c_, cos): # solve for the product by the law of cosines
+    q_ = solve(4 * c_**2 - (4 * a_**2 - 2 * t) + 2 * t * cos, t)[0]; return q_, simplify(q_ * sqrt(1 - cos**2) / 2)
+assert area(9, 7, R(0)) == (64, 32); eq(R(32 * 2, 14), R(32, 7), 'h')
+P = common(el(81, 32), x**2 + y**2 - 49); X = max(float(q_[0]) for q_ in P); assert abs(X - 5.3) < 0.01 and all(abs(abs(q_[1]) - R(32, 7)) < 1e-12 for q_ in P)
+mm = solve(t**2 - 18 * t + 64, t); assert abs(float(mm[1]) - 13.12) < 0.005 and abs(float(mm[0]) - 4.88) < 0.005
+assert abs(2 * math.degrees(math.atan(4 / 84**.5)) - 47) < 0.5 and abs(4 * 84**.5 - 36.7) < 0.05
+same(from_sum(8, 18), 81, 17, 'e'); assert area(9, 8, -R(1, 2)) == (68, 17 * sqrt(3)); assert 8 / 17**.5 > 3**.5
+same(from_sum(7, 26), 169, 120, 'e'); eq(R(256 + 100 - 196, 320), R(1, 2), 'cos'); assert 13 - 7 <= 10 <= 16 <= 13 + 7
+assert area(8, 6, R(0)) == (56, 28) and 36 >= 28
+# 05-stretch-and-shift
+e = expand(x**2 + (R(5, 4) * y)**2 - 100); same(e, 100, 64, 'press'); on((8, R(24, 5)), e, 'T'); eq(100 * R(25, 16), R(625, 4), 'w'); eq((R(4, 5) * 8)**2, R(1024, 25), '40.96')
+same(from_sum(6, 20), 100, 64, 'c 6'); eq(35 * R(4, 5), 28, 'S'); eq(35 * R(16, 25), R(112, 5), 'w'); eq(R(35 * 5, 4), R(175, 4), 'w')
+same(from_sum(3, 8), 16, 7, 'c 3'); same(x**2 + 9 * y**2 - 36, 36, 4, 'k 1/3')
+# 06-combined
+e = el(100, 64); cnt = {r_: len(common(e, (x - 6)**2 + y**2 - r_**2)) for r_ in (2, 3, 4, 7, 9, 15, 16, 17, 18)}; assert list(cnt.values()) == [0, 0, 1, 2, 2, 2, 1, 0, 0], cnt
+assert set(common(e, (x - 6)**2 + y**2 - 49)) == {(5, 4 * sqrt(3)), (5, -4 * sqrt(3))}; eq(sqrt(R(11**2 + 48)), 13, 'PF1')
+assert {q_[0] for q_ in common(e, y**2 - 24 * x)} == {R(5, 2)}; eq(focus(24), 6, 'f'); eq(R(12 * 8, 2), 48, 'S'); on((6, R(32, 5)), e, 'above focus')
 print('ok')
