@@ -63,7 +63,7 @@ A student must not meet symbols the course has not taught yet. These simulations
 |---|---|---|---|
 | GeometricBars | `ratio` | a_1, a_2, q, sign and size of q. No a_n, S_n or infinite sum | sequences/01-basics/01-find-ratio |
 | GeometricBars | `sum` | adds S_n. No infinite sum, no odd places | sequences/02-finite-sum |
-| InfiniteSquares | `limit` | the white remainder shrinks to 0. No a_1/(1-q) | sequences/03-infinite-sum/01-convergence |
+| InfiniteSquares | `limit` | the uncoloured remainder shrinks to 0. No a_1/(1-q) | sequences/03-infinite-sum/01-convergence |
 | GaussPlane | `algebraic` | a, b, conjugate, negative, inverse. No modulus, argument or cis | complex/01-algebraic-form |
 | GeometricSpiral | `spiral` | rotation and stretch only. No polygons, real terms or similar triangles | complex-sequences/01-spirals/01 |
 | VectorAdd3D | `add` | goals AC, DB, AC' with whole coefficients. No ratios on edges | vectors/01-geometric-vectors/01 |

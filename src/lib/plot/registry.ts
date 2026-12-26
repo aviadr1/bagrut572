@@ -3,7 +3,7 @@ import type { TopicId } from '../../data/curriculum';
 export interface SimInfo { name: string; title: string; topic: TopicId; tryIt: string; notice: string }
 export const SIMS: SimInfo[] = [
   { name: 'GeometricBars', title: 'סדרה הנדסית כעמודות', topic: 'sequences', tryIt: 'גררו את הראש של $a_2$ מעל $a_1$, מתחתיו ומתחת לציר.', notice: 'שני איברים קובעים הכול. הסימן של $q$ קובע אם הסימנים מתחלפים, והגודל $|q|$ קובע אם האיברים דועכים.' },
-  { name: 'InfiniteSquares', title: 'סכום אינסופי כשטח', topic: 'sequences', tryIt: 'הוסיפו צעדים עד שלא רואים יותר לבן, ואז עברו לשורת הריבועים.', notice: 'השארית היא $q^n$, והיא שואפת ל־$0$. סכום השטחים וסכום הצלעות הם שתי סדרות שונות, עם מנות $q^2$ ו־$q$.' },
+  { name: 'InfiniteSquares', title: 'סכום אינסופי כשטח', topic: 'sequences', tryIt: 'הוסיפו צעדים עד שלא רואים יותר שטח לא צבוע, ואז עברו לשורת הריבועים.', notice: 'השארית היא $q^n$, והיא שואפת ל־$0$. סכום השטחים וסכום הצלעות הם שתי סדרות שונות, עם מנות $q^2$ ו־$q$.' },
   { name: 'GaussPlane', title: 'מישור גאוס', topic: 'complex', tryIt: 'גררו את $z$ בין הרביעים והשוו בין הזווית שבציור לזו של המחשבון.', notice: 'הצמוד הוא שיקוף בציר הממשי, וההופכי נמצא על אותה קרן כמו הצמוד.' },
   { name: 'ComplexMultiply', title: 'כפל כסיבוב ומתיחה', topic: 'complex', tryIt: 'בחרו $w$ והפעילו את הכפל על כל הרשת.', notice: 'הזוויות מתחברות והמודולים מוכפלים. הרשת נשארת ריבועית: רק מסתובבת וגדלה.' },
   { name: 'DeMoivre', title: 'משפט דה־מואבר', topic: 'complex', tryIt: 'בנו את $z^n$ צעד צעד, והגדילו את $n$ עד שהזווית עוברת סיבוב שלם.', notice: 'רק שארית הזווית אחרי חלוקה ב־$360^\\circ$ קובעת את הכיוון.' },

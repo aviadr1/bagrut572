@@ -17,12 +17,14 @@ def names(page):
     n = page.eval_on_selector_all("[data-sim]", "e=>e.map(x=>x.dataset.sim)")
     return [x for x in n if not a.only or x in a.only.split(",")]
 def ready(page, n):
-    s = page.locator(f'[data-sim="{n}"]'); s.scroll_into_view_if_needed(); page.wait_for_selector(f'[data-sim="{n}"][data-ready]', timeout=8000); page.wait_for_timeout(250); return s
+    s = page.locator(f'[data-sim="{n}"]')
+    if not s.is_visible(): page.evaluate("n=>{document.documentElement.style.scrollBehavior='auto';location.hash=n}", n); s.wait_for(state="visible", timeout=5000)
+    s.scroll_into_view_if_needed(); page.wait_for_selector(f'[data-sim="{n}"][data-ready]', timeout=8000); page.wait_for_timeout(250); return s
 with sync_playwright() as pw:
     b = pw.chromium.launch(channel="chrome", headless=True)
     log = []
     def new(w, h=900, **k):
-        c = b.new_context(viewport={"width": w, "height": h}, **k); p = c.new_page()
+        c = b.new_context(viewport={"width": w, "height": h}, **k); c.add_init_script(f"localStorage.setItem('theme','{k.get('color_scheme', 'dark')}')"); p = c.new_page()
         p.on("console", lambda m: m.type in ("error", "warning") and "Failed to load resource" not in m.text and log.append(m.text)); p.on("response", lambda r: r.status >= 400 and "favicon" not in r.url and log.append(f"{r.status} {r.url}")); p.on("pageerror", lambda e: log.append(str(e))); p.goto(a.base + "/simulations/"); return p
     page = new(1280)
     for n in names(page):
@@ -77,6 +79,18 @@ with sync_playwright() as pw:
         # Reduced motion: playing jumps straight to the end.
         page = new(1280, reduced_motion="reduce"); s = ready(page, "DeMoivre"); s.locator(".btn-primary").click(); page.wait_for_timeout(60)
         if "עצרו" in s.locator(".btn-primary").inner_text(): fail("animation runs with reduced motion")
+        # Gallery: nothing but the topics at first, one topic at a time, a link to a simulation opens its topic, all visible without JavaScript.
+        page = new(390, 844); G = "[...document.querySelectorAll('.group')].filter(g=>g.offsetHeight).map(g=>g.id).join()"
+        if page.evaluate(G): fail("gallery: a topic is open before choosing")
+        page.screenshot(path="shots/gallery.png")
+        for t in page.eval_on_selector_all("[data-pick]", "e=>e.map(x=>x.dataset.pick)"):
+            page.locator(f'[data-pick="{t}"]').click(); page.wait_for_timeout(500)
+            if page.evaluate(G) != t or not page.url.endswith("#" + t) or page.locator('[data-pick][aria-pressed="true"]').get_attribute("data-pick") != t: fail("gallery: choosing", t)
+            print("  gallery", t, page.evaluate("document.documentElement.scrollHeight"), "px")
+        page.goto("about:blank"); page.goto(a.base + "/simulations/#DeMoivre"); page.wait_for_timeout(1200)
+        if page.evaluate(G) != "complex" or not 0 <= page.locator("#DeMoivre").bounding_box()["y"] < 200: fail("gallery: link to a simulation", page.locator("#DeMoivre").bounding_box())
+        page = new(390, 844, java_script_enabled=False)
+        if any(not e.is_visible() for e in page.locator(".group article").all()): fail("gallery: hidden without JavaScript")
         print("interaction checks done")
     for w in (340, 390, 1280):
         for scheme in ("light", "dark"):
@@ -88,8 +102,8 @@ with sync_playwright() as pw:
                 if o: fail(n, w, "sticks out", o)
                 cut = s.evaluate("e=>[...e.querySelectorAll('.sim-line')].filter(x=>x.scrollWidth>x.clientWidth+2).map(x=>x.textContent.slice(0,30)+(x.scrollWidth-x.clientWidth))")
                 if cut and w >= 390: print("  wide line", n, w, cut)
+                if p.evaluate("document.documentElement.scrollWidth>innerWidth+1"): fail(n, "page overflow at", w)
                 if a.shots and w != 340: s.screenshot(path=f"shots/{n}-{w}-{scheme}.png")
-            if p.evaluate("document.documentElement.scrollWidth>innerWidth+1"): fail("page overflow at", w)
             if log: fail("console", w, scheme, *dict.fromkeys(log))
             p.context.close()
     b.close()

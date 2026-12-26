@@ -27,13 +27,14 @@ const groups = TOPICS.map((t) => ({ t, sims: SIMS.filter((s) => s.topic === t.id
 ---
 <Base title="סימולציות" description="סימולציות אינטראקטיביות לשאלון 572: סדרות, מרוכבים, וקטורים, הנדסה אנליטית ופונקציות">
   <h1>סימולציות</h1>
-  <p class="intro">כל סימולציה מראה רעיון אחד. גוררים את הנקודות העבות (או בוחרים אותן ב־Tab ומזיזים בחצים), ומנסים לפתור את האתגר שמתחת.</p>
-  <nav class="toc" aria-label="רשימת הסימולציות">
-    {groups.map(({ t, sims }) => <div><strong>{t.title}</strong><ul>{sims.map((s) => <li><a href={`#${s.name}`} set:html={renderMath(s.title)} /></li>)}</ul></div>)}
-  </nav>
+  <p class="intro">בחרו נושא. כל סימולציה מראה רעיון אחד: גוררים את הנקודות העבות (או בוחרים אותן ב־Tab ומזיזים בחצים), ומנסים לפתור את האתגר שמתחת.</p>
+  <div class="topic-pick" role="group" aria-label="בחירת נושא">
+    {groups.map(({ t, sims }) => <button type="button" data-topic={t.id} data-pick={t.id} aria-pressed="false">{t.title}<small>{sims.length === 1 ? 'סימולציה אחת' : `${sims.length} סימולציות`}</small></button>)}
+  </div>
   {groups.map(({ t, sims }) => (
-    <section aria-labelledby={`t-${t.id}`}>
+    <section class="group" id={t.id} data-topic={t.id} aria-labelledby={`t-${t.id}`}>
       <h2 id={`t-${t.id}`}>{t.title}</h2>
+      {sims.length > 1 && <ul class="toc">{sims.map((s) => <li><a href={`#${s.name}`} set:html={renderMath(s.title)} /></li>)}</ul>}
       {sims.map((s) => (
         <article id={s.name}>
           <h3 set:html={renderMath(s.title)} />
@@ -65,10 +66,23 @@ const groups = TOPICS.map((t) => ({ t, sims: SIMS.filter((s) => s.topic === t.id
 </Base>
 <style>
   .intro { max-width: var(--measure); margin-block: .75rem 1.5rem; }
-  .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem; margin-block-end: 2.5rem; }
-  .toc ul { list-style: none; margin: .25rem 0 0; padding: 0; }
-  .toc a { display: inline-block; padding-block: .3rem; }
-  section { margin-block-start: 3rem; }
-  article { margin-block: 2rem 3rem; scroll-margin-top: 5rem; }
+  .toc { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: .5rem 0 0; padding: 0; }
+  .toc a { display: inline-block; padding-block: .6rem; }
+  .group { margin-block-start: 2rem; }
+  article { margin-block: 2rem 3rem; }
   article > p { max-width: var(--measure); margin-block: .5rem 0; }
+  :global(.js) .group:not(.is-on) { display: none; }
 </style>
+<script>
+  // The hash is a topic id or a simulation name; a simulation opens its topic.
+  const picks = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')], groups = [...document.querySelectorAll<HTMLElement>('.group')];
+  const show = () => {
+    const el = document.getElementById(location.hash.slice(1)), on = el?.closest<HTMLElement>('.group');
+    picks.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.pick === on?.id)));
+    groups.forEach((g) => g.classList.toggle('is-on', g === on));
+    if (on) el!.scrollIntoView({ block: 'start' });
+  };
+  picks.forEach((p) => p.addEventListener('click', () => { history.replaceState(null, '', `#${p.dataset.pick}`); show(); }));
+  addEventListener('hashchange', show);
+  show();
+</script>
