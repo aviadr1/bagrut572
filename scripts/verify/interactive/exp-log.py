@@ -114,4 +114,17 @@ eq(diff(log(x)**5/5, x), log(x)**4/x); eq(diff(-exp(1/x), x), exp(1/x)/x**2); eq
 # --- 04-integrals/03-area
 eq(sols(x**2 - 5*x + 4), [1, 4]); v = area(5 - x - 4/x, 1, 4); near(v, float(7.5 - 4*log(4)), 1e-9); near(v, 1.95); f = exp(x) - 4; v = -area(f, 0, log(4)); eq(v, 4*log(4) - 3); near(v, 2.55)
 w = area(f, log(4), log(8)); near(w, float(4 - 4*log(2)), 1e-9); near(v + w, float(4*log(2) + 1), 1e-9); near(v + w, 3.77); near(area(f, 0, log(8)), -1.32); near(7 - 4*log(8), -1.32); eq(-1/(3 - S(2)) + 1/(1 - S(2)), -2); assert limit((x - 2)**-2, x, 2) == oo
+# --- 04-integrals/04-given-primitive
+F = (x**2 - 2*x + 2)*exp(x); eq(diff(F, x), x**2*exp(x)); eq(F.subs(x, 1) - F.subs(x, 0), E - 2); near(E - 2, .72); X = symbols('X', positive=True)
+eq(diff(X**3*log(X), X), 3*X**2*log(X) + X**2); eq(diff(X**3*log(X)/3 - X**3/9, X), X**2*log(X)); eq(diff(X**3*log(X)/3, X), X**2*log(X) + X**2/3); eq(diff(X**3*log(X) - X**3/3, X), 3*X**2*log(X))
+g = simplify(diff((a*x + b)*exp(-x), x)*exp(x)); eq(g, a - b - a*x); s = solve(Poly(g - x, x).coeffs(), [a, b]); eq([s[a], s[b]], [-1, -1]); eq(area(x*exp(-x), 0, 1), 1 - 2/E); near(1 - 2/E, .26)
+F = X*log(X)**2 - 2*X*log(X) + 2*X; eq(diff(F, X), log(X)**2); eq(F.subs(X, E), E); eq(F.subs(X, 1), 2)
+# --- 04-integrals/05-without-computing
+f = x*exp(x**2); assert N(area(f, -1.2, 1)) < 0; eq(area(f, -1, 1), 0); near(1/E, .37); near(2/E, .74); near(area(exp(-x**2), -1, 1), 1.49); assert .3 < N(1/E) < .4
+A, B = N(area(exp(-x), 1, 2)), N(area(exp(-x**2), 1, 2)); assert A > B; eq(area(f + 5, -2, 2), 20)
+f = x*Q(14, 9); eq(area(f, 0, 3), 7); eq([area(f + 1, 0, 3), area(f.subs(x, x - 2), 2, 5), area(2*f, 0, 3), area(f, 3, 0)], [10, 7, 14, -7]); f = x - Q(1, 2); eq(area(f, 0, 4), 6); eq(area(f + 1, 0, 4), 10); assert f.subs(x, 0) < 0
+# --- 04-integrals/06-combined
+eq(area(4/x, 1, 3), 4*log(3)); eq(expand_log(area(4/x, 3, 9), force=True), 4*log(3)); eq(expand_log(area(6/(3*x + 1), 0, 2), force=True), 2*log(7)); eq(expand_log(log(49), force=True), 2*log(7))
+eq(expand_log(-area(1/x, -4, -1), force=True), expand_log(log(4), force=True)); eq(area(6*x*exp(x**2), 0, 1), 3*(E - 1)); near(3*(E - 1), 5.15)
+f = 4*x/(x**2 + 1); eq(area(f, 0, 2), 2*log(5)); eq(-area(f, -2, 0), 2*log(5)); eq(area(exp(2*x), 0, log(5)), 12); near(log(5), 1.61)
 print('exp-log ok')

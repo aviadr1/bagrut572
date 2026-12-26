@@ -28,7 +28,7 @@ export default guided({
         sub: { ask: r`מי קטן יותר: $\frac12$ או $\frac1{0.5}$?`, options: [{ text: r`$\frac12$`, ok: true, say: r`כן. ככל שהמספר גדול יותר, ההופכי קטן יותר.` }, { text: r`$\frac1{0.5}$`, say: r`$\frac1{0.5}=2$.` }] },
         explain: r`$\frac1f$ הכי קטנה כש־$f$ הכי גדולה: ב־$x=2$, שם $f=2$ ו־$\frac1f=\frac12$.`,
       },
-      done: r`המקסימום של $f$ הפך למינימום של $\dfrac1f$, **באותו $x$**: מ־$(2,2)$ ל־$\left(2,\frac12\right)$.`,
+      done: r`המקסימום של $f$ הפך למינימום של $\dfrac1f$, **באותו מקום**: מ־$(2,2)$ ל־$\left(2,\frac12\right)$.`,
     },
     {
       kind: 'choice', title: r`ליד האפס של $f$`,
