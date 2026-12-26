@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { Exercise } from '../../data/types';
 import { checkAnswer, parseAnswer, preview } from '../../lib/answers';
-import { getQuiz, onProgressChange, PASS_MARK, saveTest } from '../../lib/progress';
-import { percent } from '../../lib/quiz';
+import { getQuiz, onProgressChange, allowedMistakes, passMark, saveTest } from '../../lib/progress';
+import { percent, ruleText } from '../../lib/quiz';
 import MathText from '../MathText';
 import { KEYS, shown } from './ExerciseCard';
 import Figure from './Figure';
@@ -16,13 +16,15 @@ interface Props {
   scoreId: string;
   /** Called at each start, so a retry can draw other questions. */
   questions: () => Exercise[];
+  /** How many questions a test has, for the passing rule. */
+  count: number;
   intro: ReactNode;
   /** Shown under the score: what to review. */
   summary: (outcomes: Outcome[], passed: boolean) => ReactNode;
 }
 
 /** A test: one question at a time, no hints and no feedback until the end, then the score with full solutions. */
-export default function QuizRunner({ scoreId, questions, intro, summary }: Props) {
+export default function QuizRunner({ scoreId, questions, count, intro, summary }: Props) {
   const [items, setItems] = useState<Exercise[] | null>(null);
   const [outcomes, setOutcomes] = useState<Outcome[]>([]);
   const [best, setBest] = useState<number | null>(null);
@@ -48,7 +50,7 @@ export default function QuizRunner({ scoreId, questions, intro, summary }: Props
   if (!items) return (
     <div className="card quiz" ref={root}>
       {intro}
-      {best !== null && <p>הציון הטוב ביותר שלכם: <strong className="num">{best}</strong>{best >= PASS_MARK && ' (עובר)'}</p>}
+      {best !== null && <p>הציון הטוב ביותר שלכם: <strong className="num">{best}</strong>{best >= passMark(count) && ' (עובר)'}</p>}
       <button type="button" className="btn btn-primary" onClick={start}>{best === null ? 'התחלת המבחן' : 'מבחן חוזר'}</button>
     </div>
   );
@@ -62,11 +64,11 @@ export default function QuizRunner({ scoreId, questions, intro, summary }: Props
     </div>
   );
 
-  const right = outcomes.filter((o) => o.correct).length, score = percent(right, items.length), passed = score >= PASS_MARK;
+  const right = outcomes.filter((o) => o.correct).length, score = percent(right, items.length), passed = items.length - right <= allowedMistakes(items.length);
   return (
     <div className="card quiz" ref={root}>
       <h3 ref={head} tabIndex={-1}>הציון שלכם: <span className="num">{score}</span></h3>
-      <p>עניתם נכון על {right} מתוך {items.length}. {passed ? 'עברתם את המבחן.' : `ציון עובר הוא ${PASS_MARK}.`}{best !== null && best > score && <> הציון הטוב ביותר נשאר <span className="num">{best}</span>.</>}</p>
+      <p>עניתם נכון על {right} מתוך {items.length}. {passed ? 'עברתם את המבחן.' : ruleText(allowedMistakes(items.length))}{best !== null && best > score && <> הציון הטוב ביותר נשאר <span className="num">{best}</span>.</>}</p>
       {summary(outcomes, passed)}
       <button type="button" className={`btn${passed ? '' : ' btn-primary'}`} onClick={start}>מבחן חוזר</button>
       <h4 className="quiz-solutions">פתרונות מלאים</h4>

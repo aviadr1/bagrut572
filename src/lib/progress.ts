@@ -17,6 +17,10 @@ export type ExerciseStatus = 'new' | 'started' | 'wrong' | 'solved';
 /** Scores are percentages, 0 to 100. The key is a unit id (short test) or a lesson id (lesson test). */
 export interface QuizResult { best: number; last: number; tries: number; at: number }
 export const PASS_MARK = 80;
+/** One slip never fails a test of 3 questions or more. Longer tests allow a fifth of the questions. */
+export const allowedMistakes = (questions: number) => (questions < 3 ? 0 : Math.max(1, Math.floor(questions * (1 - PASS_MARK / 100) + 1e-9)));
+/** The lowest passing score, in percent, of a test with this many questions. */
+export const passMark = (questions: number) => (questions > 0 ? Math.round((100 * (questions - allowedMistakes(questions))) / questions) : PASS_MARK);
 /** lessons: marked as done now. read: first time each was marked, kept when unmarked. days: dates in Israel with any activity. */
 export interface Store { version: number; results: Results; lessons: Record<string, number>; read: Record<string, number>; quizzes: Record<string, QuizResult>; days: string[] }
 

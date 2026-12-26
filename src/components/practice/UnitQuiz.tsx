@@ -1,4 +1,6 @@
 import type { Exercise } from '../../data/types';
+import { allowedMistakes } from '../../lib/progress';
+import { ruleText } from '../../lib/quiz';
 import QuizRunner from './QuizRunner';
 
 /** The short test at the end of a unit page. */
@@ -6,8 +8,9 @@ export default function UnitQuiz({ unitId, exercises }: { unitId: string; exerci
   return (
     <QuizRunner
       scoreId={unitId}
+      count={exercises.length}
       questions={() => [...exercises].sort((a, b) => a.level - b.level)}
-      intro={<p>{exercises.length} שאלות קצרות בלי רמזים. הציון והפתרונות מופיעים בסוף, וציון עובר הוא 80.</p>}
+      intro={<p>{exercises.length} שאלות קצרות בלי רמזים. הציון והפתרונות מופיעים בסוף. {ruleText(allowedMistakes(exercises.length))}</p>}
       summary={(outcomes, passed) => {
         const missed = outcomes.filter((o) => !o.correct);
         if (!missed.length) return null;

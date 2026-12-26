@@ -224,4 +224,5 @@ C2 = sp.Circle(sp.Point(0, 0), sp.Point(12, 0), sp.Point(0, 12)); c.ok("T2", C2.
 S, *b = sq(H_e[float(al[0])]); c.close("Lt1", solid(S, *b), mt.sqrt(2) / 6 * mt.tan(al[0]), 1e-7)
 va, vb_ = .5, .8; p = mt.cos(vb_); A, B, C, S = O0, V(p * mt.cos(va), 0, 0), V(p * mt.cos(va), p * mt.sin(va), 0), mt.sin(vb_) * Z
 c.close("Lt2 SC", (S - C).norm(), 1); c.close("Lt2", vol(A, B, C, S), mt.cos(vb_)**2 * mt.sin(vb_) * mt.sin(2 * va) / 12)
+A, B, C, O = V(5, 12, 0), V(0, 0, 0), V(14, 0, 0), V(6, 4, 0); S = O + 4 * r3 * Z; c.ok("A5 figure", [(A - B).norm(), (B - C).norm(), (C - A).norm()] == [13, 14, 15] and all(near(pang(nrm(S, P, Q_), Z), 60) for P, Q_ in ((A, B), (B, C), (C, A))))
 c.done()

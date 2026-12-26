@@ -1,6 +1,6 @@
 import type { Exercise } from '../../data/types';
-import { PASS_MARK } from '../../lib/progress';
-import { byUnit, drawTest, percent } from '../../lib/quiz';
+import { allowedMistakes, PASS_MARK } from '../../lib/progress';
+import { byUnit, drawTest, percent, ruleText } from '../../lib/quiz';
 import QuizRunner from './QuizRunner';
 
 interface Props {
@@ -16,11 +16,13 @@ interface Props {
 export default function LessonTest({ lessonId, title, exercises, unitTitles = {} }: Props) {
   if (exercises.length === 0) return null;
   const name = (unit: string) => unitTitles[unit] ?? `חלק ${Number(unit.split('/')[2]?.match(/^\d+/)?.[0] ?? 1)}`;
+  const count = Math.min(8, exercises.length);
   return (
     <QuizRunner
       scoreId={lessonId}
+      count={count}
       questions={() => drawTest(exercises)}
-      intro={<p>{Math.min(8, exercises.length)} שאלות מכל חלקי השיעור „{title}”, מהקל לקשה, בלי רמזים. בכל פעם נבחרות שאלות אחרות. ציון עובר הוא {PASS_MARK}.</p>}
+      intro={<p>{count} שאלות מכל חלקי השיעור „{title}”, מהקל לקשה, בלי רמזים. בכל פעם נבחרות שאלות אחרות. {ruleText(allowedMistakes(count))}</p>}
       summary={(outcomes) => {
         const units = byUnit(outcomes.map((o) => o.exercise), outcomes.map((o) => o.correct));
         const weak = units.filter((u) => percent(u.right, u.total) < PASS_MARK);

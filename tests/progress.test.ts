@@ -98,4 +98,8 @@ describe('progress', () => {
     expect(P.importProgress(JSON.stringify({ ...JSON.parse(file), guided: { 'a/b/02-d': { at: -1 }, x: 3 } }))).toBe(true);
     expect(getGuided('a/b/02-d')).toEqual({ at: 0 });
   });
+  it('lets one slip pass in a short test', () => {
+    expect([1, 2, 3, 4, 5, 8, 10].map(P.allowedMistakes)).toEqual([0, 0, 1, 1, 1, 1, 2]);
+    expect([0, 1, 2, 3, 4, 5, 8, 10].map(P.passMark)).toEqual([80, 100, 100, 67, 75, 80, 88, 80]);
+  });
 });
