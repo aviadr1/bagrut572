@@ -69,7 +69,7 @@ export default guided({
         sub: { ask: r`למה שווה $(-10i)(-2i)$?`, options: [{ text: '$-20$', ok: true, say: r`$20i^2=-20$.` }, { text: '$20$', say: r`$20i^2$, והריבוע של $i$ הוא $-1$.` }] },
         explain: r`$33-22i-30i-20=13-52i$, ואחרי חילוק ב־$13$: $\ 1-4i$.`,
       },
-      done: r`בדיקה מהירה: $(1-4i)(3+2i)=3+2i-12i+8=11-10i$. חזרנו למונה.`,
+      done: r`בדיקה מהירה:$$\begin{aligned}(1-4i)(3+2i)&=3+2i-12i+8\\&=11-10i\end{aligned}$$ חזרנו למונה.`,
     },
     {
       kind: 'manipulate', title: 'חילוק ב־i', text: r`כפל ב־$i$ הוא רבע סיבוב נגד כיוון השעון. $z=1+3i$. גררו את $p$ אל $\dfrac{z}{i}$.`,
@@ -90,7 +90,7 @@ export default guided({
       help: {
         nudge: r`לאיזה צד מסתובבים כדי **לבטל** כפל ב־$i$?`,
         sub: { ask: r`למה שווה $\dfrac1i$?`, options: [{ text: '$-i$', ok: true, say: r`כי $i\cdot(-i)=-i^2=1$.` }, { text: '$i$', say: r`$i\cdot i=-1$, ולא $1$. לכן $i$ אינו ההופכי של עצמו.` }] },
-        explain: r`$\dfrac{1+3i}{i}=-i(1+3i)=-i-3i^2=3-i$: רבע סיבוב עם כיוון השעון.`,
+        explain: r`$$\begin{aligned}\dfrac{1+3i}{i}&=-i(1+3i)\\&=-i-3i^2\\&=3-i\end{aligned}$$ רבע סיבוב עם כיוון השעון.`,
       },
       done: r`לחלק ב־$i$ זה לכפול ב־$-i$. אין צורך בכל התהליך של הצמוד.`,
     },
