@@ -168,4 +168,29 @@ same(from_sum(3, 8), 16, 7, 'c 3'); same(x**2 + 9 * y**2 - 36, 36, 4, 'k 1/3')
 e = el(100, 64); cnt = {r_: len(common(e, (x - 6)**2 + y**2 - r_**2)) for r_ in (2, 3, 4, 7, 9, 15, 16, 17, 18)}; assert list(cnt.values()) == [0, 0, 1, 2, 2, 2, 1, 0, 0], cnt
 assert set(common(e, (x - 6)**2 + y**2 - 49)) == {(5, 4 * sqrt(3)), (5, -4 * sqrt(3))}; eq(sqrt(R(11**2 + 48)), 13, 'PF1')
 assert {q_[0] for q_ in common(e, y**2 - 24 * x)} == {R(5, 2)}; eq(focus(24), 6, 'f'); eq(R(12 * 8, 2), 48, 'S'); on((6, R(32, 5)), e, 'above focus')
+# === 04-hyperbola
+def hy(a2, b2): return x**2 / R(a2) - y**2 / R(b2) - 1
+def gap(P, c_): return simplify(Abs(sqrt((P[0] + c_)**2 + R(P[1])**2) - sqrt((P[0] - c_)**2 + R(P[1])**2)))
+def same_h(e, a2, b2, what): assert simplify(e / (hy(a2, b2) * e.subs({x: 0, y: 0}) / -1)) == 1, what
+# 01-definition (from_sum squares twice, so it also holds for a constant difference)
+eq(gap((8, 12), 8), 8, 'gap'); eq(gap((4, 0), 8), 8, 'vertex'); same_h(from_sum(8, 8), 16, 48, '48'); eq(gap((5, 0), 13), 10, 'a'); eq(gap((10, 0), 13), 20, 'w'); same_h(from_sum(13, 10), 25, 144, '144')
+eq(6 + 14, 20, 'left'); assert 9 - 7 <= 6
+for d2_, ok in ((18, True), (6, False)): assert (12 + d2_ >= 20 and abs(12 - d2_) == 6) == ok
+# 02-canonical-equation
+eq(solve(R(1, 25) - k**2 / 16, k), [-R(4, 5), R(4, 5)], 'k'); assert all((R(1, 25) - R(i, 10)**2 / 16 > 0) == (i < 8) for i in range(21))
+on((13, R(48, 5)), hy(25, 16), 'P'); eq(R(52, 5) - R(48, 5), R(4, 5), 'gap'); same_h(9 * x**2 - 16 * y**2 - 576, 64, 36, 'tidy'); same_h(from_sum(10, 16), 64, 36, 'c 10'); assert abs(28**.5 - 5.2915) < 1e-4
+for a2, b2, s_ in ((4, 36, 3), (36, 4, R(1, 3)), (49, 49, 1), (100, 25, R(1, 2)), (49, 9, R(3, 7))): eq(simplify((x**2 / R(a2) - (s_ * x)**2 / b2)), 0, 'asymptote')
+d1 = R(3, 2) * x + 4; eq(expand(d1**2 - (d1 - 8)**2), 24 * x, 'd1'); eq(expand(d1**2 - (x + 6)**2 - y**2), expand(R(5, 4) * x**2 - y**2 - 20), 'derived'); same_h(R(5, 4) * x**2 - y**2 - 20, 16, 20, 'e'); same_h(from_sum(6, 8), 16, 20, 'c')
+same_h(from_sum(sqrt(58), 14), 49, 9, 'find')
+# 03-find-equation
+on((5, 8), hy(9, 36), 'T'); same_h(from_sum(15, 24), 144, 81, 'c 15'); eq(R(9, 12), R(3, 4), 'slope'); on((5, 4), hy(9, 9), 'P'); assert abs(float(sqrt(16 / R(34, 9))) - 2.0580) < 1e-3
+eq(gap((12, 7), 12), 18, '2a'); same_h(from_sum(12, 18), 81, 63, 'e'); on((12, 7), hy(81, 63), 'P'); on((6, 2), hy(27, 12), 'P'); eq(R(12, 27), R(4, 9), 'ratio'); eq(4 / R(2, 3), 6, 'w'); eq(solve(2 * t - 64, t), [32], 'a2')
+# 04-combined
+h4 = 4 * x**2 - y**2 - 36; same_h(h4, 9, 36, 'h')
+for i in range(-8, 9):
+    n_ = len(common(h4, y - R(i, 2) * x - 6)); assert n_ == (1 if abs(i) == 4 else 2 if abs(i) < 4 or abs(i) == 5 else 0), (i, n_)
+eq(common(h4, y - 2 * x - 6), [(-3, 0)], 'one'); same_h(from_sum(6, 6), 9, 27, 'c 6'); eq(focus(24), 6, 'f'); assert abs(2 * 18**.5 - 8.485) < 1e-3
+assert set(common(hy(9, 27), y**2 - 24 * x)) == {(9, 6 * sqrt(6)), (9, -6 * sqrt(6))}; eq(expand(9 * hy(9, 27).subs(y**2, 24 * x)), x**2 - 8 * x - 9, 'q')
+eq(sqrt(R(15**2 + 216)), 21, 'PF1'); eq(sqrt(R(3**2 + 216)), 15, 'PF2'); same_h(from_sum(13, 10), 25, 144, 'e'); eq(R(676 - 100, 4), 144, 'S'); eq(R(776, 4), 194, 'w')
+P = common(hy(25, 144), x**2 + y**2 - 169); assert all(simplify(13 * Abs(q_[1])) == 144 for q_ in P) and len(P) == 4
 print('ok')
