@@ -6,6 +6,7 @@ import { TOPICS, type TopicId } from '../data/curriculum';
 import { bagrutForTopic } from '../lib/bagrut-links';
 import { othersForTopic } from '../data/exam-questions-other';
 import { unitInfo } from '../lib/unit-info';
+import { unitTime } from '../lib/unit-time';
 import { unitsOf } from '../lib/units';
 
 const allLessons = await getCollection('lessons');
@@ -19,11 +20,11 @@ for (const topic of TOPICS) {
       catalog.push({
         id: unit.id,
         title: unit.data.title,
-        minutes: unit.data.minutes,
         lessonId,
         lessonTitle,
         topicId: topic.id,
         quiz: unitInfo(unit).quiz,
+        ...(await unitTime(unit.id, unit.data.minutes)),
       });
     }
   }
@@ -52,12 +53,12 @@ const bagrutByTopic = Object.fromEntries(
 ---
 <Base
   title="תוכנית לימוד"
-  description="בניית תוכנית לימוד יומית לבגרות 572 לפי הימים שנותרו ו־3 נושאי היעד, ומצב מורה ליצירת קישור משימה לשיתוף ללא הרשמה."
+  description="בניית תוכנית לימוד יומית לבגרות 572 לפי הימים שנותרו, הזמן שיש לכם ביום ו־3 נושאי היעד, ומצב מורה ליצירת קישור משימה לשיתוף ללא הרשמה."
   crumbs={[]}
 >
   <h1>תוכנית לימוד</h1>
   <p class="page-intro">
-    בונים לוח עבודה יומי לפי התאריך ו־3 הנושאים שלכם לבחינה, או מרכיבים משימת לימוד בקישור אחד לשיתוף עם תלמידים ושותפים ללמידה.
+    בונים לוח עבודה יומי לפי התאריך, הזמן שיש לכם ביום ו־3 הנושאים שלכם לבחינה, או מרכיבים משימת לימוד בקישור אחד לשיתוף עם תלמידים ושותפים ללמידה.
   </p>
   <StudyPlan client:load catalog={catalog} bagrutByTopic={bagrutByTopic} />
   <noscript>

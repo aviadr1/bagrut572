@@ -2,18 +2,22 @@ import { useEffect, useMemo, useState } from 'react';
 import { TOPICS, type TopicId } from '../../data/curriculum';
 import { getGuidedAll, getLessonsDone, onProgressChange } from '../../lib/progress';
 import { stateOf } from '../../lib/unit-state';
+import type { UnitTime } from '../../lib/unit-time';
 import './StudyPlan.css';
 
-export interface CatalogUnit {
+/** The times are the estimate of src/lib/unit-time.ts. */
+export interface CatalogUnit extends UnitTime {
   id: string;
   title: string;
-  minutes: number;
   lessonId: string;
   lessonTitle: string;
   topicId: TopicId;
   /** Number of questions in the short test, 0 if there is none. */
   quiz: number;
 }
+
+/** A unit with the minutes the plan gives it: the core or everything. */
+export type PlanUnit = CatalogUnit & { minutes: number };
 
 export interface BagrutItem {
   id: string;
@@ -40,6 +44,8 @@ export interface SavedPlan {
   topics: TopicId[];
   includeSequencesBg: boolean;
   showAllUnits: boolean;
+  /** How long the student can work in a day. */
+  minutesPerDay: number;
   checked: Record<string, true>;
 }
 
@@ -52,19 +58,37 @@ interface AssignmentPayload {
 interface PlanDay {
   dayNumber: number;
   dateLabel: string;
-  units: CatalogUnit[];
+  units: PlanUnit[];
   bagrut: BagrutItem | null;
   totalMinutes: number;
 }
 
 const PLAN_STORAGE_KEY = 'bagrut572:plan:v1';
 const DAY_PRESETS = [3, 7, 14, 30] as const;
+const MINUTES_PRESETS = [30, 60, 90, 120, 180, 240] as const;
+/** Nobody is told to study more than this in a day. */
+const MAX_MINUTES_PER_DAY = 480;
 const CHAPTER_A_TOPICS: TopicId[] = ['analytic', 'vectors', 'space', 'complex', 'complex-sequences'];
 const CHAPTER_B_TOPICS: TopicId[] = ['exp-log', 'growth'];
 const EXAM_TOPIC_SET = new Set<TopicId>([...CHAPTER_A_TOPICS, ...CHAPTER_B_TOPICS]);
 
 /** The order of the steps on a unit page (UnitView.astro). */
 const UNIT_PATH = 'כל יחידה נפתחת בהסבר. אחריו סרטון, פתרון משותף, תרגול ומבחן קצר, לפי מה שיש ביחידה. יחידה מסומנת כאן לבד אחרי שעוברים את המבחן הקצר.';
+
+const TIME_NOTE = 'הזמן הוא הערכה. המספר הנמוך הוא להסבר, לתרגילים הראשונים ולמבחן הקצר, והגבוה כולל גם את הסרטון, הפתרון המשותף וכל התרגול.';
+
+/** The time of whole units, from the core to everything. */
+function timeOf(units: CatalogUnit[], triage = false): string {
+  const extra = triage ? 1 : 0;
+  const core = units.reduce((s, u) => s + u.core, extra), full = units.reduce((s, u) => s + u.full, extra);
+  return core === full ? `כ־${core} דקות` : `${core} עד ${full} דקות`;
+}
+
+/** What the core of a unit is, in the words of the unit page. */
+function coreOf(u: CatalogUnit): string {
+  const practice = u.coreExercises === 0 ? '' : u.coreExercises === u.exercises ? 'כל התרגול' : u.coreExercises === 1 ? 'התרגיל הראשון' : `${u.coreExercises} התרגילים הראשונים`;
+  return ['ההסבר', practice, u.quiz > 0 ? 'המבחן הקצר' : ''].filter(Boolean).join(', ');
+}
 
 /** A full question gets a third of the 2.5 hours of the exam. */
 const EXAM_QUESTION_MINUTES = 50;
@@ -109,6 +133,7 @@ const DEFAULT_PLAN: SavedPlan = {
   topics: [],
   includeSequencesBg: true,
   showAllUnits: false,
+  minutesPerDay: 60,
   checked: {},
 };
 
@@ -181,13 +206,14 @@ export function parseSavedPlan(raw: string | null, today: string): SavedPlan {
       : DEFAULT_PLAN.topics;
     const includeSequencesBg = typeof parsed.includeSequencesBg === 'boolean' ? parsed.includeSequencesBg : true;
     const showAllUnits = typeof parsed.showAllUnits === 'boolean' ? parsed.showAllUnits : false;
+    const minutesPerDay = MINUTES_PRESETS.find((m) => m === parsed.minutesPerDay) ?? DEFAULT_PLAN.minutesPerDay;
     const checked: Record<string, true> = {};
     if (parsed.checked && typeof parsed.checked === 'object') {
       for (const [k, v] of Object.entries(parsed.checked)) {
         if (v === true) checked[k] = true;
       }
     }
-    return { days, examDate, startDate, settled, topics, includeSequencesBg, showAllUnits, checked };
+    return { days, examDate, startDate, settled, topics, includeSequencesBg, showAllUnits, minutesPerDay, checked };
   } catch {
     return fresh;
   }
@@ -248,75 +274,57 @@ function parseAssignmentFromUrl(validIds: Set<string>): AssignmentPayload | null
   return null;
 }
 
-/** Pick a balanced subset of units when days are very short so daily blocks stay ~20-30 min. */
-export function selectUnitsForBudget(allUnits: CatalogUnit[], days: number, showAll: boolean): { units: CatalogUnit[]; trimmed: boolean } {
-  const targetMaxMinutes = Math.max(30, days * 32);
-  const totalMinutes = allUnits.reduce((sum, u) => sum + u.minutes, 0);
-  if (showAll || totalMinutes <= targetMaxMinutes) {
-    return { units: allUnits, trimmed: false };
-  }
-
-  // Group by lesson, pick the opening unit together with the closing (combined/bagrut) unit of as many lessons as fit, then fill evenly.
-  const byLesson = new Map<string, CatalogUnit[]>();
-  for (const u of allUnits) {
-    const arr = byLesson.get(u.lessonId) ?? [];
-    arr.push(u);
-    byLesson.set(u.lessonId, arr);
-  }
-
-  const picked = new Set<string>();
-  let usedMinutes = 0;
-
-  // All or nothing: a closing unit leans on the opening one, so it never comes alone.
-  const tryAdd = (...units: CatalogUnit[]) => {
-    const fresh = units.filter((u) => !picked.has(u.id));
-    const minutes = fresh.reduce((sum, u) => sum + u.minutes, 0);
-    if (usedMinutes + minutes > targetMaxMinutes && picked.size >= days) return;
-    for (const u of fresh) picked.add(u.id);
-    usedMinutes += minutes;
-  };
-
+/** The most important units that fit in the time. The minutes of a unit are its core. */
+export function selectUnitsForBudget(allUnits: PlanUnit[], budget: number): PlanUnit[] {
+  const byLesson = new Map<string, PlanUnit[]>();
+  for (const u of allUnits) byLesson.set(u.lessonId, [...(byLesson.get(u.lessonId) ?? []), u]);
   // The first lesson of every topic, then the second of every topic, so a short plan does not end inside the first topic.
-  const byTopic = new Map<TopicId, CatalogUnit[][]>();
-  for (const list of byLesson.values()) {
-    byTopic.set(list[0].topicId, [...(byTopic.get(list[0].topicId) ?? []), list]);
-  }
+  const byTopic = new Map<TopicId, PlanUnit[][]>();
+  for (const list of byLesson.values()) byTopic.set(list[0].topicId, [...(byTopic.get(list[0].topicId) ?? []), list]);
   const topicLessons = [...byTopic.values()];
   const rounds = Math.max(0, ...topicLessons.map((l) => l.length));
 
-  // Pass 1: opening + closing unit of each lesson
+  const picked = new Set<string>();
+  let used = 0;
+  const tryAdd = (u: PlanUnit) => {
+    if (picked.has(u.id) || (used + u.minutes > budget && picked.size > 0)) return;
+    picked.add(u.id);
+    used += u.minutes;
+  };
+  // Pass 1: the opening unit of a lesson in every topic, then the closing ones. A closing unit leans on the opening one, so it never comes alone.
+  for (let round = 0; round < rounds; round++) {
+    const lessons = topicLessons.flatMap((l) => (l[round] ? [l[round]] : []));
+    for (const list of lessons) tryAdd(list[0]);
+    for (const list of lessons) if (picked.has(list[0].id)) tryAdd(list[list.length - 1]);
+  }
+  // Pass 2: the units between them, again a lesson of every topic at a time.
   for (let round = 0; round < rounds; round++) {
     for (const lessons of topicLessons) {
       const list = lessons[round];
-      if (list) tryAdd(list[0], list[list.length - 1]);
+      if (list && picked.has(list[0].id)) list.forEach(tryAdd);
     }
   }
-  // Pass 2: remaining units in order until budget reached, only in lessons that were already opened
-  for (const u of allUnits) {
-    if (usedMinutes >= targetMaxMinutes) break;
-    const opening = byLesson.get(u.lessonId)![0];
-    if (u === opening || picked.has(opening.id)) tryAdd(u);
-  }
-
-  const ordered = allUnits.filter((u) => picked.has(u.id));
-  return { units: ordered, trimmed: ordered.length < allUnits.length };
+  return allUnits.filter((u) => picked.has(u.id));
 }
+
+/** The last days get no new units, only a real question: one day in a week, two in two weeks. */
+const daysForUnits = (days: number) => Math.max(1, days - Math.max(1, Math.floor(days / 7)));
 
 /** The place of a question in the 572 exam. Papers with another numbering count by topic. */
 const examSlot = (q: BagrutItem, topic: TopicId): string =>
   String(q.exam === '572' || q.exam === '582' ? q.n : (TOPIC_QUESTIONS[topic]?.[0] ?? topic));
 
 export function buildSchedule(
-  units: CatalogUnit[],
+  units: PlanUnit[],
   days: number,
   selectedTopics: TopicId[],
   bagrutByTopic: Record<TopicId, BagrutItem[]>,
   startDate = '',
   settled: string[] = [],
+  minutesPerDay = Infinity,
 ): PlanDay[] {
   const safeDays = Math.max(1, Math.min(90, days));
-  // The last days get no new units, only a real question: one day in a week, two in two weeks.
-  const lastUnitDay = Math.max(0, safeDays - 1 - Math.max(1, Math.floor(safeDays / 7)));
+  const lastUnitDay = daysForUnits(safeDays) - 1;
   const queue = [...units];
 
   const usedBagrut = new Set<string>(settled.filter((k) => k.startsWith('bagrut:')).map((k) => k.slice('bagrut:'.length)));
@@ -349,20 +357,26 @@ export function buildSchedule(
   for (let d = 0; d < safeDays; d++) {
     // While there are new units, a question comes as soon as its topic is finished, but not on two days in a row.
     const isReviewDay = queue.length === 0 || d > lastUnitDay || (safeDays >= 4 && d - lastQuestionDay >= 2);
-    let bagrut = isReviewDay && safeDays > 1 ? pickBagrut() : null;
+    const remaining = queue.reduce((s, u) => s + u.minutes, 0);
+    // The last day for units takes all that is left, so a question joins it only if both fit.
+    const noRoom = d === lastUnitDay && queue.length > 0 && remaining + EXAM_QUESTION_MINUTES > minutesPerDay;
+    let bagrut = isReviewDay && safeDays > 1 && !noRoom ? pickBagrut() : null;
     if (bagrut) lastQuestionDay = d;
 
     // An even share of what is left, with the time of the questions that will join the units on the way.
     // The topic that ends the queue is asked about only after the units.
-    const remaining = queue.reduce((s, u) => s + u.minutes, 0);
-    const daysForUnits = Math.max(1, lastUnitDay - d + 1);
+    const unitDaysLeft = Math.max(1, lastUnitDay - d + 1);
     const endTopic = queue.at(-1)?.topicId;
     const onTheWay = safeDays >= 4 ? new Set(nextInTurn().filter((c) => c.topic !== endTopic).map((c) => c.slot)).size : 0;
-    const share = (remaining + (onTheWay + (bagrut ? 1 : 0)) * EXAM_QUESTION_MINUTES) / daysForUnits;
+    const share = (remaining + (onTheWay + (bagrut ? 1 : 0)) * EXAM_QUESTION_MINUTES) / unitDaysLeft;
     const target = bagrut ? share - EXAM_QUESTION_MINUTES : Math.max(20, share);
-    const dayUnits: CatalogUnit[] = [];
+    const dayUnits: PlanUnit[] = [];
     let unitMinutes = 0;
-    while (queue.length > 0 && (d >= lastUnitDay || dayUnits.length === 0 || unitMinutes + queue[0].minutes / 2 <= target)) {
+    const room = minutesPerDay - (bagrut ? EXAM_QUESTION_MINUTES : 0);
+    /** A unit longer than a whole day still gets a day of its own. */
+    const nextFits = () =>
+      dayUnits.length === 0 ? !bagrut || queue[0].minutes <= room : unitMinutes + queue[0].minutes <= room && unitMinutes + queue[0].minutes / 2 <= target;
+    while (queue.length > 0 && (d >= lastUnitDay || nextFits())) {
       const u = queue.shift()!;
       dayUnits.push(u);
       unitMinutes += u.minutes;
@@ -379,6 +393,45 @@ export function buildSchedule(
   }
 
   return result;
+}
+
+export interface StudySchedule {
+  schedule: PlanDay[];
+  units: PlanUnit[];
+  /** all: every unit with all its practice. core: every unit, the core only. part: the time is too short even for that. */
+  mode: 'all' | 'core' | 'part';
+  /** Minutes a day that would be enough for the core of every unit, and for everything. 0 if even 8 hours are not. */
+  coreNeeds: number;
+  allNeeds: number;
+}
+
+/** Divides the units so that no day is longer than the student has, and says what had to be left out for that. */
+export function planStudy(
+  units: CatalogUnit[],
+  { days, minutesPerDay, showAllUnits, topics, startDate = '', settled = [] }: Pick<SavedPlan, 'days' | 'minutesPerDay' | 'showAllUnits' | 'topics'> & Partial<SavedPlan>,
+  bagrutByTopic: Record<TopicId, BagrutItem[]>,
+): StudySchedule {
+  const all = units.map((u): PlanUnit => ({ ...u, minutes: u.full }));
+  const core = units.map((u): PlanUnit => ({ ...u, minutes: u.core }));
+  const build = (list: PlanUnit[], limit: number) => buildSchedule(list, days, topics, bagrutByTopic, startDate, settled, limit);
+  // One task that is longer than a day cannot be helped. Two together can.
+  const fits = (plan: PlanDay[], limit: number) => plan.every((d) => d.totalMinutes <= limit || d.units.length + (d.bagrut ? 1 : 0) <= 1);
+  const needs = (list: PlanUnit[]) => {
+    const least = list.reduce((s, u) => s + u.minutes, 0) / daysForUnits(days);
+    for (let m = Math.max(minutesPerDay, Math.floor(least / 10) * 10); m <= MAX_MINUTES_PER_DAY; m += 10) if (fits(build(list, m), m)) return m;
+    return 0;
+  };
+  const allNeeds = needs(all), coreNeeds = needs(core);
+  const result = (list: PlanUnit[], mode: StudySchedule['mode'], schedule = build(list, minutesPerDay)) => ({ schedule, units: list, mode, coreNeeds, allNeeds });
+  if (allNeeds === minutesPerDay) return result(all, 'all');
+  if (coreNeeds === minutesPerDay || showAllUnits) return result(core, 'core');
+
+  // Units do not fill the days exactly, so less is chosen until every day keeps to the limit.
+  for (let budget = daysForUnits(days) * minutesPerDay; ; budget *= 0.97) {
+    const chosen = selectUnitsForBudget(core, budget);
+    const schedule = build(chosen, minutesPerDay);
+    if (chosen.length <= 1 || fits(schedule, minutesPerDay)) return result(chosen, 'part', schedule);
+  }
 }
 
 /** Units finished by the rule of the unit pages: learned, and the short test passed. Reading the explanation is only the first step. */
@@ -473,15 +526,11 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
     return allPlanUnits.filter((u) => !settled.has(u.id));
   }, [allPlanUnits, plan.settled]);
 
-  const { units: scheduledUnits, trimmed } = useMemo(
-    () => selectUnitsForBudget(openPlanUnits, plan.days, plan.showAllUnits),
-    [openPlanUnits, plan.days, plan.showAllUnits],
+  const { schedule, units: scheduledUnits, mode, coreNeeds, allNeeds } = useMemo(
+    () => planStudy(openPlanUnits, plan, bagrutByTopic),
+    [openPlanUnits, plan.days, plan.minutesPerDay, plan.showAllUnits, plan.topics, bagrutByTopic, plan.startDate, plan.settled],
   );
-
-  const schedule = useMemo(
-    () => buildSchedule(scheduledUnits, plan.days, plan.topics, bagrutByTopic, plan.startDate, plan.settled),
-    [scheduledUnits, plan.days, plan.topics, bagrutByTopic, plan.startDate, plan.settled],
-  );
+  const longDays = schedule.filter((d) => d.totalMinutes > plan.minutesPerDay).length;
 
   const status = planStatus(plan, today);
   const isDone = (key: string) => Boolean(plan.checked[key]) || lessonsDone.has(key);
@@ -619,8 +668,8 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
     return groups;
   }, [catalog, search, topicFilter]);
 
-  const assignMinutes = useMemo(
-    () => assignUnits.reduce((sum, id) => sum + (catalogMap.get(id)?.minutes ?? 0), 0) + (assignTriage ? 1 : 0),
+  const assignTime = useMemo(
+    () => timeOf(assignUnits.flatMap((id) => catalogMap.get(id) ?? []), assignTriage),
     [assignUnits, assignTriage, catalogMap],
   );
 
@@ -637,10 +686,10 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
   const whatsappUrl = useMemo(() => {
     if (!shareUrl) return '';
     const heading = assignTitle.trim() ? `משימת לימוד לשאלון 572: ${assignTitle.trim()}` : 'משימת לימוד לשאלון 572';
-    const meta = `${assignUnits.length} יחידות${assignTriage ? ' + אימון זיהוי טכניקות (60 שניות)' : ''} · כ־${assignMinutes} דקות`;
+    const meta = `${assignUnits.length} יחידות${assignTriage ? ' + אימון זיהוי טכניקות (60 שניות)' : ''} · ${assignTime}`;
     const text = `${heading}\n${meta}\n${shareUrl}`;
     return `https://wa.me/?text=${encodeURIComponent(text)}`;
-  }, [shareUrl, assignTitle, assignUnits.length, assignTriage, assignMinutes]);
+  }, [shareUrl, assignTitle, assignUnits.length, assignTriage, assignTime]);
 
   const copyShareUrl = async () => {
     if (!shareUrl) return;
@@ -666,7 +715,6 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
     const resolvedUnits = activeAssignment.units
       .map((id) => catalogMap.get(id))
       .filter((u): u is CatalogUnit => Boolean(u));
-    const totalMinutes = resolvedUnits.reduce((s, u) => s + u.minutes, 0) + (activeAssignment.triage ? 1 : 0);
     const doneCount = resolvedUnits.filter((u) => lessonsDone.has(u.id)).length;
     const pct = resolvedUnits.length > 0 ? Math.round((doneCount / resolvedUnits.length) * 100) : 0;
 
@@ -675,11 +723,11 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
         <section className="sp-assign-view" aria-label="משימת לימוד">
           <div className="sp-assign-hero">
             <span className="sp-assign-kicker">
-              משימת לימוד · <span className="num">{resolvedUnits.length}</span> יחידות · כ־<span className="num">{totalMinutes}</span> דקות
+              משימת לימוד · <span className="num">{resolvedUnits.length}</span> יחידות · {timeOf(resolvedUnits, activeAssignment.triage)}
             </span>
             <h2>{activeAssignment.title || 'משימת לימוד ממוקדת'}</h2>
             <p className="muted">
-              השלימו את היחידות לפי הסדר. {UNIT_PATH}
+              השלימו את היחידות לפי הסדר. {UNIT_PATH} {TIME_NOTE}
             </p>
             {resolvedUnits.length > 0 && (
               <div>
@@ -715,7 +763,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                         <span>·</span>
                         <span>{u.lessonTitle}</span>
                         <span>·</span>
-                        <span className="num">כ־{u.minutes} דק&apos;</span>
+                        <span>{timeOf([u])}</span>
                         {done && <span className="sp-site-done">הושלם</span>}
                       </div>
                     </div>
@@ -810,6 +858,12 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                       <span>{u.lessonTitle}</span>
                       {doneOnSite && <span className="sp-site-done">הושלם באתר</span>}
                     </div>
+                    {mode !== 'all' && (
+                      <div className="sp-item-sub">
+                        <span>הליבה: {coreOf(u)}.</span>
+                        {u.full - u.core >= 5 && <span>תוספת: עוד כ־<span className="num">{u.full - u.core}</span> דק&apos;</span>}
+                      </div>
+                    )}
                   </div>
                   <span className="sp-item-mins num">{u.minutes} דק&apos;</span>
                 </li>
@@ -929,10 +983,33 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
             </div>
           </section>
 
+          {/* Time per day */}
+          <section className="sp-step">
+            <div className="sp-step-head">
+              <h2>שלב 2: כמה זמן יש לכם ביום?</h2>
+            </div>
+            <div className="sp-presets" role="group" aria-label="זמן לימוד ביום">
+              {MINUTES_PRESETS.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  className="chip"
+                  aria-pressed={plan.minutesPerDay === m}
+                  onClick={() => changeContent((p) => ({ ...p, minutesPerDay: m }))}
+                >
+                  {m === 60 ? 'שעה' : m === 90 ? 'שעה וחצי' : m === 120 ? 'שעתיים' : m > 120 ? <><span className="num">{m / 60}</span> שעות</> : <><span className="num">{m}</span> דקות</>}
+                </button>
+              ))}
+            </div>
+            <p className="muted sp-time-note">
+              הזמן של כל יחידה הוא הערכה לכל היחידה: הסבר, סרטון, פתרון משותף, תרגול ומבחן קצר. שאלת בגרות מלאה היא כ־<span className="num">{EXAM_QUESTION_MINUTES}</span> דקות.
+            </p>
+          </section>
+
           {/* Step B: Pick 3 target topics */}
           <section className="sp-step">
             <div className="sp-step-head">
-              <h2>שלב 2: בחרו 3 נושאי יעד לבחינה</h2>
+              <h2>שלב 3: בחרו 3 נושאי יעד לבחינה</h2>
               <span className="sp-step-meta">
                 נבחרו <strong className="num">{plan.topics.length}</strong> מתוך <span className="num">3</span>
               </span>
@@ -1051,30 +1128,47 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                   <div className="sp-progress-track" role="progressbar" aria-valuenow={planTotals.pct} aria-valuemin={0} aria-valuemax={100}>
                     <div className="sp-progress-fill" style={{ width: `${planTotals.pct}%` }} />
                   </div>
-                  {trimmed && (
-                    <p className="muted" style={{ margin: '.45rem 0 0', fontSize: '.9rem' }}>
-                      בגלל טווח הזמן הקצר נבחרו <span className="num">{scheduledUnits.length}</span> יחידות ליבה מתוך{' '}
-                      <span className="num">{allPlanUnits.length}</span> כדי לשמור על עומס יומי מאוזן.{' '}
-                      <button
-                        type="button"
-                        className="sp-link-btn"
-                        onClick={() => changeContent((p) => ({ ...p, showAllUnits: true }))}
-                      >
-                        הצגת כל היחידות
-                      </button>
-                    </p>
-                  )}
-                  {plan.showAllUnits && allPlanUnits.length > plan.days * 5 && (
-                    <p className="muted" style={{ margin: '.45rem 0 0', fontSize: '.9rem' }}>
-                      מוצגות כל <span className="num">{allPlanUnits.length}</span> היחידות.{' '}
-                      <button
-                        type="button"
-                        className="sp-link-btn"
-                        onClick={() => changeContent((p) => ({ ...p, showAllUnits: false }))}
-                      >
-                        חזרה למסלול ממוקד
-                      </button>
-                    </p>
+                  {openPlanUnits.length > 0 && (
+                    <div className="sp-fit">
+                      {mode === 'all' ? (
+                        <p>יש מספיק זמן לכל היחידות, עם כל התרגול.</p>
+                      ) : mode === 'core' && coreNeeds === plan.minutesPerDay ? (
+                        <p>
+                          <strong>כל היחידות נכנסות, אבל לא כל התרגול.</strong> לכל יחידה קבענו ליבה, וזה הזמן שמופיע כאן. כל השאר, כולל הסרטון והפתרון המשותף, הוא תוספת אם נשאר לכם זמן.{' '}
+                          {allNeeds > 0
+                            ? <>כדי להספיק גם את התוספות צריך כ־<span className="num">{allNeeds}</span> דקות ביום.</>
+                            : 'גם 8 שעות ביום לא יספיקו לכל התוספות.'}
+                        </p>
+                      ) : (
+                        <p>
+                          <strong>הזמן שקבעתם לא מספיק לכל החומר.</strong>{' '}
+                          {mode === 'part' ? (
+                            <>
+                              בחרנו <span className="num">{scheduledUnits.length}</span> יחידות מתוך <span className="num">{openPlanUnits.length}</span>: קודם יחידות הפתיחה והסיכום של השיעורים, מכל נושא בתורו. בכל יחידה קבענו ליבה. כל השאר, כולל הסרטון והפתרון המשותף, הוא תוספת.
+                            </>
+                          ) : (
+                            <>
+                              מוצגות כל <span className="num">{openPlanUnits.length}</span> היחידות, ולכן הימים ארוכים ממה שקבעתם.
+                            </>
+                          )}{' '}
+                          {coreNeeds > 0
+                            ? <>כדי להספיק את הליבה של כל היחידות צריך כ־<span className="num">{coreNeeds}</span> דקות ביום.</>
+                            : 'גם 8 שעות ביום לא יספיקו לליבה של כל היחידות.'}{' '}
+                          <button
+                            type="button"
+                            className="sp-link-btn"
+                            onClick={() => changeContent((p) => ({ ...p, showAllUnits: !p.showAllUnits }))}
+                          >
+                            {mode === 'part' ? 'הצגת כל היחידות' : 'חזרה ליחידות שנכנסות בזמן'}
+                          </button>
+                        </p>
+                      )}
+                      {longDays > 0 && !(mode === 'core' && coreNeeds !== plan.minutesPerDay) && (
+                        <p>
+                          {longDays === 1 ? 'יום אחד ארוך' : <><span className="num">{longDays}</span> ימים ארוכים</>} ממה שקבעתם, כי יש בהם משימה אחת ארוכה, למשל שאלת בגרות מלאה. אפשר לחלק אותה לשני ימים.
+                        </p>
+                      )}
+                    </div>
                   )}
                 </div>
 
@@ -1233,7 +1327,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                                       />
                                       <span>{u.title}</span>
                                     </span>
-                                    <span className="muted num">{u.minutes} דק&apos;</span>
+                                    <span className="muted">{timeOf([u])}</span>
                                   </label>
                                 </li>
                               ))}
@@ -1257,9 +1351,10 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
               <div className="sp-summary-stats">
                 <strong><span className="num">{assignUnits.length}</span> יחידות</strong>
                 <span>·</span>
-                <span>כ־<strong className="num">{assignMinutes}</strong> דקות</span>
+                <span>{assignTime}</span>
                 {assignTriage && <span>· כולל זיהוי טכניקות</span>}
               </div>
+              <p className="muted" style={{ margin: 0, fontSize: '.9rem' }}>{TIME_NOTE}</p>
 
               {shareUrl ? (
                 <>

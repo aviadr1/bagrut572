@@ -1,21 +1,22 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { buildSchedule, describeCoverage, finishedUnits, parseSavedPlan, planStatus, replan, selectUnitsForBudget, TOPIC_QUESTIONS, type CatalogUnit } from '../src/components/study/StudyPlan';
+import { buildSchedule, describeCoverage, finishedUnits, parseSavedPlan, planStatus, planStudy, replan, selectUnitsForBudget, TOPIC_QUESTIONS, type CatalogUnit, type PlanUnit } from '../src/components/study/StudyPlan';
 import { TOPICS, type TopicId } from '../src/data/curriculum';
 import { bagrutForTopic } from '../src/lib/bagrut-links';
 import { othersForTopic } from '../src/data/exam-questions-other';
 import { saveGuided } from '../src/lib/interactive-progress';
 import { saveQuiz, setLessonDone } from '../src/lib/progress';
 import { EXAM_MAP } from '../src/data/exam-map';
+import { estimateUnitTime, unitTime } from '../src/lib/unit-time';
 
-const lesson = (topicId: TopicId, name: string, units: number): CatalogUnit[] =>
-  Array.from({ length: units }, (_, i) => ({ id: `${topicId}/${name}/${i + 1}`, title: '', minutes: 8, lessonId: `${topicId}/${name}`, lessonTitle: '', topicId, quiz: 3 }));
+const lesson = (topicId: TopicId, name: string, units: number): PlanUnit[] =>
+  Array.from({ length: units }, (_, i) => ({ id: `${topicId}/${name}/${i + 1}`, title: '', minutes: 30, core: 30, full: 90, coreExercises: 3, exercises: 9, lessonId: `${topicId}/${name}`, lessonTitle: '', topicId, quiz: 3 }));
 /** complex 7 lessons, complex-sequences 4, growth 1: as on the site. */
 const units = [...Array.from({ length: 7 }, (_, i) => lesson('complex', `0${i + 1}`, 6)).flat(), ...Array.from({ length: 4 }, (_, i) => lesson('complex-sequences', `0${i + 1}`, 5)).flat(), ...lesson('growth', '01', 8)];
 
 describe('a short plan', () => {
   it.each([1, 2, 3, 5, 7])('of %i days never has a unit without, or before, the opening unit of its lesson', (days) => {
-    const picked = selectUnitsForBudget(units, days, false).units;
+    const picked = selectUnitsForBudget(units, days * 60);
     expect(picked.length).toBeGreaterThan(0);
     for (const u of picked) {
       const opening = picked.findIndex((x) => x.id === `${u.lessonId}/1`);
@@ -23,11 +24,20 @@ describe('a short plan', () => {
       expect(opening).toBeLessThanOrEqual(picked.indexOf(u));
     }
   });
-  it('of 3 days opens and closes lessons in every chosen topic, inside the budget', () => {
-    const { units: picked, trimmed } = selectUnitsForBudget(units, 3, false);
-    expect(trimmed).toBe(true);
-    expect(picked.map((u) => u.id)).toEqual(expect.arrayContaining(['complex/01/1', 'complex/01/6', 'complex-sequences/01/1', 'complex-sequences/01/5', 'growth/01/1', 'growth/01/8']));
-    expect(picked.reduce((s, u) => s + u.minutes, 0)).toBeLessThanOrEqual(96);
+  it('opens a lesson in every chosen topic before it closes one, inside the budget', () => {
+    expect(selectUnitsForBudget(units, 90).map((u) => u.id)).toEqual(['complex/01/1', 'complex-sequences/01/1', 'growth/01/1']);
+    expect(selectUnitsForBudget(units, 190).map((u) => u.id)).toEqual(['complex/01/1', 'complex/01/6', 'complex-sequences/01/1', 'complex-sequences/01/5', 'growth/01/1', 'growth/01/8']);
+  });
+});
+
+describe('the time of a unit', () => {
+  it('counts every step of the unit page', () => {
+    const t = estimateUnitTime({ read: 8, video: { minutes: 12, start: 120 }, guided: 7, practice: [{ level: 1, parts: 3 }, { level: 2, parts: 2 }, { level: 3, parts: 2 }], quiz: 4 });
+    expect(t).toEqual({ full: 8 + 10 + 7 + 6 + 8 + 12 + 8, core: 8 + 6 + 8 + 8, coreExercises: 2, exercises: 3 });
+  });
+  it('has one whole exam question in the core of a closing unit, and nothing for what is absent', () => {
+    expect(estimateUnitTime({ read: 5, practice: [{ level: 4, parts: 4 }, { level: 4, parts: 4 }], quiz: 0 })).toEqual({ full: 85, core: 45, coreExercises: 1, exercises: 2 });
+    expect(estimateUnitTime({ read: 5, practice: [], quiz: 0 })).toEqual({ full: 5, core: 5, coreExercises: 0, exercises: 0 });
   });
 });
 
@@ -94,18 +104,23 @@ describe('dates', () => {
   });
 });
 
+const SITE = Object.fromEntries(await Promise.all(TOPICS.map(async (t) => [t.id, await Promise.all(t.lessons.flatMap((lessonId) =>
+  readdirSync(`src/content/lessons/${lessonId}`).filter((f) => f.endsWith('.mdx')).sort().map(async (f): Promise<CatalogUnit> => {
+    const id = `${lessonId}/${f.slice(0, -4)}`;
+    const read = Number(readFileSync(`src/content/lessons/${id}.mdx`, 'utf8').match(/^minutes: (\d+)/m)![1]);
+    return { id, title: '', lessonId, lessonTitle: '', topicId: t.id, quiz: 3, ...(await unitTime(id, read)) };
+  })))]))) as Record<TopicId, CatalogUnit[]>;
+
 describe('exam questions in the plan', () => {
-  const read = (id: string) => ({ id, minutes: Number(readFileSync(`src/content/lessons/${id}.mdx`, 'utf8').match(/^minutes: (\d+)/m)![1]) });
-  /** The units of the site, in the order of the page. */
-  const unitsFor = (topics: TopicId[]) => TOPICS.filter((t) => topics.includes(t.id)).flatMap((t) => t.lessons.flatMap((lessonId) =>
-    readdirSync(`src/content/lessons/${lessonId}`).filter((f) => f.endsWith('.mdx')).sort().map((f): CatalogUnit => ({ ...read(`${lessonId}/${f.slice(0, -4)}`), title: '', lessonId, lessonTitle: '', topicId: t.id, quiz: 3 }))));
+  /** The units of the site, in the order of the page, with the real estimate. */
+  const unitsFor = (topics: TopicId[]) => TOPICS.filter((t) => topics.includes(t.id)).flatMap((t) => SITE[t.id]);
   const questionsOf = (t: TopicId): { id: string; exam: string; n: number }[] => [...bagrutForTopic(t), ...othersForTopic(t)].slice(0, 12); // as in plan.astro
   const pool = Object.fromEntries(TOPICS.map((t) => [t.id, questionsOf(t.id)])) as never;
   const A: TopicId[] = ['analytic', 'vectors', 'space', 'complex', 'complex-sequences'];
   const pairs = A.flatMap((a, i) => A.slice(i + 1).map((b): TopicId[] => [a, b, 'exp-log']));
   /** Question numbers in the 572 paper. The solids of other papers stand for question 2. */
   const numbers = (plan: ReturnType<typeof buildSchedule>) => plan.flatMap((d) => (!d.bagrut ? [] : /^5[78]2$/.test(d.bagrut.exam) ? [d.bagrut.n] : questionsOf('space').some((q) => q.id === d.bagrut!.id) ? [2] : [0]));
-  const planOf = (topics: TopicId[], days: number) => { const chosen = selectUnitsForBudget(unitsFor(topics), days, false).units; return { chosen, plan: buildSchedule(chosen, days, topics, pool) }; };
+  const planOf = (topics: TopicId[], days: number, minutesPerDay = 60, showAllUnits = false) => { const p = planStudy(unitsFor(topics), { days, minutesPerDay, showAllUnits, topics }, pool); return { ...p, chosen: p.units, plan: p.schedule }; };
   const cases = pairs.flatMap((topics) => [1, 2, 3, 5, 7, 10, 14, 30].map((days) => ({ topics, days, name: `${topics.join(' + ')}, ${days} days` })));
 
   it.each(cases)('$name: only after all the units of the topic, and no unit is lost', ({ topics, days }) => {
@@ -124,17 +139,43 @@ describe('exam questions in the plan', () => {
     expect(new Set(n.slice(0, all)).size, n.join()).toBe(Math.min(n.length, all));
     expect(n.some((x) => x <= 3) && n.some((x) => x >= 4), n.join()).toBe(true);
   });
-  it.each(cases.filter((c) => c.days >= 3))('$name: the last day has no new units, and no day is overloaded', ({ topics, days }) => {
-    const { plan } = planOf(topics, days);
-    expect(plan.at(-1)!.units).toEqual([]);
-    expect(plan.at(-1)!.bagrut).not.toBeNull();
-    expect(Math.max(...plan.map((d) => d.totalMinutes))).toBeLessThanOrEqual(75);
+  it.each(cases.filter((c) => c.days >= 3))('$name: the last day has no new units, and no day is longer than the student has', ({ topics, days }) => {
+    for (const minutes of [30, 60, 120, 240]) {
+      const { plan, mode } = planOf(topics, days, minutes);
+      expect(plan.at(-1)!.units).toEqual([]);
+      expect(plan.at(-1)!.bagrut).not.toBeNull();
+      // Only a single task can be longer than the day.
+      for (const d of plan) if (d.units.length + (d.bagrut ? 1 : 0) > 1) expect(d.totalMinutes, `${minutes} minutes, day ${d.dayNumber}`).toBeLessThanOrEqual(minutes);
+      if (mode === 'part') for (const t of days * minutes >= 420 ? topics : []) expect(plan.some((d) => d.units.some((u) => u.topicId === t)), `${minutes}: ${t}`).toBe(true);
+      if (mode === 'part') expect(plan.slice(0, -Math.max(1, Math.floor(days / 7))).reduce((s, d) => s + d.totalMinutes, 0) / (minutes * (days - Math.max(1, Math.floor(days / 7)))), `${minutes}: time in use`).toBeGreaterThan(0.6);
+    }
+  });
+  it('says how much time would be enough, and that much is enough', () => {
+    const topics: TopicId[] = ['analytic', 'vectors', 'exp-log'];
+    const short = planOf(topics, 14);
+    expect(short.mode).toBe('part');
+    expect(short.chosen.length).toBeLessThan(unitsFor(topics).length);
+    expect(short.coreNeeds).toBeGreaterThan(60);
+    expect(planOf(topics, 14, short.coreNeeds)).toMatchObject({ mode: 'core', coreNeeds: short.coreNeeds });
+    expect(planOf(topics, 14, short.coreNeeds).chosen).toHaveLength(unitsFor(topics).length);
+    expect(planOf(topics, 3)).toMatchObject({ coreNeeds: 0, allNeeds: 0 });
+    expect(planOf(topics, 90, 240).mode).toBe('all');
+  });
+  it('shows all the units when asked to, with their real time', () => {
+    const { plan, chosen } = planOf(['analytic', 'vectors', 'exp-log'], 7, 60, true);
+    expect(chosen).toHaveLength(unitsFor(['analytic', 'vectors', 'exp-log']).length);
+    expect(Math.max(...plan.map((d) => d.totalMinutes))).toBeGreaterThan(60);
   });
   it('do not repeat a number that was solved before the plan was divided again', () => {
     const topics: TopicId[] = ['complex', 'exp-log'];
     const solved = questionsOf('complex')[0].id;
     expect(numbers(buildSchedule([], 2, topics, pool, '', [`bagrut:${solved}`])).every((x) => x >= 4)).toBe(true);
   });
+});
+
+it('keeps the time a day, and gives an old plan one hour', () => {
+  expect(parseSavedPlan('{"minutesPerDay":120}', '2027-01-01').minutesPerDay).toBe(120);
+  expect(parseSavedPlan('{"minutesPerDay":-5}', '2027-01-01').minutesPerDay).toBe(60);
 });
 
 it('no topic is chosen in advance, and a saved choice is kept', () => {
