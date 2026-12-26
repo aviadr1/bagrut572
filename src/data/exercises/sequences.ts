@@ -2,6 +2,7 @@ import type { Answer, Exercise } from '../types';
 import basics from './sequences/basics';
 import finite from './sequences/finite';
 import infinite from './sequences/infinite';
+import recursion from './sequences/recursion';
 const r = String.raw;
 const num = (value: number, display = String(value), tol?: number): Answer => ({ kind: 'number', value, display, tol });
 const open = (display: string): Answer => ({ kind: 'open', display });
@@ -11,6 +12,7 @@ export default [
   ...basics,
   ...finite,
   ...infinite,
+  ...recursion,
   // ---------- 01-basics ----------
   {
     id: 'sequences-01', topic, lesson: 'sequences/01-basics', unit: 'sequences/01-basics/02-general-term', level: 1, title: 'איבר כללי',
@@ -161,7 +163,7 @@ export default [
   },
   // ---------- 04-recursion-and-subsequences ----------
   {
-    id: 'sequences-19', topic, lesson: 'sequences/04-recursion-and-subsequences', level: 1, title: 'המנה של סדרה חדשה',
+    id: 'sequences-19', topic, lesson: 'sequences/04-recursion-and-subsequences', unit: 'sequences/04-recursion-and-subsequences/02-derived-sequences', level: 1, title: 'המנה של סדרה חדשה',
     stem: r`$a_n$ היא סדרה הנדסית עם $a_1 = 4$ ו־$q=-3$.`,
     parts: [
       { prompt: r`מהי המנה של הסדרה $a_1, a_3, a_5,\ldots$?`, answer: num(9), hints: [r`כל צעד בסדרה החדשה הוא שני צעדים במקורית.`], solution: [r`$\dfrac{a_3}{a_1} = q^2 = (-3)^2 = 9$.`] },
@@ -170,7 +172,7 @@ export default [
     ],
   },
   {
-    id: 'sequences-20', topic, lesson: 'sequences/04-recursion-and-subsequences', level: 2, title: 'זוגיים מול אי־זוגיים',
+    id: 'sequences-20', topic, lesson: 'sequences/04-recursion-and-subsequences', unit: 'sequences/04-recursion-and-subsequences/01-even-odd', level: 2, title: 'זוגיים מול אי־זוגיים',
     stem: r`בסדרה הנדסית יש $10$ איברים. סכום האיברים במקומות האי־זוגיים הוא $341$, וסכום האיברים במקומות הזוגיים הוא $682$.`,
     parts: [
       { prompt: r`מצאו את $q$.`, answer: num(2), hints: [r`כל איבר במקום זוגי הוא השכן שלפניו כפול $q$.`], solution: [r`$a_2+a_4+\cdots+a_{10} = q(a_1+a_3+\cdots+a_9)$.`, r`$q = \dfrac{682}{341} = 2$.`] },
@@ -178,7 +180,7 @@ export default [
     ],
   },
   {
-    id: 'sequences-21', topic, lesson: 'sequences/04-recursion-and-subsequences', level: 2, title: 'נסיגה ראשונה',
+    id: 'sequences-21', topic, lesson: 'sequences/04-recursion-and-subsequences', unit: 'sequences/04-recursion-and-subsequences/03-recursion', level: 2, title: 'נסיגה ראשונה',
     stem: r`סדרה מוגדרת על ידי $a_1 = 3$, $a_{n+1} = 4a_n-6$. מגדירים $b_n = a_n-2$.`,
     parts: [
       { prompt: r`הוכיחו ש־$b_n$ היא סדרה הנדסית.`, answer: open(r`b_{n+1} = 4b_n,\ b_1 = 1`), hints: [r`כתבו $b_{n+1} = a_{n+1}-2$ והציבו את כלל הנסיגה.`, r`הוציאו גורם משותף $4$.`], solution: [r`$b_{n+1} = a_{n+1}-2 = 4a_n-6-2 = 4a_n-8 = 4(a_n-2) = 4b_n$.`, r`$b_1 = 3-2 = 1\ne0$, ולכן $\dfrac{b_{n+1}}{b_n}=4$ לכל $n$, והסדרה הנדסית.`] },
@@ -187,7 +189,7 @@ export default [
     ],
   },
   {
-    id: 'sequences-22', topic, lesson: 'sequences/04-recursion-and-subsequences', level: 3, title: 'למצוא את הקבוע לבד',
+    id: 'sequences-22', topic, lesson: 'sequences/04-recursion-and-subsequences', unit: 'sequences/04-recursion-and-subsequences/03-recursion', level: 3, title: 'למצוא את הקבוע לבד',
     stem: r`סדרה מוגדרת על ידי $a_1 = 10$, $a_{n+1} = \dfrac{a_n}{2}+3$.`,
     parts: [
       { prompt: r`מצאו את הקבוע $c$ שעבורו $b_n = a_n+c$ היא סדרה הנדסית.`, answer: num(-6), hints: [r`דרשו $b_{n+1} = \frac12b_n$.`, r`$\frac{a_n}{2}+3+c = \frac{a_n}{2}+\frac c2$.`], solution: [r`$b_{n+1} = \dfrac{a_n}{2}+3+c$, ורוצים $\dfrac12(a_n+c)$.`, r`$3+c = \dfrac c2 \Rightarrow c=-6$. ואכן $6$ היא נקודת השבת: $\frac62+3 = 6$.`] },
@@ -196,7 +198,7 @@ export default [
     ],
   },
   {
-    id: 'sequences-23', topic, lesson: 'sequences/04-recursion-and-subsequences', level: 3, title: 'מכפלת שכנים קבועה מראש',
+    id: 'sequences-23', topic, lesson: 'sequences/04-recursion-and-subsequences', unit: 'sequences/04-recursion-and-subsequences/04-combined', level: 3, title: 'מכפלת שכנים קבועה מראש',
     stem: r`בסדרה שכל איבריה חיוביים מתקיים $a_1 = 3$ ו־$a_n\cdot a_{n+1} = 6\cdot 4^{n}$ לכל $n$ טבעי.`,
     parts: [
       { prompt: r`הוכיחו שהאיברים במקומות האי־זוגיים הם סדרה הנדסית, וכך גם האיברים במקומות הזוגיים.`, answer: open(r`\frac{a_{n+2}}{a_n} = 4`), hints: [r`כתבו את הנתון גם עבור $n+1$.`, r`חלקו את שתי השוויוניות.`], solution: [r`$a_{n+1}a_{n+2} = 6\cdot4^{n+1}$ ו־$a_na_{n+1} = 6\cdot4^n$.`, r`נחלק: $\dfrac{a_{n+2}}{a_n} = 4$. היחס בין איברים שמרחקם $2$ קבוע, ולכן כל אחת משתי הסדרות הנדסית עם מנה $4$.`] },
@@ -205,7 +207,7 @@ export default [
     ],
   },
   {
-    id: 'sequences-24', topic, lesson: 'sequences/04-recursion-and-subsequences', level: 4, title: 'נסיגה עם שבר',
+    id: 'sequences-24', topic, lesson: 'sequences/04-recursion-and-subsequences', unit: 'sequences/04-recursion-and-subsequences/04-combined', level: 4, title: 'נסיגה עם שבר',
     stem: r`סדרה מוגדרת על ידי $a_1 = \dfrac12$, $a_{n+1} = \dfrac{a_n}{3-2a_n}$. מגדירים $b_n = \dfrac{1}{a_n}-1$.`,
     parts: [
       { prompt: r`הוכיחו ש־$b_n$ סדרה הנדסית.`, answer: open(r`b_{n+1} = 3b_n,\ b_1 = 1`), hints: [r`הפכו את כלל הנסיגה: מהו $\dfrac{1}{a_{n+1}}$?`, r`$\dfrac{3-2a_n}{a_n} = \dfrac3{a_n}-2$.`], solution: [r`$\dfrac1{a_{n+1}} = \dfrac{3-2a_n}{a_n} = \dfrac{3}{a_n}-2$.`, r`$b_{n+1} = \dfrac3{a_n}-3 = 3\left(\dfrac1{a_n}-1\right) = 3b_n$.`, r`$b_1 = 2-1 = 1\ne0$, ולכן $b_n$ הנדסית עם $q=3$.`] },
@@ -214,7 +216,7 @@ export default [
     ],
   },
   {
-    id: 'sequences-25', topic, lesson: 'sequences/04-recursion-and-subsequences', level: 4, title: 'סדרה אינסופית, זוגיים וסימנים',
+    id: 'sequences-25', topic, lesson: 'sequences/04-recursion-and-subsequences', unit: 'sequences/04-recursion-and-subsequences/04-combined', level: 4, title: 'סדרה אינסופית, זוגיים וסימנים',
     stem: r`בסדרה הנדסית אינסופית מתכנסת, סכום כל האיברים הוא $27$. אם הופכים את הסימן של כל האיברים במקומות הזוגיים, הסכום הוא $13.5$.`,
     parts: [
       { prompt: r`מצאו את $q$.`, answer: num(1 / 3, r`\frac{1}{3}`), hints: [r`הסדרה עם הסימנים ההפוכים היא הנדסית עם מנה $-q$.`, r`חלקו את שני הסכומים זה בזה.`], solution: [r`$\dfrac{a_1}{1-q} = 27$, $\dfrac{a_1}{1+q} = 13.5$. שתיהן מתכנסות, כי $|-q| = |q|<1$.`, r`נחלק: $\dfrac{1+q}{1-q} = 2 \Rightarrow 1+q = 2-2q \Rightarrow q=\dfrac13$.`] },

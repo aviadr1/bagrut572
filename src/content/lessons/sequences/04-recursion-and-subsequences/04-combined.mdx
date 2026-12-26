@@ -1,0 +1,47 @@
+---
+title: הכול ביחד, נסיגה ותת־סדרות
+summary: שאלות מלאות ברמת בגרות שמשלבות סדרת עזר, זוגיים וסכומים.
+minutes: 8
+level: 4
+technique: תרגום לסדרה הנדסית אחת וחזרה
+goals: [לפתור שאלה רב־סעיפית עם כלל נסיגה]
+---
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import ExamTip from '~/components/lesson/ExamTip.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+## איזה כלי מתאים
+
+| כתוב בשאלה | הכלי |
+|---|---|
+| זוגיים, אי־זוגיים | [מנה $q^2$](/lessons/sequences/04-recursion-and-subsequences/01-even-odd/) |
+| ריבועים, הופכיים, סימנים | [המנה החדשה](/lessons/sequences/04-recursion-and-subsequences/02-derived-sequences/) |
+| $a_{n+1}=qa_n+d$ | [סדרת עזר](/lessons/sequences/04-recursion-and-subsequences/03-recursion/) |
+| $a_na_{n+1}=\ldots$ | כותבים גם עבור $n+1$ ומחלקים |
+
+<Example title="שאלה לדוגמה: החוב">
+$a_1=1000$, $a_{n+1}=1.1a_n-150$, כאשר $a_n$ הוא החוב בתחילת חודש $n$.
+
+**א.** מצאו $c$ כך ש־$b_n=a_n-c$ הנדסית. **ב.** כתבו נוסחה ל־$a_n$. **ג.** בחודש איזה תשלום החוב נסגר?
+
+<Reveal title="פתרון א">
+$x=1.1x-150\Rightarrow x=1500$. ואכן $b_{n+1}=1.1a_n-150-1500=1.1(a_n-1500)=1.1b_n$, ו־$b_1=-500\neq0$. לכן $c=1500$.
+</Reveal>
+
+<Reveal title="פתרון ב">
+$b_n=-500\cdot1.1^{n-1}$, ולכן $a_n=1500-500\cdot1.1^{\,n-1}$.
+</Reveal>
+
+<Reveal title="פתרון ג">
+$a_n\le0$ כאשר $1.1^{n-1}\ge3$, כלומר $n-1\geq\dfrac{\ln3}{\ln1.1}\approx11.53$. לכן אחרי $12$ תשלומים אין חוב. התשלום ה־$12$ קטן מ־$150$.
+</Reveal>
+</Example>
+
+<ExamTip>
+נתנו לכם את $b_n$? אל תנחשו כלום, רק הציבו. אם הביטוי לא מצטמצם יפה, חפשו טעות סימן בשורה הראשונה.
+</ExamTip>
+
+<Mistake>
+לענות על $b_n$ כששאלו על $a_n$. סמנו בעיגול מה מבקשים.
+</Mistake>

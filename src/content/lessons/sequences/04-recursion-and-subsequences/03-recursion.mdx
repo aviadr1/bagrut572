@@ -1,0 +1,70 @@
+---
+title: כלל נסיגה בעזרת סדרת עזר
+summary: a_(n+1) = q·a_n + d אינה הנדסית, אבל אחרי הוספת קבוע היא כן.
+minutes: 8
+level: 3
+technique: b_n = a_n + c
+goals: [להוכיח שסדרת עזר הנדסית, למצוא נוסחה מפורשת וסכום]
+---
+import Theorem from '~/components/lesson/Theorem.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+## מתי משתמשים
+
+נתון כלל כמו $a_{n+1}=3a_n+4$, ולרוב גם סדרת עזר $b_n$.
+
+## הרעיון
+
+$a_1=1$ נותן $1,7,25,79$. נוסיף $2$ לכל איבר: $3,9,27,81$. הסדרה ההנדסית הסתתרה שם, מוזזת.
+
+<Theorem title="איך מוצאים את ההזזה">
+אם $a_{n+1}=q\,a_n+d$ ו־$q\ne1$, פותרים $x=qx+d$. עם הפתרון $x_0$, הסדרה $b_n=a_n-x_0$ הנדסית עם מנה $q$ (אם $b_1\ne0$).
+</Theorem>
+
+## הדרך
+
+<Steps>
+1. כותבים $b_{n+1}$ לפי ההגדרה, ומציבים את כלל הנסיגה.
+2. מוציאים גורם משותף עד שמופיע $b_n$.
+3. בודקים $b_1\neq0$ ומסכמים: היחס קבוע.
+4. כותבים $b_n=b_1q^{n-1}$, וחוזרים ל־$a_n$.
+</Steps>
+
+<Example title="דוגמה 1: הוכחה ונוסחה">
+$a_1=5$, $a_{n+1}=2a_n-3$, $b_n=a_n-3$.
+
+$$
+b_{n+1}=a_{n+1}-3=2a_n-6=2(a_n-3)=2b_n
+$$
+
+$b_1=2\neq0$, ולכן הנדסית. $\ b_n=2^n$ ו־$a_n=2^n+3$.
+</Example>
+
+<Example title="דוגמה 2: סכום">
+בהמשך, חשבו את $a_1+\cdots+a_{10}$.
+
+<Reveal title="פתרון">
+$\sum(2^n+3)=\dfrac{2(2^{10}-1)}{1}+10\cdot3=2046+30=2076$.
+</Reveal>
+</Example>
+
+<Example title="דוגמה 3: כלל עם שבר">
+$a_1=1$, $a_{n+1}=\dfrac{a_n}{a_n+2}$, $b_n=\dfrac1{a_n}+1$.
+
+<Reveal title="פתרון">
+הופכים את הכלל: $\dfrac1{a_{n+1}}=\dfrac{a_n+2}{a_n}=1+\dfrac2{a_n}$. לכן
+
+$$
+b_{n+1}=2+\frac2{a_n}=2\left(\frac1{a_n}+1\right)=2b_n
+$$
+
+$b_1=2$, $b_n=2^n$, ולכן $a_n=\dfrac1{2^n-1}$.
+</Reveal>
+</Example>
+
+<Mistake>
+לשכוח את הקבוע בסכום: $n$ איברים תורמים $n$ פעמים את ההזזה.
+</Mistake>

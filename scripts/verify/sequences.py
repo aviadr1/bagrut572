@@ -233,4 +233,32 @@ A["347/0"] = inf(10, 0.5); A["348/0"] = F(1, 3) ** 2; [k] = inside(9 * (1 - q) -
 E["u3"] = close(inf(9, -1 / 3), 6.75) and close(inf(0.36, 0.01), 4 / 11) and close(sum(v * v for v in geo(6, 0.5, 200)), 48) and inf(6, 0.5) == 12 and close(sum(geo(24, 0.5, 200)[2:]), 12)
 E["u3b"] = least(lambda n: 16 - sum(geo(8, 0.5, n)) < 0.01) == 11 and close(inf(32, 2**-0.5), 64 + 32 * 2**0.5) and close(inf(1, 0.75), 4) and all(close(a1 + a1 * k, 5) and close(inf(a1, k), 9) for a1, k in ((3, 2 / 3), (15, -2 / 3)))
 
+# lesson 4: recursions are iterated from the rule, sums are added term by term
+A["401/0"] = sum(geo(3, 2, 7)[0::2]); t = geo(1, 2, 11)[1::2]; A["402/0"], A["402/1"] = len(t), sum(t)
+[(A["403/0"], A["403/1"])] = [(k, F(182, sum(geo(1, k, 6)[0::2]))) for k in range(-20, 20) if k and F(182, sum(geo(1, k, 6)[0::2])) * sum(geo(1, k, 6)[1::2]) == 546]
+A["404/0"] = sum(geo(16, -0.5, 200)[1::2]); [k] = [k for k in range(-20, 20) if k and sum(geo(1, k, 7)[0::2]) == 85 and sum(geo(1, k, 7)[1::2]) == 42]; A["405/0"], A["405/1"] = k, geo(1, k, 7)[6]
+t = geo(1, -3, 8)[1::2]; A["406/0"] = F(t[1], t[0]); t = geo(1, F(1, 4), 10); assert sum(t[1::2]) / sum(t[0::2]) == F(30, 120); A["407/0"] = F(1, 4)
+A["408/0"] = F(2, 3); t = geo(20 / 3, 2 / 3, 300); assert close(sum(t), 20) and close(sum(t[1::2]), 8)
+A["409/0"] = sum(F(1, v) for v in geo(3, 2, 4)); [(a1, k)] = solve(a - 30 * (1 - q), a - 20 * (1 + q)); A["410/0"], A["410/1"] = k, a1
+t = geo(2, 3, 9); b = [t[i] * t[i + 1] for i in range(8)]; assert isgeo(b); A["411/0"] = F(b[1], b[0]); A["411/1"] = sum(b[:4])
+hit = {m for m in range(1, 60) if all(sum(geo(F(m) / k**2, k, 5)) == 16 * sum(1 / v for v in geo(F(m) / k**2, k, 5)) for k in (F(2), F(1, 3), F(5, 2)))}; [A["412/0"]] = hit
+[A["413/0"]] = [k for k in range(1, 100) if F(sum(v * v for v in geo(1, k, 4)), sum(geo(1, k, 4))) == F(17, 3)]
+A["414/0"] = F(2, 3) ** 2; t = geo(F(1), F(-4), 3); A["415/0"] = (1 / t[1]) / (1 / t[0]); A["416/0"] = sum(v * (-1) ** i for i, v in enumerate(geo(1, 2, 6)))
+t = geo(1, 2, 16); [A["417/0"]] = [i for i, c in enumerate([[5 * v for v in t[:5]], [v**3 for v in t[:5]], t[1::2], [v + 1 for v in t[:5]]]) if not isgeo(c)]
+shift = lambda a1, f: [c for c in range(-300, 300) if (b := [v - c for v in rec(F(a1), f, 6)])[0] and all(b) and isgeo(b)]
+f = lambda v: 3 * v - 2; A["418/0"] = rec(2, f, 4)[3]; [A["418/1"]] = shift(2, f)
+t = rec(7, lambda v: 4 * v + 6, 8); A["419/0"] = isgeo([v + 2 for v in t]) and t[0] + 2 == 9; A["419/1"] = t[4]
+t = rec(20.0, lambda v: v / 4 + 9, 200); A["420/0"] = t[-1]; A["420/1"] = sum(t[:4]); A["421/0"] = sum(rec(4, f, 6))
+[A["422/0"]] = shift(3, lambda v: 5 * v - 8); A["423/0"] = rec(1, lambda v: 2 * v + 5, 4)[3]; A["424/0"] = rec(7, lambda v: 2 * v - 7, 50)[49]
+drug = lambda v: F(6, 10) * v + 60; t = rec(F(60), drug, 60); A["425/0"] = 1; [A["425/1"]] = shift(60, drug); A["425/2"] = least(lambda n: t[n - 1] > 140); A["425/3"] = 0 if max(t) < 150 else None
+t = rec(3, lambda v: 2 * v + 1, 60); A["426/0"] = isgeo([v + 1 for v in t]) and all(v == 2 ** (n + 2) - 1 for n, v in enumerate(t)); A["426/1"] = sum(t[1:8:2]); A["426/2"] = sum(1 / (v + 1) for v in t)
+[(a1, k)] = [z for z in solve(a - 18 * (1 - q**2), a * q - 6 * (1 - q**2)) if z[0]]; t = geo(float(a1), float(k), 200); A["427/0"], A["427/1"] = k, a1; A["427/2"] = sum(v * v for v in t); A["427/3"] = sum(v * (-1) ** i for i, v in enumerate(t))
+A["428/0"] = sp.solve(x * sp.Rational(105, 100) - 200 - x, x)[0]; t = [F(1)]
+for n in range(1, 9): t.append(3 * 4**n / t[-1])
+assert len({t[i + 2] / t[i] for i in range(7)}) == 1; A["429/0"] = t[2] / t[0]; A["430/0"] = geo(2, 5, 3)[2] + 3
+t = geo(2, 3, 8); E["u4"] = sum(t[0::2]) == 1640 and sum(t[1::2]) == 4920 and sum(F(1, v) for v in geo(1, 2, 6)) == F(63, 32) and 2 - 6 + 18 - 54 + 162 == 122
+E["u4b"] = close(inf(24, 1 / 3), 36) and close(sum(geo(24, 1 / 3, 200)[1::2]), 9) and close(inf(6, 0.5), 12) and close(inf(6, -0.5), 4) and sum(rec(5, lambda v: 2 * v - 3, 10)) == 2076
+E["u4c"] = rec(F(1), lambda v: v / (v + 2), 8) == [F(1, 2**n - 1) for n in range(1, 9)] and rec(1, lambda v: 3 * v + 4, 4) == [1, 7, 25, 79]
+t = rec(1000.0, lambda v: 1.1 * v - 150, 14); E["u4 debt"] = t[11] > 0 and 1.1 * t[11] < 150 and t[12] < 0 and close(t[6], 1500 - 500 * 1.1**6)
+
 run("sequences", A, E)
