@@ -85,7 +85,7 @@ export default guided({
         params: [{ id: 'y', label: '$y_B$', min: -20, max: -1, step: 1, init: -14 }],
         drag: [{ name: 'B', label: 'B', color: 'd', x: ({ y }) => (y * y) / 20, y: 'y' }],
         draw: ({ y }) => [{ m: 'poly', pts: par(10, 26), color: 'a' }, { m: 'fn', f: (x) => x / 2 + 10, color: 'b' }, { m: 'fn', f: (x) => (10 / y) * (x + (y * y) / 20), color: 'd' }, { m: 'dot', at: [y, (20 + y) / 2], label: 'N', color: 'c' }, { m: 'dot', at: [20, 20], label: 'P' }],
-        read: ({ y }) => [r`$m_P=\frac{10}{20}=0.5$, $\quad m_B=\frac{10}{${y}}\approx${(10 / y).toFixed(2)}$`, r`$N\left(${y},\,${(20 + y) / 2}\right)$`],
+        read: ({ y }) => [r`$m_P=\frac{10}{20}=0.5$, $\quad m_B=\frac{10}{${y}}\approx${Math.round(1000 / y) / 100}$`, r`$N\left(${y},\,${(20 + y) / 2}\right)$`],
       },
       goal: ({ y }) => y === -5, solution: { y: -5 },
       near: [

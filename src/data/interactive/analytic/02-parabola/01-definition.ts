@@ -11,7 +11,7 @@ export default guided({
   minutes: 8,
   steps: [
     {
-      kind: 'manipulate', title: 'מרחקים שווים', text: r`$F(1,0)$ והישר המקווקו $x=-1$. גררו את $P$ למקום **מחוץ לציר $x$** שמרחקו מ־$F$ שווה למרחקו מהישר.`,
+      kind: 'manipulate', title: 'מרחקים שווים', text: r`$F(1,0)$ והישר המקווקו $x=-1$. גררו את $P$ למקום שאינו על ציר $x$, ושמרחקו מ־$F$ שווה למרחקו מהישר.`,
       widget: {
         label: 'נקודה F, ישר אנכי מקווקו, ונקודה P עם שני קטעים: אל F ואל הישר', ...sq(-3, 8, -5.5, 5.5),
         params: [{ id: 'x', label: '$x_P$', min: -2, max: 7, step: 1, init: 3, slider: false }, { id: 'y', label: '$y_P$', min: -5, max: 5, step: 1, init: 1, slider: false }],
@@ -66,7 +66,7 @@ export default guided({
     },
     {
       kind: 'blanks', title: 'מהמרחקים למשוואה', text: r`$P(x,y)$, $F(1,0)$, המדריך $x=-1$. נשווה את ריבועי המרחקים.`,
-      lines: [r`$(x-1)^2+y^2=[[1]]$`, r`$y^2=[[2]]$`, r`$2p=4\;\Rightarrow\;p=[[3]],\quad F\left(\tfrac p2,0\right)$`],
+      lines: [r`$(x-1)^2+y^2=[[1]]$`, r`$y^2=[[2]]$`, r`$2p=4$, ולכן $p=[[3]]$`, r`$F\left(\tfrac p2,0\right)=F(1,0)$`],
       blanks: [
         { answer: '(x+1)^2', others: [{ tex: '(x-1)^2', say: r`המדריך ב־$x=-1$, ולכן ההפרש הוא $x-(-1)$.` }, { tex: '(x+1)^2+y^2', say: r`המרחק מישר אנכי הוא אופקי בלבד. $y$ לא משתתף.` }, { tex: 'x+1', say: 'משמאל כתוב ריבוע של מרחק. צריך ריבוע גם מימין.' }] },
         { answer: '4x', others: [{ tex: '2x', say: r`$-2x$ משמאל ו־$2x$ מימין. כמה $x$ יש בסך הכול?` }, { tex: '4x+2', say: r`$1$ מופיע בשני האגפים ומתבטל.` }] },

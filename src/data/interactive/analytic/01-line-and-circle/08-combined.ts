@@ -49,7 +49,7 @@ export default guided({
     },
     {
       kind: 'blanks', title: 'סעיף ג: מוכיחים', text: r`הוכיחו ש־$PTKS$ ריבוע, וחשבו את שטחו.`,
-      lines: [r`$PT=PS=5,\quad KT=KS=[[1]]$`, r`$\angle PTK=[[2]]$`, r`לכן זהו מעוין עם זווית ישרה: ריבוע`, r`$S_{PTKS}=[[3]]$`],
+      lines: [r`$PT=PS=5$`, r`$KT=KS=[[1]]$`, r`$\angle PTK=[[2]]$`, r`לכן זהו מעוין עם זווית ישרה: ריבוע`, r`$S_{PTKS}=[[3]]$`],
       blanks: [
         { answer: '5', others: [{ tex: '25', say: r`$25$ הוא $R^2$.` }, { tex: r`\sqrt{50}`, say: r`זה $PK$, האלכסון של המרובע.` }] },
         { answer: r`90^\circ`, others: [{ tex: r`60^\circ`, say: r`$PT$ משיק ו־$KT$ רדיוס. מה הזווית ביניהם תמיד?` }, { tex: r`180^\circ`, say: r`אז $P,T,K$ היו על ישר אחד.` }] },
