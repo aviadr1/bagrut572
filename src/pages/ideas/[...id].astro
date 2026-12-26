@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { renderMath } from '../../components/MathText';
+import { TOPICS } from '../../data/curriculum';
+import '../../styles/lesson.css';
+
+export async function getStaticPaths() {
+  const all = await getCollection('ideas');
+  // Reading order: opening piece of a topic, then its lessons.
+  const ordered = TOPICS.flatMap((t) => [t.id, ...t.lessons]).map((id) => all.find((i) => i.id === id)).filter((i) => i !== undefined);
+  return ordered.map((idea, i) => ({ params: { id: idea.id }, props: { idea, ordered, prev: ordered[i - 1], next: ordered[i + 1] } }));
+}
+const { idea, ordered, prev, next } = Astro.props;
+const { Content } = await render(idea);
+const topic = TOPICS.find((t) => t.id === idea.id || t.lessons.includes(idea.id))!;
+const isTopic = topic.id === idea.id;
+const lesson = isTopic ? undefined : (await getCollection('lessons')).find((l) => l.id === idea.id);
+const family = ordered.filter((i) => i.id.split('/')[0] === topic.id);
+const words = (idea.body ?? '').replace(/^(import|export) .*$/gm, '').replace(/<[^>]*>|\$\$[\s\S]*?\$\$/g, '').split(/\s+/).length;
+---
+<Base title={idea.data.title} description={idea.data.question} crumbs={[{ href: '/ideas/', label: 'הרעיונות הגדולים' }, { href: `/topics/${topic.id}/`, label: topic.title }]}>
+  <div class="lesson">
+    <article class="lesson-main">
+      <header class="lesson-head">
+        <h1>{idea.data.title}</h1>
+        <p class="summary" set:html={renderMath(idea.data.question)} />
+        <p class="lesson-meta"><span>{isTopic ? `פתיחה לנושא ${topic.title}` : 'הרעיון הגדול של השיעור'}</span><span>כ־{Math.max(2, Math.round(words / 130))} דקות קריאה</span></p>
+      </header>
+      <div class="prose"><Content /></div>
+      <p class="onward">
+        {isTopic
+          ? <a class="btn btn-primary" href={`/topics/${topic.id}/`}>לשיעורים בנושא</a>
+          : lesson && <a class="btn btn-primary" href={`/lessons/${idea.id}/`}><span>לשיעור: <span set:html={renderMath(lesson.data.title)} /></span></a>}
+      </p>
+      <section class="sources">
+        <h2>מקורות וקריאה נוספת</h2>
+        <ul>{idea.data.sources.map((s) => <li><a href={s.url} rel="noopener"><bdi>{s.title}</bdi></a></li>)}</ul>
+      </section>
+    </article>
+    <nav class="family" aria-label="עוד רעיונות בנושא">
+      <h2>{topic.title}</h2>
+      <ul>{family.map((i) => <li><a href={`/ideas/${i.id}/`} aria-current={i.id === idea.id ? 'page' : undefined}>{i.data.title}</a></li>)}</ul>
+    </nav>
+  </div>
+  <nav class="pager" aria-label="מעבר בין רעיונות">
+    {prev && <a class="prev" rel="prev" href={`/ideas/${prev.id}/`}><small>הרעיון הקודם</small><strong>{prev.data.title}</strong></a>}
+    {next && <a class="next" rel="next" href={`/ideas/${next.id}/`}><small>הרעיון הבא</small><strong>{next.data.title}</strong></a>}
+  </nav>
+</Base>
+<style>
+  .sources { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.25rem; font-size: 1rem; }
+  .sources h2 { font-size: 1.15rem; margin-bottom: .5rem; }
+  .sources ul { margin: 0; }
+  .sources li { overflow-wrap: anywhere; }
+  .family { margin-top: 3rem; font-size: .9688rem; }
+  .family h2 { font-size: 1rem; margin-bottom: .4rem; }
+  .family ul { list-style: none; margin: 0; padding: 0; }
+  .family a { display: block; padding: .4rem .75rem; border-inline-start: 2px solid var(--line); color: var(--muted); text-decoration: none; line-height: 1.45; }
+  .family a:hover { color: var(--fg); }
+  .family a[aria-current] { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+  @media (min-width: 62rem) { .family { margin-top: 0; position: sticky; top: 5rem; align-self: start; } }
+  @media print { .family { display: none; } }
+</style>

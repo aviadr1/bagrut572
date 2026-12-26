@@ -1,0 +1,12 @@
+---
+/** Something the reader can do now: an experiment, an estimate or a mental calculation. */
+interface Props { title?: string }
+const { title = 'נסו בעצמכם' } = Astro.props;
+---
+<section class="try"><p class="block-title">{title}</p><slot /></section>
+<style>
+  .try { margin-block: 2rem; background: var(--accent-soft); border-radius: var(--radius); padding: 1.1rem 1.35rem; }
+  .try .block-title { color: var(--accent); }
+  .try > :global(:last-child) { margin-bottom: 0; }
+  @media (max-width: 40rem) { .try { padding-inline: 1rem; } }
+</style>

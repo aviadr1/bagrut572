@@ -14,4 +14,14 @@ const lessons = defineCollection({
     technique: z.string().optional(),
   }),
 });
-export const collections = { lessons };
+/** "הרעיון הגדול": theory and meaning. Id is a lesson id (one piece per lesson) or a topic id (its opening piece). */
+const ideas = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/ideas' }),
+  schema: z.object({
+    title: z.string(),
+    /** the puzzle the piece answers, shown under the title and in links to it; $math$ allowed */
+    question: z.string(),
+    sources: z.array(z.object({ title: z.string(), url: z.url() })).min(1),
+  }),
+});
+export const collections = { lessons, ideas };

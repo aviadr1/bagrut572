@@ -1,0 +1,10 @@
+---
+/** An open question to keep thinking about. It has no answer on the page. */
+interface Props { title?: string }
+const { title = 'שאלה להמשיך לחשוב עליה' } = Astro.props;
+---
+<section class="ponder"><p class="block-title">{title}</p><slot /></section>
+<style>
+  .ponder { margin-block: 2rem; border-block: 1px solid var(--control); padding-block: 1.1rem; }
+  .ponder > :global(:last-child) { margin-bottom: 0; }
+</style>

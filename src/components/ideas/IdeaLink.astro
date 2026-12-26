@@ -1,0 +1,23 @@
+---
+/** Link to the "big idea" of a lesson or a topic. Renders nothing while the piece does not exist. */
+import { getCollection } from 'astro:content';
+import { renderMath } from '../MathText';
+interface Props {
+  /** lesson id ("complex/05-roots") or topic id ("complex") */
+  id: string;
+}
+const idea = (await getCollection('ideas')).find((i) => i.id === Astro.props.id);
+---
+{idea && (
+  <a class="idea-link" href={`/ideas/${idea.id}/`}>
+    <small>הרעיון הגדול</small>
+    <strong>{idea.data.title}</strong>
+    <span set:html={renderMath(idea.data.question)} />
+  </a>
+)}
+<style>
+  .idea-link { display: block; margin-block: 1.5rem; padding: .9rem 1.2rem; border-radius: var(--radius); background: var(--accent-soft); color: var(--fg); text-decoration: none; line-height: 1.55; }
+  .idea-link:hover strong { text-decoration: underline; text-underline-offset: .22em; }
+  small { display: block; color: var(--muted); font-size: .9375rem; }
+  strong { display: block; color: var(--accent); font-size: 1.125rem; }
+</style>

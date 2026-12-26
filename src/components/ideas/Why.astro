@@ -1,0 +1,12 @@
+---
+/** "What this technique really does", for the top of a unit. Renders nothing for a unit without text in data/why.ts. */
+import { WHY } from '../../data/why';
+import { renderMath } from '../MathText';
+interface Props { unit: string }
+const text = WHY[Astro.props.unit];
+---
+{text && <p class="why"><strong>למה זה מעניין: </strong><span set:html={renderMath(text)} /></p>}
+<style>
+  .why { font-size: 1.125rem; line-height: 1.7; margin: 0 0 1.5rem; }
+  .why strong { color: var(--accent); }
+</style>

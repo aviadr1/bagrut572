@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { renderMath } from '../../components/MathText';
+import { TOPICS } from '../../data/curriculum';
+const all = await getCollection('ideas');
+const groups = TOPICS.map((t) => ({ topic: t, items: [t.id, ...t.lessons].map((id) => all.find((i) => i.id === id)).filter((i) => i !== undefined) })).filter((g) => g.items.length);
+---
+<Base title="הרעיונות הגדולים" description="מה המתמטיקה של שאלון 572 אומרת, למה היא חייבת להיות כזאת, ואיפה פוגשים אותה בעולם." crumbs={[]}>
+  <h1>הרעיונות הגדולים</h1>
+  <p class="page-intro">השיעורים מלמדים איך פותרים. כאן עוצרים ושואלים מה בעצם קורה: למה הנוסחה חייבת להיות כזאת, ואיפה פוגשים אותה בעולם. בכל עמוד יש חידה וניסוי קטן.</p>
+  {groups.map(({ topic, items }) => (
+    <section>
+      <h2>{topic.title}</h2>
+      <ul>{items.map((i) => <li><a href={`/ideas/${i.id}/`}><strong>{i.data.title}</strong><span set:html={renderMath(i.data.question)} /></a></li>)}</ul>
+    </section>
+  ))}
+</Base>
+<style>
+  section { max-width: 46rem; margin-top: 2.5rem; }
+  h2 { margin-bottom: .75rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { border-top: 1px solid var(--line); }
+  li a { display: block; padding: .8rem .25rem; color: var(--fg); text-decoration: none; }
+  li a:hover { background: var(--surface); }
+  li strong { display: block; color: var(--accent); }
+  li span { color: var(--muted); }
+</style>
