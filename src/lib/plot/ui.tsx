@@ -57,12 +57,12 @@ export function Tasks({ items }: { items: Task[] }) {
   );
 }
 /** Multiple choice with feedback. Remount with a new key to reset. */
-export function Quiz({ ask, options, answer, why, onAnswer }: { ask: string; options: string[]; answer: string; why: string; onAnswer?: () => void }) {
+export function Quiz({ ask, options, answer, why, onAnswer, hint = 'הזיזו את הנקודה וחפשו עוד מקומות שמקיימים את התנאי.' }: { hint?: string; ask: string; options: string[]; answer: string; why: string; onAnswer?: () => void }) {
   const [pick, setPick] = useState<string | null>(null); const ok = pick === answer;
   return (
     <div className={`sim-try${ok ? ' sim-try-ok' : ''}`}><div className="sim-try-head"><strong>נחשו לפני שמגלים</strong></div><div><MathText text={ask} /></div>
       <Row>{options.map((o) => <Btn key={o} on={pick === o} onClick={() => { setPick(o); if (o === answer) onAnswer?.(); }}>{o}</Btn>)}</Row>
-      <div aria-live="polite">{pick && <div className="sim-try-why">{ok ? <><strong>נכון.</strong> <MathText text={why} /></> : 'לא זה. הזיזו את הנקודה וחפשו עוד מקומות שמקיימים את התנאי.'}</div>}</div>
+      <div aria-live="polite">{pick && <div className="sim-try-why">{ok ? <><strong>נכון.</strong> <MathText text={why} /></> : <>לא זה. <MathText text={hint} /></>}</div>}</div>
     </div>
   );
 }

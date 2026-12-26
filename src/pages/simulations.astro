@@ -12,6 +12,17 @@ import RootsOfUnity from '../components/sims/RootsOfUnity';
 import LociExplorer from '../components/sims/LociExplorer';
 import GeometricSpiral from '../components/sims/GeometricSpiral';
 import ComplexSumPath from '../components/sims/ComplexSumPath';
+import DotProduct from '../components/sims/DotProduct';
+import VectorAdd3D from '../components/sims/VectorAdd3D';
+import PlaneLine3D from '../components/sims/PlaneLine3D';
+import SolidAngles from '../components/sims/SolidAngles';
+import ConicExplorer from '../components/sims/ConicExplorer';
+import LocusBuilder from '../components/sims/LocusBuilder';
+import ExpLogGraph from '../components/sims/ExpLogGraph';
+import DerivativeLink from '../components/sims/DerivativeLink';
+import AreaIntegral from '../components/sims/AreaIntegral';
+import TransformLab from '../components/sims/TransformLab';
+import GrowthDecay from '../components/sims/GrowthDecay';
 const groups = TOPICS.map((t) => ({ t, sims: SIMS.filter((s) => s.topic === t.id) })).filter((g) => g.sims.length);
 ---
 <Base title="סימולציות" description="סימולציות אינטראקטיביות לשאלון 572: סדרות, מרוכבים, וקטורים, הנדסה אנליטית ופונקציות">
@@ -36,6 +47,17 @@ const groups = TOPICS.map((t) => ({ t, sims: SIMS.filter((s) => s.topic === t.id
           {s.name === 'LociExplorer' && <LociExplorer client:visible />}
           {s.name === 'GeometricSpiral' && <GeometricSpiral client:visible />}
           {s.name === 'ComplexSumPath' && <ComplexSumPath client:visible />}
+          {s.name === 'DotProduct' && <DotProduct client:visible />}
+          {s.name === 'VectorAdd3D' && <VectorAdd3D client:visible />}
+          {s.name === 'PlaneLine3D' && <PlaneLine3D client:visible />}
+          {s.name === 'SolidAngles' && <SolidAngles client:visible />}
+          {s.name === 'ConicExplorer' && <ConicExplorer client:visible />}
+          {s.name === 'LocusBuilder' && <LocusBuilder client:visible />}
+          {s.name === 'ExpLogGraph' && <ExpLogGraph client:visible />}
+          {s.name === 'DerivativeLink' && <DerivativeLink client:visible />}
+          {s.name === 'AreaIntegral' && <AreaIntegral client:visible />}
+          {s.name === 'TransformLab' && <TransformLab client:visible />}
+          {s.name === 'GrowthDecay' && <GrowthDecay client:visible />}
         </article>
       ))}
     </section>

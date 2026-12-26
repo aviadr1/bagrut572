@@ -38,7 +38,8 @@ export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initial
       </>}>
       <Readout lines={[
         `$q ${'='} ${cis(q)}$, $\\;z_1 = ${cis(z1)}$`,
-        `$z_n = z_1q^{n-1}$ $= ${fmt(z1.r)}\\cdot ${fmt(q.r)}^{\\,n-1}\\,\\text{cis}\\left(${fmt(z1.deg)}^\\circ+(n-1)\\cdot ${fmt(q.deg)}^\\circ\\right)$`,
+        `$z_n = z_1q^{n-1}$`,
+        `$z_n = ${fmt(z1.r)}\\cdot ${fmt(q.r)}^{\\,n-1}\\,\\text{cis}\\left(${fmt(z1.deg)}^\\circ+(n-1)\\cdot ${fmt(q.deg)}^\\circ\\right)$`,
         kind,
         tri && live && q.r !== 1 && `משולשים דומים: $\\triangle Oz_2z_3 \\sim \\triangle Oz_1z_2$, יחס דמיון $|q|=${fmt(q.r)}$ ויחס שטחים $|q|^2 ${eq(q.r ** 2, 3)}$.`,
         tri && live && q.r === 1 && 'כל המשולשים $Oz_nz_{n+1}$ חופפים.',

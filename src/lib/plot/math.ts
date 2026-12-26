@@ -126,6 +126,18 @@ export function project(v: V3, yaw: number, pitch: number, persp = 18): P & { d:
   const k = persp / Math.max(1, persp + d);
   return { x: x * k, y: (y * sp + v[2] * cp) * k, d };
 }
+/** Unit vector pointing from the scene to the viewer. */
+export const toViewer = (yaw: number, pitch: number): V3 => { const c = Math.cos(rad(pitch)); return [-c * Math.sin(rad(yaw)), -c * Math.cos(rad(yaw)), Math.sin(rad(pitch))]; };
+/** Edges of a convex solid, each marked hidden when no face touching it looks at the viewer. */
+export function solidEdges(verts: V3[], faces: number[][], view: V3): { a: number; b: number; hidden: boolean }[] {
+  const mid = v3.mul(verts.reduce(v3.add), 1 / verts.length); const map = new Map<string, { a: number; b: number; hidden: boolean }>();
+  for (const f of faces) {
+    let n = v3.cross(v3.sub(verts[f[1]], verts[f[0]]), v3.sub(verts[f[2]], verts[f[0]])); if (v3.dot(n, v3.sub(verts[f[0]], mid)) < 0) n = v3.mul(n, -1);
+    const seen = v3.dot(n, view) > 1e-9;
+    f.forEach((a, i) => { const b = f[(i + 1) % f.length]; const k = a < b ? `${a}-${b}` : `${b}-${a}`; const e = map.get(k); if (e) e.hidden = e.hidden && !seen; else map.set(k, { a, b, hidden: !seen }); });
+  }
+  return [...map.values()];
+}
 export type LinePlane = { kind: 'meet'; t: number; point: V3; angle: number } | { kind: 'parallel'; dist: number } | { kind: 'inside' } | { kind: 'invalid' };
 /** Line A + t·u against plane n·X + d = 0. */
 export function linePlane(A: V3, u: V3, n: V3, d: number): LinePlane {

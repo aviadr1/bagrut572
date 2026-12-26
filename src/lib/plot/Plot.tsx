@@ -126,13 +126,14 @@ export function Fill({ f, g = () => 0, a, b, fill = C.a, opacity = 0.22 }: { f: 
   return <polygon points={pts.join(' ')} fill={fill} opacity={opacity} />;
 }
 
-/** Small maths markup for SVG labels: z_1, z_{n+1}, q^2, \bar{z}. Hebrew text is allowed on its own. */
+/** Small maths markup for SVG labels: z_1, z_{n+1}, q^2, \bar{z}, and \u{v} for an underlined vector. Hebrew text is allowed on its own. */
 export function richText(s: string): ReactNode[] {
-  const out: ReactNode[] = []; const re = /\\bar\{([^}]*)\}|([_^])(?:\{([^}]*)\}|(.))|([^_^\\]+)/g; let m: RegExpExecArray | null; let shift = 0; let i = 0;
+  const out: ReactNode[] = []; const re = /\\bar\{([^}]*)\}|([_^])(?:\{([^}]*)\}|(.))|\\u\{([^}]*)\}|([^_^\\]+)/g; let m: RegExpExecArray | null; let shift = 0; let i = 0;
   while ((m = re.exec(s))) {
     if (m[1] !== undefined) out.push(<tspan key={i++} dy={-shift}>{m[1]}</tspan>, <tspan key={i++} dx="-0.47em">{'\u02c9'}</tspan>);
     else if (m[2]) { const dy = m[2] === '_' ? 4 : -6; out.push(<tspan key={i++} dy={dy - shift} fontSize="0.72em">{m[3] ?? m[4]}</tspan>); shift = dy; continue; }
-    else out.push(<tspan key={i++} dy={-shift}>{m[5]}</tspan>);
+    else if (m[5] !== undefined) out.push(<tspan key={i++} dy={-shift} textDecoration="underline">{m[5]}</tspan>);
+    else out.push(<tspan key={i++} dy={-shift}>{m[6]}</tspan>);
     shift = 0;
   }
   return out;

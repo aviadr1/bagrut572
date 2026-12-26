@@ -30,10 +30,10 @@ with sync_playwright() as pw:
         for hn in s.locator("[data-handle]").evaluate_all("e=>e.map(x=>x.dataset.handle)"):
             h = s.locator(f'[data-handle="{hn}"]').first; h.scroll_into_view_if_needed(); before = s.inner_html()
             c = h.locator("circle").first.bounding_box(); x, y = c["x"] + c["width"] / 2, c["y"] + c["height"] / 2
-            page.mouse.move(x, y); page.mouse.down()
-            for dx, dy in ((-40, -30), (55, 45), (-70, 20), (30, -60)): page.mouse.move(x + dx, y + dy, steps=6); scan(page, s, f"drag {hn}")
-            page.mouse.up(); 
-            if s.inner_html() == before: fail(n, "drag has no effect:", hn)
+            page.mouse.move(x, y); before = s.inner_html(); page.mouse.down(); felt = False
+            for dx, dy in ((-40, -30), (55, 45), (-70, 20), (30, -60)): page.mouse.move(x + dx, y + dy, steps=6); scan(page, s, f"drag {hn}"); felt = felt or s.inner_html() != before
+            page.mouse.up()
+            if not felt: fail(n, "drag has no effect:", hn)
             h.focus(); page.wait_for_timeout(400); before = s.inner_html()
             for k in ("ArrowLeft", "ArrowUp", "ArrowRight", "ArrowRight", "ArrowDown", "ArrowLeft", "ArrowLeft"): page.keyboard.press(k); moved += s.inner_html() != before
             if not moved: fail(n, "keyboard has no effect:", hn)
@@ -57,7 +57,7 @@ with sync_playwright() as pw:
     for w in (340, 390, 1280):
         for scheme in ("light", "dark"):
             if w == 340 and scheme == "dark": continue
-            log.clear(); p = new(w, 844, color_scheme=scheme, has_touch=w < 500, is_mobile=w < 500)
+            log.clear(); p = new(w, 844 if w == 340 else 2200, color_scheme=scheme, has_touch=w < 500, is_mobile=w < 500)
             for n in names(p):
                 s = ready(p, n)
                 o = s.evaluate("e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('*')].filter(x=>!x.closest('.sim-line')&&!x.closest('svg')&&!x.closest('.katex')).filter(x=>{const q=x.getBoundingClientRect();return q.width&&(q.left<r.left-1||q.right>r.right+1)}).map(x=>x.className).slice(0,4)}")
