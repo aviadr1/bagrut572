@@ -1,24 +1,123 @@
-/** Lesson completion marks, kept in this browser only. */
-const KEY = 'bagrut572:lessons-done';
+/**
+ * Student progress, kept only in this browser (localStorage). Safe to import during SSR.
+ * If storage is blocked or full, progress still works in memory until the page is closed.
+ */
+export const PROGRESS_KEY = 'bagrut572:progress';
+export const PROGRESS_VERSION = 1;
+/** Fired on window after every change in this tab. Changes from other tabs arrive through onProgressChange too. */
+export const PROGRESS_EVENT = 'bagrut572:progress';
 
-function read(): string[] {
-  try {
-    const value = JSON.parse(localStorage.getItem(KEY) ?? '[]');
-    return Array.isArray(value) ? value : [];
-  } catch {
-    return [];
+export interface PartResult { correct: boolean; tries: number; at: number }
+export type ExerciseResults = Record<number, PartResult>;
+export type Results = Record<string, ExerciseResults>;
+export type ExerciseStatus = 'new' | 'started' | 'wrong' | 'solved';
+interface Store { version: number; results: Results; lessons: Record<string, number> }
+
+const empty = (): Store => ({ version: PROGRESS_VERSION, results: {}, lessons: {} });
+let memory: Store | null = null; // used only when a write to localStorage failed
+
+const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
+const SAFE_KEY = /^[a-z0-9][a-z0-9/_-]*$/i;
+
+/** Keeps only well-formed entries, so damaged or hand-edited data can never break a page. */
+function sanitize(raw: unknown): Store | null {
+  if (!isObj(raw) || raw.version !== PROGRESS_VERSION) return null;
+  const out = empty();
+  if (isObj(raw.results)) for (const [id, parts] of Object.entries(raw.results)) {
+    if (!SAFE_KEY.test(id) || !isObj(parts)) continue;
+    const clean: ExerciseResults = {};
+    for (const [i, r] of Object.entries(parts)) {
+      if (!/^\d{1,3}$/.test(i) || !isObj(r) || typeof r.correct !== 'boolean') continue;
+      clean[Number(i)] = {
+        correct: r.correct,
+        tries: typeof r.tries === 'number' && r.tries >= 1 ? Math.floor(r.tries) : 1,
+        at: typeof r.at === 'number' && Number.isFinite(r.at) ? r.at : 0,
+      };
+    }
+    if (Object.keys(clean).length) out.results[id] = clean;
   }
+  if (isObj(raw.lessons)) for (const [id, at] of Object.entries(raw.lessons)) {
+    if (SAFE_KEY.test(id) && typeof at === 'number' && Number.isFinite(at)) out.lessons[id] = at;
+  }
+  return out;
 }
 
-export function isLessonDone(id: string): boolean {
-  return read().includes(id);
+function read(): Store {
+  if (memory) return memory;
+  try {
+    const text = globalThis.localStorage?.getItem(PROGRESS_KEY);
+    return (text ? sanitize(JSON.parse(text)) : null) ?? empty();
+  } catch { return empty(); }
 }
 
+function write(store: Store): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(store));
+    memory = null;
+  } catch { memory = store; }
+  try { window.dispatchEvent(new Event(PROGRESS_EVENT)); } catch { /* no events: nothing to notify */ }
+}
+
+/** Saves the latest answer to one part. The latest answer decides the status; tries counts all of them. */
+export function recordResult(exerciseId: string, partIndex: number, correct: boolean): void {
+  const store = read();
+  const parts = (store.results[exerciseId] ??= {});
+  parts[partIndex] = { correct, tries: (parts[partIndex]?.tries ?? 0) + 1, at: Date.now() };
+  write(store);
+}
+export function getResults(): Results { return read().results; }
+
+/** wrong: some part's latest answer is wrong. solved: all parts right. started: some right, some not answered. */
+export function statusFrom(parts: ExerciseResults | undefined, partCount: number): ExerciseStatus {
+  if (!parts) return 'new';
+  let right = 0;
+  for (let i = 0; i < partCount; i++) {
+    if (!parts[i]) continue;
+    if (!parts[i].correct) return 'wrong';
+    right++;
+  }
+  return right === 0 ? 'new' : right === partCount ? 'solved' : 'started';
+}
+
+export function isLessonDone(id: string): boolean { return id in read().lessons; }
+export function getLessonsDone(): string[] { return Object.keys(read().lessons); }
 export function setLessonDone(id: string, done: boolean): void {
-  const rest = read().filter((x) => x !== id);
-  try {
-    localStorage.setItem(KEY, JSON.stringify(done ? [...rest, id] : rest));
-  } catch {
-    /* private mode or full storage: the mark is lost, the page still works */
+  const store = read();
+  if (done) store.lessons[id] = Date.now(); else delete store.lessons[id];
+  write(store);
+}
+
+export function exportProgress(): string { return JSON.stringify(read(), null, 2); }
+
+/** Merges a file made by exportProgress into the current progress; the newer answer wins. False if the file is not valid. */
+export function importProgress(json: string): boolean {
+  let incoming: Store | null = null;
+  try { incoming = sanitize(JSON.parse(json)); } catch { return false; }
+  if (!incoming) return false;
+  const store = read();
+  for (const [id, parts] of Object.entries(incoming.results)) {
+    const mine = (store.results[id] ??= {});
+    for (const key of Object.keys(parts)) {
+      const i = Number(key);
+      if (!mine[i] || parts[i].at > mine[i].at) mine[i] = parts[i];
+    }
   }
+  for (const [id, at] of Object.entries(incoming.lessons)) store.lessons[id] = Math.max(store.lessons[id] ?? 0, at);
+  write(store);
+  return true;
+}
+
+export function resetProgress(): void { write(empty()); }
+
+/** Subscribe to changes from this tab and from other tabs. Returns the unsubscribe function. */
+export function onProgressChange(listener: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const onStorage = (e: StorageEvent) => { if (e.key === PROGRESS_KEY || e.key === null) listener(); };
+  window.addEventListener(PROGRESS_EVENT, listener);
+  window.addEventListener('storage', onStorage);
+  return () => {
+    window.removeEventListener(PROGRESS_EVENT, listener);
+    window.removeEventListener('storage', onStorage);
+  };
 }
