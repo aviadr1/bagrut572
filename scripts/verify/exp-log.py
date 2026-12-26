@@ -289,7 +289,7 @@ tt = mp.findroot(lambda v: Qd(1-f, ln(2), v)-mp.log(mp.mpf(8)/5), 1.2)
 P(147, av, Open([simplify(D(f)-1+f**2) == 0]), Qd(-f, 0, ln(2)), Qd(f**2, 0, ln(2)), tt)
 d1 = x**2*(x+a)*exp(x); av = one(solve(d1.subs(x, -2), a)); d1 = d1.subs(a, av); infl = [v for v in solve(D(d1), x) if sgn(D(d1), v-Rat(1, 100)) != sgn(D(d1), v+Rat(1, 100))]; assert len(infl) == 3
 c = symbols('c'); cv = one(solve(simplify((D((x**3-x**2+2*x+c)*exp(x))-d1)*exp(-x)), c)); f = (x**3-x**2+2*x+cv)*exp(x)+3; assert limit(f, x, -oo) == 3 and sgn(d1, -3) < 0 < sgn(d1, -1)
-P(148, av, Open([sgn(d1, -.1) > 0, sgn(d1, .1) > 0, 0 in infl]), min(infl), Choice(simplify(D(o)-d1) == 0 for o in (-4*x**2*exp(x), (x**3-x**2+2*x-2)*exp(x), -(x**3-x**2+2*x-2)*exp(x), x**2*(x+2)*exp(x))), cv, f.subs(x, 0))
+P(148, av, Open([sgn(d1, -.1) > 0, sgn(d1, .1) > 0, 0 in infl]), min(infl), Choice(simplify(D(o)-d1) == 0 for o in (3-4*x**2*exp(x), 3+(x**3-x**2+2*x-2)*exp(x), 3-(x**3-x**2+2*x-2)*exp(x), x**2*(x+2)*exp(x))), cv, f.subs(x, 0))
 dr = lambda s: mp.mpf('0.6961')*(s+2)*(s-1)*mp.exp(-mp.mpf('0.4127')*s); fd = lambda s: 3+mp.quad(dr, [-2, 1, s] if s > 1 else [-2, s])
 f1, f5 = 3-4, 3-4+7; assert abs(fd(1)-f1) < 1e-3 and abs(fd(5)-f5) < 1e-3 and abs(mp.quad(lambda s: dr(s)/(fd(s)+2), [-2, 1, 5])-mp.log(1.6)) < 1e-3
 P(149, f1, max(3, f5), sum(u*v < 0 for u, v in ((3, f1), (f1, f5))), ln(f1+2), ln(Rat(f5+2, 3+2)), ln(3+2)-ln(f1+2)+ln(f5+2)-ln(f1+2)); assert abs(mp.quad(lambda s: abs(dr(s)/(fd(s)+2)), [-2, 1, 5])-mp.log(40)) < 1e-3
