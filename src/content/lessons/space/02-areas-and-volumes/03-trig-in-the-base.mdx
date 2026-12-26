@@ -1,0 +1,66 @@
+---
+title: בסיס שאינו ישר זווית
+summary: שטח, צלע ורדיוס במשולש חד זווית לפי משפט הסינוסים ומשפט הקוסינוסים
+minutes: 7
+level: 2
+technique: טריגונומטריה בבסיס
+goals:
+  - לחשב שטח בסיס, צלע חסרה ורדיוס חוסם כשנתונות שתי צלעות וזווית
+---
+import Definition from '../../../../components/lesson/Definition.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import ExamTip from '../../../../components/lesson/ExamTip.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+**מתי:** הבסיס הוא משולש חד זווית, ונתונות צלעות וזווית. אין משולש ישר זווית מוכן, ולכן לא מתחילים מפיתגורס.
+
+במשולש שצלעותיו $a,b,c$ והזוויות שמולן $\alpha,\beta,\gamma$:
+
+$$
+S=\frac{ab\sin\gamma}{2},\qquad c^2=a^2+b^2-2ab\cos\gamma,\qquad \frac{a}{\sin\alpha}=2R
+$$
+
+<Steps title="איזו נוסחה לבחור">
+
+1. צריך שטח, ויש שתי צלעות והזווית **שביניהן**: נוסחת השטח.
+2. צריך צלע שלישית מאותם נתונים, או זווית משלוש צלעות: משפט הקוסינוסים.
+3. המקצועות הצדדיים שווים: צריך את $R$, ולכן משפט הסינוסים.
+4. צריך גובה לצלע: $h_a=\frac{2S}{a}$.
+
+</Steps>
+
+<Solid points={{A:[0,0,0],B:[6.93,-4,0],C:[4.33,2.5,0],S:[0,0,7]}} faces={[['A','B','C'],['S','A','B'],['S','B','C'],['S','C','A']]} shade={[{of:['A','B','C'],color:2}]} angles={[{at:'A',from:'B',to:'C',label:'60°'}]} segments={[{from:'S',to:'A',color:1}]} az={40} el={24} alt="פירמידה שבסיסה משולש עם זווית של 60 מעלות ב-A" caption="הזווית שבין הצלעות 8 ו־5 היא 60°. פותרים קודם את הבסיס לבדו." />
+
+<Example title="דוגמה 1: נפח ושטח מעטפת">
+
+בבסיס מנסרה ישרה $AB=8$, $AC=5$, $\angle BAC=60^\circ$. הגובה $6$. מצאו נפח ושטח מעטפת.
+
+$S=\frac{8\cdot5\sin60^\circ}{2}=10\sqrt3$, ולכן $V=60\sqrt3\approx103.9$.
+
+$BC^2=64+25-2\cdot8\cdot5\cdot\frac{1}{2}=49$, ולכן $BC=7$. המעטפת: $(8+5+7)\cdot6=120$.
+
+</Example>
+
+<Example title="דוגמה 2: מקצועות צדדיים שווים">
+
+בבסיס $BC=12$ ו־$\angle BAC=45^\circ$. $SA=SB=SC=11$. מצאו את גובה הפירמידה.
+
+<Reveal>
+
+העקב הוא [מרכז המעגל החוסם](/lessons/space/01-angles-in-solids/05-foot-of-height/). $2R=\frac{12}{\sin45^\circ}=12\sqrt2$, ולכן $R=6\sqrt2$.
+
+$h=\sqrt{121-72}=7$.
+
+</Reveal>
+
+</Example>
+
+<Mistake title="טעות נפוצה">
+
+להציב בנוסחת השטח זווית שאינה בין שתי הצלעות. בדקו שהזווית נמצאת בקודקוד המשותף להן.
+
+</Mistake>

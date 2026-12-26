@@ -1,0 +1,70 @@
+---
+title: ביטוי בעזרת אות וזווית
+summary: כשהנתונים הם a ו־α, מביעים גובה, שטח ונפח כביטוי אחד מסודר
+minutes: 8
+level: 3
+technique: הבעה באמצעות a ו־α
+goals:
+  - להביע גודל בגוף בעזרת צלע וזווית ולפשט בעזרת זהויות
+---
+import Definition from '../../../../components/lesson/Definition.astro';
+import Theorem from '../../../../components/lesson/Theorem.astro';
+import Example from '../../../../components/lesson/Example.astro';
+import Steps from '../../../../components/lesson/Steps.astro';
+import Mistake from '../../../../components/lesson/Mistake.astro';
+import ExamTip from '../../../../components/lesson/ExamTip.astro';
+import Reveal from '../../../../components/lesson/Reveal.astro';
+import Solid from '../../../../components/figures/Solid.astro';
+
+**מתי:** "הביעו באמצעות $a$ ו־$\alpha$". אין מספר בסוף, רק ביטוי. החישוב זהה ל[מעבר מזווית לנפח](/lessons/space/02-areas-and-volumes/04-from-angle-to-volume/), אבל $\tan\alpha$ נשאר.
+
+במשולש ישר זווית בוחרים את היחס לפי מה שיש ומה שצריך:
+
+$$
+\text{ניצב מול}=\text{ניצב ליד}\cdot\tan\alpha,\qquad \text{יתר}=\frac{\text{ניצב ליד}}{\cos\alpha},\qquad \text{ניצב ליד}=\text{יתר}\cdot\cos\alpha
+$$
+
+<Steps title="השיטה">
+
+1. מסמנים על השרטוט את $a$ ואת $\alpha$.
+2. עוברים ממשולש למשולש, ובכל שלב כותבים אורך אחד כ"מספר כפול $a$ כפול פונקציה של $\alpha$".
+3. מציבים ומפשטים: $\tan\alpha\cos\alpha=\sin\alpha$, $\ 2\sin\alpha\cos\alpha=\sin2\alpha$.
+4. בודקים: אורך עם $a$, שטח עם $a^2$, נפח עם $a^3$. מציבים זווית נוחה, למשל $45^\circ$.
+
+</Steps>
+
+<Example title="דוגמה 1: נתונה צלע הבסיס">
+
+בפירמידה ישרה הבסיס ריבוע שצלעו $a$, והזווית בין מקצוע צדדי לבסיס היא $\alpha$. הביעו את הנפח.
+
+ההיטל הוא $\frac{a\sqrt2}{2}$, ולכן $h=\frac{a\sqrt2}{2}\tan\alpha$.
+
+$V=\frac{a^2h}{3}=\frac{\sqrt2}{6}a^3\tan\alpha$.
+
+</Example>
+
+<Example title="דוגמה 2: נתון דווקא היתר">
+
+$SA$ מאונך לבסיס $ABC$, $\angle ABC=90^\circ$. נתון $SC=b$, הזווית בין $SC$ לבסיס היא $\beta$, ו־$\angle BAC=\alpha$. הביעו את הנפח.
+
+<Solid points={{A:[0,0,0],B:[4,0,0],C:[4,3,0],S:[0,0,5]}} faces={[['A','B','C'],['S','A','B'],['S','B','C'],['S','C','A']]} segments={[{from:'S',to:'C',color:2,label:'b'}]} angles={[{at:'C',from:'S',to:'A',label:'β'},{at:'A',from:'B',to:'C',label:'α',color:1},{at:'B',from:'A',to:'C',right:true,color:3}]} az={62} el={24} alt="פירמידה עם האורך b והזוויות אלפא וביתא" />
+
+<Reveal>
+
+במשולש $SAC$: $SA=b\sin\beta$, $AC=b\cos\beta$.
+
+במשולש $ABC$, $AC$ הוא היתר: $AB=b\cos\beta\cos\alpha$, $BC=b\cos\beta\sin\alpha$.
+
+$$
+V=\frac{1}{3}\cdot\frac{b^2\cos^2\beta\sin\alpha\cos\alpha}{2}\cdot b\sin\beta=\frac{b^3\cos^2\beta\sin\beta\sin2\alpha}{12}
+$$
+
+</Reveal>
+
+</Example>
+
+<Mistake title="טעות נפוצה">
+
+לכתוב $\tan\alpha$ כשנתון **היתר**. אם האורך הנתון נטוי, משתמשים בסינוס ובקוסינוס.
+
+</Mistake>

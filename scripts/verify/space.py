@@ -1,6 +1,7 @@
 """Recomputes every solid-geometry answer with coordinates (not with the trigonometry of the solutions).
 Run: uv run --with sympy python scripts/verify/space.py"""
 import sys; sys.dont_write_bytecode = True
+import math
 import sympy as sp
 from sympy import Matrix as M, Rational as R, sqrt, acos, asin, pi, tan
 from _exercises import Checker
@@ -165,6 +166,43 @@ v = cut(S, b, R(1, 2)); assert whole - v == 7 * v; Q(55, 6)
 b = box(6, 8); S = 10 * Z; assert near(lang(S, b[2], Z), 45); Q(56, solid(S, *b)); Q(57, 2 * tri(O0, 4 * X_, 4 * Y_) + 3 * (8 + (4 * X_ - 4 * Y_).norm()))
 S, *b = straight(6, 6, 4); assert 36 + lateral(S, *b) == 96; Q(58, solid(S, *b)); A, B, C, D = box(3, 4); Q(59, vol(A, B, C, B + 6 * Z))
 S, *b = straight(6, 6, 3 * r2); assert (S - b[0]).norm() == 6; Q(60, solid(S, *b))
+# ---------- trigonometry in the base, letters and angles ----------
+def sas(b, d, g): return O0, V(b, 0, 0), V(d * sp.cos(g), d * sp.sin(g), 0)       # A, B, C with AB=b, AC=d
+t60 = pi / 3
+c.num(55, vol(*sas(6, 10, t60), 4 * r3 * Z)); A, B, C = sas(8, 5, t60); c.num(56, 10 * (13 + (B - C).norm()) + 2 * tri(A, B, C))
+C2 = sp.Circle(sp.Point(0, 0), sp.Point(6 * r3, 0), sp.Point(3 * r3, 9)); c.num(57, sqrt(100 - C2.radius**2)); assert near(ang(V(3 * r3, 9, 0), O0, V(6 * r3, 0, 0)), 60)
+h0 = 20 * r3 / 7; assert near(pang(nrm(h0 * Z, B, C), Z), 45); c.num(58, ld(A, B, C), vol(A, B, C, h0 * Z)); S, *b = straight(6, 8, 5); c.num(59, ang(S, b[0], b[1]))
+al = [pi / 7, pi / 5, pi / 3]                                                   # test angles; expressions compared numerically
+same = lambda f, g: all(abs(sp.N(f(v) - g(v))) < 1e-9 for v in al); T_ = sp.tan; cos, sin = sp.cos, sp.sin
+def sq(hh): return straight(1, 1, hh)
+def solve_h(measure, target):                                                    # height giving the target angle, by bisection on coordinates
+    lo, hi = 1e-6, 60.0
+    for _ in range(80):
+        m_ = (lo + hi) / 2; lo, hi = (m_, hi) if measure(m_) < target else (lo, m_)
+    return lo
+edge = lambda hh: math.degrees(math.asin(hh / math.hypot(hh, math.sqrt(.5)))); face = lambda hh: math.degrees(math.acos(.5 / math.hypot(hh, .5)))
+H_e = {v: solve_h(edge, math.degrees(v)) for v in map(float, al)}; H_f = {v: solve_h(face, math.degrees(v)) for v in map(float, al)}
+expr = lambda fs, truth: [all(abs(float(f(v)) - truth(v)) < 1e-7 for v in map(float, al)) for f in fs]
+import math as mt
+c.choice(60, 0, expr([lambda v: mt.tan(v) / 2, lambda v: mt.sqrt(2) / 2 * mt.tan(v), lambda v: mt.sqrt(2) * mt.tan(v), lambda v: mt.sqrt(2) / 2 / mt.tan(v)], lambda v: H_e[v]))
+b = box(1, 2); S = sqrt(5) * Z; assert near(lang(S, b[2], Z), 45); c.num(61, solid(S, *b))
+total = lambda v: 1 + 4 * .5 * mt.hypot(H_f[v], .5)
+c.choice(62, 0, expr([lambda v: 1 + mt.cos(v), lambda v: 1 + mt.tan(v), lambda v: 1 + 1 / mt.cos(v), lambda v: 1 + 2 / mt.cos(v)], total)); S, *b = sq(r3 / 2); assert near(pang(nrm(S, b[0], b[1]), Z), 60); c.num(62, None, 1 + lateral(S, *b))
+def vb(v): e = mt.hypot(H_e[v], mt.sqrt(.5)); return H_e[v] / 3 / e**3               # volume for lateral edge 1
+c.choice(63, 0, expr([lambda v, k=k, f=f: k * f(v) for k, f in ((2 / 3, lambda v: mt.cos(v)**2 * mt.sin(v)), (1 / 3, lambda v: mt.cos(v)**2 * mt.sin(v)), (2 / 3, lambda v: mt.sin(v)**2 * mt.cos(v)), (4 / 3, lambda v: mt.cos(v)**2 * mt.sin(v)))], vb))
+S, *b = sq(r6 / 6); assert near(lang(S, b[0], Z), 30); c.num(63, None, solid(S, *b) / (S - b[0]).norm()**3)
+c.open(64, 0, all(abs(mt.tan(mt.radians(face(hh))) - mt.sqrt(2) * mt.tan(mt.radians(edge(hh)))) < 1e-9 for hh in (.3, 1, 2.5))); c.num(64, None, face(mt.sqrt(.5)))
+def v65(v, be=0.6): return mt.sin(v) * mt.cos(v) / 2 * .5 * mt.tan(be) / 3
+tb = mt.tan(.6); c.choice(65, 0, expr([lambda v: mt.sin(2 * v) * tb / 12, lambda v: mt.sin(v) * mt.cos(v) * tb / 24, lambda v: mt.sin(2 * v) * tb / 6, lambda v: mt.sin(2 * v) * tb / 24], v65))
+A, B, C = V(-R(1, 2), 0, 0), V(R(1, 2), 0, 0), V(-cos(pi / 6) / 2, R(1, 4), 0); assert near(ang(C, A, B), 90) and near(ang(A, B, C), 15); c.ok("65 V", near(vol(A, B, C, Z / 2), R(1, 48))); c.num(65, None, 15)
+Q(61, tri(*sas(8, 10, t60))); A, B, C = sas(7, 8, t60); Q(62, (B - C).norm())
+C2 = sp.Circle(sp.Point(0, 0), sp.Point(10, 0), sp.Point(5, 5 / sp.tan(pi / 12))); assert near(ang(V(5, 5 / sp.tan(pi / 12), 0), O0, V(10, 0, 0)), 30); Q(63, sp.simplify(sp.radsimp(C2.radius)))
+Q(64, vol(*sas(4, 6, t60), 5 * r3 * Z)); A, B, C = sas(5, 8, t60); assert (B - C).norm() == 7; Q(65, ang(A, B, C))
+QC(66, expr([lambda v: mt.sqrt(2) * mt.tan(v), lambda v: mt.sqrt(.5) * mt.tan(v), lambda v: mt.tan(v), lambda v: mt.sqrt(2) * mt.sin(v)], lambda v: 2 * H_e[v]))
+QC(67, expr([mt.sin, lambda v: 1 / mt.tan(v), mt.tan, lambda v: 1 / mt.cos(v)], lambda v: 2 * H_f[v]))
+S, *b = sq(R(1, 2)); assert near(pang(nrm(S, b[0], b[1]), Z), 45); Q(68, solid(S, *b))
+QC(69, expr([lambda v: mt.cos(v) / 2, lambda v: .5 / mt.cos(v), lambda v: .5 / mt.sin(v), lambda v: mt.tan(v) / 2], lambda v: mt.hypot(H_f[v], .5))); S, *b = sq(r3 / 2); assert near(1 + lateral(S, *b), 3); Q(70, pang(nrm(S, b[0], b[1]), Z))
+
 # ---------- numbers in the units ----------
 c.close("A1.1", lang(O0, V(6, 8, 5), Z), 26.6, .05); S, *b = straight(8, 8, 4); c.close("A1.2", lang(S, b[0], Z), 35.3, .05); c.close("A4.1", pang(nrm(S, b[0], b[1]), Z), 45)
 c.close("A2.1", lang(O0, V(6, 4, 3), X_), 50.2, .05); A, B, C, S = O0, V(3, 0, 0), V(3, 4, 0), 3 * r3 * Z; c.close("A2.2", lang(S, C, nrm(S, A, B)), 33.7, .05)
@@ -181,4 +219,9 @@ S, *b = straight(6, 6, 3 * r3); c.close("B3.2 M", lateral(S, *b), 72); c.close("
 c.close("B4.1", pd(O0, 6 * X_, 6 * Y_, 3 * Z), r6); c.close("B4.1 S", tri(6 * X_, 6 * Y_, 3 * Z), 9 * r6); c.close("B4.2", pd(O0, 6 * Z, V(8, 0, 0), V(8, 5, 0)), 4.8)
 S, *b = straight(5, 10, 15); c.ok("B5.1", solid(S, *b) == 250 and 250 - cut(S, b, R(2, 5)) == 234); c.ok("B5.2", 12 * (1 - sqrt(R(4, 9))) == 4)
 S = 4 * r3 * Z; c.close("B6 angle", pang(nrm(S, B := iso(5, 6)[1], C := iso(5, 6)[2]), Z), 60); c.close("B6a", vol(O0, B, C, S), 16 * r3); c.close("B6b", tri(S, B, C), 24); c.close("B6c", pd(O0, S, B, C), 2 * r3)
+A, B, C = sas(8, 5, t60); c.close("T1", vol(A, B, C, 6 * Z) * 3, 60 * r3); c.ok("T1 BC", (B - C).norm() == 7)
+C2 = sp.Circle(sp.Point(0, 0), sp.Point(12, 0), sp.Point(0, 12)); c.ok("T2", C2.radius == 6 * r2 and 121 - C2.radius**2 == 49 and near(ang(V(0, 12, 0), O0, V(12, 0, 0)), 45))
+S, *b = sq(H_e[float(al[0])]); c.close("Lt1", solid(S, *b), mt.sqrt(2) / 6 * mt.tan(al[0]), 1e-7)
+va, vb_ = .5, .8; p = mt.cos(vb_); A, B, C, S = O0, V(p * mt.cos(va), 0, 0), V(p * mt.cos(va), p * mt.sin(va), 0), mt.sin(vb_) * Z
+c.close("Lt2 SC", (S - C).norm(), 1); c.close("Lt2", vol(A, B, C, S), mt.cos(vb_)**2 * mt.sin(vb_) * mt.sin(2 * va) / 12)
 c.done()

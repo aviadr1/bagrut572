@@ -2,17 +2,18 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { TOPICS, type TopicId } from '../../data/curriculum';
 import { EXERCISES as ALL } from '../../data/exercises';
 import type { Exercise } from '../../data/types';
-import { filterExercises, forPractice, NO_FILTERS, parseQuery, progressByTopic, smartSet, toQuery, type Filters, type Level, type Query, type StatusFilter } from '../../lib/practice';
+import { filterExercises, forBrowsing, forPractice, NO_FILTERS, parseQuery, progressByTopic, smartSet, stepsOf, toQuery, type Filters, type Level, type Query, type StatusFilter } from '../../lib/practice';
 import { exportProgress, getResults, importProgress, onProgressChange, resetProgress, type Results } from '../../lib/progress';
 import ExerciseCard from './ExerciseCard';
 import './PracticeHub.css';
 
-const EXERCISES = forPractice(ALL);
+const EXERCISES = forBrowsing(ALL);
+const POOL = forPractice(ALL);
 const PAGE = 10;
 const LEVELS: [Level, string][] = [[1, 'חימום'], [2, 'רגיל'], [3, 'מאתגר'], [4, 'רמת בגרות']];
 const STATUSES: [StatusFilter, string][] = [['new', 'חדש'], ['wrong', 'טעיתי או לא סיימתי'], ['solved', 'נפתר']];
 const count = (n: number) => (n === 1 ? 'תרגיל אחד' : `${n} תרגילים`);
-const byId = new Map(EXERCISES.map((e) => [e.id, e]));
+const byId = new Map(POOL.map((e) => [e.id, e]));
 
 /** lessonTitles: lesson or unit id to its Hebrew title, from the content collection. */
 export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<string, string> }) {
@@ -31,7 +32,7 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
     setShown(q.set ? q.set.length : PAGE);
   };
   useEffect(() => {
-    const fromUrl = () => show(parseQuery(location.search, EXERCISES));
+    const fromUrl = () => show(parseQuery(location.search, POOL));
     const refresh = () => setResults(getResults());
     fromUrl(); refresh();
     addEventListener('popstate', fromUrl);
@@ -42,10 +43,11 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
   const go = (q: Query) => { show(q); history.pushState(null, '', location.pathname + toQuery(q)); };
   const setFilter = (change: Partial<Filters>) => go({ ...query, ...change, set: null });
   const build = () => {
-    const pool = query.topic ? EXERCISES.filter((e) => e.topic === query.topic) : EXERCISES;
+    const pool = query.topic ? POOL.filter((e) => e.topic === query.topic) : POOL;
     go({ ...NO_FILTERS, topic: query.topic, set: smartSet(pool, getResults(), size, Math.random, ALL).map((e) => e.id) });
     requestAnimationFrame(() => listHead.current?.focus());
   };
+  const openSet = (set: string[]) => { go({ ...NO_FILTERS, topic: query.topic, set }); requestAnimationFrame(() => listHead.current?.focus()); };
   const more = () => {
     const from = shown;
     setShown(from + PAGE);
@@ -121,7 +123,16 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
               {filtered && <button type="button" className="btn btn-quiet" onClick={() => go({ ...NO_FILTERS, set: null })}>ניקוי הסינון</button>}</p>
           </div>
         )}
-        <div ref={cards}>{list.slice(0, shown).map((e) => <ExerciseCard key={e.id} exercise={e} />)}</div>
+        <div ref={cards}>{list.slice(0, shown).map((e) => {
+          const steps = stepsOf(POOL, e.id);
+          return (
+            <div key={e.id} className="hub-item">
+              <ExerciseCard exercise={e} />
+              {steps.length > 0 && <button type="button" className="btn btn-quiet" onClick={() => openSet(steps.map((s) => s.id))}>קשה מדי? לפרק ל־{steps.length} צעדים</button>}
+              {e.from && byId.has(e.from) && <button type="button" className="btn btn-quiet" onClick={() => openSet([e.from!])}>חזרה לשאלה המלאה</button>}
+            </div>
+          );
+        })}</div>
         {shown < list.length && <p className="hub-more"><button type="button" className="btn" onClick={more}>עוד {Math.min(PAGE, list.length - shown)} תרגילים</button><span className="muted num">מוצגים {shown} מתוך {list.length}</span></p>}
       </section>
     </div>

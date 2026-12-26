@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TopicId } from '../src/data/curriculum';
 import type { Exercise } from '../src/data/types';
-import { filterExercises, forPractice, NO_FILTERS, parseQuery, progressByTopic, smartSet, toQuery } from '../src/lib/practice';
+import { filterExercises, forBrowsing, forPractice, NO_FILTERS, parseQuery, progressByTopic, smartSet, stepsOf, toQuery } from '../src/lib/practice';
 
 const ex = (id: string, topic: TopicId, lesson: string, level: Exercise['level'], parts = 1): Exercise =>
   ({ id, topic, lesson, level, title: id, parts: Array.from({ length: parts }, () => ({ prompt: 'p', answer: { kind: 'number', value: 1, display: '1' }, solution: ['s'] })) });
@@ -36,6 +36,14 @@ describe('practice', () => {
     expect(q).toMatchObject({ topic: 'space', lesson: 'space/01-angles-in-solids', unit });
     expect(ids(filterExercises(forPractice(list), q, {}))).toEqual(['s1']);
     expect(toQuery(q)).toBe(`?topic=space&unit=${unit}`);
+  });
+  it('keeps split steps out of browsing and prefers them when the full exercise went wrong', () => {
+    const full = ex('f', 'space', 'space/01-angles-in-solids', 1), step = { ...ex('d1', 'space', 'space/01-angles-in-solids', 1), from: 'f' };
+    expect(ids(forBrowsing([full, step]))).toEqual(['f']);
+    expect(ids(stepsOf([full, step], 'f'))).toEqual(['d1']);
+    const others = Array.from({ length: 20 }, (_, i) => ex(`o${i}`, 'space', `l${i}`, 1));
+    const hits = (results: Parameters<typeof smartSet>[1]) => Array.from({ length: 300 }, () => smartSet([full, step, ...others], results, 5)).filter((s) => s.includes(step)).length;
+    expect(hits({ f: { 0: r(false) } })).toBeGreaterThan(3 * hits({ f: { 0: r(true) } }));
   });
   it('builds a set of the requested size without repeats, easy to hard', () => {
     const set = smartSet(all, {}, 4);

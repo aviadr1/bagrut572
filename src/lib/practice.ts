@@ -30,6 +30,10 @@ export function progressByTopic(all: Exercise[], results: Results): TopicProgres
 /** Quiz items appear only in tests, never in practice lists. */
 export const forPractice = (all: Exercise[]) => all.filter((e) => e.use !== 'quiz');
 
+/** Browsing shows full exercises. The steps they were split into open from the exercise itself. */
+export const forBrowsing = (all: Exercise[]) => all.filter((e) => e.use !== 'quiz' && !e.from);
+export const stepsOf = (all: Exercise[], id: string) => all.filter((e) => e.from === id && e.use !== 'quiz');
+
 /** Reads ?topic=&lesson=&unit=&level=&status=&set=. Unknown values are ignored, never an error. */
 export function parseQuery(search: string, all: Exercise[]): Query {
   const q = new URLSearchParams(search);
@@ -78,12 +82,16 @@ export function smartSet(all: Exercise[], results: Results, size: number, random
     if (statusOf(e, results) === 'solved') l.best = Math.max(l.best, e.level);
     lessons.set(e.lesson, l);
   }
+  const byId = new Map(all.map((e) => [e.id, e]));
   const weight = (e: Exercise) => {
+    // A step matters when its full exercise went wrong, and hardly at all once that one is solved.
+    const origin = e.from ? byId.get(e.from) : undefined, full = origin && statusOf(origin, results);
+    const asStep = !full || full === 'new' ? 1 : full === 'solved' ? 0.1 : 2;
     const l = lessons.get(e.lesson)!, answers = l.right + l.wrong;
     const weak = answers ? 1 + 2 * (l.wrong / answers) : 1.2;
     const step = e.level - (l.best || 1);
     const fit = step <= 0 ? 1 : step === 1 ? 1.2 : step === 2 ? 0.5 : 0.2;
-    return STATUS_WEIGHT[statusOf(e, results)] * weak * fit * (FEATURED.has(e.topic) ? 2 : 1);
+    return STATUS_WEIGHT[statusOf(e, results)] * weak * fit * asStep * (FEATURED.has(e.topic) ? 2 : 1);
   };
   const pool = all.map((e) => ({ e, key: Math.pow(random(), 1 / weight(e)) })).sort((a, b) => b.key - a.key).map((x) => x.e);
   const picked: Exercise[] = [];
