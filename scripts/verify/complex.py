@@ -375,6 +375,38 @@ E["u74"] = close(f1[0], -1, 1e-6) and close(f1[1], 2, 1e-6) and close(f2[0], -1,
 E["u75"] = which([ell(25, 16)], rays(two(3, -3, 10))) == 0 and all(close(abs(z - 2), z.real + 2) for z in (y * y / 8 + 1j * y for y in range(-9, 9))) and all(close(abs(abs(z - 5j) - abs(z + 5j)), 6) for z in (x + 3j * (1 + x * x / 16)**0.5 for x in range(-9, 9)))
 E["u76"] = close(abs(1.8 + 2.4j), 3) and close(abs(4.2 + 5.6j), 7) and close(abs(1.8 + 2.4j - 3 - 4j), 2) and close(abs(4.2 + 5.6j - 3 - 4j), 2) and top(lambda z: abs(z - 3 + 4j), ring(0, 2, 360000)) == 7 and abs(max(deg(z) for z in ring(4, 2) if z.imag > 0) - 30) < 1e-3 and close(abs(2 * s3 * cis(30) - 4), 2)
 E["u77"] = img(lambda z: 2 * z + 1 - 1j, ring(0, 3, 30)) == (1 - 1j, 6) and all(imag((z - 4) / z) for z in ring(2, 2, 48) if abs(z) > 1e-6 and abs(z - 4) > 1e-6) and const(lambda z: (1 / z).real, [z for z in ring(2, 2, 60) if abs(z) > 1e-6]) == 0.25 and close(abs(3 + 4j - 6), 5)
+# ---------- full questions: every value comes from the wording of the question, not from its solution ----------
+P_, Q_ = 5 + 1j, (1 - 5j) / 2; z = sqr(P_ * Q_); w = P_ / z; assert close(z / w, Q_)
+V(1605, P_ * Q_, z, w, bis(lambda k: ((z + k * w)**2).real, -9, 9), all(close(w**(4 * n), (-4)**n, 1e-6) for n in range(1, 12)))
+F = lambda z: z * z + 2 * conj(z); O_ = R2(F, 6, 40); nz = [z for z in O_ if abs(z) > 1e-6]
+V(1606, F(2 + 1j), all((abs(F(complex(x, y)).imag) < 1e-12) == (y == 0 or x == 1) for x in (-3, -1, 0, 0.5, 1, 2) for y in (-2, 0, 0.7, 3)), one(R2(lambda z: F(z) + 6, 8, 40), lambda z: z.imag > 0.1), len(O_), all(close(abs(z), 2) for z in nz) and abs(sum(nz)) < 1e-9)
+a, b = -2 + 1j, 4 + 3j; d = a + 1j * (b - a) * abs(b - a) / 2 / abs(b - a); c = b + d - a; assert imag((d - a) / (b - a)) and close(abs(b - a), 2 * abs(d - a))
+x = bis(lambda x: abs(x - a) - abs(x - c), -99, 99); V(2605, d, area([a, b, c, d]), x, area([a, complex(x), c]))
+ab = [complex(a, b) for a in range(1, 9) for b in range(1, a) if close(abs(complex(a, b)), 34**0.5) and close(area([0j, complex(a, b), 1j * complex(a, -b)]), 8)]; z = one(ab, lambda z: True); w = 1j * conj(z); d1, d2 = z + w, z - w
+V(2606, all(close(1j * conj(u), refl(u, 45)) and close(abs(1j * conj(u)), abs(u)) for u in (3 + 1j, 7.5 + 2j)), z, d1 / d2, ch(close(abs(d1), abs(d2)), imag(d1 / d2) and close(abs(d1 / d2), 4), close(abs(d1), abs(d2)), real(d1 / d2)), area([z, w, -z, -w]))
+T = lambda t: (2 * cis(t), 2 * s3 * cis(t + 30)); angle = lambda p, v, q: min(deg((p - v) / (q - v)), deg((q - v) / (p - v)))
+al = one(range(1, 90), lambda t: neg(T(t)[0] * T(t)[1])); a, b = T(23); V(3804, (b - a) / a, angle(0, a, b), area([0j, a, b]), al, T(al)[1] - T(al)[0]); assert all(close((T(t)[1] - T(t)[0]) / T(t)[0], (b - a) / a) for t in range(1, 90)) and close(abs(T(al)[1] - T(al)[0]), 2)
+hexa = [1 - 1j, 1 + 2 * s3 + 1j]
+for _ in range(4): hexa.append(hexa[-1] + (hexa[-1] - hexa[-2]) * cis(60))
+M = sum(hexa) / 6; assert all(close(abs(v - M), 4) for v in hexa); c = (-6 + 2j) / M; V(3805, M, area(hexa), hexa[3], c, area([c * v for v in hexa]))
+G = [(a, b) for a in range(1, 180) for b in range(1, a) if close(abs(4 * cis(a) + 4 * cis(b)), 4 * s3)]; dif = {a - b for a, b in G}; a, b = one(G, lambda t: close(16 * cis(t[0] + t[1]), -16)); p, q = 4 * cis(a), 4 * cis(b)
+V(3806, all(pos((cis(a) + cis(b))**2 / cis(a + b)) for a in range(2, 180, 7) for b in range(1, a, 5)), one(dif, lambda t: True), p, one([rot(q, t, p) for t in (60, -60)], lambda u: abs(u) > 1e-9))
+th = one(range(91, 180), lambda t: neg(cis(5 * t) / cis(t))); z = bis(lambda r: r**5 - 4 * r, 0.5, 9) * cis(th); n = first(lambda n: imag(cis(th * n)) and abs(z)**n > 100); S = lambda n: area([0j, z**n, z**(n + 1)])
+V(4505, z, n, 128j if close(z**n, 128j) else None, all(close(S(n), 2**(n - 1)) for n in range(1, 15)), first(lambda n: close(S(n), 512)))
+R = [v.real for v in roots(8, 0, -6, 1)]; V(4506, all(close(cis(t)**n - cis(t)**-n, 2j * s_(n * t)) for t in range(3, 360, 11) for n in range(1, 6)), idn(lambda t: s_(3 * t), lambda t: 3 * s_(t) - 4 * s_(t)**3) and close((cis(20) - 1 / cis(20))**3, 2j * s_(60) - 6j * s_(20)), max(t for t in range(1, 90) if close(6 * s_(t) - 8 * s_(t)**3, 1)), round(math.degrees(math.asin(-one(R, lambda x: x < 0))), 8)); assert len(R) == 3
+def gi(n):  # exact Gaussian integers
+    a, b = 1, 0
+    for _ in range(n): a, b = a - b, a + b
+    return 2 * a
+V(4507, all(close(gi(n), 2 * 2**(n / 2) * c_(45 * n), 1e-7) for n in range(1, 30) if gi(n)), gi(10) + gi(16), sum(gi(n) == 0 for n in range(1, 51)), min(n for n in range(1, 200) if gi(n) == -128)); assert [n for n in range(1, 200) if gi(n) == -128] == [12, 13]
+N = [n for n in range(1, 400) if (85 - 25) * n % 360 == 0]; n = one([n for n in N if n < 20], lambda n: 25 * n % 180 == 90); an = [(25 + 360 * k / n) % 360 for k in range(n)]
+from itertools import combinations
+eqs = [t for t in combinations([2 * cis(a) for a in an], 3) if tri(*t) == 0]; V(5606, all(n % 6 == 0 for n in N), n, sum(0 < a < 90 for a in an), len(eqs), area(list(eqs[0])))
+Z4 = nth(4, (3 + 1j)**4); U4 = [z + 1j * z for z in Z4]; near = lambda R: [(p + q) / 2 for p, q in combinations(R, 2) if close(abs(p - q), side(R), 1e-6)]
+V(5607, (3 + 1j)**4, poly_area(Z4), U4[0]**4, all(any(close(m, z, 1e-6) for z in Z4) for m in near(U4)) and len(near(U4)) == 4, poly_area(U4) - poly_area(Z4)); assert all(close(u**4, U4[0]**4, 1e-6) for u in U4)
+z1 = one(roots(1, -(5 - 3j), 10 - 5j), Q1); z2 = 5 - 3j - z1; R = [z1, conj(z1), z2, conj(z2)]; K = rp(*R); assert all(real(k) for k in K)
+V(6606, z1, K[1], K[4], poly_area(R), bis(lambda x: abs(x - z1) - abs(x - z2), -99, 99))
+R = roots(1, 0, 0, 8 - 1j, 0, 0, -8j); R.sort(key=deg); V(6607, all(close(z**3, 1j, 1e-6) or close(z**3, -8, 1e-6) for z in R), one(R, lambda z: z.real < -1e-6 and z.imag > 1e-6), pr(R), area(R), first(lambda n: all(abs((z / abs(z))**n - ((z / abs(z))**n).real) < 1e-6 for z in R)))
 # numbers that appear in the longer explanations
 E["t1"] = close(1j**2027, -1j, 1e-9) or 2027 % 4 == 3
 E["t1b"] = close(sum(1j**k for k in range(1, 32)), -1) and close(conj(3 - 4j) * 2 + 3 - 4j, 9 + 4j) and close((-2 + 3j) * (1 - 2j), 4 + 7j) and close((2 - 1j) * (-1 + 3j), 1 + 7j) and close(2 * (2 - 1j) - (-1 + 3j), 5 - 5j) and close((5 - 1j)**2, 24 - 10j) and close(1 / ((3 + 4j) / 5) + (3 + 4j) / 5, 1.2)
