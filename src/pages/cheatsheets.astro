@@ -396,6 +396,34 @@ const defaultId: TopicId = TOPICS[0].id;
     font-weight: 600;
     width: 38%;
   }
+  /* Phones: two columns cut the formulas, so each row is stacked, what you see and then the tool. */
+  @media screen and (max-width: 40rem) {
+    .triage-table, .triage-table tbody, .triage-table tr, .triage-table td {
+      display: block;
+      width: auto;
+    }
+    .triage-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .triage-table tr {
+      padding-block: .55rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .triage-table td, .triage-table td:first-child {
+      width: auto;
+      padding: .1rem .25rem;
+      border: 0;
+    }
+    .triage-table td + td::before {
+      content: '← ';
+      color: var(--accent);
+      font-weight: 700;
+    }
+  }
 
   .mistakes-list {
     margin: 0;
