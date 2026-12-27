@@ -1,0 +1,26 @@
+---
+/** A board of 100 by 60 cm and an oval table top. 3.4 px to a centimetre. Two nails 80 apart and a string of 100. */
+import SceneBox from '../scene/SceneBox.astro';
+interface Props { step: 'scene' | 'circle' | 'end' | 'top' | 'draw'; caption?: string }
+const { step, caption } = Astro.props;
+const q = (x: number, y: number): [number, number] => [200 + 3.4 * x, 130 - 3.4 * y];
+const alt = {
+  scene: 'לוח עץ מלבני, 100 על 60 סנטימטר',
+  circle: 'אותו לוח. עיגול קטן שמשאיר את שני הצדדים ריקים, ועיגול גדול שיוצא מהלוח',
+  end: 'אותו לוח. שני מסמרים, והחוט מתוח עד הקצה הימני: 90 ועוד 10',
+  top: 'אותו לוח. שני מסמרים, והחוט מתוח עד אמצע הצלע העליונה: 50 ועוד 50. הגובה 30 והמרחק מהאמצע למסמר 40',
+  draw: 'אותו לוח. העיפרון מותח את החוט ומצייר צורה סגלגלה שנוגעת בכל ארבע הצלעות: 82 ועוד 18',
+}[step];
+const [ax, ay] = q(-40, 0), [bx] = q(40, 0), at = { end: q(50, 0), top: q(0, 30), draw: q(40, 18) }[step as 'end' | 'top' | 'draw'];
+---
+<SceneBox box="0 0 400 264" alt={alt} caption={caption}>
+  <rect class="wood" x="30" y="28" width="340" height="204" />
+  {step === 'scene' && <g><text x="200" y="254">100</text><text x="50" y="136">60</text></g>}
+  {step === 'circle' && <g><circle class="l1" cx="200" cy="130" r="102" /><path class="l4 dash" d="M98.5 2A170 170 0 0 0 98.5 258M301.5 2A170 170 0 0 1 301.5 258" /><circle class="dot" cx="200" cy="130" r="5" /></g>}
+  {step === 'draw' && <ellipse class="l4" cx="200" cy="130" rx="170" ry="102" />}
+  {step === 'end' && <g><path class="l1" d={`M${ax} ${ay - 3}H${at[0]}`} /><path class="l2" d={`M${bx} ${ay + 3}H${at[0]}`} /><text class="t1" x="200" y="118">90</text><text class="t2" x="352" y="158">10</text></g>}
+  {(step === 'top' || step === 'draw') && <g><path class="l1" d={`M${ax} ${ay}L${at.join(' ')}`} /><path class="l2" d={`M${bx} ${ay}L${at.join(' ')}`} /></g>}
+  {step === 'top' && <g><path class="ln dash" d={`M200 130V28M200 130H${bx}`} /><path class="ln" d="M200 120h10v10" /><text class="t1" x="116" y="74">50</text><text class="t2" x="286" y="74">50</text><text x="184" y="92">30</text><text x="262" y="150">40</text></g>}
+  {step === 'draw' && <g><text class="t1" x="176" y="86">82</text><text class="t2" x="318" y="104">18</text></g>}
+  {at && <g><circle class="dot" cx={ax} cy={ay} r="6" /><circle class="dot" cx={bx} cy={ay} r="6" /><circle class="c4" cx={at[0]} cy={at[1]} r="6" /></g>}
+</SceneBox>
