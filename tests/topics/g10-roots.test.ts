@@ -3,6 +3,7 @@ import { EXERCISES } from '../../src/data/exercises';
 import { allReplies } from '../../src/components/ideas/answer';
 import * as t from '../../src/components/ideas/g10-roots/topic.story';
 import * as a from '../../src/components/ideas/g10-roots/01-meet-root.story';
+import * as b from '../../src/components/ideas/g10-roots/02-equations.story';
 import { checkReplies } from '../ideas-story';
 
 /** Checks of this topic only. The general rules (links, formulas, quizzes) are already tested for every topic. */
@@ -22,4 +23,10 @@ describe('g10-roots/01-meet-root', () => {
     expect([-7, 8, 9, 10].map(a.inside)).toEqual([16, 1, 0, -1]); expect(a.LEVELS.map(a.gap)).toEqual([0, 0, 0, 2, 4, 6]);
   });
   it('replies', () => checkReplies({ side: allReplies(['sixteenth', 'eighth', 'half'], a.sideReply), gate: allReplies(['zero', 'nine', 'never'], a.gateReply), sink: allReplies(['below', 'axis', 'torn'], a.sinkReply) }));
+});
+describe('g10-roots/02-equations', () => {
+  it('numbers', () => {
+    expect(b.PLACES.map(b.state)).toEqual(['none', 'opposite', 'equal']); expect(b.LINES.map((k) => b.meets(k).length)).toEqual([1, 2, 1, 0]); expect(b.meets(0)).toEqual([0, 1]); expect(b.meets(0.25)).toEqual([0.25]);
+  });
+  it('replies', () => checkReplies({ ghost: allReplies(['one', 'two', 'moves'], b.ghostReply), line: allReplies(['down', 'same', 'jump'], b.lineReply) }));
 });

@@ -1,11 +1,13 @@
 """Recomputes every answer of topic g10-roots from the question, and the numbers of the units and guided lessons.
-Run: uv run --with sympy python scripts/verify/g10-roots.py"""
+Run: uv run --with sympy --with numpy python scripts/verify/g10-roots.py"""
+import numpy as np
 import sympy as sp
 from sympy import Rational as R, S, sqrt, oo, Interval, Union, Eq
 from _exercises import Checker
 
 x, k, a, t = sp.symbols('x k a t', real=True)
 C = Checker('g10-roots')
+GRID = np.arange(-4000, 8001) / 40 + 1 / 977
 
 
 def dom(u):
@@ -27,13 +29,10 @@ def roots(lhs, rhs=0):
     for c in sp.solve(e, x):
         if c.is_real and abs(sp.N(e.subs(x, c))) < 1e-9: found.add(sp.nsimplify(c))
     # a numeric sweep, so that a solution lost by the solver is noticed
-    prev = None
-    f = sp.lambdify(x, e, 'mpmath')
-    for i in range(-4000, 8001):
-        v = f(R(i, 40) + R(1, 977))
-        v = float(v) if sp.im(v) == 0 else None
-        if prev is not None and v is not None and prev * v < 0 and not any(abs(float(s) - i / 40) < 0.06 for s in found): raise AssertionError(f'lost root of {e} near {i / 40}')
-        prev = v
+    with np.errstate(all='ignore'): v = np.asarray(sp.lambdify(x, e, 'numpy')(GRID + 0j), complex) * np.ones(len(GRID))
+    real = np.isfinite(v) & (abs(v.imag) < 1e-12)
+    for i in np.nonzero(real[:-1] & real[1:] & (v.real[:-1] * v.real[1:] < 0))[0]:
+        if not any(abs(float(s) - GRID[i]) < 0.06 for s in found): raise AssertionError(f'lost root of {e} near {GRID[i]}')
     return sorted(found)
 
 
@@ -126,5 +125,55 @@ C.ok('g3', (5 - sqrt(x + 8)).subs(x, -8) == 5 and roots(5 - sqrt(x + 8)) == [17]
 C.ok('g3 count', [len(roots(sqrt(x - 1) + 2, v)) for v in (1, 2, 4)] == [0, 1, 1])
 C.ok('g4', best(sqrt(10 * x - x**2), Interval(0, 10))[0] == 5 and sp.expand((x - 2) * (x - 6)) == x**2 - 8 * x + 12 and 16 - 32 + 12 == -4)
 C.ok('idea', best(sqrt(x**2 - 8 * x + 20), S.Reals)[1] == 2 and R(1, 8)**2 == R(1, 64))
+
+# ============ 02-equations ============
+def rt(l, r=0): return roots(l, r)
+def squared(u, v): return sorted(sp.real_roots(sp.expand(v**2 - u)))
+C.num(2101, *rt(sqrt(x - 2), 6))
+C.choice(2102, 0, [rt(sqrt(x + 7), x - 5) == w for w in ([2, 9], [2], [9], [])])
+C.num(2103, *rt(2 * sqrt(x + 3) - 1, 9))
+C.choice(2104, 0, [len(rt(sqrt(2 * x + 3), x)) == n for n in range(4)])
+C.num(2105, sum(rt(sqrt(4 * x - 3), x)))
+C.num(2106, *rt(x - sqrt(x - 1), 3))
+C.choice(2107, 0, [rt(e, v) == [] for e, v in ((sqrt(x + 2) + 7, 4), (sqrt(x + 2) - 7, 4), (7 - sqrt(x + 2), 4), (sqrt(x + 2), 0))])
+A = sp.solve(sqrt(7 + a) - 3, a)[0]; C.num(2108, A, [v for v in squared(x + A, x - 4) if v != 7][0]); C.ok('2108', rt(sqrt(x + A), x - 4) == [7])
+C.num(2121, *rt(sqrt(3 * x), 6)); C.num(2122, *rt(5 - sqrt(x + 1), 1))
+C.choice(2123, 0, [rt(sqrt(x + 1), x - 5) == w for w in ([3], [8], [3, 8], [])]); C.ok('2123', squared(x + 1, x - 5) == [3, 8])
+C.choice(2124, 0, [False, False, sqrt(R(1, 4)) < R(1, 4), 3**2 == (-3)**2])
+
+C.num(2201, *rt(sqrt(3 * x - 5), sqrt(x + 7)))
+C.choice(2202, 0, [[v for v in sp.solve(2 * x - 9 - (x - 6), x) if v - 6 >= 0] == w for w in ([], [3], [15], [3, 15])])
+same = lambda e, f: all(abs(sp.N((e - f).subs(x, v))) < 1e-9 for v in (1, 2, 5))
+C.choice(2203, 0, [same((sqrt(x) + 3)**2, w) for w in (x + 9, x + 3 * sqrt(x) + 9, x + 6 * sqrt(x) + 9, 7 * x + 9)])
+C.num(2204, *rt(sqrt(x + 5), sqrt(x) + 1))
+C.ok('2205 both', rt(sqrt(3 * x + 4), sqrt(x) + 2) == [0, 4]); C.num(2205, max(rt(sqrt(3 * x + 4), sqrt(x) + 2)))
+C.num(2206, *rt(sqrt(x + 5) + sqrt(x), 5)); C.num(2207, *rt(x - 2 * sqrt(x) - 3))
+C.num(2208, *rt(1 - 3 / sqrt(x + 2)), *rt((x - 2) / sqrt(x + 2)))
+C.num(2221, *rt(sqrt(5 * x - 1), sqrt(2 * x + 8)))
+C.choice(2222, 0, [same((sqrt(x) - 4)**2, w) for w in (x - 16, x - 8 * sqrt(x) + 16, x + 16, x - 4 * sqrt(x) + 16)])
+C.num(2223, *rt(sqrt(x + 12), sqrt(x) + 2)); C.num(2224, *rt(4 - 12 / sqrt(x)))
+
+C.num(2301, min(rt((x - 1) * sqrt(x + 4))))
+C.choice(2302, 0, [len([v for v in (-5, 2) if v >= 2]) == n for n in range(4)])
+C.num(2303, *rt(sqrt(x), x - 2))
+f = sqrt(x + 6) - x; C.num(2304, *rt(f), None)
+C.choice(2304, 1, [f.subs(x, -5) > 0 and f.subs(x, 2) > 0 and f.subs(x, 4) < 0 and w for w in (False, False, True, False)])
+C.choice(2305, 0, [len(rt(sqrt(x), x / 2 + c)) == 2 for c in (1, R(1, 4), -1)] + [False])
+f = sqrt(2 * x + 8); C.num(2306, *rt(f, x), 4 * f.subs(x, 4) / 2, None, 4)
+C.choice(2306, 2, [False, False, False, f.subs(x, -4) > -4 and f.subs(x, 3) > 3 and f.subs(x, 5) < 5]); C.ok('2306 more', rt(f, x + 4) == [-4, -2])
+K = sp.solve(5 + k - 16, k)[0]; C.num(2307, K, [v for v in squared(x + K, x - 1) if v != 5][0], None)
+C.choice(2307, 2, [sqrt(9) == -3, -sqrt(9) == -3, sqrt(9) == -1, False])
+C.num(2321, len(rt(x * sqrt(x + 9))))
+z = [v for v in (-3, 1, 3) if v >= 1]; C.choice(2322, 0, [(max(z), len(z)) == w for w in ((3, 2), (3, 3), (1, 1), (9, 2))])
+C.num(2323, *rt(sqrt(4 * x + 1), x - 1))
+f = x - 3 * sqrt(x); C.ok('2324 zero', rt(f) == [0, 9]); C.choice(2324, 0, [f.subs(x, 1) > 0, all(f.subs(x, v) < 0 for v in (R(1, 10), 1, 4, 8)), False, False])
+
+C.ok('02 u1', rt(sqrt(x + 2), x - 4) == [7] and squared(x + 2, x - 4) == [2, 7] and rt(sqrt(x + 6) + x) == [-2] and rt(sqrt(2 * x - 1) + 8, 5) == [] and rt(sqrt(5 * x - 4), x) == [1, 4])
+C.ok('02 u2', rt(sqrt(x + 7), sqrt(x) + 1) == [9] and sp.solve(3 * x - 8 - x + 4, x) == [2] and rt(x - 5 * sqrt(x) + 4) == [1, 16] and rt(R(1, 2) - 2 / sqrt(x)) == [16])
+C.ok('02 u3', rt(sqrt(x), x / 2) == [0, 4] and rt(sqrt(x), x / 2 + R(1, 2)) == [1] and rt(sqrt(x), x / 2 + R(6, 5)) == [] and rt(sqrt(x + 2) - x) == [2] and rt(sqrt(x + 5), x - 1) == [4] and squared(x + 5, x - 1) == [-1, 4])
+C.ok('02 g1', rt(sqrt(x + 10), x - 2) == [6] and squared(x + 10, x - 2) == [-1, 6] and rt(2 * sqrt(x + 5) - 1, 7) == [11] and rt(x - sqrt(x - 4), 6) == [8] and squared(x - 4, x - 6) == [5, 8] and rt(sqrt(7 - 6 * x), x) == [1] and squared(7 - 6 * x, x) == [-7, 1] and rt(3 * sqrt(x), x - 4) == [16])
+C.ok('02 g2', rt(sqrt(x + 15), sqrt(x) + 3) == [1] and sp.solve(4 * x - 7 - x + 4, x) == [1] and rt(sqrt(x + 16) + sqrt(x), 8) == [9] and rt(sqrt(4 * x + 1), sqrt(x) + 1) == [0, R(4, 9)] and rt(x - sqrt(x) - 12) == [16])
+C.ok('02 g3', rt(sqrt(x), x / 4 + 1) == [4] and [len(rt(sqrt(x), x / 4 + c)) for c in (-1, 0, R(1, 2), 2)] == [1, 2, 2, 0] and rt(sqrt(3 * x + 10), x) == [5] and rt(sqrt(x - 7) - 1) == [8] and rt(sqrt(x - 7) + 1) == [] and rt(sqrt(x + 20) - x) == [5] and (sqrt(x + 20) - x).subs(x, -4) == 8)
+C.ok('02 idea', rt(sqrt(x + 3), x - 3) == [6] and squared(x + 3, x - 3) == [1, 6] and rt(sqrt(x + 3), x + 1) == [1] and squared(x + 3, x + 1) == [-2, 1] and rt(sqrt(x + 3), x + 4) == [] and rt(sqrt(x + 3), 3 - x) == [1])
 
 C.done()

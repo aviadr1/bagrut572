@@ -1,0 +1,91 @@
+---
+title: משוואה עם שני שורשים
+summary: שורש בכל אגף מעלים פעם אחת. שורש ועוד מספר מעלים פעמיים.
+minutes: 7
+level: 3
+technique: העלאה בריבוע פעמיים
+goals: ["לפתור משוואה עם שני שורשים", "להעלות בריבוע סכום שיש בו שורש"]
+---
+import Theorem from '~/components/lesson/Theorem.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+חשבו בראש: כמה הם $(\sqrt{9}+1)^2$?
+
+$\sqrt9+1=4$, ולכן $16$. מי שמעלה כל חלק לחוד מקבל $9+1=10$. לאן נעלמו $6$?
+
+הם נמצאים בריבוע שצלעו $\sqrt9+1$. חוץ מהריבוע הגדול ($9$) ומהקטן ($1$) יש בו עוד שני מלבנים, כל אחד $\sqrt9\cdot1=3$. יחד $9+3+3+1=16$.
+
+<div dir="ltr" style="display:grid;grid-template-columns:3fr 1.3fr;grid-template-rows:7.5rem 3.4rem;gap:4px;max-width:16rem;margin:1.5rem auto;text-align:center;direction:ltr" role="img" aria-label="ריבוע שצלעו שורש x ועוד 1, מחולק לריבוע ששטחו x, שני מלבנים ששטחם שורש x וריבוע ששטחו 1">
+  <div style="background:var(--accent-soft);border:2px solid var(--plot-1);display:grid;place-items:center">$x$</div>
+  <div style="border:2px solid var(--plot-2);display:grid;place-items:center">$\sqrt x$</div>
+  <div style="border:2px solid var(--plot-2);display:grid;place-items:center">$\sqrt x$</div>
+  <div style="background:var(--accent-soft);border:2px solid var(--plot-1);display:grid;place-items:center">$1$</div>
+</div>
+
+<Theorem title="ריבוע של סכום עם שורש">
+$$
+(\sqrt x+a)^2=x+2a\sqrt x+a^2
+$$
+</Theorem>
+
+במילים: **אחרי ההעלאה בריבוע נשאר שורש.** האיבר האמצעי לא נעלם. לכן במשוואה כזאת מעלים בריבוע פעמיים.
+
+<Example title="פעמיים">
+פתרו את $\sqrt{x+7}=\sqrt x+1$.
+
+באגף שמאל שורש לבד, וזה טוב. נעלה:
+
+$$
+\begin{aligned}
+x+7&=x+2\sqrt x+1\\
+6&=2\sqrt x\\
+\sqrt x&=3
+\end{aligned}
+$$
+
+ה־$x$ הצטמצם משני האגפים, ונשארה משוואה עם שורש אחד. מעלים שוב: $x=9$. הצבה: $\sqrt{16}=4$ וגם $3+1=4$.
+</Example>
+
+## כשבכל אגף יש רק שורש
+
+ב־$\sqrt{A}=\sqrt{B}$ העלאה אחת מספיקה, ומקבלים $A=B$. הסכנה כאן אחרת: שני האגפים אינם שליליים, ולכן לא יופיע בלבול של סימן. אבל $A$ ו־$B$ יכולים לצאת **שניהם שליליים**, ואז אין שורשים בכלל.
+
+<Example title="שווים, אבל לא קיימים">
+פתרו את $\sqrt{3x-8}=\sqrt{x-4}$.
+
+<Reveal title="פתרון">
+$3x-8=x-4$, ולכן $x=2$. נציב: $3\cdot2-8=-2$ וגם $2-4=-2$. הביטויים שווים, אבל לשניהם אין שורש. אין פתרון.
+
+אפשר היה לדעת מראש: האגף הימני דורש $x\ge4$.
+</Reveal>
+</Example>
+
+## כשהשורש בעצמו הוא המשתנה
+
+ב־$x-5\sqrt x+4=0$ מופיעים גם $x$ וגם $\sqrt x$. שימו לב ש־$x=(\sqrt x)^2$. נסמן $t=\sqrt x$, והמשוואה היא $t^2-5t+4=0$. לכן $t=1$ או $t=4$, ומכאן $x=1$ או $x=16$.
+
+אם יוצא $t$ שלילי, פוסלים אותו מיד, כי $t$ הוא שורש.
+
+<Steps>
+1. מסדרים כך שבאגף אחד יהיה שורש לבד.
+2. מעלים בריבוע, ובאגף עם הסכום כותבים **שלושה** איברים.
+3. נשאר שורש? מבודדים שוב ומעלים שוב.
+4. מציבים במשוואה המקורית.
+</Steps>
+
+<Example title="הכנה לקיצון">
+בחקירה תפגשו משוואות כמו $\frac12-\frac2{\sqrt x}=0$. איך פותרים?
+
+<Reveal title="פתרון">
+$\frac2{\sqrt x}=\frac12$. כופלים בהצלבה: $\sqrt x=4$, ולכן $x=16$.
+
+אין צורך להעלות בריבוע שבר מסובך. קודם מוצאים כמה שווה $\sqrt x$, ורק אז את $x$. ומה לגבי $x=0$? הוא לא בתחום, כי השורש במכנה.
+</Reveal>
+</Example>
+
+<Mistake title="להעלות כל מחובר לחוד">
+$(\sqrt x+1)^2=x+1$ נראה נקי, כי שני השורשים נעלמים בבת אחת. זו בדיוק הסיבה שרוצים להאמין בו. הבדיקה של $x=9$ מפריכה אותו: $16$ מול $10$. ככלל: אם העליתם סכום שיש בו שורש ולא נשאר שורש, חסר איבר.
+</Mistake>
