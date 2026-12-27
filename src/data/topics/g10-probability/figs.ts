@@ -33,7 +33,8 @@ export function asMarks(p: Pic): Mark[] {
     ...(p.polys ?? []).map((q): Mark => ({ m: 'poly', pts: q.of, color: col(q.color ?? 1), close: true, fill: true })),
     ...(p.circles ?? []).map((c): Mark => ({ m: 'ring', at: c.at, r: c.r, color: col(c.color ?? 1), dash: c.dash })),
     ...(p.segs ?? []).map((s): Mark => ({ m: 'seg', a: s.from, b: s.to, color: col(s.color) ?? 'muted', dash: s.dash })),
-    ...(p.texts ?? []).map((t): Mark => ({ m: 'text', at: t.at, text: t.text, color: col(t.color), dy: 5 })),
+    // The bar of a complement is a text of its own, above the letter: \\bar of the plot is made for small letters and cuts through a capital.
+    ...(p.texts ?? []).flatMap((t): Mark[] => { const m = /^\\bar\{(.)\}$/.exec(t.text), one = { m: 'text', at: t.at, color: col(t.color) } as const; return m ? [{ ...one, text: '\u02c9', dy: 1 }, { ...one, text: m[1]!, dy: 5 }] : [{ ...one, text: t.text, dy: 5 }]; }),
   ];
 }
 /** For a guided lesson. */
@@ -129,7 +130,7 @@ export function table(cols: string[], rows: string[][], { sums = true, corner = 
 }
 /** The same kind of table as a drawing, for guided lessons. First column on the right. `on`: coloured cells as "row,column"; `off`: covered ones, shown without their number. */
 export function sheet(cols: string[], rows: string[][], alt: string, { on = [], off = [] }: { on?: string[]; off?: string[] } = {}): Pic {
-  const n = cols.length, m = rows.length, side = 2.7, w = (10 - side) / n, h = 1.15, top = (m + 1) * h;
+  const n = cols.length, m = rows.length, side = Math.max(2.7, ...rows.map((r) => wide(r[0]!) / 28)), w = (10 - side) / n, h = 1.15, top = (m + 1) * h;
   const X = (c: number): Pt => [10 - side - w * (c + 1), 10 - side - w * c], Y = (r: number): Pt => [top - h * (r + 2), top - h * (r + 1)];
   const mid = (a: Pt) => (a[0] + a[1]) / 2, all = rows.flatMap((_, r) => cols.map((_, c) => [r, c] as const));
   return {
