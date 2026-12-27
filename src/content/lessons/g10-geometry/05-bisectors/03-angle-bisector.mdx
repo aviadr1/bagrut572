@@ -6,6 +6,7 @@ level: 2
 technique: שימוש בשוויון המרחקים מזרועות הזווית
 goals: [להשתמש במרחק מאונך מזרועות זווית, לחשב זוויות ושטח בעזרת מפגש חוצי הזוויות]
 ---
+import UnitScene from '~/components/figures/g10-geometry/UnitScene.astro';
 import Geo from '~/components/figures/g10-geometry/Geo.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -13,7 +14,11 @@ import TriangleLab from '~/components/sims/g10-geometry/TriangleLab';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 
-רוצים להעמיד מנורה בפינה של חדר, כך שהיא תהיה רחוקה באותה מידה משני הקירות. היכן אפשר לשים אותה? יש הרבה מקומות אפשריים, וכולם נמצאים על ישר אחד: חוצה הזווית שבין הקירות.
+נניח שקניתם מנורה עומדת, ואתם רוצים לשים אותה בפינת החדר, כך שתהיה רחוקה באותה מידה משני הקירות. היכן אפשר להעמיד אותה?
+
+<UnitScene name="corner" caption="פינת החדר במבט מלמעלה. האם המרחק לשני הקירות שווה?" />
+
+יש הרבה מקומות אפשריים, וכולם נמצאים על ישר אחד: חוצה הזווית שבין הקירות.
 
 זה דומה לאנך האמצעי. כל נקודה עליו רחוקה באותה מידה משתי **נקודות**, וכאן מדובר בשני **ישרים**.
 
