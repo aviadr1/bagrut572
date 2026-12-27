@@ -2,7 +2,7 @@ import { guided, type Mark } from '../../types';
 const r = String.raw;
 const f = (x: number) => x * x - 2 * x - 3, g = (x: number) => 2 * x + 2; // meet at -1 and 5
 const frame = { x: [-3, 7] as [number, number], y: [-6, 15] as [number, number], aspect: 1.05 };
-const graphs: Mark[] = [{ m: 'fn', f, color: 'a', label: 'f', at: 6 }, { m: 'fn', f: g, color: 'c', label: 'g', at: -2.4 }];
+const graphs: Mark[] = [{ m: 'fn', f, color: 'a' }, { m: 'fn', f: g, color: 'c' }, { m: 'text', at: [-1.6, 6.4], text: 'f', color: 'a' }, { m: 'text', at: [3, 9.6], text: 'g', color: 'c' }];
 
 export default guided({
   goal: 'למצוא איפה שני גרפים נפגשים, מי מהם למעלה וכמה רחוקים הם זה מזה',
