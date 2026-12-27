@@ -67,10 +67,10 @@ export default guided({
       before: 'S=', answer: { kind: 'number', value: Math.sqrt(3), display: 'sqrt(3)' },
       wrong: [miss(1, r`$2\sin30^\circ=1$. הזווית בין האלכסונים כפולה.`), miss(Math.sqrt(3) / 2, r`$\sin60^\circ$ נכון. נשאר לכפול ב־$2$.`), miss(49 * Math.sqrt(3), r`המודול לא נכנס לשטח: $r\cdot\frac1r=1$.`), miss(2, r`זה השטח כשהאלכסונים מאונכים.`)],
       help: { nudge: r`$S=2\sin2\theta$.`, sub: sub(r`מהי הזווית בין האלכסונים?`, ok(r`$60^\circ$`, r`מ־$30^\circ$ עד $-30^\circ$.`), no(r`$30^\circ$`, r`זו הזווית רק עד הציר.`)), explain: r`$S=2\sin60^\circ=\sqrt3$.` },
-      done: r`ה־$7$ היה הסחת דעת. גם $z=100\,\text{cis}\,30^\circ$ נותן $\sqrt3$.`,
+      done: r`ה־$7$ לא השפיע על התשובה. גם $z=100\,\text{cis}\,30^\circ$ נותן $\sqrt3$.`,
     },
     {
-      kind: 'find', title: 'מרובע שנעלם', text: r`$z=3\,\text{cis}\,20^\circ$. תלמיד חיפש את שטח המרובע:`,
+      kind: 'find', title: 'איפה הטעות במרובע?', text: r`$z=3\,\text{cis}\,20^\circ$. תלמיד חיפש את שטח המרובע:`,
       lines: [no(r`$\left|\dfrac1z\right|=\dfrac13$`, 'הופכי של המודול. תקין.'), wrong(r`$\arg\dfrac1z=20^\circ$`, r`כדי שהמכפלה תהיה $1$ הזוויות צריכות להתבטל: $-20^\circ$.`), no('ארבע הנקודות על ישר אחד', r`אם גם $\frac1z$ בכיוון $20^\circ$, זה אכן נכון.`), no('השטח הוא אפס', 'מסקנה נכונה מהשורה הקודמת.')],
       help: { nudge: r`כפלו את $z$ בהופכי שהתלמיד מצא. האם יוצא $1$?`, explain: r`$\frac1z=\frac13\,\text{cis}(-20^\circ)$, והשטח הוא $2\sin40^\circ\approx1.29$.` },
       done: r`מי שנמצא בכיוון $20^\circ$ הוא $\dfrac1{\overline z}$. בשאלות הופכי בדקו אם יש קו מעל $z$.`,

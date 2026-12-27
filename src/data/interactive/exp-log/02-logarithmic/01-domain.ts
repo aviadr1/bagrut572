@@ -7,7 +7,7 @@ export default guided({
   minutes: 7,
   steps: [
     {
-      kind: 'predict', title: 'המחשבון מסרב',
+      kind: 'predict', title: 'המחשבון מציג שגיאה',
       text: r`הקלידו במחשבון $\ln(-2)$. מתקבלת הודעת שגיאה. למה, לדעתכם?`,
       options: [
         { text: r`אין חזקה של $e$ שנותנת $-2$`, say: r`בדיוק השאלה הנכונה: $\ln$ מחפש מעריך.` },

@@ -56,7 +56,7 @@ export default guided({
       done: r`גם $198^\circ$ וגם $225^\circ$ ברביע השלישי, אז בדיקת רביע לא הייתה מגלה את זה. בדיקה אחרת: $(-2)^3=-8$, ו־$-8\,\text{cis}\,45^\circ=8\,\text{cis}\,225^\circ$.`,
     },
     {
-      kind: 'input', title: 'בסיס מחופש', text: r`חשבו את $(\cos15^\circ-i\sin15^\circ)^{10}$ בצורה $a+bi$.`,
+      kind: 'input', title: 'בסיס שאינו בהצגה תקינה', text: r`חשבו את $(\cos15^\circ-i\sin15^\circ)^{10}$ בצורה $a+bi$.`,
       before: '', answer: { kind: 'complex', re: -Math.sqrt(3) / 2, im: -0.5, display: '-sqrt(3)/2-i/2' },
       wrong: [miss([-Math.sqrt(3) / 2, 0.5], r`זה $\text{cis}\,150^\circ$. המינוס בין האיברים אומר שהזווית שלילית.`), miss([Math.sqrt(3) / 2, -0.5], r`$-150^\circ$ נמצאת משמאל לציר המדומה.`), miss([-0.5, -Math.sqrt(3) / 2], r`הרביע נכון. החליפו בין הסינוס לקוסינוס של $30^\circ$.`)],
       help: { nudge: r`המשפט דורש פלוס באמצע. איזו זווית נותנת את הבסיס?`, sub: sub(r`למה שווה $\cos15^\circ-i\sin15^\circ$?`, ok(r`$\text{cis}(-15^\circ)$`, r`עכשיו כופלים את הזווית ב־$10$.`), no(r`$-\text{cis}\,15^\circ$`, r`כאן רק המדומה שלילי.`)), explain: r`$$\begin{aligned}\text{cis}(-150^\circ)&=\text{cis}\,210^\circ\\&=-\frac{\sqrt3}2-\frac12i\end{aligned}$$` },

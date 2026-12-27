@@ -105,7 +105,7 @@ export default guided({
         { value: 3, say: r`מכל צד של המקסימום הפונקציה חוצה כל גובה פעם אחת לכל היותר.` },
       ],
       help: {
-        nudge: r`כש־$x\to\infty$ וגם כש־$x\to0^+$, המחובר $-\frac{\ln^2x}2$ מנצח.`,
+        nudge: r`כש־$x\to\infty$ וגם כש־$x\to0^+$, המחובר $-\frac{\ln^2x}2$ הוא הקובע.`,
         sub: { ask: r`לאן שואפת $f$ כש־$x\to0^+$?`, options: [{ text: r`$-\infty$`, ok: true, say: r`$\ln x\to-\infty$, וגם מינוס הריבוע שלו.` }, { text: r`$\infty$`, say: r`$\ln^2x$ גדול, אבל לפניו מינוס.` }] },
         explain: r`הפונקציה עולה מ־$-\infty$ עד $\frac52$, ואז יורדת ל־$-\infty$. היא חוצה את הציר פעמיים.`,
       },

@@ -32,7 +32,7 @@ export default guided({
       done: r`אי־זוגית. מכפלה של אי־זוגית ($x$) בזוגית ($e^{x^2}$) היא אי־זוגית.`,
     },
     {
-      kind: 'choice', title: 'כשהתשובה מתחבאת',
+      kind: 'choice', title: 'כשצריך לפשט לפני שמחליטים',
       text: r`$h(x)=\dfrac{e^x-1}{e^x+1}$. לאחר הצבה: $h(-x)=\dfrac{e^{-x}-1}{e^{-x}+1}$. נכפול מונה ומכנה ב־$e^x$. מה המסקנה?`,
       options: [
         { text: r`$h$ אי־זוגית`, ok: true, say: r`מתקבל $\dfrac{1-e^x}{1+e^x}=-h(x)$.` },
