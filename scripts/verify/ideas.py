@@ -137,5 +137,15 @@ near('path on hill', math.degrees(math.asin(.5 * .5)), 14.5, .05); near('cube di
 near('half volume height', .5 ** (1 / 3), .794, 5e-4); near('great pyramid', 230.3 ** 2 * 146.6 / 3, 2.59e6, 5e3); near('papyrus', 6 / 3 * (4 + 8 + 16), 56, 1e-9); near('papyrus by subtraction', 16 * 12 / 3 - 4 * 6 / 3, 56, 1e-9)
 near('half height glass', .5 ** 3, .125, 0); near('3/4 height', .75 ** 3, .42, .003)
 
+# ---- exp-log/01-exponential, the story of e
+from math import log1p
+year = lambda n: exp(n * log1p(1 / n))
+for n, q, t in ((1, 2, 1e-9), (2, 2.25, 1e-9), (4, 2.44, .005), (12, 2.61, .005), (365, 2.7146, 5e-5), (31536000, 2.7183, 5e-5)): near(f'bank {n}', year(n), q, t)
+near('second split adds', year(4) - year(2), .19, .005); near('missing from 3', 3 - year(31536000), .28, .005)
+for h, q in ((.1, .718), (.01, .696), (.001, .693)): near(f'(2^h-1)/h {h}', (2 ** h - 1) / h, q, 5e-4)
+for n, q in ((10, .125), (100, .013), (1000, .001)): near(f'steps gap {n}', math.e - year(n), q, 6e-4)
+near('k of 2', log(2), .693, 5e-4); near('k of 3', log(3), 1.099, 5e-4); near('slope at height 4', 4 * log(2), 2.77, .005)
+near('tangent of e^3x', 1 - exp(3) / (3 * exp(3)), 2 / 3, 1e-9)
+
 print('\nFAILED: ' + ', '.join(bad) if bad else '\nall good')
 raise SystemExit(bool(bad))

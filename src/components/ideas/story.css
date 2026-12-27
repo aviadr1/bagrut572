@@ -1,0 +1,15 @@
+/* The interactive moments of the idea pages. On phones the picture stays in view while the controls and the reply scroll under it. */
+.st-guess { display: grid; gap: .55rem; }
+.st-guess p { margin: 0; line-height: 1.6; }
+.st-reply { background: var(--accent-soft); border-radius: var(--radius); padding: .7rem .9rem; }
+.st-reply.is-done { background: var(--good-soft); }
+.st-reply p { margin: 0; line-height: 1.6; animation: sim-in .25s ease-out; }
+.sim .st-found { width: 100%; margin: 0; font-size: 1rem; table-layout: fixed; }
+.sim .st-found :is(th, td) { padding: .3rem .35rem; text-align: center; vertical-align: middle; font-weight: 400; }
+.sim .st-found thead th { font-weight: 600; font-size: .9375rem; }
+.sim .st-found tr[data-now] :is(th, td) { background: var(--accent-soft); }
+.st-unknown { color: var(--muted); }
+@container (max-width: 480px) { .sim-stage:has(> .st-guess) > .sim-plot { position: sticky; top: var(--header-h, 3.75rem); z-index: 1; background: var(--plot-bg); } }
+@media (max-height: 640px) { .sim .sim-stage:has(> .st-guess) > .sim-plot { position: static; } }
+@media (prefers-reduced-motion: reduce) { .st-reply p { animation: none; } }
+.sim .st-live { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; }
