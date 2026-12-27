@@ -6,6 +6,29 @@ The reader missed the class. They are not stupid, they are lost. After the unit 
 
 The essay in `src/content/ideas` gives context, history and theory of the whole lesson. The unit explains the technique itself. Link, do not repeat.
 
+## Say it plainly (after user feedback, 27.12.2026: comes before every other rule of style here)
+
+The user read this opening of a lesson and called it strange and illogical. It had passed a review:
+
+> שאלה לפתיחה. גן ריבועי ששטחו $100$ מ״ר הוגדל לשטח של $400$ מ״ר. כמה מטרים נוספו לכל צלע? רק $10$. השטח גדל פי ארבעה, והצלע רק פי שניים, מ־$10$ ל־$20$. ומה הצלע של גן ששטחו $-100$? אין גן כזה. בשתי התשובות האלה נמצא כל השיעור. השורש גדל, אבל לאט. והוא מסרב לחלק מהמספרים, ולכן לפני כל דבר אחר שואלים מה מותר להכניס.
+
+What is wrong with it:
+1. **It never says what it is about.** The word "root" arrives in the last lines, and nobody said that going from area to side *is* the root.
+2. **Steps are missing.** Why is the side 10? Why does it matter? The reader has to rebuild the thought of the writer.
+3. **An absurd case instead of a reason.** A garden with area $-100$ explains nothing. The reason is that a number times itself is never negative.
+4. **Things behave like people.** A root does not refuse, a graph does not get tired, a solution is not an uninvited guest. Say what happens to the numbers.
+5. **Riddles and punch lines.** Question, instant answer, "בזה נמצא כל השיעור". It sounds clever and leaves the reader outside.
+6. **Chopped sentences.** Short is good, but each sentence must connect to the one before it: כי, לכן, למשל, אבל.
+
+The same opening now is in `src/content/lessons/g10-roots/01-meet-root.mdx`. Write like that: a good teacher speaking calmly to one student.
+
+- The first two or three sentences say, in ordinary words, what is being learned and what it is good for. A case from life comes only if it is realistic and leads straight to the idea.
+- Every step of the reasoning is written. If a sentence needs a guess to be understood, it is missing a sentence.
+- A question to the reader is a real one, which they can answer with what they know, and the answer comes with its reason.
+- Headings say what the section is about ("הגרף עולה לאט יותר ויותר"), not a teaser ("למה הגרף מתעייף").
+- A lesson overview may take up to 150 words. It says what we learn, why it matters, and what comes in which order.
+- **Test:** read the paragraph aloud to someone who does not know the topic. Can they say what it was about, and why each sentence follows the one before? If not, rewrite it.
+
 ## Principles
 
 1. **Open with a case the reader can touch.** Numbers they can compute in their head, a guess that fails, or a blank to fill. Not "when to use" and not a definition. The wrong guess is best: it shows why a rule is needed.
