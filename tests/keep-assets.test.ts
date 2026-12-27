@@ -2,7 +2,6 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-// @ts-expect-error plain script without types
 import { keep, toKeep } from '../scripts/keep-assets.mjs';
 
 const H = 3600e3, T = 1e12;
@@ -14,7 +13,7 @@ describe('scripts of earlier builds stay for pages that are still open', () => {
   });
   it('copies them, survives a missing file, and writes the next list', async () => {
     const dist = mkdtempSync(join(tmpdir(), 'keep-')); mkdirSync(join(dist, '_astro')); writeFileSync(join(dist, '_astro/n.js'), 'new');
-    const get = async (u: string) => u.includes('kept-assets') ? Response.json({ current: ['o.js', 'gone.js', 'n.js'], kept: {} }) : u.endsWith('/o.js') ? new Response('old', { headers: { 'content-type': 'text/javascript' } }) : new Response('no', { status: 404 });
+    const get = async (input: unknown) => { const u = String(input); return u.includes('kept-assets') ? Response.json({ current: ['o.js', 'gone.js', 'n.js'], kept: {} }) : u.endsWith('/o.js') ? new Response('old', { headers: { 'content-type': 'text/javascript' } }) : new Response('no', { status: 404 }); };
     expect(await keep({ site: 'https://x', dist, time: T, get })).toEqual({ current: 1, kept: 1, bytes: 3 });
     expect(readFileSync(join(dist, '_astro/o.js'), 'utf8')).toBe('old');
     expect(JSON.parse(readFileSync(join(dist, 'kept-assets.json'), 'utf8'))).toEqual({ current: ['n.js'], kept: { 'o.js': T } });
