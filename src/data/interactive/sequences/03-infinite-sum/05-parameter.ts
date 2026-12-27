@@ -6,7 +6,7 @@ export default guided({
   minutes: 8,
   steps: [
     {
-      kind: 'predict', title: r`$x$ מחליט`, text: r`נתונה הסדרה $1,\ \dfrac{x-2}3,\ \left(\dfrac{x-2}3\right)^2,\ldots$ האם יש לה סכום?`,
+      kind: 'predict', title: r`הסדרה תלויה ב־$x$`, text: r`נתונה הסדרה $1,\ \dfrac{x-2}3,\ \left(\dfrac{x-2}3\right)^2,\ldots$ האם יש לה סכום?`,
       options: [
         { text: 'כן', say: r`עבור $x=3$ המנה $\frac13$ ויש סכום. אבל נסו $x=11$.` },
         { text: 'לא', say: r`עבור $x=11$ המנה $3$ ואין סכום. אבל נסו $x=3$.` },
