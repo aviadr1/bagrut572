@@ -1,13 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { renderMath } from '../components/MathText';
 import NextExam from '../components/site/NextExam.astro';
 import HubLinks from '../components/site/HubLinks.astro';
+import ClassTests, { type LessonTest } from '../components/practice/ClassTests';
 import ExamSimulator from '../components/practice/ExamSimulator';
 import { EXAM_INFO, EXAM_SCHEDULE_PAGE } from '../data/exam-info';
 import { MOCK_EXAMS } from '../data/mock-exams';
-import { topicsOf, VISIBLE_COURSES } from '../data/courses';
+import { CLASS_TESTS, isReady, TEST_GROUPS } from '../data/class-tests/index';
+import { VISIBLE_COURSES } from '../data/courses';
 import { topicOfLesson } from '../data/curriculum';
 import { EXERCISES } from '../data/exercises';
 import { lessonIdOf } from '../lib/units';
@@ -21,11 +22,14 @@ const link = (id: string) => {
 };
 const links = Object.fromEntries(MOCK_EXAMS.flatMap((e) => e.questions.flatMap((q) => q.parts.map((p) => p.review ?? q.unit ?? q.lesson))).map((id) => [id, link(id)]));
 
-/** Courses with tests at school: the test of each lesson, by topic. */
-const classes = VISIBLE_COURSES.filter((c) => c.exams === 'class').map((c) => ({ c, topics: topicsOf(c).map((t) => ({ t, lessons: t.lessons.flatMap((id) => {
-  const page = all.find((l) => l.id === id), questions = EXERCISES.filter((e) => e.lesson === id && e.use === 'quiz').length;
-  return page && questions ? [page] : [];
-}) })).filter((x) => x.lessons.length) }));
+/** Courses with tests at school (today only grade 10): the tests whose topics are ready, and the test of each ready lesson. */
+const classes = VISIBLE_COURSES.filter((c) => c.exams === 'class').map((c) => c.id).join(' ');
+const tests = CLASS_TESTS.filter(isReady);
+const testLinks = Object.fromEntries(tests.flatMap((t) => t.questions.flatMap((q) => q.parts.map((p) => p.review!))).map((id) => [id, link(id)]));
+const lessonTests: Record<string, LessonTest[]> = Object.fromEntries(TEST_GROUPS.map((g) => [g.id, g.lessons.flatMap((id) => {
+  const page = all.find((l) => l.id === id), topic = topicOfLesson(id);
+  return page && topic?.ready && EXERCISES.some((e) => e.lesson === id && e.use === 'quiz') ? [{ href: `/lessons/${id}/#test`, title: page.data.title, topic: topic.id, topicTitle: topic.title }] : [];
+})]));
 const national = VISIBLE_COURSES.filter((c) => c.exams === 'national').map((c) => c.id).join(' ');
 
 type Fact = { value: string; source: string; asOf?: string; note?: string };
@@ -70,17 +74,16 @@ const rules: [string, string][] = [['משך', 'duration'], ['מבנה', 'structu
     </details>
   </div>
   </div>
-  {classes.map(({ c, topics }) => (
-    <div class="class-tests" data-for={c.id}>
-      <h1>מבחנים</h1>
-      <p class="page-intro">מבחן קצר על כל שיעור, עם בדיקה, ציון ופתרונות. כדאי לעבור עליהם לפני מבחן בכיתה.</p>
-      {topics.map(({ t, lessons }) => (
-        <section data-topic={t.id}><h2>{t.title}</h2>
-          <ul>{lessons.map((l) => <li><a href={`/lessons/${l.id}/#test`} set:html={renderMath(l.data.title)} /></li>)}</ul>
-        </section>
-      ))}
+  {classes && (
+    <div data-for={classes}>
+      <div class="exam-about">
+        <h1>מבחנים</h1>
+        <p class="page-intro">מבחנים מלאים לפי סדר השנה, כל אחד בשתי גרסאות, ולפני כל אחד מבחן קצר על כל שיעור. אחרי ההגשה מקבלים פתרון מלא, ניקוד לכל סעיף וקישור ליחידה שמלמדת אותו.</p>
+        <p class="page-intro">את המבנה, האורך והניקוד קבענו אנחנו, לא משרד החינוך. המבחן בכיתה שלכם יכול להיראות אחרת.</p>
+      </div>
+      <ClassTests client:visible links={testLinks} show={tests.map((t) => t.id)} lessons={lessonTests} />
     </div>
-  ))}
+  )}
 </Base>
 <script>
   // Links from other pages lead to a folded part: open it.
@@ -89,11 +92,6 @@ const rules: [string, string][] = [['משך', 'duration'], ['מבנה', 'structu
   open();
 </script>
 <style>
-  .class-tests section { max-width: 46rem; margin-top: 2rem; border-inline-start: 6px solid var(--topic); padding-inline-start: 1rem; }
-  .class-tests h2 { margin-bottom: .4rem; }
-  .class-tests ul { list-style: none; margin: 0; padding: 0; }
-  .class-tests li { border-top: 1px solid var(--line); }
-  .class-tests a { display: flex; align-items: center; min-height: 2.75rem; padding: .5rem 0; font-weight: 600; }
   .exam-about { max-width: 48rem; margin-bottom: 1.5rem; }
   .more { margin-top: 3rem; }
   .next { margin: .4rem 0; font-weight: 600; }

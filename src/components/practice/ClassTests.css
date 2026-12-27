@@ -1,0 +1,16 @@
+.ct-options { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.ct-group { margin-block-start: 2.25rem; scroll-margin-top: calc(var(--bar) + 1rem); }
+.ct-group > h2 { margin-block: 0; }
+.ct-group > p { margin-block: .25rem .5rem; }
+.ct-group > h3 { margin-block: 1.25rem .25rem; font-size: 1.05rem; }
+.ct-tests, .ct-lessons { list-style: none; margin: 0; padding: 0; }
+.ct-tests { display: grid; gap: 1rem; }
+@media (min-width: 40rem) { .ct-tests { grid-template-columns: 1fr 1fr; } }
+.ct-tests > li { display: flex; flex-direction: column; margin: 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.ct-tests h3, .ct-tests p { margin: 0 0 .4rem; }
+.ct-tests .ex-actions { margin-block-start: auto; }
+.ct-lessons li { margin: 0; border-top: 1px solid var(--line); }
+.ct-lessons a { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; min-height: 2.75rem; padding: .4rem .75rem; border-inline-start: 5px solid var(--topic); font-weight: 600; }
+.ct-lessons .muted { font-weight: 400; font-size: .9375rem; }
+.exam-clock.is-off { font-size: 1rem; font-weight: 400; color: var(--muted); }
+.exam-unit { margin-block: .6rem 0; }
