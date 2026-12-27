@@ -1,1 +1,460 @@
-[]
+[
+  {
+    "youtubeId": "E5MiWoEiVGo",
+    "title": "מתמטיקה לכיתה ז׳ - מהי פונקציה?",
+    "channel": "Ask Dani - Math",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/01-read-a-graph"
+    ],
+    "units": [
+      "g10-functions/01-read-a-graph/01-what-is-a-function"
+    ],
+    "minutes": 8,
+    "why": "פונקציה כמכונה: לכל מספר שנכנס יוצאת תוצאה אחת; ההסבר מתחיל ממש מההתחלה."
+  },
+  {
+    "youtubeId": "vapE0Zl5Epc",
+    "title": "קריאת גרף — חיתוכים, תחומים וקיצון | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/01-read-a-graph"
+    ],
+    "units": [
+      "g10-functions/01-read-a-graph/02-zeros-and-sign",
+      "g10-functions/01-read-a-graph/03-up-and-down"
+    ],
+    "minutes": 4,
+    "why": "מגרף אחד קוראים נקודות אפס, סימן, עלייה וירידה, ולא מתבלבלים ביניהם."
+  },
+  {
+    "youtubeId": "Hv_LLvPlhKg",
+    "title": "כיתה ח' | בואו ללמוד פונקציות - מציאת תחום חיוביות ושליליות",
+    "channel": "פתרון פשוט",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/01-read-a-graph"
+    ],
+    "units": [
+      "g10-functions/01-read-a-graph/02-zeros-and-sign"
+    ],
+    "minutes": 9,
+    "why": "מתי הפונקציה חיובית ומתי שלילית; הדוגמאות הן רק של קווים ישרים."
+  },
+  {
+    "youtubeId": "i-Fjsd_rkUk",
+    "title": "קדם אנליזה -כיתות ט-י-זיהוי תחומי חיוביות/שליליות ושרטוט גרף הפונקציה-שאלה 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/01-read-a-graph"
+    ],
+    "units": [
+      "g10-functions/01-read-a-graph/04-draw-from-facts"
+    ],
+    "minutes": 8,
+    "why": "לפי הסימן של כל גורם במכפלה מגיעים לסקיצה של הגרף; כאן מתחילים מנוסחה ולא מרשימת תכונות."
+  },
+  {
+    "youtubeId": "AiKt2RvpVO4",
+    "title": "פונקציה קווית – y = mx + b | להבין שיפוע וחיתוך עם ציר Y",
+    "channel": "MathyHype",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/01-linear"
+    ],
+    "minutes": 3,
+    "why": "מה עושים $m$ ו־$b$ לישר $y=mx+b$."
+  },
+  {
+    "youtubeId": "YZUWHy6BcXw",
+    "title": "כיתה ח' | בואו להבין אחת ולתמיד איך לשרטט כל גרף של פונקציה קווית!",
+    "channel": "פתרון פשוט",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/01-linear"
+    ],
+    "minutes": 12,
+    "why": "משרטטים ישר לפי שתי נקודות, בקצב איטי."
+  },
+  {
+    "youtubeId": "EPjOfoE-RMI",
+    "title": "פרבולה-נקודות סימטריות -ציר הסימטריה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/02-vertex"
+    ],
+    "minutes": 7,
+    "why": "מוצאים קודקוד וציר סימטריה כשהפרבולה כתובה בצורת הזזה, ואז נקודה סימטרית."
+  },
+  {
+    "youtubeId": "f61rS3LsjHc",
+    "title": "פרבולה - נקודות סימטריות #מתמטיקה #פונקציות #פרבולה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/02-vertex"
+    ],
+    "minutes": 6,
+    "why": "נקודות סימטריות וציר הסימטריה של פרבולה, ואיך משתמשים בהם."
+  },
+  {
+    "youtubeId": "xdFJB6XCg2A",
+    "title": "חקירת פרבולה-עליה,ירידה,קודקוד חיתוך עם הצירים-מתאים לכיתה ט ול-3 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/03-investigate-parabola"
+    ],
+    "minutes": 6,
+    "why": "חקירה שלמה של פרבולה אחת שרק נוגעת בציר $x$."
+  },
+  {
+    "youtubeId": "Vj65ni6i9Qc",
+    "title": "פרבולה כיתה ט - שאלה מסכמת .פרבולה וישר .5 יחידות.הקבצה א.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/05-combined"
+    ],
+    "minutes": 17,
+    "why": "שאלה מסכמת עם פרבולה וישר: קודקוד, תחומים, אי־שוויון לפי הגרף ושטח טרפז."
+  },
+  {
+    "youtubeId": "Z0rpkC1fvmo",
+    "title": "משפחת xⁿ - חזקה זוגית ואי-זוגית | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/03-powers-and-parity"
+    ],
+    "units": [
+      "g10-functions/03-powers-and-parity/01-even-powers",
+      "g10-functions/03-powers-and-parity/02-odd-powers"
+    ],
+    "minutes": 4,
+    "why": "משווים בין $x^2$, $x^3$, $x^4$ ו־$x^5$, ובודקים מי גדול ממי בין 0 ל־1."
+  },
+  {
+    "youtubeId": "RNibeUu7EBM",
+    "title": "פונקציה זוגית ואי-זוגית | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/03-powers-and-parity"
+    ],
+    "units": [
+      "g10-functions/03-powers-and-parity/03-parity"
+    ],
+    "minutes": 4,
+    "why": "בודקים זוגיות בהצבת $-x$, ורואים למה שתי נקודות מתאימות אינן הוכחה."
+  },
+  {
+    "youtubeId": "MBnO859dtxU",
+    "title": "פונקציה זוגית ואי זוגית – הבנה וזיהוי",
+    "channel": "פשוט להצליח במתמטיקה ",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/03-powers-and-parity"
+    ],
+    "units": [
+      "g10-functions/03-powers-and-parity/03-parity"
+    ],
+    "minutes": 5,
+    "why": "שלוש פונקציות נבדקות לפי הנוסחה: זוגית, אי־זוגית ואף אחת מהן."
+  },
+  {
+    "youtubeId": "5CGCfur4pwU",
+    "title": "מה החוקיות בחקירת פונקציה זוגית? | חדו\"א | כיתה יוד | שיעורטון",
+    "channel": "שיעורטונים מתמטיים",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/03-powers-and-parity"
+    ],
+    "units": [
+      "g10-functions/03-powers-and-parity/04-use-symmetry"
+    ],
+    "minutes": 12,
+    "why": "חוקרים רק את הצד הימני של פונקציה זוגית ומשלימים את השמאלי; יש כאן נגזרת, שתלמדו בנושא הבא."
+  },
+  {
+    "youtubeId": "ReCEvbNjQ4Q",
+    "title": "מה החוקיות בחקירת פונקציה אי-זוגית? | חדו\"א | כיתה יוד | שיעורטון",
+    "channel": "שיעורטונים מתמטיים",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/03-powers-and-parity"
+    ],
+    "units": [
+      "g10-functions/03-powers-and-parity/04-use-symmetry"
+    ],
+    "minutes": 12,
+    "why": "אותו רעיון לפונקציה אי־זוגית; יש כאן נגזרת, ולכן כדאי לחזור לסרטון אחרי הנושא הבא."
+  },
+  {
+    "youtubeId": "KkKIoNYXAS4",
+    "title": "הזזות של פונקציה-כיתה י-שיעור 1-הזזה אנכית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/01-vertical-shift"
+    ],
+    "minutes": 5,
+    "why": "מה קורה לקיצון כשמוסיפים מספר לפונקציה, ומה קורה כשכתוב $f(x)-c$ ו־$c$ שלילי."
+  },
+  {
+    "youtubeId": "N0rLSstoUGw",
+    "title": "הזזות של כל פונקציה - f(x)+k ו-f(x−p) | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/01-vertical-shift",
+      "g10-functions/04-transformations/02-horizontal-shift"
+    ],
+    "minutes": 4,
+    "why": "הזזה למעלה ולצדדים זו מול זו; חלק מהדוגמאות הן עם $\\sqrt x$, שנלמד בהמשך."
+  },
+  {
+    "youtubeId": "kc58WsNWJQs",
+    "title": "הזזה אנכית (למעלה או למטה)  והזזה אופקית (ימינה או שמאלה)",
+    "channel": "אמיתי סער",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/01-vertical-shift",
+      "g10-functions/04-transformations/02-horizontal-shift"
+    ],
+    "minutes": 4,
+    "why": "ארבע דקות על שתי ההזזות של הפרבולה."
+  },
+  {
+    "youtubeId": "uDc5e0G1yMU",
+    "title": "קדם אנליזה 4-5 יחידות-טרנספורמציה של פונקציות (הזזות של גרף)-הזזה אופקית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/02-horizontal-shift"
+    ],
+    "minutes": 6,
+    "why": "למה $f(x-3)$ זזה דווקא ימינה, ומה קורה לנקודות על הגרף."
+  },
+  {
+    "youtubeId": "Cr1TknPNoYc",
+    "title": "הזזות של פונקציה-כיתה י-שיעור 2: g(x)=-f(x)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/03-reflections"
+    ],
+    "minutes": 6,
+    "why": "ב־$-f(x)$ הגרף משתקף סביב ציר $x$, ומקסימום הופך למינימום."
+  },
+  {
+    "youtubeId": "9A5k1z92J0s",
+    "title": "קדם אנליזה 4-5 יחידות-טרנספורמציה של פונקציות (הזזות)-שיקוף כלפי ציר Y.הפונקציה: f(-x).",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/03-reflections"
+    ],
+    "minutes": 5,
+    "why": "השיקוף $f(-x)$: ה־$x$ מחליף סימן והגובה נשאר."
+  },
+  {
+    "youtubeId": "Afm0GMZ_D4g",
+    "title": "שיקוף ומתיחה - −f(x), f(−x) ו-a·f(x) | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/03-reflections",
+      "g10-functions/04-transformations/04-stretch"
+    ],
+    "minutes": 4,
+    "why": "שני השיקופים והמתיחה באותו סרטון; הדוגמה הראשית היא $\\sqrt x$, שנלמד בהמשך."
+  },
+  {
+    "youtubeId": "ihnY8_iFGKE",
+    "title": "סעיפי חשיבה מתקדמים #3 - כיווץ ומתיחה אנכיים",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/04-stretch"
+    ],
+    "minutes": 3,
+    "why": "מכפילים את כל הגבהים באותו מספר, ונקודות האפס נשארות; בחלק מהגרפים יש אסימפטוטה, שאינה בחומר של כיתה י."
+  },
+  {
+    "youtubeId": "S_GdEplETZo",
+    "title": "💡מה קודם למה? הזזה לשיקוף או להיפך?אז הנה סדר הדברים.שיקוף-כיווץ ומתיחות-הזזה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/05-combined"
+    ],
+    "minutes": 7,
+    "why": "אותן פעולות בסדר אחר נותנות גרף אחר, ומה עושים קודם."
+  },
+  {
+    "youtubeId": "59qcUgKHR_c",
+    "title": "טריקים לכל הטרנספורמציות (הזזות) שלומדים בכיתה י'! (ב-7 דקות!)",
+    "channel": "פתרון פשוט",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/05-combined"
+    ],
+    "minutes": 7,
+    "why": "מפעילים הזזות ושיקוף בתוכנת גרפים ורואים את השינוי מיד."
+  },
+  {
+    "youtubeId": "OBvFFT9O4ns",
+    "title": "מתמטיקה חקירת פונקציה - סעיפי חשיבה ( הזזות) #פונקציות #מתמטיקה #בגרות",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations",
+      "g10-derivative/04-investigation"
+    ],
+    "units": [
+      "g10-functions/04-transformations/05-combined",
+      "g10-derivative/04-investigation/06-combined"
+    ],
+    "minutes": 9,
+    "why": "מעבירים נקודות וקיצון דרך הזזות, בסגנון של סעיפים אחרונים בשאלת חקירה."
+  },
+  {
+    "youtubeId": "vJ2mqsDhk3A",
+    "title": "הגרף של הערך המוחלט | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/05-absolute-value"
+    ],
+    "units": [
+      "g10-functions/05-absolute-value/01-absolute-x"
+    ],
+    "minutes": 3,
+    "why": "בונים את הגרף של $|x|$ מטבלה ומזיזים אותו ימינה ושמאלה."
+  },
+  {
+    "youtubeId": "H2FJbqI2c9M",
+    "title": "פונקציית הערך המוחלט",
+    "channel": "מתמטיקה לבגרות",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/05-absolute-value"
+    ],
+    "units": [
+      "g10-functions/05-absolute-value/01-absolute-x"
+    ],
+    "minutes": 4,
+    "why": "ההגדרה של ערך מוחלט לפי שני מקרים, ואחריה טבלה וגרף."
+  },
+  {
+    "youtubeId": "TYODB-nPA5c",
+    "title": "ערך מוחלט של פונקציה - f(x) | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/05-absolute-value"
+    ],
+    "units": [
+      "g10-functions/05-absolute-value/02-absolute-of-function",
+      "g10-functions/05-absolute-value/03-count-solutions"
+    ],
+    "minutes": 4,
+    "why": "מקפלים את החלק שמתחת לציר, וסופרים פתרונות של $|x^2-4|=k$; יש גם הצצה ל־$f(|x|)$."
+  },
+  {
+    "youtubeId": "NCyS3saHi30",
+    "title": "הזזות של פונקציה-כיתה י-חמש יחידות-שיעור 3-ערך מוחלט",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/05-absolute-value"
+    ],
+    "units": [
+      "g10-functions/05-absolute-value/02-absolute-of-function"
+    ],
+    "minutes": 4,
+    "why": "ההבדל בין $|f(x)|$, שמשקף רק חלק מהגרף, לבין $-f(x)$, שמשקף את כולו."
+  }
+]

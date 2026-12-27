@@ -1,1 +1,533 @@
-[]
+[
+  {
+    "youtubeId": "GCUfuWkmFe4",
+    "title": "קצב שינוי ממוצע ושיפוע המיתר | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/01-rate-of-change"
+    ],
+    "units": [
+      "g10-derivative/01-rate-of-change/01-steady-or-changing"
+    ],
+    "minutes": 4,
+    "why": "קצב שינוי ממוצע הוא השיפוע של המיתר, ולא רק ההפרש בין הערכים."
+  },
+  {
+    "youtubeId": "HurQpoolL-8",
+    "title": "מושג הנגזרת - מוטיבציה פיזיקלית",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/01-rate-of-change"
+    ],
+    "units": [
+      "g10-derivative/01-rate-of-change/01-steady-or-changing"
+    ],
+    "minutes": 7,
+    "why": "נסיעה מחיפה לתל אביב: ממהירות ממוצעת למהירות ברגע; הסוף משתמש בכתיב של גבול."
+  },
+  {
+    "youtubeId": "HQrQo1WfQI4",
+    "title": "מהו השיפוע של פונקציה בנקודה מסוימת ומהו המשיק לפונקציה? | שיעור 1 בקורס נגזרות | מתמטיקה עם רגב",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/01-rate-of-change"
+    ],
+    "units": [
+      "g10-derivative/01-rate-of-change/02-tangent-slope"
+    ],
+    "minutes": 6,
+    "why": "מה זה שיפוע של פונקציה בנקודה, ואיך מחליטים אם ישר נתון הוא משיק."
+  },
+  {
+    "youtubeId": "gnTqA9f2DnI",
+    "title": "מתמטיקה לכיתה י׳ - נגזרת?",
+    "channel": "Ask Dani - Math",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/01-rate-of-change"
+    ],
+    "units": [
+      "g10-derivative/01-rate-of-change/02-tangent-slope"
+    ],
+    "minutes": 4,
+    "why": "היכרות ראשונה עם הנגזרת דרך ציור, ואיך כותבים אותה."
+  },
+  {
+    "youtubeId": "YpafhNNh6Rk",
+    "title": "הנגזרת בנקודה - מהמיתר למשיק | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/01-rate-of-change"
+    ],
+    "units": [
+      "g10-derivative/01-rate-of-change/02-tangent-slope",
+      "g10-derivative/01-rate-of-change/03-definition"
+    ],
+    "minutes": 4,
+    "why": "מקרבים נקודה לנקודה ורואים את שיפועי המיתרים מתקרבים לשיפוע המשיק."
+  },
+  {
+    "youtubeId": "RxGeyo3MISY",
+    "title": "מה המשמעות של נגזרת וכיצד היא מתארת שינוי? | שיעור 3 בקורס נגזרות | מתמטיקה עם רגב",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/01-rate-of-change"
+    ],
+    "units": [
+      "g10-derivative/01-rate-of-change/04-combined"
+    ],
+    "minutes": 10,
+    "why": "אחרי שיודעים לגזור: מה הנגזרת אומרת על כיוון וקצב השינוי, ואיך רואים את זה בגרף."
+  },
+  {
+    "youtubeId": "ra0DUB1So9c",
+    "title": "מתמטיקה לכיתה י׳ - נגזרת - איך גוזרים פונקציה?",
+    "channel": "Ask Dani - Math",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/02-rules"
+    ],
+    "units": [
+      "g10-derivative/02-rules/01-power-and-sum"
+    ],
+    "minutes": 7,
+    "why": "כלל החזקה מההתחלה, עם הרבה דוגמאות קצרות; על דוגמאות עם $x$ במכנה אפשר לדלג, הן לא בחומר של כיתה י."
+  },
+  {
+    "youtubeId": "n92g1FND1ck",
+    "title": "נגזרת של xⁿ, של סכום ושל כפל בקבוע | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/02-rules"
+    ],
+    "units": [
+      "g10-derivative/02-rules/01-power-and-sum"
+    ],
+    "minutes": 4,
+    "why": "נגזרת של חזקה, של סכום ושל מספר, כולל המלכודת $2^5$."
+  },
+  {
+    "youtubeId": "J_Oz8gtI9Ls",
+    "title": "נגזרת של מכפלה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/02-rules"
+    ],
+    "units": [
+      "g10-derivative/02-rules/02-product"
+    ],
+    "minutes": 4,
+    "why": "ציור של מלבן שגדל מסביר למה בנגזרת של מכפלה יש שני מחוברים."
+  },
+  {
+    "youtubeId": "WzBmqlOmKS8",
+    "title": "איך גוזרים מכפלה של שתי פונקציות? | שיעור 6 בקורס נגזרות | מתמטיקה עם רגב",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/02-rules"
+    ],
+    "units": [
+      "g10-derivative/02-rules/02-product"
+    ],
+    "minutes": 5,
+    "why": "גוזרים מכפלה על הלוח לפי הנוסחה, בלי לדלג על שלבים."
+  },
+  {
+    "youtubeId": "q_LELPa64uw",
+    "title": "נגזרת של פונקציה מורכבת | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/02-rules"
+    ],
+    "units": [
+      "g10-derivative/02-rules/03-chain"
+    ],
+    "minutes": 4,
+    "why": "קודם גוזרים את החוץ, ואז כופלים בנגזרת של הפנים."
+  },
+  {
+    "youtubeId": "TkrVlhfROso",
+    "title": "כיתה י' 4 ו 5 יחידות | נגזרת של פונקציה מורכבת (8 דקות!)",
+    "channel": "פתרון פשוט",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/02-rules"
+    ],
+    "units": [
+      "g10-derivative/02-rules/03-chain"
+    ],
+    "minutes": 8,
+    "why": "כמה דוגמאות של סוגריים בחזקה, מהקלה לקשה."
+  },
+  {
+    "youtubeId": "BGFp8DeExwo",
+    "title": "כיתה י' 4 יחידות | גזירת פונקציה מכפלה עם מורכבת (9 דקות!)",
+    "channel": "פתרון פשוט",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/02-rules"
+    ],
+    "units": [
+      "g10-derivative/02-rules/04-combined"
+    ],
+    "minutes": 10,
+    "why": "מכפלה של סוגריים בחזקה: גוזרים, ואז מוציאים גורם משותף."
+  },
+  {
+    "youtubeId": "niGPfP80p-E",
+    "title": "נגזרת של מכפלת פונקציות-איך לגזור מכפלה של שתי פונקציות עם חזקות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/02-rules"
+    ],
+    "units": [
+      "g10-derivative/02-rules/04-combined"
+    ],
+    "minutes": 4,
+    "why": "גוזרים $(x+1)^2(x-1)^2$, מוציאים גורם משותף ורואים מתי הנגזרת מתאפסת."
+  },
+  {
+    "youtubeId": "7QDlBxVReio",
+    "title": "משוואת המשיק בנקודה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/03-tangent"
+    ],
+    "units": [
+      "g10-derivative/03-tangent/01-at-a-point",
+      "g10-derivative/03-tangent/02-given-slope"
+    ],
+    "minutes": 4,
+    "why": "נקודה, שיפוע ומשוואת המשיק, ובסוף משיק שמקביל לישר נתון."
+  },
+  {
+    "youtubeId": "3aI_HQzihk8",
+    "title": "דיפרנציאלי מציאת משוואת משיק כאשר נתונה נקודת השקה | שאלון 471 | חדו\"א: פולינומים",
+    "channel": "Adam - Math",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/03-tangent"
+    ],
+    "units": [
+      "g10-derivative/03-tangent/01-at-a-point"
+    ],
+    "minutes": 3,
+    "why": "דוגמה קצרה: נתונה נקודת ההשקה, ומוצאים את משוואת המשיק."
+  },
+  {
+    "youtubeId": "AC_x0wPZLTQ",
+    "title": "תוכנית חדשה - 4 יחידות - בעיות משיק - נתון ישר מקביל למשיק",
+    "channel": "יוסי המורה למתמטיקה",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/03-tangent"
+    ],
+    "units": [
+      "g10-derivative/03-tangent/02-given-slope"
+    ],
+    "minutes": 3,
+    "why": "פחות משלוש דקות: משיק שמקביל לישר נתון."
+  },
+  {
+    "youtubeId": "p_zgnrcbw74",
+    "title": "משוואת ישר המשיק לפונקצית פולינום בשתי נקודות",
+    "channel": "שיעורטונים מתמטיים",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/03-tangent"
+    ],
+    "units": [
+      "g10-derivative/03-tangent/02-given-slope",
+      "g10-derivative/03-tangent/04-combined"
+    ],
+    "minutes": 11,
+    "why": "לפונקציה יש שלוש נקודות עם שיפוע 4, ומתברר ששתיים מהן על אותו משיק."
+  },
+  {
+    "youtubeId": "oQn4-P3a91o",
+    "title": "משוואת משיק לפונקציה עם פרמטרים כשנתון שיעור האנכי ושיפוע",
+    "channel": "שיעורטונים מתמטיים",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/03-tangent"
+    ],
+    "units": [
+      "g10-derivative/03-tangent/03-find-a-letter"
+    ],
+    "minutes": 6,
+    "why": "מוצאים את $a$ לפי משיק שהשיפוע שלו נתון."
+  },
+  {
+    "youtubeId": "1sUsJns7nXk",
+    "title": "פרמטר בנוסחה - מוצאים אותו מהנגזרת | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/03-tangent"
+    ],
+    "units": [
+      "g10-derivative/03-tangent/03-find-a-letter"
+    ],
+    "minutes": 4,
+    "why": "מתי מציבים בפונקציה ומתי בנגזרת כדי למצוא אות חסרה; חלק מהשאלות הן על קיצון."
+  },
+  {
+    "youtubeId": "wZAElpJaYxA",
+    "title": "בעיות משיק   חיתוך עם הצירים",
+    "channel": "יוסי המורה למתמטיקה",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/03-tangent"
+    ],
+    "units": [
+      "g10-derivative/03-tangent/04-combined"
+    ],
+    "minutes": 6,
+    "why": "שני משיקים לאותה פרבולה, בנקודות שבהן היא חותכת את ציר $x$."
+  },
+  {
+    "youtubeId": "hcmMnoQVumQ",
+    "title": "משיק עם פרמטרים-פולינומים-מציאת פרמטר -כיתה י 4-5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/03-tangent"
+    ],
+    "units": [
+      "g10-derivative/03-tangent/04-combined"
+    ],
+    "minutes": 5,
+    "why": "שתי פרבולות עם משיק משותף: משווים נגזרות ומוצאים את הפרמטר."
+  },
+  {
+    "youtubeId": "HGANO9RZMNg",
+    "title": "עלייה וירידה לפי סימן הנגזרת | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/04-investigation"
+    ],
+    "units": [
+      "g10-derivative/04-investigation/01-increase-decrease"
+    ],
+    "minutes": 4,
+    "why": "הסימן של הנגזרת קובע עלייה וירידה, והסימן של הפונקציה לא."
+  },
+  {
+    "youtubeId": "7HubPuuhdog",
+    "title": "מציאת תחומי עליה וירידה - פולינום",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/04-investigation"
+    ],
+    "units": [
+      "g10-derivative/04-investigation/01-increase-decrease"
+    ],
+    "minutes": 5,
+    "why": "פולינום ממעלה שלישית: גוזרים, משווים לאפס וכותבים תחומי עלייה וירידה."
+  },
+  {
+    "youtubeId": "gvZzluntiqI",
+    "title": "מתמטיקה לכיתה י׳ - מציאת נקודות קיצון",
+    "channel": "Ask Dani - Math",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/04-investigation"
+    ],
+    "units": [
+      "g10-derivative/04-investigation/02-extrema"
+    ],
+    "minutes": 7,
+    "why": "מוצאים קיצון ומחליטים אם הוא מקסימום או מינימום."
+  },
+  {
+    "youtubeId": "z0los_EOwL8",
+    "title": "נקודות קיצון - מקומי, מוחלט ובקצה התחום | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/04-investigation"
+    ],
+    "units": [
+      "g10-derivative/04-investigation/02-extrema",
+      "g10-derivative/04-investigation/04-closed-interval"
+    ],
+    "minutes": 4,
+    "why": "נגזרת אפס שאינה קיצון, וההבדל בין קיצון מקומי למוחלט בקטע סגור."
+  },
+  {
+    "youtubeId": "E6BuG4s4W1g",
+    "title": "חקירה מלאה של פולינום וסקיצה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/04-investigation"
+    ],
+    "units": [
+      "g10-derivative/04-investigation/03-sketch",
+      "g10-derivative/04-investigation/05-number-of-solutions"
+    ],
+    "minutes": 4,
+    "why": "חקירה שלמה עד סקיצה, ואז סופרים בה פתרונות של $f(x)=k$."
+  },
+  {
+    "youtubeId": "5bcFDo7rhzo",
+    "title": "מתמטיקה לכיתה י׳ - חקירת פונקציית פולינום",
+    "channel": "Ask Dani - Math",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/04-investigation"
+    ],
+    "units": [
+      "g10-derivative/04-investigation/03-sketch"
+    ],
+    "minutes": 7,
+    "why": "מחברים את תוצאות החקירה לסקיצה מסודרת."
+  },
+  {
+    "youtubeId": "mH6DWu0G-Ls",
+    "title": "חקירת פונקציה בתחום סגור: האתגר 5",
+    "channel": "מטח המרכז לטכנולוגיה חינוכית",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/04-investigation"
+    ],
+    "units": [
+      "g10-derivative/04-investigation/04-closed-interval"
+    ],
+    "minutes": 4,
+    "why": "מה מוסיפות נקודות הקצה כשחוקרים בקטע סגור."
+  },
+  {
+    "youtubeId": "bZ1cZreD6PQ",
+    "title": "תוכנית חדשה - 4 יחידות - חקירת פונקציה בתחום סגור",
+    "channel": "יוסי המורה למתמטיקה",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/04-investigation"
+    ],
+    "units": [
+      "g10-derivative/04-investigation/04-closed-interval"
+    ],
+    "minutes": 6,
+    "why": "דוגמה מלאה בקטע $-1\\le x\\le 2$, כולל השוואה בין הקצוות לקיצון."
+  },
+  {
+    "youtubeId": "oYiL9lcTWWc",
+    "title": "סעיפי חשיבה מתקדמים #1 - הישר y=k",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/04-investigation"
+    ],
+    "units": [
+      "g10-derivative/04-investigation/05-number-of-solutions"
+    ],
+    "minutes": 5,
+    "why": "מזיזים את הישר $y=k$ וסופרים כמה פעמים הוא חותך את הגרף."
+  },
+  {
+    "youtubeId": "6xhzI3jD_Kw",
+    "title": "קורס הקשר בין גרף הפונקציה לגרף הנגזרת-שיעור 2-בהנתן גרף הפונקציה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/05-derivative-graph"
+    ],
+    "units": [
+      "g10-derivative/05-derivative-graph/01-from-f"
+    ],
+    "minutes": 11,
+    "why": "מגרף הפונקציה קובעים איפה הנגזרת חיובית, שלילית ואפס, כולל סעיפים בסגנון בגרות."
+  },
+  {
+    "youtubeId": "NhWCwKYtsKQ",
+    "title": "הקשר בין גרף הנגזרת לגרף הפונקציה -מתמטיקה כיתה י 4-5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/05-derivative-graph"
+    ],
+    "units": [
+      "g10-derivative/05-derivative-graph/02-from-derivative"
+    ],
+    "minutes": 5,
+    "why": "נתון גרף הנגזרת, וממנו מוצאים עלייה, ירידה וקיצון של הפונקציה."
+  },
+  {
+    "youtubeId": "dgN0ywj36gc",
+    "title": "גרף הנגזרת וגרף הפונקציה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/05-derivative-graph"
+    ],
+    "units": [
+      "g10-derivative/05-derivative-graph/01-from-f",
+      "g10-derivative/05-derivative-graph/02-from-derivative"
+    ],
+    "minutes": 4,
+    "why": "שני הכיוונים בארבע דקות, כולל נגזרת שנוגעת בציר ולא חוצה אותו."
+  },
+  {
+    "youtubeId": "10YFYfI2RSk",
+    "title": "קשר בין גרף הפונקציה לגרף הנגזרת 📈 | הסבר ותרגול עם דוגמאות | 4 ו-5 יחידות מתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/05-derivative-graph"
+    ],
+    "units": [
+      "g10-derivative/05-derivative-graph/03-combined"
+    ],
+    "minutes": 7,
+    "why": "ארבע שאלות שמערבבות בין גרף של $f$ לגרף של $f'$; אין בהן מציאת משיק."
+  }
+]

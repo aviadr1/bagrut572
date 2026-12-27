@@ -1,1 +1,352 @@
-[]
+[
+  {
+    "youtubeId": "c5sVy-BTFY4",
+    "title": "הפונקציה √x | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/01-meet-root"
+    ],
+    "units": [
+      "g10-roots/01-meet-root/01-root-graph"
+    ],
+    "minutes": 4,
+    "why": "איך נראה הגרף של $\\sqrt x$, למה הוא עולה לאט, ולמה $\\sqrt x$ אף פעם לא שלילי."
+  },
+  {
+    "youtubeId": "FHvX2XCUh3c",
+    "title": "פונקצית שורש #1 - תחום הגדרה",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/01-meet-root"
+    ],
+    "units": [
+      "g10-roots/01-meet-root/02-domain"
+    ],
+    "minutes": 5,
+    "why": "תחום הגדרה בשלוש דוגמאות, גם כשיש שני שורשים באותה פונקציה."
+  },
+  {
+    "youtubeId": "Ww7dVzT24RA",
+    "title": "תחום ההגדרה של √f(x) | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/01-meet-root"
+    ],
+    "units": [
+      "g10-roots/01-meet-root/02-domain"
+    ],
+    "minutes": 4,
+    "why": "רואים על הגרף למה רק החלק שמעל הציר נכנס לתוך השורש."
+  },
+  {
+    "youtubeId": "c1SVpBHu1GM",
+    "title": "פונקציית השורש טרנספורמציה📐 | הזזות, מתיחות ושיקופים | הסבר מלא ודוגמאות",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/01-meet-root"
+    ],
+    "units": [
+      "g10-roots/01-meet-root/03-moved-root"
+    ],
+    "minutes": 5,
+    "why": "הזזות, שיקופים ומתיחות של הגרף של $\\sqrt x$, ומה כל אחד מהם עושה."
+  },
+  {
+    "youtubeId": "f9m9SzWg9Nw",
+    "title": "שורש של פונקציה: האתגר 5",
+    "channel": "מטח המרכז לטכנולוגיה חינוכית",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/01-meet-root"
+    ],
+    "units": [
+      "g10-roots/01-meet-root/04-root-of-quadratic"
+    ],
+    "minutes": 7,
+    "why": "שורש של ביטוי ריבועי: מוצאים את התחום בעזרת הפרבולה שבפנים; שם הפונקציה כאן הוא לפעמים $m$ או $h$."
+  },
+  {
+    "youtubeId": "j65r4jpEwes",
+    "title": "איך משרטטים את הרגף של פונקצית שורש של פונקציה נתונה",
+    "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/01-meet-root"
+    ],
+    "units": [
+      "g10-roots/01-meet-root/04-root-of-quadratic"
+    ],
+    "minutes": 3,
+    "why": "איך עוברים מגרף של פונקציה לגרף של השורש שלה, ולמה בין 0 ל־1 השורש גבוה יותר."
+  },
+  {
+    "youtubeId": "0oiKdeqz3BA",
+    "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 2-פתרון משוואת עם שורש",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "units": [
+      "g10-roots/02-equations/01-one-root"
+    ],
+    "minutes": 13,
+    "why": "שש משוואות עם שורש אחד, כולל פתרון שנפסל בבדיקה."
+  },
+  {
+    "youtubeId": "6_8zoIw7egs",
+    "title": "משוואות עם שורש - לבודד, לרבע ולבדוק | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "units": [
+      "g10-roots/02-equations/01-one-root",
+      "g10-roots/02-equations/02-two-roots"
+    ],
+    "minutes": 4,
+    "why": "מבודדים, מעלים בריבוע ובודקים, ורואים על הגרף מאיפה בא הפתרון הזר."
+  },
+  {
+    "youtubeId": "h-pUT3TT1zQ",
+    "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 12",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "units": [
+      "g10-roots/02-equations/02-two-roots"
+    ],
+    "minutes": 8,
+    "why": "מעלים בריבוע פעמיים, ומסבירים למה אסור להעלות כל איבר לבד."
+  },
+  {
+    "youtubeId": "cCPu3vHYpRA",
+    "title": "פתרון משוואה אי רציונלית ( משוואה עם שורש)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "units": [
+      "g10-roots/02-equations/02-two-roots"
+    ],
+    "minutes": 4,
+    "why": "משוואה אחת עם שני שורשים מתחילתה ועד הבדיקה."
+  },
+  {
+    "youtubeId": "2ZEHkyr1jY0",
+    "title": "חקירת פונקציית שורש 4 יחידות | שורש של פרבולה וחיתוך עם ישר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "units": [
+      "g10-roots/02-equations/03-combined"
+    ],
+    "minutes": 13,
+    "start": 546,
+    "why": "מתחילים בסעיף שבודק אם ישר חותך גרף של שורש; לפניו יש חקירה מלאה של אותה פונקציה."
+  },
+  {
+    "youtubeId": "2_4M5AUKXks",
+    "title": "פונקציית שורש נגזרת בסיסית - סרטון 1 | שאלון 471 | חדו\"א: פונקציית שורש",
+    "channel": "Adam - Math",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/03-derivative"
+    ],
+    "units": [
+      "g10-roots/03-derivative/01-derivative-of-root"
+    ],
+    "minutes": 3,
+    "why": "הנגזרת של $\\sqrt x$ בשלוש דוגמאות קצרות."
+  },
+  {
+    "youtubeId": "MRDJZ2Y3PuE",
+    "title": "הנגזרת של √x ושל √f(x) | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/03-derivative"
+    ],
+    "units": [
+      "g10-roots/03-derivative/01-derivative-of-root",
+      "g10-roots/03-derivative/03-tangent"
+    ],
+    "minutes": 4,
+    "why": "הנגזרת של $\\sqrt x$ ושל $\\sqrt{f(x)}$, ומשוואת משיק לגרף של שורש."
+  },
+  {
+    "youtubeId": "F3tz5ESwlYs",
+    "title": "איך לגזור מכפלה של שתי פונקציות עם שורש- 4-5- יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/03-derivative"
+    ],
+    "units": [
+      "g10-roots/03-derivative/02-sum-and-product"
+    ],
+    "minutes": 5,
+    "why": "גוזרים את $(4-x)\\sqrt x$ ומגיעים לשבר אחד."
+  },
+  {
+    "youtubeId": "kIymYtLUC-0",
+    "title": "פונקצית שורש #3 - הנגזרת של פונקצית שורש",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/03-derivative"
+    ],
+    "units": [
+      "g10-roots/03-derivative/01-derivative-of-root",
+      "g10-roots/03-derivative/02-sum-and-product"
+    ],
+    "minutes": 8,
+    "why": "מאיפה באה הנוסחה, ואיך גוזרים מכפלה של $x$ בשורש."
+  },
+  {
+    "youtubeId": "4eOYNcv-5JU",
+    "title": "משוואת משיק פונקציית שורש 1",
+    "channel": "Yuval Feder",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/03-derivative"
+    ],
+    "units": [
+      "g10-roots/03-derivative/03-tangent"
+    ],
+    "minutes": 6,
+    "why": "מוצאים משיק לפונקציה עם שורש לפי נקודה על הגרף, צעד אחר צעד."
+  },
+  {
+    "youtubeId": "afgyOqB1X6M",
+    "title": "חקירת פונקציית שורש וקיצון בקצה התחום | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/01-ends-first",
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 4,
+    "why": "חוקרים את $x-2\\sqrt x$ ורואים קיצון בקצה התחום, שם הנגזרת לא מוגדרת."
+  },
+  {
+    "youtubeId": "WEn9KrRtd1w",
+    "title": "פונקצית שורש #2 - נקודות קצה",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/01-ends-first"
+    ],
+    "minutes": 5,
+    "why": "מה זו נקודת קצה, ולמה גם היא יכולה להיות קיצון."
+  },
+  {
+    "youtubeId": "lPuyt5bYEFw",
+    "title": "פונקציית שורש נקודות קיצון - סרטון 3 | שאלון 471 | חדו\"א: פונקציית שורש",
+    "channel": "Adam - Math",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/02-sum"
+    ],
+    "minutes": 5,
+    "why": "מוצאים קיצון של $x^2-4\\sqrt x$, כולל הנקודה שבקצה התחום."
+  },
+  {
+    "youtubeId": "WDn5ok1MMvI",
+    "title": "חקירת fx=1+½x−√2x+9 – פרמטר, תחום וקיצון",
+    "channel": "פשוט להצליח במתמטיקה ",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/02-sum"
+    ],
+    "minutes": 14,
+    "why": "חקירה של סכום עם שורש: מוצאים אות חסרה, תחום, קיצון וגרף נגזרת מתאים."
+  },
+  {
+    "youtubeId": "75RJ7O1Obj8",
+    "title": "פונקציית שורש נקודות קיצון מכפלה - סרטון 4 | שאלון 471 | חדו\"א: פונקציית שורש",
+    "channel": "Adam - Math",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/03-product"
+    ],
+    "minutes": 6,
+    "why": "מוצאים את הקיצון של $x\\sqrt{3-x}$ בחמש דקות."
+  },
+  {
+    "youtubeId": "VeIS0AYiXNo",
+    "title": "חקירה מלאה של פונקציה עם שורש-שאלה התחלתית כיתה י 4-5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/03-product"
+    ],
+    "minutes": 15,
+    "why": "חקירה מלאה של $x\\sqrt{6-x}$ עד לשרטוט הגרף."
+  },
+  {
+    "youtubeId": "S8rQRzTy4xk",
+    "title": "פתרון בגרות 471 (35471) חורף 2026 שאלה 7 – חקירת פונקציה עם שורש",
+    "channel": "פשוט להצליח במתמטיקה ",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 8,
+    "why": "שאלת בגרות מלאה: חקירה של מכפלה עם שורש, ואז הזזה של הגרף."
+  }
+]

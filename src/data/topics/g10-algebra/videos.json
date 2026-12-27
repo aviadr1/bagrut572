@@ -1,1 +1,716 @@
-[]
+[
+  {
+    "youtubeId": "UnB3oRks6PI",
+    "title": "כיתה ט | בואו ללמוד פירוק לגורמים בעזרת גורם משותף ב-4 דקות!",
+    "channel": "פתרון פשוט",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/01-common-factor"
+    ],
+    "minutes": 4,
+    "why": "מוציאים גורם משותף מביטויים קצרים, בהתחלה מספר ואחר כך גם $x$."
+  },
+  {
+    "youtubeId": "1rnkY-fOyWw",
+    "title": "ריבוע של סכום וריבוע של הפרש | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/02-short-formulas"
+    ],
+    "minutes": 4,
+    "why": "ציור של ריבוע מחולק מראה מאיפה מגיע $2ab$, ואחריו תרגילים קצרים בשני הכיוונים."
+  },
+  {
+    "youtubeId": "18udQdnpV18",
+    "title": "הפרש ריבועים — (a−b)(a+b)=a²−b² | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/02-short-formulas"
+    ],
+    "minutes": 4,
+    "why": "מפתחים ומפרקים הפרש ריבועים, ומשתמשים בו גם לחישוב מהיר של מספרים."
+  },
+  {
+    "youtubeId": "JK6CC2AbC6k",
+    "title": "כיתה ט | הבינו פירוק לגורמים בעזרת טרינום ב-6 דקות!",
+    "channel": "פתרון פשוט",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/03-trinomial"
+    ],
+    "minutes": 7,
+    "why": "ארבעה טרינומים שמתחילים ב־$x^2$, ובכל אחד מחפשים שני מספרים לפי הסכום והמכפלה."
+  },
+  {
+    "youtubeId": "f1ypXqNA9P8",
+    "title": "פירוק טרינום ארוך-פירוק הטרינום עם a שונה מ 1-פירוק טרינום כיתה ט",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/03-trinomial"
+    ],
+    "minutes": 5,
+    "why": "מפרקים טרינום שבו המקדם של $x^2$ אינו 1, בעזרת פיצול האיבר האמצעי."
+  },
+  {
+    "youtubeId": "sE-aO7aqp70",
+    "title": "פירוק לגורמים — גורם משותף, קבוצות ונוסחאות כפל | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/04-choose-method"
+    ],
+    "minutes": 3,
+    "why": "בודקים את דרכי הפירוק לפי סדר קבוע, ורואים גם ביטוי שאי אפשר לפרק."
+  },
+  {
+    "youtubeId": "hjMKsCUR1FY",
+    "title": "✏️- פירוק לגורמים - גורם משותף, נוסחאות כפל מקוצר וטרינום",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/04-choose-method"
+    ],
+    "minutes": 19,
+    "why": "שמונה תרגילים ברצף, ובכל אחד מחליטים קודם באיזו דרך פירוק להשתמש."
+  },
+  {
+    "youtubeId": "wRUibETKXfw",
+    "title": "מעריך אפס ומעריך שלילי | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/02-powers-and-roots"
+    ],
+    "units": [
+      "g10-algebra/02-powers-and-roots/01-power-rules"
+    ],
+    "minutes": 4,
+    "why": "למה $a^0=1$ ומה עושה מינוס במעריך, עם תרגול קצר אחרי כל חוק."
+  },
+  {
+    "youtubeId": "c1TyO6wqwmY",
+    "title": "חוקי חזקות - המדריך המלא | לימוד נעים",
+    "channel": "לימוד נעים",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/02-powers-and-roots"
+    ],
+    "units": [
+      "g10-algebra/02-powers-and-roots/01-power-rules"
+    ],
+    "minutes": 4,
+    "why": "סיכום של חוקי החזקות על לוח אחד, טוב לחזרה לפני תרגול."
+  },
+  {
+    "youtubeId": "u43C13_mZ3I",
+    "title": "למה שווה השורש הריבועי של מכפלת איברים ?",
+    "channel": "שיעורטונים מתמטיים",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/02-powers-and-roots"
+    ],
+    "units": [
+      "g10-algebra/02-powers-and-roots/02-product-and-quotient"
+    ],
+    "minutes": 5,
+    "why": "מסבירים למה $\\sqrt a\\cdot\\sqrt b=\\sqrt{ab}$, ולא רק איך משתמשים בזה."
+  },
+  {
+    "youtubeId": "woaQrUoh94k",
+    "title": "חוקי השורשים | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/02-powers-and-roots"
+    ],
+    "units": [
+      "g10-algebra/02-powers-and-roots/02-product-and-quotient",
+      "g10-algebra/02-powers-and-roots/03-in-and-out"
+    ],
+    "minutes": 4,
+    "why": "מכפלה ומנה של שורשים, הוצאת מספר מהשורש, והטעות של פירוק שורש של סכום."
+  },
+  {
+    "youtubeId": "pp715gFU0pI",
+    "title": "אלגברה - שורשים - כיתה ט - הכנסת גורם לתוך שורש",
+    "channel": "מתמטיקס",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/02-powers-and-roots"
+    ],
+    "units": [
+      "g10-algebra/02-powers-and-roots/03-in-and-out"
+    ],
+    "minutes": 3,
+    "why": "הכיוון ההפוך: מכניסים מספר שעומד לפני השורש אל תוך השורש."
+  },
+  {
+    "youtubeId": "ZTd06-GOdWU",
+    "title": "Pythagorean Example - Radical Answer",
+    "channel": "Arthur Morris",
+    "lang": "en",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/02-powers-and-roots"
+    ],
+    "units": [
+      "g10-algebra/02-powers-and-roots/04-exact-lengths"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: מוצאים צלע במשולש ישר זווית עם פיתגורס, ומשאירים תשובה מדויקת עם שורש מפושט."
+  },
+  {
+    "youtubeId": "hOTTA_LgciQ",
+    "title": "אלגברה בסיסית: משוואות עם נעלם אחד הכוללות סוגריים ושברים (לכל השאלונים)",
+    "channel": " NEXT LEVEL - Oriel Tsarfati",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/01-linear"
+    ],
+    "minutes": 9,
+    "why": "משוואות עם סוגריים ועם מספרים במכנה, צעד אחר צעד; שימו לב שהנעלם נקרא לפעמים $a$, $b$ או $c$."
+  },
+  {
+    "youtubeId": "re_nLILZoqg",
+    "title": "משוואה בלי פתרון או עם אינסוף פתרונות | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/01-linear"
+    ],
+    "minutes": 3,
+    "why": "מה המשמעות כשהנעלם נעלם: שוויון נכון תמיד או סתירה, כולל שאלה עם פרמטר."
+  },
+  {
+    "youtubeId": "UQAR8zSLLA8",
+    "title": "כיתה ט' | פתרון משוואות ריבועיות בעזרת פירוק לגורמים",
+    "channel": "פתרון פשוט",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/02-zero-product"
+    ],
+    "minutes": 12,
+    "why": "פותרים משוואות ריבועיות בפירוק לגורמים, ומשווים כל גורם לאפס."
+  },
+  {
+    "youtubeId": "xrOHey6E3wo",
+    "title": "פירוק לגורמים הוצאת גורם משותף פשוט פתרון משוואות | כיתה ט' | טכניקות אלגבריות",
+    "channel": "Adam - Math",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/02-zero-product"
+    ],
+    "minutes": 3,
+    "why": "דוגמה קצרה למשוואה בלי מספר חופשי: מוציאים $x$ ולא מחלקים בו."
+  },
+  {
+    "youtubeId": "1Xvb2WxmrzI",
+    "title": "כיתה ט' | בואו ללמוד משוואות ריבועיות - נוסחת השורשים",
+    "channel": "פתרון פשוט",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/03-quadratic-formula"
+    ],
+    "minutes": 8,
+    "why": "מציבים בנוסחת השורשים לאט ומסודר, ומראים איך מזהים את $a$, $b$ ו־$c$."
+  },
+  {
+    "youtubeId": "Vbf-eXaKNuo",
+    "title": "נוסחת השורשים והדיסקרימיננטה | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/03-quadratic-formula",
+      "g10-algebra/03-equations/04-number-of-solutions"
+    ],
+    "minutes": 4,
+    "why": "מאיפה מגיעה נוסחת השורשים, ואיך הביטוי שבתוך השורש קובע כמה פתרונות יש."
+  },
+  {
+    "youtubeId": "EZMPxFjKu0I",
+    "title": "דיסקרימיננטה (Δ) – כמה פתרונות יש למשוואה ריבועית? הסבר מלא",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/04-number-of-solutions"
+    ],
+    "minutes": 6,
+    "why": "מחברים בין מספר הפתרונות לבין מספר המפגשים של הפרבולה עם ציר $x$; הביטוי $b^2-4ac$ מסומן כאן באות $\\Delta$."
+  },
+  {
+    "youtubeId": "kuQezMo5WkE",
+    "title": "משוואה דו-ריבועית ושיטת ההצבה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 4,
+    "why": "מציבים $t$ במקום $x^2$, חוזרים ל־$x$, ופוסלים ערך שלילי של $t$."
+  },
+  {
+    "youtubeId": "3Qc2gdQfCMU",
+    "title": "פתרון משוואה דו ריבועית -דוגמא 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 4,
+    "why": "משוואה אחת עם $x^4$ נפתרת עד הסוף על הלוח."
+  },
+  {
+    "youtubeId": "ZOCnINgu9WY",
+    "title": "בעיות מילוליות עם משוואה ריבועית | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations",
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/03-equations/06-word-problems",
+      "g10-algebra/06-fractions/04-combined"
+    ],
+    "minutes": 4,
+    "why": "סיפורים שהופכים למשוואה ריבועית, ובסוף מתנה שמתחלקת בין חברים ונותנת משוואה עם שברים."
+  },
+  {
+    "youtubeId": "MDc2j4WhEkg",
+    "title": "בעיה מילולית עם משוואה ריבועית - שביל סביב גינה מלבנית | כיתה ט",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/06-word-problems"
+    ],
+    "minutes": 8,
+    "why": "שביל סביב גינה: בונים משוואה לשטח ופוסלים פתרון שלילי."
+  },
+  {
+    "youtubeId": "rE6sIVsvWyA",
+    "title": "פתרון מערכת משוואות בשני נעלמים-שיטת ההצבה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/01-linear-system"
+    ],
+    "minutes": 2,
+    "why": "שתי דקות על שיטת ההצבה במערכת של שתי משוואות."
+  },
+  {
+    "youtubeId": "22J2y6-nLsI",
+    "title": "שתי משוואות בשני נעלמים - איזו שיטה עדיפה",
+    "channel": "הטכניון מלמדים - TECHNION TEACHES",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/01-linear-system"
+    ],
+    "minutes": 3,
+    "why": "מתי נוח להציב ומתי נוח להשוות מקדמים."
+  },
+  {
+    "youtubeId": "yJe4nylJndI",
+    "title": "מתמטיקה לכיתה ח׳ - מערכת משוואות - השוואת מקדמים",
+    "channel": "Ask Dani - Math",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/01-linear-system"
+    ],
+    "minutes": 7,
+    "why": "השוואת מקדמים, כולל מערכת בלי פתרון ומערכת עם אינסוף פתרונות."
+  },
+  {
+    "youtubeId": "TKGJPmegfBU",
+    "title": "פתרון מערכת משוואות ממעלה שניה-כיתה ט-דוגמה 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/02-line-and-curve"
+    ],
+    "minutes": 3,
+    "why": "מבודדים את $y$ בישר, מציבים במשוואה השנייה, ומוצאים לכל $x$ את ה־$y$ שלו."
+  },
+  {
+    "youtubeId": "zftxBSiO7JA",
+    "title": "פרבולה וישר — נקודות חיתוך ומשיק | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/02-line-and-curve",
+      "g10-algebra/04-systems/03-how-many-meetings"
+    ],
+    "minutes": 4,
+    "why": "אותה פרבולה עם ישרים שונים: חותך, משיק או לא נפגש, ומה רואים במשוואה."
+  },
+  {
+    "youtubeId": "5kawJk12J1s",
+    "title": "הקשר בין הדיסקרימיננטה לנקודות החיתוך בין פרבולה וישר | פתרון משוואות ריבועיות | כיתה ט | שיעורטון",
+    "channel": "שיעורטונים מתמטיים",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/03-how-many-meetings"
+    ],
+    "minutes": 9,
+    "why": "מזיזים ישר לאורך פרבולה ורואים איך מספר המפגשים מתאים לדיסקרימיננטה, שמסומנת כאן $\\Delta$."
+  },
+  {
+    "youtubeId": "r4rWVX7MSpg",
+    "title": "פתרון מערכת משוואות ממעלה שניה-דוגמא כשכול העלמים בריבוע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/04-combined"
+    ],
+    "minutes": 5,
+    "why": "מערכת עם $x^2$ ו־$y^2$ בשתי המשוואות: מחסרים ונשארים עם נעלם אחד."
+  },
+  {
+    "youtubeId": "x5KJZLk6uSc",
+    "title": "מערכות משוואות לא ליניאריות ושאלות מילוליות | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/04-combined"
+    ],
+    "minutes": 4,
+    "why": "מוצאים צלעות של מלבן לפי היקף ושטח, ורואים גם מלבן שלא קיים."
+  },
+  {
+    "youtubeId": "sLWvFoonHBk",
+    "title": "פתרון אי שיוויון כיתה ח-אי שיוויון פשוט",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/05-inequalities"
+    ],
+    "units": [
+      "g10-algebra/05-inequalities/01-linear"
+    ],
+    "minutes": 2,
+    "why": "אי־שוויון אחד מתחילתו ועד סימון על ציר המספרים; אין בו חילוק במספר שלילי."
+  },
+  {
+    "youtubeId": "T5qGpt9jGbg",
+    "title": "אי שוויונות כיתה ח #כיתהח #אלגברה #לימודים",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/05-inequalities"
+    ],
+    "units": [
+      "g10-algebra/05-inequalities/01-linear"
+    ],
+    "minutes": 9,
+    "why": "מסביר את ההיגיון של אי־שוויון ולא רק את הטכניקה, ואחר כך מתרגלים."
+  },
+  {
+    "youtubeId": "tPgm5ODEXLQ",
+    "title": "איך פותרים אי שיוויון ריבועי-הסבר מלא",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/05-inequalities"
+    ],
+    "units": [
+      "g10-algebra/05-inequalities/02-quadratic"
+    ],
+    "minutes": 4,
+    "why": "פותרים אי־שוויון ריבועי בעזרת שרטוט מהיר של פרבולה."
+  },
+  {
+    "youtubeId": "wF51q9WENgk",
+    "title": "אי-שוויונות ריבועיים בעזרת סקיצה | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/05-inequalities"
+    ],
+    "units": [
+      "g10-algebra/05-inequalities/02-quadratic"
+    ],
+    "minutes": 4,
+    "why": "סקיצה, נקודות אפס ובחירת התחום הנכון, בשלוש דוגמאות קצרות."
+  },
+  {
+    "youtubeId": "gIdG-glCtWw",
+    "title": "f(x)g(x) - אי-שוויון מתוך שני גרפים | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/05-inequalities",
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-algebra/05-inequalities/03-compare-graphs",
+      "g10-functions/02-linear-and-quadratic/04-two-graphs"
+    ],
+    "minutes": 4,
+    "why": "רואים מתי גרף אחד מעל גרף אחר, וכותבים את התשובה כתחום של $x$."
+  },
+  {
+    "youtubeId": "wOPqOC4bmfY",
+    "title": "כיתה ט-חיתוך בין פרבולה לישר ואי שיוויונים בין ישר לפרבולה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/05-inequalities",
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-algebra/05-inequalities/03-compare-graphs",
+      "g10-functions/02-linear-and-quadratic/04-two-graphs"
+    ],
+    "minutes": 6,
+    "why": "פרבולה וישר באותה מערכת צירים: נקודות חיתוך ואז אי־שוויון לפי הציור."
+  },
+  {
+    "youtubeId": "kAslfQgpHc4",
+    "title": "טכניקות אלגבריות #5 - אי שוויונות כפולים (מערכות \"וגם\")",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/05-inequalities"
+    ],
+    "units": [
+      "g10-algebra/05-inequalities/04-combined"
+    ],
+    "minutes": 9,
+    "why": "שני אי־שוויונות עם \"וגם\": מסמנים את שניהם על אותו ציר ומחפשים את החלק המשותף."
+  },
+  {
+    "youtubeId": "3KfBysJmg8w",
+    "title": "טכניקות אלגבריות #6 -  אי-שוויונות מערכות \"או\"",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/05-inequalities"
+    ],
+    "units": [
+      "g10-algebra/05-inequalities/04-combined"
+    ],
+    "minutes": 8,
+    "why": "אי־שוויונות עם \"או\", ואיך זה שונה מ\"וגם\"."
+  },
+  {
+    "youtubeId": "gfm2WxH6dlo",
+    "title": "שברים אלגבריים — צמצום, כפל וחילוק ותחום הצבה | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/01-simplify"
+    ],
+    "minutes": 4,
+    "why": "מצמצמים, כופלים ומחלקים שברים, וכותבים מה אסור להציב לפי השבר המקורי."
+  },
+  {
+    "youtubeId": "XffGI4ed1Jc",
+    "title": "צמצום שברים אלגבריים עם טרינום | 8 תרגילים פתורים | מתמטיקה כיתה ט",
+    "channel": "מתמטיקה בהנפשה",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/01-simplify"
+    ],
+    "minutes": 8,
+    "why": "שמונה תרגילי צמצום עם תחום הצבה, מהקל אל הקשה."
+  },
+  {
+    "youtubeId": "RuIzOTPMhl8",
+    "title": "שברים אלגבריים חיבור וחיסור | כיתה ט' | טכניקות אלגבריות",
+    "channel": "Adam - Math",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/02-common-denominator"
+    ],
+    "minutes": 7,
+    "why": "תרגיל חיסור אחד לעומק: מפרקים את המכנים ורק אז בוחרים מכנה משותף."
+  },
+  {
+    "youtubeId": "GbvXe2yWpzc",
+    "title": "טכניקה אלגברית-חיבור וחיסור שברים אלגבריים.כתות ט-י.(פירוק לגורמים ומכנה משותף)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/02-common-denominator"
+    ],
+    "minutes": 16,
+    "why": "תרגול ארוך של חיבור וחיסור שברים; אפשר לצפות בשתי דוגמאות ולנסות לבד את השאר."
+  },
+  {
+    "youtubeId": "II35LIqeF3E",
+    "title": "משוואות רציונליות ופתרון שאסור להציב | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 4,
+    "why": "משוואות עם נעלם במכנה, כולל מקרה שבו הפתרון היחיד נפסל ואין פתרון."
+  },
+  {
+    "youtubeId": "n3BRa1wYqK4",
+    "title": "שברים אלגבריים משוואות פסילת פתרון עקב תחום הגדרה | כיתה ט' | טכניקות אלגבריות",
+    "channel": "Adam - Math",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 5,
+    "why": "פותרים משוואה עם שברים ורואים למה פתרון אחד לא מתאים."
+  },
+  {
+    "youtubeId": "njXT8-TlvSM",
+    "title": "פתרון משוואה עם נעלם במכנה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/04-combined"
+    ],
+    "minutes": 7,
+    "why": "מפרקים מכנים, פותרים משוואה ריבועית ובודקים את התחום; תרגיל אחד שמחבר את כל השלבים."
+  }
+]

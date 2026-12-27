@@ -1,1 +1,362 @@
-[]
+[
+  {
+    "youtubeId": "_Q2Uz5RHKys",
+    "title": "בעיות קיצון #2 - בעיות קיצון במספרים",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/01-method"
+    ],
+    "units": [
+      "g10-extremum/01-method/01-two-numbers"
+    ],
+    "minutes": 10,
+    "why": "שתי שאלות על מספרים: כותבים פונקציה של נעלם אחד, גוזרים ובודקים בטבלה."
+  },
+  {
+    "youtubeId": "Tj7TIdlA1BM",
+    "title": "בעיית קיצון - מהסיפור לפונקציה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/01-method"
+    ],
+    "units": [
+      "g10-extremum/01-method/01-two-numbers"
+    ],
+    "minutes": 4,
+    "why": "איך עוברים מסיפור לפונקציה אחת, ולמה התשובה לא תמיד באמצע."
+  },
+  {
+    "youtubeId": "TCVrvEFgvTY",
+    "title": "בעיות קיצון #4 - בעיות קיצון עם קצה",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/01-method"
+    ],
+    "units": [
+      "g10-extremum/01-method/02-range-and-proof"
+    ],
+    "minutes": 9,
+    "why": "שאלה שבה הערך הגדול ביותר נמצא דווקא בקצה התחום."
+  },
+  {
+    "youtubeId": "y7BSlXoQxuI",
+    "title": "קיצון בתחום סגור - כשהתשובה בקצה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/01-method"
+    ],
+    "units": [
+      "g10-extremum/01-method/02-range-and-proof"
+    ],
+    "minutes": 4,
+    "why": "בודקים קצוות בקטע סגור, גם בסיפור על קיר וגדר."
+  },
+  {
+    "youtubeId": "BWce45jYT7E",
+    "title": "קיצון כלכלי - המחיר שממקסם הכנסה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/01-method"
+    ],
+    "units": [
+      "g10-extremum/01-method/03-economics"
+    ],
+    "minutes": 4,
+    "why": "מה קורה להכנסה ולרווח כשמשנים מחיר, ולמה המחיר הגבוה ביותר לא תמיד משתלם."
+  },
+  {
+    "youtubeId": "smtbqwHVzmQ",
+    "title": "שאלון 803: בעית קיצון עם מספרים / תשע\"ב מועד ב",
+    "channel": "שיעורטונים מתמטיים",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/01-method"
+    ],
+    "units": [
+      "g10-extremum/01-method/04-combined"
+    ],
+    "minutes": 11,
+    "why": "שאלת בגרות על מספרים מתחילתה ועד הסוף, כולל תחום ותשובה לשאלה שנשאלה."
+  },
+  {
+    "youtubeId": "N2fQdbpS0mM",
+    "title": "בעיות קיצון #1 - מבוא",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/02-geometry"
+    ],
+    "units": [
+      "g10-extremum/02-geometry/01-rectangle"
+    ],
+    "minutes": 6,
+    "why": "מלבנים עם אותו היקף ושטח שונה: מכאן מגיעים לשאלת קיצון ראשונה."
+  },
+  {
+    "youtubeId": "W9n4i2jEmG0",
+    "title": "בעיות קיצון גאומטריות פולינומי בסיסי | שאלון 471 | חדו\"א: פולינומים",
+    "channel": "Adam - Math",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/02-geometry"
+    ],
+    "units": [
+      "g10-extremum/02-geometry/01-rectangle"
+    ],
+    "minutes": 8,
+    "why": "שאלה מלאה על שטח מלבן: מביעים את הצלעות בעזרת $x$, גוזרים ובודקים."
+  },
+  {
+    "youtubeId": "C57yPpT_HPk",
+    "title": "בעיות קיצון חיסור שטחים | שאלון 471 | חדו\"א: בעיות קיצון",
+    "channel": "Adam - Math",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/02-geometry"
+    ],
+    "units": [
+      "g10-extremum/02-geometry/02-area-by-subtraction"
+    ],
+    "minutes": 6,
+    "why": "מוצאים שטח של מרובע בתוך מלבן בעזרת חיסור של ארבעה משולשים."
+  },
+  {
+    "youtubeId": "RHmEm5n8NRk",
+    "title": "בעיות קיצון גיאומטריות - תרגול ברמה גבוהה 4 יח״ל",
+    "channel": "אמיתי סער",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/02-geometry"
+    ],
+    "units": [
+      "g10-extremum/02-geometry/03-by-similarity"
+    ],
+    "minutes": 12,
+    "why": "מלבן בתוך משולש ישר זווית: דמיון משולשים נותן את הצלע החסרה."
+  },
+  {
+    "youtubeId": "0rm6GByrEnk",
+    "title": "תרגיל: שטח מלבן מרבי בתוך משולש – בעיות קיצון 5 יח\"ל",
+    "channel": "ללמוד בדרך שלך",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/02-geometry"
+    ],
+    "units": [
+      "g10-extremum/02-geometry/03-by-similarity"
+    ],
+    "minutes": 8,
+    "why": "אותו רעיון עם מספרים אחרים; את סוג הקיצון בודקים כאן בנגזרת שנייה, ואצלנו מספיקה טבלה."
+  },
+  {
+    "youtubeId": "Rxwi-7JQgGY",
+    "title": "בעיות קיצון גאומטריות - פולינומית - רמת בגרות | שאלון471 | חדו\"א: בעיות קיצון",
+    "channel": "Adam - Math",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/02-geometry"
+    ],
+    "units": [
+      "g10-extremum/02-geometry/04-combined"
+    ],
+    "minutes": 7,
+    "why": "שאלת בגרות על בד מלבני: מחברים שטחים של ריבועים ומשולש ומחפשים מינימום."
+  },
+  {
+    "youtubeId": "Vvc5u0_ETtE",
+    "title": "בעיות קיצון מרחק בין שני גרפים | שאלון 471 | בעיות קיצון",
+    "channel": "Adam - Math",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/03-on-graphs"
+    ],
+    "units": [
+      "g10-extremum/03-on-graphs/01-vertical-segment"
+    ],
+    "minutes": 6,
+    "why": "אורך קטע אנכי בין שני גרפים הוא הגרף העליון פחות התחתון, ואותו גוזרים."
+  },
+  {
+    "youtubeId": "FZMZEi97Crk",
+    "title": "תוכנית חדשה - 4 יחידות - בעיות ערך קיצון - גרפים",
+    "channel": "יוסי המורה למתמטיקה",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/03-on-graphs"
+    ],
+    "units": [
+      "g10-extremum/03-on-graphs/01-vertical-segment"
+    ],
+    "minutes": 5,
+    "why": "הקטע הקצר ביותר בין שתי פרבולות שלא נפגשות."
+  },
+  {
+    "youtubeId": "pLgNwUhB2io",
+    "title": "בעיות קיצון שטח גרפים | שאלון 471 | בעיות קיצון",
+    "channel": "Adam - Math",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/03-on-graphs"
+    ],
+    "units": [
+      "g10-extremum/03-on-graphs/02-rectangle-under-graph"
+    ],
+    "minutes": 8,
+    "why": "מלבן מתחת לפרבולה, כשהקודקוד על הגרף נקרא $(x,f(x))$."
+  },
+  {
+    "youtubeId": "vxai-EJDPvo",
+    "title": "קיצון גאומטרי - השטח הגדול ביותר | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/03-on-graphs"
+    ],
+    "units": [
+      "g10-extremum/03-on-graphs/02-rectangle-under-graph"
+    ],
+    "minutes": 4,
+    "why": "מלבן מתחת לישר ואחר כך מלבן סימטרי מתחת לפרבולה."
+  },
+  {
+    "youtubeId": "fGeye_JRhFw",
+    "title": "בעיית קיצון – מלבן בין פרבולה לישר שיעור מלא",
+    "channel": "פשוט להצליח במתמטיקה ",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/03-on-graphs"
+    ],
+    "units": [
+      "g10-extremum/03-on-graphs/02-rectangle-under-graph"
+    ],
+    "minutes": 18,
+    "why": "מלבן בין פרבולה לישר אנכי; הסבר ארוך ואיטי, והנקודה מסומנת ב־$t$."
+  },
+  {
+    "youtubeId": "UdillqIOlI4",
+    "title": "מתמטיקה בעיות קיצון בפונקציות וגרפים #מתמטיקה #פונקציות #תלמידים",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/03-on-graphs"
+    ],
+    "units": [
+      "g10-extremum/03-on-graphs/03-triangle"
+    ],
+    "minutes": 14,
+    "why": "מציאת שטח מקסימלי של משולש שקודקוד שלו על פרבולה; ההסבר מתחיל בסימון נקודה כללית על גרף."
+  },
+  {
+    "youtubeId": "Gg7Fs69RDpw",
+    "title": "✏️בעיות קיצון | כיתה י 5 יחידות | בפונקציות וגרפים תרגול 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/03-on-graphs"
+    ],
+    "units": [
+      "g10-extremum/03-on-graphs/04-combined"
+    ],
+    "minutes": 9,
+    "why": "קטע אנכי בין פרבולה לישר, ואז שטח של מקבילית שנבנית עליו; בסוף יש גם בדיקה בנגזרת שנייה, שאינה בחומר."
+  },
+  {
+    "youtubeId": "73NnFiaYwwE",
+    "title": "חשבון דיפרנציאלי | פונקצית השורש הריבועי | בעית קיצון - גרפית | 804 , קיץ 2009 | שיעורטון",
+    "channel": "שיעורטונים מתמטיים",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/04-with-roots"
+    ],
+    "units": [
+      "g10-extremum/04-with-roots/01-root-graph"
+    ],
+    "minutes": 14,
+    "why": "הקטע הארוך ביותר בין גרף של שורש לפרבולה, עם הדגמה זזה לפני החישוב."
+  },
+  {
+    "youtubeId": "_SI1LLMj9Qw",
+    "title": "בגרופ - שאלון 382 - בעית קיצון - גרפית עם שורש - מבגרות חורף 2018",
+    "channel": "מטח המרכז לטכנולוגיה חינוכית",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/04-with-roots"
+    ],
+    "units": [
+      "g10-extremum/04-with-roots/01-root-graph"
+    ],
+    "minutes": 20,
+    "why": "שאלת בגרות על מלבן שקודקוד שלו על גרף של שורש, בהסבר מפורט ואיטי."
+  },
+  {
+    "youtubeId": "ClVP5wYsT_o",
+    "title": "קיצון עם שורש - המרחק הקצר ביותר | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/04-with-roots"
+    ],
+    "units": [
+      "g10-extremum/04-with-roots/02-distance"
+    ],
+    "minutes": 4,
+    "why": "המרחק הקצר ביותר מנקודה לגרף: גוזרים את $d^2$ ולא שוכחים את קצה התחום."
+  },
+  {
+    "youtubeId": "tb0P6cjVFQs",
+    "title": "בעית קיצון גיאומטרית | פונקצית השורש הריבועי | חשבון דיפרנציאלי - שאלון 804, חורף 2012",
+    "channel": "שיעורטונים מתמטיים",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/04-with-roots"
+    ],
+    "units": [
+      "g10-extremum/04-with-roots/03-combined"
+    ],
+    "minutes": 10,
+    "why": "מחפשים אורך מינימלי במשולש ישר זווית וגוזרים את השורש עצמו; נסו לפתור גם בלי השורש ולהשוות."
+  },
+  {
+    "youtubeId": "KQyRS6FTHhs",
+    "title": "בעיות קיצון גיאומטריות 4 יחידות-אורך אלכסון של מלבן.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/04-with-roots"
+    ],
+    "units": [
+      "g10-extremum/04-with-roots/03-combined"
+    ],
+    "minutes": 11,
+    "why": "האלכסון הקצר ביותר במלבן עם היקף נתון, בגזירה ישירה של השורש."
+  }
+]
