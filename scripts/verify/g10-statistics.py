@@ -140,4 +140,48 @@ y = [F(k * 90, 360) for k in (40, 160, 100, 60)]; x = [12, 30, 12, 6]; num(2505,
 choice(2551, 0, LINE); choice(2552, 0, [0, 0, 1, 0]); choice(2553, 0, [1, 0, 0, 0]); choice(2554, 0, [0, 1, 0, 0])
 c.ok("choir", [F(k * 72, 360) for k in (150, 110, 100)] == [30, 22, 20] and 80 + 65 + 30 == 175)
 
+# ---------- lesson 3 ----------
+med = lambda v: F(st.median([F(str(x)) for x in v]))
+mode = lambda v: st.multimode(v)
+grouped = lambda mid, f: F(sum(F(m) * k for m, k in zip(mid, f))) / sum(f)
+d = [8, 5, 11, 7, 5, 12]; num(3101, mean(d)); choice(3101, 1, [d.count(8) > 3, 1, sum(v > 8 for v in d) == 3])
+d = items([1, 2, 3, 4], [6, 15, 5, 4]); num(3102, len(d), sum(d)); c.about(3102, 2, mean(d))
+num(3103, 5 * 14, only(k for k in range(99) if mean([9, 16, 20, 12, k]) == 14))
+k = only(k for k in range(1, 99) if mean(items(range(4), [4, 6, k, 5])) == F(3, 2)); num(3104, k); d = items(range(4), [4, 6, k, 5]); choice(3104, 1, [mean(d + [2]) > mean(d), mean(d + [2]) < mean(d), mean(d + [2]) == mean(d)])
+need = 8 * 84 - 6 * 81; num(3105, need, min(x for x in range(101) if need - x <= 100)); choice(3105, 2, [6 * 81 + 200 >= 8 * 87, 6 * 81 + 200 < 8 * 87, 0]); c.close("best possible", F(6 * 81 + 200, 8), 85.75)
+num(3151, mean([3, 9, 4, 12])); num(3152, mean(items([6, 7, 8, 9], [2, 3, 4, 1]))); choice(3153, 0, [not 20 <= x <= 31 for x in (22, 25, 28, 33)]); num(3154, 5 * F(14, 10) - 4 * F(135, 100))
+c.ok("mean text", mean([2, 7, 6, 5]) == 5 and mean(items(range(4), [4, 7, 6, 3])) == F(14, 10) and only(k for k in range(101) if mean([75, 90, 80, 78, k]) == 82) == 87 and 5 * 80 - 4 * 76 == 96)
+
+num(3201, None, F(70 * 80 + 30 * 100, 100)); choice(3201, 0, [abs(86 - 80) < abs(86 - 100), 0, 0])
+num(3202, F(36 * 50 + 64 * 25, 100)); choice(3202, 1, [0, 0, 64 > 36]); num(3203, grouped([2, 6, 10, 14], [14, 16, 6, 4])); choice(3203, 1, [0, 1, 0])
+num(3204, F(4 * 78 + 90 + 84, 6)); c.about(3204, 1, F(100, 6))
+n = only(n for n in range(1, 999) if F(9000 * n + 12000 * 15, n + 15) == 10000); num(3205, None, n, F(9000 * n + 12900 * 15, n + 15) - 10000); choice(3205, 0, [n > 15, n < 15, n == 15])
+num(3251, F(20 * 50 + 80 * 90, 100)); num(3252, F(10 * 90 + 30 * 70, 40)); num(3253, grouped([15, 25, 35], [3, 5, 2])); choice(3254, 0, [0, 0, 1, 0])
+c.ok("weights text", F(6 * 90 + 4 * 70, 10) == 82 and F(3 * 8 + 4, 4) == 7 and F(20 * 85 + 30 * 75, 50) == 79 and grouped([3, 5, 7], [6, 12, 7]) == F(508, 100) and only(p for p in range(101) if 72 * (100 - p) + 92 * p == 7700) == 25 and F(40 * 27 - 15 * 32, 25) == 24)
+
+d = [7, 2, 9, 4, 4, 12, 6, 4, 8]; num(3301, only(mode(d)), med(d)); d = [45, 60, 38, 72, 50, 38, 64, 55]; num(3302, med(d), sum(v > med(d) for v in d))
+d = items([2, 3, 4, 5, 6], [8, 13, 10, 15, 4]); c.ok("50", len(d) == 50); num(3303, only(mode(d)), med(d))
+d = items([1, 2, 3, 4], [7, 13, 12, 8]); num(3304, med(d)); choice(3304, 1, [sum(v <= 2 for v in d) == sum(v >= 3 for v in d) == 20, sum(v in (2, 3) for v in d) > 25, 0])
+from itertools import combinations_with_replacement
+found = [v for v in combinations_with_replacement(range(1, 31), 5) if v[2] == 6 and sum(v) == 30 and mode(v) == [9]]; num(3305, only({v.count(9) for v in found}), only({v[0] + v[1] for v in found})); opened(3305, 2, [v[:2] for v in found] == [(1, 5), (2, 4)])
+num(3351, med([14, 3, 9, 20, 11])); num(3352, only(mode(items([3, 4, 5, 6], [4, 7, 9, 5])))); num(3353, med([2, 5, 5, 8, 10, 30])); num(3354, med(items(range(4), [5, 9, 4, 7])))
+d = [31, 24, 58, 27, 24, 29, 33]; c.ok("runners", med(d) == 29 and med(d + [35]) == 30 and mode(d) == [24] and sum(d) == 226 and d[3] == 27)
+d = items([1, 2, 3, 4], [6, 8, 11, 5]); c.ok("days", len(d) == 30 and med(d) == 3 and mode(d) == [3]); d = items(range(4), [3, 9, 6, 3]); c.ok("subjects", len(d) == 21 and med(d) == 1 and mode(d) == [1])
+
+num(3401, 68 + 5, 70 + 5); num(3402, F(80, 100), F(80, 100) * 150, F(80, 100) * 120 + 6); num(3403, F(9 * 20 + 20, 10), F(9 * 20, 10), 10 * 23 - 9 * 20)
+d, bad = [3, 5, 5, 8, 10, 12, 13], [3, 5, 5, 8, 10, 12, 130]; c.about(3404, 0, mean(bad) - mean(d)); choice(3404, 1, [med(bad) > med(d), med(bad) < med(d), med(bad) == med(d)]); num(3404, None, None, med([3, 5, 5, 8, 10, 12, 1]))
+from itertools import product
+always = all(med(list(v) + [med(v)]) == med(v) for n in range(1, 6) for v in product(range(5), repeat=n)); choice(3405, 0, [always, not always]); choice(3405, 1, [0, mode([2, 2, 3, 3]) != mode([2, 2, 3, 3, 2])]); num(3405, None, None, only(n for n in range(1, 99) if F(30 * n + 42, n + 1) == 32))
+num(3451, 90 - 15); num(3452, F(105, 100) * 8000); num(3453, only(x for x in range(99) if F(12 * 7 + x, 8) == 12)); a, b = [4, 6, 6, 7, 9], [4, 6, 6, 7, 90]; choice(3454, 0, [mean(a) != mean(b) and med(a) == med(b) and mode(a) == mode(b), 0, 0, 0]); c.close("22.6", mean(b), 22.6)
+d = [60, 70, 70, 80, 95]; c.ok("tests", mean(d) == 75 and med(d) == 70 and mode(d) == [70] and mean(d + [75]) == 75 and mean(d + [0]) == F(125, 2) and med(d + [0]) == 70)
+d, bad = [4, 5, 5, 6, 7, 9], [4, 5, 5, 6, 7, 99]; c.ok("reaction", mean(d) == 6 and mean(bad) == 21 and med(d) == med(bad) == F(11, 2) and F(18, 10) * 20 + 32 == 68 and F(18, 10) * 19 + 32 == F(662, 10))
+
+choice(3501, 0, [0, 1, 0]); choice(3501, 1, [1, 0, 0]); choice(3502, 0, [0, 0, 1]); choice(3502, 1, [1, 0, 0]); choice(3502, 2, [0, 1, 0])
+d = [2, 3, 3, 4, 4, 4, 5, 5, 6, 20, 21]; num(3503, med(d), mean(d), sum(v > mean(d) for v in d)); choice(3503, 3, [sum(v > mean(d) for v in d) > sum(v < mean(d) for v in d), mean(d[:9]) == med(d[:9]) == 4, 0])
+d = [1] * 9 + [11]; choice(3504, 0, [0, sum(v < mean(d) for v in d) != 5]); choice(3504, 1, [all(70 < F(70 * x + 80 * y, x + y) < 80 for x in range(1, 40) for y in range(1, 40)), 0]); opened(3504, 2, mean([1, 2, 3]) == med([1, 2, 3]))
+d = items([7, 8, 10, 14, 40], [6, 5, 4, 3, 2]); up = [46 if v == 40 else v for v in d]; c.ok("20 workers", len(d) == 20); num(3505, mean(d), med(d)); choice(3505, 2, [0, 0, med(d) < mean(d)]); choice(3505, 3, [med(up) > med(d), mean(up) > mean(d) and med(up) == med(d), mean(up) == mean(d)]); c.close("12.8", mean(up), 12.8)
+choice(3551, 0, [0, 0, 1]); d = [6, 7, 7, 8, 52]; choice(3552, 0, [mean(d) == 16 and med(d) == 7 and mode(d) == [7], 0, 0]); choice(3553, 0, [82 < 71, 71 < 82, 0, 0]); choice(3554, 0, [1, 0, 0, 0])
+d = [8] * 9 + [98]; c.ok("the company", mean(d) == 17 and med(d) == 8); d = [1, 2, 2, 3, 3, 3, 4, 12, 15]; c.ok("waiting", mean(d) == 5 and med(d) == 3)
+d = [1.8, 1.9, 1.9, 2.0, 2.1, 2.1, 2.2, 2.3, 9.8]; c.close("flats", sum(d) / 9, 2.9); c.close("flats, median", med(d), 2.1)
+
 c.done()

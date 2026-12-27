@@ -45,3 +45,20 @@ assert steps([20, 28, 34, 38, 40]) == [8, 6, 4, 2] and steps([10, 14, 20, 26])[-
 # --- 02-graphs/05-choose-display
 assert 18 + 15 + 7 == 40 and F(15, 40) * 360 == 135 and F(1500, 40) == F(375, 10) and 90 + 70 + 40 == 200 and max(18, 15, 7) < 20
 print('lesson 2 ok')
+
+med = lambda v: F(st.median(v))
+# --- 03-center/01-mean
+assert [(m, g) for m in range(6) for g in range(5) if 9 - m - g == 2 + m == 4 + g] == [(3, 1)] and mean([1, 2, 3, 10]) == 4 and mean(items([6, 7, 8], [2, 5, 3])) == F(71, 10) and two(F(71, 3)) == 23.67
+assert mean(items([70, 80, 90], [4, 5, 1])) == 77 and round(770 / 3) == 257 and mean([10, 18, 13, 19]) == 15 and mean([10, 18, 13, 14]) == F(1375, 100)
+# --- 03-center/02-weighted-and-grouped
+assert F(40 * 70 + 60 * 90, 100) == 82 and [p for p in range(0, 101, 5) if 70 * (100 - p) + 90 * p == 7500] == [25] and F(25 * 70 + 75 * 90, 100) == 85 and F(10 * 8 + 40 * 13, 50) == 12
+assert F(5 * 1 + 15 * 3, 20) == F(5, 2) and F(2 * 9 + 6, 3) == 8 and F(9 + 2 * 6, 3) == 7
+# --- 03-center/03-mode-and-median
+assert med([7, 3, 12, 5, 3, 9, 8]) == 7 and med([21, 17, 25, 19, 17, 30]) == 20 and len(items(range(4), [4, 6, 10, 5])) == 25 and med(items(range(4), [4, 6, 10, 5])) == 2
+d = [1, 1, 1, 4, 6, 8, 14]; assert (st.mode(d), med(d), mean(d)) == (1, 4, 5)
+# --- 03-center/04-change-the-data
+V = [2, 3, 3, 5, 7]; assert mean(V) == 4 and [(k, a) for k in range(1, 4) for a in range(8) if mean([k * v + a for v in V]) == 11 and med([k * v + a for v in V]) == 9] == [(2, 3)]
+assert F(11, 10) * 50 == 55 and mean([80] * 4 + [0]) == 64 and [mean([30] * 10 + [x]) for x in (30, 41, 19)] == [30, 31, 29]
+# --- 03-center/05-which-measure
+d = [40, 42, 45, 45, 48, 260]; assert (med(d), mean(d)) == (45, 80); d = [20, 70, 80, 88, 92]; assert (med(d), mean(d)) == (80, 70); d = [1, 1, 1, 9]; assert mean(d) == 3 and 25 * 6 == 150
+print('lesson 3 ok')

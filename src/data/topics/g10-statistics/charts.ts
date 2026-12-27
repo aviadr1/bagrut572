@@ -78,11 +78,11 @@ export function pie(o: { alt: string; parts: { share: number; text?: string; tex
   return { kind: 'plot', alt: o.alt, x: [-1.8, 1.8], y: [-1.36, 1.36], square: true, axes: false, numbers: false, polygons, curves };
 }
 /** Every value as a dot above a number line, equal values stacked. `marks` are arrows under the line, for example the mean. */
-export function dots(o: { alt: string; values: number[]; from: number; to: number; step?: number; marks?: { at: number; text: string; color?: Tone }[]; color?: Tone }): PlotFigure {
+export function dots(o: { alt: string; values: number[]; from: number; to: number; step?: number; marks?: { at: number; text: string; color?: Tone; /** moves only the text, so that two close marks do not touch */ shift?: number }[]; color?: Tone }): PlotFigure {
   const pad = (o.to - o.from) * 0.07, x: Pt = [round(o.from - pad), round(o.to + pad)], span = x[1] - x[0], h = Math.max(3, ...o.values.map((v) => o.values.filter((q) => q === v).length)), low = o.marks ? 2.5 : 1.4;
   const seen = new Map<number, number>(), points = o.values.map((v) => { const k = seen.get(v) ?? 0; seen.set(v, k + 1); return { at: [v, round(0.6 + k * 0.85)] as Pt, color: (o.color ?? 1) as Tone }; });
   const curves: Curve[] = []; for (let v = o.from; v <= o.to + 1e-9; v += o.step ?? 1) curves.push(word(String(round(v)), v, -0.85, span, [v - span * 0.002, v + span * 0.002, 0], 5));
-  o.marks?.forEach((m) => curves.push(word(m.text, m.at, -2.15, span, [m.at - span * 0.01, m.at + span * 0.01, -1.4], m.color ?? 2)));
+  o.marks?.forEach((m) => curves.push(word(m.text, m.at + (m.shift ?? 0), -2.15, span, [m.at - span * 0.01, m.at + span * 0.01, -1.4], m.color ?? 2)));
   return { kind: 'plot', alt: o.alt, x, y: [-low, h * 0.85 + 0.6], axes: false, numbers: false, points, curves, segments: [{ from: [x[0], 0], to: [x[1], 0], color: 5 }, ...(o.marks ?? []).map((m) => ({ from: [m.at, -1.4] as Pt, to: [m.at, 0] as Pt, color: m.color ?? (2 as Tone), dash: true }))] };
 }
 
