@@ -1,0 +1,19 @@
+---
+/** Question 3 on the exam page: three parts. `algebra`: part A fills the page. `sort`: each part gets a note, distance or direction. */
+import SceneBox from '../scene/SceneBox.astro';
+interface Props { step: 'scene' | 'algebra' | 'sort'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'דף בחינה. שאלה 3, ובה סעיפים א, ב ו־ג, ולידו שעון',
+  algebra: 'אותו דף. סעיף א מלא בשתי משוואות ארוכות עם a ו־b, והסעיפים האחרים נשארו ריקים',
+  sort: 'אותו דף. ליד סעיף א כתוב מרחק וכיוון, ליד ב כתוב מרחק, ליד ג כתוב כיוון',
+}[step];
+const rows = [['א', 'מצאו את q', 72], ['ב', 'כמה רחוק האיבר ה־10', 112], ['ג', 'אילו איברים ממשיים', 152]] as const;
+---
+<SceneBox box="0 0 400 180" alt={alt} caption={caption}>
+  <path class="pg" d="M96 8H390V172H96Z" /><text x="346" y="36" class="he no" style="font-weight:700">שאלה 3</text><path class="ln" style="opacity:.4" d="M112 48H374" />
+  {rows.map(([k, t, y], i) => (step !== 'algebra' || i === 0) && <g><text x="368" y={y} class="he no" style="font-weight:700">{k}</text><text x="350" y={y} class="he no" style="text-anchor:start">{t}</text></g>)}
+  <g transform="translate(46 44)"><circle class="s2" cx="0" cy="0" r="26" /><path class="ln" style="stroke-width:2.4" d={step === 'algebra' ? 'M0 0V-18M0 0L10 10' : 'M0 0V-18M0 0L-12 -6'} /></g>
+  {step === 'algebra' && <g><text x="236" y="106" class="t2 no" style="font-style:italic">a³ − 3ab² = −8</text><text x="236" y="134" class="t2 no" style="font-style:italic">3a²b − b³ = 0</text><text x="236" y="160" class="t2 no" style="font-size:20px">?</text></g>}
+  {step === 'sort' && <g>{([['a3', 't3', 'מרחק', 98, 58, 54], ['a2', 't2', 'כיוון', 158, 58, 50], ['a3', 't3', 'מרחק', 98, 98, 54], ['a2', 't2', 'כיוון', 98, 138, 50]] as const).map(([c, tc, w, x, y, W]) => <g><rect class={c} x={x + 8} y={y - 3} width={W} height="24" rx="4" /><text x={x + 8 + W / 2} y={y + 14} class={`he no ${tc}`}>{w}</text></g>)}</g>}
+</SceneBox>
