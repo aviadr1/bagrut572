@@ -1,16 +1,18 @@
 ---
-/** What the person at A sees: a pole beside the tree, then a pole that hides the tree's trunk. */
+/** What the person at A sees while the soldier walks: the pole left of the tree, exactly in its direction, and right of it.
+    The tree stands higher than the pole on purpose: only left and right matter. */
 interface Props { caption?: string }
 const { caption } = Astro.props;
-const views = [{ x: 200, pole: 48, text: 'עוד לא' }, { x: 0, pole: 90, text: 'על קו ישר' }];
+const views = [{ x: 268, pole: 26, text: 'משמאל לעץ', then: 'תמשיך' }, { x: 134, pole: 63, text: 'בדיוק בכיוון', then: 'עצור', ok: true }, { x: 0, pole: 100, text: 'מימין לעץ', then: 'רחוק מדי' }];
 ---
 <figure class="aim">
-  <svg viewBox="0 0 380 176" width="400" role="img" aria-label="שני מבטים מהנקודה A. בראשון המוט נמצא משמאל לעץ. בשני המוט מסתיר את גזע העץ" direction="ltr">
-    {views.map((v, i) => <g transform={`translate(${v.x} 0)`}>
-      <rect class="box" x="4" y="4" width="172" height="136" rx="6" /><rect class="water" x="4" y="84" width="172" height="20" />
-      <path class="trunk" d="M90 84v-22" /><circle class="leaf" cx="90" cy="48" r="17" />
-      <path class="pole" d={`M${v.pole} 132V24`} />
-      <text x="90" y="166" class:list={[i ? 'yes' : 'no']}>{v.text}</text>
+  <svg viewBox="0 0 394 196" width="460" role="img" aria-label="שלושה מבטים מהנקודה A. בראשון המוט משמאל לעץ, בשני הוא בדיוק מול הגזע, ובשלישי הוא מימין לעץ" direction="ltr">
+    {views.map((v) => <g transform={`translate(${v.x} 0)`} class:list={[v.ok ? 'ok' : 'no']}>
+      <rect class="box" x="2" y="2" width="122" height="142" rx="6" /><rect class="water" x="3" y="76" width="120" height="18" />
+      <path class="trunk" d="M63 76v-26" /><circle class="leaf" cx="63" cy="32" r="21" />
+      <path class="pole" d={`M${v.pole} 128V52`} />
+      <g transform={`translate(${v.pole + (v.pole > 80 ? -13 : 13)} 0)`}><circle class="skin" cx="0" cy="92" r="5" /><path class="limb" d={`M0 97v17M0 114l-4 13M0 114l4 13M0 102l${v.pole > 80 ? 12 : -12} 1`} /></g>
+      <text x="63" y="165">{v.text}</text><text x="63" y="187" class="say">״{v.then}״</text>
     </g>)}
   </svg>
   {caption && <figcaption>{caption}</figcaption>}
@@ -19,10 +21,11 @@ const views = [{ x: 200, pole: 48, text: 'עוד לא' }, { x: 0, pole: 90, text
   .aim { margin: 1.4rem 0; text-align: center; }
   svg { height: auto; max-width: 100%; }
   figcaption { color: var(--muted); font-size: 1rem; line-height: 1.55; margin-top: .4rem; }
-  .box { fill: var(--surface); stroke: var(--control); stroke-width: 1.4; }
+  .box { fill: var(--surface); stroke: var(--control); stroke-width: 1.4; } .ok .box { stroke: var(--good); stroke-width: 2.6; }
   .water { fill: var(--accent-3); fill-opacity: .35; }
   .trunk { stroke: var(--accent-2); stroke-width: 6; } .leaf { fill: var(--good); }
-  .pole { stroke: var(--plot-4); stroke-width: 8; stroke-linecap: round; }
-  text { font-family: var(--font-text); font-size: 16px; font-weight: 600; text-anchor: middle; direction: rtl; }
-  .yes { fill: var(--good); } .no { fill: var(--bad); }
+  .pole { stroke: var(--plot-4); stroke-width: 7; stroke-linecap: round; }
+  .skin { fill: var(--plot-label); } .limb { fill: none; stroke: var(--plot-label); stroke-width: 2.4; stroke-linecap: round; }
+  text { font-family: var(--font-text); font-size: 15px; font-weight: 600; text-anchor: middle; direction: rtl; fill: var(--plot-label); }
+  .ok .say { fill: var(--good); } .no .say { fill: var(--bad); }
 </style>

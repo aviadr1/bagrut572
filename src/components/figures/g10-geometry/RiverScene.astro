@@ -1,15 +1,16 @@
 ---
 /** The river of the midsegment lesson: one place, and each step adds to it. 3 px to a metre.
     B is 60 m from the water and 100 m from the tree C, so the river is 40 m wide. M is halfway from B to A. */
-interface Props { step: 'scene' | 'rope' | 'tree' | 'poles' | 'sight'; caption?: string }
+interface Props { step: 'scene' | 'rope' | 'tree' | 'poles' | 'path' | 'sight'; caption?: string }
 const { step, caption } = Astro.props;
 const A = [290, 368], B = [110, 368], C = [110, 68], M = [200, 368], N = [200, 218];
-const poles = step === 'poles' || step === 'sight', near = step === 'scene' || step === 'rope';
+const poles = step === 'poles' || step === 'path' || step === 'sight', near = step === 'scene' || step === 'rope';
 const alt = {
   scene: 'נהר רחב. על הגדה הרחוקה עץ וחיילי אויב, ועל הגדה הקרובה חיילים רומאים. חץ עם סימן שאלה לרוחב הנהר',
   rope: 'אותו נהר. חייל שוחה עם חבל, ומהגדה הרחוקה עפים אליו חצים',
   tree: 'אותו נהר מלמעלה. מוט B מול העץ C, 60 מטרים מהמים. קו מקווקו מ־B עד העץ עם סימן שאלה',
   poles: 'אותו נהר מלמעלה. מוט B מול העץ, 60 מטרים מהמים. מ־B הולכים בזווית ישרה 30 מטרים עד M ועוד 30 עד A',
+  path: 'אותו נהר. החייל הולך מ־M לכיוון הנהר. מ־A רואים אותו אחרי 40 מטרים משמאל לעץ, אחרי 50 מטרים בדיוק בכיוון העץ, ואחרי 60 מטרים מימין לעץ',
   sight: 'אותו נהר. מ־M הולכים בזווית ישרה אל הנהר 50 מטרים עד N. הנקודות A, N והעץ C על קו ישר אחד',
 }[step];
 const enemies = [205, 240, 275, 310], ours = [175, 210, 245];
@@ -36,6 +37,12 @@ const enemies = [205, 240, 275, 310], ours = [175, 210, 245];
       <path class="walk" d={`M${B} L${A}`} /><path class="far" d={`M${B} L${C}`} />
       <path class="right" d="M110 356h12v12" />
       <text x="88" y="284">60</text><text x="155" y="388">30</text><text x="245" y="388">30</text>
+      {step === 'path' && <g>
+        <path class="look bad" d={`M${A} L65 68M${A} L140 68`} /><path class="look" d={`M${A} L${C}`} />
+        <path class="mid thin" d={`M${M} L200 188`} /><path class="right" d="M200 356h12v12" />
+        <circle class="pole x" cx="200" cy="248" r="5" /><circle class="pole x" cx="200" cy="188" r="5" /><circle class="pole m" cx={N[0]} cy={N[1]} r="7" />
+        <text x="180" y="258" class="b">40</text><text x="180" y="224" class="m">50</text><text x="219" y="184" class="b">60</text>
+      </g>}
       {step === 'sight' && <g>
         <path class="look" d={`M${A} L${C}`} /><path class="mid" d={`M${M} L${N}`} /><path class="right" d="M200 356h12v12" />
         <text x="183" y="296" class="m">50</text><circle class="pole m" cx={N[0]} cy={N[1]} r="6" /><text x="219" y="221" class="pt m">N</text>
@@ -67,6 +74,7 @@ const enemies = [205, 240, 275, 310], ours = [175, 210, 245];
   .walk { stroke: var(--plot-2); stroke-width: 2.6; }
   .far { stroke: var(--plot-label); stroke-width: 2; stroke-dasharray: 6 5; }
   .look { stroke: var(--plot-5); stroke-width: 2.2; stroke-dasharray: 2 5; stroke-linecap: round; }
+  .look.bad { fill: none; stroke: var(--bad); opacity: .8; } .pole.x { fill: var(--bad); } .thin { stroke-width: 2; opacity: .7; } text.b { fill: var(--bad); }
   .mid { stroke: var(--plot-4); stroke-width: 3; }
   .right { fill: none; stroke: var(--plot-label); stroke-width: 1.4; }
   .pole { fill: var(--plot-2); stroke: var(--bg); stroke-width: 1.5; } .pole.m { fill: var(--plot-4); } .pole.c { fill: var(--plot-label); }
