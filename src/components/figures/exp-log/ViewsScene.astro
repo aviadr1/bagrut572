@@ -1,0 +1,24 @@
+---
+/** A video whose number of viewers doubles every hour. Bars: thousands of viewers after 0 to 5 hours, 4.6 px for a thousand. */
+import SceneBox from '../scene/SceneBox.astro';
+interface Props { step: 'scene' | 'guess' | 'real'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'טלפון ובו סרטון של חתול. לידו כתוב: עכשיו 1000 צופים, בעוד שעה 2000',
+  guess: 'עמודות של מספר הצופים לפי הניחוש, באלפים: 1, 2, 3, 4, 5, 6. כל עמודה גבוהה מהקודמת באותה מידה',
+  real: 'עמודות של מספר הצופים באמת, באלפים: 1, 2, 4, 8, 16, 32. לידן בחיוור העמודות של הניחוש',
+}[step];
+const g = 176;
+---
+<SceneBox box={step === 'scene' ? '0 0 400 128' : step === 'guess' ? '0 112 400 100' : '0 6 400 206'} alt={alt} caption={caption}>
+  {step === 'scene' ? <g>
+    <rect class="s2" x="40" y="12" width="150" height="104" rx="12" /><rect class="pg" x="54" y="22" width="122" height="84" />
+    <path class="grass" d="M54 90H176V106H54Z" /><path class="choc" d="M92 90Q86 58 106 56Q104 50 106 38L114 46H126L134 38Q136 50 134 58Q150 70 146 90Z" /><circle class="must no" cx="115" cy="53" r="2.5" /><circle class="must no" cx="126" cy="53" r="2.5" /><path class="ln" style="stroke-width:4" d="M146 88q18 -2 12 -20" />
+    <text x="290" y="50" class="he">עכשיו: 1000 צופים</text><text x="290" y="82" class="he">בעוד שעה: 2000</text>
+  </g> : <g>
+    {[0, 1, 2, 3, 4, 5].map((k) => { const x = 44 + 58 * k, a = 4.6 * (k + 1), b = 4.6 * 2 ** k; return <g>
+      {step === 'guess' ? <rect class="c3" x={x} y={g - a} width="26" height={a} /> : <g><rect class="c3 off" x={x - 8} y={g - a} width="18" height={a} /><rect class="c2" x={x + 12} y={g - b} width="22" height={b} /></g>}
+      <text x={step === 'guess' ? x + 13 : x + 23} y={g - (step === 'guess' ? a : b) - 6}>{step === 'guess' ? k + 1 : 2 ** k}</text><text x={x + 13} y={g + 17} style="font-size:14.5px">{k}</text></g>; })}
+    <path class="ln" d={`M24 ${g}H380`} /><text x="200" y={g + 34} class="he" style="font-size:14.5px">שעות מעכשיו</text>
+  </g>}
+</SceneBox>
