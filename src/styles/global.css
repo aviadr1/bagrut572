@@ -239,6 +239,8 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); width
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  /* The line above makes every change of a formula's size a short transition, and Base.astro would measure the old size. */
+  .katex, .katex *, .math-end { transition: none !important; }
 }
 
 /* ---------- site header and footer ---------- */
