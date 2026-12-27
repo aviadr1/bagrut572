@@ -1,0 +1,32 @@
+---
+/** The one-legged table of the medians lesson, seen from the side and above. The flat triangle B(0,0) C(12,0) A(3,7.5) is drawn by an affine map, which keeps midpoints and the meeting point G. */
+import Scene from '../Scene.astro';
+type P = [number, number];
+interface Props { step: 'scene' | 'try' | 'mids' | 'one' | 'medians'; caption?: string }
+const { step, caption } = Astro.props;
+const at = ([x, y]: P): P => [50 + 24 * x + 6 * y, 150 - 12 * y];
+const [A, B, C, D, E, F, G] = ([[3, 7.5], [0, 0], [12, 0], [6, 0], [7.5, 3.75], [1.5, 3.75], [5, 2.5]] as P[]).map(at);
+const foot = step === 'try' ? 262 : G[0];
+const low = step !== 'try' && step !== 'medians';
+const alt = {
+  scene: 'לוח עץ משולש מרחף מעל רגל אחת של שולחן. על הלוח סימן שאלה',
+  try: 'הלוח מחובר לרגל במקום לא נכון ונוטה הצידה. בלוח כמה חורים מניסיונות קודמים',
+  mids: 'הלוח. באמצע של כל צלע נקודה',
+  one: 'הלוח. קו מהקודקוד A אל האמצע של הצלע שמולו, BC',
+  medians: 'הלוח שוכב ישר על הרגל. שלושת התיכונים מצוירים עליו ונפגשים בנקודה G, מעל הרגל',
+}[step];
+---
+<Scene box="0 34 400 246" {alt} {caption}>
+  <path class="ground" d="M20 268H380" />
+  <rect class="board" x={foot - 6} y={low ? 192 : 136} width="12" height={low ? 68 : 124} /><path class="board" d={`M${foot - 42} 267q42 -16 84 0z`} />
+  <g transform={step === 'try' ? `rotate(-13 ${foot} 128)` : undefined}>
+    <path class="board" d={`M${B}L${C}v8L${B[0]} ${B[1] + 8}Z`} /><path class="top" d={`M${A}L${B}L${C}Z`} />
+    {step === 'try' && ([[105, 138], [150, 92], [172, 134], [205, 112], [300, 142]] as P[]).map(([x, y]) => <ellipse class="skin" cx={x} cy={y} rx="6.5" ry="3.6" />)}
+  </g>
+  {step === 'scene' && <g><text x="180" y="128" class="big">?</text><path class="ask" d={`M${foot} 164V186`} /></g>}
+  {step !== 'scene' && step !== 'try' && <g>
+    {step !== 'mids' && <path class="way" d={step === 'one' ? `M${A}L${D}` : `M${A}L${D}M${B}L${E}M${C}L${F}`} />}
+    {[D, E, F].map(([x, y]) => <circle class="dot" cx={x} cy={y} r="3.5" />)}{step === 'medians' && <g><circle class="bulb" cx={G[0]} cy={G[1]} r="5.5" /><text x={G[0] + 19} y={G[1] - 7} class="pt m">G</text></g>}
+    <text x={A[0]} y={A[1] - 9} class="pt">A</text><text x={B[0] - 13} y={B[1] + 6} class="pt">B</text><text x={C[0] + 14} y={C[1] + 6} class="pt">C</text>
+  </g>}
+</Scene>
