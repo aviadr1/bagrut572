@@ -72,4 +72,31 @@ AB = 2 * 6.5; BC = sqrt(AB**2 - 25); c.choice('174', 0, [False, True, False]); A
 A, B, C, D = P(0, 4), P(5, 4), P(8, 0), P(0, 0); c.num('175', d(B, C), None, area(A, B, C, D)); c.open('175', 1, near(ang(B, C, A), ang(A, C, D)))
 c.choice('q171', 0, [False, True, False]); c.num('q172', 6 * 2 * sqrt(25 - 9) / 2); c.choice('q173', 0, [False, True, False]); c.num('q174', 2 * (6 + sqrt(100 - 36)))
 
+# ---------- 02 midsegment
+def mids(*q): return [(a + b) / 2 for a, b in zip(q, q[1:] + q[:1])]
+C, A = P(17, 0), P(6, 11 * tan(radians(40))); B = P(0, 0); D, E = (A + B)/2, (A + C)/2; assert near(ang(A, C, B), 40); c.num('211', d(D, E), ang(A, E, D))
+A, B, C = tri(9, 14, 17); m = mids(A, B, C); c.num('212', sum(d(m[i], m[i-1]) for i in range(3)), 2*23)
+B, C, A = tri(12, 10, 16); D, E, F = (A+B)/2, (B+C)/2, (A+C)/2; assert near(d(A, B), 10) and near(d(A, C), 16); c.num('213', None, d(A, D) + d(D, E) + d(E, F) + d(F, A)); c.choice('213', 0, [par(D, E, A, C) and par(E, F, A, B), near(d(A, D), d(A, F)), False])
+r = []
+for t in (40, 75, 110):
+    A, C, B, D = P(-7, 0), P(11, 0), polar(4, t), polar(-6, t); m = mids(A, B, C, D); r.append(sum(d(m[i], m[i-1]) for i in range(4)))
+c.num('214', r[0]); c.choice('214', 1, [r[0] < r[1] - 1e-9, r[0] > r[1] + 1e-9, max(r) - min(r) < 1e-9])
+c.num('q211', 13); c.num('q212', 18); K, L, M = tri(5, 6, 7); c.choice('q213', 0, [near(d((K+L)/2, (L+M)/2), w/2) for w in (d(K, L), d(K, M), d(L, M))]); c.num('q214', solve(5*x - 6 - 2*(x + 3))[0])
+c.choice('221', 0, [False, False, True, False]); c.num('222', 15/2, 11/2)
+A, B, C = P(16, 0), P(0, 12), P(0, 0); D = (A + B)/2; E = P(D[0], 0); c.open('223', 0, near(d(A, E), d(E, C))); c.num('223', None, d(D, E) + d(E, C) + d(C, D))
+c.choice('224', 0, [(a == b) and a != .5 for a, b in ((.5, .5), (.35, .75), (.72, .72))])
+A, B, C = P(3, 6), P(0, 0), P(10, 0); M = (B + C)/2; E = (A + M)/2; F = meet(B, E, A, C); G = meet(M, M + F - B, A, C); c.open('225', 0, near(d(A, F), d(F, G)), near(d(F, G), d(G, C))); c.num('225', None, 21 * d(A, F)/d(A, C))
+c.num('q221', 13); c.choice('q222', 0, [False, False, True]); c.choice('q223', 0, [False, True, False]); c.num('q224', solve(x + 7 - 2*x)[0])
+def trap(a, b, h, s): A, B, C, D = P(s, h), P(s + a, h), P(b, 0), P(0, 0); return A, B, C, D, (A + D)/2, (B + C)/2
+*_, M, N = trap(7, 19, 6, 4); c.num('231', d(M, N)); c.num('232', 2*12.5 - 9, solve(x + x + 6 - 40)[0])
+A, B, C, D, M, N = trap(8, 15, 6, 2.5); Q = meet(A, C, M, N); assert near(d(M, Q), 7.5) and near(d(Q, N), 4); c.num('233', d(D, C), d(A, B))
+m = 78/6; a = solve(2*x + 8 - 2*m)[0]; A, B, C, D, M, N = trap(float(a), float(a) + 8, 6, 3); assert near(area(A, B, C, D), 78); c.num('234', m, a, area(A, B, N, M)); assert near(area(M, N, C, D), 45)
+A, B, C, D, M, N = trap(8, 20, 7, 4); X, Y = meet(B, D, M, N), meet(A, C, M, N); c.num('235', d(M, X), d(X, Y))
+c.num('q231', 29/2); c.num('q232', 13.5); c.num('q233', 40); c.choice('q234', 0, [not 12 < k < 30 for k in (21, 14, 9)])
+A, B, C = P(7, 8), P(0, 0), P(20, 0); D, E = (A + B)/2, (A + C)/2; F, G = (D + B)/2, (E + C)/2; c.choice('241', 0, [False, par(D, E, B, C), False]); c.num('242', d(D, E), d(F, G))
+A, B, C = P(3, 6.6), P(0, 0), P(10, 0); D, E = (A + B)/2, (A + C)/2; G = meet(B, E, C, D); X, Y = (B + G)/2, (C + G)/2; c.open('243', 0, near(d(D + Y, E + X), 0))
+A, B, C, D = P(0, 5), P(6, 0), P(0, -11), P(-6, 0); K, L, M, N = mids(A, B, C, D); c.open('244', 0, near(ang(K, L, M), 90), near(d(K + M, L + N), 0)); c.num('244', None, d(K, M), area(A, B, C, D)/area(K, L, M, N))
+h = sqrt(100 - 36); A, B, C, D, M, N = trap(10, 22, h, 6); assert near(d(A, D), 10) and near(d(B, C), 10); c.num('245', d(M, N), h, area(M, N, C, D) - area(A, B, N, M))
+c.choice('q241', 0, [False, True, False]); c.num('q242', 6.5); c.choice('q243', 0, [False, True, False]); c.num('q244', 28/4)
+
 c.done()

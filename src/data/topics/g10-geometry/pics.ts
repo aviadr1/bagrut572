@@ -1,5 +1,6 @@
-/** The drawings of the unit texts, by name. Used by components/figures/g10-geometry/Geo.astro. */
+/** Every drawing of the unit texts of this topic, by name. One file for each lesson. */
 import type { Figure } from '../../interactive/types';
 import { PICS_01 } from './pics-01.ts';
+import { PICS_02 } from './pics-02.ts';
 
-export const PICS: Record<string, Figure> = { ...PICS_01 };
+export const PICS: Record<string, Figure> = { ...PICS_01, ...PICS_02 };

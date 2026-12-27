@@ -5,6 +5,6 @@ const topic: Topic = {
   title: 'גאומטריה במישור',
   blurb: 'משולשים, מרובעים, דמיון וקווים מיוחדים, עם הוכחות קצרות ומסודרות.',
   ready: false,
-  lessons: ['g10-geometry/01-toolbox'],
+  lessons: ['g10-geometry/01-toolbox', 'g10-geometry/02-midsegment'],
 };
 export default topic;

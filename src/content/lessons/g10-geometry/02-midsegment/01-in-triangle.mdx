@@ -1,0 +1,83 @@
+---
+title: קטע אמצעים במשולש
+summary: הקטע שמחבר אמצעים של שתי צלעות מקביל לשלישית ושווה לחציה.
+minutes: 7
+level: 2
+technique: שימוש במקבילות ובחצי האורך של קטע אמצעים במשולש
+goals: ["לחשב אורך של קטע אמצעים או של הצלע שמולו", להשתמש במקבילות כדי למצוא זוויות]
+---
+import TriangleLab from '~/components/sims/g10-geometry/TriangleLab';
+import Theorem from '~/components/lesson/Theorem.astro';
+import Geo from '~/components/figures/g10-geometry/Geo.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+קחו משולש, סמנו את האמצע של שתי צלעות וחברו. הקטע הזה נקרא **קטע אמצעים**. גררו את הקודקודים, וחפשו מה לא משתנה.
+
+<TriangleLab client:visible show="midsegment" />
+
+כשגוררים את $A$, כל המשולש משתנה, ו־$MN$ נשאר באותו אורך. כשמזיזים את $B$ או את $C$, הוא משתנה יחד עם $BC$, והיחס נשאר $0.5$. גם הזוויות ליד $M$ וליד $B$ נשארות שוות, ולכן $MN$ מקביל ל־$BC$.
+
+<Theorem title="קטע אמצעים במשולש">
+אם $M$ אמצע $AB$ ו־$N$ אמצע $AC$, אז
+
+$$
+\begin{aligned} &MN\parallel BC \\ &MN=\tfrac12BC \end{aligned}
+$$
+</Theorem>
+
+## למה זה נכון תמיד
+
+הגרירה שכנעה אותנו, אבל לא הסבירה. רוצים להשוות את $MN$ לחצי של $BC$. קשה להשוות חצאים, אז נכפיל: נאריך את $MN$ באורך שלו עד $P$. עכשיו צריך להראות ש־$MP$ מקביל ל־$BC$ ושווה לו.
+
+<Geo name="mid-proof" caption="$NP=MN$ לפי הבנייה, ו־$AN=NC$ כי $N$ אמצע." />
+
+1. $AMCP$ מקבילית.  
+   נימוק: האלכסונים $AC$ ו־$MP$ חוצים זה את זה ב־$N$.
+2. $CP=MB$ וגם $CP\parallel MB$.  
+   נימוק: $CP$ שווה ומקביל ל־$AM$ שמולו, ו־$AM=MB$.
+3. $MBCP$ מקבילית, ולכן $MP\parallel BC$ ו־$MP=BC$.  
+   נימוק: זוג צלעות מקבילות ושוות.
+
+$MN$ הוא חצי מ־$MP$, ולכן הוא חצי מ־$BC$. לא השתמשנו בשום מידה, אז זה נכון בכל משולש.
+
+<Example title="אורך וזווית">
+$M$ ו־$N$ הם אמצעי $AB$ ו־$AC$. נתון $BC=12$ ו־$\sphericalangle B=60^\circ$. מה אורך $MN$, ומה גודל $\sphericalangle AMN$?
+
+<Geo name="mid-tri" />
+
+הצלע השלישית היא זו ש־$MN$ לא נוגע בה: $BC$. לכן $MN=\frac{12}2=6$.
+
+לזווית משתמשים בחצי השני של המשפט. $MN\parallel BC$, ו־$AB$ חותך את שניהם. $\sphericalangle AMN$ ו־$\sphericalangle B$ מתאימות, ולכן $\sphericalangle AMN=60^\circ$.
+</Example>
+
+<Example title="משולש בתוך משולש">
+צלעות המשולש הן $8$, $10$ ו־$12$. מה היקף המשולש שקודקודיו הם אמצעי הצלעות?
+
+<Geo name="mid-inner" />
+
+<Reveal title="פתרון">
+כל צלע של המשולש הפנימי היא קטע אמצעים, כלומר חצי מהצלע שהיא מקבילה לה: $4$, $5$ ו־$6$. ההיקף הוא $15$, בדיוק חצי מ־$30$.
+
+זה לא מקרה. אם כל אחד מהמחוברים קטן פי $2$, גם הסכום קטן פי $2$.
+</Reveal>
+</Example>
+
+<Example title="עם נעלם">
+$D$ ו־$E$ הם אמצעי $AB$ ו־$AC$. נתון $DE=x+2$ ו־$BC=3x-1$. מצאו את $BC$.
+
+<Reveal title="פתרון">
+הצלע הגדולה היא כפולה מקטע האמצעים. כותבים את זה לפני שמציבים, כדי לא להתבלבל מי כפול ממי:
+
+$$
+BC=2\cdot DE
+$$
+
+$3x-1=2(x+2)$, ולכן $x=5$. מכאן $DE=7$ ו־$BC=14$. בדיקה: $14$ הוא אכן פי $2$ מ־$7$.
+</Reveal>
+</Example>
+
+<Mistake title="חצי של הצלע הלא נכונה">
+קל לכתוב ״חצי של $AB$״, כי $M$ נמצאת על $AB$. אבל על $AB$ יש רק נקודה אחת של הקטע. $MN$ הוא חצי מהצלע שהוא **לא נוגע בה**. בדקו את עצמכם: האותיות $M$ ו־$N$ על שתי צלעות, והתשובה שייכת לשלישית.
+</Mistake>

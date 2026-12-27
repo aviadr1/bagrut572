@@ -55,3 +55,21 @@ assert hypot(8, 6) == 10
 A, B, C, D = P(2, 4), P(10, 4), P(8, 0), P(0, 0); E, F = B + (D - B)*.2, D + (B - D)*.2; assert near(d(A, E), d(C, F)) and near(d(B, E), d(D, F)) and near(ang(A, B, E), ang(C, D, F)) and not near(d(A, B), d(A, D), .1)
 assert sqrt(17**2 - 8**2) == 15 and 16*30/2 == 240 and 17*16 == 272
 print('01-toolbox ok')
+
+# ---------- 02-midsegment
+for a in range(1, 9):
+    for c in np.arange(5, 9.5, .5): assert near(d((P(a, 5.5) + P(0, 0))/2, (P(a, 5.5) + P(c, 0))/2), c/2)
+A, B, C = P(3, 5), P(0, 0), P(10, 0); M, N = (A + B)/2, (A + C)/2; X = 2*N - M; assert near(d(X, C), d(M, B)) and near(d(M, X), d(B, C))
+assert 2*7.5 == 15 and 12/2 == 6 and 10 + 12 > 14
+A, B, C, N = P(2, 6), P(0, 0), P(8, 0), P(5, 3); L = {f: d(A + (B - A)*f/100, N) for f in range(0, 101, 5)}; assert [f for f, v in L.items() if near(v, 4)] == [10, 50] and all(v < 4 for f, v in L.items() if 10 < f < 50) and all(v > 4 for f, v in L.items() if f > 50 or f < 10)
+assert min(L, key=L.get) in (25, 30, 35)
+def trap(a, b, h, s): A, B, C, D = P(s, h), P(s + a, h), P(b, 0), P(0, 0); return A, B, C, D, (A + D)/2, (B + C)/2
+for a, b, l, r_ in [(4, 10, 5, 2), (5, 9, 4.5, 2.5)]:
+    A, B, C, D, M, N = trap(a, b, 4.6, 2); Q = meet(A, C, M, N); assert near(d(M, Q), l) and near(d(Q, N), r_) and near(d(M, N), 7)
+assert 2*14 - 10 == 18 and (8 + 26)/2 == 17 and (26 - 8)/2 == 9 and (6 + 12)*7/2 == 63 == 9*7
+A, B, C = P(4, 7), P(0, 0), P(24, 0); D, E = (A + B)/2, (A + C)/2; assert near(d(D, E), 12) and near(d((D + B)/2, (E + C)/2), 18)
+assert 2*(5.5 + 6.5) == 24 == 11 + 13
+def X4(p_, s_, t): return [P(-.35*p_, 0), polar(.45*s_, t), P(.65*p_, 0), polar(-.55*s_, t)]
+for p_, s_, t in [(7, 7, 70), (9, 6, 90), (8, 8, 90), (9, 5, 60)]:
+    q = X4(p_, s_, t); K, L_, M, N = [(a + b)/2 for a, b in zip(q, q[1:] + q[:1])]; assert near(d(K, L_), p_/2) and near(d(L_, M), s_/2) and near(ang(K, L_, M), 90) == (t == 90)
+print('02-midsegment ok')
