@@ -39,7 +39,7 @@ export default guided({
       done: 'שבר אחד, והשורש רק במכנה.',
     },
     {
-      kind: 'match', title: 'מי קובע את הסימן', text: r`$S'(t)=\frac{27-3t}{2\sqrt t}$, $\;0\lt t\lt27$.`,
+      kind: 'match', title: 'הסימן של הנגזרת', text: r`$S'(t)=\frac{27-3t}{2\sqrt t}$, $\;0\lt t\lt27$.`,
       pairs: [
         { left: 'המכנה', right: 'חיובי בכל התחום', hint: r`$\sqrt t$ של מספר חיובי.` },
         { left: r`המונה כש־$t\lt9$`, right: 'חיובי, השטח עולה', hint: r`הציבו $t=1$: $24$.` },
