@@ -5,6 +5,6 @@ const topic: Topic = {
   title: 'בעיות קיצון',
   blurb: 'הכי גדול והכי קטן: מתרגמים סיפור לפונקציה ומוצאים את הקיצון.',
   ready: false,
-  lessons: ['g10-extremum/01-method', 'g10-extremum/02-geometry'],
+  lessons: ['g10-extremum/01-method', 'g10-extremum/02-geometry', 'g10-extremum/03-on-graphs'],
 };
 export default topic;

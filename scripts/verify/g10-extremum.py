@@ -96,6 +96,39 @@ f = line(18, 12); c.open(47, 0, True); s = sp.solve(f - x, x)[0]; c.num(47, None
 f = poly((x, 0), (20, 12 - x), (20 - x, 12), (0, x)); c.open(48, 0, True); c.num(48, None, ext(f, 0, 12)[0], ext(f, 0, 6)[0])
 c.num('q29', ext(x * (12 - x) / 2, 0, 12)[0]); c.num('q30', ext(x * (10 - x) / 2, 0, 10)[0]); c.choice('q31', 0, [True, False, False, False]); p = ext(x * line(10, 24), 0, 10)[1]; c.num('q32', sq(p**2 + (24 - line(10, 24).subs(x, p))**2)); c.ok('q32 both', sq((10 - p)**2 + line(10, 24).subs(x, p)**2) == 13)
 
+# ---------- 03-on-graphs ----------
+def meet(f, g): return sorted(s for s in sp.solve(sp.sympify(f) - g, x) if s.is_real)
+def gap(f, g, a=None, b=None, kind=max):
+    """Longest (shortest) vertical segment, between the meeting points if no range is given; checks which graph is above."""
+    if a is None: a, b = meet(f, g)[0], meet(f, g)[-1]
+    assert all((f - g).subs(x, a + (b - a) * R(k, 10)) > 0 for k in range(1, 10))
+    return ext(f - g, a, b, kind)
+
+
+F = lambda f, v: sp.sympify(f).subs(x, v)
+def under(f, a=1): return poly((-x, 0), (x, 0), (x, f), (-x, f)) if a else poly((0, 0), (x, 0), (x, f), (0, f))
+
+
+c.num(49, F(10 - x**2, 1) - F(2 * x - 1, 1)); c.choice(50, 0, [meet(x + 4, x**2 - 2 * x) == q for q in ([0, 2], [-4, 1], [-1, 4], None)]); c.num(50, None, gap(x + 4, x**2 - 2 * x)[0]); c.num(51, gap(-x**2 + 4 * x + 5, x**2 - 4 * x + 5)[0])
+v, p = gap(6 * x**2, x**3); c.num(52, p, v); d = x**2 + 4 - 2 * x; c.num(53, ext(d, -99, 99, min)[0], None); c.choice(53, 1, [False, F(d, 10) == 84 and F(d, 100) == 9804, False, False]); c.ok('53 apart', sp.solveset(d, x, sp.S.Reals) == sp.S.EmptySet)
+l = (x - -x) + 9 - x**2; T(54, 0, l, x + 9 - x**2, 2 * x * (9 - x**2), 9 - x**2, 2 * x + 9 - x**2); c.num(54, None, ext(l, 0, 3)[0], ext(l, 2, 3)[0])
+c.num('q33', F(3 * x + 1 - x**2, 2)); T('q34', 0, x + 6 - x**2, x + 6 - x**2, x**2 - x - 6, x + 6 + x**2, 2 * x); c.num('q35', gap(4 * x, x**2)[0]); c.num('q36', max(meet(16 - x**2, 7)) - min(meet(16 - x**2, 7)))
+
+c.num(55, F(under(20 - x**2), 3)); c.num(56, ext(under(18 - 3 * x, 0), 0, 6)[0]); v, p = ext(under(48 - x**2), 0, sq(48)); c.num(57, p, v); c.num(58, ext(under((6 - x)**2, 0), 0, 6)[0])
+c.num(59, ext(under(75 - x**2), 0, sq(75))[0], ext(2 * (2 * x) + 2 * (75 - x**2), 0, sq(75))[0])
+h = (9 - x**2) - (x**2 - 15); T(60, 0, h, -6, 24 - 2 * x**2, 9 - x**2, 2 * x**2 - 24); s = [k for k in sp.solve(h - 2 * x, x) if k > 0][0]; c.num(60, None, ext(2 * x * h, 0, sq(12))[0], (2 * s)**2); c.ok('60 fits', s < sq(12))
+T('q37', 0, x - -x, x, 30 - x**2, 2 * x, x**2); c.num('q38', ext(2 * x * (3 - x**2), 0, sq(3))[0]); c.num('q39', ext(under(10 - 2 * x, 0), 0, 5)[0]); T('q40', 0, poly((x, 0), (8, 0), (8, x**2), (x, x**2)), 8 * x**2, x**3, 2 * x**3, (8 - x) * x**2)
+
+c.num(61, poly((0, 0), (5, 0), (2, F(5 * x - x**2, 2)))); f = 10 * x - x**2; c.num(62, ext(poly((0, 0), (10, 0), (x, f)), 0, 10)[0]); f = 12 * x - x**2; v, p = ext(poly((0, 0), (x, 0), (x, f)), 0, 12); c.num(63, p, v)
+f = x**3 - 27 * x; c.num(64, ext(-poly((0, 0), (2, 0), (x, f)), 0, 5)[0]); c.ok('64 below', all(F(f, k) < 0 for k in range(1, 6))); f = 48 - x**2; c.num(65, ext(poly((0, 0), (x, f), (-x, f)), 0, sq(48))[0])
+f = 12 - x**2; c.num(66, ext(poly((0, 0), (x, f), (0, f)), 0, sq(12))[0], sp.solve(poly((0, 0), (x, f), (0, 12)) - 12, x)[0]); c.open(66, 2, same(poly((0, 0), (x, f), (0, 12)), 6 * x))
+c.num('q41', abs(-7)); c.num('q42', ext(poly((0, 0), (4, 0), (x, 4 * x - x**2)), 0, 4)[0]); c.num('q43', ext(poly((0, 0), (x, 0), (x, 15 * x - x**2)), 0, 15)[1]); c.choice('q44', 0, [True, False, False, False])
+
+c.choice(67, 0, [meet(5 * x + 6, x**2) == q for q in ([-1, 6], [-6, 1], [0, 6], [-3, -2])]); c.num(68, gap(-x**2 + 5 * x, x**2 - 3 * x)[0]); f = -x**2 + 7 * x; c.ok('69 range', meet(f, x) == [0, 6]); c.num(69, ext(-poly((0, 0), (x, f), (x, x)), 0, 6)[0])
+f = under(a - 3 * x**2); av = sp.solve(sp.diff(f, x).subs(x, 1), a)[0]; v, p = ext(f.subs(a, av), 0, sq(av / 3)); c.num(70, av, v); c.ok('70', p == 1)
+c.num(71, gap(6 * x**2, x**3, 1, 3)[0], gap(6 * x**2, x**3, 1, 3, min)[0]); f = -x**2 + 11 * x; v, p = gap(f, 2 * x); c.num(72, meet(f, 2 * x)[-1], v, None, ext(-poly((0, 0), (x, f), (x, 2 * x)), 0, 9)[0]); c.open(72, 2, sp.diff(f, x).subs(x, p) == 2, p == R(9, 2))
+c.num('q45', gap(6 * x, x**2)[1]); T('q46', 0, x * (4 * x - x**2) / 2, 4 * x - x**2, (4 * x**2 - x**3) / 2, (4 * x - x**2) / 2, 4 * x**2 - x**3); c.num('q47', sp.solve(sp.diff(under(a - x**2), x).subs(x, 2), a)[0]); c.num('q48', gap(8 * x - x**2, 2 * x)[0])
+
 # worked examples of the units
 E = lambda name, got, want: c.ok(f'{name}: {got} / {want}', got == want)
 E('20', ext(x * (20 - x), 0, 20), (100, 10)); E('squares 8', ext(x**2 + (8 - x)**2, 0, 8, min), (32, 4)); E('9', ext(x**2 * (9 - x), 0, 9), (108, 6)); E('4.5', R(9, 2)**3, R('91.125')); E('diff 6', ext(x * (x + 6), -9, 9, min), (-9, -3))
@@ -107,5 +140,10 @@ P = (40 + x) * (90 - x); E('trip', ext(P, 0, 90), (4225, 25)); E('trip 60', ext(
 E('garden', ext(x * (20 - x), 0, 20), (100, 10)); E('wall', ext(x * (40 - 2 * x), 0, 20), (200, 10)); E('pens', ext(x * (30 - R(3, 2) * x), 0, 20), (150, 10)); E('short wall', ext(x * (40 - 2 * x), 12, 20), (192, 12))
 E('tilt 10', ext(tilt(10, 10), 0, 10, min), (50, 5)); E('tilt 12x8', ext(tilt(12, 8), 0, 8, min), (46, 5)); E('aef 8', ext(aef(8, 8), 0, 8, min), (24, 4)); c.ok('rules', same(tilt(12, 8), 96 - 20 * x + 2 * x**2) and same(aef(8, 8), 32 - 4 * x + x**2 / 2))
 E('board', ext(x * line(12, 9), 0, 12), (27, 6)); E('base', ext(x * w(20, 10), 0, 10), (50, 5)); E('4,10', ext(x * line(4, 10), 0, 4), (10, 2)); E('kite', ext(x * (20 - x) / 2, 0, 20), (50, 10)); E('hyp', ext(x**2 + (12 - x)**2, 0, 12, min), (72, 6)); E('16,12', ext(x * line(16, 12), 0, 16), (48, 8))
+
+E('gap', (gap(2 * x + 3, x**2), meet(2 * x + 3, x**2)), ((4, 1), [-1, 3])); f, g = 8 - x**2, x**2 - 4 * x + 2; E('two parabolas', (gap(f, g), meet(f, g), F(f, 1), F(g, 1)), ((8, 1), [-1, 3], 7, -1)); E('cubic', gap(3 * x**2, x**3), (4, 2))
+f = under(27 - x**2); E('arch', (ext(f, 0, sq(27)), F(f, 1), F(f, 5)), ((108, 3), 52, 20)); E('arch per', ext(4 * x + 54 - 2 * x**2, 0, sq(27)), (56, 1)); E('line', ext(under(8 - 2 * x, 0), 0, 4), (8, 2))
+f = 9 * x - x**2; E('triangle', (ext(x * f / 2, 0, 9), F(f, 6), F(x * f / 2, 4.5) // 0.1), ((54, 6), 18, 455)); E('fixed', ext(3 * (6 * x - x**2), 0, 6), (27, 3)); E('below', ext(3 * (12 * x - x**3) / 2, 0, 3), (24, 2)); E('two', ext(x * (27 - x**2), 0, sq(27)), (54, 3))
+f = -x**2 + 5 * x; E('combo', (meet(f, 2 * x), gap(f, 2 * x), ext(x * (f - 2 * x) / 2, 0, 3), sp.diff(f, x).subs(x, R(3, 2))), ([0, 3], (R(9, 4), R(3, 2)), (2, 2), 2)); f = under(a - 2 * x**2); av = sp.solve(sp.diff(f, x).subs(x, 2), a)[0]; E('param', (av, ext(f.subs(a, av), 0, sq(12))), (24, (64, 2)))
 
 c.done()
