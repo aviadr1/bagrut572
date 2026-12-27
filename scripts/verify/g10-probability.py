@@ -176,5 +176,59 @@ c.ok('tall', F(18, 20) == F('0.9') and F(18, 1000) == F('0.018') and F(18, 20) /
 even = lambda n: n % 2 == 0; c.ok('die', free(events(six, even, lambda n: n <= 4)) and not free(events(six, even, lambda n: n <= 3))); c.ok('arabic', F(20, 50) == F(80, 200) and F(24, 50) == F('0.48')); c.ok('lens task', 6 * 10 == 12 * 5)
 t = ven('0.28', '0.7', '0.4'); c.ok('table', list(t.values()) == [F('0.28'), F('0.42'), F('0.12'), F('0.18')] and free(t)); c.ok('x', F('0.4') + F('0.5') - F('0.2') == F('0.7')); c.ok('theatre', F(6, 24) == F(3, 12) == F(9, 36) and F(3, 10) != F(6, 24))
 
-#NEXT
+# ---------- 04-tree ----------
+from itertools import permutations
+import sympy as sp
+def bag(k=0, back=False, **n):
+    """All equally likely ordered draws of k balls; names by colour."""
+    balls = [(c0, i) for c0, m in n.items() for i in range(m)]
+    return [tuple(x[0] for x in w) for w in (product(balls, repeat=k) if back else permutations(balls, k))]
+def runs(*ps):
+    """Independent stages: {'+-+': probability}."""
+    out = {'': F(1)}
+    for q in ps: out = {w + s: v * (F(q) if s == '+' else 1 - F(q)) for w, v in out.items() for s in '+-'}
+    return out
+def tot(t, ok): return sum((v for w, v in t.items() if ok(w)), F(0))
+def cnt(ch, n): return lambda w: list(w).count(ch) == n
+AB = lambda w: A(w) and B(w)
+t = two('0.3', '0.6', '0.2'); c.num(400, given(t, nB, A), t[('A', 'B')]); t = runs(F(1, 4), F(1, 4)); c.num(401, t['++'], t['--'], tot(t, cnt('+', 1)))
+t = two('0.8', '0.9', '0.5'); c.num(402, total(t, B), t[('A', 'N')]); x, y = F('0.1') / F('0.4'), F('0.24') / F('0.6'); t = two('0.4', x, y); c.ok('403', t[('A', 'B')] == F('0.1') and total(t, B) == F('0.34')); c.num(403, x, y)
+w, d = [F('0.5'), F('0.3'), F('0.2')], [F('0.4'), F('0.5'), F('0.1')]; c.num(404, sum(i * j for i, j in zip(w, d)), sum(i * j + i * (1 - j) for i, j in zip(w, d)))
+x = F('0.6'); c.ok('405', x + (1 - x) * F('0.5') == F('0.8')); c.num(405, x, (1 - x) * F('0.5')); c.num(406, F('0.5') * F('0.4')); c.choice(407, 0, [False, False, True, False]); c.num(408, 1 - F('0.42') - F('0.28') - F('0.12')); c.num(409, tot(runs('0.6', '0.3'), cnt('+', 1)))
+same = lambda w: len(set(w)) == 1; allr = lambda w: set(w) == {'r'}
+c.num(410, P(bag(2, True, r=4, w=6), allr), P(bag(2, r=4, w=6), allr)); s = bag(2, r=5, v=3); c.num(411, inside(s, lambda w: w[0] == 'r', lambda w: w[1] == 'v'), P(s, allr)); s = bag(2, r=6, w=4); c.num(412, P(s, same), 1 - P(s, same))
+def only(ns, ok): h = [n for n in ns if ok(n)]; assert len(h) == 1, h; return h[0]
+n = only(range(7, 60), lambda n: P(bag(2, r=6, w=n - 6), allr) == F(1, 3)); c.num(413, n, P(bag(2, r=6, w=n - 6), lambda w: 'r' not in w)); s = bag(2, r=3, w=7); c.num(414, P(s, lambda w: 'r' in w), P(s, lambda w: w[1] == 'r'))
+x = only(range(1, 30), lambda x: P(bag(2, r=x, b=x + 2), lambda w: not same(w)) == F(15, 28)); c.num(415, x, P(bag(2, r=x, b=x + 2), allr)); c.ok('415', 2 * F(5, 2) ** 2 - 11 * F(5, 2) + 15 == 0)
+c.num(416, inside(bag(2, r=5, b=5), lambda w: w[0] == 'r', lambda w: w[1] == 'r')); c.choice(417, 0, [True, False, False]); c.num(418, P(bag(2, True, r=2, b=3), allr)); c.num(419, P(bag(2, r=2, b=3), lambda w: w == ('b', 'b')))
+t = two('0.7', '0.02', '0.06'); c.num(420, t[('A', 'B')], total(t, B)); c.num(421, F('0.5') * F('0.1') + F('0.3') * F('0.2') + F('0.2') * F('0.4')); c.num(422, F(24 + 4, 40)); c.choice(422, 1, [False, True, False, False]); x = share('0.3', '0.8', '0.5'); c.num(423, 1 - x)
+c.choice(424, 0, [not F('0.12') <= F(v) <= F('0.3') for v in ('0.13', '0.21', '0.29', '0.35')]); c.num(424, None, total(two('0.5', '0.12', '0.3'), B)); x = F('0.08') / F('1.6'); c.ok('425', total(two('0.4', x, 2 * x), B) == F('0.08')); c.num(425, x, share(x, 2 * x, '0.06')); c.choice(425, 2, [False, 0.04 < x, False])
+c.num(426, total(two('0.5', '0.2', '0.6'), B)); c.num(427, total(two('0.9', '0.1', '0.5'), B)); c.choice(428, 0, [all(F('0.2') < total(two(F(k, 100), '0.2', '0.6'), B) < F('0.4') for k in range(51, 100)), False, False, False]); x = (F('0.7') - F('0.1')) / F('0.75'); c.num(429, x)
+t = two('0.5', F(3, 4), F(1, 4)); c.num(430, total(t, B), given(t, A, B)); t = two('0.7', '0.2', '0.4'); c.num(431, total(t, B), given(t, A, B)); t = two('0.4', '0.5', '0.05'); c.num(432, given(t, A, B)); c.choice(432, 1, [given(t, A, B) > F('0.4'), False, False, False])
+c.num(433, given(two('0.6', '0.05', '0.1'), A, nB)); t = two('0.01', '0.95', '0.04'); c.num(434, 10000 * t[('O', 'B')], given(t, A, B)); c.choice(434, 2, [False, False, t[('O', 'B')] > t[('A', 'B')], False])
+x = F('0.5'); t = two(x, '0.2', '0.6'); c.ok('435', given(t, A, B) == F(1, 4)); c.num(435, x, total(t, B), given(t, A, nB)); c.num(436, F('0.1') / F('0.4')); c.choice(437, 0, [False, False, False, True]); c.num(438, given(two('0.5', '0.8', '0.2'), A, B)); c.num(439, F(20, 20 + 30))
+t = runs('0.5', '0.5', '0.5'); c.num(440, sum(cnt('+', 2)(w) for w in t), tot(t, cnt('+', 2))); c.num(448, tot(t, cnt('+', 1))); t = runs('0.8', '0.8', '0.8'); c.num(441, t['+++'], tot(t, cnt('+', 2)), tot(t, lambda w: w.count('+') <= 1)); t = runs('0.9', '0.8', '0.5'); c.num(442, 1 - t['---'], t['--+'])
+s = bag(3, r=4, b=3); c.num(443, P(s, allr), P(s, cnt('r', 2))); t = runs('0.6', '0.6', '0.6'); c.num(444, tot(t, lambda w: w[:2] == '-+'), tot(t, lambda w: w[:2] == '--'), 1 - t['---'])
+t = {}
+for w in product('+-', repeat=3):
+    v, last = F(1), None
+    for s in w: q = F('0.6') if last is None else F('0.8') if last == '+' else F('0.5'); v *= q if s == '+' else 1 - q; last = s
+    t[w] = v
+c.ok('445', sum(t.values()) == 1); c.num(445, t[('+',) * 3], tot(t, cnt('+', 2)), tot(t, lambda w: w[0] == '-' and cnt('+', 2)(w)) / tot(t, cnt('+', 2)))
+c.num(446, P(list(product(six, repeat=3)), lambda w: 6 in w)); c.choice(447, 0, [False, True, False, False]); c.num(449, 1 - runs('0.9', '0.9', '0.9')['+++'])
+c.choice(450, 0, [True, False, False]); c.num(450, None, total(two('0.45', '0.6', '0.2'), B)); t = two('0.6', '0.3', '0.5'); c.num(451, t[('O', 'B')], given(t, A, B), total(t, either))
+def quad(a0, b0, c0): return sp.roots(sp.Poly([sp.Rational(str(k)) for k in (a0, b0, c0)], sp.Symbol('z')), multiple=True)
+z = [F(str(k)) for k in quad(1, -1, '0.21')]; x = max(z); c.ok('452', len(z) == 2 and 2 * x * (1 - x) == F('0.42')); c.num(452, x, x * x)
+z = [F(str(k)) for k in quad(1, '-0.2', '-0.35')]; x = only(z, lambda k: 0 <= k <= 1 and 0 <= k - F('0.2')); t = two(x, x - F('0.2'), x); c.ok('453', t[('A', 'B')] == F('0.35')); c.num(453, x, total(t, either), t[('A', 'N')] / total(t, one_of))
+s = bag(3, r=3, b=2); stop = lambda w: next((i + 1 for i, x in enumerate(w) if x == 'b'), 3); c.num(454, P(s, lambda w: stop(w) == 2), P(s, lambda w: stop(w) == 3), inside(s, lambda w: w[0] == 'r', lambda w: 'b' in w[:stop(w)]))
+t = two('0.6', '0.5', '0.25'); c.num(455, total(t, B), given(t, A, B), None, tot(runs('0.4', '0.4', '0.4'), cnt('+', 1))); c.choice(455, 2, [free(t), not free(t)]); c.num(456, only([F(7, 10), F(-7, 10)], lambda k: k >= 0 and k * k == F('0.49')))
+c.choice(457, 0, [F('0.4') + F('0.3') <= 1, F('0.9') + F('0.3') <= 1, False, False]); c.num(458, (F('0.65') - F('0.3')) / F('0.7')); c.num(459, given(two('0.5', '0.6', '0.2'), A, nB))
+# numbers in the text
+t = two('0.7', '0.4', '0.1'); c.ok('cinema', [100 * t[k] for k in (('A', 'B'), ('A', 'N'), ('O', 'B'), ('O', 'N'))] == [28, 42, 3, 27] and total(t, B) == F('0.31')); t = two('0.6', '0.7', '0.5'); c.ok('shots', total(t, one_of) == F('0.38') and [t[k] for k in (('A', 'B'), ('A', 'N'), ('O', 'B'), ('O', 'N'))] == [F('0.42'), F('0.18'), F('0.2'), F('0.2')])
+s = bag(2, r=3, b=2); c.ok('box', P(s, allr) == F('0.3') and P(s, same) == F('0.4') and P(s, lambda w: w[1] == 'r') == F(3, 5)); c.ok('six balls', only(range(4, 60), lambda n: P(bag(2, g=3, o=n - 3), lambda w: w == ('g', 'g')) == F(1, 5)) == 6)
+t = two('0.6', '0.05', '0.1'); c.ok('machines', total(t, B) == F('0.07') and given(t, A, B) == F(3, 7)); c.ok('parcels', F('0.02') + F('0.03') + F('0.05') == F('0.1') and F('0.2') * F('0.25') == F('0.05')); c.ok('weight', share('0.05', '0.1', '0.08') == F('0.4'))
+t = two('0.02', '0.9', '0.05'); c.ok('carriers', 1000 * t[('A', 'B')] == 18 and 1000 * t[('O', 'B')] == 49 and given(t, A, B) == F(18, 67)); c.ok('white', given(two('0.5', F(4, 5), F(1, 5)), A, B) == F(4, 5))
+t = runs('0.7', '0.7', '0.7'); c.ok('hits', tot(t, cnt('+', 2)) == F('0.441') and 1 - t['---'] == F('0.973')); c.ok('eight balls', P(bag(3, r=5, b=3), cnt('r', 2)) == F(15, 28)); c.ok('coin', F('0.7') ** 2 + F('0.3') ** 2 == F('0.58'))
+z = [F(str(k)) for k in quad(1, '0.1', '-0.56')]; c.ok('p', sorted(z) == [F('-0.8'), F('0.7')]); t = two('0.7', '0.8', '0.5'); c.ok('full', total(t, one_of) == F('0.29') and given(t, nA, B) == F(15, 71)); c.ok('last', given(two('0.5', '0.8', '0.3'), A, nB) == F(2, 9))
+
 c.done()

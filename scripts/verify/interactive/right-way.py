@@ -56,7 +56,7 @@ async def play(browser, unit, sem):
         c = await browser.new_context(viewport={'width': a.width, 'height': 800}, color_scheme='dark' if a.dark else 'light'); page = await c.new_page(); errors = []; i = -1
         page.on('pageerror', lambda e: errors.append(str(e)))
         try:
-            await page.goto(f'{a.base}/lessons/{unit}/#learn'); await page.locator('.gl-intro[data-ready]').wait_for(); await page.locator('.gl-intro .btn-primary').click()
+            await page.goto(f'{a.base}/lessons/{unit}/#learn'); await page.locator('.gl-intro[data-ready]').wait_for(timeout=15000); await page.locator('.gl-intro .btn-primary').click()
             for i, s in enumerate(steps[unit]):
                 await page.locator(f'.gl[data-step="{i}"][data-kind="{s["kind"]}"]').wait_for(timeout=5000)
                 await solve(page, s); await page.locator('.gl-next').wait_for(timeout=3000)
