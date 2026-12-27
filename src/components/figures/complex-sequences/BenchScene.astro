@@ -1,0 +1,28 @@
+---
+/** A bench of ten planks of 1 m around a tree, from above, 48 px to a metre. It closes only when every joint turns 36 degrees. */
+import SceneBox from '../scene/SceneBox.astro';
+import { arrow } from '../scene/kit';
+interface Props { step: 'scene' | 'eye' | 'turn' | 'closed'; caption?: string }
+const { step, caption } = Astro.props;
+const U = 48, start = [176, 184];
+const walk = (deg: number, n = 10) => { const p = [start]; for (let i = 0; i < n; i++) { const t = (i * deg * Math.PI) / 180; p.push([p[i]![0]! + U * Math.cos(t), p[i]![1]! - U * Math.sin(t)]); } return p.map(([a, b]) => [+a!.toFixed(1), +b!.toFixed(1)]); };
+const deg = step === 'eye' ? 33 : 36, p = walk(deg, step === 'scene' ? 0 : step === 'turn' ? 3 : 10);
+const alt = {
+  scene: 'עץ מלמעלה, ולידו ערמה של עשרה קרשים שווים',
+  eye: 'עשרה קרשים מחוברים סביב העץ. בין סוף הקרש האחרון לתחילת הראשון נשאר רווח של 91 סנטימטרים',
+  turn: 'שלושה קרשים, כל אחד חץ. ההמשך הישר של הקרש הראשון מקווקו, והקרש השני פונה ממנו 36 מעלות',
+  closed: 'עשרה קרשים שמקיפים את העץ, וסוף האחרון פוגש את תחילת הראשון',
+}[step];
+const c = step === 'eye' ? 'l2' : 'l3', cx = 200, cy = 110, e = p.at(-1)!;
+---
+<SceneBox box="0 14 400 192" alt={alt} caption={caption}>
+  <circle class="grass" cx={cx} cy={cy} r="40" style="stroke-dasharray:7 4" /><circle class="wood" cx={cx} cy={cy} r="9" />
+  {step === 'scene' && <g>{[...Array(10).keys()].map((i) => <rect class="wood" x={300 + (i % 2) * 5} y={46 + 12 * i} width={U} height="9" />)}<text x="80" y="118" class="big">?</text></g>}
+  {step !== 'scene' && <g>
+    {p.slice(1).map((b, i) => <path d={`M${p[i]!.join(' ')}L${b.join(' ')}`} style="fill:none;stroke:color-mix(in srgb, var(--accent-2) 38%, var(--surface-2));stroke-width:13;stroke-linecap:butt" />)}
+    {p.slice(1).map((b, i) => <path class={c} style="stroke-width:2.2" d={arrow(p[i]![0]!, p[i]![1]!, b[0]!, b[1]!, 8)} />)}
+    <circle class="dot" cx={start[0]} cy={start[1]} r="5" />
+  </g>}
+  {step === 'eye' && <g><circle class="c2" cx={e[0]} cy={e[1]} r="5" /><path class="ln dash" d={`M${e.join(' ')}L${start.join(' ')}`} /><text x="96" y="194" class="he t2">רווח של 91 ס״מ</text></g>}
+  {step === 'turn' && <g><path class="ln dash" d={`M${p[1]!.join(' ')}h74`} /><path class="ln" d={`M${p[1]![0]! + 50} ${p[1]![1]}A50 50 0 0 0 ${(p[1]![0]! + 50 * Math.cos(Math.PI / 5)).toFixed(1)} ${(p[1]![1]! - 50 * Math.sin(Math.PI / 5)).toFixed(1)}`} /><text x="300" y="176">36°</text></g>}
+</SceneBox>
