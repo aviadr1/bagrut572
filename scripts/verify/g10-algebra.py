@@ -209,7 +209,10 @@ z = lambda e: sp.cancel(e) == 0
 c.ok("examples 6", z((x**2 - 9) / (x**2 + 3 * x) - (x - 3) / x) and z((x**2 - 5 * x) / (5 - x) + x) and z(3 / x + 2 / (x + 1) - (5 * x + 3) / (x * (x + 1))) and z(x / (x**2 - 4) - 1 / (x + 2) - 2 / (x**2 - 4)) and z((x**2 - 1) / (4 * x) / ((x + 1) / (2 * x)) - (x - 1) / 2) and solve(x / (x - 2), 3 + 2 / (x - 2)) == [] and solve(6 / x, 4 / (x - 1)) == [3] and set(solve(12 / x + 12 / (x + 1), 7)) == {3, -R(4, 7)} and solve(x**2 / (x - 3), 9 / (x - 3)) == [-3] and set(solve(1200 / x - 1200 / (x + 2), 100)) == {4, -6} and max(solve(x / (x + 3), 6 / (x + 7))) == (S(73) - 1) / 2 and solve(5 / (x**2 - 9), 1 / (x - 3)) == [2])
 
 # ---------- the numbers told in the lesson openings and the unit cases ----------
-c.ok("openings 1-3", sp.expand(5 * x * (4 - x) - (20 * x - 5 * x**2)) == 0 and 2**10 == 1024 and sp.sqrt(40) == 2 * sp.sqrt(10) and set(real(x**2 - 4 * x)) == {0, 4} and max(real(x * (x + 6) - 16)) == 2 and [len(set(real(20 * x - 5 * x**2 - h))) for h in (15, 20, 25)] == [2, 1, 0])
-c.ok("openings 4-6", one(80 * x - 240 * (x - 10)) == 15 and 80 * 15 == 1200 and same_(lambda v: 75 * v + 180 <= 630, lambda v: v <= 6) and same_(lambda v: v * v - 9 < 0, btw(-3, 3)))
+N = 2027651281
+c.ok("openings 1-2", all(899 % d for d in range(2, 29)) and (899 // 28, 899 % 28) == (32, 3) and 29 * 31 == 899 == 30**2 - 1 and 44021 * 46061 == N and len(list(sp.primerange(2, 44021))) > 4000 and 2**10 == 1024 and 20**2 == 400)
+c.ok("openings 3-4", set(real(40 * x - 5 * x**2 - 60)) == {2, 6} and sp.expand((x - 2) * (x - 6)) == x**2 - 8 * x + 12 and one(2 * x - (6 - x)) == 2)
+c.ok("openings 5-6", same_(lambda v: 4.5 + 0.75 * v <= 12, lambda v: v <= 10) and 600 / 24 == 25 and 20 * 25 == 500 and 600 / (24 - 4) == 30 and 600 / (34 - 4) == 20)
+c.ok("unit cases", set(real(x**2 - 4 * x)) == {0, 4} and max(real(x * (x + 6) - 16)) == 2 and [len(set(real(20 * x - 5 * x**2 - h))) for h in (15, 20, 25)] == [2, 1, 0] and sp.sqrt(40) == 2 * sp.sqrt(10) and same_(lambda v: v * v - 9 < 0, btw(-3, 3)))
 
 c.done()
