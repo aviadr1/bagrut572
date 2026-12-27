@@ -295,4 +295,11 @@ e = x**2 - 6*x + 5; c.ok("three", roots(e) == [1, 5] and vert(e) == (3, -4) and 
 c.ok("two orders", (abs(-3) - 4, abs(-3 - 4)) == (-1, 7)); e = x**2 - 2*x - 3; g = lambda t: abs(t*t - 2*t - 3) - 2; c.ok("full", vert(e) == (1, -4) and [g(t) for t in (-1, 1, 3)] == [-2, 2, -2] and fsol(e, 2) == 4 and fsol(e, 4) == 3 and same(up(g), [lambda t: -1 < t < 1 or t > 3], -5, 7, (-1, 1, 3)) == [True])
 
 # ---------- end ----------
+# ---------- the numbers told in the lesson openings and the unit cases ----------
+drive = lambda m: 30*m - 440
+c.ok("openings 1-2", drive(10) == -140 and 14 < R(440, 30) < 15 and drive(40) == 760 and [20*s - 5*s*s for s in range(5)] == [0, 15, 20, 15, 0])
+night = {0: 12, 2: 9, 4: 7, 6: 8, 8: 13}
+c.ok("opening 4", [night[h] + 2 for h in (0, 2, 4, 6, 8)] == [14, 11, 9, 10, 15] and [night[h - 2] for h in (2, 4, 6, 8)] == [12, 9, 7, 8])
+c.ok("unit cases", R(1 + 7, 2) == 4 and 16*2**4 == 256 and 16*R(1, 2)**2 == 4 and 16*R(1, 2)**4 == 1 and R(1, 10)**3*1000 == 1 and (2*5 + 1, 2*(5 + 1)) == (11, 12) and set(sp.solve(x**2 - 4 - 3, x)) | set(sp.solve(x**2 - 4 + 3, x)) == {sp.sqrt(7), -sp.sqrt(7), 1, -1} and (abs(-3) - 4, abs(-3 - 4)) == (-1, 7))
+
 c.done()
