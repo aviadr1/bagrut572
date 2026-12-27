@@ -1,0 +1,39 @@
+---
+/** Frame and colours for the small scenes that open a lesson. A scene draws the same place several times and only the new thing changes.
+    Classes for shapes: s2 (neutral), pg (paper), grass, wood, night, c1-c5 (filled), a1-a5 (pale), l1-l5 (lines), ln (thin outline), dash, off (faded).
+    Classes for text: he (Hebrew), big, t1-t5 (coloured). Keep the box 400 wide: then the text is above 11 px on a phone. */
+import { renderMath } from '../../MathText';
+interface Props { box: string; alt: string; caption?: string }
+const { box, alt, caption } = Astro.props;
+---
+<figure class="scene">
+  <svg viewBox={box} width="440" role="img" aria-label={alt} direction="ltr"><slot /></svg>
+  {caption && <figcaption set:html={renderMath(caption)} />}
+</figure>
+<style>
+  .scene { margin: 1.6rem 0; text-align: center; }
+  svg { height: auto; max-width: 100%; }
+  figcaption { color: var(--muted); font-size: 1rem; line-height: 1.55; margin-top: .5rem; }
+  .scene :global(:is(.s2, .pg, .grass, .wood, .night, .c1, .c2, .c3, .c4, .c5, .choc, .must)) { stroke: var(--plot-label); stroke-width: 1.5; stroke-linejoin: round; }
+  .scene :global(.s2) { fill: var(--surface-2); }
+  .scene :global(.pg) { fill: var(--bg); }
+  .scene :global(.grass) { fill: color-mix(in srgb, var(--good) 22%, var(--bg)); }
+  .scene :global(.wood) { fill: color-mix(in srgb, var(--accent-2) 30%, var(--surface-2)); }
+  .scene :global(.night) { fill: color-mix(in srgb, var(--accent-3) 35%, var(--ink)); }
+  .scene :global(.choc) { fill: color-mix(in srgb, var(--accent-2) 60%, var(--ink)); }
+  .scene :global(.must) { fill: var(--t-g10-lines); }
+  .scene :global(.light) { fill: var(--t-g10-lines); }
+  .scene :global(.c1) { fill: var(--plot-1); } .scene :global(.c2) { fill: var(--plot-2); } .scene :global(.c3) { fill: var(--plot-3); } .scene :global(.c4) { fill: var(--plot-4); } .scene :global(.c5) { fill: var(--plot-5); }
+  .scene :global(.a1) { fill: var(--plot-1); fill-opacity: .2; } .scene :global(.a2) { fill: var(--plot-2); fill-opacity: .2; } .scene :global(.a3) { fill: var(--plot-3); fill-opacity: .2; } .scene :global(.a4) { fill: var(--plot-4); fill-opacity: .2; }
+  .scene :global(:is(.l1, .l2, .l3, .l4, .l5, .ln)) { fill: none; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .scene :global(.l1) { stroke: var(--plot-1); } .scene :global(.l2) { stroke: var(--plot-2); } .scene :global(.l3) { stroke: var(--plot-3); } .scene :global(.l4) { stroke: var(--plot-4); } .scene :global(.l5) { stroke: var(--plot-5); }
+  .scene :global(.ln) { stroke: var(--plot-label); stroke-width: 1.5; }
+  .scene :global(.dash) { stroke-dasharray: 6 5; stroke-width: 2; }
+  .scene :global(.dot) { fill: var(--plot-label); }
+  .scene :global(.off) { opacity: .22; }
+  .scene :global(text) { font-family: var(--font-math); font-size: 16px; text-anchor: middle; fill: var(--plot-label); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+  .scene :global(text.he) { font-family: var(--font-text); font-size: 15px; direction: rtl; }
+  .scene :global(text.big) { font-size: 24px; stroke: none; }
+  .scene :global(text.no) { stroke: none; }
+  .scene :global(text.t1) { fill: var(--plot-1); } .scene :global(text.t2) { fill: var(--plot-2); } .scene :global(text.t3) { fill: var(--plot-3); } .scene :global(text.t4) { fill: var(--plot-4); } .scene :global(text.t5) { fill: var(--plot-5); }
+</style>

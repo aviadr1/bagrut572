@@ -1,0 +1,10 @@
+---
+/** One face of a die: top left corner, size, number. */
+interface Props { x: number; y: number; n: number; size?: number; c?: string; off?: boolean }
+const { x, y, n, size = 40, c = 'pg', off = false } = Astro.props;
+const a = 0.25, m = 0.5, b = 0.75;
+const at = [[], [[m, m]], [[a, a], [b, b]], [[a, a], [m, m], [b, b]], [[a, a], [a, b], [b, a], [b, b]], [[a, a], [a, b], [m, m], [b, a], [b, b]], [[a, a], [a, m], [a, b], [b, a], [b, m], [b, b]]][n]!;
+---
+<g transform={`translate(${x} ${y})`} class:list={[off && 'off']}>
+  <rect class={c} width={size} height={size} rx={size * 0.16} />{at.map(([u, v]) => <circle class="dot" cx={u! * size} cy={v! * size} r={size * 0.085} />)}
+</g>

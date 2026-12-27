@@ -1,0 +1,8 @@
+---
+/** A small person standing on (x, y). About 34 high at s=1. `dress` for a wider body. */
+interface Props { x: number; y: number; s?: number; c?: string; dress?: boolean; off?: boolean }
+const { x, y, s = 1, c = 'c3', dress = false, off = false } = Astro.props;
+---
+<g transform={`translate(${x} ${y}) scale(${s})`} class:list={[off && 'off']}>
+  <path class={c} d={dress ? 'M0 -23L9 0H-9Z' : 'M-6 0V-17Q-6 -23 0 -23T6 -17V0Z'} /><circle class="pg" cx="0" cy="-28" r="6" />
+</g>
