@@ -1,0 +1,31 @@
+---
+/** X-rays through sheets of lead. Every sheet stops half of what reaches it. */
+import SceneBox from '../scene/SceneBox.astro';
+import Person from '../scene/Person.astro';
+interface Props { step: 'scene' | 'two' | 'more'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'חדר רנטגן. מימין המכשיר, ומשמאל, מאחורי קיר, עומד רופא. קרניים יוצאות מהמכשיר אל הקיר',
+  two: 'שמונה קרניים מגיעות ללוח הראשון. ארבע עוברות אותו ומגיעות ללוח השני, ורק שתיים עוברות גם אותו',
+  more: 'עמודות של אחוז הקרינה שעובר: בלי לוחות 100, אחרי לוח אחד 50, אחרי שניים 25, אחרי שלושה 12.5, אחרי ארבעה 6.25. קו מקווקו בגובה 10 עובר בין השלישית לרביעית',
+}[step];
+const g = 140;
+---
+<SceneBox box={step === 'more' ? '0 6 400 172' : '0 0 400 132'} alt={alt} caption={caption}>
+  {step === 'scene' && <g>
+    <path class="s2" style="stroke:none" d="M0 118H400V132H0Z" /><path class="ln" d="M0 118H400" />
+    <path class="s2" d="M330 118V60H372V118Z" /><path class="c5" d="M330 52h-26v24h26Z" /><path class="s2" d="M322 36h50v24h-50Z" />
+    {[0, 1, 2, 3].map((k) => <path class="l4" style="stroke-width:2" d={`M300 ${58 + 5 * k}L176 ${40 + 17 * k}`} />)}
+    <rect class="s2" x="150" y="14" width="20" height="104" /><Person x={84} y={118} s={2} c="c3" /><text x="160" y="80" class="big">?</text>
+    <text x="236" y="24" class="he">קרני רנטגן</text>
+  </g>}
+  {step === 'two' && <g>
+    {Array.from({ length: 8 }, (_, k) => <path class="l4" style="stroke-width:2" d={`M390 ${20 + 11 * k}H${k % 2 ? 254 : k % 4 ? 134 : 14}`} />)}
+    <rect class="s2" x="236" y="10" width="18" height="94" /><rect class="s2" x="116" y="10" width="18" height="94" />
+    <text x="322" y="124" class="he">הכול</text><text x="186" y="124" class="he">חצי</text><text x="62" y="124" class="he">רבע</text>
+  </g>}
+  {step === 'more' && <g>
+    {[100, 50, 25, 12.5, 6.25].map((v, k) => <g><rect class="c4" x={46 + 68 * k} y={g - v * 1.1} width="36" height={v * 1.1} /><text x={64 + 68 * k} y={g - Math.max(v * 1.1, v < 20 ? 16 : 0) - 6}>{v}</text><text x={64 + 68 * k} y={g + 17} style="font-size:14.5px">{k}</text></g>)}
+    <path class="l2 dash" d={`M24 ${g - 11}H384`} /><path class="ln" d={`M24 ${g}H384`} /><text x="200" y={g + 34} class="he" style="font-size:14.5px">מספר הלוחות</text>
+  </g>}
+</SceneBox>
