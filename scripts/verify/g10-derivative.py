@@ -73,5 +73,31 @@ c.ok('product', same(d((x**2 + 1)*(3*x - 2)), 9*x**2 - 4*x + 3) and -2*3 + 4*5 =
 c.ok('chain', same(d((2*x + 1)**2), 8*x + 4) and Q(302, 100)**2 == Q(91204, 10000)); c.ok('chain2', d((5*x - 3)**4, 1) == 160 and same(d((x**2 - 1)**3), 6*x*(x**2 - 1)**2)); c.close('1.02^3', 1.02**3, 1.0612, 1e-4)
 f = x**2*(x - 3)**3; c.ok('comb', same(d(f), x*(x - 3)**2*(5*x - 6)) and zeros(d(f)) == [0, Q(6, 5), 3]); c.close('low', f.subs(x, Q(6, 5)), -8.398, .001); c.ok('two ways', same(d((x - 1)**2*(x + 1)**2), 4*x*(x**2 - 1)))
 f = x*(2*x - 5)**3; c.ok('alone', same(d(f), (2*x - 5)**2*(8*x - 5)) and d(f, 2) == 11); c.ok('mist', same((x - 4)**3 + 3*x*(x - 4)**2, (x - 4)**2*(4*x - 4))); c.ok('screen', 1*4 + 10*(-1) == -6)
+
+# ===== 03 tangent =====
+def tan(f, p): return sp.expand(f.subs(x, p) + d(f, p)*(x - p))
+def lines(got, opts): return [same(got, o) for o in opts]
+def at0(e): return e.subs(x, 0)
+def meet(u, v): return sp.solve(u - v, x)[0]
+f = x**2 + 3*x; c.num(311, f.subs(x, 2), d(f, 2)); c.choice(312, 0, lines(tan(x**2, 3), [9*x - 21, 6*x, 6*x - 9, 6*x + 9])); f = x**3 - 5*x + 4; T = tan(f, 0); c.num(313, d(f, 0), sp.solve(T, x)[0]); c.ok('313', f.subs(x, 1) == 0)
+f = x**2 - 6*x + 5; z = zeros(f); c.num(314, at0(tan(f, z[1])), at0(tan(f, z[0])))
+f = (x - 4)**2; T = tan(f, 2); c.open(315, 0, same(T, -4*x + 12)); c.num(315, None, at0(T)*sp.solve(T, x)[0]/2, zeros(f)[0] - sp.solve(T, x)[0])
+c.choice('q311', 0, lines(-2 + 3*(x - 4), [-2*x + 11, 3*x - 14, 3*x - 2, 3*x + 10])); c.num('q312', at0(tan(x**3, -1))); c.choice('q313', 0, lines(tan(2*x**2 - x, 1), [x + 2, 3*x + 1, 3*x - 1, 3*x - 2])); c.choice('q314', 0, [d(x**2 + 1, 2) == 4 and (x**2 + 1).subs(x, 2) == 5, False, False, False])
+f = x**2 - 8*x + 3; z = zeros(d(f))[0]; c.num(321, z, f.subs(x, z)); f = x**2 + x; c.num(322, f.subs(x, zeros(d(f) - 7)[0])); f = x**3 - 12*x; z = zeros(d(f) - 15); c.num(323, len(z), f.subs(x, z[1]))
+f = x**2 - 2*x + 5; z = zeros(d(f) - 4)[0]; c.num(324, z, at0(tan(f, z)), zeros(d(f)*(-Q(1, 2)) + 1)[0]); f = x**3 - 2*x; lo = d(f, 0); c.num(325, lo, None, lo); c.open(325, 1, zeros(d(f) + 5) == [] and sp.minimum(d(f), x) == -2); c.ok('325', [len(zeros(d(f) - v)) for v in (-3, -2, -1)] == [0, 1, 2])
+c.num('q321', zeros(d(3*x**2 - 12*x + 1))[0]); c.choice('q322', 0, [False, [(v, v**3) for v in zeros(3*x**2 - 12)] == [(-2, -8), (2, 8)], False, False]); c.choice('q323', 0, [False, False, d(5 - 3*x) == -3, False]); c.num('q324', zeros(d(x**2 + 6*x)*Q(1, 4) + 1)[0])
+c.choice(331, 0, [False, True, False, False]); v = (3*x + 1).subs(x, 2); c.choice(331, 1, [False, v == 3, v == 1, v == 7])
+c.num(332, zeros(d(x**2 + b*x + 1, 3) - 2, b)[0]); c.num(333, zeros(d(a*x**3 - 6*x, 1), a)[0]); v = (4*x - 1).subs(x, 2); c.num(334, v, zeros(4 + a - v, a)[0], None); c.choice(334, 2, [d(x**2 + a) == 2*x, False, False, False])
+f = a*x**2 + b*x; L = 5*x - 8; e1, e2 = f.subs(x, 2) - L.subs(x, 2), d(f, 2) - 5; s = sp.solve([e1, e2], [a, b]); c.open(335, 0, same(e1, 4*a + 2*b - 2) and same(e2, 4*a + b - 5)); c.num(335, None, s[b], s[a])
+c.num('q331', zeros(d(x**2 + b*x, 1), b)[0]); c.num('q332', (2*x + 1).subs(x, 3)); c.choice('q333', 0, [False, False, True, False]); c.num('q334', zeros(d(x**3 + a*x, 1) - 5, a)[0])
+c.choice(341, 0, lines(tan(x**2 + 2*x, 1), [3*x, 4*x + 1, sp.Integer(3), 4*x - 1])); f = x**2 - 2*x; u, v = tan(f, 0), tan(f, 4); X = meet(u, v); c.num(342, X, u.subs(x, X)); f = x**3 - 6*x**2 + 9*x; X = [v for v in zeros(d(f) - d(f, 0)) if v][0]; c.num(343, X, at0(tan(f, X)))
+f = 4 - x**2; u, v = tan(f, 1), tan(f, -1); X = meet(u, v); c.num(344, (sp.solve(u, x)[0] - sp.solve(v, x)[0])*u.subs(x, X)/2)
+f = x**2 - 6*x + 8; u, v = tan(f, 2), tan(f, 5); X = meet(u, v); c.open(345, 0, same(u, -2*x + 4)); c.num(345, None, at0(v), X, abs(at0(u) - at0(v))*X/2)
+f = x**3 - 3*x**2; u = tan(f, 3); B = [v for v in zeros(d(f) - 9) if v != 3][0]; c.num(346, at0(u), B, at0(tan(f, B)) - at0(u), None); c.choice(346, 3, [False, d(f, 1)*9 != -1, False, False])
+c.num('q341', meet(tan(x**2, 1), tan(x**2, 3))); c.choice('q342', 0, [False, False, d(x**2, 1)*d(x**2, -1) == -4, False]); c.num('q343', [v for v in zeros(3*x**2 - 12) if v != 2][0]); X = zeros(2*x - 4)[0]; c.num('q344', 4*X - X**2)
+# texts
+c.ok('t1', same(tan(x**2 - 4*x + 5, 3), 2*x - 4) and same(tan(x**3 - 4*x, 2), 8*x - 16) and same(tan(4 - x**2, 1), -2*x + 5)); f = x**3 - 3*x**2 + 1; c.ok('t2', zeros(d(f) - 9) == [-1, 3] and same(tan(f, 3), 9*x - 26) and same(tan(f, -1), 9*x + 6) and same(tan(x**2 + 3*x, 2), 7*x - 4))
+c.ok('t3', same(tan(x**2 + 3*x, 2), 7*x - 4) and (x**2 + Q(3, 2)*x).subs(x, 2) == 7 and same(tan(2*x**2 + x, 1), 5*x - 2) and d(x**3 - 12*x, 2) == 0); f = x**2 - 4*x; u, v = tan(f, 1), tan(f, 4); c.ok('t4', same(u, -2*x - 1) and same(v, 4*x - 16) and meet(u, v) == Q(5, 2) and u.subs(x, Q(5, 2)) == -6 and Q(15)*Q(5, 2)/2 == Q(75, 4) and same(tan(x**2 + 4, 1), 2*x + 3)); f = x**3 - 3*x; c.ok('t5', same(tan(f, 2), 9*x - 16) and same(tan(f, -2), 9*x + 16))
+c.ok('ideas', same(tan(x**2, a), 2*a*x - a**2) and same(sp.expand(x**3 - tan(x**3, a)), sp.expand((x - a)**2*(x + 2*a)))); nw = lambda v: v - (v**2 - 2)/(2*v); c.ok('newton', nw(Q(3, 2)) == Q(17, 12)); c.close('newton2', float(nw(Q(17, 12))), 1.414216, 1e-6)
 #NEXT
 c.done()

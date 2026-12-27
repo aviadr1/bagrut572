@@ -5,6 +5,7 @@ import { cubicCount, meets, POLYS, polyOf } from '../../src/components/sims/g10-
 import * as t0 from '../../src/components/ideas/g10-derivative/topic.story';
 import * as t1 from '../../src/components/ideas/g10-derivative/01-rate-of-change.story';
 import * as t2 from '../../src/components/ideas/g10-derivative/02-rules.story';
+import * as t3 from '../../src/components/ideas/g10-derivative/03-tangent.story';
 import { checkReplies } from '../ideas-story';
 
 /** Checks of this topic only. The general rules (links, formulas, quizzes) are already tested for every topic. */
@@ -32,5 +33,11 @@ describe('ideas of g10-derivative', () => {
     for (const h of [0.1, 0.5, 2]) expect(t2.more(h)).toBeCloseTo((10 + h) ** 3 - 1000, 9);
     expect(t2.more(0.1)).toBeCloseTo(30.301, 9); expect(t2.bars(0.1) + t2.corner(0.1)).toBeCloseTo(0.301, 9); expect(t2.third(1)).toBe(6); expect([1.5 / 0.75, 1.8 / 0.6].map((v) => +v.toFixed(9))).toEqual([2, 3]);
     checkReplies({ cube: allReplies(['tiny', 'ten', 'thirty'], t2.cubeReply), side: allReplies(['width', 'height', 'same'], t2.sideReply), wheel: allReplies(['three', 'five', 'six'], t2.wheelReply) });
+  });
+  it('lesson 3', () => {
+    expect(t3.PEEKS.map((x) => +(t3.cube(x) - t3.guide(x)).toFixed(6))).toEqual([0.875, 0.128, 0.031, 0.001208]);
+    expect(t3.FEET.map(t3.foot)).toEqual([0.5, 1, 1.5, 2]);
+    for (const a of t3.AGAIN) { const b = t3.again(a); expect(3 * a * a * (b - a) + a ** 3).toBeCloseTo(t3.cube(b), 10); }
+    checkReplies({ peek: allReplies(['two', 'six', 'eight'], t3.peekReply), foot: allReplies(['zero', 'two', 'three'], t3.footReply), again: allReplies(['never', 'one', 'two'], t3.againReply) });
   });
 });

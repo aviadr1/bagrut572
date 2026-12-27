@@ -32,5 +32,14 @@ assert [(p, q) for p in range(5) for q in range(5) if 5*p + 3*q == 19] == [(2, 3
 eq(d((1 + 4*x)**5), 20*(1 + 4*x)**4); eq(d((4*x + 1)**3), 12*(4*x + 1)**2); assert abs(1.04**3 - 1.125) < 1e-3 and abs((1.04**3 - 1)/.01 - 12.5) < .05; eq(d((x**2 + 2*x)**4), 4*(x**2 + 2*x)**3*(2*x + 2)); f = (3 - x)**4; allq([d(f, 1), f.subs(x, 1)], [-32, 16]); ext((x - 2)**3 + 1, 2, 'none+')
 # --- 02/04
 f = x*(x - 4)**3; eq(d(f), 4*(x - 4)**2*(x - 1)); eq(d(f, 0), -64); eq(((x - 4)**2*(1 + 3*x)).subs(x, 0), 16); eq(d(x**2*(x + 5)**2), 2*x*(x + 5)*(2*x + 5)); eq(5*x**4*(x - 7)**2 + 2*x**5*(x - 7), 7*x**4*(x - 7)*(x - 5)); f = x**3*(x + 1)**2; eq(d(f), x**2*(x + 1)*(5*x + 3)); assert zeros(d(f)) == [-1, -Q(3, 5), 0]
+# --- 03/01
+tan = lambda f, p: expand(f.subs(x, p) + d(f, p)*(x - p))
+eq(tan(x**2, 4), 8*x - 16); eq(tan(x**2 - 3*x, -1), -5*x - 1); eq(tan(x**3 - x, 2), 11*x - 16); eq(tan(x**2 - 2*x + 4, 1), 3)
+# --- 03/02
+assert zeros(d(x**3 - 3*x) - 9) == [-2, 2]; allq([(x**3 - 3*x).subs(x, 2), d(x**3 - 3*x, 0)], [2, -3]); f = x**2 - 5*x + 2; assert zeros(d(f) - 3) == [4]; eq(tan(f, 4), 3*x - 14); assert zeros(d(x**3 + 4*x) - 1) == [] and zeros(2*x - 100) == [50]
+# --- 03/03
+eq((3*x + 4).subs(x, 1), 7); eq(10 - 4*2, 2); assert zeros(d(x**3 + a*x**2, 1) - 9, a) == [3]; assert zeros((x**2 + b*x).subs(x, 3) - 15, b) == [2]; assert solve([a + b - 6, 2*a + b - 4], [a, b]) == {a: -2, b: 8}; eq(tan(-2*x**2 + 8*x, 1), 4*x + 2)
+# --- 03/04
+eq(tan(x**2, 6), 12*x - 36); f = x**2 - 2*x; u, v = tan(f, -1), tan(f, 3); eq(u, -4*x - 1); eq(v, 4*x - 9); assert solve(u - v, x) == [1]; eq(u.subs(x, 1), -5); eq(f.subs(x, 1), -1); eq(Q(8*1, 2), 4); eq(d(x**2/2, 2)*d(x**2/2, -Q(1, 2)), -1); eq(tan(x**2 + 4, 3), 6*x - 5)
 #NEXT
 print('guided lessons of g10-derivative: all numbers agree')
