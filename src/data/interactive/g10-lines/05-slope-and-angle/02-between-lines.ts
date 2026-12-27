@@ -8,7 +8,7 @@ export default guided({
   minutes: 8,
   steps: [
     {
-      kind: 'predict', title: 'מה ההפרש שווה', text: r`הישרים $y=\frac13x$ ו־$y=2x$ נחתכים בראשית. מהי בערך הזווית ביניהם?`, figure: { ...plane('שני ישרים עולים מהראשית', [-1, 6], [-1, 5]), draw: [line(1 / 3, 0, 'a'), line(2, 0, 'c')] },
+      kind: 'predict', title: 'הזווית בין שני ישרים', text: r`הישרים $y=\frac13x$ ו־$y=2x$ נחתכים בראשית. מהי בערך הזווית ביניהם?`, figure: { ...plane('שני ישרים עולים מהראשית', [-1, 6], [-1, 5]), draw: [line(1 / 3, 0, 'a'), line(2, 0, 'c')] },
       options: [{ text: r`$59^\circ$, לפי $\tan^{-1}\left(2-\frac13\right)$`, say: 'חיסרתם שיפועים. ההפרש שלהם אינו שיפוע של אף ישר בציור.' }, { text: r`$45^\circ$`, say: r`$63.43^\circ-18.43^\circ$.` }, { text: r`$82^\circ$`, say: r`זה סכום הזוויות. שני הישרים באותו צד של הציר, ולכן מחסרים.` }],
       reveal: r`$\tan^{-1}2\approx63.43^\circ$ ו־$\tan^{-1}\frac13\approx18.43^\circ$. ההפרש $45^\circ$.`,
     },
