@@ -136,4 +136,25 @@ wide = next(F(j, 100) for j in range(1, 999) if (8 + 2 * F(j, 100)) * (5 + 2 * F
 says(3611, 1); c.ok("3611", one(4 * x + 6 - 3 * (x + 6)) == 12); c.num(3612, next(w for w in range(1, 99) if w * (w + 4) == 45)); c.num(3613, next(w for w in range(2, 99, 2) if w * (w + 2) == 80)); c.num(3614, next(w for w in range(1, 99) if w * (2 * w + 1) == 21))
 c.ok("examples 3", real((x - 1) / 2 + x / 3 - 7) == [9] and set(real(2 * x**3 - 8 * x**2 - 10 * x)) == {0, 5, -1} and set(real(2 * x**2 - 5 * x - 3)) == {3, -R(1, 2)} and set(real(x**2 - 6 * x + 4)) == pm(3, S(5)) and set(real(x**4 - 7 * x**2 - 18)) == {3, -3} and set(real((x**2 - x) ** 2 - 8 * (x**2 - x) + 12)) == {2, -1, 3, -2} and max(real((6 + 2 * x) * (4 + 2 * x) - 48)) == 1 and set(real(x * (x + 1) - 72)) == {8, -9})
 
+# ---------- 04-systems ----------
+y = sp.symbols("y", real=True)
+def pairs(*eq):
+    return {(p_[x], p_[y]) for p_ in sp.solve(eq, [x, y], dict=True) if x in p_ and y in p_ and not (p_[x].free_symbols | p_[y].free_symbols)}
+only = lambda *eq: (lambda s_: (c.ok(str(eq), len(s_) == 1), next(iter(s_)))[1])(pairs(*eq))
+c.num(4101, only(y - 3 * x, x + y - 20)[0]); c.num(4102, only(y - x + 4, 5 * x - 2 * y - 17)[1]); c.num(4103, only(2 * x + 3 * y - 13, 4 * x - y - 5)[0])
+says(4104, 2 if sp.expand(3 * (x - 2 * y - 3) - (3 * x - 6 * y - 9)) == 0 else None); c.num(4105, [v for v in range(-9, 10) if not pairs(y - 2 * x - 1, y - v * x - 5)][0])
+reg, dis = only(x + y - 200, 90 * x + 60 * y - 15600); says(4106, 1); c.num(4106, None, reg, 60 * dis)
+c.num(4111, only(x + y - 12, x - y - 2)[0]); c.num(4112, only(x - 2 * y, 3 * x + y - 21)[1]); c.choice(4113, 0, [sp.expand((x + y - 16) - (x - 4 * y - 1) - e) == 0 for e in (-3 * y - 15, 2 * x - 3 * y - 17, 5 * y - 17, 5 * y - 15)]); says(4114, 0 if sp.solve([x + 3 * y - 5, 2 * x + 6 * y - 7], [x, y]) == [] else None)
+sets(4201, pairs(y - x**2, y - x - 2), [{(-1, 1), (2, 4)}, {(1, -1), (4, 2)}, {(-1, 0), (2, 0)}, {(-1, 4), (2, 1)}])
+c.num(4202, max(pairs(y - x**2 + 3 * x, y - 2 * x + 4))[0]); sets(4203, pairs(x - y - 1, y - x**2 + 3 * x - 2), [{(1, 3), (3, 1)}, {(1, 0), (3, 2)}, {(1, 3)}, {(0, 1), (2, 3)}])
+c.num(4204, max(pairs(x + y - 11, x**2 + y**2 - 65))[0]); side = max(pairs(x + y - 14, x**2 + y**2 - 100)); says(4205, 2, 1); c.num(4205, 14, None, side[0], side[0] * side[1])
+says(4211, 2); c.num(4212, max(pairs(y - x**2, y - x - 6))[1]); c.num(4213, min(pairs(x + y - 9, x * y - 20))[0]); sets(4214, {(v, 5 - v) for v in (2, -1)}, [{(2, -1)}, {(2, 6), (-1, 3)}, {(3, 2), (6, -1)}, {(2, 3), (-1, 6)}])
+says(4301, nsol(-x**2 + 4 * x - 4)); says(4302, nsol(x**2 + x - 3 * x + 2)); c.num(4303, one(D(x**2 - 6 * x - k), k)); c.num(4304, one(D(x**2 - 8 * x + 10 - k), k))
+cut = [v for v in range(-9, 10) if nsol(x**2 + 4 * x - 2 * x - v) == 2]; c.choice(4305, 0, [cut == [v for v in range(-9, 10) if g(v)] for g in (lambda v: v < -1, lambda v: v > 1, lambda v: v == -1, lambda v: v > -1)])
+c.num(4306, max(real(D(x**2 - k * x + 4), k))); says(4311, 1); says(4312, nsol(x**2 - x - 5)); c.num(4313, one(D(x**2 + 2 * x - k), k)); c.choice(4314, 0, [nsol(x**2 + 3 - 2 * x - v) == 0 for v in (1, 2, 3, 5)])
+c.choice(4401, 0, [(m**2 + n, m - n) == (10, 2) for m, n in ((1, 9), (5, 3), (3, 1), (2, 6))]); says(4402, 3); c.ok("4402", pairs(x**2 + 3 * y - 19, x**2 - 3 * y - 13) == {(4, 1), (-4, 1)}); c.num(4403, max(pairs(y - x**2 + 4 * x, y + x**2 - 6))[0]); c.num(4404, len(pairs(x**2 + y**2 - 13, x**2 - y**2 - 5)))
+c.num(4405, 5 - 4, None, one(D(x**2 - 3 * x - 3 - k), k)); sets(4405, pairs(y - x**2 + 2 * x + 3, y - x - 1) - {(4, 5)}, [{(-1, 0)}, {(1, 2)}, {(0, -1)}, {(-1, 5)}], 1); c.choice(4405, 3, [(nsol(x**2 - 3 * x - 3 - 0) == 0), nsol(x**2 - 3 * x - 3 + 6) == 0 and nsol(x**2 - 3 * x - 3 + 5) == 2, nsol(x**2 - 3 * x - 3) == 0, False])
+big = only(x - y - 3, x**2 - y**2 - 51); says(4406, 1); c.num(4406, None, sum(big), big[0]); says(4411, 2); c.num(4412, max(pairs(x**2 + y - 30, x**2 - y - 20))[0]); c.num(4413, only(x + y - 8, x**2 - y**2 - 16)[0]); c.num(4414, max(pairs(y - x**2 - 1, y - 2 * x**2 + 8))[1])
+c.ok("examples 4", only(y - 2 * x + 1, 3 * x + 2 * y - 12) == (2, 3) and only(3 * x + 2 * y - 16, 5 * x - 4 * y - 12) == (4, 2) and pairs(2 * x + y - 7, y - x**2 + x - 1) == {(-3, 13), (2, 3)} and pairs(x + y - 17, x**2 + y**2 - 169) == {(5, 12), (12, 5)} and pairs(x**2 + y**2 - 20, x**2 + y**2 - 2 * x - 16) == {(2, 4), (2, -4)} and pairs(x**2 + y - 11, x**2 - y - 7) == {(3, 2), (-3, 2)} and pairs(y - x**2 + 2 * x, y + x**2 - 4) == {(2, 0), (-1, 3)} and pairs(y - x - 2, y - x**2 - 2) == {(1, 3), (0, 2)})
+
 c.done()

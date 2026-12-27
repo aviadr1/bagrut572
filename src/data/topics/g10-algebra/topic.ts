@@ -5,6 +5,6 @@ const topic: Topic = {
   title: 'אלגברה',
   blurb: 'פירוק, חזקות ושורשים, משוואות, מערכות, אי־שוויונות ושברים.',
   ready: false,
-  lessons: ['g10-algebra/01-factoring', 'g10-algebra/02-powers-and-roots', 'g10-algebra/03-equations'],
+  lessons: ['g10-algebra/01-factoring', 'g10-algebra/02-powers-and-roots', 'g10-algebra/03-equations', 'g10-algebra/04-systems'],
 };
 export default topic;
