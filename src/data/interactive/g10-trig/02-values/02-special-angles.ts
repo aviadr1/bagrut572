@@ -28,7 +28,7 @@ export default guided({
         { answer: r`\frac12`, others: [{ tex: r`\frac{\sqrt3}2`, say: r`מול הזווית הקטנה נמצא הניצב הקצר.` }, { tex: r`\frac1{\sqrt3}`, say: r`זה הטנגנס של $30^\circ$: קצר חלקי ארוך.` }] },
       ],
       help: { nudge: r`מול $60^\circ$ נמצא הגובה, ומול $30^\circ$ חצי הבסיס.`, explain: r`$CD=\sqrt3$. לכן $\sin60^\circ=\frac{\sqrt3}2$ ו־$\sin30^\circ=\frac12$.` },
-      done: r`משולש אחד נתן ערכים של שתי זוויות. אין צורך לשנן אותם.`,
+      done: r`ממשולש אחד קראנו ערכים של שתי זוויות. אם שוכחים אותם, מציירים אותו שוב.`,
     },
     {
       kind: 'match', title: 'ארבעה ערכים',
@@ -43,7 +43,7 @@ export default guided({
       done: r`$\frac{\sqrt2}2\approx0.71$ ו־$\frac{\sqrt3}2\approx0.87$. כדאי לזכור את הגודל שלהם כדי לבדוק תשובות.`,
     },
     {
-      kind: 'choice', title: 'מי של מי',
+      kind: 'choice', title: 'איזה ערך שייך לזווית',
       text: r`שכחתם אם $\sin30^\circ$ הוא $\frac12$ או $\frac{\sqrt3}2$. איזו בדיקה מכריעה, בלי מחשבון?`,
       options: [
         { text: r`הסינוס גדל עם הזווית, ולכן הקטן מבין השניים שייך ל־$30^\circ$`, ok: true, say: r`$\frac12\lt\frac{\sqrt3}2$, ולכן $\sin30^\circ=\frac12$.` },
@@ -51,7 +51,7 @@ export default guided({
         { text: r`$30$ הוא חצי מ־$60$, ולכן $\frac12$`, say: r`התוצאה נכונה במקרה. לפי אותו נימוק $\sin45^\circ$ היה חצי מ־$\sin90^\circ$, והוא לא.` },
       ],
       help: { nudge: r`דמיינו סולם ב־$30^\circ$ וב־$60^\circ$.`, explain: r`סולם ב־$30^\circ$ נמוך יותר מסולם ב־$60^\circ$, ולכן הסינוס שלו הוא המספר הקטן.` },
-      done: r`נימוק מהציור עדיף על כלל זיכרון: הוא לא מתהפך.`,
+      done: r`נימוק מהציור עדיף על כלל זיכרון, כי כלל שלמדנו בעל פה קל לזכור הפוך.`,
     },
     {
       kind: 'input', title: 'ערך מדויק',
