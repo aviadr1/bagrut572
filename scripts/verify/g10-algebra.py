@@ -103,4 +103,37 @@ equal(2411, 12 / S(6)); equal(2412, S(27) + S(3)); equal(2413, 4 * S(20)); equal
 for name, val, want in [("3.2*2", 6.4, 2 * 3.2), ("err 50", 50 * (3.2 - 10**.5), 1.89), ("perimeter", 5 * 5**.5 + 5, 16.18), ("rounded area", 4.24 * 2.83, 12.0), ("5r3", 5 * 3**.5, 8.66), ("sqrt337", 337**.5, 18.4), ("7r2+3", 7 * 2**.5 + 3, 12.90), ("r90", 90**.5, 9.49), ("r63", 63**.5, 7.94)]:
     c.close(name, val, want, 0.06)
 
+# ---------- 03-equations ----------
+nsol = lambda e: len(real(e))
+def sets(no, want, meaning, i=0):
+    """Options that are sets of solutions, in words: `meaning` lists them in order."""
+    c.choice(no, i, [set(m) == set(want) for m in meaning])
+one = lambda e, v=x: (lambda s_: (c.ok(str(e), len(s_) == 1), s_[0])[1])(real(e, v))
+c.num(3101, one(5 * (x - 2) - 3 * x - 4)); c.num(3102, one(x / 3 + x / 2 - 10)); c.num(3103, one((x + 1) / 2 - (x - 3) / 4 - 3)); says(3104, 2 if sp.expand(4 * (x - 1) + 2 - 4 * x + 2) == 0 else None)
+none = [v for v in range(-20, 21) if sp.solveset(v * x + 3 - 5 * x - 7, x) == sp.S.EmptySet]; c.num(3105, none[0]); c.ok("3105", len(none) == 1)
+c.num(3106, one(R(2 * 5 - 1, 3) - (5 - k) / 2 - 1, k))
+c.num(3111, one(7 * x - 4 - 3 * x - 12)); c.num(3112, one(x / 4 - 3)); says(3113, 0 if sp.solveset(3 * (x + 2) - 3 * x - 5, x) == sp.S.EmptySet else None); c.num(3114, one(-2 * (x - 3) - 10))
+c.num(3201, max(real((x - 4) * (x + 7)))); sets(3202, real(x**2 - 9 * x), [{9}, {3, -3}, {0}, {0, 9}]); sets(3203, real(3 * x**2 - 48), [{4}, {4, -4}, {16, -16}, {0, 16}]); c.num(3204, max(real(x**2 - 2 * x - 15)))
+c.num(3205, max(real((x - 2) * (x - 5) - 4))); c.num(3206, nsol(x**3 - 16 * x)); sets(3207, real((x - 3) ** 2 - 5 * (x - 3)), [{3, 8}, {8}, {3, -2}, {5}])
+sets(3211, real(x * (x - 6)), [{6}, {0, -6}, {0, 6}, {1, 6}]); c.num(3212, min(real(x**2 + x - 12))); c.num(3213, max(real(2 * x**2 - 14 * x))); says(3214, 1)
+D = lambda e: sp.discriminant(e, x)
+c.num(3301, D(2 * x**2 - x - 3)); c.num(3302, max(real(2 * x**2 - x - 3))); c.num(3303, max(real(3 * x**2 - 10 + x)))
+pm = lambda m, n: {m + n, m - n}
+sets(3304, real(x**2 - 4 * x + 1), [pm(4, S(3)), pm(2, S(3)), pm(2, S(12)), pm(-2, S(3))]); c.choice(3305, 0, [len(sp.factor_list(e)[1]) == 1 for e in (x**2 - 9, x**2 + 5 * x, x**2 - 7 * x + 12, x**2 + 3 * x - 2)])
+c.num(3306, sp.expand(2 * (x - 2) * (x + R(1, 2))).coeff(x)); c.num(3307, sp.expand((x - 7 - S(5)) * (x - 7 + S(5))).subs(x, 0))
+c.num(3311, 7); c.num(3312, D(x**2 + 3 * x - 4)); c.num(3313, min(real(2 * x**2 - 5 * x + 2))); sets(3314, real(x**2 - 6 * x + 7), [pm(3, S(2)), pm(6, S(2)), pm(3, S(8)), pm(-3, S(2))])
+says(3401, nsol(4 * x**2 - 12 * x + 9)); says(3402, nsol(x**2 + 2 * x + 5)); c.choice(3403, 0, [nsol(e) == 0 for e in (x**2 - 2 * x - 2, (x - 1) ** 2, -(x - 1) ** 2 - 1)])
+c.num(3404, [v for v in range(-50, 51) if nsol(x**2 + 6 * x + v) == 1][0]); c.num(3405, [v for v in range(1, 51) if nsol(x**2 + v * x + 16) == 1][0])
+two = [v for v in range(-9, 10) if nsol(x**2 - 4 * x + v) == 2]; c.choice(3406, 0, [two == [v for v in range(-9, 10) if g(v)] for g in (lambda v: v > 4, lambda v: v < 4, lambda v: v == 4, lambda v: True)])
+sets(3407, [v for v in range(-20, 21) if nsol(v * x**2 + 6 * x + 3) == 1], [{3}, {-3}, {0}, {0, 3}])
+says(3411, 0); says(3412, nsol(-(x - 2) ** 2 / 2)); says(3413, nsol(2 * x**2 - 3 * x + 4)); c.num(3414, [v for v in range(-50, 51) if nsol(x**2 - 10 * x + v) == 1][0])
+says(3501, 1); c.num(3502, max(real(x**4 - 10 * x**2 + 9))); c.num(3503, nsol(x**4 - 3 * x**2 - 4)); c.num(3504, max(real((x + 2) ** 2 - 5 * (x + 2) + 4))); c.num(3505, nsol(x**4 + 5 * x**2 + 4))
+q4 = real(sp.expand((x**2 - 3 * x) ** 2 - 2 * (x**2 - 3 * x) - 8)); c.num(3506, max(real(t**2 - 2 * t - 8, t)), None, max(q4), sum(q4)); says(3506, 2 if any((v**2 - 3 * v) == -2 for v in q4) else None, 1); c.ok("3506", len(q4) == 4)
+says(3511, 3); c.num(3512, max(real(x**4 - 13 * x**2 + 36))); c.num(3513, nsol(x**4 - x**2 - 12)); c.num(3514, nsol(x**4 - 16 * x**2))
+says(3601, 0); c.num(3602, next(w for w in range(1, 99) if w * (w + 5) == 84)); c.num(3603, next(w for w in range(1, 99) if w * (w + 1) == 156)); c.num(3604, max(w for w in range(1, 20) if w * (20 - w) == 96))
+inc = lambda j: (40 + 2 * j) * (100 - 4 * j); ups = [j for j in range(0, 26) if inc(j) == 4048]; c.num(3605, None, min(ups), 40 + 2 * min(ups)); equal(3605, inc(x)); says(3605, 1 if ups == [2, 3] else None, 3)
+wide = next(F(j, 100) for j in range(1, 999) if (8 + 2 * F(j, 100)) * (5 + 2 * F(j, 100)) == 88); equal(3606, 8 + 2 * x); c.num(3606, None, wide, 88 - 40)
+says(3611, 1); c.ok("3611", one(4 * x + 6 - 3 * (x + 6)) == 12); c.num(3612, next(w for w in range(1, 99) if w * (w + 4) == 45)); c.num(3613, next(w for w in range(2, 99, 2) if w * (w + 2) == 80)); c.num(3614, next(w for w in range(1, 99) if w * (2 * w + 1) == 21))
+c.ok("examples 3", real((x - 1) / 2 + x / 3 - 7) == [9] and set(real(2 * x**3 - 8 * x**2 - 10 * x)) == {0, 5, -1} and set(real(2 * x**2 - 5 * x - 3)) == {3, -R(1, 2)} and set(real(x**2 - 6 * x + 4)) == pm(3, S(5)) and set(real(x**4 - 7 * x**2 - 18)) == {3, -3} and set(real((x**2 - x) ** 2 - 8 * (x**2 - x) + 12)) == {2, -1, 3, -2} and max(real((6 + 2 * x) * (4 + 2 * x) - 48)) == 1 and set(real(x * (x + 1) - 72)) == {8, -9})
+
 c.done()
