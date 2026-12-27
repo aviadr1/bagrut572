@@ -43,7 +43,7 @@ export default guided({
         { text: r`לכן $\sphericalangle MAB=45^\circ$`, say: r`נובע מהשורה הקודמת. אבל כבר חישבנו שהזווית הזאת היא $32.01^\circ$.` },
       ],
       help: { nudge: 'לכל נימוק, שאלו: זו תכונה של מלבן או של מעוין?', explain: r`השורה השנייה. ב־$\triangle AMB$ זוויות הבסיס הן $32.01^\circ$, ולכן $\sphericalangle AMB\approx115.99^\circ$.` },
-      done: r`זוויות הבסיס $32.01^\circ$, ולכן $\sphericalangle AMB\approx180^\circ-2\cdot32.01^\circ=115.98^\circ$. החדה שלידה היא כ־$64.01^\circ$.`,
+      done: r`הזווית החדה בין האלכסונים משלימה אותה ל־$180^\circ$: בערך $64.01^\circ$.`,
     },
     {
       kind: 'choice', title: 'רבע מעוין',
@@ -77,7 +77,7 @@ export default guided({
       lines: [
         { text: r`האלכסונים מאונכים, ולכן $\sphericalangle AMB=90^\circ$`, why: 'בלי זווית ישרה אי אפשר להשתמש בסינוס.' },
         { text: r`$\sphericalangle MAB=\frac12\sphericalangle A$, כי האלכסון חוצה את הזווית`, why: 'צריך זווית ששייכת למשולש ישר הזווית.' },
-        { text: r`$BM=AB\cdot\sin\sphericalangle MAB$`, why: r`עכשיו יש יתר וזווית. $BM$ מול הזווית.` },
+        { text: r`$\begin{aligned}&BM\\&=AB\cdot\sin\sphericalangle MAB\end{aligned}$`, why: r`עכשיו יש יתר וזווית. $BM$ מול הזווית.` },
         { text: r`$BD=2\cdot BM$`, why: 'כפל בשתיים בא בסוף, אחרי שיש חצי אלכסון.' },
       ],
       help: { nudge: 'קודם הנימוק לזווית הישרה, אחר כך הזווית הקטנה, ורק אז אורכים.', explain: 'זווית ישרה, חצי זווית, חצי אלכסון, אלכסון.' },

@@ -4,7 +4,7 @@ const R = String.raw;
 const official = true as const;
 const formulas: FormulaGroup[] = [
   { id: 'g10-trig', title: 'טריגונומטריה: היחסים', topic: 'g10-trig', items: [
-    { title: 'סינוס במשולש ישר זווית', tex: R`\sin\alpha=\frac{\text{ניצב מול}}{\text{יתר}}`, official, link: 'g10-trig/01-ratios/01-why-fixed', note: 'תמיד בין $0$ ל־$1$, כי היתר היא הצלע הארוכה.', keys: 'sin יחס' },
+    { title: 'סינוס במשולש ישר זווית', tex: R`\sin\alpha=\frac{\text{ניצב מול}}{\text{יתר}}`, official, link: 'g10-trig/01-ratios/01-why-fixed', note: 'תמיד בין $0$ ל־$1$, כי היתר הוא הצלע הארוכה.', keys: 'sin יחס' },
     { title: 'קוסינוס במשולש ישר זווית', tex: R`\cos\alpha=\frac{\text{ניצב ליד}}{\text{יתר}}`, official, link: 'g10-trig/01-ratios/01-why-fixed', note: 'הניצב שליד הזווית הוא זה שנוגע בקודקוד שלה.', keys: 'cos יחס' },
     { title: 'טנגנס במשולש ישר זווית', tex: R`\tan\alpha=\frac{\text{ניצב מול}}{\text{ניצב ליד}}`, official, link: 'g10-trig/01-ratios/01-why-fixed', note: R`שני ניצבים, בלי היתר. גדול מ־$1$ כשהזווית גדולה מ־$45^\circ$.`, keys: 'tan tg יחס' },
     { title: 'מציאת זווית מתוך יחס', tex: R`\sin\alpha=k\ \Rightarrow\ \alpha=\sin^{-1}(k)`, link: 'g10-trig/01-ratios/03-find-an-angle', note: 'כך גם בקוסינוס ובטנגנס. המחשבון צריך להיות במצב מעלות, D או DEG.', keys: 'arcsin shift הפוכה' },

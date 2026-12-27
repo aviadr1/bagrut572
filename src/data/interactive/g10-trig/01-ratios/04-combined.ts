@@ -84,7 +84,7 @@ export default guided({
         { text: r`ב־$\triangle ACD$ יש צלע וזווית, ולכן מתחילים בו.`, why: 'קודם מוצאים משולש שאפשר לפתור.' },
         { text: r`$AC=3\tan65^\circ$`, why: r`$AC$ היא הצלע המשותפת, ומחשבים אותה במשולש הקטן.` },
         { text: r`ב־$\triangle ABC$: $\sin40^\circ=\frac{AC}{AB}$`, why: r`רק אחרי ש־$AC$ ידועה אפשר להשתמש במשולש הגדול.` },
-        { text: r`$AB=\frac{3\tan65^\circ}{\sin40^\circ}\approx10.01$`, why: 'העיגול בא רק בסוף.' },
+        { text: r`$\begin{aligned}&AB=\frac{3\tan65^\circ}{\sin40^\circ}\\&\approx10.01\end{aligned}$`, why: 'העיגול בא רק בסוף.' },
       ],
       help: { nudge: r`$AB$ נמצאת במשולש הגדול, אבל ידועה בו רק זווית.`, explain: r`משולש קטן, צלע משותפת, משולש גדול, עיגול.` },
       done: r`הביטוי $3\tan65^\circ$ עבר כמו שהוא לשורה האחרונה, בלי עיגול בדרך.`,

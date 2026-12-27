@@ -64,7 +64,7 @@ export default guided({
       text: r`במשולש ישר זווית $\sphericalangle A=30^\circ$ ו־$CH$ הוא הגובה ליתר $AB$. הוכיחו: $AB=4\cdot HB$. סדרו.`,
       figure: pic({ alt: 'משולש ישר זווית ABC, הזווית הישרה ב־C, זווית A 30 מעלות, הגובה CH ליתר', pts: { A: [0, 0], B: [4, 0], H: [3, 0], C: [3, q3] }, of: ['ABC'], dash: ['CH'], right: ['ACB', 'AHC'], a: { BAC: '30°' } }),
       lines: [
-        { text: r`נסמן $HB=a$. $\ \sphericalangle B=90^\circ-30^\circ=60^\circ$`, why: 'קודם סימון, וזווית ששייכת למשולש הקטן.' },
+        { text: r`נסמן $HB=a$. $\begin{aligned}&\sphericalangle B=90^\circ-30^\circ\\&=60^\circ\end{aligned}$`, why: 'קודם סימון, וזווית ששייכת למשולש הקטן.' },
         { text: r`ב־$\triangle CHB$: $\sphericalangle HCB=30^\circ$`, why: r`משלימים ל־$90^\circ$ במשולש הקטן.` },
         { text: r`$CB=2a$, כי $HB$ מול $30^\circ$`, why: r`אחרי שיודעים את הזווית, אפשר לקשר בין הניצב ליתר.` },
         { text: r`ב־$\triangle ABC$: $AB=2\cdot CB$, כי $CB$ מול $30^\circ$`, why: r`אותו נימוק, במשולש הגדול.` },

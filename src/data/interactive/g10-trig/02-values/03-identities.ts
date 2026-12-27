@@ -22,7 +22,7 @@ export default guided({
       text: r`הוכיחו ש־$\sin^2\alpha+\cos^2\alpha=1$. סדרו את השורות.`, figure: abc,
       lines: [
         { text: r`$\sin\alpha=\frac ac$, $\ \cos\alpha=\frac bc$`, why: 'מתחילים ממה שהיחסים אומרים במשולש.' },
-        { text: r`$\sin^2\alpha+\cos^2\alpha=\frac{a^2}{c^2}+\frac{b^2}{c^2}$`, why: 'מעלים כל שבר בריבוע ומחברים.' },
+        { text: r`$\begin{aligned}&\sin^2\alpha+\cos^2\alpha\\&=\frac{a^2}{c^2}+\frac{b^2}{c^2}\end{aligned}$`, why: 'מעלים כל שבר בריבוע ומחברים.' },
         { text: r`$=\frac{a^2+b^2}{c^2}$`, why: 'המכנה משותף, ולכן מחברים את המונים.' },
         { text: r`$=\frac{c^2}{c^2}=1$`, why: r`כאן נכנס פיתגורס: $a^2+b^2=c^2$.` },
       ],
