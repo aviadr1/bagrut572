@@ -42,7 +42,7 @@ export default guided({
       done: r`מי שמחלק ב־$x$ בתחילת הדרך מאבד את $x=0$.`,
     },
     {
-      kind: 'input', title: 'חזקה מוסתרת', text: r`פתרו $(x+2)^3=-1$.`, before: 'x=', answer: { kind: 'number', value: -3, display: '-3' },
+      kind: 'input', title: 'משוואה עם סוגריים בחזקה', text: r`פתרו $(x+2)^3=-1$.`, before: 'x=', answer: { kind: 'number', value: -3, display: '-3' },
       wrong: [{ value: -1, say: r`$-1$ הוא הערך של הסוגריים: $x+2=-1$. עכשיו מצאו את $x$.` }, { value: 1, say: r`$3^3=27$.` }, { value: 3, say: r`$5^3=125$. בדקו את הסימן.` }],
       help: { nudge: r`איזה מספר בחזקה שלישית נותן $-1$?`, sub: { ask: r`$x+2=-1$. מהו $x$?`, options: [{ text: r`$-3$`, ok: true, say: r`$-3+2=-1$.` }, { text: r`$1$`, say: r`$1+2=3$.` }] }, explain: r`$x+2=-1$, ולכן $x=-3$.` },
       done: 'במעריך אי־זוגי יש רק אפשרות אחת לסוגריים.',
