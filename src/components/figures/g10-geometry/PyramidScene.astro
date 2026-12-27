@@ -1,0 +1,31 @@
+---
+/** The great pyramid from the side, 0.9 px to a metre: 230 m wide, 146.7 m high, the tip of the shadow 115 + 105 = 220 m from the middle. The stick is drawn larger, with the same sun: 2 m high, shadow 3 m. */
+import Scene from '../Scene.astro';
+import Person from '../Person.astro';
+interface Props { step: 'scene' | 'climb' | 'stick' | 'shadow' | 'rays'; caption?: string }
+const { step, caption } = Astro.props;
+const y0 = 200, L = 20, M = 123.5, R = 227, top = 68, tip = 321.5;
+const alt = {
+  scene: 'פירמידה גדולה במדבר, ולידה אדם קטן. מהקצה העליון יורד קו מקווקו אל אמצע הבסיס, ולידו סימן שאלה',
+  climb: 'אותה פירמידה. סרט מדידה מונח על הדופן המשופעת מהקצה אל הקרקע, 186 מטרים. הגובה עצמו נמצא בתוך האבן',
+  stick: 'אותה פירמידה. בצד תקוע בחול מקל שגובהו 2, והצל שלו באורך 3',
+  shadow: 'אותה פירמידה והצל שלה על החול. מאמצע הבסיס עד קצה הפירמידה 115 מטרים, ומשם עד קצה הצל עוד 105',
+  rays: 'אותה פירמידה בשמש, והצל שלה על החול. מאמצע הבסיס עד קצה הצל 115 ועוד 105 מטרים. ליד קצה הצל מקל שגובהו 2 וצלו 3',
+}[step];
+---
+<Scene box="4 2 392 246" {alt} {caption}>
+  {(step === 'shadow' || step === 'rays') && <g><path class="shade" d={`M${R} ${y0}H${tip}V${y0 + 6}H${R - 8}Z`} /></g>}
+  {(step === 'stick' || step === 'rays') && <path class="shade" d={`M341 ${y0}h39v6h-39z`} />}
+  <path class="ground" d={`M8 ${y0}H392`} />
+  <path class="top" d={`M${L} ${y0}L${M} ${top}L${R} ${y0}Z`} />
+  <circle class="sun" cx="48" cy="18" r="12" />
+  <path class="ask" d={`M${M} ${top + 3}V${y0}`} /><text x={M - 18} y="160" class="big">?</text>
+  {step === 'scene' && <Person x={262} y={y0} h={22} />}
+  {step === 'climb' && <g><path class="tape" d={`M${M + 3} ${top - 3}L${R + 3} ${y0 - 2}`} /><Person x={M} y={top} h={24} arms={[[-6, -9], [8, -6]]} /><text x="206" y="124" class="t">186</text></g>}
+  {step === 'rays' && <path class="way dash" d={`M${M} ${top}L${tip} ${y0}M341 174L380 ${y0}`} />}
+  {(step === 'stick' || step === 'rays') && <g><path class="key" d={`M341 ${y0}V174`} /><text x="329" y="184" class="m">2</text><text x="361" y="224">3</text><text x="346" y="162" class="he">מקל</text></g>}
+  {(step === 'shadow' || step === 'rays') && <g>
+    <path class="line" d={`M${M} 212V222M${R} 212V222M${tip} 212V222M${M} 217H${tip}`} />
+    <text x="175" y="238">115</text><text x="274" y="238">105</text></g>}
+</Scene>
+<style>.shade { fill: var(--plot-label); fill-opacity: .4; }</style>
