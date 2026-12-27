@@ -1,7 +1,7 @@
 import type { FormulaGroup } from '../../formulas';
 const r = String.raw;
 
-/** `official`: the rule is in the Ministry's 4-unit formula sheet, according to docs/grade10-plan.md. */
+/** `official`: the rule is in the Ministry's 4-unit formula sheet. Compared with the sheet itself in December 2026: power, product and composite are there, sum and constant multiple are not. */
 const formulas: FormulaGroup[] = [{
   id: 'g10-derivative', title: 'נגזרת ופולינומים', topic: 'g10-derivative', items: [
     { title: 'קצב שינוי ממוצע', tex: r`\frac{f(b)-f(a)}{b-a}`, note: r`השיפוע של הישר בין שתי נקודות על הגרף.`, link: 'g10-derivative/01-rate-of-change/01-steady-or-changing', keys: 'מיתר שיפוע' },
