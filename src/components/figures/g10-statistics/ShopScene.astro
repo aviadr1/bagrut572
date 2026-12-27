@@ -1,0 +1,21 @@
+---
+/** A poster in the window of a computer shop. The same two numbers, 52 and 56, on an axis from 50 and on an axis from 0. */
+import SceneBox from '../scene/SceneBox.astro';
+interface Props { step: 'scene' | 'axis' | 'zero'; caption?: string }
+const { step, caption } = Astro.props;
+const [from, to, tick] = step === 'zero' ? [0, 60, 20] : [50, 56, 2];
+const Y = (v: number) => 204 - ((v - from) / (to - from)) * 100;
+const alt = {
+  scene: 'חזית של חנות מחשבים. בחלון שלט: פברואר מטורף, ושתי עמודות. העמודה של פברואר גבוהה פי שלושה מזו של ינואר',
+  axis: 'אותו שלט עם המספרים שבצד. הציר מתחיל ב־50. ינואר מגיע ל־52 ופברואר ל־56',
+  zero: 'אותו שלט כשהציר מתחיל ב־0. ינואר 52 ופברואר 56, כמעט אותו גובה',
+}[step];
+---
+<SceneBox box="0 14 400 244" alt={alt} caption={caption}>
+  <rect class="s2" x="16" y="40" width="368" height="212" /><path class="c3" d="M8 40L20 20H380L392 40Z" />
+  <rect class="wood" x="304" y="124" width="60" height="128" /><circle class="dot" cx="313" cy="190" r="3" /><text x="334" y="96" class="he no">מחשבים</text>
+  <rect class="pg" x="30" y="56" width="256" height="178" /><text x="165" y="78" class="he no" style="font-weight:700">פברואר מטורף</text>
+  {step !== 'scene' && Array.from({ length: (to - from) / tick + 1 }, (_, i) => from + i * tick).map((v) => <g><path class="ln dash" style="stroke-width:1" d={`M70 ${Y(v)}H274`} /><text x="50" y={Y(v) + 5} class="t2">{v}</text></g>)}
+  {[52, 56].map((v, i) => <g><rect class={i ? 'c2' : 'c1'} x={96 + 96 * i} y={Y(v)} width="56" height={204 - Y(v)} /><text x={124 + 96 * i} y="224" class="he no">{i ? 'פברואר' : 'ינואר'}</text></g>)}
+  <path class="ln" d="M70 204H274" />
+</SceneBox>
