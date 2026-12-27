@@ -79,7 +79,7 @@ def formulas(path):
 def chains(tex):
     """The equalities inside a formula: [[a, b, c], ...]."""
     tex = re.sub(r"\\begin\{aligned\}|\\end\{aligned\}", "", tex)
-    tex = re.sub(r"\\text\{[^}]*\}", " \x00 ", tex)
+    tex = re.sub(r"\\text\{[^}]*\}", " \x00 ", tex).replace(r"\\[6pt]", r"\\")
     row, out = "", []
     for line in tex.split(r"\\"):
         line = line.strip()
