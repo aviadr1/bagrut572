@@ -92,7 +92,7 @@ export default [
   {
     id: 'sequences-10', topic, lesson: 'sequences/02-finite-sum', unit: 'sequences/02-finite-sum/02-number-of-terms', level: 2, title: 'כמה איברים?',
     parts: [
-      { prompt: r`בסדרה הנדסית $a_1 = 4$, $q=3$ ו־$S_n = 4372$. מצאו את $n$.`, answer: num(7), hints: [r`בודדו את $3^n$.`], solution: [r`$\dfrac{4(3^n-1)}{2} = 4372 \Rightarrow 3^n-1 = 2186$.`, r`$3^n = 2187 = 3^7$, ולכן $n=7$.`] },
+      { prompt: r`בסדרה הנדסית $a_1 = 4$, $q=3$ ו־$S_n = 4372$. מצאו את $n$.`, answer: num(7), hints: [r`בודדו את $3^n$.`], solution: [r`$S_n = \dfrac{4(3^n-1)}{3-1} = 4372 \Rightarrow 3^n-1 = 2186$.`, r`$3^n = 2187 = 3^7$, ולכן $n=7$.`] },
       { prompt: r`כמה איברים לפחות צריך לחבר כדי שהסכום יהיה גדול מ־$100{,}000$?`, answer: num(10), hints: [r`$2(3^n-1) > 100{,}000$.`, r`$3^9 = 19683$ ו־$3^{10} = 59049$.`], solution: [r`$2(3^n-1)>100000 \Rightarrow 3^n > 50001$.`, r`$3^9 = 19683$ קטן מדי, $3^{10} = 59049$ מספיק. לכן $n=10$.`] },
     ],
   },
@@ -192,7 +192,7 @@ export default [
     id: 'sequences-22', topic, lesson: 'sequences/04-recursion-and-subsequences', unit: 'sequences/04-recursion-and-subsequences/03-recursion', level: 3, title: 'למצוא את הקבוע לבד',
     stem: r`סדרה מוגדרת על ידי $a_1 = 10$, $a_{n+1} = \dfrac{a_n}{2}+3$.`,
     parts: [
-      { prompt: r`מצאו את הקבוע $c$ שעבורו $b_n = a_n+c$ היא סדרה הנדסית.`, answer: num(-6), hints: [r`דרשו $b_{n+1} = \frac12b_n$.`, r`$\frac{a_n}{2}+3+c = \frac{a_n}{2}+\frac c2$.`], solution: [r`$b_{n+1} = \dfrac{a_n}{2}+3+c$, ורוצים $\dfrac12(a_n+c)$.`, r`$3+c = \dfrac c2 \Rightarrow c=-6$. ואכן $6$ היא נקודת השבת: $\frac62+3 = 6$.`] },
+      { prompt: r`מצאו את הקבוע $c$ שעבורו $b_n = a_n+c$ היא סדרה הנדסית.`, answer: num(-6), hints: [r`דרשו $b_{n+1} = \frac12b_n$.`, r`$\frac{a_n}{2}+3+c = \frac{a_n}{2}+\frac c2$.`], solution: [r`$b_{n+1} = \dfrac{a_n}{2}+3+c$, ורוצים $\dfrac12(a_n+c)$.`, r`$3+c = \dfrac c2 \Rightarrow c=-6$. ואכן $6$ הוא המספר שהכלל לא משנה: $\frac62+3 = 6$.`] },
       { prompt: r`לאיזה מספר מתקרבים איברי הסדרה כאשר $n$ גדל?`, answer: num(6), hints: [r`מה קורה ל־$b_n$ כאשר $q=\frac12$?`], solution: [r`$b_1 = 4$ ו־$b_n = 4\cdot\left(\frac12\right)^{n-1}\to0$.`, r`$a_n = 6+b_n \to 6$.`] },
       { prompt: r`מהו האיבר הראשון בסדרה שקטן מ־$6.01$? כתבו את מקומו.`, answer: num(10), hints: [r`פתרו $4\cdot\left(\frac12\right)^{n-1}<0.01$.`], solution: [r`$\left(\frac12\right)^{n-1} < \dfrac1{400} \Rightarrow 2^{n-1}>400$.`, r`$2^8=256$, $2^9=512$, ולכן $n-1 = 9$ ו־$n=10$.`] },
     ],
