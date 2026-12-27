@@ -157,4 +157,32 @@ c.num(4405, 5 - 4, None, one(D(x**2 - 3 * x - 3 - k), k)); sets(4405, pairs(y - 
 big = only(x - y - 3, x**2 - y**2 - 51); says(4406, 1); c.num(4406, None, sum(big), big[0]); says(4411, 2); c.num(4412, max(pairs(x**2 + y - 30, x**2 - y - 20))[0]); c.num(4413, only(x + y - 8, x**2 - y**2 - 16)[0]); c.num(4414, max(pairs(y - x**2 - 1, y - 2 * x**2 + 8))[1])
 c.ok("examples 4", only(y - 2 * x + 1, 3 * x + 2 * y - 12) == (2, 3) and only(3 * x + 2 * y - 16, 5 * x - 4 * y - 12) == (4, 2) and pairs(2 * x + y - 7, y - x**2 + x - 1) == {(-3, 13), (2, 3)} and pairs(x + y - 17, x**2 + y**2 - 169) == {(5, 12), (12, 5)} and pairs(x**2 + y**2 - 20, x**2 + y**2 - 2 * x - 16) == {(2, 4), (2, -4)} and pairs(x**2 + y - 11, x**2 - y - 7) == {(3, 2), (-3, 2)} and pairs(y - x**2 + 2 * x, y + x**2 - 4) == {(2, 0), (-1, 3)} and pairs(y - x - 2, y - x**2 - 2) == {(1, 3), (0, 2)})
 
+# ---------- 05-inequalities ----------
+# Every option is a true/false test; it is right when it agrees with the question on a fine grid (steps of 1/60, so thirds and quarters are on it).
+GRID = [F(j, 60) for j in range(-1500, 1501)]
+def where(no, want, meanings, i=0):
+    truth = [bool(want(v)) for v in GRID]
+    c.choice(no, i, [[bool(m(v)) for v in GRID] == truth for m in meanings])
+ints = lambda want: [v for v in range(-99, 100) if want(v)]
+btw = lambda m, n: (lambda v: m < v < n)
+out = lambda m, n: (lambda v: v < m or v > n)
+never, always = (lambda v: False), (lambda v: True)
+where(5101, lambda v: 4 * v + 5 < 25, [lambda v: v < 5, lambda v: v > 5, lambda v: v < 20, lambda v: v < F(15, 2)]); where(5102, lambda v: -3 * v + 4 <= 10, [lambda v: v <= -2, lambda v: v >= -2, lambda v: v > -2])
+c.num(5103, min(ints(lambda v: 2 * (v - 3) > 5 - v))); where(5104, lambda v: -5 <= 1 - 2 * v < 7, [lambda v: 3 <= v < -3, lambda v: -3 <= v < 3, lambda v: -6 <= v < 6, lambda v: -3 < v <= 3])
+says(5105, 2); c.num(5105, None, next(v for v in range(99) if 140 * v - 80 >= 900), next(v for v in range(99) if 150 * v - 80 >= 900)); c.num(5106, next(q for q in range(-20, 20) if all((q * v < 12) == (v > -4) for v in GRID)))
+says(5111, 2); where(5112, lambda v: v >= 2, [lambda v: v > 2, lambda v: v >= 2, lambda v: v <= 2, lambda v: v < 2]); where(5113, lambda v: v + 9 > 4 * v, [lambda v: v < 3, lambda v: v > 3, lambda v: v < -3, lambda v: v > -3]); c.num(5114, len(ints(lambda v: -2 < v <= 3)))
+where(5201, lambda v: v * v - 2 * v - 3 < 0, [out(-1, 3), lambda v: v < 0, btw(-1, 3), btw(-4, 0)]); where(5202, lambda v: v * v - 7 * v + 10 > 0, [btw(2, 5), out(2, 5), lambda v: v > 5, out(-5, -2)]); c.num(5203, len(ints(lambda v: v * v < 3 * v + 4)))
+where(5204, lambda v: -v * v + 2 * v + 8 >= 0, [lambda v: -2 <= v <= 4, lambda v: v <= -2 or v >= 4, lambda v: -4 <= v <= 2, btw(-2, 4)]); where(5205, lambda v: v * v + v + 3 < 0, [always, btw(-3, -1), lambda v: v < -3, never]); c.num(5206, sp.expand((x + 3) * (x - 5)).subs(x, 0))
+good = [q for q in range(-30, 31) if all(v * v - 6 * v + q > 0 for v in GRID)]; c.choice(5207, 0, [good == [q for q in range(-30, 31) if g(q)] for g in (lambda q: q < 9, lambda q: q > 9, lambda q: q > 0, lambda q: q == 9)])
+where(5211, lambda v: (v - 1) * (v - 6) < 0, [lambda v: v < 1, lambda v: v > 6, btw(1, 6), out(1, 6)]); where(5212, lambda v: v * v > 25, [lambda v: v > 5, never, btw(-5, 5), out(-5, 5)]); c.num(5213, max(ints(lambda v: v * v - 3 * v < 0))); where(5214, lambda v: (v - 4) ** 2 <= 0, [never, lambda v: v == 4, always, lambda v: v <= 4])
+where(5301, lambda v: 2 * v - 1 > v / 2 + 2, [lambda v: v > 2, lambda v: v < 2, lambda v: v > 3, never]); where(5302, lambda v: v * v < 2 - v, [out(-2, 1), btw(-2, 1), btw(-1, 2), btw(1, 4)]); where(5303, lambda v: v * v - 3 * v > v + 5, [btw(-1, 5), lambda v: v > 5, out(-1, 5), out(-5, 1)])
+where(5304, lambda v: v * v - 1 > 0 and 3 - v > 0, [lambda v: v > 1, btw(1, 3), lambda v: v < 3, lambda v: v < -1 or 1 < v < 3]); c.num(5305, one(30 + 2 * x - 50 - x), None, abs(30 + 70 - 50 - 35)); where(5305, lambda v: 30 + 2 * v < 50 + v, [lambda v: v < 20, lambda v: v > 20, lambda v: v < 70 if v < 20 else True, always], 1)
+says(5311, 1); where(5312, lambda v: 3 * v - 2 < v + 8, [lambda v: v > 5, lambda v: v < 13, lambda v: v < 3, lambda v: v < 5]); where(5313, lambda v: -v * v + 2 * v + 3 > v + 1, [btw(-1, 2), out(-1, 2), btw(0, 3), btw(-2, 1)]); c.num(5314, len(ints(lambda v: v * v - 2 < v + 4)))
+where(5401, out(-1, 3), [never, btw(-1, 3), out(-1, 3), never]); where(5402, lambda v: v + 3 > 1 and 2 * v <= 10, [lambda v: v > -2, lambda v: -2 < v <= 5, lambda v: v < -2 or v >= 5, lambda v: -2 <= v < 5]); where(5403, lambda v: -v * v + 5 * v - 4 >= 0, [lambda v: v <= 1 or v >= 4, btw(1, 4), lambda v: -4 <= v <= -1, lambda v: 1 <= v <= 4]); c.num(5404, len(ints(lambda v: v * v - 16 <= 0 and 3 - v < 2)))
+f5, g5 = (lambda v: v * v - 6 * v + 5), (lambda v: 5 - v); sets(5405, real(f5(x) - g5(x)), [{0, 5}, {1, 5}, {0, -5}, {5}]); where(5405, lambda v: f5(v) < g5(v), [btw(1, 5), out(0, 5), btw(0, 5)], 1); where(5405, lambda v: f5(v) < 0, [btw(0, 5), btw(1, 5), out(1, 5)], 2); where(5405, lambda v: 0 < f5(v) < g5(v), [btw(1, 5), lambda v: v < 1, lambda v: v > 5, btw(0, 1)], 3)
+says(5406, 1); where(5406, lambda v: v * (12 - v) >= 32, [lambda v: v <= 4 or v >= 8, btw(0, 12), lambda v: 4 <= v <= 8], 1); where(5406, lambda v: v * (12 - v) >= 32 and v > 12 - v, [lambda v: 6 < v <= 8, lambda v: 4 <= v < 6, lambda v: v > 6, lambda v: 8 <= v < 12], 2)
+where(5411, lambda v: v > 3 and v > 7, [lambda v: v > 3, lambda v: v > 7, btw(3, 7), never]); where(5412, lambda v: v > 3 or v > 7, [lambda v: v > 3, lambda v: v > 7, btw(3, 7), always]); where(5413, never, [btw(-2, 5), out(-2, 5), lambda v: 5 > v > -2, lambda v: -2 > v > 5]); c.num(5414, ints(lambda v: v * v - 4 * v < 0 and v > 2)[0])
+same_ = lambda p, q: all(bool(p(v)) == bool(q(v)) for v in GRID)
+c.ok("examples 5", same_(lambda v: 7 - 3 * v < 19, lambda v: v > -4) and same_(lambda v: 5 - 2 * v >= v - 7, lambda v: v <= 4) and same_(lambda v: -1 < 2 * v + 3 <= 9, lambda v: -2 < v <= 3) and same_(lambda v: v * v <= 2 * v + 8, lambda v: -2 <= v <= 4) and same_(lambda v: -v * v + 5 * v - 4 > 0, btw(1, 4)) and same_(lambda v: v * v - v - 2 > v + 1, out(-1, 3)) and same_(lambda v: v * v - v - 2 > 0 and v + 1 > 0, lambda v: v > 2) and same_(lambda v: 2 * v - 1 > 3 and v * v - 6 * v < 0, btw(2, 6)) and same_(lambda v: v * v - 5 * v + 4 >= 0, lambda v: v <= 1 or v >= 4) and same_(lambda v: 0 < v * v - 4 < 3 * v, btw(2, 4)))
+
 c.done()
