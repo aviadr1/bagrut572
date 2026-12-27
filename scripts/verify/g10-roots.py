@@ -292,4 +292,7 @@ C.ok('04 g3', ext(x * sqrt(x + 3), ge(-3)) == [(-3, 0, 'max', 'end'), (-2, -2, '
 f = 2 * sqrt(x) - x / 2; C.ok('04 g4', ext(f, ge(0)) == [(0, 0, 'min', 'end'), (4, 2, 'max', 'in')] and d(f, R(1, 100)) == R(19, 2) and d(f, R(1, 10000)) == R(199, 2) and flat(x - 2 * sqrt(x)) == [1] and flat(x + 2 * sqrt(x)) == [] and flat(x * sqrt(x + 9)) == [-6] and rt(3 / sqrt(x - 2) - 1) == [11])
 C.ok('04 idea', ext(x - 4 * sqrt(x) + 4, Interval(0, 9)) == [(0, 4, 'max', 'end'), (4, 0, 'min', 'in'), (9, 1, 'max', 'end')] and ext(x - 6 * sqrt(x) + 9, Interval(0, 16)) == [(0, 9, 'max', 'end'), (9, 0, 'min', 'in'), (16, 1, 'max', 'end')] and dom(x**2 - 8 * x + 12) == Union(le(2), ge(6)))
 
+# ============ triage and summary page ============
+C.ok('triage', best(sqrt(x**2 - 4 * x + 13), S.Reals)[1] == 3 and rt(x + sqrt(x - 2), 8) == [6] and rt(x - 7 * sqrt(x) + 10) == [4, 25] and rt(d(sqrt(x + 5)), R(1, 4)) == [-1] and dom(6 * x - x**2) == Interval(0, 6) and flat(x - 2 * sqrt(x - 1)) == [2] and best(4 * sqrt(x) - x, ge(0))[0] == 4)
+
 C.done()

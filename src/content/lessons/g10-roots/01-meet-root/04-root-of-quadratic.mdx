@@ -12,6 +12,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
+import RootLab from '~/components/sims/g10-roots/RootLab';
 
 הנה פרבולה: $f(x)=6x-x^2$. עוברים נקודה נקודה, ומוציאים שורש **מהגובה**. איך ייראה הגרף החדש?
 
@@ -46,12 +47,16 @@ import Mistake from '~/components/lesson/Mistake.astro';
 הכול תלוי במקום של הקודקוד ביחס לציר. קחו פרבולה פתוחה כלפי מעלה, והורידו אותה לאט.
 
 <FnPlot alt="שלושה גרפים של שורש מפרבולה: עקומה שלמה מעל הציר עם מינימום בגובה 2, ושני ענפים נפרדים שמתחילים במינוס 2 וב־2" x={[-5.5, 5.5]} y={[-1, 6]} height={300}
-  curves={[{ f: (x) => Math.sqrt(x * x + 4), color: 1, label: '√(x²+4)', at: -1.4, dx: -30, dy: -14 }, { f: (x) => Math.sqrt(x * x - 4), from: 2, color: 3 }, { f: (x) => Math.sqrt(x * x - 4), to: -2, color: 3, label: '√(x²−4)', at: -3.2, dx: 14, dy: 16 }]}
+  curves={[{ f: (x) => Math.sqrt(x * x + 4), color: 1, label: '√(x²+4)', at: -1.4, dx: -30, dy: -14 }, { f: (x) => Math.sqrt(x * x - 4), from: 2, color: 3 }, { f: (x) => Math.sqrt(x * x - 4), to: -2, color: 3, label: '√(x²−4)', at: -3.2, dx: -34, dy: 22 }]}
   points={[{ x: 0, y: 2, color: 1 }, { x: -2, y: 0, color: 3 }, { x: 2, y: 0, color: 3 }]}>
 קודקוד מעל הציר: עקומה אחת. קודקוד מתחת לציר: שני ענפים.
 </FnPlot>
 
 ב־$\sqrt{x^2+4}$ הקודקוד בגובה $4$, ולכן יש מינימום בגובה $2$. ב־$\sqrt{x^2-4}$ הקודקוד בגובה $-4$. הוא נמחק, ואיתו כל מה שבין $-2$ ל־$2$.
+
+בסימולציה גררו את קודקוד הפרבולה והחליפו את הכיוון שלה. לפני כל תזוזה נסו לומר מה יהיה התחום.
+
+<RootLab client:visible />
 
 <Steps>
 1. נקודות האפס של $f$ והקודקוד שלה.
@@ -77,7 +82,7 @@ $g(x)=\sqrt{x^2-2x-3}$. האם יש לה מינימום ב־$x=1$?
 <Reveal title="פתרון">
 $x=1$ הוא הקודקוד של הפרבולה, אבל $1-2-3=-4$. אין שם נקודה, ולכן אין שם מינימום.
 
-$x^2-2x-3=(x-3)(x+1)$, ולכן התחום הוא $x\le-1$ או $x\ge3$. בענף השמאלי הפרבולה יורדת, ולכן גם $g$ יורדת עד $(-1,0)$. בענף הימני היא עולה מ־$(3,0)$. שתי נקודות הקצה הן המינימום.
+נקודות האפס של הפרבולה הן $-1$ ו־$3$, ולכן התחום הוא $x\le-1$ או $x\ge3$. בענף השמאלי הפרבולה יורדת, ולכן גם $g$ יורדת עד $(-1,0)$. בענף הימני היא עולה מ־$(3,0)$. שתי נקודות הקצה הן המינימום.
 </Reveal>
 </Example>
 

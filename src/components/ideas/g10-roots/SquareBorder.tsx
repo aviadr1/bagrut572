@@ -16,7 +16,7 @@ export default function SquareBorder() {
       stage={<>
         <Guess ask="ריבוע $10\times10$ גדל משטח $100$ לשטח $101$. בכמה גדלה הצלע?" options={[['one', '$1$'], ['tenth', '$0.1$'], ['twentieth', 'בערך $0.05$']]} value={guess} onChange={setGuess} />
         <Plot x={[-0.6, 11.4]} y={[-0.6, 11.4]} aspect={0.9} axes={false} grid={false} label={`ריבוע שצלעו ${s}, ומסביבו פס בעובי ${f3(d)} ששטחו יחידה אחת`}>
-          <Poly pts={box(0, 0, w, w)} stroke={C.b} fill={C.b} opacity={0.75} /><Poly pts={box(0, 0, s, s)} stroke={C.a} fill="var(--surface)" />
+          <Poly close pts={box(0, 0, w, w)} stroke={C.b} fill={C.b} opacity={0.75} /><Poly close pts={box(0, 0, s, s)} stroke={C.a} fill="var(--surface)" />
           <Label at={p(s / 2, s / 2)} text={String(s * s)} dx={0} dy={5} fill={C.a} />
         </Plot></>}>
       <Controls><Slider label="הצלע" value={s} min={1} max={10} onChange={go} /></Controls>
