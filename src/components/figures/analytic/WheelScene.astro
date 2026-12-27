@@ -1,0 +1,32 @@
+---
+/** A piece of a wheel. 2 px to a centimetre. Radius 50: a string of 80 between the ends, and 20 from its middle to the rim. */
+import SceneBox from '../scene/SceneBox.astro';
+import { arrow } from '../scene/kit';
+interface Props { step: 'scene' | 'guess' | 'string' | 'centre' | 'wheel'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'שבר מקושת של חישוק עץ בתוך אדמה',
+  guess: 'אותו שבר. שני עיגולים מקווקווים בגדלים שונים, ושניהם נראים מתאימים',
+  string: 'אותו שבר. חוט של 80 סנטימטר בין שני הקצוות, ומאמצע החוט 20 סנטימטר עד השפה',
+  centre: 'אותו שבר. מתחתיו המרכז. משולש ישר זווית: 40, R ו־R פחות 20',
+  wheel: 'הגלגל השלם עומד על הדרך. החישוק שיורד מהמרכז אל הדרך מאונך לה',
+}[step];
+const O = [200, 150], piece = 'M120 90A100 100 0 0 1 280 90L267.2 99.6A84 84 0 0 0 132.8 99.6Z';
+const spokes = Array.from({ length: 8 }, (_, i) => i * Math.PI / 4).map((a) => `M200 150L${(200 + 86 * Math.sin(a)).toFixed(1)} ${(150 + 86 * Math.cos(a)).toFixed(1)}`).join('');
+---
+<SceneBox box="0 20 400 248" alt={alt} caption={caption}>
+  <rect class="soil" x="0" y={step === 'wheel' ? 250 : 20} width="400" height="250" />
+  {step === 'guess' && <g><circle class="l4 dash" cx="200" cy="132" r="82" /><circle class="l1 dash" cx="200" cy="164" r="114" /></g>}
+  {step === 'wheel' && <g><path class="rim" fill-rule="evenodd" d="M100 150A100 100 0 1 1 300 150A100 100 0 1 1 100 150ZM116 150A84 84 0 1 0 284 150A84 84 0 1 0 116 150Z" /><path class="spoke" d={spokes} /><path class="l4" d="M200 150V250" /><path class="l2" d="M20 250H380" /><path class="ln" d="M200 238h12v12" /><circle class="c5" cx="200" cy="150" r="13" /></g>}
+  <path class="wood" d={piece} />{step !== 'wheel' && <path class="wood" d="M196 66h8v16l-4 -5 -4 6Z" />}
+  {(step === 'string' || step === 'centre') && <path class="l3" d="M120 90H280" />}
+  {step === 'string' && <g><path class="l2" d={arrow(200, 90, 200, 52, 7)} /><text class="t3" x="160" y="112">80</text><text class="t2" x="218" y="84">20</text><circle class="dot" cx="200" cy="90" r="4" /></g>}
+  {step === 'centre' && <g>
+    <path class="a4" d={`M${O}L200 90H280Z`} /><path class="l4" d={`M${O}L280 90`} /><path class="l5" d={`M${O}V90`} /><path class="l2" d="M200 90V52" /><path class="ln" d="M200 100h10v-10" />
+    <circle class="dot" cx={O[0]} cy={O[1]} r="5" /><text class="t3" x="226" y="112">40</text><text class="t4" x="252" y="136">R</text><text class="t5" x="168" y="128">R−20</text><text class="t2" x="184" y="82">20</text><text class="he" x="200" y="176">המרכז</text>
+  </g>}
+</SceneBox>
+<style>
+  .soil { fill: color-mix(in srgb, var(--accent-2) 14%, var(--bg)); }
+  .rim { fill: color-mix(in srgb, var(--accent-2) 14%, var(--bg)); stroke: var(--plot-label); stroke-width: 1.4; } .spoke { fill: none; stroke: var(--plot-label); stroke-width: 5; opacity: .45; }
+</style>
