@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ALL_TOPICS, TOPICS, type TopicId } from '../src/data/curriculum';
-import { badgeOf, COURSES, coursesOf, groupsIn, readingRuns, topicsOf, VISIBLE_COURSES, withNeighbours } from '../src/data/courses';
+import { lessonsWithNeighbours, yearOf, badgeOf, COURSES, coursesOf, groupsIn, readingRuns, topicsOf, VISIBLE_COURSES, withNeighbours } from '../src/data/courses';
 import { EXERCISES } from '../src/data/exercises';
 import { FORMULAS } from '../src/data/formulas';
 
@@ -41,6 +41,31 @@ describe('courses', () => {
     expect(pages.find((p) => p.page === 'sequences/b')).toMatchObject({ prev: 'sequences/a', next: undefined });
     expect(pages.find((p) => p.page === 'vectors/a')!.prev).toBe('analytic/b');
   });
+});
+
+describe('the order of the year', () => {
+  const year = yearOf(course('g10-4')).flatMap((b) => b.lessons);
+  it('holds every lesson of the course once, in five blocks', () => {
+    expect(yearOf(course('g10-4'))).toHaveLength(5);
+    expect([...year].sort()).toEqual(topicsOf(course('g10-4')).flatMap((t) => t.lessons).sort());
+    expect(new Set(year).size).toBe(year.length);
+  });
+  it('keeps the order inside every topic', () => {
+    for (const t of topicsOf(course('g10-4'))) expect(year.filter((l) => t.lessons.includes(l))).toEqual(t.lessons);
+  });
+  /** docs/grade10-plan.md, section 5 */
+  it.each([
+    ['g10-algebra/02', 'g10-lines/01'], ['g10-geometry/01', 'g10-lines/01'], ['g10-algebra/04', 'g10-lines/03'], ['g10-functions/02', 'g10-algebra/05'], ['g10-algebra/06', 'g10-geometry/03'],
+    ['g10-geometry/03', 'g10-trig/01'], ['g10-trig/01', 'g10-lines/05'], ['g10-trig/03', 'g10-geometry/04'], ['g10-derivative/05', 'g10-extremum/01'], ['g10-extremum/03', 'g10-roots/01'], ['g10-roots/04', 'g10-extremum/04'], ['g10-statistics/04', 'g10-probability/01'],
+  ])('%s comes before %s', (a, b) => { const at = (p: string) => year.findIndex((l) => l.startsWith(p)); expect(at(a)).toBeGreaterThanOrEqual(0); expect(at(a)).toBeLessThan(at(b)); });
+  it('"next" follows it, and 572 goes on topic after topic', () => {
+    const pages = lessonsWithNeighbours((l) => [l]), next = (l: string) => pages.find((p) => p.page === l)!.next;
+    year.forEach((l, i) => expect(next(l)).toBe(year[i + 1]));
+    const own = topicsOf(course('572')).flatMap((t) => t.lessons);
+    own.forEach((l, i) => expect(next(l)).toBe(own[i + 1]));
+    expect(new Set(pages.map((p) => p.page)).size).toBe(ALL_TOPICS.flatMap((t) => t.lessons).length);
+  });
+  it('the course without one has no page', () => expect(yearOf(course('572'))).toEqual([]));
 });
 
 describe('every topic', () => {

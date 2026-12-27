@@ -25,7 +25,7 @@ export const SECTIONS: Section[] = [
   ] },
 ];
 const OWNS: Record<Section['id'], RegExp> = {
-  learn: /^\/(topics|lessons|map|ideas|simulations|videos)\//,
+  learn: /^\/(topics|year|lessons|map|ideas|simulations|videos)\//,
   practice: /^\/(practice|triage|mistakes)\//,
   exam: /^\/(exam|exam-map|bagrut|resources|plan)\//,
   formulas: /^\/(formulas|cheatsheets)\//,

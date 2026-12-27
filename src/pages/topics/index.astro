@@ -1,11 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import HubLinks from '../../components/site/HubLinks.astro';
+import YearLink from '../../components/site/YearLink.astro';
 import TopicGroups from '../../components/site/TopicGroups.astro';
 ---
 <Base title="נושאים" description="כל הנושאים במתמטיקה לפי הסדר, ובכל נושא שיעורים קצרים, תרגול, רעיונות, סימולציות וסרטונים.">
   <h1>נושאים</h1>
   <p class="page-intro">בוחרים נושא. בכל נושא יש שיעורים, וכל שיעור מחולק ליחידות קצרות: הסבר, ואחריו תרגול ומבחן קטן.</p>
+  <YearLink />
   <TopicGroups level={2} blurbs />
   <HubLinks of="learn" title="עוד דרכים ללמוד" />
 </Base>

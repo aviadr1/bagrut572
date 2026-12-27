@@ -6,13 +6,13 @@ import UnitView from '../../components/lesson/UnitView.astro';
 import { EXERCISES } from '../../data/exercises';
 import { VIDEOS } from '../../data/videos';
 import { topicOfLesson } from '../../data/curriculum';
-import { withNeighbours } from '../../data/courses';
+import { lessonsWithNeighbours } from '../../data/courses';
 import { unitsOf, lessonIdOf } from '../../lib/units';
 import '../../styles/lesson.css';
 
 export async function getStaticPaths() {
   const all = await getCollection('lessons');
-  return withNeighbours((t) => t.lessons.flatMap((id) => [all.find((l) => l.id === id), ...unitsOf(all, id)]).filter((l) => l !== undefined))
+  return lessonsWithNeighbours((id) => [all.find((l) => l.id === id), ...unitsOf(all, id)].filter((l) => l !== undefined))
     .map(({ page, prev, next }) => ({ params: { id: page.id }, props: { entry: page, prev, next } }));
 }
 const { entry, prev, next } = Astro.props;
@@ -40,7 +40,7 @@ const nextEntry = isUnit ? next : units.length ? undefined : next;
 ---
 <Base title={entry.data.title} description={entry.data.summary} crumbs={crumbs} topic={topic.id}>
   {isUnit
-    ? <UnitView unit={entry} lesson={lesson} units={units} videos={videos} practice={practice} quiz={quiz} after={next && { id: next.id, title: next.data.title, sameLesson: lessonIdOf(next.id) === lessonId }}><Content /></UnitView>
+    ? <UnitView unit={entry} lesson={lesson} units={units} videos={videos} practice={practice} quiz={quiz} after={next && { id: next.id, title: next.data.title, sameLesson: lessonIdOf(next.id) === lessonId, topic: topicOfLesson(next.id) === topic ? undefined : topicOfLesson(next.id)!.title }}><Content /></UnitView>
     : <LessonView lesson={entry} units={units} topic={topic} headings={headings} videos={videos} practice={practice} test={EXERCISES.filter((e) => e.lesson === entry.id && e.use === 'quiz')}><Content /></LessonView>}
   <nav class="pager" aria-label="מעבר בין שיעורים">
     {prevEntry && <a class="prev" rel="prev" href={`/lessons/${prevEntry.id}/`}><small>{what(prevEntry.id, 'הקודם')}</small><strong>{prevEntry.data.title}</strong></a>}

@@ -1,0 +1,6 @@
+---
+/** One line that leads to the order of the year, in courses that have one. */
+import { VISIBLE_COURSES, yearOf } from '../../data/courses';
+const years = VISIBLE_COURSES.filter((c) => yearOf(c).length > 0);
+---
+{years.map((c) => <p class="year-link" data-for={c.id}>לא בטוחים מה ללמוד קודם? <a href={`/year/${c.id}/`}>סדר הלימוד בשנה</a></p>)}

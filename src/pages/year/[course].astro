@@ -1,0 +1,72 @@
+---
+/** The order of the year: every lesson of a course in the order to learn it, and the place to go on from. For courses with `year` in data/courses.ts. */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { renderMath } from '../../components/MathText';
+import { COURSES, VISIBLE_COURSES, yearOf } from '../../data/courses';
+import { topicOfLesson } from '../../data/curriculum';
+import { plainMath } from '../../lib/plain-math';
+import { unitInfo } from '../../lib/unit-info';
+import { unitsOf } from '../../lib/units';
+export const getStaticPaths = () => COURSES.filter((c) => VISIBLE_COURSES.includes(c) && yearOf(c).length).map((course) => ({ params: { course: course.id }, props: { course } }));
+const { course } = Astro.props;
+const all = await getCollection('lessons');
+let n = 0;
+const blocks = yearOf(course).map((b) => ({ ...b, lessons: b.lessons.flatMap((id) => {
+  const page = all.find((l) => l.id === id);
+  // Titles are not needed in the browser, and exercises are only counted.
+  return page ? [{ page, n: ++n, topic: topicOfLesson(id)!, units: unitsOf(all, id).map((u) => ({ ...unitInfo(u), title: '' })) }] : [];
+}) }));
+const first = blocks[0].lessons[0].page;
+---
+<Base title="סדר הלימוד בשנה" description={`כל השיעורים ב${course.title}, לפי הסדר שבו כדאי ללמוד אותם לאורך השנה.`} crumbs={[]} course={course.id}>
+  <h1>סדר הלימוד בשנה</h1>
+  <p class="page-intro">כל שיעור כאן נשען על מה שבא לפניו. בכיתה הסדר יכול להיות קצת אחר, וזה בסדר.</p>
+  <p class="go"><a class="btn btn-primary btn-big" id="go-on" href={`/lessons/${first.id}/`}>להתחיל כאן: {plainMath(first.data.title)}</a></p>
+  {blocks.map((b, i) => (
+    <section aria-labelledby={`block-${i + 1}`}>
+      <h2 id={`block-${i + 1}`}>{i + 1}. {b.name}</h2>
+      <ol class="lesson-list">{b.lessons.map(({ page, n, topic, units }) => (
+        <li data-year={JSON.stringify(units)} data-lesson={page.id} data-title={plainMath(page.data.title)}>
+          <a href={`/lessons/${page.id}/`}>
+            <span class="n">{n}</span><span class="t" set:html={renderMath(page.data.title)} /><span class="m">{units.length === 1 ? 'יחידה אחת' : `${units.length} יחידות`}</span>
+            <span class="s"><i data-topic={topic.id}></i>{topic.title}</span>
+          </a>
+        </li>
+      ))}</ol>
+    </section>
+  ))}
+</Base>
+<script>
+  import { isLessonDone, onProgressChange } from '../../lib/progress';
+  import { linkTo, resumeIn, stateOf, type UnitInfo } from '../../lib/unit-state';
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-year]')].map((li) => ({ li, units: JSON.parse(li.dataset.year!) as UnitInfo[] }));
+  const button = document.getElementById('go-on') as HTMLAnchorElement;
+  const show = () => {
+    let next: (typeof rows)[number] | undefined, any = false;
+    for (const row of rows) {
+      const { li, units } = row, states = units.map(stateOf), n = states.filter((s) => s.done).length;
+      const done = units.length ? n === units.length : isLessonDone(li.dataset.lesson!), started = states.some((s) => s.started);
+      any ||= started || done;
+      li.classList.toggle('is-done', done);
+      if (started) li.querySelector('.m')!.textContent = done ? 'הושלם' : `${n} מתוך ${units.length} יחידות`;
+      if (!done) next ??= row;
+      li.classList.remove('is-next');
+    }
+    if (!next) { button.textContent = 'סיימתם את כל השיעורים. לתרגול'; button.href = '/practice/'; return; }
+    next.li.classList.add('is-next');
+    const at = resumeIn(next.units);
+    button.textContent = `${any ? 'המשך מכאן' : 'להתחיל כאן'}: ${next.li.dataset.title}`;
+    button.href = at ? linkTo(at) : `/lessons/${next.li.dataset.lesson}/`;
+  };
+  show();
+  onProgressChange(show);
+</script>
+<style>
+  .go { margin-block: 0 .5rem; }
+  .go .btn { text-wrap: balance; text-align: center; }
+  section { max-width: 48rem; margin-top: 2.5rem; }
+  h2 { margin-bottom: .6rem; }
+  .s i { display: inline-block; width: .8rem; height: .8rem; margin-inline-end: .5rem; border-radius: 2px; background: var(--topic); vertical-align: -.05em; }
+  .lesson-list > li.is-next { background: var(--accent-soft); }
+</style>

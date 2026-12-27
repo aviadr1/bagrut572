@@ -55,6 +55,10 @@ New ids start with the course: `g10-...`, `571-...`. Everything else is found by
 2. Its topics, as above. A course made only of existing topics needs nothing else.
 3. `exams: 'national'` means dates, past papers, mock exams, the study plan and the map of topics. Today these exist for 572 only (`exam-info.ts`, `exam-map.ts`, `mock-exams.ts`, `StudyPlan.tsx`, `map.astro`), and `national: true` in `src/lib/site.ts` keeps their links inside it (their pages say `course="572"` to `Base`). A second exam paper needs its own data for them first.
 
+## The order of the year
+
+`year` of a course (in `courses.ts`) lists its lessons in blocks, for a course where topics are learned side by side. It gives the page `/year/<course>/`, a link to it on the home page and in נושאים, and the "next" of lessons and units. A new lesson in such a course is added there too; a test tells when one is missing. Without `year`, "next" goes topic after topic.
+
 ## How a page knows the course
 
 A small script in the head (`src/lib/course-head.js`, tested in `tests/course-choice.test.ts`) sets `data-course` on `<html>` before anything is drawn. The first rule that fits wins:

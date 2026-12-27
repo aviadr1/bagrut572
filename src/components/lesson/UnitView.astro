@@ -22,7 +22,7 @@ import UnitQuiz from '../practice/UnitQuiz';
 interface Props {
   unit: CollectionEntry<'lessons'>; lesson: CollectionEntry<'lessons'>; units: CollectionEntry<'lessons'>[];
   videos: Video[]; practice: Exercise[]; quiz: Exercise[];
-  after?: { id: string; title: string; sameLesson: boolean };
+  after?: { id: string; title: string; sameLesson: boolean; /** its name, when it is another topic */ topic?: string };
 }
 const { unit, lesson, units, practice, quiz, after } = Astro.props;
 const videos = [...Astro.props.videos].sort((a, b) => Number(b.lang === 'he') - Number(a.lang === 'he'));
@@ -38,7 +38,7 @@ const steps = [
   { id: 'quiz', name: 'להיבחן', next: 'למבחן הקצר', on: quiz.length > 0 },
 ];
 const following = (id: string) => steps.slice(steps.findIndex((s) => s.id === id) + 1).find((s) => s.on);
-const nextLabel = after && (after.sameLesson ? `ליחידה הבאה: ${after.title}` : `לשיעור הבא: ${after.title}`);
+const nextLabel = after && (after.sameLesson ? `ליחידה הבאה: ${after.title}` : `לשיעור הבא${after.topic ? `, ב${after.topic}` : ''}: ${after.title}`);
 ---
 <div class="unit-page" data-at="read" data-unit-page={JSON.stringify(unitInfo(unit))}>
   <div class="unit-main">

@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import TopicGroups from '../components/site/TopicGroups.astro';
 import { topicsOf, VISIBLE_COURSES } from '../data/courses';
 import { inlineJson, mapUnits } from '../lib/unit-info';
+import YearLink from '../components/site/YearLink.astro';
 import NextExam from '../components/site/NextExam.astro';
 const all = await getCollection('lessons');
 const topics = Object.fromEntries(VISIBLE_COURSES.map((c) => [c.id, topicsOf(c).map((t) => ({ id: t.id, title: t.title, short: t.short, units: mapUnits(all, t) }))]));
@@ -25,7 +26,7 @@ const kinds = ([['grade', 'לפי כיתה'], ['paper', 'לפי שאלון בג�
   <section id="spiral" class="spiral" aria-label="בחירת נושא ויחידה" data-for={everyCourse}></section>
   <script is:inline type="application/json" id="units" set:html={inlineJson(topics)} />
   <section id="topics" aria-labelledby="h-topics" data-for={everyCourse}>
-    <div class="pick"><h2 id="h-topics">כל הנושאים</h2><p data-for={national}>לא בטוחים איפה להתחיל? <a href="/plan/">בנו תוכנית לימוד</a></p></div>
+    <div class="pick"><h2 id="h-topics">כל הנושאים</h2><p data-for={national}>לא בטוחים איפה להתחיל? <a href="/plan/">בנו תוכנית לימוד</a></p><YearLink /></div>
     <TopicGroups />
   </section>
   {national && <p class="next-exam" id="exam" data-for={national}><NextExam /> <a href="/exam/">להתכונן לבחינה</a></p>}
@@ -85,7 +86,7 @@ const kinds = ([['grade', 'לפי כיתה'], ['paper', 'לפי שאלון בג�
   @media (min-width: 48rem) { .kinds { grid-template-columns: repeat(2, 1fr); } }
   #topics { margin-top: 1.75rem; }
   .pick { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 2rem; margin-bottom: 1.25rem; }
-  .pick p { margin: 0; }
+  .pick p, .pick :global(.year-link) { margin: 0; }
   .next-exam { margin: 3rem 0 0; padding-top: 1.25rem; border-top: 2px solid var(--line); font-size: 1.125rem; }
   .next-exam a { white-space: nowrap; font-weight: 600; }
 </style>
