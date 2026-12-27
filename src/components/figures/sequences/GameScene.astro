@@ -1,0 +1,33 @@
+---
+/** The money game: every player brings 6 new ones. Rows of 1, 6, 36, 216, 1296 people. */
+import SceneBox from '../scene/SceneBox.astro';
+import Person from '../scene/Person.astro';
+import { arrow } from '../scene/kit';
+interface Props { step: 'scene' | 'ask' | 'rounds' | 'last'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'אתם מקבלים מחבר הודעה: שלמו 100, קבלו 600',
+  ask: 'שורות של אנשים: אחד, ששה, 36. למעלה, אצל מי שהצטרפו ראשונים, כתוב קיבלו 600. השורות שמתחת מטושטשות',
+  rounds: 'חמש שורות של אנשים, וכל שורה פי שש מקודמתה: 1, 6, 36, 216, 1296',
+  last: 'אותן חמש שורות. השורה האחרונה, 1296, מסומנת: שילמו ולא קיבלו. בארבע השורות שמעליה יש יחד 259 אנשים',
+}[step];
+const row = (n: number, y: number, r: number, c: string, rows = 1) => [...Array(n).keys()].map((i) => { const per = n / rows; return { cx: 24 + (296 / per) * ((i % per) + 0.5), cy: y + Math.floor(i / per) * (2 * r + 1), r, c }; });
+const last = step === 'last', soft = step === 'ask';
+const dots = [...row(1, 30, 8, 'c3'), ...row(6, 62, 7, 'c3'), ...row(36, 94, 3.2, 'c3')];
+---
+<SceneBox box={step === 'scene' ? '0 0 400 150' : '0 14 400 196'} alt={alt} caption={caption}>
+  {step === 'scene' && <g>
+    <Person x={330} y={142} s={2} c="c3" /><Person x={62} y={142} s={2} c="c1" />
+    <path class="pg" d="M112 14H278q8 0 8 8V74q0 8 -8 8H288L300 100L262 82H112q-8 0 -8 -8V22q0 -8 8 -8Z" />
+    <text x="195" y="42" class="he no">שלמו 100 שקלים,</text><text x="195" y="66" class="he no">קבלו 600</text>
+    <text x="62" y="62" class="he t1">אתם</text><text x="352" y="62" class="he t3">החבר</text>
+  </g>}
+  {step !== 'scene' && <g>
+    {dots.map((d, i) => <circle class={d.c} class:list={[(soft && i > 6) && 'off']} style="stroke-width:.8" cx={d.cx.toFixed(1)} cy={d.cy} r={d.r} />)}
+    <g class:list={[soft && 'off']}>{row(216, 120, 1.7, 'c3', 3).map((d) => <circle style="fill:var(--plot-3)" cx={d.cx.toFixed(1)} cy={d.cy.toFixed(1)} r={d.r} />)}
+      <rect class={last ? 'c2' : 'c3'} x="24" y="150" width="296" height="38" /></g>
+    {!soft && [[1, 36], [6, 68], [36, 99], [216, 130], [1296, 174]].map(([n, y]) => <text x="358" y={y} class={last && n === 1296 ? 't2' : ''}>{n}</text>)}
+    {soft && <text x="264" y="36" class="he t3">קיבלו 600</text>}
+    {last && <text x="172" y="205" class="he t2">שילמו 100 ולא קיבלו כלום</text>}
+  </g>}
+</SceneBox>
