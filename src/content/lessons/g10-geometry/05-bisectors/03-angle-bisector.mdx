@@ -1,0 +1,71 @@
+---
+title: חוצה זווית ומרחקים
+summary: נקודה על חוצה הזווית רחוקה באותה מידה משתי הזרועות, וגם מפגש שלושת החוצים.
+minutes: 8
+level: 2
+technique: שימוש בשוויון המרחקים מזרועות הזווית
+goals: [להשתמש במרחק מאונך מזרועות זווית, לחשב זוויות ושטח בעזרת מפגש חוצי הזוויות]
+---
+import Geo from '~/components/figures/g10-geometry/Geo.astro';
+import Theorem from '~/components/lesson/Theorem.astro';
+import Example from '~/components/lesson/Example.astro';
+import TriangleLab from '~/components/sims/g10-geometry/TriangleLab';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+האנך האמצעי שמר על מרחקים שווים משתי **נקודות**. ומה עם מרחקים שווים משני **ישרים**?
+
+קודם צריך להסכים מה זה מרחק מישר. אפשר ללכת אל הישר בהרבה דרכים, והקצרה ביותר היא **במאונך**. זה המרחק, ורק הוא.
+
+<Geo name="bis-dist" caption="$P$ על חוצה הזווית. $PD\perp AB$ ו־$PE\perp AC$." />
+
+<Theorem title="חוצה זווית, בשני הכיוונים">
+1. אם $P$ על חוצה הזווית $A$, מרחקיה משתי הזרועות שווים: $PD=PE$.
+2. אם $P$ בתוך הזווית ומרחקיה מהזרועות שווים, אז $AP$ חוצה את הזווית.
+</Theorem>
+
+ההוכחה של הכיוון הראשון קצרה. ב־$\triangle ADP$ וב־$\triangle AEP$ הצלע $AP$ משותפת, הזוויות ליד $A$ שוות, ויש זווית ישרה בכל אחד. אז גם הזווית השלישית שווה, והמשולשים חופפים לפי ז.צ.ז. לכן $PD=PE$.
+
+<Example title="מרחק אחד נותן את השני">
+$P$ על חוצה הזווית $A$, $\sphericalangle A=60^\circ$, והמרחק של $P$ מ־$AB$ הוא $4$. מה מרחקה מ־$AC$, ומה אורך $AP$?
+
+המרחק מ־$AC$ הוא גם $4$. ב־$\triangle ADP$ הזווית ליד $A$ היא $30^\circ$, ו־$PD=4$ מולה. לכן $AP=8$. שימו לב: $AP$ ארוך פי שניים מהמרחק, כי הוא לא מאונך לזרוע.
+</Example>
+
+## שלושה חוצים, נקודה אחת
+
+<TriangleLab client:visible show="bisectors" />
+
+$I$ היא המפגש של החוצים מ־$A$ ומ־$B$. מהראשון, היא רחוקה באותה מידה מ־$AB$ ומ־$AC$. מהשני, באותה מידה מ־$AB$ ומ־$BC$. לכן שלושת המרחקים שווים, ולפי הכיוון ההפוך גם החוצה מ־$C$ עובר בה. נקודה זו תמיד בתוך המשולש, כי כל חוצה זווית נמצא בתוכו.
+
+<Example title="הזווית ליד המפגש">
+$\sphericalangle A=40^\circ$. חוצי הזוויות מ־$B$ ומ־$C$ נפגשים ב־$I$. חשבו את $\sphericalangle BIC$.
+
+<Geo name="inc-angles" />
+
+<Reveal title="פתרון">
+$\sphericalangle B+\sphericalangle C=140^\circ$. החוצים לוקחים חצי מכל אחת, ולכן סכום הזוויות ליד $B$ וליד $C$ ב־$\triangle BIC$ הוא $70^\circ$. נשאר $\sphericalangle BIC=110^\circ$.
+
+לא ידענו את $\sphericalangle B$ ואת $\sphericalangle C$ בנפרד, וזה לא הפריע.
+</Reveal>
+</Example>
+
+<Example title="שטח משלושה משולשים">
+$I$ מפגש חוצי הזוויות, ומרחקה מכל צלע הוא $r$. צלעות המשולש הן $6$, $8$ ו־$10$. חשבו את $r$.
+
+<Geo name="inc-area" />
+
+<Reveal title="פתרון">
+$I$ מחלקת את המשולש לשלושה משולשים, ולכולם אותו גובה $r$. סכום השטחים:
+
+$$
+\frac{6r}2+\frac{8r}2+\frac{10r}2=12r
+$$
+
+המשולש ישר זווית, כי $6^2+8^2=10^2$, ולכן שטחו $\frac{6\cdot8}2=24$. מכאן $r=2$. באופן כללי, השטח הוא חצי ההיקף כפול $r$.
+</Reveal>
+</Example>
+
+<Mistake title="מרחק לאורך הזרוע">
+מודדים מ־$P$ אל נקודה כלשהי על הזרוע, למשל אל $B$ ואל $C$, ומצפים לשוויון. אבל $PB$ ו־$PC$ הם סתם קטעים. מרחק מישר הוא תמיד אורך האנך. אם אין זווית ישרה בציור, אין עדיין מרחק.
+</Mistake>

@@ -119,3 +119,27 @@ assert 180 - 50 - 75 == 55 and 28 + 62 == 90 and 180 - 20 - 35 == 125 and near(o
 G, H = cen(P(6, 9), P(0, 0), P(9, 0)), orth(P(6, 9), P(0, 0), P(9, 0)); assert near(d(G, P(5, 3)), 0) and near(d(H, P(6, 2)), 0) and (0 - 9)/(9 - 6) == -3
 H = orth(P(0, 10), P(-5, 0), P(6, 0)); assert near(H[1], 3) and near(area(P(0, 10), P(-5, 0), P(6, 0)), 55); assert sqrt(18**2 + 24**2)/2/3 == 5
 print('04-medians-and-heights ok')
+
+# ---------- 05-bisectors
+def bi(a, b, k): u = (b - a)/d(a, b) + (k - a)/d(a, k); return meet(a, a + u, b, k)
+def cc(A, B, C): u = lambda p, q: P(-(q - p)[1], (q - p)[0]); return meet((A + B)/2, (A + B)/2 + u(A, B), (A + C)/2, (A + C)/2 + u(A, C))
+def ld(p, a, b): return 2*area(p, a, b)/d(a, b)
+def on(bc, ab, ac): x0 = (bc*bc + ab*ab - ac*ac)/2/bc; return P(x0, sqrt(ab*ab - x0*x0)), P(0, 0), P(bc, 0)
+# 01
+A, B = P(2, 1), P(8, 5); assert [(i, j) for i in range(11) for j in range(8) if near(d(P(i, j), A), d(P(i, j), B))] == [(3, 6), (5, 3), (7, 0)] and 11 + 16 == 27
+# 02
+for g_ in range(50, 121, 10):
+    A, B, C = polar(5, g_), P(6, 0), P(0, 0); O = cc(A, B, C); s1 = np.linalg.det([B - A, C - A]); s2 = np.linalg.det([B - A, O - A])
+    assert near(s2, 0, 1e-9) if g_ == 90 else (s1*s2 > 0) == (g_ < 90); assert -5.4 < O[1] < 5.6
+assert ang(P(0, 0), P(4, 2.2), P(9, 0)) > 90 and cc(P(0, 0), P(4, 2.2), P(9, 0))[1] < 0 and 2*sqrt(17**2 - 8**2) == 30
+# 03
+A, B, C = P(0, 12), P(16, 0), P(0, 0); assert [i/2 for i in range(4, 25) if near(ld(P(i/2, 0), A, B), i/2)] == [6]
+assert 180 - 2*(180 - 124) == 68 and 54/(36/2) == 3; A, B, C = on(9, 8.1, 8.05); I = meet(B, bi(B, A, C), C, bi(C, A, B)); assert near(I[0], 4.55, .06) and near(I[1], 2.42, .06) and near(ang(B, I, C), 124, .6)
+A, B, C = on(9, 7, 8); I = meet(B, bi(B, A, C), C, bi(C, A, B)); assert near(I[0], (63 + 9*A[0])/24) and near(I[1], 9*A[1]/24)
+# 04
+A, B, C = on(10, 6, 9); assert [i/2 for i in range(2, 19) if near(ang(B, A, P(i/2, 0)), ang(P(i/2, 0), A, C), 1e-5)] == [4] and near(d(B, bi(A, B, C)), 4)
+A, B, C = on(21, 8, 20); assert near(d(B, bi(A, B, C)), 6); A, B, C = on(14, 12, 9); assert near(d(B, bi(A, B, C)), 8)
+# 05
+for a in range(1, 10): A, B, C = P(a, 6), P(0, 0), P(10, 0); D = bi(A, B, C)[0]; assert near(D, 5) if a == 5 else min(a, 5) < D < max(a, 5)
+A, B, C = on(12, 10, 15); X = bi(A, B, C); assert near(area(A, B, X)/area(A, X, C), 16/24); assert near(bi(P(0, 24), P(0, 0), P(18, 0))[0], 8) and -24/8 == -3 and 42/2/3 == 7
+print('05-bisectors ok')

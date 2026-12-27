@@ -1,0 +1,85 @@
+---
+title: משפט חוצה הזווית
+summary: חוצה הזווית מחלק את הצלע שמולו ביחס של שתי הצלעות שלידו.
+minutes: 8
+level: 3
+technique: חישוב לפי משפט חוצה הזווית והוכחה לפי המשפט ההפוך
+goals: [לחשב חלקי צלע בעזרת משפט חוצה הזווית, להוכיח שקטע הוא חוצה זווית מתוך יחס]
+---
+import TriangleLab from '~/components/sims/g10-geometry/TriangleLab';
+import Theorem from '~/components/lesson/Theorem.astro';
+import Geo from '~/components/figures/g10-geometry/Geo.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+חוצה זווית מחלק את **הזווית** לשני חלקים שווים. האם הוא מחלק גם את **הצלע** שמולה לשני חלקים שווים? גררו את $A$ ובדקו.
+
+<TriangleLab client:visible show="bisector" />
+
+רק כש־$AB=AC$. בכל משולש אחר, $D$ קרובה יותר לצלע הקצרה. אבל הביטו בשני היחסים שמתחת לציור: הם תמיד זהים.
+
+<Theorem title="משפט חוצה הזווית">
+אם $AD$ חוצה את $\sphericalangle A$, ו־$D$ על $BC$, אז
+
+$$
+\frac{BD}{DC}=\frac{AB}{AC}
+$$
+
+ולהפך: אם $D$ על $BC$ והיחסים שווים, אז $AD$ חוצה את הזווית.
+</Theorem>
+
+## שתי דרכים לחשב את אותו יחס
+
+<Geo name="bis-proof" caption="$D$ על חוצה הזווית, ולכן שני האנכים ממנה שווים." />
+
+נשווה את השטחים של $\triangle ABD$ ושל $\triangle ACD$ פעמיים.
+
+1. השטחים ביחס $\frac{BD}{DC}$.  
+   נימוק: הבסיסים על $BC$, והגובה מ־$A$ משותף.
+2. השטחים ביחס $\frac{AB}{AC}$.  
+   נימוק: הבסיסים $AB$ ו־$AC$, והגבהים מ־$D$ שווים.
+3. $\frac{BD}{DC}=\frac{AB}{AC}$.  
+   נימוק: שני הביטויים הם אותו יחס.
+
+שימו לב מה עשינו: חישבנו גודל אחד, יחס השטחים, בשתי דרכים. בכל דרך בחרנו בסיסים אחרים. שתי התשובות מתארות את אותם משולשים, ולכן הן חייבות להיות שוות.
+
+כל הכלים כבר היו לנו: גובה משותף מהשיעור על תיכונים, ומרחקים שווים מהיחידה הקודמת.
+
+<Example title="מחלקים צלע">
+$AB=6$, $AC=8$, $BC=7$, ו־$AD$ חוצה זווית. חשבו את $BD$ ואת $DC$.
+
+<Geo name="bis-thm" />
+
+היחס $\frac{BD}{DC}=\frac68=\frac34$. לכן $BC$ מחולק ל־$7$ חלקים שווים: $3$ ליד $B$ ו־$4$ ליד $C$. $BC=7$, ולכן כל חלק הוא $1$: $BD=3$ ו־$DC=4$.
+
+למה חיברנו $3+4$? כי היחס מספר כמה חלקים יש **בכל צד**, והצלע כולה היא שני הצדדים יחד. בדיקה: $AB$ קצרה מ־$AC$, ואכן $BD$ קצר מ־$DC$.
+</Example>
+
+<Example title="צלע חסרה">
+$AD$ חוצה זווית. נתון $BD=4$, $DC=10$ ו־$AC=15$. חשבו את $AB$.
+
+<Reveal title="פתרון">
+$\frac{AB}{AC}=\frac{BD}{DC}$, כלומר $\frac{AB}{15}=\frac4{10}$ ו־$AB=6$.
+</Reveal>
+</Example>
+
+<Example title="להוכיח שזה חוצה זווית">
+ב־$\triangle ABC$: $AB=12$, $AC=20$. $D$ על $BC$, $BD=6$ ו־$DC=10$. הוכיחו ש־$AD$ חוצה את $\sphericalangle A$.
+
+<Reveal title="פתרון">
+$\frac{BD}{DC}=\frac6{10}=\frac35$ ו־$\frac{AB}{AC}=\frac{12}{20}=\frac35$. היחסים שווים, ולפי המשפט ההפוך $AD$ חוצה זווית.
+</Reveal>
+</Example>
+
+<Steps>
+1. סמנו על הציור איזה חלק נוגע באיזו צלע. $BD$ נוגע ב־$B$, וכך גם $AB$.
+2. כתבו את היחס: חלק ליד $B$ חלקי חלק ליד $C$, שווה לצלע ליד $B$ חלקי צלע ליד $C$.
+3. ידועה הצלע השלמה? חלקו אותה לחלקים לפי היחס.
+4. בדקו: החלק הקצר ליד הצלע הקצרה.
+</Steps>
+
+<Mistake title="התאמה בהצלבה">
+כותבים $\frac{BD}{DC}=\frac{AC}{AB}$, ומקבלים את החלק הארוך ליד הצלע הקצרה. קל לתפוס את זה בציור. אפשר גם לזכור שחוצה הזווית ״נמשך״ אל הצלע הקצרה.
+</Mistake>

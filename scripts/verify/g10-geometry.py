@@ -171,4 +171,31 @@ A, C, B, E = P(0, 0), P(14, 0), P(5, 12), P(5, 0); D = ft(A, B, C); H = orth(A, 
 A, B, C = P(3, 9), P(0, 0), P(12, 0); H, G = orth(A, B, C), cen(A, B, C); c.num('445', ang(A, C, B), H[1], d(H, G), area(B, G, C)); assert near(H[1], G[1])
 c.choice('q441', 0, [False, True, False]); c.num('q442', 8); c.num('q443', cen(P(1, 5), P(3, -2), P(5, 3))[1]); c.choice('q444', 0, [False, True, False])
 
+# ---------- 05 bisectors
+def bi(a, b, k): u = (b - a)/d(a, b) + (k - a)/d(a, k); return meet(a, a + u, b, k)
+def cc(A, B, C): u = lambda p, q: P(-(q - p)[1], (q - p)[0]); return meet((A + B)/2, (A + B)/2 + u(A, B), (A + C)/2, (A + C)/2 + u(A, C))
+def inc(A, B, C): return meet(A, bi(A, B, C), B, bi(B, A, C))
+def dl(p, a, b): return d(p, ft(p, a, b))
+def on(bc, ab, ac): B, C, A = tri(bc, ab, ac); return A, B, C
+c.num('511', 13, sqrt(169 - 25)); A, B, C = on(14, 9, 10); M = (A + C)/2; D = meet(M, M + P(-(C - A)[1], (C - A)[0]), B, C); assert 0 < D[0] < 14; c.num('512', d(A, B) + d(B, D) + d(A, D))
+A, B, X, Y = P(0, 0), P(8, 0), P(4, 7), P(4, -5); c.open('513', 0, near((X - Y) @ (A - B), 0)); c.num('513', None, area(A, X, B, Y))
+A, B = P(1, 2), P(5, 6); s = solve([(x - 1)**2 + (y - 2)**2 - (x - 5)**2 - (y - 6)**2, y - 2*x - 1], [x, y]); c.num('514', -1/((6 - 2)/(5 - 1)), s[x]); assert s[y] == 5
+c.num('q511', solve(2*x + 1 - x - 6)[0]); c.choice('q512', 0, [True, False, False]); c.choice('q513', 0, [near(d(q, P(0, 0)), d(q, P(6, 0))) for q in (P(6, 3), P(3, 8), P(0, 6))]); c.num('q514', 17 - 6)
+c.num('521', 10, sqrt(100 - 36)); A, B, C = P(0, 10), P(24, 0), P(0, 0); Q = cc(A, B, C); c.choice('522', 0, [near(d(Q, C), 0), near(d(Q, (A + B)/2), 0), False]); c.num('522', None, d(Q, C))
+A, B, C = P(0, 0), P(8, 0), P(2, 6); Q = cc(A, B, C); c.num('523', *Q); A, B, C = by_angles(60, 55); Q = cc(A, B, C); c.open('524', 0, near(d(Q, B), d(Q, C)))
+c.num('524', None, solve(2*(25 + 35 + x) - 180)[0], 120); A, B, C = by_angles(60, 25 + 30); Q = cc(A, B, C); assert near(ang(Q, A, B), 25) and near(ang(Q, A, C), 35); assert near(ang(Q, B, C), 30) and near(ang(B, Q, C), 120)
+c.num('q521', solve(3*x - x - 8)[0]); c.num('q522', 15); c.choice('q523', 0, [False, True, False]); Q = cc(*by_angles(20, 30)); c.choice('q524', 0, [False, False, Q[1] < 0])
+c.num('531', 5, 5/sin(radians(30))); B, C, A = by_angles(50, 70); I = inc(A, B, C); c.num('532', ang(B, I, C), ang(B, A, I))
+c.open('533', 0, *[near(atan2(k, sqrt(l*l - k*k)), np.arcsin(k/l)) for k, l in ((3, 9), (2, 5))]); c.num('533', None, 90 - 22)
+A, B, C = P(0, 8), P(0, 0), P(15, 0); c.num('534', dl(inc(A, B, C), A, C), 30/2*2.5); c.choice('q531', 0, [False, True, False]); B, C, A = by_angles(37, 63); c.num('q532', ang(B, inc(A, B, C), C)); c.num('q533', solve(4*x - 3 - x - 9)[0]); c.num('q534', 24)
+A, B, C = on(15, 10, 15); D = bi(A, B, C); c.choice('541', 0, [near(d(B, D)/d(D, C), k) for k in (1, 2/3, 3/2)]); c.num('541', None, d(D, C)); assert near(d(B, D), 6)
+A, B, C = on(10, 12, 8); D = bi(A, B, C); c.num('542', d(B, D), d(D, C)); A, B, C = on(14, 9, 12); D = bi(A, B, C); assert near(d(D, C) - d(B, D), 2); c.num('543', d(B, D), 9 + 12 + 14)
+A, B, C = on(12, 10, 14); D = P(5, 0); c.open('544', 0, near(ang(B, A, D), ang(D, A, C))); c.num('544', None, area(A, B, D)/area(A, B, C), dl(D, A, C)/dl(D, A, B))
+c.num('q541', 5); A, B, C = on(10, 10, 15); c.num('q542', d(A, C)); assert near(d(B, bi(A, B, C)), 4); c.choice('q543', 0, [False, True, False]); A, B, C = on(14, 8, 12); c.choice('q544', 0, [near(d(B, bi(A, B, C)), 6), not near(d(B, bi(A, B, C)), 6), False])
+c.choice('551', 0, [False, False, False, True]); c.choice('551', 1, [False, False, True]); C, A, B = P(0, 0), P(0, 6), P(8, 0); D = bi(A, B, C); c.num('552', d(C, D), dl(D, A, B), area(A, B, D))
+A, B, Q = P(0, 12), P(9, 0), P(0, 0); D = bi(A, B, Q); c.num('553', D[0], (0 - 12)/D[0], dl(D, A, B))
+A, B, C = on(7.5, 6, 9); assert near(ang(A, B, C), 2*ang(A, C, B), 1e-5); D = bi(B, A, C); c.open('554', 0, ordered((A, B, D), (A, C, B))); c.num('554', None, d(A, D), d(B, D), d(B, C))
+A, B, C = P(5, 12), P(0, 0), P(14, 0); c.num('555', round(ang(A, B, C), 2), d(B, bi(A, B, C)), inc(A, B, C)[1], cc(A, B, C)[0] - orth(A, B, C)[0])
+c.choice('q551', 0, [False, True, False]); c.num('q552', 30); c.num('q553', bi(P(0, 3), P(0, 0), P(4, 0))[0]); c.choice('q554', 0, [True, False, False])
+
 c.done()
