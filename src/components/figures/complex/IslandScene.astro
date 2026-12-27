@@ -16,7 +16,7 @@ const alt = {
 }[step];
 const path = (a: P, b: P) => arrow(X(a), Y(a), X(b), Y(b), 8);
 const tree = (p: P, off = false) => ({ x: X(p), y: Y(p), off });
-const holes = Array.from({ length: 5 }, (_, r) => Array.from({ length: 12 }, (_, c) => [62 + 26 * c - (r % 2) * 8, 70 + 24 * r])).flat().filter(([x, y]) => ((x - 200) / 178) ** 2 + ((y - 118) / 84) ** 2 < 0.78);
+const holes = Array.from({ length: 5 }, (_, r) => Array.from({ length: 12 }, (_, c) => [62 + 26 * c - (r % 2) * 8, 70 + 24 * r])).flat().filter(([x, y]) => ((x - 200) / 178) ** 2 + ((y - 118) / 84) ** 2 < 0.78 && ![A, B].some((p) => Math.abs(x - X(p)) < 24 && y > Y(p) - 22));
 ---
 <SceneBox box="0 18 400 196" alt={alt} caption={caption}>
   <rect x="0" y="18" width="400" height="196" rx="10" style="fill:color-mix(in srgb, var(--accent-3) 16%, var(--bg))" />
