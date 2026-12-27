@@ -5,6 +5,6 @@ const topic: Topic = {
   title: 'פונקציות וגרפים',
   blurb: 'קוראים גרף: תחום, חיתוך עם הצירים, חיוביות, עלייה וירידה.',
   ready: false,
-  lessons: [],
+  lessons: ['g10-functions/01-read-a-graph'],
 };
 export default topic;

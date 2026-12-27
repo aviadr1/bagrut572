@@ -1,5 +1,21 @@
 ---
 /** The simulations of this topic, by name. For each one: an import, and a line {name === 'X' && <X client:visible />}. */
+import GraphReader from './GraphReader';
+import FactGraph from './FactGraph';
+import LineLab from './LineLab';
+import ParabolaLab from './ParabolaLab';
+import GapLab from './GapLab';
+import PowerLab from './PowerLab';
+import MirrorLab from './MirrorLab';
+import GraphMover from './GraphMover';
 interface Props { name: string }
 const { name } = Astro.props;
 ---
+{name === 'GraphReader' && <GraphReader client:visible />}
+{name === 'FactGraph' && <FactGraph client:visible />}
+{name === 'LineLab' && <LineLab client:visible />}
+{name === 'ParabolaLab' && <ParabolaLab client:visible />}
+{name === 'GapLab' && <GapLab client:visible />}
+{name === 'PowerLab' && <PowerLab client:visible />}
+{name === 'MirrorLab' && <MirrorLab client:visible />}
+{name === 'GraphMover' && <GraphMover client:visible />}
