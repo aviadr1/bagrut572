@@ -1,0 +1,26 @@
+---
+/** Fractions: a minibus rented for 600, shared by whoever comes. Four of those who signed up cancelled. */
+import Scene from './Scene.astro'; import Person from './Person.astro';
+interface Props { step: 'scene' | 'short' | 'formula'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'מיניבוס עם שלט 600 שקלים, ולידו קבוצת חברים וסימן שאלה',
+  short: 'אותו מיניבוס. ארבעה חברים מסומנים כמי שביטלו, והנהג אומר: חסרים 100 שקלים',
+  formula: 'אותו מיניבוס. חלק מהמושבים מלאים וארבעה ריקים. באו x פחות 4, והמחיר לאדם 600 חלקי x פחות 4',
+}[step];
+const seats = [...Array(10).keys()];
+---
+<Scene alt={alt} h={step === 'formula' ? 186 : 156} caption={caption}>
+  <line x1="0" y1="144" x2="360" y2="144" />
+  <path class="wall" d="M10 128v-72q0 -10 10 -10h172q14 0 20 14l10 28v40z" /><path class="hole" d="M18 56h162v32h-162zM188 56h4q8 0 12 10l8 22h-24z" />
+  <path class="page" d="M44 96h106v24h-106z" /><text class="he" x="97" y="113">600 שקלים</text>
+  <circle class="solid" cx="48" cy="130" r="13" /><circle class="solid" cx="180" cy="130" r="13" /><circle class="hole" cx="48" cy="130" r="5" /><circle class="hole" cx="180" cy="130" r="5" />
+  {step === 'scene' && <g>{([2, 3, 4, 5, 1] as const).map((c, i) => <Person x={244 + i * 24} y={144} c={c} />)}<text class="he" x="292" y="78">כמה כל אחד משלם?</text></g>}
+  {step === 'short' && <g><g class="faint">{([2, 3, 4, 5] as const).map((c, i) => <Person x={268 + i * 24} y={144} c={c} />)}</g><Person x={234} y={144} c={1} arms="out" /><text class="he" x="304" y="84">ביטלו</text><path class="page" d="M222 12h130v36h-104l-10 12v-12h-16z" /><text class="he" x="287" y="36">חסרים 100 שקלים</text></g>}
+  {step === 'formula' && <g>
+    {seats.map((i) => <circle class={i < 6 ? 'f3' : 'ask thin'} cx={27 + i * 16} cy="76" r="6" />)}
+    <path d="M20 40v-6h96v6M122 40v-6h56v6" /><text x="68" y="26">x − 4</text><text x="150" y="26">4</text>
+    <text class="he" x="292" y="62">כל אחד משלם</text><text x="292" y="88">600</text><line x1="264" x2="320" y1="95" y2="95" /><text x="292" y="114">x − 4</text>
+    <text class="he" x="68" y="170">אלה שבאו</text><text class="he" x="168" y="170">אלה שביטלו</text>
+  </g>}
+</Scene>

@@ -1,0 +1,37 @@
+---
+/** Factoring: 899 square photos that must fill a rectangle. Every little square is one photo, 5.6 px.
+    28 in a row leaves 3 over. 30 by 30 lacks one, and its short row moves to the side: 29 rows of 31. */
+import Scene from './Scene.astro';
+interface Props { step: 'scene' | 'try' | 'square' | 'move'; caption?: string }
+const { step, caption } = Astro.props;
+const c = 5.6;
+const block = (x: number, y: number, w: number, h: number) => [...Array(h).keys()].map((j) => `M${x} ${(y + j * c).toFixed(1)}h${(w * c).toFixed(1)}`).join('') + `M${x} ${y + h * c}h${w * c}` + [...Array(w + 1).keys()].map((i) => `M${(x + i * c).toFixed(1)} ${y}v${(h * c).toFixed(1)}`).join('');
+const X = 96, Y = 14;
+const alt = {
+  scene: 'קיר עם מסגרת מלבנית ריקה, ולידו ערימה של תמונות קטנות',
+  try: 'אותו קיר. שורות של 28 תמונות, ובשורה האחרונה רק 3 תמונות ואחריהן חור גדול',
+  square: 'אותו קיר. ריבוע של 30 על 30 שחסרה בו תמונה אחת בפינה. בשורה העליונה, שצבועה אחרת, 29 תמונות',
+  move: 'אותו קיר. השורה העליונה עברה לצד ונעשתה עמודה. התקבל מלבן מלא, 29 שורות של 31',
+}[step];
+---
+<Scene alt={alt} h={228} y={-6} caption={caption}>
+  {step === 'scene' && <g>
+    <rect class="wall" x="60" y={Y} width="190" height="168" /><text class="big" x="155" y="106">?</text>
+    {[[262, 186, -8], [290, 180, 12], [318, 188, -4], [276, 164, 9], [304, 162, -10], [290, 146, 5]].map(([x, y, r], i) => <g transform={`translate(${x} ${y}) rotate(${r})`}><rect class={`f${(i % 5) + 1} soft`} width="24" height="24" /><circle class="page" cx="12" cy="9" r="4" /><path class="page" d="M4 22q8 -12 16 0z" /></g>)}
+    <text class="he" x="302" y="134">899 תמונות</text>
+  </g>}
+  {step === 'try' && <g>
+    <rect class="f1 soft" x={X} y={Y} width={28 * c} height={32 * c} style="stroke:none" /><path class="thin" d={block(X, Y, 28, 32)} />
+    <rect class="f1 soft" x={X} y={Y + 32 * c} width={3 * c} height={c} style="stroke:none" /><path class="thin" d={block(X, Y + 32 * c, 3, 1)} />
+    <rect class="l4" x={X + 3 * c} y={Y + 32 * c} width={25 * c} height={c} /><text class="he" x="180" y="217">נשאר חור</text><text x="78" y="106">32</text><text x="174" y="11" style="font-size:15px">28</text>
+  </g>}
+  {step === 'square' && <g>
+    <rect class="f1 soft" x={X} y={Y + c} width={30 * c} height={29 * c} style="stroke:none" /><rect class="f2" x={X} y={Y} width={29 * c} height={c} style="stroke:none" /><path class="thin" d={block(X, Y + c, 30, 29) + block(X, Y, 29, 1)} />
+    <text x="76" y="110">30</text><text x="180" y="203">30</text><path d="M272 26l-5 -5" /><text class="he" x="308" y="38">חסרה אחת</text>
+    <path class="l2" d="M286 60q26 30 4 62M290 122l0 -10M290 122l10 -4" />
+  </g>}
+  {step === 'move' && <g>
+    <rect class="f1 soft" x={X} y={Y + c} width={30 * c} height={29 * c} style="stroke:none" /><rect class="f2" x={X + 30 * c} y={Y + c} width={c} height={29 * c} style="stroke:none" /><path class="thin" d={block(X, Y + c, 31, 29)} />
+    <text x="76" y="110">29</text><text x="183" y="203">31</text>
+  </g>}
+</Scene>

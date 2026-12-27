@@ -1,0 +1,27 @@
+---
+/** Reading a graph: a small harbour where the sea rises and falls. The dashed line is the usual level, height 0. */
+import Scene from '../g10-algebra/Scene.astro'; import Person from '../g10-algebra/Person.astro';
+interface Props { step: 'scene' | 'watch' | 'float'; caption?: string }
+const { step, caption } = Astro.props;
+const sea = step === 'float' ? 128 : 160;
+const wave = [...Array(37).keys()].map((k) => `${266 + 2 * k} ${(66 - 18 * Math.sin((k * Math.PI) / 18)).toFixed(1)}`).join('L');
+const alt = {
+  scene: 'נמל קטן. המים נמוכים, הרבה מתחת לקו המקווקו של הגובה הרגיל, וסירת דיג תקועה על החול ליד הרציף',
+  watch: 'אותו נמל בלילה. איש עומד על הרציף ליד לוח מדידה גבוה שיורד למים, ומחזיק פנס',
+  float: 'אותו נמל. צינור עומד במים, ובתוכו מצוף. חוט עובר מהמצוף דרך גלגלת אל עט, והעט מצייר קו גלי על גליל נייר מסתובב',
+}[step];
+---
+<Scene alt={alt} h={198} y={6} caption={caption}>
+  <path class="earth" d="M0 172L200 184V204H0z" /><path d="M0 172L200 184" /><path class="water" d={`M0 ${sea}H200V184L0 172z`} />
+  <path class="wall" d="M200 96h160v108h-160z" /><line class="ask" x1="0" x2="200" y1="128" y2="128" />
+  {step !== 'float' && <text class="he halo" x="62" y="120">הגובה הרגיל</text>}
+  {step === 'scene' && <g><g transform="translate(146 178) rotate(-9)"><path class="f2" d="M-36 -20h72l-10 20h-50z" /><path d="M0 -20v-42" /><path class="page" d="M4 -58v32h26z" /></g><text class="he" x="280" y="150">הרציף</text><Person x={240} y={96} c={3} /></g>}
+  {step === 'watch' && <g>
+    <path class="sun" d="M34 34a18 18 0 1 0 14 28a15 15 0 1 1 -14 -28z" /><path class="page" d="M176 70h14v112h-14z" />{[...Array(8).keys()].map((i) => <line class="thin" x1="176" x2={i % 2 ? 182 : 186} y1={82 + 12 * i} y2={82 + 12 * i} />)}
+    <Person x={216} y={96} c={3} arms="out" /><circle class="sun" cx="232" cy="66" r="5" /><rect class="page" x="262" y="62" width="60" height="28" /><text x="292" y="82">−1.5</text><text class="he" x="280" y="150">כל שעה, כל הלילה</text>
+  </g>}
+  {step === 'float' && <g>
+    <path class="hole soft" d="M158 86h28v90h-28z" /><path class="f2" d="M162 122h20v12h-20z" /><path class="l2" d="M172 122V38M172 38H250V48" style="stroke-width:1.8" /><circle class="page" cx="172" cy="38" r="7" /><circle class="page" cx="250" cy="38" r="7" />
+    <rect class="page" x="262" y="34" width="80" height="60" rx="4" /><path class="l1" d={`M${wave}`} /><path class="solid" d="M250 48v18h14" style="fill:none" /><text class="he" x="110" y="112">מצוף</text><text class="he" x="302" y="28">גליל נייר</text><path d="M302 94v2" /><text class="he" x="280" y="150">השעון מסובב</text><text class="he" x="280" y="170">את הגליל</text>
+  </g>}
+</Scene>

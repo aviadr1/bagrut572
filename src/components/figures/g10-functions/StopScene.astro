@@ -1,0 +1,24 @@
+---
+/** Absolute value: a bus due at 8:00. Four mornings: 10 late, 10 early, 4 late, 4 early. 13 px to a minute. */
+import Scene from '../g10-algebra/Scene.astro'; import Person from '../g10-algebra/Person.astro';
+interface Props { step: 'scene' | 'average' | 'distance'; caption?: string }
+const { step, caption } = Astro.props;
+const X = (v: number) => 180 + 13 * v, days = [[-10, 'ב'], [-4, 'ד'], [4, 'ג'], [10, 'א']] as const;
+const alt = {
+  scene: 'תחנת אוטובוס עם שלט 8:00. שני אנשים מחכים, והכביש ריק',
+  average: 'אותה תחנה, ומתחתיה ציר של דקות: יום ב ב־10−, יום ד ב־4−, יום ג ב־4, יום א ב־10. הממוצע מסומן ב־0',
+  distance: 'אותה תחנה ואותו ציר. מכל נקודה קשת אל האפס, ועליה המרחק: 10, 4, 4, 10',
+}[step];
+---
+<Scene alt={alt} h={step === 'scene' ? 116 : 232} caption={caption}>
+  <line x1="0" x2="360" y1="104" y2="104" /><path d="M226 104V26" /><path class="sun" d="M202 6h48v26h-48z" /><text class="ink" x="226" y="25">8:00</text>
+  <path class="wall" d="M96 104V40h84v64M88 40h100l-6 -10h-88z" /><path class="wall" d="M106 82h64v6h-64z" />
+  <Person x={262} y={104} c={3} /><Person x={290} y={104} c={4} arms={step === 'scene' ? 'down' : 'up'} />
+  {step === 'scene' && <text class="big" x="330" y="82">?</text>}
+  {step !== 'scene' && <g>
+    <path d="M22 194H338" />{[-10, -4, 0, 4, 10].map((v) => <g><line x1={X(v)} x2={X(v)} y1="188" y2="200" /><text x={X(v)} y="217">{String(v).replace('-', '−')}</text></g>)}
+    {days.map(([v]) => <circle class="f2" cx={X(v)} cy="194" r="6" />)}
+  </g>}
+  {step === 'average' && <g>{days.map(([v, d]) => <text class="he" x={X(v)} y="178">{`יום ${d}`}</text>)}<path class="l4" d="M180 164v18M180 182l-6 -8M180 182l6 -8" /><text class="he t4" x="180" y="146">הממוצע: 0</text></g>}
+  {step === 'distance' && days.map(([v]) => { const big = Math.abs(v) === 10, t = big ? 124 : 158; return <g><path class={v < 0 ? 'l1' : 'l3'} d={`M${X(v)} 184Q${X(v)} ${t} ${X(v / 2)} ${t}T180 184`} /><text class="halo" x={X(v / 2)} y={t + (big ? 20 : 19)}>{Math.abs(v)}</text></g>; })}
+</Scene>

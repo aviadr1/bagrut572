@@ -1,0 +1,26 @@
+---
+/** Linear and quadratic: a parcel dropped from a plane 80 m up at 50 m/s. 0.7 px to a metre across, 1.4 px up. It lands after 4 s, 200 m on. */
+import Scene from '../g10-algebra/Scene.astro'; import Person from '../g10-algebra/Person.astro';
+interface Props { step: 'scene' | 'above' | 'early'; caption?: string }
+const { step, caption } = Astro.props;
+const S = step === 'early' ? 50 : 190, X = (d: number) => S + 0.7 * d, Y = (h: number) => 172 - 1.4 * h;
+const fall = `M${[...Array(41).keys()].map((k) => `${X(5 * k).toFixed(1)} ${Y(80 - 5 * (k / 10) ** 2).toFixed(1)}`).join('L')}`;
+const px = step === 'scene' ? 60 : S;
+const alt = {
+  scene: 'ים, ובו אי קטן עם שני אנשים. מטוס טס לעברם בגובה 80 מטרים, וחבילה תלויה מתחתיו',
+  above: 'אותו אי. המטוס שחרר את החבילה בדיוק מעל האי, והיא נפלה לים, 200 מטרים אחריו',
+  early: 'אותו אי. המטוס שחרר את החבילה 200 מטרים לפני האי. בכל שנייה היא 50 מטרים קדימה, והיא נוחתת על האי',
+}[step];
+---
+<Scene alt={alt} h={step === 'early' ? 216 : 184} y={14} caption={caption}>
+  <path class="water" d="M0 178h360v20h-360z" /><path class="f5 soft" d="M146 186q8 -14 44 -14t44 14z" />
+  <Person x={204} y={174} c={3} arms="up" /><Person x={222} y={176} c={4} arms="up" />
+  <g transform={`translate(${px} 46)`}><path class="wall" d="M-30 -4q0 -8 10 -8h36q16 0 20 8q-4 8 -20 8h-36q-10 0 -10 -8z" /><path class="f3" d="M-28 -10l-8 -14h9l10 13zM-4 0l-12 14h9l16 -14z" /><circle class="hole" cx="20" cy="-5" r="3" /></g>
+  {step === 'scene' && <g><rect class="f2" x="54" y="54" width="12" height="11" /><path class="l3" d="M104 42h40M144 42l-9 -5M144 42l-9 5" /><path class="ask thin" d="M330 48V172" /><text class="he halo" x="288" y="116">80 מטרים</text></g>}
+  {step !== 'scene' && <path class="ask" d={fall} />}
+  {step === 'above' && <g><rect class="f2" x={X(200) - 6} y="166" width="12" height="11" /><path class="wave" d="M312 170l-8 -8M348 170l8 -8M330 160v-9" /><text class="he halo" x="84" y="120">משחררים מעל האי</text><text class="he halo" x="296" y="70">נפלה לים</text></g>}
+  {step === 'early' && <g>
+    {[0, 1, 2, 3, 4].map((t) => { const h = 80 - 5 * t * t; return <g><line class="thin" x1={X(50 * t)} x2={X(50 * t)} y1="178" y2="204" /><rect class="f2" x={X(50 * t) - 6} y={Y(h) - 5} width="12" height="11" />{t > 0 && t < 4 && <text class="halo" x={X(50 * t) + 20} y={Y(h) + 3}>{h}</text>}<text x={X(50 * t)} y="222">{50 * t}</text></g>; })}
+    <text class="halo" x="22" y="78">80</text>
+  </g>}
+</Scene>

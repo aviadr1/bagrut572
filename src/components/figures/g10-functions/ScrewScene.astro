@@ -1,0 +1,15 @@
+---
+/** Parity: the same screw after two turns to the right (in) and two turns to the left (out). */
+import Scene from '../g10-algebra/Scene.astro';
+interface Props { caption?: string }
+const one = [{ x: 0, d: 14, t: 'שני סיבובים ימינה', s: 'פנימה 2 מ״מ' }, { x: 180, d: -14, t: 'שני סיבובים שמאלה', s: 'החוצה 2 מ״מ' }];
+---
+<Scene alt="שני ציורים של בורג בקיר. בראשון הבורג נכנס 2 מילימטרים פנימה, ובשני הוא יוצא 2 מילימטרים החוצה" h={146} caption={Astro.props.caption}>
+  {one.map(({ x, d, t, s }) => <g transform={`translate(${x} 0)`}>
+    <path class="wall" d="M92 30h52v80h-52z" />
+    <line class="ask" x1="66" x2="66" y1="34" y2="106" />
+    <path class="f1" d={`M${66 + d} 56h6v28h-6zM${72 + d} 65h44l10 5l-10 5h-44z`} /><path class="thin" d={`M${80 + d} 65l4 10M${88 + d} 65l4 10M${96 + d} 65l4 10M${104 + d} 65l4 10`} />
+    <path class="l2" d={d > 0 ? 'M18 70h34M52 70l-8 -6M52 70l-8 6' : 'M44 70h-34M10 70l8 -6M10 70l8 6'} />
+    <text class="he" x="86" y="20">{t}</text><text class="he" x="86" y="134">{s}</text>
+  </g>)}
+</Scene>

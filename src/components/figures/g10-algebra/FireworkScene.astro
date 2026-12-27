@@ -1,0 +1,21 @@
+---
+/** Equations: a firework shell shot up at 40 m/s, 40t - 5t^2 metres after t seconds. 2 px to a metre. It should burst 60 m up. */
+import Scene from './Scene.astro'; import Person from './Person.astro';
+interface Props { step: 'scene' | 'try' | 'solve'; caption?: string }
+const { step, caption } = Astro.props;
+const H = (m: number) => 212 - 2 * m;
+const burst = (x: number, y: number, r: number) => [...Array(10).keys()].map((k) => { const a = (k * Math.PI) / 5; return `M${(x + r * 0.35 * Math.cos(a)).toFixed(1)} ${(y + r * 0.35 * Math.sin(a)).toFixed(1)}L${(x + r * Math.cos(a)).toFixed(1)} ${(y + r * Math.sin(a)).toFixed(1)}`; }).join('');
+const alt = {
+  scene: 'לילה. צינור שיגור על הקרקע, ומרחוק קהל. קו מקווקו עולה מהצינור לשמיים, ובו סימן שאלה בגובה 60 מטרים',
+  try: 'אותו מקום. זיקוק אחד התפוצץ נמוך מדי, קרוב לקרקע, ואחר התפוצץ מאוחר מדי, אחרי שכבר נפל',
+  solve: 'אותו מקום. הזיקוק בגובה 60 מטרים פעמיים: אחרי 2 שניות בעלייה, ואחרי 6 שניות בירידה',
+}[step];
+---
+<Scene alt={alt} h={228} y={14} caption={caption}>
+  <path class="earth" d="M0 212h360v30h-360z" /><line x1="0" x2="360" y1="212" y2="212" /><path class="wall" d="M84 212v-22h16v22z" />
+  {([3, 5, 2, 4] as const).map((c, i) => <Person x={262 + 25 * i} y={212} c={c} arms={step === 'solve' ? 'up' : 'down'} />)}
+  <line class="ask thin" x1="60" x2="350" y1={H(60)} y2={H(60)} /><text class="he halo" x="308" y={H(60) - 8}>60 מטרים</text>
+  {step === 'scene' && <g><line class="ask" x1="92" x2="92" y1="184" y2="104" /><path class="l2" d={burst(92, H(60), 20)} /><text class="he halo" x="164" y="150">מתי להתפוצץ?</text></g>}
+  {step === 'try' && <g><path class="wall" d="M142 212v-22h16v22z" /><line class="thin" x1="92" x2="92" y1="190" y2="172" /><path class="l4" d={burst(92, 158, 24)} /><path class="thin" d="M150 190V62q0 -10 12 -10t12 10V154" /><path class="l4" d={burst(174, 164, 24)} /><text class="he halo" x="42" y="146">מוקדם</text><text class="he halo" x="42" y="164">מדי</text><text class="he halo" x="226" y="134">מאוחר מדי</text></g>}
+  {step === 'solve' && <g><path class="ask thin" d="M92 76V66Q92 52 122 52T152 66V206" /><line class="l1" x1="92" x2="92" y1="190" y2="104" /><path class="l2" d={burst(92, H(60), 24)} /><circle class="hole" cx="152" cy={H(60)} r="7" /><text class="he halo" x="42" y="132">2 שניות</text><text class="he halo" x="198" y="118">6 שניות</text><text class="he halo" x="198" y="138">כבר נופל</text></g>}
+</Scene>

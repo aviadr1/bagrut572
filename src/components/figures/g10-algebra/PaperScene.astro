@@ -1,0 +1,31 @@
+---
+/** Powers: a sheet of paper folded in half again and again on a desk. The layers are drawn 3 px apart. */
+import Scene from './Scene.astro';
+interface Props { step: 'scene' | 'fold' | 'layers'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'דף נייר על שולחן, עם קו קיפול באמצע וחץ מצד אחד לצד השני',
+  fold: 'אותו שולחן. הדף מקופל לחבילה קטנה ועבה, ושתי ידיים מנסות לכופף אותה',
+  layers: 'אותו שולחן. חמש ערימות שכבות, מ־1 עד 5 קיפולים: 2, 4, 8, 16, 32 שכבות',
+}[step];
+---
+<Scene alt={alt} h={step === 'layers' ? 206 : 150} y={step === 'layers' ? -40 : 0} caption={caption}>
+  <path class="wall" d="M10 122h340v10h-340z" />
+  {step === 'scene' && <g>
+    <path class="page" d="M84 122l30 -70h132l30 70z" /><line class="ask" x1="180" y1="52" x2="180" y2="122" />
+    <path class="l2" d="M232 40q-52 -34 -98 -2" /><path class="l2" d="M134 38l3 -12M134 38l12 1" />
+  </g>}
+  {step === 'fold' && <g>
+    {[...Array(16).keys()].map((i) => <path class="page thin" d={`M150 ${118 - 4 * i}h60v4h-60z`} />)}
+    <path class="limb" d="M92 60q22 -4 54 6M92 78q22 -2 54 -4M268 60q-22 -4 -54 6M268 78q-22 -2 -54 -4" />
+    {[[146, 65], [146, 75], [214, 65], [214, 75]].map(([cx, cy]) => <circle class="f4" cx={cx} cy={cy} r="5" />)}
+    <text class="he" x="180" y="38">זהו, לא מתקפל יותר</text>
+  </g>}
+  {step === 'layers' && <g>
+    {[1, 2, 3, 4, 5].map((n) => { const x = 14 + 68 * (n - 1), k = 2 ** n; return <g>
+      <path class="f1 soft thin" d={`M${x} ${122 - 3.6 * k}h58v${3.6 * k}h-58z`} />
+      {[...Array(k - 1).keys()].map((i) => <line class="thin" x1={x} x2={x + 58} y1={118.4 - 3.6 * i} y2={118.4 - 3.6 * i} />)}
+      <text x={x + 29} y={114 - 3.6 * k}>{k}</text><text x={x + 29} y="151">{n}</text>
+    </g>; })}
+  </g>}
+</Scene>

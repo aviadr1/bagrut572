@@ -1,0 +1,7 @@
+---
+/** A standing person, 46 high, inside a Scene. x: the middle, y: the feet. */
+interface Props { x: number; y: number; c?: 1 | 2 | 3 | 4 | 5; arms?: 'down' | 'up' | 'out' }
+const { x, y, c = 2, arms = 'down' } = Astro.props;
+const a = { down: 'M0 -30l-7 13M0 -30l7 13', up: 'M0 -30l-8 -13M0 -30l8 -13', out: 'M0 -28l13 -4M0 -28l-6 12' }[arms];
+---
+<g transform={`translate(${x} ${y})`}><path class="limb" d={`M0 -32v17l-6 15M0 -15l6 15${a}`} /><circle class={`f${c}`} cx="0" cy="-39" r="6.5" /></g>
