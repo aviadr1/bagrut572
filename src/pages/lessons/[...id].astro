@@ -5,21 +5,21 @@ import LessonView from '../../components/lesson/LessonView.astro';
 import UnitView from '../../components/lesson/UnitView.astro';
 import { EXERCISES } from '../../data/exercises';
 import { VIDEOS } from '../../data/videos';
-import { ALL_LESSONS, TOPICS } from '../../data/curriculum';
+import { topicOfLesson } from '../../data/curriculum';
+import { withNeighbours } from '../../data/courses';
 import { unitsOf, lessonIdOf } from '../../lib/units';
 import '../../styles/lesson.css';
 
 export async function getStaticPaths() {
   const all = await getCollection('lessons');
-  const ordered = ALL_LESSONS.flatMap((id) => [all.find((l) => l.id === id), ...unitsOf(all, id)]).filter((l) => l !== undefined);
-  return ordered.map((entry, i) => ({ params: { id: entry.id }, props: { entry, prev: ordered[i - 1], next: ordered[i + 1] } }));
+  return withNeighbours((t) => t.lessons.flatMap((id) => [all.find((l) => l.id === id), ...unitsOf(all, id)]).filter((l) => l !== undefined))
+    .map(({ page, prev, next }) => ({ params: { id: page.id }, props: { entry: page, prev, next } }));
 }
 const { entry, prev, next } = Astro.props;
 const { Content, headings } = await render(entry);
 const lessonId = lessonIdOf(entry.id);
 const isUnit = lessonId !== entry.id;
-const topicOf = (id: string) => TOPICS.find((t) => t.lessons.includes(lessonIdOf(id)))!;
-const topic = topicOf(entry.id);
+const topic = topicOfLesson(entry.id)!;
 const entries = await getCollection('lessons');
 const units = unitsOf(entries, lessonId);
 const lesson = entries.find((l) => l.id === lessonId) ?? entry;
@@ -30,12 +30,12 @@ const videos = VIDEOS.filter((v) => (isUnit ? v.units?.includes(entry.id) : v.le
 const crumbs = [{ href: `/topics/${topic.id}/`, label: topic.title }, ...(isUnit ? [{ href: `/lessons/${lessonId}/`, label: lesson.data.title }] : [])];
 
 const what = (id: string, which: string) => {
-  const place = topicOf(id).id === topic.id ? '' : ` ב${topicOf(id).title}`;
+  const place = topicOfLesson(id) === topic ? '' : ` ב${topicOfLesson(id)!.title}`;
   if (id === lessonId) return 'חזרה לעמוד השיעור';
   return lessonIdOf(id) === lessonId ? `היחידה ${which === 'הבא' ? 'הבאה' : 'הקודמת'}` : `השיעור ${which}${place}`;
 };
 // The pager steps through units inside a lesson, and through lessons outside it.
-const prevEntry = isUnit ? prev : entries.find((l) => l.id === ALL_LESSONS[ALL_LESSONS.indexOf(lessonId) - 1]);
+const prevEntry = isUnit ? prev : prev && entries.find((l) => l.id === lessonIdOf(prev.id));
 const nextEntry = isUnit ? next : units.length ? undefined : next;
 ---
 <Base title={entry.data.title} description={entry.data.summary} crumbs={crumbs} topic={topic.id}>

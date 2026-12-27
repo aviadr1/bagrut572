@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import StudyPlan, { type BagrutItem, type CatalogUnit } from '../components/study/StudyPlan';
-import { TOPICS, type TopicId } from '../data/curriculum';
+import type { TopicId } from '../data/curriculum';
+import { courseById, topicsOf } from '../data/courses';
 import { askedAbout, bagrutForTopic, examWeight, yearWeight } from '../lib/bagrut-links';
 import { othersForTopic } from '../data/exam-questions-other';
 import { unitInfo } from '../lib/unit-info';
@@ -12,6 +13,8 @@ import { unitsOf } from '../lib/units';
 const allLessons = await getCollection('lessons');
 const titleById = new Map(allLessons.map((entry) => [entry.id, entry.data.title]));
 
+/** The plan is built around the structure of exam 572. */
+const TOPICS = topicsOf(courseById('572')!);
 const catalog: CatalogUnit[] = [];
 for (const topic of TOPICS) {
   for (const lessonId of topic.lessons) {

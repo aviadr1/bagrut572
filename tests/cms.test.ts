@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { formulaErrors, repairBody } from '../src/cms/body';
 import { BLOCKS } from '../src/cms/components';
 import { cmsConfig } from '../src/cms/config';
-import { ALL_LESSONS, TOPICS } from '../src/data/curriculum';
+import { ALL_LESSONS, ALL_TOPICS } from '../src/data/curriculum';
 
 const ROOT = 'src/content/lessons';
 const files = (readdirSync(ROOT, { recursive: true }) as string[]).map((f) => f.replaceAll('\\', '/')).filter((f) => f.endsWith('.mdx'));
@@ -13,13 +13,21 @@ describe('content editor', () => {
   it('has a collection for every topic and commits to this repository', () => {
     const config = cmsConfig({});
     const folders = config.collections!.flatMap((c) => ('folder' in c && c.folder ? [c.folder] : []));
-    expect(folders).toEqual(TOPICS.map((t) => `${ROOT}/${t.id}`));
+    expect(folders).toEqual(ALL_TOPICS.map((t) => `${ROOT}/${t.id}`));
+    const videos = config.collections!.flatMap((c) => ('file' in c && /videos\.json$/.test(c.file as string) ? [c.file as string] : []));
+    expect(videos.filter((f) => !existsSync(f))).toEqual([]);
+    expect(videos).toHaveLength(1 + ALL_TOPICS.filter((t) => existsSync(`src/data/topics/${t.id}/videos.json`)).length);
     expect(config.backend).toMatchObject({ name: 'github', repo: 'aviadr1/bagrut572', auth_methods: ['token'] });
   });
   it('offers only blocks that exist', () => expect(Object.keys(BLOCKS).filter((b) => !existsSync(`src/components/lesson/${b}.astro`))).toEqual([]));
   it('Sim.astro knows every simulation', () => {
     const source = readFileSync('src/components/Sim.astro', 'utf8');
-    const sims = readdirSync('src/components/sims').filter((f) => /^[A-Z]\w*\.tsx$/.test(f)).map((f) => f.replace('.tsx', ''));
+    const inFolder = (dir: string) => readdirSync(dir).filter((f) => /^[A-Z]\w*\.tsx$/.test(f)).map((f) => f.replace('.tsx', ''));
+    const sims = inFolder('src/components/sims');
+    for (const t of ALL_TOPICS.filter((x) => existsSync(`src/components/sims/${x.id}`))) {
+      const own = readFileSync(`src/components/sims/${t.id}/Sims.astro`, 'utf8');
+      expect(inFolder(`src/components/sims/${t.id}`).filter((s) => !own.includes(`{name === '${s}' && <${s} client:visible />}`))).toEqual([]);
+    }
     expect(sims.filter((s) => !source.includes(`{name === '${s}' && <${s} client:visible />}`) || !source.includes(`  '${s}',`))).toEqual([]);
   });
   it('is hidden from search engines', () => expect(readFileSync('src/pages/admin/index.astro', 'utf8')).toContain('content="noindex, nofollow"'));

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { TOPICS, type TopicId } from '../../data/curriculum';
+import type { TopicId } from '../../data/curriculum';
+import { courseById, topicsOf } from '../../data/courses';
 import { LESSON_NEEDS } from '../../data/lesson-needs';
 import { onProgressChange } from '../../lib/progress';
 import { stateOf } from '../../lib/unit-state';
@@ -153,6 +154,7 @@ const DEFAULT_PLAN: SavedPlan = {
   checked: {},
 };
 
+const TOPICS = topicsOf(courseById('572')!);
 const TOPIC_MAP = Object.fromEntries(TOPICS.map((t) => [t.id, t])) as Record<TopicId, (typeof TOPICS)[number]>;
 
 function todayISO(): string {

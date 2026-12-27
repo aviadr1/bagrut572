@@ -1,10 +1,10 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
-import { ALL_LESSONS, TOPICS } from '../src/data/curriculum';
+import { ALL_LESSONS, ALL_TOPICS } from '../src/data/curriculum';
+import { COURSES } from '../src/data/courses';
 import { FORMULAS } from '../src/data/formulas';
 
-const titles = FORMULAS.flatMap((g) => g.items.map((f) => f.title));
 const pages = readdirSync('src/content/formulas').filter((f) => f.endsWith('.mdx')).map((f) => {
   const raw = readFileSync(`src/content/formulas/${f}`, 'utf8').replace(/\r/g, '');
   const [, front = '', body = ''] = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? [];
@@ -14,8 +14,11 @@ const pages = readdirSync('src/content/formulas').filter((f) => f.endsWith('.mdx
 const math = (t: string) => [...t.replace(/\{`[\s\S]*?`\}/g, '').matchAll(/\$\$([\s\S]+?)\$\$|\$([^$`]+?)\$/g)].map((m) => m[1] ?? m[2]!);
 
 describe('formula pages', () => {
-  it('explain formulas that exist, each at most once', () => {
-    const used = pages.flatMap((p) => p.formulas);
+  it.each(COURSES.map((c) => [c.name, c] as const))('explain formulas that exist, each at most once in %s', (_, course) => {
+    const mine = (topic: string) => course.groups.some((g) => g.topics.includes(topic as never));
+    const titles = FORMULAS.filter((g) => mine(g.topic)).flatMap((g) => g.items.map((f) => f.title));
+    expect(titles.filter((t, i) => titles.indexOf(t) !== i)).toEqual([]);
+    const used = pages.filter((p) => mine(p.unit.split('/')[0]!)).flatMap((p) => p.formulas);
     expect(used.filter((t) => !titles.includes(t))).toEqual([]);
     expect(used.filter((t, i) => used.indexOf(t) !== i)).toEqual([]);
     const missing = titles.filter((t) => !used.includes(t));
@@ -30,7 +33,7 @@ describe('formula pages', () => {
     expect(p.body).toMatch(/<ExamTip/);
     for (const [, href] of p.body.matchAll(/\]\((\/[^)#]*)[^)]*\)/g)) {
       const [, kind, id] = href!.match(/^\/(ideas|lessons|topics|formulas)\/(.*?)\/?$/) ?? [];
-      const ok = kind === 'topics' ? TOPICS.some((t) => t.id === id) : kind === 'ideas' ? [...TOPICS.map((t) => t.id as string), ...ALL_LESSONS].includes(id!) : kind === 'lessons' ? existsSync(`src/content/lessons/${id}.mdx`) : kind === 'formulas' && pages.some((q) => q.id === id);
+      const ok = kind === 'topics' ? ALL_TOPICS.some((t) => t.id === id) : kind === 'ideas' ? [...ALL_TOPICS.map((t) => t.id as string), ...ALL_LESSONS].includes(id!) : kind === 'lessons' ? existsSync(`src/content/lessons/${id}.mdx`) : kind === 'formulas' && pages.some((q) => q.id === id);
       expect(ok, href).toBe(true);
     }
   });

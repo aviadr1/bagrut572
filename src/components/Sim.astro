@@ -1,7 +1,8 @@
 ---
 /**
  * A simulation chosen by name: <Sim name="GaussPlane" />. This is what the editor at /admin/ inserts.
- * Astro needs a static import and tag for every island, so add a new simulation in both lists.
+ * Astro needs a static import and tag for every island. The simulations of a topic with a folder of its own are in sims/<topic id>/Sims.astro;
+ * those listed here belong to the topics of 572.
  * Only the one that is rendered sends its script to the page.
  */
 import AreaIntegral from './sims/AreaIntegral';
@@ -24,8 +25,10 @@ import RootsOfUnity from './sims/RootsOfUnity';
 import SolidAngles from './sims/SolidAngles';
 import TransformLab from './sims/TransformLab';
 import VectorAdd3D from './sims/VectorAdd3D';
+import { SIMS } from '../lib/plot/registry';
 interface Props { name: string }
 const { name } = Astro.props;
+const TOPIC_SIMS = import.meta.glob<{ default: (props: Props) => unknown }>('./sims/*/Sims.astro', { eager: true });
 const known = [
   'AreaIntegral',
   'ComplexMultiply',
@@ -48,8 +51,11 @@ const known = [
   'TransformLab',
   'VectorAdd3D',
 ];
-if (!known.includes(name)) throw new Error(`Unknown simulation "${name}". Known: ${known.join(', ')}`);
+const topic = SIMS.find((s) => s.name === name)?.topic;
+const Sims = known.includes(name) ? undefined : TOPIC_SIMS[`./sims/${topic}/Sims.astro`]?.default;
+if (!known.includes(name) && !Sims) throw new Error(`Unknown simulation "${name}". Known: ${SIMS.map((s) => s.name).join(', ')}`);
 ---
+{Sims && <Sims name={name} />}
 {name === 'AreaIntegral' && <AreaIntegral client:visible />}
 {name === 'ComplexMultiply' && <ComplexMultiply client:visible />}
 {name === 'ComplexSumPath' && <ComplexSumPath client:visible />}

@@ -1,4 +1,5 @@
 import type { TopicId } from './curriculum';
+import { defaults } from './topics/collect';
 
 export interface TriageItem {
   id: string;
@@ -10,7 +11,7 @@ export interface TriageItem {
   unit: string;
 }
 
-export const TRIAGE_ITEMS: TriageItem[] = [
+const OWN: TriageItem[] = [
   // ---------- sequences (5) ----------
   {
     id: 'seq-1',
@@ -531,3 +532,5 @@ export const TRIAGE_ITEMS: TriageItem[] = [
     unit: 'growth/01-models/03-time',
   },
 ];
+/** Together with topics/<id>/triage.ts of every later topic. */
+export const TRIAGE_ITEMS: TriageItem[] = [...OWN, ...defaults(import.meta.glob<{ default: TriageItem[] }>('./topics/*/triage.ts', { eager: true })).flat()];

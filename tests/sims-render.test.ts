@@ -3,8 +3,9 @@ import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { SIMS } from '../src/lib/plot/registry';
 import { splitBold } from '../src/lib/plot/ui';
-const mods = import.meta.glob('../src/components/sims/*.tsx', { eager: true }) as Record<string, { default: ComponentType<Record<string, unknown>> }>;
-const html = (n: string, props = {}) => renderToString(createElement(mods[`../src/components/sims/${n}.tsx`].default, props)).replaceAll("\\nobreak ", ""); // breaks are layout, not content
+const mods = import.meta.glob(['../src/components/sims/*.tsx', '../src/components/sims/*/[A-Z]*.tsx'], { eager: true }) as Record<string, { default: ComponentType<Record<string, unknown>> }>;
+const find = (n: string) => mods[Object.keys(mods).find((k) => k.endsWith(`/${n}.tsx`))!]!.default;
+const html = (n: string, props = {}) => renderToString(createElement(find(n), props)).replaceAll("\\nobreak ", ""); // breaks are layout, not content
 const clean = (h: string) => { for (const bad of ['NaN', 'undefined', 'Infinity', 'katex-error']) expect(h).not.toContain(bad); expect(h.replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, '')).not.toMatch(/\*\*|\$/); };
 describe('every simulation', () => {
   it('is in the gallery registry', () => expect(SIMS.map((s) => s.name).sort()).toEqual(Object.keys(mods).map((k) => k.split('/').pop()!.replace('.tsx', '')).sort()));

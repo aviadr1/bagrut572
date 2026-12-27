@@ -10,7 +10,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 
 def load(topic):
-    code = f"import('./src/data/exercises/{topic}.ts').then(m=>process.stdout.write(JSON.stringify(m.default)))"
+    path = f"topics/{topic}/exercises.ts" if (ROOT / f"src/data/topics/{topic}/exercises.ts").exists() else f"exercises/{topic}.ts"
+    code = f"import('./src/data/{path}').then(m=>process.stdout.write(JSON.stringify(m.default)))"
     out = subprocess.run(["node", "--input-type=module", "-e", code], cwd=ROOT, capture_output=True, check=True)
     return {e["id"]: e for e in json.loads(out.stdout.decode("utf-8"))}
 

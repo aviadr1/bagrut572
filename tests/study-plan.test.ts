@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildSchedule, describeCoverage, finishedUnits, parseSavedPlan, planStatus, planStudy, replan, TOPIC_QUESTIONS, type CatalogUnit, type PlanUnit } from '../src/components/study/StudyPlan';
-import { TOPICS, type TopicId } from '../src/data/curriculum';
+import type { TopicId } from '../src/data/curriculum';
+import { courseById, topicsOf } from '../src/data/courses';
 import { LESSON_NEEDS } from '../src/data/lesson-needs';
 import { askedAbout, bagrutForTopic, examWeight, yearWeight } from '../src/lib/bagrut-links';
 import { othersForTopic } from '../src/data/exam-questions-other';
@@ -10,6 +11,9 @@ import { saveQuiz, setLessonDone } from '../src/lib/progress';
 import { EXAM_MAP } from '../src/data/exam-map';
 import { stateOf } from '../src/lib/unit-state';
 import { EXERCISES } from '../src/data/exercises';
+
+/** The plan is for exam 572. */
+const TOPICS = topicsOf(courseById('572')!);
 import { REAL_QUESTIONS } from '../src/data/exam-questions';
 import { estimateUnitTime, unitTime } from '../src/lib/unit-time';
 

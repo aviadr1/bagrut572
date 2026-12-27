@@ -1,4 +1,5 @@
 import type { TopicId } from './curriculum';
+import { defaults } from './topics/collect';
 /** Formula sheet in our own presentation.
  * `official` = the formula was seen in the Ministry's 5-unit formula sheet (5-MATH-Formula_NEW.pdf, 4 pages, read on 2026-12-26).
  * The sheet writes complex numbers as R(cosφ+i sinφ) and ends every antiderivative with +C; we use cis and note it where needed. */
@@ -9,7 +10,7 @@ const f = (title: string, tex: string, link: string, extra: Extra = {}): Formula
 const official = true as const;
 const R = String.raw;
 
-export const FORMULAS: FormulaGroup[] = [
+const OWN: FormulaGroup[] = [
   { id: 'complex', title: 'מספרים מרוכבים', topic: 'complex', items: [
     f('חזקות של i', R`i^2=-1,\quad i^3=-i,\quad i^4=1`, 'complex/01-algebraic-form', { note: 'מחזור של 4: מחלקים את המעריך ב־4 ומסתכלים על השארית.' }),
     f('צמוד', R`z=a+bi\;\Rightarrow\;\overline z=a-bi`, 'complex/01-algebraic-form', { note: R`$z+\overline z=2a$ ו־$z-\overline z=2bi$.` }),
@@ -129,3 +130,5 @@ export const FORMULAS: FormulaGroup[] = [
     f('קצב שינוי רגעי', R`f'(t)=f(t)\cdot\ln q`, 'growth/01-models/07-rate-of-change', { keys: 'נגזרת' }),
   ] },
 ];
+/** Together with topics/<id>/formulas.ts of every later topic. */
+export const FORMULAS: FormulaGroup[] = [...OWN, ...defaults(import.meta.glob<{ default: FormulaGroup[] }>('./topics/*/formulas.ts', { eager: true })).flat()];

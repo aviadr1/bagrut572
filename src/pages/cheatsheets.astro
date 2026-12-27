@@ -3,7 +3,9 @@ import katex from 'katex';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { TOPICS, type TopicId } from '../data/curriculum';
+import { badgeOf, coursesOf } from '../data/courses';
 import { FORMULAS } from '../data/formulas';
+import type { SheetExtras } from '../data/topics/types';
 
 const allLessons = await getCollection('lessons');
 
@@ -17,19 +19,9 @@ const renderInline = (text: string) =>
     .map((part, i) => (i % 2 === 1 ? katex.renderToString(part.slice(1, -1), katexOpts) : esc(part)))
     .join('');
 
-interface TriageRow {
-  see: string;
-  tool: string;
-}
-
-interface SheetExtras {
-  triage: TriageRow[];
-  mistakes: string[];
-}
-
 const R = String.raw;
 
-const EXTRAS: Record<TopicId, SheetExtras> = {
+const EXTRAS: Partial<Record<TopicId, SheetExtras>> = {
   sequences: {
     triage: [
       { see: R`נתונים שני איברים $a_k, a_m$`, tool: R`מחלקים $\frac{a_m}{a_k}=q^{m-k}$. אם $m-k$ זוגי, בודקים גם מנה שלילית.` },
@@ -142,19 +134,22 @@ const EXTRAS: Record<TopicId, SheetExtras> = {
   },
 };
 
+/** Later topics keep theirs in topics/<id>/sheet.ts. */
+const OF_TOPIC = import.meta.glob<{ default: SheetExtras }>('../data/topics/*/sheet.ts', { eager: true });
 const SHEETS = TOPICS.map((t) => {
   const formulas = FORMULAS.filter((g) => g.topic === t.id).flatMap((g) => g.items);
   const lessons = t.lessons.map((id) => {
     const entry = allLessons.find((l) => l.id === id);
     return { id, title: entry?.data.title ?? id };
   });
-  const chapterLabel = t.chapter === 'א' ? 'פרק א׳' : t.chapter === 'ב' ? 'פרק ב׳' : 'רקע משאלון 571';
+  const course = coursesOf(t.id)[0], chapterLabel = badgeOf(course, t.id);
   return {
     topic: t,
     chapterLabel,
     formulas,
     lessons,
-    extras: EXTRAS[t.id],
+    kicker: [course.name, course.id === '572' && 'מיקוד 2027', chapterLabel].filter(Boolean).join(' · '),
+    extras: EXTRAS[t.id] ?? OF_TOPIC[`../data/topics/${t.id}/sheet.ts`]?.default ?? { triage: [], mistakes: [] },
   };
 });
 
@@ -186,7 +181,7 @@ const defaultId: TopicId = TOPICS[0].id;
     <button type="button" class="btn btn-primary" id="cs-print">הדפסה / שמירה כ־PDF</button>
   </div>
 
-  {SHEETS.map(({ topic, chapterLabel, formulas, lessons, extras }) => (
+  {SHEETS.map(({ topic, chapterLabel, kicker, formulas, lessons, extras }) => (
     <article
       class:list={['sheet card', topic.id === defaultId && 'is-active']}
       id={`sheet-${topic.id}`}
@@ -195,7 +190,7 @@ const defaultId: TopicId = TOPICS[0].id;
     >
       <header class="sheet-head">
         <div>
-          <p class="sheet-kicker">שאלון 572 · מיקוד 2027 · {chapterLabel}</p>
+          <p class="sheet-kicker">{kicker}</p>
           <h2>{topic.title}</h2>
         </div>
         <span class="sheet-tag plate" aria-hidden="true">{chapterLabel}</span>

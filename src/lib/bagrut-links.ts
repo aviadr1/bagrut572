@@ -75,7 +75,7 @@ interface Rule {
   step: string;
 }
 
-const RULES: Record<TopicId, Rule[]> = {
+const RULES: Partial<Record<TopicId, Rule[]>> = {
   analytic: [
     { units: ['analytic/02-parabola/03-tangent-at-point'], step: 'משיק לפרבולה בנקודה $(x_0,y_0)$: משתמשים ב־$yy_0=p(x+x_0)$ ובשיפוע $\\frac{p}{y_0}$.' },
     { units: ['analytic/02-parabola/01-definition', 'analytic/02-parabola/02-find-p', 'analytic/02-parabola/04-parabola-and-line', 'analytic/02-parabola/06-combined'], step: 'בפרבולה $y^2=2px$: המוקד $\\left(\\frac{p}{2},0\\right)$, המדריך $x=-\\frac{p}{2}$, ומרחק נקודה מהמוקד הוא $x_0+\\frac{p}{2}$.' },
@@ -125,13 +125,9 @@ const RULES: Record<TopicId, Rule[]> = {
     { units: ['exp-log/02-logarithmic/01-domain', 'exp-log/02-logarithmic/02-rules-and-equations', 'exp-log/02-logarithmic/03-derivative', 'exp-log/02-logarithmic/04-combined'], step: 'בפונקציות עם $\\ln$: קובעים תחום הגדרה (תוכן הלוגריתם חיובי והמכנה שונה מאפס) וגוזרים לפי $(\\ln u)\'=\\frac{u\'}{u}$.' },
     { units: ['exp-log/01-exponential/01-equations', 'exp-log/01-exponential/02-derivative', 'exp-log/01-exponential/04-combined'], step: 'בפונקציות מעריכיות: מוציאים $e^{u}$ כגורם משותף בנגזרת (תמיד חיובי, ולכן הסימן נקבע רק על ידי הגורם השני).' },
   ],
-  // Not directly primary topics in EXAM_MAP, but included so Record<TopicId, Rule[]> is exhaustive.
-  sequences: [],
-  space: [],
-  growth: [],
 };
 
-const FALLBACK_UNIT: Record<TopicId, string> = {
+const FALLBACK_UNIT: Partial<Record<TopicId, string>> = {
   analytic: 'analytic/05-loci/08-combined',
   vectors: 'vectors/05-distances/08-combined',
   complex: 'complex/06-equations/06-combined',
@@ -152,7 +148,7 @@ function mapQuestion(s: ExamSitting, q: ExamQuestion): BagrutLink {
   const real = REAL.get(`${sittingKey(s)}-${q.n}`);
   if (!real) throw new Error(`No record in exam-questions.ts for ${sittingKey(s)} question ${q.n}`);
   const units = [...new Set(real.parts.flatMap((p) => p.units))];
-  if (!units.length) units.push(FALLBACK_UNIT[q.topic]);
+  if (!units.length) units.push(FALLBACK_UNIT[q.topic]!);
   const steps = Object.values(RULES).flat().filter((rule) => rule.units.some((u) => units.includes(u))).map((rule) => rule.step);
   if (!steps.length) steps.push('מפרקים את השאלה לסעיפים, מזהים את הנתונים הגאומטריים או האלגבריים ומיישמים את נוסחאות הנושא.');
 

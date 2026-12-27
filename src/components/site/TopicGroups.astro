@@ -1,26 +1,29 @@
 ---
-/** All topics by exam chapter. Every topic gets the same plate. */
+/** The topics of each course by group. Every topic gets the same plate. Only the chosen course is shown (see Base.astro). */
 import { getCollection } from 'astro:content';
-import { TOPICS, type Topic } from '../../data/curriculum';
+import type { Topic } from '../../data/curriculum';
+import { groupsIn, VISIBLE_COURSES } from '../../data/courses';
 import { unitsOf } from '../../lib/units';
 import { unitInfo } from '../../lib/unit-info';
 import TopicFigure from './TopicFigure.astro';
-interface Props { /** heading level of the chapter names */ level?: 2 | 3; blurbs?: boolean }
+interface Props { /** heading level of the group names */ level?: 2 | 3; blurbs?: boolean }
 const { level = 3, blurbs = false } = Astro.props;
 const H = `h${level}` as 'h2' | 'h3';
 const all = await getCollection('lessons');
 const units = (t: Topic) => t.lessons.flatMap((id) => { const u = unitsOf(all, id); return u.length ? u : all.filter((l) => l.id === id); }).map(unitInfo);
-const GROUPS: { name: string; note: string; chapter: Topic['chapter'] }[] = [
-  { name: 'פרק א', note: 'גאומטרייה, וקטורים ומספרים מרוכבים', chapter: 'א' },
-  { name: 'פרק ב', note: 'פונקציות', chapter: 'ב' },
-  { name: 'בסיס', note: 'נדרש לשאלה שמשלבת מרוכבים וסדרה', chapter: null },
-];
+/** How many of three columns a group takes: a long one has a row of its own, short ones share a row when they fit. */
+const spans = (sizes: number[]) => sizes.map((n, i) => {
+  if (n > 2 || sizes.length === 1) return 3;
+  const beside = [sizes[i - 1], sizes[i + 1]].filter((m) => m !== undefined && m < 3);
+  return beside.some((m) => m! + n <= 3) ? n : 3;
+});
 ---
-<div class="groups">
-  {GROUPS.map((g) => (
-    <section class:list={['group', g.chapter === 'א' && 'is-wide']}>
-      <H>{g.name}<small>{g.note}</small></H>
-      <ul>{TOPICS.filter((t) => t.chapter === g.chapter).map((t) => {
+{VISIBLE_COURSES.map((c) => { const groups = groupsIn(c), wide = spans(groups.map((g) => g.topics.length)); return (
+<div class="groups" data-for={c.id}>
+  {groups.map((g, i) => (
+    <section class="group" style={`--span: ${wide[i]}`}>
+      <H>{g.name}{g.note && <small>{g.note}</small>}</H>
+      <ul>{g.topics.map((t) => {
         const list = units(t);
         return (
           <li><a class="topic-plate" href={`/topics/${t.id}/`} data-topic={t.id} data-count={JSON.stringify(list)}>
@@ -36,6 +39,7 @@ const GROUPS: { name: string; note: string; chapter: Topic['chapter'] }[] = [
     </section>
   ))}
 </div>
+); })}
 <script>
   import { stateOf, type UnitInfo } from '../../lib/unit-state';
   document.querySelectorAll<HTMLElement>('.topic-plate').forEach((el) => {
@@ -61,9 +65,7 @@ const GROUPS: { name: string; note: string; chapter: Topic['chapter'] }[] = [
   .tp-blurb { margin-top: .35rem; }
   @media (min-width: 48rem) {
     .groups { grid-template-columns: repeat(3, 1fr); }
-    .is-wide { grid-column: 1 / -1; }
-    .is-wide ul { grid-template-columns: repeat(3, 1fr); }
-    .group:nth-child(2) { grid-column: span 2; }
-    .group:nth-child(2) ul { grid-template-columns: repeat(2, 1fr); }
+    .group { grid-column: span var(--span); }
+    .group ul { grid-template-columns: repeat(var(--span), 1fr); }
   }
 </style>

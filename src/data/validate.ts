@@ -1,5 +1,5 @@
 import type { Resource, Video } from './types';
-import { ALL_LESSONS, TOPICS } from './curriculum.ts';
+import { ALL_LESSONS, ALL_TOPICS } from './curriculum.ts';
 
 /** Checks for the JSON data that people edit in /admin/. A mistake stops the build, so it never reaches the site. */
 type Row = Record<string, unknown>;
@@ -8,7 +8,7 @@ type Rule = { required?: boolean; ok: (v: unknown) => boolean; want: string };
 const text: Rule = { ok: (v) => typeof v === 'string' && v.trim() !== '', want: 'non-empty text' };
 const oneOf = (list: readonly string[]): Rule => ({ ok: (v) => typeof v === 'string' && list.includes(v), want: `one of: ${list.join(', ')}` });
 const must = (r: Rule): Rule => ({ ...r, required: true });
-const TOPIC_IDS = TOPICS.map((t) => t.id as string);
+const TOPIC_IDS = ALL_TOPICS.map((t) => t.id as string);
 
 export const LANGS = ['he', 'en'] as const;
 export const KINDS = ['exam', 'solution', 'matkonet', 'worksheet', 'summary', 'course', 'formula-sheet'] as const;
@@ -49,5 +49,5 @@ function check<T>(file: string, data: unknown, rules: Record<string, Rule>, key:
   if (errors.length) throw new Error(`Invalid data\n${errors.join('\n')}`);
   return data as T[];
 }
-export const checkVideos = (data: unknown) => check<Video>('videos.json', data, VIDEO, 'youtubeId');
+export const checkVideos = (data: unknown, file = 'videos.json') => check<Video>(file, data, VIDEO, 'youtubeId');
 export const checkResources = (data: unknown) => check<Resource>('resources.json', data, RESOURCE, 'url');

@@ -1,5 +1,6 @@
 import type { CmsConfig, Field } from '@sveltia/cms';
-import { TOPICS } from '../data/curriculum';
+import { ALL_TOPICS } from '../data/curriculum';
+import { COURSES } from '../data/courses';
 import { KINDS, LANGS } from '../data/validate';
 
 export const REPO = 'aviadr1/bagrut572';
@@ -9,7 +10,7 @@ const KIND_LABELS: Record<(typeof KINDS)[number], string> = {
   exam: 'בחינה', solution: 'פתרון', matkonet: 'מתכונת', worksheet: 'דף עבודה', summary: 'סיכום', course: 'קורס', 'formula-sheet': 'דף נוסחאות',
 };
 const LANG_LABELS: Record<(typeof LANGS)[number], string> = { he: 'עברית', en: 'אנגלית' };
-const topics = TOPICS.map((t) => ({ value: t.id as string, label: t.title }));
+const topics = ALL_TOPICS.map((t) => ({ value: t.id as string, label: t.title }));
 
 /** What a new unit starts from: the order that AGENTS.md asks for. */
 const UNIT_TEMPLATE = `import Definition from '~/components/lesson/Definition.astro';
@@ -63,9 +64,13 @@ const lessonFields: Field[] = [
   { name: 'body', label: 'תוכן', widget: 'richtext', format: 'mdx', math: true, modes: ['rich_text', 'raw'], default: UNIT_TEMPLATE },
 ];
 
+/** The first list belongs to the topics of 572. Every later topic has its own (data/videos.ts). */
+const VIDEO_FILES = [{ name: 'videos', label: 'סרטונים', file: 'src/data/videos.json' },
+  ...ALL_TOPICS.filter((t) => !COURSES[0].groups.some((g) => g.topics.includes(t.id))).map((t) => ({ name: `videos-${t.id}`, label: `סרטונים: ${t.title}`, file: `src/data/topics/${t.id}/videos.json` }))];
+
 /** titles: lesson id -> title, for the lesson picker of the videos. */
 export function cmsConfig(titles: Record<string, string>): CmsConfig {
-  const lessons = TOPICS.flatMap((t) => t.lessons.map((id) => ({ value: id, label: `${t.title}: ${titles[id] ?? id}` })));
+  const lessons = ALL_TOPICS.flatMap((t) => t.lessons.map((id) => ({ value: id, label: `${t.title}: ${titles[id] ?? id}` })));
   const units = Object.keys(titles).filter((id) => id.split('/').length === 3).sort().map((id) => ({ value: id, label: `${titles[id]} (${id})` }));
   return {
     // Signing in with the editor's own GitHub token needs no server of ours.
@@ -78,7 +83,8 @@ export function cmsConfig(titles: Record<string, string>): CmsConfig {
     output: { omit_empty_optional_fields: true },
     collections: [
       // One collection per topic. Files at the top are lesson overviews; the folder of a lesson holds its units.
-      ...TOPICS.map((t) => ({
+      // Topics of one course stand together, with a line between the courses.
+      ...COURSES.flatMap((c, i) => [...(i ? [{ divider: true }] : []), ...ALL_TOPICS.filter((t) => COURSES.find((x) => x.groups.some((g) => g.topics.includes(t.id))) === c).map((t) => ({
         name: `lessons-${t.id}`, label: t.title, label_singular: 'יחידה', icon: 'menu_book',
         folder: `src/content/lessons/${t.id}`, extension: 'mdx' as const, format: 'yaml-frontmatter' as const,
         nested: { depth: 2, subfolders: false },
@@ -88,11 +94,11 @@ export function cmsConfig(titles: Record<string, string>): CmsConfig {
         summary: '{{title}} ({{filename}})',
         preview_path: `lessons/${t.id}/{{slug}}/`,
         fields: lessonFields,
-      })),
+      }))]),
       { divider: true },
-      {
-        name: 'videos', label: 'סרטונים', label_singular: 'סרטון', icon: 'smart_display',
-        file: 'src/data/videos.json', identifier_field: 'title', summary: '{{title}} ({{channel}})',
+      ...VIDEO_FILES.map(({ name, label, file }) => ({
+        name, label, label_singular: 'סרטון', icon: 'smart_display',
+        file, identifier_field: 'title', summary: '{{title}} ({{channel}})',
         view_groups: [{ label: 'נושא', field: 'topic' }, { label: 'שפה', field: 'lang' }],
         fields: [
           { name: 'youtubeId', label: 'מזהה ביוטיוב', widget: 'string', pattern: ['^[A-Za-z0-9_-]{11}$', 'אחד עשר התווים שאחרי v= בכתובת הסרטון'], hint: 'אחד עשר התווים שאחרי v= בכתובת הסרטון' },
@@ -105,7 +111,7 @@ export function cmsConfig(titles: Record<string, string>): CmsConfig {
           { name: 'minutes', label: 'משך בדקות', widget: 'number', value_type: 'int', min: 1, required: false },
           { name: 'why', label: 'למה כדאי לצפות', widget: 'text', hint: 'משפט אחד. בסרטון באנגלית כותבים "באנגלית".' },
         ],
-      },
+      })),
       {
         name: 'resources', label: 'מבחנים ודפי עבודה', label_singular: 'קישור', icon: 'link',
         file: 'src/data/resources.json', identifier_field: 'title', summary: '{{title}} ({{source}})',

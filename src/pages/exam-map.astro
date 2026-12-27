@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { renderMath } from '../components/MathText';
-import { TOPICS } from '../data/curriculum';
+import { TOPICS, topicOf } from '../data/curriculum';
 import { EXAM_MAP } from '../data/exam-map';
 import { BAGRUT_LINKS, solutionForSitting } from '../lib/bagrut-links';
 import { BAGRUT_SOLUTIONS } from '../data/bagrut-solutions';
@@ -15,7 +15,7 @@ const linkFor = (s: (typeof EXAM_MAP)[number], n: number) => {
 };
 
 const SEASON = { winter: 'חורף', summer: 'קיץ' } as const;
-const name = (id: string) => TOPICS.find((t) => t.id === id)!.title;
+const name = (id: string) => topicOf(id)!.title;
 const NUMBERS = [1, 2, 3, 4, 5];
 const codes = [...new Set(EXAM_MAP.map((s) => s.exam))];
 const label = (s: (typeof EXAM_MAP)[number]) => `${SEASON[s.season]} ${s.year}${s.moed && s.moed !== SEASON[s.season] ? `, ${s.moed}` : ''}`;

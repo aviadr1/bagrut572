@@ -1,10 +1,11 @@
-# bagrut572: working agreement
+# ללמוד (lilmod): working agreement
 
-Hebrew (RTL) static site that teaches Israeli 5-unit math, exam 572 (formerly 582). Astro 7 + MDX + React islands + KaTeX. Reader: a 12th grader; winter sitting is weeks away.
+Hebrew (RTL) static site that teaches Israeli school maths. The student picks a course: an exam paper (572, 5 units) or a grade before the bagrut (grade 10, 4 units, being written). Later there will be more. The repository is still called bagrut572, and so are the keys in the browser's storage: do not rename them. Astro 7 + MDX + React islands + KaTeX. Readers: teenagers, grade 10 to 12.
+**Courses, topics, and the exact files for writing one topic: `docs/courses.md`.** Mention an exam paper or a grade only inside its own course.
 Commands: `bun install`, `bun run dev --port N`, `bun run check`, `bun run build`, `bun run test`. Package manager is Bun (`bun.lock`); never run npm install or commit package-lock.json.
 Run `.ts`/`.mjs` scripts that import `src/data/**` with `node`, not `bun`: Bun 1.3.14 turns Hebrew inside `String.raw` into literal `\u05D1` text.
 
-## Syllabus (מיקוד 2027, source: roygeva.co.il mikud PDF)
+## Syllabus of course 572 (מיקוד 2027, source: roygeva.co.il mikud PDF)
 2.5 hours, 3 questions out of 5, at least one from each chapter, 33.33 points each.
 - Ch. א: analytic geometry (line, circle + tangent, parabola + tangent at a point on it, ellipse, hyperbola, loci, all combinations); vectors (geometric + algebraic, all relations, angles, distances incl. skew lines); solid geometry (box, triangular prism, pyramid with rectangle / right- or acute-triangle base); complex numbers (everything, incl. loci in the Gauss plane and **combined with geometric sequences**).
 - Ch. ב: growth & decay; calculus of exponential (base e, a) and log (ln, log_a) functions: tangents, investigation, even/odd, absolute value, f / f' / f'' graphs, integrals (exp, 1/(linear), guess-the-derivative substitution, ∫f'), areas, transformations, optimization.
@@ -13,8 +14,8 @@ Run `.ts`/`.mjs` scripts that import `src/data/**` with `node`, not `bun`: Bun 1
 Emphasis: sequences, complex, complex-sequences get the most depth.
 
 ## Contracts
-- `src/data/curriculum.ts`: topics + lesson ids. A lesson's file is `src/content/lessons/<id>.mdx`. Do not rename ids.
-- `src/data/types.ts`: Exercise / Video / Resource types. `src/data/exercises/<topic>.ts` default-exports `Exercise[]`; use `String.raw` for LaTeX.
+- `src/data/courses.ts`: courses. `src/data/topics/<topic>/topic.ts`: a topic and its lesson ids. A lesson's file is `src/content/lessons/<id>.mdx`. Do not rename ids.
+- `src/data/types.ts`: Exercise / Video / Resource types. `src/data/topics/<topic>/exercises.ts` (for the topics of 572: `src/data/exercises/<topic>.ts`) default-exports `Exercise[]`; use `String.raw` for LaTeX.
 - Lesson pages automatically append matching videos and exercises. Never hand-write them in MDX.
 - MDX: `$..$` inline, `$$` on its own lines for display. Import blocks from `components/lesson/` (Callout, Definition, Theorem, Example, Steps, Mistake, ExamTip, Reveal; all take optional `title`) and sims from `components/sims/<Name>` with `client:visible`.
 - Sims take no required props. Names are fixed by the stub files.
@@ -36,7 +37,7 @@ Long lessons are out. Each lesson is split into 3-8 short units (תת-שיעור
 `tests/content.test.ts` checks the links between lessons, units, exercises and videos.
 
 ## Site structure
-- Four sections, in `src/lib/site.ts`: ללמוד, לתרגל, בחינה, נוסחאות. The header, breadcrumbs and hub lists read that file. A new page is added there, or linked from a page that is.
+- Four sections, in `src/lib/site.ts`: נושאים, לתרגל, בחינה (מבחנים in a grade), נוסחאות. "ללמוד" is the name of the site, not of a section. The header, breadcrumbs and hub lists read that file. A new page is added there, or linked from a page that is.
 - One word per level, in every text: נושא > שיעור > יחידה. Not חלק or תת־שיעור. Difficulty: קל, רגיל, מאתגר, רמת בגרות.
 - A unit opens on the explanation. Order of steps: להבין (`#read`), לצפות (`#watch`), לנסות יחד (`#learn`), לתרגל (`#practice`), להיבחן (`#quiz`).
 - The spiral (home, topic pages, `/practice/`) is one component: `src/lib/spiral-picker.ts` over `src/lib/shell.ts`, fed with a `View`. Every page that shows it also has a plain list under it.

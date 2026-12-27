@@ -1,4 +1,5 @@
 import type { Exercise } from '../types';
+import { defaults } from '../topics/collect';
 import sequences from './sequences';
 import complex from './complex';
 import complexSequences from './complex-sequences';
@@ -16,4 +17,6 @@ import vectorsDrills from './drills/vectors';
 import analyticDrills from './drills/analytic';
 import spaceDrills from './drills/space';
 export const EXERCISES: Exercise[] = [...sequences, ...complex, ...complexSequences, ...vectors, ...space, ...analytic, ...expLog, ...growth,
-  ...sequencesDrills, ...complexDrills, ...complexSequencesDrills, ...expLogDrills, ...growthDrills, ...vectorsDrills, ...analyticDrills, ...spaceDrills];
+  ...sequencesDrills, ...complexDrills, ...complexSequencesDrills, ...expLogDrills, ...growthDrills, ...vectorsDrills, ...analyticDrills, ...spaceDrills,
+  // Later topics keep their exercises in their own folder, and are found by themselves.
+  ...defaults(import.meta.glob<{ default: Exercise[] }>('../topics/*/exercises.ts', { eager: true })).flat()];

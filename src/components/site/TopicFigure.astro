@@ -46,6 +46,41 @@ if (topic === 'sequences') {
   // e^x and ln x are mirror images in y = x
   const k = 0.42, e = range(-3.4, Math.log(1.2 / k), 60).map((x) => [k * x * 0.98, k * Math.exp(x)] as Pt).filter(([x]) => x > -1.2);
   axes = [...cross, 'M-1.1 1.1L1.1 -1.1']; main = [P(e)]; alt = [P(e.map(([x, y]) => [y, x] as Pt))]; dots = [[0, k]]; altDots = [[k * 1, 0]];
+} else if (topic === 'g10-algebra') {
+  // (a + b)^2 as four areas
+  const a = 0.45, box = (x0: number, y0: number, x1: number, y1: number) => P([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], true);
+  main = [box(-1, -1, 1, 1)]; alt = [P([[a, -1], [a, 1]]), P([[-1, a], [1, a]])]; soft = [box(-1, -1, a, a), box(a, a, 1, 1)];
+} else if (topic === 'g10-functions') {
+  const f = (x: number) => 1.5 * (x + 0.85) * x * (x - 0.85) * 1.6;
+  axes = cross; main = [P(range(-1.12, 1.12).map((x) => [x, f(x)] as Pt))]; altDots = [[-0.85, 0], [0, 0], [0.85, 0]];
+} else if (topic === 'g10-derivative') {
+  const f = (x: number) => 0.8 - 1.5 * x * x, t = 0.5, m = -3 * t;
+  axes = cross; main = [P(range(-1.1, 1.1).map((x) => [x, f(x)] as Pt))]; alt = [P([[t - 0.42, f(t) - 0.42 * m], [t + 0.6, f(t) + 0.6 * m]])]; altDots = [[t, f(t)]];
+} else if (topic === 'g10-roots') {
+  const f = (x: number) => 1.15 * Math.sqrt(x + 0.9) - 0.7;
+  axes = cross; main = [P(range(0, 1).map((s) => { const x = -0.9 + 2 * s * s; return [x, f(x)] as Pt; }))]; dots = [[-0.9, f(-0.9)]];
+} else if (topic === 'g10-extremum') {
+  // the largest rectangle under a parabola
+  const f = (x: number) => 1.9 * (1 - x * x) - 0.95, x = 1 / Math.sqrt(3), r = P([[-x, -0.95], [x, -0.95], [x, f(x)], [-x, f(x)]], true);
+  axes = ['M-1.2 0.95L1.2 0.95']; main = [P(range(-1, 1).map((u) => [u, f(u)] as Pt))]; alt = [r]; soft = [r]; altDots = [[-x, f(x)], [x, f(x)]];
+} else if (topic === 'g10-geometry') {
+  // an angle on a diameter is a right angle
+  const c: Pt = [Math.cos(1.1), Math.sin(1.1)];
+  main = [P(circle(90), true)]; alt = [P([[-1, 0], [1, 0], c], true)]; soft = [P([[-1, 0], [1, 0], c], true)]; altDots = [[-1, 0], [1, 0], c];
+} else if (topic === 'g10-trig') {
+  const a: Pt = [-1.05, -0.65], b: Pt = [0.95, -0.65], c: Pt = [0.95, 0.75], w = Math.atan2(1.4, 2);
+  main = [P([a, b, c], true)]; soft = [P([a, b, c], true)]; axes = [P([[0.75, -0.65], [0.75, -0.45], [0.95, -0.45]])];
+  alt = [P(range(0, w, 16).map((t) => [a[0] + 0.6 * Math.cos(t), a[1] + 0.6 * Math.sin(t)] as Pt))]; dots = [a, b, c];
+} else if (topic === 'g10-lines') {
+  const p: Pt = [-0.8, -0.65], q: Pt = [0.8, 0.55], m = (q[1] - p[1]) / (q[0] - p[0]);
+  axes = cross; main = [P([[-1.15, p[1] - 0.35 * m], [1.15, q[1] + 0.35 * m]])]; alt = [P([p, [q[0], p[1]], q])]; altDots = [p, q];
+} else if (topic === 'g10-statistics') {
+  const bars = [0.5, 1.1, 1.75, 1.3, 0.6].map((h, i) => P([[-1 + i * 0.4, -0.95], [-0.62 + i * 0.4, -0.95], [-0.62 + i * 0.4, h - 0.95], [-1 + i * 0.4, h - 0.95]], true));
+  axes = ['M-1.2 0.95L1.2 0.95']; main = bars; soft = bars; alt = [P([[0.02, -0.95], [0.02, 1.1]])];
+} else if (topic === 'g10-probability') {
+  // a tree of two steps
+  const o: Pt = [-1.05, 0], a: Pt = [0, 0.6], b: Pt = [0, -0.6], end: Pt[] = [[1, 0.95], [1, 0.3], [1, -0.3], [1, -0.95]];
+  main = [P([o, b, end[2]]), P([b, end[3]]), P([a, end[1]])]; alt = [P([o, a, end[0]])]; dots = [b, ...end.slice(1)]; altDots = [o, a, end[0]];
 } else {
   // each equal time step halves the height
   const y = (x: number) => 2 * Math.pow(0.5, (x + 1) / 0.5) - 0.95;

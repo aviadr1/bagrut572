@@ -1,0 +1,10 @@
+import type { Topic } from '../types';
+
+const topic: Topic = {
+  id: 'g10-statistics',
+  title: 'סטטיסטיקה',
+  blurb: 'טבלאות וגרפים, ממוצע, חציון, שכיח וסטיית תקן.',
+  ready: false,
+  lessons: [],
+};
+export default topic;

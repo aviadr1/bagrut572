@@ -12,6 +12,7 @@ import Hud from '../components/site/Hud.astro';
 import FocusToggle from '../components/site/FocusToggle.astro';
 import Mark from '../components/site/Mark.astro';
 import { SECTIONS, sectionOf } from '../lib/site';
+import { topicOf } from '../data/curriculum';
 import { plainMath } from '../lib/plain-math';
 import movedImport from '../lib/moved-import.js?raw';
 
@@ -21,13 +22,16 @@ interface Props {
   crumbs?: { href: string; label: string }[];
   /** Let the page manage its own width. */
   bleed?: boolean;
-  /** Colours the page. */
+  /** Colours the page, and says what it is about. */
   topic?: string;
+  /** The topic a page is about, when it should not be coloured. It decides the course, and hides the page while the topic is not ready. */
+  about?: string;
 }
 const {
-  title, crumbs, topic, bleed = false,
+  title, crumbs, topic, about = topic, bleed = false,
   description = 'שיעורים, תרגילים עם פתרונות מלאים וסימולציות לשאלון 572, מתמטיקה 5 יחידות, לפי מיקוד 2027.',
 } = Astro.props;
+const hidden = !!about && !topicOf(about)!.ready;
 const path = Astro.url.pathname;
 const section = sectionOf(path);
 // Breadcrumbs start at the section of the page, so they always agree with the header.
@@ -65,6 +69,7 @@ const url = new URL(path, Astro.site);
     <style is:inline set:html={faces} />
     <title>{fullTitle}</title>
     <meta name="description" content={plain} />
+    {hidden && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#12140f" />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

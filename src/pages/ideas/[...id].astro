@@ -2,25 +2,27 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { renderMath } from '../../components/MathText';
-import { TOPICS } from '../../data/curriculum';
+import { topicOf, topicOfLesson } from '../../data/curriculum';
+import { withNeighbours } from '../../data/courses';
 import { ideaTime } from '../../lib/idea-time';
 import '../../styles/lesson.css';
 
 export async function getStaticPaths() {
   const all = await getCollection('ideas');
   // Reading order: opening piece of a topic, then its lessons.
-  const ordered = TOPICS.flatMap((t) => [t.id, ...t.lessons]).map((id) => all.find((i) => i.id === id)).filter((i) => i !== undefined);
-  return ordered.map((idea, i) => ({ params: { id: idea.id }, props: { idea, ordered, prev: ordered[i - 1], next: ordered[i + 1] } }));
+  const pages = withNeighbours((t) => [t.id, ...t.lessons].map((id) => all.find((i) => i.id === id)).filter((i) => i !== undefined));
+  const ordered = pages.map((p) => p.page);
+  return pages.map(({ page, prev, next }) => ({ params: { id: page.id }, props: { idea: page, ordered, prev, next } }));
 }
 const { idea, ordered, prev, next } = Astro.props;
 const { Content } = await render(idea);
-const topic = TOPICS.find((t) => t.id === idea.id || t.lessons.includes(idea.id))!;
+const topic = (topicOf(idea.id) ?? topicOfLesson(idea.id))!;
 const isTopic = topic.id === idea.id;
 const lesson = isTopic ? undefined : (await getCollection('lessons')).find((l) => l.id === idea.id);
 const family = ordered.filter((i) => i.id.split('/')[0] === topic.id);
 const time = ideaTime(idea.body ?? '');
 ---
-<Base title={idea.data.title} description={idea.data.question} crumbs={[{ href: '/ideas/', label: 'הרעיונות הגדולים' }, { href: `/topics/${topic.id}/`, label: topic.title }]}>
+<Base title={idea.data.title} description={idea.data.question} crumbs={[{ href: '/ideas/', label: 'הרעיונות הגדולים' }, { href: `/topics/${topic.id}/`, label: topic.title }]} about={topic.id}>
   <div class="lesson">
     <article class="lesson-main">
       <header class="lesson-head">

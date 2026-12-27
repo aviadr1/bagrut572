@@ -1,7 +1,8 @@
 import type { TopicId } from '../../data/curriculum';
+import { defaults } from '../../data/topics/collect';
 /** Text of the gallery page: what each simulation asks you to try, and what to notice. Math in $...$. */
 export interface SimInfo { name: string; title: string; topic: TopicId; tryIt: string; notice: string }
-export const SIMS: SimInfo[] = [
+const OWN: SimInfo[] = [
   { name: 'GeometricBars', title: 'סדרה הנדסית כעמודות', topic: 'sequences', tryIt: 'גררו את הראש של $a_2$ מעל $a_1$, מתחתיו ומתחת לציר.', notice: 'שני איברים קובעים הכול. הסימן של $q$ קובע אם הסימנים מתחלפים, והגודל $|q|$ קובע אם האיברים דועכים.' },
   { name: 'InfiniteSquares', title: 'סכום אינסופי כשטח', topic: 'sequences', tryIt: 'הוסיפו צעדים עד שלא רואים יותר שטח לא צבוע, ואז עברו לשורת הריבועים.', notice: 'השארית היא $q^n$, והיא שואפת ל־$0$. סכום השטחים וסכום הצלעות הם שתי סדרות שונות, עם מנות $q^2$ ו־$q$.' },
   { name: 'GaussPlane', title: 'מישור גאוס', topic: 'complex', tryIt: 'גררו את $z$ בין הרביעים והשוו בין הזווית שבציור לזו של המחשבון.', notice: 'הצמוד הוא שיקוף בציר הממשי, וההופכי נמצא על אותה קרן כמו הצמוד.' },
@@ -23,3 +24,5 @@ export const SIMS: SimInfo[] = [
   { name: 'TransformLab', title: 'מעבדת טרנספורמציות', topic: 'exp-log', tryIt: 'התאימו את הגרף לגרף המטרה.', notice: 'שינוי בתוך הסוגריים פועל על $x$ ובכיוון ההפוך; שינוי מחוץ לפונקציה פועל על $y$.' },
   { name: 'GrowthDecay', title: 'גדילה ודעיכה', topic: 'growth', tryIt: 'גררו את $t$ ובדקו כמה זמן עובר בין הכפלה להכפלה.', notice: 'זמן ההכפלה (או מחצית החיים) לא תלוי בכמות ההתחלתית ולא ברגע שבו מתחילים.' },
 ];
+/** Together with topics/<id>/sims.ts of every later topic. */
+export const SIMS: SimInfo[] = [...OWN, ...defaults(import.meta.glob<{ default: SimInfo[] }>('../../data/topics/*/sims.ts', { eager: true })).flat()];

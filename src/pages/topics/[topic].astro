@@ -9,15 +9,17 @@ import { COMPLEX_SEQ_PATTERNS } from '../../data/exam-map';
 import TopicFigure from '../../components/site/TopicFigure.astro';
 import VideoCard from '../../components/site/VideoCard.astro';
 import BagrutQuestions from '../../components/site/BagrutQuestions.astro';
-import { TOPICS } from '../../data/curriculum';
+import { coursesOf, groupOf } from '../../data/courses';
+import { ALL_TOPICS } from '../../data/curriculum';
 import { bagrutForTopic, bagrutUsingTopic } from '../../lib/bagrut-links';
 import { othersForTopic } from '../../data/exam-questions-other';
 import { unitsOf } from '../../lib/units';
 import { mapUnits } from '../../lib/unit-info';
 import { EXERCISES } from '../../data/exercises';
 import { VIDEOS } from '../../data/videos';
-export const getStaticPaths = () => TOPICS.map((topic) => ({ params: { topic: topic.id }, props: { topic } }));
+export const getStaticPaths = () => ALL_TOPICS.map((topic) => ({ params: { topic: topic.id }, props: { topic } }));
 const { topic } = Astro.props;
+const course = coursesOf(topic.id)[0], fact = groupOf(course, topic.id)?.fact ?? course.name;
 const all = await getCollection('lessons');
 const lessons = topic.lessons.map((id) => all.find((l) => l.id === id)).filter((l) => l !== undefined);
 const missing = topic.lessons.length - lessons.length;
@@ -34,7 +36,7 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
       <h1>{topic.title}</h1>
       <p class="page-intro">{topic.blurb}</p>
       <p class="facts">
-        {topic.chapter ? <span>פרק {topic.chapter}׳ בבחינה</span> : <span>בסיס משאלון 571, נדרש לשאלה המשולבת</span>}
+        <span>{fact}</span>
         {minutes > 0 && <span>כ־{minutes} דקות קריאה</span>}
         {exercises > 0 && <span>{exercises} תרגילים</span>}
       </p>
@@ -48,7 +50,7 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
     {missing > 0 && (
       <p class="pending">
         {lessons.length === 0 ? 'השיעורים בנושא הזה עדיין בכתיבה.' : `עוד ${missing === 1 ? 'שיעור אחד' : `${missing} שיעורים`} בנושא הזה בכתיבה.`}
-        {' '}בינתיים אפשר <a href="/practice/">לתרגל</a> או להיעזר ב<a href="/resources/">שאלונים קודמים</a>.
+        {course.exams === 'national' && <Fragment>{' '}בינתיים אפשר <a href="/practice/">לתרגל</a> או להיעזר ב<a href="/resources/">שאלונים קודמים</a>.</Fragment>}
       </p>
     )}
   </section>

@@ -28,10 +28,11 @@ The token is kept in this browser's local storage and is sent only to GitHub. An
 |---|---|
 | A topic, top level | Lesson overviews: `src/content/lessons/<topic>/<nn-slug>.mdx` |
 | A topic, inside the folder of a lesson | Units: `src/content/lessons/<topic>/<lesson>/<nn-slug>.mdx` |
-| סרטונים | `src/data/videos.json` |
+| סרטונים | `src/data/videos.json` (572) |
+| סרטונים: a topic | `src/data/topics/<topic>/videos.json` |
 | מבחנים ודפי עבודה | `src/data/resources.json` |
 
-Exercises, guided lessons, mock exams, the formula page and `curriculum.ts` are code, and are not in the editor.
+Exercises, guided lessons, mock exams, the formula page and the list of lessons are code, and are not in the editor.
 
 ### Edit safely
 
@@ -63,23 +64,19 @@ Then connect practice to it: exercises with `unit: '<lesson id>/<nn-slug>'` (bel
 
 ### A lesson
 
-1. Add its id, `<topic>/<nn-slug>`, to `lessons` of the topic in `src/data/curriculum.ts`. The position in the list is the order on the site.
-2. In the same commit create `src/content/lessons/<topic>/<nn-slug>.mdx`, the short overview. A test fails if there is a file without an id in `curriculum.ts`.
+1. Add its id, `<topic>/<nn-slug>`, to `lessons` in `src/data/topics/<topic>/topic.ts`. The position in the list is the order on the site.
+2. In the same commit create `src/content/lessons/<topic>/<nn-slug>.mdx`, the short overview. A test fails if there is a file without an id in `topic.ts`.
 3. Create the units in the folder `src/content/lessons/<topic>/<nn-slug>/`.
 
 Do not rename ids: they are page addresses, and students' progress in their browsers is stored under them.
 
 ### A topic
 
-1. `src/data/curriculum.ts`: add the id to `TopicId` and an entry to `TOPICS`.
-2. `src/data/exercises/<topic>.ts`: default export of `Exercise[]`, and add it to `src/data/exercises/index.ts`.
-3. `src/components/site/TopicFigure.astro`: add a drawing for the topic.
-4. `src/data/formulas.ts`: add a formula group if the topic needs one.
-5. Lessons and units as above. The topic page and the editor's collection appear by themselves.
+The files, one by one, are in [courses.md](courses.md). The topic page and the editor's collections appear by themselves.
 
 ### An exercise
 
-Add an object to `src/data/exercises/<topic>.ts` (the larger topics are split into files in a folder beside it). `src/data/types.ts` documents every field.
+Add an object to `src/data/topics/<topic>/exercises.ts`, or for the topics of 572 to `src/data/exercises/<topic>.ts` (the larger ones are split into files in a folder beside it). `src/data/types.ts` documents every field.
 
 - `id` is unique in the whole site. `lesson` and `unit` must exist. `level` is 1-4.
 - `use: 'quiz'` puts it in the unit quiz: one part, and an answer that can be checked automatically (never `open`).
@@ -88,6 +85,8 @@ Add an object to `src/data/exercises/<topic>.ts` (the larger topics are split in
 
 ### A simulation
 
+For a topic with a folder of its own, see step 11 in [courses.md](courses.md). For the topics of 572:
+
 1. `src/components/sims/<Name>.tsx`, a React component with no required props.
 2. `src/lib/plot/registry.ts`: its text for the simulations page.
 3. `src/components/Sim.astro`: three lines, the import, the name in `known` and the tag. A test reminds you.
@@ -95,30 +94,7 @@ Add an object to `src/data/exercises/<topic>.ts` (the larger topics are split in
 
 ### A course
 
-There is one course today, exam 572, and the code assumes it. See the next section.
-
-## Growing to other subjects and grades
-
-Nothing here is needed for 572, and none of it has been done. The order below keeps every existing id and address.
-
-**In `curriculum.ts`**
-
-- Add a level above topics: `Course { id, title, subject, grade, examCode?, chapters: { id, title }[], topics: Topic[] }` and `COURSES: Course[]`. The current `TOPICS` becomes the topics of the course `572`; keep `TOPICS`, `topicOf` and `ALL_LESSONS` as exports, so existing imports keep working.
-- `TopicId` is a closed union, and `Record<TopicId, ...>` style code relies on it. Derive it from the data (`as const satisfies`), or use `string` with a test.
-- `chapter: 'א' | 'ב' | null` describes the structure of exam 572. It becomes a chapter id of the course.
-- `featured` depends on the course, not on the topic.
-- Topic ids must be unique in the whole site. New courses should prefix them (`571-trigonometry`); the existing eight stay as they are, because they are in addresses, in exercise ids and in saved progress.
-
-**Elsewhere**
-
-- Addresses: keep `/lessons/...` and `/topics/...`, and add `/courses/<id>/` as the page that lists a course's topics. The home page becomes the list of courses, or stays the page of 572.
-- `exam-info.ts`, `exam-map.ts`, `mock-exams.ts`, `formulas.ts` and `resources.json` describe one exam. Each needs a `course` field, or a file per course.
-- The words "שאלון 572" are fixed in `src/layouts/Base.astro` and `src/pages/index.astro`.
-- Progress keys in the browser start with `bagrut572:`. Keep them; ids are unique, so one store can serve all courses.
-- `Answer` covers numbers, complex numbers, choice and open. Subjects without computation (history, literature) can use choice and open, but will probably need a short-text kind.
-- In the editor, `src/cms/config.ts` creates a collection per topic. With many topics, group them by course with dividers.
-
-A practical trigger is the second course. Doing this earlier adds a level that every page must carry for no benefit.
+See [courses.md](courses.md).
 
 ## Moving exercises into the editor (proposal)
 

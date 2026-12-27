@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
-import { ALL_LESSONS, TOPICS } from '../src/data/curriculum';
+import { ALL_LESSONS, ALL_TOPICS } from '../src/data/curriculum';
 import { WHY } from '../src/data/why';
 
 const mdx = (dir: string) => (readdirSync(dir, { recursive: true }) as string[]).map((f) => f.replace(/\\/g, '/')).filter((f) => f.endsWith('.mdx')).map((f) => f.slice(0, -4));
@@ -17,7 +17,7 @@ const broken = (t: string) => formulas(t).filter((f) => { try { katex.renderToSt
 const words = (body: string) => body.replace(/^(import|export) .*$/gm, '').replace(/^<(?!Try|Ponder)[A-Z][\s\S]*?\/>$/gm, '').replace(/\$\$[\s\S]+?\$\$|\$[^$]+?\$|<[^>]+>/g, ' ').match(/[א-ת][א-ת״׳־"']*/g)?.length ?? 0;
 
 describe('big ideas', () => {
-  const topics = TOPICS.map((t) => t.id as string);
+  const topics = ALL_TOPICS.map((t) => t.id as string);
   it('every piece belongs to a lesson or a topic', () => expect(ideas.map((i) => i.id).filter((id) => !ALL_LESSONS.includes(id) && !topics.includes(id))).toEqual([]));
   it('every lesson and topic has a piece', () => {
     const have = new Set(ideas.map((i) => i.id));

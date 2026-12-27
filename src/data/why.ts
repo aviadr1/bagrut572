@@ -1,6 +1,7 @@
+import { defaults } from './topics/collect';
 /** What the technique of a unit really does and why it is interesting. Key: unit id. 1-3 sentences, $math$ allowed. */
 const r = String.raw;
-export const WHY: Record<string, string> = {
+const OWN: Record<string, string> = {
   // ---- sequences
   'sequences/01-basics/01-find-ratio': r`החלוקה שואלת ״פי כמה״ במקום ״בכמה״. כך עובדים ריבית, קיפול נייר וצלילים בפסנתר: כל קליד גבוה מקודמו פי $\sqrt[12]2$, לא בתוספת קבועה.`,
   'sequences/01-basics/02-general-term': r`הנוסחה היא קיצור דרך: במקום ללכת צעד אחר צעד, קופצים. חזקה היא פשוט ספירה של כמה פעמים כפלנו, ולכן אפשר לדעת מה יקרה בצעד המאה בלי לעבור ב־$99$ הקודמים.`,
@@ -200,3 +201,5 @@ export const WHY: Record<string, string> = {
   'space/02-areas-and-volumes/07-similar-solids': r`כוס משולשת שמלאה עד חצי הגובה מכילה רק שמינית מהמשקה. אורך קטן פי $2$, שטח פי $4$ ונפח פי $8$, כי הוא קטן בשלושה כיוונים בבת אחת.`,
   'space/02-areas-and-volumes/08-exam-volumes': r`לפני שמחשבים, כתבו מה צריך: שטח בסיס וגובה. כל השאר הוא דרך להגיע לשניהם. ובסוף שאלו אם התשובה קטנה מהתיבה שמכילה את הגוף.`,
 };
+/** Together with topics/<id>/why.ts of every later topic. */
+export const WHY: Record<string, string> = Object.assign({}, OWN, ...defaults(import.meta.glob<{ default: Record<string, string> }>('./topics/*/why.ts', { eager: true })));

@@ -6,14 +6,14 @@ import HubLinks from '../components/site/HubLinks.astro';
 import ExamSimulator from '../components/practice/ExamSimulator';
 import { EXAM_INFO, EXAM_SCHEDULE_PAGE } from '../data/exam-info';
 import { MOCK_EXAMS } from '../data/mock-exams';
-import { TOPICS } from '../data/curriculum';
+import { topicOfLesson } from '../data/curriculum';
 import { lessonIdOf } from '../lib/units';
 
 const all = await getCollection('lessons');
 const link = (id: string) => {
   const page = all.find((l) => l.id === id) ?? all.find((l) => l.id === lessonIdOf(id));
   if (page) return { href: `/lessons/${page.id}/`, title: page.data.title };
-  const topic = TOPICS.find((t) => id.startsWith(`${t.id}/`))!;
+  const topic = topicOfLesson(id)!;
   return { href: `/topics/${topic.id}/`, title: topic.title };
 };
 const links = Object.fromEntries(MOCK_EXAMS.flatMap((e) => e.questions.flatMap((q) => q.parts.map((p) => p.review ?? q.unit ?? q.lesson))).map((id) => [id, link(id)]));
