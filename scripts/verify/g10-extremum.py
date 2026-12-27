@@ -53,7 +53,7 @@ show = (60 - 5 * x) * (200 + 40 * x); best = ext(show, 0, 12, ints=True)[0]; c.n
 c.num('q09', 25 + 3 * 2 - 15); c.choice('q10', 0, [e.subs(x, 1) == 76 * 110 for e in ((80 - x) * (100 + 10 * x), (80 - 4 * x) * 100, (80 + 4 * x) * (100 - 10 * x), (80 - 4 * x) * (100 + 10 * x))])
 c.num('q11', 70 + 6 * 5); c.num('q12', ext((20 + x) * (60 - x), 0, 60)[0])
 
-c.num(19, 50 - 3 * 7)
+fee = (60 - 3 * x) * (12 + 2 * x); v, p = ext(fee, 0, 20); c.num(19, 60 - 3 * p); c.ok('19 premise', p == 7)
 c.choice(20, 0, [same(x**2 * (36 - 3 * x), 36 * x**2 - 3 * x**3) and 36 / 3 == 12, False, False, False])
 c.num(21, ext(x**2 * (36 - 3 * x), 0, 12)[0]); c.num(22, ext(x**2 * (24 - 2 * x), 0, 12)[0])
 camp = (20 + x) * (200 - 4 * x - 80); v, p = ext(camp, 0, 30); c.num(23, p, 200 - 4 * p, ext(camp, 0, 3)[0]); c.ok('23', v == 2500)
