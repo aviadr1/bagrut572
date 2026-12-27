@@ -37,7 +37,7 @@ export default guided({
       done: r`לכן רושמים את האיסורים לפני שמוחקים.`,
     },
     {
-      kind: 'match', title: 'סדר הפוך', text: r`התאימו לכל שבר את הערך שלו (במקום שבו הוא מוגדר).`,
+      kind: 'match', title: 'חיסור בסדר הפוך', text: r`התאימו לכל שבר את הערך שלו (במקום שבו הוא מוגדר).`,
       pairs: [
         { left: r`$\dfrac{x-8}{8-x}$`, right: r`$-1$`, hint: r`$8-x=-(x-8)$.` },
         { left: r`$\dfrac{8+x}{x+8}$`, right: r`$1$`, hint: r`בחיבור הסדר לא משנה.` },
