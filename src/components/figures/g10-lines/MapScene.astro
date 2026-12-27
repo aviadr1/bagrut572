@@ -1,0 +1,26 @@
+---
+/** A monk, an old book and an empty sheet. 30 px to a unit on the map, the corner of the grid is (156, 222). */
+import SceneBox from '../scene/SceneBox.astro';
+import Person from '../scene/Person.astro';
+interface Props { step: 'scene' | 'words' | 'grid' | 'road'; caption?: string }
+const { step, caption } = Astro.props;
+const X = (i: number) => 156 + 30 * i, Y = (j: number) => 222 - 30 * j;
+const net = step === 'grid' || step === 'road';
+const alt = {
+  scene: 'נזיר עומד ליד שולחן. על השולחן ספר פתוח, ולידו דף גדול וריק',
+  words: 'אותו דף. עליו עיר אחת, וסביבה שלושה סימני שאלה במקומות שהעיר השנייה יכולה להיות בהם',
+  grid: 'אותו דף עם רשת קווים ומספרים. נקודה A במרחק 1 ימינה ו־1 למעלה, ונקודה B במרחק 4 ימינה ו־5 למעלה',
+  road: 'אותה רשת. בין A ל־B קו ישר באורך 5, מתחתיו 3 ימינה ו־4 למעלה, ובאמצעו נקודה',
+}[step];
+---
+<SceneBox box="0 16 400 238" alt={alt} caption={caption}>
+  <path class="wood" d="M10 196H116V206H10ZM18 206h9v40h-9zM99 206h9v40h-9z" /><Person x={36} y={196} s={2.2} c="c5" />
+  <path class="pg" d="M58 194L64 172Q74 166 84 174Q94 166 104 172L110 194Q96 188 84 194Q72 188 58 194Z" /><path class="ln" d="M84 174V194M67 178l10 -1M66 184l11 -1M91 177l10 1M91 183l11 1" />
+  <rect class="pg" x="126" y="26" width="262" height="220" />
+  {step === 'words' && <g><circle class="dot" cx="200" cy="170" r="5" /><text x="200" y="194" class="he no">עיר אחת</text>{[[236, 90], [290, 150], [340, 80]].map(([x, y]) => <text x={x} y={y} class="big t2">?</text>)}</g>}
+  {net && <g><path class="ln" style="stroke:var(--plot-axis);stroke-width:.8" d={[...Array.from({ length: 8 }, (_, i) => `M${X(i)} ${Y(0)}V${Y(6)}`), ...Array.from({ length: 7 }, (_, j) => `M${X(0)} ${Y(j)}H${X(7)}`)].join('')} />
+    {[1, 2, 3, 4, 5, 6, 7].map((i) => <text x={X(i)} y="240" style="font-size:14.5px">{i}</text>)}{[1, 2, 3, 4, 5, 6].map((j) => <text x="142" y={Y(j) + 5} style="font-size:14.5px">{j}</text>)}</g>}
+  {step === 'grid' && <g><path class="l2" d={`M${X(0)} ${Y(0)}H${X(4)}V${Y(5) + 7}`} /></g>}
+  {step === 'road' && <g><path class="l2" d={`M${X(1)} ${Y(1)}H${X(4)}`} /><path class="l4" d={`M${X(4)} ${Y(1)}V${Y(5)}`} /><path class="l3" d={`M${X(1)} ${Y(1)}L${X(4)} ${Y(5)}`} /><circle class="c5" cx={X(2.5)} cy={Y(3)} r="6" /><text x={X(2.5)} y={Y(1) - 7} class="t2">3</text><text x={X(4) + 13} y={Y(3) + 5} class="t4">4</text><text x={X(2) - 6} y={Y(3.4)} class="t3">5</text></g>}
+  {net && <g><circle class="dot" cx={X(1)} cy={Y(1)} r="5" /><circle class="dot" cx={X(4)} cy={Y(5)} r="5" /><text x={X(1) - 11} y={Y(1) - 9} style="font-style:italic">A</text><text x={X(4) + 13} y={Y(5) - 8} style="font-style:italic">B</text></g>}
+</SceneBox>
