@@ -1,0 +1,41 @@
+---
+/** A new train tunnel and an old sewer pipe. Map: 1.7 px to a metre. New: (0,0,-10)+t(2,1,-0.1). Old: (0,100,-25)+s(4,-2,0). They cross on the map at (100,50): t=50, s=25. */
+import SceneBox from '../scene/SceneBox.astro';
+import { arrow } from '../scene/kit';
+interface Props { step: 'scene' | 'two' | 'start' | 'cross' | 'depth'; caption?: string }
+const { step, caption } = Astro.props;
+const map = step !== 'two' && step !== 'depth';
+const alt = {
+  scene: 'מפה של שכונה מלמעלה. קו של מנהרה חדשה וקו של צינור ישן נחתכים במפה',
+  two: 'שני חתכים מהצד. באחד הצינור חותך את המנהרה, ובשני הוא עובר מתחתיה. בשניהם המפה מלמעלה זהה',
+  start: 'אותה מפה. לכל קו מסומנות נקודת התחלה וחץ של צעד אחד',
+  cross: 'אותה מפה. הקווים נחתכים בנקודה 100, 50',
+  depth: 'חתך מהצד במקום שבו הקווים נחתכים במפה. המנהרה בעומק 15 מטר והצינור בעומק 25',
+}[step];
+const blocks = [[36, 14, 58, 44], [112, 14, 80, 44], [210, 14, 66, 44], [294, 14, 70, 44], [36, 76, 58, 50], [112, 76, 80, 50], [210, 76, 66, 50], [294, 76, 70, 50], [36, 144, 58, 40], [112, 144, 80, 40], [210, 144, 66, 40], [294, 144, 70, 40]];
+---
+<SceneBox box={step === 'scene' ? '0 -14 400 228' : '0 0 400 214'} alt={alt} caption={caption}>
+  {map && <g>
+    {blocks.map(([x, y, w, h]) => <rect class="s2 pale" x={x} y={y} width={w} height={h} rx="3" />)}
+    <path class="l2" d="M30 20L370 190" /><path class="l1 wide" d="M30 190L370 20" />
+    {step === 'scene' && <g><text class="he t1" x="322" y="2">המנהרה החדשה</text><text class="he t2" x="318" y="206">הצינור הישן</text></g>}
+    {step !== 'scene' && <g><circle class="c1" cx="30" cy="190" r="6" /><circle class="c2" cx="30" cy="20" r="6" /></g>}
+    {step === 'start' && <g><path class="l4" d={arrow(30, 190, 98, 156, 10)} /><path class="l4" d={arrow(30, 20, 98, 54, 10)} /></g>}
+    {step === 'cross' && <g><circle class="c4" cx="200" cy="105" r="7" /><text x="200" y="88">(100, 50)</text></g>}
+  </g>}
+  {step === 'two' && [8, 206].map((x, i) => <g>
+    <rect class="soil" x={x} y="40" width="186" height="150" /><path class="ln" d={`M${x} 40H${x + 186}`} /><path class="pg" d={`M${x + 24} 40V20H${x + 50}V40ZM${x + 120} 40V12H${x + 150}V40Z`} />
+    <path class="tube" d={`M${x} 88L${x + 186} 100`} /><circle class="c2" cx={x + 93} cy={i ? 152 : 94} r="9" />
+    <text class="he" x={x + 93} y="207">{i ? 'עובר מתחת' : 'מתנגש'}</text>
+  </g>)}
+  {step === 'depth' && <g>
+    <rect class="soil" x="8" y="40" width="384" height="166" /><path class="ln" d="M8 40H392" /><path class="pg" d="M40 40V18H80V40ZM290 40V10H336V40Z" />
+    <path class="tube" d="M8 94L392 134" /><circle class="c2" cx="200" cy="177" r="6" />
+    <path class="ln dash" d="M200 40V104M214 40V172" /><text x="182" y="80">15</text><text x="232" y="80">25</text><path class="l4" d="M200 124V170" /><text class="t4" x="184" y="156">6</text>
+    <text class="he" x="76" y="82">המנהרה</text><text class="he" x="256" y="182">הצינור</text>
+  </g>}
+</SceneBox>
+<style>
+  .pale { stroke: none; } .soil { fill: color-mix(in srgb, var(--accent-2) 18%, var(--bg)); } .wide { stroke-width: 5; }
+  .tube { fill: none; stroke: var(--plot-1); stroke-width: 28; stroke-opacity: .55; }
+</style>
