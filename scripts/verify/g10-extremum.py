@@ -173,4 +173,12 @@ y = sq(x); f = strip(12); E('root', (ext(f, 0, 12), F(f, 1), F(f, 9)), ((16, 4),
 E('near', (near(x, y, (R(5, 2), 0), 0), d2(x, y, (R(5, 2), 0))), ((R(3, 2), 2), x**2 - 4 * x + R(25, 4))); E('near line', near(x, 2 * x, (0, 5)), (sq(5), 2)); E('near end', near(x, y, (R(1, 2), 0), 0), (R(1, 2), 0)); c.ok('above A', round(float(sq(2.5)), 2) == 1.58)
 f = x * sq(27 - x); E('down', (ext(f, 0, 27), ext(f, 0, 11)), ((54, 18), (44, 11))); c.ok("down S'", same(sp.diff(f, x), (54 - 3 * x) / (2 * sq(27 - x)))); E('root gap', (ext(y - x / 4, 0, 16), sp.solve(y - x / 4, x)), ((1, 4), [0, 16]))
 
+# ---------- the stories of the openings ----------
+V = sp.pi / 2 * x * (100 - x**2); v, p = ext(V, 0, 10)
+c.ok('barrels: radius^2 pi length', same(V, sp.pi * ((100 - x**2) / 4) * 2 * x) and [round(float(V.subs(x, k))) for k in (6, 8)] == [603, 452] and round(float(v)) == 605 and round(float(p), 1) == 5.8 and 6**2 + 8**2 == 100)
+c.ok('screens', 8**2 + 6**2 == 100 and round(9.6**2 + 2.8**2, 9) == 100 and round(9.6 * 2.8) == 27)
+c.ok('arch and fridge', F(27 - x**2, 3) == 18 and F(27 - x**2, 5) < 26 and 100 < 20 * float(sq(27)) < 110)
+c.ok('pipe', [round(float(sq(d2(x, y, (R(5, 2), 0)).subs(x, k))) * 100) for k in (1, 2, R(5, 2), 4)] == [180, 150, 158, 250])
+c.ok('fold the corners', ext(tilt(10, 10), 0, 10, min)[0] * 2 == 100)
+
 c.done()
