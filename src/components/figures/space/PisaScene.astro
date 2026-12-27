@@ -1,0 +1,33 @@
+---
+/** The leaning tower. The lean is drawn as 10 degrees so that it is easy to see; the real one is about 4. */
+import SceneBox from '../scene/SceneBox.astro';
+interface Props { step: 'scene' | 'photos' | 'plumb' | 'lines' | 'triangle'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'מגדל נטוי על הדשא ולידו אנשים',
+  photos: 'שלוש תמונות של אותו מגדל משלושה מקומות: באחת הוא נטוי 4 מעלות, בשנייה 2.8 ובשלישית הוא נראה ישר',
+  plumb: 'אותו מגדל. חוט עם משקולת תלוי מהקצה העליון עד הקרקע',
+  lines: 'מתחתית המגדל יוצאים כמה קווים על הקרקע. אחד מהם מגיע בדיוק אל המשקולת',
+  triangle: 'משולש ישר זווית: 56 מטר גובה, 3.9 מטר על הקרקע, והצלע השלישית היא דופן המגדל',
+}[step];
+const big = step !== 'photos';
+const floors = [0, 1, 2, 3, 4, 5, 6];
+const views = [[70, 10, '4°'], [200, 7, '2.8°'], [330, 0, '0°']] as [number, number, string][];
+---
+<SceneBox box="0 40 400 224" alt={alt} caption={caption}>
+  <path class="grass" d="M0 234H400V264H0Z" />
+  {big && <g class:list={[step === 'triangle' && 'off']} transform="rotate(10 200 230)">
+    <rect class="s2" x="177" y="74" width="46" height="156" /><rect class="s2" x="183" y="60" width="34" height="14" />
+    {floors.map((i) => <g><path class="ln" d={`M177 ${96 + 22 * i}H223`} /><path class="ln" d={`M${182} ${94 + 22 * i}v-9q4 -6 8 0v9M196 ${94 + 22 * i}v-9q4 -6 8 0v9M210 ${94 + 22 * i}v-9q4 -6 8 0v9`} /></g>)}
+  </g>}
+  {step === 'scene' && <g>{[[108, 'c4'], [128, 'c1'], [300, 'c2']].map(([x, c]) => <g transform={`translate(${x} 244) scale(.62)`}><path class={c as string} d="M-6 0V-17Q-6 -23 0 -23T6 -17V0Z" /><circle class="pg" cx="0" cy="-28" r="6" /></g>)}</g>}
+  {step === 'photos' && views.map(([x, a, t]) => <g>
+    <rect class="pg" x={x - 58} y="50" width="116" height="164" /><path class="grass" d={`M${x - 58} 190H${x + 58}V214H${x - 58}Z`} />
+    <g transform={`rotate(${a} ${x} 192)`}><rect class="s2" x={x - 16} y="76" width="32" height="116" />{floors.slice(0, 6).map((i) => <path class="ln" d={`M${x - 16} ${92 + 17 * i}h32`} />)}</g>
+    <text class="no" x={x - 36} y="70">{t}</text>
+  </g>)}
+  {(step === 'plumb' || step === 'lines' || step === 'triangle') && <g><path class="l2" d="M249.5 81V228" /><path class="c2" d="M245 224h9l-4.5 12Z" /></g>}
+  {step === 'plumb' && <text class="he t2" x="290" y="150">החוט</text>}
+  {step === 'lines' && <g><path class="l3" d="M222.7 235H249.5" /><path class="ln dash" d="M222.7 235L150 256M222.7 235L200 262M222.7 235L262 262M222.7 235L330 250" /></g>}
+  {step === 'triangle' && <g><path class="a4" d="M222.7 235L249.5 235V81Z" /><path class="l4" d="M222.7 235L249.5 81" /><path class="l3" d="M222.7 235H249.5" /><path class="ln" d="M241 235v-8h8.5" /><text class="t2" x="268" y="160">56</text><text class="t3" x="236" y="256">3.9</text></g>}
+</SceneBox>
