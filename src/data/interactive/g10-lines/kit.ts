@@ -13,5 +13,5 @@ export const text = (t: string, at: XY, color: Color = 'fg'): Mark => ({ m: 'tex
 /** A thin line on every whole number, for pictures where students count squares (use with grid: false). */
 export const cells = (x: XY, y: XY): Mark[] => {
   const whole = ([a, b]: XY) => Array.from({ length: Math.floor(b) - Math.ceil(a) + 1 }, (_, i) => Math.ceil(a) + i);
-  return [...whole(x).map((v): Mark => ({ m: 'seg', a: [v, y[0]], b: [v, y[1]], color: 'muted', width: 0.35 })), ...whole(y).map((v): Mark => ({ m: 'seg', a: [x[0], v], b: [x[1], v], color: 'muted', width: 0.35 }))];
+  return [...whole(x).map((v): Mark => ({ m: 'seg', a: [v, y[0]], b: [v, y[1]], color: 'muted', width: 0.22 })), ...whole(y).map((v): Mark => ({ m: 'seg', a: [x[0], v], b: [x[1], v], color: 'muted', width: 0.22 }))];
 };
