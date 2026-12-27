@@ -124,5 +124,59 @@ E = wave([(-4, -1), (-2, -3), (2, 3), (5, -3.75)]); c.ok("full list", abs(E(0)) 
 D = wave([(2, -4.5), (4, 1.5), (5.2, -3.54)]); c.ok("dashed", abs(D(3)) < 1e-9 and abs(D(5) + 2) < .01)
 D = wave([(-4.2426, 4), (0, -4), (3, 0), (5, -2)]); c.ok("solid", D(5) == -2 and D(0) == -4 and D(3) == 0 and abs(D(-3)) < 1e-3)
 
+# ---------- lesson 2 ----------
+def L(e): return sp.lambdify(x, e)
+def vert(e): h = -sp.Poly(e, x).coeff_monomial(x) / (2 * sp.Poly(e, x).coeff_monomial(x**2)); return h, sp.expand(e).subs(x, h)
+def sign(e, options, lo=-15, hi=15, rel=1): f = L(sp.sympify(e)); return same(lambda t: rel * f(t) > 1e-9, options, lo, hi)
+def between(a, b): return lambda t: a < t < b
+def outside(a, b): return lambda t: t < a or t > b
+def lt(a): return lambda t: t < a
+def gt(a): return lambda t: t > a
+def line2(p, q): m = R(q[1] - p[1], q[0] - p[0]); return m, p[1] - m * p[0]
+
+
+c.choice(201, 0, [sp.expand(e - (2*x - 1)) == 0 for e in (2*x + 1, -2*x - 1, x - 2, 2*x - 1)])
+c.num(202, roots(9 - 3*x)[0]); c.choice(202, 1, sign(9 - 3*x, [lt(3), gt(3), lt(9), gt(-3)]))
+c.num(203, *line2((-2, 5), (2, -1)))
+A, B = 40 + 25*x, 10 + 35*x
+c.num(204, roots(A - B)[0], max(roots(A - 190)[0], roots(B - 190)[0])); c.ok("204", roots(B - 190) == [R(36, 7)] and A.subs(x, 3) == 115)
+c.choice(205, 0, same(lambda k: k - 4 > 0, [gt(0), gt(4), lt(4), gt(-4)], -10, 10))
+c.choice("q201", 0, [False, False, (3*x - 6).subs(x, 0) == -6, False]); c.num("q202", line2((1, 2), (4, 14))[0])
+c.choice("q203", 0, sign(2*x + 8, [lt(-4), gt(-4), lt(0), lt(4)], rel=-1)); c.num("q204", roots(90 - 6*x - 30)[0])
+c.num(211, R(-3 + 5, 2)); c.num(212, *vert(x**2 + 6*x + 2)); c.num(213, 2 * 2 - (-3))
+b = sp.symbols("b"); bb = sp.solve(-b / 2 - 4, b)[0]; e = x**2 + bb*x + 7; c.num(214, bb, vert(e)[1], e.subs(x, 8))
+c.num(215, vert(-5*x**2 + 20*x + 1)[1]); c.num("q211", R(-2 + 8, 2)); c.choice("q212", 0, [v == vert(x**2 - 4*x + 9) for v in ((4, 9), (2, 5), (-2, 21), (2, 9))])
+c.choice("q213", 0, [sp.Poly(sp.expand(5 - (x - 1)**2), x).LC() < 0, False, False, False]); c.num("q214", -6); c.ok("q214", 3 - 1 == 5 - 3)
+c.num(221, vert(sp.expand((x - 1) * (x + 5)))[1])
+e = -x**2 + 2*x + 8; c.num(222, max(roots(e)), vert(e)[1]); c.choice(222, 2, same(up(L(e)), [between(-2, 4), gt(1), lt(1), lt(9)], -10, 10, (1,))); c.choice(222, 3, sign(e, [between(-2, 4), gt(1), lt(0), outside(-2, 4)], rel=-1))
+e = x**2 - 6*x + 10; c.choice(223, 0, sign(e, [lambda t: True, gt(3), lambda t: False, lambda t: t != 3])); c.ok("223", vert(e) == (3, 1))
+a = sp.symbols("a"); aa = sp.solve(a * (-1 + 3) * (-1 - 1) - 8, a)[0]; c.num(224, R(-3 + 1, 2), aa, sp.expand(aa * (x + 3) * (x - 1)).subs(x, 0))
+c.choice(225, 0, [sp.expand(e - (-x**2 + 2*x - 3)) == 0 for e in (x**2 + 2*x - 3, -x**2 + 2*x - 3, -x**2 + 2*x + 3, -x**2 - 2*x - 3)])
+c.choice("q221", 0, [sp.Poly(e, x).LC() < 0 for e in (x**2 - 7, x**2 - 5*x - 1, -4 + x**2, 4 - x**2)]); c.choice("q222", 0, sign((x - 2) * (x - 6), [lt(4), between(2, 6), outside(2, 6), lt(0)], rel=-1))
+c.num("q223", len(roots(-(x - 5)**2 - 2))); c.choice("q224", 0, same(down(L(x**2 + 8*x)), [between(-8, 0), gt(-4), lt(-4), lt(-16)], -20, 10, (-4,)))
+f, g = x**2 - 2*x, 2 - x; c.num(231, len(roots(f - g))); c.ok("231", roots(f - g) == [-1, 2] and g.subs(x, -1) == 3); c.choice(231, 1, sign(g - f, [between(-1, 2), outside(-1, 2), lt(2), between(0, 2)]))
+f, g = x**2 - 3*x, 2*x - 4; r = max(roots(f - g)); c.num(232, r, g.subs(x, r)); c.choice(232, 2, sign(g - f, [gt(4), between(1, 4), outside(1, 4), gt(2)]))
+c.num(233, abs((x**2 + 1 - (x - 3)).subs(x, -2)))
+f, g = x**2 - 2*x, 2*x + 5; r = roots(f - g); c.num(234, r[1] - r[0], max(t for t in roots(g - f - 8) if r[0] < t < r[1]), vert(g - f)[1])
+c.choice(235, 0, [False, False, not roots(x**2 + 4 - (2*x + 1)), False])
+c.num("q231", roots(3*x + 2 - x - 10)[0]); c.choice("q232", 0, [False, False, False, 3 > -1]); c.num("q233", 3 - 1); c.num("q234", len(roots(x**2 - 4*x + 4)))
+r = roots(x**2 - 4 - (x + 2)); c.num(241, r[1] - r[0])
+f = x**2 - 2*x - 3; r = roots(f); c.num(242, (r[1] - r[0]) * abs(f.subs(x, 0)) / 2, (r[1] - r[0]) * abs(vert(f)[1]) / 2)
+f = -x**2 + 6*x - 4; c.num(243, vert(f)[1]); c.choice(243, 1, same(lambda k: 36 + 4 * (-4 - k) > 1e-9, [lt(5), gt(5), lt(3), between(0, 5)], -10, 10))
+f, g = -x**2 + 4*x + 5, x + 1; c.num(244, max(roots(f - g)), None, vert(f - g)[0], vert(f - g)[1]); c.choice(244, 1, sign(f - g, [gt(4), between(-1, 5), between(-1, 4), outside(-1, 4)]))
+c.choice(244, 4, sign(sp.expand(f * g), [between(-1, 5), gt(5), lt(-1), outside(-1, 5)], rel=-1))
+S = x * (24 - 2*x); c.choice(245, 0, [sp.expand(S - e) == 0 for e in (x*(24 - x), x*(12 - x), 2*x*(24 - x), x*(24 - 2*x))]); c.num(245, None, vert(sp.expand(S))[1])
+c.choice(245, 2, sign(S - 64, [gt(4), between(4, 8), outside(4, 8), between(0, 12)])); c.open(245, 3, vert(sp.expand(S))[0] == 6, 24 - 12 == 12)
+c.num("q241", vert(-x**2 + 10*x)[1]); c.num("q242", len(roots((x - 1)**2 - 3 + 5))); c.choice("q243", 0, same(lambda t: 1 < t < 6 and t > 4, [gt(1), gt(4), between(4, 6), between(1, 4)], -10, 15)); c.num("q244", (4 + 2) * R(8) / 2)
+# texts of lesson 2
+c.ok("candle", [12 - 2*t for t in (1, 3, 6)] == [10, 6, 0]); c.ok("half", roots(x/2 - 2) == [4]); c.ok("two points", line2((-1, 7), (3, -1)) == (-2, 5) and (2*x - 6).subs(x, -6) == -18)
+c.ok("pair", roots(x**2 - 6*x) == [0, 6] and vert(-2*x**2 + 8*x - 3) == (2, 5) and (-2*x**2 + 8*x - 3).subs(x, 1) == 3 == (-2*x**2 + 8*x - 3).subs(x, 3))
+c.ok("investigate", roots(x**2 - 2*x - 8) == [-2, 4] and vert(x**2 - 2*x - 8) == (1, -9) and vert(-x**2 + 4*x - 7) == (2, -3) and 16 - 28 == -12)
+c.ok("rule", sp.expand(-2 * (x + 1) * (x - 3)) == -2*x**2 + 4*x + 6)
+c.ok("scooter", 6 + x/2 != 0 and roots(6 + x/2 - x) == [12] and [6 + 4, 8, 6 + 10, 20] == [10, 8, 16, 20])
+f, g = x**2 - 2*x - 1, x + 3; c.ok("gap", roots(f - g) == [-1, 4] and (g - f).subs(x, 2) == 6)
+f, g = x**2 - 4*x + 3, x - 1; c.ok("above", roots(f - g) == [1, 4] and f.subs(x, 2) == -1 and max(roots(sp.expand(f - g - 6))) == (5 + sp.sqrt(33)) / 2 and abs(float((5 + sp.sqrt(33)) / 2) - 5.37) < .005)
+f, g = x**2 - 4*x - 5, x + 1; c.ok("full", vert(f) == (2, -9) and roots(f) == [-1, 5] and roots(f - g) == [-1, 6] and vert(g - f)[0] == R(5, 2) and roots(f - (2*x - 14)) == [3] and f.subs(x, 3) == -8)
+
 # ---------- end ----------
 c.done()

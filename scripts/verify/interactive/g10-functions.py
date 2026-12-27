@@ -40,5 +40,31 @@ f = wave([(-3, -2), (-1, 2), (3, -2), (5, 2)])
 assert z(f(1)) and f(2) < 0 and f(-1) == 2 and f(3) == -2
 assert z(line([(-3, -3), (5, 1)])(3))
 
+# ===== 02-linear-and-quadratic
+def V(e): h = -sp.Poly(e, x).coeff_monomial(x) / (2 * sp.Poly(e, x).coeff_monomial(x**2)); return h, at(e, h)
+# --- 01-linear
+assert roots(3*x - 15) == [5] and 3*(-5) - 15 == -30 and at(-2*x + 6, 1) == 4 and at(-2*x + 6, 3) == 0 and at(-2*x + 6, 4) == -2
+assert R(4 - 1, 4 + 2) == R(1, 2) and at(5*x - 10, -10) == -60 and roots(5*x - 10) == [2] and at(5*x - 10, 3) == 5 and roots(x - 4) == [4] == roots(4 - x)
+# --- 02-vertex
+f = x**2/2 - 3*x + R(5, 2)
+assert at(f, -1) == 6 == at(f, 7) and V(f) == (3, -2) and at(f, 8) > 6 and R(-2 + 10, 2) == 4
+g = x**2 - 10*x + 21
+assert V(g) == (5, -4) and roots(g) == [3, 7] and 25 + 50 + 21 == 96
+h = -x**2 - 6*x + 1
+assert V(h)[0] == -3 and at(h, -2) == 9 == at(h, -4) and V(2*x**2 + 4*x - 1) == (-1, -3)
+# --- 03-investigate-parabola
+f = x**2 + 2*x - 15
+assert roots(f) == [-5, 3] and V(f) == (-1, -16) and at(-2 * (x + 3) * (x - 1), 0) == 6 and at(2 * (x + 3) * (x - 1), 0) == -6
+assert roots(-(x - 2)**2 - 3) == [] and at((x - 4)**2, 0) == 16 and roots(-x**2 + 6*x) == [0, 6] and V(-x**2 + 6*x) == (3, 9)
+# --- 04-two-graphs
+assert roots(50 + 5*x - 20 - 8*x) == [10]
+f, g = x**2 - 2*x - 3, 2*x + 2
+assert sp.expand(f - g) == x**2 - 4*x - 5 and roots(f - g) == [-1, 5] and at(g, 5) == 12 and at(g, -1) == 0 and roots(g - f - 8) == [1, 3] and V(sp.expand(g - f)) == (2, 9)
+assert (at(f, 6), at(g, 6), at(f, 0), at(g, 0), at(g, 1), at(f, 1), at(g, 3), at(f, 3)) == (21, 14, -3, 2, 4, -4, 8, 0) and (-10) * (-4) == 40
+assert 9 - (3 - 7) == 13 and roots(x**2 - x - 6) == [-2, 3]
+# --- 05-combined
+f, g = x**2 - 6*x + 5, 5 - x
+assert roots(f) == [1, 5] and V(f) == (3, -4) and roots(f - g) == [0, 5] and V(sp.expand(g - f)) == (R(5, 2), R(25, 4)) and at(g - f, 3) == 6 and at(f, 4) == -3 and 4 * 4 / 2 == 8
+
 # ===== end
 print('g10-functions guided: ok')
