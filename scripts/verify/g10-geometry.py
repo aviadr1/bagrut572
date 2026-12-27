@@ -193,9 +193,10 @@ A, B, C = on(10, 12, 8); D = bi(A, B, C); c.num('542', d(B, D), d(D, C)); A, B, 
 A, B, C = on(12, 10, 14); D = P(5, 0); c.open('544', 0, near(ang(B, A, D), ang(D, A, C))); c.num('544', None, area(A, B, D)/area(A, B, C), dl(D, A, C)/dl(D, A, B))
 c.num('q541', 5); A, B, C = on(10, 10, 15); c.num('q542', d(A, C)); assert near(d(B, bi(A, B, C)), 4); c.choice('q543', 0, [False, True, False]); A, B, C = on(14, 8, 12); c.choice('q544', 0, [near(d(B, bi(A, B, C)), 6), not near(d(B, bi(A, B, C)), 6), False])
 c.choice('551', 0, [False, False, False, True]); c.choice('551', 1, [False, False, True]); C, A, B = P(0, 0), P(0, 6), P(8, 0); D = bi(A, B, C); c.num('552', d(C, D), dl(D, A, B), area(A, B, D))
-A, B, Q = P(0, 12), P(9, 0), P(0, 0); D = bi(A, B, Q); c.num('553', D[0], (0 - 12)/D[0], dl(D, A, B))
+A, B, C = P(0, 8), P(-6, 0), P(6, 0); assert near(d(A, B), 10) and near(d(A, C), 10); c.num('556', d(A, (B + C)/2), cen(A, B, C)[1], dl(inc(A, B, C), B, C), dl(cc(A, B, C), B, C))
 A, B, C = on(7.5, 6, 9); assert near(ang(A, B, C), 2*ang(A, C, B), 1e-5); D = bi(B, A, C); c.open('554', 0, ordered((A, B, D), (A, C, B))); c.num('554', None, d(A, D), d(B, D), d(B, C))
 A, B, C = P(5, 12), P(0, 0), P(14, 0); c.num('555', round(ang(A, B, C), 2), d(B, bi(A, B, C)), inc(A, B, C)[1], cc(A, B, C)[0] - orth(A, B, C)[0])
-c.choice('q551', 0, [False, True, False]); c.num('q552', 30); c.num('q553', bi(P(0, 3), P(0, 0), P(4, 0))[0]); c.choice('q554', 0, [True, False, False])
+c.choice('q551', 0, [False, True, False]); A, B, C = P(9, 0), P(0, 12), P(0, 0); assert near(d(A, B), 15); c.num('q556', d(cc(A, B, C), cen(A, B, C)))
+A, B, C = on(10, 6.5, 9); D = bi(A, B, C); M = (A + D)/2; E = meet(M, M + P(-(D - A)[1], (D - A)[0]), A, C); c.choice('q555', 0, [near((E - D) @ (A - C), 0), near(d(A, E), d(E, C)), par(E, D, A, B), near((A - D) @ (B - C), 0)]); c.choice('q554', 0, [True, False, False])
 
 c.done()

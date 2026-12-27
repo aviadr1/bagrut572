@@ -1,5 +1,5 @@
 import type { XY } from '../../interactive/types';
-import { bis, byAngles, circum, fig, foot, inner, type Pts } from './geo.ts';
+import { bis, byAngles, circum, cross, fig, foot, inner, mid, type Pts } from './geo.ts';
 import { deg, num, pick, prove, unit } from './make.ts';
 import { arms, fold, onBC } from './pics-05.ts';
 const r = String.raw, O: XY = [0, 0], T = 'g10-geometry/05-bisectors/';
@@ -85,6 +85,8 @@ u4.quiz(2, 'מתי זה האמצע', null, pick(r`$AD$ חוצה את $\spherical
 u4.quiz(3, 'האם זה חוצה זווית', null, pick(r`$AB=8$, $AC=12$, $D$ על $BC$, $BD=6$ ו־$DC=8$. האם $AD$ חוצה את $\sphericalangle A$?`, ['כן', 'לא', 'אי אפשר לדעת'], 1, 'חשבו את שני היחסים.', r`$\frac{BD}{DC}=\frac34$, אבל $\frac{AB}{AC}=\frac23$. אילו $AD$ היה חוצה זווית, היחסים היו שווים.`));
 
 /* ---------- 5. together ---------- */
+/** AD is the bisector. The perpendicular bisector of AD, through M, meets AC at E. */
+const half: Pts = (() => { const t = onBC(10, 6.5, 9), D = bis(t.A!, t.B!, t.C!), M = mid(t.A!, D); return { ...t, D, M, E: cross(M, [M[0] + t.A![1] - D[1], M[1] + D[0] - t.A![0]], t.A!, t.C!) }; })();
 const u5 = unit(`${T}05-combined`, 55);
 u5.practice(2, 'קו ותכונה', null, [
   pick('איזו נקודת מפגש רחוקה באותה מידה משלוש **הצלעות**?', ['מפגש התיכונים', 'מפגש הגבהים', 'מפגש האנכים האמצעיים', 'מפגש חוצי הזוויות'], 3, 'צלעות הן ישרים. איזה קו שומר על מרחקים שווים מישרים?', ['חוצה הזווית שומר על מרחק שווה משתי זרועות. מפגש האנכים האמצעיים רחוק באותה מידה מהקודקודים.']),
@@ -94,10 +96,11 @@ u5.practice(3, 'שני קווים במשולש אחד', fig('משולש ישר �
   num(r`$\sphericalangle C=90^\circ$, $AC=6$, $BC=8$. $AD$ חוצה את $\sphericalangle A$. חשבו את $CD$.`, 3, [r`מה אורך היתר?`, r`$\frac{CD}{DB}=\frac{AC}{AB}$.`], [r`$AB=10$, ולכן $CD:DB=6:10=3:5$.`, r`$BC=8$ מחולק ל־$8$ חלקים, ולכן $CD=3$.`]),
   num(r`$DE\perp AB$. מה אורך $DE$?`, 3, r`$D$ על חוצה הזווית, ו־$DC\perp AC$.`, [r`מרחקי $D$ משתי הזרועות שווים: $DE=DC=3$.`]),
   num(r`חשבו את שטח $\triangle ABD$.`, 15, r`בחרו בסיס $AB$.`, [r`$\frac{10\cdot3}2=15$. בדיקה: $\frac{DB\cdot AC}2=\frac{5\cdot6}2=15$.`])]);
-u5.practice(3, 'חוצה זווית על הצירים', fig('הנקודות A(0,12), B(9,0) ו־O(0,0), וחוצה הזווית מ־A אל D על ציר x', { A: [0, 12], B: [9, 0], O, D: [4, 0] }, { poly: ['OBA'], seg: ['AD'], name: { O: 225, A: 30, B: 45, D: 315 } }, { x: [-2, 11.5], y: [-1.8, 13.4] }), [
-  num(r`נתונות $A(0,12)$, $B(9,0)$ ו־$O(0,0)$. חוצה הזווית $A$ פוגש את $OB$ ב־$D$. חשבו את $OD$.`, 4, [r`$AB=\sqrt{144+81}$.`, r`$\frac{OD}{DB}=\frac{AO}{AB}$.`], [r`$AB=15$, ולכן $OD:DB=12:15=4:5$.`, r`$OB=9$ מחולק ל־$9$ חלקים: $OD=4$.`]),
-  num(r`מה שיפוע $AD$?`, -3, r`$D(4,0)$.`, [r`$\frac{0-12}{4-0}=-3$.`]),
-  num(r`מה המרחק של $D$ מהישר $AB$?`, 4, 'אין צורך בנוסחה.', [r`$D$ על חוצה הזווית, ולכן מרחקה מ־$AB$ שווה למרחקה מ־$AO$: $4$.`])]);
+u5.practice(3, 'שלוש נקודות על קו אחד', fig('משולש שווה שוקיים ABC. AB ו־AC הם 10, BC הוא 12, ו־D אמצע BC', { A: [0, 8], B: [-6, 0], C: [6, 0], D: O }, { poly: ['ABC'], seg: ['AD4'], tick: ['BD DC'], len: ['AB=10', 'AC=10'] }), [
+  num(r`נתון $AB=AC=10$ ו־$BC=12$. $D$ אמצע $BC$. חשבו את $AD$.`, 8, r`התיכון לבסיס הוא גם גובה.`, [r`$AD\perp BC$ ו־$BD=6$, ולכן $AD=\sqrt{100-36}=8$.`]),
+  num(r`כמה רחוק מפגש **התיכונים** מ־$BC$? כתבו שבר.`, 8 / 3, r`הוא על $AD$. באיזה יחס הוא מחלק אותו?`, [r`המפגש מחלק את $AD$ ביחס $2:1$, והחלק הקצר ליד $BC$: $\frac83$.`], r`\frac{8}{3}`),
+  num(r`כמה רחוק מפגש **חוצי הזוויות** מ־$BC$?`, 3, [r`גם $AD$ חוצה זווית, ולכן גם הוא על $AD$.`, 'השטח הוא חצי ההיקף כפול המרחק.'], [r`$S=\frac{12\cdot8}2=48$, וחצי ההיקף הוא $\frac{10+10+12}2=16$.`, r`$16r=48$, ולכן $r=3$.`]),
+  num(r`כמה רחוק מפגש **האנכים האמצעיים** מ־$BC$?`, 1.75, [r`הוא על $AD$, ורחוק באותה מידה מ־$A$ ומ־$B$.`, r`סמנו את המרחק ב־$h$. מה המרחק שלו מ־$A$, ומה המרחק שלו מ־$B$?`], [r`המרחק מ־$A$ הוא $8-h$, והמרחק מ־$B$ הוא $\sqrt{36+h^2}$.`, r`$(8-h)^2=36+h^2$, כלומר $64-16h=36$, ולכן $h=1.75$.`, r`שלוש הנקודות על אותו קו, אבל בגבהים שונים: $1.75$, $\frac83$ ו־$3$. הן מתלכדות רק במשולש שווה צלעות.`], r`\frac{7}{4}`)], undefined, '556');
 const dbl: Pts = (() => { const t = onBC(7.5, 6, 9), D = bis(t.B!, t.A!, t.C!); return { ...t, D }; })();
 u5.practice(4, 'זווית כפולה', fig('משולש ABC. BD חוצה את הזווית B, ו־D על AC', dbl, { poly: ['ABC'], seg: ['BD'], eq: ['ABD DBC ACB'] }), [
   prove(r`ב־$\triangle ABC$ נתון $\sphericalangle B=2\sphericalangle C$, ו־$BD$ חוצה את $\sphericalangle B$. הוכיחו ש־$\triangle ABD\sim\triangle ACB$.`, r`\triangle ABD\sim\triangle ACB`, r`$\sphericalangle A$ משותפת. מה עם $\sphericalangle ABD$?`, [r`$\sphericalangle ABD=\frac12\sphericalangle B=\sphericalangle C$.`, r`$\sphericalangle A$ משותפת, ולכן $\triangle ABD\sim\triangle ACB$ לפי ז.ז.`]),
@@ -110,8 +113,8 @@ u5.practice(4, 'משולש אחד, כל הקווים', fig('הנקודות A(5,1
   num(r`$I$ מפגש חוצי הזוויות. מה מרחקה מ־$BC$?`, 4, r`השטח הוא חצי ההיקף כפול המרחק.`, [r`$S=\frac{14\cdot12}2=84$, וחצי ההיקף $21$. $21r=84$, ולכן $r=4$.`]),
   num(r`מה שיעור ה־$x$ של מפגש האנכים האמצעיים, ומה שיעור ה־$x$ של מפגש הגבהים? כתבו את ההפרש ביניהם.`, 2, [r`האנך האמצעי של $BC$ מאונך לציר $x$.`, r`גם הגובה מ־$A$ מאונך לציר $x$.`], [r`האנך האמצעי של $BC$ הוא $x=7$, והגובה מ־$A$ הוא $x=5$. ההפרש $2$.`])]);
 u5.quiz(2, 'איזה קו נתון', null, pick(r`קטע מ־$A$ פוגש את $BC$ ב־$X$. ידוע שמרחקי $X$ מ־$AB$ ומ־$AC$ שווים. מהו $AX$?`, ['תיכון', 'חוצה זווית', 'גובה'], 1, 'מרחקים שווים משני ישרים.', r`$X$ בתוך הזווית ורחוקה באותה מידה מהזרועות, ולכן $AX$ חוצה זווית.`));
-u5.quiz(3, 'שטח עם חוצה זווית', null, num(r`$\sphericalangle C=90^\circ$, $AD$ חוצה את $\sphericalangle A$, $CD=4$ ו־$AB=15$. מה שטח $\triangle ABD$?`, 30, r`מה המרחק של $D$ מ־$AB$?`, r`המרחק של $D$ מ־$AB$ שווה ל־$CD=4$, ולכן $\frac{15\cdot4}2=30$.`));
-u5.quiz(3, 'על הצירים', null, num(r`$A(0,3)$, $O(0,0)$, $B(4,0)$. חוצה הזווית $A$ פוגש את $OB$ ב־$D$. מה אורך $OD$?`, 1.5, r`$AO=3$ ו־$AB=5$.`, r`$OD:DB=3:5$, ו־$OB=4$ מחולק ל־$8$ חלקים של $\frac12$: $OD=1.5$.`));
+u5.quiz(3, 'אנך אמצעי לחוצה זווית', fig('משולש ABC. AD חוצה את הזווית A. האנך האמצעי של AD, דרך M, פוגש את AC ב־E, ו־ED מחובר', half, { poly: ['ABC'], seg: ['AD2', 'ME4-', 'ED3'], right: ['EMA'], tick: ['AM MD'], eq: ['BAD DAC'] }), pick(r`$AD$ חוצה את $\sphericalangle A$. האנך האמצעי של $AD$ פוגש את $AC$ ב־$E$. מה בטוח נכון?`, [r`$ED\perp AC$`, r`$E$ אמצע $AC$`, r`$ED\parallel AB$`, r`$AD\perp BC$`], 2, [r`$E$ על האנך האמצעי של $AD$. אילו שני קטעים שווים?`, r`השוו את $\sphericalangle EDA$ ל־$\sphericalangle DAB$.`], [r`$EA=ED$, ולכן $\sphericalangle EDA=\sphericalangle EAD$.`, r`$AD$ חוצה זווית, ולכן $\sphericalangle EAD=\sphericalangle DAB$.`, r`קיבלנו $\sphericalangle EDA=\sphericalangle DAB$. אלה זוויות מתחלפות, ולכן $ED\parallel AB$.`]), 'q555');
+u5.quiz(3, 'בין שתי נקודות מפגש', null, num(r`במשולש ישר זווית היתר הוא $15$. מה המרחק בין מפגש האנכים האמצעיים למפגש התיכונים?`, 2.5, ['היכן נפגשים האנכים האמצעיים במשולש ישר זווית?', 'שתי הנקודות על אותו תיכון.'], [r`האנכים האמצעיים נפגשים באמצע היתר. התיכון ליתר יוצא משם, ואורכו $\frac{15}2=7.5$.`, r`מפגש התיכונים על התיכון הזה, במרחק שליש מאמצע הצלע: $\frac{7.5}3=2.5$.`]), 'q556');
 u5.quiz(2, 'שווה שוקיים', null, pick(r`ב־$\triangle ABC$ חוצה הזווית $A$ הוא גם גובה. מה בטוח נכון?`, [r`$AB=AC$`, r`$AB=BC$`, r`$\sphericalangle A=60^\circ$`], 0, 'שני קווים מיוחדים מתלכדים.', r`שני המשולשים חופפים לפי ז.צ.ז, ולכן $AB=AC$.`));
 
 export default [...u1.out, ...u2.out, ...u3.out, ...u4.out, ...u5.out];

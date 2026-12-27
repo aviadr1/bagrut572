@@ -1,4 +1,4 @@
-/** Short ways to write the exercises of this topic. Ids: practice g10-geometry-<unit number><k>, quiz g10-geometry-q<unit number><k>. */
+/** Short ways to write the exercises of this topic. Ids: practice g10-geometry-<unit number><k>, quiz g10-geometry-q<unit number><k>. A question that took the place of another one gets a number of its own (`id`), so saved answers are not mixed. */
 import type { Answer, Exercise, Figure, Part } from '../../types';
 
 type Extra = Partial<Pick<Part, 'label' | 'figure' | 'solutionFigure' | 'optionFigures'>>;
@@ -17,10 +17,11 @@ export function unit(id: string, no: number) {
   const base = { topic: 'g10-geometry' as const, lesson, unit: id };
   return {
     out,
-    practice(level: 1 | 2 | 3 | 4, title: string, figure: Figure | null, parts: Part | Part[], stem?: string) {
+    practice(level: 1 | 2 | 3 | 4, title: string, figure: Figure | null, parts: Part | Part[], stem?: string, id?: string) {
       const l = Array.isArray(parts) ? parts : [parts];
-      out.push({ id: `g10-geometry-${no}${++p}`, ...base, title, level, ...(stem ? { stem } : {}), ...(figure ? { figure } : {}), parts: l });
+      p++;
+      out.push({ id: `g10-geometry-${id ?? `${no}${p}`}`, ...base, title, level, ...(stem ? { stem } : {}), ...(figure ? { figure } : {}), parts: l });
     },
-    quiz(level: 1 | 2 | 3 | 4, title: string, figure: Figure | null, part: Part) { out.push({ id: `g10-geometry-q${no}${++q}`, ...base, use: 'quiz', title, level, ...(figure ? { figure } : {}), parts: [part] }); },
+    quiz(level: 1 | 2 | 3 | 4, title: string, figure: Figure | null, part: Part, id?: string) { q++; out.push({ id: `g10-geometry-${id ?? `q${no}${q}`}`, ...base, use: 'quiz', title, level, ...(figure ? { figure } : {}), parts: [part] }); },
   };
 }

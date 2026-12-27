@@ -38,9 +38,13 @@ Site:
 13. Topic banner: a triangle with three medians in place of a circle, which this topic does not teach.
 14. Shared drawing of exercises: axis numbers were 10.7 px at 360 px and less in narrow columns. Now at least 11.
 
+Repeated questions:
+
+15. `05-bisectors/05-combined` had four questions on one situation. 553 is now 556: the four special points of one isosceles triangle, all on one line. q552 is now q555: the perpendicular bisector of an angle bisector gives a parallel. q553 is now q556: the distance between two special points of a right triangle.
+
 ## The weakest unit
 
-`05-bisectors/05-combined`. Four of its nine questions (552, 553, q552, q553) are the same situation: a right triangle, the bisector of an acute angle, and the distance from its foot to the hypotenuse. The two questions of level 4 are good.
+`05-bisectors/05-combined`. It asks to combine all the special lines at once, which is hard to do without repeating the units before it. Only 552 is left of the four questions that repeated one situation (see 15).
 
 ## Not checked
 
