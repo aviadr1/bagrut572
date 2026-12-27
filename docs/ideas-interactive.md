@@ -35,8 +35,8 @@ import { Found, Guess, Live, Reply } from '../Story';
 </Sim>
 ```
 
-- `const [guess, setGuess] = useState<MyGuess | ''>('')`. A reply function returns `Said`: `{ text, done }`. Three stages: no guess yet, guessed but not yet moved, `done`.
-- Hold "has been there" in state, so that a reply does not disappear when the student moves on.
+- `const [guess, setGuess] = useState<MyGuess | ''>('')`. A reply function returns `Said`: `{ text, done }`. Three stages: no guess yet, guessed but not yet moved, `done`. `answer()` in `src/components/ideas/answer.ts` builds them, and `allReplies()` lists them for the test (see `exp-log/02-logarithmic.story.ts`).
+- Hold "has been there" in state (`useSeen` in `Story.tsx`), so that a reply does not disappear when the student moves on.
 - Inside `Sim`, texts are Hebrew with `$math$`. A `Label` in the drawing is either Hebrew words or a formula, not a mix, and it stays off the curves.
 - Every handle also has a slider or arrow keys. `usePlay` and `useGlide` already respect reduced motion. Colours only from `C`.
 - `=` at the start of a formula after Hebrew reads backwards. Write a colon, or put both sides in the formula.

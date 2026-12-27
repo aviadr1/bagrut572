@@ -1,11 +1,15 @@
 /** Parts shared by the interactive moments of the idea pages: a guess, a reply to that guess, and a table that fills in as the student explores. */
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import MathText from '../MathText';
 import { Btn } from '../../lib/plot/ui';
 import './story.css';
 
-/** What a reply function of a page returns: `done` once the student has seen enough to know the answer. */
-export interface Said { text: string; done: boolean }
+export type { Said } from './answer';
+/** Remembers everything the student has already reached, so that a reply stays when they move on. */
+export function useSeen<T>(first: T[]) {
+  const [seen, setSeen] = useState<T[]>(first);
+  return [seen, (v: T) => setSeen((s) => (s.includes(v) ? s : [...s, v]))] as const;
+}
 /** The question comes before the drawing, so there is something to look for in it. */
 export function Guess<T extends string>({ ask, options, value, onChange }: { ask: string; options: readonly (readonly [id: T, text: string])[]; value: T | ''; onChange: (id: T) => void }) {
   return (
