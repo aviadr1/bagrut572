@@ -28,7 +28,7 @@ export default guided({
     { kind: 'input', title: 'חישוב עם נימוק', text: r`נתון $AB\parallel CD$ ו־$\sphericalangle APQ=118^\circ$. חשבו את $\sphericalangle PQC$.`,
       figure: pic('ישרים מקבילים וחותך. הזווית APQ היא 118 מעלות והזווית PQC מסומנת בסימן שאלה', cut(118), { ...base, name: { P: 45, Q: 315 }, ang: ['APQ=118°', 'PQC3=?'] }),
       before: r`\sphericalangle PQC=`, answer: degrees(62),
-      wrong: [{ value: 118, say: r`השוויתם ביניהן. הביטו שוב: שתי הזוויות מאותו צד של החותך.` }, { value: 28, say: r`השלמתם ל־$90^\circ$. זוויות חד־צדדיות משלימות לזווית שטוחה.` }],
+      wrong: [{ value: 118, say: r`השוויתם ביניהן. הביטו שוב: שתי הזוויות מאותו צד של החותך.` }, { value: 28, say: r`החסרתם $90^\circ$. זוויות חד־צדדיות משלימות יחד ל־$180^\circ$.` }],
       help: help('האם שתי הזוויות מאותו צד של החותך או משני צדיו?', r`הזוויות חד־צדדיות בין מקבילים, ולכן סכומן $180^\circ$. $180^\circ-118^\circ=62^\circ$.`, r`מה הסכום של זוויות חד־צדדיות בין מקבילים?`, yes(r`$180^\circ$`, r`כן. עכשיו החסירו את $118^\circ$.`), no(r`$90^\circ$`, r`כשהחותך מאונך, כל אחת מהן $90^\circ$. מה הסכום אז?`)),
       done: r`השורה המלאה: $\sphericalangle PQC=62^\circ$, זוויות חד־צדדיות בין מקבילים.` },
     { kind: 'choice', title: 'באיזה כיוון המשפט?', text: r`כעת **לא** נתון ש־$AB\parallel CD$. חישבנו ומצאנו $\sphericalangle APQ=\sphericalangle PQD$. איזו שורה מותר לכתוב?`,

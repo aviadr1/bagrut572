@@ -14,3 +14,5 @@
 .ex-solid .vec { text-decoration: underline; }
 .ex-options.has-figures { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
 .ex-options.has-figures label { flex-wrap: wrap; align-content: flex-start; min-width: 0; }
+/* Drawn 350 wide and shrunk to the column of a phone: larger axis numbers stay at 11 px or more there. */
+@container (max-width: 345px) { .ex-figure:not(.is-small) .sim-tick text { font-size: 13.5px; } }
