@@ -6,6 +6,7 @@ import { renderMath } from '../MathText';
 import { LEVEL_NAMES } from '../../lib/units';
 import { plainMath } from '../../lib/plain-math';
 import { unitInfo } from '../../lib/unit-info';
+import { inUnitOrder } from '../../lib/video-order';
 import Level from '../site/Level.astro';
 import UnitList from '../site/UnitList.astro';
 import VideoCard from '../site/VideoCard.astro';
@@ -25,7 +26,7 @@ interface Props {
   after?: { id: string; title: string; sameLesson: boolean; /** its name, when it is another topic */ topic?: string };
 }
 const { unit, lesson, units, practice, quiz, after } = Astro.props;
-const videos = [...Astro.props.videos].sort((a, b) => Number(b.lang === 'he') - Number(a.lang === 'he'));
+const videos = inUnitOrder(Astro.props.videos);
 const index = units.findIndex((u) => u.id === unit.id);
 const guided = hasGuided(unit.id);
 const bagrut = bagrutForUnit(unit.id), mocks = mocksForUnit(unit.id);

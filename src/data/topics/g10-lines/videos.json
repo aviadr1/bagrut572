@@ -281,5 +281,201 @@
     ],
     "minutes": 4,
     "why": "השיפוע הוא הטנגנס של זווית הנטייה, גם בישר יורד, ובסוף מוצאים את הזווית החדה בין שני ישרים."
+  },
+  {
+    "youtubeId": "1il__g0_bcY",
+    "title": "משוואת ישרים מקבילים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/03-two-lines"
+    ],
+    "units": [
+      "g10-lines/03-two-lines/01-parallel"
+    ],
+    "minutes": 4,
+    "why": "מוצאים ישר מקביל דרך נקודה נתונה, כשהישר הנתון עוד לא כתוב בצורה $y=mx+b$."
+  },
+  {
+    "youtubeId": "8jETwK8fkow",
+    "title": "קווים מאונכים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/03-two-lines"
+    ],
+    "units": [
+      "g10-lines/03-two-lines/02-perpendicular"
+    ],
+    "minutes": 3,
+    "why": "בודקים אילו משלושה ישרים מאונכים זה לזה לפי מכפלת השיפועים."
+  },
+  {
+    "youtubeId": "CbgaLx2hczE",
+    "title": "משוואות של קווים מקבילים ומאונכים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/03-two-lines"
+    ],
+    "units": [
+      "g10-lines/03-two-lines/04-combined"
+    ],
+    "minutes": 9,
+    "why": "תרגול שבו מחליטים לפי שתי נקודות על כל ישר אם הישרים מקבילים, מאונכים או לא זה ולא זה."
+  },
+  {
+    "youtubeId": "_MzlWbvfcgk",
+    "title": "משוואת קו",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/02-line-equation"
+    ],
+    "units": [
+      "g10-lines/02-line-equation/03-two-points"
+    ],
+    "minutes": 7,
+    "why": "שתי דוגמאות מלאות משתי נקודות למשוואת ישר, האחת עם שברים; הכתב מעט מטושטש."
+  },
+  {
+    "youtubeId": "SsnE7j7W418",
+    "title": "מציאת שיפוע הקו המשורטט בגרף",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/02-line-equation"
+    ],
+    "units": [
+      "g10-lines/02-line-equation/01-slope"
+    ],
+    "minutes": 4,
+    "why": "קוראים שיפוע מהגרף, ורואים שהתוצאה זהה לכל שתי נקודות שבוחרים על הישר."
+  },
+  {
+    "youtubeId": "TY_elH8974c",
+    "title": "גיאומטריה אנליטית 5 יחידות-שיפוע של ישר והקשר שלו לטנגנס הזוית של הישר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/05-slope-and-angle"
+    ],
+    "units": [
+      "g10-lines/05-slope-and-angle/01-tangent",
+      "g10-lines/05-slope-and-angle/03-combined"
+    ],
+    "minutes": 8,
+    "why": "מהשיפוע לזווית, גם כשהשיפוע שלילי והמחשבון נותן זווית שלילית, ואז כל הזוויות של משולש שיוצרים שני ישרים וציר $x$."
+  },
+  {
+    "youtubeId": "2lAFy8HeEqU",
+    "title": "תרגול שאלה משולבת - טריגו/גיאומטריה/ אנליטית - 4 יחידות",
+    "channel": "אמיתי סער",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/05-slope-and-angle"
+    ],
+    "units": [
+      "g10-lines/05-slope-and-angle/03-combined"
+    ],
+    "minutes": 16,
+    "why": "שאלה אחת שבה עוברים משיעורי נקודות לאורכים, ומהם לזוויות בעזרת טנגנס ותכונות המעוין."
+  },
+  {
+    "youtubeId": "j4Vwzl5dch8",
+    "title": "ד'קארט וקואורדינטות קרטזיות",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/01-points"
+    ],
+    "units": [
+      "g10-lines/01-points/01-coordinates"
+    ],
+    "minutes": 11,
+    "why": "מי חשב על מערכת הצירים ולמה: כל נקודה היא זוג מספרים, וכל משוואה הופכת לציור."
+  },
+  {
+    "youtubeId": "nyZuite17Pc",
+    "title": "Distance formula | Analytic geometry | Geometry | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/01-points"
+    ],
+    "units": [
+      "g10-lines/01-points/02-distance"
+    ],
+    "minutes": 10,
+    "why": "באנגלית: שתי דוגמאות על רשת משובצת מראות שנוסחת המרחק היא פשוט משפט פיתגורס."
+  },
+  {
+    "youtubeId": "Ez_-RwV9WVo",
+    "title": "Midpoint formula | Analytic geometry | Geometry | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/01-points"
+    ],
+    "units": [
+      "g10-lines/01-points/03-midpoint"
+    ],
+    "minutes": 7,
+    "why": "באנגלית: רואים בציור למה כל שיעור של האמצע הוא ממוצע, ורק בסוף כותבים נוסחה."
+  },
+  {
+    "youtubeId": "9ZYoIliBXYE",
+    "title": "Proof: parallel lines have the same slope | High School Math | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/03-two-lines"
+    ],
+    "units": [
+      "g10-lines/03-two-lines/01-parallel"
+    ],
+    "minutes": 6,
+    "why": "באנגלית: הוכחה בעזרת משולשים דומים שלישרים מקבילים יש אותו שיפוע."
+  },
+  {
+    "youtubeId": "HyThzLRuqXo",
+    "title": "Proof: perpendicular lines have negative reciprocal slope | High School Math | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/03-two-lines"
+    ],
+    "units": [
+      "g10-lines/03-two-lines/02-perpendicular"
+    ],
+    "minutes": 9,
+    "why": "באנגלית: הוכחה בעזרת דמיון שמסבירה מאיפה בא הכלל שמכפלת השיפועים היא $-1$."
+  },
+  {
+    "youtubeId": "vsgrWDLEzcQ",
+    "title": "Classifying a quadrilateral on the coordinate plane | Analytic geometry | Geometry | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/01-which-quadrilateral"
+    ],
+    "minutes": 5,
+    "why": "באנגלית: לפי שיפועי הצלעות מכריעים איזה מרובע זה, במקום לסמוך על הציור."
   }
 ]

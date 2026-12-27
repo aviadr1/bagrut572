@@ -5918,10 +5918,12 @@
     "lang": "he",
     "topic": "exp-log",
     "lessons": [
-      "exp-log/03-investigation"
+      "exp-log/03-investigation",
+      "g10-functions/05-absolute-value"
     ],
     "units": [
-      "exp-log/03-investigation/04-symmetry-and-absolute"
+      "exp-log/03-investigation/04-symmetry-and-absolute",
+      "g10-functions/05-absolute-value/04-combined"
     ],
     "minutes": 5,
     "why": "ההבדל בין $|f(x)|$ ל־$f(|x|)$: איזה חלק של הגרף משתקף ומה קורה לקיצון."
@@ -6847,5 +6849,307 @@
     ],
     "minutes": 16,
     "why": "שאלת מתכונת לחמש יחידות בארבעה סעיפים, על חיסכון עם ריבית שנתית."
+  },
+  {
+    "youtubeId": "tML2PVQ_-Ig",
+    "title": "סוגיית המספר i שווה לשורש של 1-",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/01-powers-of-i"
+    ],
+    "minutes": 7,
+    "why": "למה אסור לכתוב $\\sqrt{-1}\\cdot\\sqrt{-1}=\\sqrt{1}$, טעות שממנה יוצא כאילו $-1=1$."
+  },
+  {
+    "youtubeId": "TKdkegII6Y4",
+    "title": "שימושיות צורה מעריכית של מספר מרוכב",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/05-roots"
+    ],
+    "units": [
+      "complex/05-roots/04-roots-of-unity"
+    ],
+    "minutes": 12,
+    "why": "שלושת הפתרונות של $x^3=1$ על מעגל היחידה, צעד אחר צעד; כותבים $e^{i\\theta}$ במקום $\\text{cis}\\,\\theta$."
+  },
+  {
+    "youtubeId": "2zBIXBRDpx4",
+    "title": "מבוא לסדרה ההנדסית",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/02-general-term"
+    ],
+    "minutes": 11,
+    "why": "קפיצת באנג׳י מראה מתי המעריך הוא $n-1$ ומתי $n$, לפי המקום שממנו מתחילים לספור."
+  },
+  {
+    "youtubeId": "Cuhc_TR-udY",
+    "title": "סדרות וטורים - חלק 2",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/02-formula"
+    ],
+    "minutes": 10,
+    "why": "מפתחים את נוסחת הסכום הסופי ואז רואים מה קורה לה כשמספר האיברים גדל בלי סוף; המנה מסומנת כאן $a$."
+  },
+  {
+    "youtubeId": "0CpcOGi81K8",
+    "title": "מוקד האליפסה",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/02-canonical-equation"
+    ],
+    "minutes": 14,
+    "why": "מקודקוד הציר הקטן רואים במשולש ישר זווית למה $c^2=a^2-b^2$; מרחק המוקד מסומן כאן $f$."
+  },
+  {
+    "youtubeId": "2IvGHL9Cu2Q",
+    "title": "חתכים חרוטיים להיפרבולות",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/04-hyperbola"
+    ],
+    "units": [
+      "analytic/04-hyperbola/02-canonical-equation"
+    ],
+    "minutes": 14,
+    "why": "מראה מהמשוואה עצמה למה ההיפרבולה מתקרבת לישרים $y=\\pm\\frac{b}{a}x$ בלי להגיע אליהם."
+  },
+  {
+    "youtubeId": "PouUnebN3lA",
+    "title": "חתכים חרוטיים למעגלים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/03-circle-equation"
+    ],
+    "minutes": 9,
+    "why": "איך הזזה של המעגל נכנסת למשוואה, ולמה הסימן בסוגריים הפוך משיעורי המרכז."
+  },
+  {
+    "youtubeId": "G8TQNSp9klI",
+    "title": "זיהוי חתכים חרוטיים חלק 1",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/02-recognise-curve"
+    ],
+    "minutes": 9,
+    "why": "בעברית: משלימים לריבוע פעמיים ומזהים אליפסה מוזזת מתוך משוואה פתוחה."
+  },
+  {
+    "youtubeId": "Z2g57j30nwo",
+    "title": "הוכחת הנגזרות של Ln(x) ושל e^x",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic",
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/03-derivative",
+      "exp-log/01-exponential/02-derivative"
+    ],
+    "minutes": 12,
+    "why": "הוכחה אחת לשתי הנגזרות: קודם $\\ln x$ מהגדרת הנגזרת, וממנה $e^x$; מעבר לנדרש בבגרות."
+  },
+  {
+    "youtubeId": "QgTxCRI2oFo",
+    "title": "המכפלה הסקלרית",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/01-definition-and-angle"
+    ],
+    "minutes": 11,
+    "why": "המשמעות הגאומטרית: אורך ההיטל של וקטור אחד על השני כפול האורך של השני, עם דוגמה מכוח ועבודה."
+  },
+  {
+    "youtubeId": "TKmFjZy64qo",
+    "title": "פעולות עם וקטורים ואורך וקטור",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/02-length"
+    ],
+    "minutes": 9,
+    "why": "מראה בחישוב למה $\\vec a\\cdot\\vec a$ שווה לריבוע האורך; הווקטורים כתובים בעמודה."
+  },
+  {
+    "youtubeId": "zi1s1JNS0MU",
+    "title": "וקטור נורמלי ממשוואת מישור",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/03-lines-and-planes"
+    ],
+    "units": [
+      "vectors/03-lines-and-planes/04-plane-equation"
+    ],
+    "minutes": 10,
+    "why": "למה המקדמים במשוואת המישור הם בדיוק רכיבי וקטור הנורמל."
+  },
+  {
+    "youtubeId": "EgtUwmhhYdo",
+    "title": "קביעה ויזואלית של פונקציה קדומה",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/05-derivative-graphs/03-combined"
+    ],
+    "minutes": 4,
+    "why": "בוחרים מבין ארבעה גרפים את הפונקציה הקדומה, רק לפי סימן הנגזרת ושיפועיה."
+  },
+  {
+    "youtubeId": "cAM7Ubr47bU",
+    "title": "Intuition for second part of fundamental theorem of calculus | AP Calculus AB | Khan Academy Hebrew",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/05-derivative-graphs/02-area-under-derivative"
+    ],
+    "minutes": 12,
+    "why": "למה השטח מתחת לגרף המהירות שווה להפרש במיקום, ולכן השטח מתחת לנגזרת הוא הפרש בערכי הפונקציה."
+  },
+  {
+    "youtubeId": "rfG8ce4nNh0",
+    "title": "Integration and the fundamental theorem of calculus | Chapter 8, Essence of calculus",
+    "channel": "3Blue1Brown",
+    "lang": "en",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/03-area"
+    ],
+    "minutes": 21,
+    "why": "באנגלית, עם כתוביות בעברית: הנפשה שמראה למה שטח מתחת לגרף מחושב בפונקציה קדומה, ומה קורה מתחת לציר."
+  },
+  {
+    "youtubeId": "XFDM1ip5HdU",
+    "title": "What does it feel like to invent math?",
+    "channel": "3Blue1Brown",
+    "lang": "en",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/01-convergence"
+    ],
+    "minutes": 15,
+    "why": "באנגלית, עם כתוביות בעברית: מה פירוש סכום של אינסוף מספרים; מהדקה השביעית זו העשרה מעבר לחומר."
+  },
+  {
+    "youtubeId": "sULa9Lc4pck",
+    "title": "Triangle of Power",
+    "channel": "3Blue1Brown",
+    "lang": "en",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 8,
+    "why": "באנגלית: סימון משולש אחד שמראה שחזקה, שורש ולוגריתם הם אותו קשר; הסימון עצמו אינו נהוג בבגרות."
+  },
+  {
+    "youtubeId": "Kas0tIxDvrg",
+    "title": "Exponential growth and epidemics",
+    "channel": "3Blue1Brown",
+    "lang": "en",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/01-model"
+    ],
+    "minutes": 9,
+    "why": "באנגלית, עם כתוביות בעברית: מגפה כדוגמה לגדילה מעריכית, ולמה במציאות היא נעצרת בסוף."
+  },
+  {
+    "youtubeId": "pQa_tWZmlGs",
+    "title": "Why slicing a cone gives an ellipse (beautiful proof)",
+    "channel": "3Blue1Brown",
+    "lang": "en",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/01-definition"
+    ],
+    "minutes": 13,
+    "why": "העשרה באנגלית, עם כתוביות בעברית: למה חיתוך של חרוט נותן בדיוק את האליפסה שמוגדרת בסכום מרחקים קבוע."
+  },
+  {
+    "youtubeId": "k7RM-ot2NWY",
+    "title": "Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra",
+    "channel": "3Blue1Brown",
+    "lang": "en",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/02-basis-in-solid"
+    ],
+    "minutes": 10,
+    "why": "באנגלית, עם כתוביות בעברית: הנפשה של צירופים של שניים ושלושה וקטורים, ומתי הם מספיקים כדי להגיע לכל נקודה במרחב."
   }
 ]

@@ -712,5 +712,172 @@
     ],
     "minutes": 7,
     "why": "מפרקים מכנים, פותרים משוואה ריבועית ובודקים את התחום; תרגיל אחד שמחבר את כל השלבים."
+  },
+  {
+    "youtubeId": "aISr-D-FZLE",
+    "title": "מקרים מיוחדים של בינומים (הכפלת בינומים)",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/02-short-formulas"
+    ],
+    "minutes": 11,
+    "why": "פותחים סוגריים צעד אחר צעד ורואים מאיפה באים $(a+b)^2$ ו־$(a+b)(a-b)$, במקום לשנן את הנוסחאות."
+  },
+  {
+    "youtubeId": "7XDsU6nAciQ",
+    "title": "פרוק לגורמים של תלת איבר ריבועי",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/02-short-formulas"
+    ],
+    "minutes": 5,
+    "why": "הכיוון ההפוך: מזהים ש־$25x^2-30x+9$ הוא ריבוע של סוגריים, ומסבירים איך קובעים את הסימן."
+  },
+  {
+    "youtubeId": "RWhfsp5d3jU",
+    "title": "פירוק טרינום עם גורם משותף",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/04-choose-method"
+    ],
+    "minutes": 5,
+    "why": "קודם מוציאים גורם משותף ורק אחר כך מפרקים את הטרינום, צעד שקל לדלג עליו."
+  },
+  {
+    "youtubeId": "rAjd6nmlvg0",
+    "title": "הפיכת מכנה של שבר למספר רציונלי",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/02-powers-and-roots"
+    ],
+    "units": [
+      "g10-algebra/02-powers-and-roots/04-exact-lengths"
+    ],
+    "minutes": 10,
+    "why": "מסלקים שורש מהמכנה, גם כשבמכנה יש הפרש כמו $2-\\sqrt5$, בעזרת נוסחת הכפל המקוצר."
+  },
+  {
+    "youtubeId": "j0FC_vEB0LE",
+    "title": "מדוע אנחנו עושים את אותו הדבר לשני הצדדים - משוואות בצעדים מרובים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/01-linear"
+    ],
+    "minutes": 8,
+    "why": "מאזניים מצוירים מראים למה עושים אותה פעולה בשני האגפים, ולא רק איך."
+  },
+  {
+    "youtubeId": "LyUs_MIfXUs",
+    "title": "הוכחת נוסחה ריבועית",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/03-quadratic-formula"
+    ],
+    "minutes": 8,
+    "why": "הוכחה של נוסחת השורשים בהשלמה לריבוע, למי שרוצה לדעת מאיפה היא באה; איכות התמונה בינונית."
+  },
+  {
+    "youtubeId": "YVwBiArFR_c",
+    "title": "סוגים מיוחדים של משוואות לינאריות",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems",
+      "g10-lines/03-two-lines"
+    ],
+    "units": [
+      "g10-algebra/04-systems/01-linear-system",
+      "g10-lines/03-two-lines/03-meeting-point"
+    ],
+    "minutes": 15,
+    "why": "מה קורה כשהמשתנים נעלמים: מתי אין פתרון, מתי יש אינסוף, ואיך זה נראה בשני ישרים."
+  },
+  {
+    "youtubeId": "m3HS-PRPx-o",
+    "title": "אי שיוויונים ריבועיים - הסבר גרפי",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/05-inequalities"
+    ],
+    "units": [
+      "g10-algebra/05-inequalities/02-quadratic"
+    ],
+    "minutes": 10,
+    "why": "פותרים אי־שוויון ריבועי מתוך ציור הפרבולה ובודקים מספר מכל תחום; הכתב מעט מטושטש."
+  },
+  {
+    "youtubeId": "OMtX5Gmyai8",
+    "title": "חיבור ביטויים רציונלים - דוגמא 2",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/02-common-denominator"
+    ],
+    "minutes": 7,
+    "why": "משווים לחיבור שברים של מספרים, מפרקים את המכנים ובונים מהם מכנה משותף קטן ככל האפשר."
+  },
+  {
+    "youtubeId": "l4TDp-gQVSE",
+    "title": "משוואות רציונליות",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 4,
+    "why": "דוגמה קצרה שמתחילה בערכים שאסור להציב ומסתיימת בבדיקת הפתרון."
+  },
+  {
+    "youtubeId": "bml74_PsfwA",
+    "title": "Extraneous solutions to rational equations | Algebra II | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 3,
+    "why": "באנגלית: שלוש דקות על משוואה שאחד הפתרונות שלה נפסל, כי הוא מאפס את המכנה."
   }
 ]

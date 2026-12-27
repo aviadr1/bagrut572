@@ -429,5 +429,174 @@
     ],
     "minutes": 7,
     "why": "שאלה מסכמת על שכר במפעל: שכיח, חציון, ממוצע, טווח וסטיית תקן מאותם נתונים."
+  },
+  {
+    "youtubeId": "bHy7TPdIfv0",
+    "title": "ממוצעים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/01-mean"
+    ],
+    "minutes": 9,
+    "why": "אחרי חישוב ממוצע שואלים איזה ציון צריך במבחן הבא כדי להעלות אותו."
+  },
+  {
+    "youtubeId": "4eLJGG2Ad30",
+    "title": "Histograms | Applying mathematical reasoning | Pre-Algebra | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/01-data"
+    ],
+    "units": [
+      "g10-statistics/01-data/02-frequency-table"
+    ],
+    "minutes": 6,
+    "why": "באנגלית: מרשימה מבולגנת לטבלת שכיחויות, וממנה לציור של עמודות."
+  },
+  {
+    "youtubeId": "gSEYtAjuZ-Y",
+    "title": "How to create a histogram | Data and statistics | 6th grade | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/01-data",
+      "g10-statistics/02-graphs"
+    ],
+    "units": [
+      "g10-statistics/01-data/04-groups",
+      "g10-statistics/02-graphs/03-histogram"
+    ],
+    "minutes": 7,
+    "why": "באנגלית: מחלקים גילים לקבוצות של עשר שנים, סופרים כל קבוצה ובונים היסטוגרמה."
+  },
+  {
+    "youtubeId": "36v2EXZRzUE",
+    "title": "Reading line graphs | Applying mathematical reasoning | Pre-Algebra | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/02-graphs"
+    ],
+    "units": [
+      "g10-statistics/02-graphs/04-line-graph"
+    ],
+    "minutes": 2,
+    "why": "באנגלית: שתי דקות על ההבדל בין מגמה של שנה שלמה לבין ירידות קטנות בדרך."
+  },
+  {
+    "youtubeId": "gs-OPF3KEGU",
+    "title": "Misleading line graphs | Applying mathematical reasoning | Pre-Algebra | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/02-graphs"
+    ],
+    "units": [
+      "g10-statistics/02-graphs/04-line-graph"
+    ],
+    "minutes": 5,
+    "why": "באנגלית: שני גרפים שנראים הפוכים בגלל קנה המידה, ואיך ציור אחד על אותו ציר מגלה את האמת."
+  },
+  {
+    "youtubeId": "h8EYEJ32oQ8",
+    "title": "Statistics intro: Mean, median, and mode | Data and statistics | 6th grade | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/03-mode-and-median"
+    ],
+    "minutes": 9,
+    "why": "באנגלית: ממוצע, חציון ושכיח של אותה רשימה, ומה קורה לחציון כשיש מספר אחד ענק."
+  },
+  {
+    "youtubeId": "K1y6Tz_E7oA",
+    "title": "Impact on median and mean when increasing highest value | 6th grade | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/04-change-the-data"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: מגדילים רק את הערך הגבוה ביותר ומנמקים, בלי חישוב, למה הממוצע משתנה והחציון לא."
+  },
+  {
+    "youtubeId": "eLyLbaXfJXo",
+    "title": "Means and medians of different distributions | Probability and Statistics | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/05-which-measure"
+    ],
+    "minutes": 6,
+    "why": "באנגלית: שכר אחד חריג מושך את הממוצע ולא את החציון, בשלושה מקרים שונים."
+  },
+  {
+    "youtubeId": "qLYYHWYr8xI",
+    "title": "How to calculate interquartile range IQR | Data and statistics | 6th grade | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/04-spread"
+    ],
+    "units": [
+      "g10-statistics/04-spread/01-quartiles-and-deciles"
+    ],
+    "minutes": 6,
+    "why": "באנגלית: מוצאים רבעונים כחציון של כל חצי; זו דרך מעט אחרת מזו שבאתר, ולפעמים התוצאה שונה."
+  },
+  {
+    "youtubeId": "JFlI4Vxtzxo",
+    "title": "How parameters change as data is shifted and scaled | AP Statistics | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/04-spread",
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/04-spread/05-effect-of-change",
+      "g10-statistics/03-center/04-change-the-data"
+    ],
+    "minutes": 7,
+    "why": "באנגלית: גיליון אלקטרוני מראה מה קורה לכל מדד כשמוסיפים 5 לכל הנתונים וכשכופלים אותם ב־5."
+  },
+  {
+    "youtubeId": "-iCMQoCJFBY",
+    "title": "Visually assessing standard deviation | AP Statistics | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/04-spread"
+    ],
+    "units": [
+      "g10-statistics/04-spread/03-standard-deviation"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: משווים סטיות תקן רק לפי ציור של נקודות, בלי אף חישוב."
   }
 ]

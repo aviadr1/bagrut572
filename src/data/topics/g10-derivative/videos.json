@@ -529,5 +529,97 @@
     ],
     "minutes": 7,
     "why": "ארבע שאלות שמערבבות בין גרף של $f$ לגרף של $f'$; אין בהן מציאת משיק."
+  },
+  {
+    "youtubeId": "5zt8GgJMJF4",
+    "title": "מודל אינטואיצית נגזרת",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/05-derivative-graph"
+    ],
+    "units": [
+      "g10-derivative/05-derivative-graph/01-from-f"
+    ],
+    "minutes": 4,
+    "why": "מכוונים את שיפוע המשיק בכל נקודה ורואים איך ערכי השיפוע יוצרים את גרף הנגזרת."
+  },
+  {
+    "youtubeId": "vqgQ-1gPobE",
+    "title": "שיפוע של קו ישר לעקומה",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/01-rate-of-change"
+    ],
+    "units": [
+      "g10-derivative/01-rate-of-change/01-steady-or-changing"
+    ],
+    "minutes": 7,
+    "why": "משיפוע של ישר לשיפוע ממוצע בין שתי נקודות על עקומה, ולמה הוא משתנה ממקום למקום."
+  },
+  {
+    "youtubeId": "RAB_Ih6TOw8",
+    "title": "תאוריות מונוטוניות",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/04-investigation"
+    ],
+    "units": [
+      "g10-derivative/04-investigation/01-increase-decrease"
+    ],
+    "minutes": 9,
+    "why": "דוגמה שבה הנגזרת מתאפסת בלי להחליף סימן, ולכן הפונקציה ממשיכה באותה מגמה; המשתנה הוא $z$."
+  },
+  {
+    "youtubeId": "9vKqVkMQHKk",
+    "title": "The paradox of the derivative | Chapter 2, Essence of calculus",
+    "channel": "3Blue1Brown",
+    "lang": "en",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/01-rate-of-change"
+    ],
+    "units": [
+      "g10-derivative/01-rate-of-change/02-tangent-slope"
+    ],
+    "minutes": 17,
+    "why": "באנגלית, עם כתוביות בעברית: הנפשה של מכונית נוסעת מראה איך שיפוע בין שתי נקודות קרובות הופך לנגזרת; העשרה."
+  },
+  {
+    "youtubeId": "S0_qX4VJhMQ",
+    "title": "Derivative formulas through geometry | Chapter 3, Essence of calculus",
+    "channel": "3Blue1Brown",
+    "lang": "en",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/02-rules"
+    ],
+    "units": [
+      "g10-derivative/02-rules/01-power-and-sum"
+    ],
+    "minutes": 18,
+    "start": 98,
+    "why": "באנגלית, עם כתוביות בעברית: ריבוע וקובייה שגדלים מעט מראים למה הנגזרת של $x^2$ היא $2x$; מהדקה העשירית עוברים ל־$\\frac1x$ ולסינוס, שאינם בחומר."
+  },
+  {
+    "youtubeId": "YG15m2VwSjA",
+    "title": "Visualizing the chain rule and product rule | Chapter 4, Essence of calculus",
+    "channel": "3Blue1Brown",
+    "lang": "en",
+    "topic": "g10-derivative",
+    "lessons": [
+      "g10-derivative/02-rules"
+    ],
+    "units": [
+      "g10-derivative/02-rules/02-product"
+    ],
+    "minutes": 16,
+    "start": 253,
+    "why": "העשרה באנגלית, עם כתוביות בעברית: כלל המכפלה כשטח של מלבן שגדל; הדוגמה משתמשת בסינוס, שנגזרתו אינה בחומר."
   }
 ]

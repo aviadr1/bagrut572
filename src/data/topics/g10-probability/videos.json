@@ -379,5 +379,250 @@
     ],
     "minutes": 8,
     "why": "שאלת בגרות 471 מקיץ 2025, סעיף אחר סעיף: עץ בלי החזרה, \"לפחות אחד\" והסתברות מותנית."
+  },
+  {
+    "youtubeId": "9l60RIjlW2c",
+    "title": "הסתברות פשוטה",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events"
+    ],
+    "units": [
+      "g10-probability/01-events/01-sample-space"
+    ],
+    "minutes": 3,
+    "why": "רושמים את כל התוצאות של שליפת גולה משקית, ומהן בונים את ההסתברות."
+  },
+  {
+    "youtubeId": "1sYElpwdLc8",
+    "title": "חוק החיבור בהסתברות",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events"
+    ],
+    "units": [
+      "g10-probability/01-events/03-union-and-intersection"
+    ],
+    "minutes": 11,
+    "why": "סופרים קוביות וכדורים בעיגולים חותכים, ורואים למה מפחיתים את החיתוך פעם אחת."
+  },
+  {
+    "youtubeId": "iaeGqmi2QI8",
+    "title": "קבלת לפחות \"עץ\" אחד",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events",
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/01-events/02-complement",
+      "g10-probability/04-tree/05-three-stages"
+    ],
+    "minutes": 9,
+    "why": "״לפחות פעם אחת״ בעזרת המשלים: קודם שלוש הטלות מטבע ואז עשר."
+  },
+  {
+    "youtubeId": "J-pNMm7IV0Y",
+    "title": "הסתברות מורכבת של מאורעות בלתי תלויים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/03-conditional/03-independence"
+    ],
+    "minutes": 6,
+    "why": "רשימת כל התוצאות של הטלות מטבע מראה למה כופלים הסתברויות של מאורעות בלתי תלויים."
+  },
+  {
+    "youtubeId": "WwUgQ-FFh7w",
+    "title": "הסתברות התדירות ומטבעות לא הוגנים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events"
+    ],
+    "units": [
+      "g10-probability/01-events/04-frequency-and-area"
+    ],
+    "minutes": 9,
+    "why": "מטבע לא הוגן: כשהתוצאות אינן שוות סיכוי אי אפשר לספור, ומשתמשים בשכיחות."
+  },
+  {
+    "youtubeId": "j5qa9iIZzuw",
+    "title": "מבוא להסתברות מותנית",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/03-conditional",
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/03-conditional/01-definition",
+      "g10-probability/04-tree/02-with-and-without-return"
+    ],
+    "minutes": 7,
+    "why": "שתי שליפות מאותה שקית: מה שיצא בשליפה הראשונה משנה את הסיכוי בשנייה."
+  },
+  {
+    "youtubeId": "CAvfx4pd6ds",
+    "title": "הסתברות באמצעות קלפי משחק",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events"
+    ],
+    "units": [
+      "g10-probability/01-events/05-combined"
+    ],
+    "minutes": 10,
+    "why": "חפיסת קלפים: ״נסיך״, ״לב״, שניהם או לפחות אחד מהם, עם עיגולים חותכים."
+  },
+  {
+    "youtubeId": "O8-HocmFuVo",
+    "title": "מציאת ההסתברות בזריקת מטבע",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events"
+    ],
+    "units": [
+      "g10-probability/01-events/01-sample-space"
+    ],
+    "minutes": 2,
+    "why": "רשימה מסודרת של כל שמונה התוצאות של שלוש הטלות מטבע, כדי שלא תחסר אף אחת."
+  },
+  {
+    "youtubeId": "Mgnt6iX5gsM",
+    "title": "דוגמאות בהסתברות 1",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events"
+    ],
+    "units": [
+      "g10-probability/01-events/04-frequency-and-area"
+    ],
+    "minutes": 10,
+    "why": "שלוש שאלות, והאחרונה היא הסתברות כיחס שטחים: נקודה מקרית בתוך עיגול."
+  },
+  {
+    "youtubeId": "l5MrtV7ZN88",
+    "title": "Two-way frequency tables and Venn diagrams | Data and modeling | 8th grade | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/01-build-from-counts"
+    ],
+    "minutes": 6,
+    "why": "באנגלית: אותן עוגיות פעם בעיגולים חותכים ופעם בטבלה, כדי לראות איזה תא מתאים לאיזה אזור."
+  },
+  {
+    "youtubeId": "_ETPMszULXc",
+    "title": "Two-way relative frequency tables | Data and modeling | 8th grade | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/04-inside-a-group"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: מחלקים כל עמודה בסכום שלה, וכך משווים בין קבוצות בגדלים שונים."
+  },
+  {
+    "youtubeId": "6xPkG2pA-TU",
+    "title": "Calculating conditional probability | Probability and Statistics | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/03-conditional/02-two-directions"
+    ],
+    "minutes": 7,
+    "why": "באנגלית: נתונה $P(A|B)$ ומחפשים את $P(B|A)$, עם מספרים מההתחלה עד הסוף."
+  },
+  {
+    "youtubeId": "pIfpHdGVwLU",
+    "title": "Conditional probability and independence | Probability | AP Statistics | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/03-conditional/03-independence"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: בודקים בטבלה אם איחור של רכבת תלוי בשלג, על ידי השוואה בין שתי הסתברויות."
+  },
+  {
+    "youtubeId": "hxEdXUB_IdQ",
+    "title": "Conditional probability tree diagram example | Probability | AP Statistics | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/04-backwards",
+      "g10-probability/04-tree/03-total"
+    ],
+    "minutes": 11,
+    "why": "באנגלית: עץ עם 10,000 אנשים במקום אחוזים, שמראה למה בדיקה חיובית עדיין יכולה להיות טעות."
+  },
+  {
+    "youtubeId": "HZGCoVF3YvM",
+    "title": "Bayes theorem, the geometry of changing beliefs",
+    "channel": "3Blue1Brown",
+    "lang": "en",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/04-backwards"
+    ],
+    "minutes": 15,
+    "why": "העשרה באנגלית, עם כתוביות בעברית: הסתברות הפוכה כחלק משטח של ריבוע, ולמה קבוצה קטנה נשארת קטנה גם אחרי רמז."
+  },
+  {
+    "youtubeId": "U_85TaXbeIo",
+    "title": "The quick proof of Bayes' theorem",
+    "channel": "3Blue1Brown",
+    "lang": "en",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/03-conditional/02-two-directions"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: בפחות מארבע דקות רואים איך אותו חיתוך מחבר בין $P(A|B)$ ל־$P(B|A)$."
   }
 ]

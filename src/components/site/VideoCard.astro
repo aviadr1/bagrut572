@@ -1,6 +1,7 @@
 ---
 import { renderMath } from '../MathText';
 import type { Video } from '../../data/types';
+import { madeWithAi } from '../../lib/video-order';
 interface Props { video: Video }
 const { video: v } = Astro.props;
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -11,7 +12,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
     <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" /><path d="M19 15.5v17l14-8.5z" /></svg>
   </a>
   <h3><bdi>{v.title}</bdi></h3>
-  <p class="video-meta"><bdi>{v.channel}</bdi><span>{v.lang === 'he' ? 'עברית' : 'אנגלית'}</span>{v.minutes && <span>{Math.round(v.minutes)} דק׳</span>}{v.start ? <span>מתחיל ב־<bdi>{clock(v.start)}</bdi></span> : null}</p>
+  <p class="video-meta"><bdi>{v.channel}</bdi><span>{v.lang === 'he' ? 'עברית' : 'אנגלית'}</span>{madeWithAi(v) && <span>נוצר בעזרת AI</span>}{v.minutes && <span>{Math.round(v.minutes)} דק׳</span>}{v.start ? <span>מתחיל ב־<bdi>{clock(v.start)}</bdi></span> : null}</p>
   <p class="video-why" set:html={renderMath(v.why)} />
 </article>
 <script>

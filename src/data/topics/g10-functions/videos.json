@@ -456,5 +456,112 @@
     ],
     "minutes": 4,
     "why": "ההבדל בין $|f(x)|$, שמשקף רק חלק מהגרף, לבין $-f(x)$, שמשקף את כולו."
+  },
+  {
+    "youtubeId": "nVqJwFj-H_Q",
+    "title": "יחסים פונקציונליים 1",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/01-read-a-graph"
+    ],
+    "units": [
+      "g10-functions/01-read-a-graph/01-what-is-a-function"
+    ],
+    "minutes": 5,
+    "why": "בודקים בטבלת שמות וגבהים אם לכל אדם יש גובה אחד, ורואים מה מקלקל את הפונקציה."
+  },
+  {
+    "youtubeId": "BanRu14K7fc",
+    "title": "שרטוט גרף הפונקציה לפי שורשי הפונקציה וקודקוד הפרבולה שלה",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/03-investigate-parabola"
+    ],
+    "minutes": 6,
+    "why": "דוגמה אחת מההתחלה עד השרטוט: נקודות אפס, קודקוד וסקיצה של $y=x^2+4x-12$."
+  },
+  {
+    "youtubeId": "WYFqFr2pwxM",
+    "title": "מה הקשר בין מספרים זוגיים ואי זוגיים והפונקציות",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/03-powers-and-parity"
+    ],
+    "units": [
+      "g10-functions/03-powers-and-parity/01-even-powers",
+      "g10-functions/03-powers-and-parity/02-odd-powers"
+    ],
+    "minutes": 4,
+    "why": "למה קוראים לפונקציות זוגיות ואי־זוגיות, ואיך השם קשור לחזקה של $x$."
+  },
+  {
+    "youtubeId": "nFesXeWsj6w",
+    "title": "זיהוי פונקציות זוגיות ואי זוגיות",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/03-powers-and-parity"
+    ],
+    "units": [
+      "g10-functions/03-powers-and-parity/03-parity"
+    ],
+    "minutes": 12,
+    "why": "מזהים זוגיות גם לפי הגרף וגם לפי הצבת $-x$, כולל פונקציות שאינן זוגיות ואינן אי־זוגיות."
+  },
+  {
+    "youtubeId": "zIFJ-zRtKKE",
+    "title": "משוואות אי-שוויון עם ערכים מוחלטים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/05-absolute-value"
+    ],
+    "units": [
+      "g10-functions/05-absolute-value/01-absolute-x"
+    ],
+    "minutes": 13,
+    "why": "אי־שוויונות עם ערך מוחלט על ציר המספרים: מתי הפתרון הוא קטע אחד ומתי שני קצוות נפרדים."
+  },
+  {
+    "youtubeId": "-L6hHgC1TLA",
+    "title": "משוואת ערך מוחלט - דוגמא 2",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/05-absolute-value"
+    ],
+    "units": [
+      "g10-functions/05-absolute-value/01-absolute-x"
+    ],
+    "minutes": 7,
+    "why": "מבודדים את הערך המוחלט, מפצלים לשני מקרים, ואז רואים על ציר המספרים ששני הפתרונות במרחק שווה מאותה נקודה."
+  },
+  {
+    "youtubeId": "KxOp3s9ottg",
+    "title": "Introduction to increasing, decreasing, positive or negative intervals | Algebra I | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/01-read-a-graph"
+    ],
+    "units": [
+      "g10-functions/01-read-a-graph/03-up-and-down",
+      "g10-functions/01-read-a-graph/02-zeros-and-sign"
+    ],
+    "minutes": 6,
+    "why": "באנגלית: על אותו גרף צובעים בנפרד איפה הפונקציה חיובית ואיפה היא עולה, שני דברים שקל לבלבל."
   }
 ]

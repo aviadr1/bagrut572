@@ -348,5 +348,50 @@
     ],
     "minutes": 8,
     "why": "שאלת בגרות מלאה: חקירה של מכפלה עם שורש, ואז הזזה של הגרף."
+  },
+  {
+    "youtubeId": "7FTF9PwRKjs",
+    "title": "תחום של פונקציה בשורשים (מתוקן)",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/01-meet-root"
+    ],
+    "units": [
+      "g10-roots/01-meet-root/02-domain"
+    ],
+    "minutes": 2,
+    "why": "דוגמה של פחות משתי דקות: מה שמתחת לשורש חייב להיות אפס או יותר."
+  },
+  {
+    "youtubeId": "xg5PcrMk9TQ",
+    "title": "פתרון משוואות עם שורשים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "units": [
+      "g10-roots/02-equations/01-one-root"
+    ],
+    "minutes": 11,
+    "why": "מסביר למה העלאה בריבוע מוסיפה פתרון שאינו מתאים, ומאיזו משוואה אחרת הוא הגיע."
+  },
+  {
+    "youtubeId": "k731kKVEI2E",
+    "title": "הוכחה: הנגזרת של שורש משתנה",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/03-derivative"
+    ],
+    "units": [
+      "g10-roots/03-derivative/01-derivative-of-root"
+    ],
+    "minutes": 5,
+    "why": "הוכחה קצרה מהגדרת הנגזרת, בעזרת כפל בצמוד; איכות התמונה בינונית."
   }
 ]

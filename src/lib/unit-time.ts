@@ -3,7 +3,7 @@
  *
  * Assumptions. They are rough on purpose, and were not measured on students:
  * - Explanation: the `minutes` of the unit file.
- * - Video: only the first one on the page (Hebrew first), from the second it starts at. The others are a choice. No video, no time.
+ * - Video: only the first one on the page (order: video-order.ts), from the second it starts at. The others are a choice. No video, no time.
  * - Guided lesson: the `minutes` written in it.
  * - Practice: minutes for each part by level, solving and checking together. Level 4 is an exam question:
  *   50 minutes in the exam for about 5 parts, so 10 for a part.
@@ -19,6 +19,7 @@ import { EXERCISES } from '../data/exercises';
 import { VIDEOS } from '../data/videos';
 import type { Exercise, Video } from '../data/types';
 import { loadGuided } from './interactive';
+import { inUnitOrder } from './video-order';
 
 export const PART_MINUTES: Record<Exercise['level'], number> = { 1: 2, 2: 4, 3: 6, 4: 10 };
 export const QUIZ_QUESTION_MINUTES = 2;
@@ -65,10 +66,9 @@ export function estimateUnitTime(unit: {
 /** The estimate for a unit of the site. The order of videos and exercises is the one of the unit page. */
 export async function unitTime(unitId: string, read: number, level?: number): Promise<UnitTime> {
   const own = EXERCISES.filter((e) => e.unit === unitId);
-  const videos = VIDEOS.filter((v) => v.units?.includes(unitId));
   return estimateUnitTime({
     read,
-    video: videos.find((v) => v.lang === 'he') ?? videos[0],
+    video: inUnitOrder(VIDEOS.filter((v) => v.units?.includes(unitId)))[0],
     guided: (await loadGuided(unitId))?.minutes,
     practice: own.filter((e) => e.use !== 'quiz').sort((a, b) => a.level - b.level).map((e) => ({ level: e.level, parts: e.parts.length })),
     quiz: own.filter((e) => e.use === 'quiz').length,

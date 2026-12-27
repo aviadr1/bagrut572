@@ -358,5 +358,35 @@
     ],
     "minutes": 11,
     "why": "האלכסון הקצר ביותר במלבן עם היקף נתון, בגזירה ישירה של השורש."
+  },
+  {
+    "youtubeId": "TUZMSdsl1pA",
+    "title": "אופטימזציה באמצעות חדו\"א 2",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/01-method"
+    ],
+    "units": [
+      "g10-extremum/01-method/04-combined"
+    ],
+    "minutes": 12,
+    "why": "קופסה פתוחה מגיליון ריבועי, משלב הציור עד המקסימום; בסוף בודקים בנגזרת שנייה, שאינה בחומר, ואפשר לבדוק בטבלה."
+  },
+  {
+    "youtubeId": "dam16G6cZ8k",
+    "title": "Optimization: profit | Applications of derivatives | AP Calculus AB | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/01-method"
+    ],
+    "units": [
+      "g10-extremum/01-method/03-economics"
+    ],
+    "minutes": 11,
+    "why": "באנגלית: בונים פונקציית רווח מהכנסה ומעלות ומוצאים מקסימום; הבדיקה בנגזרת שנייה אינה בחומר, ואפשר לבדוק בטבלה."
   }
 ]

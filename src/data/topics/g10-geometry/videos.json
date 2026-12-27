@@ -435,5 +435,430 @@
     ],
     "minutes": 13,
     "why": "שתי שאלות מלאות שמשלבות דמיון ושטחים: אלכסונים בטרפז, ותיכון עם קטע אמצעים במשולש."
+  },
+  {
+    "youtubeId": "Qef2Or2ml38",
+    "title": "יסודות דמיון משולשים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/01-ratio"
+    ],
+    "minutes": 9,
+    "why": "מה פירוש דמיון: זוויות שוות ויחס אחד לכל הצלעות, ואיך כותבים את הקודקודים בסדר המתאים."
+  },
+  {
+    "youtubeId": "T2VK9aJx-zU",
+    "title": "הנחות דמיון",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/02-two-angles",
+      "g10-geometry/03-similarity/03-by-sides"
+    ],
+    "minutes": 12,
+    "why": "מסביר למה מספיקות שתי זוויות, ומשווה בין שלושת משפטי הדמיון לבין משפטי החפיפה."
+  },
+  {
+    "youtubeId": "vHoj3j_eMQs",
+    "title": "חקירת קטע אמצעים של משולשים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/03-by-sides"
+    ],
+    "minutes": 12,
+    "why": "שלושת קטעי האמצעים מחלקים משולש לארבעה משולשים חופפים, וההוכחה משתמשת בדמיון לפי שתי צלעות וזווית."
+  },
+  {
+    "youtubeId": "uLlzbqiANgU",
+    "title": "דוגמה לדמיון מקום שלכל צד תפקיד שונה",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/02-two-angles"
+    ],
+    "minutes": 6,
+    "why": "אותה צלע משתתפת בשני משולשים דומים בתפקידים שונים, והסרטון מראה איך לא להתבלבל."
+  },
+  {
+    "youtubeId": "UMtrw-rcS4Y",
+    "title": "הוכחת משפט פיתגורס באמצעות דמיון",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/06-combined"
+    ],
+    "minutes": 10,
+    "why": "מוכיחים את משפט פיתגורס רק בעזרת דמיון, מהגובה ליתר."
+  },
+  {
+    "youtubeId": "H3_p3VU59Xw",
+    "title": "הוכחה: האלכסונים במעויין חוצים זה את זה וגם מאונכים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 4,
+    "why": "הוכחה קצרה שאלכסוני המעוין מאונכים, עם נימוק לכל שלב."
+  },
+  {
+    "youtubeId": "3cGRI1FAWKI",
+    "title": "דוגמא נוספת לבעיית משולש שווה שוקיים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 6,
+    "why": "נתונות שתי זוויות עם $x$, ולא ידוע אילו מהן שוות, ולכן בודקים שלושה מקרים."
+  },
+  {
+    "youtubeId": "CM1SW083Dgg",
+    "title": "תיכונים מחלקים למשולשים קטנים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/01-equal-areas"
+    ],
+    "minutes": 8,
+    "why": "מוכיחים שששת המשולשים שיוצרים שלושת התיכונים שווים בשטחם, עם אות לכל שטח."
+  },
+  {
+    "youtubeId": "KBQ4-mgzu8Y",
+    "title": "הוכחה כי נקודת המרכז היא ב 2/3 של התיכונים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/02-meeting-point"
+    ],
+    "minutes": 7,
+    "why": "מוכיחים את היחס 2:1 מתוך שוויון השטחים, דרך אחרת מזו שבשאר הסרטונים."
+  },
+  {
+    "youtubeId": "nIiplyHOccU",
+    "title": "הוכחה - גבהי המשולש נפגשים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/03-heights"
+    ],
+    "minutes": 10,
+    "why": "העשרה: למה שלושת הגבהים נפגשים תמיד בנקודה אחת; ההוכחה נשענת על אנכים אמצעיים, שנלמדים בשיעור הבא."
+  },
+  {
+    "youtubeId": "OM1zeUnU7bQ",
+    "title": "מרכז המעגל החוסם של משולש",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/05-bisectors"
+    ],
+    "units": [
+      "g10-geometry/05-bisectors/01-perpendicular-bisector",
+      "g10-geometry/05-bisectors/02-its-meeting-point"
+    ],
+    "minutes": 13,
+    "why": "הוכחה מסודרת לשני הכיוונים ולנקודת המפגש; המעגל החוסם שבסוף אינו בחומר של כיתה י."
+  },
+  {
+    "youtubeId": "gXh1qWCubWE",
+    "title": "מרחק בין נקודה וקו לחוצי זוית",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/05-bisectors"
+    ],
+    "units": [
+      "g10-geometry/05-bisectors/03-angle-bisector"
+    ],
+    "minutes": 11,
+    "why": "מוכיחים בחפיפה את שני הכיוונים: נקודה על החוצה רחוקה באותה מידה מהשוקיים, ולהפך."
+  },
+  {
+    "youtubeId": "oJS-5NfSbE4",
+    "title": "משפט חוזה הזווית - דוגמאות",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/05-bisectors"
+    ],
+    "units": [
+      "g10-geometry/05-bisectors/04-bisector-theorem"
+    ],
+    "minutes": 3,
+    "why": "שני חישובים קצרים עם יחס הצלעות, אחרי שכבר הבנתם את המשפט."
+  },
+  {
+    "youtubeId": "UIKKidOfoqg",
+    "title": "תיכון במשולש | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/01-equal-areas"
+    ],
+    "minutes": 3,
+    "why": "מהו תיכון, למה הוא מחלק את שטח המשולש לשני חלקים שווים, ובמה הוא שונה מגובה."
+  },
+  {
+    "youtubeId": "nXbC8aAyKmU",
+    "title": "התיכון מחלק משולש לשני משולשים שווי שטח – הסבר ותרגול",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/01-equal-areas"
+    ],
+    "minutes": 6,
+    "why": "בסיסים שווים ואותו גובה, ולכן שטחים שווים: הסבר, תרגול ותיכון בתוך תיכון."
+  },
+  {
+    "youtubeId": "mfxtRhjrQic",
+    "title": "שלושת התיכונים ונקודת הכובד | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/02-meeting-point"
+    ],
+    "minutes": 3,
+    "why": "שלושת התיכונים נפגשים בנקודה אחת שמחלקת כל תיכון ביחס 2:1 מהקודקוד, עם הוכחה וחישובים."
+  },
+  {
+    "youtubeId": "ChZqyuSvVhU",
+    "title": "שישה משולשים שווי שטח - התיכונים והשטחים | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/02-meeting-point",
+      "g10-geometry/04-medians-and-heights/01-equal-areas"
+    ],
+    "minutes": 4,
+    "why": "שלושת התיכונים יוצרים שישה משולשים שווי שטח, אף שהם אינם בהכרח חופפים."
+  },
+  {
+    "youtubeId": "k8dW7y3YJlQ",
+    "title": "שלושת הגבהים נפגשים, גם במשולש קהה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/03-heights"
+    ],
+    "minutes": 3,
+    "why": "היכן נפגשים הגבהים במשולש חד זווית, ישר זווית וקהה זווית, ולמה המפגש יכול להיות מחוץ למשולש."
+  },
+  {
+    "youtubeId": "AhTVG0S5Qvg",
+    "title": "גיאומטריה ללא מעגל-כיתה י- 4-5 יחידות.נקודת מפגש תיכונים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/04-combined"
+    ],
+    "minutes": 4,
+    "why": "שאלת הוכחה עם שני תיכונים שממשיכים אותם מעבר לצלעות, ומגלים מקבילית."
+  },
+  {
+    "youtubeId": "pMRYYx4LN88",
+    "title": "האנך האמצעי ומפגש האנכים האמצעיים | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/05-bisectors"
+    ],
+    "units": [
+      "g10-geometry/05-bisectors/01-perpendicular-bisector",
+      "g10-geometry/05-bisectors/02-its-meeting-point"
+    ],
+    "minutes": 3,
+    "why": "האנך האמצעי בשני הכיוונים ומפגש שלושת האנכים; המעגל שמוזכר בדרך אינו בחומר של כיתה י."
+  },
+  {
+    "youtubeId": "QH7Tb2q0PKo",
+    "title": "חוצה זווית כמקום גאומטרי ומפגש חוצי הזוויות | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/05-bisectors"
+    ],
+    "units": [
+      "g10-geometry/05-bisectors/03-angle-bisector"
+    ],
+    "minutes": 3,
+    "why": "כל נקודה על חוצה הזווית רחוקה באותה מידה משתי השוקיים; המעגל החסום שמוזכר בסוף אינו בחומר של כיתה י."
+  },
+  {
+    "youtubeId": "p-RfPvMz07Q",
+    "title": "משפט חוצה הזווית | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/05-bisectors"
+    ],
+    "units": [
+      "g10-geometry/05-bisectors/04-bisector-theorem"
+    ],
+    "minutes": 4,
+    "why": "מוכיחים את משפט חוצה הזווית בעזרת שטחים, מחלקים צלע לפי היחס ובודקים את המשפט ההפוך."
+  },
+  {
+    "youtubeId": "8TRAZ_pzrZY",
+    "title": "קווים מיוחדים במשולש – כיתה י׳, 4 יח״ל | פשוט להצליח במתמטיקה",
+    "channel": "פשוט להצליח במתמטיקה ",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/05-bisectors"
+    ],
+    "units": [
+      "g10-geometry/05-bisectors/05-combined"
+    ],
+    "minutes": 7,
+    "why": "סיכום של תיכון, גובה, חוצה זווית וקטע אמצעים, ואחריו שאלה מלאה בכמה סעיפים."
+  },
+  {
+    "youtubeId": "Zx1CrldkTDg",
+    "title": "דוגמא הוכחה של משולשים חופפים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/01-claim-and-reason",
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 6,
+    "why": "מוכיחים שנקודה היא אמצע של קטע, ואז כותבים את אותה הוכחה בטבלה של טענה ונימוק."
+  },
+  {
+    "youtubeId": "phRLCJR7cts",
+    "title": "משולשים חופפים דוגמא 2",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/07-combined"
+    ],
+    "minutes": 12,
+    "why": "הוכחה בכמה שלבים עם משולשים שמכסים זה את זה; הצבעים עוזרים לראות איזה זוג משווים."
+  },
+  {
+    "youtubeId": "F6KCyNII3mw",
+    "title": "בעיה מאתגרת בדמיון משולשים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/06-combined"
+    ],
+    "minutes": 10,
+    "why": "שני זוגות של משולשים דומים בציור אחד, ומשוואה שמוצאת את גובה המפגש בלי לדעת את רוחב הבסיס."
+  },
+  {
+    "youtubeId": "7uHeo7d1FSY",
+    "title": "בעיות לדוגמה בדמיון משולשים",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/03-by-sides"
+    ],
+    "minutes": 9,
+    "why": "כמה זוגות משולשים ברצף, ובכל זוג מחליטים איזה משפט דמיון מתאים ואיך כותבים את סדר הקודקודים."
+  },
+  {
+    "youtubeId": "vmTF4DCNl4c",
+    "title": "דוגמה לנקודת המרכז ולתיכון של משולש ישר זוית",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/04-combined"
+    ],
+    "minutes": 9,
+    "why": "תרגיל חישוב במשולש ישר זווית: משלבים את היחס 2:1, שטחים שווים ומשפט פיתגורס."
   }
 ]

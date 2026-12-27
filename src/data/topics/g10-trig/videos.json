@@ -201,5 +201,188 @@
     ],
     "minutes": 20,
     "why": "שיעור ארוך שבו מביעים צלעות וגבהים באמצעות אותיות; ייתכנו בו שתי זוויות שונות, ואצלנו מתחילים מאחת."
+  },
+  {
+    "youtubeId": "jPcBYVe0Ot8",
+    "title": "טריגונומטריה בסיסית",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/01-ratios"
+    ],
+    "units": [
+      "g10-trig/01-ratios/01-why-fixed",
+      "g10-trig/01-ratios/02-find-a-side"
+    ],
+    "minutes": 10,
+    "why": "מגדירים סינוס, קוסינוס וטנגנס במשולש 3, 4, 5 ורואים איך ״מול״ ו״ליד״ מתחלפים כשעוברים לזווית השנייה."
+  },
+  {
+    "youtubeId": "HXi7akCPQ3g",
+    "title": "היחס בין הצלעות של משולש 30-60-90",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values",
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-trig/02-values/02-special-angles",
+      "g10-geometry/01-toolbox/04-right-triangle"
+    ],
+    "minutes": 7,
+    "why": "חוצים משולש שווה צלעות ומקבלים את היחסים בין הצלעות במשולש של 30, 60 ו־90 מעלות."
+  },
+  {
+    "youtubeId": "Zi4dhC-PCn4",
+    "title": "טריגונומטריה בסיסית 2",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/04-combined"
+    ],
+    "minutes": 12,
+    "why": "מחשבים את כל היחסים של 30 ו־60 מעלות מתוך משולש אחד, ומשאירים תשובות מדויקות עם שורשים."
+  },
+  {
+    "youtubeId": "jkXoK5Uw8xQ",
+    "title": "טריגונומטריה שיעור מס' 7: משולש שווה שוקיים.",
+    "channel": "Cesar Gabriel Seidler “‫חוכמטיקה‬‎” Hochmatica",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/03-shapes"
+    ],
+    "units": [
+      "g10-trig/03-shapes/01-isosceles"
+    ],
+    "minutes": 6,
+    "why": "מזכירים מה הגובה לבסיס עושה ומה הגובה לשוק לא עושה, ואז מוצאים את הגובה ואת זווית הראש מתוך הבסיס והשטח."
+  },
+  {
+    "youtubeId": "5Snb6JiFGg0",
+    "title": "כיתה יא 802  שיעור 31 - טריגונומטריה - משולש שווה שוקיים",
+    "channel": "ani10 אני10",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/03-shapes"
+    ],
+    "units": [
+      "g10-trig/03-shapes/01-isosceles"
+    ],
+    "minutes": 10,
+    "why": "תרגיל בשני צעדים: מהגובה לבסיס מוצאים את הבסיס, וממנו את הגובה לשוק, כל פעם במשולש ישר זווית אחר."
+  },
+  {
+    "youtubeId": "IovRHrSBX4o",
+    "title": "כיתה י'  | טריגונומטריה (טריגו) - חישוב זוויות (סינוס קוסינוס וטנגנס)",
+    "channel": "פתרון פשוט",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/01-ratios"
+    ],
+    "units": [
+      "g10-trig/01-ratios/03-find-an-angle"
+    ],
+    "minutes": 7,
+    "why": "שלוש דוגמאות, אחת לכל יחס, עם מה שמקישים במחשבון כדי לקבל זווית."
+  },
+  {
+    "youtubeId": "qqHV7mx9EVE",
+    "title": "דוגמא: מציאת ערכי היחסים באמצעות טריגונומטריה",
+    "channel": "KhanAcademyHebrew",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 6,
+    "why": "מיחס אחד מוצאים את האחרים בלי לחשב את הזווית; מופיעים גם $\\csc$, $\\sec$ ו־$\\cot$, שאינם בחומר, ואפשר לדלג עליהם."
+  },
+  {
+    "youtubeId": "cpSel6XEc4s",
+    "title": "טריגונומטריה: משולש שוו\"ש בעל תיכוני-שוקיים מאונכים",
+    "channel": "שיעורטונים מתמטיים",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/03-shapes"
+    ],
+    "units": [
+      "g10-trig/03-shapes/07-combined"
+    ],
+    "minutes": 15,
+    "why": "קודם מוכיחים בחפיפה ששני התיכונים לשוקיים שווים, משתמשים ביחס 2:1, ורק אז מחשבים את הזוויות בטנגנס."
+  },
+  {
+    "youtubeId": "hmbrrxlVW6E",
+    "title": "טריגונומטריה שיעור מס' 6 : שני משולשים",
+    "channel": "Cesar Gabriel Seidler “‫חוכמטיקה‬‎” Hochmatica",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/03-shapes"
+    ],
+    "units": [
+      "g10-trig/03-shapes/07-combined"
+    ],
+    "minutes": 9,
+    "why": "כשיש בציור כמה משולשים: איך בוחרים את המשולש ישר הזווית שיש בו מספיק נתונים, עם חוצה זווית ועם תיכון."
+  },
+  {
+    "youtubeId": "QuZMXVJNLCo",
+    "title": "Similarity to define sine, cosine, and tangent | Basic trigonometry | Trigonometry | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/01-ratios"
+    ],
+    "units": [
+      "g10-trig/01-ratios/01-why-fixed"
+    ],
+    "minutes": 9,
+    "why": "באנגלית: למה היחס בין הצלעות תלוי רק בזווית, ישר מתוך דמיון של שני משולשים."
+  },
+  {
+    "youtubeId": "McINBOFCGH8",
+    "title": "45-45-90 triangle side ratios | Right triangles and trigonometry | Geometry | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/02-special-angles"
+    ],
+    "minutes": 6,
+    "why": "באנגלית, עם כתוביות בעברית: משולש ישר זווית ושווה שוקיים נותן את הערכים של 45 מעלות."
+  },
+  {
+    "youtubeId": "BLQNL_UGONg",
+    "title": "Showing relationship between cosine and sine of complements | Trigonometry | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 4,
+    "why": "באנגלית: באותו משולש רואים למה הסינוס של זווית שווה לקוסינוס של הזווית המשלימה ל־90."
   }
 ]
