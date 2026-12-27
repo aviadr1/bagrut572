@@ -163,5 +163,14 @@ c.num('q531', (4 + 2*(x - 3)).subs(x, 0)); c.choice('q532', 0, [False, False, Tr
 # texts
 c.ok('g1', same(d(x**3/3 - 4*x), x**2 - 4) and ext(x**3/3 - 4*x) == [(-2, Q(16, 3), 'max'), (2, -Q(16, 3), 'min')]); g = (x + 2)*(x - 1); u = F(g); c.ok('g2', turn(g) == [(-2, 'max'), (1, 'min')] and g.subs(x, 2) == 4 and zeros(d(g)) == [-Q(1, 2)] and u.subs(x, -1) > u.subs(x, 0) and u.subs(x, 2) < u.subs(x, 3) and turn(x**2*(3 - x)) == [(3, 'max')])
 u = F(2*x - 4, 3, 1); w = sp.expand(u.subs(x, x - 2) + 3); c.ok('g3', same(tan(u, 3), 2*x - 5) and ext(w)[0][0] == 4 and ext(w)[0][2] == 'min' and d(w, 5) == 2 and u.subs(x, 4) > 1 > u.subs(x, 2)); f = x**3/3 - x; c.ok('g3b', same(d(f), x**2 - 1) and f.subs(x, -e) > 0 > f.subs(x, e))
+# ===== the stories of the openings: a car at x^2 m after x s, a cube tank, a hike, an elevator, a bucket, a marble track =====
+f = x**2; c.ok('story car', [avg(f, 3, v) for v in (4, Q(31, 10), Q(301, 100))] == [7, Q(61, 10), Q(601, 100)] and by_def(f, 3) == 6)
+c.ok('story tank', Q(102, 100)**3 == Q(1061208, 10**6) and d(x**3, 1) * Q(2, 100) * 1000 == 60)
+f = x**3 - 6*x**2 + 9*x; c.ok('story hike', [f.subs(x, v) for v in (0, 1, 2, 3, 4)] == [0, 4, 2, 0, 4] and ext(f) == [(1, 4, 'max'), (3, 0, 'min')])
+k = sp.symbols('k'); c.ok('story bucket', through((2, 5), (3, 2)) == -3 and (11 - 3*x).subs(x, Q(21, 10)) == 5 - Q(3, 10))
+f = x**2 - 4*x + 5; c.ok('story marble', same(tan(f, 3), 2*x - 4) and tan(f, 3).subs(x, 4) == 4)
+f = x**2 - 4*x; c.ok('story saw', zeros(d(f) - 2) == [3]); c.ok('story design', sp.solve(d(x**2 + k*x, 2) - 7, k) == [3])
+u, w = tan(f, 1), tan(f, 4); c.ok('story marbles meet', meet(u, w) == Q(5, 2) and u.subs(x, Q(5, 2)) == -6)
+c.ok('story dough', d((6 + 2*x)*(4 + 3*x), 0) == 26)
 #NEXT
 c.done()
