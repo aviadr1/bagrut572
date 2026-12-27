@@ -1,0 +1,23 @@
+---
+/** A garden that 20 metres of fence should enclose. 14 px for a metre. */
+import SceneBox from '../scene/SceneBox.astro';
+import Person from '../scene/Person.astro';
+interface Props { step: 'scene' | 'tries' | 'missing'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'שטח דשא ועליו גליל של 20 מטרים גדר. לידו עומד קבלן, ומעליו כתוב 40 מטרים רבועים',
+  tries: 'שלושה מלבנים שההיקף של כל אחד הוא 20: 9 על 1 בשטח 9, 7 על 3 בשטח 21, וריבוע 5 על 5 בשטח 25',
+  missing: 'ריבוע של 5 על 5 ששטחו 25, ולידו ריבוע מקווקו ששטחו 15. יחד 40',
+}[step];
+const m = 14;
+---
+<SceneBox box={step === 'scene' ? '0 26 400 128' : '0 -12 400 124'} alt={alt} caption={caption}>
+  {step === 'scene' && <g>
+    <path class="grass" style="stroke:none" d="M0 110H400V154H0Z" />
+    {[0, 1, 2, 3, 4, 5].map((k) => <path class="wood" d={`M${70 + 13 * k} 126V${84}l5 -7l5 7V126Z`} />)}<path class="ln" d="M66 96H152M66 114H152" />
+    <text x="109" y="148" class="he">20 מטרים גדר</text>
+    <Person x={300} y={134} s={1.7} c="c2" /><text x="300" y="56" class="he">יצאו לך 40 מ״ר</text>
+  </g>}
+  {step === 'tries' && [[24, 9, 1], [180, 7, 3], [308, 5, 5]].map(([x, w, h]) => <g><rect class="grass" style="stroke-width:3" x={x} y={84 - m * h} width={m * w} height={m * h} /><text x={x + (m * w) / 2} y={84 - m * h - 8 }>{`${w}·${h} = ${w * h}`}</text></g>)}
+  {step === 'missing' && <g><rect class="grass" style="stroke-width:3" x="80" y="20" width="70" height="70" /><text x="115" y="61" class="no">25</text><text x="196" y="61">+</text><rect class="a5 l5 dash" x="240" y="32" width="54.2" height="54.2" /><text x="267" y="64" class="t5">15</text><text x="340" y="61">= 40</text></g>}
+</SceneBox>
