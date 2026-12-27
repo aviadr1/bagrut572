@@ -10,7 +10,7 @@ export default function GhostTop() {
   const [guess, setGuess] = useState<GhostGuess | ''>(''); const [x, setX] = useState(0); const [seen, see] = useSeen<number>([0]);
   const go = (v: number) => { setX(v); see(v); }; const u = under(x), ok = u >= 0; const g = (t: number) => Math.sqrt(under(t));
   return (
-    <Sim name="GhostTop" title="נקודה שהנגזרת מציעה" ask="הקו המקווקו הוא הפרבולה, והקו המלא הוא השורש שלה. הזיזו את $x$."
+    <Sim name="GhostTop" title="המונה מתאפס, אבל אין שם גרף" ask="הקו המקווקו הוא הפרבולה, והקו המלא הוא השורש שלה. הזיזו את $x$."
       stage={<>
         <Guess ask="המונה של הנגזרת מתאפס ב־$x=4$. מה יש שם בגרף השורש?" options={[['min', 'מינימום'], ['max', 'מקסימום'], ['none', 'אין נקודה']]} value={guess} onChange={setGuess} />
         <Plot x={[-1, 9]} y={[-5.5, 13]} aspect={0.85} label={`הפרבולה והשורש שלה. ב־x=${x} מתחת לשורש ${u}`}>

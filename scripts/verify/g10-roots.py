@@ -292,6 +292,15 @@ C.ok('04 g3', ext(x * sqrt(x + 3), ge(-3)) == [(-3, 0, 'max', 'end'), (-2, -2, '
 f = 2 * sqrt(x) - x / 2; C.ok('04 g4', ext(f, ge(0)) == [(0, 0, 'min', 'end'), (4, 2, 'max', 'in')] and d(f, R(1, 100)) == R(19, 2) and d(f, R(1, 10000)) == R(199, 2) and flat(x - 2 * sqrt(x)) == [1] and flat(x + 2 * sqrt(x)) == [] and flat(x * sqrt(x + 9)) == [-6] and rt(3 / sqrt(x - 2) - 1) == [11])
 C.ok('04 idea', ext(x - 4 * sqrt(x) + 4, Interval(0, 9)) == [(0, 4, 'max', 'end'), (4, 0, 'min', 'in'), (9, 1, 'max', 'end')] and ext(x - 6 * sqrt(x) + 9, Interval(0, 16)) == [(0, 9, 'max', 'end'), (9, 0, 'min', 'in'), (16, 1, 'max', 'end')] and dom(x**2 - 8 * x + 12) == Union(le(2), ge(6)))
 
+# ============ the stories: a falling stone takes sqrt(h/5) seconds, a car is at t^2 after t seconds ============
+fall = lambda h: sqrt(R(h) / 5)
+C.ok('story stone', [fall(h) for h in (5, 20, 45, 80)] == [1, 2, 3, 4] and abs(float(fall(6)) - 1.095) < 1e-3 and abs(float(fall(81)) - 4.025) < 1e-3 and [10 * fall(h) for h in (5, 80)] == [10, 40])
+C.ok('story elevator', rt(sqrt(x / 5) - (x - 10) / 5) == [20] and fall(5) == 1 and R(5 - 10, 5) == -1)
+C.ok('story buildings', rt(sqrt(x + 7) - sqrt(x) - 1) == [9] and [fall(5 * v) for v in (9, 16)] == [3, 4] and 80 - 45 == 35)
+C.ok('story car', rt(sqrt(x) - x / 2) == [0, 4] and rt(sqrt(x) - (x + 1) / 2) == [1] and flat(x - 4 * sqrt(x)) == [4] and best(6 * sqrt(x) - x, ge(0))[0] == 9)
+C.ok('story tunnel', best(sqrt(6 * x - x**2), Interval(0, 6))[0] == 3 and dom(8 + 2 * x - x**2) == Interval(-2, 4))
+C.ok('story rope', flat(x * sqrt(36 - 12 * x)) == [2] and (12 - 2 * 2 * 2) == 4 and sqrt(R(36) - 24) * 2 == 2 * sqrt(12))
+
 # ============ triage and summary page ============
 C.ok('triage', best(sqrt(x**2 - 4 * x + 13), S.Reals)[1] == 3 and rt(x + sqrt(x - 2), 8) == [6] and rt(x - 7 * sqrt(x) + 10) == [4, 25] and rt(d(sqrt(x + 5)), R(1, 4)) == [-1] and dom(6 * x - x**2) == Interval(0, 6) and flat(x - 2 * sqrt(x - 1)) == [2] and best(4 * sqrt(x) - x, ge(0))[0] == 4)
 

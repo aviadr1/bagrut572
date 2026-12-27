@@ -12,7 +12,7 @@ export default function SinkParabola() {
   return (
     <Sim name="SinkParabola" title="פרבולה שיורדת והשורש שלה" ask="הקו המקווקו הוא הפרבולה, והקו המלא הוא השורש שלה. הורידו את הפרבולה."
       stage={<>
-        <Guess ask="מה יקרה לקו המלא כשהקודקוד יירד אל מתחת לציר?" options={[['below', 'גם הוא יירד מתחת לציר'], ['axis', 'הוא יישאר על הציר'], ['torn', 'הוא ייקרע לשניים']]} value={guess} onChange={setGuess} />
+        <Guess ask="מה יקרה לקו המלא כשהקודקוד יירד אל מתחת לציר?" options={[['below', 'גם הוא יירד מתחת לציר'], ['axis', 'הוא יישאר על הציר'], ['torn', 'הוא יתחלק לשניים']]} value={guess} onChange={setGuess} />
         <Plot x={[-5.5, 5.5]} y={[-10, 9]} aspect={0.95} label={`פרבולה שקודקודה בגובה ${c}, והגרף של השורש שלה. רוחב הרווח ${fmt(gap(c))}`}>
           <Fn f={f} stroke={C.b} width={2} dash="6 5" />
           <Fn f={g} to={-e} stroke={C.a} width={3.5} /><Fn f={g} from={e} stroke={C.a} width={3.5} />
