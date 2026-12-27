@@ -5,6 +5,8 @@ true. With --list it also prints the chains with letters that are not identities
 import pathlib, re, sys
 import sympy as sp
 
+#: False on purpose: mistakes that the text shows and corrects.
+MEANT = {r"4^{10}=8^7", r"2^3\cdot2^4=2^{12}", r"3\sqrt5=\sqrt{15}", r"25^4=(5^2)^4=5^6", r"\sqrt{100-64}=10-8", r"\sqrt{4+9}=2+3"}
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
@@ -109,9 +111,9 @@ if __name__ == "__main__":
                 letters = set().union(*(x.free_symbols for x in v))
                 ok = all(close(v[0], x, letters) for x in v[1:])
                 done += not letters
-                if not ok and not letters:
+                if not ok and not letters and "=".join(ch).strip() not in MEANT:
                     bad += 1; print("WRONG", f.relative_to(ROOT).as_posix(), "=".join(ch))
-                elif not ok and "--list" in sys.argv and not re.fullmatch(r"\s*[a-zA-Z]\s*", ch[0]):
+                elif not ok and letters and "--list" in sys.argv and not re.fullmatch(r"\s*[a-zA-Z]\s*", ch[0]):
                     print("  eq", f.name, "=".join(ch))
     print(f"g10-algebra texts: {len(files)} files, {done} number equalities checked, {bad} wrong")
     sys.exit(bool(bad))
