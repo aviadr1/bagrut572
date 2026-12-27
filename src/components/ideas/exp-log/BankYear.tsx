@@ -4,7 +4,7 @@ import { Btn, Controls, Row, Sim } from '../../../lib/plot/ui';
 import { usePlay } from '../../../lib/plot/hooks';
 import { fmt, p, type P } from '../../../lib/plot/math';
 import { Found, Guess, Reply } from '../Story';
-import { bankReply, during, money, SPLITS, yearEnd, type BankGuess } from './story';
+import { bankReply, during, money, SPLITS, yearEnd, type BankGuess } from './01-exponential.story';
 
 /** The stairs of one year up to month `m`. With many periods the stairs are finer than a pixel, so 240 samples are enough. */
 function stairs(n: number, m: number): P[] {
@@ -21,7 +21,7 @@ export default function BankYear() {
   return (
     <Sim name="BankYear" title="שקל אחד בבנק הנדיב" ask="בכמה נסיים את השנה?"
       stage={<>
-        <Guess ask="אם נחלק את השנה לעוד ועוד חלקים, לאן נגיע?" value={guess} onChange={(g) => setGuess(g as BankGuess)} options={[['under3', 'לא נעבור את $3$'], ['mid', 'בין $3$ ל־$10$'], ['over10', 'יותר מ־$10$']]} />
+        <Guess ask="אם נחלק את השנה לעוד ועוד חלקים, לאן נגיע?" value={guess} onChange={setGuess} options={[['under3', 'לא נעבור את $3$'], ['mid', 'בין $3$ ל־$10$'], ['over10', 'יותר מ־$10$']]} />
         <Plot x={[-0.7, 15.6]} y={[-0.35, 3.6]} aspect={0.8} xName="" yName="" label={`הכסף לאורך השנה כשמחשבים ריבית ${name}`}>
           <Seg a={p(0, 3)} b={p(15.6, 3)} stroke={C.muted} width={1.5} dash="6 5" />
           {before && <Poly pts={stairs(before, 12)} stroke={C.muted} width={1.75} opacity={0.75} />}

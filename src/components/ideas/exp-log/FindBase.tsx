@@ -3,7 +3,7 @@ import { C, Fn, Label, Plot, Seg, Dot } from '../../../lib/plot/Plot';
 import { Btn, Controls, Row, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, fmt, p, snap } from '../../../lib/plot/math';
 import { Guess, Reply } from '../Story';
-import { meetReply, ratio, type MeetGuess } from './story';
+import { meetReply, ratio, type MeetGuess } from './01-exponential.story';
 
 /** Moment 3: look for the base in which slope and height are equal. */
 export default function FindBase() {

@@ -3,7 +3,7 @@ import { C, Dot, Fn, Handle, Label, Plot, Seg } from '../../../lib/plot/Plot';
 import { Controls, Readout, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, fmt, p, snap } from '../../../lib/plot/math';
 import { Guess, Reply } from '../Story';
-import { doubleReply, reach, reachReply, type DoubleGuess, type ReachGuess } from './story';
+import { doubleReply, reach, reachReply, type DoubleGuess, type ReachGuess } from './01-exponential.story';
 
 /** Moment 4: how far to the left the tangent of e^{cx} meets the axis. */
 export default function TangentReach({ c = 1 }: { c?: 1 | 2 }) {
@@ -13,8 +13,8 @@ export default function TangentReach({ c = 1 }: { c?: 1 | 2 }) {
   return (
     <Sim name={`TangentReach${c}`} title={c === 1 ? 'המשיק ל־e בחזקת x והציר' : 'המשיק ל־e בחזקת 2x והציר'} ask={c === 1 ? 'גררו את הנקודה על $e^x$ ועקבו אחרי הקטע העבה על הציר.' : 'אותו ציור, עבור $e^{2x}$.'}
       stage={<>
-        {c === 1 ? <Guess ask="כשנעלה גבוה יותר, מה יקרה למרחק מהנקודה שעל הציר עד המקום שבו המשיק פוגש אותו?" value={g1} onChange={(g) => setG1(g as ReachGuess)} options={[['more', 'יגדל'], ['same', 'לא ישתנה'], ['less', 'יקטן']]} />
-          : <Guess ask="מה יהיה המרחק הזה עכשיו?" value={g2} onChange={(g) => setG2(g as DoubleGuess)} options={[['half', '$\\frac12$'], ['one', '$1$'], ['two', '$2$'], ['show', 'הראו לי']]} />}
+        {c === 1 ? <Guess ask="כשנעלה גבוה יותר, מה יקרה למרחק מהנקודה שעל הציר עד המקום שבו המשיק פוגש אותו?" value={g1} onChange={setG1} options={[['more', 'יגדל'], ['same', 'לא ישתנה'], ['less', 'יקטן']]} />
+          : <Guess ask="מה יהיה המרחק הזה עכשיו?" value={g2} onChange={setG2} options={[['half', '$\\frac12$'], ['one', '$1$'], ['two', '$2$'], ['show', 'הראו לי']]} />}
         <Plot x={[-3.2, 3]} y={[-0.8, 6.6]} aspect={0.95} label={`הגרף של e בחזקת ${c === 1 ? '' : '2'}x, נקודה עליו והמשיק בה`}>
           <Fn f={(t) => Math.exp(c * t)} stroke={C.a} />
           <Seg a={p(x, 0)} b={p(x, y)} stroke={C.c} width={3} dash="5 5" />

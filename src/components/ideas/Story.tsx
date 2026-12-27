@@ -4,9 +4,10 @@ import MathText from '../MathText';
 import { Btn } from '../../lib/plot/ui';
 import './story.css';
 
-export type Option = readonly [id: string, text: string];
+/** What a reply function of a page returns: `done` once the student has seen enough to know the answer. */
+export interface Said { text: string; done: boolean }
 /** The question comes before the drawing, so there is something to look for in it. */
-export function Guess({ ask, options, value, onChange }: { ask: string; options: readonly Option[]; value: string; onChange: (id: string) => void }) {
+export function Guess<T extends string>({ ask, options, value, onChange }: { ask: string; options: readonly (readonly [id: T, text: string])[]; value: T | ''; onChange: (id: T) => void }) {
   return (
     <div className="st-guess" role="group" aria-label="הניחוש שלכם">
       <p><strong>נחשו: </strong><MathText text={ask} /></p>
@@ -16,6 +17,9 @@ export function Guess({ ask, options, value, onChange }: { ask: string; options:
 }
 /** Answers the guess that was made, with what the student has seen so far. */
 export const Reply = ({ text, done }: { text: string; done?: boolean }) => <div className={`st-reply${done ? ' is-done' : ''}`} aria-live="polite"><p key={text}><MathText text={text} /></p></div>;
+
+/** The numbers that matter, live, in the colours of the drawing. `tone` is a CSS colour such as C.b; `strong` is the one to watch. */
+export const Live = ({ items }: { items: { text: string; tone?: string; strong?: boolean }[] }) => <div className="sim-readout"><div className="st-live">{items.map((i, n) => (i.strong ? <strong key={n} style={{ color: i.tone }}><MathText text={i.text} /></strong> : <span key={n} style={{ color: i.tone }}><MathText text={i.text} /></span>))}</div></div>;
 
 /** Cells are Hebrew or $math$. A row that was not reached yet shows question marks. */
 export function Found({ head, rows, caption }: { caption: string; head: string[]; rows: { key: string; cells: string[]; seen: boolean; now?: boolean }[] }) {

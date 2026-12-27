@@ -3,7 +3,7 @@ import { C, Dot, Fn, Label, Plot, Poly, Seg } from '../../../lib/plot/Plot';
 import { Btn, Controls, Readout, Row, Sim } from '../../../lib/plot/ui';
 import { eq, fmt, p } from '../../../lib/plot/math';
 import { Guess, Reply } from '../Story';
-import { walk, walkReply, type WalkGuess } from './story';
+import { walk, walkReply, type WalkGuess } from './01-exponential.story';
 
 /** Moment 3, the reason: climb with slope = height, frozen during each step. The heights are the bank's money. */
 export default function StraightSteps() {
@@ -12,7 +12,7 @@ export default function StraightSteps() {
   return (
     <Sim name="StraightSteps" title="לעלות בצעדים ישרים" ask="בתחילת כל צעד קובעים: השיפוע שווה לגובה. ואז הולכים ישר."
       stage={<>
-        <Guess ask="העקומה המקווקות עולה באותו כלל, בלי צעדים. איפה נסיים לעומתה?" value={guess} onChange={(g) => setGuess(g as WalkGuess)} options={[['below', 'מתחתיה'], ['on', 'בדיוק עליה'], ['above', 'מעליה']]} />
+        <Guess ask="העקומה המקווקות עולה באותו כלל, בלי צעדים. איפה נסיים לעומתה?" value={guess} onChange={setGuess} options={[['below', 'מתחתיה'], ['on', 'בדיוק עליה'], ['above', 'מעליה']]} />
         <Plot x={[-0.12, 1.28]} y={[-0.3, 3]} aspect={0.9} label={`${k} מתוך ${n} צעדים ישרים מגובה 1`}>
           <Fn f={Math.exp} from={0} to={1} stroke={C.a} dash="7 6" width={2.25} />
           {next !== undefined && <Seg a={at} b={pts[k + 1]!} stroke={C.muted} width={2} dash="2 5" />}

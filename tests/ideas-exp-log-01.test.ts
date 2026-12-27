@@ -1,9 +1,8 @@
-import { createElement, type ComponentType } from 'react';
-import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import katex from 'katex';
-import * as s from '../src/components/ideas/exp/story';
-const mods = import.meta.glob('../src/components/ideas/exp/*.tsx', { eager: true }) as Record<string, { default: ComponentType<Record<string, unknown>> }>;
+import SlopeRatio from '../src/components/ideas/exp-log/SlopeRatio';
+import TangentReach from '../src/components/ideas/exp-log/TangentReach';
+import { checkMarkup, checkReplies } from './ideas-story';
+import * as s from '../src/components/ideas/exp-log/01-exponential.story';
 
 const all = s.SPLITS.map((x) => x.n as number);
 const replies: Record<string, { text: string; done: boolean }[]> = {
@@ -25,12 +24,6 @@ describe('the story of e', () => {
   it('slope over height is the derivative at any point', () => { for (const a of [0.5, 2, 3]) for (const x of [-1, 0, 2]) expect((a ** (x + 1e-6) - a ** (x - 1e-6)) / 2e-6 / a ** x).toBeCloseTo(s.ratio(a), 6); });
   it('only bases that round to 2.718 count as found', () => { expect(s.meetReply('', 2.718).done).toBe(true); expect(s.meetReply('', 2.72).done).toBe(false); expect(s.meetReply('', 2.71).done).toBe(false); });
   it('the tangent meets the axis at that distance', () => { for (const c of [1, 2]) for (const x of [-1, 0.4]) { const y = Math.exp(c * x); expect(y - c * y * s.reach(c)).toBeCloseTo(0, 9); } });
-  it('every reply parses, and a finished one names the guess', () => {
-    for (const [name, list] of Object.entries(replies)) for (const { text, done } of list) {
-      expect(text, name).not.toMatch(/undefined|NaN|נכון\.$/); if (done && !text.startsWith('מצאתם') && !text.startsWith('המרחק')) expect(text, name).toContain('ניחשתם');
-      for (const m of text.matchAll(/\$([^$]+)\$/g)) expect(() => katex.renderToString(m[1]!, { strict: false })).not.toThrow();
-    }
-  });
-  it('different guesses get different replies', () => { for (const [name, list] of Object.entries(replies)) { const done = list.filter((r) => r.done).map((r) => r.text); expect(new Set(done).size, name).toBe(done.length); } });
-  for (const [path, m] of Object.entries(mods)) it(`${path.split('/').pop()} renders on the server`, () => { for (const props of [{}, { part: 'base' }, { c: 2 }]) { const h = renderToString(createElement(m.default, props)); expect(h).toContain('נחשו'); expect(h).not.toMatch(/NaN|undefined|katex-error/); } });
+  it('replies', () => checkReplies(replies, (t) => t.startsWith('מצאתם') || t.startsWith('המרחק')));
+  it('every part renders', () => { for (const props of [{ part: 'base' }, { c: 2 }]) for (const C of [SlopeRatio, TangentReach]) checkMarkup(C as never, props); });
 });

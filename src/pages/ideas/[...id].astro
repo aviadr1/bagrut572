@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { renderMath } from '../../components/MathText';
 import { TOPICS } from '../../data/curriculum';
+import { ideaTime } from '../../lib/idea-time';
 import '../../styles/lesson.css';
 
 export async function getStaticPaths() {
@@ -17,7 +18,7 @@ const topic = TOPICS.find((t) => t.id === idea.id || t.lessons.includes(idea.id)
 const isTopic = topic.id === idea.id;
 const lesson = isTopic ? undefined : (await getCollection('lessons')).find((l) => l.id === idea.id);
 const family = ordered.filter((i) => i.id.split('/')[0] === topic.id);
-const words = (idea.body ?? '').replace(/^(import|export) .*$/gm, '').replace(/<[^>]*>|\$\$[\s\S]*?\$\$/g, '').split(/\s+/).length;
+const time = ideaTime(idea.body ?? '');
 ---
 <Base title={idea.data.title} description={idea.data.question} crumbs={[{ href: '/ideas/', label: 'הרעיונות הגדולים' }, { href: `/topics/${topic.id}/`, label: topic.title }]}>
   <div class="lesson">
@@ -25,7 +26,7 @@ const words = (idea.body ?? '').replace(/^(import|export) .*$/gm, '').replace(/<
       <header class="lesson-head">
         <h1>{idea.data.title}</h1>
         <p class="summary" set:html={renderMath(idea.data.question)} />
-        <p class="lesson-meta"><span>{isTopic ? `פתיחה לנושא ${topic.title}` : 'הרעיון הגדול של השיעור'}</span><span>כ־{Math.max(2, Math.round(words / 130))} דקות קריאה</span></p>
+        <p class="lesson-meta"><span>{isTopic ? `פתיחה לנושא ${topic.title}` : 'הרעיון הגדול של השיעור'}</span><span>{time}</span></p>
       </header>
       <div class="prose"><Content /></div>
       <p class="onward">
