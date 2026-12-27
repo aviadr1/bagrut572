@@ -8,7 +8,6 @@ goals: [לאסוף את עובדות החקירה, לשרטט סקיצה שמת�
 ---
 import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
-import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import FnPlot from '~/components/plots/FnPlot.astro';
 
@@ -48,16 +47,14 @@ import FnPlot from '~/components/plots/FnPlot.astro';
 <Example title="פונקציה זוגית">
 חקרו את $f(x)=x^4-8x^2$.
 
-<Reveal title="פתרון">
 **זוגית**, כי כל החזקות זוגיות.
 
 **צירים:** $x^2(x^2-8)=0$, ולכן $x=0$ או $x=\pm\sqrt8\approx\pm2.83$.
 
 **קיצון:** $f'(x)=4x^3-16x$, ובפירוק $4x(x-2)(x+2)$. בצד הימני: $f'(1)=-12$ ו־$f'(3)=60$, ולכן ב־$2$ מינימום, וגובהו $16-32=-16$. מהסימטריה יש מינימום גם ב־$(-2,-16)$. ב־$0$ יש מקסימום: משמאלו עולים ומימינו יורדים.
 
-<FnPlot alt="גרף סימטרי בצורת W עם שני מינימום בגובה מינוס 16 ומקסימום בראשית" x={[-3.4, 3.4]} y={[-20, 12]} width={470} height={250}
+<FnPlot alt="גרף סימטרי בצורת W עם שני מינימום בגובה מינוס 16 ומקסימום בראשית" x={[-3.4, 3.4]} y={[-20, 12]} height={300}
   curves={[{ f: (x) => x ** 4 - 8 * x * x, color: 1 }]} points={[{ x: 0, y: 0, color: 4 }, { x: 2, y: -16, color: 4 }, { x: -2, y: -16, color: 4 }]} />
-</Reveal>
 </Example>
 
 <Example title="כשאי אפשר למצוא את האפסים">
