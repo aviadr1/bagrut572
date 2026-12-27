@@ -1,0 +1,23 @@
+---
+/** The Great Pyramid from the side: 7 palms up for every 5.5 palms inwards. Base 320 px, height 160 * 14 / 11 = 203.6. */
+import SceneBox from '../scene/SceneBox.astro';
+import Person from '../scene/Person.astro';
+interface Props { step: 'scene' | 'miss' | 'stone' | 'angle'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'פירמידה חצי בנויה, שכבות של אבנים. שלושה בנאים עומדים לידה',
+  miss: 'אותה פירמידה עם הפאות המתוכננות. פאה אחת תלולה פחות מהשנייה, והקווים שלהן לא נפגשים בקצה',
+  stone: 'אותה פירמידה. על הפאה משולש ישר זווית גדול: 7 טפחים למעלה ו־5.5 טפחים פנימה',
+  angle: 'הפירמידה השלמה. הזווית בין הפאה לקרקע היא 51.8 מעלות',
+}[step];
+const m = 14 / 11, rows = [0, 1, 2, 3, 4], h = 20;
+---
+<SceneBox box={step === 'scene' ? '0 118 400 136' : '0 16 400 238'} alt={alt} caption={caption}>
+  <path class="ln" d="M6 240H394" />
+  {step === 'angle' ? <path class="stone" d={`M40 240L200 ${240 - 160 * m}L360 240Z`} /> : rows.map((r) => { const a = 40 + (r * h) / m, w = 320 - (2 * r * h) / m; return <g><path class="stone" d={`M${a} ${240 - r * h}L${a + h / m} ${220 - r * h}H${a + w - h / m}L${a + w} ${240 - r * h}Z`} /><path class="ln" style="stroke-width:1" d={Array.from({ length: 7 }, (_, i) => `M${a + ((i + 0.6 + (r % 2) * 0.4) * w) / 8} ${240 - r * h}v-${h}`).join('')} /></g>; })}
+  {step === 'scene' && <g><Person x={384} y={240} c="c2" /><Person x={20} y={240} c="c3" /><Person x={180} y={140} s={0.6} c="c4" /></g>}
+  {step === 'miss' && <g><path class="l3 dash" d={`M40 240L200 ${240 - 160 * m}`} /><path class="l2 dash" d="M360 240L281.4 140L172 53" /><text x="238" y="60" class="big t2">?</text></g>}
+  {step === 'stone' && <g><path class="l3 dash" d={`M40 240L200 ${240 - 160 * m}`} /><path class="pg" d={`M62 ${240 - 22 * m}h77v-98z`} /><path class="l2" d={`M62 ${240 - 22 * m}h77`} /><path class="l4" d={`M139 ${240 - 22 * m}v-98`} /><path class="l3" d={`M62 ${240 - 22 * m}l77 -98`} /><text x="108" y="206" class="t2">5.5</text><text x="129" y="174" class="t4">7</text></g>}
+  {step === 'angle' && <g><path class="l3" d="M90 240A50 50 0 0 0 70.9 200.7" /><text x="116" y="222" class="t3 no">51.8°</text></g>}
+</SceneBox>
+<style>.stone { fill: color-mix(in srgb, var(--t-g10-lines) 28%, var(--surface-2)); stroke: var(--plot-label); stroke-width: 1.3; stroke-linejoin: round; }</style>
