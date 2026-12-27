@@ -6,10 +6,10 @@ export const open = (display: string): Answer => ({ kind: 'open', display });
 export const pick = (correct: number, ...options: string[]): Answer => ({ kind: 'choice', options, correct });
 type Pos = 'ne' | 'nw' | 'se' | 'sw';
 /** Plane with equal units. pts: { A: [1, 2, 'nw'] }; poly and seg use the names of the points. */
-export function plane(alt: string, x: Pt, y: Pt, d: { pts?: Record<string, [number, number, Pos?]>; poly?: string[]; seg?: (string | [string, Tone])[]; dash?: string[]; lines?: (string | [string, Tone])[]; upright?: number[] }): PlotFigure {
+export function plane(alt: string, x: Pt, y: Pt, d: { pts?: Record<string, [number, number, Pos?]>; poly?: string[]; seg?: (string | [string, Tone])[]; dash?: string[]; lines?: (string | [string, Tone])[]; upright?: number[]; /** false when the numbers would give the answer away */ numbers?: boolean }): PlotFigure {
   const at = (n: string): Pt => { const q = d.pts![n]!; return [q[0], q[1]]; };
   return {
-    kind: 'plot', alt, x, y, square: true,
+    kind: 'plot', alt, x, y, square: true, ...(d.numbers === false && { numbers: false }),
     polygons: d.poly?.map((s) => ({ of: [...s].map(at), color: 1 })),
     segments: [...(d.seg ?? []).map((s) => (typeof s === 'string' ? ([s, 3] as const) : s)).map(([s, c]) => ({ from: at(s[0]!), to: at(s[1]!), color: c })),
       ...(d.dash ?? []).map((s) => ({ from: at(s[0]!), to: at(s[1]!), color: 4 as Tone, dash: true })),

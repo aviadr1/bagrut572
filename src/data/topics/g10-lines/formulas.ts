@@ -10,7 +10,7 @@ const formulas: FormulaGroup[] = [
     { title: 'שיפוע לפי שתי נקודות', tex: r`m=\frac{y_2-y_1}{x_2-x_1}`, official, link: 'g10-lines/02-line-equation/01-slope', note: r`רק כאשר $x_1\ne x_2$. לישר אנכי אין שיפוע.`, keys: 'תלילות עלייה' },
     { title: 'ישר לפי נקודה ושיפוע', tex: r`y-y_1=m(x-x_1)`, official, link: 'g10-lines/02-line-equation/02-point-and-slope', note: r`אחרי פתיחת סוגריים מגיעים ל־$y=mx+b$.`, keys: 'משוואת ישר' },
     { title: 'תנאי למאונכות', tex: r`m_1\cdot m_2=-1`, official, link: 'g10-lines/03-two-lines/02-perpendicular', note: r`הופכים את השבר ומחליפים סימן. ישר אופקי וישר אנכי בודקים בלי הנוסחה.`, keys: 'ניצבים זווית ישרה גובה' },
-    { title: 'שיפוע וזווית עם ציר x', tex: r`m=\tan\alpha`, official, link: 'g10-lines/05-slope-and-angle/01-tangent', note: r`בישר יורד מחשבים זווית חדה לפי $\tan\alpha=|m|$, וכותבים שהישר יורד.`, keys: 'טנגנס' },
+    { title: 'שיפוע וזווית עם ציר x', tex: r`\tan\alpha=|m|`, official, link: 'g10-lines/05-slope-and-angle/01-tangent', note: r`$\alpha$ היא הזווית החדה. בישר עולה $m=\tan\alpha$, ובישר יורד $m=-\tan\alpha$. לתשובה מוסיפים מילה: עולה או יורד.`, keys: 'טנגנס' },
   ] },
 ];
 export default formulas;

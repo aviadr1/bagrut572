@@ -25,7 +25,7 @@ export default guided({
     {
       kind: 'input', title: 'תיכון ליתר', text: r`במשולש $KLN$ מהצעד הקודם הזווית ב־$L$ ישרה, ו־$KN=\sqrt{106}$. $M$ אמצע $KN$. מהו $LM^2$?`, before: 'LM^2=', answer: { kind: 'number', value: 26.5, display: '26.5' },
       wrong: [{ value: 53, say: r`חילקתם את $106$ ב־$2$. $LM=\frac{\sqrt{106}}2$, ובריבוע מחלקים ב־$4$.` }, { value: 106, say: r`$LM$ הוא חצי מ־$KN$, לא שווה לו.` }],
-      help: { nudge: 'מה המשפט על תיכון ליתר?', sub: { ask: r`$LM$ הוא:`, options: [{ text: r`חצי מ־$KN$`, ok: true, say: r`$LM^2=\frac{106}4$.` }, { text: r`שווה ל־$KN$`, say: r`התיכון ליתר שווה ל**חצי** היתר.` }] }, explain: r`$LM=\frac{\sqrt{106}}2$, ולכן $LM^2=\frac{106}4=26.5$.` },
+      help: { nudge: r`השלימו את המשולש למלבן $KLNP$. האלכסונים שלו הם $KN$ ו־$LP$, והם נפגשים ב־$M$.`, sub: { ask: r`$LM$ הוא:`, options: [{ text: r`חצי מ־$KN$`, ok: true, say: r`$LM^2=\frac{106}4$.` }, { text: r`שווה ל־$KN$`, say: r`התיכון ליתר שווה ל**חצי** היתר.` }] }, explain: r`$LM=\frac{\sqrt{106}}2$, ולכן $LM^2=\frac{106}4=26.5$.` },
       done: r`אפשר לבדוק בחישוב: $M(2.5,4.5)$, ולכן $LM^2=4.5^2+2.5^2=26.5$. הגאומטריה חסכה אותו.`,
     },
     {
