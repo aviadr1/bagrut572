@@ -1,0 +1,28 @@
+---
+/** The room of the shapes lesson, 90 px to a metre: 1.5 m between bed and wardrobe, a folding ladder with legs of 2 m and 40 degrees between them. */
+import Scene from '../Scene.astro';
+import Person from '../Person.astro';
+interface Props { step: 'scene' | 'carry' | 'string' | 'half'; caption?: string }
+const { step, caption } = Astro.props;
+const [ax, ay, y0, w] = [200, 50.9, 220, 61.6];
+const alt = {
+  scene: 'חדר עם מיטה משמאל וארון מימין. ביניהם 1.5 מטרים, ומעל הרווח תלויה נורה',
+  carry: 'אותו חדר. אדם נושא על הכתף סולם סגור, והקצה של הסולם נתקע בארון',
+  half: 'אותו סולם. כל רגל 2 מטרים, והחוט מחלק את הזווית למעלה לשתי זוויות של 20 מעלות',
+  string: 'אותו חדר. סולם פתוח עומד בין המיטה לארון. חוט עם משקולת יורד מראש הסולם A אל הרצפה בנקודה D.',
+}[step];
+---
+<Scene box="4 4 392 252" {alt} {caption}>
+  <path class="ground" d="M8 222H392M8 8H392" /><path class="line" d="M200 8V20" /><circle class="bulb" cx="200" cy="26" r="7" />
+  <rect class="wall" x="14" y="172" width="118" height="30" /><path class="line" d="M20 202v18M126 202v18M14 172v-28" /><rect class="alt" x="18" y="160" width="32" height="12" />
+  <rect class="wall" x="267" y="34" width="120" height="186" /><path class="line" d="M327 34V220M319 122v14M335 122v14" />
+  {(step === 'scene' || step === 'carry') && <g><text x="73" y="192" class="he">מיטה</text><text x="297" y="84" class="he">ארון</text></g>}
+  {step === 'scene' && <g><path class="ask" d="M136 210H263" /><text x="200" y="200">1.5</text></g>}
+  {step === 'carry' && <g><Person x={196} y={219} h={153} arms={[[-30, -118], [34, -118]]} /><path class="rail" d="M87 94H265M87 103H265M107 94v9M127 94v9M147 94v9M167 94v9M187 94v9M207 94v9M227 94v9M247 94v9" /><path class="tape" d="M258 78l8 -10M250 74l2 -13M262 116l9 9" /></g>}
+  {(step === 'string' || step === 'half') && <g>
+    <path class="rail" style="stroke-width:5" d={`M${ax - w} ${y0}L${ax} ${ay}L${ax + w} ${y0}`} /><path class="way" d={`M${ax} ${ay}V${y0 - 8}`} /><path class="alt" d={`M${ax - 5} 206h10l-5 14z`} />
+    <path class="line" d={`M${ax + 6} 210h7v9`} />
+    {step === 'half' && <g><path class="line" d={`M${ax} 100A49 49 0 0 0 ${ax + 16.8} 97M${ax} 106A55 55 0 0 1 ${ax - 18.8} 102.6`} /><text x="150" y="134">2</text><text x="250" y="134">2</text><text x="219" y="156">20°</text><text x="183" y="156">20°</text></g>}
+    <text x="216" y="48" class="pt">A</text><text x={ax - w} y="242" class="pt">B</text><text x={ax + w} y="242" class="pt">C</text><text x={ax} y="242" class="pt">D</text>
+  </g>}
+</Scene>

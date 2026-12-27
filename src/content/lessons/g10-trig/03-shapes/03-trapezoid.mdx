@@ -6,13 +6,18 @@ level: 3
 technique: הורדת גבהים וחלוקת הבסיס הגדול
 goals: [לפרק טרפז ומקבילית למלבן ולמשולשים ישרי זווית, לפתור בשני צעדים]
 ---
+import RoadScene from '~/components/figures/g10-trig/RoadScene.astro';
 import Shape from '~/components/figures/g10-trig/Shape';
 import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 
-סוללת עפר תומכת בכביש. אם חותכים אותה לרוחב, כמו עוגה, מקבלים טרפז. למעלה, במקום שבו עובר הכביש, רוחבה $10$ מטרים. למטה, על הקרקע, רוחבה $16$ מטרים. הצדדים עולים בזווית של $55^\circ$. באיזה גובה נמצא הכביש?
+נניח שסוללים כביש בשדה שמוצף בחורף. כדי שהכביש יישאר יבש, שופכים ערמה ארוכה של עפר ובונים אותו עליה. ערמה כזאת נקראת סוללה, ואם חותכים אותה לרוחב, כמו עוגה, מקבלים טרפז. למעלה רוחבה $10$ מטרים, על הקרקע $16$ מטרים, והצדדים עולים בזווית של $55^\circ$. באיזה גובה נמצא הכביש?
+
+<RoadScene caption="הסוללה והכביש, בחתך לרוחב." />
+
+אותו חתך, כטרפז עם אותיות:
 
 <Shape alt="טרפז שווה שוקיים. הבסיסים 10 ו־16, זוויות הבסיס 55 מעלות" pts={{ A: [0, 0], B: [16, 0], C: [13, 4.284], D: [3, 4.284] }} of={['ABCD']} s={{ AB: '16', CD: '10' }} a={{ BAD: '55°', ABC: '55°' }} />
 
