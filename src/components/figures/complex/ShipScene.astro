@@ -1,0 +1,33 @@
+---
+/** A ship in a computer game. Its corners are 4, -2+2i, -1, -2-2i; every step computes them from a real multiplication. 30 px for a unit. */
+import SceneBox from '../scene/SceneBox.astro';
+interface Props { step: 'scene' | 'slide' | 'turn' | 'triangle'; caption?: string }
+const { step, caption } = Astro.props;
+type P = [number, number];
+const ship: P[] = [[4, 0], [-2, 2], [-1, 0], [-2, -2]];
+const mul = ([a, b]: P, [c, d]: P): P => [a * c - b * d, a * d + b * c];
+const X = (p: P) => 170 + 30 * p[0], Y = (p: P) => 142 - 30 * p[1];
+const draw = (k: P) => 'M' + ship.map((p) => mul(p, k)).map((p) => `${X(p).toFixed(1)} ${Y(p).toFixed(1)}`).join('L') + 'Z';
+const s = Math.sqrt(3) / 2, up: P = [0, 1], cis60: P = [0.5, s], slide: P = [1 / 3, 2 / 3];
+const nose = (k: P) => mul([4, 0], k);
+const alt = {
+  scene: 'חללית במשחק מחשב. החרטום שלה 4 יחידות ימינה מהמרכז, והיא פונה ימינה',
+  slide: 'החללית במצב המקורי ובמצב שאחרי סיבוב של 90 מעלות. החרטום הוזז שני שלישים מהקטע הישר ביניהם, והחללית שהתקבלה קטנה יותר',
+  turn: 'החרטום נע על קשת של מעגל ברדיוס 4, מ־0 מעלות ל־60 מעלות, והחללית נשארה באותו גודל',
+  triangle: 'המרכז, המקום הראשון של החרטום והמקום החדש שלו הם קודקודים של משולש שווה צלעות שצלעו 4',
+}[step];
+const now = { scene: [1, 0], slide, turn: cis60, triangle: cis60 }[step] as P;
+const box = step === 'scene' ? '0 66 400 152' : '0 6 400 226';
+---
+<SceneBox box={box} alt={alt} caption={caption}>
+  <path class="ln" style="opacity:.45" d={`M60 142H340M170 ${step === 'scene' ? 72 : 12}V212`} />
+  {step !== 'scene' && <path class="s2" style="opacity:.4" d={draw([1, 0])} />}
+  {step === 'slide' && <g><path class="s2" style="opacity:.4" d={draw(up)} /><path class="ln dash" d={`M${X(nose([1, 0]))} ${Y(nose([1, 0]))}L${X(nose(up))} ${Y(nose(up))}`} /></g>}
+  {step !== 'triangle' && <path class={step === 'slide' ? 'c5' : 'c1'} d={draw(now)} />}
+  {step === 'turn' && <g><path class="l2" d={`M290 142A120 120 0 0 0 ${X(nose(cis60))} ${Y(nose(cis60))}`} /><path class="ln dash" d={`M170 142L${X(nose(cis60))} ${Y(nose(cis60))}`} /><text x="246" y="112" class="t2">60°</text></g>}
+  {step === 'triangle' && <g><path class="a2" d={`M170 142H290L${X(nose(cis60))} ${Y(nose(cis60))}Z`} /><path class="l2" d={`M170 142H290L${X(nose(cis60))} ${Y(nose(cis60))}Z`} /><path class="ln dash" d={`M230 142V${Y(nose(cis60))}`} /><text x="200" y="162">2</text><text x="186" y="86">4</text><text x="256" y="104">2√3</text></g>}
+  <circle class="dot" cx={X(nose(now))} cy={Y(nose(now))} r="4" /><circle class="dot" cx="170" cy="142" r="3" />
+  {step === 'slide' && <circle class="dot" cx="290" cy="142" r="4" />}
+  {(step === 'scene' || step === 'turn' || step === 'triangle') && <text x="298" y="164">4</text>}
+  {step === 'scene' && <text x="314" y="126" class="he">החרטום</text>}
+</SceneBox>
