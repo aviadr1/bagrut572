@@ -13,15 +13,20 @@ import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
 import Solid from '../../../../components/figures/Solid.astro';
+import Drawing from '~/components/ideas/Drawing.astro';
 
 export const box = { A: [0,0,0], B: [3,0,0], C: [3,4,0], D: [0,4,0], "A'": [0,0,2.6], "B'": [3,0,2.6], "C'": [3,4,2.6], "D'": [0,4,2.6] };
 export const boxF = [['A','B','C','D'], ["A'","B'","C'","D'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','D',"D'","C'"], ['D','A',"A'","D'"]];
 
-האם $\underline{a}=2\underline{u}+4\underline{v}$ ו־$\underline{b}=3\underline{u}+6\underline{v}$ מצביעים לאותו כיוון?
+איך מוכיחים ששני קטעים מקבילים? אפשר למדוד זוויות או לחפש משולשים דומים. בעזרת וקטורים די להשוות מספרים, ונראה איך.
 
-חשבו על $\underline{a}$ כהוראה: "על כל $2$ צעדי $\underline{u}$, עשו $4$ צעדי $\underline{v}$". ב־$\underline{b}$ יש $6$ על כל $3$. בשתי ההוראות מספר צעדי $\underline{v}$ הוא פי שניים ממספר צעדי $\underline{u}$. זה אותו שיפוע, ולכן אותו כיוון. $\underline{b}$ פשוט ארוך יותר: $\underline{b}=\frac32\underline{a}$.
+ניקח שני חצים שבנויים מאותם שני צעדים, $\underline{u}$ ו־$\underline{v}$: $\underline{a}=2\underline{u}+4\underline{v}$, ו־$\underline{b}=3\underline{u}+6\underline{v}$. האם הם מקבילים?
 
-כך בודקים אם שני חצים מקבילים. כפל במספר מותח חץ בלי לסובב אותו, ולכן:
+<Drawing x={[-0.6,7.2]} y={[-0.9,6.7]} width={330} height={320} segments={[{from:[0,0],to:[2,0],color:1,thin:true},{from:[2,0],to:[3.2,3.2],color:3,thin:true},{from:[0,0],to:[3.2,3.2],arrow:true,color:2},{from:[2.2,0],to:[5.2,0],color:1,thin:true},{from:[5.2,0],to:[7,4.8],color:3,thin:true},{from:[2.2,0],to:[7,4.8],arrow:true,color:4}]} texts={[{at:[1,-0.55],text:'2u'},{at:[3.2,1.7],text:'4v'},{at:[1.1,1.95],text:'a',color:2},{at:[3.8,-0.55],text:'3u'},{at:[6.75,2.2],text:'6v'},{at:[4.6,3.3],text:'b',color:4}]} alt="החץ a בנוי משני צעדי u וארבעה צעדי v, והחץ b משלושה צעדי u ושישה צעדי v. שני החצים מקבילים" caption="שני משולשים באותה צורה, אחד גדול פי אחד וחצי." />
+
+כדי ללכת לאורך $\underline{a}$ עושים $4$ צעדי $\underline{v}$ על כל $2$ צעדי $\underline{u}$. ב־$\underline{b}$ עושים $6$ על כל $3$. בשתי ההליכות מספר צעדי $\underline{v}$ הוא פי שניים ממספר צעדי $\underline{u}$, ולכן הכיוון זהה. ההבדל הוא רק באורך: $\underline{b}=\frac32\underline{a}$.
+
+זה המבחן למקבילות. כפל במספר משנה את האורך ולא מסובב את החץ (מספר שלילי הופך את הכיוון, והישר נשאר מקביל). לכן, לשני וקטורים שאינם אפס:
 
 $$
 \underline{a}\parallel\underline{b}\quad\Longleftrightarrow\quad \underline{a}=k\,\underline{b}

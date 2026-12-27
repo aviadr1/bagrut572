@@ -14,13 +14,18 @@ import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
 import Solid from '../../../../components/figures/Solid.astro';
+import Drawing from '~/components/ideas/Drawing.astro';
 
 export const tet = { S: [1.2,1.8,3.6], A: [0,0,0], B: [3.4,1.2,0], C: [0.4,4,0] };
 export const tetF = [['A','B','C'], ['S','A','B'], ['S','B','C'], ['S','C','A']];
 
-הנקודה $P$ על קטע $AB$ שאורכו $10$ ס"מ, ומתקיים $AP:PB=2:3$. כמה הוא $AP$?
+בשאלות על גופים יש הרבה נקודות שאינן פינות: אמצע של מקצוע, שליש של אלכסון. השאלה מתארת נקודה כזו ביחס, למשל $AP:PB=2:3$, ואנחנו צריכים חץ שמגיע אליה. לכן נלמד לתרגם יחס למספר שכופל וקטור.
 
-היחס אומר: $2$ חלקים כאן ו־$3$ חלקים שם. ביחד $5$ חלקים שווים, כל אחד $2$ ס"מ. לכן $AP=4$ ס"מ, שהם $\frac25$ מהקטע השלם. האורך $10$ לא באמת חשוב. בכל קטע $AP$ הוא שתי חמישיות, ובאותו כיוון:
+ניקח קטע $AB$ שאורכו $10$ ס"מ, ועליו נקודה $P$ כך ש־$AP:PB=2:3$.
+
+<Drawing x={[-0.7,10.7]} y={[-1.1,1.1]} width={380} height={80} segments={[{from:[0,0],to:[4,0],color:2},{from:[4,0],to:[10,0],color:1},...[2,6,8].map((x)=>({from:[x,-0.25],to:[x,0.25],color:5,thin:true}))]} dots={[{at:[0,0],label:'A',dy:-13},{at:[4,0],label:'P',dy:-13},{at:[10,0],label:'B',dy:-13}]} alt="הקטע AB מחולק לחמישה חלקים שווים, והנקודה P אחרי שני חלקים" caption="חמישה חלקים שווים: שניים מ־A אל P, ושלושה מ־P אל B." />
+
+היחס אומר: $2$ חלקים עד $P$ ו־$3$ חלקים אחריה. ביחד $5$ חלקים שווים, וכל אחד $2$ ס"מ. לכן $AP=4$ ס"מ, שהם $\frac25$ מהקטע השלם. לו הקטע היה באורך אחר, רק גודל החלקים היה משתנה, ו־$AP$ עדיין היה שתי חמישיות. גם הכיוון מ־$A$ אל $P$ זהה לכיוון מ־$A$ אל $B$, ולכן:
 
 $$
 \overrightarrow{AP}=\tfrac25\overrightarrow{AB}
@@ -28,7 +33,7 @@ $$
 
 ## ומה אם יוצאים מנקודה אחרת?
 
-בדרך כלל כל החצים בשאלה יוצאים מנקודה אחת $O$, למשל מקודקוד הפירמידה.
+בדרך כלל כל החצים הנתונים בשאלה יוצאים מנקודה אחת, למשל מקודקוד הפירמידה. נקרא לה $O$. ידועים החצים $\overrightarrow{OA}$ ו־$\overrightarrow{OB}$, ומחפשים את $\overrightarrow{OP}$.
 
 <Solid points={{O:[0,1.2,0],A:[0,0,3],B:[0,5,2],P:[0,2,2.6]}} segments={[{from:'A',to:'B',color:1},{from:'O',to:'A',arrow:true,color:3},{from:'O',to:'B',arrow:true,color:3},{from:'O',to:'P',arrow:true,color:2}]} dots={['P']} az={0} el={0} width={360} alt="נקודה P על הקטע AB וחצים מנקודה O" caption="כאן AP:PB=2:3. הנקודה קרובה ל־A, והמקדם של OA גדול יותר." />
 
@@ -40,10 +45,10 @@ $$
 
 שני דברים כדאי לראות כאן:
 
-- **סכום המקדמים הוא $1$.** לקחנו $\frac25$ מ־$\overrightarrow{OA}$ ונתנו בדיוק אותו $\frac25$ ל־$\overrightarrow{OB}$.
-- **הקצה הקרוב מקבל מקדם גדול יותר.** $P$ קרובה ל־$A$, ולכן היא "דומה יותר" ל־$A$. אם $P$ הייתה ממש ב־$A$, המקדמים היו $1$ ו־$0$.
+- **סכום המקדמים הוא $1$.** פתחנו סוגריים: $\frac25$ ירד מהמקדם של $\overrightarrow{OA}$, ואותו $\frac25$ בדיוק הוא המקדם של $\overrightarrow{OB}$.
+- **הקצה הקרוב מקבל מקדם גדול יותר.** אם $P$ נמצאת ממש ב־$A$, המקדמים הם $1$ ו־$0$. ככל ש־$P$ מתרחקת מ־$A$ לכיוון $B$, המקדם של $\overrightarrow{OA}$ קטן והמקדם של $\overrightarrow{OB}$ גדל. כאן $P$ קרובה יותר ל־$A$, ולכן $\frac35$ גדול מ־$\frac25$.
 
-אותו חישוב עם $m$ ו־$n$ נותן את הנוסחה:
+אם היחס הוא $AP:PB=m:n$, יש $m+n$ חלקים, ו־$AP$ הוא $\frac{m}{m+n}$ מהקטע. אותו חישוב נותן:
 
 <Theorem title="נוסחת החלוקה">
 
@@ -90,11 +95,11 @@ $$
 
 <Example title="מפגש תיכונים">
 
-$G$ היא מפגש התיכונים במשולש $ABC$. הביעו את $\overrightarrow{OG}$ באמצעות $\overrightarrow{OA},\overrightarrow{OB},\overrightarrow{OC}$.
+$G$ היא מפגש התיכונים במשולש $ABC$, ו־$O$ היא נקודה כלשהי. הביעו את $\overrightarrow{OG}$ באמצעות $\overrightarrow{OA},\overrightarrow{OB},\overrightarrow{OC}$.
 
 <Reveal>
 
-$G$ מחלקת את התיכון $AM$ ביחס $2:1$ מהקודקוד:
+יהי $M$ אמצע $BC$, ולכן $AM$ תיכון. ידוע מגאומטריה ש־$AG:GM=2:1$, כלומר $AG=\frac23AM$. בנוסחת החלוקה הקצה הקרוב $M$ מקבל $\frac23$, ו־$A$ מקבלת $\frac13$. אחר כך מציבים $\overrightarrow{OM}=\frac12(\overrightarrow{OB}+\overrightarrow{OC})$:
 
 $$
 \begin{aligned}\overrightarrow{OG}&=\tfrac13\overrightarrow{OA}+\tfrac23\overrightarrow{OM}\\&=\tfrac13\left(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}\right)\end{aligned}

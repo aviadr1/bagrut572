@@ -15,25 +15,27 @@ import Reveal from '../../../../components/lesson/Reveal.astro';
 import Solid from '../../../../components/figures/Solid.astro';
 import Drawing from '~/components/ideas/Drawing.astro';
 
-במקבילית $ABCD$ הנקודה $E$ היא אמצע $BC$. הקטעים $AE$ ו־$BD$ נפגשים ב־$P$. איזה חלק מ־$AE$ הוא $AP$? אין אף אורך בשאלה, ובכל זאת יש תשובה.
+במקבילית $ABCD$ הנקודה $E$ היא אמצע $BC$. הקטעים $AE$ ו־$BD$ נפגשים ב־$P$. איזה חלק מ־$AE$ הוא $AP$? לא נתון אף אורך, ולא צריך: נגלה שהתשובה זהה בכל מקבילית.
 
 <Drawing x={[-0.5,4.3]} y={[-0.55,2.5]} width={340} height={216} segments={[{from:[0,0],to:[3,0]},{from:[3,0],to:[3.8,2]},{from:[3.8,2],to:[0.8,2]},{from:[0.8,2],to:[0,0]},{from:[0,0],to:[3.4,1],color:2},{from:[3,0],to:[0.8,2],color:3}]} dots={[{at:[0,0],label:'A',dx:-12,dy:14},{at:[3,0],label:'B',dx:8,dy:20},{at:[3.8,2],label:'C',dx:12,dy:-8},{at:[0.8,2],label:'D',dx:-10,dy:-10},{at:[3.4,1],label:'E',dx:16,dy:6},{at:[2.2667,0.6667],label:'P',dy:-14}]} alt="מקבילית ABCD. הקטע מ-A לאמצע הצלע BC והאלכסון BD נחתכים בנקודה P" />
 
-נסמן $\overrightarrow{AB}=\underline{u}$ ו־$\overrightarrow{AD}=\underline{v}$, ונלך מ־$A$ אל $P$ בשתי דרכים.
+**הרעיון:** $P$ נמצאת על שני הקטעים. לכן אפשר לכתוב את החץ מ־$A$ אל $P$ פעם אחת לפי $AE$ ופעם אחת לפי $BD$. אלה שתי כתיבות של אותו חץ, וכשנשווה ביניהן נקבל משוואות.
 
-**דרך ראשונה, על $AE$.** לא ידוע כמה להתקדם, אז קוראים לחלק הזה $t$:
+נסמן $\overrightarrow{AB}=\underline{u}$ ו־$\overrightarrow{AD}=\underline{v}$.
+
+**דרך ראשונה, על $AE$.** מ־$A$ ל־$E$ הולכים $\underline{u}$ ואז חצי $\underline{v}$. לא ידוע איזה חלק של הדרך הזאת מביא אותנו ל־$P$, ולכן קוראים לו $t$:
 
 $$
 \begin{aligned}\overrightarrow{AP}&=t\left(\underline{u}+\tfrac12\underline{v}\right)\\ &=t\underline{u}+\tfrac t2\underline{v}\end{aligned}
 $$
 
-**דרך שנייה, דרך $B$ ואז על $BD$.** גם כאן ההתקדמות לא ידועה, ואין סיבה שתהיה זהה, ולכן אות אחרת, $s$:
+**דרך שנייה, דרך $B$ ואז על $BD$.** מ־$B$ ל־$D$ הולכים $\underline{v}-\underline{u}$. גם כאן ההתקדמות לא ידועה, ואין סיבה שתהיה זהה, ולכן אות אחרת, $s$:
 
 $$
 \begin{aligned}\overrightarrow{AP}&=\underline{u}+s\left(\underline{v}-\underline{u}\right)\\ &=(1-s)\underline{u}+s\underline{v}\end{aligned}
 $$
 
-שתי הדרכים מגיעות לאותה נקודה. לכן כמות ה־$\underline{u}$ חייבת להיות זהה, וגם כמות ה־$\underline{v}$: $t=1-s$ ו־$\frac t2=s$. מכאן $t=\frac23$. כלומר $AP$ הוא שני שלישים מ־$AE$.
+שתי הדרכים מגיעות לאותה נקודה. לכן כמות ה־$\underline{u}$ חייבת להיות זהה, וגם כמות ה־$\underline{v}$: $t=1-s$ ו־$\frac t2=s$. מציבים את השנייה בראשונה: $t=1-\frac t2$, ומכאן $t=\frac23$. כלומר $AP$ הוא שני שלישים מ־$AE$.
 
 ## למה מותר להשוות מקדמים
 
@@ -95,6 +97,8 @@ $\underline{u},\underline{v}$ אינם מקבילים, ולכן משווים: $1
 
 <Reveal>
 
+נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$. $M$ אמצע $BC$ ו־$N$ אמצע $AC$, ו־$P$ נקודת החיתוך. על $AM$ ועל $BN$:
+
 $\overrightarrow{AP}=\frac t2(\underline{u}+\underline{v})$ וגם $\overrightarrow{AP}=\underline{u}+s\left(\frac12\underline{v}-\underline{u}\right)$. לכן $\frac t2=1-s$ ו־$\frac t2=\frac s2$. מכאן $s=t=\frac23$, ולכן $AP:PM=2:1$ וגם $BP:PN=2:1$.
 
 </Reveal>
@@ -102,6 +106,6 @@ $\overrightarrow{AP}=\frac t2(\underline{u}+\underline{v})$ וגם $\overrightar
 
 <Mistake title="אותו פרמטר לשני הקטעים">
 
-$t$ מודד התקדמות על $AE$, ו־$s$ מודד התקדמות על $BD$. אין סיבה שיהיו שווים. אם כתבתם $t$ פעמיים, תקבלו מערכת שגויה.
+$t$ מודד התקדמות על $AE$, ו־$s$ מודד התקדמות על $BD$. אין סיבה שיהיו שווים. מי שכותב $t$ בשניהם מוסיף בלי לשים לב נתון שלא היה בשאלה. בדוגמת הפתיחה זה היה נותן $t=1-t$ וגם $\frac t2=t$, ואין $t$ שמקיים את שתיהן. מערכת בלי פתרון היא סימן לבדוק את האותיות.
 
 </Mistake>
