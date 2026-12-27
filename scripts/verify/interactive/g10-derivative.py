@@ -54,5 +54,11 @@ f = x**2 - 4*x; allq([f.subs(x, v) for v in (0, 2, 4, 5)], [0, -4, 0, 5]); f = x
 f = x**3 - 3*x; assert [roots(f, v) for v in (100, 2, -2, Q(1, 2), 3)] == [1, 2, 2, 3, 1]; f = x**3 - 27*x; assert [roots(f, v) for v in (60, 54, 0, -54, -60)] == [1, 2, 3, 2, 1]; assert roots(x**2 + 6*x, -9) == 1; f = 8*x**2 - x**4; assert [roots(f, v) for v in (0, 16, 8, -3)] == [3, 2, 4, 2]
 # --- 04/06
 f = x**3 - 12*x; g = expand(f.subs(x, x - 1) + 4); ext(g, -1, 'max'); ext(g, 3, 'min'); allq([g.subs(x, -1), g.subs(x, 3)], [20, -12]); assert zeros(d(x**3 + a*x**2, 4), a) == [-6]; ext(x**3 - 6*x**2, 4, 'min'); f = x**2 - 6*x + 5; assert zeros(f) == [1, 5]; eq(f.subs(x, 3), -4)
+# --- 05/01
+f = x**3/3 + x**2 - 3*x; allq([d(f, v) for v in (-3, -1, 1)], [0, -4, 0]); ext(f, -3, 'max'); ext(f, 1, 'min'); assert zeros(d(d(f))) == [-1]; eq(d(x - x**2/2), 1 - x); eq(d(x + x**2/2), x + 1); eq(d(x - x**3/3), 1 - x**2); ext(x - x**3/3, 1, 'max')
+# --- 05/02
+g = (x + 3)*(1 - x); allq([g.subs(x, v) for v in (-3, 0, 1, -1)], [0, 3, 0, 4]); assert zeros(d(g)) == [-1]; f = -x**3/3 - x**2 + 3*x; eq(d(f), g); ext(f, -3, 'min'); ext(f, 1, 'max')
+# --- 05/03
+f = 6*x - x**2 - 1; allq([d(f, 2), f.subs(x, 2), d(f, 4), d(f, 5)], [2, 7, -2, -4]); assert zeros(d(f) - 4) == [1]; eq(tan(f, 2), 2*x + 3); ext(f, 3, 'max'); assert f.subs(x, 3) > 7; g = expand(f.subs(x, x + 4) - 1); ext(g, -1, 'max'); eq(d(g, -1), 0)
 #NEXT
 print('guided lessons of g10-derivative: all numbers agree')

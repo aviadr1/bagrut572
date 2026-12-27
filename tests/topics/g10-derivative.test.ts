@@ -7,6 +7,7 @@ import * as t1 from '../../src/components/ideas/g10-derivative/01-rate-of-change
 import * as t2 from '../../src/components/ideas/g10-derivative/02-rules.story';
 import * as t3 from '../../src/components/ideas/g10-derivative/03-tangent.story';
 import * as t4 from '../../src/components/ideas/g10-derivative/04-investigation.story';
+import * as t5 from '../../src/components/ideas/g10-derivative/05-derivative-graph.story';
 import { checkReplies } from '../ideas-story';
 
 /** Checks of this topic only. The general rules (links, formulas, quizzes) are already tested for every topic. */
@@ -48,5 +49,11 @@ describe('ideas of g10-derivative', () => {
     for (const k of [10, 31, 33, 36, 38, 63, 65]) expect(count(k), String(k)).toBe(t4.shores(k));
     expect(t4.LEVELS.map(t4.shores)).toEqual([3, 3, 1]); expect([20, 35, 50, 66].map(t4.islands)).toEqual([1, 2, 1, 0]);
     checkReplies({ fog: allReplies(['yes', 'no', 'unknown'], t4.fogReply), sea: allReplies(['always', 'heights', 'end'], t4.seaReply) });
+  });
+  it('lesson 5', () => {
+    for (const t of [0.3, 2, 3.7, 4.6]) { expect((t5.way(t + 1e-5) - t5.way(t - 1e-5)) / 2e-5).toBeCloseTo(t5.speed(t), 5); expect(t5.second(t, 2.5) - t5.way(t)).toBeCloseTo(2.5, 9); }
+    const clock = Array.from({ length: 21 }, (_, i) => i / 4);
+    expect(clock.reduce((a, b) => (t5.way(b) > t5.way(a) ? b : a))).toBe(4); expect(clock.reduce((a, b) => (t5.speed(b) > t5.speed(a) ? b : a))).toBe(2); expect(clock.at(-1)).toBe(t5.END);
+    checkReplies({ far: allReplies(['two', 'four', 'five'], t5.farReply), pair: allReplies(['same', 'gap', 'grows'], t5.pairReply) });
   });
 });
