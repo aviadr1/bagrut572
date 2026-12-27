@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+export const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 export const reducedMotion = (): boolean => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

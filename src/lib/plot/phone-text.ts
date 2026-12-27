@@ -4,8 +4,8 @@
  */
 export type XY = [number, number];
 export type Anchor = 'start' | 'middle' | 'end';
-export interface Spot { x: number; y: number; anchor: Anchor; /** how much worse than the first choice */ cost?: number }
-export interface Item<T = unknown> { text: string; size: number; spots: Spot[]; /** left out when it would cover something */ optional?: boolean; data?: T }
+export interface Spot { x: number; y: number; anchor: Anchor; /** how much worse than the first choice */ cost?: number; /** better with this much more room around it, so that it can stay when things move */ roomy?: number }
+export interface Item<T = unknown> { text: string; size: number; spots: Spot[]; /** left out when it would cover something */ optional?: boolean | /** left out from this cost on; true is 60, a covered curve or point */ number; /** keep this much clear below the line, times the size: for a subscript */ drop?: number; /** measured width, when there is one */ width?: number; data?: T }
 export interface Placed<T = unknown> { text: string; x: number; y: number; anchor: Anchor; /** the box to clear, when an axis runs behind the text */ back?: { x: number; y: number; width: number; height: number }; data?: T }
 export interface Scene { width: number; height: number; /** never covered */ curves: XY[][]; dots: XY[]; /** better not covered: axes, dashed lines */ lines: XY[][] }
 interface Box { l: number; r: number; t: number; b: number }
@@ -15,8 +15,8 @@ export const PHONE_TEXT = 22.5;
 
 const NARROW = /[.,|'’il:]/, WIDE = /[−+=×w-]/, SMALL = /[⁻⁰¹²³⁴-⁹ᵗˣⁿ₀-₉]/;
 export const textWidth = (s: string, size: number) => size * [...s].reduce((n, c) => n + (NARROW.test(c) ? 0.29 : /[()\s]/.test(c) ? 0.38 : SMALL.test(c) ? 0.42 : c === '-' || !WIDE.test(c) ? 0.54 : 0.78), 0);
-const boxOf = (text: string, size: number, s: Spot): Box => {
-  const w = textWidth(text, size), l = s.anchor === 'start' ? s.x : s.anchor === 'end' ? s.x - w : s.x - w / 2;
+const boxOf = (text: string, size: number, s: Spot, w = textWidth(text, size)): Box => {
+  const l = s.anchor === 'start' ? s.x : s.anchor === 'end' ? s.x - w : s.x - w / 2;
   return { l, r: l + w, t: s.y - size * 0.72, b: s.y + size * (/[()|,'gjpqy]/.test(text) ? 0.24 : 0.04) };
 };
 const grow = (b: Box, dx: number, dy = dx): Box => ({ l: b.l - dx, r: b.r + dx, t: b.t - dy, b: b.b + dy });
@@ -35,17 +35,18 @@ export function placeText<T>(scene: Scene, items: Item<T>[]): Placed<T>[] {
   for (const it of items) {
     let best: { spot: Spot; box: Box; cost: number } | undefined;
     for (const spot of it.spots) {
-      const box = boxOf(it.text, it.size, spot), near = grow(box, 2.5), apart = grow(box, it.size * 0.22, 1);
+      const box = boxOf(it.text, it.size, spot, it.width), near = grow(box, 2.5), apart = grow(it.drop ? { ...box, b: Math.max(box.b, spot.y + it.drop * it.size) } : box, it.size * 0.22, 1);
       let cost = spot.cost ?? 0;
       if (box.l < 2 || box.r > scene.width - 2 || box.t < 2 || box.b > scene.height - 2) cost += 1000;
       for (const o of taken) if (apart.l < o.r && apart.r > o.l && apart.t < o.b && apart.b > o.t) cost += 500;
+      if (spot.roomy) { const wide = grow(apart, spot.roomy); for (const o of taken) if (wide.l < o.r && wide.r > o.l && wide.t < o.b && wide.b > o.t) cost += 25; }
       for (const c of curves) { const n = c.filter((q) => has(near, q)).length; if (n) cost += 60 + 2 * n; }
       for (const d of scene.dots) if (has(grow(box, 5), d)) cost += 60;
       for (const c of lines) if (c.some((q) => has(grow(box, 2), q))) cost += 34;
       if (!best || cost < best.cost) best = { spot, box, cost };
     }
-    if (!best || (it.optional && best.cost >= 60)) continue;
-    taken.push(best.box);
+    if (!best || (it.optional && best.cost >= (it.optional === true ? 60 : it.optional))) continue;
+    taken.push(it.drop ? { ...best.box, b: Math.max(best.box.b, best.spot.y + it.drop * it.size) } : best.box);
     const r = (v: number) => Math.round(v * 10) / 10;
     const { box } = best, crossed = lines.some((c) => c.some((q) => has(box, q)));
     const back = crossed ? { x: r(box.l), y: r(box.t), width: r(box.r - box.l), height: r(box.b - box.t) } : undefined;

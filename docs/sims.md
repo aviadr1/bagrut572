@@ -80,3 +80,7 @@ Others, with the generic props:
 ## Changing a simulation
 
 Shared code is in `src/lib/plot`: `math.ts` and `functions.ts` (pure, tested), `Plot.tsx` (axes, marks, draggable `Handle`), `Scene.tsx` (rotatable 3D), `ui.tsx` (frame, sliders, challenges). Gallery text is in `src/lib/plot/registry.ts`. To check in a real browser: build, serve on port 4602, then `uv run --with playwright python scripts/verify/sims.py --shots`.
+
+## Text inside a plot
+`src/lib/plot/labels.ts` keeps labels apart after every change: labels of handles first, then other labels, names of axes, axis numbers. What has no free place is left out until it has one. `dx`, `dy` and `anchor` of a `Label` are the preferred place, not a fixed one.
+Check after a build: `uv run --with playwright python scripts/verify/sim_fit.py` (cut formulas, overlapping text, labels that jump while a point is dragged).

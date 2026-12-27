@@ -1,6 +1,7 @@
-import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
+import { Children, createContext, isValidElement, useContext, useEffect, useRef, type ReactNode } from 'react';
 import { clamp, type P, p } from './math';
-import { useWidth } from './hooks';
+import { useIso, useWidth } from './hooks';
+import { settle, settleOnRelease, settlePlot, type LabelIn } from './labels';
 import { useEmbed } from './embed';
 
 export const C = {
@@ -42,10 +43,15 @@ export function Plot({ x, y, aspect = 1, xName = 'x', yName = 'y', label, axes =
   const sx = xStep(x[1] - x[0], w, xName); const sy = y ? niceStep(yr[1] - yr[0], h / 38) : sx;
   const ax = clamp(X(0), 0, w); const ay = clamp(Y(0), 0, h);
   const tx = ticks(x[0], x[1], sx); const ty = ticks(yr[0], yr[1], sy);
+  const svg = useRef<SVGSVGElement>(null); const again = () => { if (svg.current) settlePlot(svg.current, w, h); }; const latest = useRef(again); useIso(() => { latest.current = again; again(); }); useEffect(() => settleOnRelease(() => latest.current()), []);
+  // Each axis name has a second place, on the other side of its axis.
+  const nx = { x: w - 5, y: px(ay > 24 ? ay - 7 : ay + 28), y2: px(ay > 24 ? Math.min(ay + 16, h - 5) : ay + 16) }; const right = ax > w - 40; const ny = { x: px(right ? ax - 8 : ax + 8), x2: px(right ? ax + 8 : ax - 8), anchor: right ? 'end' : 'start', anchor2: right ? 'start' : 'end' } as const;
+  // A drawing that never starts a script (figures of exercises) has only this first markup, so what is known already is used here.
+  const first = settle({ width: w, height: h, handles: [], ticks: [], labels: labelsIn(children, ctx), names: [{ text: xName, size: 14, spots: [{ x: nx.x, y: nx.y, anchor: 'end' }, { x: nx.x, y: nx.y2, anchor: 'end' }] }, { text: yName, size: 14, spots: [{ x: ny.x, y: 15, anchor: ny.anchor }, { x: ny.x2, y: 15, anchor: ny.anchor2 }] }] }).names;
   const lowLabels = ay > h - 18; const leftLabels = ax < 26;
   return (
     <div ref={ref} className={`sim-plot ${className}`} dir="ltr">
-      <svg viewBox={`0 0 ${w} ${h}`} width="100%" role="group" aria-label={label} style={{ aspectRatio: `${w} / ${h}` }}>
+      <svg ref={svg} viewBox={`0 0 ${w} ${h}`} width="100%" role="group" aria-label={label} style={{ aspectRatio: `${w} / ${h}` }}>
         {grid && <g stroke={C.grid} strokeWidth="1" aria-hidden="true">
           {tx.map((i) => <line key={`x${i}`} x1={px(X(i * sx))} x2={px(X(i * sx))} y1="0" y2={h} />)}
           {ty.map((i) => <line key={`y${i}`} y1={px(Y(i * sy))} y2={px(Y(i * sy))} x1="0" x2={w} />)}
@@ -58,8 +64,8 @@ export function Plot({ x, y, aspect = 1, xName = 'x', yName = 'y', label, axes =
             {ty.map((i) => { const v = px(Y(i * sy)); return i === 0 || v < 24 || v > h - 8 ? null : <text key={i} x={px(leftLabels ? ax + 5 : ax - 5)} y={px(v + 4)} textAnchor={leftLabels ? 'start' : 'end'}>{tickText(i, sy)}</text>; })}
           </g>
           <g className="sim-axis-name">
-            <text x={w - 5} y={px(ay > 24 ? ay - 7 : ay + 28)} textAnchor="end">{xName}</text>
-            <text x={px(ax > w - 40 ? ax - 8 : ax + 8)} y="15" textAnchor={ax > w - 40 ? 'end' : 'start'}>{yName}</text>
+            <text x={nx.x} y={first[0]?.y ?? nx.y} textAnchor="end" data-x={nx.x} data-y={nx.y} data-anchor="end" data-x2={nx.x} data-y2={nx.y2}>{xName}</text>
+            <text x={first[1]?.x ?? ny.x} y="15" textAnchor={first[1]?.anchor ?? ny.anchor} data-x={ny.x} data-y="15" data-anchor={ny.anchor} data-x2={ny.x2} data-y2="15" data-anchor2={ny.anchor2}>{yName}</text>
           </g>
         </g>}
         <PlotCtx.Provider value={ctx}>{children}</PlotCtx.Provider>
@@ -141,14 +147,28 @@ export function richText(s: string): ReactNode[] {
   }
   return out;
 }
-export function Label({ at, text, dx = 9, dy = -9, fill = C.fg, anchor = 'start', size = 16 }: { at: P; text: string; dx?: number; dy?: number; fill?: string; anchor?: 'start' | 'middle' | 'end'; size?: number }) {
-  const { X, Y, w, h } = usePlot(); const x = X(at.x); const y = Y(at.y);
-  if (!(x > -30 && x < w + 30 && y > -30 && y < h + 30)) return null;
-  const he = /[\u0590-\u05FF]/.test(text);
+interface LabelProps { at: P; text: string; dx?: number; dy?: number; fill?: string; anchor?: 'start' | 'middle' | 'end'; size?: number }
+/** Where the author's dx, dy and anchor put a label; null when its point is outside. */
+function homeOf({ at, text, dx = 9, dy = -9, anchor = 'start' }: LabelProps, { X, Y, w, h }: Pick<Ctx, 'X' | 'Y' | 'w' | 'h'>) {
+  const x = X(at.x); const y = Y(at.y); if (!(x > -30 && x < w + 30 && y > -30 && y < h + 30)) return null;
   let lx = x + dx; let an = anchor;
   if (an === 'start' && lx > w - 10 - text.length * 5) { lx = Math.min(x - Math.abs(dx), w - 4); an = 'end'; }
   else if (an === 'end' && lx < 10 + text.length * 5) { lx = Math.max(x + Math.abs(dx), 4); an = 'start'; }
-  return <text className={he ? 'sim-label sim-label-he' : 'sim-label'} x={px(lx)} y={px(clamp(y + dy, 14, h - 6))} style={{ fill }} textAnchor={an} fontSize={Math.max(15, size)} direction="ltr">{he ? text : richText(text)}</text>;
+  return { x: px(lx), y: px(clamp(y + dy, 14, h - 6)), anchor: an, at: [px(x), px(y)] as [number, number] };
+}
+const sizeOf = (size = 16) => Math.max(15, size);
+/** Labels written directly among the children of a Plot. */
+function labelsIn(children: ReactNode, c: Ctx): LabelIn[] {
+  return Children.toArray(children).flatMap((k): LabelIn[] => {
+    if (!isValidElement<{ children?: ReactNode }>(k)) return [];
+    if (k.type !== Label) return labelsIn(k.props.children, c);
+    const q = k.props as LabelProps; const o = homeOf(q, c); return o ? [{ text: q.text.replace(/[_^{}]/g, ''), size: sizeOf(q.size), sub: q.text.includes('_'), home: o, at: o.at }] : [];
+  });
+}
+export function Label(props: LabelProps) {
+  const { text, fill = C.fg, size } = props; const o = homeOf(props, usePlot()); if (!o) return null;
+  const he = /[\u0590-\u05FF]/.test(text);
+  return <text className={he ? 'sim-label sim-label-he' : 'sim-label'} x={o.x} y={o.y} data-x={o.x} data-y={o.y} data-anchor={o.anchor} data-px={o.at[0]} data-py={o.at[1]} style={{ fill }} textAnchor={o.anchor} fontSize={sizeOf(size)} direction="ltr">{he ? text : richText(text)}</text>;
 }
 
 export interface HandleProps {
