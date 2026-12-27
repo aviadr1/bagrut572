@@ -5,6 +5,6 @@ const topic: Topic = {
   title: 'הסתברות',
   blurb: 'כמה סביר שזה יקרה: עצים, טבלאות והסתברות מותנית.',
   ready: false,
-  lessons: [],
+  lessons: ['g10-probability/01-events'],
 };
 export default topic;

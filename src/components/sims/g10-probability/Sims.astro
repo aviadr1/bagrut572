@@ -1,5 +1,13 @@
 ---
 /** The simulations of this topic, by name. For each one: an import, and a line {name === 'X' && <X client:visible />}. */
+import BoxDraw from './BoxDraw';
+import GroupLens from './GroupLens';
+import RollLab from './RollLab';
+import TreeFlow from './TreeFlow';
 interface Props { name: string }
 const { name } = Astro.props;
 ---
+{name === 'RollLab' && <RollLab client:visible />}
+{name === 'GroupLens' && <GroupLens client:visible />}
+{name === 'BoxDraw' && <BoxDraw client:visible />}
+{name === 'TreeFlow' && <TreeFlow client:visible />}
