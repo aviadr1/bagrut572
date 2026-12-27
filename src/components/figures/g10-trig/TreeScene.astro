@@ -1,0 +1,29 @@
+---
+/** The tree of the ratios lesson, 8 px to a metre: eyes 1.6 m above the ground and 20 m from the trunk, the top at 50 degrees, so 23.8 + 1.6 m high; the house is 22 m away on the other side. */
+import Scene from '../Scene.astro';
+import Person from '../Person.astro';
+interface Props { step: 'scene' | 'climb' | 'far' | 'angle' | 'result'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'עץ אקליפטוס גבוה. מימינו בית במרחק 22 מטרים, ומשמאלו אדם קטן. ליד העץ סימן שאלה',
+  climb: 'אותו עץ. אדם עם סרט מדידה הגיע רק עד שני שלישים מהגובה, מתחת לענפים הדקים',
+  far: 'אותו עץ. האדם עומד במרחק 20 מטרים מהגזע',
+  result: 'אותו עץ. מגובה העיניים עד הצמרת 23.8 מטרים, ומהקרקע עד העיניים 1.6',
+  angle: 'אותו עץ. מהעיניים של האדם יוצא קו אופקי של 20 מטרים אל הגזע, וקו מבט בזווית 50 מעלות אל הצמרת',
+}[step];
+const r = Math.PI * 50 / 180, eye = 217.2;
+---
+<Scene box="2 8 398 252" {alt} {caption}>
+  <path class="ground" d="M6 230H394" />
+  <path class="board" d="M175 230L179 60H181L185 230Z" /><path class="line" d="M180 150L150 118M180 132L212 100M180 100L160 74M180 84L198 62" />
+  <g class="leaf"><ellipse cx="146" cy="112" rx="26" ry="17" /><ellipse cx="216" cy="96" rx="27" ry="18" /><ellipse cx="156" cy="70" rx="22" ry="17" /><ellipse cx="202" cy="58" rx="20" ry="16" /><ellipse cx="180" cy="42" rx="13" ry="15" /></g>
+  <rect class="wall" x="356" y="198" width="36" height="32" /><path class="roof" d="M351 198L374 180L397 198Z" /><rect class="hole" x="368" y="212" width="11" height="18" />
+  {(step === 'scene' || step === 'climb') && <g><path class="line" d="M190 240H354M190 236v8M354 236v8" /><text x="272" y="256">22</text></g>}
+  {step === 'scene' && <g><Person x={20} y={230} h={15} /><path class="ask" d="M100 28V228" /><text x="82" y="136" class="big">?</text></g>}
+  {step === 'climb' && <g><Person x={189} y={122} h={17} arms={[[-7, -12], [-6, -7]]} /><path class="tape" d="M191 122V229" /><text x="276" y="140" class="he">מכאן הענפים דקים</text><path class="line" d="M214 134L198 124" /></g>}
+  {step === 'far' && <g><Person x={20} y={230} h={15} /><path class="way dash" d={`M20 ${eye}H180`} /><text x="100" y="208">20</text></g>}
+  {step === 'result' && <g><Person x={20} y={230} h={15} /><path class="way dash" d={`M20 ${eye}H266`} /><path class="key" d={`M256 26.8V${eye}`} /><path class="tape" d={`M256 ${eye}V230`} /><path class="ask" d="M184 26.8H264" /><text x="284" y="130" class="m">23.8</text><text x="276" y="250" class="t">1.6</text></g>}
+  {step === 'angle' && <g><Person x={20} y={230} h={15} /><path class="way dash" d={`M20 ${eye}H180`} /><path class="key" d={`M20 ${eye}L180 26.8`} /><path class="way" d={`M180 26.8V${eye}`} />
+    <path class="line" d={`M58 ${eye}A38 38 0 0 0 ${20 + 38 * Math.cos(r)} ${eye - 38 * Math.sin(r)}M170 ${eye}v-10h10`} />
+    <text x="75" y="203">50°</text><text x="118" y="210">20</text><text x="196" y="170" class="big">?</text></g>}
+</Scene>
