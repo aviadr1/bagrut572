@@ -99,4 +99,48 @@ A, B, C, D = P(0, 5), P(6, 0), P(0, -11), P(-6, 0); K, L, M, N = mids(A, B, C, D
 h = sqrt(100 - 36); A, B, C, D, M, N = trap(10, 22, h, 6); assert near(d(A, D), 10) and near(d(B, C), 10); c.num('245', d(M, N), h, area(M, N, C, D) - area(A, B, N, M))
 c.choice('q241', 0, [False, True, False]); c.num('q242', 6.5); c.choice('q243', 0, [False, True, False]); c.num('q244', 28/4)
 
+# ---------- 03 similarity
+def shape(*q): s = sorted(d(q[i], q[j]) for i, j in ((0, 1), (1, 2), (0, 2))); return [k / s[0] for k in s]
+def similar(p, q): return all(near(a, b) for a, b in zip(shape(*p), shape(*q)))
+def ordered(p, q): return near(d(p[0], p[1])/d(q[0], q[1]), d(p[1], p[2])/d(q[1], q[2])) and near(d(p[0], p[1])/d(q[0], q[1]), d(p[0], p[2])/d(q[0], q[2]))
+def ratios(a, b): a, b = sorted(a), sorted(b); return all(near(q/p, b[0]/a[0]) for p, q in zip(a, b))
+A, B, C = by_angles(48, 57); K, L, M = 2.3*A, 2.3*B, 2.3*C; e = lambda p, q: d(p, q)
+c.choice('311', 0, [near(e(A,B)/e(K,L), e(B,C)/u) and near(e(A,B)/e(K,L), e(A,C)/w) for u, w in ((e(L,M), e(K,M)), (e(K,M), e(L,M)))] + [near(e(A,B)/e(L,M), e(B,C)/e(K,L))]); c.num('311', None, 180 - 48 - 75)
+c.num('312', 6*10/4, 7*10/4); c.num('313', 20*3/5, 9*5/3)
+s = solve([12*x - 8*21, 8*y - 12*12], [x, y]); c.num('314', s[x], s[y]); assert not ratios((8, 12, 17), (12, 16, 21)); c.choice('314', 2, [False, True, False])
+c.choice('q311', 0, [False, True, False]); c.num('q312', 7*15/5); c.num('q313', 18*2/3); c.choice('q314', 0, [ratios((4, 6, 7), t) for t in ((6, 8, 9), (8, 12, 14), (10, 15, 17))])
+c.num('321', 60); T1 = dict(A=50, B=60, C=70); T2 = dict(D=70, E=50, F=60); c.choice('321', 1, [all(T1[p] == T2[q] for p, q in zip('ABC', w)) for w in ('DEF', 'EFD', 'FED')])
+A, B, C = P(4.6, 7), P(0, 0), P(15, 0); D, E = A + (B - A)*.4, A + (C - A)*.4; c.choice('322', 0, [near(ang(A, D, E), ang(A, B, C)), near(d(D, E), 7.5), near(ang(A, D, E), ang(A, C, B))]); c.num('322', None, d(D, E))
+A, B, D = P(0, 0), P(10, 0), P(2, 0); C = P(2, sqrt(5**2 - 3**2)); assert near(ang(A, C, B), 90); c.open('323', 0, ordered((A, C, D), (C, B, D))); c.num('323', None, d(C, D), d(A, C))
+def ft(p, a, b): u = b - a; return a + u * ((p - a) @ u) / (u @ u)
+r = []
+for A, B, C in ((P(3, 6), P(12, 0), P(0, 0)), (P(5, 8), P(9, 0), P(0, 0))): D, E = ft(A, B, C), ft(B, A, C); r.append(near(d(C, D)*d(C, B), d(C, E)*d(C, A)))
+c.open('324', 0, *r); g = degrees(np.arccos(4/12)); C, B, A = P(0, 0), P(12, 0), polar(9, g); assert near(d(C, ft(B, A, C)), 4); c.num('324', None, d(C, ft(A, B, C)))
+T1 = dict(A=1, B=2, C=3); T2 = dict(F=1, D=2, E=3); c.choice('q321', 0, [all(T1[p] == T2[q] for p, q in zip('ABC', w)) for w in ('DEF', 'FDE', 'FED')]); c.choice('q322', 0, [{35, 55} == {55, 35}, False, False]); c.num('q323', 4*20/5)
+A, B = P(0, 0), P(6, 0); Q = P(3, sqrt(7)); assert near(d(A, Q), 4); D = A + (Q - A)*14/4; C = meet(B, Q, D, D + P(1, 0)); c.num('q324', d(C, D))
+c.choice('331', 0, [ratios((6, 8, 12), (18, 9, 12)), False, False]); c.choice('331', 1, [ratios((4, 6, 8), (6, 9, 10)), not ratios((4, 6, 8), (6, 9, 10)), False])
+A, B, C = tri(15, 10, 12); D, E = B*4/15, C*.6; c.choice('332', 0, [ordered((A, D, E), (A, B, C)), ordered((A, D, E), (A, C, B)), False]); c.num('332', None, d(D, E))
+Q, B, A = tri(7, 6, 8); C, D = -1.5*A, -1.5*B; c.open('333', 0, near(d(A, Q), 6), near(d(D, Q), 10.5), par(A, B, C, D)); c.num('333', None, d(C, D))
+A, B, C = tri(12, 9, 10); D = B/2; hits = []
+for t in np.arange(0.05, 9.0001, .05):
+    if similar((A, D, C*t/9), (A, B, C)): hits.append(round(t, 2))
+assert hits == [4.5, 8.0]; c.num('334', *hits); E = C*8/9; c.choice('334', 2, [par(D, E, B, C), near(ang(A, D, E), ang(A, C, B)), near(d(D, E), 5)])
+c.choice('q331', 0, [False, True, False]); assert [t for t in np.arange(15, 27, .5) if ratios((4, 5, 6), (12, 15, t))] == [18]; c.num('q332', 18)
+c.choice('q333', 0, [False, True, False])   # two triangles with the same ratio and the same angle A, not similar
+A, B, C = P(0, 0), P(5, 0), polar(4.5, 40); h = d(B, C); C2 = polar(2*5*cos(radians(40)) - 4.5, 40); assert near(d(B, C2), h) and not similar((A, B, C), (A, B, C2))
+A, B, C = tri(10, 6, 8); c.num('q334', d(B*.3, C*5/6))
+c.num('341', 24*4/3); c.num('342', 5*18/12, 9*12/18); c.num('343', 15*(10 - 4)/10, solve(x/15 - (10 - x)/10)[0])
+t = solve(2*x + 5*x - 84)[0]; c.num('344', 2*t, R(2, 5)*(5*t - 15 - 25)); c.num('q341', 4*27/18); c.num('q342', 14); c.choice('q343', 0, [False, False, True, False]); c.num('q344', 16*9/12)
+c.num('351', 7*9, 8*25/4); c.num('352', 6*sqrt(36/16), 30/sqrt(36/16))
+A, B, C = P(1.8, 5), P(0, 0), P(20, 0); D, E = A + (B - A)*.6, A + (C - A)*.6; assert near(area(A, B, C), 50); c.num('353', area(A, D, E), area(D, E, C, B))
+A, B, C, D = P(3, 7), P(0, 0), P(10, 0), P(4, 0); assert near(area(A, B, D), 14); E = meet(D, D + A - B, A, C); c.num('354', area(A, D, C), area(C, D, E), area(A, D, E))
+c.num('q351', 16); c.choice('q352', 0, [near(k, sqrt(9/25)) for k in (9/25, 3/5, 81/625)]); c.num('q353', 7); c.num('q354', 20*1.5**2)
+A, C, B, D = P(0, 0), P(8, 0), P(8, 6), P(5, 0); E = ft(D, A, B); c.choice('361', 0, [ordered((A, D, E), (A, B, C)), par(D, E, B, C), False]); c.choice('361', 1, [False, True, False])
+def ct(a, b, h, s): A, B, C, D = P(s, h), P(s + a, h), P(b, 0), P(0, 0); return A, B, C, D, meet(A, C, B, D)
+A, B, C, D, Q = ct(8, 12, 10, 1.5); assert near(area(A, B, Q), 16); c.num('362', 15*d(A, Q)/d(A, C), area(C, D, Q), area(A, Q, D))
+A, B, D, Q = P(0, 8), P(12, 0), P(3, 0), P(0, 0); E = meet(A, B, D, D + P(0, 1)); c.num('363', d(D, E), area(Q, D, E, A))
+A, C, B, D = P(0, 0), P(16, 0), P(16, 12), P(5, 0); E = ft(D, A, B); c.open('364', 0, ordered((A, D, E), (A, B, C))); c.num('364', None, d(D, E), d(E, B), area(B, C, D, E))
+A, B, C, D = P(2, 8), P(14, 8), P(12, 0), P(0, 0); E = B + (C - B)/3; F = meet(A, E, B, D); assert near(area(B, E, F), 4); c.open('365', 0, ordered((B, E, F), (D, A, F))); c.num('365', None, 20*d(B, F)/d(B, D), area(A, B, F), area(A, B, C, D))
+c.choice('q361', 0, [True, False, False]); A, B, C, D, Q = ct(4, 6, 10, 1); assert near(area(A, B, Q), 8); c.num('q362', area(C, D, Q)); A, B, D = P(0, 6), P(8, 0), P(6, 0); c.num('q363', d(D, meet(A, B, D, D + P(0, 1)))); c.num('q364', sqrt(3*12))
+
 c.done()

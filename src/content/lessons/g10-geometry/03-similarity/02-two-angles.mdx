@@ -1,0 +1,78 @@
+---
+title: דמיון לפי ז.ז
+summary: שתי זוויות שוות מספיקות. מוצאים אותן בזווית משותפת, במקבילים ובגובה ליתר.
+minutes: 8
+level: 2
+technique: הוכחת דמיון בעזרת שני זוגות של זוויות שוות
+goals: [להוכיח דמיון לפי שתי זוויות, לכתוב מהדמיון פרופורציה עם האותיות בסדר הנכון]
+---
+import Theorem from '~/components/lesson/Theorem.astro';
+import Geo from '~/components/figures/g10-geometry/Geo.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+ציירו משולש שיש בו זוויות של $50^\circ$ ו־$60^\circ$. ביקשו מחבר לצייר גם הוא משולש כזה, בלי לומר לו אורכים. הציורים לא יהיו באותו גודל. האם תהיה להם אותה צורה?
+
+כן. הזווית השלישית חייבת להיות $70^\circ$ אצל שניכם, ואין דרך לשנות את הצורה בלי לשנות זווית.
+
+<Theorem title="דמיון לפי ז.ז">
+אם שתי זוויות של משולש אחד שוות לשתי זוויות של משולש אחר, המשולשים דומים.
+</Theorem>
+
+למה זה מספיק? הניחו את המשולש הקטן בתוך הגדול, כך שזווית שווה מונחת על זווית שווה. הזווית השנייה שווה גם היא, ולכן הצלע הפנימית מקבילה לצלע הגדולה. המשולש הקטן הוא פשוט הגדול, שנחתך במקביל לבסיס.
+
+זה המשפט השימושי ביותר בשיעור, כי זוויות שוות מתחבאות כמעט בכל ציור. שלושה מקומות שכדאי לחפש בהם: זווית משותפת, זוויות בין מקבילים וזוויות ישרות.
+
+## מקביל בתוך משולש
+
+<Geo name="nested" caption="$DE\parallel BC$. הזווית ליד $A$ שייכת לשני המשולשים." />
+
+$\sphericalangle A$ משותפת. $\sphericalangle ADE=\sphericalangle B$ זוויות מתאימות. לכן $\triangle ADE\sim\triangle ABC$. זה נכון לכל מקביל, בכל גובה. קטע אמצעים הוא המקרה המיוחד שבו $k=\frac12$.
+
+<Example title="אורך של מקביל">
+בציור $AD=8$, $DB=4$ ו־$BC=18$. חשבו את $DE$.
+
+$AD$ היא צלע של המשולש הקטן, והמתאימה לה בגדול היא $AB=8+4=12$. לכן $k=\frac8{12}=\frac23$, ו־$DE=\frac23\cdot18=12$.
+
+שימו לב ש־$DB$ לבדה לא מופיעה ביחס. היא לא צלע של אף אחד משני המשולשים.
+</Example>
+
+<Example title="שעון חול">
+$AB\parallel CD$, ו־$AD$ ו־$BC$ נחתכים ב־$O$. נתון $AO=6$, $OD=15$ ו־$CD=20$. חשבו את $AB$.
+
+<Geo name="hourglass" />
+
+<Reveal title="פתרון">
+$\sphericalangle A=\sphericalangle D$ ו־$\sphericalangle B=\sphericalangle C$, זוויות מתחלפות בין המקבילים. לכן $\triangle AOB\sim\triangle DOC$.
+
+הסדר חשוב: $A$ מתאימה ל־$D$, ולא ל־$C$ שמתחתיה. $\frac{AB}{DC}=\frac{AO}{DO}=\frac6{15}$, ולכן $AB=\frac25\cdot20=8$.
+</Reveal>
+</Example>
+
+## הגובה ליתר
+
+<Geo name="hyp-height" caption="$\sphericalangle C=90^\circ$ ו־$CD$ גובה." />
+
+נסמן $\sphericalangle A=\alpha$. אז $\sphericalangle B=90^\circ-\alpha$, ולכן $\sphericalangle BCD=\alpha$. קיבלנו שלושה משולשים עם אותן זוויות: הגדול ושני הקטנים.
+
+1. $\triangle ACD\sim\triangle CBD$.  
+   נימוק: זווית ישרה ב־$D$, ו־$\sphericalangle A=\sphericalangle BCD=\alpha$.
+2. $\frac{AD}{CD}=\frac{CD}{BD}$.  
+   נימוק: יחס בין צלעות מתאימות.
+3. $CD^2=AD\cdot BD$.  
+   נימוק: כפל בהצלבה.
+
+בציור $CD^2=4\cdot9=36$, ולכן $CD=6$. מצאנו גובה בלי לדעת אף צלע של המשולש.
+
+<Steps>
+1. סמנו בציור זוויות שוות באותה אות: משותפת, מקבילים, זווית ישרה, קודקודיות.
+2. מצאו שני משולשים עם שני זוגות שווים.
+3. כתבו את הדמיון כך שאותיות של זוויות שוות נמצאות באותו מקום.
+4. העתיקו את היחסים מהאותיות, לא מהציור.
+</Steps>
+
+<Mistake title="אותיות בסדר לא נכון">
+בגובה ליתר קל לכתוב $\triangle ACD\sim\triangle BCD$, כי כך הם נראים בציור. אבל $\sphericalangle A$ אינה שווה ל־$\sphericalangle B$. מהכתיבה הזו יוצא $\frac{CD}{CD}=1$, כאילו המשולשים חופפים. לפני שמציבים, בדקו שכל זוג אותיות באותו מקום הוא באמת זוג זוויות שוות.
+</Mistake>

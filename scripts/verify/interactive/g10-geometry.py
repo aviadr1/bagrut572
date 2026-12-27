@@ -73,3 +73,29 @@ def X4(p_, s_, t): return [P(-.35*p_, 0), polar(.45*s_, t), P(.65*p_, 0), polar(
 for p_, s_, t in [(7, 7, 70), (9, 6, 90), (8, 8, 90), (9, 5, 60)]:
     q = X4(p_, s_, t); K, L_, M, N = [(a + b)/2 for a, b in zip(q, q[1:] + q[:1])]; assert near(d(K, L_), p_/2) and near(d(L_, M), s_/2) and near(ang(K, L_, M), 90) == (t == 90)
 print('02-midsegment ok')
+
+# ---------- 03-similarity
+def kept(a, b): a, b = sorted(a), sorted(b); return all(near(q/p, b[0]/a[0]) for p, q in zip(a, b))
+# 01
+assert not kept((3, 4, 5), (5, 6, 7)) and kept((3, 4, 5), (6, 8, 10)) and 3*3 + 4*4 == 25 and 25 + 36 != 49
+assert [(a/2, b/2) for a in range(8, 15) for b in range(13, 19) if kept((4, 2, 3), (10, a/2, b/2))] == [(5, 7.5)] and near(20*6/8, 15) and near(20*8/6, 26.6667, 1e-3) and 1.5*14 == 21
+# 02: E at 6 is where the angles agree
+A, B, C = P(3, 7.4), P(0, 0), P(3 + sqrt(100 - 7.4**2), 0); D = A + (B - A)*.6
+def at(a, b, t): return a + (b - a)*t
+w = {e/2: ang(A, D, at(A, C, e/20)) - ang(A, B, C) for e in range(4, 19)}; assert [e for e, v in w.items() if near(v, 0, 1e-5)] == [6] and all((v < 0) == (e < 6) for e, v in w.items() if e != 6)
+assert near(12*15/9, 20) and 12*9/6 == 18 and near(12*9/15, 7.2) and 12*6/9 == 8
+X, Y, Z, W = P(1, 4), P(5, 4), P(-1, -2), P(8.5, -2); T = meet(X, W, Y, Z); assert near(d(X, T)*d(Z, T), d(W, T)*d(Y, T))
+A, B, D, C = P(0, 0), P(12.5, 0), P(4.5, 0), P(4.5, 6); assert near(ang(A, C, B), 90) and near(d(A, C)/d(A, B), d(A, D)/d(A, C)) and not near(d(A, C)/d(A, B), d(A, D)/d(B, C), .01)
+# 03
+assert 9/15 == 12/20 == 15/25 == 3/5 and 6/9 == 8/12
+Cx = (100 + 64 - 81)/20; A, B, C, D = P(0, 0), P(10, 0), P(Cx, sqrt(64 - Cx**2)), P(4, 0); r_ = [round(1 + .2*i, 1) for i in range(36)]
+assert [e for e in r_ if near(ang(A, D, at(A, C, e/8)), ang(A, C, B), 1e-5)] == [5] and [e for e in r_ if near(ang(A, D, at(A, C, e/8)), ang(A, B, C), 1e-5)] == [3.2]
+assert 5/20 == 7/28 == 1/4
+# 04
+assert 10/4 == 2.5 and 6*2.5 == 15 and 16*2.5 == 40 and 20/2.5 == 8 and [h/2 for h in range(2, 13) if near(14*(1 - h/14), 8)] == [3]
+t = solve(5*x - 3*x - 18)[0]; assert 3*t == 27 and 5*t == 45
+# 05
+assert [(b, h) for b in range(1, 5) for h in range(1, 5) if b*h == 4 and b == h] == [(2, 2)] and near(18*(4/3)**2, 32) and near(4*sqrt(75/12), 10) and near(4*75/12, 25) and 80/16 == 5
+# 06
+C, B, A, D, E = P(0, 0), P(8, 0), P(0, 6), P(3, 0), P(4.8, 2.4); assert near(ang(D, E, B), 90) and near(d(D, E), 3) and near(d(B, E), 4) and near(d(A, B), 10) and near(area(A, B, C), 24) and near(area(B, D, E), 6) and near(area(A, C, D, E), 18) and near(area(A, D, E), 9)
+print('03-similarity ok')
