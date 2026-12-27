@@ -144,15 +144,15 @@ const url = new URL(path, Astro.site);
       // where KaTeX starts a new .katex-base. A part that cannot break first shrinks, down to 80%, and then scrolls, with a faded edge.
       const parts = (k: Element) => [...k.querySelectorAll<HTMLElement>(':scope > .katex-html > .katex-base')];
       const widest = (k: Element) => Math.max(0, ...parts(k).map((b) => b.getBoundingClientRect().width));
-      /** A list such as "x=1, y=2" may also break after a comma or a wide space, outside brackets if possible. KaTeX keeps those in one part, so it is cut in two. */
-      const cutLists = (k: Element) => parts(k).forEach((b) => {
+      /** A list such as "x=1, y=2" may also break after a comma or a wide space, inside brackets only if it must. KaTeX keeps those in one part, so it is cut in two. */
+      const cutLists = (k: Element, inside = false) => parts(k).forEach((b) => {
         const all = [...b.children] as HTMLElement[]; let depth = 0;
         const stops = all.map((c, i) => { if (c.matches('.mopen')) depth++; if (c.matches('.mclose')) depth--; return i < all.length - 1 && (c.matches('.mpunct') || parseFloat(c.style.marginRight) >= 0.9 && c.matches('.mspace')) ? depth : -1; });
-        const stop = stops.includes(0) ? stops.indexOf(0) : stops.findIndex((d) => d > 0);
+        const stop = stops.includes(0) || !inside ? stops.indexOf(0) : stops.findIndex((d) => d > 0);
         if (stop < 0) return;
         const rest = b.cloneNode(false) as HTMLElement, strut = b.querySelector(':scope > .katex-strut'), after = [...b.children].slice(stop + 1);
         if (strut) rest.append(strut.cloneNode(true));
-        rest.append(...after); b.after(rest); cutLists(k);
+        rest.append(...after); b.after(rest); cutLists(k, inside);
       });
       const partOf = (b: HTMLElement, open: number): MathPart => {
         const kids = [...b.children], last = kids.filter((c) => !c.matches('.mspace')).at(-1), wide = parseFloat((kids.at(-1) as HTMLElement | undefined)?.style.marginRight ?? '') >= 0.9;
@@ -186,7 +186,8 @@ const url = new URL(path, Astro.site);
           g.classList.add('is-broken'); wide.add(k);
         });
         wide.forEach((k) => k.classList.add('math-wide'));
-        wide.forEach((k) => { if (widest(k) > k.clientWidth + 1) cutLists(k); });
+        wide.forEach((k) => cutLists(k));
+        wide.forEach((k) => { if (widest(k) > k.clientWidth + 1) cutLists(k, true); });
         long.forEach((g) => { const k = g.querySelector<HTMLElement>(':scope > .katex'); if (k && widest(k) > k.clientWidth + 1) { g.classList.remove('is-broken'); g.classList.add('is-loose'); } });
         wide.forEach((k) => {
           const ratio = k.clientWidth / widest(k); if (!(ratio < 1)) return;
