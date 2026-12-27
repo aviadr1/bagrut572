@@ -19,7 +19,7 @@ import Plot from '~/components/figures/Plot.astro';
 
 ניקח את המעגל $x^2+y^2=25$ ונלחץ אותו מלמעלה ומלמטה, כך שהגובה של כל נקודה מוכפל ב־$\frac35$:
 
-<Plot x={[-6.5,6.5]} y={[-5.8,5.8]} width={330} curves={[{x:t=>5*Math.cos(t),y:t=>5*Math.sin(t),t:[0,2*Math.PI],color:5,dash:true},{x:t=>5*Math.cos(t),y:t=>3*Math.sin(t),t:[0,2*Math.PI],color:1}]} segments={[{from:[3,4],to:[3,2.4],color:2},{from:[-3,4],to:[-3,2.4],color:2},{from:[0,5],to:[0,3],color:2}]} dots={[{at:[0,5],label:'(0,5)',dx:26},{at:[0,3],label:'(0,3)',dx:24,dy:18},{at:[3,4]},{at:[3,2.4]},{at:[-3,4]},{at:[-3,2.4]}]} alt="מעגל, והעקומה שמתקבלת כשמכפילים את הגובה של כל נקודה בשלוש חמישיות" caption="המעגל מקווקו. כל נקודה ירדה ישר למטה, אל שלוש חמישיות מהגובה שלה." />
+<Plot x={[-6.5,6.5]} y={[-5.8,5.8]} width={330} curves={[{x:t=>5*Math.cos(t),y:t=>5*Math.sin(t),t:[0,2*Math.PI],color:5,dash:true},{x:t=>5*Math.cos(t),y:t=>3*Math.sin(t),t:[0,2*Math.PI],color:1}]} segments={[{from:[3,4],to:[3,2.4],color:2},{from:[-3,4],to:[-3,2.4],color:2},{from:[0,5],to:[0,3],color:2}]} dots={[{at:[0,5],label:'(0,5)',dx:-26},{at:[0,3],label:'(0,3)',dx:24,dy:18},{at:[3,4]},{at:[3,2.4]},{at:[-3,4]},{at:[-3,2.4]}]} alt="מעגל, והעקומה שמתקבלת כשמכפילים את הגובה של כל נקודה בשלוש חמישיות" caption="המעגל מקווקו. כל נקודה ירדה ישר למטה, אל שלוש חמישיות מהגובה שלה." />
 
 מה המשוואה החדשה?
 
