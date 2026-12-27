@@ -132,6 +132,93 @@ A, B, D = bisect(6); num(805, None, None, area(A, B, D))
 A, B = (0, 0), (12, 0); K = ray(A, sqrt(144 - 16), degrees(asin(1 / 3))); ok("0806 right", near(ang(A, K, B), 90)); num(806, dist(B, K), dist(A, K), K[1])
 choice(851, 0, 0, not near(6 * S(60), 3 * sqrt(3)), not near(3 * sqrt(3), 5.2), 0); num(852, solve(lambda a: a * S(60) - 5 * sqrt(3), 0, 99)); num(853, 20 / sin(acos(.6))); num(854, 4 * S(60) + 2 * T(60))
 
+# ---- 9. isosceles triangle
+def tri3(a, b, c):
+    """Triangle ABC with BC=a on the axis, CA=b, AB=c."""
+    x = (a * a + c * c - b * b) / (2 * a); return (x, sqrt(c * c - x * x)), (0, 0), (a, 0)
+def heads(base, d): return solve(lambda h: ang((-base / 2, 0), (0, h), (base / 2, 0)) - d, .001, 9999)
+def foot(p, a, b):
+    t = ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / dist(a, b) ** 2; return (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
+def meet(a, b, c, d):
+    n = (b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0]); t = ((c[0] - a[0]) * (d[1] - c[1]) - (c[1] - a[1]) * (d[0] - c[0])) / n; return (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
+def mid(p, q): return ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+h = ray((0, 0), 10, 50); num(901, h[0], dist((0, 0), (2 * h[0], 0))); num(902, hypot(4, heads(8, 40)))
+A, B, c = tri3(6, 9, 9); num(903, ang(B, A, c), ang(A, B, c))
+w = solve(lambda w: ang((-w, 0), (0, 7), (w, 0)) - 100, .01, 99); num(904, 2 * w, hypot(w, 7))
+A, B, c = (0, 0), (10, 0), ray((0, 0), 10, 36); E = foot(B, A, c); num(905, dist(B, E), dist(E, c))
+num(906, solve(lambda x: area((0, 0), (2 * x * C(35), 0), ray((0, 0), x, 35)) - 60, .1, 99))
+dc = dist(ray((0, 0), 7, 0), ray((0, 0), 7, 80)) / 2; choice(951, 0, *[near(dc, v) for v in (7 * S(80), 7 * S(40), 7 * C(40), 7 * S(80) / 2)])
+num(952, dist((15, 0), ray((0, 0), 15, 64))); num(953, ang((7, 5), (0, 0), (14, 0))); num(954, dist((6, 0), ray((0, 0), 6, 120)))
+# ---- 10. rectangle and rhombus
+def box(a, b): return (0, 0), (a, 0), (a, b), (0, b)
+def rhomb(s, d): A, B, D = (0, 0), (s, 0), ray((0, 0), s, d); return A, B, (B[0] + D[0], D[1]), D
+num(1001, *ray((0, 0), 12, 25)); A, B, c, D = box(10, 6); M = mid(A, c); num(1002, ang(c, A, B), ang(B, M, c))
+A, B, c, D = (-12, 0), (0, -5), (12, 0), (0, 5); num(1003, dist(A, B), ang(B, A, D), ang(A, B, c))
+A, B, c, D = rhomb(9, 50); num(1004, dist(B, D), dist(A, c)); A, B, c, D = rhomb(12, 65); num(1005, dist(D, foot(D, A, B)), area(A, B, c, D))
+p, q = ray((0, 0), 10, 0), ray((0, 0), 10, 70); num(1006, 2 * (dist(p, q) + dist(q, (-10, 0))))
+A, B, c, D = rhomb(5, 63); M = mid(A, c); choice(1051, 0, near(ang(A, B, c), 90), near(ang(D, A, B), 90), near(ang(A, M, B), 90), 0)
+num(1052, ang((5, 8), (0, 0), (5, 0))); f = lambda a, b: near(ang((a, b), (0, 0), (a, 0)), 45); choice(1053, 0, f(4, 4) and f(4, 7), f(4, 4) and not f(4, 7), 0, not f(4, 4))
+A, B, c, D = rhomb(8, 60); num(1054, max(dist(A, c), dist(B, D)))
+# ---- 11. trapezoid and parallelogram
+num(1101, ray((0, 0), 8, 55)[1]); D = (3, solve(lambda y: ang((3, y), (0, 0), (9, 0)) - 50, .1, 99)); num(1102, hypot(*D), D[1])
+num(1103, ang((6, 7), (11, 0), (0, 0))); y = solve(lambda y: ang((5, y), (0, 0), (12, 0)) - 32, .1, 99); num(1104, y, ang((5, y), (12, 0), (0, 0)))
+A = (0, 0); D = (solve(lambda x: 65 - ang((x, 6), A, (99, 0)), .1, 20), 6); c = (D[0] + 5, 6); bx = solve(lambda b: 40 - ang(c, (b, 0), A), c[0] + .1, 99); num(1105, bx)
+def trap(big, small, leg, d): D = ray((0, 0), leg, d); return area((0, 0), (big, 0), (D[0] + small, D[1]), D)
+ok("1106 any bases", near(trap(13, 7, 7, 58), trap(11, 9, 7, 58))); num(1106, trap(13, 7, 7, 58), solve(lambda a: a - (20 - a) - 6, 0, 20))
+num(1151, (20 - 12) / 2); num(1152, solve(lambda h: ang((2, h), (0, 0), (9, 0)) - 68, .1, 99))
+e = lambda d: 5 / T(d); choice(1153, 0, near(e(50), e(50)) and not near(e(50), e(60)), near(e(50), e(60)), 0, 0); num(1154, area((0, 0), (10, 0), (10 + ray((0, 0), 6, 30)[0], 3), ray((0, 0), 6, 30)))
+# ---- 12. area with sine
+def two(a, b, d): return area((0, 0), (a, 0), ray((0, 0), b, d))
+num(1201, two(10, 7, 40)); num(1202, solve(lambda d: two(8, 12, d) - 30, 0, 90)); num(1203, solve(lambda x: two(9, x, 50) - 24, 0, 99))
+A, B, c, D = (0, 0), (11, 0), (11 + 6 * C(70), 6 * S(70)), ray((0, 0), 6, 70); num(1204, area(A, B, D), area(A, B, c, D))
+A, B, c = (12, 0), (0, 0), ray((0, 0), 9, 70); ok("1205 rounded data", round(ang(B, A, c)) == 43 and round(ang(A, c, B)) == 67)
+choice(1205, 0, 0, 180 - 43 - 67 == 70, 0); num(1205, None, area(A, B, c))
+num(1206, max(two(6, 9, d) for d in SOME + [90]), solve(lambda d: two(6, 9, d) - 13.5, 0, 90))
+num(1251, two(8, 10, 30)); a, b, g = 7, 5, 48; H = ray((0, 0), b, g); choice(1252, 0, near(dist((a, 0), H), b * S(g)), near(a / 2, b * S(g)), near(H[1], b * S(g)), near(2 * two(a, b, g) / b, b * S(g)))
+num(1253, solve(lambda d: two(5, 14, d) - 21, 0, 90)); num(1254, two(9, 9, 180 - 2 * 71))
+# ---- 13. obtuse angle
+choice(1301, 0, *[near(S(130), v) for v in (S(40), S(50), S(65), 1 - S(50))]); num(1301, None, S(150) + S(30)); num(1302, two(11, 8, 125), ray((0, 0), 8, 125)[1])
+num(1303, solve(lambda d: two(8, 10, d) - 20, 0, 90), solve(lambda d: two(8, 10, d) - 20, 90, 180)); num(1304, solve(lambda d: two(9, 7, d) - 21, 90, 180))
+par = lambda a, b, d: 2 * two(a, b, d); num(1305, par(5, 8, 140)); choice(1305, 1, near(par(5, 8, 40), par(5, 8, 140)), par(5, 8, 40) < par(5, 8, 140) - 1e-9, 0, 0)
+g = solve(lambda d: two(10, 10, d) - two(10, 10, 120), 0, 90); num(1306, two(10, 10, 120), g, dist((10, 0), ray((0, 0), 10, g)))
+num(1351, solve(lambda d: S(d) - S(25), 90, 180)); num(1352, two(6, 7, 100)); w = [round(solve(lambda d: S(d) - .9, *r), 2) for r in ((0, 90), (90, 180))]
+choice(1353, 0, 0, 0, w == [64.16, 115.84], near(S(25.84), .9, .01)); num(1354, solve(lambda d: two(4, 15, d) - 18, 90, 180))
+# ---- 14. with letters: every option is compared at several sizes and angles
+AN = [(a, d) for a in (2, 5) for d in (13, 24, 37, 41)]
+def expr(no, i, truth, *opts): choice(no, i, *[all(near(truth(a, d), o(a, d), 1e-9) for a, d in AN) for o in opts])
+def right(a, d): P = ray((0, 0), a, d); return (0, 0), (P[0], 0), P
+def per(*p): return sum(dist(p[i], p[(i + 1) % len(p)]) for i in range(len(p)))
+def isob(a, d): P = ray((0, 0), a, d); return (0, 0), (2 * P[0], 0), P
+expr(1401, 0, lambda a, d: right(a, d)[2][1], lambda a, d: a * S(d), lambda a, d: a * C(d), lambda a, d: a / S(d), lambda a, d: a * T(d))
+expr(1401, 1, lambda a, d: per(*right(a, d)), lambda a, d: a * S(d) * C(d), lambda a, d: 3 * a, lambda a, d: a + S(d) + C(d), lambda a, d: a * (1 + S(d) + C(d)))
+expr(1402, 0, lambda a, d: per(*isob(a, d)), lambda a, d: 2 * a + a * C(d), lambda a, d: 2 * a + 2 * a * S(d), lambda a, d: 2 * a + 2 * a * C(d), lambda a, d: 3 * a * C(d)); num(1402, None, per(*isob(10, 60)))
+expr(1403, 0, lambda a, d: area(*rhomb(a, d)), lambda a, d: a * a * S(d) / 2, lambda a, d: a * a * S(d), lambda a, d: a * S(d), lambda a, d: a * a * C(d))
+expr(1403, 1, lambda a, d: dist((0, 0), rhomb(a, d)[2]), lambda a, d: 2 * a * S(d / 2), lambda a, d: 2 * a * C(d), lambda a, d: a * C(d / 2), lambda a, d: 2 * a * C(d / 2))
+def tr(a, d): D = ray((0, 0), a, d); return (0, 0), (2 * D[0] + a, 0), (D[0] + a, D[1]), D
+ok("1404 legs", near(dist(tr(5, 37)[1], tr(5, 37)[2]), 5)); expr(1404, 0, lambda a, d: tr(a, d)[1][0], lambda a, d: a + a * C(d), lambda a, d: a + 2 * a * C(d), lambda a, d: 3 * a * C(d), lambda a, d: a + 2 * a * S(d))
+expr(1404, 1, lambda a, d: area(*tr(a, d)), lambda a, d: a * a * S(d) * (1 + 2 * C(d)), lambda a, d: a * a * S(d) * C(d), lambda a, d: a * a * S(d) * (1 + C(d)), lambda a, d: a * S(d) * (1 + C(d)))
+def alt(c, d): P = ray((0, 0), c * C(d), d); H = (P[0], 0); return dist(H, (c, 0)) / P[0]
+shown(1405, 0, all(near(alt(a, d), T(d) ** 2) for a, d in AN)); num(1405, None, solve(lambda d: alt(7, d) - 1 / 3, 1, 89))
+expr(1406, 0, lambda a, d: area(*right(a, d)), lambda a, d: a * a * S(d) * C(d) / 2, lambda a, d: a * a * S(d) * C(d), lambda a, d: a * a * S(d) / 2, lambda a, d: a * a * T(d) / 2)
+sb = lambda a, d: S(solve(lambda b: two(a, a, b) - area(*right(a, d)), 0, 90)); expr(1406, 1, sb, lambda a, d: 2 * S(d) * C(d), lambda a, d: S(d), lambda a, d: S(d) * C(d), lambda a, d: S(d) * C(d) / 2)
+num(1406, None, None, solve(lambda b: two(4, 4, b) - area(*right(4, 30)), 90, 180))
+leg = lambda b, d: solve(lambda y: ang((b, y), (0, 0), (b, 0)) - d, 1e-6, 99); expr(1451, 0, leg, lambda b, d: b * S(d), lambda b, d: b * T(d), lambda b, d: b / T(d), lambda b, d: b / C(d))
+expr(1452, 0, lambda a, d: leg(a / 2, d), lambda a, d: a * T(d), lambda a, d: a * S(d), lambda a, d: a / (2 * T(d)), lambda a, d: a * T(d) / 2)
+choice(1453, 0, *[not near(f(6, 33) / f(3, 33), 4) for f in (lambda a, d: a * a * S(d), lambda a, d: a * a / 2 * T(d), lambda a, d: a * S(d) * C(d), lambda a, d: a * a * C(d))])
+f = lambda c, d: right(2 * c, d)[2][1] / right(2 * c, d)[2][0]; choice(1454, 0, *[all(near(f(c, d), g(d)) for c, d in AN) for g in (T, lambda d: 2 * T(d), lambda d: T(2 * d))], not near(f(3, 33), f(8, 33)))
+# ---- 15. combined
+A, c, B = (0, 0), (13, 0), ray((0, 0), 9, 48); choice(1501, 0, 0, near(ang(A, foot(B, A, c), B), 90), near(ang(A, mid(A, c), B), 90), 0); num(1501, None, dist(B, c))
+B, A, c = (0, 0), (0, 6), (8, 0); u = (.6, .8); D = lambda t: (8 + t * u[0], t * u[1]); ok("1502 right", near(ang(A, c, D(3)), 90)); t = solve(lambda t: 40 - ang(A, D(t), c), .1, 99); D = D(t); num(1502, dist(c, D), dist(A, D), area(A, B, c, D))
+A, B, c = (0, 0), (12, 0), ray((0, 0), 10, 68); D, E = mid(A, B), mid(A, c); num(1503, area(A, B, c), area(A, B, c) / area(A, D, E), area(D, B, c, E))
+A, B, c = tri3(10, 13, 13); M = mid(B, c); E = foot(M, A, c); num(1504, ang(A, c, B), dist(M, E), area(M, E, c) / area(A, M, c))
+A, B, D = (0, 0), (12, 0), ray((0, 0), 6, 60); c = (B[0] + D[0], D[1]); M = mid(A, c); shown(1505, 0, near(ang(A, D, B), 90), near(dist(D, B) ** 2, 108)); num(1505, None, area(A, B, c, D), min(ang(A, M, D), ang(A, M, B)))
+D = (4.5, solve(lambda y: ang((4.5, y), (0, 0), (9, 0)) - 52, .1, 99)); A, B, c = (0, 0), (15, 0), (10.5, D[1]); E = meet(A, D, B, c); num(1506, D[1], area(A, B, c, D), E[1], area(E, D, c) / area(E, A, B))
+def pic7(a, d): D = (0, 0); A = ray(D, a, 180 - 2 * d); return A, (a, 0), (A[0], 0), D
+A, B, c, D = pic7(10, 25); ok("1507 data", near(ang(A, B, D), 25) and near(dist(A, D), dist(D, B)) and near(ang(A, c, B), 90)); choice(1507, 0, near(ang(A, D, c), 25), near(ang(A, D, c), 65), near(ang(A, D, c), 50), near(ang(A, D, c), 130))
+expr(1507, 1, lambda a, d: dist(pic7(a, d)[0], pic7(a, d)[2]), lambda a, d: 2 * a * S(d), lambda a, d: a * S(2 * d), lambda a, d: a * C(2 * d), lambda a, d: a * T(2 * d)); num(1507, None, None, area(A, D, B))
+choice(1551, 0, 1, 0, 0, 0); choice(1552, 0, 0, 0, 0, 7**2 + 24**2 == 25**2); num(1553, dist((8, 0), ray((0, 0), 6, 60)))
+A, B, c = (0, 0), (7, 1), (2, 9); num(1554, area(A, mid(A, B), (c[0] / 3, c[1] / 3)) / area(A, B, c))
+
 # ---- report
 for eid, e in EX.items():
     for i in range(len(e["parts"])):

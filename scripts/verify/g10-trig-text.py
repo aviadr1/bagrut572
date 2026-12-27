@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 FILES = [f for g in ("src/content/lessons/g10-trig/**/*.mdx", "src/content/lessons/g10-trig/*.mdx", "src/content/ideas/g10-trig/*.mdx", "src/content/ideas/g10-trig.mdx", "src/content/formulas/g10-trig*.mdx",
          "src/data/interactive/g10-trig/**/*.ts", "src/data/topics/g10-trig/*.ts", "src/components/ideas/g10-trig/*.ts") for f in ROOT.glob(g)]
 # deliberate mistakes: (left, right) as written
-WRONG = {(r"\sin60^\circ", "1"), (r"\sin20^\circ", r"\sin70^\circ"), (r"\sin20^\circ", r"\cos20^\circ"), (r"\sin60^\circ", r"2\sin30^\circ"),
+WRONG = {(r"\sin60^\circ", r"\frac12"), (r"\sin60^\circ", "1"), (r"\sin20^\circ", r"\sin70^\circ"), (r"\sin20^\circ", r"\cos20^\circ"), (r"\sin60^\circ", r"2\sin30^\circ"),
          (r"\sin40^\circ", r"2\cdot\sin20^\circ"), (r"8\sin60^\circ", "6.93"), (r"\sqrt3", "1.7320508")}
 
 

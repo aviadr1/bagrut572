@@ -7,7 +7,8 @@ import { argDeg, clamp, eq, fmt, near, p, rad } from '../../../lib/plot/math';
 /** Two arms of fixed length with a changing angle between them: height and area. */
 export default function ArmsArea({ initialAngle = 40, a = 8, b = 5, showMirror = false, max = 180, ...embed }: { initialAngle?: number; a?: number; b?: number; showMirror?: boolean; /** 90 keeps the angle acute */ max?: number } & Embed) {
   const [t, setT] = useState(initialAngle); const [mirror, setMirror] = useState(showMirror);
-  const at = (d: number) => p(b * Math.cos(rad(d)), d === 180 ? 0 : b * Math.sin(rad(d))); const B = at(t); const O = p(0, 0); const A = p(a, 0); const h = B.y; const S = (a * h) / 2; const turn = (d: number) => setT(clamp(Math.round(d), 0, max));
+  const at = (d: number) => p(b * Math.cos(rad(d)), d === 180 ? 0 : b * Math.sin(rad(d))); const B = at(t); const O = p(0, 0); const A = p(a, 0); const h = B.y; const S = (a * h) / 2; const out = B.x < 0 && B.x > -0.87 * b; // beyond the vertex the free side is on the left
+  const turn = (d: number) => setT(clamp(Math.round(d), 0, max));
   return (
     <Sim embed={embed} name="ArmsArea" title="שטח משולש ושתי זרועות" ask={`שתי הזרועות לא משתנות: $${a}$ ו־$${b}$. פתחו וסגרו את הזווית ביניהן.`}
       stage={
@@ -19,7 +20,7 @@ export default function ArmsArea({ initialAngle = 40, a = 8, b = 5, showMirror =
           {t > 0 && t < 180 && <Seg a={B} b={p(B.x, 0)} stroke={C.b} width={2.5} dash="6 5" />}
           <Arc at={O} rpx={24} a={0} b={t} stroke={C.d} />
           <Label at={p(a / 2, 0)} text={String(a)} anchor="middle" dx={0} dy={22} fill={C.a} />
-          {h > 1 && <Label at={p(B.x, h / 2)} text={fmt(h)} dx={9} dy={5} fill={C.b} />}
+          {h > 1 && <Label at={p(B.x, h / 2)} text={fmt(h)} anchor={out ? 'end' : 'start'} dx={out ? -9 : 9} dy={5} fill={C.b} />}
           <Handle at={B} name="זרוע" color={C.c} valueText={`${t} מעלות`} onMove={(q) => turn(q.y <= 0 ? (q.x > 0 ? 0 : 180) : argDeg(q)!)} onArrow={(dx, dy) => turn(t - dx + dy)} />
         </Plot>
       }>

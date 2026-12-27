@@ -27,6 +27,13 @@ want = {
     "02-values/02-special-angles": [sqrt(18**2 - 81)],
     "02-values/03-identities": [cos(asin(.28))],
     "02-values/04-combined": [find(lambda h: ang((99, 0), (0, 0), (5, h)) - 60, 0, 99)],
+    "03-shapes/01-isosceles": [hypot(12 - 12 * C(50), 12 * S(50)), find(lambda d: d - ang((2.5, sqrt(49 - 6.25)), (0, 0), (5, 0)), 0, 180)],
+    "03-shapes/02-rectangle-and-rhombus": [ang((8, 5), (0, 0), (8, 0)), ang((0, 5), (-8, 0), (0, -5))],
+    "03-shapes/03-trapezoid": [hypot(2.5, find(lambda y: ang((2.5, y), (0, 0), (12, 0)) - 64, 0, 99)), ang((9, 6), (13, 0), (0, 0))],
+    "03-shapes/04-area-with-sine": [5 * 8 * S(180 - 100 - 38) / 2, find(lambda d: 7 * 10 * S(d) / 2 - 28, 0, 90)],
+    "03-shapes/05-obtuse-angle": [12 * 7 * S(115) / 2, find(lambda d: 10 * 13 * S(d) / 2 - 39, 90, 180)],
+    "03-shapes/06-with-letters": [hypot(9 - 9 * C(60), 9 * S(60))],
+    "03-shapes/07-combined": [ang((0, 12), (5, 0), (0, 0)) + 35],
     "01-ratios/04-combined": [sqrt(81 - (9 * C(48)) ** 2), ang((0, 0), (11, 0), (0, 9 * S(48)))],
 }
 bad = [f"{k}: not checked" for k in got if k not in want] + [f"{k}: no such unit" for k in want if k not in got]

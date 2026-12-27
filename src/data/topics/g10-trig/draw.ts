@@ -15,7 +15,7 @@ export interface Shape {
   /** right angles, the vertex in the middle */ right?: string[];
   /** equal segments get the same number of ticks */ ticks?: string[][];
   /** the text goes on the other side of the segment */ flip?: string[];
-  tone?: Record<string, Tone>; /** points without a letter */ hide?: string[];
+  tone?: Record<string, Tone>; /** points without a letter */ hide?: string[]; /** moves the letter of a point: pixels right and up from the point, instead of outwards */ at?: Record<string, Pt>;
   /** greatest height in pixels when the drawing is 340 wide */ tall?: number;
 }
 const W = 340, PAD = 34;
@@ -75,8 +75,8 @@ export function layout(q: Shape): Layout {
   }));
   for (const [n, v] of Object.entries(q.pts)) {
     if (q.hide?.includes(n)) continue;
-    const l = Math.hypot(v[0] - mid[0], v[1] - mid[1]) || 1;
-    texts.push({ at: [v[0] + ((v[0] - mid[0]) / l) * 15 * u, v[1] + ((v[1] - mid[1]) / l) * 15 * u], text: n });
+    const l = Math.hypot(v[0] - mid[0], v[1] - mid[1]) || 1, o = q.at?.[n] ?? [((v[0] - mid[0]) / l) * 15, ((v[1] - mid[1]) / l) * 15];
+    texts.push({ at: [v[0] + o[0] * u, v[1] + o[1] * u], text: n });
   }
   return { x, y, polys: q.of.map((p, i) => ({ pts: [...p].map(at), tone: (tone(p) ?? (i + 1)) as Tone })), segs, arcs, texts };
 }
