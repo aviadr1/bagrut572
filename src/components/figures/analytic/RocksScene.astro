@@ -1,0 +1,33 @@
+---
+/** Two lighthouses 600 m apart and hidden rocks, seen from above. 0.3 px to a metre, the middle of the shore is (200, 250). */
+import SceneBox from '../scene/SceneBox.astro';
+interface Props { step: 'scene' | 'rocks' | 'view' | 'right' | 'circle'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'מבט מלמעלה: חוף עם שני מגדלורים, ואונייה בים',
+  rocks: 'אותו חוף. סלעים מתחת למים בין המגדלורים, מצוירים חיוור כי אי אפשר לראות אותם',
+  view: 'אותו חוף. מאונייה רחוקה הזווית בין שני המגדלורים היא 53 מעלות, ומאונייה קרובה 113',
+  right: 'אותו חוף. שלוש נקודות שמהן רואים את המגדלורים בזווית ישרה',
+  circle: 'אותו חוף. חצי מעגל שהקוטר שלו הוא הקטע בין המגדלורים. הסלעים בתוכו והאונייה בחוץ',
+}[step];
+const rocks = [[160, 212], [186, 196], [214, 206], [238, 218], [200, 226]];
+const marks = [[146, 178], [200, 160], [254, 178]];
+const ship = step === 'view' ? [[200, 70], [200, 190]] : step === 'right' ? [] : step === 'circle' ? [[92, 96]] : [[200, 70]];
+---
+<SceneBox box="0 40 400 252" alt={alt} caption={caption}>
+  <rect class="pool" x="0" y="40" width="400" height="210" /><rect class="sand" x="0" y="250" width="400" height="42" /><path class="ln" d="M0 250H400" />
+  {step === 'circle' && <path class="danger" d="M110 250A90 90 0 0 1 290 250Z" />}
+  {(step === 'rocks' || step === 'circle') && rocks.map(([x, y]) => <path class="rock" d={`M${x - 10} ${y + 7}L${x - 3} ${y - 8}L${x + 3} ${y - 2}L${x + 7} ${y - 6}L${x + 11} ${y + 7}Z`} />)}
+  {step === 'view' && <g><path class="l1" d="M110 250L200 70L290 250" /><path class="l4" d="M110 250L200 190L290 250" /><text class="t1" x="200" y="112">53°</text><text class="t4" x="200" y="226">113°</text></g>}
+  {step === 'right' && <g>{marks.map(([x, y], i) => <path class={['l1', 'l2', 'l4'][i]} d={`M110 250L${x} ${y}L290 250`} />)}{marks.map(([x, y]) => <circle class="dot" cx={x} cy={y} r="6" />)}<text x="200" y="146">90°</text><text x="124" y="166">90°</text><text x="278" y="166">90°</text></g>}
+  {step === 'circle' && <g><path class="ln dash" d="M200 250L254 178" /><text x="238" y="226">300</text></g>}
+  {ship.map(([x, y]) => <g transform={`translate(${x} ${y})`}><path class="wood" d="M-20 -6H20L12 6H-12Z" /><path class="pg" d="M-2 -8V-28L14 -8Z" /></g>)}
+  {[110, 290].map((x) => <g transform={`translate(${x} 250)`}><path class="light" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z" /><circle class="c2" r="5" /></g>)}
+  {step === 'scene' && <g><text class="he" x="110" y="280">מגדלור</text><text class="he" x="290" y="280">מגדלור</text></g>}
+  {step === 'right' && <text x="200" y="272">600</text>}
+</SceneBox>
+<style>
+  .pool { fill: var(--accent-3); fill-opacity: .2; } .sand { fill: color-mix(in srgb, var(--accent-2) 18%, var(--bg)); }
+  .rock { fill: var(--muted); fill-opacity: .55; stroke: var(--plot-label); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .danger { fill: var(--bad); fill-opacity: .18; stroke: var(--bad); stroke-width: 2.6; }
+</style>
