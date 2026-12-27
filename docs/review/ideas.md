@@ -6,7 +6,7 @@
 
 - **Text and maths:** every page and every reply text read in full. Numbers recomputed by hand or in a script.
 - **Every moment (117):** driven with `ideas_drive.py` at 390 and 360 px, dark and light. No failure. Every moment was then finished on purpose. In 116 the green reply was reached and looked at in light colours at 360 px. The last one (`MidpointSides` with only $b$) has only a handle to drag. Its drag was tested, its green reply was only read.
-- **Touch:** all 44 drawing handles dragged with real touch events in a mobile context. All move, and the page does not scroll meanwhile. A swipe that starts on the drawing scrolls the page in 115 of 117 moments. The other two (`LogSlope`, `SameArea`) were not looked into. Both have a handle on the drawing, which may be where the swipe began.
+- **Touch:** all 44 drawing handles dragged with real touch events in a mobile context. All move, and the page does not scroll meanwhile. A swipe that starts on the drawing scrolls the page: 115 of 117 at once, the other two (`LogSlope`, `SameArea`) when tried again on a fresh page.
 - **Sources:** all 98 links requested. See "Not checked" for the ones that block scripts.
 - The `.tsx` files were read only where something looked wrong.
 
@@ -39,7 +39,7 @@ Clarity and consistency:
 
 Shared code:
 
-17. `Found`: a formula wider than its cell was cut. The table now switches to columns by content. No table of today's 55 idea pages needs it in its first state.
+17. `Found`: a formula wider than its cell was cut. The table now switches to columns by content. No table of today's 55 idea pages needs it in its first state. Tested by forcing a formula 54 px too wide into a cell at 360 px: it fits afterwards.
 18. `ideas_drive.py` reports cut cells. `ideas_shots.py` takes `--port`.
 19. `passed` and `join` existed three times. They now live in `answer.ts`, and the topic helpers export them from there. The three reply builders stay: their field names differ, and merging them means editing about 20 story files for no gain to students.
 
