@@ -93,5 +93,46 @@ c.ok('a 5', P(dice2, lambda w: 5 in w) == F(11, 36)); c.ok('siblings', 9 + 8 == 
 c.ok('nail', F(248, 400) == F('0.62')); c.ok('bikes', 19 + 11 + 9 + 7 + 4 == 50 and F(20, 50) == F('0.4')); c.ok('dogs', F('0.4') + F('0.3') - F('0.55') == F('0.15')); c.ok('neg', F('0.55') + F('0.35') - F('0.75') == F('0.15') and F('0.4') + F('0.2') + F('0.15') + F('0.25') == 1)
 c.ok('messages', 22 + 8 + 6 + 4 == 40 and F(18, 40) + F(36, 40) - F(14, 40) == 1)
 
+# ---------- 02-table ----------
+def cells(n, ok):
+    """All 2x2 tables (ab, a, b, none) of n people that fit the givens."""
+    return [(p, q, r, n - p - q - r) for p in range(n + 1) for q in range(n + 1 - p) for r in range(n + 1 - p - q) if ok(p, q, r, n - p - q - r)]
+def one(n, ok):
+    t = cells(n, ok); assert len(t) == 1, len(t); return t[0]
+c.num(200, 14 - 5, F(8 + 5, 32)); c.ok('200', 8 + 10 == 18 and 5 + 9 == 14 and 13 + 19 == 32)
+t = one(50, lambda p, q, r, s: p + q == 30 and p + r == 22 and p == 13); c.num(201, t[1], t[2], t[3])
+t = one(60, lambda p, q, r, s: p + q == 36 and p + r == 25 and r == 11); c.num(202, t[1], F(t[3], 60))
+c.choice(203, 0, [len(x) != 1 for x in (cells(100, lambda p, q, r, s: p + q == 40 and p + r == 70), cells(100, lambda p, q, r, s: p + q == 40 and p + r == 70 and p == 20), cells(100, lambda p, q, r, s: p + q == 40 and p == 20 and s == 10), cells(100, lambda p, q, r, s: q == 20 and r == 50 and p == 20))])
+t = one(90, lambda p, q, r, s: p + q == 2 * (r + s) and p + r == 24 and p == 2 * r); c.num(204, t[3], F(t[1], 90))
+t = one(40, lambda p, q, r, s: p + q == 25 and p + r == 22 and s == 5); c.num(205, t[0], t[1] + t[2])
+c.num(206, 20 - 12); c.ok('206', (12 + 10, 8 + 15, 20 + 25) == (22, 23, 45)); c.choice(207, 0, [False, False, True, False]); c.num(208, F(15, 40)); c.num(209, one(80, lambda p, q, r, s: p + q == 30 and p + r == 24 and p == 10)[3])
+t = one(100, lambda p, q, r, s: p + q == 60 and p + r == 50 and p == 35); c.num(210, F(t[1], 100), F(t[3], 100))
+t = two('0.4', '0.3', '0.2'); c.num(211, t[('A', 'B')], total(t, B)); c.choice(212, 0, [False, False, False, True])
+x = F(1 - F('0.4')) / 4; c.num(213, x, 2 * x + F('0.1'))
+t = one(200, lambda p, q, r, s: p + q == 130 and p * 10 == 8 * (p + q) and p + r == 120); c.num(214, t[0], F(t[3], 200))
+def share(p, q, m): return (F(m) - F(q)) / (F(p) - F(q))
+x = share('0.3', '0.5', '0.38'); c.num(215, x, total(two(x, '0.3', '0.5'), lambda w: w == ('O', 'N'))); c.ok('215', total(two(x, '0.3', '0.5'), B) == F('0.38'))
+c.num(216, F('0.7') * F('0.2')); c.num(217, 1 - F('0.7')); c.choice(218, 0, [F(v) == F('0.5') * F('0.6') for v in ('0.6', '0.3', '1.1', '0.1')]); c.num(219, F('0.45') * F('0.6'))
+c.num(220, F(30 + 14, 120), F(10, 120)); c.ok('220', 24 + 30 + 6 == 60 and 36 + 14 + 10 == 60); y = 100 - 35 - 40 - 15; c.num(221, 60 - 20 - 25, y); c.ok('221', (35 - 20) + (40 - 25) + y == 100 - 60)
+c.num(222, F(60 * 3, 10), F(18 + 40 - 12 - 20, 100)); c.choice(223, 0, [False, False, True, False]); c.num(223, None, (1 - F('0.24')) / 4)
+x = (1 - F('0.55')) / 3; c.num(224, x, x + F('0.3'))
+sol = [(bm, bl) for bm in range(73) for bl in range(73) if 12 + bm + bl == 72 and bm == 2 * bl]; bm, bl = sol[0]; c.ok('225', len(sol) == 1 and 30 + 60 + 60 == 150 and bm <= 60)
+c.num(225, 60 - bl, F(150 - 12 - bm, 150)); c.num(226, 50 - 18 - 21); c.choice(227, 0, [F(v) == 1 - F('0.3') for v in ('0.45', '0.7', '0.25', '0.55')]); c.num(228, F(20, 80)); c.num(229, F(50 - 3 - 12, 50)); c.ok('229', 10 + 14 + 6 == 30 and 5 + 3 + 12 == 20 and (15, 17, 18) == (10 + 5, 14 + 3, 6 + 12))
+c.num(230, F(24, 60), F(30, 40)); c.num(231, F(9, 9 + 21), F(9, 9 + 27)); c.num(232, F(4, 16), F(4, 7))
+c.choice(233, 0, [F(102, 120) > F(36, 45), F(102, 120) < F(36, 45), F(102, 120) == F(36, 45), False]); c.num(233, None, F(9, 27))
+c.num(234, F(12 + 18, 12 + 18 + 8 + 12), F(8 + 12, 40)); t = [(g, b) for g in range(26) for b in range(16) if F(g, 25) == F(3, 5) and F(g, g + b or 1) == F(5, 8)]; c.ok('235', len(t) == 1); c.num(235, t[0][1], F(t[0][1], 15))
+c.choice(236, 0, [v == 35 for v in (90, 35, 55, None)]); c.num(237, F(12, 40)); c.num(238, F(6, 9)); v = [F(20, 100), F(20, 50), F(20, 25), F(25, 100)]; c.choice(239, 0, [k == max(v) for k in v])
+def can(a, b, i): a, b, i = map(F, (a, b, i)); return min(i, a - i, b - i, 1 - a - b + i) >= 0
+c.choice(240, 0, [not can(*k) for k in (('0.4', '0.5', '0.1'), ('0.4', '0.5', '0.45'), ('0.7', '0.6', '0.3'), ('0.7', '0.2', '0.2'))]); c.num(241, F(18 + 12 + 15, 50), F(18, 33))
+x = (1 - F('0.2') - F('0.5')) / 2; c.num(242, x, x / (3 * x)); m = 240 * F(55, 100); w = 60 - m / 4; c.num(243, w); c.choice(243, 1, [F(1, 4) > w / (240 - m), F(1, 4) < w / (240 - m), F(1, 4) == w / (240 - m)])
+g10 = [33, 44, 33]; g11 = [63 - 33, 80 - 44, 0]; g11[2] = 90 - sum(g11); c.num(244, g11[2], F(g10[2] + g11[2], 200), F(44, 80)); c.choice(244, 3, [F(33, 110) > F(24, 90), False, False, False])
+ab = F('0.6') * F(3, 4); e = ab + F('0.4') - F('0.22'); c.num(245, e, ab / e, (F('0.6') - ab) / (1 - e))
+c.choice(246, 0, [not can('0.8', '0.7', k) for k in ('0.4', '0.5', '0.6', '0.7')]); c.num(247, share('0.1', '0.4', '0.25')); c.num(248, F('0.12') / F('0.3')); c.num(249, one(150, lambda p, q, r, s: p + q == 60 and p == 24 and p + r == 60)[3])
+# numbers in the text
+c.ok('camp', one(50, lambda p, q, r, s: p + q == 30 and p + r == 28 and p == 19) == (19, 11, 9, 11)); c.ok('notebooks', one(70, lambda p, q, r, s: p + q == 40 and p + r == 25 and s == 18) == (13, 27, 12, 18))
+c.ok('camera', (F('0.12') + F('0.33'), F('0.28') + F('0.27'), F('0.12') + F('0.28')) == (F('0.45'), F('0.55'), F('0.4'))); c.ok('x', 4 * F('0.15') + F('0.4') == 1); c.ok('sandwich', 12 + 20 + 8 == 40 and 18 + 25 + 7 == 50 and 45 + 30 + 15 == 90)
+c.ok('sport', 27 // 9 * 3 + 9 == 18); c.ok('2x3', 3 * F('0.1') + F('0.7') == 1); c.ok('choir', F(15, 25) == F('0.6') and F(15, 20) == F('0.75') and F(15, 40) == F('0.375')); c.ok('sim', (F(6, 18), F(6, 9)) == (F(1, 3), F(2, 3)))
+t = two('0.6', '0.45', '0.2'); c.ok('club', total(t, B) == F('0.35') and given(t, A, B) == F(27, 35) and total(t, lambda w: A(w) or B(w)) == F('0.68')); c.ok('veteran', share('0.3', '0.55', '0.4') == F('0.6')); c.ok('treatments', F(64, 80) == F('0.8') and F(148 - 64, 120) == F('0.7'))
+
 #NEXT
 c.done()

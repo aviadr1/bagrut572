@@ -26,7 +26,8 @@ export function asFigure(p: Pic): PlotFigure {
   };
 }
 const NAMES: Color[] = ['a', 'b', 'c', 'd', 'e'];
-const col = (t?: Tone): Color | undefined => (t ? NAMES[t - 1] : undefined);
+/** Tone 5 is the quiet one here: frames and grid lines. */
+const col = (t?: Tone): Color | undefined => (t === 5 ? 'muted' : t ? NAMES[t - 1] : undefined);
 export function asMarks(p: Pic): Mark[] {
   return [
     ...(p.polys ?? []).map((q): Mark => ({ m: 'poly', pts: q.of, color: col(q.color ?? 1), close: true, fill: true })),
@@ -125,4 +126,16 @@ export function table(cols: string[], rows: string[][], { sums = true, corner = 
   const n = cols.length, spec = sums ? `c|${'c'.repeat(n - 1)}|c` : `${'c'.repeat(n)}|c`;
   const body = rows.map((r, i) => `${sums && i === rows.length - 1 ? '\\hline ' : ''}${line(r)}`).join(' \\\\ ');
   return `$$\\def\\arraystretch{1.35}\\begin{array}{${spec}} ${line([corner, ...cols])} \\\\ \\hline ${body} \\end{array}$$`;
+}
+/** The same kind of table as a drawing, for guided lessons. First column on the right. `on`: coloured cells as "row,column"; `off`: covered ones, shown without their number. */
+export function sheet(cols: string[], rows: string[][], alt: string, { on = [], off = [] }: { on?: string[]; off?: string[] } = {}): Pic {
+  const n = cols.length, m = rows.length, side = 2.7, w = (10 - side) / n, h = 1.15, top = (m + 1) * h;
+  const X = (c: number): Pt => [10 - side - w * (c + 1), 10 - side - w * c], Y = (r: number): Pt => [top - h * (r + 2), top - h * (r + 1)];
+  const mid = (a: Pt) => (a[0] + a[1]) / 2, all = rows.flatMap((_, r) => cols.map((_, c) => [r, c] as const));
+  return {
+    alt, x: [-0.1, 10.1], y: [-0.1, top + 0.05],
+    segs: [...Array.from({ length: m + 1 }, (_, r) => ({ from: [0, r * h] as Pt, to: [10 - side, r * h] as Pt, color: 5 as Tone })), ...Array.from({ length: n + 1 }, (_, c) => ({ from: [w * c, 0] as Pt, to: [w * c, m * h] as Pt, color: 5 as Tone }))],
+    polys: all.filter(([r, c]) => on.includes(`${r},${c}`)).map(([r, c]) => ({ of: box([X(c)[0], Y(r)[0]], [X(c)[1], Y(r)[1]]), color: 2 as Tone })),
+    texts: [...cols.map((t, c) => ({ at: [mid(X(c)), top - h / 2] as Pt, text: t })), ...rows.map((r, i) => ({ at: [10 - side / 2, mid(Y(i))] as Pt, text: r[0]! })), ...all.filter(([r, c]) => !off.includes(`${r},${c}`)).map(([r, c]) => ({ at: [mid(X(c)), mid(Y(r))] as Pt, text: rows[r]![c + 1]! }))].filter((t) => t.text),
+  };
 }
