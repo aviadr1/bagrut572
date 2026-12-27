@@ -1,0 +1,108 @@
+---
+title: "קשרים בין sin, cos ו־tan"
+summary: שלושת היחסים באים מאותו משולש, ולכן מי שיודע אחד יודע את כולם.
+minutes: 8
+level: 3
+technique: שימוש בקשרים בין שלושת היחסים, והוכחתם
+goals: [להוכיח את הקשרים מתוך משולש, למצוא את שאר היחסים מתוך אחד בלי למצוא את הזווית]
+---
+import Shape from '~/components/figures/g10-trig/Shape';
+import Theorem from '~/components/lesson/Theorem.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+קחו מחשבון וחשבו שני ערכים של אותה זווית, למשל $28^\circ$: $\sin28^\circ\approx0.4695$ ו־$\cos28^\circ\approx0.8829$. העלו כל אחד בריבוע וחברו:
+
+$$
+\begin{aligned}
+0.4695^2+0.8829^2&\approx0.2204+0.7795\\[4pt]
+&=0.9999
+\end{aligned}
+$$
+
+כמעט $1$. נסו זווית אחרת. שוב כמעט $1$, וההפרש הזעיר בא רק מהעיגול. למה?
+
+חזרו לסולם באורך $1$. הגובה שלו הוא $\sin\alpha$, המרחק מהקיר $\cos\alpha$, והוא עצמו היתר. שלושה אורכים במשולש ישר זווית, ופיתגורס כבר אמר מה הקשר ביניהם.
+
+<Shape alt="משולש ישר זווית: היתר c, הניצב מול אלפא a, הניצב לידה b" pts={{ A: [0, 0], C: [4, 0], B: [4, 2.6] }} of={['ACB']} right={['ACB']} s={{ AB: 'c', CB: 'a', AC: 'b' }} a={{ CAB: 'α' }} hide={['A', 'B', 'C']} />
+
+כדי שההוכחה תתאים לכל גודל, נסמן את הניצבים $a$ ו־$b$ ואת היתר $c$:
+
+$$
+\begin{aligned}
+\sin^2\alpha+\cos^2\alpha&=\frac{a^2}{c^2}+\frac{b^2}{c^2}\\[6pt]
+&=\frac{a^2+b^2}{c^2}=\frac{c^2}{c^2}=1
+\end{aligned}
+$$
+
+הצעד שעושה את העבודה הוא $a^2+b^2=c^2$. שאר השורה היא חיבור שברים. הסימון $\sin^2\alpha$ הוא קיצור של $(\sin\alpha)^2$: קודם סינוס, ואז ריבוע.
+
+## שני קשרים נוספים מאותו ציור
+
+נחלק את הסינוס בקוסינוס. ה־$c$ נמצא בשני המכנים ומצטמצם:
+
+$$
+\frac{\sin\alpha}{\cos\alpha}=\frac{\;\frac ac\;}{\frac bc}=\frac ab=\tan\alpha
+$$
+
+והקשר השלישי כבר מוכר: הצלע $a$ היא מול $\alpha$ וליד הזווית השנייה, $90^\circ-\alpha$.
+
+<Theorem title="הקשרים">
+לכל זווית חדה $\alpha$:
+
+$$
+\begin{aligned}
+\sin^2\alpha+\cos^2\alpha&=1\\[4pt]
+\tan\alpha&=\frac{\sin\alpha}{\cos\alpha}\\[12pt]
+\sin(90^\circ-\alpha)&=\cos\alpha\\[4pt]
+\cos(90^\circ-\alpha)&=\sin\alpha
+\end{aligned}
+$$
+</Theorem>
+
+רק שני האחרונים נמצאים בדף הנוסחאות. את שני הראשונים צריך לזכור, או להוכיח שוב מהציור.
+
+<Example title="מיחס אחד לכל השאר">
+$\alpha$ זווית חדה ו־$\sin\alpha=\frac35$. מהם $\cos\alpha$ ו־$\tan\alpha$, בלי מחשבון?
+
+**דרך ראשונה, קשר.** $\cos^2\alpha=1-\frac9{25}=\frac{16}{25}$. קוסינוס של זווית חדה הוא חיובי, ולכן $\cos\alpha=\frac45$. ומכאן $\tan\alpha=\frac35:\frac45=\frac34$.
+
+**דרך שנייה, משולש.** $\sin\alpha=\frac35$ אומר: יש משולש כזה עם ניצב $3$ מול הזווית ויתר $5$. הניצב השני הוא $\sqrt{25-9}=4$. קוראים מהציור: $\cos\alpha=\frac45$, $\tan\alpha=\frac34$.
+
+זו אותה מתמטיקה. הציור מהיר יותר במספרים, והקשר מהיר יותר בביטויים.
+</Example>
+
+<Steps title="להוכיח שוויון">
+1. מתחילים מהאגף המסובך.
+2. אם יש $\tan$, כותבים במקומו $\frac{\sin}{\cos}$.
+3. מחפשים $\sin^2+\cos^2$, או $1-\sin^2$ שהוא $\cos^2$.
+4. מצמצמים עד שמגיעים לאגף השני. לא מעבירים אגפים: עדיין לא יודעים שהם שווים.
+</Steps>
+
+<Example title="הוכחה קצרה">
+הוכיחו:
+
+$$
+\cos\alpha\tan\alpha\sin\alpha=1-\cos^2\alpha
+$$
+
+<Reveal title="פתרון">
+מתחילים משמאל ומחליפים את הטנגנס:
+
+$$
+\begin{aligned}
+&\cos\alpha\cdot\frac{\sin\alpha}{\cos\alpha}\cdot\sin\alpha\\[6pt]
+&=\sin\alpha\cdot\sin\alpha=\sin^2\alpha\\[4pt]
+&=1-\cos^2\alpha
+\end{aligned}
+$$
+
+המעבר האחרון הוא $\sin^2\alpha+\cos^2\alpha=1$, אחרי חיסור $\cos^2\alpha$ משני האגפים.
+</Reveal>
+</Example>
+
+<Mistake title="לוותר על הריבועים">
+מפתה לכתוב $\sin\alpha+\cos\alpha=1$, ומכאן $\cos\alpha=1-\frac35=\frac25$. בדקו עם $30^\circ$: $\frac12+\frac{\sqrt3}2\approx1.37$. במשולש זה ברור: סכום שני הניצבים גדול מהיתר, כי דרך שבורה ארוכה מהקו הישר. רק סכום ה**ריבועים** שלהם שווה לריבוע היתר.
+</Mistake>

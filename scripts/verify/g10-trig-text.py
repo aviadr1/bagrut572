@@ -9,7 +9,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 FILES = [f for g in ("src/content/lessons/g10-trig/**/*.mdx", "src/content/lessons/g10-trig/*.mdx", "src/content/ideas/g10-trig/*.mdx", "src/content/ideas/g10-trig.mdx", "src/content/formulas/g10-trig*.mdx",
          "src/data/interactive/g10-trig/**/*.ts", "src/data/topics/g10-trig/*.ts", "src/components/ideas/g10-trig/*.ts") for f in ROOT.glob(g)]
 # deliberate mistakes: (left, right) as written
-WRONG = set()
+WRONG = {(r"\sin60^\circ", "1"), (r"\sin20^\circ", r"\sin70^\circ"), (r"\sin20^\circ", r"\cos20^\circ"), (r"\sin60^\circ", r"2\sin30^\circ"),
+         (r"\sin40^\circ", r"2\cdot\sin20^\circ"), (r"8\sin60^\circ", "6.93"), (r"\sqrt3", "1.7320508")}
 
 
 def group(s, i):
@@ -68,7 +69,7 @@ for f in dict.fromkeys(FILES):
     text = f.read_text(encoding="utf-8")
     text = re.sub(r"\$\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}", " CODE ", text)
     for block in re.findall(r"\$\$(.+?)\$\$|\$([^$\n]+)\$", text, re.S):
-        for line in re.split(r"\\\\(?:\[[^\]]*\])?|\\q?quad|\\Rightarrow|\\begin\{\w+\}|\\end\{\w+\}|\\lt|\\gt|\\le|\\ge|(?<!\d),|,(?!\d)", block[0] or block[1]):
+        for line in re.split(r"(?<=[^=x])&(?=[^=\\])|(?<=\d)\s*& (?=\\)|\\\\(?:\[[^\]]*\])?|\\q?quad|\\Rightarrow|\\begin\{\w+\}|\\end\{\w+\}|\\lt|\\gt|\\le|\\ge|(?<!\d),|,(?!\d)", block[0] or block[1]):
             parts = re.split(r"(\\approx|=)", line)
             for k in range(1, len(parts), 2):
                 a, b = number(parts[k - 1]), number(parts[k + 1])

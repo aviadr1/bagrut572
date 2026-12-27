@@ -92,6 +92,46 @@ num(407, 30 / T(35), 30 / T(20) - 30 / T(35), ang((0, 30), (30, 0), (0, 0)))
 choice(451, 0, 0, 1, 0, 0); num(452, degrees(atan(9 / 40))); num(453, degrees(atan(6 * T(50) / 4)))
 d = 250 * S(3) / S(40) - 250 * .05 / S(40); choice(454, 0, 0, d < 0, d > .8, 0)
 
+# ---- 5. the angle grows
+SOME = [d / 2 for d in range(1, 180)]  # angles to test a general claim on
+def always(f): return all(f(d) for d in SOME)
+def never(f): return not any(f(d) for d in SOME)
+def three(f): return (always(f), not always(f) and not never(f), never(f))
+choice(501, 0, S(20) > S(70), S(70) > S(20), 0); choice(501, 1, C(20) > C(70), C(70) > C(20), 0); choice(501, 2, near(S(20), S(70)), near(S(20), C(20)), near(S(20), C(70)))
+num(502, 3 * S(90) + 2 * C(0) - 4 * S(0), (T(45) - C(90)) / (2 * S(90)))
+s, c, t = S(50), C(50), T(50); choice(503, 0, s < c < t, t < s < c, c < t < s, c < s < t)
+shown(504, 0, near(C(90), 0), T(89) > 57, T(89.9) > 570, T(89.99) > 5700)
+num(505, 6 * S(25), S(50) / S(25))
+choice(506, 0, *three(lambda d: S(d) > C(d) + 1e-12)); choice(506, 1, *three(lambda d: T(d) > S(d))); choice(506, 2, *three(lambda d: S(d) + C(d) < 1))
+up = lambda f: all(f(d + .5) > f(d) for d in SOME[:-1]); down = lambda f: all(f(d + .5) < f(d) for d in SOME[:-1])
+choice(551, 0, up(S) and up(C) and up(T), down(S) and up(C), up(S) and up(T) and down(C), 0); choice(552, 0, near(C(90), 0), near(C(90), 1), near(C(90), 90), 0)
+choice(553, 0, *[near(S(37), v) for v in (C(37), C(53), S(53), S(74))]); choice(554, 0, near(S(60), 2 * S(30)), C(10) < C(80), T(30) > 1, S(89) < 1)
+# ---- 6. special angles
+num(601, S(30) + C(60), T(60) ** 2, S(45) * C(45)); num(602, 14 * S(30), sqrt(14**2 - (14 * S(30)) ** 2)); num(603, 12 / sqrt(2), 12 * 12 / 2)
+num(604, dist(ray((0, 0), 8, 60), (4, 0)), area((0, 0), (8, 0), ray((0, 0), 8, 60))); c = 6 / S(60); num(605, c, sqrt(c * c - 36))
+num(606, degrees(acos(6 / (4 * sqrt(3)))), solve(lambda b: 2 * S(b) * C(60) - sqrt(2) / 2, 0, 90))
+choice(651, 0, *[near(v, .5) for v in (S(60), C(60), T(45), C(30))]); num(652, hypot(5 * sqrt(2), 5 * sqrt(2)))
+choice(653, 0, *[near(T(d), sqrt(3) / 3) for d in (30, 45, 60, 33)]); num(654, area((0, 0), (4 * C(60), 0), ray((0, 0), 4, 60)))
+# ---- 7. identities
+num(701, solve(lambda d: C(d) - S(25), 0, 90), C(18) / S(72)); a = asin(8 / 17); num(702, cos(a), tan(a)); a = atan(2); num(703, cos(a), sin(a))
+shown(704, 0, always(lambda d: near((S(d) + C(d)) ** 2, 1 + 2 * S(d) * C(d))))
+f = lambda d: (1 - C(d) ** 2) / (S(d) * C(d)); choice(705, 0, *[always(lambda d: near(f(d), g(d), 1e-7)) for g in (S, lambda d: 1 / T(d), T, lambda d: 1 - T(d))])
+num(705, None, S(20) ** 2 + S(70) ** 2, T(20) * T(70)); a = solve(lambda d: C(d) - 2 * S(d), 0, 90); num(706, T(a), S(a) ** 2)
+choice(751, 0, *[near(S(48) ** 2 + C(48) ** 2, v) for v in (1, S(96), 48)], 0); num(752, sin(acos(.8))); num(753, T(degrees(asin(12 / 13))))
+choice(754, 0, *[always(g) for g in (lambda d: near(S(d) + C(d), 1), lambda d: near(S(90 - d), S(d)), lambda d: near(T(d), S(d) * C(d)), lambda d: near(1 - S(d) ** 2, C(d) ** 2))])
+# ---- 8. combined
+choice(801, 0, *[near(10 * S(60), v, 1e-12) for v in (8.66, 5 * sqrt(3), 8.6602540, 5 * 1.732)])
+P, Q, R = (0, 0), (12, 0), ray((0, 0), 12 * C(30), 30); num(802, dist(P, Q) + dist(Q, R) + dist(P, R), R[1])
+a = 7; A = area((0, 0), (a, 0), ray((0, 0), a, 60)); h = 2 * A / a
+choice(803, 0, *[near(h, v) for v in (a / 2, a * sqrt(3), a * sqrt(3) / 2, a * a * sqrt(3) / 4)]); choice(803, 1, *[near(A, v) for v in (a * a * sqrt(3) / 4, a * a * sqrt(3) / 2, a * sqrt(3) / 4, a * a / 2)])
+num(803, None, None, solve(lambda a: area((0, 0), (a, 0), ray((0, 0), a, 60)) - 9 * sqrt(3), 0, 99))
+A = ray((0, 0), 8, 30); K = (A[0] + A[1], 0); ok("0804 angle", near(ang(A, K, (0, 0)), 45)); num(804, dist(A, K), K[0])
+def bisect(a): A, K, B = (0, a), (0, 0), (a * T(60), 0); D = (a * T(30), 0); ok("0805 bisector", near(ang(K, A, D), ang(D, A, B))); return A, B, D
+A, B, D = bisect(5); shown(805, 0, near(dist(B, D), 2 * D[0])); choice(805, 1, *[near(D[0], v) for v in (5 * sqrt(3), 5 * sqrt(3) / 3, 2.5, 5 * sqrt(3) / 2)])
+A, B, D = bisect(6); num(805, None, None, area(A, B, D))
+A, B = (0, 0), (12, 0); K = ray(A, sqrt(144 - 16), degrees(asin(1 / 3))); ok("0806 right", near(ang(A, K, B), 90)); num(806, dist(B, K), dist(A, K), K[1])
+choice(851, 0, 0, not near(6 * S(60), 3 * sqrt(3)), not near(3 * sqrt(3), 5.2), 0); num(852, solve(lambda a: a * S(60) - 5 * sqrt(3), 0, 99)); num(853, 20 / sin(acos(.6))); num(854, 4 * S(60) + 2 * T(60))
+
 # ---- report
 for eid, e in EX.items():
     for i in range(len(e["parts"])):

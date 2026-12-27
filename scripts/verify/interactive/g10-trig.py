@@ -23,6 +23,10 @@ want = {
     "01-ratios/01-why-fixed": [],
     "01-ratios/02-find-a-side": [sqrt(121 - (11 * S(42)) ** 2), find(lambda x: atan(x / 4) - radians(58), 0, 99)],
     "01-ratios/03-find-an-angle": [ang((10, 0), (0, 0), (10, 6)), ang((4, 0), (0, 0), (4, sqrt(17**2 - 16)))],
+    "02-values/01-growing-angle": [],
+    "02-values/02-special-angles": [sqrt(18**2 - 81)],
+    "02-values/03-identities": [cos(asin(.28))],
+    "02-values/04-combined": [find(lambda h: ang((99, 0), (0, 0), (5, h)) - 60, 0, 99)],
     "01-ratios/04-combined": [sqrt(81 - (9 * C(48)) ** 2), ang((0, 0), (11, 0), (0, 9 * S(48)))],
 }
 bad = [f"{k}: not checked" for k in got if k not in want] + [f"{k}: no such unit" for k in want if k not in got]

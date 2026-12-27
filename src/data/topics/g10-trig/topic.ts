@@ -5,6 +5,6 @@ const topic: Topic = {
   title: 'טריגונומטריה',
   blurb: 'סינוס, קוסינוס וטנגנס: צלעות, זוויות ושטחים.',
   ready: false,
-  lessons: ['g10-trig/01-ratios'],
+  lessons: ['g10-trig/01-ratios', 'g10-trig/02-values'],
 };
 export default topic;
