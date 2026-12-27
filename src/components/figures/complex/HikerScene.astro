@@ -19,7 +19,7 @@ const alt = {
   <rect x="0" y="6" width="400" height="238" rx="10" style="fill:color-mix(in srgb, var(--accent-2) 13%, var(--bg))" />
   {towers.slice(0, n).map(([x, y, r, c]) => <circle class={`l${c}`} cx={X(x)} cy={Y(y)} r={21 * r} />)}
   {towers.map(([x, y, , c], i) => <g class:list={[n > 0 && i >= n && 'off']}><path class="ln" d={`M${X(x) - 7} ${Y(y) + 12}L${X(x)} ${Y(y) - 8}l7 20m-11 -7h8`} /><circle class={`c${c}`} cx={X(x)} cy={Y(y) - 9} r="4.5" /><text x={X(x) + (i === 2 ? 18 : -18)} y={Y(y) + 8}>{'ABC'[i]}</text></g>)}
-  {step === 'one' && [[4, 3], [-3, 4], [0, -5], [-4, -3]].map(([x, y]) => <text x={X(x)} y={Y(y) + 8} class="big">?</text>)}
+  {step === 'one' && [[4, 3], [-3, 4], [0, -5], [-4, -3]].map(([x, y]) => <g><circle class="c4" cx={X(x)} cy={Y(y)} r="4" /><text x={X(x * 0.78)} y={Y(y * 0.78) + 8} class="big">?</text></g>)}
   {step === 'two' && [[4, 3], other].map(([x, y]) => <circle class="c4" cx={X(x)} cy={Y(y)} r="6" />)}
   {step === 'three' && <g><circle class="c4" cx={X(4)} cy={Y(3)} r="6" /></g>}
   {step === 'scene' && <g><Person x={42} y={104} s={1.2} c="c4" /><text x="42" y="58" class="big no">?</text></g>}
