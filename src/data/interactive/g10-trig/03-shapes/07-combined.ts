@@ -48,7 +48,7 @@ export default guided({
     {
       kind: 'blanks', title: 'דרך שני משולשים',
       text: r`השלימו את הדרך אל $BC$.`, figure: tri,
-      lines: [r`$BH=[[1]]\approx5.6382$`, r`$AH=6\cos70^\circ\approx2.0521$`, r`$HC=[[2]]\approx7.9479$`, r`$BC=[[3]]\approx9.74$`],
+      lines: [r`$BH=[[1]]\approx5.6382$`, r`$AH=6\cos70^\circ\approx2.0521$`, r`$HC=[[2]]\approx7.95$`, r`$BC=[[3]]\approx9.74$`],
       blanks: [
         { answer: r`6\sin70^\circ`, others: [{ tex: r`10\sin70^\circ`, say: r`$10$ הוא $AC$. היתר של $\triangle ABH$ הוא $AB=6$.` }, { tex: r`6\tan70^\circ`, say: r`$6$ הוא היתר, ולכן מתאים סינוס.` }] },
         { answer: r`10-6\cos70^\circ`, others: [{ tex: r`6\cos70^\circ`, say: r`זה $AH$. $HC$ הוא מה שנשאר מ־$AC$.` }, { tex: '5', say: r`$H$ אינה אמצע $AC$. המשולש לא שווה שוקיים.` }] },
