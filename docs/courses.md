@@ -70,3 +70,13 @@ A small script in the head (`src/lib/course-head.js`, tested in `tests/course-ch
 5. Nothing is known: the home page asks "מה לומדים?", and other pages show 572.
 
 An element with `data-for="572"` or `data-for="572 g10-4"` is shown only in those courses; for a topic use `forTopic(id)`. React components ask `useCourse()` in `src/lib/use-course.ts`.
+
+## What the browser loads
+
+A page must not import `data/exercises` or `data/triage` in a script or in a React component: that sends every topic to every student. While building it is fine.
+
+- `/practice/` and `/mistakes/` get a short index of all exercises (`lib/exercise-index.ts`: id, place, level, title, number of parts). It is enough to filter, count and choose.
+- The exercise itself comes from `loadTopic` (`data/exercises/load.ts`) when it is shown, through `components/practice/LazyExercise.tsx`.
+- `/triage/` loads the questions of the chosen course with `data/triage-load.ts`.
+
+A new topic needs nothing special: its files are found by their names.

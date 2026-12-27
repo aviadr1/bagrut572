@@ -12,7 +12,7 @@ describe('what the browser loads instead of all exercises', () => {
     const quick = new Set(forQuick(EXERCISES).map((e) => e.id));
     expect(decodeIndex(encodeIndex(EXERCISES))).toEqual(EXERCISES.map((e) => ({
       id: e.id, topic: e.topic, lesson: e.lesson, title: e.title, level: e.level, parts: { length: e.parts.length },
-      ...(e.unit && { unit: e.unit }), ...(e.from && { from: e.from }), ...(e.use && { use: e.use }), ...(quick.has(e.id) && { quick: true }),
+      ...(e.unit && { unit: e.unit }), ...(e.from && { from: e.from }), ...(e.use === 'quiz' && { use: 'quiz' }), ...(quick.has(e.id) && { quick: true }),
     })));
   });
   it('every topic loads exactly its own exercises', async () => {
