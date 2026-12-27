@@ -1,0 +1,26 @@
+---
+/** A lost hiker and three antennas: at 0, 4-i and 6+3i, 5, 4 and 2 km from the phone at 4+3i. 21 px for a km. */
+import SceneBox from '../scene/SceneBox.astro';
+import Person from '../scene/Person.astro';
+interface Props { step: 'scene' | 'one' | 'two' | 'three'; caption?: string }
+const { step, caption } = Astro.props;
+const X = (x: number) => 140 + 21 * x, Y = (y: number) => 122 - 21 * y;
+const towers = [[0, 0, 5, 1], [4, -1, 4, 2], [6, 3, 2, 3]];
+const n = { scene: 0, one: 1, two: 2, three: 3 }[step];
+const d = Math.sqrt(17), k = (25 - 16 + 17) / (2 * 17), other = [8 * k - 4, -2 * k - 3];
+const alt = {
+  scene: 'מפה של אזור מדברי ובה שלוש אנטנות, A, B ו־C. מטייל אבד במקום לא ידוע',
+  one: 'מעגל ברדיוס 5 קילומטרים סביב אנטנה A. המטייל יכול להיות בכל נקודה עליו',
+  two: 'שני מעגלים, ברדיוס 5 סביב A וברדיוס 4 סביב B. הם נחתכים בשתי נקודות',
+  three: 'שלושה מעגלים. השלישי ברדיוס 2 סביב C, ושלושתם עוברים בנקודה אחת, שבה נמצא המטייל',
+}[step];
+---
+<SceneBox box={step === 'scene' ? '0 34 400 130' : '0 6 400 238'} alt={alt} caption={caption}>
+  <rect x="0" y="6" width="400" height="238" rx="10" style="fill:color-mix(in srgb, var(--accent-2) 13%, var(--bg))" />
+  {towers.slice(0, n).map(([x, y, r, c]) => <circle class={`l${c}`} cx={X(x)} cy={Y(y)} r={21 * r} />)}
+  {towers.map(([x, y, , c], i) => <g class:list={[n > 0 && i >= n && 'off']}><path class="ln" d={`M${X(x) - 7} ${Y(y) + 12}L${X(x)} ${Y(y) - 8}l7 20m-11 -7h8`} /><circle class={`c${c}`} cx={X(x)} cy={Y(y) - 9} r="4.5" /><text x={X(x) + (i === 2 ? 18 : -18)} y={Y(y) + 8}>{'ABC'[i]}</text></g>)}
+  {step === 'one' && [[4, 3], [-3, 4], [0, -5], [-4, -3]].map(([x, y]) => <text x={X(x)} y={Y(y) + 8} class="big">?</text>)}
+  {step === 'two' && [[4, 3], other].map(([x, y]) => <circle class="c4" cx={X(x)} cy={Y(y)} r="6" />)}
+  {step === 'three' && <g><circle class="c4" cx={X(4)} cy={Y(3)} r="6" /></g>}
+  {step === 'scene' && <g><Person x={42} y={104} s={1.2} c="c4" /><text x="42" y="58" class="big no">?</text></g>}
+</SceneBox>
