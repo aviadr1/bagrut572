@@ -185,8 +185,9 @@ const showCues = (svg: SVGSVGElement) => { svg.removeAttribute('data-used'); svg
 /** Two points can be closer to each other than a finger is wide, and then the upper one hides the lower. The point nearest to the press takes it. */
 function nearest(g: SVGGElement, x: number, y: number): SVGGElement {
   const far = (el: SVGGElement) => { const b = el.firstElementChild!.getBoundingClientRect(); return Math.hypot(b.left + b.width / 2 - x, b.top + b.height / 2 - y); };
-  let best = g, d = far(g) - 1; // when they are in the same place, the upper one
-  g.ownerSVGElement!.querySelectorAll<SVGGElement>('.sim-handle').forEach((el) => { const v = far(el); if (v < d) { best = el; d = v; } });
+  let best = g, d = Infinity;
+  // Within half a pixel they are in the same place, and the upper one, later in the page, is taken.
+  g.ownerSVGElement!.querySelectorAll<SVGGElement>('.sim-handle').forEach((el) => { const v = far(el); if (v <= d + 0.5) { best = el; d = Math.min(d, v); } });
   return best;
 }
 /** Draggable point: mouse, touch (without trapping page scroll elsewhere) and arrow keys. */

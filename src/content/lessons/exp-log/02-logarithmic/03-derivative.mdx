@@ -23,7 +23,7 @@ import ExpLogGraph from '~/components/sims/ExpLogGraph';
 
 בציור $P$ על $e^x$, ו־$P'$ היא השיקוף שלה על $\ln x$. גררו את $P$ למעלה. השיפוע שלה גדל, והגרף של $\ln$ ליד $P'$ משתטח.
 
-<ExpLogGraph client:visible initialB={2.7} initialX={1} showLog showTangent={false} controls={['log']} lines={[3, 4]} tasks={[]}
+<ExpLogGraph client:visible initialB={2.7} initialX={1} showLog showTangent={false} move={['P']} controls={['log']} lines={[3, 4]} tasks={[]}
   ask="כש־$P$ עולה על $e^x$, מה קורה לשיפוע ליד $P'$ על $\ln x$?"
   challenge="הביאו את $P$ לגובה $1$. מה השיפוע של $\ln x$ בנקודה $P'$?" answer="$P$ היא $(0,1)$ והשיפוע שלה $1$. $P'$ היא $(1,0)$, וגם שם השיפוע $1$." />
 
