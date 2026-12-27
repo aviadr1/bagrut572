@@ -5,6 +5,6 @@ const topic: Topic = {
   title: 'נגזרת ופולינומים',
   blurb: 'שיפוע של גרף, משיק, וחקירה של פולינום.',
   ready: false,
-  lessons: [],
+  lessons: ['g10-derivative/01-rate-of-change'],
 };
 export default topic;

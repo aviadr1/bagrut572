@@ -1,5 +1,11 @@
 ---
 /** The simulations of this topic, by name. For each one: an import, and a line {name === 'X' && <X client:visible />}. */
+import SecantTangent from './SecantTangent';
+import PolyDerivative from './PolyDerivative';
+import LevelLine from './LevelLine';
 interface Props { name: string }
 const { name } = Astro.props;
 ---
+{name === 'SecantTangent' && <SecantTangent client:visible />}
+{name === 'PolyDerivative' && <PolyDerivative client:visible />}
+{name === 'LevelLine' && <LevelLine client:visible />}

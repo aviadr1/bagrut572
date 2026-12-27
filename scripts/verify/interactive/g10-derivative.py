@@ -1,0 +1,28 @@
+"""Independent check of the numbers in src/data/interactive/g10-derivative/**. Recomputes from the givens, unit by unit.
+uv run --with sympy python scripts/verify/interactive/g10-derivative.py"""
+from sympy import *
+x, h, a, b, k, m, t = symbols('x h a b k m t', real=True); Q = Rational
+def eq(got, want, what=''): assert simplify(sympify(got) - sympify(want)) == 0, f'{what}: {got} != {want}'
+def allq(got, want): assert len(got) == len(want), (got, want); [eq(g, w) for g, w in zip(got, want)]
+def avg(f, p, q): return (f.subs(x, q) - f.subs(x, p)) / (sympify(q) - p)
+def d(f, at=None): g = diff(f, x); return g if at is None else g.subs(x, at)
+def zeros(e, v=x): return sorted(solveset(e, v, S.Reals), key=float)
+def quo(f, at=x): return simplify((f.subs(x, at + h) - f.subs(x, at)) / h)
+def ext(f, at, kind):
+    e = Q(1, 100); assert d(f, at) == 0; s = (sign(d(f, at - e)), sign(d(f, at + e))); assert s == {'max': (1, -1), 'min': (-1, 1), 'none+': (1, 1), 'none-': (-1, -1)}[kind], (f, at, kind)
+
+# --- 01/01
+eq((8*x).subs(x, 4), (2*x**2).subs(x, 4)); eq(avg(2*x**2, 3, 4), 14); eq(avg(2*x**2, 1, 4), 10); eq((2*x**2).subs(x, 1), 2)
+f = x**2 + 1; eq(avg(f, 2, 5), 7); allq([f.subs(x, 5), f.subs(x, 2), f.subs(x, 3)], [26, 5, 10])
+f = x**2 - 4*x + 5; eq(f.subs(x, 1), 2); assert zeros(f - 2) == [1, 3]; eq(f.subs(x, 2), 1)
+g = 10 - x**2; allq([g.subs(x, -1), g.subs(x, 3), avg(g, -1, 3)], [9, 1, -2])
+# --- 01/02
+f = x**2; allq([avg(f, 2, 2 + Q(v, 10)) for v in (15, 10, 5, 1)], [Q(55, 10), 5, Q(45, 10), Q(41, 10)])
+f = x**2/4 - x/2 + 2; allq([d(f, 2), f.subs(x, 2), Q(3 - 1, 4)], [Q(1, 2), 2, Q(1, 2)]); assert zeros(x**3 - 3*x + 2) == [-2, 1]
+eq(d(1 - x**2, Q(1, 2)), -1); eq((1 - x**2).subs(x, Q(1, 2)), Q(3, 4))
+# --- 01/03
+eq(quo(x**2, 4), 8 + h); eq(quo(x**2 + 7*x), 2*x + h + 7); eq(quo(5*x**2), 10*x + 5*h)
+# --- 01/04
+eq(120 - 15*Q(2, 10), 117); f = 8 - (x - 3)**2/2; assert zeros(d(f) - 2) == [1]; allq([f.subs(x, 1), f.subs(x, 5), d(f, 5)], [6, 6, -2]); eq(d(f), 3 - x); eq(-4*Q(1, 10), -Q(2, 5))
+#NEXT
+print('guided lessons of g10-derivative: all numbers agree')
