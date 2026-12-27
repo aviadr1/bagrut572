@@ -17,11 +17,13 @@ import Solid from '../../../../components/figures/Solid.astro';
 
 export const boxF = [['A','B','C','D'], ["A'","B'","C'","D'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','D',"D'","C'"], ['D','A',"A'","D'"]];
 
-רוצים לבדוק שעמוד עומד ישר על הרצפה. מניחים סרגל על הרצפה ליד העמוד ורואים זווית ישרה. האם זה מספיק?
+בונים פרגולה, ורוצים לבדוק שעמוד עומד זקוף על הרצפה ולא נוטה לשום צד. מניחים סרגל על הרצפה, צמוד לעמוד, ומודדים שהזווית ביניהם ישרה. האם זה מספיק?
 
-לא. העמוד יכול ליפול **הצידה**, ועדיין להיות מאונך לסרגל. נסו עם עיפרון ושולחן: אפשר לסובב את העיפרון סביב הסרגל כמו מחוג, והזווית איתו נשארת ישרה כל הזמן.
+<Solid points={{_a:[-2.4,-2,0],_b:[2.4,-2,0],_c:[2.4,2,0],_d:[-2.4,2,0],_o:[0,0,0],_p:[-2,0,0],_q:[2,0,0],_t:[0,0,2.6],_s:[0,1.67,2]}} segments={[{from:'_a',to:'_b',color:5},{from:'_b',to:'_c',color:5},{from:'_c',to:'_d',color:5},{from:'_d',to:'_a',color:5},{from:'_p',to:'_q',color:2},{from:'_o',to:'_t',color:1},{from:'_o',to:'_s',color:4}]} angles={[{at:'_o',from:'_q',to:'_t',right:true}]} az={25} el={24} width={330} alt="רצפה, סרגל שמונח עליה, ושני מצבים של עמוד שמאונכים לסרגל: זקוף ונטוי הצידה" caption="גם העמוד הזקוף וגם העמוד הנטוי יוצרים זווית ישרה עם הסרגל." />
 
-עכשיו מניחים סרגל שני, בכיוון **אחר**. מבין כל המצבים שבהם העיפרון מאונך לראשון, רק אחד מאונך גם לשני: העמידה הישרה. לכן צריך שניים.
+לא. העמוד יכול לנטות **הצידה**, ועדיין להיות מאונך לסרגל. נסו עם עיפרון על שולחן: אפשר לסובב את העיפרון סביב הסרגל כמו מחוג, והזווית איתו נשארת ישרה כל הזמן.
+
+עכשיו מניחים סרגל שני, בכיוון **אחר**, ומודדים גם איתו. מבין כל המצבים שבהם העמוד מאונך לסרגל הראשון, רק אחד מאונך גם לשני: העמידה הזקופה. לכן צריך שתי בדיקות.
 
 <Theorem title="מאונך למישור">
 
@@ -33,13 +35,13 @@ export const boxF = [['A','B','C','D'], ["A'","B'","C'","D'"], ['A','B',"B'","A'
 
 "מאונך למישור" פירושו מאונך ל**כל** ישר שבו, ויש אינסוף כאלה. איך שתי בדיקות מכסות את כולם?
 
-כל חץ במישור בנוי משני כיווני המישור: $s\underline{a}+r\underline{b}$. נניח שבדקנו $\underline{n}\cdot\underline{a}=0$ ו־$\underline{n}\cdot\underline{b}=0$. נפתח סוגריים:
+נסמן ב־$\underline{a}$ וב־$\underline{b}$ את הכיוונים של שני הישרים הנחתכים, וב־$\underline{n}$ את הכיוון של הישר שבודקים. כל חץ במישור בנוי משני כיווני המישור: $s\underline{a}+r\underline{b}$. נניח שבדקנו $\underline{n}\cdot\underline{a}=0$ ו־$\underline{n}\cdot\underline{b}=0$. נפתח סוגריים:
 
 $$
 \begin{aligned}\underline{n}\cdot(s\underline{a}+r\underline{b})&=s(\underline{n}\cdot\underline{a})+r(\underline{n}\cdot\underline{b})\\&=s\cdot0+r\cdot0=0\end{aligned}
 $$
 
-זה נכון לכל $s$ ו־$r$. שתי בדיקות הוכיחו את כל האינסוף.
+זה נכון לכל $s$ ו־$r$, כלומר לכל ישר במישור.
 
 מכאן ברור גם למה שני ישרים **מקבילים** אינם מספיקים: זה אותו כיוון פעמיים, ואי אפשר לבנות ממנו את כל המישור.
 
@@ -84,7 +86,7 @@ $$
 
 <Reveal>
 
-$\underline{u}\cdot\underline{v}=\underline{u}\cdot\underline{w}=8$, $\underline{v}\cdot\underline{w}=0$. $\overrightarrow{AM}=\frac12\underline{v}+\frac12\underline{w}-\underline{u}$.
+נסמן $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$. המכפלות: $\underline{u}\cdot\underline{v}=\underline{u}\cdot\underline{w}=8$, $\underline{v}\cdot\underline{w}=0$, והריבועים $16$. $\overrightarrow{AM}=\frac12\underline{v}+\frac12\underline{w}-\underline{u}$.
 
 $\overrightarrow{AM}\cdot\underline{v}=8+0-8=0$ וגם $\overrightarrow{AM}\cdot\underline{w}=0+8-8=0$.
 
@@ -95,7 +97,7 @@ $SB$ ו־$SC$ נחתכים ב־$S$, ולכן $AM$ מאונך לפאה והוא �
 
 <Example title="מציאת פרמטר">
 
-$SA,SB,SC$ מאונכים זה לזה, $SA=SB=1$, $SC=2$. לאיזה $k$ הווקטור $k\underline{u}+k\underline{v}+\underline{w}$ מאונך למישור $ABC$?
+בפירמידה $SABC$ נסמן $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$. המקצועות $SA,SB,SC$ מאונכים זה לזה, $SA=SB=1$, $SC=2$. לאיזה $k$ הווקטור $k\underline{u}+k\underline{v}+\underline{w}$ מאונך למישור $ABC$?
 
 <Reveal>
 

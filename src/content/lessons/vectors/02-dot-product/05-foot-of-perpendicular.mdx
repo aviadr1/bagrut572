@@ -13,11 +13,13 @@ import Mistake from '../../../../components/lesson/Mistake.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
 import Solid from '../../../../components/figures/Solid.astro';
 
-הולכים על כביש ישר מ־$A$ ל־$B$, $AB=5$. בצד עומד מגדל $C$, $AC=4$, והזווית $\angle BAC$ היא $60^\circ$. בתחילה המגדל **לפנינו**. בסוף הוא **מאחורינו**. ברגע אחד הוא בדיוק **בצד**, בזווית ישרה לכביש. שם נמצאת $H$, עקב האנך.
+הולכים על כביש ישר, ולידו, במרחק מה, עומד מגדל. בתחילת הדרך המגדל **לפנינו**. בסופה הוא כבר **מאחורינו**. באמצע יש נקודה אחת שבה הוא בדיוק **בצד**, בזווית ישרה לכביש. שם אנחנו הכי קרובים אליו, ואת הנקודה הזאת נחפש. נקרא לה $H$. הכביש הוא הקטע $AB$, והמגדל הוא $C$.
 
-<Solid points={{A:[0,0,0],B:[0,5,0],C:[0,2,3.4],H:[0,2,0]}} faces={[['A','B','C']]} segments={[{from:'C',to:'H',color:2},{from:'A',to:'H',color:1,arrow:true}]} dots={['H']} angles={[{at:'H',from:'C',to:'B',right:true}]} az={0} el={0} width={330} alt="משולש ABC והגובה CH לצלע AB" caption="AH הוא חלק מ־AB. הפרמטר t אומר איזה חלק." />
+<Solid points={{A:[0,0,0],B:[0,5,0],C:[0,2,3.4],H:[0,2,0]}} faces={[['A','B','C']]} segments={[{from:'C',to:'H',color:2},{from:'A',to:'H',color:1,arrow:true}]} dots={['H']} angles={[{at:'H',from:'C',to:'B',right:true}]} az={0} el={0} width={330} alt="משולש ABC והגובה CH לצלע AB" caption="הכביש AB, המגדל C, והנקודה H שבה המגדל בדיוק בצד. H נקראת עקב האנך." />
 
-איך מוצאים את הרגע הזה? $H$ על הכביש, ולכן נתאר אותה עם פרמטר אחד: $\overrightarrow{AH}=t\underline{u}$, כאשר $\underline{u}=\overrightarrow{AB}$ ו־$\underline{v}=\overrightarrow{AC}$. החץ מהמגדל אלינו הוא $\overrightarrow{CH}=t\underline{u}-\underline{v}$. נכפול אותו בכיוון הכביש:
+נניח שידוע $AB=5$, $AC=4$ והזווית $\angle BAC=60^\circ$. **הרעיון:** נכתוב נקודה כללית על הכביש, ונדרוש שהחץ מהמגדל אליה יהיה מאונך לכביש. המכפלה הסקלרית הופכת את הדרישה למשוואה.
+
+$H$ על הכביש, ולכן נתאר אותה עם פרמטר אחד $t$, שאומר איזה חלק מהדרך עברנו: $\overrightarrow{AH}=t\underline{u}$, כאשר $\underline{u}=\overrightarrow{AB}$ ו־$\underline{v}=\overrightarrow{AC}$. החץ מהמגדל אלינו הוא $\overrightarrow{CH}=t\underline{u}-\underline{v}$. כאן $|\underline{u}|^2=25$ ו־$\underline{u}\cdot\underline{v}=5\cdot4\cdot\frac12=10$. נכפול את החץ בכיוון הכביש:
 
 $$
 \begin{aligned}\overrightarrow{CH}\cdot\underline{u}&=t|\underline{u}|^2-\underline{u}\cdot\underline{v}\\&=25t-10\end{aligned}
@@ -71,13 +73,15 @@ $CH=4\sqrt3$. **בדיקה** בטריגונומטריה: $AH=8\cos60^\circ=4$, �
 
 <Reveal>
 
-$\overrightarrow{SH}=x\underline{u}+y\underline{v}+z\underline{w}$ עם $x+y+z=1$, כי $H$ במישור $ABC$.
+נסמן $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$. המקצועות מאונכים, ולכן המכפלות המעורבות הן $0$, והריבועים הם $4,4,1$.
+
+$\overrightarrow{SH}=x\underline{u}+y\underline{v}+z\underline{w}$ עם $x+y+z=1$, כי $H$ במישור $ABC$ ([הקיצור מהשיעור הקודם](/lessons/vectors/01-geometric-vectors/06-line-meets-plane/)).
 
 מאונך ל־$\overrightarrow{AB}=\underline{v}-\underline{u}$: $4y-4x=0$, ולכן $y=x$.
 
 מאונך ל־$\overrightarrow{AC}=\underline{w}-\underline{u}$: $z-4x=0$, ולכן $z=4x$.
 
-$6x=1$, ולכן $\overrightarrow{SH}=\frac16\underline{u}+\frac16\underline{v}+\frac23\underline{w}$. העקב קרוב לקודקוד $C$, שהמקצוע אליו קצר.
+מציבים בסכום: $x+x+4x=1$, כלומר $x=\frac16$, ולכן $\overrightarrow{SH}=\frac16\underline{u}+\frac16\underline{v}+\frac23\underline{w}$. העקב קרוב לקודקוד $C$, שהמקצוע אליו קצר.
 
 </Reveal>
 </Example>

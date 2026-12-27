@@ -13,18 +13,25 @@ import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
 import Solid from '../../../../components/figures/Solid.astro';
+import Drawing from '~/components/ideas/Drawing.astro';
 
 export const boxF = [['A','B','C','D'], ["A'","B'","C'","D'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','D',"D'","C'"], ['D','A',"A'","D'"]];
 
-בצהריים, כשהשמש בדיוק מעל, למוט אנכי אין צל על הרצפה. אף חלק ממנו לא הולך בכיוון הרצפה. בשפה של [היחידה הראשונה](/lessons/vectors/02-dot-product/01-definition-and-angle/): ההיטל הוא $0$, ולכן המכפלה היא $0$.
+בשאלות על גופים מבקשים שוב ושוב להוכיח ששני קטעים מאונכים. בציור של גוף תלת־ממדי הזווית נראית אחרת מהזווית האמיתית, ולכן אי אפשר לסמוך על העין. המכפלה הסקלרית נותנת מבחן במספרים.
 
-גם הכיוון ההפוך נכון. $|\underline{u}||\underline{v}|\cos\alpha=0$, והאורכים אינם אפס. לכן הגורם שמתאפס הוא הקוסינוס: $\cos\alpha=0$, כלומר $\alpha=90^\circ$. קיבלנו מבחן שעובד בשני הכיוונים:
+נניח שהשמש נמצאת בדיוק מעל הראש. מוט נטוי מטיל צל על הרצפה. מוט שעומד זקוף לא מטיל צל.
+
+<Drawing x={[-0.6,8.2]} y={[-0.9,3.9]} width={370} height={220} segments={[{from:[0,0],to:[8,0],color:5},{from:[1,0],to:[3,2.4],color:3},{from:[1,0],to:[3,0],color:2},{from:[3,2.4],to:[3,0],color:4,dash:true},{from:[6.3,0],to:[6.3,3],color:3},...[1.5,2.4,5.6,7].map((x)=>({from:[x,3.8],to:[x,3.1],arrow:true,thin:true,color:4}))]} texts={[{at:[2,-0.6],text:'צל'},{at:[6.3,-0.6],text:'אין צל'}]} alt="מוט נטוי ומתחתיו הצל שלו, ומוט זקוף בלי צל" caption="קרני השמש יורדות ישר למטה. הצל הוא ההיטל של המוט על הרצפה." />
+
+הצל הוא ההיטל מ[היחידה הראשונה](/lessons/vectors/02-dot-product/01-definition-and-angle/). כשהמוט מאונך לקו שעל הרצפה ההיטל הוא $0$. המכפלה הסקלרית היא ההיטל כפול אורך, ולכן גם היא $0$.
+
+גם הכיוון ההפוך נכון. נניח שיצא $|\underline{u}||\underline{v}|\cos\alpha=0$, והאורכים אינם אפס. לכן הגורם שמתאפס הוא הקוסינוס: $\cos\alpha=0$, כלומר $\alpha=90^\circ$. קיבלנו מבחן שעובד בשני הכיוונים:
 
 $$
 \underline{u}\perp\underline{v}\quad\Longleftrightarrow\quad \underline{u}\cdot\underline{v}=0
 $$
 
-**למה זה שימושי?** בגאומטריה רגילה, כדי להוכיח מאונכות מחפשים משולשים חופפים או זוויות. כאן מחשבים מספר אחד ובודקים אם הוא אפס.
+במילים: שני וקטורים מאונכים בדיוק כשהמכפלה הסקלרית שלהם היא אפס. בגאומטריה רגילה, כדי להוכיח מאונכות מחפשים משולשים חופפים או זוויות. כאן מחשבים מספר אחד.
 
 **ומה אם הקטעים לא נפגשים?** גם אז אפשר לשאול. לווקטור אין מקום קבוע, ולכן אפשר להזיז חץ אחד עד שיצא מאותה נקודה של השני. בקובייה $AB'$ מאונך ל־$CD'$ אף שהם בפאות נפרדות:
 
@@ -46,11 +53,11 @@ $$
 
 <Example title="הזוג שבציור">
 
-$|\underline{u}|=|\underline{v}|=|\underline{w}|=a$, וכל שניים מאונכים. הוכיחו ש־$AB'\perp CD'$.
+בקובייה שמקצועה $a$ נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. הוכיחו ש־$AB'\perp CD'$.
 
 מה ידוע על קובייה? כל המקצועות שווים, וכל שניים שנפגשים מאונכים. לכן כל מכפלה מעורבת היא $0$. נביע את האלכסונים במקצועות:
 
-$\overrightarrow{AB'}=\underline{u}+\underline{w}$, כי הולכים ימינה ולמעלה. $\overrightarrow{CD'}=\underline{w}-\underline{u}$, כי עולים וחוזרים שמאלה.
+$\overrightarrow{AB'}=\underline{u}+\underline{w}$, כי הולכים מ־$A$ ל־$B$ ועולים. $\overrightarrow{CD'}=\underline{w}-\underline{u}$, כי עולים מ־$C$ ל־$C'$ והולכים ל־$D'$, נגד $\underline{u}$.
 
 $$
 \begin{aligned}(\underline{u}+\underline{w})\cdot(\underline{w}-\underline{u})&=|\underline{w}|^2-|\underline{u}|^2\\&=a^2-a^2=0\end{aligned}
@@ -65,7 +72,7 @@ $$
 
 <Reveal>
 
-$|\underline{u}+\underline{v}|^2=|\underline{u}-\underline{v}|^2$. פותחים סוגריים ומצמצמים: $2\underline{u}\cdot\underline{v}=-2\underline{u}\cdot\underline{v}$, ולכן $\underline{u}\cdot\underline{v}=0$. יש זווית ישרה, והמקבילית היא מלבן.
+נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$. האלכסונים הם $\underline{u}+\underline{v}$ ו־$\underline{v}-\underline{u}$, והם שווים באורכם. לכן $|\underline{u}+\underline{v}|^2=|\underline{u}-\underline{v}|^2$. פותחים סוגריים ומצמצמים: $2\underline{u}\cdot\underline{v}=-2\underline{u}\cdot\underline{v}$, ולכן $\underline{u}\cdot\underline{v}=0$. יש זווית ישרה, והמקבילית היא מלבן.
 
 באותה דרך:
 

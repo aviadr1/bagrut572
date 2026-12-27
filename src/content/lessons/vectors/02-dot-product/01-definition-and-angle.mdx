@@ -13,16 +13,18 @@ import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
-import Solid from '../../../../components/figures/Solid.astro';
 import DotProduct from '../../../../components/sims/DotProduct';
+import Drawing from '~/components/ideas/Drawing.astro';
 
-$\underline{u}$ מצביע מזרחה ואורכו $5$. $\underline{v}$ אורכו $4$, והזווית בינו ובין $\underline{u}$ היא $60^\circ$. מי שהולך לאורך $\underline{v}$, כמה הוא מתקדם **מזרחה**?
+הולכים $4$ ק"מ בשביל ישר. השביל לא פונה בדיוק מזרחה: הזווית בינו ובין כיוון מזרח היא $60^\circ$. בסוף ההליכה, כמה התקדמנו **מזרחה**?
 
-<Solid points={{O:[0,0,0],_U:[0,5,0],_V:[0,2,3.464],H:[0,2,0]}} segments={[{from:'O',to:'_U',label:'u',arrow:true,color:1},{from:'O',to:'_V',label:'v',arrow:true,color:3},{from:'_V',to:'H',color:4,dash:true},{from:'O',to:'H',color:2}]} dots={['H']} angles={[{at:'H',from:'_V',to:'_U',right:true},{at:'O',from:'_U',to:'_V',label:'60°'}]} az={0} el={0} width={340} alt="וקטור v, הזווית בינו ובין u היא 60 מעלות, והאנך מקצה v אל u" caption="OH הוא החלק של v שהולך בכיוון של u. אורכו כאן 2." />
+<Drawing x={[-0.7,5.8]} y={[-0.9,4]} width={350} height={270} segments={[{from:[0,0],to:[5,0],arrow:true,color:1},{from:[0,0],to:[2,3.464],arrow:true,color:3},{from:[2,3.464],to:[2,0],color:4,dash:true},{from:[0,0],to:[2,0],color:2}]} curves={[{x:(t)=>0.7*Math.cos(t),y:(t)=>0.7*Math.sin(t),t:[0,Math.PI/3],color:5,thin:true}]} dots={[{at:[0,0],label:'O',dx:-12,dy:6},{at:[2,0],label:'H',dy:24}]} texts={[{at:[5.35,-0.05],text:'מזרח'},{at:[0.55,2.1],text:'4 ק״מ'},{at:[1.15,0.5],text:'60°'}]} alt="הליכה של 4 קילומטרים בזווית 60 מעלות מכיוון מזרח, והאנך מהסוף אל קו המזרח" caption="O היא ההתחלה. OH הוא החלק של ההליכה שהתקדם מזרחה." />
 
-מורידים אנך מקצה $\underline{v}$ אל הישר של $\underline{u}$. במשולש ישר הזווית $OH=4\cos60^\circ=2$. המספר הזה נקרא **ההיטל** של $\underline{v}$ על $\underline{u}$: הצל שלו, או החלק ממנו שפועל בכיוון $\underline{u}$.
+מורידים אנך מסוף ההליכה אל הקו שפונה מזרחה, ומקבלים את הנקודה $H$. במשולש ישר הזווית $OH=4\cos60^\circ=2$. הלכנו $4$ ק"מ, ורק $2$ מהם קידמו אותנו מזרחה.
 
-עכשיו כופלים באורך של $\underline{u}$: $5\cdot2=10$. זו המכפלה הסקלרית. היא אומרת כמה שני הווקטורים **עובדים יחד**: ארוכים ובאותו כיוון נותנים מספר גדול.
+נכתוב את זה בווקטורים. $\underline{v}$ הוא ההליכה, ואורכו $4$. $\underline{u}$ הוא חץ שפונה מזרחה, ונניח שאורכו $5$. המספר $2$ נקרא **ההיטל** של $\underline{v}$ על $\underline{u}$: אורך הצל ש־$\underline{v}$ מטיל על הישר של $\underline{u}$ כשהאור מגיע בניצב לישר.
+
+עכשיו כופלים את ההיטל באורך של $\underline{u}$: $5\cdot2=10$. למספר הזה קוראים **מכפלה סקלרית**. למה לכפול? כי כך התוצאה תלויה בשני הווקטורים באותה מידה, ולא חשוב מי מהם מטיל צל על מי. זה גם מה שחישבנו [בפתיחת השיעור](/lessons/vectors/02-dot-product/) עם הסוס והסירה: כמה מהמשיכה פועל קדימה, כפול המרחק.
 
 <Definition title="מכפלה סקלרית">
 
@@ -34,16 +36,16 @@ $\alpha$ היא הזווית בין הווקטורים כשהם יוצאים **�
 
 </Definition>
 
-**למה $\cos\alpha$?** כי הוא מה שהופך את $|\underline{v}|$ לאורך ההיטל. **למה התוצאה מספר?** כי כפלנו אורך באורך. לא נשאר כיוון.
+הסימן $|\underline{u}|$ פירושו האורך של $\underline{u}$. הנוסחה היא בדיוק מה שעשינו: $|\underline{v}|\cos\alpha$ הוא ההיטל, וכופלים אותו ב־$|\underline{u}|$. שני הגורמים הם אורכים, ולכן התוצאה היא מספר ואין לה כיוון.
 
 ## מה אומר הסימן
 
-סובבו את $\underline{v}$ וראו מה קורה להיטל.
+סובבו את $\underline{v}$ והביטו בהיטל שלו על $\underline{u}$. מתי הוא מתאפס?
 
 <DotProduct show="angle" client:visible />
 
-- בזווית חדה מתקדמים בכיוון $\underline{u}$: המכפלה חיובית.
-- ב־$90^\circ$ לא מתקדמים ולא נסוגים: המכפלה $0$.
+- בזווית חדה מתקדמים מזרחה, בכיוון $\underline{u}$: המכפלה חיובית.
+- ב־$90^\circ$ הולכים בדיוק צפונה, ולא מתקדמים מזרחה כלל: המכפלה $0$.
 - בזווית קהה הולכים **נגד** $\underline{u}$, וההיטל נספר במינוס: המכפלה שלילית.
 
 ## למה מותר לפתוח סוגריים
@@ -112,6 +114,6 @@ $\cos\alpha=\frac{6}{12}=\frac12$, ולכן $\alpha=60^\circ$.
 
 מ־$\underline{u}\cdot\underline{v}=\underline{u}\cdot\underline{w}$ לא נובע ש־$\underline{v}=\underline{w}$. נובע רק ש־$\underline{u}\cdot(\underline{v}-\underline{w})=0$, כלומר $\underline{u}$ מאונך להפרש או שההפרש אפס.
 
-במספרים מצמצמים בלי לחשוב, ולכן הטעות טבעית. אבל המכפלה רואה רק את ההיטל על $\underline{u}$. לווקטורים שונים מאוד יכול להיות אותו היטל.
+במספרים מצמצמים בלי לחשוב, ולכן הטעות טבעית. אבל המכפלה תלויה רק בהיטל על $\underline{u}$, ולווקטורים שונים מאוד יכול להיות אותו היטל: אפשר להתקדם $2$ ק"מ מזרחה בהרבה שבילים.
 
 </Mistake>
