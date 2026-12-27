@@ -171,6 +171,7 @@ k = sp.symbols('k'); c.ok('story bucket', through((2, 5), (3, 2)) == -3 and (11 
 f = x**2 - 4*x + 5; c.ok('story marble', same(tan(f, 3), 2*x - 4) and tan(f, 3).subs(x, 4) == 4)
 f = x**2 - 4*x; c.ok('story saw', zeros(d(f) - 2) == [3]); c.ok('story design', sp.solve(d(x**2 + k*x, 2) - 7, k) == [3])
 u, w = tan(f, 1), tan(f, 4); c.ok('story marbles meet', meet(u, w) == Q(5, 2) and u.subs(x, Q(5, 2)) == -6)
+c.ok('story submarine', 200 * 10 == 2000 and 100 * 5 == 500 and 2000 - 500 == 1500); c.ok('story one layer', Q(2, 100) * 1000 == 20)
 c.ok('story dough', d((6 + 2*x)*(4 + 3*x), 0) == 26)
 #NEXT
 c.done()
