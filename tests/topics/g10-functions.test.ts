@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { createElement, type ComponentType } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -62,4 +63,11 @@ describe('challenges of the other simulations', () => {
     for (const initial of ['fold-first', 'move-first']) for (const initialK of [-4, 0, 1.5]) expect(html('FoldOrder', { initial, initialK })).not.toMatch(/NaN|undefined|katex-error/);
     for (const initialA of [-2, 0, 3]) expect(html('DistanceLab', { initialA })).not.toMatch(/NaN|undefined|katex-error/);
   });
+});
+
+it('g10-functions: no frontmatter field shows stray quotes or a doubled backslash', () => {
+  const root = 'src/content/lessons/g10-functions';
+  const files = readdirSync(root, { recursive: true }).map(String).filter((f) => f.endsWith('.mdx'));
+  expect(files.length).toBe(27);
+  for (const f of files) expect(readFileSync(`${root}/${f}`, 'utf8').split('---')[1], f).not.toMatch(/\\"|\\\\\\/);
 });
