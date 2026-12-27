@@ -6,28 +6,36 @@ The reader missed the class. They are not stupid, they are lost. After the unit 
 
 The essay in `src/content/ideas` gives context, history and theory of the whole lesson. The unit explains the technique itself. Link, do not repeat.
 
-## Say it plainly (after user feedback, 27.12.2026: comes before every other rule of style here)
+## The rule: as Richard Feynman would explain it to a teenager (user decision, 27.12.2026)
 
-The user read this opening of a lesson and called it strange and illogical. It had passed a review:
+This comes before every other rule of style here. The user's words: explain things the way Feynman would explain them to a child of this age, with a lot of charm, practical, connected to the real world, deep, with some humour, visual and tangible, and **with enough information before moving on to puzzles. And the puzzles must be clear.**
+
+1. **Start from a real thing**, one the student can see, hold, do or has met: a falling stone, a phone screen, a bus that is late. It must behave like the maths being taught, so that it carries the whole explanation and is not decoration. Real numbers, true facts.
+2. **Tell first, ask later.** Before any question the student has everything needed to answer it: what the thing is, what the words mean, what the numbers are. Then a question with one clear meaning. Then an answer **with its reason**. Never a riddle whose point is understood only by someone who already knows.
+3. **Say why it is so**, down to the bottom. "The stone speeds up, so it covers the last metres faster" is a reason. "The root grows slowly" is not.
+4. **Show it**: a drawing, a table, something to drag, next to the sentence that needs it. Say what to look at.
+5. **Only then the name and the symbol**, as a short way to write what was already understood.
+6. **Charm and humour**: a light remark by a person who enjoys the subject, about life, at most one or two on a page, and the explanation is complete without it. Humour never replaces a step, and never makes fun of the student. Not a joke for its own sake.
+7. **Connected sentences**: כי, לכן, למשל, אבל. Every step written. Ordinary words. A picture in words is welcome when it helps ("the curve bends, like a slide that gets flatter"), but it must be explained, not left as a clever line.
+8. **Deep, not long.** One idea, followed to the end.
+
+**The model:** `src/content/lessons/g10-roots/01-meet-root.mdx`.
+
+**What went wrong before.** This was the opening of that lesson. It had passed a review, and the user called it strange and illogical:
 
 > שאלה לפתיחה. גן ריבועי ששטחו $100$ מ״ר הוגדל לשטח של $400$ מ״ר. כמה מטרים נוספו לכל צלע? רק $10$. השטח גדל פי ארבעה, והצלע רק פי שניים, מ־$10$ ל־$20$. ומה הצלע של גן ששטחו $-100$? אין גן כזה. בשתי התשובות האלה נמצא כל השיעור. השורש גדל, אבל לאט. והוא מסרב לחלק מהמספרים, ולכן לפני כל דבר אחר שואלים מה מותר להכניס.
 
-What is wrong with it:
-1. **It never says what it is about.** The word "root" arrives in the last lines, and nobody said that going from area to side *is* the root.
-2. **Steps are missing.** Why is the side 10? Why does it matter? The reader has to rebuild the thought of the writer.
-3. **An absurd case instead of a reason.** A garden with area $-100$ explains nothing. The reason is that a number times itself is never negative.
-4. **Things behave like people.** A root does not refuse, a graph does not get tired, a solution is not an uninvited guest. Say what happens to the numbers.
-5. **Riddles and punch lines.** Question, instant answer, "בזה נמצא כל השיעור". It sounds clever and leaves the reader outside.
-6. **Chopped sentences.** Short is good, but each sentence must connect to the one before it: כי, לכן, למשל, אבל.
+- It never says what it is about. Nobody said that going from area to side *is* the root.
+- Steps are missing. Why is the side 10? Why does it matter?
+- An absurd case instead of a reason. The reason is that a number times itself is never negative.
+- A root that "refuses", and elsewhere a graph that "gets tired": a clever line in place of what happens to the numbers.
+- Riddle, instant answer, punch line. It sounds clever and leaves the reader outside.
 
-The same opening now is in `src/content/lessons/g10-roots/01-meet-root.mdx`. Write like that: a good teacher speaking calmly to one student.
+The opposite fault is a dry, correct text without a real thing, a picture or a smile. That is not the goal either.
 
-- The first two or three sentences say, in ordinary words, what is being learned and what it is good for. A case from life comes only if it is realistic and leads straight to the idea.
-- Every step of the reasoning is written. If a sentence needs a guess to be understood, it is missing a sentence.
-- A question to the reader is a real one, which they can answer with what they know, and the answer comes with its reason.
-- Headings say what the section is about ("הגרף עולה לאט יותר ויותר"), not a teaser ("למה הגרף מתעייף").
-- A lesson overview may take up to 150 words. It says what we learn, why it matters, and what comes in which order.
-- **Test:** read the paragraph aloud to someone who does not know the topic. Can they say what it was about, and why each sentence follows the one before? If not, rewrite it.
+Headings say what the section is about, and may be warm, but not a teaser that is understood only afterwards. A lesson overview takes up to about 200 words, with a small drawing or table when it helps.
+
+**Test:** read it aloud to a teenager who does not know the topic. Can they say what it was about, why it is true, and where they would meet it? Did they want to hear the next sentence?
 
 ## Principles
 
