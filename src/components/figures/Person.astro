@@ -1,0 +1,10 @@
+---
+/** A stick person for Scene.astro. (x, y) is the point between the feet, h the height; arms are end points of the hands, relative to the feet. */
+interface Props { x: number; y: number; h: number; arms?: [number, number][] }
+const { x, y, h, arms = [[-0.22 * h, -0.42 * h], [0.22 * h, -0.42 * h]] } = Astro.props;
+const r = h * 0.095, hip = -0.42 * h, neck = -h + 2 * r;
+---
+<g transform={`translate(${x} ${y})`} style={`stroke-width:${h < 40 ? 2 : 3}`}>
+  <circle class="skin" cx="0" cy={-h + r} r={r} />
+  <path class="body" style="stroke-width:inherit" d={`M0 ${neck}V${hip}M${-0.13 * h} 0L0 ${hip}L${0.13 * h} 0${arms.map(([a, b]) => `M0 ${neck + 0.1 * h}L${a} ${b}`).join('')}`} />
+</g>

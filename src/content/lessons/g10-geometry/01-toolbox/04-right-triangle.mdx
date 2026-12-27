@@ -6,6 +6,7 @@ level: 2
 technique: חישוב צלעות במשולש ישר זווית
 goals: [לחשב צלע בעזרת משפט פיתגורס ולבדוק אם משולש ישר זווית, להשתמש בצלע שמול 30 מעלות ובתיכון ליתר]
 ---
+import UnitScene from '~/components/figures/g10-geometry/UnitScene.astro';
 import Geo from '~/components/figures/g10-geometry/Geo.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import TriangleLab from '~/components/sims/g10-geometry/TriangleLab';
@@ -13,7 +14,9 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 
-סולם באורך $5$ מ׳ נשען על קיר. הרגליים שלו במרחק $3$ מ׳ מהקיר. לאיזה גובה הוא מגיע?
+נניח שצריך להגיע לחלון, ויש לכם סולם באורך $5$ מ׳. השענתם אותו על הקיר, והרגליים שלו עומדות במרחק $3$ מ׳ ממנו. לאיזה גובה הסולם מגיע?
+
+<UnitScene name="ladder" caption="הסולם, הקיר והקרקע יוצרים משולש ישר זווית." />
 
 ניחוש אחד הוא $5-3=2$. אבל כבר ראינו שבמשולש סכום שתי צלעות גדול מהשלישית, ו־$2+3$ לא גדול מ־$5$. לכן $2$ לא מתאים, וצריך קשר אחר בין הצלעות.
 

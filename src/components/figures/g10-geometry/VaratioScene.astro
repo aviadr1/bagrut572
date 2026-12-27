@@ -1,0 +1,24 @@
+---
+/** Nipsus' river from above, 2.6 px to a metre: 40 m from S to the tree T, S and E 60 m apart with M in the middle, and 40 m inland from E to F. */
+import Scene from '../Scene.astro';
+interface Props { step: 'scene' | 'path' | 'triangles'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'נהר במבט מלמעלה. בגדה הרחוקה עץ גדול ושלושה אוהלים. בגדה שלנו נקודה S מול העץ, וקו מקווקו מעל המים עם סימן שאלה',
+  path: 'אותו נהר. מ־S הולכים לאורך הגדה 30 מטרים עד M ועוד 30 עד E',
+  triangles: 'אותו נהר. על הגדה שלנו השביל S, M, E, ו־M באמצע. מ־E הולכים במאונך עד F, והנקודות T, M ו־F על קו אחד. נוצרו שני משולשים חופפים',
+}[step];
+---
+<Scene box="4 14 392 266" {alt} {caption}>
+  <path class="water" d="M6 66Q100 58 200 64T394 62V132Q300 138 200 132T6 134Z" /><path class="wave" d="M40 100q6 -5 12 0t12 0M230 90q6 -5 12 0t12 0M330 112q6 -5 12 0t12 0" />
+  {[200, 262, 324].map((x) => <path class="roof" d={`M${x} 50l16 -26l16 26z`} />)}<circle class="leaf" cx="110" cy="44" r="15" /><circle class="dot" cx="110" cy="44" r="4" />
+  <path class="ask" d="M110 48V148" />
+  {step !== 'triangles' && <text x="128" y="108" class="big">?</text>}
+  {step !== 'scene' && <g>
+    <path class="way" d="M110 148H266M188 141v14" /><path class="line" d="M110 138h10v10" />
+    {step === 'triangles' && <g><path class="tape" d="M110 44L266 252" /><path class="key" d="M266 148V252" /><path class="line" d="M266 158h-10v-10" /><circle class="dot" cx="266" cy="252" r="4.5" /><text x="286" y="206" class="m">40</text><text x="284" y="260" class="pt">F</text></g>}
+    {[[188, 148], [266, 148]].map(([x, y]) => <circle class="dot" cx={x} cy={y} r="4.5" />)}
+    <text x="148" y="168">30</text><text x="234" y="168">30</text>
+    <text x="180" y="174" class="pt">M</text><text x="282" y="150" class="pt">E</text></g>}
+  <circle class="dot" cx="110" cy="148" r="4.5" /><text x="94" y="156" class="pt">S</text><text x="84" y="40" class="pt">T</text>
+</Scene>

@@ -1,0 +1,41 @@
+---
+/** Small story drawings that open single units. Lengths are to scale inside each drawing. */
+import Scene from '../Scene.astro';
+import Person from '../Person.astro';
+const { name, caption } = Astro.props as { name: 'sticks' | 'ladder' | 'attic' | 'lamp' | 'corner'; caption?: string };
+const [box, alt] = {
+  sticks: ['0 14 400 120', 'שני מקלות באורך 5 ו־3 שמחוברים בציר, בשלושה מצבים. מקופלים: בין הקצוות 2. פתוחים חלקית: סימן שאלה. פתוחים לקו ישר: 8'],
+  ladder: ['60 26 280 206', 'סולם באורך 5 נשען על קיר של בית. הרגליים שלו 3 מטרים מהקיר. הגובה שאליו הוא מגיע מסומן בסימן שאלה'],
+  attic: ['20 14 360 200', 'חדר בעליית גג משולשת. מדף עם ספרים מתוח בין שני הקירות המשופעים, מעל אדם שעומד על הרצפה'],
+  lamp: ['80 14 240 222', 'מנורת לילה. האהיל צר למעלה, 6 ס״מ, ורחב למטה, 14 ס״מ. באמצע הגובה סרט קישוט עם סימן שאלה'],
+  corner: ['30 14 340 200', 'פינת חדר במבט מלמעלה. מנורה עומדת בין שני הקירות, ומסומן בה סימן שאלה'],
+}[name];
+---
+<Scene {box} {alt} {caption} width={name === 'sticks' ? 440 : 340}>
+  {name === 'sticks' && <g>
+    <path class="board" d="M12 86h85v7h-85z" /><path class="roof" d="M12 77h51v7h-51z" /><path class="ask" d="M66 80H96" /><text x="82" y="68">2</text>
+    <path class="wood" style="stroke-width:7" d="M130 89H215" /><path class="tape" style="stroke-width:7" d="M130 89L147.4 41.1" /><path class="ask" d="M152 42L215 84" /><text x="196" y="58" class="big">?</text>
+    <path class="tape" style="stroke-width:7" d="M250 89H301" /><path class="wood" style="stroke-width:7" d="M301 89H386" /><path class="ask" d="M250 74H386" /><text x="318" y="64">8</text>
+    <text x="172" y="116">5</text><text x="126" y="62">3</text><text x="275" y="116">3</text><text x="344" y="116">5</text>
+    {[[15, 85], [130, 89], [301, 89]].map(([x, y]) => <circle class="dot" cx={x} cy={y} r="4" />)}
+  </g>}
+  {name === 'ladder' && <g>
+    <path class="ground" d="M66 206H334" /><rect class="wall" x="250" y="32" width="78" height="174" /><rect class="hole" x="274" y="54" width="30" height="34" />
+    <g transform="translate(130 206) rotate(-53.13)"><path class="rail" d="M0 -10H200M0 0H200" />{[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <path class="rail" d={`M${i * 20} -10v10`} />)}</g>
+    <path class="ask" d="M258 46V206" /><text x="164" y="112">5</text><text x="190" y="226">3</text><text x="230" y="162" class="big">?</text>
+  </g>}
+  {name === 'attic' && <g>
+    <path class="wall" d="M30 206L200 22L370 206Z" /><Person x={250} y={204} h={84} />
+    <path class="wood" style="stroke-width:6" d="M137 95H263" /><path class="roof" d="M160 92v-24h9v24zM181 92v-26h9v26z" /><path class="alt" d="M169 92v-28h12v28zM190 92v-22h8v22z" />
+    <rect class="hole" x="96" y="166" width="70" height="38" /><path class="line" d="M96 185h70M128 175h7M128 194h7" />
+  </g>}
+  {name === 'lamp' && <g>
+    <path class="line" d="M200 150V214" style="stroke-width:5" /><path class="board" d="M160 226q40 -24 80 0z" /><path class="top" d="M170 38H230L270 154H130Z" />
+    <path class="key" style="stroke-width:7" d="M150 96H250" /><text x="200" y="30">6</text><text x="286" y="172">14</text><path class="line" d="M130 162H270M130 158v8M270 158v8" /><text x="200" y="84" class="big">?</text>
+  </g>}
+  {name === 'corner' && <g>
+    <path class="wood" style="stroke-width:10" d="M330 196H90V24" />
+    <circle class="roof" cx="190" cy="116" r="15" /><circle class="hole" cx="190" cy="116" r="5" /><text x="224" y="124" class="big">?</text>
+    <text x="220" y="184" class="he">קיר</text><text x="114" y="80" class="he">קיר</text><text x="190" y="92" class="he">מנורה</text>
+  </g>}
+</Scene>

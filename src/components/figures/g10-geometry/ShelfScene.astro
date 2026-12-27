@@ -1,0 +1,22 @@
+---
+/** The bookshelf of the toolbox lesson, 3 px to a cm: boards of 80 and 60, tilted by 10 degrees. Diagonals: sqrt(80²+60²±2·80·60·sin10°), 108.0 and 91.3. */
+import Scene from '../Scene.astro';
+interface Props { step: 'scene' | 'page' | 'diagonals'; caption?: string }
+const { step, caption } = Astro.props;
+const A = [90, 250], B = [330, 250], C = [361.3, 72.7], D = [121.3, 72.7];
+const alt = {
+  scene: 'מדף ספרים מארבעה קרשים, נטוי מעט ימינה. הקרשים השוכבים באורך 80, העומדים באורך 60. לידו ערמת ספרים',
+  page: 'אותו מדף. בפינה הימנית התחתונה דף נייר, ובינו לבין הקרש העומד רווח צר',
+  diagonals: 'אותו מדף עם שני האלכסונים. אחד באורך 108 בערך, והשני באורך 91 בערך',
+}[step];
+---
+<Scene box="0 40 400 246" {alt} {caption}>
+  <path class="ground" d="M8 256H392" />
+  <rect class="roof" x="14" y="243" width="52" height="11" /><rect class="alt" x="19" y="232" width="44" height="11" /><rect class="board" x="15" y="221" width="48" height="11" />
+  <path class="wood" d={`M${A}L${B}L${C}L${D}Z`} />
+  {step === 'scene' && <g><text x="210" y="278">80</text><text x="84" y="158">60</text></g>}
+  {step === 'page' && <g><rect class="hole" x="263" y="156" width="63" height="89" /><text x="294" y="206" class="he">דף</text>
+    <path class="key" d="M327 164h10" /><text x="218" y="140" class="he m">רווח קטן</text><path class="line" d="M254 137Q300 128 328 156" /></g>}
+  {step === 'diagonals' && <g><path class="tape" d={`M${A}L${C}`} /><path class="way" d={`M${B}L${D}`} />
+    <text x="264" y="106" class="t">108</text><text x="194" y="106" class="w">91</text></g>}
+</Scene>

@@ -1,0 +1,47 @@
+---
+/** Frame and pens for the story drawings that open a lesson: one place, drawn once per step. Used by the *Scene.astro files of g10-geometry and g10-trig.
+    Classes: line (outline), wood, wall, roof, leaf, sun, hole, water, skin, ask (dashed question), tape (obvious way), way (the easy way), key, dot; text.he, .big, .pt, .m, .t, .w. */
+interface Props { box: string; alt: string; caption?: string; width?: number }
+const { box, alt, caption, width = 440 } = Astro.props;
+---
+<figure class="scene">
+  <svg viewBox={box} width={width} role="img" aria-label={alt} direction="ltr"><slot /></svg>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style is:global>
+  .scene { --wood: light-dark(#a8733a, #d9a566); --leaf: light-dark(#2f8f4e, #6fc36a); margin: 1.6rem 0; text-align: center; }
+  .scene svg { height: auto; max-width: 100%; }
+  .scene figcaption { color: var(--muted); font-size: 1rem; line-height: 1.55; margin-top: .5rem; }
+  .scene :is(path, line, rect, circle, ellipse) { stroke-linecap: round; stroke-linejoin: round; }
+  .scene .line { fill: none; stroke: var(--plot-label); stroke-width: 1.6; }
+  .scene .ground { fill: none; stroke: var(--plot-axis); stroke-width: 2; }
+  .scene .wood { fill: none; stroke: var(--wood); stroke-width: 8; }
+  .scene .rail { fill: none; stroke: var(--wood); stroke-width: 3; }
+  .scene .ghost { opacity: .45; }
+  .scene .wall { fill: var(--surface-2); stroke: var(--plot-label); stroke-width: 1.6; }
+  .scene .roof { fill: var(--plot-2); stroke: var(--plot-label); stroke-width: 1.6; }
+  .scene .alt { fill: var(--plot-3); stroke: var(--plot-label); stroke-width: 1.6; }
+  .scene .board { fill: var(--wood); stroke: var(--plot-label); stroke-width: 1.6; }
+  .scene .top { fill: var(--surface-2); stroke: var(--wood); stroke-width: 2.4; }
+  .scene .leaf { fill: var(--leaf); fill-opacity: .4; stroke: var(--leaf); stroke-width: 1.6; }
+  .scene .sun { fill: light-dark(#f2b705, #ffd60a); stroke: var(--plot-label); stroke-width: 1.2; }
+  .scene .hole { fill: var(--bg); stroke: var(--plot-label); stroke-width: 1.3; }
+  .scene .water { fill: var(--accent-3); fill-opacity: .28; stroke: var(--accent-3); stroke-width: 1.6; }
+  .scene .wave { fill: none; stroke: var(--accent-3); stroke-width: 1.6; opacity: .7; }
+  .scene .skin { fill: var(--plot-label); }
+  .scene .body { fill: none; stroke: var(--plot-label); stroke-width: 3; }
+  .scene .ask { fill: none; stroke: var(--plot-label); stroke-width: 2; stroke-dasharray: 6 5; }
+  .scene .tape { fill: none; stroke: var(--plot-2); stroke-width: 2.6; }
+  .scene .way { fill: none; stroke: var(--plot-3); stroke-width: 2.6; }
+  .scene .key { fill: none; stroke: var(--plot-4); stroke-width: 3; }
+  .scene .dash { stroke-dasharray: 6 5; }
+  .scene .dot { fill: var(--plot-label); }
+  .scene .bulb { fill: var(--plot-4); }
+  .scene text { font-family: var(--font-math); font-size: 16px; text-anchor: middle; fill: var(--plot-label); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+  .scene text.he { font-family: var(--font-text); font-size: 15px; direction: rtl; }
+  .scene text.big { font-size: 24px; }
+  .scene text.pt { font-style: italic; }
+  .scene text.m { fill: var(--plot-4); }
+  .scene text.t { fill: var(--plot-2); }
+  .scene text.w { fill: var(--plot-3); }
+</style>
