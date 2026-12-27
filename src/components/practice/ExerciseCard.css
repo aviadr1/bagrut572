@@ -20,7 +20,7 @@
 .ex-feedback.is-correct { border-color: var(--good); color: var(--good); }
 .ex-feedback.is-near { border-color: var(--warn); color: var(--warn); }
 .ex-feedback.is-wrong { border-color: var(--bad); color: var(--bad); }
-.ex-options { border: 0; padding: 0; margin: 0 0 .75rem; display: grid; gap: .4rem; }
+.ex-options { border: 0; padding: 0; margin: 0 0 .75rem; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; }
 .ex-options label { display: flex; gap: .6rem; align-items: baseline; padding: .65rem .85rem; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
 .ex-options .katex { font-size: 1.22em; background: none; }
 .ex-options label.is-picked { border-color: var(--accent); }

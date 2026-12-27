@@ -139,10 +139,37 @@ const url = new URL(path, Astro.site);
       <button class="btn" type="button" id="sound" aria-pressed="false">צלילים: כבויים</button>
     </div></footer>
     <script>
-      // Inline formulas do not wrap (see global.css); the few that are wider than their line get a scroll box.
+      import { mathLines, type MathPart } from '../lib/math-lines';
+      // An inline formula stays on one line (see global.css). One that is wider than its line breaks after a relation or an operator,
+      // where KaTeX starts a new .katex-base. A part that cannot break first shrinks, down to 80%, and then scrolls, with a faded edge.
+      const parts = (k: Element) => [...k.querySelectorAll<HTMLElement>(':scope > .katex-html > .katex-base')];
+      const widest = (k: Element) => Math.max(0, ...parts(k).map((b) => b.getBoundingClientRect().width));
+      /** A list such as "x=1, y=2" may also break after a comma or a wide space, outside brackets if possible. KaTeX keeps those in one part, so it is cut in two. */
+      const cutLists = (k: Element) => parts(k).forEach((b) => {
+        const all = [...b.children] as HTMLElement[]; let depth = 0;
+        const stops = all.map((c, i) => { if (c.matches('.mopen')) depth++; if (c.matches('.mclose')) depth--; return i < all.length - 1 && (c.matches('.mpunct') || parseFloat(c.style.marginRight) >= 0.9 && c.matches('.mspace')) ? depth : -1; });
+        const stop = stops.includes(0) ? stops.indexOf(0) : stops.findIndex((d) => d > 0);
+        if (stop < 0) return;
+        const rest = b.cloneNode(false) as HTMLElement, strut = b.querySelector(':scope > .katex-strut'), after = [...b.children].slice(stop + 1);
+        if (strut) rest.append(strut.cloneNode(true));
+        rest.append(...after); b.after(rest); cutLists(k);
+      });
+      const partOf = (b: HTMLElement, open: number): MathPart => {
+        const kids = [...b.children], last = kids.filter((c) => !c.matches('.mspace')).at(-1), wide = parseFloat((kids.at(-1) as HTMLElement | undefined)?.style.marginRight ?? '') >= 0.9;
+        const end = last?.matches('.mrel') ? (/[⇒⇔→⟹⟺⟶]/.test(last.textContent!) ? 'arrow' : 'relation') : last?.matches('.mbin') ? 'operator' : last?.matches('.mpunct') || wide ? 'list' : 'none';
+        return { width: b.getBoundingClientRect().width, end, depth: open + kids.filter((c) => c.matches('.mopen')).length - kids.filter((c) => c.matches('.mclose')).length };
+      };
+      const breakLines = (k: HTMLElement) => {
+        const all = parts(k); let open = 0; const list = all.map((b) => { const p = partOf(b, open); open = p.depth; return p; });
+        const cuts = mathLines(list, k.clientWidth);
+        // What follows a formula of several lines starts on a line of its own; beside the first line it would be read too early.
+        if (cuts.length) (k.closest('.math-glue.is-broken') ?? k).classList.add('has-lines');
+        cuts.forEach((i) => all[i]!.after(Object.assign(document.createElement('br'), { className: 'math-br' })));
+      };
       const fitMath = () => {
+        document.querySelectorAll('main .math-br').forEach((b) => b.remove());
         const all = [...document.querySelectorAll<HTMLElement>('main .katex')].filter((k) => !k.closest('.katex-display, svg') && k.offsetParent);
-        all.forEach((k) => k.classList.remove('math-wide'));
+        all.forEach((k) => { k.classList.remove('math-wide', 'has-lines', 'math-scroll', 'hides-left', 'hides-right'); if (k.dataset.shrunk) { k.style.fontSize = ''; delete k.dataset.shrunk; } });
         const over = (k: Element) => {
           let box = k.parentElement!;
           while (getComputedStyle(box).display.startsWith('inline') && box.parentElement) box = box.parentElement;
@@ -150,10 +177,31 @@ const url = new URL(path, Astro.site);
           return k.getBoundingClientRect().width > box.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) + 1;
         };
         const glued = [...document.querySelectorAll<HTMLElement>('main .math-glue')];
-        glued.forEach((g) => g.classList.remove('is-loose'));
-        const loose = glued.filter((g) => g.offsetParent && over(g)), wide = all.filter(over);
-        loose.forEach((g) => g.classList.add('is-loose'));
+        glued.forEach((g) => g.classList.remove('is-loose', 'is-broken', 'has-lines'));
+        const long = glued.filter((g) => g.offsetParent && over(g)), wide = new Set(all.filter(over));
+        long.forEach((g) => {
+          const k = g.querySelector<HTMLElement>(':scope > .katex'); if (!k) return;
+          // The prefix stays at the first line and the punctuation at the last one.
+          const end = k.nextSibling; if (end?.nodeType === 3) { const s = document.createElement('span'); s.className = 'math-end'; end.replaceWith(s); s.append(end); }
+          g.classList.add('is-broken'); wide.add(k);
+        });
         wide.forEach((k) => k.classList.add('math-wide'));
+        wide.forEach((k) => { if (widest(k) > k.clientWidth + 1) cutLists(k); });
+        long.forEach((g) => { const k = g.querySelector<HTMLElement>(':scope > .katex'); if (k && widest(k) > k.clientWidth + 1) { g.classList.remove('is-broken'); g.classList.add('is-loose'); } });
+        wide.forEach((k) => {
+          const ratio = k.clientWidth / widest(k); if (!(ratio < 1)) return;
+          k.style.fontSize = `${parseFloat(getComputedStyle(k).fontSize) * Math.max(0.8, ratio * 0.985)}px`; k.dataset.shrunk = '1';
+          if (widest(k) <= k.clientWidth + 1) return;
+          k.classList.add('math-scroll');
+          if (!k.dataset.scrolls) { k.dataset.scrolls = '1'; k.addEventListener('scroll', () => edges(k), { passive: true }); }
+          edges(k);
+        });
+        wide.forEach(breakLines);
+        // The punctuation goes to the baseline of the last line, which CSS alone cannot find when the prefix is on the first one.
+        const ends = long.flatMap((g) => { const s = g.querySelector<HTMLElement>(':scope > .math-end'), k = g.querySelector(':scope > .katex'), b = k && parts(k).at(-1); return s && b && g.matches('.is-broken') ? [{ s, strut: b.querySelector<HTMLElement>(':scope > .katex-strut') }] : []; });
+        ends.forEach(({ s }) => { s.style.top = ''; if (!s.querySelector('i')) s.append(Object.assign(document.createElement('i'), { style: 'display:inline-block' })); });
+        const shift = ends.map(({ s, strut }) => (strut ? strut.getBoundingClientRect().bottom + (parseFloat(strut.style.verticalAlign) || 0) * parseFloat(getComputedStyle(strut).fontSize) - s.querySelector('i')!.getBoundingClientRect().bottom : 0));
+        ends.forEach(({ s }, i) => { s.style.top = `${shift[i]}px`; });
 
         // Display formulas shrink a little if that is enough; what still does not fit gets a faded edge and a cue.
         const boxes = [...document.querySelectorAll<HTMLElement>('main .katex-display, main .prose > table, main .block table, main .table-wrap')].filter((b) => b.offsetParent && (b.matches('.katex-display') || !b.closest('astro-island')));
@@ -162,15 +210,16 @@ const url = new URL(path, Astro.site);
         const sizes = boxes.map((b) => { const k = inner(b); return { b, k, ratio: b.clientWidth / b.scrollWidth, size: k ? parseFloat(getComputedStyle(k).fontSize) : 0 }; });
         sizes.forEach(({ k, ratio, size }) => { if (k && ratio < 1) k.style.fontSize = `${size * Math.max(0.8, ratio * 0.985)}px`; });
         boxes.forEach((b) => {
-          const long = b.scrollWidth > b.clientWidth + 2;
+          const cut = b.scrollWidth > b.clientWidth + 2;
           const cue = b.nextElementSibling?.matches('.scroll-cue') ? b.nextElementSibling : null;
-          if (long) {
+          if (cut) {
             b.tabIndex = 0;
             if (!cue) b.insertAdjacentHTML('afterend', '<span class="scroll-cue" aria-hidden="true">גללו לצדדים כדי לראות הכול</span>');
             if (!b.dataset.scrolls) { b.dataset.scrolls = '1'; b.addEventListener('scroll', () => edges(b), { passive: true }); }
           } else { cue?.remove(); if (b.dataset.scrolls) b.removeAttribute('tabindex'); }
           edges(b);
         });
+        watch.takeRecords(); // our own changes are no reason to fit again
       };
       const edges = (b: HTMLElement) => {
         const hidden = b.scrollWidth - b.clientWidth;
@@ -179,6 +228,7 @@ const url = new URL(path, Astro.site);
         b.classList.toggle('hides-left', hidden > 2 && left > 2);
         b.classList.toggle('hides-right', hidden > 2 && hidden - left > 2);
       };
+      const watch = new MutationObserver((m) => { if (m.some((r) => [...r.addedNodes].some((n) => !(n as Element).classList?.contains('scroll-cue')))) refit(); });
       let timer = 0;
       const refit = () => { clearTimeout(timer); timer = window.setTimeout(fitMath, 60); };
       document.fonts.ready.then(fitMath);
@@ -186,7 +236,7 @@ const url = new URL(path, Astro.site);
       addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; refit(); } });
       document.addEventListener('toggle', refit, true);
       document.addEventListener('layoutchange', refit);
-      new MutationObserver((m) => { if (m.some((r) => [...r.addedNodes].some((n) => !(n as Element).classList?.contains('scroll-cue')))) refit(); }).observe(document.getElementById('main')!, { childList: true, subtree: true });
+      watch.observe(document.getElementById('main')!, { childList: true, subtree: true });
 
       // Formulas in a hidden step do not load their fonts, and would print blank. Fetch them once the page is quiet.
       addEventListener('load', () => (window.requestIdleCallback ?? setTimeout)(() => {

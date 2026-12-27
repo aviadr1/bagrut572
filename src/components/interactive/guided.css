@@ -30,7 +30,7 @@ html:has(.gl-count) { overflow-anchor: none; }
 .gl-read { max-width: 520px; margin: .75rem auto 0; padding: .5rem .75rem; background: var(--surface); border-radius: var(--radius-s); font-variant-numeric: tabular-nums; }
 .gl-read p { overflow-x: auto; overflow-y: hidden; padding-block: .1rem; scrollbar-width: thin; }
 
-.gl-options { display: grid; gap: .5rem; margin-block: .5rem .75rem; }
+.gl-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; margin-block: .5rem .75rem; }
 @container (min-width: 34rem) { .gl-options { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); } }
 .gl-option { display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 3rem; padding: .5rem .9rem; border: 1px solid var(--control); border-radius: var(--radius); background: var(--bg); color: var(--fg); text-align: start; line-height: 1.5; cursor: pointer; }
 .gl-option > span { min-width: 0; }

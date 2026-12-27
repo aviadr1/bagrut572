@@ -8,7 +8,7 @@ CHECK = r"""() => {
   const bad = [], over = document.documentElement.scrollWidth - innerWidth;
   if (over > 0) bad.push('page overflow ' + over);
   for (const k of document.querySelectorAll('.prose .katex-display, .says .katex-display')) if (k.scrollWidth > k.clientWidth + 2) bad.push('wide ' + k.textContent.slice(0, 50));
-  for (const k of document.querySelectorAll('.prose .math-wide')) bad.push('wide inline ' + k.textContent.slice(0, 40));
+  for (const k of document.querySelectorAll('.prose .math-scroll')) bad.push('wide inline ' + k.textContent.slice(0, 40));
   document.querySelectorAll('.fig-f svg, .drawing svg').forEach((s, i) => {
     const t = [...s.querySelectorAll('text')].map((e) => [e.textContent, e.getBoundingClientRect()]), b = s.getBoundingClientRect();
     t.forEach(([x, r], j) => {

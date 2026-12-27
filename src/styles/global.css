@@ -125,15 +125,29 @@ th { font-weight: 600; border-bottom-color: var(--control); }
   .katex-display > .katex { font-size: 1.2em; }
 }
 
-/* An inline formula never breaks in the middle: in RTL text the halves would read in the wrong order.
-   Base.astro adds .math-wide to a formula wider than its line, which then scrolls in place. */
+/* An inline formula stays on one line: in RTL text, halves on two lines of the paragraph would read in the wrong order.
+   Base.astro marks a formula wider than its line with .math-wide. It becomes a left-to-right box of its own, and inside the box it breaks
+   between the parts KaTeX keeps whole (.katex-base), after a relation or an operator, never inside a fraction or a root.
+   A part that is still too wide scrolls (.math-scroll), with a faded edge. Check: scripts/verify/cut_math.py */
 .katex-html { white-space: nowrap; }
-.katex.math-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding-block: .3em; scrollbar-width: thin; }
+/* inline-flex: the number of a list item stands beside the first line. */
+.katex.math-wide { display: inline-flex; max-width: 100%; direction: ltr; text-align: left; line-height: 1.55; }
+.katex.math-wide > .katex-html { min-width: 0; } /* the breaks are <br>, chosen in src/lib/math-lines.ts */
+.katex.math-wide > .katex-html > .katex-base { margin-block: .14em; }
+/* In a flex row the text would grow with its formula and nothing would ever count as too wide. */
+:is(label, button, summary, li) > span:has(.katex) { min-width: 0; }
+.katex.math-wide.has-lines { width: 100%; justify-content: flex-end; }
+.math-glue.is-broken.has-lines { width: 100%; }
+.katex.math-scroll { overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding-block: .3em; scrollbar-width: thin; }
 /* Fractions hold tall transparent boxes that would catch clicks meant for the option above. A click on a formula goes to
-   the button or label around it. A .math-wide formula clips its boxes and must still scroll. Check: scripts/verify/option_clicks.py */
-:is(button, label, a, summary) .katex:not(.math-wide) { pointer-events: none; }
+   the button or label around it. A .math-scroll formula clips its boxes and must still scroll. Check: scripts/verify/option_clicks.py */
+:is(button, label, a, summary) .katex:not(.math-scroll) { pointer-events: none; }
 .math-glue { white-space: nowrap; }
 .math-glue.is-loose { white-space: normal; }
+/* The prefix stands beside the first line of a broken formula, the punctuation beside its last one. */
+.math-glue.is-broken { display: inline-flex; max-width: 100%; align-items: first baseline; vertical-align: baseline; }
+.math-glue.is-broken > .katex { flex: 0 1 auto; min-width: 0; }
+.math-glue.is-broken > .math-end { align-self: end; position: relative; }
 /* Physical sides: .katex itself is LTR, but the maqaf stands on its right and the punctuation on its left. */
 .math-glue.has-maqaf > .katex { margin-right: .28em; }
 .math-glue.has-after > .katex { margin-left: .04em; }
