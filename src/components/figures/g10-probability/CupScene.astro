@@ -1,0 +1,22 @@
+---
+/** A die under a cup, and the results that are still possible. */
+import SceneBox from '../scene/SceneBox.astro';
+import Person from '../scene/Person.astro';
+import Die from '../scene/Die.astro';
+interface Props { step: 'scene' | 'all' | 'even' | 'rain'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'שולחן ועליו כוס הפוכה עם סימן שאלה. החבר מחזיק את הכוס, ואתם עומדים מולו',
+  all: 'אותו שולחן והכוס. מעליהם שש התוצאות האפשריות, 1 עד 6, והתוצאה 6 מסומנת',
+  even: 'אותו שולחן. מעל הכוס נשארו 2, 4 ו־6. התוצאות 1, 3 ו־5 מטושטשות ומחוקות',
+  rain: 'אותו שולחן, ובחלון יורד גשם. מעל הכוס כל שש התוצאות עדיין אפשריות',
+}[step];
+const list = step !== 'scene';
+---
+<SceneBox box={list ? '0 14 400 214' : '0 84 400 144'} alt={alt} caption={caption}>
+  <Person x={70} y={190} s={2} c="c1" /><Person x={284} y={190} s={2} c="c3" /><path class="wood" d="M14 188H386V198H14ZM40 198h12v26h-12zM348 198h12v26h-12z" />
+  <path class="c5" d="M164 188L174 130H218L228 188Z" /><path class="ln" style="stroke-width:4" d="M270 158L222 138" /><circle class="pg" cx="196" cy="162" r="15" /><text x="196" y="170" class="no" style="font-size:22px">?</text>
+  <text x="70" y="106" class="he t1">אתם</text><text x="284" y="106" class="he t3">החבר</text>
+  {list && [1, 2, 3, 4, 5, 6].map((n) => { const out = step === 'even' && n % 2 === 1, x = 14 + 54 * n - 30; return <g><Die x={x} y={28} n={n} size={42} c={n === 6 ? 'must' : 'pg'} off={out} />{out && <path class="l2" d={`M${x + 4} 32l34 34M${x + 38} 32l-34 34`} />}</g>; })}
+  {step === 'rain' && <g><rect class="night" x="332" y="100" width="54" height="64" /><path class="l3" style="stroke:var(--bone);stroke-width:2" d="M344 108l-4 12M358 112l-4 12M372 108l-4 12M348 132l-4 12M364 136l-4 12M378 130l-4 12" /></g>}
+</SceneBox>
