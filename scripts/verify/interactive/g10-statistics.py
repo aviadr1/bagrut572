@@ -30,3 +30,18 @@ assert 11 + 25 + 31 + 34 == 101 and 34 - 31 == 3 and [b - a for a, b in zip([0, 
 assert F(35, 100) * 80 == 28 and 16 + 36 + 28 == 80 and F(45, 150) == F(3, 10) and F(60, 240) == F(1, 4)
 assert 30 - 48 // 4 == 18 and 48 - 30 == 18 and F(7 + 27, 40) == F(85, 100) and F(21 + 9, 40) == F(3, 4)
 print('lesson 1 ok')
+
+steps = lambda v: [b - a for a, b in zip(v, v[1:])]
+# --- 02-graphs/01-bars
+assert two(F(35, 31)) == 1.13 and 35 - 30 == 5 * (31 - 30) and [s for s in range(31) if 35 - s == 2 * (31 - s)] == [27] and 11 + 7 + 4 == 22
+assert F(40, 100) * 35 == 14 and F(40, 100) * 20 == 8 and 35 - 20 == 15
+# --- 02-graphs/02-pie
+assert F(360, 10) == 36 and F(15, 50) * 360 == 108 and F(360, 50) == F(72, 10) and F(2, 5) * 360 == 144 and F(1, 20) * 360 == 18 and F(80, 360) * 90 == 20 and F(80, 100) * 90 == 72
+# --- 02-graphs/03-histogram
+f = [3, 8, 12, 6, 1]; assert sum(f) == 30 and sum(f[2:]) == 19 and sum(f[:2]) == 11 and sum(f[1:]) == 27 and sum(f[3:]) == 7
+d = [3, 5, 9, 11, 12, 14, 15, 16, 18, 19, 21, 22, 24, 28, 31, 35]; assert len(d) == 16 and [w for w in (5, 10, 20) if max(groups(d, w, 40)) == 7] == [10] and groups(d, 10, 40) == [3, 7, 4, 2]
+# --- 02-graphs/04-line-graph
+assert steps([20, 28, 34, 38, 40]) == [8, 6, 4, 2] and steps([10, 14, 20, 26])[-1] == 6 and [y for y in range(16, 37) if 0 < y - 26 < 6] == [27, 28, 29, 30, 31] and steps([40, 52, 58, 49, 49]) == [12, 6, -9, 0]
+# --- 02-graphs/05-choose-display
+assert 18 + 15 + 7 == 40 and F(15, 40) * 360 == 135 and F(1500, 40) == F(375, 10) and 90 + 70 + 40 == 200 and max(18, 15, 7) < 20
+print('lesson 2 ok')

@@ -7,6 +7,7 @@ const topic: Topic = {
   ready: false,
   lessons: [
     'g10-statistics/01-data',
+    'g10-statistics/02-graphs',
   ],
 };
 export default topic;

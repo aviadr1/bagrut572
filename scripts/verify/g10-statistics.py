@@ -22,6 +22,10 @@ class Stats(Checker):
 
 
 c = Stats("g10-statistics")
+for e in c.ex.values():  # angles of a pie are exact here, so they are checked like any other number
+    for q in e["parts"]:
+        if q["answer"].get("display", "").endswith(r"^\circ") and not q["answer"].get("tol"):
+            q["answer"]["display"] = q["answer"]["display"].replace(r"^\circ", "")
 num, choice, opened = c.num, c.choice, c.open
 
 
@@ -89,5 +93,51 @@ choice(1503, 0, [F(6, 200) < F(9, 450), F(6, 200) > F(9, 450), 0]); c.about(1503
 cum = [9, 27, 48, 60]; choice(1504, 0, MEASURE); num(1504, None, cum[2] - cum[1], F(100 * (cum[3] - cum[1]), cum[3])); choice(1504, 3, [0, 0, 0, 1])
 none = F(8 * 75, 100); three = only(k for k in range(76) if 51 + k + k + 10 == 75); num(1505, none, 51 - none, three); choice(1505, 3, [none < 75 - none, 0, 0])
 choice(1551, 0, [0, list(accumulate([4, 9, 7, 5])) == [4, 13, 20, 25], 0]); num(1552, F(76, 100) * 150); num(1553, F(100 * (50 - 38), 50))
+
+# ---------- lesson 2 ----------
+turn = lambda k, n: F(360 * k, n)
+steps = lambda v: [b - a for a, b in zip(v, v[1:])]
+best = lambda v, f=max: [x == f(v) for x in v]
+c.ok("arrive", [turn(k, 40) for k in (14, 9, 5, 12)] == [126, 81, 45, 108] and [F(100 * k, 40) for k in (14, 9, 5, 12)] == [35, F(45, 2), F(25, 2), 30])
+c.ok("volunteers", F(20, 100) * 120 == 24 and F(25, 100) * 80 == 20 and 20 + 30 + 50 == 100 == 25 + 40 + 35); c.ok("cut axis", F(56 - 50, 52 - 50) == 3 and F(90 - 70, 75 - 70) == 4 and F(90, 75) == F(6, 5))
+num(2101, 18 + 10 + 24 + 6, 24 - 10); choice(2101, 2, [1, 0, 0])
+d = [2, 1, 3, 2, 0, 2, 4, 1, 2, 3, 2, 1, 3, 2, 0, 1, 2, 3, 2, 4, 1, 2, 3, 2]; num(2102, d.count(2), len(set(d))); c.ok("glasses", len(d) == 24 and [d.count(k) for k in range(5)] == [2, 5, 10, 5, 2])
+A, B = [12, 15, 9], [8, 14, 17]; choice(2103, 0, best([abs(a - b) for a, b in zip(A, B)], min)); num(2103, None, sum(B)); choice(2103, 2, [sum(A) > sum(B), sum(A) < sum(B), sum(A) == sum(B)])
+one, two = F(48, 100) * 25, F(40, 100) * 40; num(2104, one); choice(2104, 1, [one > two, one < two, one == two]); choice(2104, 2, [0, 0, 25 != 40]); c.ok("sums", 48 + 32 + 20 == 100 == 40 + 35 + 25)
+c.about(2105, 0, F(200, 30)); num(2105, None, only(k for k in range(30) if 32 - k == 2 * (30 - k))); opened(2105, 2, r2(F(32, 30)) == 1.07)
+num(2151, 3 + 9 + 7 + 2); num(2152, F(30 - 20, 25 - 20)); choice(2153, 0, [1, 0, 0, 0]); num(2154, F(30, 100) * 200 + F(45, 100) * 100)
+
+choice(2201, 0, [0, 1, 0]); num(2201, None, F(120, 360) * 24, 360 - 120 - 105 - 105)
+num(2202, turn(27, 60), turn(15, 60), F(360, 60)); c.ok("desserts", 27 + 18 + 15 == 60)
+n = F(40 * 360, 96); num(2203, n, F(132, 360) * n); c.about(2203, 2, 100 * (n - 40 - 55) / n)
+num(2204, 360 - 25 - 60 - 15, F(60, 100) * 360)
+a, b = F(150, 360) * 1200, F(216, 360) * 500; num(2205, a, b); choice(2205, 2, [b > a, F(150) == 216, b / 500 > a / 1200]); c.about(2205, 3, 360 * (a + b) / 1700)
+num(2251, F(20, 100) * 360); num(2252, F(100 * 90, 360)); num(2253, F(63, 360) * 80); choice(2254, 0, [0, 1, 0, 0])
+c.ok("pie text", F(54, 360) * 240 == 36 and F(120, 360) * 300 == 100 and F(60, 360) * 900 == 150)
+
+h = [5, 14, 20, 9, 2]; num(2301, sum(h), h[3] + h[4], F(100 * (h[0] + h[1]), sum(h)))
+d = [12.1, 12.8, 13.0, 13.4, 13.5, 13.9, 14.0, 14.2, 14.3, 14.6, 14.8, 15.0, 15.1, 15.7, 16.2, 17.0]; g = groups(d, 12, 1, 6); c.ok("runs", g == [2, 4, 5, 3, 1, 1] and sum(g) == len(d)); num(2302, g[1], max(g), len(g))
+choice(2303, 0, [1, 0]); choice(2303, 1, [0, 1]); choice(2303, 2, [0, 0, 1])
+h = [16, 4, 7, 13, 12, 8]; w = [h[i] + h[i + 1] for i in (0, 2, 4)]; choice(2304, 0, [w == x for x in ([10] * 3, [20] * 3, [16, 7, 12], [20, 13, 20])]); choice(2304, 1, [min(h) == h[1] and len(set(w)) == 1, 0, 0]); num(2304, None, None, sum(h[3:]))
+h = [10, 34, 24, 8, 4]; under = F(100 * sum(h[:3]), sum(h)); num(2305, F(100 * sum(h[:2]), sum(h)), None, sum(h[:3]), sum(h[:2])); choice(2305, 1, [under == F(185, 2), under == 85, under < 85, 0])
+num(2351, 6 + 1); choice(2352, 0, [0, 0, 1, 0]); num(2353, only(i + 1 for i in range(6) if 15 * i <= 45 < 15 * (i + 1))); num(2354, max(3 + 8, 6 + 7, 2 + 4))
+c.ok("gym", 6 + 17 + 15 + 8 + 4 == 50 and F(6, 50) == F(12, 100) and 15 + 8 + 4 == 27 and [6 + 17, 15 + 8] == [23, 23])
+
+v = [20, 60, 110, 140, 90, 50]; choice(2401, 0, [v[2] == max(v), v[3] == max(v), v[4] == max(v)]); num(2401, None, sum(x > 100 for x in v)); falls = [i for i, s in enumerate(steps(v)) if s < 0]; choice(2401, 2, [falls == [0, 1, 2], falls == [4], falls == [3, 4]])
+s = steps([4, 9, 17, 22, 24, 24]); choice(2402, 0, [s[i] == max(s) for i in (0, 1, 2, 4)]); choice(2402, 1, [0 < s[3] < s[2], s[3] < 0, s[3] == 0])
+A, B = [30, 34, 37, 39, 40], [18, 22, 28, 36, 46]; c.about(2403, 0, F(A[-1], A[0])); choice(2403, 1, [A[i] > B[i] and A[i + 1] < B[i + 1] for i in range(4)]); choice(2403, 2, [max(steps(A)) < 0, min(steps(A)) > 0 and steps(B) == sorted(set(steps(B))), len(set(steps(B))) == 1])
+s = steps([12, 16, 18, 19]); choice(2404, 0, [min(s) < 0, s[-1] == 0, min(s) > 0 and s == sorted(s, reverse=True)]); choice(2404, 1, [1, 0, 0])
+choice(2405, 0, [1, 0, 0, 0]); num(2405, None, F(17 + 21, 2)); opened(2405, 2, True)
+num(2451, max(steps([10, 14, 15, 22, 20]))); s = steps([50, 60, 66, 69]); choice(2452, 0, [max(s) < 0, min(s) > 0 and s[0] > s[1] > s[2], s[0] < s[1] < s[2], s == [0] * 3]); choice(2453, 0, [1, 0, 0, 0]); choice(2454, 0, [x == 0 for x in steps([8, 14, 18, 18, 12])])
+c.ok("subscribers", steps([2, 5, 9, 12, 13, 13]) == [3, 4, 3, 1, 0]); A, B = [18, 21, 24, 26, 25, 23], [24, 24, 23, 22, 25, 27]; c.ok("two towns", [abs(a - b) for a, b in zip(A, B)] == [6, 3, 1, 4, 0, 4] and steps(A)[:3] == [3, 3, 2])
+
+BARS, PIE, HIST, LINE = ([k == i for k in range(4)] for i in range(4))
+choice(2501, 0, [1, 0]); choice(2501, 1, [0, 1]); choice(2501, 2, [1, 0]); choice(2502, 0, LINE); choice(2502, 1, HIST); choice(2502, 2, BARS)
+num(2503, turn(27, 36 + 27 + 9)); choice(2503, 1, [0, F(36, 72) == F(1, 2), 0])
+num(2504, F(100 * 35, 50)); choice(2504, 1, [0, 0, 35 + 20 + 15 > 50])
+fewest = min(m for m in range(51) for three in range(m + 1) if 50 + 2 * three + (m - three) == 70); num(2504, None, None, fewest); c.ok("example of 10", (10 + 25, 10 + 10, 10 + 5, 10 + 25 + 10 + 5) == (35, 20, 15, 50))
+y = [F(k * 90, 360) for k in (40, 160, 100, 60)]; x = [12, 30, 12, 6]; num(2505, y[1], None, sum(i * f for i, f in enumerate(y))); choice(2505, 1, [y[0] / 90 > F(x[0], sum(x)), y[0] / 90 < F(x[0], sum(x)), 0]); choice(2505, 3, [0, 0, 0, sum(x) != 90])
+choice(2551, 0, LINE); choice(2552, 0, [0, 0, 1, 0]); choice(2553, 0, [1, 0, 0, 0]); choice(2554, 0, [0, 1, 0, 0])
+c.ok("choir", [F(k * 72, 360) for k in (150, 110, 100)] == [30, 22, 20] and 80 + 65 + 30 == 175)
 
 c.done()
