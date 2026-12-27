@@ -1,0 +1,13 @@
+---
+/** A plane with a grid and numbers, in equal units, for the texts of g10-lines. Same drawing as the figures of the exercises. */
+import Figure from '../../practice/Figure';
+import { renderMath } from '../../MathText';
+import type { PlotFigure } from '../../../data/types';
+type Props = Omit<PlotFigure, 'kind'> & { caption?: string };
+const { caption, ...fig } = Astro.props;
+---
+<figure class="g10-grid"><Figure figure={{ kind: 'plot', square: true, ...fig }} />{caption && <figcaption set:html={renderMath(caption)} />}</figure>
+<style>
+  .g10-grid { margin: 1.5rem 0; text-align: center; }
+  figcaption { color: var(--muted); font-size: 1rem; line-height: 1.55; margin-top: .5rem; }
+</style>

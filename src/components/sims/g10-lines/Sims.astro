@@ -1,5 +1,11 @@
 ---
 /** The simulations of this topic, by name. For each one: an import, and a line {name === 'X' && <X client:visible />}. */
+import LineLab from './LineLab';
+import ShapeLab from './ShapeLab';
+import TwoLines from './TwoLines';
 interface Props { name: string }
 const { name } = Astro.props;
 ---
+{name === 'LineLab' && <LineLab client:visible />}
+{name === 'TwoLines' && <TwoLines client:visible />}
+{name === 'ShapeLab' && <ShapeLab client:visible />}
