@@ -1,0 +1,25 @@
+---
+/** The nuts of a car wheel. Places are the solutions of z^n = 1, the first on the right. `round`: one after the other. `star`: every second place. `six`: every second place on six nuts, three stay loose. */
+import SceneBox from '../scene/SceneBox.astro';
+import { arrow } from '../scene/kit';
+interface Props { step: 'scene' | 'round' | 'star' | 'six'; caption?: string }
+const { step, caption } = Astro.props;
+const n = step === 'six' ? 6 : 5, C = [step === 'round' ? 120 : 200, 104], jump = step === 'round' ? 1 : 2;
+const P = (k: number, r = 50) => { const t = (2 * Math.PI * k) / n; return [C[0]! + r * Math.cos(t), C[1]! - r * Math.sin(t)]; };
+const order = step === 'scene' ? [] : step === 'round' ? [0, 1, 2, 3, 4] : step === 'star' ? [0, 2, 4, 1, 3] : [0, 2, 4];
+const cut = (a: number[], b: number[], d = 15) => { const L = Math.hypot(b[0]! - a[0]!, b[1]! - a[1]!), u = [(b[0]! - a[0]!) / L, (b[1]! - a[1]!) / L]; return arrow(+(a[0]! + d * u[0]!).toFixed(1), +(a[1]! + d * u[1]!).toFixed(1), +(b[0]! - d * u[0]!).toFixed(1), +(b[1]! - d * u[1]!).toFixed(1), 8); };
+const steps = step === 'six' || step === 'star' ? [...order, 0] : order;
+const alt = {
+  scene: 'גלגל של מכונית מהצד, ובו חמישה אומים במעגל וסימן שאלה באמצע',
+  round: 'משמאל הגלגל, והאומים ממוספרים 1 עד 5 זה אחר זה סביב המעגל. מימין מבט מהצד: הגלגל צמוד לרכב למעלה ויש רווח למטה',
+  star: 'אותו גלגל. סדר ההידוק מדלג בכל פעם על אום אחד, והחצים מציירים כוכב שעובר בכל החמישה',
+  six: 'גלגל עם שישה אומים. הדילוגים עוברים רק בשלושה מהם וחוזרים להתחלה. שלושה נשארו רפויים',
+}[step];
+---
+<SceneBox box="0 14 400 180" alt={alt} caption={caption}>
+  <circle cx={C[0]} cy={C[1]} r="86" style="fill:color-mix(in srgb, var(--plot-label) 55%, var(--bg))" /><circle class="s2" cx={C[0]} cy={C[1]} r="70" /><circle class="pg" cx={C[0]} cy={C[1]} r="14" />
+  {steps.slice(1).map((b, i) => <path class={step === 'round' || step === 'six' ? 'l2' : 'l3'} style="stroke-width:2.2" d={cut(P(steps[i]!), P(b))} />)}
+  {[...Array(n).keys()].map((k) => { const [x, y] = P(k), o = order.indexOf(k); return <g><circle class={o < 0 ? 'pg' : 'light'} style="stroke:var(--plot-label);stroke-width:1.5" cx={x!.toFixed(1)} cy={y!.toFixed(1)} r="12" />{o >= 0 && <text x={x!.toFixed(1)} y={(y! + 5.5).toFixed(1)} class="no" style="fill:var(--ink)">{o + 1}</text>}</g>; })}
+  {step === 'scene' && <text x={C[0]} y={C[1]! + 7} class="no" style="font-size:20px">?</text>}
+  {step === 'round' && <g><path class="s2" d="M340 24h40v160h-40z" /><path d="M331 26L300 178" style="fill:none;stroke:color-mix(in srgb, var(--plot-label) 55%, var(--bg));stroke-width:22;stroke-linecap:round" /><path class="l2" style="stroke-width:2" d="M316 172h22" /><text x="268" y="186" class="he t2">רווח</text><text x="360" y="108" class="he no">הרכב</text></g>}
+</SceneBox>
