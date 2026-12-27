@@ -1,0 +1,19 @@
+---
+/** Number locks with 12 engraved digits in all. */
+import SceneBox from '../scene/SceneBox.astro';
+interface Props { step: 'scene' | 'one' | 'four'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'מנעול אופניים עם שלושה גלגלי מספרים, ועל כל גלגל ארבע ספרות',
+  one: 'מנעול עם גלגל אחד גדול, ועליו 12 סימנים',
+  four: 'מנעול עם ארבעה גלגלים, ועל כל אחד שלוש ספרות',
+}[step];
+const wheels = { scene: 3, one: 1, four: 4 }[step], digits = { scene: 4, one: 12, four: 3 }[step];
+const w = step === 'one' ? 60 : 34, W = wheels * (w + 8) + 28, x0 = 200 - W / 2, rows = step === 'one' ? 5 : digits, h = rows * 21 + 10, top = 58;
+---
+<SceneBox box={`0 0 400 ${top + h + 34}`} alt={alt} caption={caption}>
+  <path class="ln" style="stroke-width:9;opacity:.55" d={`M${200 - W / 2 + 14} ${top - 6}V34Q${200 - W / 2 + 14} 10 200 10T${200 + W / 2 - 14} 34V${top - 6}`} />
+  <rect class="wood" x={x0} y={top - 10} width={W} height={h + 20} rx="10" />
+  {Array.from({ length: wheels }, (_, i) => { const x = x0 + 18 + i * (w + 8); return <g><rect class="pg" x={x} y={top} width={w} height={h} rx="6" />{Array.from({ length: rows }, (_, k) => <text x={x + w / 2} y={top + 21 + 21 * k} class="no">{step === 'one' && k === 4 ? '⋯' : k}</text>)}</g>; })}
+  <text x="200" y={top + h + 28} class="he">{step === 'one' ? 'גלגל אחד, 12 סימנים' : step === 'four' ? '4 גלגלים, 3 ספרות בכל אחד' : '3 גלגלים, 4 ספרות בכל אחד'}</text>
+</SceneBox>
