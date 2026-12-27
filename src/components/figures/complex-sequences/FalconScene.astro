@@ -1,0 +1,30 @@
+---
+/** A falcon and a small bird, from above. The falcon keeps the bird 40 degrees to the side of its head, so each turn of 30 degrees around the bird multiplies the distance by exp(-cot 40 * pi/6) = 0.54. */
+import SceneBox from '../scene/SceneBox.astro';
+import { arrow } from '../scene/kit';
+interface Props { step: 'scene' | 'straight' | 'spiral' | 'points'; caption?: string }
+const { step, caption } = Astro.props;
+const O = [76, 112], R = 270, k = 1 / Math.tan((40 * Math.PI) / 180);
+const at = (deg: number, f = 1) => { const t = (deg * Math.PI) / 180, r = R * f * Math.exp(-k * t); return [O[0]! + r * Math.cos(t), O[1]! - r * Math.sin(t)].map((v) => +v.toFixed(1)); };
+const path = `M${[...Array(111).keys()].map((i) => at(3 * i).join(' ')).join('L')}`;
+const alt = {
+  scene: 'מבט מלמעלה. בז בצד ימין, ציפור קטנה בצד שמאל, 1000 מטרים ביניהם',
+  straight: 'הבז טס בקו ישר אל הציפור. קו הראייה החדה שלו פונה הצידה, 40 מעלות מכיוון הטיסה, ולא אל הציפור',
+  spiral: 'הבז טס במסלול עקום שמתקרב אל הציפור ומקיף אותה. הזווית בין כיוון הטיסה לציפור היא 40 מעלות',
+  points: 'על המסלול מסומנות נקודות בכל 30 מעלות סביב הציפור. המרחקים: 1000, 540, 292, 157',
+}[step];
+const F = at(0), ang = step === 'spiral' ? 40 : 0;
+const pts = [0, 30, 60, 90, 120].map((d) => at(d));
+---
+<SceneBox box="0 0 400 146" alt={alt} caption={caption}>
+  {(step === 'spiral' || step === 'points') && <path class="l3" d={path} />}
+  {step === 'points' && <g>{pts.map(([x, y]) => <g><path class="ln" style="stroke-dasharray:3 4" d={`M${O[0]} ${O[1]}L${x} ${y}`} /></g>)}{pts.map(([x, y]) => <circle class="c3" cx={x} cy={y} r="4.5" />)}
+    <text x="300" y="106">1000</text><text x="216" y="28" class="t3">540</text><text x="126" y="34" class="t3">292</text><text x="54" y="62" class="t3">157</text></g>}
+  {step === 'scene' && <g><path class="ln dash" d={`M96 112H330`} /><text x="212" y="103" class="he">1000 מטרים</text></g>}
+  {step === 'straight' && <g><path class="l2" d={arrow(330, 112, 100, 112)} /><path class="l5 dash" d={`M340 104L${340 - 110 * Math.cos(0.698)} ${104 - 110 * Math.sin(0.698)}`} /><text x="196" y="50" class="he t5">הראייה החדה</text><path class="ln" d="M296 109Q297 92 306 80" /><text x="278" y="96">40°</text></g>}
+  {step === 'spiral' && <g><path class="l5 dash" d="M330 112H96" /><path class="ln" d="M302 109Q302 98 310 88" /><text x="284" y="101">40°</text><text x="190" y="134" class="he t5">הראייה החדה</text></g>}
+  <g transform={`translate(${O[0]} ${O[1]})`}><ellipse class="c4" cx="0" cy="0" rx="8" ry="5.5" /><path class="c4" d="M7 0l8 -4v8z" /><circle class="c4" cx="-8" cy="-2" r="4" /></g>
+  {step !== 'points' && <text x={O[0]} y="138" class="he t4">הציפור</text>}
+  {step !== 'points' && <g transform={`translate(${F[0]} ${F[1]}) rotate(${ang})`}><path class="wood" d="M-4 -5Q8 -36 28 -34Q16 -20 14 -4V4Q16 20 28 34Q8 36 -4 5Z" /><path class="wood" d="M-20 0Q-12 -7 4 -6L26 -5L34 -9V9L26 5L4 6Q-12 7 -20 0Z" /></g>}
+  {step === 'scene' && <text x="318" y="60" class="he">אתם</text>}
+</SceneBox>
