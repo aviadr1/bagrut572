@@ -3,8 +3,8 @@ import type { Topic } from '../types';
 const topic: Topic = {
   id: 'g10-geometry',
   title: 'גאומטריה במישור',
-  blurb: 'משולשים, מרובעים, מעגל והוכחות מסודרות.',
+  blurb: 'משולשים, מרובעים, דמיון וקווים מיוחדים, עם הוכחות קצרות ומסודרות.',
   ready: false,
-  lessons: [],
+  lessons: ['g10-geometry/01-toolbox'],
 };
 export default topic;

@@ -1,0 +1,17 @@
+---
+/** A drawing of the units of plane geometry, by its name in src/data/topics/g10-geometry/pics.ts. */
+import { Picture } from '../../interactive/Picture';
+import MathText from '../../MathText';
+import { PICS } from '../../../data/topics/g10-geometry/pics';
+interface Props { name: keyof typeof PICS | (string & {}); caption?: string }
+const { name, caption } = Astro.props;
+const fig = PICS[name];
+if (!fig) throw new Error(`no drawing ${name}`);
+---
+<figure class="geo"><Picture fig={fig} />{caption && <figcaption><MathText text={caption} /></figcaption>}</figure>
+<style>
+  .geo { margin: 1.5rem auto; max-width: 420px; text-align: center; }
+  .geo :global(.gl-pic) { border: 0; padding: 0; background: none; }
+  .geo :global(.sim-plot svg) { box-shadow: none; }
+  figcaption { color: var(--muted); font-size: .9375rem; margin-top: .4rem; }
+</style>

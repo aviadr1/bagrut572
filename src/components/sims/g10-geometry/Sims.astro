@@ -1,5 +1,9 @@
 ---
 /** The simulations of this topic, by name. For each one: an import, and a line {name === 'X' && <X client:visible />}. */
+import TriangleLab from './TriangleLab';
+import QuadLab from './QuadLab';
 interface Props { name: string }
 const { name } = Astro.props;
 ---
+{name === 'TriangleLab' && <TriangleLab client:visible />}
+{name === 'QuadLab' && <QuadLab client:visible />}

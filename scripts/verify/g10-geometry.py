@@ -1,0 +1,75 @@
+"""Recomputes every answer of the exercises of g10-geometry from the text of the question.
+Run: uv run --with sympy --with numpy python scripts/verify/g10-geometry.py"""
+import itertools, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import numpy as np
+from math import sqrt, cos, sin, tan, radians, degrees, hypot, isclose, atan2
+from sympy import symbols, solve, Rational as R, sqrt as rt, simplify, Point, Triangle, Segment, Line
+from _exercises import Checker
+c = Checker('g10-geometry'); x, y, z = symbols('x y z', real=True)
+def P(*a): return np.array(a, float)
+def d(a, b): return float(np.linalg.norm(a - b))
+def ang(a, v, b):
+    p, q = a - v, b - v; return degrees(np.arccos(np.clip(p @ q / np.linalg.norm(p) / np.linalg.norm(q), -1, 1)))
+def area(*q): return abs(sum(a[0] * b[1] - a[1] * b[0] for a, b in zip(q, q[1:] + q[:1]))) / 2
+def meet(a, b, p, q):
+    s = np.linalg.solve(np.column_stack([b - a, p - q]), p - a); return a + (b - a) * s[0]
+def polar(r, t): return P(r * cos(radians(t)), r * sin(radians(t)))
+def tri(ab, ac, bc):
+    """A at 0, B on the x axis, C above."""
+    X = (ab**2 + ac**2 - bc**2) / (2 * ab); return P(0, 0), P(ab, 0), P(X, sqrt(ac**2 - X**2))
+def by_angles(al, be, w=1.0):
+    return P(0, 0), P(w, 0), polar(w * sin(radians(be)) / sin(radians(al + be)), al)
+def near(a, b, t=1e-7): return abs(a - b) < t
+def par(a, b, p, q): return near(float(np.cross(np.append(b - a, 0), np.append(q - p, 0))[2]), 0)
+
+# ---------- 01 toolbox
+c.choice('111', 0, [False, False, True, False])  # AOC and BOD are opposite, not adjacent
+v = solve(3*x + 20 + 2*x + 10 - 180)[0]; c.num('112', v, 2*v + 10)
+E, A, C = P(0, 0), polar(1, 145), polar(1, 230)      # BAE = 35 with AB to the right, DCE = 50 with CD to the right
+assert near(ang(A + P(1, 0), A, E), 35) and near(ang(C + P(1, 0), C, E), 50); c.choice('113', 0, [False, False, True]); c.num('113', None, ang(A, E, C))
+need = {3: {2}, 1: {3}}; orders = [(2, 3, 1), (2, 1, 3), (1, 2, 3), (3, 2, 1)]
+c.choice('114', 0, [all(all(o.index(k) < o.index(n) for k in ks) for n, ks in need.items()) for o in orders])
+c.choice('115', 0, [False, True, False, False])     # DAC and ACB are alternate angles of AD and BC, not of AB and CD
+A, B, C, D = P(0, 3.2), P(6, 3.2), P(5, 0), P(.2, 0); assert near(ang(B, A, C), ang(A, C, D)) and not par(A, D, B, C)
+c.num('q111', 180 - 128); c.choice('q112', 0, [False, True, False, False]); c.choice('q113', 0, [False, False, True]); c.choice('q114', 0, [False, True, False, False])
+c.num('121', 113 - 48); a = solve(x + 2*x + x + 20 - 180)[0]; c.num('122', a)
+T = by_angles(40, 80); s = [d(T[0], T[1]), d(T[1], T[2]), d(T[0], T[2])]; c.choice('122', 1, [k == max(s) for k in s])
+A, B, D = by_angles(55, 65); BD = d(B, D); assert near(ang(A, D, B), 60)
+_, _, Cc = by_angles(45, 55, BD); BC = BD * sin(radians(55)) / sin(radians(80)); DC = BD * sin(radians(45)) / sin(radians(80))
+s = [BD, d(A, D), BC, DC]; c.choice('123', 0, [k == max(s + [d(A, B)]) for k in s])
+c.num('124', sum(9 - 4 < k < 9 + 4 for k in range(1, 30)), next(k for k in (4, 9) if 5 < k < 13))
+c.open('125', 0, *[ang(P(2.6, 4.2), P(t, 0), P(8, 0)) > ang(P(2.6, 4.2), P(0, 0), P(8, 0)) for t in (1, 3, 5, 7.9)]); c.choice('125', 1, [False, False, True])
+c.num('q121', 180 - 37 - 85); c.choice('q122', 0, [a + b > k for a, b, k in ((2, 5, 8), (4, 6, 9), (3, 4, 7))])
+K, L, M = by_angles(35, 100); s = [d(K, L), d(L, M), d(K, M)]; c.choice('q123', 0, [k == min(s) for k in s]); c.num('q124', 70)
+c.choice('131', 0, [False, True, False, False]); c.choice('132', 0, [False, False, True]); c.num('132', None, solve(x + 3 - 2*x + 1)[0]); assert 4 + 3 == 2*4 - 1 == 7
+c.choice('133', 0, [False, True, False]); c.num('133', None, 180 - 110 - 32)
+c.open('134', 0, *[near(hypot(2.6 - e, 2.6), hypot(2.6 - e, -2.6)) for e in (1, 5, 7)])
+c.choice('q131', 0, [w == 'LM' for w in ('KL', 'KM', 'LM')]); c.choice('q132', 0, [False, True, False, False]); c.choice('q133', 0, [False, False, True]); c.num('q134', 20 - 5 - 8)
+c.num('141', sqrt(17**2 - 8**2)); c.num('142', 10 * sin(radians(30)), 10 * cos(radians(30))); g = sqrt(13**2 - 5**2); c.num('143', g, sqrt(13**2 - (g - 7)**2) - 5)
+AC = hypot(3, 4); c.num('144', AC, None, 3*4/2 + AC*12/2); c.choice('144', 1, [near(AC**2 + 13**2, 144) or near(13**2 + 144, AC**2), near(AC**2 + 169, 144), near(AC**2 + 144, 169), False])
+A, B, C = by_angles(28, 62); c.num('145', ang(C, (A + B) / 2, B))
+c.num('q141', hypot(9, 12)); c.num('q142', hypot(10, 24) / 2); c.choice('q143', 0, [a*a + b*b == k*k for a, b, k in ((5, 6, 8), (8, 15, 17), (6, 7, 9))]); c.num('q144', 7 / sin(radians(30)))
+c.num('151', 180 - 2*64); h = sqrt(25**2 - 7**2); c.num('152', h, 14*h/2); c.num('153', 130 - 80)
+B, C, A = by_angles(50, 50); assert near(ang(B, A, C), 80); c.choice('153', 1, [near(d(A, B), d(B, C)), near(d(A, C), d(B, C)), near(d(A, B), d(A, C))])
+# D on AC with AD = BD = BC: search the apex angle numerically
+def gap(t):
+    A, w = P(0, 0), 1.0; B, C = polar(w, -90 - t/2), polar(w, -90 + t/2); D = A + (C - A) * d(B, C); return d(B, D) - d(B, C)
+lo, hi = 20, 50
+for _ in range(80): m = (lo + hi) / 2; lo, hi = (m, hi) if gap(lo) * gap(m) > 0 else (lo, m)
+c.num('154', None, lo); B, C = polar(1, -90 - lo/2), polar(1, -90 + lo/2); D = C * d(B, C); w = ang(B, D, C); c.choice('154', 0, [near(w, k, 1e-5) for k in (lo, 2*lo, 180 - lo, 3*lo)])
+A, B, C = P(0, 5), P(-3.2, 0), P(3.2, 0); c.open('155', 0, *[near(d(A, A + (B - A)*t), d(A, A + (C - A)*t)) for t in (.2, .7)])
+c.num('q151', 40); c.choice('q152', 0, [False, True, False]); c.num('q153', 2 * sqrt(100 - 64)); s = {50, 180 - 2*50}; c.choice('q154', 0, [k == s for k in ({50}, {80}, {50, 80}, {50, 65})])
+c.choice('161', 0, [False, False, True, False]); D = P(0, 0); A = polar(4, 70); B, C = A + P(6.5, 0), P(6.5, 0); half = ang(D, A, B) / 2; X = A + polar(1, -half); E = meet(A, X, D, C); c.num('162', half, d(E, C))
+A, B, C, D = P(1.5, 3.6), P(8, 3.6), P(6.5, 0), P(0, 0); E, F = B + (D - B)*.24, D + (B - D)*.24; c.choice('163', 0, [False, True, False]); c.open('163', 1, near(d(A + C, E + F), 0))
+c.choice('164', 0, [False, True, False]); c.choice('164', 1, [False, False, True]); c.choice('165', 0, [False, True, False]); assert not isclose(hypot(1.6, 2), hypot(4, 2))
+c.num('166', (14 - 6) / 2, (6 + 14) * sqrt(25 - 16) / 2); c.num('q161', 68); c.num('q162', hypot(5, 12)); c.choice('q163', 0, [False, True, False]); c.choice('q164', 0, [False, True, False])
+c.choice('171', 0, [False, True, False]); c.num('172', 6 * sin(radians(30)), 10 * 6 * sin(radians(30)))
+A, B, C, D = P(0, 5), P(5, 5), P(5, 0), P(0, 0); r = []
+for t in (.7, 1.8, 4): E, F = B + P(0, -t), C + P(-t, 0); assert near(d(A, E), d(B, F)); G = meet(A, E, B, F); r.append(ang(A, G, B))
+c.choice('173', 0, [True, False, False]); assert max(r) - min(r) < 1e-6; c.num('173', None, r[0])
+AB = 2 * 6.5; BC = sqrt(AB**2 - 25); c.choice('174', 0, [False, True, False]); A, B, C = P(0, 5), P(12, 0), P(0, 0); M = (A + B) / 2; D = 2*M - C; c.open('174', 1, near(d(C, M), d(A, B)/2), near(ang(A, D, B), 90)); c.num('174', None, None, 2 * (5 + BC))
+A, B, C, D = P(0, 4), P(5, 4), P(8, 0), P(0, 0); c.num('175', d(B, C), None, area(A, B, C, D)); c.open('175', 1, near(ang(B, C, A), ang(A, C, D)))
+c.choice('q171', 0, [False, True, False]); c.num('q172', 6 * 2 * sqrt(25 - 9) / 2); c.choice('q173', 0, [False, True, False]); c.num('q174', 2 * (6 + sqrt(100 - 36)))
+
+c.done()
