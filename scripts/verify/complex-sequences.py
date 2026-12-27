@@ -351,8 +351,8 @@ E["4-2 origin inside"] = [round(T(1, 2j, n), 9) for n in (1, 2, 3)] == [1, 4, 16
 E["frequency"] = len(M) == 34 and len(hit) == 7 and all(q["n"] == 3 for _, q in hit) and (last["year"], last["season"]) == (2024, "winter") and {e["year"] for e in M} == set(range(2017, 2027)) and len(PT) == 7
 
 # the lesson openings: the falcon, the bench, the wheel, the exam question
-k = math.exp(-math.pi / 6 / math.tan(math.radians(40))); way = [1000 * k**n * cis(30 * n) for n in range(4)]
-E["open 1"] = round(k, 2) == .54 and [(round(abs(z), -0), round(z.real), round(z.imag)) for z in way] == [(1000, 1000, 0), (536, 464, 268), (287, 143, 248), (154, 0, 154)]
+k = math.exp(-math.pi / 6 / math.tan(math.radians(40))); way = [1000 * .54**n * cis(30 * n) for n in range(4)]  # the table multiplies by the rounded 0.54
+E["open 1"] = round(k, 2) == .54 and [(round(abs(z)), round(z.real), round(z.imag)) for z in way] == [(1000, 1000, 0), (540, 468, 270), (292, 146, 253), (157, 0, 157)]
 E["open 2"] = close(sum(cis(36 * n) for n in range(10)), 0) and round(abs(sum(cis(33 * n) for n in range(10))), 2) == .91
 E["open 3"] = [2 * n % 5 for n in range(5)] == [0, 2, 4, 1, 3] and len({2 * n % 6 for n in range(6)}) == 3 and 2 * 11 % 5 == 2
 E["open 4"] = [q for q in nth(3, -8) if (2 * q).real > 1e-9 and (2 * q).imag > 1e-9] == [2 * cis(60)] or same([q for q in nth(3, -8) if q.real > 1e-9 and q.imag > 1e-9], [2 * cis(60)]) and close(abs(2 * (2 * cis(60))**9), 1024)
