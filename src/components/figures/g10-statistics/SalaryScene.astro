@@ -1,0 +1,22 @@
+---
+/** Ten people who work in one company, and what each of them earns in thousands. 1.4 px to a thousand. */
+import SceneBox from '../scene/SceneBox.astro';
+import Person from '../scene/Person.astro';
+interface Props { step: 'scene' | 'stacks' | 'middle'; caption?: string }
+const { step, caption } = Astro.props;
+const pay = [8, 8, 8, 8, 8, 8, 8, 8, 8, 98], X = (i: number) => 29 + 38 * i;
+const alt = {
+  scene: 'עשרה עובדים עומדים בשורה, ומעליהם מודעה: שכר ממוצע 17,000 שקלים',
+  stacks: 'אותם עובדים, ומעל כל אחד ערימה בגובה השכר שלו. תשע ערימות של 8 ואחת של 98. קו הממוצע בגובה 17',
+  middle: 'אותם עובדים מסודרים לפי השכר. האמצע נמצא בין העובד החמישי לשישי, ושניהם מרוויחים 8',
+}[step];
+const money = step === 'stacks' || step === 'middle';
+---
+<SceneBox box={money ? '0 24 400 232' : '0 66 400 166'} alt={alt} caption={caption}>
+  <path class="ln" d="M8 226H392" />
+  {pay.map((_, i) => <Person x={X(i)} y={225} c={i === 9 ? 'c2' : 'c3'} dress={i % 3 === 0} />)}
+  {step === 'scene' && <g><rect class="pg" x="70" y="78" width="260" height="70" /><text x="200" y="106" class="he no">דרושים עובדים</text><text x="200" y="134" class="he no" style="font-weight:700">שכר ממוצע: 17,000 שקלים</text></g>}
+  {money && <g>{pay.map((p, i) => <g><rect class={i === 9 ? 'c2' : 'c3'} x={X(i) - 12} y={182 - 1.4 * p} width="24" height={1.4 * p} /><text x={X(i)} y="248">{p}</text></g>)}</g>}
+  {step === 'stacks' && <g><path class="l4 dash" d="M8 158.2H392" /><text x="150" y="148" class="he t4">הממוצע: 17</text></g>}
+  {step === 'middle' && <g><path class="l4" d="M200 118V238M193 230l7 8 7 -8" /><text x="200" y="108" class="he t4">האמצע</text></g>}
+</SceneBox>
