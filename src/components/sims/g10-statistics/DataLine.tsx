@@ -18,7 +18,7 @@ export default function DataLine({ initial = [2, 4, 5, 6, 8], from = 0, to = 10,
   const height = v.map((q, i) => v.slice(0, i).filter((o) => o === q).length); // equal values stand on each other
   const tasks: Task[] = [
     ...(mid ? [
-      { ask: 'הזיזו נקודה אחת כך שהממוצע ישתנה והחציון יישאר במקומו.', ok: Math.abs(m - mean(initial)) > 1e-9 && md === median(initial), why: 'החציון תלוי רק במי שעומד באמצע. הממוצע מרגיש כל תזוזה של כל נקודה.' },
+      { ask: 'הזיזו נקודה אחת כך שהממוצע ישתנה והחציון יישאר במקומו.', ok: Math.abs(m - mean(initial)) > 1e-9 && md === median(initial), why: 'החציון תלוי רק במי שעומד באמצע. הממוצע משתנה בכל תזוזה של נקודה אחת, כי הסכום משתנה.' },
       { ask: 'סדרו את הנקודות כך שהממוצע יהיה גדול מהחציון ב־$1$ לפחות.', ok: m - md >= 1 - 1e-9, why: 'ערך רחוק מימין מושך אליו את הממוצע, ולא את החציון.' }] : []),
     ...(wide ? [
       { ask: 'הביאו את סטיית התקן ל־$0$.', ok: s < 1e-9, why: 'סטיית תקן $0$ פירושה שכל הערכים שווים. אין דרך אחרת.' },
