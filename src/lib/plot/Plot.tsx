@@ -190,6 +190,8 @@ function nearest(g: SVGGElement, x: number, y: number): SVGGElement {
   g.ownerSVGElement!.querySelectorAll<SVGGElement>('.sim-handle').forEach((el) => { const v = far(el); if (v <= d + 0.5) { best = el; d = Math.min(d, v); } });
   return best;
 }
+/** When a line appears under the picture the browser scrolls a little to keep the text in place, and the point would slip from under the finger. Not during a drag. */
+const holdPage = (on: boolean) => { document.documentElement.style.overflowAnchor = on ? 'none' : ''; };
 /** Draggable point: mouse, touch (without trapping page scroll elsewhere) and arrow keys. */
 export function Handle({ at, onMove, name, valueText, color = C.a, step = 0.5, r = 8, onArrow, onStart, onEnd, label, ldx = 13, ldy = -12, square, k: kid }: HandleProps) {
   const { move } = useEmbed(); const locked = !!move && !move.includes(kid ?? name);
@@ -199,12 +201,12 @@ export function Handle({ at, onMove, name, valueText, color = C.a, step = 0.5, r
   const X = clamp(c.X(at.x), 6, c.w - 6); const Y = clamp(c.Y(at.y), 6, c.h - 6);
   if (locked) return <g>{square ? <rect x={px(c.X(at.x) - 5)} y={px(c.Y(at.y) - 5)} width="10" height="10" rx="2" fill={color} /> : <circle cx={px(c.X(at.x))} cy={px(c.Y(at.y))} r="5.5" fill={color} stroke={C.bg} strokeWidth="1.5" />}{label && <Label at={at} text={label} dx={ldx} dy={ldy} fill={color} size={18} />}</g>;
   const loc = (e: React.PointerEvent) => { const b = g.current!.ownerSVGElement!.getBoundingClientRect(); const k = c.w / b.width; return { x: (e.clientX - b.left) * k, y: (e.clientY - b.top) * k }; };
-  const end = () => { if (off.current) { off.current = null; onEnd?.(); } };
+  const end = () => { if (off.current) { off.current = null; holdPage(false); onEnd?.(); } };
   return (
     <g ref={g} className="sim-handle" tabIndex={0} role="slider" aria-label={name} aria-valuenow={Math.round(at.x * 100) / 100} aria-valuetext={valueText ?? `${Math.round(at.x * 100) / 100}, ${Math.round(at.y * 100) / 100}`} data-handle={name}
       onPointerDown={(e) => { if (e.button) return;
         const near = nearest(g.current!, e.clientX, e.clientY); if (near !== g.current) { near.dispatchEvent(new PointerEvent('pointerdown', e.nativeEvent)); return; }
-        const q = loc(e); off.current = { x: X - q.x, y: Y - q.y }; g.current!.setPointerCapture(e.pointerId); g.current!.focus({ preventScroll: true }); onStart?.(); }}
+        const q = loc(e); off.current = { x: X - q.x, y: Y - q.y }; g.current!.setPointerCapture(e.pointerId); g.current!.focus({ preventScroll: true }); holdPage(true); onStart?.(); }}
       onPointerMove={(e) => { if (!off.current) return; used(g.current); const q = loc(e); onMove(c.inv(clamp(q.x + off.current.x, 0, c.w), clamp(q.y + off.current.y, 0, c.h))); }}
       onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}
       onKeyDown={(e) => {

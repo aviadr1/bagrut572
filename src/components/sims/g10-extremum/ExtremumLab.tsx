@@ -28,7 +28,7 @@ export default function ExtremumLab({ initial = 'fence', initialX, showGraph = t
       </>}>
       <Readout lines={[
         `${s.read(x)}. **${s.q}: $${n2(s.f(x))}$**`,
-        seen.length > 2 && `עד עכשיו: הכי גדול $${n2(s.f(best))}$, הכי קטן $${n2(s.f(least))}$`,
+        `עד עכשיו: הכי גדול $${n2(s.f(best))}$, הכי קטן $${n2(s.f(least))}$`,
         rule && s.rule && `$${s.Q}(${s.v})=${s.rule}$`,
       ]} />
       <Controls>
