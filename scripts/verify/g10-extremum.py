@@ -129,6 +129,30 @@ f = under(a - 3 * x**2); av = sp.solve(sp.diff(f, x).subs(x, 1), a)[0]; v, p = e
 c.num(71, gap(6 * x**2, x**3, 1, 3)[0], gap(6 * x**2, x**3, 1, 3, min)[0]); f = -x**2 + 11 * x; v, p = gap(f, 2 * x); c.num(72, meet(f, 2 * x)[-1], v, None, ext(-poly((0, 0), (x, f), (x, 2 * x)), 0, 9)[0]); c.open(72, 2, sp.diff(f, x).subs(x, p) == 2, p == R(9, 2))
 c.num('q45', gap(6 * x, x**2)[1]); T('q46', 0, x * (4 * x - x**2) / 2, 4 * x - x**2, (4 * x**2 - x**3) / 2, (4 * x - x**2) / 2, 4 * x**2 - x**3); c.num('q47', sp.solve(sp.diff(under(a - x**2), x).subs(x, 2), a)[0]); c.num('q48', gap(8 * x - x**2, 2 * x)[0])
 
+# ---------- 04-with-roots ----------
+def strip(b): return poly((x, 0), (b, 0), (b, sq(x)), (x, sq(x)))
+def d2(px, py, q): return sp.expand((px - q[0])**2 + (py - q[1])**2)
+
+
+def near(px, py, q, lo=-99, hi=99):
+    """(shortest distance, place)"""
+    v, p = ext(d2(px, py, q), lo, hi, min); return sq(v), p
+
+
+y = sq(x)
+c.num(73, F(strip(10), 1)); T(74, 0, strip(15), x * y, (15 - x) * y, 15 * y, x * sq(15 - x)); c.num(74, None, ext(strip(15), 0, 15)[1]); c.num(75, ext(under(sq(12 - x), 0), 0, 12)[0]); c.num(76, ext(strip(48), 0, 48)[0])
+v, p = ext(poly((x, 0), (27, 0), (x, y)), 0, 27); c.num(77, v, poly((0, 0), (27, 0), (p, sq(p)))); c.num(78, ext(strip(75), 0, 75)[0], ext(strip(75), 1, 16)[0], ext(strip(75), 1, 16, min)[0])
+T('q49', 0, strip(20) / y, x, y, x - 20, 20 - x); c.num('q50', F(strip(13), 4)); c.num('q51', ext(strip(3), 0, 3)[0]); f = strip(18); c.ok('q52', same(sp.diff(f, x), (18 - 3 * x) / (2 * y))); c.num('q52', ext(f, 0, 18)[1])
+
+c.num(79, sq(F(d2(x, y, (5, 0)), 9))); T(80, 0, d2(x, y, (5, 0)), x**2 - 9 * x + 25, x**2 - 10 * x + 25, x**2 + x - 25, x**2 - 9 * x + 5); v, p = near(x, y, (R(25, 2), 0), 0); c.num(81, p, v)
+v, p = near(x, y, (3, 0), 0); c.num(82, v, None); c.open(82, 1, p == R(5, 2), v**2 == R(11, 4)); v, p = near(x, 3 * x, (0, 10)); c.num(83, p, v); v, p = near(x, x**2, (0, R(9, 2)), 0); c.num(84, p, v); c.ok('84 other side', near(x, x**2, (0, R(9, 2)), -99, 0) == (v, -2))
+c.num(85, near(x, y, (R(3, 10), 0), 0)[0], max(R(k, 100) for k in range(1, 101) if near(x, y, (R(k, 100), 0), 0)[1] == 0))
+c.choice('q53', 0, [False, False, True, False]); c.num('q54', sq(16)); c.num('q55', near(x, y, (R(9, 2), 0), 0)[1]); c.num('q56', near(x, 2 * x + 5, (0, 0))[1])
+
+c.choice(86, 0, [False, True, False, False]); c.ok('86 sign', F(x**2 - 3 * x, 1) < 0); g = y - x / 6; c.num(87, ext(g, 0, 36)[0]); c.ok('87 range', sp.solve(g, x) == [0, 36]); v, p = ext(6 * y - x, 0, 99); c.num(88, p, v); c.ok('88 zero', F(6 * y - x, 36) == 0); c.num(89, ext(y - x / 8, 0, 9)[0])
+y3 = sq(x + 3); T(90, 0, (0 - x) * y3, x * y3, (x + 3) * y, -x * y3, 3 * y3); c.num(90, None, ext(-x * y3, -3, 0)[0], near(x, y3, (0, 0), -3, 0)[0]); f = x * sq(36 - x); v, p = ext(f, 0, 36); c.num(91, p, v, ext(2 * x + 2 * sq(36 - x), 0, 36)[0])
+T('q57', 0, (x * sq(10 - x))**2, 10 * x**2 - x**3, 10 * x - x**2, x * (10 - x), x**2 * sq(10 - x)); c.num('q58', ext(y - x / 2, 0, 4)[0]); c.num('q59', sq(144)); c.num('q60', ext(4 * y - x, 0, 99)[0])
+
 # worked examples of the units
 E = lambda name, got, want: c.ok(f'{name}: {got} / {want}', got == want)
 E('20', ext(x * (20 - x), 0, 20), (100, 10)); E('squares 8', ext(x**2 + (8 - x)**2, 0, 8, min), (32, 4)); E('9', ext(x**2 * (9 - x), 0, 9), (108, 6)); E('4.5', R(9, 2)**3, R('91.125')); E('diff 6', ext(x * (x + 6), -9, 9, min), (-9, -3))
@@ -145,5 +169,8 @@ E('gap', (gap(2 * x + 3, x**2), meet(2 * x + 3, x**2)), ((4, 1), [-1, 3])); f, g
 f = under(27 - x**2); E('arch', (ext(f, 0, sq(27)), F(f, 1), F(f, 5)), ((108, 3), 52, 20)); E('arch per', ext(4 * x + 54 - 2 * x**2, 0, sq(27)), (56, 1)); E('line', ext(under(8 - 2 * x, 0), 0, 4), (8, 2))
 f = 9 * x - x**2; E('triangle', (ext(x * f / 2, 0, 9), F(f, 6), F(x * f / 2, 4.5) // 0.1), ((54, 6), 18, 455)); E('fixed', ext(3 * (6 * x - x**2), 0, 6), (27, 3)); E('below', ext(3 * (12 * x - x**3) / 2, 0, 3), (24, 2)); E('two', ext(x * (27 - x**2), 0, sq(27)), (54, 3))
 f = -x**2 + 5 * x; E('combo', (meet(f, 2 * x), gap(f, 2 * x), ext(x * (f - 2 * x) / 2, 0, 3), sp.diff(f, x).subs(x, R(3, 2))), ([0, 3], (R(9, 4), R(3, 2)), (2, 2), 2)); f = under(a - 2 * x**2); av = sp.solve(sp.diff(f, x).subs(x, 2), a)[0]; E('param', (av, ext(f.subs(a, av), 0, sq(12))), (24, (64, 2)))
+y = sq(x); f = strip(12); E('root', (ext(f, 0, 12), F(f, 1), F(f, 9)), ((16, 4), 11, 9)); c.ok("root S'", same(sp.diff(f, x), (12 - 3 * x) / (2 * y))); f = x * sq(9 - x) / 2; E('tri root', ext(f, 0, 9), (3 * sq(3), 6)); c.ok("tri S'", same(sp.diff(f, x), (18 - 3 * x) / (4 * sq(9 - x)))); E('6', ext(strip(6), 0, 6), (4 * sq(2), 2))
+E('near', (near(x, y, (R(5, 2), 0), 0), d2(x, y, (R(5, 2), 0))), ((R(3, 2), 2), x**2 - 4 * x + R(25, 4))); E('near line', near(x, 2 * x, (0, 5)), (sq(5), 2)); E('near end', near(x, y, (R(1, 2), 0), 0), (R(1, 2), 0)); c.ok('above A', round(float(sq(2.5)), 2) == 1.58)
+f = x * sq(27 - x); E('down', (ext(f, 0, 27), ext(f, 0, 11)), ((54, 18), (44, 11))); c.ok("down S'", same(sp.diff(f, x), (54 - 3 * x) / (2 * sq(27 - x)))); E('root gap', (ext(y - x / 4, 0, 16), sp.solve(y - x / 4, x)), ((1, 4), [0, 16]))
 
 c.done()

@@ -219,7 +219,7 @@ export const SCENES = {
   rootDown: rootDown(27, 1),
   nearest: nearest(2.5, 7, 0.25),
   nearestSquare: nearest(2.5, 7, 0.25, true),
-  rootGap: segment(c(r`\sqrt x`, (x) => Math.sqrt(Math.max(0, x))), c(r`\frac x4`, (x) => x / 4), [0, 16], { x: [-1.5, 18], y: [-0.8, 5] }, 0.5, r`\sqrt t-\frac t4`),
+  rootGap: segment(c(r`\sqrt x`, Math.sqrt), c(r`\frac x4`, (x) => x / 4), [0, 16], { x: [-1.5, 18], y: [-0.8, 5] }, 0.5, r`\sqrt t-\frac t4`),
 } satisfies Record<string, Scene>;
 export type SceneId = keyof typeof SCENES;
 
