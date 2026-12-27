@@ -3,6 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { FACTS, type FactSet } from '../../src/components/sims/g10-functions/facts';
 import { explicit, extrema, GOALS, GRAPHS, inF, trans, zeros, type Base } from '../../src/components/sims/g10-functions/graph-mover';
+import { folded } from '../../src/components/sims/g10-functions/FoldOrder';
 import { EXERCISES } from '../../src/data/exercises';
 import { broken, brokenCurves, HILLS, TOUCH, wave, waveCurves, ZIGZAG } from '../../src/data/topics/g10-functions/graphs';
 import { sameGraph, transform } from '../../src/lib/plot/functions';
@@ -55,5 +56,10 @@ describe('challenges of the other simulations', () => {
   it('GraphReader draws every graph in every mode', () => {
     for (const initial of ['hills', 'touch', 'parabola', 'fold', 'quartic']) for (const show of ['value', 'sign', 'rise', 'level']) expect(html('GraphReader', { initial, show, initialK: 1 })).not.toMatch(/NaN|undefined|katex-error/);
     expect(solved('GraphReader', { initial: 'fold', show: 'level', initialK: 4 })).toBe(true); expect(solved('GraphReader', { initial: 'fold', show: 'level', initialK: 3 })).toBe(false);
+  });
+  it('FoldOrder: the order matters', () => {
+    expect(folded('fold-first', -4)(1)).toBe(0); expect(folded('move-first', -4)(1)).toBe(8); expect(folded('fold-first', -4)(3)).toBe(-4); expect(folded('move-first', 4)(1)).toBe(0);
+    for (const initial of ['fold-first', 'move-first']) for (const initialK of [-4, 0, 1.5]) expect(html('FoldOrder', { initial, initialK })).not.toMatch(/NaN|undefined|katex-error/);
+    for (const initialA of [-2, 0, 3]) expect(html('DistanceLab', { initialA })).not.toMatch(/NaN|undefined|katex-error/);
   });
 });

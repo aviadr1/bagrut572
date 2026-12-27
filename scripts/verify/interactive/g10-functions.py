@@ -85,5 +85,27 @@ f = wave([(-5, 3), (-3, -1), (0, 3), (3, -1), (5, 3)]); g = [f(i / 100) for i in
 assert all(z(f(t) - f(-t)) for t in np.arange(0, 5, .1)) and sum(a * b < 0 for a, b in zip(g, g[1:])) + sum(z(a) for a in g) == 4
 g = 5*x**3 - 3*x; assert at(g, 1) == 2 and at(g, -1) == -2
 
+# ===== 04-transformations
+def many(e): return len(set(sp.Poly(sp.expand(e), x).real_roots()))
+# --- 01-vertical-shift
+f = x**2 - 2*x - 2; w = (x**3 - 12*x) / 8
+assert V(f) == (1, -3) and at(f, 3) == 1 and at(f, 3) - 2 == -1 and V(f - 2) == (1, -5) and at(f - 2, 0) == -4
+assert roots(sp.diff(w, x)) == [-2, 2] and at(w, -2) == 2 and at(w, 2) == -2 and [many(w + R(k, 2)) == 2 for k in range(-6, 7)] == [abs(k) == 4 for k in range(-6, 7)]
+assert V(x**2 + 6*x + 4) == (-3, -5) and sp.expand(x**2 + 6*x + 9 - (x + 3)**2) == 0
+# --- 02-horizontal-shift
+assert roots(x - 6) == [6] and roots(x + 1) == [-1] and V(sp.expand((x + 4)**2 - 3)) == (-4, -3) and [t for t in range(-20, 20) if 2 < t - 3 < 7] == [t for t in range(-20, 20) if 5 < t < 10]
+assert sp.expand(((x + 3) - 3)**2 - 2) == x**2 - 2 and 0 - 2 == -2
+# --- 03-reflections
+P = [(-3, 1), (-1, -1), (2, 3), (4, 2)]; f = line(P)
+assert max(P, key=lambda q: q[1]) == (2, 3) and f(-(-2)) == 3 and f(-1) < f(0) < f(2) and f(-(-2)) > f(-(0)) > f(-(1)) and V(sp.expand((-x)**2 - 8*(-x) + 3))[0] == -4
+# --- 04-stretch
+f = (x**3 - 12*x) / 16
+assert at(f, -2) == 1 and at(f, 2) == -1 and roots(sp.diff(f, x)) == [-2, 2] and -3 * at(f, -2) == -3 and R(4, -10) == R(-2, 5) and V(sp.expand(-2*x*(x - 6))) == (3, 18)
+# --- 05-combined
+assert 3*2 - 4 == 2 and 3*(2 - 4) == -6 and -2*3 + 5 == -1
+P = [(-3, -1), (-1, 1), (1, -1), (3, 1)]; g = [(u + 2, 3*v + 1) for u, v in P]; assert g[1:3] == [(1, 4), (3, -2)]
+sol = [(a / 2, k / 2) for a in range(-6, 7) for k in range(-8, 9) if a / 2 + k / 2 == -4 and -a / 2 + k / 2 == 0]; assert sol == [(-2, -2)]
+f = line(P); v = [4 * f(t / 1000 - 5) + 3 - 5 for t in range(2001, 8000, 2)]; assert sum(a * b < 0 for a, b in zip(v, v[1:])) == 3 and (4 - 1, -3*1 + 2) == (3, -1)
+
 # ===== end
 print('g10-functions guided: ok')

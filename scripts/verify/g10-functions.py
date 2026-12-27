@@ -216,5 +216,50 @@ c.ok("counts", roots(x**4 - 81) == [-3, 3] and roots(x**4) == [0] and not roots(
 c.ok("x3>x", all((t**3 > t + 1e-12) == (-1 < t < 0 or t > 1) for t in grid(-3, 3)) and roots(x**3 + 27) == [-3]); c.ok("kinds", even(x**4 - 3*x**2 + 2) and odd(x**3 - 4*x) and kind(x**3 - 4*x + 1)[2] and (x**2 + x).subs(x, 2) == 6 and (x**2 + x).subs(x, -2) == 2)
 c.ok("param", odd(x**3 - 9*x) and roots(x**3 - 9*x) == [-3, 0, 3])
 
+# ---------- lesson 4 ----------
+def mv(pts, s=1, p=0, a=1, k=0): return sorted((s * u + p, a * v + k) for u, v in pts)
+def cube(e, v): return sp.expand(e).subs(x, v)
+def eqs(e, *options): return [sp.expand(e - o) == 0 for o in options]
+
+
+HUMP = [(-4, -1), (-2, 3), (2, -1), (4, 3)]; Hf = wave(HUMP); STEP = [(-3, -2), (1, 2), (4, -1)]; ZIG = [(-4, -1), (-1, 2), (2, -1), (5, 2)]; Zf = broken(ZIG)
+c.choice(401, 0, [o == (-2, 7 - 4) for o in ((-6, 7), (-2, 3), (-2, 11), (2, 3))]); c.choice(402, 0, eqs(x**2 - 3, (x - 3)**2, x**2 + 3, x**2 - 3, (x + 3)**2))
+U = (x - 2)**2 - 5; c.choice(403, 0, [o == vert(U + 5) for o in ((2, 0), (7, -5), (2, -10), (7, 0))]); c.choice(403, 1, same(up(L(U + 5)), [gt(7), gt(2), gt(0), lambda t: False], -9, 9, (2,)))
+c.num(404, -1 - cube(x**3 - 2*x, 2))
+n3 = lambda k: crossings(Hf, -k, -4, 4) == 3
+c.num(405, crossings(Hf, 0, -4, 4), -Hf(2)); c.choice(405, 2, same(n3, [lambda k: abs(k) < 1e-9, between(-1, 3), lambda k: -3 <= k <= 1, between(-3, 1)], -4, 4))
+c.choice("q401", 0, [True, False, False, False]); c.num("q402", -2 + 9); c.choice("q403", 0, [False, False, False, True]); c.num("q404", 6)
+c.choice(411, 0, [(-3) == d for d in (3, None, None, -3)]); c.choice(412, 0, [o == vert((x + 2)**2) for o in ((2, 0), (-2, 0), (0, 2), (0, -2))])
+c.choice(413, 0, [cube(e, 2) == 0 and cube(e, 1) == -1 and cube(e, 3) == 1 for e in ((x - 2)**3, (x + 2)**3, x**3 - 2, x**3 - 8)])
+W = lambda t, W0=lambda t: 8 * (1 - ((t - 1) / 4)**2): W0(t + 4)
+c.choice(414, 0, same(pos(W), [between(1, 9), between(-3, 5), between(-7, 1), between(1, 5)], -15, 15)); c.num(414, None, max(grid(-15, 15), key=W)); c.choice(414, 2, [W(0) > 0, W(0) < 0, W(0) == 0, False])
+q_ = sp.symbols("q_"); c.num(415, sp.solve(sp.Poly(sp.expand((x - q_)**2 - 6*(x - q_) + 5), x).coeff_monomial(x), q_)[0]); c.ok("415", sp.expand((x + 3)**2 - 6*(x + 3) + 5) == x**2 - 4)
+c.choice("q411", 0, [o == (4 + 3, 1) for o in ((7, 1), (1, 1), (4, -2), (4, 4))]); c.choice("q412", 0, [vert(e) == (-5, 0) for e in (x**2 - 5, (x - 5)**2, (x + 5)**2, x**2 + 5)]); c.num("q413", max(r for r in range(-20, 20) if r - 2 in (-1, 6))); c.choice("q414", 0, [False, True, False, False])
+c.choice(421, 0, [o in mv([(-3, 4)], s=-1) for o in ((-3, -4), (3, -4), (4, -3), (3, 4))]); c.choice(422, 0, [mv(STEP, **o) == mv(STEP, s=-1) for o in (dict(a=-1), dict(s=-1), dict(s=-1, a=-1), dict(p=-2))])
+U = (x - 5)**2 - 3; c.choice(423, 0, [False, False, vert(-U) == (5, 3), False]); c.choice(423, 1, same(up(L(U.subs(x, -x))), [gt(-5), lt(-5), gt(5), lt(5)], -9, 9, (-5,)))
+e = x**3 - 2*x**2 + 7; c.choice(424, 0, eqs(e.subs(x, -x), -x**3 + 2*x**2 - 7, -x**3 - 2*x**2 + 7, x**3 + 2*x**2 + 7, -x**3 + 2*x**2 + 7)); c.choice(424, 1, eqs(-e, -x**3 + 2*x**2 - 7, -x**3 - 2*x**2 + 7, -x**3 + 2*x**2 + 7, -x**3 - 2*x**2 - 7))
+e = x**3 - 4*x; c.choice(425, 0, [even(e), not roots(e), cube(e, 1) == cube(e, -1), cube(e, 0) == 0]); c.ok("425", odd(e) and cube(e, 1) == -3)
+c.choice("q421", 0, [False, True, False, False]); c.num("q422", 8); c.choice("q423", 0, same(lambda t: -2 <= -t <= 7, [lambda t: -2 <= t <= 7, lambda t: 2 <= t <= 7, lambda t: -7 <= t <= 2, lambda t: -7 <= t <= -2], -9, 9)); c.choice("q424", 0, [True, False, False, False])
+c.choice(431, 0, [o == (2, 4 * -3) for o in ((2, -12), (8, -3), (2, 1), (8, -12))]); e = (x**2 - 4) / 2; c.choice(432, 0, [roots(e) == [-1, 1], vert(e) == (0, -8), roots(e) == [-2, 2], vert(e) == (0, -3.5)]); c.num(433, R(-6) / cube(x**2 - 2*x - 1, 3))
+U = -R(5, 9) * (x + 4) * (x - 2); c.ok("434", vert(U) == (-1, 5)); c.choice(434, 0, [False, False, False, vert(-2 * U) == (-1, -10)]); c.choice(434, 1, sign(-2 * U, [between(-4, 2), outside(-4, 2), between(-8, 4), between(-2, 4)]))
+aa = R(-10, 5 * 1); e = aa * (x + 1) * (x - 3); c.num(435, aa, vert(sp.expand(e))[1], R(2) / vert(sp.expand(e))[1])
+c.num("q431", 5); c.num("q432", R(2, 8)); c.choice("q433", 0, [False, True, False, False]); c.choice("q434", 0, [(2 + 4, 0 + 4) == (6, 0), False, (-2, 0) == (6, 0), (3 * 2, 0) == (6, 0)])
+t0 = x**3 - x + 1; g = 3 * t0.subs(x, x + 1) - 2; c.choice(441, 0, eqs(g, 3 * t0.subs(x, x + 1) - 2, 3 * t0.subs(x, x - 1) - 2, 3 * (t0.subs(x, x + 1) - 2), 2 * t0.subs(x, x + 3) - 1))
+g = broken(mv(ZIG, p=-2, k=-1)); c.choice(442, 0, [o == mv([(-1, 2)], p=-2, k=-1)[0] for o in ((1, 1), (-3, 1), (-3, 3), (1, 3))]); c.choice(442, 1, same(down(g), [between(-1, 2), between(1, 4), between(-3, 0), between(-2, 1)], -5.95, 2.95, (-3, 0))); c.num(442, None, None, Zf(2) - 1); c.close("442", g(0), -2)
+c.choice(443, 0, [vert(sp.expand(e)) == (-1, 4) and cube(e, 1) == 0 for e in (-(x - 1)**2 + 4, -(x + 1)**2 - 4, (x + 1)**2 + 4, -(x + 1)**2 + 4)])
+A_, K_ = sp.symbols("A_ K_"); s = sp.solve([6*A_ + K_ - 5, -2*A_ + K_ - 1], [A_, K_]); c.num(444, s[K_]); c.ok("444", s[A_] == R(1, 2))
+f = x**3 - 3*x; g = sp.expand(-2 * f.subs(x, x - 3) + 1); d = roots(sp.diff(g, x)); c.choice(445, 0, [cube(g, o[0]) == o[1] and o[0] in d and sp.diff(g, x, 2).subs(x, o[0]) < 0 for o in ((2, -3), (4, 5), (4, -3), (-2, 5))])
+c.choice(445, 1, same(up(L(g)), [between(2, 4), between(-1, 1), outside(2, 4), between(-4, -2)], -9, 9, (2, 4))); c.num(445, None, None, len(roots(g - 5))); c.ok("445", roots(g - 5) == [1, 4]); c.open(445, 3, *[(len(sp.Poly(g - k, x).real_roots()) == 3 and len(set(sp.Poly(g - k, x).real_roots())) == 3) == (-3 < k < 5) for k in range(-6, 9)])
+c.num("q441", 5*3 - 4); c.choice("q442", 0, [o == vert(2*(x - 3)**2 - 7) for o in ((-3, -7), (3, -14), (3, -7), (3, 7))]); e = -((x - 4 - 1)**2 + 2); c.choice("q443", 0, [False, vert(sp.expand(e)) == (5, -2), False, False]); c.num("q444", 4 * (1 + 2))
+# texts of lesson 4
+T_ = broken([(0, 3), (4, -1), (9, 4)]); c.ok("thermometer", T_(3) == 0 == T_(5) and min(T_(t) + 2 for t in grid(0, 9)) == 1 and T_(0) + 2 == 5 and T_(9) + 2 == 6)
+f = x**3 - 3*x; c.ok("cubic", roots(sp.diff(f, x)) == [-1, 1] and cube(f, -1) == 2 and cube(f, 1) == -2 and len(roots(f + 2)) == 2 and len(set(sp.Poly(f + 1, x).real_roots())) == 3 and len(set(sp.Poly(f + 3, x).real_roots())) == 1)
+c.ok("no zeros", vert(x**2 - 4*x + 1) == (2, -3)); TR = broken([(0, 0), (2, 100), (3, 100), (5, 300)]); c.ok("train", TR(5 - 2) == 100 and TR(5 - 2) == broken([(2, 0), (4, 100), (5, 100), (7, 300)])(5))
+c.ok("shift", vert((x + 4)**2) == (-4, 0) and 4**2 == 16); e = x**2 - 6*x + 5; c.ok("mirrors", vert(e) == (3, -4) and vert(-e) == (3, 4) and sp.expand(e.subs(x, -x)) == x**2 + 6*x + 5 and vert(x**2 + 6*x + 5) == (-3, -4))
+c.ok("zigzag flip", mv(ZIG, s=-1) == [(-5, 2), (-2, -1), (1, 2), (4, -1)] and up(Zf)(3)); FA = broken([(0, -2), (2, 0), (5, 3), (7, 1)]); c.ok("stalls", [3 * FA(t) for t in (0, 2, 5, 7)] == [-6, 0, 9, 3])
+c.ok("coefficient", R(-6, 4) == R(-3, 2) and vert(sp.expand(2 * (x - 1) * (x - 5))) == (3, -8)); c.ok("order", 5*2 + 1 == 11 and (5 + 1)*2 == 12)
+c.ok("goal", mv(ZIG, p=2, a=-1, k=1)[1:3] == [(1, -1), (4, 2)]); g = mv(ZIG, p=1, a=-2, k=3); c.ok("full", g == [(-3, 5), (0, -1), (3, 5), (6, -1)] and crossings(broken(g), 1, -3, 6) == 3 and [broken(g)(t) for t in (-1, 1, 5)] == [1, 1, 1])
+e = 2*(x - 2)**2 - 3; c.ok("graph to rule", vert(sp.expand(e)) == (2, -3) and cube(e, 4) == 5 == cube(e, 0))
+
 # ---------- end ----------
 c.done()

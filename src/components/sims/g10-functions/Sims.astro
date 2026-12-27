@@ -8,6 +8,8 @@ import GapLab from './GapLab';
 import PowerLab from './PowerLab';
 import MirrorLab from './MirrorLab';
 import GraphMover from './GraphMover';
+import DistanceLab from './DistanceLab';
+import FoldOrder from './FoldOrder';
 interface Props { name: string }
 const { name } = Astro.props;
 ---
@@ -19,3 +21,5 @@ const { name } = Astro.props;
 {name === 'PowerLab' && <PowerLab client:visible />}
 {name === 'MirrorLab' && <MirrorLab client:visible />}
 {name === 'GraphMover' && <GraphMover client:visible />}
+{name === 'DistanceLab' && <DistanceLab client:visible />}
+{name === 'FoldOrder' && <FoldOrder client:visible />}
