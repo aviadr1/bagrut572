@@ -1,0 +1,27 @@
+---
+/** The neck of a guitar. The string is 65 cm long, 5.2 px to a cm, from the nut on the left to the bridge on the right. The 12th fret has to be at the middle. */
+import SceneBox from '../scene/SceneBox.astro';
+import { arrow } from '../scene/kit';
+interface Props { step: 'scene' | 'even' | 'first' | 'all'; caption?: string }
+const { step, caption } = Astro.props;
+const X = (cm: number) => 30 + 5.2 * cm;
+const even = [...Array(12).keys()].map((k) => (32.5 / 12) * (k + 1));
+const good = [...Array(12).keys()].map((k) => 65 - 65 * (17 / 18) ** (k + 1));
+const frets = { scene: [], even, first: good.slice(0, 1), all: good }[step];
+const alt = {
+  scene: 'גיטרה שוכבת. מיתר מתוח מקצה הצוואר עד הגשר, 65 סנטימטרים. על הצוואר אין עדיין סריגים, ומעליו סימן שאלה',
+  even: 'אותה גיטרה. 12 סריגים במרחקים שווים של 2.7 סנטימטרים, והאחרון באמצע המיתר',
+  first: 'אותה גיטרה. סריג אחד במרחק 3.6 סנטימטרים מהקצה, וממנו עד הגשר 61.4 סנטימטרים',
+  all: 'אותה גיטרה. 12 סריגים שהולכים ומצטופפים. המרחק הראשון 3.6 סנטימטרים והאחרון 1.9, והסריג האחרון כמעט באמצע המיתר',
+}[step];
+---
+<SceneBox box="0 0 400 176" alt={alt} caption={caption}>
+  <path class="wood" d="M226 90C222 52 262 40 292 56C318 28 392 36 392 90S318 152 292 124C262 140 222 128 226 90Z" /><circle class="choc" cx="282" cy="90" r="21" /><path class="choc" d={`M${X(65) - 5} 70h10v40h-10z`} />
+  <path class="wood" d="M30 76H252V104H30Z" /><path class="choc" d="M30 74h-22l-4 8v16l4 8h22z" />
+  {frets.map((c) => <path class="ln" style="stroke-width:3" d={`M${X(c).toFixed(1)} 77V103`} />)}
+  <path class="l3" style="stroke-width:2" d={`M30 90H${X(65)}`} />
+  {step === 'scene' && <g><text x="136" y="62" class="big">?</text><path class="ln" d={`${arrow(200, 160, 32, 160, 7)}${arrow(200, 160, X(65), 160, 7)}`} /><text x="200" y="165" class="he" style="stroke-width:9px">65 ס״מ</text></g>}
+  {step === 'even' && <g><text x={X(1.4)} y="66" class="t2">2.7</text><text x={X(31.1)} y="66" class="t2">2.7</text><path class="ln" d={`M${X(32.5)} 108V122`} /><text x={X(32.5)} y="140" class="he">אמצע המיתר</text></g>}
+  {step === 'first' && <g><text x={X(1.8)} y="66" class="t2">3.6</text><path class="ln" d={`${arrow(200, 160, X(good[0]!) + 2, 160, 7)}${arrow(200, 160, X(65), 160, 7)}`} /><text x="206" y="165" class="t3" style="stroke-width:9px">61.4</text></g>}
+  {step === 'all' && <g><text x={X(1.8)} y="66" class="t2">3.6</text><text x={X(31.3)} y="66" class="t2">1.9</text><path class="ln" d={`M${X(good[11]!)} 108V122`} /><text x={X(good[11]!)} y="140" class="he">כמעט אמצע המיתר</text></g>}
+</SceneBox>
