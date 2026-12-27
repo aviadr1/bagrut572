@@ -1,0 +1,32 @@
+---
+/** Sound ranging, seen from above. 0.3 px to a metre: microphones at (-500,0) and (500,0), the gun at (500, 533.3). A third microphone stands at (0,0). */
+import SceneBox from '../scene/SceneBox.astro';
+import Person from '../scene/Person.astro';
+interface Props { step: 'scene' | 'flash' | 'points' | 'curve' | 'third'; caption?: string }
+const { step, caption } = Astro.props;
+const q = (x: number, y: number) => `${(200 + .3 * x).toFixed(1)} ${(250 - .3 * y).toFixed(1)}`;
+const branch = (m: number, a: number, b: number, end: number) => Array.from({ length: 31 }, (_, i) => i * end / 30).map((t, i) => `${i ? 'L' : 'M'}${q(m + a * Math.cosh(t), b * Math.sinh(t))}`).join('');
+const alt = {
+  scene: 'מפה. למטה שני מיקרופונים, מעליהם גבעה, ומעבר לגבעה סימן שאלה',
+  flash: 'אותה מפה. קו הראייה של חייל שעומד למטה נעצר בגבעה',
+  points: 'אותה מפה. שתי נקודות אפשריות: באחת המרחקים הם 800 ו־200, בשנייה 1133 ו־533',
+  curve: 'אותה מפה. עקומה פתוחה עוברת בשתי הנקודות',
+  third: 'אותה מפה. מיקרופון שלישי נותן עקומה שנייה. שתי העקומות נחתכות במקום של התותח',
+}[step];
+const found = step === 'third';
+---
+<SceneBox box="0 30 400 256" alt={alt} caption={caption}>
+  <path class="grass" d="M116 176C112 142 190 128 262 136C330 126 392 140 390 166C392 194 330 196 268 190C200 200 122 204 116 176Z" />
+  {(step === 'curve' || found) && <path class="l4" d={branch(0, 300, 400, 1.26)} />}
+  {found && <path class="l1" d={branch(250, 99, 229.7, 1.74)} />}
+  {(step === 'scene' || step === 'flash') && <g><text class="he" x="180" y="172">גבעה</text><text class="big" x="330" y="90">?</text></g>}
+  {step === 'flash' && <g><path class="ln dash" d="M200 246L262 190" /><Person x={196} y={274} s={.9} c="c2" /><text class="big t4" x="272" y="184">×</text></g>}
+  {step === 'points' && <g>
+    <path class="l1" d={`M50 246L290 246M50 250L350 90`} /><path class="l2" d="M350 246H290M350 250V90" />
+    <text class="t1" x="180" y="240">800</text><text class="t2" x="318" y="239">200</text><text class="t1" x="176" y="162">1133</text><text class="t2" x="370" y="172">533</text>
+  </g>}
+  {(step === 'points' || step === 'curve') && <g><circle class="c4" cx="290" cy="250" r="6" /><circle class="c4" cx="350" cy="90" r="6" /></g>}
+  {[50, 350, ...(found ? [200] : [])].map((x) => <g transform={`translate(${x} 250)`}><path class="ln" d="M0 6V18M-7 18H7" /><rect class="c5" x="-6" y="-10" width="12" height="18" rx="6" /></g>)}
+  {found && <g transform="translate(350 90)"><circle class="dot" r="6" /><path class="barrel" d="M0 0L-16 12" /></g>}
+</SceneBox>
+<style>.barrel { stroke: var(--plot-label); stroke-width: 6; stroke-linecap: round; }</style>
