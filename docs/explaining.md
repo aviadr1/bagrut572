@@ -21,6 +21,18 @@ This comes before every other rule of style here. The user's words: explain thin
 
 **The model:** `src/content/lessons/g10-roots/01-meet-root.mdx`.
 
+### How a page opens (user decision, 27.12.2026)
+
+1. **Set the scene.** Where are we, who needs what, and why. Never open with "ה..." about a thing the reader has not met. "רוצים לדעת מה רוחב האגם" fails: which lake? "נניח שאתם גרים ליד אגם, ובצד השני שלו יש מכולת. אתם רוצים לדעת מה המרחק ביניכם. איך אפשר לעשות את זה?" works.
+2. **A drawing of the scene comes at once**, right after the opening sentences and before any solution. No letters or numbers in it that were not introduced.
+3. **First the obvious way**, clear but not practical, and say what goes wrong when you try it.
+4. **Then the mathematical way**, much easier to carry out. Something people can really do, and best of all something people really did (history only from a source you opened).
+5. **Draw each solution on the same drawing**, the impractical one too, so that the reader sees the same place each time and only the new thing changes.
+
+Letters for points come when they are needed, in the solution. When a topic has no impractical way, do not invent one; 1, 2 and 5 hold always. The same goes for a unit and for an exercise with a story: first who and where, then the question.
+
+**The model:** `src/content/lessons/g10-geometry/02-midsegment.mdx` with `LakeScene.astro`, one scene with a `step`.
+
 **What went wrong before.** This was the opening of that lesson. It had passed a review, and the user called it strange and illogical:
 
 > שאלה לפתיחה. גן ריבועי ששטחו $100$ מ״ר הוגדל לשטח של $400$ מ״ר. כמה מטרים נוספו לכל צלע? רק $10$. השטח גדל פי ארבעה, והצלע רק פי שניים, מ־$10$ ל־$20$. ומה הצלע של גן ששטחו $-100$? אין גן כזה. בשתי התשובות האלה נמצא כל השיעור. השורש גדל, אבל לאט. והוא מסרב לחלק מהמספרים, ולכן לפני כל דבר אחר שואלים מה מותר להכניס.
