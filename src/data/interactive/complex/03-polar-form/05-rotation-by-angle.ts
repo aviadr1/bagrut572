@@ -47,7 +47,7 @@ export default guided({
         draw: ({ t }) => { const at = (d: number): XY => { const p = polar(2, d); return [c[0] + p[0], c[1] + p[1]]; }; return [{ m: 'ring', at: c, r: 2, dash: true }, dot(c, 'fg', 'c'), arrow(c, at(30), 'muted', true), dot(at(30), 'muted'), arrow(c, at(t), 'b')]; },
       },
       goal: ({ t }) => t === 150, solution: { t: 150 },
-      near: [near(({ t }) => t === 120, r`$120^\circ$ הוא גודל הסיבוב. החץ התחיל ב־$30^\circ$.`), near(({ t }) => t === 270, r`סיבוב של $120^\circ$, אבל עם כיוון השעון.`), near(({ t }) => t === 90, r`$120^\circ-30^\circ$? כאן מוסיפים.`)],
+      near: [near(({ t }) => t === 120, r`$120^\circ$ הוא גודל הסיבוב. החץ התחיל ב־$30^\circ$.`), near(({ t }) => t === 270, r`סיבוב של $120^\circ$, אבל עם כיוון השעון.`), near(({ t }) => t === 90, r`חיסרתם $30^\circ$ מ־$120^\circ$. החץ התחיל ב־$30^\circ$ והסתובב עוד, ולכן מוסיפים.`)],
       help: { nudge: r`החץ מתחיל בזווית $30^\circ$ ביחס ל־$c$.`, sub: sub(r`$30^\circ$ ועוד סיבוב של $120^\circ$:`, ok(r`$150^\circ$`, r`זו הזווית החדשה של החץ.`), no(r`$120^\circ$`, r`זו רק התוספת.`)), explain: r`$30^\circ+120^\circ=150^\circ$.` },
       done: r`מסתובב רק החץ $z-c$. לכן $z'=c+(z-c)\,\text{cis}\,120^\circ$.`,
     },

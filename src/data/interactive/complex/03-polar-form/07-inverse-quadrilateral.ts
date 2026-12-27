@@ -20,7 +20,7 @@ export default guided({
         near(({ m, t }) => m === 0.5 && t === 40, r`המרחק נכון, אבל על הקרן של $z$ נמצא $\dfrac1{\overline z}$. כאן $z\cdot p=\text{cis}\,80^\circ$.`),
         near(({ m, t }) => m === 2 && t === 320, r`זה הצמוד $\overline z$. הכיוון נכון, והמכפלה היא $4$.`), near(({ t }) => t === 320, r`הכיוון נכון. עכשיו $2\cdot|p|=1$.`), near(({ t }) => t === 220, r`זה הכיוון של $-z$.`), near(({ m }) => m === 0.5, r`המרחק נכון. איזו זווית מתבטלת עם $40^\circ$?`),
       ],
-      help: { nudge: r`מודולים נכפלים ל־$1$, וזוויות מסתכמות ל־$0^\circ$.`, sub: sub(r`$40^\circ+\arg p=0^\circ$ (עד כדי סיבוב שלם). מהו $\arg p$?`, ok(r`$-40^\circ$, כלומר $320^\circ$`, r`והמרחק הוא $\frac12$.`), no(r`$40^\circ$`, r`אז הסכום $80^\circ$.`)), explain: r`$\dfrac1z=\frac12\,\text{cis}(-40^\circ)=\frac12\,\text{cis}\,320^\circ$.` },
+      help: { nudge: r`מודולים נכפלים ל־$1$, וזוויות מסתכמות ל־$0^\circ$.`, sub: sub(r`$40^\circ+\arg p=0^\circ$ (אפשר גם להוסיף סיבוב שלם). מהו $\arg p$?`, ok(r`$-40^\circ$, כלומר $320^\circ$`, r`והמרחק הוא $\frac12$.`), no(r`$40^\circ$`, r`אז הסכום $80^\circ$.`)), explain: r`$\dfrac1z=\frac12\,\text{cis}(-40^\circ)=\frac12\,\text{cis}\,320^\circ$.` },
       done: r`$\dfrac1z$ על הקרן של **הצמוד**, במרחק $\dfrac1r$. נקודה מחוץ למעגל היחידה עוברת פנימה.`,
     },
     {
