@@ -60,6 +60,42 @@ camp = (20 + x) * (200 - 4 * x - 80); v, p = ext(camp, 0, 30); c.num(23, p, 200 
 h = (18 - 2 * x) * x**2; c.num(24, ext(h, 0, 9)[0], ext(h, 7, 9)[0], ext((18 - 2 * x)**2 + x**2, 1, 8, min, ints=True)[0])
 c.num('q13', ext(x**2 * (15 - 2 * x), 0, R(15, 2))[0]); c.choice('q14', 0, [False, True, False, False]); c.choice('q15', 0, [False, False, True, False]); c.num('q16', ext((30 + x) * (70 - x), 0, 15)[0])
 
+# ---------- 02-geometry ----------
+def poly(*pts):
+    """Area from the coordinates of the corners, independent of the way the solution computes it."""
+    return sp.expand(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1])) / 2)
+
+
+def tilt(a, b): return poly((x, 0), (a, x), (a - x, b), (0, b - x))
+def aef(a, b, k=1): return poly((0, 0), (a, x), (a - k * x, b))
+def line(p, h): return h - R(h, 1) * x / p   # height of the hypotenuse above x
+
+
+T = lambda i, part, good, *opts: c.choice(i, part, [same(o, good) for o in opts])
+T(25, 0, (36 - 2 * x) / 2, 36 - x, 36 - 2 * x, 18 - x, 18 - 2 * x)
+c.num(26, ext(x * (52 - 2 * x) / 2, 0, 26)[0]); v, p = ext(x * (56 - 2 * x), 0, 28); c.num(27, v, (56 - 2 * p) / p)
+c.num(28, 4, ext(x * (48 - 4 * x) / 2, 0, 12)[0]); c.open(29, 0, same((6 + x) * (6 - x), 36 - x**2), 2 * ((6 + x) + (6 - x)) == 24)
+c.choice(30, 0, [False, False, False, [k for k in range(1, 32) if 0 < 64 - 2 * k <= 20] == list(range(22, 32))]); c.num(30, None, ext(x * (64 - 2 * x), 22, 32)[0])
+c.num('q17', ext(x * (22 - x), 0, 22)[0]); c.num('q18', ext(x * (20 - 2 * x), 0, 10)[0]); T('q19', 0, x * (50 - 2 * x), x * (25 - x), x * (50 - 2 * x), 2 * x * (50 - x), x * (50 - x)); T('q20', 0, (36 - 3 * x) / 2, 18 - R(3, 2) * x, 18 - x, 36 - 3 * x, 12 - x)
+
+T(31, 0, poly((0, 0), (9, 0), (9, x)), 9 * x / 2, 9 * x, 7 * x / 2, 9 * (7 - x) / 2)
+c.num(32, ext(tilt(14, 14), 0, 14, min)[0]); T(33, 0, tilt(16, 12), 192 - 56 * x + 4 * x**2, 192 - 28 * x + 2 * x**2, 192 - 14 * x + x**2, 192 - 2 * x**2); c.num(33, None, ext(tilt(16, 12), 0, 12, min)[0])
+v, p = ext(aef(12, 10), 0, 10, min); c.num(34, p, v); f = aef(12, 12, 2); c.num(35, ext(f, 0, 6, min)[0], ext(f, 0, 6)[0]); c.ok('35 ends', f.subs(x, 0) == f.subs(x, 6) == 72)
+a = sp.symbols('a', positive=True); av = sp.solve(sp.diff(tilt(a, 10), x).subs(x, 6), a)[0]; v, p = ext(tilt(av, 10), 0, 10, min); c.num(36, av, v, ext(tilt(34, 10), 0, 10, min)[0]); c.ok('36', p == 6)
+c.num('q21', ext(tilt(4, 4), 0, 4, min)[0]); T('q22', 0, poly((0, 0), (x, 0), (0, 9 - x)), 9 * x / 2, x * (9 - x), x**2 / 2, x * (9 - x) / 2); T('q23', 0, tilt(7, 5), 35 - 6 * x + x**2, 35 - 2 * x**2, 35 - 12 * x + 2 * x**2, 35 - 24 * x + 4 * x**2); c.choice('q24', 0, [False, poly((0, 0), (6, x), (0, 6)) == 18, False, False])
+
+w = lambda b, h: b * (1 - x / sp.Integer(h))   # width of a triangle at height x
+c.num(37, w(15, 10).subs(x, 4)); T(38, 0, line(8, 16), 16 - 2 * x, 2 * x, 16 - x / 2, 8 - x); c.num(38, None, ext(x * line(8, 16), 0, 8)[0]); c.num(39, ext(x * w(18, 12), 0, 12)[0])
+g = x * (2 * a - 2 * x); top = g.subs(x, sp.solve(sp.diff(g, x), x)[0]); c.num(40, sp.solve(top - 18, a)[0]); per = sp.expand(2 * (x + w(8, 12))); c.open(41, 0, same(per, 16 + R(2, 3) * x), sp.diff(per, x) == R(2, 3), per.subs(x, 12) == 24); c.num(41, None, 2 * (5 + w(12, 12).subs(x, 5))); c.ok('41 const', same(2 * (x + w(12, 12)), 24))
+h = sq(100 - 36); f = x * w(12, h); c.num(42, h, ext(f, 0, h)[0], ext(f, 0, 3)[0])
+c.choice('q25', 0, [same(o, w(10, 7)) for o in (10 * x / 7, 10 * (7 - x) / 7, R(7, 10) * (10 - x), 10 - x)]); c.num('q26', ext(x * line(6, 8), 0, 6)[0]); c.num('q27', ext(x * w(14, 6), 0, 6)[0]); c.num('q28', *[ext(x * w(b, 140 // b), 0, 140 // b)[0] for b in (10,)]); c.ok('q28 any', all(ext(x * w(b, 140 // b), 0, 140 // b)[0] == 35 for b in (7, 14, 20, 35)))
+
+c.choice(43, 0, [False, False, True, False]); c.num(44, ext(x * (18 - x) / 2, 0, 18)[0]); y = (56 - 4 * x - 2 * x) / 2; T(45, 0, y, 56 - 6 * x, 28 - 3 * x, 14 - x, 28 - 2 * x); c.num(45, None, ext(x**2 + x * y, 0, R(28, 3))[0])
+v, p = ext(x**2 + (14 - x)**2, 0, 14, min); c.num(46, v, p * (14 - p) / 2); c.ok('46 largest', ext(x * (14 - x) / 2, 0, 14)[0] == R(49, 2))
+f = line(18, 12); c.open(47, 0, True); s = sp.solve(f - x, x)[0]; c.num(47, None, ext(x * f, 0, 18)[0], s); c.ok('47 square', s**2 == R(5184, 100))
+f = poly((x, 0), (20, 12 - x), (20 - x, 12), (0, x)); c.open(48, 0, True); c.num(48, None, ext(f, 0, 12)[0], ext(f, 0, 6)[0])
+c.num('q29', ext(x * (12 - x) / 2, 0, 12)[0]); c.num('q30', ext(x * (10 - x) / 2, 0, 10)[0]); c.choice('q31', 0, [True, False, False, False]); p = ext(x * line(10, 24), 0, 10)[1]; c.num('q32', sq(p**2 + (24 - line(10, 24).subs(x, p))**2)); c.ok('q32 both', sq((10 - p)**2 + line(10, 24).subs(x, p)**2) == 13)
+
 # worked examples of the units
 E = lambda name, got, want: c.ok(f'{name}: {got} / {want}', got == want)
 E('20', ext(x * (20 - x), 0, 20), (100, 10)); E('squares 8', ext(x**2 + (8 - x)**2, 0, 8, min), (32, 4)); E('9', ext(x**2 * (9 - x), 0, 9), (108, 6)); E('4.5', R(9, 2)**3, R('91.125')); E('diff 6', ext(x * (x + 6), -9, 9, min), (-9, -3))
@@ -67,5 +103,9 @@ S = x**2 + (3 - x)**2; E('rope', (ext(S, 0, 3)[0], ext(S, 0, 3, min)), (9, (R(9,
 P = (10 + x) * (80 - 4 * x); E('kiosk', [P.subs(x, k) for k in (0, 1, 2)], [800, 836, 864]); E('kiosk max', ext(P, 0, 20), (900, 5)); P = (60 - 5 * x) * (160 + 40 * x); E('show', ext(P, 0, 12), (12800, 4)); E('show 0', P.subs(x, 0), 9600)
 E('ton', ext(78 * x - (x**3 - 9 * x**2 + 30 * x), 0, 50), (448, 8)); c.ok('cost rises', all(d > 0 for d in [(3 * k * k - 18 * k + 30) for k in range(20)]))
 P = (40 + x) * (90 - x); E('trip', ext(P, 0, 90), (4225, 25)); E('trip 60', ext(P, 0, 20), (4200, 20)); E('trip 1', P.subs(x, 1), 3649); E('three', ext(x * 2 * x * (27 - 3 * x), 0, 9), (648, 6)); P = (100 - 2 * x) * (40 + 2 * x); E('gym', ext(P, 0, 50), (4900, 15)); E('gym 60', ext(P, 0, 10), (4800, 10))
+
+E('garden', ext(x * (20 - x), 0, 20), (100, 10)); E('wall', ext(x * (40 - 2 * x), 0, 20), (200, 10)); E('pens', ext(x * (30 - R(3, 2) * x), 0, 20), (150, 10)); E('short wall', ext(x * (40 - 2 * x), 12, 20), (192, 12))
+E('tilt 10', ext(tilt(10, 10), 0, 10, min), (50, 5)); E('tilt 12x8', ext(tilt(12, 8), 0, 8, min), (46, 5)); E('aef 8', ext(aef(8, 8), 0, 8, min), (24, 4)); c.ok('rules', same(tilt(12, 8), 96 - 20 * x + 2 * x**2) and same(aef(8, 8), 32 - 4 * x + x**2 / 2))
+E('board', ext(x * line(12, 9), 0, 12), (27, 6)); E('base', ext(x * w(20, 10), 0, 10), (50, 5)); E('4,10', ext(x * line(4, 10), 0, 4), (10, 2)); E('kite', ext(x * (20 - x) / 2, 0, 20), (50, 10)); E('hyp', ext(x**2 + (12 - x)**2, 0, 12, min), (72, 6)); E('16,12', ext(x * line(16, 12), 0, 16), (48, 8))
 
 c.done()

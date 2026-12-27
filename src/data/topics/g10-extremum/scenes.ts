@@ -89,7 +89,7 @@ export const inner = (a: number, b: number): Scene => ({
   drag: [{ name: 'E', x: 'x', y: 0, color: 'c' }],
   draw: (x) => [
     { m: 'poly', pts: rect(0, 0, a, b), color: 'fg', close: true }, { m: 'poly', pts: [[x, 0], [a, x], [a - x, b], [0, b - x]], color: 'a', close: true, fill: true },
-    ...(x >= 1 ? [txt([x / 2, 0], 'x', 'c', 18), txt([a, x / 2], 'x', 'c', 5, 'start'), txt([a - x / 2, b], 'x', 'c', -7), txt([0, b - x / 2], 'x', 'c', 5, 'end')] : []),
+    ...(x >= 1 ? [txt([x / 2, 0], 'x', 'c', 18), txt([a * 1.03, x / 2], 'x', 'c', 5, 'start'), txt([a - x / 2, b], 'x', 'c', -7), txt([-a * 0.03, b - x / 2], 'x', 'c', 5, 'end')] : []),
   ],
   read: (x) => `$x=${n2(x)}$, וארבעת המשולשים תופסים יחד $${n2((a + b) * x - 2 * x * x)}$`,
 });
