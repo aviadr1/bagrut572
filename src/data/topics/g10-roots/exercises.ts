@@ -3,6 +3,7 @@ import type { Exercise } from '../../types';
 import meet from './exercises-01.ts';
 import equations from './exercises-02.ts';
 import derivative from './exercises-03.ts';
+import investigation from './exercises-04.ts';
 
-const exercises: Exercise[] = [...meet, ...equations, ...derivative];
+const exercises: Exercise[] = [...meet, ...equations, ...derivative, ...investigation];
 export default exercises;

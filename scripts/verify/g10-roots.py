@@ -217,4 +217,79 @@ C.ok('03 g2', round(9.61 * 3.1, 3) == 29.791 and round(2.791 / 0.61, 2) == 4.58 
 C.ok('03 g3', tan(2 * sqrt(x), 4) == x / 2 + 2 and tan(sqrt(3 * x + 1), 5) == 3 * x / 8 + R(17, 8) and rt(d(sqrt(x + 1)), R(1, 6)) == [8] and tan(12 * sqrt(x), 9) == 2 * x + 18 and 18 * 9 / 2 == 81 and d(sqrt(x), R(1, 4)) == 1)
 C.ok('03 idea', str(sp.N(sqrt(101), 6)) == '10.0499' and (10 + R(101, 10)) / 2 == R(1005, 100) and round(float(sqrt(26)), 3) == 5.099 and round(float(sqrt(24)), 3) == 4.899 and 11**2 - 100 == 21)
 
+# ============ 04-investigation ============
+def ext(f, D):
+    """Every extremum with its kind, end points included: [(x, y, 'max' | 'min', 'end' | 'in')], decided by the values on both sides."""
+    parts = D.args if isinstance(D, Union) else [D]; out = []
+    for I in parts:
+        F = sp.lambdify(x, f, 'mpmath'); val = lambda q: float(sp.re(F(sp.N(q, 30)))); e = R(1, 1000)
+        for p in ([I.start] if I.start.is_finite else []) + [v for v in flat(f) if I.start < v < I.end] + ([I.end] if I.end.is_finite else []):
+            near = [val(p + s * e) - val(p) for s in (-1, 1) if I.contains(p + s * e) == True]
+            kind = 'max' if all(n < 0 for n in near) else 'min' if all(n > 0 for n in near) else None
+            if kind: out.append((p, sp.nsimplify(sp.simplify(f.subs(x, p))), kind, 'end' if len(near) == 1 else 'in'))
+    return out
+def up(f, D):
+    """True when f grows everywhere on the open set D."""
+    vals = [v for v in [R(n, 7) for n in range(-400, 401)] if D.contains(v) == True]
+    return bool(vals) and all(sp.N(d(f).subs(x, v)) > 0 for v in vals)
+def count(f, D, c):
+    """Number of solutions of f(x) = c on an interval: between neighbouring extrema f is monotonic, so each piece is crossed once or not at all."""
+    ends = [D.start if D.start.is_finite else S(-10**6)] + [v for v in flat(f) if D.start < v < D.end] + [D.end if D.end.is_finite else S(10**6)]
+    h = [sp.simplify(f.subs(x, p) - c) for p in ends]
+    return sum(bool(v == 0) for v in h) + sum(bool(sp.N(a * b) < 0) for a, b in zip(h, h[1:]))
+OP = Interval.open
+f = sqrt(2 * x + 6) - 1; E = ext(f, dom(2 * x + 6)); C.num(4101, E[0][0], None); C.choice(4101, 1, [E == [(-3, -1, 'min', 'end')], False, False])
+f = sqrt(9 - x**2); E = ext(f, dom(9 - x**2)); C.num(4102, max(e[1] for e in E), len(E))
+u = x**2 - 7 * x + 10; f = sqrt(u); C.choice(4103, 0, [dom(u) == w for w in (Interval(2, 5), ge(5), Union(le(2), ge(5)), Union(le(-5), ge(-2)))])
+C.choice(4103, 1, [False, up(f, OP(5, oo)) and not up(f, OP(-oo, 2)), False, False])
+C.choice(4104, 0, [abs(sp.N((g - g.subs(x, -x)).subs(x, 1))) < 1e-9 for g in (sqrt(x + 4), sqrt(x**2 + 4 * x + 0), x * sqrt(x**2 + 4), sqrt(x**2 + 4))])
+u = 12 + 4 * x - x**2; f = sqrt(u); C.num(4105, dom(u).sup, max(e[1] for e in ext(f, dom(u))), None); C.choice(4105, 2, [False, up(-f, OP(-2, 2)), dom(u) == Interval(-2, 6) and up(-f, OP(2, 6)), False])
+u = x**2 - 2 * x - 8; E = ext(sqrt(u), dom(u)); C.num(4106, len(E)); C.ok('4106', E == [(-2, 0, 'min', 'end'), (4, 0, 'min', 'end')] and u.subs(x, 1) == -9)
+f = 5 - sqrt(x + 4); C.num(4107, ext(f, ge(-4))[0][1], None); C.choice(4107, 1, [rt(f) == [21] and f.subs(x, 30) < 0 and f.subs(x, 20) > 0, False, False, False])
+C.num(4108, [v for v in range(1, 20) if best(sqrt(v * x - x**2), Interval(0, v))[0] == 3][0])
+C.num(4121, best(sqrt(x - 8) + 2, ge(8))[1]); C.num(4122, len(ext(sqrt(4 * x - x**2), Interval(0, 4))))
+f = sqrt(x**2 - 9); C.choice(4123, 0, [False, False, up(-f, OP(3, oo)), up(-f, OP(-oo, -3)) and dom(x**2 - 9) == Union(le(-3), ge(3))])
+C.choice(4124, 0, [False, (x**2 - 6 * x + 8).subs(x, 3) < 0, False, False])
+
+f = x + sqrt(x + 5); C.ok('4201', ext(f, ge(-5)) == [(-5, -5, 'min', 'end')]); C.num(4201, f.subs(x, -5))
+f = x - 12 * sqrt(x); C.ok('4202', ext(f, ge(0)) == [(0, 0, 'max', 'end'), (36, -36, 'min', 'in')]); C.num(4202, 36, f.subs(x, 36))
+f = x - 2 * sqrt(x + 2); C.ok('4203', flat(f) == [-1]); C.choice(4203, 0, [(-2 < p < -1 or p > -1) and (q > -1) and p < -1 for p, q in ((-3, 2), (R(-3, 2), 2), (-5, 0), (-2, 0))])
+f = 2 * sqrt(x + 5) - x; E = ext(f, ge(-5)); C.num(4204, E[1][0], E[1][1], None); C.choice(4204, 2, [E[0] == (-5, 5, 'min', 'end'), False, False])
+f = 4 * sqrt(x) - x; C.choice(4205, 0, [abs(float((g - f).subs(x, 3))) < 1e-9 for g in (x - 4 * sqrt(x), sqrt(x), 4 * sqrt(x) - x, x * (16 - x) / 16)]); C.ok('4205', ext(f, ge(0)) == [(0, 0, 'min', 'end'), (4, 4, 'max', 'in')] and rt(f) == [0, 16])
+f = x - 2 * sqrt(x); two = [c for c in (-2, -1, R(-1, 2), 0, 1) if count(f, ge(0), c) == 2]; C.choice(4206, 0, [two == [c for c in (-2, -1, R(-1, 2), 0, 1) if w(c)] for w in (lambda c: c > -1, lambda c: -1 < c <= 0, lambda c: -1 <= c <= 0, lambda c: -1 < c < 0)])
+f = x - sqrt(2 * x + 3); C.num(4207, flat(f)[0], *rt(f)); C.ok('4207', ext(f, ge(R(-3, 2)))[1][2] == 'min' and f.subs(x, -1) == -2)
+f = x - 6 * sqrt(x); C.ok('4208', flat(f) == [9]); C.num(4208, f.subs(x, 9))
+C.num(4221, *flat(x - 16 * sqrt(x))); C.choice(4222, 0, [False, ext(x - 16 * sqrt(x), ge(0))[0] == (0, 0, 'max', 'end'), False]); C.num(4223, best(6 * sqrt(x) - x, ge(0))[0]); C.num(4224, count(6 * sqrt(x) - x, ge(0), 5))
+
+f = (x + 2) * sqrt(x + 8); C.choice(4301, 0, [all(f.subs(x, v) < 0 for v in (R(-79, 10), -6, -4, R(-21, 10))), False, False, False])
+f = x * sqrt(x + 12); E = ext(f, ge(-12)); C.num(4302, E[1][0], E[1][1], None); C.choice(4302, 2, [False, E[0] == (-12, 0, 'max', 'end'), False]); C.ok('4302', E[1][2] == 'min')
+f = (12 - x) * sqrt(x); E = ext(f, ge(0)); C.ok('4303', E == [(0, 0, 'min', 'end'), (4, 16, 'max', 'in')]); C.num(4303, E[1][0], E[1][1])
+f = x**2 * sqrt(x + 5); E = ext(f, ge(-5)); C.ok('4304', E == [(-5, 0, 'min', 'end'), (-4, 16, 'max', 'in'), (0, 0, 'min', 'in')] and f.subs(x, 4) == 48); C.num(4304, len(E), E[1][1], None)
+C.choice(4304, 2, [False, False, up(f, OP(-4, 0)), up(f, Union(OP(-5, -4), OP(0, oo)))])
+f = x * sqrt(x + 3); C.choice(4305, 0, [False] + [all(abs(sp.N((g + f).subs(x, v))) < 1e-9 for v in (-2, 1, 2)) for g in (-x * sqrt(x + 3), R(3, 2) * sqrt(x), x * sqrt(3 - x))])
+f = x * sqrt(12 - x); C.num(4306, best(f, le(12))[0], None); ks = (-1, 0, 5, 16, 17); two = [c for c in ks if count(f, le(12), c) == 2]; C.choice(4306, 1, [two == [c for c in ks if w(c)] for w in (lambda c: c < 16, lambda c: 0 < c < 16, lambda c: 0 <= c < 16, lambda c: 0 <= c <= 16)])
+f = (x - 3) * sqrt(x + 3); C.num(4307, *flat(f), None); C.choice(4307, 1, [False, rt(f) == [-3, 3] and all(f.subs(x, v) < 0 for v in (-2, 0, 2)), False, False]); C.ok('4307', ext(f, ge(-3))[1][2] == 'min')
+f = (x - 12) * sqrt(x); C.ok('4308', flat(f) == [4]); C.num(4308, f.subs(x, 4))
+C.num(4321, *flat(x * sqrt(x + 15))); C.num(4322, len(ext(x * sqrt(x + 15), ge(-15)))); C.choice(4323, 0, [ext((x - 9) * sqrt(x), ge(0))[0] == (0, 0, 'max', 'end'), False, False]); C.num(4324, best((3 - x) * sqrt(x), ge(0))[0])
+
+f = x - 4 * sqrt(x); C.num(4401, *flat(f.subs(x, x - 3)), (f + 5).subs(x, 0)); C.ok('4401', ext(f, ge(0)) == [(0, 0, 'max', 'end'), (4, -4, 'min', 'in')])
+g = d(4 * sqrt(x) - x); C.choice(4402, 0, [abs(sp.N((g - w).subs(x, 2))) < 1e-9 for w in (1 - 2 / sqrt(x), 2 - x / 2, 1 / sqrt(x), 2 / sqrt(x) - 1)])
+E = ext(2 * sqrt(x + 4) - x, ge(-4)); C.choice(4403, 0, [E[1][0] == -3 and E[1][2] == 'max', False, False, False]); C.choice(4403, 1, [False, False, E[0][2:] == ('min', 'end'), False]); C.ok('4403', all(abs(sp.N((d(2 * sqrt(x + 4) - x) - (1 / sqrt(x + 4) - 1)).subs(x, v))) < 1e-9 for v in (-2, 0, 3)))
+C.num(4404, dom(10 * x - x**2).sup, best(sqrt(10 * x - x**2), Interval(0, 10))[0]); C.ok('4405', flat(6 * sqrt(x) - x) == [9]); C.num(4405, 6, max(rt(6 * sqrt(x) - x)))
+f = x * sqrt(3 - x); E = ext(f, le(3)); C.ok('4406', E == [(2, 2, 'max', 'in'), (3, 0, 'min', 'end')]); C.num(4406, 3, E[0][1], None, None, best(1 - f, le(3))[1]); C.choice(4406, 2, [False, False, False, E[1] == (3, 0, 'min', 'end')])
+ks = (-1, 0, 1, 2, 3); two = [c for c in ks if count(f, le(3), c) == 2]; C.choice(4406, 3, [two == [c for c in ks if w(c)] for w in (lambda c: 0 <= c < 2, lambda c: 0 < c < 2, lambda c: c < 2, lambda c: 0 <= c <= 2)])
+A = sp.solve(7 - a - 1, a)[0]; u = 7 + A * x - x**2; f = sqrt(u); C.num(4407, A, dom(u).sup, None, best(f, dom(u))[0] * dom(u).measure / 2, len(rt(f, x - 3))); C.choice(4407, 2, [False, False, up(f, OP(-1, 3)) and up(-f, OP(3, 7)), False])
+f = x - 4 * sqrt(x) + 3; m = best(f, ge(0))[1]; C.num(4408, max(rt(f)), m, -m, None); C.choice(4408, 3, [[c for c in (-3, -1, 0, 4) if count(f, ge(0), c) == 0] == [c for c in (-3, -1, 0, 4) if w(c)] for w in (lambda c: c < 0, lambda c: c < -1, lambda c: c <= -1, lambda c: c > 3)])
+C.num(4421, 9 - 4); C.choice(4422, 0, [False, False, False, d(sqrt(x - 2) + x).subs(x, 2) == sp.zoo]); C.num(4423, [v for v in range(1, 20) if flat(sqrt(v * x - x**2)) == [4]][0]); C.num(4424, 5 - best(2 * sqrt(x) - x, ge(0))[0])
+
+u = 8 + 2 * x - x**2; C.ok('04 u1', ext(sqrt(u), dom(u)) == [(-2, 0, 'min', 'end'), (1, 3, 'max', 'in'), (4, 0, 'min', 'end')] and dom(x**2 - 6 * x + 5) == Union(le(1), ge(5)) and (x**2 - 6 * x + 5).subs(x, 3) == -4 and ext(sqrt(x + 3) - 2, ge(-3)) == [(-3, -2, 'min', 'end')] and best(sqrt(16 - x**2), Interval(-4, 4))[0] == 4)
+f = x - 4 * sqrt(x); g = 2 * sqrt(x + 3) - x; C.ok('04 u2', [f.subs(x, v) for v in (0, 1, 4, 9, 16, 25)] == [0, -3, -4, -3, 0, 5] and d(f, 9) == R(1, 3) and ext(g, ge(-3)) == [(-3, 3, 'min', 'end'), (-2, 4, 'max', 'in')] and rt(g) == [6] and d(g, R(-11, 4)) == 1 and d(g, 1) == R(-1, 2) and ext(x + sqrt(x + 1), ge(-1)) == [(-1, -1, 'min', 'end')] and [count(f, ge(0), c) for c in (-5, -4, -1, 0, 1)] == [0, 1, 2, 2, 1])
+C.ok('04 u3', [e[0] for e in ext(x * sqrt(x + 6), ge(-6))] == [-6, -4] and [(e[0], e[2]) for e in ext(x**2 * sqrt(x + 10), ge(-10))] == [(-10, 'min'), (-8, 'max'), (0, 'min')] and [5 * v * (v + 8) for v in (-9, -1, 1)] == [45, -35, 45] and [(e[0], e[2]) for e in ext(x * sqrt(6 - x), le(6))] == [(4, 'max'), (6, 'min')] and ext((x + 3) * sqrt(x), ge(0)) == [(0, 0, 'min', 'end')])
+C.ok('04 u4', ext(6 * sqrt(x) - x, ge(0)) == [(0, 0, 'min', 'end'), (9, 9, 'max', 'in')] and ext((27 - x) * sqrt(x), ge(0)) == [(0, 0, 'min', 'end'), (9, 54, 'max', 'in')] and rt(1 - 2 / sqrt(x - 1)) == [5])
+u = 16 - 6 * x - x**2; C.ok('04 g1', dom(u) == Interval(-8, 2) and best(sqrt(u), dom(u))[0] == 5 and [len(ext(sqrt(v), D)) for v, D in ((x - 6, ge(6)), (36 - x**2, Interval(-6, 6)), (x**2 - 36, Union(le(-6), ge(6))), (x**2 + 36, S.Reals))] == [1, 3, 2, 1] and sqrt(x**2 - 5 * x + 4).subs(x, 5) == 2 and best(3 + sqrt(2 * x - 10), ge(5))[1] == 3)
+f = x - 2 * sqrt(x - 3); C.ok('04 g2', f.subs(x, R(13, 4)) == R(9, 4) and ext(f, ge(3)) == [(3, 3, 'max', 'end'), (4, 2, 'min', 'in')] and rt(f, 3) == [3, 7] and f.subs(x, 12) == 6 and d(f, R(13, 4)) == -1 and d(f, 7) == R(1, 2) and best(x - 14 * sqrt(x), ge(0))[1] == -49)
+C.ok('04 g3', ext(x * sqrt(x + 3), ge(-3)) == [(-3, 0, 'max', 'end'), (-2, -2, 'min', 'in')] and best((48 - x) * sqrt(x), ge(0))[0] == 128 and [(e[0], e[2]) for e in ext(x**2 * sqrt(x + 15), ge(-15))] == [(-15, 'min'), (-12, 'max'), (0, 'min')])
+f = 2 * sqrt(x) - x / 2; C.ok('04 g4', ext(f, ge(0)) == [(0, 0, 'min', 'end'), (4, 2, 'max', 'in')] and d(f, R(1, 100)) == R(19, 2) and d(f, R(1, 10000)) == R(199, 2) and flat(x - 2 * sqrt(x)) == [1] and flat(x + 2 * sqrt(x)) == [] and flat(x * sqrt(x + 9)) == [-6] and rt(3 / sqrt(x - 2) - 1) == [11])
+C.ok('04 idea', ext(x - 4 * sqrt(x) + 4, Interval(0, 9)) == [(0, 4, 'max', 'end'), (4, 0, 'min', 'in'), (9, 1, 'max', 'end')] and ext(x - 6 * sqrt(x) + 9, Interval(0, 16)) == [(0, 9, 'max', 'end'), (9, 0, 'min', 'in'), (16, 1, 'max', 'end')] and dom(x**2 - 8 * x + 12) == Union(le(2), ge(6)))
+
 C.done()

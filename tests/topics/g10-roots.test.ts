@@ -5,6 +5,7 @@ import * as t from '../../src/components/ideas/g10-roots/topic.story';
 import * as a from '../../src/components/ideas/g10-roots/01-meet-root.story';
 import * as b from '../../src/components/ideas/g10-roots/02-equations.story';
 import * as c from '../../src/components/ideas/g10-roots/03-derivative.story';
+import * as d from '../../src/components/ideas/g10-roots/04-investigation.story';
 import { checkReplies } from '../ideas-story';
 
 /** Checks of this topic only. The general rules (links, formulas, quizzes) are already tested for every topic. */
@@ -37,4 +38,11 @@ describe('g10-roots/03-derivative', () => {
     expect([0, 1, 2, 3, 4, 5].map(c.slope)).toEqual([0.5, 1, 2, 4, 8, 16]);
   });
   it('replies', () => checkReplies({ grow: allReplies(['one', 'tenth', 'twentieth'], c.growReply), end: allReplies(['zero', 'settle', 'free'], c.endReply) }));
+});
+describe('g10-roots/04-investigation', () => {
+  it('numbers', () => {
+    expect(d.MARKS.map(d.height)).toEqual([4, 0, 1]); expect(d.slope(4)).toBe(0); expect(d.slope(9)).toBeCloseTo(1 / 3); expect(d.slope(1)).toBe(-1);
+    expect([2, 4, 6].map(d.under)).toEqual([0, -4, 0]);
+  });
+  it('replies', () => checkReplies({ trail: allReplies(['one', 'two', 'three'], d.trailReply), top: allReplies(['min', 'max', 'none'], d.topReply) }));
 });

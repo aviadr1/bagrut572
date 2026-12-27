@@ -59,7 +59,7 @@ export default guided({
       lines: [
         { text: r`$4x+1=x+2\sqrt x+1$`, say: 'העלאה נכונה, כולל האיבר האמצעי.' },
         { text: r`$3x=2\sqrt x$`, say: r`נכון: $x$ ו־$1$ ירדו משני האגפים.` },
-        { text: r`נחלק ב־$\sqrt x$: $\ 3\sqrt x=2$`, wrong: true, say: r`מה אם $\sqrt x=0$? אסור לחלק באפס, ולכן המקרה הזה צריך בדיקה נפרדת.` },
+        { text: r`נחלק ב־$\sqrt x$: $3\sqrt x=2$`, wrong: true, say: r`מה אם $\sqrt x=0$? אסור לחלק באפס, ולכן המקרה הזה צריך בדיקה נפרדת.` },
         { text: r`$\sqrt x=\frac23$, ולכן $x=\frac49$`, say: r`זה פתרון נכון. הוא רק לא היחיד.` },
       ],
       help: { nudge: r`הציבו $x=0$ במשוואה המקורית.`, explain: r`$x=0$: $\sqrt1=1$ וגם $0+1=1$. הוא נעלם כשחילקו ב־$\sqrt x$.` },
