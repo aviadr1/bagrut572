@@ -17,6 +17,7 @@ import { ALL_TOPICS, topicOf } from '../data/curriculum';
 import { courseById, coursesOf, DEFAULT_COURSE, VISIBLE_COURSES, type CourseId } from '../data/courses';
 import { plainMath } from '../lib/plain-math';
 import movedImport from '../lib/moved-import.js?raw';
+import recover from '../lib/recover.js?raw';
 import courseHead from '../lib/course-head.js?raw';
 import { inlineJson } from '../lib/unit-info';
 
@@ -65,6 +66,7 @@ const url = new URL(path, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <script is:inline set:html={movedImport} />
+    <script is:inline set:html={recover} />
     <script is:inline>
       (function () {
         var root = document.documentElement, saved = null;
