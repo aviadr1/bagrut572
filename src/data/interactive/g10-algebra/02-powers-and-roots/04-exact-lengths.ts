@@ -11,10 +11,10 @@ export default guided({
         { text: 'כן', say: r`נבדוק בלי מחשבון: $90=9\cdot10$.` },
         { text: 'אי אפשר לדעת', say: r`עם העיגולים באמת אי אפשר. עם השורשים עצמם אפשר.` },
       ],
-      reveal: r`$\sqrt{90}=\sqrt{9\cdot10}=3\sqrt{10}$. אותו מספר בדיוק. העיגול יצר הפרש שלא היה.`,
+      reveal: r`$\sqrt{90}=\sqrt{9\cdot10}=3\sqrt{10}$. אלה שני מספרים שווים בדיוק. ההפרש שהתקבל במחשבון נוצר רק בגלל העיגול.`,
     },
     {
-      kind: 'find', title: 'השורה ששברה את ההוכחה', text: r`נתון $AB=\sqrt{63}$ ו־$BC=\sqrt7+\sqrt{28}$. תלמיד רצה להראות ש־$AB=BC$:`,
+      kind: 'find', title: 'טעות בהוכחה', text: r`נתון $AB=\sqrt{63}$ ו־$BC=\sqrt7+\sqrt{28}$. תלמיד רצה להראות ש־$AB=BC$:`,
       lines: [
         { text: r`$\sqrt{63}=3\sqrt7$`, say: r`תקין: $63=9\cdot7$.` },
         { text: r`$\sqrt{28}=2\sqrt7$`, say: r`תקין: $28=4\cdot7$.` },
@@ -25,7 +25,7 @@ export default guided({
       done: r`בהוכחה השורש נשאר עד הסוף.`,
     },
     {
-      kind: 'blanks', title: 'מפנים את המכנה', text: r`כתבו את $\dfrac{20}{\sqrt{10}}$ בלי שורש במכנה.`,
+      kind: 'blanks', title: 'מכנה בלי שורש', text: r`כתבו את $\dfrac{20}{\sqrt{10}}$ בלי שורש במכנה.`,
       lines: [r`$\dfrac{20}{\sqrt{10}}\cdot\dfrac{[[1]]}{[[1]]}=\dfrac{20\sqrt{10}}{[[2]]}$`, r`$=[[3]]$`],
       blanks: [
         { answer: r`\sqrt{10}`, others: [{ tex: '10', say: r`אז במכנה יישאר $10\sqrt{10}$. השורש עוד שם.` }, { tex: '20', say: r`כפל ב־$20$ לא נוגע בשורש שבמכנה.` }] },
@@ -36,7 +36,7 @@ export default guided({
       done: r`כפלנו ב־$\frac{\sqrt{10}}{\sqrt{10}}$, שהוא $1$. לכן הערך לא השתנה.`,
     },
     {
-      kind: 'match', title: 'משפחה אחת', text: r`כל האורכים האלה הם כפולות של $\sqrt6$. התאימו.`,
+      kind: 'match', title: 'כפולות של אותו שורש', text: r`כל האורכים האלה הם כפולות של $\sqrt6$. התאימו.`,
       pairs: [
         { left: r`$\sqrt{24}$`, right: r`$2\sqrt6$`, hint: r`$24=4\cdot6$.` },
         { left: r`$\dfrac{18}{\sqrt6}$`, right: r`$3\sqrt6$`, hint: r`כפלו מונה ומכנה ב־$\sqrt6$.` },
@@ -44,7 +44,7 @@ export default guided({
         { left: r`$\sqrt2\cdot\sqrt{75}$`, right: r`$5\sqrt6$`, hint: r`אחדו: $\sqrt{150}$.` },
       ],
       help: { nudge: r`הביאו כל אחד לצורה ״מספר כפול $\sqrt6$״.`, explain: r`$2\sqrt6$, $\;\frac{18\sqrt6}6=3\sqrt6$, $\;\sqrt6+3\sqrt6=4\sqrt6$, $\;\sqrt{25\cdot6}=5\sqrt6$.` },
-      done: r`כשכולם באותה צורה, השוואה וחיבור הם עניין של מספרים שלמים.`,
+      done: r`כשכל האורכים כתובים כמספר כפול $\sqrt6$, קל להשוות ולחבר אותם: מסתכלים רק על המספר שלפני השורש.`,
     },
     {
       kind: 'input', title: 'שטח', text: r`צלעות של מלבן: $5\sqrt3$ ו־$\sqrt{12}$. מה השטח?`, answer: { kind: 'number', value: 30, display: '30' },

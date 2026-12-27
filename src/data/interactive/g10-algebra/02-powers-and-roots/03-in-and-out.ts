@@ -15,7 +15,7 @@ export default guided({
       goal: ({ n }) => n === 3, solution: { n: 3 },
       near: [{ when: ({ n }) => n < 3, say: 'השטח עוד קטן מדי.' }, { when: ({ n }) => n > 3, say: r`עברתם את $27$.` }],
       help: { nudge: r`כמה אריחים של $3$ יש ב־$27$?`, sub: { ask: r`$27:3$ שווה ל־`, options: [{ text: '$9$', ok: true, say: r`ותשעה אריחים מסתדרים $3$ על $3$.` }, { text: '$3$', say: r`$3\cdot3=9$. חסר.` }] }, explain: r`תשעה אריחים, $3$ בכל שורה.` },
-      done: r`הצלע היא $\sqrt{27}$ לפי השטח, וגם שלושה אריחים: $3\sqrt3$. לכן $\sqrt{27}=3\sqrt3$.`,
+      done: r`לפי השטח, הצלע של הרצפה היא $\sqrt{27}$. לפי האריחים, היא שלוש פעמים $\sqrt3$, כלומר $3\sqrt3$. זו אותה צלע, ולכן $\sqrt{27}=3\sqrt3$.`,
     },
     {
       kind: 'blanks', title: 'בלי ציור', text: r`פשטו את $\sqrt{80}$. חפשו מספר ריבועי גדול שמחלק אותו.`,
@@ -25,10 +25,10 @@ export default guided({
         { answer: '4', others: [{ tex: '16', say: r`יוצא השורש של $16$, לא $16$ עצמו.` }, { tex: '8', say: r`שורש אינו חצי. איזה מספר בריבוע נותן $16$?` }] },
       ],
       help: { nudge: r`$80:5=16$.`, explain: r`$\sqrt{16\cdot5}=4\sqrt5$.` },
-      done: r`בפנים היה שטח, $16$. בחוץ יש אורך, $4$.`,
+      done: r`בתוך השורש היה $16$. כשמוציאים אותו, כותבים בחוץ את השורש שלו, $4$.`,
     },
     {
-      kind: 'match', title: 'אותו מספר, שני לבושים', text: r`התאימו ערכים שווים.`,
+      kind: 'match', title: 'אותו מספר בשתי צורות', text: r`התאימו ערכים שווים.`,
       pairs: [
         { left: r`$\sqrt{20}$`, right: r`$2\sqrt5$`, hint: r`$20=4\cdot5$.` },
         { left: r`$\sqrt{50}$`, right: r`$5\sqrt2$`, hint: r`$50=25\cdot2$.` },
@@ -39,8 +39,8 @@ export default guided({
       done: r`לא כל שורש מתפשט, וגם $\sqrt{10}$ היא תשובה גמורה.`,
     },
     {
-      kind: 'input', title: 'חזרה פנימה', text: r`$4\sqrt7=\sqrt k$. מהו $k$?`, before: 'k=', answer: { kind: 'number', value: 112, display: '112' },
-      wrong: [{ value: 28, say: r`$4$ נכנס כמו שהוא. בתוך השורש יש שטחים, ולכן הוא צריך להיכנס בריבוע.` }, { value: 11, say: r`חיברתם. $4\sqrt7$ הוא כפל.` }, { value: 56, say: r`$4^2$ הוא $16$, לא $8$.` }],
+      kind: 'input', title: 'מכניסים גורם לשורש', text: r`$4\sqrt7=\sqrt k$. מהו $k$?`, before: 'k=', answer: { kind: 'number', value: 112, display: '112' },
+      wrong: [{ value: 28, say: r`$4$ נכנס כמו שהוא. אבל $4=\sqrt{16}$, ולכן בתוך השורש כותבים $16$.` }, { value: 11, say: r`חיברתם. $4\sqrt7$ הוא כפל.` }, { value: 56, say: r`$4^2$ הוא $16$, לא $8$.` }],
       help: { nudge: r`כתבו את $4$ כשורש של משהו.`, sub: { ask: r`$4=\sqrt{\ ?\ }$`, options: [{ text: '$16$', ok: true, say: r`לכן $4\sqrt7=\sqrt{16}\cdot\sqrt7$.` }, { text: '$2$', say: r`$\sqrt2$ קטן מ־$2$.` }] }, explain: r`$\sqrt{16\cdot7}=\sqrt{112}$.` },
       done: r`בדיקת גודל: $\sqrt7\approx2.6$, אז $4\sqrt7\approx10.6$, ו־$\sqrt{112}$ קצת יותר מ־$10$.`,
     },
@@ -49,7 +49,7 @@ export default guided({
       options: [
         { text: r`$5\sqrt7$`, ok: true, say: r`$2\sqrt7+3\sqrt7$.` },
         { text: r`$\sqrt{91}$`, say: r`חיברתם בתוך השורש. $\sqrt{28}+\sqrt{63}$ הוא יותר מ־$13$, ו־$\sqrt{91}$ פחות מ־$10$.` },
-        { text: r`$5\sqrt{14}$`, say: r`את המספרים בחוץ חיברתם נכון. מה שבפנים לא מתחבר: שני אורכים ועוד שלושה מאותו סוג.` },
+        { text: r`$5\sqrt{14}$`, say: r`את המספרים בחוץ חיברתם נכון. אבל את מה שבתוך השורש לא מחברים: פעמיים $\sqrt7$ ועוד שלוש פעמים $\sqrt7$ הן חמש פעמים $\sqrt7$.` },
         { text: r`$6\sqrt7$`, say: r`$2\cdot3=6$, אבל כאן מחברים.` },
       ],
       help: { nudge: r`פשטו כל אחד לחוד.`, explain: r`$\sqrt{28}=2\sqrt7$ ו־$\sqrt{63}=3\sqrt7$. ביחד $5\sqrt7$.` },
@@ -64,12 +64,12 @@ export default guided({
         { text: r`$4\sqrt3$`, why: r`$\sqrt{16\cdot3}=\sqrt{48}$.` },
       ],
       help: { nudge: r`מעלים בריבוע את המספר שבחוץ וכופלים.`, explain: r`$40\lt41\lt45\lt48$.` },
-      done: r`הכנסה טובה להשוואה, הוצאה טובה לחיבור.`,
+      done: r`כשמשווים שורשים כדאי להכניס את הגורם לשורש, וכשמחברים שורשים כדאי להוציא.`,
     },
     {
       kind: 'recap', title: 'במילים שלכם', text: r`הסבירו למה $3\sqrt2$ אינו $\sqrt6$, ומה הוא כן.`,
       points: [r`$3$ הוא $\sqrt9$, ולכן הוא נכנס כ־$9$`, r`$3\sqrt2=\sqrt{18}$`],
-      model: r`בתוך השורש כתוב שטח, ו־$3$ הוא אורך. כדי להכניס אותו כותבים $3=\sqrt9$, ואז $3\sqrt2=\sqrt{9\cdot2}=\sqrt{18}$. גם לפי הגודל: $3\sqrt2$ בערך $4.2$ ו־$\sqrt6$ בערך $2.4$.`,
+      model: r`כדי להכניס את $3$ לשורש צריך קודם לכתוב אותו כשורש: $3=\sqrt9$. אז $3\sqrt2=\sqrt{9\cdot2}=\sqrt{18}$. גם לפי הגודל: $3\sqrt2$ בערך $4.2$ ו־$\sqrt6$ בערך $2.4$.`,
     },
   ],
   takeaways: [r`$\sqrt{a^2b}=a\sqrt b$ כש־$a\ge0$.`, r`מחברים רק שורשים עם אותו מספר בפנים.`],
