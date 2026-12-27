@@ -1,5 +1,7 @@
 ---
 /** The simulations of this topic, by name. For each one: an import, and a line {name === 'X' && <X client:visible />}. */
+import ExtremumLab from './ExtremumLab';
 interface Props { name: string }
 const { name } = Astro.props;
 ---
+{name === 'ExtremumLab' && <ExtremumLab client:visible />}
