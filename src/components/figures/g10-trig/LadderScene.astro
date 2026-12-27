@@ -1,0 +1,30 @@
+---
+/** The ladder of the values lesson, 60 px to a metre: 4 m long, raised around its lower end; a string of lights hangs 3 m above the ground. People are 1.7 m tall. */
+import Scene from '../Scene.astro';
+import Person from '../Person.astro';
+interface Props { step: 'scene' | 'tape' | 'circle' | 'marks' | 'arc'; caption?: string }
+const { step, caption } = Astro.props;
+const O = [70, 290], end = (d: number) => [O[0] + 240 * Math.cos(d * Math.PI / 180), O[1] - 240 * Math.sin(d * Math.PI / 180)].map((v) => +v.toFixed(1));
+const angles = step === 'scene' ? [30] : step === 'tape' ? [60] : step === 'circle' ? [0] : [0, 30, 60, 90];
+const draw = ['circle', 'marks', 'arc'].includes(step);
+const alt = {
+  scene: 'שני אנשים מרימים סולם מהדשא. אחד דורך על הקצה התחתון, והשני מרים את הקצה הרחוק. מעליהם שרשרת נורות',
+  tape: 'אותו סולם, זקוף יותר. הקצה שלו גבוה, והאדם שמחזיק סרט מדידה לא מגיע אליו',
+  circle: 'אותו סולם שוכב על הדשא. מהקצה שלו עולה רבע מעגל, המסלול של הקצה',
+  marks: 'רבע המעגל, ועליו ארבעה מצבים של הסולם, בזוויות 0, 30, 60 ו־90 מעלות',
+  arc: 'אותו סולם בארבעה מצבים, בזוויות 0, 30, 60 ו־90 מעלות. הקצה נע על רבע מעגל. הגובה ב־30 מעלות 2, וב־60 מעלות 3.46',
+}[step];
+---
+<Scene box="0 22 400 296" {alt} {caption}>
+  <path class="ground" d="M6 294H394" />
+  <path class="line" d="M4 106Q100 114 200 109T396 106" />{[30, 110, 150, 230, 270, 310, 350, 385].map((x) => <circle class="bulb" cx={x} cy="115" r="4.5" />)}
+  {angles.map((a) => <g transform={`translate(${O}) rotate(${-a})`} class:list={[draw && step !== 'circle' && a % 90 === 0 && 'ghost']}><path class="rail" d="M0 -5H240M0 5H240" />{[...Array(11)].map((_, i) => <path class="rail" d={`M${20 + i * 20} -5v10`} />)}</g>)}
+  {!draw && <Person x={42} y={292} h={102} arms={[[42, -45], [36, -32]]} />}
+  {step === 'scene' && <Person x={274} y={292} h={102} arms={[[-8, -110], [8, -118]]} />}
+  {step === 'tape' && <g><Person x={262} y={292} h={102} arms={[[-46, -112], [22, -44]]} /><path class="tape" d="M216 180V288" /><path class="ask" d={`M${end(60)[0] + 26} 172V${end(60)[1] + 6}`} /><text x="322" y="164" class="he">עד כאן מגיעים</text><path class="line" d="M226 176H268" /></g>}
+  {draw && <g>
+    <path class="ask" d={`M${end(0)}A240 240 0 0 0 ${end(90)}`} />{step === 'arc' && <g><path class="key" d={`M${end(30)}V290M${end(60)}V290`} /><text x="292" y="240" class="m">2</text><text x="216" y="266" class="m">3.46</text></g>}
+    {angles.map((a) => <circle class="dot" cx={end(a)[0]} cy={end(a)[1]} r="4.5" />)}
+    {step !== 'circle' && <g><text x="334" y="284">0°</text><text x="302" y="168">30°</text><text x="212" y="76">60°</text><text x="70" y="40">90°</text></g>}
+  </g>}
+</Scene>
