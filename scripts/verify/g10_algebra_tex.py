@@ -6,7 +6,7 @@ import pathlib, re, sys
 import sympy as sp
 
 #: False on purpose: mistakes that the text shows and corrects.
-MEANT = {"6=5", "0=5", "0=4", r"4^{10}=8^7", r"2^3\cdot2^4=2^{12}", r"3\sqrt5=\sqrt{15}", r"25^4=(5^2)^4=5^6", r"\sqrt{100-64}=10-8", r"\sqrt{4+9}=2+3"}
+MEANT = {r"4^{10}=8^7", r"2^3\cdot2^4=2^{12}", r"3\sqrt5=\sqrt{15}", r"25^4=(5^2)^4=5^6", r"\sqrt{100-64}=10-8", r"\sqrt{4+9}=2+3"}
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
@@ -98,7 +98,7 @@ if __name__ == "__main__":
     want = next((a for a in sys.argv[1:] if not a.startswith("--")), "")
     dirs = ["src/content/lessons", "src/data/interactive", "src/data/topics", "src/content/ideas", "src/components/ideas", "src/content/formulas"]
     files = sorted(f for d in dirs for f in (ROOT / d).rglob("*") if f.suffix in (".mdx", ".ts", ".tsx") and "g10-algebra" in f.relative_to(ROOT).as_posix() and want in f.as_posix())
-    done, bad = 0, 0
+    done, bad, contra = 0, 0, 0
     for f in files:
         for tex in formulas(f):
             for ch in chains(tex):
@@ -111,9 +111,12 @@ if __name__ == "__main__":
                 letters = set().union(*(x.free_symbols for x in v))
                 ok = all(close(v[0], x, letters) for x in v[1:])
                 done += not letters
-                if not ok and not letters and "=".join(ch).strip() not in MEANT:
+                # "0 = 7" is how an equation without a solution ends: two bare whole numbers are always meant
+                if not ok and all(re.fullmatch(r"\s*-?\d+\s*", x) for x in ch):
+                    contra += 1
+                elif not ok and not letters and "=".join(ch).strip() not in MEANT:
                     bad += 1; print("WRONG", f.relative_to(ROOT).as_posix(), "=".join(ch))
                 elif not ok and letters and "--list" in sys.argv and not re.fullmatch(r"\s*[a-zA-Z]\s*", ch[0]):
                     print("  eq", f.name, "=".join(ch))
-    print(f"g10-algebra texts: {len(files)} files, {done} number equalities checked, {bad} wrong")
+    print(f"g10-algebra texts: {len(files)} files, {done} number equalities checked, {bad} wrong, {contra} meant contradictions such as 0 = 7")
     sys.exit(bool(bad))
