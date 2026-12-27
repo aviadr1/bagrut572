@@ -6,7 +6,7 @@ level: 3
 technique: השפעת הוספה, כפל ונתונים חדשים על טווח וסטיית תקן
 goals: [לדעת מה קורה לטווח ולסטיית התקן אחרי הוספה או כפל, לחזות איך נתון חדש ישפיע על הפיזור]
 ---
-import Definition from '~/components/lesson/Definition.astro';
+import Callout from '~/components/lesson/Callout.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
@@ -16,7 +16,7 @@ import { dots } from '~/data/topics/g10-statistics/charts';
 ארבעה ילדים קיבלו דמי כיס שבועיים, בשקלים: $4, 6, 6, 8$. הממוצע $6$ והטווח $4$. סטיית התקן:
 
 $$
-S=\sqrt{\frac{4+0+0+4}{4}}=\sqrt2\approx1.41
+\small S=\sqrt{\frac{4+0+0+4}{4}}=\sqrt2\approx1.41
 $$
 
 סבתא מוסיפה לכל אחד $10$ שקלים. סבא מציע במקום זה להכפיל לכל אחד פי $2$. מה יקרה לפערים ביניהם?
@@ -34,17 +34,17 @@ $$
 אחרי סבא: $8, 12, 12, 16$. הממוצע $12$, והסטיות $-4, 0, 0, 4$. כל אחת מהן פי $2$ מהקודמת. הריבועים גדלו פי $4$, והשורש מחזיר אותנו לפי $2$:
 
 $$
-S=\sqrt{\frac{16+0+0+16}{4}}=\sqrt8\approx2.83
+\small S=\sqrt{\frac{16+0+0+16}{4}}=\sqrt8\approx2.83
 $$
 
 וזה בדיוק $2\sqrt2$, פי $2$ מ־$\sqrt2$. גם הטווח הוכפל: $16-8=8$. הפער בין הילדים גדל, אף שכולם קיבלו ״אותו כפל״.
 
-<Definition title="מה קורה לכל מדד">
+<Callout title="מה קורה לכל מדד">
 | הפעולה על כל נתון | ממוצע, חציון, שכיח | טווח, סטיית תקן |
 |:-:|:-:|:-:|
 | מוסיפים $a$ | גדלים ב־$a$ | לא משתנים |
 | כופלים ב־$c$ חיובי | נכפלים ב־$c$ | נכפלים ב־$c$ |
-</Definition>
+</Callout>
 
 השונות, $S^2$, נכפלת ב־$c^2$. לכן בשאלה כדאי לשים לב אם מדובר בשונות או בסטיית תקן.
 

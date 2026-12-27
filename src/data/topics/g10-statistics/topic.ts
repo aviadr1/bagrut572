@@ -4,7 +4,7 @@ const topic: Topic = {
   id: 'g10-statistics',
   title: 'סטטיסטיקה',
   blurb: 'טבלאות וגרפים, ממוצע, חציון, שכיח וסטיית תקן.',
-  ready: false,
+  ready: true,
   lessons: [
     'g10-statistics/01-data',
     'g10-statistics/02-graphs',
