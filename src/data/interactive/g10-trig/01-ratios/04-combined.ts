@@ -23,7 +23,7 @@ export default guided({
       reveal: r`ב־$\triangle ADC$ ידועה רק צלע אחת. ב־$\triangle ABD$ ידועות צלע וזווית, ולכן מתחילים שם, גם אם המטרה נמצאת במשולש אחר.`,
     },
     {
-      kind: 'choice', title: 'הגשר',
+      kind: 'choice', title: 'איזה אורך מחשבים קודם',
       text: r`איזה אורך כדאי לחשב ב־$\triangle ABD$ כדי לעבור ל־$\triangle ADC$?`, figure: main,
       options: [
         { text: '$AD$', ok: true, say: r`הוא צלע בשני המשולשים.` },
@@ -47,7 +47,7 @@ export default guided({
         sub: { ask: 'מול ויתר, איזו פונקציה?', options: [{ text: 'סינוס', ok: true, say: r`$\sin48^\circ=\frac{AD}9$.` }, { text: 'קוסינוס', say: 'קוסינוס הוא ליד חלקי יתר.' }] },
         explain: r`$AD=9\sin48^\circ\approx6.69$.`,
       },
-      done: r`בזיכרון המחשבון נשאר $6.6883$. ממשיכים איתו, ולא עם $6.69$.`,
+      done: r`השאירו את $6.6883$ בזיכרון המחשבון והמשיכו איתו, ולא עם $6.69$. עיגול באמצע הדרך משנה מעט את התשובה הסופית.`,
     },
     {
       kind: 'input', title: 'צעד שני',
