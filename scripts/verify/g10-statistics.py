@@ -184,4 +184,64 @@ choice(3551, 0, [0, 0, 1]); d = [6, 7, 7, 8, 52]; choice(3552, 0, [mean(d) == 16
 d = [8] * 9 + [98]; c.ok("the company", mean(d) == 17 and med(d) == 8); d = [1, 2, 2, 3, 3, 3, 4, 12, 15]; c.ok("waiting", mean(d) == 5 and med(d) == 3)
 d = [1.8, 1.9, 1.9, 2.0, 2.1, 2.1, 2.2, 2.3, 9.8]; c.close("flats", sum(d) / 9, 2.9); c.close("flats, median", med(d), 2.1)
 
+# ---------- lesson 4 ----------
+root = lambda v: float(v) ** 0.5
+rng = lambda v: max(v) - min(v)
+dev = lambda v: [x - mean(v) for x in v]
+squares = lambda v: sum(x * x for x in dev(v))
+exact = lambda v: only(k for k in (F(i, 10) for i in range(1000)) if k * k == squares(v) / len(v))  # a standard deviation that comes out even
+D1, D9 = F(1, 10), F(9, 10)
+d = [3, 4, 5, 5, 7, 9, 10, 12, 14, 14, 18, 25]; num(4101, F(len(d), 4), place(d, Q1), place(d, Q3))
+d = items(range(6), [5, 9, 12, 8, 4, 2]); num(4102, sum(v <= 2 for v in d), place(d, Q1), place(d, D9))
+d = items([5, 6, 7, 8, 9], [8, 13, 16, 9, 4]); num(4103, only(k for k in range(1, 51) if k - 1 < F(len(d), 4) <= k), place(d, Q1), place(d, Q3)); choice(4103, 3, [F(sum(v <= 8 for v in d), len(d)) >= Q3, F(d.count(8), len(d)) == Q1, max(d) == 8])
+choice(4104, 0, [0, 655 > 640, 0]); num(4104, None, 2000 - D9 * 2000); choice(4104, 2, [0, 1])
+d = [8, 11, 11, 11, 12, 12, 14, 15, 15, 16, 18, 19, 21, 24, 24, 24, 26, 27, 30, 31]; up = d[:-1] + [60]; new = [5] * 4 + up
+num(4105, place(d, Q1), None, place(new, Q1), place(new, Q3)); choice(4105, 1, [place(up, Q3) > place(d, Q3), place(up, Q3) < place(d, Q3), place(up, Q3) == place(d, Q3)])
+num(4151, place([2, 5, 5, 8, 9, 11, 11, 16], Q1)); num(4152, only(k for k in range(1, 31) if k - 1 < F(30, 4) <= k)); num(4153, place(items([1, 2, 3, 4], [6, 5, 7, 2]), Q3)); choice(4154, 0, [0, 0, 1, 0])
+d = [31, 34, 34, 35, 36, 36, 37, 38, 39, 40, 40, 41, 43, 44, 45, 45, 47, 50, 50, 60]; c.ok("swimmers", [place(d, k) for k in (Q1, Q3, D9)] == [36, 45, 50] and len(d) == 20 and F(90 - 60, 20) == F(3, 2) and place(d, F(1, 2)) == med(d))
+d = items(range(5), [5, 6, 10, 7, 2]); c.ok("bus rides", len(d) == 30 and place(d, Q1) == 1 and place(d, Q3) == 3)
+
+d = [-3, 5, 2, 8, 1, -1]; num(4201, rng(d)); choice(4201, 1, [1, max(d) == 11, 0])
+d = items([36, 37, 38, 39, 41], [2, 5, 9, 6, 1]); c.ok("23 shoes", len(d) == 23); num(4202, rng(d), rng([v for v in d if v != 41]))
+hit = [x for x in range(-50, 80) if rng([12, 19, 15, x]) == 10]; num(4203, max(hit), min(hit)); c.ok("two only", hit == [9, 22]); choice(4203, 2, [0, 0, rng([12, 19, 15, 16]) == 7])
+A, B = [2, 6, 6, 6, 6, 10], [2, 2, 2, 10, 10, 10]; num(4204, rng(A), rng(B)); c.ok("same mean", mean(A) == mean(B) == 6); choice(4204, 2, [sd(A) < sd(B), sd(B) < sd(A), sd(A) == sd(B)])
+opened(4205, 0, rng([7, 10, 10, 10, 13]) == 6 == rng([7, 8, 10, 12, 13]) and mean([7, 10, 10, 10, 13]) == 10 == mean([7, 8, 10, 12, 13])); choice(4205, 1, [0, 1, 0]); num(4205, None, None, mean([7, 13, 13, 13, 13]))
+num(4251, rng([7, 15, 4, 11])); num(4252, rng(items(range(5), [12, 9, 5, 3, 1]))); num(4253, 23 + 14); choice(4254, 0, [0, 0, 0, 1])
+c.ok("range text", 26 - 22 == 4 and 38 - 10 == 28 and [x for x in range(60) if rng([14, 20, 17, x]) == 9] == [11, 23])
+
+d = [4, 7, 10, 11]; num(4301, mean(d), dev(d)[0], sum(dev(d)))
+d = [5, 7, 7, 13]; num(4302, mean(d), squares(d), exact(d)); choice(4302, 3, [0, 1, 0])
+num(4303, 14); choice(4303, 1, [sd([14] * 6 + [15]) > 0, 0, 0]); choice(4303, 2, [0, 0, 14 != 20])
+v = [[10, 10, 11, 12, 12], [1, 10, 11, 12, 21], [5, 8, 11, 14, 17]]; c.ok("means 11", [mean(x) for x in v] == [11] * 3 and [squares(x) for x in v[1:]] == [202, 90]); choice(4304, 0, best([sd(x) for x in v], min)); choice(4304, 1, best([sd(x) for x in v]))
+k = only(k for k in range(99) if mean([4, 8, 10, 12, k]) == 10); d = [4, 8, 10, 12, k]; num(4305, k, exact(d)); choice(4305, 2, [sd(d + [10]) > sd(d), sd(d + [10]) < sd(d), sd(d + [10]) == sd(d)]); c.about(4305, 3, sd(d + [10]))
+num(4351, exact([3, 9, 11, 17])); num(4352, only(k for k in range(50) if k * k == 49)); choice(4353, 0, [1, 0, 0, 0]); c.about(4354, 0, sd([2, 3, 7]))
+c.ok("sd text", r2(sd([10, 10, 30, 30])) == 10 and r2(sd([10, 20, 20, 30])) == 7.07 and r2(sd([19, 20, 20, 21])) == 0.71 and r2(sd([4, 5, 9])) == 2.16 and r2(root(5)) == 2.24)
+
+d = items([2, 4, 6, 8], [2, 3, 3, 2]); c.ok("mean 5", mean(d) == 5); num(4401, (2 - 5) ** 2, 2 * (2 - 5) ** 2, squares(d)); c.about(4401, 3, sd(d))
+d = items([1, 2, 3, 4], [8, 4, 4, 2]); c.ok("18", len(d) == 18); num(4402, mean(d)); c.about(4402, 1, sd(d)); choice(4402, 2, [0, 0, 1])
+d = items([5, 15, 25, 35], [8, 12, 2, 3]); c.ok("25", len(d) == 25); num(4403, mean(d)); c.about(4403, 1, sd(d)); choice(4403, 2, [1, 0, 0])
+A, B = items(range(6, 11), [2, 5, 6, 5, 2]), items(range(6, 11), [6, 3, 2, 3, 6]); c.ok("20 each", len(A) == len(B) == 20 and mean(A) == mean(B)); num(4404, mean(A)); choice(4404, 1, [sd(A) > sd(B), sd(B) > sd(A), sd(A) == sd(B)]); c.about(4404, 2, sd(A)); c.about(4404, 3, sd(B))
+v = lambda k: items([2, 5, 8], [4, k, 4]); num(4405, only({mean(v(k)) for k in range(30)}), only(k for k in range(200) if squares(v(k)) / len(v(k)) == 4)); choice(4405, 2, [sd(v(11)) > 2, sd(v(11)) < 2, 0])
+num(4451, 4 * (9 - 6) ** 2); num(4452, exact(items([3, 7], [5, 5]))); c.about(4453, 0, sd(items([0, 4], [3, 1]))); choice(4454, 0, [k == 10 + 5 + 10 for k in (3, 6, 25, 10)])
+d = items([1, 3, 4, 7], [6, 8, 4, 2]); c.ok("dictations", mean(d) == 3 and squares(d) == 60 and r2(sd(d)) == 1.73); d = items([2, 6, 10], [5, 10, 5]); c.ok("seedlings", mean(d) == 6 and r2(sd(d)) == 2.83)
+d = items([0, 1, 2, 4, 5], [2, 3, 3, 1, 1]); c.ok("goals", mean(d) == F(18, 10) and squares(d) == F(236, 10) and r2(sd(d)) == 1.54); c.ok("sleep", mean(items([6, 7, 8, 10], [3, 4, 2, 1])) == F(72, 10))
+
+some = [66, 66, 74, 74]; c.ok("sample", mean(some) == 70 and sd(some) == 4); num(4501, mean([x + 6 for x in some]), 25, F(exact([x + 6 for x in some])))
+num(4502, F(110, 100), F(110, 100) * 40, F(110, 100) * 22, F(110, 100) * 6)
+some = [F(55, 10), F(105, 10)]; c.ok("rides", mean(some) == 8 and exact(some) == F(5, 2)); fare = [3 * x + 12 for x in some]; num(4503, mean(fare), exact(fare), F(9, 3))
+some = [17] * 4 + [23] * 4; more = some + [20, 20]; c.ok("8 values", mean(some) == 20 and exact(some) == 3); num(4504, mean(more), squares(some)); c.about(4504, 2, sd(more))
+d = [4, 7, 10, 13, 16]; num(4505, squares(d) / 5); choice(4505, 1, [mean(d + p) == 10 and sd(d + p) < sd(d) for p in ([7, 7], [6, 14], [5, 15], [2, 18])]); e2 = [2 * x - 20 for x in d]; num(4505, None, None, mean(e2)); c.about(4505, 3, sd(e2))
+num(4551, 7); num(4552, rng([2 * 1, 2 * 10])); num(4553, F(90, 60)); choice(4554, 0, [all(sd(d[:n] + [mean(d[:n])]) < sd(d[:n]) for n in range(2, 6)), 0, 0, 0])
+d = [4, 6, 6, 8]; c.ok("allowance", r2(sd(d)) == 1.41 and r2(sd([2 * x for x in d])) == 2.83 and r2(sd([x + 10 for x in d])) == 1.41 and r2(sd(d + [6])) == 1.26 and mean(d + [16]) == 8 and r2(sd(d + [16])) == 4.2 and F(18, 10) * 20 + 32 == 68 and F(18, 10) * 5 == 9)
+
+choice(4601, 0, [2 < 7, 0, 0]); choice(4601, 1, [F(11, 2) < F(11, 7), F(11, 7) < F(11, 2), 0]); choice(4601, 2, [0, 0, 1])
+A, B = [4, 8, 10, 12, 16], [9, 9, 10, 11, 11]; c.ok("lines", mean(B) == 10); num(4602, mean(A), exact(A)); c.about(4602, 2, sd(B)); opened(4602, 3, sd(B) < sd(A))
+choice(4603, 0, [1, 0]); some = [505, 507]; c.ok("machine", mean(some) == 506 and sd(some) == 1); num(4603, None, exact([x - 6 for x in some])); choice(4603, 2, [0, 1, 0])
+A = items([60, 70, 80, 90], [2, 6, 8, 4]); B = [58] * 5 + [86] * 5; c.ok("classes", len(A) == 20 and mean(B) == 72 and sd(B) == 14); B5 = [x + 5 for x in B]
+num(4604, mean(A), exact(A), None, F(11, 10) * 14, F(20 * mean(A) + 25 * mean(B5), 45)); choice(4604, 2, [mean(A) == mean(B5) and sd(A) == sd(B5), sd(B5) == 19, mean(A) == mean(B5) and sd(B5) > sd(A)])
+G = lambda m: [m - 2] * 5 + [m + 2] * 5; c.ok("S=2", sd(G(15)) == 2); num(4605, exact(G(15) * 2), mean(G(10) + G(20))); far = sd(G(10) + G(20)); choice(4605, 2, [far > 2, far == 2, far < 2]); choice(4605, 3, [0, far != 2])
+choice(4651, 0, [F(20 - 12, 1) > F(20 - 9, 8), 0, 0, 0]); choice(4652, 0, [0, mean([60, 100]) == 80 and sd([60, 100]) == 20 > sd([78, 82]), 0, 0]); choice(4653, 0, [0, 0, 0, 1]); num(4654, only(b for b in range(30, 90) if sd([60 - b, b]) == 4))
+A, B = items(range(5, 10), [1, 4, 10, 4, 1]), items(range(5, 10), [7, 2, 2, 2, 7]); c.ok("two classes", len(A) == len(B) == 20 and mean(A) == mean(B) == 7 and [r2(sd(A)), r2(sd(B))] == [0.89, 1.73])
+A, B = [11, 13, 15, 17, 19], [14, 14, 15, 16, 16]; late = lambda v: sum(x > 18 for x in v); c.ok("restaurants", mean(A) == mean(B) == 15 and [r2(sd(A)), r2(sd(B))] == [2.83, 0.89] and late(A) == 1 and late([x + 3 for x in B]) == 2)
+
 c.done()

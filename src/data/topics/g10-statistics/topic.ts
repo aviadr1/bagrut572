@@ -9,6 +9,7 @@ const topic: Topic = {
     'g10-statistics/01-data',
     'g10-statistics/02-graphs',
     'g10-statistics/03-center',
+    'g10-statistics/04-spread',
   ],
 };
 export default topic;

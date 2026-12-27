@@ -62,3 +62,34 @@ assert F(11, 10) * 50 == 55 and mean([80] * 4 + [0]) == 64 and [mean([30] * 10 +
 # --- 03-center/05-which-measure
 d = [40, 42, 45, 45, 48, 260]; assert (med(d), mean(d)) == (45, 80); d = [20, 70, 80, 88, 92]; assert (med(d), mean(d)) == (80, 70); d = [1, 1, 1, 9]; assert mean(d) == 3 and 25 * 6 == 150
 print('lesson 3 ok')
+
+sd = lambda v: st.pstdev([float(x) for x in v])
+
+
+def place(values, share):
+    s, k = sorted(values), F(share) * len(values)
+    return F(s[int(k) - 1] + s[int(k)], 2) if k.denominator == 1 else s[int(k)]
+
+
+# --- 04-spread/01-quartiles-and-deciles
+V = [2, 3, 3, 4, 4, 5, 6, 6, 7, 8, 8, 9, 9, 9, 10, 11, 11, 12, 12, 13, 13, 14, 15, 15, 16, 17, 17, 18, 19, 20, 20, 22, 22, 23, 24, 26, 26, 28, 31, 35]
+assert len(V) == 40 and V == sorted(V) and place(V, F(1, 10)) == 4 and place(V, F(1, 4)) == 8 and V[8] == 7 and V[11] == 9 and F(12, 50) == F(24, 100) and F(13, 50) == F(26, 100)
+d = items([1, 2, 3, 4], [9, 15, 10, 6]); assert len(d) == 40 and place(d, F(3, 4)) == 3 and list(accumulate([9, 15, 10, 6])) == [9, 24, 34, 40] and F(9, 10) * 200 == 180
+d = [4, 6, 6, 9, 10, 13, 13, 20]; assert place(d, F(3, 4)) == place(d[:-1] + [80], F(3, 4)) == 13 and mean(d[:-1] + [80]) - mean(d) == F(15, 2)
+# --- 04-spread/02-range
+rng = lambda v: max(v) - min(v)
+A, B = [2, 6, 6, 6, 6, 10], [2, 2, 2, 10, 10, 10]; assert rng([4, -2, 7, 0, 3]) == 9 and rng(range(4)) == 3 and mean(A) == mean(B) == 6 and rng(A) == rng(B) == 8 and rng([5, 5, 6, 6, 7, 7]) == 2 and [x for x in range(50) if rng([8, 15, 11, x]) == 10] == [5, 18]
+# --- 04-spread/03-standard-deviation
+assert mean([4, 5, 6, 7, 8]) == mean([2, 2, 6, 10, 10]) == 6 and mean([1, 4, 6, 9]) == 5 and sum((x - 5) ** 2 for x in [1, 4, 6, 9]) == 34 and two(sd([1, 4, 6, 9])) == 2.92
+assert {(a, b) for a in range(6) for b in range(6) if abs(sd([6 - b, 6 - a, 6, 6 + a, 6 + b]) - 2) < 1e-9} == {(1, 3), (3, 1)} and sd([9, 9, 9]) == 0
+# --- 04-spread/04-from-a-table
+assert (8 - 5) ** 2 * 6 == 54; d = items([1, 2, 5], [4, 4, 2]); assert mean(d) == F(22, 10) and two(sd(d)) == 1.47 and [two(F(12, 10) ** 2 * 4), two(F(2, 10) ** 2 * 4), two(F(28, 10) ** 2 * 2)] == [5.76, 0.16, 15.68]
+d = items([2, 4, 6], [3, 4, 3]); assert mean(d) == 4 and two(sd(d)) == 1.55; d = items(range(1, 6), [6, 3, 1, 3, 6]); assert sd(items(range(1, 6), [1, 3, 6, 3, 1])) == 1 and len(d) == 19 and two(sd(d)) == 1.69 and sd(items([2, 6], [5, 5])) == 2
+# --- 04-spread/05-effect-of-change
+V = [1, 2, 3, 4, 5]; assert two(sd([x + 10 for x in V])) == two(sd(V)) == 1.41 and [(a, k) for a in range(6) for k in (1, 2, 3) if mean([k * x + a for x in V]) == 10 and rng([k * x + a for x in V]) == 12] == [(1, 3)] and two(sd([3 * x + 1 for x in V])) == 4.24
+W = [16, 24]; assert mean(W) == 20 and [(mean(q), sd(q)) for q in ([x + 5 for x in W], [5 * x for x in W], [F(x, 2) for x in W])] == [(25, 4), (100, 20), (10, 2)] and F(1, 2) * 80 == 40
+W = [40, 60] * 5; assert sd(W) == 10 and [sd(W + [x]) < 10 for x in (52, 75, 0)] == [True, False, False]
+# --- 04-spread/06-combined
+f = [[1, 3, 6, 3, 1], [6, 1, 0, 1, 6], [0, 1, 2, 5, 6]]; g = [items(range(4, 9), k) for k in f]; assert [two(mean(k)) for k in g] == [6, 6, 7.14] and [two(sd(k)) for k in g[:2]] == [1, 1.89]
+assert F(35 - 30, 2) == F(5, 2) and two(F(35 - 27, 9)) == 0.89 and F(36 - 27, 9) == 1 and mean([5, 6, 7, 8, 9]) == 7 and two(sd([5, 6, 7, 8, 9]) ** 2) == 2 and two(sd([5, 6, 7, 8, 9])) == 1.41
+print('lesson 4 ok')
