@@ -99,3 +99,23 @@ assert [(b, h) for b in range(1, 5) for h in range(1, 5) if b*h == 4 and b == h]
 # 06
 C, B, A, D, E = P(0, 0), P(8, 0), P(0, 6), P(3, 0), P(4.8, 2.4); assert near(ang(D, E, B), 90) and near(d(D, E), 3) and near(d(B, E), 4) and near(d(A, B), 10) and near(area(A, B, C), 24) and near(area(B, D, E), 6) and near(area(A, C, D, E), 18) and near(area(A, D, E), 9)
 print('03-similarity ok')
+
+# ---------- 04-medians-and-heights
+def orth(A, B, C): u = lambda p, q: P(-(q - p)[1], (q - p)[0]); return meet(A, A + u(B, C), B, B + u(A, C))
+def cen(A, B, C): return meet(A, (B + C)/2, B, (A + C)/2)
+# 01
+A, B, C = P(2, 6), P(0, 0), P(12, 0); assert near(area(A, B, C), 36) and [t for t in range(1, 12) if near(area(A, B, P(t, 0)), 9)] == [3] and 11*2*2 == 44
+# 02: the marker reaches AG = 4 at one place only
+hit = [(a, h) for a in range(2, 9) for h in range(3, 8) if near(d(P(a, h), cen(P(a, h), P(0, 0), P(10, 0))), 4)]; assert hit == [(5, 6)]
+for a in range(2, 9):
+    for h in range(3, 8): g_ = d(P(a, h), cen(P(a, h), P(0, 0), P(10, 0))); assert near(g_, 4) or (g_ > 4) == (hypot(a - 5, h) > 6)
+assert 21*2/3 == 14 and 11/2 == 5.5 and 6*3 == 18 and 12/3 == 4 and 9*2/3 + 12*2/3 + 10 == 24 and 6**2 + 8**2 == 100 and 20/2 == 10
+# 03
+for b in range(50, 121, 10):
+    if b == 90: continue
+    A = polar(5, b); H = orth(A, P(0, 0), P(8, 0)); assert (H[1] > 0) == (b < 90) and -6.4 < H[1] < 6.4
+assert 180 - 50 - 75 == 55 and 28 + 62 == 90 and 180 - 20 - 35 == 125 and near(orth(P(4, 10), P(0, 0), P(9, 0))[1], 2)
+# 04
+G, H = cen(P(6, 9), P(0, 0), P(9, 0)), orth(P(6, 9), P(0, 0), P(9, 0)); assert near(d(G, P(5, 3)), 0) and near(d(H, P(6, 2)), 0) and (0 - 9)/(9 - 6) == -3
+H = orth(P(0, 10), P(-5, 0), P(6, 0)); assert near(H[1], 3) and near(area(P(0, 10), P(-5, 0), P(6, 0)), 55); assert sqrt(18**2 + 24**2)/2/3 == 5
+print('04-medians-and-heights ok')

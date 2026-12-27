@@ -143,4 +143,32 @@ A, C, B, D = P(0, 0), P(16, 0), P(16, 12), P(5, 0); E = ft(D, A, B); c.open('364
 A, B, C, D = P(2, 8), P(14, 8), P(12, 0), P(0, 0); E = B + (C - B)/3; F = meet(A, E, B, D); assert near(area(B, E, F), 4); c.open('365', 0, ordered((B, E, F), (D, A, F))); c.num('365', None, 20*d(B, F)/d(B, D), area(A, B, F), area(A, B, C, D))
 c.choice('q361', 0, [True, False, False]); A, B, C, D, Q = ct(4, 6, 10, 1); assert near(area(A, B, Q), 8); c.num('q362', area(C, D, Q)); A, B, D = P(0, 6), P(8, 0), P(6, 0); c.num('q363', d(D, meet(A, B, D, D + P(0, 1)))); c.num('q364', sqrt(3*12))
 
+# ---------- 04 medians and heights
+def cen(*q): return meet(q[0], (q[1] + q[2])/2, q[1], (q[0] + q[2])/2)
+def orth(A, B, C): u = lambda p, q: P(-(q - p)[1], (q - p)[0]); return meet(A, A + u(B, C), B, B + u(A, C))
+c.num('411', 34/2, area(P(5, 0), P(10, 0), P(2, 6)))
+A, B, C = P(3, 12), P(0, 0), P(8, 0); D, E = (B + C)/2, (A + C)/2; assert near(area(A, B, C), 48); c.num('412', area(A, D, E), area(A, B, D, E))
+A, B, C = P(2, 12), P(0, 0), P(10, 0); M = (B + C)/2; Q = A + (M - A)*3/5; c.open('413', 0, *[near(area(A, B, A + (M - A)*t), area(A, C, A + (M - A)*t)) for t in (.2, .6, .9)]); c.num('413', None, area(A, B, Q))
+A, B, C = P(4, 5.6), P(0, 0), P(15, 0); D = P(5, 0); assert near(area(A, B, C), 42); c.num('414', 15*(42/3)/42)
+c.choice('414', 1, [near(area(A, D, A + (C - A)*t), 14) and near(area(D, A + (C - A)*t, C), 14) for t in (1/2, 1/3, 2/3)]); c.num('414', None, None, area(A, B, D, (A + C)/2))
+c.num('q411', 26); c.choice('q412', 0, [False, True, False]); A, B, C = P(1, 8), P(0, 0), P(10, 0); M = (B + C)/2; c.num('q413', area(A, B, (A + M)/2)); c.num('q414', 35*2/5)
+A, B, C = P(3, sqrt(144 - 6.25)), P(0, 0), P(11, 0); D = (B + C)/2; G = cen(A, B, C); assert near(d(A, D), 12); c.num('421', d(A, G), d(G, D)); c.num('422', 3.5*3, 9/2)
+F = meet(C, G, A, B); assert near(d(A, F), d(F, B)); c.choice('423', 0, [False, near(d(A, F), d(F, B)), near(d(A, G), d(B, G))]); c.num('423', None, 14, 15*d(G, F)/d(C, F))
+A, B, C = P(3, 10.8), P(0, 0), P(10, 0); G = cen(A, B, C); D, E, F = (B + C)/2, (A + C)/2, (A + B)/2; assert near(area(A, B, C), 54); six = [area(A, G, E), area(E, G, C), area(C, G, D), area(D, G, B), area(B, G, F), area(F, G, A)]
+c.num('424', area(B, G, C), area(A, G, E)); c.choice('424', 2, [False, max(six) - min(six) < 1e-9, False])
+c.num('q421', 15); c.choice('q422', 0, [True, False, False]); c.num('q423', solve(x + 5 - 2*x)[0]); c.num('q424', 24)
+A, B, C = P(0, 0), P(6, 0), P(-2, 3.4); assert ang(B, A, C) > 90; c.choice('431', 0, [near(ang(B, E, C), 90) and abs((E[0]*C[1] - E[1]*C[0])) < 1e-9 for E in (C/2, C*(B @ C)/(C @ C), P(6, 2.6))])
+def place(a, b): A, B, C = by_angles(a, b); H = orth(A, B, C); m = max(a, b, 180 - a - b); return 'in' if m < 90 else 'v' if m == 90 else 'out'
+c.choice('432', 0, [place(30, 40) == k for k in ('in', 'v', 'out')]); c.choice('432', 1, [place(35, 55) == k for k in ('in', 'v', 'out')])
+B, C, A = by_angles(65, 60); H = orth(A, B, C); F = meet(C, H, A, B); c.open('433', 0, near(ang(C, F, B), 90, 1e-5)); c.num('433', None, ang(B, C, F), ang(A, H, B))
+B, C = P(0, 0), P(5, 0); A = polar(6, 120); c.num('434', A[1], area(A, B, C))
+A, B, C = P(3, 8), P(0, 0), P(7, 0); H = orth(A, B, C); c.num('435', (0 - 8)/(7 - 3), H[1]/H[0], H[1], (H[1] - 0)/(H[0] - 7) * 8/3)
+c.choice('q431', 0, [False, True, False]); c.choice('q432', 0, [place(25, 45) == k for k in ('in', 'side', 'out')]); c.num('q433', 20); c.num('q434', orth(P(0, 4), P(-2, 0), P(4, 0))[1])
+c.choice('441', 0, [False, True, False]); c.choice('441', 1, [True, False, False])
+C, A, B = P(0, 0), P(0, 9), P(12, 0); G = cen(A, B, C); c.num('442', d(C, G), area(A, G, C), G[0])
+A, B, C = P(2, 6), P(0, 0), P(10, 0); G = cen(A, B, C); E = (A + C)/2; c.num('443', E[1]/E[0], G[0], area(A, B, G))
+A, C, B, E = P(0, 0), P(14, 0), P(5, 12), P(5, 0); D = ft(A, B, C); H = orth(A, B, C); c.open('444', 0, ordered((A, H, E), (B, C, E))); c.num('444', None, d(H, E), d(A, H), d(A, D))
+A, B, C = P(3, 9), P(0, 0), P(12, 0); H, G = orth(A, B, C), cen(A, B, C); c.num('445', ang(A, C, B), H[1], d(H, G), area(B, G, C)); assert near(H[1], G[1])
+c.choice('q441', 0, [False, True, False]); c.num('q442', 8); c.num('q443', cen(P(1, 5), P(3, -2), P(5, 3))[1]); c.choice('q444', 0, [False, True, False])
+
 c.done()
