@@ -40,7 +40,7 @@ export default guided({
       done: r`בדיקה: $S(2)=48-16=32$, כמו בגרירה.`,
     },
     {
-      kind: 'input', title: 'הנגזרת מאשרת', text: r`$S'(t)=24-6t^2$. מצאו את $t$ שבתחום שבו היא מתאפסת.`, before: 't=', answer: { kind: 'number', value: 2, display: '2' },
+      kind: 'input', title: 'בודקים בעזרת הנגזרת', text: r`$S'(t)=24-6t^2$. מצאו את $t$ שבתחום שבו היא מתאפסת.`, before: 't=', answer: { kind: 'number', value: 2, display: '2' },
       wrong: [{ value: -2, say: r`$-2$ פותר את המשוואה, אבל $P$ בצד ימין: $t\gt0$.` }, { value: 4, say: r`$t^2=4$. הוציאו שורש.` }, { value: 12, say: r`$6t^2=24$. חלקו ב־$6$ ואז הוציאו שורש.` }],
       help: { nudge: r`$6t^2=24$.`, sub: { ask: r`כמה הוא $t^2$?`, options: [{ text: r`$4$`, ok: true, say: r`כן, ו־$t$ חיובי.` }, { text: r`$18$`, say: r`חלקו $24$ ב־$6$.` }] }, explain: r`$t^2=4$, ובתחום $t=2$.` },
       done: r`$S'(1)=18\gt0$ ו־$S'(3)=-30\lt0$: מקסימום.`,
