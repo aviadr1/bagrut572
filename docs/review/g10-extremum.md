@@ -19,13 +19,14 @@ Verdict: ready for students after the fixes below.
 3. `03-on-graphs/03`: "the height to a side on an axis is vertical" is true for one axis only. Exercise 66 uses the other.
 4. Exercise 15: a verb that could be read as "rescue" where "shade" was meant.
 5. Axis numbers in drawings of exercises: see `g10-geometry.md`, 14.
+6. `01-method/03-economics` repeated one structure in four questions. 15 is now 92: the best rent when it is known that at the best price 30 flats are let. 18 is now 93: 30 units shared between two machines with different costs, with a limit on one of them.
+7. Drawing of exercise 62: the letter $A$ is above the axis and the curve stops at the ends of the domain, so the number 10 is free.
 
 ## The weakest unit
 
-`01-method/03-economics`. The stories differ, but four of its six practice questions (14, 15, 17, 18) have the same structure: one quantity goes up in steps, the other goes down, and the product is a parabola. Only 16 is different.
+`01-method/03-economics`. Two of its six practice questions (14, 17) still share a structure: one quantity goes up in steps, the other goes down, and the product is a parabola. See 6.
 
 ## Not checked
 
 - Videos: only the texts beside them were read.
 - Whether each activity responds to touch. Another agent checks that.
-- Small and left as is: in the drawing of exercise 62 the letter $A$ sits close to the axis number 10 on a phone.

@@ -3,8 +3,8 @@ import { num, open, part, pick, r, unit } from './ex.ts';
 const L = 'g10-extremum/03-on-graphs/';
 
 /** Graphs with one shape on them. `at` = the named points. */
-const graph = (alt: string, x: Pt, y: Pt, curves: string[], polygon: Pt[] = [], at: [Pt, string, ('ne' | 'nw' | 'se' | 'sw')?][] = [], cut: [Pt, Pt][] = []): PlotFigure => ({
-  kind: 'plot', alt, x, y, curves: curves.map((f, i): Curve => ({ f, color: i ? 3 : 1 })), polygons: polygon.length ? [{ of: polygon, color: 2 }] : [], segments: cut.map(([from, to]) => ({ from, to, color: 2 })),
+const graph = (alt: string, x: Pt, y: Pt, curves: (string | Curve)[], polygon: Pt[] = [], at: [Pt, string, ('ne' | 'nw' | 'se' | 'sw')?][] = [], cut: [Pt, Pt][] = []): PlotFigure => ({
+  kind: 'plot', alt, x, y, curves: curves.map((f, i): Curve => ({ color: i ? 3 : 1, ...(typeof f === 'string' ? { f } : f) })), polygons: polygon.length ? [{ of: polygon, color: 2 }] : [], segments: cut.map(([from, to]) => ({ from, to, color: 2 })),
   points: at.map(([p, label, pos = 'ne']) => ({ at: p, label, pos, color: 4 })),
 });
 
@@ -59,7 +59,7 @@ export default [
   ...unit(L + '03-triangle', 61, 41, [
     [1, 'משולש אחד', { stem: r`$P$ על $f(x)=5x-x^2$. קודקודי המשולש: $O(0,0)$, $A(5,0)$ ו־$P$.` },
       part(r`מהו שטח המשולש כאשר $P$ נמצאת ב־$x=2$?`, num(15), [r`הבסיס $OA$, והגובה הוא $f(2)$.`], r`$f(2)=10-4=6$.`, r`$\frac{5\cdot6}2=15$.`)],
-    [2, 'בסיס קבוע', { stem: r`$P$ נעה על $f(x)=10x-x^2$, $0\lt x\lt10$. $O(0,0)$ ו־$A(10,0)$.`, figure: graph('פרבולה ומשולש OAP שבסיסו על ציר x', [-1.5, 11.5], [-4, 29], ['10*x-x^2'], [[0, 0], [10, 0], [3, 21]], [[[0, 0], 'O', 'sw'], [[10, 0], 'A', 'se'], [[3, 21], 'P', 'nw']]) },
+    [2, 'בסיס קבוע', { stem: r`$P$ נעה על $f(x)=10x-x^2$, $0\lt x\lt10$. $O(0,0)$ ו־$A(10,0)$.`, figure: graph('פרבולה ומשולש OAP שבסיסו על ציר x', [-1.5, 11.5], [-4, 29], [{ f: '10*x-x^2', from: 0, to: 10 }], [[0, 0], [10, 0], [3, 21]], [[[0, 0], 'O', 'sw'], [[10, 0], 'A', 'ne'], [[3, 21], 'P', 'nw']]) },
       part(r`מהו השטח הגדול ביותר של המשולש $OAP$?`, num(125), ['הבסיס לא משתנה. מתי הגובה גדול ביותר?'], r`$S(t)=\frac{10f(t)}2=5f(t)$, ולכן מחפשים את המקסימום של $f$.`, r`$f'(t)=10-2t$ מתאפסת ב־$t=5$, מקסימום, ו־$f(5)=25$.`, r`$5\cdot25=125$.`)],
     [3, 'בסיס שזז', { stem: r`$P$ על $f(x)=12x-x^2$, $0\lt x\lt12$. $B$ היא הנקודה על ציר $x$ שמתחת ל־$P$.`, figure: graph('פרבולה ומשולש ישר זווית OBP', [-1.5, 13.5], [-6, 41], ['12*x-x^2'], [[0, 0], [4, 0], [4, 32]], [[[0, 0], 'O', 'sw'], [[4, 0], 'B', 'se'], [[4, 32], 'P', 'nw']]) },
       part(r`באיזה $t$ שטח המשולש $OBP$ גדול ביותר?`, num(8), [r`הבסיס $t$, הגובה $12t-t^2$.`], r`$S(t)=\frac{12t^2-t^3}2$.`, r`$S'(t)=\frac{24t-3t^2}2$, כלומר $\frac{3t(8-t)}2$. בתחום רק $t=8$, מחיובית לשלילית.`, r`זה מימין לפסגת הפרבולה, ב־$6$, כי גם הבסיס גדל.`),
