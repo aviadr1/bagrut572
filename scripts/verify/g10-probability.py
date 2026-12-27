@@ -134,5 +134,47 @@ c.ok('camera', (F('0.12') + F('0.33'), F('0.28') + F('0.27'), F('0.12') + F('0.2
 c.ok('sport', 27 // 9 * 3 + 9 == 18); c.ok('2x3', 3 * F('0.1') + F('0.7') == 1); c.ok('choir', F(15, 25) == F('0.6') and F(15, 20) == F('0.75') and F(15, 40) == F('0.375')); c.ok('sim', (F(6, 18), F(6, 9)) == (F(1, 3), F(2, 3)))
 t = two('0.6', '0.45', '0.2'); c.ok('club', total(t, B) == F('0.35') and given(t, A, B) == F(27, 35) and total(t, lambda w: A(w) or B(w)) == F('0.68')); c.ok('veteran', share('0.3', '0.55', '0.4') == F('0.6')); c.ok('treatments', F(64, 80) == F('0.8') and F(148 - 64, 120) == F('0.7'))
 
+# ---------- 03-conditional ----------
+def ven(ab, a, b, whole=1):
+    """Table of two events from P(A and B), P(A), P(B)."""
+    ab, a, b, w = F(ab), F(a), F(b), F(whole); t = {('A', 'B'): ab, ('A', 'N'): a - ab, ('O', 'B'): b - ab, ('O', 'N'): w - a - b + ab}
+    assert min(t.values()) >= 0; return t
+nA, nB = (lambda w: not A(w)), (lambda w: not B(w)); both = lambda w: A(w) and B(w); either = lambda w: A(w) or B(w); one_of = lambda w: A(w) != B(w)
+def free(t): return total(t, both) * sum(t.values()) == total(t, A) * total(t, B)
+six = range(1, 7); two_dice = [(i, j) for i in six for j in six]
+def inside(space, group, ok): g = [x for x in space if group(x)]; return F(sum(map(bool, map(ok, g))), len(g))
+def events(space, a, b): return ven(P(space, lambda x: a(x) and b(x)), P(space, a), P(space, b))
+t = ven('0.12', '0.6', '0.4'); c.num(300, given(t, A, B), given(t, B, A))
+t = ven(F('0.45') * F('0.6'), '0.5', '0.45'); c.num(301, total(t, both), F('0.45') - total(t, both)); x = F('0.21') / F('0.35'); c.num(302, x, (x - F('0.21')) / x)
+t = ven(F('0.5') + F('0.4') - F('0.7'), '0.5', '0.4'); c.ok('303', total(t, either) == F('0.7')); c.num(303, given(t, A, B), given(t, nA, nB))
+c.num(304, inside(two_dice, lambda w: w[0] >= 4, lambda w: sum(w) == 8), inside(two_dice, lambda w: sum(w) == 8, lambda w: w[0] >= 4))
+t = two('0.4', '0.5', '0.25'); c.num(305, total(t, B), given(t, A, B)); c.num(306, F('0.1') / F('0.25')); c.choice(307, 0, [False, False, False, True])
+t = ven('0.2', '0.6', '0.2'); c.choice(308, 0, [total(t, A) == 1, given(t, A, B) == 1, given(t, B, A) == 1, total(t, both) == 0]); c.num(309, inside(range(1, 21), lambda n: n % 2 == 0, lambda n: n % 3 == 0))
+c.choice(310, 0, [True, False, False, False]); c.choice(310, 1, [False, True, False, False]); t = ven('0.12', '0.3', '0.5'); c.num(311, given(t, A, B), given(t, B, A))
+c.num(312, F('0.2') * F('0.6') / F('0.3')); c.num(313, F(40 - 32, 100)); c.choice(313, 1, [F(32, 400) > F(8, 100), F(32, 400) < F(8, 100), F(32, 400) == F(8, 100), False])
+t = ven('0.15', '0.6', '0.2'); c.ok('314', given(t, A, B) == 3 * given(t, B, A) and given(t, B, A) == F('0.25')); c.num(314, total(t, A) / total(t, B), given(t, A, B))
+t = ven(F('0.6') * F('0.8'), '0.7', '0.6'); c.num(315, given(t, B, A), given(t, B, nA), given(t, A, nB)); c.choice(316, 0, [False, True, False, False]); c.num(317, given(ven('0.06', '0.3', '0.1'), B, A))
+t = ven('0.1', '0.3', '0.3'); c.choice(318, 0, [free(t), t[('A', 'N')] == 0, total(t, both) == F('0.5'), total(t, A) == total(t, B)]); c.num(319, F('0.4') * F('0.5') / F('0.25'))
+t = ven('0.14', '0.4', '0.35'); c.choice(320, 0, [free(t), not free(t)]); c.num(320, None, total(t, either))
+t = events(six, lambda n: n % 2 == 0, lambda n: n >= 4); c.num(321, given(t, A, B)); c.choice(321, 1, [free(t), not free(t)])
+t = {('A', 'B'): F(24), ('A', 'N'): F(16), ('O', 'B'): F(36), ('O', 'N'): F(24)}; c.num(322, given(t, A, B)); c.choice(322, 1, [free(t), not free(t)])
+t = ven(0, '0.3', '0.5'); c.num(323, given(t, A, B), None, F('0.3') + F('0.5') - F('0.15')); c.choice(323, 1, [free(t), not free(t), False])
+t = events(range(1, 13), lambda n: n % 3 == 0, lambda n: n <= 6); c.num(324, given(t, A, B), given(t, B, A)); c.open(324, 2, free(t), given(t, A, B) == total(t, A), given(t, B, A) == total(t, B))
+x = (F('0.72') - F('0.3')) / (1 - F('0.3')); t = ven(F('0.3') * x, '0.3', x); c.ok('325', total(t, either) == F('0.72')); c.num(325, x, total(t, one_of), t[('O', 'B')] / total(t, one_of))
+c.num(326, F('0.5') * F('0.2')); cards = [(i, j) for i in range(4) for j in range(4) if i != j]; coin = [(i, j) for i in 'HT' for j in 'HT']
+c.choice(327, 0, [free(events(six, lambda n: n == 1, lambda n: n == 2)), free(events(six, lambda n: n == 6, lambda n: n % 2 == 0)), free(events(coin, lambda w: w[0] == 'H', lambda w: w[1] == 'H')), free(events(cards, lambda w: w[0] < 2, lambda w: w[1] < 2))])
+c.num(328, F('0.5') * F('0.6')); t = ven('0.32', '0.5', '0.6'); c.choice(329, 0, [free(t), not free(t), False, total(t, both) == 0])
+c.choice(330, 0, [False, False, False, True]); c.num(330, None, P([(i, j) for i in six for j in 'HT'], lambda w: w == (6, 'H')))
+t = [(p, 120 - p, 50 - p, 30 + p) for p in range(51) if p * 200 == 120 * 50]; c.ok('331', len(t) == 1 and sum(t[0]) == 200); c.num(331, t[0][0], t[0][3])
+x = F(3, 10); c.ok('332', 2 * x * x == F('0.18')); c.num(332, x, (1 - x) * (1 - 2 * x)); c.choice(333, 0, [False, True, False, False]); t = ven(F('0.3') * F('0.6'), '0.3', '0.3'); c.num(333, None, total(t, both), total(t, either))
+c.num(334, F(12, 30) * 20, F(8, 20), F(18, 18 + 9)); g = {6: 4, 7: 6, 8: 8, 9: 5, 10: 2}; c.ok('335', sum(g.values()) == 25); c.num(335, F(sum(k * v for k, v in g.items()), 25), F(g[10], g[8] + g[9] + g[10])); c.choice(335, 2, [F(15, 25) == F(6, 10), F(15, 25) != F(6, 10)]); c.choice(335, 3, [False, F(16, 26) != F(6, 10), False, False])
+c.num(336, F('0.9') * F('0.2') + F('0.1') * F('0.8')); t = ven(F('0.4') + F('0.5') - F('0.7'), '0.4', '0.5'); c.choice(337, 0, [free(t), not free(t), total(t, both) == 0, False]); c.num(338, F('0.3') / F('0.75')); c.num(339, F(24 * 15, 60))
+# numbers in the text
+c.ok('opening', inside(six, lambda n: n % 2 == 0, lambda n: n == 6) == F(1, 3) and inside(six, lambda n: n < 5, lambda n: n == 6) == 0)
+c.ok('bakery', F('0.1') / F('0.4') == F(1, 4)); t = ven('0.15', '0.45', '0.3'); c.ok('from union', total(t, either) == F('0.6') and given(t, A, B) == F(1, 2)); c.ok('a one', inside(two_dice, lambda w: sum(w) <= 5, lambda w: 1 in w) == F(7, 10))
+c.ok('tall', F(18, 20) == F('0.9') and F(18, 1000) == F('0.018') and F(18, 20) / F(18, 1000) == 50); c.ok('near home', abs(F(70, 80000) - F('0.0009')) < F('0.00005') and F(30, 20000) == F('0.0015')); c.ok('turn', F('0.2') * F('0.9') / F('0.5') == F('0.36') and F('0.9') / F('0.36') == F('2.5'))
+even = lambda n: n % 2 == 0; c.ok('die', free(events(six, even, lambda n: n <= 4)) and not free(events(six, even, lambda n: n <= 3))); c.ok('arabic', F(20, 50) == F(80, 200) and F(24, 50) == F('0.48')); c.ok('lens task', 6 * 10 == 12 * 5)
+t = ven('0.28', '0.7', '0.4'); c.ok('table', list(t.values()) == [F('0.28'), F('0.42'), F('0.12'), F('0.18')] and free(t)); c.ok('x', F('0.4') + F('0.5') - F('0.2') == F('0.7')); c.ok('theatre', F(6, 24) == F(3, 12) == F(9, 36) and F(3, 10) != F(6, 24))
+
 #NEXT
 c.done()
