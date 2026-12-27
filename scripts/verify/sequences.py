@@ -275,4 +275,10 @@ A["353/0"] = k; A["353/1"] = sum(v**3 for v in cubes); A["353/2"] = sum(4 * v * 
 A["354/0"] = k < 0; A["354/1"], A["354/2"] = k, a1; t = geo(float(a1), float(k), 300); assert close(sum(t), 8) and close(sum(map(abs, t)), 24)
 A["354/3"] = sum(t[2 * i] * t[2 * i + 1] for i in range(140)); [A["354/4"]] = [n for n in range(1, 40) if close(sum(map(abs, t[n - 1 :])), 3 / 32)]
 
+# the lesson openings: guitar frets, the money game, the yearly prize, the lake
+fret = geo(65, 17 / 18, 13); E["open 01"] = [round(v, 1) for v in fret[:4]] == [65, 61.4, 58, 54.8] and round(fret[12], 1) == 32.7 and round(fret[11] - fret[12], 1) == 1.9 and [round(v, 2) for v in (62.29 / 65, 32.5 / 35.21)] == [.96, .92]
+game = geo(1, 6, 10); E["open 02"] = sum(game[:5]) == 1555 and sum(game[:4]) == 259 and round(1296 / 1555, 2) == .83 and sum(game) > 12e6
+prize = [10000 / 1.05**n for n in range(1, 3000)]; E["open 03"] = [round(prize[i]) for i in (0, 1, 49, 99)] == [9524, 9070, 872, 76] and [round(sum(prize[:n])) for n in (10, 50, 100)] == [77217, 182559, 198479] and close(sum(prize), 200000)
+lake = rec(1000, lambda v: 1.2 * v - 250, 10); E["open 04"] = [round(v) for v in lake[:9]] == [1000, 950, 890, 818, 732, 628, 504, 354, 175] and lake[9] < 0 and all(close(1250 - v, 250 * 1.2**k) for k, v in enumerate(lake))
+
 run("sequences", A, E)
