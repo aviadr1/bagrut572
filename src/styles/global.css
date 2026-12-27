@@ -61,6 +61,8 @@
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
+/* The browser keeps its place by holding on to something on the screen. A shape in a drawing moves, and the page would scroll after it. */
+svg { overflow-anchor: none; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; scrollbar-gutter: stable; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
