@@ -3,7 +3,7 @@ import type { FormulaGroup } from '../../formulas';
 const R = String.raw, L = 'g10-functions';
 const formulas: FormulaGroup[] = [
   { id: 'g10-functions', title: 'פונקציות: ישר, פרבולה וסימטריה', topic: 'g10-functions', items: [
-    { title: 'שיפוע של ישר דרך שתי נקודות', tex: R`m=\frac{y_2-y_1}{x_2-x_1}`, link: `${L}/02-linear-and-quadratic/01-linear`, note: R`בנוסחה $f(x)=mx+b$ המספר $b$ הוא הגובה על ציר $y$.`, keys: 'קו ישר קצב' },
+    { title: 'שיפוע של ישר דרך שתי נקודות', tex: R`m=\frac{y_2-y_1}{x_2-x_1}`, official: true, link: `${L}/02-linear-and-quadratic/01-linear`, note: R`בנוסחה $f(x)=mx+b$ המספר $b$ הוא הגובה על ציר $y$.`, keys: 'קו ישר קצב' },
     { title: 'קודקוד של פרבולה', tex: R`x=-\frac{b}{2a}`, link: `${L}/02-linear-and-quadratic/02-vertex`, note: 'את הגובה מוצאים בהצבה. זה גם ציר הסימטריה, באמצע בין שתי נקודות האפס.', keys: 'מינימום מקסימום ציר סימטריה' },
     { title: 'בדיקת פונקציה זוגית', tex: R`f(-x)=f(x)`, link: `${L}/03-powers-and-parity/03-parity`, note: R`לכל $x$ בתחום. הגרף סימטרי ביחס לציר $y$.`, keys: 'סימטריה זוגיות' },
     { title: 'בדיקת פונקציה אי־זוגית', tex: R`f(-x)=-f(x)`, link: `${L}/03-powers-and-parity/03-parity`, note: 'לכל מספר בתחום. הגרף נשאר אותו דבר אחרי חצי סיבוב סביב הראשית.', keys: 'סימטריה זוגיות' },

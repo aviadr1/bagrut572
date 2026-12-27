@@ -103,14 +103,14 @@ c.choice("q122", 0, [9 < 7, 7 < 7, 4 < 7, False]); c.choice("q123", 0, [False, F
 turns = [t for t in grid(-3.9, 5.9) if (up(G3)(t - .02) and down(G3)(t + .02)) or (down(G3)(t - .02) and up(G3)(t + .02))]
 c.num("q124", len(turns)); c.ok("q124", turns == [-1, 2])
 opts = [lambda t: .5 * (t - 2) ** 2, lambda t: 2 - .5 * (t - 4) ** 2, lambda t: 1 + .5 * (t - 4) ** 2, lambda t: .5 * (t - 4) ** 2 - 2]
-c.choice(131, 0, [all(f(t) > 0 for t in grid(-1, 1.95)) and abs(f(2)) < 1e-9 and all(down(f)(t) for t in grid(-1, 3.95)) and all(up(f)(t) for t in grid(4.05, 8)) for f in opts])
+c.choice(131, 0, [all((f(t) > 0) == (t < 2 or t > 6) for t in grid(-1, 7.95) if min(abs(t - 2), abs(t - 6)) > 1e-6) and abs(f(2)) < 1e-9 and all(down(f)(t) for t in grid(-1, 3.95)) and all(up(f)(t) for t in grid(4.05, 8)) for f in opts])
 A = wave([(-3, -64 / 9), (2, 4), (6, -28 / 9)])
 c.open(132, 0, abs(A(-1)) < 1e-9, abs(A(5)) < 1e-9, A(2) == 4, A(-3) < 0, A(6) < 0)
 def flips(v): return sum(a * b < 0 for a, b in zip(v, v[1:]))
 c.num(133, flips([2, -1, 3, 5]))
 c.open(134, 0, crossings(wave([(0, 2), (3, -1), (6, 2)]), 0, 0, 6) == 2, crossings(wave([(0, 2), (3, 1), (6, 2)]), 0, 0, 6) == 0)
 c.num(135, 0, None, None, 2)
-c.choice(135, 1, [False, False, False, not (-1 < 7 < 5)]); c.choice(135, 2, [k < 0 for k in (0, -3, 6, .5)])
+c.choice(135, 1, [not (-1 < 2 < 5), False, not (-1 < 7 < 5)]); c.choice(135, 2, [k < 0 for k in (0, -3, 6, .5)])
 c.choice(136, 0, same(lambda t: G2(t) > 1e-9 and up(G2)(t), [lambda t: 0 < t < 2, lambda t: -2 < t < 2, lambda t: 0 < t < 4, lambda t: -5 < t < -4], -4.95, 4.95))
 c.num(136, None, crossings(G2, 2, -5, 5), min(G2(t) for t in grid(-5, 5))); c.open(136, 3, -G2(-2) == 2, -G2(2) == -2)
 c.choice("q131", 0, [False, not 6 > 6, False, False]); c.choice("q132", 0, [True, False, False, False]); c.choice("q133", 0, [False, False, False, True]); c.num("q134", flips([-2, 4, -1, -5]))
