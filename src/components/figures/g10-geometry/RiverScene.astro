@@ -1,13 +1,14 @@
 ---
 /** The river of the midsegment lesson: one place, and each step adds to it. 3 px to a metre.
     B is 60 m from the water and 100 m from the tree C, so the river is 40 m wide. M is halfway from B to A. */
-interface Props { step: 'scene' | 'rope' | 'poles' | 'sight'; caption?: string }
+interface Props { step: 'scene' | 'rope' | 'tree' | 'poles' | 'sight'; caption?: string }
 const { step, caption } = Astro.props;
 const A = [290, 368], B = [110, 368], C = [110, 68], M = [200, 368], N = [200, 218];
-const poles = step === 'poles' || step === 'sight', near = !poles;
+const poles = step === 'poles' || step === 'sight', near = step === 'scene' || step === 'rope';
 const alt = {
   scene: 'נהר רחב. על הגדה הרחוקה עץ וחיילי אויב, ועל הגדה הקרובה חיילים רומאים. חץ עם סימן שאלה לרוחב הנהר',
   rope: 'אותו נהר. חייל שוחה עם חבל, ומהגדה הרחוקה עפים אליו חצים',
+  tree: 'אותו נהר מלמעלה. מוט B מול העץ C, 60 מטרים מהמים. קו מקווקו מ־B עד העץ עם סימן שאלה',
   poles: 'אותו נהר מלמעלה. מוט B מול העץ, 60 מטרים מהמים. מ־B הולכים בזווית ישרה 30 מטרים עד M ועוד 30 עד A',
   sight: 'אותו נהר. מ־M הולכים בזווית ישרה אל הנהר 50 מטרים עד N. הנקודות A, N והעץ C על קו ישר אחד',
 }[step];
@@ -26,6 +27,10 @@ const enemies = [205, 240, 275, 310], ours = [175, 210, 245];
     {step === 'rope' && <g>
       <path class="rope" d="M156 226Q150 172 186 141" /><circle class="skin" cx="194" cy="134" r="6" /><path class="limb" d="M187 142q-10 4 -16 0M200 136l12 -7" />
       {[[240, 78, 206, 112], [262, 84, 222, 122], [290, 80, 236, 134]].map(([a, b, c, d]) => <g><path class="arrow" d={`M${a} ${b}L${c} ${d}`} /><circle class="head" cx={c} cy={d} r="3" /></g>)}
+    </g>}
+    {step === 'tree' && <g>
+      <path class="far" d={`M${B} L${C}`} /><circle class="pole" cx={B[0]} cy={B[1]} r="6" /><circle class="pole c" cx={C[0]} cy={C[1]} r="5" />
+      <text x="88" y="284">60</text><text x="128" y="136" class="big">?</text><text x="92" y="373" class="pt">B</text><text x="92" y="64" class="pt">C</text>
     </g>}
     {poles && <g>
       <path class="walk" d={`M${B} L${A}`} /><path class="far" d={`M${B} L${C}`} />

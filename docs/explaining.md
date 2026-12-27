@@ -29,6 +29,8 @@ This comes before every other rule of style here. The user's words: explain thin
 4. **Then the mathematical way**, much easier to carry out. **Mathematics was invented to solve problems in the real world**, so look first for the real problem behind the idea (history only from a source you opened, a legend marked as a legend). Say how each step is really done: not "put the sticks in a line" but how one knows that they are in a line.
 5. **Draw each solution on the same drawing**, the impractical one too, so that the reader sees the same place each time and only the new thing changes.
 
+**The idea before the steps.** Before a method with several steps, say in two or three sentences what we are going to do and why it will answer the question. Then one step at a time: short heading, what to do, a drawing with only what this step adds. The model once said "choose a tree on the other bank and stay on our side", and the user asked what on earth that means: nobody had said what the tree is for.
+
 Letters for points come when they are needed, in the solution. When a topic has no impractical way, do not invent one; 1, 2 and 5 hold always. The same goes for a unit and for an exercise with a story: first who and where, then the question.
 
 **The model:** `src/content/lessons/g10-geometry/02-midsegment.mdx` with `RiverScene.astro`, one scene with a `step`.
