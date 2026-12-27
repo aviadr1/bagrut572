@@ -1,0 +1,28 @@
+---
+/** The lake: how much the level changed in every month (cm), and the level that follows from it. */
+import SceneBox from '../scene/SceneBox.astro';
+interface Props { step: 'scene' | 'rate' | 'level'; caption?: string }
+const { step, caption } = Astro.props;
+const change = [10, 40, 60, 40, 10, -20, -40], names = ['דצמ׳', 'ינו׳', 'פבר׳', 'מרץ', 'אפר׳', 'מאי', 'יוני'];
+const level = change.reduce((a, c) => [...a, a[a.length - 1] + c], [0]);
+const X = (k: number) => 24 + 49 * k, zero = 96, base = 158;
+const alt = {
+  scene: 'אגם ובו עמוד מדידה. על העמוד שנתות, והמים מגיעים בערך לאמצע',
+  rate: 'עמודות של השינוי במפלס בכל חודש, בסנטימטרים: דצמבר 10, ינואר 40, פברואר 60, מרץ 40, אפריל 10, מאי מינוס 20, יוני מינוס 40',
+  level: 'קו של גובה המים ביחס לתחילת דצמבר, בסוף כל חודש: 10, 50, 110, 150, 160, 140, 100. הנקודה הגבוהה ביותר בסוף אפריל',
+}[step];
+---
+<SceneBox box={step === 'scene' ? '0 12 400 118' : step === 'rate' ? '0 6 400 176' : '0 10 400 176'} alt={alt} caption={caption}>
+  {step === 'scene' && <g>
+    <path style="fill:color-mix(in srgb, var(--accent-3) 35%, var(--bg))" d="M20 66H380V130H20Z" /><path class="l3" d="M20 66q15 -5 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" />
+    <path class="wood" d="M0 48L58 58Q92 104 150 116T300 112Q340 96 352 54L400 44V130H0Z" />
+    <rect class="pg" x="206" y="20" width="16" height="92" />{[30, 42, 54, 66, 78, 90, 102].map((y) => <path class="ln" d={`M206 ${y}h${y % 24 === 6 ? 11 : 7}`} />)}
+    <text x="272" y="42" class="he">עמוד מדידה</text>
+  </g>}
+  {step === 'rate' && <g>{change.map((c, k) => <g><rect class={c > 0 ? 'c3' : 'c5'} x={X(k) + 6} y={c > 0 ? zero - c : zero} width="38" height={Math.abs(c)} /><text x={X(k) + 25} y={c > 0 ? zero - c - 6 : zero - c + 16}>{c > 0 ? c : `−${-c}`}</text><text x={X(k) + 25} y="172" class="he" style="font-size:14.5px">{names[k]}</text></g>)}<path class="ln" d={`M20 ${zero}H390`} /></g>}
+  {step === 'level' && <g>
+    <path class="a3" d={`M${X(0)} ${base}L${level.map((v, k) => `${X(k)} ${base - v * 0.75}`).join('L')}L${X(7)} ${base}Z`} /><path class="l3" d={`M${level.map((v, k) => `${X(k)} ${base - v * 0.75}`).join('L')}`} /><path class="ln" d={`M20 ${base}H390`} />
+    {level.map((v, k) => <g><circle class={k === 5 ? 'c2' : 'c3'} cx={X(k)} cy={base - v * 0.75} r={k === 5 ? 6 : 4} />{k > 0 && <text x={X(k) - (k < 5 ? 12 : k > 5 ? -12 : 0)} y={base - v * 0.75 - 9}>{v}</text>}</g>)}
+    {names.map((n, k) => <text x={X(k) + 25} y="178" class="he" style="font-size:14.5px">{n}</text>)}
+  </g>}
+</SceneBox>
