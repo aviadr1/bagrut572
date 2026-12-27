@@ -1,0 +1,34 @@
+---
+/** A crane boom near a power line. Metres. Boom: (0,0,2)+t(2,3,4), t from 0 to 4. Wire: (s,14,9). The closest points are t=2.8 and s=5.6, 7 m apart. */
+import SceneBox from '../scene/SceneBox.astro';
+import { arrow } from '../scene/kit';
+interface Props { step: 'scene' | 'tape' | 'points' | 'normal' | 'gap'; caption?: string }
+const { step, caption } = Astro.props;
+const p = (x: number, y: number, z: number): [number, number] => [+(60 + 14 * y + 6 * x).toFixed(1), +(262 - 11 * z - 4 * x).toFixed(1)];
+const line = (a: number[], b: number[]) => `M${p(...a as [number, number, number]).join(' ')}L${p(...b as [number, number, number]).join(' ')}`;
+const base = p(0, 0, 2), tip = p(8, 12, 18), near = p(5.6, 8.4, 13.2), wire = p(5.6, 14, 9), far = p(10, 14, 9), w0 = p(0, 14, 9);
+const alt = {
+  scene: 'מנוף עם זרוע ארוכה, ולידו כבל חשמל בין שני עמודים',
+  tape: 'אותו מנוף. קו מקווקו של סרט מדידה בין הזרוע לכבל, ולידו ברק',
+  points: 'אותו מנוף. שתי נקודות מסומנות על הזרוע ושתיים על הכבל',
+  normal: 'אותו מנוף. קטע אלכסוני כלשהו מהזרוע אל הכבל, ולידו חץ שמאונך לשניהם',
+  gap: 'אותו מנוף. הקטע הקצר ביותר בין הזרוע לכבל, 7 מטר, מאונך לשניהם',
+}[step];
+---
+<SceneBox box="0 14 400 270" alt={alt} caption={caption}>
+  <path class="grass" d="M0 196H400V284H0Z" />
+  {[-5, 14].map((x) => <g><path class="post" d={line([x, 14, 0], [x, 14, 9.6])} /><path class="post" d={`M${p(x, 14, 9)[0] - 12} ${p(x, 14, 9)[1]}h24`} /></g>)}
+  <path class="l2" d={line([-5, 14, 9], [14, 14, 9])} />
+  <path class="c5" d="M22 246H92V262H22Z" /><path class="pg" d="M24 246V230H44V246Z" /><circle class="dot" cx="36" cy="265" r="7" /><circle class="dot" cx="78" cy="265" r="7" />
+  <path class="boom" d={line([0, 0, 2], [8, 12, 18])} /><path class="ln" d={`M${tip}v46`} />
+  {step === 'scene' && <g><text class="he" x="148" y="110">הזרוע</text><text class="he" x="262" y="142">הכבל</text></g>}
+  {step === 'tape' && <g><path class="ln dash" d={`M${near}L${wire}`} /><path class="bolt" d="M262 92l12 14h-9l10 20 -22 -22h9l-8 -12Z" /></g>}
+  {(step === 'points' || step === 'normal') && <g>{[base, tip].map(([x, y]) => <circle class="c1" cx={x} cy={y} r="6" />)}{[w0, far].map(([x, y]) => <circle class="c2" cx={x} cy={y} r="6" />)}</g>}
+  {step === 'normal' && <g><path class="l3 dash" d={`M${base}L${w0}`} /><path class="l4" d={arrow(near[0], near[1], near[0] + 56, near[1] + 33, 10)} /></g>}
+  {step === 'gap' && <g><path class="l4" d={`M${near}L${wire}`} /><circle class="c1" cx={near[0]} cy={near[1]} r="5" /><circle class="c2" cx={wire[0]} cy={wire[1]} r="5" /><text class="t4" x="262" y="100">7</text></g>}
+</SceneBox>
+<style>
+  .post { fill: none; stroke: color-mix(in srgb, var(--accent-2) 55%, var(--plot-label)); stroke-width: 5; }
+  .boom { fill: none; stroke: var(--plot-1); stroke-width: 6; stroke-linecap: round; }
+  .bolt { fill: var(--bad); }
+</style>
