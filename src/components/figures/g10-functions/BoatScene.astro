@@ -1,13 +1,14 @@
 ---
 /** Parity: a wooden boat seen from the front, a rib of the shape y = x^2. 90 px to a metre. */
 import Scene from '../g10-algebra/Scene.astro'; import Person from '../g10-algebra/Person.astro';
-interface Props { step: 'scene' | 'eye' | 'board'; caption?: string }
+interface Props { step: 'scene' | 'eye' | 'half' | 'board'; caption?: string }
 const { step, caption } = Astro.props;
 const rib = (from: number, to: number, k = 1) => [...Array(29).keys()].map((i) => { const x = from + ((to - from) * i) / 28; return `${(180 + 90 * x).toFixed(1)} ${(176 - 90 * k * x * x).toFixed(1)}`; }).join('L');
 const top = 1.22;
 const alt = {
   scene: 'שלד של סירת עץ מלפנים, על מעמד. קו מקווקו באמצע. לידו בונה סירות',
   eye: 'סירה במים, נוטה על הצד. הצד הימני שלה רחב מהצד השמאלי',
+  half: 'אותו שלד. לוח דק בצורת חצי צלע מונח בצד ימין של קו האמצע',
   board: 'אותו שלד. לוח דק בצורת חצי צלע בצד ימין, ואותו לוח הפוך בצד שמאל. בגובה 1 שני הצדדים במרחק 1 מהאמצע',
 }[step];
 ---
@@ -15,6 +16,7 @@ const alt = {
   {step !== 'eye' && <g><line x1="0" x2="360" y1="198" y2="198" /><path class="wall" d="M156 198l10 -20h28l10 20z" /><line class="ask" x1="180" x2="180" y1="34" y2="176" /></g>}
   {step === 'scene' && <g><path class="l2" d={`M${rib(-top, top)}`} /><path class="l2 faint" d={`M${rib(-top * 0.8, top * 0.8, 1.3)}`} /><Person x={326} y={198} c={3} arms="out" /><text class="he halo" x="222" y="78">קו האמצע</text></g>}
   {step === 'eye' && <g><g transform="rotate(13 180 150)"><path class="wall" d={`M${rib(-1.0, 0, 1.34)}L${rib(0, 1.34, 0.746)}z`} /><path class="l2" d={`M${rib(-1.0, 0, 1.34)}L${rib(0, 1.34, 0.746)}`} /><line class="ask" x1="180" x2="180" y1="44" y2="176" /></g><path class="water" d="M0 142h360v70h-360z" /><text class="he halo" x="54" y="80">צר</text><text class="he halo" x="332" y="66">רחב</text></g>}
+  {step === 'half' && <g><path class="f2 soft" d={`M${rib(0, top)}L180 42z`} /><path class="l2" d={`M${rib(0, top)}`} /><text class="he halo" x="322" y="150">הלוח</text></g>}
   {step === 'board' && <g>
     <path class="f2 soft" d={`M${rib(0, top)}L180 42z`} /><path class="f3 soft" stroke-dasharray="6 5" d={`M${rib(-top, 0)}L180 42z`} /><path class="l2" d={`M${rib(0, top)}`} />
     <path d="M180 86H270M90 86H180" /><circle class="solid" cx="270" cy="86" r="4" /><circle class="solid" cx="90" cy="86" r="4" /><text class="halo" x="222" y="80">1</text><text class="halo" x="138" y="80">1</text>

@@ -2,7 +2,7 @@
 /** Transformations: one night, two flats. Yours has a thermometer that shows 2 too many, the neighbour's clock is 2 hours fast.
     The graph is drawn in the sky: 24 px to an hour, 12 px to a degree. */
 import Scene from '../g10-algebra/Scene.astro';
-interface Props { step: 'scene' | 'again' | 'check' | 'move'; caption?: string }
+interface Props { step: 'scene' | 'again' | 'glass' | 'clock' | 'move'; caption?: string }
 const { step, caption } = Astro.props;
 const T = [[0, 12], [2, 9], [4, 7], [6, 8], [8, 13]];
 const X = (h: number) => 66 + 27 * h, Y = (t: number) => 176 + 6 * 11 - 11 * t;
@@ -11,7 +11,8 @@ const top = step === 'move' ? 0 : 112;
 const alt = {
   scene: 'לילה. שני בתים בחצר אחת: בבית שלכם מדחום על הקיר, ובבית של השכנה שעון על הקיר',
   again: 'אותם בתים ביום, עם שמש בשמיים. הלילה נגמר',
-  check: 'אותם בתים. ליד הבית שלכם כוס עם קרח, והמדחום בתוכה מראה 2. ליד הבית של השכנה טלפון שמראה 10:00, והשעון שלה מראה 12:00',
+  glass: 'אותם בתים. מעל הבית שלכם כוס עם קרח, והמדחום בתוכה מראה 2 במקום 0',
+  clock: 'אותם בתים. מעל הבית של השכנה טלפון שמראה 10:00, והשעון שלה מראה 12:00',
   move: 'אותם בתים, ובשמיים שלושה גרפים באותה צורה: האמיתי, שלכם גבוה ממנו ב־2, ושל השכנה ימינה ממנו ב־2',
 }[step];
 ---
@@ -24,9 +25,11 @@ const alt = {
   <text class="he" x="130" y="262">אתם</text><text class="he" x="228" y="262">השכנה</text>
   {step === 'scene' && <g><path class="sun" d="M186 134a22 22 0 1 0 14 38a18 18 0 1 1 -14 -38z" /><path class="solid" d="M96 150h1M262 142h1M300 166h1M60 176h1M236 188h1" style="stroke-width:3" /></g>}
   {step === 'again' && <g><circle class="sun" cx="180" cy="158" r="20" /><path d="M180 128v-8M180 188v8M150 158h-8M210 158h8M159 137l-6 -6M201 137l6 -6M159 179l-6 6M201 179l6 6" /><text class="he" x="180" y="222">הלילה נגמר</text></g>}
-  {step === 'check' && <g>
+  {step === 'glass' && <g>
     <path class="water" d="M44 158h52l-6 44h-40z" /><path d="M42 146l8 56h40l8 -56" /><path class="page" d="M54 164h12v12h-12zM76 166h12v12h-12zM58 182h12v12h-12z" /><path class="page" d="M66 130a4 4 0 0 1 8 0v54a7 7 0 1 1 -8 0z" /><line class="l4" x1="70" x2="70" y1="188" y2="150" />
     <text class="he" x="136" y="152">מראה 2</text><text class="he" x="138" y="172">צריך 0</text>
+  </g>}
+  {step === 'clock' && <g>
     <rect class="wall" x="232" y="134" width="46" height="66" rx="7" /><rect class="page" x="237" y="143" width="36" height="46" /><text x="255" y="171" style="font-size:14px">10:00</text>
     <circle class="page" cx="320" cy="164" r="26" /><path class="l3" d="M320 164v-17" /><text x="320" y="186" style="font-size:14px">12:00</text>
   </g>}
