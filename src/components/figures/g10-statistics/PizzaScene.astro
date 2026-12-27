@@ -1,0 +1,19 @@
+---
+/** Twenty slips of paper on a table: 7 plain, 8 olives, 3 mushrooms, 2 corn. */
+import SceneBox from '../scene/SceneBox.astro';
+interface Props { step: 'scene' | 'piles'; caption?: string }
+const { step, caption } = Astro.props;
+const slips = Array.from({ length: 20 }, (_, i) => [52 + (i % 5) * 50 + ((i * 7) % 11) - 5, 66 + Math.floor(i / 5) * 40 + ((i * 5) % 9) - 4, ((i * 37) % 41) - 20]);
+const piles = [['בלי כלום', 7, 'a1'], ['זיתים', 8, 'a3'], ['פטריות', 3, 'a4'], ['תירס', 2, 'a2']] as const;
+const alt = {
+  scene: 'שולחן ועליו עשרים פתקים מפוזרים וטלפון',
+  piles: 'אותו שולחן. הפתקים בארבע ערימות: בלי כלום 7, זיתים 8, פטריות 3, תירס 2',
+}[step];
+---
+<SceneBox box={step === 'piles' ? '0 30 400 212' : '0 30 400 192'} alt={alt} caption={caption}>
+  <rect class="wood" x="14" y="38" width="372" height="176" rx="10" />
+  {step !== 'piles' && <g>
+    {slips.map(([x, y, r], i) => <g transform={`translate(${x} ${y}) rotate(${r})`}><rect class="pg" x="-17" y="-11" width="34" height="22" /><path class="ln" d="M-10 -3h20M-10 4h13" /></g>)}
+    <rect class="s2" x="318" y="84" width="46" height="84" rx="7" /><rect class="pg" x="324" y="94" width="34" height="58" /><circle class="dot" cx="341" cy="160" r="3" /></g>}
+  {step === 'piles' && piles.map(([name, n, c], k) => <g>{Array.from({ length: n }, (_, i) => <g><rect class="pg" x={318 - 88 * k} y={188 - 16 * i} width="44" height="16" /><rect class={c} x={318 - 88 * k} y={188 - 16 * i} width="44" height="16" /></g>)}<text x={340 - 88 * k} y={196 - 16 * n} class="no">{n}</text><text x={340 - 88 * k} y="234" class="he">{name}</text></g>)}
+</SceneBox>
