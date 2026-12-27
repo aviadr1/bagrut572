@@ -176,4 +176,45 @@ C.ok('02 g2', rt(sqrt(x + 15), sqrt(x) + 3) == [1] and sp.solve(4 * x - 7 - x + 
 C.ok('02 g3', rt(sqrt(x), x / 4 + 1) == [4] and [len(rt(sqrt(x), x / 4 + c)) for c in (-1, 0, R(1, 2), 2)] == [1, 2, 2, 0] and rt(sqrt(3 * x + 10), x) == [5] and rt(sqrt(x - 7) - 1) == [8] and rt(sqrt(x - 7) + 1) == [] and rt(sqrt(x + 20) - x) == [5] and (sqrt(x + 20) - x).subs(x, -4) == 8)
 C.ok('02 idea', rt(sqrt(x + 3), x - 3) == [6] and squared(x + 3, x - 3) == [1, 6] and rt(sqrt(x + 3), x + 1) == [1] and squared(x + 3, x + 1) == [-2, 1] and rt(sqrt(x + 3), x + 4) == [] and rt(sqrt(x + 3), 3 - x) == [1])
 
+# ============ 03-derivative ============
+def d(f, p=None):
+    g = sp.diff(f, x)
+    return g if p is None else sp.nsimplify(sp.simplify(g.subs(x, p)))
+def tan(f, p): return sp.expand(f.subs(x, p) + d(f, p) * (x - p))
+def flat(f): return rt(sp.together(d(f)))
+def eq(f, *opts, at=(1, 2, 5)): return [all(abs(sp.N((f - o).subs(x, v))) < 1e-9 for v in at) for o in opts]
+C.num(3101, d(sqrt(x), 25)); C.num(3102, d(6 * sqrt(x), 9))
+g = sqrt(4 * x + 1); C.choice(3103, 0, eq(d(g), 1 / (2 * g), 4 / g, 2 / g, 1 / (2 * sqrt(4))))
+C.num(3104, d(sqrt(x**2 + 9), 4)); C.num(3105, *[v for v in (4, 9, 16, 36) if d(sqrt(x), v) == R(1, 6)])
+C.choice(3106, 0, [False, d(sqrt(x - 4)).subs(x, 4) == 0, False, sqrt(x - 4).subs(x, 4) == 0 and d(sqrt(x - 4)).subs(x, 4) == sp.zoo])
+g = sqrt(10 * x - x**2); C.num(3107, d(g, 2), *flat(g))
+C.num(3108, *sp.solve(sp.diff(sqrt(a * x + 9), x).subs(x, 0) - 2, a))
+C.num(3121, d(sqrt(x), 16)); g = sqrt(6 * x - 5); C.choice(3122, 0, eq(d(g), 3 / g, 1 / (2 * g), 6 / g, 1 / (2 * sqrt(6)))); C.num(3123, d(sqrt(x**2 + 16), 3))
+C.choice(3124, 0, [Interval.open(7, oo) == w for w in (ge(7), Interval.open(7, oo), S.Reals - sp.FiniteSet(7), S.Reals)])
+
+C.num(3201, d(x**2 - 4 * sqrt(x), 1)); C.num(3202, d(x * sqrt(x), 4))
+g = sqrt(x + 3); C.choice(3203, 0, eq(d(x * g), (x + 1) / (2 * g), (3 * x + 6) / (2 * g), (3 * x + 3) / (2 * g), 1 / (2 * g)))
+C.num(3204, *flat(x - 6 * sqrt(x) + 2)); C.num(3205, *flat((x - 9) * sqrt(x)))
+C.choice(3206, 0, [len([v for v in flat((x + 6) * sqrt(x)) if v >= 0]) == n for n in range(4)]); C.ok('3206', d((x + 6) * sqrt(x), 1) > 0 and d((x + 6) * sqrt(x), 100) > 0)
+C.ok('3207', flat(x**2 * sqrt(10 - x)) == [0, 8]); C.num(3207, max(flat(x**2 * sqrt(10 - x))))
+C.num(3208, *sp.solve(2 * (-8 + a) - 8, a)); C.ok('3208', flat(x * sqrt(x + 12)) == [-8])
+C.num(3221, d(3 * x + 8 * sqrt(x), 4)); C.choice(3222, 0, eq(d(x * sqrt(x)), 1 / (2 * sqrt(x)), sqrt(x), sqrt(x) / 2, 3 * sqrt(x) / 2)); C.num(3223, *flat(2 * sqrt(x) - x))
+g = sqrt(x + 1); C.choice(3224, 0, eq(g + x / (2 * g), (2 * x + 1) / (2 * g), (3 * x + 1) / (2 * g), (3 * x + 2) / (2 * g), (x + 2) / (2 * g)))
+
+T = tan(sqrt(x), 9); C.num(3301, d(T), T.subs(x, 0))
+C.choice(3302, 0, eq(tan(sqrt(2 * x + 1), 4), x / 3 + R(5, 3), x / 6 + R(7, 3), x / 3 + 3, 3 * x - 9))
+P = rt(d(sqrt(x + 5)), R(1, 4))[0]; C.num(3303, P, sqrt(P + 5)); C.num(3304, tan(x - 2 * sqrt(x), 4).subs(x, 0))
+g = sqrt(x**2 - 6 * x + 25); C.num(3305, g.subs(x, flat(g)[0])); C.num(3306, *[v for v in sp.solve(a**2 - 8 * a, a) if v > 0]); C.ok('3306', d(sqrt(8 * x), 2) == 1)
+T = tan(2 * sqrt(x), 9); z = sp.solve(T, x)[0]; C.num(3307, d(T), z, -z * T.subs(x, 0) / 2, [v for v in range(1, 40) if sp.solve(tan(2 * sqrt(x), v), x) == [-16]][0])
+f = x * sqrt(x + 9); C.ok('3308 a', d(f, 0) == 3); C.num(3308, 9, *flat(f), None); C.choice(3308, 2, [len(rt(f, 3 * x)) == n for n in (1, 2, 3, 0)])
+C.num(3321, d(sqrt(x + 7), 9)); C.choice(3322, 0, eq(tan(sqrt(x), 1), x / 2 + 1, x, x / 2 + R(1, 2), 2 * x - 1)); C.num(3323, *rt(d(sqrt(x)), R(1, 10))); C.num(3324, tan(sqrt(4 * x), 1).subs(x, 0))
+
+C.ok('03 u1', R(21, 10)**2 == R(441, 100) and R(201, 100)**2 == R(40401, 10000) and round(0.1 / 0.41, 3) == 0.244 and round(0.01 / 0.0401, 3) == 0.249 and d(sqrt(x), R(1, 16)) == 2 and d(sqrt(x), R(1, 100)) == 5 and d(sqrt(x), R(1, 10000)) == 50 and d(sqrt(3 * x + 4), 0) == R(3, 4) and d(sqrt(x**2 + 5), 2) == R(2, 3) and R(1005, 100)**2 == R(1010025, 10000))
+C.ok('03 u2', flat(x - 10 * sqrt(x)) == [25] and d(x * sqrt(x + 6), 3) == R(7, 2) and flat(x * sqrt(x + 6)) == [-4] and [v for v in flat((x + 3) * sqrt(x)) if v >= 0] == [] and flat(x**2 * sqrt(x + 10)) == [-8, 0] and round(4.41 * 2.1, 3) == 9.261)
+C.ok('03 u3', tan(sqrt(x + 3), 6) == x / 6 + 2 and tan(sqrt(x + 3), -2) == x / 2 + 2 and tan(8 * sqrt(x), 4) == 2 * x + 8 and flat(x - 8 * sqrt(x)) == [16] and 16 - 8 * 4 == -16)
+C.ok('03 g1', R(31, 10)**2 == R(961, 100) and round(0.1 / 0.61, 3) == 0.164 and d(sqrt(8 * x + 1), 0) == 4 and d(sqrt(8 * x + 1), 1) == R(4, 3) and d(sqrt(x - 1), 5) == R(1, 4) and d(sqrt(x**2 + 7), 3) == R(3, 4) and d(sqrt(2 * x), 2) == 1 / sqrt(4) and d(5 * sqrt(x), 4) == R(5, 4))
+C.ok('03 g2', round(9.61 * 3.1, 3) == 29.791 and round(2.791 / 0.61, 2) == 4.58 and d(x * sqrt(x), 9) == R(9, 2) and d(x * sqrt(x + 8), 1) == R(19, 6) and d((x - 4) * sqrt(x), 4) == 2 and flat((x - 6) * sqrt(x)) == [2] and flat(x - 14 * sqrt(x)) == [49] and rt(x - 14 * sqrt(x)) == [0, 196])
+C.ok('03 g3', tan(2 * sqrt(x), 4) == x / 2 + 2 and tan(sqrt(3 * x + 1), 5) == 3 * x / 8 + R(17, 8) and rt(d(sqrt(x + 1)), R(1, 6)) == [8] and tan(12 * sqrt(x), 9) == 2 * x + 18 and 18 * 9 / 2 == 81 and d(sqrt(x), R(1, 4)) == 1)
+C.ok('03 idea', str(sp.N(sqrt(101), 6)) == '10.0499' and (10 + R(101, 10)) / 2 == R(1005, 100) and round(float(sqrt(26)), 3) == 5.099 and round(float(sqrt(24)), 3) == 4.899 and 11**2 - 100 == 21)
+
 C.done()
