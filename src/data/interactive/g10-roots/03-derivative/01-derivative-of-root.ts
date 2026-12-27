@@ -8,7 +8,7 @@ export default guided({
   steps: [
     {
       kind: 'predict', title: 'היכן הכי תלול',
-      text: r`באיזו נקודה על הגרף של $\sqrt x$ השיפוע הגדול ביותר?`,
+      text: r`באיזו מהנקודות המסומנות על הגרף של $\sqrt x$ השיפוע הגדול ביותר?`,
       figure: { label: 'הגרף של שורש x עם נקודות ב־1, ב־4 וב־9', x: [-0.8, 10.5], y: [-0.6, 4], aspect: 0.5, draw: [{ m: 'fn', f: Math.sqrt, from: 0, color: 'a' }, { m: 'dot', at: [1, 1], color: 'b' }, { m: 'dot', at: [4, 2], color: 'b' }, { m: 'dot', at: [9, 3], color: 'b' }] },
       options: [
         { text: r`ב־$x=1$`, say: 'נבדוק לפי המספרים.' },

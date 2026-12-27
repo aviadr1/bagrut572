@@ -188,7 +188,7 @@ g = sqrt(4 * x + 1); C.choice(3103, 0, eq(d(g), 1 / (2 * g), 4 / g, 2 / g, 1 / (
 C.num(3104, d(sqrt(x**2 + 9), 4)); C.num(3105, *[v for v in (4, 9, 16, 36) if d(sqrt(x), v) == R(1, 6)])
 C.choice(3106, 0, [False, d(sqrt(x - 4)).subs(x, 4) == 0, False, sqrt(x - 4).subs(x, 4) == 0 and d(sqrt(x - 4)).subs(x, 4) == sp.zoo])
 g = sqrt(10 * x - x**2); C.num(3107, d(g, 2), *flat(g))
-C.num(3108, *sp.solve(sp.diff(sqrt(a * x + 9), x).subs(x, 0) - 2, a))
+C.num(3108, *sp.solve(sp.diff(sqrt(a * x + 9), x).subs(x, 0) - 2, a), *sp.solve(sp.diff(sqrt(12 * x + 9), x) - 1, x))
 C.num(3121, d(sqrt(x), 16)); g = sqrt(6 * x - 5); C.choice(3122, 0, eq(d(g), 3 / g, 1 / (2 * g), 6 / g, 1 / (2 * sqrt(6)))); C.num(3123, d(sqrt(x**2 + 16), 3))
 C.choice(3124, 0, [Interval.open(7, oo) == w for w in (ge(7), Interval.open(7, oo), S.Reals - sp.FiniteSet(7), S.Reals)])
 
