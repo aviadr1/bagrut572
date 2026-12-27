@@ -4,6 +4,7 @@ import { allReplies } from '../../src/components/ideas/answer';
 import { cubicCount, meets, POLYS, polyOf } from '../../src/components/sims/g10-derivative/polys';
 import * as t0 from '../../src/components/ideas/g10-derivative/topic.story';
 import * as t1 from '../../src/components/ideas/g10-derivative/01-rate-of-change.story';
+import * as t2 from '../../src/components/ideas/g10-derivative/02-rules.story';
 import { checkReplies } from '../ideas-story';
 
 /** Checks of this topic only. The general rules (links, formulas, quizzes) are already tested for every topic. */
@@ -26,5 +27,10 @@ describe('ideas of g10-derivative', () => {
   it('lesson 1', () => {
     expect(t1.STEPS.map(t1.meanSpeed).map((v) => +v.toFixed(6))).toEqual([25, 22.5, 20.5, 20.05]); expect(t1.added(0.1)).toBeCloseTo(2.01, 10);
     checkReplies({ fall: allReplies(['ten', 'twenty', 'twentyfive'], t1.fallReply), square: allReplies(['corner', 'one', 'two'], t1.squareReply) });
+  });
+  it('lesson 2', () => {
+    for (const h of [0.1, 0.5, 2]) expect(t2.more(h)).toBeCloseTo((10 + h) ** 3 - 1000, 9);
+    expect(t2.more(0.1)).toBeCloseTo(30.301, 9); expect(t2.bars(0.1) + t2.corner(0.1)).toBeCloseTo(0.301, 9); expect(t2.third(1)).toBe(6); expect([1.5 / 0.75, 1.8 / 0.6].map((v) => +v.toFixed(9))).toEqual([2, 3]);
+    checkReplies({ cube: allReplies(['tiny', 'ten', 'thirty'], t2.cubeReply), side: allReplies(['width', 'height', 'same'], t2.sideReply), wheel: allReplies(['three', 'five', 'six'], t2.wheelReply) });
   });
 });
