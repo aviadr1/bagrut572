@@ -1,0 +1,23 @@
+---
+/** Caffeine after one can of 160 mg, half gone every 5 hours: how full the can would be. `guess`: the same 80 mg every 5 hours. */
+import SceneBox from '../scene/SceneBox.astro';
+import Person from '../scene/Person.astro';
+interface Props { step: 'scene' | 'guess' | 'half'; caption?: string }
+const { step, caption } = Astro.props;
+const hours = ['17:00', '22:00', '03:00', '08:00'], left = step === 'guess' ? [160, 80, 0] : [160, 80, 40, 20];
+const alt = {
+  scene: 'אתם ליד פחית משקה אנרגיה בשעה 17:00, ובצד השני מיטה, השעה 23:00 וסימן שאלה',
+  guess: 'שלוש פחיות: ב־17:00 מלאה, 160. ב־22:00 חצי, 80. ב־03:00 ריקה, 0',
+  half: 'ארבע פחיות: 160, 80, 40, 20. כל אחת מלאה בחצי מקודמתה',
+}[step];
+const can = (x: number, y: number, h = 84) => `M${x - 21} ${y + 5}l5 -5h32l5 5V${y + h - 5}l-5 5h-32l-5 -5Z`;
+---
+<SceneBox box={step === 'scene' ? '0 0 400 138' : '0 0 400 148'} alt={alt} caption={caption}>
+  {step === 'scene' && <g>
+    <Person x={46} y={112} s={2.1} c="c1" /><path class="c3" d={can(108, 58, 54)} /><path class="light" d="M112 66l-14 20h9l-5 18l16 -22h-9z" /><text x="100" y="42">17:00</text>
+    <path class="ln" d="M150 84H214M206 78l8 6l-8 6" />
+    <path class="wood" d="M242 52h10v60h-10zM376 76h10v36h-10zM252 92H376V104H252Z" /><path class="pg" d="M254 78q0 -6 6 -6h20q6 0 6 6v14h-32z" /><path class="a3" style="fill-opacity:.5" d="M288 92V80q0 -8 10 -8H366q10 0 10 8V92Z" /><text x="306" y="42">23:00</text><text x="352" y="60" class="big">?</text>
+    <text x="46" y="132" class="he t1">אתם</text>
+  </g>}
+  {step !== 'scene' && left.map((v, i) => { const x = 56 + 96 * i; return <g><path class="pg" d={can(x, 34)} />{v > 0 && <path class={step === 'guess' && i ? 'c2' : 'c3'} d={v === 160 ? can(x, 34) : `M${x - 21} ${118 - v * 0.52}H${x + 21}V113l-5 5h-32l-5 -5Z`} />}<text x={x} y="24" class={step === 'guess' && i === 2 ? 't2' : ''}>{v}</text><text x={x} y="140">{hours[i]}</text></g>; })}
+</SceneBox>
