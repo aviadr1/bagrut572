@@ -1,0 +1,71 @@
+---
+/** The river of the midsegment lesson: one place, and each step adds to it. 3 px to a metre.
+    B is 60 m from the water and 100 m from the tree C, so the river is 40 m wide. M is halfway from B to A. */
+interface Props { step: 'scene' | 'rope' | 'poles' | 'sight'; caption?: string }
+const { step, caption } = Astro.props;
+const A = [290, 368], B = [110, 368], C = [110, 68], M = [200, 368], N = [200, 218];
+const poles = step === 'poles' || step === 'sight', near = !poles;
+const alt = {
+  scene: 'נהר רחב. על הגדה הרחוקה עץ וחיילי אויב, ועל הגדה הקרובה חיילים רומאים. חץ עם סימן שאלה לרוחב הנהר',
+  rope: 'אותו נהר. חייל שוחה עם חבל, ומהגדה הרחוקה עפים אליו חצים',
+  poles: 'אותו נהר מלמעלה. מוט B מול העץ, 60 מטרים מהמים. מ־B הולכים בזווית ישרה 30 מטרים עד M ועוד 30 עד A',
+  sight: 'אותו נהר. מ־M הולכים בזווית ישרה אל הנהר 50 מטרים עד N. הנקודות A, N והעץ C על קו ישר אחד',
+}[step];
+const enemies = [205, 240, 275, 310], ours = [175, 210, 245];
+---
+<figure class="river">
+  <svg viewBox={near ? '0 14 400 252' : '0 14 400 384'} width="440" role="img" aria-label={alt} direction="ltr">
+    <rect class="water" x="0" y="68" width="400" height="120" /><path class="bank" d="M0 68H400M0 188H400" />
+    <path class="wave" d="M30 100q6 -5 12 0t12 0M330 112q6 -5 12 0t12 0M235 160q6 -5 12 0t12 0M40 158q6 -5 12 0t12 0" />
+    <path class="trunk" d="M110 68v-16" /><circle class="leaf" cx="110" cy="38" r="17" />
+    {enemies.map((x) => <g class="foe"><circle class="skin" cx={x} cy="38" r="5" /><path class="limb" d={`M${x} 43v14M${x} 57l-4 9M${x} 57l4 9M${x} 47l9 3`} /><path class="spear" d={`M${x + 9} 66v-40`} /></g>)}
+    <text x="365" y="52" class="he">האויב</text><text x="44" y="131" class="he">הנהר</text>
+    {near && ours.map((x) => <g class="us"><path class="crest" d={`M${x - 6} 208q6 -10 12 0`} /><circle class="skin" cx={x} cy="212" r="5" /><path class="limb" d={`M${x} 217v14M${x} 231l-4 9M${x} 231l4 9`} /><rect class="shield" x={x - 11} y="218" width="9" height="15" rx="2" /></g>)}
+    {near && <text x="211" y="259" class="he">אתם</text>}
+    {step === 'scene' && <g><path class="gap" d="M110 74V182" /><path class="tip" d="M105 82l5 -10 5 10M105 174l5 10 5 -10" /><text x="128" y="136" class="big">?</text></g>}
+    {step === 'rope' && <g>
+      <path class="rope" d="M156 226Q150 172 186 141" /><circle class="skin" cx="194" cy="134" r="6" /><path class="limb" d="M187 142q-10 4 -16 0M200 136l12 -7" />
+      {[[240, 78, 206, 112], [262, 84, 222, 122], [290, 80, 236, 134]].map(([a, b, c, d]) => <g><path class="arrow" d={`M${a} ${b}L${c} ${d}`} /><circle class="head" cx={c} cy={d} r="3" /></g>)}
+    </g>}
+    {poles && <g>
+      <path class="walk" d={`M${B} L${A}`} /><path class="far" d={`M${B} L${C}`} />
+      <path class="right" d="M110 356h12v12" />
+      <text x="88" y="284">60</text><text x="155" y="388">30</text><text x="245" y="388">30</text>
+      {step === 'sight' && <g>
+        <path class="look" d={`M${A} L${C}`} /><path class="mid" d={`M${M} L${N}`} /><path class="right" d="M200 356h12v12" />
+        <text x="183" y="296" class="m">50</text><circle class="pole m" cx={N[0]} cy={N[1]} r="6" /><text x="219" y="221" class="pt m">N</text>
+      </g>}
+      {[A, B, M].map(([x, y]) => <circle class="pole" cx={x} cy={y} r="6" />)}<circle class="pole c" cx={C[0]} cy={C[1]} r="5" />
+      <text x="307" y="373" class="pt">A</text><text x="92" y="373" class="pt">B</text><text x="200" y="391" class="pt">M</text><text x="92" y="64" class="pt">C</text>
+    </g>}
+  </svg>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+  .river { margin: 1.6rem 0; text-align: center; }
+  svg { height: auto; max-width: 100%; }
+  figcaption { color: var(--muted); font-size: 1rem; line-height: 1.55; margin-top: .5rem; }
+  .water { fill: var(--accent-3); fill-opacity: .26; }
+  .bank, .wave { fill: none; stroke: var(--accent-3); stroke-width: 1.6; stroke-linecap: round; }
+  .wave { opacity: .7; }
+  .trunk { stroke: var(--accent-2); stroke-width: 6; }
+  .leaf { fill: var(--good); }
+  .skin { fill: var(--plot-label); }
+  .limb { fill: none; stroke: var(--plot-label); stroke-width: 2.4; stroke-linecap: round; }
+  .spear { stroke: var(--bad); stroke-width: 2; }
+  .foe .skin { fill: var(--bad); } .foe .limb { stroke: var(--bad); }
+  .crest { fill: none; stroke: var(--accent-2); stroke-width: 4; }
+  .shield { fill: var(--accent-2); stroke: var(--plot-label); stroke-width: 1; }
+  .gap { stroke: var(--plot-label); stroke-width: 2; stroke-dasharray: 6 5; } .tip { fill: none; stroke: var(--plot-label); stroke-width: 2; }
+  .rope { fill: none; stroke: var(--accent-2); stroke-width: 2.4; }
+  .arrow { stroke: var(--bad); stroke-width: 2; } .head { fill: var(--bad); }
+  .walk { stroke: var(--plot-2); stroke-width: 2.6; }
+  .far { stroke: var(--plot-label); stroke-width: 2; stroke-dasharray: 6 5; }
+  .look { stroke: var(--plot-5); stroke-width: 2.2; stroke-dasharray: 2 5; stroke-linecap: round; }
+  .mid { stroke: var(--plot-4); stroke-width: 3; }
+  .right { fill: none; stroke: var(--plot-label); stroke-width: 1.4; }
+  .pole { fill: var(--plot-2); stroke: var(--bg); stroke-width: 1.5; } .pole.m { fill: var(--plot-4); } .pole.c { fill: var(--plot-label); }
+  text { font-family: var(--font-math); font-size: 16px; text-anchor: middle; fill: var(--plot-label); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+  .he { font-family: var(--font-text); font-size: 15px; direction: rtl; }
+  .big { font-size: 24px; } .pt { font-style: italic; } text.m { fill: var(--plot-4); }
+</style>

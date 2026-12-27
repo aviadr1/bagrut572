@@ -23,15 +23,15 @@ This comes before every other rule of style here. The user's words: explain thin
 
 ### How a page opens (user decision, 27.12.2026)
 
-1. **Set the scene.** Where are we, who needs what, and why. Never open with "ה..." about a thing the reader has not met. "רוצים לדעת מה רוחב האגם" fails: which lake? "נניח שאתם גרים ליד אגם, ובצד השני שלו יש מכולת. אתם רוצים לדעת מה המרחק ביניכם. איך אפשר לעשות את זה?" works.
+1. **Set the scene.** Where are we, who needs what, and why. Never open with "ה..." about a thing the reader has not met. "רוצים לדעת מה רוחב האגם" fails: which lake? "נניח שאתם מודדי קרקע בצבא הרומי. הצבא הגיע לנהר וצריך לבנות עליו גשר" works.
 2. **A drawing of the scene comes at once**, right after the opening sentences and before any solution. No letters or numbers in it that were not introduced.
-3. **First the obvious way**, clear but not practical, and say what goes wrong when you try it.
-4. **Then the mathematical way**, much easier to carry out. Something people can really do, and best of all something people really did (history only from a source you opened).
+3. **First the obvious way**, and it must really fail: an enemy on the other bank, a distance no tape can reach. The first version of the model measured a quiet lake from a boat, and the user said that the boat was the better idea. If the simple way is good enough, the problem does not need the maths: choose another problem.
+4. **Then the mathematical way**, much easier to carry out. **Mathematics was invented to solve problems in the real world**, so look first for the real problem behind the idea (history only from a source you opened, a legend marked as a legend). Say how each step is really done: not "put the sticks in a line" but how one knows that they are in a line.
 5. **Draw each solution on the same drawing**, the impractical one too, so that the reader sees the same place each time and only the new thing changes.
 
 Letters for points come when they are needed, in the solution. When a topic has no impractical way, do not invent one; 1, 2 and 5 hold always. The same goes for a unit and for an exercise with a story: first who and where, then the question.
 
-**The model:** `src/content/lessons/g10-geometry/02-midsegment.mdx` with `LakeScene.astro`, one scene with a `step`.
+**The model:** `src/content/lessons/g10-geometry/02-midsegment.mdx` with `RiverScene.astro`, one scene with a `step`.
 
 **What went wrong before.** This was the opening of that lesson. It had passed a review, and the user called it strange and illogical:
 
