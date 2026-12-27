@@ -1,0 +1,22 @@
+---
+/** Two bus lines and their delays on five days. In the last two steps 16 px is a minute. */
+import SceneBox from '../scene/SceneBox.astro';
+import Person from '../scene/Person.astro';
+interface Props { step: 'scene' | 'days' | 'range'; caption?: string }
+const { step, caption } = Astro.props;
+const X = (m: number) => 48 + 16 * m;
+const lines = [{ name: 'קו א', y: 98, c: 'c1', l: 'l1', t: 't1', d: [9, 9, 10, 11, 11] }, { name: 'קו ב', y: 208, c: 'c2', l: 'l2', t: 't2', d: [1, 4, 10, 16, 19] }];
+const alt = {
+  scene: 'תחנת אוטובוס. תלמיד מחכה, ושני אוטובוסים מתקרבים: קו א וקו ב',
+  days: 'שני צירים של דקות איחור, מ־0 עד 20. בקו א הנקודות ב־9, 9, 10, 11, 11. בקו ב הנקודות ב־1, 4, 10, 16, 19',
+  range: 'אותם שני צירים. בקו א המרחק בין הנקודה הראשונה לאחרונה הוא 2, ובקו ב הוא 18',
+}[step];
+const road = step === 'scene';
+---
+<SceneBox box={road ? '0 36 400 158' : '0 26 400 216'} alt={alt} caption={caption}>
+  {road && <g><path class="s2" d="M0 168H400V192H0Z" /><path class="pg" d="M20 78H104V88H20Z" /><path class="ln" style="stroke-width:3" d="M28 88V168M96 88V168" /><path class="wood" d="M36 144H72V150H36Z" /><Person x={84} y={168} c="c3" /></g>}
+  {step === 'scene' && [['א', 142, 'c1'], ['ב', 274, 'c2']].map(([n, x, c]) => <g transform={`translate(${x} 104)`}><rect class={c as string} width="112" height="58" rx="7" /><path class="pg" d="M8 10H28V28H8ZM56 10H76V28H56ZM82 10H102V28H82Z" /><circle class="dot" cx="24" cy="58" r="9" /><circle class="dot" cx="88" cy="58" r="9" /><rect class="pg" x="32" y="8" width="20" height="24" /><text x="42" y="26" class="he no">{n}</text></g>)}
+  {!road && lines.map(({ name, y, c, l, t, d }) => <g><path class="ln" d={`M${X(0)} ${y}H${X(20)}`} />{[0, 5, 10, 15, 20].map((m) => <g><path class="ln" d={`M${X(m)} ${y}v6`} /><text x={X(m)} y={y + 24}>{m}</text></g>)}
+    {d.map((m, i) => <circle class={c} cx={X(m)} cy={y - 10 - 13 * d.slice(0, i).filter((q) => q === m).length} r="6" />)}<text x="26" y={y - 46} class={`he ${t}`}>{name}</text>
+    {step === 'range' && <g><path class={l} d={`M${X(d[0]!)} ${y - 32}v-8H${X(d[4]!)}v8`} /><text x={X(10)} y={y - 48} class={t}>{d[4]! - d[0]!}</text></g>}</g>)}
+</SceneBox>
