@@ -150,7 +150,7 @@ const ITEMS: TriageItem[] = [
   {
     id: 'csq-1',
     topic: 'complex-sequences',
-    cue: String.raw`נתונה סדרה הנדסית $z_n=2\,\text{cis}\,30^\circ\cdot(\text{cis}\,15^\circ)^{n-1}$ ומבקשים עבור אילו ערכי $n$ האיבר $z_n$ ממשי. מהו המהלך הראשון?`,
+    cue: String.raw`נתונה סדרה הנדסית $a_n=2\,\text{cis}\,30^\circ\cdot(\text{cis}\,15^\circ)^{n-1}$ ומבקשים עבור אילו ערכי $n$ האיבר $a_n$ ממשי. מהו המהלך הראשון?`,
     options: [
       String.raw`השוואת המודול ל־$0$`,
       String.raw`השוואת $30^\circ+15^\circ(n-1)=90^\circ+180^\circ k$`,
@@ -158,7 +158,7 @@ const ITEMS: TriageItem[] = [
       String.raw`כתיבת כל איבר בהצגה אלגברית`,
     ],
     correct: 2,
-    why: String.raw`מספר מרוכב שאינו אפס הוא ממשי אם ורק אם הארגומנט שלו הוא כפולה שלמה של $180^\circ$.`,
+    why: String.raw`מספר מרוכב שאינו אפס הוא ממשי בדיוק כאשר הארגומנט שלו הוא כפולה שלמה של $180^\circ$.`,
     unit: 'complex-sequences/01-spirals/05-real-or-imaginary',
   },
   {
@@ -172,41 +172,41 @@ const ITEMS: TriageItem[] = [
       String.raw`בדיקת $q^{15}=\text{cis}\,(15\cdot 72^\circ)=\text{cis}\,1080^\circ=1$ והסקה ש־$S_{15}=0$`,
     ],
     correct: 3,
-    why: String.raw`בנוסחת $S_n=z_1\frac{q^n-1}{q-1}$, כאשר $q\neq 1$ ומתקיים $q^n=1$, המונה מתאפס ולכן הסכום הוא $0$.`,
+    why: String.raw`בנוסחת $S_n=a_1\frac{q^n-1}{q-1}$, כאשר $q\neq 1$ ומתקיים $q^n=1$, המונה מתאפס ולכן הסכום הוא $0$.`,
     unit: 'complex-sequences/02-sums/02-zero-sum',
   },
   {
     id: 'csq-3',
     topic: 'complex-sequences',
-    cue: String.raw`נתונה סדרה הנדסית מרוכבת שבה $z_1=4\,\text{cis}\,20^\circ,\quad q=\frac{1}{2}\text{cis}\,60^\circ$. מבקשים את סכום המודולים $\sum_{n=1}^{\infty}|z_n|$. מהו המהלך הראשון?`,
+    cue: String.raw`נתונה סדרה הנדסית מרוכבת שבה $a_1=4\,\text{cis}\,20^\circ,\quad q=\frac{1}{2}\text{cis}\,60^\circ$. מבקשים את סכום כל המודולים, $|a_1|+|a_2|+|a_3|+\cdots$. מהו המהלך הראשון?`,
     options: [
-      String.raw`בניית סדרה הנדסית ממשית של המודולים עם $a_1=4,\quad r=\frac{1}{2}$`,
-      String.raw`חישוב $S_\infty=\frac{z_1}{1-q}$ ואז לקיחת המודול שלו`,
+      String.raw`בניית סדרה הנדסית ממשית של המודולים: איבר ראשון $4$ ומנה $\frac{1}{2}$`,
+      String.raw`חישוב $S=\frac{a_1}{1-q}$ ואז לקיחת המודול שלו`,
       String.raw`התעלמות מהמודול וחיבור הזוויות`,
       String.raw`בדיקה אם $q$ ממשי`,
     ],
     correct: 0,
-    why: String.raw`סכום המודולים שונה ממודול הסכום; המודולים $|z_n|=|z_1|\cdot|q|^{n-1}$ יוצרים סדרה הנדסית ממשית פשוטה.`,
+    why: String.raw`סכום המודולים שונה ממודול הסכום; המודולים $|a_n|=|a_1|\cdot|q|^{n-1}$ הם סדרה הנדסית ממשית שהמנה שלה $|q|$.`,
     unit: 'complex-sequences/01-spirals/04-moduli',
   },
   {
     id: 'csq-4',
     topic: 'complex-sequences',
-    cue: String.raw`שורשי המשוואה $z^6=64$ מסודרים בסדרה לפי סדר הארגומנטים העולה. איך רושמים אותם כסדרה הנדסית?`,
+    cue: String.raw`פתרונות המשוואה $z^6=64$ מסודרים בסדרה לפי סדר הארגומנטים העולה. איך רושמים אותם כסדרה הנדסית?`,
     options: [
       String.raw`עם $a_1=64$ ומנה $q=\frac{1}{6}$`,
-      String.raw`עם $z_1=2\,\text{cis}\,0^\circ$ ומנה $q=\text{cis}\,60^\circ$`,
-      String.raw`עם $z_1=2\,\text{cis}\,0^\circ$ והפרש קבוע $60^\circ$`,
-      String.raw`עם $z_1=2$ ומנה $q=2\,\text{cis}\,60^\circ$`,
+      String.raw`עם $a_1=2\,\text{cis}\,0^\circ$ ומנה $q=\text{cis}\,60^\circ$`,
+      String.raw`עם $a_1=2\,\text{cis}\,0^\circ$ והפרש קבוע $60^\circ$`,
+      String.raw`עם $a_1=2$ ומנה $q=2\,\text{cis}\,60^\circ$`,
     ],
     correct: 1,
-    why: String.raw`לכל שורשי $z^6=64$ מודול $2$ והפרש זווית של $\frac{360^\circ}{6}=60^\circ$, כלומר מעבר בין שורשים עוקבים הוא כפל ב־$\text{cis}\,60^\circ$.`,
+    why: String.raw`לכל הפתרונות של $z^6=64$ מודול $2$, והזווית בין שני פתרונות סמוכים היא $\frac{360^\circ}{6}=60^\circ$, ולכן המעבר מפתרון לבא אחריו הוא כפל ב־$\text{cis}\,60^\circ$.`,
     unit: 'complex-sequences/03-roots-as-sequence/01-solutions-as-terms',
   },
   {
     id: 'csq-5',
     topic: 'complex-sequences',
-    cue: String.raw`הנקודות $z_n$ בסדרה הנדסית מרוכבת יוצרות משולשים $Oz_nz_{n+1}$ שבהם $O$ היא הראשית. מהי המנה של סדרת שטחי המשולשים?`,
+    cue: String.raw`האיברים $a_n$ של סדרה הנדסית מרוכבת הם נקודות במישור גאוס. הם יוצרים משולשים $Oa_na_{n+1}$ שבהם $O$ היא הראשית. מהי המנה של סדרת שטחי המשולשים?`,
     options: [
       String.raw`$|q|$`,
       String.raw`$q$`,
@@ -468,7 +468,7 @@ const ITEMS: TriageItem[] = [
   {
     id: 'grw-1',
     topic: 'growth',
-    cue: String.raw`כמות חומר יורדת ב־$12\%$ בכל שעה. מהו גורם השינוי $q$ במודל $M(t)=M_0\cdot q^t$?`,
+    cue: String.raw`כמות חומר יורדת ב־$12\%$ בכל שעה. מהו המקדם $q$ במודל $M(t)=M_0\cdot q^t$, כאשר $M_0$ היא הכמות ההתחלתית?`,
     options: [
       String.raw`$q=1-0.12=0.88$`,
       String.raw`$q=0.12$`,
@@ -482,7 +482,7 @@ const ITEMS: TriageItem[] = [
   {
     id: 'grw-2',
     topic: 'growth',
-    cue: String.raw`ידוע שזמן מחצית החיים של חומר רדיואקטיבי הוא $8$ שעות, ומבקשים למצוא את גורם הדעיכה $q$ לשעה. מהי המשוואה הראשונה?`,
+    cue: String.raw`ידוע שזמן מחצית החיים של חומר רדיואקטיבי הוא $8$ שעות, ומבקשים למצוא את המקדם $q$ לשעה אחת. מהי המשוואה הראשונה?`,
     options: [
       String.raw`$8q=\frac{1}{2}$`,
       String.raw`$q^8=\frac{1}{2}$`,
@@ -490,7 +490,7 @@ const ITEMS: TriageItem[] = [
       String.raw`$M_0\cdot q^8=0$`,
     ],
     correct: 1,
-    why: String.raw`לאחר $8$ שעות נשארת מחצית הכמות ההתחלתית, כלומר $M_0\cdot q^8=\frac{1}{2}M_0$, ו־$M_0$ מצטמצם.`,
+    why: String.raw`לאחר $8$ שעות נשארת מחצית הכמות ההתחלתית, כלומר $M_0\cdot q^8=\frac{1}{2}M_0$ ($M_0$ היא הכמות ההתחלתית), ו־$M_0$ מצטמצם.`,
     unit: 'growth/01-models/04-half-life',
   },
   {
@@ -499,7 +499,7 @@ const ITEMS: TriageItem[] = [
     cue: String.raw`נתון שלאחר $3$ שעות כמות החיידקים היא $400$ ולאחר $7$ שעות היא $6400$. מהו המהלך הראשון למציאת $q$?`,
     options: [
       String.raw`חיסור $6400-400$ וחלוקה ב־$4$`,
-      String.raw`הצבת $M_0=400$ ופתרון $400q^7=6400$`,
+      String.raw`הצבת כמות התחלתית $M_0=400$ ופתרון $400q^7=6400$`,
       String.raw`חלוקת שתי המשוואות לקבלת $q^{7-3}=\frac{6400}{400}=16$`,
       String.raw`חישוב ממוצע $400$ ו־$6400$`,
     ],
