@@ -22,14 +22,15 @@ Verdict: ready for students after the fixes below.
 6. Formulas: the derivative of the root of an expression is on the official sheet and was not marked. The derivative of $\sqrt x$ was marked, and it is there.
 7. Printed summary: a sentence that ended in a bare "$\ge0$" is now in words.
 8. Axis numbers in drawings of exercises: see `g10-geometry.md`, 14.
+9. Lesson 2 repeated one path (square, isolate, square again) in four questions. 2206 is now 2209: for which $k$ does $\sqrt{x+9}+\sqrt x=k$ have a solution, from the graph, and then one case. q2223 is now q2225: a product of two roots.
+10. Drawings of 1304 and 3307: no label touches an axis or a number on a phone.
+11. New script `scripts/verify/interactive/g10-roots.py`: solves the 64 steps of the 14 guided lessons that have an answer, tries every position of each slider, and checks the written equalities. It found no wrong number.
 
 ## The weakest unit
 
-`02-equations/02-two-roots`. The maths is right, but four of its twelve questions (2204, 2205, 2206, 2223) follow one path (square, isolate, square again) with new numbers.
+`02-equations/02-two-roots`. The maths is right. Two of its twelve questions (2204, 2205) still follow one path with new numbers, on purpose: it is the main skill of the unit. See 9.
 
 ## Not checked
 
 - Videos: only the texts beside them were read.
 - Whether each activity responds to touch. Another agent checks that.
-- There is no verify script for the guided lessons of this topic. Their numbers were checked by hand.
-- Small and left as is: in the drawings of 1304 and 3307 a label comes close to the edge or to an axis number on a phone.
