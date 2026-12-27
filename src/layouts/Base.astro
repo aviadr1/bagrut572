@@ -13,6 +13,7 @@ import FocusToggle from '../components/site/FocusToggle.astro';
 import Mark from '../components/site/Mark.astro';
 import { SECTIONS, sectionOf } from '../lib/site';
 import { plainMath } from '../lib/plain-math';
+import movedImport from '../lib/moved-import.js?raw';
 
 interface Props {
   title: string; description?: string;
@@ -46,6 +47,7 @@ const url = new URL(path, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script is:inline set:html={movedImport} />
     <script is:inline>
       (function () {
         var root = document.documentElement, saved = null;

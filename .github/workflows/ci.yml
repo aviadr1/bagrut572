@@ -26,4 +26,4 @@ jobs:
           curl -fsS -o /dev/null -w '%{http_code}\n' -X POST \
             -H "Authorization: Bearer $RENDER_API_KEY" -H 'Content-Type: application/json' \
             -d "{\"commitId\":\"$GITHUB_SHA\",\"clearCache\":\"clear\"}" \
-            https://api.render.com/v1/services/srv-dco1g2l6e07s739cmt4g/deploys
+            https://api.render.com/v1/services/srv-dcodsfe8bjmc738fllf0/deploys

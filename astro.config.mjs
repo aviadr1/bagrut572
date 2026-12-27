@@ -7,7 +7,7 @@ import rehypeKatex from 'rehype-katex';
 import rehypeMathGlue from './src/lib/math-glue.mjs';
 
 export default defineConfig({
-  site: 'https://bagrut572.onrender.com',
+  site: 'https://lilmod.onrender.com',
   trailingSlash: 'always',
   markdown: {
     processor: unified({

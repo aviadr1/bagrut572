@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: bagrut572
+    name: lilmod
     runtime: static
     buildCommand: bun install --frozen-lockfile && bun run build
     staticPublishPath: dist
@@ -13,3 +13,13 @@ services:
       - path: /_astro/*
         name: Cache-Control
         value: public, max-age=31536000, immutable
+  # The old address: one page that sends every path, with the saved progress, to the new one.
+  - type: web
+    name: bagrut572
+    runtime: static
+    buildCommand: "true"
+    staticPublishPath: old-address
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

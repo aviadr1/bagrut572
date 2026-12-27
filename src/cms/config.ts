@@ -3,7 +3,7 @@ import { TOPICS } from '../data/curriculum';
 import { KINDS, LANGS } from '../data/validate';
 
 export const REPO = 'aviadr1/bagrut572';
-export const SITE = 'https://bagrut572.onrender.com';
+export const SITE = 'https://lilmod.onrender.com';
 
 const KIND_LABELS: Record<(typeof KINDS)[number], string> = {
   exam: 'בחינה', solution: 'פתרון', matkonet: 'מתכונת', worksheet: 'דף עבודה', summary: 'סיכום', course: 'קורס', 'formula-sheet': 'דף נוסחאות',
