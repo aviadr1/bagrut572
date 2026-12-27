@@ -42,7 +42,7 @@ export default guided({
       done: 'האות שחוזרת בשני השמות היא הקודקוד של הזווית.',
     },
     {
-      kind: 'input', title: 'הזווית לא במקום',
+      kind: 'input', title: 'נתונות זוויות אחרות',
       text: r`במשולש $ABC$: $AB=5$, $AC=8$, $\sphericalangle B=100^\circ$, $\sphericalangle C\approx38^\circ$. חשבו את השטח, שתי ספרות אחרי הנקודה. השתמשו בזוויות כפי שהן כתובות.`,
       before: 'S=', answer: { kind: 'number', value: 20 * sin(42), display: (20 * sin(42)).toFixed(2), tol: 0.05 },
       wrong: [
@@ -58,11 +58,11 @@ export default guided({
       done: 'לפעמים צריך צעד אחד לפני הנוסחה: סכום הזוויות.',
     },
     {
-      kind: 'input', title: 'לאחור, מהשטח',
+      kind: 'input', title: 'מהשטח אל הזווית',
       text: r`שתי צלעות של משולש חד זוויות הן $7$ ו־$10$, והשטח $28$. מהי הזווית ביניהן, במעלות?`,
       before: r`\gamma=`, answer: { kind: 'number', value: asin(0.8), display: `${asin(0.8).toFixed(2)}^\\circ`, tol: 0.1 },
       wrong: [
-        { value: asin(0.4), say: r`$\frac{28}{70}$ שוכח את החצי. חצי מ־$70$ הוא $35$.` },
+        { value: asin(0.4), say: r`ב־$\frac{28}{70}$ חסר החצי שבנוסחה. חצי מ־$70$ הוא $35$, ולכן מחלקים ב־$35$.` },
         { value: 0.8, say: r`זה הסינוס של הזווית. עכשיו צריך $\sin^{-1}$.` },
       ],
       help: {

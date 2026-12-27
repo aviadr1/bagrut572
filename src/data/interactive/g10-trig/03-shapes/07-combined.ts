@@ -55,7 +55,7 @@ export default guided({
         { answer: r`\sqrt{BH^2+HC^2}`, others: [{ tex: r`BH+HC`, say: 'היתר קצר מסכום הניצבים.' }, { tex: r`\sqrt{BH^2+AH^2}`, say: r`זה נותן בחזרה את $AB=6$.` }] },
       ],
       help: { nudge: r`$BC$ היא היתר של $\triangle BHC$. מהם הניצבים שלו?`, explain: r`$BC=\sqrt{5.6382^2+7.9479^2}\approx9.74$.` },
-      done: r`הגובה $BH$ משותף לשני המשולשים. הוא הגשר ביניהם.`,
+      done: r`הגובה $BH$ משותף לשני המשולשים. לכן מחשבים אותו באחד ומשתמשים בו בשני.`,
     },
     {
       kind: 'predict', title: 'יחס בלי אורכים',

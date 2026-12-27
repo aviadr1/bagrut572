@@ -57,7 +57,7 @@ export default guided({
       done: 'הבדיקה לא מוכיחה שהביטוי נכון, אבל היא תופסת טעויות תוך שניות.',
     },
     {
-      kind: 'choice', title: 'האות נעלמת',
+      kind: 'choice', title: 'האות מצטמצמת',
       text: r`במשולש הראשון ($AB=a$, $\sphericalangle A=\alpha$), מהו $\dfrac{BC}{AC}$?`, figure: rt,
       options: [
         { text: r`$\tan\alpha$`, ok: true, say: r`$\frac{a\sin\alpha}{a\cos\alpha}=\tan\alpha$.` },
