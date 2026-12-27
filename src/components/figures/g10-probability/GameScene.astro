@@ -1,0 +1,22 @@
+---
+/** The interrupted game: a pot of 60 coins, first to three points. 2:1 when the game stops. */
+import SceneBox from '../scene/SceneBox.astro';
+import Person from '../scene/Person.astro';
+interface Props { step: 'scene' | 'points' | 'four' | 'fair'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'אתם והחבר משני צידי שולחן. באמצע ערימת מטבעות. לידכם שתי נקודות, וליד החבר אחת',
+  points: 'אותו שולחן. הערימה חולקה: 40 מטבעות לכם ו־20 לחבר',
+  four: 'ארבע דרכים להמשיך שתי הטלות: עץ עץ, עץ פלי, פלי עץ, פלי פלי. בשלוש הראשונות אתם מנצחים, ובאחרונה החבר',
+  fair: 'אותו שולחן. הערימה חולקה: 45 מטבעות לכם ו־15 לחבר',
+}[step];
+const heaps = ({ scene: [[200, 60]], points: [[150, 40], [260, 20]], four: [], fair: [[150, 45], [260, 15]] } as Record<string, [number, number][]>)[step]!;
+const next = [['עץ', 'עץ', 1], ['עץ', 'פלי', 1], ['פלי', 'עץ', 1], ['פלי', 'פלי', 0]] as [string, string, number][];
+---
+<SceneBox box={step === 'four' ? '0 28 400 160' : '0 44 400 156'} alt={alt} caption={caption}>
+  {step !== 'four' && <g><Person x={50} y={166} s={2.2} c="c1" /><Person x={350} y={166} s={2.2} c="c4" dress /><path class="wood" d="M84 162H316V172H84ZM100 172h11v24h-11zM289 172h11v24h-11z" />
+    <text x="50" y="68" class="he t1">אתם</text><text x="350" y="68" class="he t4">החבר</text>
+    {heaps.map(([x, n]) => <g>{Array.from({ length: n / 5 }, (_, i) => <rect class="light" style="stroke:var(--plot-label);stroke-width:1.2" x={x - 42 + 28 * (i % 3)} y={154 - 8 * Math.floor(i / 3)} width="27" height="8" rx="3" />)}<text x={x} y={146 - 8 * Math.ceil(n / 15)}>{n}</text></g>)}
+    {step === 'scene' && <g><circle class="c1" cx="98" cy="100" r="6" /><circle class="c1" cx="116" cy="100" r="6" /><circle class="c4" cx="298" cy="100" r="6" /></g>}</g>}
+  {step === 'four' && <g>{next.map(([a, b, w], i) => <g transform={`translate(${346 - 97 * i} 0)`}><rect class={w ? 'a1' : 'a4'} x="-45" y="34" width="90" height="148" rx="6" />{[[a, 66], [b, 112]].map(([t, y]) => <g><circle class="light" style="stroke:var(--plot-label);stroke-width:1.5" cx="0" cy={y} r="20" /><text x="0" y={+y! + 5} class="he no" style="fill:var(--ink)">{t}</text></g>)}<text x="0" y="154" class={`he no ${w ? 't1' : 't4'}`}>{w ? 'אתם' : 'החבר'}</text><text x="0" y="173" class={`he no ${w ? 't1' : 't4'}`}>{w ? 'מנצחים' : 'מנצח'}</text></g>)}</g>}
+</SceneBox>
