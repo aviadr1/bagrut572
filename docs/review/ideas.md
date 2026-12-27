@@ -5,7 +5,7 @@
 ## What was checked
 
 - **Text and maths:** every page and every reply text read in full. Numbers recomputed by hand or in a script.
-- **Every moment (117):** driven with `ideas_drive.py` at 390 and 360 px, dark and light. No failure. Every moment was then finished on purpose. In 116 the green reply was reached and looked at in light colours at 360 px. The last one (`MidpointSides` with only $b$) has only a handle to drag. Its drag was tested, its green reply was only read.
+- **Every moment (117 at the time of the review):** driven with `ideas_drive.py` at 390 and 360 px, dark and light. No failure. Every moment was then finished on purpose. In 116 the green reply was reached and looked at in light colours at 360 px. The last one (`MidpointSides` with only $b$) has only a handle to drag. Its drag was tested, its green reply was only read.
 - **Touch:** all 44 drawing handles dragged with real touch events in a mobile context. All move, and the page does not scroll meanwhile. A swipe that starts on the drawing scrolls the page: 115 of 117 at once, the other two (`LogSlope`, `SameArea`) when tried again on a fresh page.
 - **Sources:** all 98 links requested. See "Not checked" for the ones that block scripts.
 - The `.tsx` files were read only where something looked wrong.
@@ -43,13 +43,15 @@ Shared code:
 18. `ideas_drive.py` reports cut cells. `ideas_shots.py` takes `--port`.
 19. `passed` and `join` existed three times. They now live in `answer.ts`, and the topic helpers export them from there. The three reply builders stay: their field names differ, and merging them means editing about 20 story files for no gain to students.
 
-## The three weakest pages
+## The three weakest pages, improved
 
-None is bad. These gain most from more work.
+These gained most from more work. All three were changed after the review. Three moments were added and one was replaced, so the 42 pages now have 120.
 
-1. **`growth` (opener).** One moment, then mostly text. Its second idea, that growth meets a ceiling and that early data cannot show it, is a still picture. Make it a moment: show the first points, let the student guess which curve they belong to, then reveal more points.
-2. **`complex-sequences/04-exam-strategy`.** Three good puzzles, but the strategy in the title is only told. Replace one with a sorting moment: facts from an exam question go to "size", "direction" or both, and each choice gets a reply.
-3. **`exp-log/04-integrals`.** The step from the pile of books to the area under $\frac1x$ is one sentence ("draw rectangles") without a drawing. Let the student add the rectangles over the curve and watch the sum against $\ln n$. The part on recognising an inner derivative, which the exam asks for, has no moment either.
+1. **`growth` (opener).** It had one moment, then mostly text. The still picture of growth meeting a ceiling is now `ThreeDishes`: three dishes look the same after 3 hours (75, 79, 80 thousand), students guess how far apart they will be after 10, then move time on (912, 2878, 10240).
+2. **`complex-sequences/04-exam-strategy`.** The strategy in the title was only told. `SortFacts` replaces `HexagonShadows`: students guess whether each of six exam facts is about size, direction or both, then change only one of the two and see whether the fact breaks. The hexagon drawing is gone, its point is one sentence in the text.
+3. **`exp-log/04-integrals`.** "Draw rectangles" had no drawing, and the inner derivative had no moment. In `LayBricks` students place the rectangles over $\frac1x$ and slide the leftovers into one square. In `MatchDerivative` they tune $k$ until the derivative of their guess covers the function. The text was shortened, and a self-check on $\int\frac{x}{x^2+4}dx$ was added.
+
+The new moments got the same checks as the others: every guess tested, 390 and 360 px, dark and light, dragged by touch, finished on purpose and looked at.
 
 ## Not checked
 
