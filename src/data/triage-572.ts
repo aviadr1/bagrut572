@@ -222,7 +222,7 @@ const ITEMS: TriageItem[] = [
   {
     id: 'vec-1',
     topic: 'vectors',
-    cue: String.raw`נתונות שלוש נקודות לא־קולינאריות $A,B,C$ במרחב ומבקשים משוואת מישור $Ax+By+Cz+D=0$. מהו המהלך הראשון?`,
+    cue: String.raw`נתונות שלוש נקודות $A,B,C$ במרחב, שאינן על ישר אחד, ומבקשים משוואת מישור $Ax+By+Cz+D=0$. מהו המהלך הראשון?`,
     options: [
       String.raw`חיבור קואורדינטות שלוש הנקודות`,
       String.raw`מציאת אמצע הקטע $AB$`,
@@ -264,7 +264,7 @@ const ITEMS: TriageItem[] = [
   {
     id: 'vec-4',
     topic: 'vectors',
-    cue: String.raw`נתונה נקודה $P$ מחוץ למישור $\pi$ ומבקשים את ההיטל האורתוגונלי של $P$ על $\pi$. מהו המהלך הראשון?`,
+    cue: String.raw`נתונה נקודה $P$ מחוץ למישור $\pi$ ומבקשים את עקב האנך מ־$P$ למישור $\pi$. מהו המהלך הראשון?`,
     options: [
       String.raw`הצבת $P$ ישירות במשוואת המישור`,
       String.raw`בניית מישור מקביל ל־$\pi$ דרך $P$`,
@@ -272,7 +272,7 @@ const ITEMS: TriageItem[] = [
       String.raw`חישוב מרחק הנקודה מהראשית`,
     ],
     correct: 2,
-    why: String.raw`ההיטל הוא עקב האנך מ־$P$ למישור, כלומר נקודת החיתוך של האנך $\underline{x}=P+t\underline{n}$ עם $\pi$.`,
+    why: String.raw`עקב האנך הוא הנקודה שבה האנך למישור דרך $P$ פוגש אותו, כלומר נקודת החיתוך של הישר $\underline{x}=P+t\underline{n}$ עם $\pi$.`,
     unit: 'vectors/05-distances/02-foot-and-reflection',
   },
   {
@@ -286,7 +286,7 @@ const ITEMS: TriageItem[] = [
       String.raw`מבטאים את $\overrightarrow{OK}$ בשתי דרכים בעזרת פרמטרים $t,s$ ומשווים מקדמי בסיס`,
     ],
     correct: 3,
-    why: String.raw`לוקטורים $\underline{u},\underline{v},\underline{w}$ הצגה יחידה כבסיס, ולכן השוואת שתי ההצגות של $\overrightarrow{OK}$ נותנת מערכת משוואות ל־$t$ ול־$s$.`,
+    why: String.raw`לכל וקטור יש הצגה יחידה בעזרת $\underline{u},\underline{v},\underline{w}$, ולכן השוואת שתי ההצגות של $\overrightarrow{OK}$ נותנת מערכת משוואות ל־$t$ ול־$s$.`,
     unit: 'vectors/01-geometric-vectors/05-segments-intersection',
   },
 
