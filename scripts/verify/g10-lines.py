@@ -110,4 +110,79 @@ l = line(P(-6, 5), P(2, -1)); c.ok('two points text', line(P(1, 2), P(4, 8)) == 
 c.ok('forms text', gen(2, 3, -12) == (R(-2, 3), 4) and gen(3, -4, 8) == (R(3, 4), 2) == line(P(0, 2), P(4, 5)) and gen(2, 5, -15) == (R(-2, 5), 3) and gen(-10, 2, -7)[0] == 5)
 c.ok('combined text', line(P(0, 6), P(4, 0)) == (R(-3, 2), 6) and tri((R(-3, 2), 6)) == 12 and line(P(-2, 3), P(4, 6)) == (R(1, 2), 4) and line(P(-2, 3), P(4, -3)) == (-1, 1) and line(P(-3, -1), mid(P(1, 8), P(5, 2))) == (1, 2) and tri((1, 2)) == 2)
 
+# ===== 3. two lines =====
+perp = lambda p, l: line(p, m=-1 / R(l[0]))
+rel = lambda l, n: 'same' if l == n else 'parallel' if l[0] == n[0] else 'right' if l[0] * n[0] == -1 else 'cross'
+c.choice(3101, 0, [rel((4, -7), v) == 'parallel' for v in [(-4, -7), (7, -4), (4, 1), (R(1, 4), -7)]]); q = rel((4, -7), gen(8, -2, -14)); c.choice(3101, 1, [q == 'parallel', q == 'same', q in ('right', 'cross')])
+l = line(P(-1, 4), m=3); c.num(3102, l[1], solve(at(l, x) + 5, x)[0]); c.choice(3103, 0, [False, False, False, True]); c.num(3103, None, gen(2, 3, 0)[0])
+v = solve(k / 4 - R(3, 2), k)[0]; c.num(3104, v, root(gen(v, -4, 8))); c.ok('3104', rel(gen(v, -4, 8), (R(3, 2), -1)) == 'parallel')
+A, B, C = P(1, 5), P(-2, -1), P(4, 1); l = line(A, m=slope(B, C)); D = (R(-5), at(l, -5)); c.num(3105, l[0], D[1]); a, b = area(D, B, C), area(A, B, C); c.choice(3105, 2, [a > b, a == b, a < b])
+v = solve(k + 1 - 7 + k, k)[0]; c.num(3106, v); q = rel((v + 1, R(3)), (7 - v, v)); c.choice(3106, 1, [q == 'same', q == 'parallel', False])
+c.num(3151, R(-2, 5)); only(3152, 0, [(2, -3), (2, -7), (2, 1), (-2, 9)], line(P(4, 1), m=2)); q = rel(gen(3, -1, 1), gen(6, -2, 5)); c.choice(3153, 0, [q == 'parallel', q == 'same', q in ('cross', 'right')]); c.num(3154, solve(2 * k - 5 + 1, k)[0])
+
+c.num(3201, -1 / R(5, 2), -1 / R(-2, 5)); l = perp(P(6, 5), (-3, 4)); c.num(3202, *l); c.choice(3203, 0, [True, False, False, False]); c.num(3203, None, perp(P(-4, 7), gen(1, 2, -1))[1])
+A, B, C = P(-2, 3), P(4, 1), P(1, -5); q = slope(A, B) * slope(B, C); c.num(3204, q); c.choice(3204, 1, [False, False, q != -1, False])
+v = solve((k - 4) / (3 - 5) * R(1, 2) + 1, k)[0]; c.num(3205, v, area(P(1, 2), P(5, 4), (R(3), v))); c.num(3206, [v for v in solve(dot((-2, -k), (8, -k)), k) if v > 0][0])
+c.num(3251, R(1, 4)); c.choice(3252, 0, [rel((R(3, 4), 2), v) == 'right' for v in [(R(-3, 4), 0), (R(4, 3), 1), (R(3, 4), -2), (R(-4, 3), 5)]]); c.choice(3253, 0, [False, True, False, False]); c.num(3254, R(-1, 2))
+A, B, C = P(0, 0), P(3, 1), P(1, 7); q = [dot(sub(u, w), sub(v, w)) == 0 for w, u, v in ((A, B, C), (B, A, C), (C, A, B))]; c.choice(3255, 0, q + [not any(q)])
+
+c.num(3301, *meet((R(2), -1), (R(-1), 8))); on = lambda a, b, e: lambda v: a * v[0] + b * v[1] + e == 0; f, g = on(1, 2, -4), on(3, -1, -19); c.choice(3302, 0, [f(v) and g(v) for v in [(-1, 6), (6, 1), (6, -1), (4, 0)]])
+many = {'parallel': 0, 'cross': 1, 'right': 1, 'same': 2}; c.choice(3303, 0, [many[rel((5, -2), gen(10, -2, 7))] == i for i in range(3)]); c.choice(3303, 1, [many[rel((5, -2), (-5, -2))] == i for i in range(3)])
+M = meet((R(1), 4), (R(-2), 1)); c.num(3304, (M[1] - 6) / M[0]); c.num(3305, meet((R(8), 30), (R(14), 0))[0], 14 * 7 - (8 * 7 + 30)); f, g, h = (R(1), 3), (R(-1), 7), (R(0), 1); c.num(3306, area(meet(f, g), meet(g, h), meet(f, h)))
+c.num(3351, meet((R(3), 0), (R(1), 4))[1]); c.choice(3352, 0, [a + b == 5 and a - b == 1 for a, b in [(3, 2), (2, 3), (4, 1), (5, 4)]]); c.choice(3353, 0, [False, True, False, False]); M = meet((R(1), 0), (R(-1), 6)); c.num(3354, M[1] - 2 * M[0])
+
+q = rel(gen(2, -5, 10), gen(5, 2, -1)); c.choice(3401, 0, [q == v for v in ('parallel', 'same', 'cross', 'right')]); H = foot(P(5, 0), (R(2), 0)); c.num(3402, H[0], dist(H, P(5, 0))); c.num(3403, 4 + 2, 5 + 3)
+Q = P(-1, 7); H = foot(Q, (R(1, 3), 4)); c.num(3404, H[0]); only(3404, 1, [P(-1, -7), P(1, 1), P(1, 7), (R(-1, 2), R(11, 2))], (2 * H[0] - Q[0], 2 * H[1] - Q[1])); H = foot(P(6, 8), (R(-1), 6)); c.num(3405, H[0], round(100 * dist(H, P(6, 8))))
+l = (R(3, 4), 2); H = (R(6), at(l, 6)); kk = at(perp(H, l), 3); Q = (R(3), kk); c.num(3406, H[1], kk, dist(Q, H), area((R(0), R(2)), Q, H)); c.ok('3406 above', kk > at(l, 3))
+f, g = (R(2), 1), (R(-1, 2), 6); M = meet(f, g); c.num(3407, g[0], M[1], area(M, P(0, 1), P(0, 6))); c.open(3407, 3, foot(P(0, 6), f) == M)
+c.choice(3451, 0, [False, False, True, False]); c.num(3452, dist(P(1, 9), P(9, 3))); c.num(3453, 2 * 5 - 2); c.num(3454, foot(P(0, 0), (R(-1), 8))[0])
+
+c.ok('parallel text', line(P(3, 1), m=-2) == (-2, 7) and gen(2, -4, 6) == (R(1, 2), R(3, 2)) and gen(-6, 2, -3) == (3, R(3, 2)))
+c.ok('perp text', perp(P(4, -1), (R(2, 3), 1)) == (R(-3, 2), 5) and (slope(P(-3, 2), P(1, -1)), slope(P(1, -1), P(7, 7))) == (R(-3, 4), R(4, 3)))
+c.ok('meet text', meet((R(10), 50), (R(15), 20)) == (6, 110) and meet((R(1), 1), (R(-1, 2), 4)) == (2, 3) and meet(gen(2, 3, -6), gen(1, -1, -8)) == (6, -2) and meet((R(3), -5), (R(-1), 3)) == (2, 1) and 2 * 2 + 5 - 9 == 0)
+H = foot(P(2, 5), (R(1, 2), -1)); c.ok('distance text', H == (4, 1) and dist(H, P(2, 5)) == 2 * sqrt(5) and at(perp(P(3, 4), (R(2), -2)), -5) == 8 and area(P(-5, 8), P(3, 4), P(1, 0)) == 20)
+
+# ===== 4. shapes =====
+right = lambda u, v, w: dot(sub(u, v), sub(w, v)) == 0
+def kind(A, B, C, D):
+    if mid(A, C) == mid(B, D): r_, e = right(A, B, C), d2(A, B) == d2(B, C); return 'square' if r_ and e else 'rectangle' if r_ else 'rhombus' if e else 'parallelogram'
+    return 'trapezoid' if (cross(sub(B, A), sub(C, D)) == 0) != (cross(sub(C, B), sub(D, A)) == 0) else 'other'
+q = [P(-3, 1), P(2, -1), P(5, 3), P(0, 5)]; c.num(4101, mid(q[0], q[2])[0]); c.choice(4101, 1, [kind(*q) == 'parallelogram', kind(*q) == 'other', False])
+q = [P(-1, -2), P(3, 0), P(2, 2), P(-2, 0)]; c.num(4102, slope(*q[:2]) * slope(*q[1:3])); c.choice(4102, 1, [kind(*q) == v for v in ('rhombus', 'rectangle', 'square', 'parallelogram')])
+q = [P(-2, 1), P(1, -3), P(6, -3), P(3, 1)]; c.num(4103, dist(*q[:2])); c.choice(4103, 1, [kind(*q) == v for v in ('square', 'rectangle', 'rhombus', 'trapezoid')])
+A, B, C, D = q = [P(-2, -1), P(4, 2), P(2, 6), P(-2, 4)]; ab, bc = cross(sub(B, A), sub(C, D)) == 0, cross(sub(C, B), sub(D, A)) == 0; c.choice(4104, 0, [ab and not bc, bc and not ab, ab and bc, not (ab or bc)]); c.num(4104, None, sum(right(q[i - 1], q[i], q[(i + 1) % 4]) for i in range(4)))
+A, C, D = P(0, 0), P(6, 5), P(2, 3); B = para4(D, A, C); B = (A[0] + C[0] - D[0], A[1] + C[1] - D[1]); c.num(4105, B[1]); c.ok('4105', B[0] == 4); c.choice(4105, 1, [d2(A, B) == d2(A, D), d2(A, B) != d2(A, D)])
+c.open(4106, 0, kind(P(-3, 0), P(0, -4), P(4, -1), P(1, 3)) == 'square'); c.choice(4151, 0, [False, False, True, False]); c.num(4152, -1 / R(3, 5)); c.choice(4153, 0, [False, True, False, False])
+q = [P(-2, -1), P(4, 1), P(3, 3), P(0, 2)]; c.choice(4154, 0, [kind(*q) == v for v in ('parallelogram', 'rectangle', 'rhombus', 'trapezoid')])
+
+c.num(4201, *para4(P(-4, 1), P(-1, -2), P(5, 0))); q = [P(1, 4), P(-1, 0), P(3, -2)]; only(4202, 0, [P(-3, 6), P(1, -6), P(3, 2), P(5, 2)], para4(*q)); c.num(4202, None, area(*q, para4(*q))); c.ok('4202', kind(*q, para4(*q)) == 'square')
+c.num(4203, 2 * 2 + 1, 2 * 1 - 4); c.ok('4203', kind(P(-1, 3), P(4, 4), P(5, -1), P(0, -2)) in ('rhombus', 'square'))
+A, B = P(-2, 2), P(1, -4); C = meet(perp(B, line(A, B)), (R(0), 2)); c.num(4204, C[0], para4(A, B, C)[1]); A, B, D = P(1, 2), P(4, 3), P(-2, -1); u = sub(B, A); c.num(4205, D[0] + 2 * u[0])
+A, B, C = P(-1, 2), P(3, 4), P(2, -1); q = [para4(B, A, C), para4(A, B, C), para4(A, C, B)]; c.choice(4206, 0, [v not in q for v in [P(6, 1), P(4, 1), P(0, 7), P(-2, -3)]]); c.num(4206, None, area(*q) / area(A, B, C)); c.ok('4206', area(A, B, C) == 9)
+only(4251, 0, [P(2, 3), P(12, 5), P(-2, -3), P(3, 2)], para4(P(0, 0), P(5, 1), P(7, 4))); c.choice(4252, 0, [False, False, False, True]); c.num(4253, 1 + 6 + 2); c.num(4254, perp(P(2, 0), line(P(0, 3), P(2, 0)))[1])
+
+med = lambda A, B, C: line(A, mid(B, C)); alt = lambda A, B, C: perp(A, line(B, C)); bis = lambda B, C: perp(mid(B, C), line(B, C))
+c.choice(4301, 0, [False, True, False]); c.choice(4301, 1, [False, False, True]); A, B, C = P(3, 7), P(-3, 2), P(1, -4); v = [(R(2), 1), (R(2, 3), 5), (R(2, 3), R(-1, 3)), (R(5, 6), R(9, 2))]; only(4302, 0, v, med(A, B, C)); c.ok('4302 others', v[1:] == [alt(A, B, C), bis(B, C), line(A, B)])
+A, B, C = P(1, 7), P(-4, -2), P(6, 3); c.num(4303, alt(A, B, C)[1], bis(B, C)[1]); c.choice(4304, 0, [False, False, True, False]); v = bis(P(-2, 1), P(4, 5))[1]; c.num(4304, None, v); c.ok('4304', d2((0, v), P(-2, 1)) == d2((0, v), P(4, 5)))
+A, B, C = P(-1, 8), P(-5, -2), P(9, 0); g = meet(med(A, B, C), med(B, A, C)); c.num(4305, g[0], dist(A, g) / dist(g, mid(B, C))); c.ok('4305', med(A, B, C) == (-3, 5) and med(B, A, C) == (R(2, 3), R(4, 3)))
+c.num(4306, at(perp(P(-1, -1), (R(-4), 16)), 7)); c.ok('4306', at((-4, 16), 2) == 8)
+c.num(4351, 3); only(4352, 0, [P(2, -3), P(5, 1), P(3, 4), P(0, 0)], mid(P(2, -3), P(8, 5))); c.num(4353, med(P(0, 7), P(1, 2), P(5, -4))[0]); A, B, C = P(2, 5), P(0, 0), P(6, 2); l = (R(-3), 11); c.choice(4354, 0, [l == alt(A, B, C), l == med(A, B, C), l == bis(B, C), l == line(A, C)])
+
+c.num(4401, area(P(3, 5), P(-2, 0), P(7, 0))); A, B, C = P(0, 1), P(6, 3), P(4, 9); c.choice(4402, 0, [right(B, A, C), right(A, B, C), right(A, C, B), False]); c.num(4402, None, area(A, B, C)); c.num(4403, area(P(-4, -1), P(3, -3), P(1, 4)))
+A, B, C = P(0, 6), (root((R(-3, 4), 6)), R(0)), P(0, -2); c.num(4404, area(A, B, C), 2 * area(A, B, C) / dist(A, B))
+s = sorted(solve(8 * Abs(2 * x + 1 + 2) / 2 - 20, x)); c.num(4405, s[1], s[0]); v = [t for t in solve(6 * k / 2 - 15, k)][0]; D = (R(3), v + R(1, 3) * 3); c.num(4406, v, area(P(0, 0), P(6, 2), D))
+c.num(4451, area(P(2, -1), P(2, 5), P(7, 3))); h = 2 * R(12) / 8; c.choice(4452, 0, [v == {4 + h, 4 - h} for v in [{7}, {3, -3}, {7, 1}, {R(11, 2), R(5, 2)}]]); c.num(4453, sqrt(18) * sqrt(8) / 2); c.choice(4454, 0, [False, False, False, True]); c.num(4455, area(P(0, 0), P(5, 1), P(2, 4)))
+
+c.choice(4501, 0, [False, False, True, False]); q = [P(-2, 1), P(4, -1), P(6, 5)]; D = para4(*q); c.num(4502, D[1], slope(q[0], q[1]) * slope(q[1], q[2]), area(*q, D)); c.num(4503, sqrt(R(1, 16)), 48 - R(48, 16)); c.ok('4503', area(P(0, 0), P(12, 0), P(0, 8)) == 48 and slope(P(0, 2), P(3, 0)) == slope(P(0, 8), P(12, 0)))
+B, C = P(-2, 1), P(6, 5); A = (R(0), bis(B, C)[1]); M = mid(B, C); c.open(4504, 0, d2(A, B) == d2(A, C)); c.num(4504, None, A[1], area(A, B, C), 2 * M[0] - A[0])
+A, B, D = P(-3, -2), P(7, 3), P(-1, 4); ab = line(A, B); de = perp(D, line(A, D)); E = meet(ab, de); c.num(4505, line(D, m=ab[0])[1], de[0], E[0], area(A, D, E))
+v = [t for t in solve(k**2 / 4 + 9 - 25, k) if t > 0][0]; A, B = P(0, 6), (v, R(0)); H = foot(P(0, 0), line(A, B)); c.num(4506, v, -1 / slope(A, B), dist(H, P(0, 0)), dist(A, B) / dist(P(0, 3), (v / 2, R(0))))
+c.choice(4551, 0, [R(3, 7) * v == -1 for v in (R(-233, 100), R(-7, 3), R(-43, 100), R(7, 3))]); c.num(4552, 9); A, B, C = P(-1, 2), P(3, 8), P(6, 6); c.ok('4553', right(A, B, C)); c.num(4553, d2(B, mid(A, C))); only(4554, 0, [(R(1, 2), 2), (-2, 3), (2, -1), (-2, 7)], bis(P(0, 2), P(4, 4)))
+
+c.ok('which text', [kind(P(*u), P(*v), P(*w), P(*z)) for u, v, w, z in [((-3, -1), (2, -2), (4, 2), (-1, 3)), ((-2, 0), (2, -2), (4, 2), (0, 4)), ((-4, 0), (4, 4), (1, 5), (-3, 3))]] == ['parallelogram', 'square', 'trapezoid'])
+A, B = P(-1, 1), P(3, 3); C = (root(perp(B, line(A, B))), R(0)); c.ok('vertex text', para4(P(-3, 0), P(1, -2), P(4, 1)) == (0, 3) and C == (R(9, 2), 0) and para4(A, B, C) == (R(1, 2), -2) and [para4(P(4, 1), P(0, 0), P(1, 3)), para4(P(0, 0), P(4, 1), P(1, 3)), para4(P(0, 0), P(1, 3), P(4, 1))] == [(5, 4), (-3, 2), (3, -2)])
+A, B, C = P(1, 6), P(-3, 0), P(5, -2); c.ok('special text', alt(A, B, C) == (4, 2) and bis(B, C) == (4, -5) and mid(B, C) == (1, -1) and med(B, A, C) == (R(1, 3), 1) and (d2(A, B), d2(A, C)) == (52, 80) and foot(A, line(B, C))[0] < 1 and foot(P(2, 7), line(P(-2, -1), P(4, 1))) == (4, 1))
+c.ok('area text', area(P(2, 6), P(-3, 1), P(5, 1)) == 20 and area(P(0, 5), P(-4, 0), P(6, -1)) == 27 and at(line(P(-4, 0), P(6, -1)), 0) == R(-2, 5) and area(P(1, 2), P(7, 2), P(3, 6)) == area(P(1, 2), P(7, 2), P(-5, -2)) == 12 and area(P(-1, 2), P(3, 5), P(5, -1)) == 15)
+A, B, C = P(-1, 5), P(-5, -3), P(7, 1); M = mid(B, C); c.ok('full question text', right(B, A, C) and M == (1, -1) and d2(A, M) == 40 and d2(B, C) == 160 and kind(A, B, P(3, -7), C) == 'square' and area(A, B, P(3, -7), C) == 80)
+
 c.done()

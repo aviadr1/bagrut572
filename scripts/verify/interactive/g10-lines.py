@@ -39,4 +39,26 @@ for e, w in ((x - y - 2, x - 2), (x + y + 2, -x - 2), (x + y - 2, 2 - x), (x - 2
 eq(R(5 * 2 + 2 * -3 - 4), 0, 'on the line')
 eq(mid(P(-3, -1), P(5, 1)), P(1, 0), 'M'); eq(line(P(0, 5), P(1, 0)), (-5, 5), 'AM'); eq(R(4 * 5, 2), 10, 'area'); eq(line(P(0, 4), P(5, 0))[0], R(-4, 5), 'slope'); eq(line(P(-2, -1), P(6, 3)), (R(1, 2), 0), 'KL'); eq(mid(P(-2, -1), P(6, 3)), P(2, 1), 'wrong KL'); eq(area(P(0, 0), P(0, 6), P(-3, 0)), 9, 'triangle')
 
+# === 03-two-lines
+foot = lambda A, l: meet(l, line(A, s=-1 / R(l[0])))
+form = lambda e: solve(e, y)[0]
+eq(at((R(-1, 2), 4), 2), 3, 'T'); eq(form(6 * x - 2 * y - 4), 3 * x - 2, 'same'); eq(line(P(2, -3), s=5)[1], -13, 'b'); eq(form(4 * x + 2 * y - 9), R(9, 2) - 2 * x, 'find'); eq(solve(-k / 3 + 4, k), [12], 'k')
+eq(grid(lambda i, j: 4 * i + 2 * j == 0 and i * i + j * j == 20, (-5, 6), (-4, 5)), [(-2, 4), (2, -4)], 'quarter turns'); eq(form(2 * x + 7 * y - 14).coeff(x), R(-2, 7), 'choice'); eq(line(P(6, 4), s=R(-2, 3))[1], 8, 'b')
+for s, w in ((R(2, 3), 0), (R(-3, 2), 13), (R(3, 2), -5)): eq(line(P(6, 4), s=s)[1], w, 'wrong b')
+eq(slope(P(0, 3), P(4, 5)) * slope(P(4, 5), P(6, 0)), R(-5, 4), 'not right')
+eq(meet((R(1, 2), 4), (R(-1), -2)), P(-4, 2), 'predict'); eq(meet((R(2), -3), (R(-1), 3)), P(2, 1), 'stop'); s = solve([x - 3 * y + 1, 2 * x + y - 12], [x, y]); eq((s[x], s[y]), P(5, 2), 'order'); eq(meet((R(4), -10), (R(1), -1)), P(3, 2), 'input'); eq(meet((R(1), 2), (R(3), 0)), P(1, 3), 'three'); eq(R(-2 + 6), 4, 'third')
+H = foot(P(-1, 6), (R(1, 2), R(3, 2))); eq(H, P(1, 2), 'H'); eq(d2(H, P(-1, 6)), 20, 'PH2'); H = foot(P(4, 5), (R(-2), 3)); eq(H, P(0, 3), 'H'); eq(dist(H, P(4, 5)), 2 * sqrt(5), 'PH'); eq(mid(P(4, 5), P(-4, 1)), H, 'mirror')
+H = foot(P(5, 5), (R(1, 2), 0)); eq(H, P(6, 3), 'H'); eq(dist(H, P(5, 5)), sqrt(5), 'PH'); eq(foot(P(15, 1), (R(3), -4)), P(3, 5), 'k')
+
+# === 04-shapes
+dt = lambda A, B, C: (A[0] - B[0]) * (C[0] - B[0]) + (A[1] - B[1]) * (C[1] - B[1])
+eq(mid(P(-2, 1), P(5, 4)), mid(P(3, 0), P(0, 5)), 'diagonals'); eq(mid(P(-2, 1), P(5, 4)), (R(3, 2), R(5, 2)), 'mid')
+eq(grid(lambda i, j: i > 1 and dt((-3, -2), (1, -4), (i, j)) == 0, (0, 6), (-3, 5)), [(2, -2), (3, 0), (4, 2), (5, 4)], 'rectangles'); eq(d2(P(-3, -2), P(1, -4)), d2(P(1, -4), P(3, 0)), 'square')
+eq([slope(*v) for v in (((-3, 0), (3, 2)), ((-1, 4), (2, 5)), ((3, 2), (2, 5)), ((-3, 0), (-1, 4)))], [R(1, 3), R(1, 3), -3, 2], 'trapezoid'); eq([dist(P(5, 0), P(8, 4)), dist(P(0, 0), P(3, 4))], [5, 5], 'rhombus')
+A, B, C = P(-2, -1), P(1, -2), P(3, 1); eq(fourth(A, B, C), P(0, 2), 'D'); eq(fourth(B, A, C), P(6, 0), 'D'); eq(fourth(A, C, B), P(-4, -4), 'D'); eq(mid(P(-4, 3), P(6, -5)), P(1, -1), 'R'); l = line(P(0, 1), s=-1 / slope((-3, 0), (0, 1))); C = meet(l, (R(1), -7)); eq(C, P(2, -5), 'C'); eq(fourth(P(-3, 0), P(0, 1), C), P(-1, -6), 'D'); eq(fourth(P(1, 1), P(4, 2), P(5, 5)), P(2, 4), 'D')
+A, B, C = P(-1, 5), P(-4, -1), P(4, 3); eq(slope(B, C), R(1, 2), 'BC'); eq(line(A, s=-2), (-2, 3), 'height'); eq(slope(A, mid(B, C)), -4, 'median'); E, F = P(1, -2), P(7, 2); eq(line(mid(E, F), s=-1 / slope(E, F)), (R(-3, 2), 6), 'bisector'); eq([d2(P(0, 6), E), d2(P(0, 6), F)], [65, 65], 'same')
+eq(slope((0, 1), (8, 5)), R(1, 2), 'BC'); eq(line(P(3, 8), s=-2)[1], 14, 'height'); eq(line(P(3, 8), P(4, 3)), (-5, 23), 'median'); eq((R(2 - 5 + 6, 3), R(9 + 1 - 4, 3)), P(1, 2), 'centroid')
+eq(slope((0, 2), (4, 0)) * slope((4, 0), (6, 4)), -1, 'right'); eq([v for v in range(-2, 7) if area(P(-2, 1), P(4, 1), P(v, v - 1)) == 9], [-1, 5], 'area 9'); eq(area(P(-2, 0), P(3, -1), P(1, 4)), R(23, 2), 'box'); eq(R(5, 2) + 5 + 6 + R(23, 2), 25, 'corners'); eq(dt(P(0, 3), P(4, 1), P(7, 7)), 0, 'E'); eq(area(P(0, 3), P(4, 1), P(7, 7)), 15, 'S'); eq(area(P(0, 0), P(6, 2), P(0, 4)), 12, 'constant'); eq(area(P(0, 0), P(6, 2), P(3, 5)), 12, 'constant')
+eq(slope((0, 10), (15, 0)), slope((0, 4), (6, 0)), 'parallel'); eq(R(12, 75), R(4, 25), 'areas'); eq(dt(P(0, 0), P(7, 2), P(5, 9)), 0, 'L'); eq(d2(P(7, 2), mid(P(0, 0), P(5, 9))), R(53, 2), 'LM2'); M = mid(P(1, 2), P(7, -1)); eq(line(M, s=2), (2, R(-15, 2)), 'BD'); eq([t for t in (R(1, 2), 1, R(3, 2), 2, R(5, 2), 3) if area(P(1, 2), (M[0] + t, M[1] + 2 * t), P(7, -1), (M[0] - t, M[1] - 2 * t)) == 30], [2], 'rhombus 30')
+
 print(f'g10-lines interactive: {count} numbers, 0 problems')
