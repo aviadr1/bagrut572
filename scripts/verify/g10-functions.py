@@ -261,5 +261,38 @@ c.ok("coefficient", R(-6, 4) == R(-3, 2) and vert(sp.expand(2 * (x - 1) * (x - 5
 c.ok("goal", mv(ZIG, p=2, a=-1, k=1)[1:3] == [(1, -1), (4, 2)]); g = mv(ZIG, p=1, a=-2, k=3); c.ok("full", g == [(-3, 5), (0, -1), (3, 5), (6, -1)] and crossings(broken(g), 1, -3, 6) == 3 and [broken(g)(t) for t in (-1, 1, 5)] == [1, 1, 1])
 e = 2*(x - 2)**2 - 3; c.ok("graph to rule", vert(sp.expand(e)) == (2, -3) and cube(e, 4) == 5 == cube(e, 0))
 
+# ---------- lesson 5 ----------
+def fsol(g, k):
+    """Number of solutions of |g| = k: the distinct real roots of g = k and of g = -k."""
+    return 0 if k < 0 else len({r for t in (k, -k) for r in sp.Poly(sp.expand(g - t), x).real_roots()})
+def fold(e): return L(sp.Abs(e))
+
+
+c.num(501, abs(-7) - abs(3)); c.choice(502, 0, [s == [t for t in range(-9, 10) if abs(t) == 4] for s in ([4], [-4], [-4, 4], [])])
+ab = lambda p, k=0: (lambda t: abs(t - p) + k); c.choice(503, 0, [all(ab(2)(t) == o(t) for t in grid(-5, 5)) for o in (ab(2), ab(-2), ab(0, -2), ab(0, 2))])
+c.num(504, -3, max(t for t in range(-30, 30) if abs(t + 3) == 8)); c.choice(504, 2, same(lambda t: abs(t + 3) < 8, [lt(5), between(-11, 5), outside(-11, 5), between(-5, 11)], -20, 20))
+W5 = lambda t: 488 <= t <= 512; c.choice(505, 0, [all(o(t) == W5(t) for t in range(-600, 700)) for o in (lambda t: abs(t - 12) <= 500, lambda t: abs(t + 500) <= 12, lambda t: abs(t) <= 512, lambda t: abs(t - 500) <= 12)])
+c.num("q501", len([t for t in range(-9, 9) if abs(t) == -5])); c.num("q502", abs(2 - 6)); c.choice("q503", 0, [ab(-1, 3)(o[0]) == o[1] == min(ab(-1, 3)(t) for t in grid(-9, 9)) for o in ((1, 3), (-1, 3), (-1, -3), (3, -1))]); c.choice("q504", 0, same(lambda t: abs(t - 1) > 4, [between(-3, 5), gt(5), outside(-3, 5), outside(-4, 4)], -10, 10))
+c.choice(511, 0, [o == [(3, 2), (5, 4)] for o in ([(3, 2), (5, -4)], [(3, 2), (5, 4)], [(-3, 2), (-5, 4)], [(3, -2), (5, 4)])]); c.choice(512, 0, [all(abs(t + 1) == o(t) for t in grid(-5, 5)) for o in (lambda t: -t - 1, lambda t: -t + 1, ab(1), ab(-1))])
+e = x**2 - 8*x + 12; h, v = vert(e); c.choice(513, 0, [o == (h, abs(v)) and v < 0 for o in ((4, 4), (4, -4), (-4, 4), (6, 0))]); c.num(513, None, len(roots(e))); c.choice(513, 2, same(down(fold(e)), [lt(4), between(2, 6), lambda t: t < 2 or 4 < t < 6, lambda t: 2 < t < 4 or t > 6], -6, 14, (2, 4, 6)))
+c.choice(514, 0, [False, abs(1 - 1) != abs(-1 - 1)]); c.choice(514, 1, [True, False]); c.choice(514, 2, [all(abs(g(t)) == abs(g(-t)) for g in (L(x**2 - 3), L(x**3 - x)) for t in grid(-3, 3)), False])
+c.choice(515, 0, [sp.Poly(sp.expand(e), x).LC() > 0 and roots(e) == [-1, 5] and vert(e) == (2, -18) for e in ((x + 1)*(x - 5), 2*(x + 1)*(x - 5), -2*(x + 1)*(x - 5), 2*(x - 1)*(x + 5))])
+c.choice("q511", 0, [True, False, False, False]); c.num("q512", abs(1 - 10)); c.choice("q513", 0, [False, False, False, True]); c.choice("q514", 0, [all(L(e)(t) >= 0 for t in grid(-9, 9)) for e in (x**3, x - 5, x**2 + 2, x**2 - 2)])
+c.num(521, fsol(x**2 - 4*x, 2)); c.num(522, max(t for t in range(-20, 20) if abs(2*t - 4) == 6), 0)
+e = x**2 - 2*x - 8; c.choice(523, 0, [all((fsol(e, k) == 2) == o(k) for k in [R(i, 2) for i in range(-4, 26)]) for o in (gt(9), between(0, 9), lambda k: k == 0 or k > 9, lambda k: k in (0, 9))])
+c_ = sp.symbols("c_"); cc = sp.solve(9 - 18 + c_ + 7, c_)[0]; e = x**2 - 6*x + cc; c.num(524, vert(e)[1], cc, round(float(max(sp.solve(e - 7, x))), 2)); c.ok("524", fsol(e, 7) == 3)
+c.num(525, fsol(x**3 - 3*x, 1)); c.num("q521", 5); c.ok("q521", fsol(x**2 - 5, 5) == 3); c.num("q522", fsol(x**2 - 9, -2)); c.choice("q523", 0, [False, True, False, False]); c.num("q524", fsol(x**2 - 1, 1))
+c.choice(531, 0, [True, False, False, False]); f = L(x**2 - 4); t7 = 7**.5; c.num(532, min(abs(f(t)) - 3 for t in grid(-9, 9)), round(min(abs(f(t) - 3) for t in (t7, -t7)), 9), abs(f(0) - 3) - (abs(f(0)) - 3))
+f = L(x**2 - 4*x); c.choice(533, 0, same(lambda t: f(t) < -1e-9 and up(lambda u: abs(f(u)))(t), [between(2, 4), between(0, 2), between(0, 4), gt(4)], -5, 9, (0, 2, 4)))
+e = -x**2 + 4*x + 5; c.choice(534, 0, [o == vert(e) for o in ((2, -9), (-2, 9), (5, 0), (2, 9))]); c.num(534, None, abs(e.subs(x, 6))); c.choice(534, 2, same(up(fold(e)), [lt(2), between(-1, 5), lambda t: -1 < t < 2 or t > 5, lambda t: t < -1 or 2 < t < 5], -8, 12, (-1, 2, 5)))
+c.choice(534, 3, [all((fsol(e, k) == 4) == o(k) for k in [R(i, 2) for i in range(-4, 26)]) for o in (between(0, 9), lambda k: 0 <= k <= 9, gt(9), between(0, 5))])
+H5 = lambda t: abs((t - 3)**2 - 1) + 2; c.choice(535, 0, [H5(o[0]) == o[1] and H5(o[0]) > H5(o[0] + .1) and H5(o[0]) > H5(o[0] - .1) for o in ((0, 3), (3, 3), (3, 1), (-3, 3))]); c.num(535, None, 0 if min(H5(t) for t in grid(-9, 12)) == 2 else 9, 3); c.ok("535", fsol((x - 3)**2 - 1, 1) == 3); c.open(535, 3, H5(3) == 3, abs(-1 + 2) == 1)
+c.num("q531", abs(-5 + 1)); c.choice("q532", 0, [False, False, False, True]); f = L(x**2 - 6*x); c.num("q533", min(abs(f(t)) - 2 for t in grid(-9, 12))); c.num("q534", max(roots((x - 1)**2 - 9)))
+# texts of lesson 5
+c.ok("distance", [t for t in range(-9, 9) if abs(t + 1) == 5] == [-6, 4] and all((abs(t - 2) < 3) == (-1 < t < 5) for t in grid(-9, 9)))
+e = x**2 - 4; c.ok("bowl", [fsol(e, k) for k in (-1, 0, 2, 4, 6)] == [0, 2, 4, 3, 2] and fsol(e, 3) == 4); e = -x**2 + 2*x + 3; c.ok("upside down", roots(e) == [-1, 3] and vert(e) == (1, 4) and abs(e.subs(x, 5)) == 12)
+e = x**2 - 6*x + 5; c.ok("three", roots(e) == [1, 5] and vert(e) == (3, -4) and fsol(e, 4) == 3 and all((fsol(e, k) == 4) == (0 < k < 4) for k in [R(i, 2) for i in range(-3, 14)])); c.ok("no fold", [fsol(x**2 + 1, k) for k in (0, R(1, 2), 1, 2)] == [0, 0, 1, 2])
+c.ok("two orders", (abs(-3) - 4, abs(-3 - 4)) == (-1, 7)); e = x**2 - 2*x - 3; g = lambda t: abs(t*t - 2*t - 3) - 2; c.ok("full", vert(e) == (1, -4) and [g(t) for t in (-1, 1, 3)] == [-2, 2, -2] and fsol(e, 2) == 4 and fsol(e, 4) == 3 and same(up(g), [lambda t: -1 < t < 1 or t > 3], -5, 7, (-1, 1, 3)) == [True])
+
 # ---------- end ----------
 c.done()

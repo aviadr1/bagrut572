@@ -107,5 +107,22 @@ P = [(-3, -1), (-1, 1), (1, -1), (3, 1)]; g = [(u + 2, 3*v + 1) for u, v in P]; 
 sol = [(a / 2, k / 2) for a in range(-6, 7) for k in range(-8, 9) if a / 2 + k / 2 == -4 and -a / 2 + k / 2 == 0]; assert sol == [(-2, -2)]
 f = line(P); v = [4 * f(t / 1000 - 5) + 3 - 5 for t in range(2001, 8000, 2)]; assert sum(a * b < 0 for a, b in zip(v, v[1:])) == 3 and (4 - 1, -3*1 + 2) == (3, -1)
 
+# ===== 05-absolute-value
+def nabs(e, k): return 0 if k < 0 else len({t for u in (k, -k) for t in sp.Poly(sp.expand(e - u), x).real_roots()})
+# --- 01-absolute-x
+assert [p for p in range(-6, 7) if abs(-5 - p) == 2 == abs(-1 - p)] == [-3] and [[t for t in range(-9, 10) if abs(t - p) == d] for p, d in ((4, 1), (-4, 1), (4, 0), (4, -1))] == [[3, 5], [-5, -3], [4], []]
+assert [t for t in range(-30, 30) if abs(t - 10) < 4] == list(range(7, 14)) and [abs(t - 4) for t in (-2, 10)] == [6, 6]
+# --- 02-absolute-of-function
+f = (x**2 - 4*x - 5) / 3
+assert roots(f) == [-1, 5] and V(sp.expand(f)) == (2, -3) and at(f, 8) == 9 and abs(-3 - 3) == 6
+assert min(R(k, 2) for k in range(0, 11) if at(f, 2) + R(k, 2) >= 0) == 3
+# --- 03-count-solutions
+f = (x**2 - 2*x - 8) / 3; u = x**2 - 10*x + 16
+assert roots(f) == [-2, 4] and V(sp.expand(f)) == (1, -3) and [R(k, 2) for k in range(-2, 13) if nabs(f, R(k, 2)) == 3] == [3] and [nabs(f, k) for k in (-1, 0, 1, 5)] == [0, 2, 4, 2]
+assert V(u) == (5, -9) and nabs(u, 9) == 3 and nabs(u, 16) == 2 and roots(u - 16) == [0, 10] and all(nabs(x**2 + 3, k) != 3 for k in range(-4, 12))
+# --- 04-combined
+f = x**2 - 3
+assert (abs(-6) - 1, abs(-6 - 1)) == (5, 7) and [abs(-3) - 2, abs(-3 - 2), abs(-3 + 2)] == [1, 5, 1] and [k / 2 for k in range(-6, 7) if abs(-3 + k / 2) == 5] == [-2] and nabs(f, 3) == 3 and roots(f - 3) == [-sp.sqrt(6), sp.sqrt(6)]
+
 # ===== end
 print('g10-functions guided: ok')
