@@ -1,6 +1,6 @@
 /** Units and topics as slabs of the spiral. Browser only. */
 import type { Slab } from './spiral-picker';
-import { getLast, linkTo, resumeIn, stateOf, type UnitInfo } from './unit-state';
+import { getLastOf, linkTo, resumeIn, stateOf, type UnitInfo } from './unit-state';
 
 /** `n` of `of`: place of the unit in its lesson. Titles are plain text. */
 export interface MapUnit extends UnitInfo { topic: string; lesson: string; lessonNo: number; n: number; of: number; level: string; minutes: number }
@@ -10,7 +10,7 @@ export const countText = (units: UnitInfo[]) => {
 };
 /** Slabs of units, and the place to go on from: the unit left in the middle, the next one, or the first. */
 export function unitSlabs(units: MapUnit[]): { slabs: Slab[]; at: number } {
-  const resume = resumeIn(units), last = getLast()?.id;
+  const resume = resumeIn(units), last = getLastOf(units)?.id;
   const slabs = units.map((u): Slab => {
     const s = stateOf(u);
     return {

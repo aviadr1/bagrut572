@@ -15,9 +15,10 @@ export interface Course {
   id: CourseId;
   /** grade: listed under "לפי כיתה". paper: under "לפי שאלון בגרות". */
   kind: 'grade' | 'paper';
-  /** in the header and in titles */ name: string;
+  /** in the header, on its card and in titles */ name: string;
+  /** the colour of its card is the colour of this topic */ card: TopicId;
   /** heading of its home page */ title: string;
-  /** on its card, beside the number of topics */ units: string;
+  /** on its card, beside the number of topics, when the name does not say it */ units?: string;
   description: string;
   /** one group or more; the order here is the order everywhere */ groups: TopicGroup[];
   /** national: a bagrut exam with dates, past papers, mock exams and a study plan. class: tests at school. */
@@ -28,7 +29,7 @@ export interface Course {
 
 export const COURSES: Course[] = [
   {
-    id: '572', kind: 'paper', name: 'שאלון 572', title: 'מתמטיקה 5 יחידות, שאלון 572', units: '5 יחידות',
+    id: '572', card: 'complex', kind: 'paper', name: 'שאלון 572', title: 'מתמטיקה 5 יחידות, שאלון 572', units: '5 יחידות',
     description: 'שיעורים, תרגילים עם פתרונות מלאים וסימולציות לשאלון 572, מתמטיקה 5 יחידות, לפי מיקוד 2027.',
     groups: [
       { name: 'פרק א', note: 'גאומטרייה, וקטורים ומספרים מרוכבים', badge: 'פרק א׳', fact: 'פרק א׳ בבחינה', topics: ['analytic', 'vectors', 'space', 'complex', 'complex-sequences'] },
@@ -39,7 +40,7 @@ export const COURSES: Course[] = [
     formulaSheet: { url: 'https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/5-MATH-Formula_NEW.pdf', units: '5 יחידות' },
   },
   {
-    id: 'g10-4', kind: 'grade', name: 'כיתה י׳, 4 יחידות', title: 'מתמטיקה לכיתה י׳, 4 יחידות', units: '4 יחידות',
+    id: 'g10-4', card: 'g10-functions', kind: 'grade', name: 'כיתה י׳, 4 יחידות', title: 'מתמטיקה לכיתה י׳, 4 יחידות',
     description: 'שיעורים, תרגילים עם פתרונות מלאים ומבחנים קצרים במתמטיקה לכיתה י׳, 4 יחידות.',
     groups: [
       { name: 'אלגברה וחשבון דיפרנציאלי', topics: ['g10-algebra', 'g10-functions', 'g10-derivative', 'g10-roots', 'g10-extremum'] },
@@ -62,6 +63,8 @@ export const VISIBLE_COURSES = COURSES.filter((c) => topicsOf(c).length > 0);
 export const courseById = (id: string | null | undefined) => COURSES.find((c) => c.id === id);
 /** Every course that a topic is part of; the first is its home when nothing else decides. */
 export const coursesOf = (topic: string) => COURSES.filter((c) => idsOf(c).includes(topic as TopicId));
+/** For data-for: the visible courses of a topic. Of a hidden topic, all of them. */
+export const forTopic = (topic: string) => { const all = coursesOf(topic), seen = all.filter((c) => VISIBLE_COURSES.includes(c)); return (seen.length ? seen : all).map((c) => c.id).join(' '); };
 export const groupOf = (c: Course, topic: string) => c.groups.find((g) => g.topics.includes(topic as TopicId));
 export const badgeOf = (c: Course, topic: string) => { const g = groupOf(c, topic); return g?.badge ?? g?.name ?? ''; };
 

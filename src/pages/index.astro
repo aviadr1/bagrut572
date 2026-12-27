@@ -2,28 +2,45 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import TopicGroups from '../components/site/TopicGroups.astro';
-import { TOPICS } from '../data/curriculum';
+import { topicsOf, VISIBLE_COURSES } from '../data/courses';
 import { inlineJson, mapUnits } from '../lib/unit-info';
 import NextExam from '../components/site/NextExam.astro';
 const all = await getCollection('lessons');
-const topics = TOPICS.map((t) => ({ id: t.id, title: t.title, units: mapUnits(all, t) }));
+const topics = Object.fromEntries(VISIBLE_COURSES.map((c) => [c.id, topicsOf(c).map((t) => ({ id: t.id, title: t.title, short: t.short, units: mapUnits(all, t) }))]));
+const everyCourse = VISIBLE_COURSES.map((c) => c.id).join(' '), national = VISIBLE_COURSES.filter((c) => c.exams === 'national').map((c) => c.id).join(' '), classes = VISIBLE_COURSES.filter((c) => c.exams === 'class').map((c) => c.id).join(' ');
+const kinds = ([['grade', 'לפי כיתה'], ['paper', 'לפי שאלון בגרות']] as const).map(([kind, name]) => ({ name, courses: VISIBLE_COURSES.filter((c) => c.kind === kind) })).filter((k) => k.courses.length);
 ---
-<Base title="שאלון 572: מתמטיקה 5 יחידות לפי מיקוד 2027">
-  <h1>מתמטיקה 5 יחידות, שאלון 572</h1>
-  <section id="spiral" class="spiral" aria-label="בחירת נושא ויחידה"></section>
+<Base title="ללמוד: מתמטיקה לתיכון ולבגרות">
+  <div class="choose" data-for="none">
+    <h1>מה לומדים?</h1>
+    <p class="page-intro">בוחרים פעם אחת. אפשר להחליף מתי שרוצים.</p>
+    <div class="kinds">{kinds.map((k) => (
+      <section><h2>{k.name}</h2>
+        <ul>{k.courses.map((c) => <li><a class="course-card plate" data-topic={c.card} href={`/?course=${c.id}`}><strong>{c.name}</strong><span>{[c.units, topicsOf(c).length === 1 ? 'נושא אחד' : `${topicsOf(c).length} נושאים`].filter(Boolean).join(', ')}</span></a></li>)}</ul>
+      </section>
+    ))}</div>
+    <p class="soon">כיתות ושאלונים נוספים יופיעו כאן כשיהיו מוכנים.</p>
+  </div>
+  {VISIBLE_COURSES.map((c) => <h1 data-for={c.id}>{c.title}</h1>)}
+  <section id="spiral" class="spiral" aria-label="בחירת נושא ויחידה" data-for={everyCourse}></section>
   <script is:inline type="application/json" id="units" set:html={inlineJson(topics)} />
-  <section id="topics" aria-labelledby="h-topics">
-    <div class="pick"><h2 id="h-topics">כל הנושאים</h2><p>לא בטוחים איפה להתחיל? <a href="/plan/">בנו תוכנית לימוד</a></p></div>
+  <section id="topics" aria-labelledby="h-topics" data-for={everyCourse}>
+    <div class="pick"><h2 id="h-topics">כל הנושאים</h2><p data-for={national}>לא בטוחים איפה להתחיל? <a href="/plan/">בנו תוכנית לימוד</a></p></div>
     <TopicGroups />
   </section>
-  <p class="next-exam" id="exam"><NextExam /> <a href="/exam/">להתכונן לבחינה</a></p>
+  {national && <p class="next-exam" id="exam" data-for={national}><NextExam /> <a href="/exam/">להתכונן לבחינה</a></p>}
+  {classes && <p class="next-exam" data-for={classes}>לקראת מבחן בכיתה: <a href="/exam/">מבחן קצר על כל שיעור</a></p>}
 </Base>
 <script>
   import { Spiral } from '../lib/spiral-picker';
   import { countText, unitSlabs, type MapUnit } from '../lib/spiral-units';
   import { onProgressChange } from '../lib/progress';
-  import { getLast, stateOf } from '../lib/unit-state';
-  const topics: { id: string; title: string; units: MapUnit[] }[] = JSON.parse(document.getElementById('units')!.textContent!);
+  import { getLastOf, stateOf } from '../lib/unit-state';
+  import { currentCourse } from '../lib/use-course';
+  // No course yet: the page asks for one, and there is no spiral to show.
+  const chosen = currentCourse();
+  const topics: { id: string; title: string; short?: string; units: MapUnit[] }[] = chosen ? JSON.parse(document.getElementById('units')!.textContent!)[chosen] ?? [] : [];
+  if (topics.length) {
   const spiral = new Spiral(document.getElementById('spiral')!);
   /** The open topic, or null for all of them. `came`: the topic we came back from. */
   let open: string | null = null, came: string | null = null;
@@ -32,7 +49,7 @@ const topics = TOPICS.map((t) => ({ id: t.id, title: t.title, units: mapUnits(al
     const t = topics.find((x) => x.id === open);
     if (t) spiral.show({ ...unitSlabs(t.units), back: { label: 'כל הנושאים', run: () => go(null) }, context: `${t.title}: כל ${t.units.length} היחידות ברשימה`, contextHref: `/topics/${t.id}/` }, from);
     else spiral.show({
-      slabs: topics.map((x) => ({ topic: x.id, label: x.id === 'exp-log' ? 'מעריכי ולוגריתמי' : x.title, word: true, done: x.units.every((u) => stateOf(u).done), title: x.title, meta: countText(x.units), action: 'לפתוח' })),
+      slabs: topics.map((x) => ({ topic: x.id, label: x.short ?? x.title, word: true, done: x.units.length > 0 && x.units.every((u) => stateOf(u).done), title: x.title, meta: countText(x.units), action: 'לפתוח' })),
       at: came ? topics.findIndex((x) => x.id === came) : null,
       prompt: { title: 'מה לומדים היום?', meta: 'נוגעים בנושא, והוא נפתח ליחידות קצרות.' },
       tapActs: true, onAction: (i) => go(topics[i].id),
@@ -45,16 +62,27 @@ const topics = TOPICS.map((t) => ({ id: t.id, title: t.title, units: mapUnits(al
   function set(id: string | null) { const from = id ? 'in' : 'out'; if (!id) came = open; open = id; show(from); }
   const known = (id: unknown) => topics.find((t) => t.id === id)?.id ?? null;
   // The address says which topic is open. Without it, a student who comes back finds the last topic open on the next unit.
-  const lastUnit = getLast()?.id, all = topics.flatMap((t) => t.units);
+  const all = topics.flatMap((t) => t.units), lastUnit = getLastOf(all)?.id;
   const last = (all.find((u) => u.id === lastUnit) ?? all.findLast((u) => stateOf(u).started))?.topic ?? null;
   const where = () => (history.state?.spiral === 'all' ? null : known(history.state?.spiral ?? location.hash.slice(1)) ?? last);
   open = where();
   show();
   addEventListener('popstate', () => { const id = where(); if (id !== open) set(id); });
   onProgressChange(() => show());
+  }
 </script>
 <style>
   h1 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem); margin-bottom: .6rem; }
+  .choose .page-intro { margin-block: .4rem 1.5rem; }
+  .kinds { display: grid; gap: 1.75rem 2rem; }
+  .kinds h2 { margin-bottom: .6rem; font-size: 1.9rem; }
+  .kinds ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .course-card { display: block; padding: 1rem 1.1rem 1.1rem; border-radius: var(--radius); text-decoration: none; }
+  .course-card:hover { background: color-mix(in srgb, var(--topic) 85%, white); }
+  .course-card strong { display: block; font-family: var(--font-display); font-size: clamp(2.25rem, 1.9rem + 1.4vw, 3rem); line-height: .9; }
+  .course-card span { display: block; margin-top: .4rem; font-weight: 600; }
+  .soon { margin: 2rem 0 0; padding-top: 1.25rem; border-top: 2px solid var(--line); color: var(--muted); }
+  @media (min-width: 48rem) { .kinds { grid-template-columns: repeat(2, 1fr); } }
   #topics { margin-top: 1.75rem; }
   .pick { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 2rem; margin-bottom: 1.25rem; }
   .pick p { margin: 0; }

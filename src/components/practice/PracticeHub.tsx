@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { TOPICS, type TopicId } from '../../data/curriculum';
+import { topicsOf, type Course } from '../../data/courses';
+import type { TopicId } from '../../data/curriculum';
 import { EXERCISES as ALL } from '../../data/exercises';
 import type { Exercise } from '../../data/types';
 import { filterExercises, forBrowsing, forPractice, groupsOf, NO_FILTERS, parseQuery, progressByTopic, smartSet, statusOf, stepsOf, toQuery, type Filters, type Level, type Query, type StatusFilter } from '../../lib/practice';
 import { exportProgress, getResults, importProgress, onProgressChange, resetProgress, type Results } from '../../lib/progress';
-import { SECTIONS } from '../../lib/site';
+import type { SitePage } from '../../lib/site';
+import { useCourse } from '../../lib/use-course';
 import { plainMath } from '../../lib/plain-math';
 import type { Slab, View } from '../../lib/spiral-picker';
 import ExerciseCard from './ExerciseCard';
@@ -12,17 +14,26 @@ import SpiralPicker from './SpiralPicker';
 import QuickPractice from './QuickPractice';
 import './PracticeHub.css';
 
-const EXERCISES = forBrowsing(ALL);
-const POOL = forPractice(ALL);
+/** Of every course, so that a shared set always opens. */
+const ANY = forPractice(ALL);
 const PAGE = 10;
-const MORE = SECTIONS.find((s) => s.id === 'practice')!.pages;
 const LEVELS: [Level, string][] = [[1, 'קל'], [2, 'רגיל'], [3, 'מאתגר'], [4, 'רמת בגרות']];
 const STATUSES: [StatusFilter, string][] = [['new', 'חדש'], ['wrong', 'טעיתי או לא סיימתי'], ['solved', 'נפתר']];
 const count = (n: number) => (n === 1 ? 'תרגיל אחד' : `${n} תרגילים`);
-const byId = new Map(POOL.map((e) => [e.id, e]));
+const byId = new Map(ANY.map((e) => [e.id, e]));
 
-/** lessonTitles: lesson or unit id to its Hebrew title, from the content collection. */
-export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<string, string> }) {
+interface Props { /** lesson or unit id to its Hebrew title, from the content collection */ lessonTitles: Record<string, string>; /** other ways to practise, each with the courses that have it */ more: (SitePage & { courses: string[] })[] }
+/** Everything here follows the chosen course. */
+export default function PracticeHub(props: Props) {
+  const course = useCourse();
+  return <Hub key={course.id} course={course} {...props} />;
+}
+
+function Hub({ course, lessonTitles, more: ways }: Props & { course: Course }) {
+  const [{ TOPICS, MINE, POOL, EXERCISES }] = useState(() => {
+    const TOPICS = topicsOf(course), ids = new Set(TOPICS.map((t) => t.id)), MINE = ALL.filter((e) => ids.has(e.topic));
+    return { TOPICS, MINE, POOL: forPractice(MINE), EXERCISES: forBrowsing(MINE) };
+  });
   const [query, setQuery] = useState<Query>({ ...NO_FILTERS, set: null });
   // The list is fixed when the filters change, so a card does not disappear the moment it is solved.
   const [list, setList] = useState<Exercise[]>(EXERCISES);
@@ -43,7 +54,7 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
     if (q.level || q.status) setListOpen(true);
   };
   useEffect(() => {
-    const fromUrl = () => show(parseQuery(location.search, POOL));
+    const fromUrl = () => show(parseQuery(location.search, ANY));
     const refresh = () => setResults(getResults());
     fromUrl(); refresh();
     addEventListener('popstate', fromUrl);
@@ -58,7 +69,7 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
   const openSet = (set: string[]) => { go({ ...NO_FILTERS, topic: query.topic, set }); toTop(); };
   const build = () => {
     const pool = query.topic ? POOL.filter((e) => e.topic === query.topic) : POOL;
-    openSet(smartSet(pool, getResults(), size, Math.random, ALL).map((e) => e.id));
+    openSet(smartSet(pool, getResults(), size, Math.random, MINE).map((e) => e.id));
   };
   const more = () => {
     const from = shown;
@@ -66,7 +77,7 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
     requestAnimationFrame(() => (cards.current?.children[from]?.querySelector('h3') as HTMLElement | null)?.scrollIntoView({ block: 'center' }));
   };
 
-  const topics = useMemo(() => progressByTopic(EXERCISES, results), [results]);
+  const topics = useMemo(() => progressByTopic(EXERCISES, results, TOPICS), [results]);
   const total = EXERCISES.length, solved = topics.reduce((s, t) => s + t.solved, 0);
   const topic = TOPICS.find((t) => t.id === query.topic);
   const units = useMemo(() => (query.lesson ? [...new Set(EXERCISES.filter((e) => e.lesson === query.lesson && e.unit).map((e) => e.unit!))].sort() : []), [query.lesson]);
@@ -113,11 +124,11 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
     }
     return {
       at: null, tapActs: true, prompt: { title: 'מה מתרגלים היום?', meta: 'נוגעים בנושא ובוחרים יחידה.' }, onAction: (i) => pick(TOPICS[i].id),
-      slabs: topics.map((t): Slab => ({ topic: t.id, label: t.id === 'exp-log' ? 'מעריכי ולוגריתמי' : t.title, word: true, done: t.total > 0 && t.solved === t.total, title: t.title, action: 'לפתוח', meta: `${count(t.total)}${t.solved ? `, נפתרו ${t.solved}` : ''}` })),
+      slabs: topics.map((t): Slab => ({ topic: t.id, label: TOPICS.find((x) => x.id === t.id)!.short ?? t.title, word: true, done: t.total > 0 && t.solved === t.total, title: t.title, action: 'לפתוח', meta: `${count(t.total)}${t.solved ? `, נפתרו ${t.solved}` : ''}` })),
     };
   }, [place, results, at, query.lesson]);
   const cardOf = (e: Exercise) => {
-    const steps = stepsOf(POOL, e.id);
+    const steps = stepsOf(ANY, e.id);
     return (
       <div key={e.id} className="hub-item">
         <ExerciseCard exercise={e} />
@@ -146,7 +157,7 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
 
       {!topic && !query.set && <section aria-labelledby="hub-progress">
         <h2 id="hub-progress">כל הנושאים</h2>
-        <p>{solved === 0 ? `באתר ${total} תרגילים, ועוד ${POOL.length - total} צעדים קצרים שמפרקים את השאלות הארוכות. כאן יסומן כמה פתרתם.` : <>פתרתם <strong>{solved}</strong> מתוך {total}.</>}</p>
+        <p>{solved === 0 ? `יש כאן ${total} תרגילים${POOL.length > total ? `, ועוד ${POOL.length - total} צעדים קצרים שמפרקים את השאלות הארוכות` : ''}. כאן יסומן כמה פתרתם.` : <>פתרתם <strong>{solved}</strong> מתוך {total}.</>}</p>
         <ul className="hub-topics">
           {topics.filter((t) => t.total > 0).map((t) => (
             <li key={t.id}>
@@ -190,7 +201,7 @@ export default function PracticeHub({ lessonTitles }: { lessonTitles: Record<str
 
       <section className="hub-links" aria-labelledby="hub-more">
         <h2 id="hub-more">עוד דרכים לתרגל</h2>
-        <ul>{MORE.map((p) => <li key={p.href}><a href={p.href}><strong>{p.name}</strong><span>{p.text}</span></a></li>)}</ul>
+        <ul>{ways.filter((p) => p.courses.includes(course.id)).map((p) => <li key={p.href}><a href={p.href}><strong>{p.name}</strong><span>{p.text}</span></a></li>)}</ul>
       </section>
 
       <section className="hub-smart" aria-labelledby="hub-smart">

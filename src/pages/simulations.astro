@@ -1,19 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
+import { forTopic } from '../data/courses';
 import { TOPICS } from '../data/curriculum';
 import Sim from '../components/Sim.astro';
 import { SIMS } from '../lib/plot/registry';
 import { renderMath } from '../components/MathText';
 const groups = TOPICS.map((t) => ({ t, sims: SIMS.filter((s) => s.topic === t.id) })).filter((g) => g.sims.length);
 ---
-<Base title="סימולציות" description="סימולציות אינטראקטיביות לשאלון 572: סדרות, מרוכבים, וקטורים, הנדסה אנליטית ופונקציות" crumbs={[]}>
+<Base title="סימולציות" description="סימולציות אינטראקטיביות במתמטיקה: גוררים נקודות, משנים מספרים ורואים מה קורה לגרף." crumbs={[]}>
   <h1>סימולציות</h1>
   <p class="intro">בחרו נושא. כל סימולציה מראה רעיון אחד: גוררים את הנקודות העבות (או בוחרים אותן ב־Tab ומזיזים בחצים), ומנסים לפתור את האתגר שמתחת.</p>
   <div class="topic-pick" role="group" aria-label="בחירת נושא">
-    {groups.map(({ t, sims }) => <button type="button" data-topic={t.id} data-pick={t.id} aria-pressed="false">{t.title}<small>{sims.length === 1 ? 'סימולציה אחת' : `${sims.length} סימולציות`}</small></button>)}
+    {groups.map(({ t, sims }) => <button type="button" data-for={forTopic(t.id)} data-topic={t.id} data-pick={t.id} aria-pressed="false">{t.title}<small>{sims.length === 1 ? 'סימולציה אחת' : `${sims.length} סימולציות`}</small></button>)}
   </div>
   {groups.map(({ t, sims }) => (
-    <section class="group" id={t.id} data-topic={t.id} aria-labelledby={`t-${t.id}`}>
+    <section class="group" data-for={forTopic(t.id)} id={t.id} data-topic={t.id} aria-labelledby={`t-${t.id}`}>
       <h2 id={`t-${t.id}`}>{t.title}</h2>
       {sims.map((s) => (
         <details id={s.name} open={sims.length === 1}>
@@ -37,10 +38,12 @@ const groups = TOPICS.map((t) => ({ t, sims: SIMS.filter((s) => s.topic === t.id
   :global(.js) .group:not(.is-on) { display: none; }
 </style>
 <script>
+  import { showCourseOf } from '../lib/use-course';
   // The hash is a topic id or a simulation name; a simulation opens its topic.
   const picks = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')], groups = [...document.querySelectorAll<HTMLElement>('.group')];
   const show = () => {
     const el = document.getElementById(location.hash.slice(1)), on = el?.closest<HTMLElement>('.group');
+    showCourseOf(on);
     picks.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.pick === on?.id)));
     groups.forEach((g) => g.classList.toggle('is-on', g === on));
     if (el instanceof HTMLDetailsElement) el.open = true;

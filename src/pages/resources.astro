@@ -49,7 +49,7 @@ const worked = (url: string) => {
   return MELUMAD_SITTINGS[`${code}-${year}-${folder}`] ?? MELUMAD_SITTINGS[`572-${year}-${folder}`];
 };
 ---
-<Base title="שאלונים קודמים" description="כל בחינות הבגרות בשאלונים 572 ו־582 עם הפתרונות הרשמיים, מתכונות, דפי עבודה וסיכומים." crumbs={[]}>
+<Base course="572" title="שאלונים קודמים" description="כל בחינות הבגרות בשאלונים 572 ו־582 עם הפתרונות הרשמיים, מתכונות, דפי עבודה וסיכומים." crumbs={[]}>
   <h1>שאלונים קודמים</h1>
   <p class="page-intro">קישורים לבחינות הרשמיות ולפתרונות, ולמתכונות ודפי עבודה מאתרים אחרים. מחפשים בחינה עם פתרון מלא ודרך? יש <a href="/exam/">שבע מתכונות באתר</a>.</p>
   {RESOURCES.length === 0 && <p class="card">הרשימה עדיין בהכנה. בינתיים אפשר <a href="/practice/">לתרגל באתר</a>.</p>}

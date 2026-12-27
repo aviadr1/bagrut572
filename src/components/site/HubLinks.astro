@@ -1,10 +1,12 @@
 ---
-/** The rest of a section, on its hub page: a name and one plain sentence each. Parts of the hub page itself are left out. */
+/** The rest of a section, on its hub page: a name and one plain sentence each. Parts of the hub page itself are left out, and so is what the chosen course does not have. */
+import { coursesWith } from '../../lib/course-pages';
 import { SECTIONS, type Section } from '../../lib/site';
 interface Props { of: Section['id']; title: string }
 const { of, title } = Astro.props;
+const pages = SECTIONS.find((s) => s.id === of)!.pages.filter((p) => !p.href.startsWith(`${Astro.url.pathname}#`)).map((p) => ({ ...p, courses: coursesWith(p) }));
 ---
-<section class="hub-links" aria-labelledby={`more-${of}`}>
+<section class="hub-links" aria-labelledby={`more-${of}`} data-for={[...new Set(pages.flatMap((p) => p.courses))].join(' ')}>
   <h2 id={`more-${of}`}>{title}</h2>
-  <ul>{SECTIONS.find((s) => s.id === of)!.pages.filter((p) => !p.href.startsWith(`${Astro.url.pathname}#`)).map((p) => <li><a href={p.href}><strong>{p.name}</strong><span>{p.text}</span></a></li>)}</ul>
+  <ul>{pages.map((p) => <li data-for={p.courses.join(' ')}><a href={p.href}><strong>{p.name}</strong><span>{p.text}</span></a></li>)}</ul>
 </section>

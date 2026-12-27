@@ -11,10 +11,14 @@ import '../styles/global.css';
 import Hud from '../components/site/Hud.astro';
 import FocusToggle from '../components/site/FocusToggle.astro';
 import Mark from '../components/site/Mark.astro';
+import CourseMenu from '../components/site/CourseMenu.astro';
 import { SECTIONS, sectionOf } from '../lib/site';
-import { topicOf } from '../data/curriculum';
+import { ALL_TOPICS, topicOf } from '../data/curriculum';
+import { courseById, coursesOf, DEFAULT_COURSE, VISIBLE_COURSES, type CourseId } from '../data/courses';
 import { plainMath } from '../lib/plain-math';
 import movedImport from '../lib/moved-import.js?raw';
+import courseHead from '../lib/course-head.js?raw';
+import { inlineJson } from '../lib/unit-info';
 
 interface Props {
   title: string; description?: string;
@@ -26,18 +30,27 @@ interface Props {
   topic?: string;
   /** The topic a page is about, when it should not be coloured. It decides the course, and hides the page while the topic is not ready. */
   about?: string;
+  /** The course of a page that belongs to one, but not to a topic. */
+  course?: CourseId;
 }
 const {
-  title, crumbs, topic, about = topic, bleed = false,
-  description = 'שיעורים, תרגילים עם פתרונות מלאים וסימולציות לשאלון 572, מתמטיקה 5 יחידות, לפי מיקוד 2027.',
+  title, crumbs, topic, about = topic, course, bleed = false,
+  description = 'ללמוד מתמטיקה ביחידות קצרות: הסבר, תרגילים עם פתרונות מלאים, סימולציות ומבחנים. בוחרים כיתה או שאלון בגרות, בחינם ובלי להירשם.',
 } = Astro.props;
 const hidden = !!about && !topicOf(about)!.ready;
+/** The courses this page belongs to. None: the page follows the student's choice. */
+const courses = about ? coursesOf(about) : course ? [courseById(course)!] : [];
+const setup = { page: courses.map((c) => c.id), topics: Object.fromEntries(ALL_TOPICS.map((t) => [t.id, coursesOf(t.id).map((c) => c.id)])), visible: VISIBLE_COURSES.map((c) => c.id), fallback: DEFAULT_COURSE };
+const shown = [...new Set([...VISIBLE_COURSES, ...courses])], everyCourse = shown.map((c) => c.id).join(' ');
+/** data-for="572 g10-4": only in these courses. Without JavaScript everything is shown. */
+const courseCss = ['none', ...shown.map((c) => c.id)].map((id) => `[data-course="${id}"] [data-for]:not([data-for~="${id}"])`).join() + '{display:none!important}';
+const ofKind = (exams: string) => shown.filter((c) => c.exams === exams).map((c) => c.id).join(' ');
 const path = Astro.url.pathname;
 const section = sectionOf(path);
 // Breadcrumbs start at the section of the page, so they always agree with the header.
 const trail = section && crumbs?.[0]?.href !== section.href ? [{ href: section.href, label: section.label }, ...(crumbs ?? [])] : crumbs;
 const heading = plainMath(title);
-const fullTitle = path === '/' ? heading : `${heading} | שאלון 572`;
+const fullTitle = path === '/' ? heading : [heading, courses.length === 1 && courses[0].name, 'ללמוד'].filter(Boolean).join(' | ');
 const plain = plainMath(description);
 // Karantina is drawn small on its body; size-adjust brings it to the size of the text face.
 // Its 8 reads as 0, so the digits come from Barlow Condensed (OFL, src/assets/barlow-OFL.txt), sized to match.
@@ -66,6 +79,8 @@ const url = new URL(path, Astro.site);
         };
       })();
     </script>
+    <script is:inline set:html={`${courseHead.trimEnd()}(${inlineJson(setup)});`} />
+    <style is:inline set:html={courseCss} />
     <style is:inline set:html={faces} />
     <title>{fullTitle}</title>
     <meta name="description" content={plain} />
@@ -90,9 +105,10 @@ const url = new URL(path, Astro.site);
     <a class="skip" href="#main">דילוג לתוכן</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/" aria-label="שאלון 572, דף הבית"><Mark /><span>572</span></a>
-        <nav class="site-nav" aria-label="ראשי">
-          {SECTIONS.map((s) => <a href={s.href} aria-current={s !== section ? undefined : path === s.href ? 'page' : 'true'}>{s.label}</a>)}
+        <a class="brand" href="/" aria-label="ללמוד, דף הבית"><Mark /><span>ללמוד</span></a>
+        <CourseMenu page={courses} />
+        <nav class="site-nav" aria-label="ראשי" data-for={everyCourse}>
+          {SECTIONS.map((s) => <a href={s.href} aria-current={s !== section ? undefined : path === s.href ? 'page' : 'true'}>{s.classLabel && ofKind('class') ? <Fragment><span data-for={ofKind('national')}>{s.label}</span><span data-for={ofKind('class')}>{s.classLabel}</span></Fragment> : s.label}</a>)}
         </nav>
         <div class="header-end">
           <Hud />
@@ -115,8 +131,9 @@ const url = new URL(path, Astro.site);
       <slot />
     </main>
     <footer class="site-footer"><div class="wrap">
-      <p>אתר לימוד חופשי לשאלון 572 (לשעבר 582). האתר אינו של משרד החינוך. לפני הבחינה כדאי לבדוק את המיקוד העדכני באתר המשרד.</p>
+      <p>אתר חופשי ללימוד מתמטיקה. האתר אינו של משרד החינוך.{' '}<span data-for={ofKind('national')}>לפני הבחינה כדאי לבדוק את המיקוד העדכני באתר המשרד.</span></p>
       <p>מצאתם טעות? <a href="https://github.com/aviadr1/bagrut572/issues">כתבו לנו ב־GitHub</a>.</p>
+      <button class="btn theme-foot" type="button" onclick="toggleTheme()">תצוגה בהירה או כהה</button>
       <button class="btn" type="button" id="sound" aria-pressed="false">צלילים: כבויים</button>
     </div></footer>
     <script>

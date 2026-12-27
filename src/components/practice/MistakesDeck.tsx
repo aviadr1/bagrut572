@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { EXERCISES } from '../../data/exercises';
+import { EXERCISES as ALL } from '../../data/exercises';
 import { TOPICS, type TopicId } from '../../data/curriculum';
 import type { Exercise } from '../../data/types';
 import type { GuidedState } from '../../lib/interactive-progress';
 import { getGuidedAll, getResults, getStore, onProgressChange, statusFrom, type ExerciseResults, type Results, type Store } from '../../lib/progress';
+import { topicsOf, type Course } from '../../data/courses';
+import { useCourse } from '../../lib/use-course';
 import ExerciseCard, { LETTERS } from './ExerciseCard';
 import './MistakesDeck.css';
 
@@ -154,7 +156,14 @@ export function answerInDeck(rec: MistakeRecord | undefined, parts: ExerciseResu
   return { rec: { streak: Math.min(TARGET_STREAK, streak + 1), lastAt: now }, roundDone: true };
 }
 
+/** The mistakes of the chosen course. */
 export default function MistakesDeck() {
+  const course = useCourse();
+  return <Deck key={course.id} course={course} />;
+}
+
+function Deck({ course }: { course: Course }) {
+  const [EXERCISES] = useState(() => { const ids = new Set(topicsOf(course).map((t) => t.id)); return ALL.filter((e) => ids.has(e.topic)); });
   const [ready, setReady] = useState(false);
   const [results, setResults] = useState<Results>({});
   const [deck, setDeck] = useState<MistakesStore>({});

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import VideoCard from '../components/site/VideoCard.astro';
+import { forTopic } from '../data/courses';
 import { TOPICS } from '../data/curriculum';
 import { VIDEOS } from '../data/videos';
 import { renderMath } from '../components/MathText';
@@ -14,13 +15,13 @@ const groups = TOPICS.map((t) => ({ t, videos: VIDEOS.filter((v) => v.topic === 
     return { ...g, lessons: lessons.filter((l) => l.videos.length) };
   });
 ---
-<Base title="סרטונים" description="סרטוני הסבר נבחרים לשאלון 572, מסודרים לפי נושא." crumbs={[]}>
+<Base title="סרטונים" description="סרטוני הסבר נבחרים במתמטיקה, מסודרים לפי נושא." crumbs={[]}>
   <h1>סרטונים</h1>
   <p class="page-intro">בחרו נושא. לכל סרטון כתבנו במה הוא עוזר. סרטונים שמתאימים לשיעור מסוים מופיעים גם בסוף השיעור.</p>
   {groups.length === 0 ? <p class="card">הרשימה עדיין בהכנה. בינתיים אפשר להתחיל ב<a href="/topics/">שיעורים</a>.</p> : (
     <>
       <div class="topic-pick" role="group" aria-label="בחירת נושא">
-        {groups.map(({ t, videos }) => <button type="button" data-topic={t.id} data-pick={t.id} aria-pressed="false">{t.title}<small>{videos.length} סרטונים</small></button>)}
+        {groups.map(({ t, videos }) => <button type="button" data-for={forTopic(t.id)} data-topic={t.id} data-pick={t.id} aria-pressed="false">{t.title}<small>{videos.length} סרטונים</small></button>)}
       </div>
       <div class="filters" id="langs" role="group" aria-label="סינון לפי שפה">
         <span>שפה:</span>
@@ -29,7 +30,7 @@ const groups = TOPICS.map((t) => ({ t, videos: VIDEOS.filter((v) => v.topic === 
         <button class="chip" type="button" data-filter="en" aria-pressed="false">אנגלית</button>
       </div>
       {groups.map(({ t, lessons }) => (
-        <section class="group" id={t.id} data-topic={t.id}><h2>{t.title}</h2>
+        <section class="group" data-for={forTopic(t.id)} id={t.id} data-topic={t.id}><h2>{t.title}</h2>
           {lessons.map((l) => (
             <details><summary><span set:html={renderMath(l.title)} /> <small>{l.videos.length}</small></summary><div class="video-grid">{l.videos.map((v) => <VideoCard video={v} />)}</div></details>
           ))}
@@ -49,11 +50,13 @@ const groups = TOPICS.map((t) => ({ t, videos: VIDEOS.filter((v) => v.topic === 
   :global(.js) .group:not(.is-on), :global(.js) #langs:not(.is-on) { display: none; }
 </style>
 <script>
+  import { showCourseOf } from '../lib/use-course';
   const picks = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')], chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
   const groups = [...document.querySelectorAll<HTMLElement>('.group')], langs = document.getElementById('langs');
   let lang = '';
   const show = () => {
     const id = location.hash.slice(1), on = groups.find((g) => g.id === id);
+    showCourseOf(on);
     picks.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.pick === id)));
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === lang)));
     groups.forEach((g) => g.classList.toggle('is-on', g === on));

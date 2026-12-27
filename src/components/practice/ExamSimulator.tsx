@@ -1,3 +1,4 @@
+import { useCourse } from '../../lib/use-course';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { EXAM_INFO } from '../../data/exam-info';
@@ -18,7 +19,9 @@ const CHAPTERS = ['א', 'ב'] as const;
 type Links = Record<string, { href: string; title: string }>;
 interface Props { /** lesson or unit id -> the page to review */ links: Links }
 
-export default function ExamSimulator({ links }: Props) {
+/** The mock exams are those of course 572. In another course nothing runs, so the clock of an open exam stops too. */
+export default function ExamSimulator(props: Props) { return useCourse().id === '572' ? <Simulator {...props} /> : null; }
+function Simulator({ links }: Props) {
   const [ready, setReady] = useState(false);
   const [state, setState] = useState<ExamState | null>(null);
   const [viewing, setViewing] = useState<string | null>(null);

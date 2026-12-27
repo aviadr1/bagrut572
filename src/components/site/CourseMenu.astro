@@ -1,0 +1,54 @@
+---
+/** The chosen course in the header, and a menu to change it. */
+import { VISIBLE_COURSES, type Course } from '../../data/courses';
+interface Props { /** courses of this page; one that is not ready yet is named only on its own pages */ page: Course[] }
+const named = [...new Set([...VISIBLE_COURSES, ...Astro.props.page])];
+---
+<details class="course-menu" id="course-menu" data-for={named.map((c) => c.id).join(' ')}>
+  <summary><span class="visually-hidden">הקורס שלי: </span>{named.map((c) => <span class="cm-name" data-for={c.id}>{c.name}</span>)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 9 8-9z" /></svg></summary>
+  <div class="cm-list">
+    <p>מחליפים קורס:</p>
+    <ul>{VISIBLE_COURSES.map((c) => <li><a href={`/?course=${c.id}`} data-choose={c.id}>{c.name}</a></li>)}</ul>
+    <p class="muted">כיתות ושאלונים נוספים יופיעו כאן כשיהיו מוכנים.</p>
+  </div>
+</details>
+<script>
+  import { currentCourse } from '../../lib/use-course';
+  const menu = document.getElementById('course-menu') as HTMLDetailsElement;
+  menu.querySelectorAll<HTMLAnchorElement>('[data-choose]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); menu.open = false;
+      if (a.dataset.choose !== currentCourse()) window.course.choose(a.dataset.choose!);
+    });
+  });
+  const mark = () => menu.querySelectorAll('[data-choose]').forEach((a) => { if ((a as HTMLElement).dataset.choose === currentCourse()) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  mark();
+  menu.addEventListener('toggle', mark);
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) menu.open = false; });
+  menu.addEventListener('focusout', (e) => { if (e.relatedTarget && !menu.contains(e.relatedTarget as Node)) menu.open = false; });
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')!.focus(); } });
+</script>
+<style>
+  .course-menu { position: relative; min-width: 0; }
+  .cm-name { overflow: hidden; text-overflow: ellipsis; padding-block: .15em; }
+  summary { display: flex; align-items: center; gap: .4rem; min-height: 2.5rem; padding: .1rem .7rem; border-radius: var(--radius); background: var(--surface-2); font-family: var(--font-display); font-weight: 700; font-size: 1.3125rem; line-height: 1; white-space: nowrap; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: color-mix(in srgb, var(--surface-2) 86%, var(--fg)); }
+  svg { flex: none; width: .8rem; height: .8rem; fill: currentColor; }
+  [open] svg { rotate: 180deg; }
+  .cm-list { position: absolute; z-index: 25; inset-inline-start: 0; top: calc(100% + .4rem); width: max-content; max-width: min(18rem, 70vw); padding: .8rem; border: 2px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+  p { margin: 0 0 .4rem; font-size: .9375rem; line-height: 1.4; }
+  p:last-child { margin: .5rem 0 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  a { display: flex; align-items: center; min-height: 2.75rem; padding: .3rem .6rem; border-radius: var(--radius-s); color: var(--fg); font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1; text-decoration: none; }
+  a:hover { background: var(--surface-2); }
+  a[aria-current] { background: var(--accent); color: var(--on-accent); }
+  /* Phones: the list spans the screen, under the first row of the header. */
+  @media (max-width: 47.99rem) {
+    .course-menu { position: static; justify-self: start; max-width: 100%; }
+    summary { min-height: 2.25rem; padding-inline: .6rem; font-size: 1.1875rem; }
+    .cm-list { inset-inline: var(--gutter); top: 3.4rem; width: auto; max-width: none; }
+  }
+  :global([data-focus='on']) .course-menu { display: none; }
+</style>

@@ -21,8 +21,8 @@ export function filterExercises(all: Exercise[], f: Filters, results: Results): 
 }
 
 export interface TopicProgress { id: TopicId; title: string; total: number; solved: number; open: number }
-export function progressByTopic(all: Exercise[], results: Results): TopicProgress[] {
-  return TOPICS.map((t) => {
+export function progressByTopic(all: Exercise[], results: Results, topics = TOPICS): TopicProgress[] {
+  return topics.map((t) => {
     const mine = all.filter((e) => e.topic === t.id).map((e) => statusOf(e, results));
     return { id: t.id, title: t.title, total: mine.length, solved: mine.filter((s) => s === 'solved').length, open: mine.filter((s) => s === 'wrong' || s === 'started').length };
   });

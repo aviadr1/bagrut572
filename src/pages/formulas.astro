@@ -4,11 +4,12 @@ import katex from 'katex';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { renderMath } from '../components/MathText';
+import { forTopic, topicsOf, VISIBLE_COURSES } from '../data/courses';
 import { TOPICS, topicOfLesson } from '../data/curriculum';
 import { FORMULAS } from '../data/formulas';
 import HubLinks from '../components/site/HubLinks.astro';
 import { ofTopic, pageOf } from '../components/formulas/pages';
-import { RESOURCES } from '../data/resources';
+import { coursesWith } from '../lib/course-pages';
 import { lessonIdOf } from '../lib/units';
 
 const pages = await getCollection('formulas');
@@ -19,24 +20,27 @@ const target = (id: string) => {
   const topic = topicOfLesson(id)!;
   return e ? { href: `/lessons/${e.id}/`, title: e.data.title } : { href: `/topics/${topic.id}/`, title: topic.title };
 };
+const why = coursesWith({ href: '/formulas/#why', name: '', text: '' }).join(' ');
 /** Pieces separated by \qquad wrap to separate lines on a narrow screen. */
 const tex = (s: string) => s.split('\\qquad').map((p) => katex.renderToString(p, { displayMode: true, throwOnError: true, strict: false, minRuleThickness: 0.06 })).join('');
 const words = (...s: (string | undefined)[]) => s.filter(Boolean).join(' ').replace(/[$\\{}*]/g, ' ');
-const sheet = RESOURCES.find((r) => r.kind === 'formula-sheet' && r.topic === 'exam');
 const topics = TOPICS.map((t) => ({ t, groups: FORMULAS.filter((g) => g.topic === t.id) })).map((x) => ({ ...x, n: x.groups.reduce((s, g) => s + g.items.length, 0) }));
-const all = FORMULAS.flatMap((g) => g.items);
-const count = all.length, own = all.filter((f) => !f.official).length;
+/** Per course. Without an official sheet there is nothing to compare with, and the marks are not shown. */
+const courses = VISIBLE_COURSES.map((c) => { const items = topicsOf(c).flatMap((t) => FORMULAS.filter((g) => g.topic === t.id)).flatMap((g) => g.items); return { c, count: items.length, own: items.filter((f) => !f.official).length }; });
+const withSheet = VISIBLE_COURSES.filter((c) => c.formulaSheet).map((c) => c.id).join(' ');
 ---
-<Base title="נוסחאות" description="דף נוסחאות לשאלון 572 עם חיפוש, הסבר למה כל נוסחה נכונה, וסימון של מה שמופיע בדף הנוסחאות הרשמי.">
+<Base title="נוסחאות" description="דף נוסחאות במתמטיקה עם חיפוש, הסבר למה כל נוסחה נכונה, וסימון של מה שמופיע בדף הנוסחאות הרשמי.">
   <h1>נוסחאות</h1>
-  <p class="page-intro no-print">{count} נוסחאות לשאלון 572. {own} מהן אינן בדף הנוסחאות שמקבלים בבחינה, ואותן צריך לזכור או לדעת לפתח.{' '}
-    {sheet && <a href={sheet.url} target="_blank" rel="noopener">דף הנוסחאות הרשמי (PDF)</a>}
-  </p>
+  {courses.map(({ c, count, own }) => (
+    <p class="page-intro no-print" data-for={c.id}>{c.formulaSheet
+      ? <Fragment>{count} נוסחאות ל{c.name}. {own} מהן אינן בדף הנוסחאות שמקבלים בבחינה, ואותן צריך לזכור או לדעת לפתח.{' '}<a href={c.formulaSheet.url} target="_blank" rel="noopener">דף הנוסחאות הרשמי (PDF)</a></Fragment>
+      : <Fragment>{count === 1 ? 'נוסחה אחת' : `${count} נוסחאות`} ל{c.name}. ליד כל נוסחה יש קישור להסבר.</Fragment>}</p>
+  ))}
 
   <div class="tools no-print" id="tools" hidden>
     <label class="visually-hidden" for="q">חיפוש נוסחה</label>
     <input type="search" id="q" placeholder="חיפוש, למשל: משיק, ln, שורשים" autocomplete="off" />
-    <div class="set" role="group" aria-label="אילו נוסחאות להציג">
+    <div class="set" data-for={withSheet} role="group" aria-label="אילו נוסחאות להציג">
       <button class="chip" type="button" data-show="all" aria-pressed="true">הכול</button>
       <button class="chip" type="button" data-show="own" aria-pressed="false">רק מה שצריך לזכור</button>
       <button class="chip" type="button" data-show="official" aria-pressed="false">רק מהדף הרשמי</button>
@@ -44,13 +48,13 @@ const count = all.length, own = all.filter((f) => !f.official).length;
     <button class="btn" type="button" id="print">הדפסה</button>
   </div>
   <div class="topic-pick no-print" role="group" aria-label="בחירת נושא">
-    {topics.map(({ t, n }) => <button type="button" data-topic={t.id} data-pick={t.id} aria-pressed="false">{t.title}<small>{n} נוסחאות</small></button>)}
+    {topics.map(({ t, n }) => <button type="button" data-for={forTopic(t.id)} data-topic={t.id} data-pick={t.id} aria-pressed="false">{t.title}<small>{n === 1 ? 'נוסחה אחת' : `${n} נוסחאות`}</small></button>)}
   </div>
   <p class="visually-hidden" id="status" role="status"></p>
   <p class="card" id="none" hidden>לא נמצאה נוסחה מתאימה. נסו מילה אחרת, או <button class="btn btn-quiet" type="button" id="reset">הציגו הכול</button></p>
 
   {topics.map(({ t, groups }) => (
-    <div class="topic" id={t.id} data-topic={t.id}>
+    <div class="topic" data-for={forTopic(t.id)} id={t.id} data-topic={t.id}>
       {groups.map((g) => (
         <section class="group" id={g.id === t.id ? undefined : g.id}>
           <h2>{g.title}</h2>
@@ -63,7 +67,7 @@ const count = all.length, own = all.filter((f) => !f.official).length;
                   <div class="tex" set:html={tex(f.tex)} />
                   {f.note && <p class="note" set:html={renderMath(f.note)} />}
                   <p class="meta">
-                    <span class:list={['mark', f.official && 'is-official']}>{f.official ? 'מופיע בדף הנוסחאות הרשמי' : 'לזכור'}</span>
+                    <span data-for={withSheet} class:list={['mark', f.official && 'is-official']}>{f.official ? 'מופיע בדף הנוסחאות הרשמי' : 'לזכור'}</span>
                     {why && <a class="why no-print" href={`/formulas/${why}/`}>למה זה נכון?<span class="visually-hidden"> {f.title}</span></a>}
                     <a class="no-print" href={to.href}><span class="visually-hidden">שיעור: </span>{to.title}</a>
                   </p>
@@ -77,10 +81,10 @@ const count = all.length, own = all.filter((f) => !f.official).length;
   ))}
   <div class="no-print">
     <HubLinks of="formulas" title="עוד על נוסחאות" />
-    <section class="whys" id="why">
+    <section class="whys" id="why" data-for={why}>
       <h2>למה הנוסחאות נכונות</h2>
 {TOPICS.map((t) => ({ t, own: ofTopic(pages, t.id) })).filter((x) => x.own.length).map(({ t, own }) => (
-        <details><summary>{t.title} <small>{own.length}</small></summary>
+        <details data-for={forTopic(t.id)}><summary>{t.title} <small>{own.length}</small></summary>
           <ul>{own.map((p) => <li><a href={`/formulas/${p.id}/`} set:html={renderMath(p.data.title)} /><span class="muted" set:html={renderMath(p.data.question)} /></li>)}</ul>
         </details>
       ))}
@@ -128,6 +132,7 @@ const count = all.length, own = all.filter((f) => !f.official).length;
   }
 </style>
 <script>
+  import { isInCourse, showCourseOf } from '../lib/use-course';
   const q = document.getElementById('q') as HTMLInputElement;
   const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-show]')];
   const rows = [...document.querySelectorAll<HTMLElement>('li[data-text]')];
@@ -137,6 +142,7 @@ const count = all.length, own = all.filter((f) => !f.official).length;
   let show = 'all', topic = '';
   const pick = () => { // the address is a topic, or a group inside it
     const el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    showCourseOf(el);
     topic = el?.closest<HTMLElement>('.topic')?.id ?? '';
     picks.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.pick === topic)));
     apply();
@@ -146,7 +152,7 @@ const count = all.length, own = all.filter((f) => !f.official).length;
     const terms = norm(q.value).split(' ').filter(Boolean);
     let n = 0;
     for (const r of rows) {
-      r.hidden = !((show === 'all' || r.dataset.kind === show) && terms.every((t) => text.get(r)!.includes(t)));
+      r.hidden = !(isInCourse(r.closest('.topic')!) && (show === 'all' || r.dataset.kind === show) && terms.every((t) => text.get(r)!.includes(t)));
       if (!r.hidden) n++;
     }
     document.querySelectorAll<HTMLElement>('.group').forEach((g) => { g.hidden = !g.querySelector('li:not([hidden])'); });

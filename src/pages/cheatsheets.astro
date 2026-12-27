@@ -3,7 +3,7 @@ import katex from 'katex';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { TOPICS, type TopicId } from '../data/curriculum';
-import { badgeOf, coursesOf } from '../data/courses';
+import { badgeOf, coursesOf, forTopic, VISIBLE_COURSES } from '../data/courses';
 import { FORMULAS } from '../data/formulas';
 import type { SheetExtras } from '../data/topics/types';
 
@@ -153,16 +153,17 @@ const SHEETS = TOPICS.map((t) => {
   };
 });
 
+const withSheet = VISIBLE_COURSES.filter((c) => c.formulaSheet).map((c) => c.id).join(' ');
 const defaultId: TopicId = TOPICS[0].id;
 ---
 <Base
   title="דפי סיכום להדפסה"
-  description="דפי סיכום קומפקטיים להדפסה (עמוד אחד לנושא) לשאלון 572: נוסחאות מפתח, טבלת בחירת כלים וטעויות נפוצות בבגרות."
+  description="דפי סיכום קצרים להדפסה, עמוד אחד לכל נושא: נוסחאות מפתח, טבלת בחירת כלים וטעויות נפוצות."
   crumbs={[]}
 >
   <h1 class="no-print">דפי סיכום להדפסה</h1>
   <p class="page-intro no-print">
-    בחרו נושא כדי לראות דף סיכום מרוכז בעמוד אחד: נוסחאות מפתח (עם סימון מה בדף הרשמי ומה לזכור), טבלת בחירת כלים וטעויות שמורידות נקודות.
+    בחרו נושא כדי לראות דף סיכום מרוכז בעמוד אחד: נוסחאות מפתח<span data-for={withSheet}> (עם סימון מה בדף הרשמי ומה לזכור)</span>, טבלת בחירת כלים וטעויות שמורידות נקודות.
   </p>
 
   <div class="cs-controls no-print" id="cs-controls">
@@ -171,6 +172,7 @@ const defaultId: TopicId = TOPICS[0].id;
         <button
           type="button"
           class="chip"
+          data-for={forTopic(t.id)}
           data-cs-pick={t.id}
           aria-pressed={t.id === defaultId ? 'true' : 'false'}
         >
@@ -185,6 +187,7 @@ const defaultId: TopicId = TOPICS[0].id;
     <article
       class:list={['sheet card', topic.id === defaultId && 'is-active']}
       id={`sheet-${topic.id}`}
+      data-for={forTopic(topic.id)}
       data-sheet={topic.id}
       data-topic={topic.id}
     >
@@ -203,7 +206,7 @@ const defaultId: TopicId = TOPICS[0].id;
             <div class="f-item">
               <div class="f-top">
                 <span class="f-name">{f.title}</span>
-                <span class:list={['f-badge', f.official ? 'is-official' : 'is-own']}>
+                <span data-for={withSheet} class:list={['f-badge', f.official ? 'is-official' : 'is-own']}>
                   {f.official ? 'דף רשמי' : 'לזכור'}
                 </span>
               </div>
@@ -253,7 +256,7 @@ const defaultId: TopicId = TOPICS[0].id;
         </div>
         <div class="sheet-links-row">
           <a class="btn" href={`/topics/${topic.id}/`}>לדף הנושא</a>
-          <a class="btn" href="/exam-map/">שאלות מבגרויות לפי טכניקה</a>
+          {coursesOf(topic.id).some((c) => c.exams === 'national') && <a class="btn" href="/exam-map/">שאלות מבגרויות לפי טכניקה</a>}
         </div>
       </footer>
     </article>
@@ -559,6 +562,7 @@ const defaultId: TopicId = TOPICS[0].id;
 </style>
 
 <script>
+  import { isInCourse, showCourseOf } from '../lib/use-course';
   const picks = [...document.querySelectorAll<HTMLButtonElement>('[data-cs-pick]')];
   const sheets = [...document.querySelectorAll<HTMLElement>('[data-sheet]')];
   const valid = new Set(sheets.map((s) => s.dataset.sheet!));
@@ -566,6 +570,7 @@ const defaultId: TopicId = TOPICS[0].id;
   const selectTopic = (id: string, updateUrl = false) => {
     const target = valid.has(id) ? id : sheets[0]?.dataset.sheet;
     if (!target) return;
+    showCourseOf(sheets.find((s) => s.dataset.sheet === target));
     picks.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.csPick === target)));
     sheets.forEach((s) => s.classList.toggle('is-active', s.dataset.sheet === target));
     if (updateUrl) history.replaceState(null, '', `#${target}`);
@@ -580,7 +585,7 @@ const defaultId: TopicId = TOPICS[0].id;
   const initial = new URLSearchParams(location.search).get('topic') || location.hash.slice(1);
   if (initial && valid.has(initial)) {
     selectTopic(initial, false);
-  }
+  } else selectTopic(sheets.find(isInCourse)?.dataset.sheet ?? '');
 
   addEventListener('hashchange', () => {
     const h = location.hash.slice(1);

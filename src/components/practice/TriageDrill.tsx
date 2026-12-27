@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { TOPICS, type TopicId } from '../../data/curriculum';
-import { TRIAGE_ITEMS, type TriageItem } from '../../data/triage';
+import { topicsOf, type Course } from '../../data/courses';
+import { TOPICS as ALL_READY, type TopicId } from '../../data/curriculum';
+import { useCourse } from '../../lib/use-course';
+import { TRIAGE_ITEMS as ALL, type TriageItem } from '../../data/triage';
 import MathText from '../MathText';
 import './TriageDrill.css';
 
@@ -31,8 +33,8 @@ const STORAGE_KEY = 'bagrut572:triage:v1';
 const SPRINT_SECONDS = 60;
 const CHALLENGE_SIZE = 10;
 
-const TOPIC_MAP = Object.fromEntries(TOPICS.map((t) => [t.id, t])) as Record<TopicId, (typeof TOPICS)[number]>;
-const VALID_TOPICS = new Set<string>(TOPICS.map((t) => t.id));
+const TOPIC_MAP = Object.fromEntries(ALL_READY.map((t) => [t.id, t])) as Record<TopicId, (typeof ALL_READY)[number]>;
+const VALID_TOPICS = new Set<string>(ALL_READY.map((t) => t.id));
 
 function hashSeed(str: string): number {
   let h = 2166136261 >>> 0;
@@ -100,11 +102,18 @@ function writeBest(next: BestRecord): void {
   }
 }
 
-function poolFor(topic: TopicFilter): TriageItem[] {
-  return topic === 'all' ? TRIAGE_ITEMS : TRIAGE_ITEMS.filter((item) => item.topic === topic);
+/** Questions of the chosen course. */
+export default function TriageDrill() {
+  const course = useCourse();
+  return <Drill key={course.id} course={course} />;
 }
 
-export default function TriageDrill() {
+function Drill({ course }: { course: Course }) {
+  const [{ TOPICS, TRIAGE_ITEMS }] = useState(() => {
+    const mine = topicsOf(course), items = ALL.filter((i) => mine.some((t) => t.id === i.topic));
+    return { TOPICS: mine.filter((t) => items.some((i) => i.topic === t.id)), TRIAGE_ITEMS: items };
+  });
+  const poolFor = (topic: TopicFilter) => (topic === 'all' ? TRIAGE_ITEMS : TRIAGE_ITEMS.filter((item) => item.topic === topic));
   const [mode, setMode] = useState<Mode>('sprint');
   const [topic, setTopic] = useState<TopicFilter>('all');
   const [phase, setPhase] = useState<Phase>('setup');
@@ -320,6 +329,7 @@ export default function TriageDrill() {
   const shareUrl = useMemo(() => {
     if (typeof window === 'undefined') return '';
     const url = new URL('/triage/', window.location.origin);
+    url.searchParams.set('course', course.id);
     url.searchParams.set('seed', seed);
     if (topic !== 'all') url.searchParams.set('topic', topic);
     if (mode === 'challenge') {
@@ -330,7 +340,7 @@ export default function TriageDrill() {
   }, [seed, topic, mode, score, elapsedSec]);
 
   const whatsappHref = useMemo(() => {
-    const topicLabel = topic === 'all' ? 'כל שאלון 572' : TOPIC_MAP[topic].title;
+    const topicLabel = topic === 'all' ? `כל הנושאים, ${course.name}` : TOPIC_MAP[topic].title;
     const totalLabel = mode === 'challenge' ? `${score}/${totalAnswered}` : `${score} תשובות נכונות ב־60 שניות`;
     const text =
       mode === 'challenge'
@@ -367,6 +377,7 @@ export default function TriageDrill() {
   const remainingSec = Math.ceil(remainingMs / 1000);
   const sprintPct = (remainingMs / (SPRINT_SECONDS * 1000)) * 100;
 
+  if (TRIAGE_ITEMS.length === 0) return <p className="card">השאלות האלה עדיין בכתיבה. בינתיים אפשר <a href="/practice/">לתרגל</a>.</p>;
   return (
     <div className="triage">
       {friend && (
@@ -412,7 +423,7 @@ export default function TriageDrill() {
                 if (friend && friend.topic !== 'all') setFriend(null);
               }}
             >
-              כל 572 ({TRIAGE_ITEMS.length})
+              כל הנושאים ({TRIAGE_ITEMS.length})
             </button>
             {TOPICS.map((t) => {
               const count = TRIAGE_ITEMS.filter((item) => item.topic === t.id).length;

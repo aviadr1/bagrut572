@@ -9,6 +9,8 @@ export interface UnitState { /** guided lesson finished */ learned: boolean; rea
 
 const WATCHED = 'bagrut572:watched';
 const LAST = 'bagrut572:last-unit';
+/** The last unit of every topic, the latest first, so another course or topic does not erase the place. */
+const PLACES = 'bagrut572:last-units';
 const load = <T>(key: string, fallback: T): T => {
   try { return JSON.parse(localStorage.getItem(key) ?? 'null') ?? fallback; } catch { return fallback; }
 };
@@ -19,7 +21,13 @@ const save = (key: string, value: unknown) => {
 export const isWatched = (id: string) => load<string[]>(WATCHED, []).includes(id);
 export const markWatched = (id: string) => { if (!isWatched(id)) save(WATCHED, [...load<string[]>(WATCHED, []), id]); };
 export const getLast = () => load<{ id: string; step: Step } | null>(LAST, null);
-export const setLast = (id: string, step: Step) => save(LAST, { id, step });
+export const setLast = (id: string, step: Step) => {
+  const topic = (x: string) => x.split('/')[0];
+  save(LAST, { id, step });
+  save(PLACES, [{ id, step }, ...load<{ id: string; step: Step }[]>(PLACES, []).filter((p) => topic(p.id) !== topic(id))]);
+};
+/** The last one among these units. */
+export const getLastOf = (units: { id: string }[]) => [getLast(), ...load<{ id: string; step: Step }[]>(PLACES, [])].find((p) => p && units.some((u) => u.id === p.id)) ?? null;
 
 export function stateOf(u: UnitInfo): UnitState {
   const results = getResults();
@@ -38,7 +46,7 @@ export function stateOf(u: UnitInfo): UnitState {
 
 /** Where to go on: the unit left in the middle, otherwise the first unfinished one after it. Null if nothing was started or all is done. */
 export function resumeIn(units: UnitInfo[]): { unit: UnitInfo; step?: Step } | null {
-  const last = getLast();
+  const last = getLastOf(units);
   const at = units.findIndex((u) => u.id === last?.id);
   if (at < 0 && !units.some((u) => stateOf(u).started)) return null;
   if (at >= 0 && !stateOf(units[at]).done) return { unit: units[at], step: last!.step };

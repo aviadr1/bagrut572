@@ -7,7 +7,7 @@ A student of "ללמוד" chooses a **course**: an exam paper (572) or a grade b
 | Courses: name, kind, groups and order, kind of exams, formula sheet | `src/data/courses.ts` |
 | One topic: title, blurb, lessons, `ready` | `src/data/topics/<topic>/topic.ts` |
 | The list of all topics and `TopicId` | `src/data/curriculum.ts` |
-| Which course a page shows, and what is remembered | `src/lib/course-choice.ts` |
+| Which course a page shows, and what is remembered | `src/lib/course-head.js` |
 
 - `ready: false`: the pages of the topic are built, so they can be reviewed at their address, but they say `noindex` and nothing links to them. A course appears on the home page once one of its topics is ready, and shows only the ready ones.
 - `TOPICS` holds ready topics: use it for anything a student sees. `ALL_TOPICS` holds all of them: use it for lookups and checks. In a page that follows the student's course, use the helpers of `courses.ts`.
@@ -53,16 +53,16 @@ New ids start with the course: `g10-...`, `571-...`. Everything else is found by
 
 1. `src/data/courses.ts`: the id in `CourseId` and an entry in `COURSES`. `kind: 'grade'` or `'paper'` decides under which heading its card stands. `exams: 'class'` is for tests at school.
 2. Its topics, as above. A course made only of existing topics needs nothing else.
-3. `exams: 'national'` means dates, past papers, mock exams, the study plan and the map of topics. Today these exist for 572 only (`exam-info.ts`, `exam-map.ts`, `mock-exams.ts`, `StudyPlan.tsx`, `map.astro`), and `ONLY` in `src/lib/site.ts` keeps their links inside it. A second exam paper needs its own data for them first.
+3. `exams: 'national'` means dates, past papers, mock exams, the study plan and the map of topics. Today these exist for 572 only (`exam-info.ts`, `exam-map.ts`, `mock-exams.ts`, `StudyPlan.tsx`, `map.astro`), and `national: true` in `src/lib/site.ts` keeps their links inside it (their pages say `course="572"` to `Base`). A second exam paper needs its own data for them first.
 
 ## How a page knows the course
 
-A small script in the head (`src/lib/course-choice.ts`) sets `data-course` on `<html>` before anything is drawn. The first rule that fits wins:
+A small script in the head (`src/lib/course-head.js`, tested in `tests/course-choice.test.ts`) sets `data-course` on `<html>` before anything is drawn. The first rule that fits wins:
 
-1. The page belongs to a topic, or its address names one (`?topic=`, `?lesson=`, `?unit=`, `?set=`): the course of that topic. So a link from a search engine or a teacher always opens correctly. If the topic is in several courses, the student's own course is preferred.
+1. The page belongs to a topic, or its address names one (`?topic=`, `?lesson=`, `?unit=`, `?set=`, `#topic`): the course of that topic. So a link from a search engine or a teacher always opens correctly. If the topic is in several courses, the student's own course is preferred.
 2. `?course=<id>` in the address.
 3. The course of this browser tab, then the saved choice (`bagrut572:course`).
 4. Saved progress without a choice: the course it belongs to. Anyone who studied before courses existed gets 572.
 5. Nothing is known: the home page asks "מה לומדים?", and other pages show 572.
 
-An element with `data-for="572"` or `data-for="572 g10-4"` is shown only in those courses. React components ask `useCourse()` in `src/lib/use-course.ts`.
+An element with `data-for="572"` or `data-for="572 g10-4"` is shown only in those courses; for a topic use `forTopic(id)`. React components ask `useCourse()` in `src/lib/use-course.ts`.
