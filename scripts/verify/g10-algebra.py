@@ -185,4 +185,27 @@ where(5411, lambda v: v > 3 and v > 7, [lambda v: v > 3, lambda v: v > 7, btw(3,
 same_ = lambda p, q: all(bool(p(v)) == bool(q(v)) for v in GRID)
 c.ok("examples 5", same_(lambda v: 7 - 3 * v < 19, lambda v: v > -4) and same_(lambda v: 5 - 2 * v >= v - 7, lambda v: v <= 4) and same_(lambda v: -1 < 2 * v + 3 <= 9, lambda v: -2 < v <= 3) and same_(lambda v: v * v <= 2 * v + 8, lambda v: -2 <= v <= 4) and same_(lambda v: -v * v + 5 * v - 4 > 0, btw(1, 4)) and same_(lambda v: v * v - v - 2 > v + 1, out(-1, 3)) and same_(lambda v: v * v - v - 2 > 0 and v + 1 > 0, lambda v: v > 2) and same_(lambda v: 2 * v - 1 > 3 and v * v - 6 * v < 0, btw(2, 6)) and same_(lambda v: v * v - 5 * v + 4 >= 0, lambda v: v <= 1 or v >= 4) and same_(lambda v: 0 < v * v - 4 < 3 * v, btw(2, 4)))
 
+# ---------- 06-fractions ----------
+def solve(left, right, v=x):
+    """Solutions of an equation with fractions, by hand: multiply out, then drop what makes any denominator 0."""
+    dens = [sp.denom(q) for side in (left, right) for q in sp.Add.make_args(sp.sympify(side))]
+    top = sp.numer(sp.together(left - right))
+    return [q for q in real(sp.expand(top), v) if all(sp.simplify(d_.subs(v, q)) != 0 for d_ in dens)] if top.has(v) else []
+banned = lambda *dens: {q for d_ in dens for q in real(d_)}
+equal(6101, 12 * x**3 / (8 * x)); sets(6102, banned(x**2 - 6 * x + 8), [{-1}, {-2, -4}, {2, 4}, {8}]); equal(6103, sp.cancel((x**2 - 16) / (x - 4))); c.num(6104, ((x**2 + x - 6) / (x**2 - 5 * x + 6)).subs(x, 5)); c.num(6105, sp.cancel((3 * x - 12) / (4 - x)))
+says(6106, 3 if sp.cancel((x**2 - 5 * x) / (x - 5) - x) == 0 and banned(x - 5) == {5} else None)
+c.choice(6111, 0, [sp.simplify(e) != 0 for e in (5 * x / 5 - x, 5 * (x + 1) / 5 - x - 1, (x + 5) / 5 - x, x**2 / x - x)]); c.num(6112, one(2 * x + 6)); equal(6113, sp.cancel((x**2 + 7 * x) / (x + 7))); c.num(6114, sp.cancel((x - 9) / (9 - x)))
+equal(6201, x / 4 + x / 6); equal(6202, 4 / x + 3 / (x - 2)); equal(6203, 2 * x / (x + 1) - (x - 4) / (x + 1)); equal(6204, 6 / (x**2 - 9) + 1 / (x + 3)); equal(6205, (x**2 - 4 * x) / 6 / ((x - 4) / 3)); c.num(6206, sp.cancel((3 * x + 1) / (x - 2) - 7 / (x - 2)))
+c.choice(6211, 0, [sp.expand(sp.lcm(x * (x + 2), x) - e) == 0 for e in (x**2 * (x + 2), x * (x + 2), x, x + 2)]); c.num(6212, sp.cancel(5 / x - (5 - x) / x)); equal(6213, sp.cancel((x + 1) / x * x**2 / (x + 1))); c.num(6214, (1 / x + 1 / (x + 4)).subs(x, 2))
+c.num(6301, solve(10 / x, 4 / (x - 3))[0]); c.num(6302, max(solve(6 / x + 1, x))); c.num(6303, [q for q in solve(8 / x + 6 / (x + 1), 6) if q.is_integer][0]); sets(6304, solve(x**2 / (x - 5), 25 / (x - 5)), [{5, -5}, {-5}, {5}, set()])
+c.num(6305, [q for q in range(-20, 21) if sp.solve(x - 2 * (x - 4) - q, x) == [4]][0]); sets(6306, solve(x / (x - 1) - 2 / (x**2 - 1), 1), [{1}, {1, -1}, {2}, set()])
+sets(6311, banned(x, x + 2), [{3, 5}, {0, 2}, {0, -2}, {-2}]); c.num(6312, solve(12 / (x - 1), 3)[0]); says(6313, 0); c.num(6314, solve((x**2 - 2 * x) / (x - 2), 5)[0])
+c.choice(6401, 0, [e.subs(x, 4) == 18 and e.subs(x, 4) == 360 / sp.Integer(4) - 360 / sp.Integer(5) for e in (360 / (x + 1) - 360 / x, 360 / x - 360 / (x + 1), 360 / x - (360 / (x + 1) - 18), 360 * x - 360 * (x + 1))]); c.ok("6401", max(solve(360 / x - 360 / (x + 1), 18)) == 4)
+c.num(6402, solve(4 / x, 6 / (x + 3))[0]); al = sp.symbols("a", positive=True); says(6403, 2 if sp.solve(x / (2 * al) + x / (3 * al) - 5, x) == [6 * al] else None); c.num(6404, max(solve(60 / x - 60 / (x + 5), 1)))
+Afr = (x**2 - 4 * x) / (x**2 - 16); sets(6405, banned(x**2 - 16), [{4, -4}, {0, 4}, {4}, {16}]); equal(6405, sp.cancel(Afr), 1); c.num(6405, None, None, solve(Afr, R(1, 3))[0], sp.cancel(Afr).subs(x, 4)); c.ok("6405", solve(Afr, R(1, 2)) == [])
+says(6406, 1); says(6406, 3, 1); c.num(6406, None, None, max(solve(1 / x + 1 / (x + 6), R(1, 4))))
+says(6411, 3); says(6412, 0); c.ok("6412", solve(7 / (x**2 - 25), 1 / (x - 5)) == [2]); c.num(6413, solve(x / (x + 4), R(3, 5))[0]); c.num(6414, max(solve(x + 1 / x, R(10, 3))))
+z = lambda e: sp.cancel(e) == 0
+c.ok("examples 6", z((x**2 - 9) / (x**2 + 3 * x) - (x - 3) / x) and z((x**2 - 5 * x) / (5 - x) + x) and z(3 / x + 2 / (x + 1) - (5 * x + 3) / (x * (x + 1))) and z(x / (x**2 - 4) - 1 / (x + 2) - 2 / (x**2 - 4)) and z((x**2 - 1) / (4 * x) / ((x + 1) / (2 * x)) - (x - 1) / 2) and solve(x / (x - 2), 3 + 2 / (x - 2)) == [] and solve(6 / x, 4 / (x - 1)) == [3] and set(solve(12 / x + 12 / (x + 1), 7)) == {3, -R(4, 7)} and solve(x**2 / (x - 3), 9 / (x - 3)) == [-3] and set(solve(1200 / x - 1200 / (x + 2), 100)) == {4, -6} and max(solve(x / (x + 3), 6 / (x + 7))) == (S(73) - 1) / 2 and solve(5 / (x**2 - 9), 1 / (x - 3)) == [2])
+
 c.done()

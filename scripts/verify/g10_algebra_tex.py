@@ -6,7 +6,7 @@ import pathlib, re, sys
 import sympy as sp
 
 #: False on purpose: mistakes that the text shows and corrects.
-MEANT = {"x^2+36-x^2=26", r"4^{10}=8^7", r"2^3\cdot2^4=2^{12}", r"3\sqrt5=\sqrt{15}", r"25^4=(5^2)^4=5^6", r"\sqrt{100-64}=10-8", r"\sqrt{4+9}=2+3"}
+MEANT = {"360x-360(x+1)=18", "x^2+36-x^2=26", r"4^{10}=8^7", r"2^3\cdot2^4=2^{12}", r"3\sqrt5=\sqrt{15}", r"25^4=(5^2)^4=5^6", r"\sqrt{100-64}=10-8", r"\sqrt{4+9}=2+3"}
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
