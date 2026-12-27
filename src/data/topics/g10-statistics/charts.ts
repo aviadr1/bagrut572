@@ -71,7 +71,7 @@ export function pie(o: { alt: string; parts: { share: number; text?: string; tex
     const color = q.color ?? (((i % 5) + 1) as Tone), k = Math.max(2, Math.ceil((q.share / total) * 72));
     polygons.push({ of: [[0, 0], ...Array.from({ length: k + 1 }, (_, j) => at(t + (q.share * j) / k))], color });
     const small = q.share / total < 0.13, [x, y] = at(t + q.share / 2, small ? 1.22 : 0.62), row = 0.2;
-    const put = (s: string, dy: number) => { const edge = x > 0 ? 1.78 - (wide(s) / W) * span : 9; const c = word(s, x, y - 0.05 + dy, span, [x, x + 0.01, y + dy], color); c.labelAt = [round(Math.max(-1.78, Math.min(edge, c.labelAt![0]))), c.labelAt![1]]; curves.push(c); };
+    const put = (s: string, dy: number) => { const edge = x > 0 ? 1.78 - (wide(s) / W) * span : 9; const c = word(s, x, y - 0.05 + dy, span, [0, 0.01, 0], color); c.labelAt = [round(Math.max(-1.78, Math.min(edge, c.labelAt![0]))), c.labelAt![1]]; curves.push(c); };
     if (q.text) put(q.text, q.text2 ? row / 2 : 0); if (q.text2) put(q.text2, -row / 2);
     t += q.share;
   });

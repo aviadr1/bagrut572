@@ -28,7 +28,7 @@ export default function GroupWidth({ initialWidth = 20, showValues = false, ...e
         <Check k="raw" label="לסמן כל תלמיד בקו קטן" on={raw} set={setRaw} />
       </Controls>
       <Readout lines={[
-        `$${f.length}$ קבוצות, סכום השכיחויות $${f.join('+')}=${WAY.length}$`,
+        `$${f.length}$ קבוצות, סכום השכיחויות $${f.length > 6 ? '' : `${f.join('+')}=`}${WAY.length}$`,
         `הקבוצה עם הכי הרבה תלמידים: מ־$${big * k}$ עד $${(big + 1) * k}$ דקות`,
       ]} />
       <Tasks items={[
