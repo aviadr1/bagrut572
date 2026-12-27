@@ -6,6 +6,7 @@ import * as t0 from '../../src/components/ideas/g10-derivative/topic.story';
 import * as t1 from '../../src/components/ideas/g10-derivative/01-rate-of-change.story';
 import * as t2 from '../../src/components/ideas/g10-derivative/02-rules.story';
 import * as t3 from '../../src/components/ideas/g10-derivative/03-tangent.story';
+import * as t4 from '../../src/components/ideas/g10-derivative/04-investigation.story';
 import { checkReplies } from '../ideas-story';
 
 /** Checks of this topic only. The general rules (links, formulas, quizzes) are already tested for every topic. */
@@ -39,5 +40,13 @@ describe('ideas of g10-derivative', () => {
     expect(t3.FEET.map(t3.foot)).toEqual([0.5, 1, 1.5, 2]);
     for (const a of t3.AGAIN) { const b = t3.again(a); expect(3 * a * a * (b - a) + a ** 3).toBeCloseTo(t3.cube(b), 10); }
     checkReplies({ peek: allReplies(['two', 'six', 'eight'], t3.peekReply), foot: allReplies(['zero', 'two', 'three'], t3.footReply), again: allReplies(['never', 'one', 'two'], t3.againReply) });
+  });
+  it('lesson 4', () => {
+    for (const x of [0.4, 2, 3.3, 5, 5.7]) expect((t4.trail(x + 1e-5) - t4.trail(x - 1e-5)) / 2e-5).toBeCloseTo(t4.steep(x), 4);
+    expect([1, 2, 4].map(t4.land)).toEqual([37, 32, 64]);
+    const count = (k: number) => { let n = 0; for (let i = 0; i < 5060; i++) if ((t4.land(i / 1000 + 0.0003) - k) * (t4.land((i + 1) / 1000 + 0.0003) - k) < 0) n++; return n; };
+    for (const k of [10, 31, 33, 36, 38, 63, 65]) expect(count(k), String(k)).toBe(t4.shores(k));
+    expect(t4.LEVELS.map(t4.shores)).toEqual([3, 3, 1]); expect([20, 35, 50, 66].map(t4.islands)).toEqual([1, 2, 1, 0]);
+    checkReplies({ fog: allReplies(['yes', 'no', 'unknown'], t4.fogReply), sea: allReplies(['always', 'heights', 'end'], t4.seaReply) });
   });
 });

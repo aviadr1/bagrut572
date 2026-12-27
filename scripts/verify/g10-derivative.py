@@ -99,5 +99,47 @@ c.num('q341', meet(tan(x**2, 1), tan(x**2, 3))); c.choice('q342', 0, [False, Fal
 c.ok('t1', same(tan(x**2 - 4*x + 5, 3), 2*x - 4) and same(tan(x**3 - 4*x, 2), 8*x - 16) and same(tan(4 - x**2, 1), -2*x + 5)); f = x**3 - 3*x**2 + 1; c.ok('t2', zeros(d(f) - 9) == [-1, 3] and same(tan(f, 3), 9*x - 26) and same(tan(f, -1), 9*x + 6) and same(tan(x**2 + 3*x, 2), 7*x - 4))
 c.ok('t3', same(tan(x**2 + 3*x, 2), 7*x - 4) and (x**2 + Q(3, 2)*x).subs(x, 2) == 7 and same(tan(2*x**2 + x, 1), 5*x - 2) and d(x**3 - 12*x, 2) == 0); f = x**2 - 4*x; u, v = tan(f, 1), tan(f, 4); c.ok('t4', same(u, -2*x - 1) and same(v, 4*x - 16) and meet(u, v) == Q(5, 2) and u.subs(x, Q(5, 2)) == -6 and Q(15)*Q(5, 2)/2 == Q(75, 4) and same(tan(x**2 + 4, 1), 2*x + 3)); f = x**3 - 3*x; c.ok('t5', same(tan(f, 2), 9*x - 16) and same(tan(f, -2), 9*x + 16))
 c.ok('ideas', same(tan(x**2, a), 2*a*x - a**2) and same(sp.expand(x**3 - tan(x**3, a)), sp.expand((x - a)**2*(x + 2*a)))); nw = lambda v: v - (v**2 - 2)/(2*v); c.ok('newton', nw(Q(3, 2)) == Q(17, 12)); c.close('newton2', float(nw(Q(17, 12))), 1.414216, 1e-6)
+
+# ===== 04 investigation =====
+e = Q(1, 100)
+def ups(f, lo=-50, hi=50):
+    '''[(from, to, sign of f')] between the zeros of the derivative.'''
+    z = [lo] + zeros(d(f)) + [hi]; return [(p, q, sp.sign(d(f, (p + q)/2))) for p, q in zip(z, z[1:])]
+def ext(f):
+    '''[(x, y, max/min)] by the change of sign, without a second derivative.'''
+    out = []
+    for v in zeros(d(f)):
+        s = (sp.sign(d(f, v - e)), sp.sign(d(f, v + e)))
+        if s[0] != s[1]: out.append((v, f.subs(x, v), 'max' if s[0] > 0 else 'min'))
+    return out
+def cnt(f, v=0): return len(zeros(f - v)) if (f - v).is_polynomial() and sp.degree(f - v, x) < 3 else len(set(sp.Poly(f - v, x).real_roots()))
+def rng(f, lo, hi): v = [f.subs(x, t) for t in [lo, hi] + [z for z in zeros(d(f)) if lo < z < hi]]; return max(v), min(v)
+f = x**2 - 10*x + 7; c.num(411, zeros(d(f))[0]); c.choice(411, 1, [False, d(f, 6) > 0 and d(f, 4) < 0, False, False]); u = ups(x**3 - 12*x + 4); c.choice(412, 0, [False, False, u[1] == (-2, 2, -1) and u[0][2] == u[2][2] == 1, False])
+f = x**3 - 3*x; c.choice(413, 0, [ups(f)[1] == (-1, 1, -1), False, False, False]); c.choice(413, 1, [False, False, False, f.subs(x, Q(3, 2)) < 0 < d(f, Q(3, 2))]); f = x**3 + 6*x - 2; c.num(414, len(zeros(d(f)))); c.choice(414, 1, [False, False, ups(f)[0][2] == 1, False]); c.ok('414', f.subs(x, 0) < 0)
+f = 3*x**4 - 4*x**3 - 12*x**2; c.num(415, max(zeros(d(f))), d(f, 1)); c.choice(415, 2, [False, [(p, q) for p, q, s in ups(f) if s > 0] == [(-1, 0), (2, 50)], False, False]); c.ok('415', [d(f, v) for v in (-2, -Q(1, 2), 1, 3)] == [-96, Q(15, 2), -24, 144])
+c.choice('q411', 0, [zeros(2*x + 8) == [-4], False, False, False]); c.choice('q412', 0, [False]*3 + [True]); c.choice('q413', 0, [False, False, d(6*x - x**2, 2) > 0 > d(6*x - x**2, 4), False]); c.choice('q414', 0, [False, ((x - 1)*(x - 6)).subs(x, 2) == -4, False, False])
+E = ext(x**2 - 6*x + 11)[0]; c.num(421, E[0], E[1], None); c.choice(421, 2, [E[2] == 'min', E[2] == 'max', False]); E = ext(x**3 - 3*x + 5); c.num(422, E[0][1], E[1][1]); c.ok('422', E[0][2] == 'max' and E[1][2] == 'min')
+g = (x - 2)**2*(x - 5); c.choice(423, 0, [False, False, [g.subs(x, v) for v in (1, 3, 6)] == [-4, -2, 16], False]); E = ext(x**4 - 18*x**2 + 20); c.num(424, len(E), E[1][1], E[0][1]); c.ok('424', [v[2] for v in E] == ['min', 'max', 'min'] and E[0][1] == E[2][1])
+f = x**4 - 8*x**3; E = ext(f); c.num(425, len(zeros(d(f))), len(E), E[0][1], None); c.choice(425, 3, [False, d(f, -1) == -28 and d(f, 1) == -20, False, False]); c.ok('425', d(f, 7) == 196 and E[0][2] == 'min')
+c.choice('q421', 0, [False, True, False, False]); c.num('q422', [v[0] for v in ext(x**3 - 27*x) if v[2] == 'min'][0]); c.choice('q423', 0, [False]*3 + [True]); c.num('q424', [v[1] for v in ext(2*x**3 - 9*x**2 + 12*x) if v[2] == 'max'][0])
+want = [(-1, 2, 'max'), (1, -2, 'min')]; c.choice(431, 0, [ext(g) == want and cnt(g) == 3 for g in (3*x - x**3, x**2 - 2, x**3 - 3*x, x**3/2 - Q(3, 2)*x + Q(9, 5))]); E = ext(x**3/2 - Q(3, 2)*x + Q(9, 5)); c.ok('431 d', E[0][1] > 0 and E[1][1] > 0 and [v[0] for v in E] == [-1, 1])
+f = x**3 - 6*x**2; E = ext(f); c.num(432, max(zeros(f)), E[1][1]); c.choice(432, 2, [False, f.subs(x, -e) < 0 and f.subs(x, e) < 0 and f.subs(x, 6 - e) < 0 < f.subs(x, 6 + e), False, False]); f = x**4 - 2*x**2; E = ext(f); c.num(433, len(zeros(f)), E[0][1], None); c.open(433, 2, E == [(-1, -1, 'min'), (0, 0, 'max'), (1, -1, 'min')])
+f = x**3 - 3*x**2 - 1; E = ext(f); c.num(434, E[0][1], cnt(f), cnt(f + 3)); c.ok('434', E[1][:2] == (2, -5)); f = x**2*(x - 3)**2; E = ext(f); c.num(435, len(E), E[1][1], 0); c.ok('435', E[1][2] == 'max' and zeros(f) == [0, 3])
+c.num('q431', cnt((x - 2)**2 - 1)); c.choice('q432', 0, [True, False, False, False]); f = x**3 - 3*x**2 + 4; c.ok('q433', ext(f) == [(0, 4, 'max'), (2, 0, 'min')]); c.num('q433', cnt(f)); f = x**3 - 6*x**2 + 9*x - 6; c.ok('q434', ext(f) == [(1, -2, 'max'), (3, -6, 'min')]); c.num('q434', cnt(f))
+f = x**3/4 - 3*x**2/4; M = rng(f, -2, 4); c.num(441, M[0], M[1]); c.choice(441, 2, [False, ext(f)[0] == (0, 0, 'max'), False, False]); c.ok('441', ext(f)[1] == (2, -1, 'min') and f.subs(x, 4) == 4 and f.subs(x, -2) == -5); c.num(442, *rng(x**2 - 6*x + 10, 2, 6)); f = x**3 - 12*x; c.num(443, *rng(f, -3, 5)); c.choice(443, 2, [False, False, d(f, -3) == 15, False])
+M = rng(x**3 + x, -1, 2); c.num(444, M[0] - M[1]); f = x**3 - 3*x; c.num(445, rng(f, -2, 3)[0], rng(f, -2, Q(3, 2))[0], [v for v in zeros(f - 2) if v > 1][0]); c.num('q441', rng(x**2 - 2*x, 0, 3)[0]); c.num('q442', rng(10 - x**2, -1, 3)[1]); c.num('q443', 2); c.choice('q444', 0, [False]*3 + [[v for v in (1, 8) if 0 <= v <= 5] == [1]])
+c.num(451, cnt(f, 1), cnt(f, 3)); f = x**3 - 12*x; c.choice(452, 0, [sorted(v[1] for v in ext(f)) == [-16, 16] and cnt(f, 15) == 3 and cnt(f, 17) == 1, False, False, cnt(f, 16) == 3]); c.num(452, None, cnt(f, 16), cnt(f, 20)); f = x**4 - 8*x**2; c.num(453, [v for v in (-16, -7, 0, 3) if cnt(f, v) == 3][0], cnt(f, -16), cnt(f, -7))
+E = ext(2*x**3 - 3*x**2 - 12*x); c.num(454, E[0][1], E[1][1]); f = x**3 - 6*x**2 + 9*x; E = ext(f); c.num(455, E[0][1], cnt(f, 2), max(E[0][1], E[1][1])); c.choice(455, 3, [cnt(f, 2) == 1, cnt(f, 4) == 1, cnt(f, 5) == cnt(f, -1) == 1 and cnt(f, 4) == cnt(f, 0) == 2, False])
+f = x**3 - 3*x**2 + 5; c.ok('q451', [v[1] for v in ext(f)] == [5, 1]); c.num('q451', cnt(f, 3)); c.num('q452', cnt(f, 5)); c.num('q453', ext(x**2 - 2*x - 3)[0][1]); c.num('q454', cnt(x**4 - 2*x**2, -Q(1, 2)))
+f = 5 - (x - 2)**2; E = ext(sp.expand(f.subs(x, x - 3) + 1))[0]; c.num(461, E[0], E[1]); E = ext(sp.expand(-((x - 4)**2 - 3)))[0]; c.choice(462, 0, [E == (4, 3, 'min'), False, E == (4, 3, 'max'), False]); f = 2*x**3 - 6*x**2; c.num(463, ext(f)[1][1], None, cnt(f, -3)); c.choice(463, 1, [False, f.subs(x, -1) < 0 and f.subs(x, 1) < 0 and f.subs(x, 0) == 0 and f.subs(x, 4) > 0, False, False])
+A = zeros(d(x**3 + a*x**2, 2), a)[0]; f = x**3 + A*x**2; c.num(464, A, f.subs(x, 2), None); E = [v for v in ext(-f) if v[2] == 'max'][0]; c.choice(464, 2, [False, False, False, E[:2] == (2, 4)])
+f = x**3 - 3*x**2 - 9*x; g = sp.expand(f.subs(x, x + 1) - 5); c.num(465, ext(f)[0][1], cnt(f, -20), ext(g)[0][0], cnt(g)); c.ok('465', ext(f)[1][1] == -27 and ext(g)[0][1] == 0)
+f = x**2 - 4*x; ab = lambda v: cnt(f, v) + (cnt(f, -v) if v else 0); c.num(466, -ext(f)[0][1], len(zeros(f)), ab(4)); c.choice(466, 3, [ab(0) == ab(5) == 2 and ab(1) == 4, False, False, False])
+c.num('q461', -1 - 2); c.choice('q462', 0, [False, True, False, False]); c.num('q463', zeros(d(x**3 + a*x, 1), a)[0]); c.choice('q464', 0, [False]*3 + [abs(-9) == 9])
+# texts
+f = x**3 - 6*x**2 + 9*x; c.ok('i1', [d(f, v) for v in (0, 2, 4)] == [9, -3, 9] and ext(f) == [(1, 4, 'max'), (3, 0, 'min')]); f = x**4 - 2*x**2; c.ok('i1b', [d(f, v) for v in (-2, -Q(1, 2), Q(1, 2), 2)] == [-24, Q(3, 2), -Q(3, 2), 24]); c.ok('i1c', (x**2 - 6*x + 5).subs(x, 4) == -3); f = x**4 - 4*x**3; c.ok('i2', [d(f, v) for v in (-1, 1, 4)] == [-16, -8, 64] and ext(f) == [(3, -27, 'min')])
+f = x**3 - 3*x**2; c.ok('i3', ext(f) == [(0, 0, 'max'), (2, -4, 'min')] and [d(f, v) for v in (-1, 1, 3, 4)] == [9, -3, 9, 24] and [f.subs(x, v) for v in (-1, 0, 2, 4)] == [-4, 0, -4, 16]); g = x**4 - 8*x**2; c.ok('i3b', ext(g) == [(-2, -16, 'min'), (0, 0, 'max'), (2, -16, 'min')] and d(g, 1) == -12 and d(g, 3) == 60); g = x**3 - 3*x + 1; c.ok('i3c', [v[1] for v in ext(g)] == [3, -1] and cnt(g) == 3)
+c.ok('i4', [(6*x - x**2).subs(x, v) for v in (1, 3, 4, 6)] == [5, 9, 8, 0]); c.ok('i5', [cnt(f, v) for v in (2, 5, 0, -2, -4, -5)] == [1, 1, 2, 3, 2, 1] and [v[1] for v in ext(2*x**3 - 6*x)] == [4, -4]); c.close('i5 pts', float((f).subs(x, 3.196)), 2, .01); c.close('i5 pt2', float(f.subs(x, 2.732)), -2, .01)
+f = x**3 - 3*x; c.ok('i6', ext(sp.expand(f.subs(x, x - 2) + 3)) == [(1, 5, 'max'), (3, 1, 'min')] and ext(1 - (x**3 - 12*x)) == [(-2, -15, 'min'), (2, 17, 'max')])
 #NEXT
 c.done()
