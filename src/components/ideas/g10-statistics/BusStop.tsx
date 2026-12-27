@@ -27,7 +27,7 @@ export default function BusStop() {
       <Controls><Slider label="מקום התחנה" value={stop} min={0} max={12} onChange={go} /></Controls>
       <Live items={[{ text: `ההליכות: $${HOUSES.map((h) => Math.abs(h - stop)).join('+')}$`, tone: C.a }, { text: `ביחד $${walk(HOUSES, stop)}$`, tone: C.b, strong: true }]} />
       <Reply {...stopReply(guess, PLACES.every((x) => seen.includes(x)))} />
-      <Found caption="הליכה משותפת לפי מקום התחנה" head={['התחנה', 'מקום', 'ביחד']} rows={PLACES.map((x) => ({ key: String(x), cells: [NAMES[x]!, `$${x}$`, `$${walk(HOUSES, x)}$`], seen: seen.includes(x), now: x === stop }))} />
+      <Found caption="הליכה משותפת לפי מקום התחנה" head={['התחנה', 'ביחד']} rows={PLACES.map((x) => ({ key: String(x), cells: [`${NAMES[x]}, $${x}$`, `$${walk(HOUSES, x)}$`], seen: seen.includes(x), now: x === stop }))} />
     </Sim>
   );
 }

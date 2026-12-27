@@ -27,13 +27,13 @@ export default function DataLine({ initial = [2, 4, 5, 6, 8], from = 0, to = 10,
   return (
     <Sim name="DataLine" title="נתונים על ציר, ומה שהמדדים אומרים עליהם" embed={embed}
       ask={show === 'spread' ? 'גררו נקודות. מתי הפס סביב הממוצע מתרחב?' : 'גררו נקודה אחת רחוק. מי זז איתה, הממוצע או החציון?'}
-      stage={<Plot x={[from - L * 0.07, to + L * 0.07]} y={[-2.6, 5.2]} aspect={0.6} axes={false} grid={false} label={`${v.length} נתונים: ${sorted.join(', ')}. ממוצע ${fmt(m)}, חציון ${fmt(md)}, סטיית תקן ${fmt(s)}`}>
+      stage={<Plot x={[from - L * 0.09, to + L * 0.09]} y={[-3, 4.9]} aspect={0.64} axes={false} grid={false} label={`${v.length} נתונים: ${sorted.join(', ')}. ממוצע ${fmt(m)}, חציון ${fmt(md)}, סטיית תקן ${fmt(s)}`}>
         {marks && wide && <Poly close pts={[p(m - s, 0), p(m + s, 0), p(m + s, 4.4), p(m - s, 4.4)]} stroke={C.c} fill={C.c} fillOpacity={0.12} width={1.25} />}
         <Seg a={p(from - L * 0.05, 0)} b={p(to + L * 0.05, 0)} stroke={C.axis} width={1.5} />
-        {Array.from({ length: L + 1 }, (_, i) => from + i).filter((k) => L <= 12 || k % 2 === 0).map((k) => <g key={k}><Seg a={p(k, 0)} b={p(k, 0.12)} stroke={C.axis} width={1.25} /><Label at={p(k, 4.9)} text={String(k)} anchor="middle" dx={0} dy={0} size={15} fill={C.muted} /></g>)}
+        {Array.from({ length: L + 1 }, (_, i) => from + i).filter((k) => L <= 12 || k % 2 === 0).map((k) => <g key={k}><Seg a={p(k, 0)} b={p(k, 0.12)} stroke={C.axis} width={1.25} /><Label at={p(k, -1.15)} text={String(k)} anchor="middle" dx={0} dy={0} size={15} fill={C.muted} /></g>)}
         {marks && <Tip x={m} color={C.b} />}
-        {marks && <Label at={p(m, -1.35)} text="ממוצע" anchor="middle" dx={0} dy={0} size={15} fill={C.b} />}
-        {marks && mid && <><Seg a={p(md, 0)} b={p(md, 4.2)} stroke={C.d} width={2} dash="5 4" /><Label at={p(md, -2.3)} text="חציון" anchor="middle" dx={0} dy={0} size={15} fill={C.d} /></>}
+        {marks && <Label at={p(m, -1.95)} text="ממוצע" anchor="middle" dx={0} dy={0} size={15} fill={C.b} />}
+        {marks && mid && <><Seg a={p(md, 0)} b={p(md, 4.2)} stroke={C.d} width={2} dash="5 4" /><Label at={p(md, -2.75)} text="חציון" anchor="middle" dx={0} dy={0} size={15} fill={C.d} /></>}
         {v.map((q, i) => <Handle key={i} k="point" name={`נתון ${i + 1}`} at={p(q, 0.55 + height[i] * 0.72)} color={C.a} r={7} step={1} valueText={String(q)} onMove={(z) => put(i, z.x)} onArrow={(dx, dy) => put(i, q + dx + dy)} />)}
       </Plot>}>
       <Controls>
