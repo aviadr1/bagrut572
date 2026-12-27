@@ -1,5 +1,5 @@
 """Drives every interactive moment of the given idea pages at 390 and 360 px and checks every state: each guess, five places of each slider, each button, the arrow keys on each handle.
-Fails on: a script error, sideways overflow, svg text under 11 px, svg texts that overlap, NaN, a guess the reply does not mention.
+Fails on: a script error, sideways overflow, svg text under 11 px, svg texts that overlap, NaN, two guesses with the same reply, a formula or a word cut off in a table cell or wider than its box.
 Build first, then: uv run --with playwright python scripts/verify/ideas_drive.py [--light] [--port=4650] exp-log/01-exponential ...
 Before and after pictures: shots/ideas/moments/<page>-<n>-a.png and -b.png"""
 import functools, http.server, pathlib, sys, threading
@@ -14,7 +14,9 @@ LOOK = r"""(s) => { const bad = []; const t = [...s.querySelectorAll('svg text')
   for (const a of t) if (a.px < 10.95) bad.push(`small ${a.s} ${a.px.toFixed(1)}`);
   t.forEach((a, i) => t.slice(i + 1).forEach((b) => { const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top); if (w > 2 && h > 5) bad.push(`overlap ${a.s} | ${b.s}`); }));
   if (/NaN|undefined|Infinity/.test(s.textContent)) bad.push('NaN'); if (document.documentElement.scrollWidth > innerWidth) bad.push('overflow ' + document.documentElement.scrollWidth);
-  s.querySelectorAll('.katex-html').forEach((k) => { const r = k.getBoundingClientRect(), b = s.getBoundingClientRect(); if (r.width && (r.right > b.right + 1 || r.left < b.left - 1)) bad.push('wide formula ' + k.textContent.slice(0, 30)); }); return bad; }"""
+  s.querySelectorAll('.katex-html').forEach((k) => { const r = k.getBoundingClientRect(), b = s.getBoundingClientRect(); if (r.width && (r.right > b.right + 1 || r.left < b.left - 1)) bad.push('wide formula ' + k.textContent.slice(0, 30)); });
+  s.querySelectorAll('.st-found :is(th, td)').forEach((c) => { const b = c.getBoundingClientRect(); c.querySelectorAll('.katex-html, .math-wide').forEach((k) => { const r = k.getBoundingClientRect(); if (r.width && (r.right > b.right + 1 || r.left < b.left - 1 || k.scrollWidth > k.clientWidth + 1 && k.clientWidth)) bad.push('cut cell ' + k.textContent.slice(0, 30)); }); if (c.scrollWidth > c.clientWidth + 1) bad.push('cut cell text ' + c.textContent.slice(0, 30)); });
+  s.querySelectorAll('.math-wide').forEach((k) => { if (k.scrollWidth > k.clientWidth + 1 && !k.closest('.st-found')) bad.push('scrolling formula ' + k.textContent.slice(0, 30)); }); return bad; }"""
 fails = 0
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome')

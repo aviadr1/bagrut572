@@ -7,6 +7,8 @@ sources:
   - title: "Geometric progression (Wikipedia)"
     url: https://en.wikipedia.org/wiki/Geometric_progression
 ---
+import Try from '../../components/ideas/Try.astro';
+import Reveal from '../../components/lesson/Reveal.astro';
 import TwoBoxes from '../../components/ideas/sequences/TwoBoxes';
 import NextBounce from '../../components/ideas/sequences/NextBounce';
 
@@ -47,3 +49,16 @@ import NextBounce from '../../components/ideas/sequences/NextBounce';
 הקשר המפתיע הוא ל[מספרים מרוכבים](/ideas/complex/). מנה ממשית יודעת להגדיל, להקטין ולהחליף סימן. מנה מרוכבת גם **מסובבת**. אז הסדרה מתארת נדנדה או ספירלה, [ואותן נוסחאות ממשיכות לעבוד](/ideas/complex-sequences/).
 
 בכל אחד מהמקומות האלה תחזור אותה שאלה: פי כמה זה גדל בצעד אחד?
+
+<Try title="בדקו את עצמכם">
+
+בקופה יש $500$ שקלים. בכל חודש מוציאים ממנה חמישית ממה שיש בה. כמה יישאר אחרי $3$ חודשים?
+
+<Reveal title="הצגת התשובה">
+
+כשמוציאים חמישית נשארות ארבע חמישיות, ולכן $q=0.8$. נשארים $500\cdot0.8^3=256$ שקלים.
+
+אם יצא $200$, הורדתם $100$ בכל חודש. זה נכון רק בחודש הראשון, כי אחר כך החמישית קטנה. אם יצא $4$, כפלתם ב־$0.2$. זה החלק שיצא, לא החלק שנשאר.
+
+</Reveal>
+</Try>

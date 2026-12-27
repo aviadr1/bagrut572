@@ -4,9 +4,13 @@ question: חיידק אחד מתחלק כל $20$ דקות. כמה ישקלו צ�
 sources:
   - title: "Escherichia coli (Wikipedia)"
     url: https://en.wikipedia.org/wiki/Escherichia_coli
+  - title: "Rule of thumb for the mass of an E. coli cell (BioNumbers)"
+    url: https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101789
   - title: "Exponential growth, limitations of models (Wikipedia)"
     url: https://en.wikipedia.org/wiki/Exponential_growth
 ---
+import Try from '../../components/ideas/Try.astro';
+import Reveal from '../../components/lesson/Reveal.astro';
 import FnPlot from '../../components/plots/FnPlot.astro';
 import GermWeight from '../../components/ideas/growth/GermWeight';
 
@@ -53,3 +57,16 @@ $$
 זו המתמטיקה של [סדרות הנדסיות](/ideas/sequences/), רק שעכשיו מותר לשאול גם מה קורה אחרי $2.7$ שעות. וזו הפונקציה של [הנושא המעריכי](/ideas/exp-log/), עם יחידות של זמן ושל כמות.
 
 מה שחדש כאן הוא התרגום: לקרוא סיפור, ולמצוא בו את $f(0)$, את $q$ ואת $t$.
+
+<Try title="בדקו את עצמכם">
+
+מתחילים מ־$8$ חיידקים במקום מאחד. כמה זמן זה חוסך בדרך לאותו משקל?
+
+<Reveal title="הצגת התשובה">
+
+שעה אחת. $8=2^3$, ולכן ההתחלה הזאת שווה לשלוש הכפלות, ושלוש הכפלות הן $60$ דקות.
+
+אם עניתם שהזמן קטן פי $8$, חשבתם על גידול בקצב קבוע. כאן התחלה גדולה פי $8$ מקצרת את היומיים בשעה בלבד.
+
+</Reveal>
+</Try>

@@ -10,5 +10,9 @@ export function answer<T extends string>(g: T | '', reached: boolean, a: Answers
   const [said, why] = a.options[g];
   return { text: `${said} ${reached ? why : a.go}`, done: reached };
 }
+/** Stops between two values, both ends included: a slider that jumps over a stop has still shown it. */
+export const passed = (stops: readonly number[], from: number, to: number): number[] => stops.filter((s) => s >= Math.min(from, to) - 1e-9 && s <= Math.max(from, to) + 1e-9);
+/** Adds what was just seen. The same array comes back when nothing is new. */
+export const join = <T,>(seen: T[], more: T[]): T[] => (more.every((m) => seen.includes(m)) ? seen : [...new Set([...seen, ...more])]);
 /** Every reply a question can give, for checkReplies in the tests. */
 export const allReplies = <T extends string>(options: readonly T[], reply: (g: T | '', reached: boolean) => Said): Said[] => (['', ...options] as (T | '')[]).flatMap((g) => [reply(g, false), reply(g, true)]);

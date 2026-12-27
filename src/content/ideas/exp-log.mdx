@@ -7,6 +7,8 @@ sources:
   - title: "History of logarithms (Wikipedia)"
     url: https://en.wikipedia.org/wiki/History_of_logarithms
 ---
+import Try from '../../components/ideas/Try.astro';
+import Reveal from '../../components/lesson/Reveal.astro';
 import LakeCover from '../../components/ideas/exp-log/LakeCover';
 
 <LakeCover client:visible />
@@ -43,3 +45,16 @@ import LakeCover from '../../components/ideas/exp-log/LakeCover';
 ## הקשרים
 
 [סדרה הנדסית](/ideas/sequences/) היא אותו גידול, שמציצים בו רק בצעדים שלמים. [גדילה ודעיכה](/ideas/growth/) היא הנושא הזה בתוך סיפור. ובמספרים מרוכבים, מעריך מדומה נותן סיבוב: על זה נשענות [הזוויות של דה־מואבר](/ideas/complex/04-de-moivre/).
+
+<Try title="בדקו את עצמכם">
+
+באותו אגם שותלים **שני** צמחים במקום אחד, וכל אחד מהם מכפיל את שטחו בכל יום. באיזה יום יהיה האגם מכוסה כולו?
+
+<Reveal title="הצגת התשובה">
+
+ביום $29$. שני צמחים הם מה שהיה לצמח אחד אחרי הכפלה אחת, ולכן מרוויחים יום אחד.
+
+אם עניתם יום $15$, חילקתם את הזמן ב־$2$. אבל התחלה כפולה חוסכת רק הכפלה אחת, לא חצי מההכפלות.
+
+</Reveal>
+</Try>

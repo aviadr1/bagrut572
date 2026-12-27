@@ -4,7 +4,7 @@ question: מה גדול יותר, $e^\pi$ או $\pi^e$? בלי מחשבון.
 sources:
   - title: "Gelfond's constant, e^π and π^e (Wikipedia)"
     url: https://en.wikipedia.org/wiki/Gelfond%27s_constant
-  - title: "The Bateman function revisited (Journal of Pharmacokinetics and Biopharmaceutics)"
+  - title: "Garrett, one-compartment body model when the two rate constants are equal (Journal of Pharmacokinetics and Biopharmaceutics)"
     url: https://link.springer.com/doi/10.1007/BF01113501
 ---
 import Try from '../../../components/ideas/Try.astro';
@@ -63,7 +63,7 @@ $$
 
 <DigitRace client:visible />
 
-ב־$x=100$ לחזקה יש בערך $200$ ספרות ולמעריכית רק $43$. ובכל זאת, ליד $x=647$ המעריכית עוברת, ומשם הפער רק גדל.
+ב־$x=100$ לחזקה יש בערך $200$ ספרות ולמעריכית רק $44$. ובכל זאת, ליד $x=647$ המעריכית עוברת, ומשם הפער רק גדל.
 
 הסיבה היא מה שקורה בצעד אחד ימינה. המעריכית נכפלת ב־$e$, תמיד. החזקה נכפלת ב־$\left(1+\frac1x\right)^{100}$. ב־$x=100$ זה בערך $2.70$, כמעט כמו $e$. ב־$x=1000$ זה כבר רק $1.11$. מי שכופל בכל צעד פי $2.7$ ישיג בסוף את מי שכופל פי $1.1$.
 

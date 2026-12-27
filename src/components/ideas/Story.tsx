@@ -1,5 +1,5 @@
 /** Parts shared by the interactive moments of the idea pages: a guess, a reply to that guess, and a table that fills in as the student explores. */
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import MathText from '../MathText';
 import { Btn } from '../../lib/plot/ui';
 import './story.css';
@@ -28,8 +28,19 @@ export const Live = ({ items }: { items: { text: string; tone?: string; strong?:
 /** Cells are Hebrew or $math$. A row that was not reached yet shows question marks. */
 export function Found({ head, rows, caption }: { caption: string; head: string[]; rows: { key: string; cells: string[]; seen: boolean; now?: boolean }[] }) {
   const cell = (t: string): ReactNode => <MathText text={t} />;
+  const box = useRef<HTMLTableElement>(null);
+  // Equal columns while everything fits. When something is wider than its cell, the columns follow the content instead.
+  useEffect(() => {
+    const t = box.current; if (!t) return;
+    const fit = () => {
+      t.toggleAttribute('data-tight', false);
+      const cut = [...t.querySelectorAll('th, td')].some((c) => { const b = c.getBoundingClientRect(); return c.scrollWidth > c.clientWidth + 1 || [...c.querySelectorAll('.katex-html')].some((k) => { const r = k.getBoundingClientRect(); return r.right > b.right + 1 || r.left < b.left - 1; }); });
+      t.toggleAttribute('data-tight', cut);
+    };
+    fit(); addEventListener('resize', fit); return () => removeEventListener('resize', fit);
+  });
   return (
-    <table className="st-found"><caption className="visually-hidden">{caption}</caption>
+    <table ref={box} className="st-found"><caption className="visually-hidden">{caption}</caption>
       <thead><tr>{head.map((h) => <th key={h} scope="col">{cell(h)}</th>)}</tr></thead>
       <tbody>{rows.map((r) => <tr key={r.key} data-now={r.now || undefined}>{r.cells.map((c, i) => (i === 0 ? <th key={i} scope="row">{cell(c)}</th> : <td key={i}>{r.seen ? cell(c) : <span className="st-unknown">?</span>}</td>))}</tr>)}</tbody>
     </table>

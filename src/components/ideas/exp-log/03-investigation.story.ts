@@ -29,6 +29,8 @@ export const peakReply = (g: PeakGuess | '', reached: boolean): Said => answer(g
 /** Number of decimal digits, roughly: log10 of each side. */
 export const digitsExp = (x: number): number => x * Math.LOG10E;
 export const digitsPow = (x: number): number => 100 * Math.log10(x);
+/** The exact count of digits, for the table. */
+export const count = (log10: number): number => Math.floor(log10 + 1e-9) + 1;
 export const CROSS = 647;
 export type RaceGuess = 'power' | 'exp' | 'early';
 export const raceReply = (g: RaceGuess | '', reached: boolean): Said => answer(g, reached, {
@@ -36,6 +38,6 @@ export const raceReply = (g: RaceGuess | '', reached: boolean): Said => answer(g
   options: {
     power: ['ניחשתם ש־$x^{100}$ מוביל תמיד.', `הוא מוביל זמן רב, אבל מתיישר. ליד $x=${CROSS}$ המעריכית עוברת אותו, וב־$1000$ יש לה כבר כ־$134$ ספרות יותר.`],
     exp: ['ניחשתם ש־$e^x$ עוברת רק ליד $650$.', `העקיפה היא ליד $x=${CROSS}$. עד אז החזקה מובילה, לפעמים ביותר ממאה וחמישים ספרות.`],
-    early: ['ניחשתם ש־$e^x$ עוברת כבר ליד $100$.', `ב־$x=100$ לחזקה יש בערך $200$ ספרות ולמעריכית רק $43$. המעריכית באמת עוקפת, אבל רק ליד $x=${CROSS}$.`],
+    early: ['ניחשתם ש־$e^x$ עוברת כבר ליד $100$.', `ב־$x=100$ לחזקה יש בערך $200$ ספרות ולמעריכית רק $44$. המעריכית באמת עוקפת, אבל רק ליד $x=${CROSS}$.`],
   },
 });

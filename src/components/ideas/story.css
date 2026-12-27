@@ -8,6 +8,8 @@
 .sim .st-found :is(th, td) { padding: .3rem .35rem; text-align: center; vertical-align: middle; font-weight: 400; }
 .sim .st-found thead th { font-weight: 600; font-size: .9375rem; }
 .sim .st-found tr[data-now] :is(th, td) { background: var(--accent-soft); }
+.sim .st-found[data-tight] { table-layout: auto; font-size: .875rem; }
+.sim .st-found[data-tight] :is(th, td) { padding-inline: .15rem; }
 .st-unknown { color: var(--muted); }
 @container (max-width: 480px) { .sim-stage:has(> .st-guess) > .sim-plot { position: sticky; top: var(--header-h, 3.75rem); z-index: 1; background: var(--plot-bg); } }
 @media (max-height: 640px) { .sim .sim-stage:has(> .st-guess) > .sim-plot { position: static; } }
