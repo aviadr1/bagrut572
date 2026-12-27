@@ -10,4 +10,6 @@ const { caption, ...fig } = Astro.props;
 <style>
   .g10-grid { margin: 1.5rem 0; text-align: center; }
   figcaption { color: var(--muted); font-size: 1rem; line-height: 1.55; margin-top: .5rem; }
+  /* The drawing is made 350 wide and shrinks inside an example on a phone. Bigger numbers there stay readable. */
+  @media (max-width: 480px) { .g10-grid :global(.sim-tick text) { font-size: 14px; } }
 </style>

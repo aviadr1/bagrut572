@@ -61,4 +61,19 @@ eq(slope((0, 1), (8, 5)), R(1, 2), 'BC'); eq(line(P(3, 8), s=-2)[1], 14, 'height
 eq(slope((0, 2), (4, 0)) * slope((4, 0), (6, 4)), -1, 'right'); eq([v for v in range(-2, 7) if area(P(-2, 1), P(4, 1), P(v, v - 1)) == 9], [-1, 5], 'area 9'); eq(area(P(-2, 0), P(3, -1), P(1, 4)), R(23, 2), 'box'); eq(R(5, 2) + 5 + 6 + R(23, 2), 25, 'corners'); eq(dt(P(0, 3), P(4, 1), P(7, 7)), 0, 'E'); eq(area(P(0, 3), P(4, 1), P(7, 7)), 15, 'S'); eq(area(P(0, 0), P(6, 2), P(0, 4)), 12, 'constant'); eq(area(P(0, 0), P(6, 2), P(3, 5)), 12, 'constant')
 eq(slope((0, 10), (15, 0)), slope((0, 4), (6, 0)), 'parallel'); eq(R(12, 75), R(4, 25), 'areas'); eq(dt(P(0, 0), P(7, 2), P(5, 9)), 0, 'L'); eq(d2(P(7, 2), mid(P(0, 0), P(5, 9))), R(53, 2), 'LM2'); M = mid(P(1, 2), P(7, -1)); eq(line(M, s=2), (2, R(-15, 2)), 'BD'); eq([t for t in (R(1, 2), 1, R(3, 2), 2, R(5, 2), 3) if area(P(1, 2), (M[0] + t, M[1] + 2 * t), P(7, -1), (M[0] - t, M[1] - 2 * t)) == 30], [2], 'rhombus 30')
 
+# === 05-slope-and-angle
+from sympy import acos, sin
+rd = lambda v: R(round(float(N(v)) * 100), 100)
+ac = lambda m: deg(atan(abs(R(m))))
+corner = lambda A, B, C: deg(acos(dt(B, A, C) / sqrt(d2(A, B) * d2(A, C))))
+hund = lambda s: R(s)
+eq([v for v in [R(i, 2) for i in range(-8, 9)] if v < 0 and N(ac(v)) > 70], [-3, R(-7, 2), -4], 'turn'); eq(rd(tan(70 * pi / 180)), hund('2.75'), 'tan 70'); eq(rd(ac(3)), hund('71.57'), 'm=3')
+eq([tan(pi / 4), tan(pi / 6), tan(pi / 3)], [1, sqrt(3) / 3, sqrt(3)], 'exact'); eq(rd(ac(R(5, 2))), hund('68.2'), '-5/2'); eq(solve(-sqrt(3) / 3 * x + 2, x), [2 * sqrt(3)], 'root'); eq(form(2 * x - 5 * y + 15), R(2, 5) * x + 3, 'form'); eq(rd(ac(R(2, 5))), hund('21.8'), '0.4')
+eq(rd(ac(2) - ac(R(1, 3))), 45, 'predict'); eq(rd(ac(R(5, 3))), hund('59.04'), 'wrong predict'); eq(rd(ac(2) + ac(R(1, 3))), hund('81.87'), 'sum'); eq([d for d in range(-60, 90, 5) if abs(d - 20) == 60], [80, -40], 'turn to 60')
+eq([int(float(N(ac(5) + ac(2))) > 90), int(float(N(ac(R(1, 2)) + ac(R(1, 5)))) < 90)], [1, 1], 'match'); eq([rd(ac(4)), rd(ac(R(1, 2))), rd(ac(4) + ac(R(1, 2))), rd(180 - ac(4) - ac(R(1, 2))), rd(ac(4)) - rd(ac(R(1, 2)))], [hund(s) for s in ('75.96', '26.57', '102.53', '77.47', '49.39')], 'blanks')
+eq(rd(corner(P(0, 0), P(4, 4), P(1, 5))), hund('33.69'), 'BAC'); eq(rd(ac(5)), hund('78.69'), 'AC'); eq(rd(ac(R(3, 4))), hund('36.87'), 'alpha'); eq(rd(2 * ac(R(3, 4))), hund('73.74'), '2 alpha'); eq(rd(tan(2 * atan(R(3, 4)))), hund('3.43'), 'tan 2 alpha')
+A, B, C = P(-1, 1), P(5, 1), P(2, 5); eq([rd(corner(A, B, C)), rd(corner(B, A, C)), rd(corner(C, A, B))], [hund('53.13'), hund('53.13'), hund('73.74')], 'angles'); eq([dist(A, C), dist(B, C), dist(A, B), area(A, B, C)], [5, 5, 6, 12], 'sides'); eq(sin(acos(R(3, 5))), R(4, 5), 'sin A')
+A, B, C = P(0, 0), P(8, 4), P(4, 8); eq([d2(A, B), d2(A, C), area(A, B, C)], [80, 80, 24], 'PQR'); eq([rd(corner(A, B, C)), rd(corner(B, A, C)), rd(ac(2))], [hund('36.87'), hund('71.57'), hund('63.43')], 'PQR angles'); eq(R(round(float(N(R(81, 2) * sin(R('36.87') * pi / 180))) * 10), 10), R('24.3'), 'early rounding')
+eq(rd(corner(P(0, 0), P(6, 2), P(-3, 6))), hund('98.13'), 'obtuse'); eq(rd(ac(R(1, 3))), hund('18.43'), 'DE')
+
 print(f'g10-lines interactive: {count} numbers, 0 problems')

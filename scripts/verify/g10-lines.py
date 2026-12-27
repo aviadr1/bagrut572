@@ -185,4 +185,38 @@ A, B, C = P(1, 6), P(-3, 0), P(5, -2); c.ok('special text', alt(A, B, C) == (4, 
 c.ok('area text', area(P(2, 6), P(-3, 1), P(5, 1)) == 20 and area(P(0, 5), P(-4, 0), P(6, -1)) == 27 and at(line(P(-4, 0), P(6, -1)), 0) == R(-2, 5) and area(P(1, 2), P(7, 2), P(3, 6)) == area(P(1, 2), P(7, 2), P(-5, -2)) == 12 and area(P(-1, 2), P(3, 5), P(5, -1)) == 15)
 A, B, C = P(-1, 5), P(-5, -3), P(7, 1); M = mid(B, C); c.ok('full question text', right(B, A, C) and M == (1, -1) and d2(A, M) == 40 and d2(B, C) == 160 and kind(A, B, P(3, -7), C) == 'square' and area(A, B, P(3, -7), C) == 80)
 
+# ===== 5. slope and angle =====
+from sympy import acos, atan, tan, sin, cos, pi, deg, rad, N
+acute = lambda m: deg(atan(Abs(R(m))))                 # acute angle with the x axis, in degrees
+r2 = lambda v, d=2: round(float(N(v, 20)), d)
+corner = lambda A, B, C: deg(acos((lambda u, v: dot(u, v) / sqrt(dot(u, u) * dot(v, v)))(sub(B, A), sub(C, A))))   # angle at A from the scalar product, not from slopes
+def between(a, b): v = Abs(deg(atan(R(a))) - deg(atan(R(b)))); return min(v, 180 - v, key=lambda t: float(N(t)))
+trig = lambda d: tan(rad(d))
+c.num(5101, acute(1)); c.choice(5101, 1, [m < 0 and acute(m) == 45 for m in (1, -3, -1, 0)])
+c.num(5102, 5, r2(corner(P(1, 0), P(4, 5), P(4, 0)))); c.num(5103, gen(7, -2, 6)[0], r2(acute(gen(7, -2, 6)[0]))); c.num(5104, r2(trig(4)), r2(R(6, 10) / trig(4))); c.ok('5104 rounding', r2(R(60, 7)) == 8.57)
+c.choice(5105, 0, [l == (trig(60), -3) for l in [(sqrt(3), -3), (60, -3), (sqrt(3) / 3, -3), (-sqrt(3), -3)]]); c.num(5105, None, 3 / trig(60))
+l = line(P(-2, 5), P(4, 1)); c.num(5106, r2(acute(l[0]))); c.ok('5106 line', l == (R(-2, 3), R(11, 3)) and l[0] < 0); c.choice(5106, 1, [False, True, False, False])
+s = -trig(60); c.choice(5107, 0, [v == s for v in (sqrt(3), -sqrt(3) / 3, -60, -sqrt(3))]); c.num(5107, None, -3 * s, r2(3 * (-3 * s) / 2))
+c.num(5151, r2(acute(R(1, 4)))); c.choice(5152, 0, [N(acute(m)) > 45 for m in (R(9, 10), R(-1, 2), R(-6, 5), 1)]); c.choice(5153, 0, [v == -trig(30) for v in (sqrt(3) / 3, -sqrt(3) / 3, -sqrt(3), -R(1, 2))]); c.ok('5154', r2(acute(R(-3, 2))) == 56.31); c.choice(5154, 0, [True, False, False, False])
+
+c.num(5201, r2(between(0, R(5, 2)))); c.choice(5201, 1, [False, True, False]); c.num(5202, r2(acute(2)), r2(between(2, R(1, 2)))); c.num(5203, r2(acute(3) + acute(2)), r2(between(3, -2)))
+c.num(5204, r2(90 - acute(R(-3, 4)))); c.choice(5204, 1, [False, False, True, False])
+q = [P(-2, -1), P(3, 0), P(1, 5)]; c.num(5205, *[r2(corner(q[i], q[i - 1], q[i - 2])) for i in range(3)])
+v = tan(2 * atan(R(1, 3))); h = tan(atan(R(12, 5)) / 2); c.num(5206, r2(v), r2(v * 3), r2(h)); c.ok('5206', r2(tan(2 * atan(R(1, 3)))) == .75 and r2(h, 9) == r2(R(2, 3), 9))
+c.num(5207, 180 - 90 - 28); c.open(5207, 1, abs(float(N(trig(28) * trig(62) - 1))) < 1e-12)
+c.num(5251, between(0, -1)); c.choice(5252, 0, [abs(float(N(deg(v) - between(5, 2)))) < 1e-9 for v in (atan(3), atan(5) + atan(2), atan(5) - atan(2), atan(R(5, 2)))]); c.num(5253, 35 + 40); c.num(5254, 180 - 62 - 71); c.num(5255, r2(corner(P(0, 0), P(5, 1), P(2, 6))))
+
+A, B, C = P(-1, 0), P(3, 2), P(1, 6); c.ok('5301', right(A, B, C) and d2(A, B) == d2(B, C)); c.choice(5301, 0, [False, True, False, False]); c.num(5301, None, r2(corner(A, B, C)))
+q = [P(0, 0), P(7, 1), P(3, 6)]; c.num(5302, *[r2(corner(q[i], q[i - 1], q[i - 2])) for i in range(3)])
+A, B, C = P(-2, 0), P(4, 2), P(0, 4); c.num(5303, r2(corner(A, B, C)), area(A, B, C), 6 * 4 - area(A, B, C)); h = 2 * R(20) / 8; C = (h / trig(45), h); c.num(5304, C[1], C[0], r2(corner(P(8, 0), P(0, 0), C)))
+q = [P(-2, -1), P(2, 0), P(3, 4), P(-1, 3)]; c.open(5305, 0, [d2(q[i], q[i - 1]) for i in range(4)] == [17] * 4); c.num(5305, None, r2(corner(q[0], q[1], q[3])), area(*q))
+A, B = P(-2, 0), P(7, 0); C = meet(line(A, m=1), line(B, m=-2)); c.num(5306, C[0], r2(corner(C, A, B)), area(A, B, C), area(mid(A, C), mid(B, C), C))
+A, B, C = P(-4, 1), P(4, 5), P(1, 11); c.open(5307, 0, slope(A, B) * slope(B, C) == -1); c.num(5307, None, simplify(dist(B, C) / dist(A, B)), r2(corner(A, B, C)), d2(B, mid(A, C))); c.ok('5307 slopes', r2(acute(slope(A, C)) - acute(slope(A, B))) == 36.87)
+c.choice(5351, 0, [False, False, False, True]); c.num(5352, R(6 * 5, 2) * sin(rad(30))); c.num(5353, sqrt(50) * sqrt(32) / 2); c.num(5354, r2(corner(P(1, 4), P(-2, 0), P(5, 0))))
+
+c.ok('tangent text', [r2(v) for v in (acute(R(1, 12)), acute(-2), acute(R(-3, 4)))] == [4.76, 63.43, 36.87] and gen(3, 4, -8) == (R(-3, 4), 2) and (trig(30), trig(45), trig(60)) == (sqrt(3) / 3, 1, sqrt(3)))
+c.ok('between text', [r2(v) for v in (between(3, 1), acute(3), acute(2) + acute(-1), between(2, -1), corner(P(1, 1), P(5, 3), P(3, 7)), 2 * acute(R(1, 2)))] == [26.57, 71.57, 108.43, 71.57, 45, 53.13] and r2(tan(2 * atan(R(1, 2))), 9) == r2(R(4, 3), 9))
+A, B, C = P(0, 1), P(6, 4), P(2, 7); c.ok('triangle text', [r2(corner(*t), 3) for t in ((A, B, C), (B, A, C), (C, A, B))] == [45, 63.435, 71.565] and area(A, B, C) == 15 and (d2(A, B), d2(A, C)) == (45, 40) and r2(6.7 * 6.3 * .71 / 2) == 14.98)
+A, B, C = P(-2, 0), P(4, 2), P(0, 6); c.ok('KLN text', d2(A, B) == d2(A, C) == 40 and r2(corner(A, B, C)) == 53.13 and r2(corner(B, A, C)) == 63.43 and area(A, B, C) == 16 and mid(B, C) == (2, 4) and d2(A, mid(B, C)) == 32 == d2(B, C))
+
 c.done()
