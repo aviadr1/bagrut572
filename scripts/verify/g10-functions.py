@@ -178,5 +178,43 @@ f, g = x**2 - 2*x - 1, x + 3; c.ok("gap", roots(f - g) == [-1, 4] and (g - f).su
 f, g = x**2 - 4*x + 3, x - 1; c.ok("above", roots(f - g) == [1, 4] and f.subs(x, 2) == -1 and max(roots(sp.expand(f - g - 6))) == (5 + sp.sqrt(33)) / 2 and abs(float((5 + sp.sqrt(33)) / 2) - 5.37) < .005)
 f, g = x**2 - 4*x - 5, x + 1; c.ok("full", vert(f) == (2, -9) and roots(f) == [-1, 5] and roots(f - g) == [-1, 6] and vert(g - f)[0] == R(5, 2) and roots(f - (2*x - 14)) == [3] and f.subs(x, 3) == -8)
 
+# ---------- lesson 3 ----------
+def even(e): return sp.expand(sp.sympify(e).subs(x, -x) - e) == 0
+def odd(e): return sp.expand(sp.sympify(e).subs(x, -x) + e) == 0
+def kind(e): return [even(e), odd(e), not even(e) and not odd(e)]
+def order(*rows): return [all(a < b for a, b in zip(r, r[1:])) for r in rows]
+
+
+c.choice(301, 0, [R(-1)**6 != 1, False, not 0**6 > 0, False])
+a, b_, k_ = R(7, 10)**2, R(7, 10)**4, R(12, 10)**4; c.choice(302, 0, order([a, b_, k_], [b_, a, k_], [k_, b_, a], [b_, k_, a]))
+c.num(303, min(roots(x**4 - 16))); c.choice(303, 1, same(lambda k: len(roots(x**4 - R(k).limit_denominator(100))) == 0, [lt(0), lambda k: k <= 0, gt(0), lambda k: False], -2, 2))
+c.choice(304, 0, sign(x**6 - x**4, [lt(1), between(0, 1), between(-1, 1), lambda t: -1 < t < 0 or 0 < t < 1], -3, 3, -1))
+c.choice(305, 0, [sp.expand(e - (x**4 - 2)) == 0 for e in (-x**4 - 2, x**4 - 2, x**3 - 2, x**4 + 2)])
+v = [R(4, 10)**2, R(4, 10)**4, R(4, 10)**6, R(-4, 10)**8]; c.num("q301", (-3)**4); c.choice("q302", 0, [t == max(v) for t in v])
+r = [(t, t**2) for t in roots(x**8 - x**2)]; c.choice("q303", 0, [r == o for o in ([(0, 0)], [(0, 0), (1, 1)], [(-1, 1), (0, 0), (1, 1)], [(-1, -1), (0, 0), (1, 1)])]); c.num("q304", min(roots(x**2 - 49)))
+f = L(x**5); c.choice(311, 0, [f(-.1) > 0, f(-2) > f(-1), f(-2) == 32, all(up(f)(t) for t in grid(-3, 3) if abs(t) > .5) and f(-.1) < 0 < f(.1)])
+c.num(312, roots(x**3 + 8)[0], roots(2*x**3 + 250)[0], roots((x - 1)**5 - 32)[0]); c.choice(313, 0, [True, L(x**3)(-1) > 0, L(x**3)(.5) == .5, False])
+f, g = x**3, 9*x; c.num(314, len(roots(f - g)), None, abs((f - g).subs(x, -2))); c.choice(314, 1, sign(f - g, [gt(3), lambda t: t < -3 or 0 < t < 3, lambda t: -3 < t < 0 or t > 3, between(-3, 3)], -6, 6))
+h = R(-1, 2); c.choice(315, 0, order([h**3, h**5, h], [h, h**3, h**5], [h**5, h**3, h], [h, h**5, h**3]))
+c.choice("q311", 0, [t < 0 for t in ((-2)**6, (-2)**7, (-7)**2, 0)]); c.num("q312", roots(x**3 + 64)[0]); c.choice("q313", 0, [len(roots(e)) == 1 for e in (x**2 - 5, x**4 + 1, x**6 - 1, x**5 + 7)]); c.choice("q314", 0, [L(x**3)(-.1) < 0 < L(x**3)(.1), False, False, False])
+c.choice(321, 0, [odd(e) for e in (x**2 - 2, (x - 1)**2 - 2, x**3/2 + 1, x**3 - 3*x)]); c.ok("321", even(x**2 - 2) and (x**3 - 3*x).subs(x, 1) == -2)
+for i, e in enumerate((2*x**4 - x**2 + 7, x**5 - 3*x, x**3 - 3*x + 5)): c.choice(322, i, kind(e))
+e = x**2 - 2*x; c.choice(323, 0, [False, False, e.subs(x, 1) == -1 and e.subs(x, -1) == 3, False]); k = sp.symbols("k"); c.num(324, sp.solve(sp.Poly(x**3 + (k + 3)*x**2 - 5*x, x).coeff_monomial(x**2), k)[0])
+c.choice(325, 0, kind(x**2 * x**3)); c.choice(325, 1, kind(x**2 + x**3)); c.num("q321", -7); c.num("q322", -5); c.choice("q323", 0, [even(e) for e in (x**3 + 1, x**2 + x, x**6 - 4, x**5)])
+e = x**3 - 4*x; c.choice("q324", 0, [e.subs(x, 0) == 0, L(e)(-1) < L(e)(0), e.subs(x, 1) == 1, len(roots(e)) == 1])
+c.num(331, 4 + 3, -(-1) + 0)
+w = 2 + 2 * 2**.5; O = wave([(-w, -3), (-2, 3), (2, -3), (w, 3)]); c.ok("332 odd", all(abs(O(t) + O(-t)) < 1e-9 for t in grid(-4.8, 4.8)) and abs(O(4)) < 1e-9 and abs(O(0)) < 1e-9)
+c.choice(332, 0, [False, False, False, O(-2) == 3 and up(O)(-2.1) and down(O)(-1.9)]); c.choice(332, 1, same(pos(O), [between(-4, 0), lt(-4), between(-2, 0), lambda t: False], -4.8, 0))
+c.choice(333, 0, [False, 5 % 2 == 1, False, False])
+f = x**4 - 8*x**2 + 7; d = roots(sp.diff(f, x)); c.num(334, f.subs(x, 2), len(d), max(roots(f))); c.ok("334", d == [-2, 0, 2])
+c.choice(334, 3, [len(roots(f - 7)) != 3, len(roots(f + 10)) == 4, all(len(roots(f - k)) == 4 for k in (-8, 0, 6)) and len(roots(f - 7)) == 3 and len(roots(f + 9)) == 2 and len(roots(f - 8)) == 2, len(roots(f - 7)) == 4])
+f = x**3 - 12*x; c.num(335, 1, sp.solve(8*k - 24 + 16, k)[0], f.subs(x, -2), len(roots(f - 20))); c.ok("335", roots(sp.diff(f, x)) == [-2, 2] and f.subs(x, 2) == -16)
+c.choice("q331", 0, [False, True, False, False]); c.choice("q332", 0, [False, False, False, True]); c.num("q333", 2 + 2 + 1); T = lambda t: t**3 - 9*t; c.choice("q334", 0, same(pos(T), [lambda t: -3 < t < 0 or t > 3, outside(-3, 3), gt(3), between(-3, 3)], -6, 6))
+# texts of lesson 3
+c.ok("half", R(1, 2)**2 == R(1, 4) and R(1, 2)**4 == R(1, 16) and R(1, 2)**6 == R(1, 64) and 2**6 == 64); q3, q13 = R(3, 10), R(13, 10); c.ok("sorted", (-q3)**6 < q3**4 < q3**2 < q13**4)
+c.ok("counts", roots(x**4 - 81) == [-3, 3] and roots(x**4) == [0] and not roots(x**4 + 16)); c.ok("x4<x2", all((t**4 < t**2) == (-1 < t < 0 or 0 < t < 1) for t in grid(-3, 3)))
+c.ok("x3>x", all((t**3 > t + 1e-12) == (-1 < t < 0 or t > 1) for t in grid(-3, 3)) and roots(x**3 + 27) == [-3]); c.ok("kinds", even(x**4 - 3*x**2 + 2) and odd(x**3 - 4*x) and kind(x**3 - 4*x + 1)[2] and (x**2 + x).subs(x, 2) == 6 and (x**2 + x).subs(x, -2) == 2)
+c.ok("param", odd(x**3 - 9*x) and roots(x**3 - 9*x) == [-3, 0, 3])
+
 # ---------- end ----------
 c.done()

@@ -66,5 +66,24 @@ assert 9 - (3 - 7) == 13 and roots(x**2 - x - 6) == [-2, 3]
 f, g = x**2 - 6*x + 5, 5 - x
 assert roots(f) == [1, 5] and V(f) == (3, -4) and roots(f - g) == [0, 5] and V(sp.expand(g - f)) == (R(5, 2), R(25, 4)) and at(g - f, 3) == 6 and at(f, 4) == -3 and 4 * 4 / 2 == 8
 
+# ===== 03-powers-and-parity
+def even(e): return sp.expand(at(e, -x) - e) == 0
+def odd(e): return sp.expand(at(e, -x) + e) == 0
+# --- 01-even-powers
+q = R(1, 5)
+assert q**2 == R('0.04') and q**6 == R('0.000064') and q**2 / q**6 == 625 and roots(x**6 - x**2) == [-1, 0, 1] and roots(x**4 - 625) == [-5, 5] and 2**6 == 64 and 81 > 9
+# --- 02-odd-powers
+assert R(-3, 2)**3 == R('-3.375') and roots(x**3 - 4*x) == [-2, 0, 2] and roots((x + 2)**3 + 1) == [-3]
+assert [len(roots(e)) for e in (x**5 + 40, x**4 + 40, x**4 - 40, x**5 - 40)] == [1, 0, 2, 1]
+v = [R(-2)**3, R(-1, 2)**3, R(-1, 2)**5, R(-1, 2)**4]; assert v == sorted(v) and v[2] == R('-0.03125') and v[3] == R('0.0625')
+# --- 03-parity
+f = x**3 - x; assert at(f, 4) == 60 and at(f, -4) == -60 and even(x**4 + 5*x**2) and odd(2*x**5 + x) and not even(x**5 + x**2) and not odd(x**5 + x**2) and odd(x**3 - 6*x)
+h = x**3 - 6*x + 2; assert at(h, 1) == -3 and at(h, -1) == 7 and at(x**2 - 3*x, 1) == -2 and at(x**2 - 3*x, -1) == 4 and odd(x**3 - 2*x) and even(x**2 - 2)
+for a in range(-3, 4): assert at(x**3 + a*x**2 - 2*x, 1) == a - 1 and at(x**3 + a*x**2 - 2*x, -1) == a + 1
+# --- 04-use-symmetry
+f = wave([(-5, 3), (-3, -1), (0, 3), (3, -1), (5, 3)]); g = [f(i / 100) for i in range(-500, 501)]
+assert all(z(f(t) - f(-t)) for t in np.arange(0, 5, .1)) and sum(a * b < 0 for a, b in zip(g, g[1:])) + sum(z(a) for a in g) == 4
+g = 5*x**3 - 3*x; assert at(g, 1) == 2 and at(g, -1) == -2
+
 # ===== end
 print('g10-functions guided: ok')
