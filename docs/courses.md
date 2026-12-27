@@ -80,3 +80,7 @@ A page must not import `data/exercises` or `data/triage` in a script or in a Rea
 - `/triage/` loads the questions of the chosen course with `data/triage-load.ts`.
 
 A new topic needs nothing special: its files are found by their names.
+
+## Class tests of a grade
+
+`src/data/class-tests/` holds the tests on `/exam/` in grade 10: `index.ts` puts them in the order of the year with the lesson tests before each, `make.ts` has the short ways to write one. The structure is in `docs/grade10-plan.md`. A test is shown when every topic its parts link to is `ready`, so nothing has to be switched on. The simulator is `ExamRunner.tsx`; `ExamSimulator.tsx` (572) and `ClassTests.tsx` (grades) give it their rules and words, and each keeps its own saved exam and scores. Every answer is recomputed in `scripts/verify/g10-class-tests.py`; a new or changed question is checked there too.

@@ -35,7 +35,8 @@ const groupOf = (id: string) => TEST_GROUPS.find((g) => g.tests.some((t) => t.id
 function List({ start, view, print, exams, lessons }: Parameters<Kind['Picker']>[0] & { exams: ClassTest[]; lessons: Props['lessons'] }) {
   const [extra, setExtra] = useState(false), [noClock, setNoClock] = useState(false);
   const [scores, setScores] = useState<Record<string, number>>({}); // read after the first drawing: the server knows no scores
-  useEffect(() => setScores(loadScores(CLASS_RULES)), []);
+  const [live, setLive] = useState(false); // the list is on the page before its script: a button that does nothing yet is disabled
+  useEffect(() => { setScores(loadScores(CLASS_RULES)); setLive(true); }, []);
   return (
     <section aria-label="בחירת מבחן" className="ct">
       <div className="ct-options">
@@ -59,9 +60,9 @@ function List({ start, view, print, exams, lessons }: Parameters<Kind['Picker']>
                     <p>{t.blurb}</p>
                     {scores[t.id] !== undefined && <p className="muted">הציון האחרון: <strong className="num">{scores[t.id]}</strong></p>}
                     <div className="ex-actions">
-                      <button type="button" className="btn btn-primary" onClick={() => start(t.id, extra, noClock)} aria-label={`התחלת ${name}`}>התחלה</button>
-                      <button type="button" className="btn" onClick={() => view(t.id)} aria-label={`צפייה בפתרונות של ${name}`}>פתרונות</button>
-                      <button type="button" className="btn" onClick={() => print({ ...t, title: name })} aria-label={`הדפסת ${name}`}>הדפסה</button>
+                      <button type="button" className="btn btn-primary" disabled={!live} onClick={() => start(t.id, extra, noClock)} aria-label={`התחלת ${name}`}>התחלה</button>
+                      <button type="button" className="btn" disabled={!live} onClick={() => view(t.id)} aria-label={`צפייה בפתרונות של ${name}`}>פתרונות</button>
+                      <button type="button" className="btn" disabled={!live} onClick={() => print({ ...t, title: name })} aria-label={`הדפסת ${name}`}>הדפסה</button>
                     </div>
                   </li>
                 );
