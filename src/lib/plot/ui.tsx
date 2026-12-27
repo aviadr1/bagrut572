@@ -1,4 +1,4 @@
-import { Children, isValidElement, useEffect, useId, useState, type ReactNode } from 'react';
+import { Children, isValidElement, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import RawMath from '../../components/MathText';
 import { EmbedCtx, useEmbed, useShown, type Embed } from './embed';
 import { C, Dot, Handle, Plot, Ring, Seg, Label } from './Plot';
@@ -23,10 +23,19 @@ export function Sim({ name, title, ask, stage, children, embed = {} }: { name: s
   );
 }
 export const Controls = ({ children }: { children: ReactNode }) => <div className="sim-controls">{children}</div>;
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 /** Live readout. Each string is one line of Hebrew + $latex$; falsy lines are dropped. */
 export function Readout({ lines, plain }: { lines: (string | false | null | undefined)[]; /** Not numbered for the `lines` prop. */ plain?: boolean }) {
   const { lines: keep } = useEmbed(); const out = lines.map((l, i) => (l && (plain || !keep || keep.includes(i + 1)) ? <div key={i} className="sim-line"><MathText text={l} /></div> : null)).filter(Boolean);
-  return out.length ? <div className="sim-readout">{out}</div> : null;
+  // While a value changes, a line may wrap or not. The box keeps the largest height so that the slider under it does not move away from the finger.
+  const box = useRef<HTMLDivElement>(null), kept = useRef({ width: 0, lines: 0, height: 0 });
+  useBrowserLayoutEffect(() => {
+    const e = box.current; if (!e) return; const k = kept.current;
+    e.style.minHeight = ''; const width = e.offsetWidth, height = e.offsetHeight, same = k.width === width && k.lines === out.length;
+    kept.current = { width, lines: out.length, height: same ? Math.max(k.height, height) : height };
+    if (kept.current.height > height) e.style.minHeight = `${kept.current.height}px`;
+  });
+  return out.length ? <div className="sim-readout" ref={box}>{out}</div> : null;
 }
 /** Challenge written by the author of a unit, with an optional answer to reveal. */
 function Challenge({ ask, answer }: { ask: string; answer?: string }) {
