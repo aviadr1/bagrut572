@@ -1,8 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import { EXERCISES } from '../../src/data/exercises';
+import { allReplies } from '../../src/components/ideas/answer';
+import * as t from '../../src/components/ideas/g10-roots/topic.story';
+import * as a from '../../src/components/ideas/g10-roots/01-meet-root.story';
+import { checkReplies } from '../ideas-story';
 
 /** Checks of this topic only. The general rules (links, formulas, quizzes) are already tested for every topic. */
 describe('g10-roots', () => {
   it('exercise ids start with the topic id', () =>
     expect(EXERCISES.filter((e) => e.topic === 'g10-roots' && !e.id.startsWith('g10-roots-')).map((e) => e.id)).toEqual([]));
+});
+describe('g10-roots: idea of the topic', () => {
+  it('numbers', () => {
+    expect(t.LENGTHS.map(t.swing)).toEqual([1, 2, 3, 4]); expect(t.swing(2).toFixed(2)).toBe('2.83'); expect(t.swing(3).toFixed(2)).toBe('3.46');
+    expect((2 * Math.PI) / Math.sqrt(9.81)).toBeCloseTo(2.006, 3);
+  });
+  it('replies', () => checkReplies({ swing: allReplies(['two', 'three', 'four'], t.swingReply) }));
+});
+describe('g10-roots/01-meet-root', () => {
+  it('numbers', () => {
+    expect([-7, 8, 9, 10].map(a.inside)).toEqual([16, 1, 0, -1]); expect(a.LEVELS.map(a.gap)).toEqual([0, 0, 0, 2, 4, 6]);
+  });
+  it('replies', () => checkReplies({ side: allReplies(['sixteenth', 'eighth', 'half'], a.sideReply), gate: allReplies(['zero', 'nine', 'never'], a.gateReply), sink: allReplies(['below', 'axis', 'torn'], a.sinkReply) }));
 });
