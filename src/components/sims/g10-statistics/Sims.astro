@@ -1,5 +1,11 @@
 ---
 /** The simulations of this topic, by name. For each one: an import, and a line {name === 'X' && <X client:visible />}. */
+import CutAxis from './CutAxis';
+import DataLine from './DataLine';
+import GroupWidth from './GroupWidth';
 interface Props { name: string }
 const { name } = Astro.props;
 ---
+{name === 'CutAxis' && <CutAxis client:visible />}
+{name === 'DataLine' && <DataLine client:visible />}
+{name === 'GroupWidth' && <GroupWidth client:visible />}

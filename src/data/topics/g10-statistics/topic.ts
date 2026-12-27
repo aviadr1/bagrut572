@@ -5,6 +5,8 @@ const topic: Topic = {
   title: 'סטטיסטיקה',
   blurb: 'טבלאות וגרפים, ממוצע, חציון, שכיח וסטיית תקן.',
   ready: false,
-  lessons: [],
+  lessons: [
+    'g10-statistics/01-data',
+  ],
 };
 export default topic;
