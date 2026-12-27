@@ -23,7 +23,7 @@ export default guided({
       widget: {
         label: 'משולש ABC, ונקודה H שנעה על הצלע AB ומחוברת ל־C', x: [-1, 11], y: [-1.4, 6.2], aspect: 0.63, axes: false, grid: false,
         params: [{ id: 't', label: '$t$', min: 0, max: 1, step: 0.05, init: 0.6 }],
-        drag: [{ name: 'H', label: 'H', x: ({ t }) => 10 * t, y: 0 }],
+        drag: [{ name: 'H', label: 'H', x: ({ t }) => 10 * t, y: 0, set: (x) => ({ t: x / 10 }) }],
         draw: ({ t }) => tri(t),
         read: ({ t }) => [r`$CH\approx${Math.round(100 * Math.hypot(10 * t - 3, 5.19615)) / 100}$, $\quad@CH\cdot@AB=${Math.round(100 * t - 30) + 0}$`],
       },

@@ -31,7 +31,7 @@ export default guided({
       widget: {
         ...frame, label: 'מלבן ABCD עם האלכסון BD ועם קטע AE. הנקודה E נעה על הצלע DC',
         params: [{ id: 'k', label: '$k$', min: 0, max: 1, step: 0.05, init: 0.7 }],
-        drag: [{ name: 'E', label: 'E', x: ({ k }) => 4 * k, y: 2 }],
+        drag: [{ name: 'E', label: 'E', x: ({ k }) => 4 * k, y: 2, set: (x) => ({ k: x / 4 }) }],
         draw: ({ k }) => rect(k),
         read: ({ k }) => [r`$@AE\cdot@BD=${Math.round((4 - 16 * k) * 100) / 100 + 0}$`],
       },

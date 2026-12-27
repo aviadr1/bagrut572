@@ -131,7 +131,7 @@ export const onBase = (a: number, h: number): Scene => {
 /** Rhombus with a given sum of diagonals. */
 export const rhombus = (sum: number): Scene => ({
   title: 'מעוין שסכום אלכסוניו קבוע', ask: `סכום האלכסונים הוא $${sum}$. שנו את האלכסון המאוזן ועקבו אחרי השטח.`, v: 'x', min: 0, max: sum, step: 0.5, init: 3, what: 'האלכסון $x$', q: 'השטח', Q: 'S', f: (x) => (x * (sum - x)) / 2, rule: `\\frac{x(${sum}-x)}2`,
-  frame: { ...box('מעוין ואלכסוניו', [-0.56 * sum, 0.56 * sum], [-0.53 * sum, 0.53 * sum]) }, drag: [{ name: 'קצה האלכסון', x: (s) => s.x! / 2, y: 0, color: 'c' }],
+  frame: { ...box('מעוין ואלכסוניו', [-0.56 * sum, 0.56 * sum], [-0.53 * sum, 0.53 * sum]) }, drag: [{ name: 'קצה האלכסון', x: (s) => s.x! / 2, y: 0, set: (x) => ({ x: 2 * Math.abs(x) }), color: 'c' }],
   draw: (x) => [{ m: 'poly', pts: [[-x / 2, 0], [0, (sum - x) / 2], [x / 2, 0], [0, (x - sum) / 2]], color: 'a', close: true, fill: true }, { m: 'seg', a: [-x / 2, 0], b: [x / 2, 0], color: 'c' }, { m: 'seg', a: [0, (x - sum) / 2], b: [0, (sum - x) / 2], color: 'b' }],
   read: (x) => `האלכסונים: $${n2(x)}$ ו־$${n2(sum - x)}$`,
 });

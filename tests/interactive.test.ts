@@ -1,7 +1,8 @@
 import { existsSync } from 'node:fs';
 import katex from 'katex';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Figure, Guided, Mark, Option, SmallQuestion, State, Step } from '../src/data/interactive/types';
+import { SCENES, asWidget } from '../src/data/topics/g10-extremum/scenes';
+import type { Figure, Guided, Mark, Option, SmallQuestion, State, Step, Widget } from '../src/data/interactive/types';
 import { checkAnswer } from '../src/lib/answers';
 import { GUIDED_IDS, hasGuided, loadGuided } from '../src/lib/interactive';
 import { dragPoint, dragTo, fillBlanks, firstMisplaced, initial, judgeInput, shuffled, snapTo } from '../src/lib/interactive-logic';
@@ -25,6 +26,12 @@ function textProblems(t: string): string[] {
 }
 const marksOk = (list: Mark[]) => list.length > 0 && list.every((k) => Object.entries(k).every(([key, v]) =>
   typeof v === 'number' ? Number.isFinite(v) : Array.isArray(v) && key !== 'label' ? (v as unknown[]).flat().every((n) => Number.isFinite(n)) : true));
+
+/** Points that look draggable but change nothing wherever they are dragged. */
+const deadPoints = (w: Widget): string[] => (w.drag ?? []).filter((d) => {
+  const s = initial(w.params), [[x0, x1], [y0, y1]] = [w.x, w.y ?? [-10, 10]];
+  return ![0, 0.3, 0.7, 1].some((u) => [0, 0.3, 0.7, 1].some((v) => JSON.stringify(dragTo(d, w.params, s, x0 + u * (x1 - x0), y0 + v * (y1 - y0))) !== JSON.stringify(s)));
+}).map((d) => d.name);
 
 function problems(id: string, g: Guided): string[] {
   const out: string[] = [];
@@ -110,6 +117,7 @@ function problems(id: string, g: Guided): string[] {
           w.params.forEach((p) => p.show && text(at, `$${p.show(st[p.id], st)}$`));
           w.drag?.forEach((d) => { if (!dragPoint(d, st).every(Number.isFinite)) say(at, `handle ${d.name} has no place`); });
         }
+        deadPoints(w).forEach((n) => say(at, `dragging ${n} changes nothing`));
         if (!s.near.length) say(at, 'no reactions to near misses');
         s.near.forEach((n) => text(`${at} reaction`, n.say));
         break;
@@ -147,6 +155,12 @@ describe('player rules', () => {
     expect(dragTo({ name: 'z', r: 'r', deg: 't' }, [r, t], { r: 1, t: 0 }, 0, -2)).toEqual({ r: 2, t: 270 });
     expect(dragTo({ name: 'p', x: 'r', y: 7 }, [r], { r: 1 }, 2.6, 0)).toEqual({ r: 2.5 });
   });
+  it('drags a point whose place is computed from the parameter', () => {
+    const x = { id: 'x', label: 'x', min: 0, max: 20, step: 0.5, init: 3 }, d = { name: 'half', x: (s: State) => s.x / 2, set: (px: number) => ({ x: 2 * Math.abs(px) }) };
+    expect(dragTo(d, [x], { x: 3 }, 4, 1)).toEqual({ x: 8 });
+    expect(dragPoint(d, { x: 8 })).toEqual([4, 0]);
+  });
+  it.each(Object.entries(SCENES))('every point of the extremum scene %s can be dragged', (_, scene) => expect(deadPoints(asWidget(scene))).toEqual([]));
   it('fills blanks in order', () => {
     expect(fillBlanks('$[[1]]+[[2]]$', ['x'], 1)).toContain('\\color{green}x');
     expect(checkAnswer('1/2', { kind: 'number', value: 0.5, display: '' }).status).toBe('correct');

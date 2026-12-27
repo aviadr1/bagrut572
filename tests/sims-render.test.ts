@@ -9,6 +9,7 @@ const html = (n: string, props = {}) => renderToString(createElement(find(n), pr
 const clean = (h: string) => { for (const bad of ['NaN', 'undefined', 'Infinity', 'katex-error']) expect(h).not.toContain(bad); expect(h.replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, '')).not.toMatch(/\*\*|\$/); };
 describe('every simulation', () => {
   it('is in the gallery registry', () => expect(SIMS.map((s) => s.name).sort()).toEqual(Object.keys(mods).map((k) => k.split('/').pop()!.replace('.tsx', '')).sort()));
+  it('has a name of its own: the gallery and its links find a simulation by name', () => expect(SIMS.map((s) => s.name).filter((n, i, all) => all.indexOf(n) !== i)).toEqual([]));
   for (const { name } of SIMS) {
     it(`${name} renders on the server without props`, () => { const h = html(name); clean(h); expect(h).toContain('type="'); });
     it(`${name} can be narrowed to a picture and one challenge`, () => {

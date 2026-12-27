@@ -8,11 +8,11 @@ const TARGETS = [{ a: [-2, -3], b: [2, 5], m: 2, k: 1 }, { a: [-4, 4], b: [4, 0]
 const mx = (m: number) => (m === 0 ? '' : m === 1 ? 'x' : m === -1 ? '-x' : `${fmt(m)}x`);
 export const lineTex = (m: number, b: number) => (m === 0 ? fmt(b) : `${mx(m)}${sgn(b)}`);
 /** y = mx + b: one handle sets the height at x = 0, the other the climb of one step to the right. */
-export default function LineLab({ initialM = 1, initialB = 0, ...embed }: { initialM?: number; initialB?: number } & Embed) {
+export default function SlopeLab({ initialM = 1, initialB = 0, ...embed }: { initialM?: number; initialB?: number } & Embed) {
   const [m, setM] = useState(initialM); const [b, setB] = useState(initialB); const [ti, setTi] = useState(0); const f = (x: number) => m * x + b; const T = TARGETS[ti]!; const zero = m === 0 ? null : -b / m;
   const slope = (v: number) => setM(clamp(snap(v, 0.5), -4, 4)); const lift = (v: number) => setB(clamp(snap(v, 0.5), -5, 5));
   return (
-    <Sim embed={embed} name="LineLab" title="ישר לפי שיפוע וגובה התחלתי" ask="הביאו את הישר כך שיעבור בשתי הנקודות הריקות."
+    <Sim embed={embed} name="SlopeLab" title="ישר לפי שיפוע וגובה התחלתי" ask="הביאו את הישר כך שיעבור בשתי הנקודות הריקות."
       stage={
         <Plot x={[-6, 6]} label={`הישר y=${lineTex(m, b)}`}>
           <Fn f={f} stroke={C.a} width={3} />

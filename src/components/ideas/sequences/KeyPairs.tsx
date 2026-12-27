@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { C, Plot } from '../../../lib/plot/Plot';
-import { Btn, Controls, Row, Sim, Slider } from '../../../lib/plot/ui';
+import { Controls, Row, Sim, Slider } from '../../../lib/plot/ui';
 import { fmt } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { Bars } from './bars';
-import { playTones } from './tone';
+import { PlayTones } from './play-tones';
 import { join, passed } from './talk';
 import { key, LAST_START, pairReply, STARTS, type PairGuess } from './01-basics.story';
 
@@ -22,7 +22,7 @@ export default function KeyPairs() {
         </Plot></>}>
       <Controls>
         <Slider label="הקליד הראשון בזוג" value={k} min={1} max={LAST_START} onChange={move} />
-        <Row><Btn primary onClick={() => playTones([key(k), key(m)])}>השמיעו את הזוג</Btn></Row>
+        <Row><PlayTones hz={[key(k), key(m)]}>השמיעו את הזוג</PlayTones></Row>
       </Controls>
       <Live items={[{ text: `הפרש $${fmt(key(m) - key(k), 0)}$` }, { text: `יחס $${fmt(key(m) / key(k), 3)}$`, tone: C.b, strong: true }]} />
       <Reply {...pairReply(guess, seen.includes(LAST_START))} />

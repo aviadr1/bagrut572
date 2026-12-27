@@ -28,7 +28,7 @@ export interface Frame {
 export interface Figure extends Frame { draw: Mark[] }
 export interface Param { id: string; label: Text; min: number; max: number; step: number; init: number; /** LaTeX of the value */ show?: (v: number, s: State) => string; /** false = only the handle changes it */ slider?: boolean }
 /** A draggable point: Cartesian (x, y) or polar (r, deg) around `around`. A string is a param id, a number or function is fixed. */
-export interface Drag { name: string; label?: string; color?: Color; x?: string | number | ((s: State) => number); y?: string | number | ((s: State) => number); r?: string | number; deg?: string | number; around?: XY }
+export interface Drag { name: string; label?: string; color?: Color; x?: string | number | ((s: State) => number); y?: string | number | ((s: State) => number); r?: string | number; deg?: string | number; around?: XY; /** The parameters for a point dragged to (x, y), when its place is not a parameter itself. */ set?: (x: number, y: number) => State }
 export interface Widget extends Frame { params: Param[]; drag?: Drag[]; draw: (s: State) => Mark[]; /** Live lines under the picture. Do not give the goal away. */ read?: (s: State) => Text[] }
 
 /* ---------- reactions ---------- */

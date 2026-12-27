@@ -49,7 +49,7 @@ describe('GraphMover', () => {
 
 describe('challenges of the other simulations', () => {
   const KEY: [string, object, object][] = [
-    ['LineLab', {}, { initialM: 2, initialB: 1 }], ['ParabolaLab', { tasks: [1] }, { initialC: 6 }], ['ParabolaLab', { tasks: [2] }, { initialB: -2, initialC: -3 }], ['ParabolaLab', { tasks: [3] }, { initialA: -1 }],
+    ['SlopeLab', {}, { initialM: 2, initialB: 1 }], ['ParabolaLab', { tasks: [1] }, { initialC: 6 }], ['ParabolaLab', { tasks: [2] }, { initialB: -2, initialC: -3 }], ['ParabolaLab', { tasks: [3] }, { initialA: -1 }],
     ['GapLab', { tasks: [1] }, { initialX: 4 }], ['GapLab', { tasks: [2] }, { initialX: 1.5 }], ['GapLab', { tasks: [3] }, { initialX: 5 }], ['PowerLab', { tasks: [1] }, { initialX: 0.5 }], ['PowerLab', { tasks: [2] }, { initialX: -1 }],
   ];
   it.each(KEY)('%s %j', (n, start, sol) => { expect(solved(n, start)).toBe(false); expect(solved(n, { ...start, ...sol })).toBe(true); });

@@ -26,6 +26,12 @@
 .sim-halo { opacity: .18; transition: opacity .15s; }
 .sim-handle:hover .sim-halo { opacity: .32; }
 .sim-handle:focus-visible .sim-halo { opacity: .55; }
+/* "This point can be dragged": three rings spread from it, and a dashed ring stays until the student moves a point. Only when the script is ready, so a point that calls really answers. */
+.sim-cue { fill: none; stroke-width: 2; stroke-dasharray: 3 4; opacity: .8; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: sim-cue 1.5s ease-out 3; }
+@keyframes sim-cue { from { transform: scale(.7); opacity: .95; } 80%, to { transform: scale(1.75); opacity: 0; } }
+.sim[data-sim]:not([data-ready]) .sim-cue, svg[data-used] .sim-cue { display: none; }
+@media (prefers-reduced-motion: reduce) { .sim-cue { animation: none; } }
+@media print { .sim-cue { display: none; } }
 .sim-dial { width: min(100%, 230px); margin-inline: auto; }
 .sim .sim-panel .sim-controls { display: grid; gap: .6rem; margin: 0; padding: 0; border: 0; min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .sim .sim-readout { margin: 0; min-width: 0; background: var(--surface); border-radius: var(--radius); padding: .6rem .85rem; overflow: hidden; }

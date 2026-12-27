@@ -39,6 +39,7 @@ export function dragPoint(d: Drag, s: State): [number, number] {
 }
 export function dragTo(d: Drag, params: Param[], s: State, x: number, y: number): State {
   const out = { ...s };
+  if (d.set) { for (const [id, v] of Object.entries(d.set(x, y))) out[id] = snapTo(params.find((q) => q.id === id)!, v); return out; }
   const put = (key: Drag['x'], v: number) => { const p = typeof key === 'string' && params.find((q) => q.id === key); if (p) out[p.id] = snapTo(p, v); };
   if (d.r === undefined) { put(d.x, x); put(d.y, y); return out; }
   const [cx, cy] = d.around ?? [0, 0];

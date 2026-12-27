@@ -4,7 +4,7 @@ import { Btn, Controls, Row, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, eq, fmt, p, snap } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { Bars } from './bars';
-import { playTones } from './tone';
+import { PlayTones } from './play-tones';
 import { isOctave, LOW, stepReply, type StepGuess } from './01-basics.story';
 
 /** Moment 2: twelve equal multiplications that make a doubling. */
@@ -23,7 +23,7 @@ export default function TwelveKeys() {
       <Controls>
         <Slider label="המנה $q$" value={q} min={1.03} max={1.09} step={0.0005} show={fmt(q, 4)} onChange={set} />
         <Row label="כיוון עדין">{[-0.002, -0.0005, 0.0005, 0.002].map((d) => <Btn key={d} onClick={() => set(q + d)}>{`$${d > 0 ? '+' : '-'}${Math.abs(d)}$`}</Btn>)}</Row>
-        <Row><Btn primary onClick={() => playTones([keys[0]!, keys[12]!])}>השמיעו את הראשון והאחרון</Btn></Row>
+        <Row><PlayTones hz={[keys[0]!, keys[12]!]}>השמיעו את הראשון והאחרון</PlayTones></Row>
       </Controls>
       <Live items={[{ text: `כל צעד: $+${fmt((q - 1) * 100)}\\%$` }, { text: `$q^{12}${eq(q ** 12)}$`, tone: col, strong: true }]} />
       <Reply {...stepReply(guess, found)} />

@@ -4,7 +4,7 @@ import { Btn, Controls, Row, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, fmt, p } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { Bars } from './bars';
-import { playTones } from './tone';
+import { PlayTones } from './play-tones';
 import { earReply, HIGH, isMiddle, LOW, type EarGuess } from './01-basics.story';
 
 /** Moment 1: the middle of the ear is where both multiplications are equal. */
@@ -23,7 +23,7 @@ export default function EarMiddle() {
       <Controls>
         <Slider label="הצליל האמצעי" value={f} min={480} max={840} onChange={move} />
         <Row label="כיוון עדין">{[-5, -1, 1, 5].map((d) => <Btn key={d} onClick={() => move(f + d)}>{`$${d > 0 ? '+' : '-'}${Math.abs(d)}$`}</Btn>)}</Row>
-        <Row><Btn primary onClick={() => playTones([LOW, f, HIGH])}>השמיעו את השלושה</Btn></Row>
+        <Row><PlayTones hz={[LOW, f, HIGH]}>השמיעו את השלושה</PlayTones></Row>
       </Controls>
       <Live items={[{ text: `הפרשים: $${f - LOW}$ ואז $${HIGH - f}$` }, { text: `יחסים: $${fmt(up, 3)}$ ואז $${fmt(on, 3)}$`, tone: C.b, strong: true }]} />
       <Reply {...earReply(guess, found)} />

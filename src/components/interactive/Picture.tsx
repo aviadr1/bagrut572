@@ -46,7 +46,8 @@ export function WidgetView({ w, s, set, locked }: { w: Widget; s: State; set: (s
   const step = (d: Drag, dx: number, dy: number) => {
     const out = { ...s };
     const add = (key: unknown, k: number) => { const q = w.params.find((v) => v.id === key); if (q && k) out[q.id] = snapTo(q, s[q.id] + k * q.step); };
-    if (d.r === undefined) { add(d.x, dx); add(d.y, dy); } else { add(d.deg, dx); add(d.r, dy); }
+    if (d.set) Object.keys(d.set(...dragPoint(d, s))).forEach((id) => add(id, dx || dy));
+    else if (d.r === undefined) { add(d.x, dx); add(d.y, dy); } else { add(d.deg, dx); add(d.r, dy); }
     move(out);
   };
   const show = (q: Param) => q.show?.(s[q.id], s) ?? num(s[q.id]);

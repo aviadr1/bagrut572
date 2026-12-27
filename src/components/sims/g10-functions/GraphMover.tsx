@@ -15,7 +15,8 @@ export default function GraphMover({ initial = 'cubic', initialT, initialGoal = 
   const y0 = t.a * G.anchor[1] + t.k; const at = p(t.h + s * G.anchor[0], t.abs === 'out' ? Math.abs(y0) : y0); const ext = extrema(b, t); const z = zeros(b, t); const form = explicit(b, t);
   const list = (v: number[]) => v.map((n) => fmt(n)).join(',\\;');
   return (
-    <Sim embed={embed} name="GraphMover" title="מזיזים, משקפים ומותחים גרף" ask="הגרף האפור הוא $f$. הביאו את הגרף הצבעוני אל הקו המנוקד."
+    // Without a shift there is nothing the point could do, so it is not offered.
+    <Sim embed={has('h') || has('k') ? embed : { ...embed, move: [] }} name="GraphMover" title="מזיזים, משקפים ומותחים גרף" ask="הגרף האפור הוא $f$. הביאו את הגרף הצבעוני אל הקו המנוקד."
       stage={
         <Plot x={[-7, 7]} label={`הגרף של f והגרף אחרי השינוי: ${words(t).replace(/\$/g, '')}`}>
           <Fn f={G.f} stroke={C.muted} width={2} opacity={0.75} />

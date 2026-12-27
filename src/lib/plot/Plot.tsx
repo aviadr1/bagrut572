@@ -51,7 +51,9 @@ export function Plot({ x, y, aspect = 1, xName = 'x', yName = 'y', label, axes =
   const lowLabels = ay > h - 18; const leftLabels = ax < 26;
   return (
     <div ref={ref} className={`sim-plot ${className}`} dir="ltr">
-      <svg ref={svg} viewBox={`0 0 ${w} ${h}`} width="100%" role="group" aria-label={label} style={{ aspectRatio: `${w} / ${h}` }}>
+      <svg ref={svg} viewBox={`0 0 ${w} ${h}`} width="100%" role="group" aria-label={label} style={{ aspectRatio: `${w} / ${h}` }}
+        // A press beside the points shows once more what can be dragged.
+        onClick={(e) => { if (!(e.target as Element).closest('.sim-handle')) showCues(e.currentTarget); }}>
         {grid && <g stroke={C.grid} strokeWidth="1" aria-hidden="true">
           {tx.map((i) => <line key={`x${i}`} x1={px(X(i * sx))} x2={px(X(i * sx))} y1="0" y2={h} />)}
           {ty.map((i) => <line key={`y${i}`} y1={px(Y(i * sy))} y2={px(Y(i * sy))} x1="0" x2={w} />)}
@@ -177,6 +179,16 @@ export interface HandleProps {
   onArrow?: (dx: number, dy: number) => void; onStart?: () => void; onEnd?: () => void; label?: string; ldx?: number; ldy?: number; square?: boolean;
   /** Id for the `move` prop when it differs from `name`. */ k?: string;
 }
+/** The rings around the points stop once the student has moved one of them. The attribute is not React's, so a render does not bring them back. */
+const used = (el: SVGGElement | null) => el?.ownerSVGElement?.setAttribute('data-used', '');
+const showCues = (svg: SVGSVGElement) => { svg.removeAttribute('data-used'); svg.querySelectorAll('.sim-cue').forEach((c) => c.getAnimations().forEach((a) => { a.cancel(); a.play(); })); };
+/** Two points can be closer to each other than a finger is wide, and then the upper one hides the lower. The point nearest to the press takes it. */
+function nearest(g: SVGGElement, x: number, y: number): SVGGElement {
+  const far = (el: SVGGElement) => { const b = el.firstElementChild!.getBoundingClientRect(); return Math.hypot(b.left + b.width / 2 - x, b.top + b.height / 2 - y); };
+  let best = g, d = far(g) - 1; // when they are in the same place, the upper one
+  g.ownerSVGElement!.querySelectorAll<SVGGElement>('.sim-handle').forEach((el) => { const v = far(el); if (v < d) { best = el; d = v; } });
+  return best;
+}
 /** Draggable point: mouse, touch (without trapping page scroll elsewhere) and arrow keys. */
 export function Handle({ at, onMove, name, valueText, color = C.a, step = 0.5, r = 8, onArrow, onStart, onEnd, label, ldx = 13, ldy = -12, square, k: kid }: HandleProps) {
   const { move } = useEmbed(); const locked = !!move && !move.includes(kid ?? name);
@@ -189,14 +201,17 @@ export function Handle({ at, onMove, name, valueText, color = C.a, step = 0.5, r
   const end = () => { if (off.current) { off.current = null; onEnd?.(); } };
   return (
     <g ref={g} className="sim-handle" tabIndex={0} role="slider" aria-label={name} aria-valuenow={Math.round(at.x * 100) / 100} aria-valuetext={valueText ?? `${Math.round(at.x * 100) / 100}, ${Math.round(at.y * 100) / 100}`} data-handle={name}
-      onPointerDown={(e) => { if (e.button) return; const q = loc(e); off.current = { x: X - q.x, y: Y - q.y }; g.current!.setPointerCapture(e.pointerId); g.current!.focus({ preventScroll: true }); onStart?.(); }}
-      onPointerMove={(e) => { if (!off.current) return; const q = loc(e); onMove(c.inv(clamp(q.x + off.current.x, 0, c.w), clamp(q.y + off.current.y, 0, c.h))); }}
+      onPointerDown={(e) => { if (e.button) return;
+        const near = nearest(g.current!, e.clientX, e.clientY); if (near !== g.current) { near.dispatchEvent(new PointerEvent('pointerdown', e.nativeEvent)); return; }
+        const q = loc(e); off.current = { x: X - q.x, y: Y - q.y }; g.current!.setPointerCapture(e.pointerId); g.current!.focus({ preventScroll: true }); onStart?.(); }}
+      onPointerMove={(e) => { if (!off.current) return; used(g.current); const q = loc(e); onMove(c.inv(clamp(q.x + off.current.x, 0, c.w), clamp(q.y + off.current.y, 0, c.h))); }}
       onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}
       onKeyDown={(e) => {
-        const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!d) return; e.preventDefault(); const k = e.shiftKey ? 5 : 1;
+        const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!d) return; e.preventDefault(); used(g.current); const k = e.shiftKey ? 5 : 1;
         if (onArrow) onArrow(d[0] * k, d[1] * k); else onMove(p(at.x + d[0] * k * step, at.y + d[1] * k * step));
       }}>
       <circle cx={px(X)} cy={px(Y)} r="22" fill="transparent" />
+      <circle className="sim-cue" cx={px(X)} cy={px(Y)} r={r + 6} stroke={color} aria-hidden="true" />
       <circle className="sim-halo" cx={px(X)} cy={px(Y)} r={r + 6} fill={color} />
       {square ? <rect x={px(X - r)} y={px(Y - r)} width={2 * r} height={2 * r} rx="3" fill={color} stroke={C.bg} strokeWidth="2.5" /> : <circle cx={px(X)} cy={px(Y)} r={r} fill={color} stroke={C.bg} strokeWidth="2.5" />}
       {label && <Label at={c.inv(X, Y)} text={label} dx={ldx} dy={ldy} fill={color} size={18} />}

@@ -1,3 +1,5 @@
+/** Milliseconds the tones take. */
+export const toneTime = (hz: number[]) => hz.length * 600 + 50;
 /** Plays short pure tones one after another. Does nothing where sound is not available; the pages never depend on it. */
 let ctx: AudioContext | undefined;
 export function playTones(hz: number[]): void {

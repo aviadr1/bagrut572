@@ -42,7 +42,7 @@ export default guided({
       widget: {
         ...base, label: 'קטע AB עם 12 יחידות ונקודה P שאפשר לגרור לאורכו', y: [-0.2, 1.9], aspect: 0.3,
         params: [{ id: 'k', label: r`$AP$ ביחידות`, min: 0, max: 12, step: 1, init: 6 }],
-        drag: [{ name: 'P', label: 'P', x: ({ k }) => on(k / 12)[0], y: 0.9 }],
+        drag: [{ name: 'P', label: 'P', x: ({ k }) => on(k / 12)[0], y: 0.9, set: (x) => ({ k: 2 * (x - A[0]) }) }],
         draw: ({ k }) => line(k / 12),
         read: ({ k }) => [r`$AP=${k}$ יחידות, $\quad PB=${12 - k}$ יחידות`],
       },
