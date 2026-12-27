@@ -14,10 +14,13 @@ import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
+import Plot from '~/components/figures/Plot.astro';
 
 ## חוט ושני נעצים
 
 נועצים שני נעצים בנקודות $(-4,0)$ ו־$(4,0)$, וקושרים אליהם את קצותיו של חוט באורך $10$. מותחים את החוט בעזרת עיפרון ומציירים. בכל רגע החוט מחולק לשני קטעים, מהעיפרון לכל נעץ. הקטעים משתנים, אבל **הסכום שלהם נשאר $10$**. העקומה שמתקבלת היא אליפסה.
+
+<Plot x={[-6.5,6.5]} y={[-4.2,4.2]} curves={[{x:t=>5*Math.cos(t),y:t=>3*Math.sin(t),t:[0,2*Math.PI]}]} segments={[{from:[-4,0],to:[3,2.4],color:2,label:'7.4',labelAt:[-0.9,1.6]},{from:[4,0],to:[3,2.4],color:2,label:'2.6',labelAt:[4.1,1.15]},{from:[-4,0],to:[0,-3],color:3,dash:true,label:'5',labelAt:[-2.4,-2]},{from:[4,0],to:[0,-3],color:3,dash:true,label:'5',labelAt:[2.4,-2]}]} dots={[{at:[-4,0],dy:20},{at:[4,0],dy:20},{at:[3,2.4]},{at:[0,-3]}]} alt="אליפסה, שני נעצים ושני מצבים של החוט" caption="אותו חוט בשני מצבים: 7.4 ועוד 2.6, או 5 ועוד 5. תמיד 10." />
 
 <Definition title="אליפסה">
 אוסף הנקודות $P$ שסכום מרחקיהן משתי נקודות קבועות, המוקדים $F_1$ ו־$F_2$, הוא קבוע.
