@@ -1,0 +1,21 @@
+---
+/** Boston, 1721. Then 100 people of each group, drawn in front of the same town. */
+import SceneBox from '../scene/SceneBox.astro';
+interface Props { step: 'scene' | 'counts' | 'hundred'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'עיירת נמל. שורת בתים על החוף, ובמים אונייה עם מפרשים',
+  counts: 'אותה עיירה. מעל הבתים שני מספרים: 844 מתים מבין מי שנדבקו, ו־6 מתים מבין מי שקיבלו הרכבה',
+  hundred: 'שני ריבועים של מאה נקודות. מתוך מאה שנדבקו 15 מסומנות, ומתוך מאה שקיבלו הרכבה 2 מסומנות',
+}[step];
+const homes = [[196, 34, 40], [236, 30, 52], [268, 36, 44], [306, 28, 58], [336, 40, 42]] as [number, number, number][];
+const groups = [[240, 15, 'נדבקו'], [40, 2, 'קיבלו הרכבה']] as [number, number, string][];
+---
+<SceneBox box={step === 'scene' ? '0 34 400 144' : step === 'counts' ? '0 0 400 178' : '0 14 400 178'} alt={alt} caption={caption}>
+  {step !== 'hundred' && <g><path class="sea" d="M0 140H186L200 152V178H0Z" /><path class="grass" d="M186 140H400V178H200V152Z" />
+    {homes.map(([x, w, h], i) => <g><rect class="s2" x={x} y={140 - h} width={w} height={h} /><path class={i % 2 ? 'c2' : 'c5'} d={`M${x - 3} ${140 - h}L${x + w / 2} ${122 - h}L${x + w + 3} ${140 - h}Z`} /><rect class="pg" x={x + w / 2 - 4} y={150 - h} width="8" height="10" /></g>)}
+    <path class="wood" d="M48 134H136L124 154H60Z" /><path class="ln" style="stroke-width:2.5" d="M74 134V66M108 134V56" /><path class="pg" d="M58 74H92Q86 94 92 116H58Q64 94 58 74ZM92 64H128Q122 90 128 118H92Q98 90 92 64Z" /></g>}
+  {step === 'counts' && <g><text x="290" y="22" class="he t2">נדבקו: מתו 844</text><text x="96" y="22" class="he t1">קיבלו הרכבה: מתו 6</text></g>}
+  {step === 'hundred' && groups.map(([x, n, t], g) => <g>{Array.from({ length: 100 }, (_, i) => <circle class={i < n ? 'c2' : 's2'} cx={x + 13 * (i % 10)} cy={48 + 13 * Math.floor(i / 10)} r="5" />)}<text x={x + 58} y="32" class="he">{t}</text><text x={x + 58} y="186" class="he t2">{`${n} מתוך 100`}</text></g>)}
+</SceneBox>
+<style>.sea { fill: color-mix(in srgb, var(--accent-3) 35%, var(--bg)); stroke: var(--accent-3); stroke-width: 1.5; }</style>
