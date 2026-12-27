@@ -1,0 +1,29 @@
+---
+/** A box with three chocolate sweets and two mustard ones. The tree uses the same box: what is left in it after the first sweet. */
+import SceneBox from '../scene/SceneBox.astro';
+import Person from '../scene/Person.astro';
+interface Props { step: 'scene' | 'many' | 'inside' | 'left' | 'tree'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'חבר מגיש קופסה פתוחה עם חמש סוכריות עטופות שנראות אותו דבר',
+  many: 'עשרים קופסאות סוכריות מסודרות על השולחן',
+  inside: 'אותה קופסה. שלוש סוכריות במילוי שוקולד ושתיים במילוי חרדל',
+  left: 'שתי קופסאות. אחרי שאכלנו שוקולד נשארו שתיים שוקולד ושתיים חרדל. אחרי שאכלנו חרדל נשארו שלוש שוקולד ואחת חרדל',
+  tree: 'עץ. מהקופסה המלאה: שוקולד 3/5 או חרדל 2/5. אחרי שוקולד: שוקולד 2/4 או חרדל 2/4. אחרי חרדל: שוקולד 3/4 או חרדל 1/4. בקצוות 6, 6, 6 ו־2 אנשים מתוך 20',
+}[step];
+/* k: c chocolate, m mustard, w wrapped */
+const row = (s: string, cx: number, y: number, d: number) => [...s].map((k, i) => ({ k: { c: 'choc', m: 'must', w: 'c4' }[k]!, x: cx + (i - (s.length - 1) / 2) * d, y }));
+const boxes = { scene: [['wwwww', 160, 70, 1]], many: [], inside: [['cccmm', 200, 70, 1]], left: [['cmcm', 298, 72, 0.8], ['cccm', 102, 72, 0.8]], tree: [['cccmm', 200, 34, 0.62], ['ccmm', 300, 124, 0.62], ['cccm', 100, 124, 0.62]] }[step] as [string, number, number, number][];
+const ends = [[345, 'c', 6], [255, 'm', 6], [145, 'c', 6], [55, 'm', 2]] as [number, string, number][];
+const frame = { scene: '0 14 400 136', many: '0 10 400 190', inside: '0 24 400 118', left: '0 6 400 130', tree: '0 6 400 254' }[step];
+---
+<SceneBox box={frame} alt={alt} caption={caption}>
+  {step === 'tree' && <g><path class="l1" d="M222 54L286 102M306 142L340 188" /><path class="ln" d="M178 54L114 102M294 142L260 188M106 142L140 188M94 142L60 188" />
+    <text x="276" y="76" class="t1">3/5</text><text x="124" y="76">2/5</text><text x="342" y="166" class="t1">2/4</text><text x="256" y="166">2/4</text><text x="144" y="166">3/4</text><text x="56" y="166">1/4</text></g>}
+  {boxes.map(([s, cx, y, k]) => { const w = s.length * 44 * k + 16 * k; return <g><rect class="s2" x={cx - w / 2} y={y - 28 * k} width={w} height={56 * k} rx="6" />{row(s, cx, y, 44 * k).map((p) => <g transform={`translate(${p.x} ${p.y}) scale(${k})`}><path class={p.k} d="M-10 0L-20 -8V8ZM10 0L20 -8V8Z" /><circle class={p.k} r="12" /></g>)}</g>; })}
+  {step === 'scene' && <g><Person x={336} y={140} s={2.4} c="c3" /><path class="ln" style="stroke-width:5" d="M322 96L286 84" /><text x="372" y="60" class="he">החבר</text></g>}
+  {step === 'many' && Array.from({ length: 20 }, (_, i) => <g transform={`translate(${10 + 77 * (i % 5)} ${18 + 45 * Math.floor(i / 5)})`}><rect class="s2" width="72" height="36" rx="4" />{[0, 1, 2, 3, 4].map((j) => <circle class="c4" cx={10 + 13 * j} cy="18" r="5" />)}</g>)}
+  {step === 'inside' && <g><text x="156" y="124" class="he">שוקולד</text><text x="266" y="124" class="he">חרדל</text></g>}
+  {step === 'left' && <g><text x="298" y="28" class="he">אכלנו שוקולד</text><text x="102" y="28" class="he">אכלנו חרדל</text><text x="298" y="122" class="he">שוקולד: 2 מתוך 4</text><text x="102" y="122" class="he">שוקולד: 3 מתוך 4</text></g>}
+  {step === 'tree' && ends.map(([x, k, n], i) => <g><circle class={k === 'c' ? 'choc' : 'must'} cx={x} cy="200" r="9" /><text x={x} y="228" class={`he ${i === 0 ? 't1' : ''}`} style="font-size:14.5px">{k === 'c' ? 'שוקולד' : 'חרדל'}</text><text x={x} y="250" class={i === 0 ? 't1' : ''}>{n}</text></g>)}
+</SceneBox>
