@@ -85,7 +85,7 @@ export default guided({
       done: r`ובדרך ישירה: $AC=CC'=\sqrt2$, צלע הבסיס $1$, והנפח $1\cdot1\cdot\sqrt2=\sqrt2$. הביטוי עובר את הבדיקה.`,
     },
     {
-      kind: 'choice', title: 'מי בכלל יכול להיות נפח?',
+      kind: 'choice', title: 'איזה ביטוי יכול להיות נפח?',
       text: r`$a$ הוא אורך ו־$\alpha$ זווית. רק אחד מהביטויים יכול להיות נפח. מי?`,
       options: [
         { text: r`$\frac{a^3}{6}\tan\alpha$`, ok: true, say: r`$a^3$ כפול מספר בלי יחידות.` },

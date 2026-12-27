@@ -1,0 +1,35 @@
+---
+/** The glass pyramid, its box, and the cube cut from its centre. Units: half a side is 1; drawn with a simple slanted view. */
+import SceneBox from '../scene/SceneBox.astro';
+import Person from '../scene/Person.astro';
+interface Props { step: 'scene' | 'box' | 'cube' | 'half' | 'stretch'; caption?: string }
+const { step, caption } = Astro.props;
+const S = 78;
+const p = (x: number, y: number, z: number): [number, number] => [+(170 + S * x + .5 * S * y).toFixed(1), +(212 - S * z - .36 * S * y).toFixed(1)];
+const poly = (...q: [number, number, number][]) => `M${q.map((c) => p(...c).join(' ')).join('L')}Z`;
+const seg = (a: [number, number, number], b: [number, number, number]) => `M${p(...a).join(' ')}L${p(...b).join(' ')}`;
+const H = step === 'cube' ? 2 : step === 'half' ? 1 : step === 'stretch' ? 1.27 : 1.27, top = step === 'cube' ? 1 : H;
+const P: [number, number, number] = [0, 1, top], c: [number, number, number][] = [[-1, 0, 0], [1, 0, 0], [1, 2, 0], [-1, 2, 0]], u = c.map(([x, y]) => [x, y, H]) as [number, number, number][];
+const alt = {
+  scene: 'פירמידה מזכוכית על כיכר, ולידה אנשים',
+  box: 'אותה פירמידה בתוך תיבה שסוגרת עליה בדיוק, עם אותו בסיס ואותו גובה',
+  cube: 'קובייה. מהמרכז שלה יוצאים קווים לכל הפינות, ואחת משש הפירמידות צבועה',
+  half: 'חצי התחתון של הקובייה: תיבה נמוכה, ובתוכה פירמידה אחת',
+  stretch: 'אותה תיבה ואותה פירמידה אחרי שמתחו את שתיהן לגובה',
+}[step];
+const solid = step === 'scene';
+---
+<SceneBox box={step === 'cube' ? '0 -8 400 254' : '0 50 400 212'} alt={alt} caption={caption}>
+  {solid && <path class="s2 sq" d="M0 176H400V262H0Z" />}
+  {!solid && <path class="ln dash" d={`${seg(c[3], c[2])}${seg(c[3], c[0])}${seg(c[3], u[3])}`} />}
+  {solid && <path class="glass" d={poly(c[1], c[2], P)} />}
+  <path class={solid ? 'glass' : 'a1'} d={poly(c[0], c[1], P)} />{!solid && <path class="a1" d={poly(c[1], c[2], P)} />}
+  {solid && <path class="ln pane" d={[.25, .5, .75].map((k) => `${seg([-1 + 2 * k, 0, 0], [k, k, k * H])}${seg([-1 + 2 * k, 0, 0], [-1 + k, k, k * H])}${seg([-k, 1 - k, H * (1 - k)], [k, 1 - k, H * (1 - k)])}`).join('')} />}
+  <path class="l1" d={`${poly(c[0], c[1], P)}${seg(c[1], c[2])}${seg(c[2], P)}`} />{!solid && <path class="l1 dash" d={seg(c[3], P)} />}
+  {!solid && <path class="ln" d={`${poly(...u)}${seg(c[0], u[0])}${seg(c[1], u[1])}${seg(c[2], u[2])}`} />}
+  {step === 'cube' && <g><path class="l5 dash" d={u.map((q) => seg(q, P)).join('')} /><circle class="dot" cx={p(...P)[0]} cy={p(...P)[1]} r="5" /></g>}
+  {(step === 'cube' || step === 'half') && <g><text x="170" y="234">2</text><text x="282" y="208">2</text><text x="76" y={step === 'cube' ? 138 : 176}>{step === 'cube' ? 2 : 1}</text></g>}
+  {(step === 'box' || step === 'stretch') && <g><text x="170" y="234">34</text><text x="284" y="208">34</text><text x="70" y="166">21.6</text></g>}
+  {solid && <g><Person x={64} y={244} s={.75} c="c2" /><Person x={86} y={246} s={.75} c="c4" /><Person x={330} y={240} s={.75} c="c3" /></g>}
+</SceneBox>
+<style>.sq { stroke: none; } .glass { fill: color-mix(in srgb, var(--accent-3) 30%, var(--bg)); } .pane { stroke-width: 1; opacity: .6; }</style>
