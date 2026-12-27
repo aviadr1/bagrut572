@@ -22,7 +22,7 @@ const formulas: FormulaGroup[] = [
   ] },
   { id: 'g10-algebra-inequalities', title: 'אי־שוויונות', topic: T, items: [
     { title: 'כפל במספר שלילי', tex: R`a\lt b,\ k\lt0\ \Rightarrow\ ka\gt kb`, note: 'גם בחילוק במספר שלילי הסימן מתהפך.', link: L('05-inequalities/01-linear') },
-    { title: 'סימן של פרבולה', tex: R`(x-m)(x-n)\lt0\iff m\lt x\lt n`, note: 'עבור $m\\lt n$. מחוץ לתחום הזה המכפלה חיובית.', link: L('05-inequalities/02-quadratic') },
+    { title: 'סימן של פרבולה', tex: R`(x-m)(x-n)\lt0\iff m\lt x\lt n\quad(m\lt n)`, note: 'מחוץ לתחום הזה המכפלה חיובית.', link: L('05-inequalities/02-quadratic') },
   ] },
   { id: 'g10-algebra-fractions', title: 'שברים אלגבריים', topic: T, items: [
     { title: 'צמצום שבר', tex: R`\frac{ac}{bc}=\frac ab,\quad b,c\ne0`, note: 'מצמצמים רק גורם של כל המונה ושל כל המכנה.', link: L('06-fractions/01-simplify') },
