@@ -1,42 +1,40 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { topicsOf, type Course } from '../../data/courses';
 import type { TopicId } from '../../data/curriculum';
-import { EXERCISES as ALL } from '../../data/exercises';
-import type { Exercise } from '../../data/types';
+import { decodeIndex } from '../../lib/exercise-index';
+import type { Brief } from '../../data/types';
 import { filterExercises, forBrowsing, forPractice, groupsOf, NO_FILTERS, parseQuery, progressByTopic, smartSet, statusOf, stepsOf, toQuery, type Filters, type Level, type Query, type StatusFilter } from '../../lib/practice';
 import { exportProgress, getResults, importProgress, onProgressChange, resetProgress, type Results } from '../../lib/progress';
 import type { SitePage } from '../../lib/site';
 import { useCourse } from '../../lib/use-course';
 import { plainMath } from '../../lib/plain-math';
 import type { Slab, View } from '../../lib/spiral-picker';
-import ExerciseCard from './ExerciseCard';
+import LazyExercise from './LazyExercise';
 import SpiralPicker from './SpiralPicker';
 import QuickPractice from './QuickPractice';
 import './PracticeHub.css';
 
-/** Of every course, so that a shared set always opens. */
-const ANY = forPractice(ALL);
 const PAGE = 10;
 const LEVELS: [Level, string][] = [[1, 'קל'], [2, 'רגיל'], [3, 'מאתגר'], [4, 'רמת בגרות']];
 const STATUSES: [StatusFilter, string][] = [['new', 'חדש'], ['wrong', 'טעיתי או לא סיימתי'], ['solved', 'נפתר']];
 const count = (n: number) => (n === 1 ? 'תרגיל אחד' : `${n} תרגילים`);
-const byId = new Map(ANY.map((e) => [e.id, e]));
 
-interface Props { /** lesson or unit id to its Hebrew title, from the content collection */ lessonTitles: Record<string, string>; /** other ways to practise, each with the courses that have it */ more: (SitePage & { courses: string[] })[] }
+interface Props { /** all exercises, without their content: lib/exercise-index.ts */ index: string; /** lesson or unit id to its Hebrew title, from the content collection */ lessonTitles: Record<string, string>; /** other ways to practise, each with the courses that have it */ more: (SitePage & { courses: string[] })[] }
 /** Everything here follows the chosen course. */
 export default function PracticeHub(props: Props) {
   const course = useCourse();
   return <Hub key={course.id} course={course} {...props} />;
 }
 
-function Hub({ course, lessonTitles, more: ways }: Props & { course: Course }) {
-  const [{ TOPICS, MINE, POOL, EXERCISES }] = useState(() => {
+function Hub({ course, index, lessonTitles, more: ways }: Props & { course: Course }) {
+  const [{ TOPICS, MINE, POOL, EXERCISES, ANY, byId }] = useState(() => {
+    const ALL = decodeIndex(index), ANY = forPractice(ALL); // ANY: of every course, so that a shared set always opens
     const TOPICS = topicsOf(course), ids = new Set(TOPICS.map((t) => t.id)), MINE = ALL.filter((e) => ids.has(e.topic));
-    return { TOPICS, MINE, POOL: forPractice(MINE), EXERCISES: forBrowsing(MINE) };
+    return { TOPICS, MINE, POOL: forPractice(MINE), EXERCISES: forBrowsing(MINE), ANY, byId: new Map(ANY.map((e) => [e.id, e])) };
   });
   const [query, setQuery] = useState<Query>({ ...NO_FILTERS, set: null });
   // The list is fixed when the filters change, so a card does not disappear the moment it is solved.
-  const [list, setList] = useState<Exercise[]>(EXERCISES);
+  const [list, setList] = useState<Brief[]>(EXERCISES);
   const [listOpen, setListOpen] = useState(false);
   const [chosen, setChosen] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
@@ -74,7 +72,7 @@ function Hub({ course, lessonTitles, more: ways }: Props & { course: Course }) {
   const more = () => {
     const from = shown;
     setShown(from + PAGE);
-    requestAnimationFrame(() => (cards.current?.children[from]?.querySelector('h3') as HTMLElement | null)?.scrollIntoView({ block: 'center' }));
+    requestAnimationFrame(() => { const next = cards.current?.children[from]; (next?.querySelector('h3') ?? next)?.scrollIntoView({ block: 'center' }); });
   };
 
   const topics = useMemo(() => progressByTopic(EXERCISES, results, TOPICS), [results]);
@@ -87,7 +85,7 @@ function Hub({ course, lessonTitles, more: ways }: Props & { course: Course }) {
   const groups = useMemo(() => (query.topic ? groupsOf(EXERCISES, query.topic) : []), [query.topic]);
   const group = query.set ? undefined : groups.find((g) => g.id === query.unit) ?? (groups.filter((g) => g.lesson === query.lesson).length === 1 ? groups.find((g) => g.lesson === query.lesson) : undefined);
   const current = query.set ? query.set.map((id) => byId.get(id)!) : group?.list;
-  const isSolved = (e: Exercise) => statusOf(e, results) === 'solved';
+  const isSolved = (e: Brief) => statusOf(e, results) === 'solved';
   const name = (id: string) => plainMath(lessonTitles[id] ?? id);
   // Without a choice: the first exercise that was not solved when the list was opened.
   const place = query.set ? `set:${query.set.join()}` : group?.id ?? query.topic ?? '';
@@ -127,11 +125,11 @@ function Hub({ course, lessonTitles, more: ways }: Props & { course: Course }) {
       slabs: topics.map((t): Slab => ({ topic: t.id, label: TOPICS.find((x) => x.id === t.id)!.short ?? t.title, word: true, done: t.total > 0 && t.solved === t.total, title: t.title, action: 'לפתוח', meta: `${count(t.total)}${t.solved ? `, נפתרו ${t.solved}` : ''}` })),
     };
   }, [place, results, at, query.lesson]);
-  const cardOf = (e: Exercise) => {
+  const cardOf = (e: Brief) => {
     const steps = stepsOf(ANY, e.id);
     return (
       <div key={e.id} className="hub-item">
-        <ExerciseCard exercise={e} />
+        <LazyExercise brief={e} />
         {steps.length > 0 && <button type="button" className="btn btn-quiet" onClick={() => openSet(steps.map((s) => s.id))}>קשה מדי? לפרק ל־{steps.length} צעדים</button>}
         {e.from && byId.has(e.from) && <button type="button" className="btn btn-quiet" onClick={() => openSet([e.from!])}>חזרה לשאלה המלאה</button>}
       </div>

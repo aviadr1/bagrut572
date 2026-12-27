@@ -50,6 +50,8 @@ export interface Exercise {
   figure?: Figure;          // drawn under the stem
   parts: Part[];
 }
+/** What the index of exercises knows (lib/exercise-index.ts). quick: fits one phone screen, see forQuick. Every Exercise is also a Brief. */
+export interface Brief extends Pick<Exercise, 'id' | 'topic' | 'lesson' | 'unit' | 'from' | 'use' | 'title' | 'level'> { parts: { length: number }; quick?: true }
 export interface Video {
   youtubeId: string; title: string; channel: string; lang: 'he' | 'en'; topic: TopicId;
   lessons?: string[]; units?: string[]; minutes?: number; start?: number; why: string;       // start: second at which the relevant part begins; why: one Hebrew sentence on what it is good for

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { topicsOf, type Course } from '../../data/courses';
 import { TOPICS as ALL_READY, type TopicId } from '../../data/curriculum';
-import { useCourse } from '../../lib/use-course';
-import { TRIAGE_ITEMS as ALL, type TriageItem } from '../../data/triage';
+import { currentCourse, useCourse } from '../../lib/use-course';
+import type { TriageItem } from '../../data/triage';
+import { loadTriage } from '../../data/triage-load';
 import MathText from '../MathText';
 import './TriageDrill.css';
 
@@ -105,12 +106,20 @@ function writeBest(next: BestRecord): void {
 /** Questions of the chosen course. */
 export default function TriageDrill() {
   const course = useCourse();
-  return <Drill key={course.id} course={course} />;
+  const [items, setItems] = useState<{ of: string; list: TriageItem[] } | null>(null), [failed, setFailed] = useState(false);
+  useEffect(() => {
+    // The first render can still be for the default course.
+    if (course.id !== currentCourse()) return;
+    loadTriage(topicsOf(course).map((t) => t.id)).then((list) => setItems({ of: course.id, list }), () => setFailed(true));
+  }, [course.id]);
+  if (failed) return <p className="card">השאלות לא נטענו. בדקו את החיבור לאינטרנט. <button type="button" className="btn" onClick={() => location.reload()}>לנסות שוב</button></p>;
+  if (items?.of !== course.id) return <p className="muted" role="status" style={{ minHeight: '20rem' }}>טוענים את השאלות...</p>;
+  return <Drill key={course.id} course={course} all={items.list} />;
 }
 
-function Drill({ course }: { course: Course }) {
+function Drill({ course, all }: { course: Course; all: TriageItem[] }) {
   const [{ TOPICS, TRIAGE_ITEMS }] = useState(() => {
-    const mine = topicsOf(course), items = ALL.filter((i) => mine.some((t) => t.id === i.topic));
+    const mine = topicsOf(course), items = all.filter((i) => mine.some((t) => t.id === i.topic));
     return { TOPICS: mine.filter((t) => items.some((i) => i.topic === t.id)), TRIAGE_ITEMS: items };
   });
   const poolFor = (topic: TopicFilter) => (topic === 'all' ? TRIAGE_ITEMS : TRIAGE_ITEMS.filter((item) => item.topic === topic));

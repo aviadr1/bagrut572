@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { coursesWith } from '../lib/course-pages';
 import { SECTIONS } from '../lib/site';
+import { EXERCISES } from '../data/exercises';
+import { encodeIndex } from '../lib/exercise-index';
 import PracticeHub from '../components/practice/PracticeHub';
 const more = SECTIONS.find((s) => s.id === 'practice')!.pages.map((p) => ({ ...p, courses: coursesWith(p) }));
 const lessonTitles = Object.fromEntries((await getCollection('lessons')).map((l) => [l.id, l.data.title]));
@@ -11,7 +13,7 @@ const lessonTitles = Object.fromEntries((await getCollection('lessons')).map((l)
   <h1>לתרגל</h1>
   <p class="page-intro">תרגילים מהקל לרמת בגרות, עם רמזים, בדיקה ופתרון מלא.</p>
   <noscript><p class="card">העמוד הזה דורש JavaScript. יש תרגילים גם בתוך כל יחידה: <a href="/topics/">לכל הנושאים</a>.</p></noscript>
-  <PracticeHub client:load lessonTitles={lessonTitles} more={more} />
+  <PracticeHub client:load index={encodeIndex(EXERCISES)} lessonTitles={lessonTitles} more={more} />
 </Base>
 <style>
   h1 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem); }

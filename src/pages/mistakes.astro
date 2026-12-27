@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import { EXERCISES } from '../data/exercises';
+import { encodeIndex } from '../lib/exercise-index';
 import MistakesDeck from '../components/practice/MistakesDeck';
 ---
 <Base
@@ -9,5 +11,5 @@ import MistakesDeck from '../components/practice/MistakesDeck';
 >
   <h1>הטעויות שלי</h1>
   <p class="page-intro">כל תרגיל שטועים בו נשמר כאן לחזרה. פתרון נכון פעמיים ברצף סוגר את הטעות.</p>
-  <MistakesDeck client:load />
+  <MistakesDeck client:load index={encodeIndex(EXERCISES)} />
 </Base>

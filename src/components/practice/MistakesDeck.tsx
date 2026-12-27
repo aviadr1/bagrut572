@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { EXERCISES as ALL } from '../../data/exercises';
 import { TOPICS, type TopicId } from '../../data/curriculum';
-import type { Exercise } from '../../data/types';
+import type { Brief } from '../../data/types';
 import type { GuidedState } from '../../lib/interactive-progress';
 import { getGuidedAll, getResults, getStore, onProgressChange, statusFrom, type ExerciseResults, type Results, type Store } from '../../lib/progress';
 import { topicsOf, type Course } from '../../data/courses';
 import { useCourse } from '../../lib/use-course';
-import ExerciseCard, { LETTERS } from './ExerciseCard';
+import { decodeIndex } from '../../lib/exercise-index';
+import LazyExercise from './LazyExercise';
 import './MistakesDeck.css';
 
 const MISTAKES_KEY = 'bagrut572:mistakes:v1';
@@ -55,7 +55,7 @@ function writeMistakesStore(store: MistakesStore): void {
 const WARMUP_SIZE = 3;
 
 /** When each unit was last worked on: read, finished as a guided lesson, practised or tested. */
-function workedUnits(exercises: Exercise[], store: Store, guided: Record<string, GuidedState>): Map<string, number> {
+function workedUnits(exercises: Brief[], store: Store, guided: Record<string, GuidedState>): Map<string, number> {
   const out = new Map<string, number>();
   const touch = (id: string | undefined, at: number) => { if (id) out.set(id, Math.max(out.get(id) ?? 0, at)); };
   for (const seen of [store.read, store.lessons]) for (const [id, at] of Object.entries(seen)) touch(id, at);
@@ -69,17 +69,17 @@ function workedUnits(exercises: Exercise[], store: Store, guided: Record<string,
 }
 
 /** A few exercises on units the student has already worked on, one from each topic in turn, the latest topic first. Empty without history. */
-export function pickWarmupExercises(exercises: Exercise[], store: Store, guided: Record<string, GuidedState>): Exercise[] {
+export function pickWarmupExercises<T extends Brief>(exercises: T[], store: Store, guided: Record<string, GuidedState>): T[] {
   const worked = workedUnits(exercises, store, guided);
-  const rank = (e: Exercise) => (statusFrom(store.results[e.id], e.parts.length) === 'solved' ? 10 : 0) + Math.abs(e.level - 2) + (e.parts.length > 1 ? 0.5 : 0);
-  const byTopic = new Map<TopicId, Exercise[]>();
+  const rank = (e: Brief) => (statusFrom(store.results[e.id], e.parts.length) === 'solved' ? 10 : 0) + Math.abs(e.level - 2) + (e.parts.length > 1 ? 0.5 : 0);
+  const byTopic = new Map<TopicId, T[]>();
   for (const e of exercises) {
     if (e.use === 'quiz' || !e.unit || !worked.has(e.unit)) continue;
     byTopic.set(e.topic, [...(byTopic.get(e.topic) ?? []), e]);
   }
-  const latest = (list: Exercise[]) => Math.max(...list.map((e) => worked.get(e.unit!)!));
+  const latest = (list: T[]) => Math.max(...list.map((e) => worked.get(e.unit!)!));
   const topics = [...byTopic.values()].sort((a, b) => latest(b) - latest(a)).map((list) => [...list].sort((a, b) => rank(a) - rank(b)));
-  const picked: Exercise[] = [];
+  const picked: T[] = [];
   for (let round = 0; picked.length < WARMUP_SIZE && topics.some((l) => l[round]); round++) {
     for (const list of topics) if (list[round] && picked.length < WARMUP_SIZE) picked.push(list[round]);
   }
@@ -89,7 +89,7 @@ export function pickWarmupExercises(exercises: Exercise[], store: Store, guided:
 const TOPIC_MAP = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
 
 interface QueueItem {
-  exercise: Exercise;
+  exercise: Brief;
   streak: number;
   hasCurrentWrong: boolean;
   lastTouched: number;
@@ -106,7 +106,7 @@ function lastMissed(parts: ExerciseResults, rec: MistakeRecord | undefined): num
 /** Closed rounds count only if nothing was missed after them, for example in the regular practice. */
 const streakOf = (missed: number, rec: MistakeRecord | undefined) => (rec && rec.lastAt >= missed ? rec.streak : 0);
 
-export function sortMistakes(exercises: Exercise[], results: Results, deck: MistakesStore) {
+export function sortMistakes(exercises: Brief[], results: Results, deck: MistakesStore) {
   const open: QueueItem[] = [];
   let mastered = 0;
   const counts: Partial<Record<TopicId, number>> = {};
@@ -157,13 +157,13 @@ export function answerInDeck(rec: MistakeRecord | undefined, parts: ExerciseResu
 }
 
 /** The mistakes of the chosen course. */
-export default function MistakesDeck() {
+export default function MistakesDeck({ index }: { /** all exercises, without their content: lib/exercise-index.ts */ index: string }) {
   const course = useCourse();
-  return <Deck key={course.id} course={course} />;
+  return <Deck key={course.id} course={course} index={index} />;
 }
 
-function Deck({ course }: { course: Course }) {
-  const [EXERCISES] = useState(() => { const ids = new Set(topicsOf(course).map((t) => t.id)); return ALL.filter((e) => ids.has(e.topic)); });
+function Deck({ course, index }: { course: Course; index: string }) {
+  const [EXERCISES] = useState(() => { const ids = new Set(topicsOf(course).map((t) => t.id)); return decodeIndex(index).filter((e) => ids.has(e.topic)); });
   const [ready, setReady] = useState(false);
   const [results, setResults] = useState<Results>({});
   const [deck, setDeck] = useState<MistakesStore>({});
@@ -176,8 +176,8 @@ function Deck({ course }: { course: Course }) {
   const [warmupMode, setWarmupMode] = useState(false);
   const [warmupIndex, setWarmupIndex] = useState(0);
   // What a warm-up would hold now, and the one that was started. The started one must not change while it is being solved.
-  const [warmupReady, setWarmupReady] = useState<Exercise[]>([]);
-  const [warmupExercises, setWarmupExercises] = useState<Exercise[]>([]);
+  const [warmupReady, setWarmupReady] = useState<Brief[]>([]);
+  const [warmupExercises, setWarmupExercises] = useState<Brief[]>([]);
 
   useEffect(() => {
     const sync = () => {
@@ -279,9 +279,6 @@ function Deck({ course }: { course: Course }) {
 
   const activeTopics = TOPICS.filter((t) => (topicCounts[t.id] ?? 0) > 0);
   const roundParts = currentItem ? (deck[currentItem.exercise.id]?.round ?? []) : [];
-  const partsLeft = currentItem && roundParts.length > 0
-    ? currentItem.exercise.parts.flatMap((p, i) => (roundParts.includes(i) ? [] : [p.label ?? LETTERS[i] ?? String(i + 1)]))
-    : [];
   const currentPos = currentItem ? Math.max(1, filteredItems.findIndex((i) => i.exercise.id === currentItem.exercise.id) + 1) : 0;
 
   return (
@@ -336,9 +333,9 @@ function Deck({ course }: { course: Course }) {
 
           {warmupExercises[warmupIndex] && (
             <>
-              <ExerciseCard
+              <LazyExercise
                 key={`warmup-${warmupExercises[warmupIndex].id}-${warmupIndex}`}
-                exercise={warmupExercises[warmupIndex]}
+                brief={warmupExercises[warmupIndex]}
               />
               <div className="mistakes-controls">
                 <a
@@ -424,15 +421,17 @@ function Deck({ course }: { course: Course }) {
             </div>
           )}
 
-          {partsLeft.length > 0 && (
-            <p className="mistakes-round muted" role="status">
-              כדי להשלים את הפתרון הזה פתרו שוב גם את {partsLeft.length === 1 ? 'סעיף' : 'הסעיפים'} {partsLeft.join(', ')}.
-            </p>
-          )}
-
-          <ExerciseCard
+          <LazyExercise
             key={`${currentItem.exercise.id}-${attemptKey}`}
-            exercise={currentItem.exercise}
+            brief={currentItem.exercise}
+            above={(e, letters) => {
+              const left = roundParts.length > 0 ? e.parts.flatMap((p, i) => (roundParts.includes(i) ? [] : [p.label ?? letters[i] ?? String(i + 1)])) : [];
+              return left.length > 0 && (
+                <p className="mistakes-round muted" role="status">
+                  כדי להשלים את הפתרון הזה פתרו שוב גם את {left.length === 1 ? 'סעיף' : 'הסעיפים'} {left.join(', ')}.
+                </p>
+              );
+            }}
             onResult={handleResult}
           />
 
