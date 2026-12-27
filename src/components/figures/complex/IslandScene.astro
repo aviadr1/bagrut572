@@ -1,0 +1,35 @@
+---
+/** The island of the two rocks. A at 0 and B at 6 on the complex plane, 20 px for a unit. The pegs and the treasure are computed from the tree. */
+import SceneBox from '../scene/SceneBox.astro';
+import { arrow } from '../scene/kit';
+interface Props { step: 'scene' | 'dig' | 'first' | 'second'; caption?: string }
+const { step, caption } = Astro.props;
+type P = [number, number];
+const A: P = [0, 0], B: P = [6, 0], X = (p: P) => 140 + 20 * p[0], Y = (p: P) => 156 - 20 * p[1];
+const pegs = (t: P): [P, P] => [[A[0] - (A[1] - t[1]) * -1, A[1] - (A[0] - t[0])], [B[0] - (B[1] - t[1]), B[1] + (B[0] - t[0])]];
+const T1: P = [2, 4], T2: P = [4, 4], one = pegs(T1), two = pegs(T2), G: P = [3, 3];
+const alt = {
+  scene: 'אי קטן בים, ועליו שני סלעים, A ו־B. במקום שבו היה אמור לעמוד עץ יש סימן שאלה',
+  dig: 'אותו אי, מלא בורות. האוצר לא נמצא',
+  first: 'אותו אי. מנחשים היכן עמד העץ. מהעץ הולכים אל A ופונים ימינה עד יתד, ומהעץ הולכים אל B ופונים שמאלה עד יתד שנייה. האוצר מסומן באמצע בין היתדות',
+  second: 'אותו אי עם ניחוש אחר, ימינה מהראשון. יתד אחת עלתה, השנייה ירדה באותו מרחק, ואמצע הקטע נשאר במקום',
+}[step];
+const path = (a: P, b: P) => arrow(X(a), Y(a), X(b), Y(b), 8);
+const tree = (p: P, off = false) => ({ x: X(p), y: Y(p), off });
+const holes = Array.from({ length: 5 }, (_, r) => Array.from({ length: 12 }, (_, c) => [62 + 26 * c - (r % 2) * 8, 70 + 24 * r])).flat().filter(([x, y]) => ((x - 200) / 178) ** 2 + ((y - 118) / 84) ** 2 < 0.78);
+---
+<SceneBox box="0 18 400 196" alt={alt} caption={caption}>
+  <rect x="0" y="18" width="400" height="196" rx="10" style="fill:color-mix(in srgb, var(--accent-3) 16%, var(--bg))" />
+  <path class="grass" d="M200 28C300 24 388 60 388 118S306 206 200 206S12 178 12 118S100 32 200 28Z" />
+  {step === 'dig' && holes.map(([x, y]) => <ellipse class="choc" cx={x} cy={y} rx="8" ry="4.5" />)}
+  {step === 'second' && <g class="off"><path class="l1" d={path(T1, A) + path(A, one[0])} /><path class="l2" d={path(T1, B) + path(B, one[1])} /><circle class="c1" cx={X(one[0])} cy={Y(one[0])} r="5" /><circle class="c2" cx={X(one[1])} cy={Y(one[1])} r="5" /></g>}
+  {(step === 'first' || step === 'second') && ((t: P, [p, q]: [P, P]) => <g>
+    <path class="l1" d={path(t, A) + path(A, p)} /><path class="l2" d={path(t, B) + path(B, q)} />
+    <path class="ln dash" d={`M${X(p)} ${Y(p)}L${X(q)} ${Y(q)}`} />
+    <circle class="c1" cx={X(p)} cy={Y(p)} r="5.5" /><circle class="c2" cx={X(q)} cy={Y(q)} r="5.5" />
+    {(({ x, y }) => <g><path class="wood" d={`M${x - 3} ${y}v-9h6v9Z`} /><circle class="c3" cx={x} cy={y - 16} r="10" /></g>)(tree(t))}
+    <path class="l4" style="stroke-width:4" d={`M${X(G) - 6} ${Y(G) - 6}l12 12m0 -12l-12 12`} />
+  </g>)(step === 'first' ? T1 : T2, step === 'first' ? one : two)}
+  {[A, B].map((p, i) => <g><path class="s2" d={`M${X(p) - 13} ${Y(p) + 9}l4 -15l11 -5l9 7l3 13Z`} /><text x={X(p) + 1} y={Y(p) + 28} class="no">{i ? 'B' : 'A'}</text></g>)}
+  {step === 'scene' && <g><path class="ln dash" d="M200 98v-10m-1 -6a15 15 0 1 1 2 0" /><text x="200" y="74" class="no" style="font-size:18px">?</text><text x="200" y="122" class="he no">כאן בערך היה עץ</text></g>}
+</SceneBox>
