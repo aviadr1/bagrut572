@@ -8,6 +8,7 @@ goals:
   - 'למצוא את $a_1$ ואת $q$ מתוך $z^n=w$'
   - 'למצוא את $n$ מתוך קשר בין פתרונות'
 ---
+import Drawing from '~/components/ideas/Drawing.astro';
 import RootsOfUnity from '../../../../components/sims/RootsOfUnity';
 import Theorem from '../../../../components/lesson/Theorem.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
@@ -24,6 +25,12 @@ $$
 $$
 
 היחס קבוע. ארבעת הפתרונות הם ארבעה איברים עוקבים בסדרה הנדסית עם מנה $i$. ומה האיבר החמישי? $-2i\cdot i=2$. חזרנו לפתרון הראשון.
+
+<Drawing x={[-3.4, 3.4]} y={[-2.9, 2.9]} width={300} axes alt="מעגל ברדיוס 2 ועליו הפתרונות 2, 2i, מינוס 2, מינוס 2i. חץ מכל פתרון לבא אחריו, וכל חץ הוא כפל ב־i"
+  curves={[{ x: (t) => 2 * Math.cos(t), y: (t) => 2 * Math.sin(t), t: [0, 6.2832], color: 1, thin: true }]}
+  segments={[{ from: [2, 0], to: [0.12, 1.88], arrow: true }, { from: [0, 2], to: [-1.88, 0.12], arrow: true }, { from: [-2, 0], to: [-0.12, -1.88], arrow: true }, { from: [0, -2], to: [1.88, -0.12], arrow: true }]}
+  dots={[{ at: [2, 0], label: '2', dx: 18, dy: -8 }, { at: [0, 2], label: '2i', dx: 18, dy: -10 }, { at: [-2, 0], label: '−2', dx: -20, dy: -8 }, { at: [0, -2], label: '−2i', dx: 22, dy: 22 }]}
+  texts={[{ at: [0.6, 0.6], text: '×i' }, { at: [-0.6, 0.6], text: '×i' }, { at: [-0.6, -0.8], text: '×i' }, { at: [0.6, -0.8], text: '×i' }]} caption="כל חץ הוא כפל ב־i, כלומר סיבוב ב־90°." />
 
 ## למה זה קורה בכל משוואה כזאת
 

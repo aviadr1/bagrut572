@@ -6,14 +6,23 @@ level: 2
 technique: הצבת a_1 = S(1 − q)
 goals: [למצוא $a_1$ ו־$q$ מתוך סכום ונתון נוסף, כולל סכום ריבועים]
 ---
+import Drawing from '~/components/ideas/Drawing.astro';
 import Example from '~/components/lesson/Example.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
+export const poly = (p) => ({ x: (t) => { const i = Math.min(Math.floor(t), p.length - 2); return p[i][0] + (t - i) * (p[i + 1][0] - p[i][0]); }, y: (t) => { const i = Math.min(Math.floor(t), p.length - 2); return p[i][1] + (t - i) * (p[i + 1][1] - p[i][1]); }, t: [0, p.length - 1] });
+export const box = (a, b, y, color) => ({ ...poly([[a, y], [b, y], [b, y + 1.6], [a, y + 1.6], [a, y]]), color, fill: true });
 
 סכום של סדרה הנדסית אינסופית הוא $16$. האם זה מספיק כדי לדעת מהי הסדרה?
 
-לא: $8,4,2,\ldots$ מסתכמת ל־$16$, וגם $12,3,\frac34,\ldots$ שמנתה $\frac14$. בשתיהן הסכום זהה, אבל **האיבר הראשון לקח חלק אחר ממנו**. בראשונה הוא חצי מהסכום, ובשנייה שלושה רבעים. נבין את החלוקה הזאת, ואז נתון אחד נוסף יספיק.
+לא: $8,4,2,\ldots$ מסתכמת ל־$16$, וגם $12,3,\frac34,\ldots$ שמנתה $\frac14$. בשתיהן הסכום זהה, אבל **האיבר הראשון לקח חלק אחר ממנו**. בראשונה הוא חצי מהסכום, ובשנייה שלושה רבעים.
+
+<Drawing x={[-0.2, 16.2]} y={[-0.2, 4.6]} width={400} alt="שני פסים באורך 16. בעליון האיבר הראשון תופס 8 ונשאר 8. בתחתון האיבר הראשון תופס 12 ונשאר 4"
+  curves={[box(0, 8, 2.6, 2), box(8, 16, 2.6, 1), box(0, 12, 0.2, 2), box(12, 16, 0.2, 1)]}
+  texts={[{ at: [4, 3.15], text: '8' }, { at: [12, 3.15], text: '4+2+1+…' }, { at: [6, 0.75], text: '12' }, { at: [14, 0.75], text: '3+…' }]} caption="שני פסים באורך 16. משמאל האיבר הראשון, מימין כל השאר." />
+
+נבין את החלוקה הזאת, ואז נתון אחד נוסף יספיק.
 
 ## איך הסכום מתחלק
 
