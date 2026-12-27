@@ -22,8 +22,8 @@ const box3 = (x: number, w: number) => [`M${x} ${g}V${g - h}H${x + w}V${g}Z`, `M
     {box3(34, 76).map((d) => <path class="wood" d={d} />)}{box3(252, 88).map((d) => <path class="must" d={d} />)}
     <Person x={190} y={g + 2} s={1.15} c="c3" />
     <path class="ln" d={`M242 ${g - h}h-10m5 0V${g}m-5 0h10M24 ${g - h}h-10m5 0V${g}m-5 0h10`} />
-    {step === 'scene' ? <g><text x="222" y={g - 40}>x</text><text x="72" y={g - 40} class="no">15·x</text><text x="296" y={g - 40} class="no">x³</text></g>
-      : <g><text x="222" y={g - 40} class="t4">4</text><text x="72" y={g - 40} class="no">60</text><text x="296" y={g - 40} class="no">64</text></g>}
+    {step === 'scene' ? <g><text x="222" y={g - 40}>x</text><text x="72" y={g - 40} class="no">15·x</text><text x="296" y={g - 40} class="no" style="fill:var(--ink)">x³</text></g>
+      : <g><text x="222" y={g - 40} class="t4">4</text><text x="72" y={g - 40} class="no">60</text><text x="296" y={g - 40} class="no" style="fill:var(--ink)">64</text></g>}
     <text x="72" y="181" class="he">רצפה של 15 מ״ר</text><text x="304" y="181" class="he">קובייה</text>
   </g>}
 </SceneBox>
