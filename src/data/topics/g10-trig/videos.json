@@ -1,1 +1,205 @@
-[]
+[
+  {
+    "youtubeId": "8DGwtwQcaew",
+    "title": "סינוס, קוסינוס וטנגנס - יחס שתלוי רק בזווית | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/01-ratios"
+    ],
+    "units": [
+      "g10-trig/01-ratios/01-why-fixed"
+    ],
+    "minutes": 4,
+    "why": "מזהים ניצב מול, ניצב ליד ויתר, ורואים בעזרת דמיון למה היחס תלוי רק בזווית ולא בגודל המשולש."
+  },
+  {
+    "youtubeId": "pqCa-rIzVoM",
+    "title": "פתרון משולש ישר זווית | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/01-ratios"
+    ],
+    "units": [
+      "g10-trig/01-ratios/02-find-a-side",
+      "g10-trig/01-ratios/04-combined"
+    ],
+    "minutes": 4,
+    "why": "משני נתונים פותרים את כל המשולש: בוחרים יחס, מוצאים צלעות, זוויות ושטח, ומעגלים רק בסוף."
+  },
+  {
+    "youtubeId": "jsHN0hjFTrY",
+    "title": "טריגונומטריה במשולש ישר זוית-3 יחידות או 4 יחידות התחלה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/01-ratios"
+    ],
+    "units": [
+      "g10-trig/01-ratios/02-find-a-side"
+    ],
+    "minutes": 6,
+    "why": "תרגיל למתחילים במשולש ישר זווית: מתי בוחרים סינוס, קוסינוס או טנגנס."
+  },
+  {
+    "youtubeId": "jfAli0XQv-w",
+    "title": "מהזווית ליחס ומהיחס לזווית | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/01-ratios",
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/01-ratios/03-find-an-angle",
+      "g10-trig/02-values/01-growing-angle"
+    ],
+    "minutes": 4,
+    "why": "איך עוברים במחשבון מזווית ליחס ובחזרה, ואיך היחסים משתנים כשהזווית גדלה."
+  },
+  {
+    "youtubeId": "N-yaqPtNh7w",
+    "title": "קורס טריגונומטריה במישור -שיעור 4-נתרגל שאלות עם מספרים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/01-ratios"
+    ],
+    "units": [
+      "g10-trig/01-ratios/04-combined"
+    ],
+    "minutes": 19,
+    "why": "תרגול ארוך של משולשים ישרי זווית: מתחילים בכל פעם מהמשולש שיש בו הכי הרבה נתונים, גם בשאלות עם תיכון."
+  },
+  {
+    "youtubeId": "E1ujJwIc-SM",
+    "title": "ערכי 0° ו-90° וסינוס של זווית קהה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values",
+      "g10-trig/03-shapes"
+    ],
+    "units": [
+      "g10-trig/02-values/01-growing-angle",
+      "g10-trig/03-shapes/05-obtuse-angle"
+    ],
+    "minutes": 4,
+    "why": "הערכים ב־0° וב־90°, ולמה לזווית קהה ולזווית שמשלימה אותה ל־180° יש אותו סינוס."
+  },
+  {
+    "youtubeId": "aEv87EefYSs",
+    "title": "זוויות מיוחדות - 30°, 45° ו-60° בערכים מדויקים | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/02-special-angles",
+      "g10-trig/02-values/04-combined"
+    ],
+    "minutes": 4,
+    "why": "בונים את הערכים המדויקים של 30°, 45° ו־60° ממשולשים, ומחשבים צלעות ושטח עם שורשים."
+  },
+  {
+    "youtubeId": "vCK7_BG7p5Q",
+    "title": "זהויות - sin²α+cos²α=1 וזוויות משלימות ל-90° | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 4,
+    "why": "מפיתגורס אל $\\sin^2\\alpha+\\cos^2\\alpha=1$, זוויות משלימות, ומציאת כל היחסים מתוך יחס אחד."
+  },
+  {
+    "youtubeId": "iPtxQ9bOSMM",
+    "title": "צורות שמתפרקות למשולשים ישרי זווית | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/03-shapes"
+    ],
+    "units": [
+      "g10-trig/03-shapes/02-rectangle-and-rhombus",
+      "g10-trig/03-shapes/03-trapezoid"
+    ],
+    "minutes": 4,
+    "why": "אלכסון או גובה אחד יוצרים משולש ישר זווית: דוגמאות במלבן, במעוין ובטרפז, גם כשאינו שווה שוקיים."
+  },
+  {
+    "youtubeId": "KZP60gHltsY",
+    "title": "טריגונומטריה במישור -שאלה על מעויין-3 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/03-shapes"
+    ],
+    "units": [
+      "g10-trig/03-shapes/02-rectangle-and-rhombus"
+    ],
+    "minutes": 8,
+    "why": "ממעוין עם צלע וזווית נתונות מוצאים את שני האלכסונים ואת השטח, צעד אחר צעד."
+  },
+  {
+    "youtubeId": "D2O9mXOO5pA",
+    "title": "שטח משולש - ½ab·sinγ | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/03-shapes"
+    ],
+    "units": [
+      "g10-trig/03-shapes/04-area-with-sine",
+      "g10-trig/03-shapes/05-obtuse-angle"
+    ],
+    "minutes": 4,
+    "why": "מאיפה באה הנוסחה $S=\\frac12ab\\sin\\gamma$, למה הזווית חייבת להיות בין הצלעות, ומתי יש שתי זוויות אפשריות."
+  },
+  {
+    "youtubeId": "BTw5Yf1I8YU",
+    "title": "שטח משולש באמצעות טריגו #טריגו #טריגונומטריה #שטחמשולש",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/03-shapes"
+    ],
+    "units": [
+      "g10-trig/03-shapes/04-area-with-sine"
+    ],
+    "minutes": 3,
+    "why": "הסבר קצר ותרגול של שטח משולש לפי שתי צלעות והזווית שביניהן."
+  },
+  {
+    "youtubeId": "Tc2wppJ8Nsg",
+    "title": "קורס טריגונומטריה במישור -שיעור 5-נתרגל שאלות עם פרמטרים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/03-shapes"
+    ],
+    "units": [
+      "g10-trig/03-shapes/06-with-letters"
+    ],
+    "minutes": 20,
+    "why": "שיעור ארוך שבו מביעים צלעות וגבהים באמצעות אותיות; ייתכנו בו שתי זוויות שונות, ואצלנו מתחילים מאחת."
+  }
+]

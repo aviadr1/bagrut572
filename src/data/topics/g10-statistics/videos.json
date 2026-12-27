@@ -1,1 +1,433 @@
-[]
+[
+  {
+    "youtubeId": "6mkNGiD-ddg",
+    "title": "אוכלוסייה, מדגם וסוגי משתנים | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/01-data"
+    ],
+    "units": [
+      "g10-statistics/01-data/01-variables"
+    ],
+    "minutes": 4,
+    "why": "אוכלוסייה ומדגם, משתנה איכותי, בדיד ורציף, ולמה מספר הוא לפעמים רק שם."
+  },
+  {
+    "youtubeId": "YJUNQB6v1fc",
+    "title": "סטטיסטיקה - סוגי משתנים ( כמותי בדיד , כמותי רציף , איכותי) #סטטיסטיקה #מתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/01-data"
+    ],
+    "units": [
+      "g10-statistics/01-data/01-variables"
+    ],
+    "minutes": 3,
+    "why": "עוד דוגמאות מהחיים לשלושת סוגי המשתנים, למשל שטח גינה, צבע שיער ומספר טלפון."
+  },
+  {
+    "youtubeId": "UzhanHhGm3A",
+    "title": "טבלת שכיחויות ושכיחות יחסית | מתמטיקה לכיתה י׳ · 3 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/01-data"
+    ],
+    "units": [
+      "g10-statistics/01-data/02-frequency-table",
+      "g10-statistics/01-data/03-relative-and-cumulative"
+    ],
+    "minutes": 4,
+    "why": "בונים טבלת שכיחויות מרשימה, ואז משווים קבוצות בגדלים שונים בעזרת אחוזים."
+  },
+  {
+    "youtubeId": "CGAyzcpWbQ0",
+    "title": "טבלאות שכיחויות - יחסית ומצטברת | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/01-data"
+    ],
+    "units": [
+      "g10-statistics/01-data/03-relative-and-cumulative",
+      "g10-statistics/01-data/04-groups",
+      "g10-statistics/01-data/05-combined"
+    ],
+    "minutes": 4,
+    "why": "טבלה של ציונים בקבוצות: שכיחות יחסית ומצטברת, \"לכל היותר\" ו\"יותר מ\", ומה אי אפשר לדעת מקבוצה פתוחה."
+  },
+  {
+    "youtubeId": "NNEix8lKlus",
+    "title": "דיאגרמת עמודות כפולה ודיאגרמת עיגול | מתמטיקה לכיתה י׳ · 3 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/02-graphs"
+    ],
+    "units": [
+      "g10-statistics/02-graphs/01-bars",
+      "g10-statistics/02-graphs/02-pie"
+    ],
+    "minutes": 4,
+    "why": "קוראים דיאגרמת עמודות כפולה, ורואים למה פרוסה גדולה בעיגול אינה בהכרח יותר תלמידים."
+  },
+  {
+    "youtubeId": "-MPtT3WFLIM",
+    "title": "גרף מטעה - ציר שלא מתחיל באפס | מתמטיקה לכיתה י׳ · 3 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/02-graphs"
+    ],
+    "units": [
+      "g10-statistics/02-graphs/01-bars"
+    ],
+    "minutes": 4,
+    "why": "איך ציר שאינו מתחיל באפס גורם להפרש קטן להיראות גדול."
+  },
+  {
+    "youtubeId": "Uhwq-nPceNA",
+    "title": "סטטיסטיקה כיתה ח / כיתה י' 4 יחידות | דיאגרמת עיגול",
+    "channel": "פתרון פשוט",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/02-graphs"
+    ],
+    "units": [
+      "g10-statistics/02-graphs/02-pie"
+    ],
+    "minutes": 9,
+    "why": "שאלה מלאה על דיאגרמת עיגול: עוברים בין אחוזים, שבר ומספר תלמידים בשתי דרכים."
+  },
+  {
+    "youtubeId": "UfxOyBVut3Q",
+    "title": "עמודות, עיגול והיסטוגרמה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/02-graphs"
+    ],
+    "units": [
+      "g10-statistics/02-graphs/03-histogram",
+      "g10-statistics/02-graphs/05-choose-display",
+      "g10-statistics/02-graphs/02-pie"
+    ],
+    "minutes": 4,
+    "why": "למה בהיסטוגרמה העמודות צמודות, איך מחשבים זווית בעיגול ואיזה ייצוג מתאים לאילו נתונים."
+  },
+  {
+    "youtubeId": "YCHR85GoOf8",
+    "title": "שני גרפים באותה מערכת צירים | מתמטיקה לכיתה י׳ · 3 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/02-graphs"
+    ],
+    "units": [
+      "g10-statistics/02-graphs/04-line-graph"
+    ],
+    "minutes": 4,
+    "why": "שני גרפים לאורך השנה באותה מערכת צירים: מה אומרים ההפרש ביניהם ונקודות החיתוך."
+  },
+  {
+    "youtubeId": "woac9Cq9UPw",
+    "title": "קצב שינוי ממוצע מתוך גרף | מתמטיקה לכיתה י׳ · 3 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/02-graphs"
+    ],
+    "units": [
+      "g10-statistics/02-graphs/04-line-graph"
+    ],
+    "minutes": 3,
+    "why": "גרף טמפרטורה לאורך זמן: מבחינים בין שינוי גדול לשינוי מהיר, ומזהים קטע שטוח וירידה."
+  },
+  {
+    "youtubeId": "K4gMoIYzJYc",
+    "title": "משתנה איכותי ומשתנה כמותי - איזה ייצוג מתאים | מתמטיקה לכיתה י׳ · 3 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/02-graphs"
+    ],
+    "units": [
+      "g10-statistics/02-graphs/05-choose-display"
+    ],
+    "minutes": 4,
+    "why": "קודם מזהים את סוג המשתנה, ורק אז בוחרים איך להציג אותו."
+  },
+  {
+    "youtubeId": "dO1HrfwxlTQ",
+    "title": "ממוצע מרשימה, מטבלה ומקבוצות | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/01-mean",
+      "g10-statistics/03-center/02-weighted-and-grouped"
+    ],
+    "minutes": 4,
+    "why": "ממוצע מרשימה, מטבלה ומקבוצות, ולמה בקבוצות התוצאה היא רק הערכה."
+  },
+  {
+    "youtubeId": "ZAFe4DpJkcw",
+    "title": "הנתון החסר - מה צריך כדי להגיע לממוצע | מתמטיקה לכיתה י׳ · 3 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/01-mean"
+    ],
+    "minutes": 4,
+    "why": "איזה ציון חסר כדי להגיע לממוצע רצוי, ומתי זה כבר בלתי אפשרי."
+  },
+  {
+    "youtubeId": "PnruELLP3ZM",
+    "title": "ממוצע משוקלל | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/02-weighted-and-grouped"
+    ],
+    "minutes": 4,
+    "why": "למה אסור למצע שני ממוצעים של קבוצות שונות בגודלן, ואיך עובדים עם משקלים באחוזים."
+  },
+  {
+    "youtubeId": "eefwjTQu9-s",
+    "title": "שכיח וחציון - מתי הם עדיפים על הממוצע | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/03-mode-and-median"
+    ],
+    "minutes": 4,
+    "why": "שכיח וחציון ברשימה ובטבלה, גם כשמספר הנתונים זוגי, ומציאת שכיחות חסרה."
+  },
+  {
+    "youtubeId": "Ao2aZ7x_EeM",
+    "title": "ממוצע, חציון ושכיח מתוך טבלת שכיחויות | מתמטיקה לכיתה י׳ · 3 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/03-mode-and-median"
+    ],
+    "minutes": 4,
+    "why": "מוצאים שכיח, חציון וממוצע מאותה טבלה, ורואים למה השורה האמצעית אינה החציון."
+  },
+  {
+    "youtubeId": "TYHv6kUesi8",
+    "title": "נתון השתנה, נוסף או ירד - מה קורה למדדים | מתמטיקה לכיתה י׳ · 3 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/04-change-the-data"
+    ],
+    "minutes": 4,
+    "why": "מה קורה לממוצע ולחציון כשנתון אחד נוסף, נמחק או משתנה."
+  },
+  {
+    "youtubeId": "q-oSObmy2MY",
+    "title": "שכר ממוצע מול שכר חציוני | מתמטיקה לכיתה י׳ · 3 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/05-which-measure"
+    ],
+    "minutes": 4,
+    "why": "שכר ממוצע מול שכר חציוני: איך משכורת אחת חריגה משנה את התמונה."
+  },
+  {
+    "youtubeId": "Sg9JOMHk4VQ",
+    "title": "השוואת קבוצות לפי מדדי המרכז | מתמטיקה לכיתה י׳ · 3 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/05-which-measure"
+    ],
+    "minutes": 4,
+    "why": "משווים קבוצות לפי ממוצע ולפי חציון, ובוחרים מדד שמתאים לשאלה."
+  },
+  {
+    "youtubeId": "0j2nAEJhICU",
+    "title": "מה קורה למדדים כשמשנים את כל הנתונים | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center",
+      "g10-statistics/04-spread"
+    ],
+    "units": [
+      "g10-statistics/04-spread/05-effect-of-change",
+      "g10-statistics/03-center/04-change-the-data"
+    ],
+    "minutes": 4,
+    "why": "הוספה מזיזה את הממוצע ולא את הפיזור, וכפל משנה את שניהם; יש בו גם כפל במספר שלילי, כהרחבה."
+  },
+  {
+    "youtubeId": "8TvINM8LAOE",
+    "title": "עשירונים ורבעונים | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/04-spread"
+    ],
+    "units": [
+      "g10-statistics/04-spread/01-quartiles-and-deciles"
+    ],
+    "minutes": 4,
+    "why": "מה אומר \"העשירון העליון\", ואיך מוצאים רבעון ועשירון ברשימה ובטבלה מצטברת."
+  },
+  {
+    "youtubeId": "No8X7Mh16kA",
+    "title": "סטטיסטיקה כיתה ח / כיתה י' 4 יחידות | חישוב טווח (ב-3 דקות!)",
+    "channel": "פתרון פשוט",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/04-spread"
+    ],
+    "units": [
+      "g10-statistics/04-spread/02-range"
+    ],
+    "minutes": 4,
+    "why": "טווח מרשימה, מטבלה ומדיאגרמה, ותמיד לפי הערכים ולא לפי השכיחויות."
+  },
+  {
+    "youtubeId": "yOAKCm6JjDQ",
+    "title": "טווח, שונות וסטיית תקן | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/04-spread"
+    ],
+    "units": [
+      "g10-statistics/04-spread/03-standard-deviation",
+      "g10-statistics/04-spread/02-range"
+    ],
+    "minutes": 4,
+    "why": "אותו ממוצע ופיזור אחר: מהטווח אל ריבועי ההפרשים, השונות וסטיית התקן."
+  },
+  {
+    "youtubeId": "2PGwFHftLtw",
+    "title": "סטיית תקן – הקדמה – סטטיסטיקה 4 יח\"ל",
+    "channel": "ללמוד בדרך שלך",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/04-spread"
+    ],
+    "units": [
+      "g10-statistics/04-spread/03-standard-deviation"
+    ],
+    "minutes": 5,
+    "why": "לפני הנוסחה: שתי כיתות עם אותו ממוצע, ורואים בדיאגרמה באיזו מהן הציונים רחוקים ממנו יותר."
+  },
+  {
+    "youtubeId": "OtdB6CJE1hc",
+    "title": "סטטיסטיקה כיתה י' 4 יחידות | איך למצוא סטיית תקן ברשימה ובטבלת שכיחויות!",
+    "channel": "פתרון פשוט",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/04-spread"
+    ],
+    "units": [
+      "g10-statistics/04-spread/04-from-a-table",
+      "g10-statistics/04-spread/03-standard-deviation"
+    ],
+    "minutes": 7,
+    "why": "מציבים בנוסחת סטיית התקן פעם לרשימה ופעם לטבלה, וכופלים כל ריבוע בשכיחות שלו."
+  },
+  {
+    "youtubeId": "h3wxwJRPo7I",
+    "title": "כיתה י' 4 יחידות | סטטיסטיקה - טרנספורמציות (נושא חשוב למבחנים!)",
+    "channel": "פתרון פשוט",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/04-spread"
+    ],
+    "units": [
+      "g10-statistics/04-spread/05-effect-of-change"
+    ],
+    "minutes": 9,
+    "why": "חשבון מים שמתייקר או מוזל: מה קורה לממוצע ולסטיית התקן בתוספת קבועה ובשינוי באחוזים."
+  },
+  {
+    "youtubeId": "fliYU7RvjSs",
+    "title": "השוואת קבוצות - מרכז ופיזור יחד | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/04-spread"
+    ],
+    "units": [
+      "g10-statistics/04-spread/06-combined"
+    ],
+    "minutes": 4,
+    "why": "משווים קבוצות לפי מרכז ופיזור יחד: מי טוב יותר בממוצע ומי עקבי יותר."
+  },
+  {
+    "youtubeId": "qqV6irMYGKM",
+    "title": "✏️קורס סטטיסטיקה 4 יחידות תרגיל מסכם | שכיח,ממוצע,סטיית תקן וטווח",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/04-spread"
+    ],
+    "units": [
+      "g10-statistics/04-spread/06-combined"
+    ],
+    "minutes": 7,
+    "why": "שאלה מסכמת על שכר במפעל: שכיח, חציון, ממוצע, טווח וסטיית תקן מאותם נתונים."
+  }
+]

@@ -1,1 +1,383 @@
-[]
+[
+  {
+    "youtubeId": "BJR0XAmu0wY",
+    "title": "שתי קוביות והסכום | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events"
+    ],
+    "units": [
+      "g10-probability/01-events/01-sample-space"
+    ],
+    "minutes": 3,
+    "why": "36 התוצאות של שתי קוביות בטבלה, ולמה לא לכל סכום יש אותו סיכוי."
+  },
+  {
+    "youtubeId": "J3JmobxtdgE",
+    "title": "הסתברות — סולם 0 עד 1 והמקרים הרצויים | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events"
+    ],
+    "units": [
+      "g10-probability/01-events/01-sample-space",
+      "g10-probability/01-events/02-complement"
+    ],
+    "minutes": 3,
+    "why": "סולם ההסתברות מ־0 עד 1, מקרים רצויים מתוך כל המקרים, והמאורע המשלים."
+  },
+  {
+    "youtubeId": "mdjtLP4Vi8M",
+    "title": "מרחב מדגם, מאורעות ודיאגרמת ון | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events"
+    ],
+    "units": [
+      "g10-probability/01-events/03-union-and-intersection",
+      "g10-probability/01-events/02-complement"
+    ],
+    "minutes": 4,
+    "why": "איחוד, חיתוך, משלים ומאורעות זרים בדיאגרמת ון, עם דוגמאות ממספרים ומהטלות מטבע."
+  },
+  {
+    "youtubeId": "z3x7YilLWO0",
+    "title": "כללי ההסתברות וחיבור מאורעות | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events"
+    ],
+    "units": [
+      "g10-probability/01-events/03-union-and-intersection",
+      "g10-probability/01-events/05-combined"
+    ],
+    "minutes": 4,
+    "why": "למה מחסירים את החיתוך כשמחשבים איחוד, ואיך מזהים נתונים שאינם אפשריים."
+  },
+  {
+    "youtubeId": "1pIospkmJws",
+    "title": "מאורעות זרים וחיבור הסתברויות — לפחות אחד | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events"
+    ],
+    "units": [
+      "g10-probability/01-events/03-union-and-intersection"
+    ],
+    "minutes": 4,
+    "why": "מתי מותר פשוט לחבר הסתברויות, ומתי צריך להוריד את החלק המשותף."
+  },
+  {
+    "youtubeId": "-Ag3uXPyIE8",
+    "title": "הסתברות כשכיחות יחסית וכיחס שטחים | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events"
+    ],
+    "units": [
+      "g10-probability/01-events/04-frequency-and-area"
+    ],
+    "minutes": 4,
+    "why": "הסתברות כיחס שטחים במטרה ובגלגל מזל, וכשכיחות יחסית בניסוי."
+  },
+  {
+    "youtubeId": "Q7sgeZskPKU",
+    "title": "הסתברות לפי לפלאס ולפי שכיחות יחסית | מתמטיקה לכיתה י׳ · 3 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events"
+    ],
+    "units": [
+      "g10-probability/01-events/04-frequency-and-area"
+    ],
+    "minutes": 4,
+    "why": "מתי סופרים תוצאות, מתי משווים שטחים, ואיך מעריכים סיכוי מתוך תוצאות שנצפו."
+  },
+  {
+    "youtubeId": "r845Q89KvJ0",
+    "title": "טבלה דו-ממדית | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/01-build-from-counts",
+      "g10-probability/02-table/02-build-from-percents",
+      "g10-probability/02-table/04-inside-a-group"
+    ],
+    "minutes": 4,
+    "why": "משלימים טבלה לפי הסכומים בשוליים, מחשבים בתוך שורה או עמודה, ובסוף עוברים לטבלה של הסתברויות."
+  },
+  {
+    "youtubeId": "x-6FQ0vK0U0",
+    "title": "הסתברות: טבלה תלת-ראשית (3 עמודות / 3 שורות) עם נעלם p (שאלוני 471 ו-571)",
+    "channel": " NEXT LEVEL - Oriel Tsarfati",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/03-two-by-three"
+    ],
+    "minutes": 3,
+    "why": "טבלה עם שלוש קבוצות ונעלם $p$; מוזכרת גם טבלה של 3 על 3, שאצלנו אין בה צורך."
+  },
+  {
+    "youtubeId": "w_0zj5Ic4Kw",
+    "title": "הסתברות מותנית — חישוב בצמצום האפשרויות | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/04-inside-a-group"
+    ],
+    "minutes": 4,
+    "why": "מידע נתון מצמצם את האפשרויות, ולכן המכנה משתנה: דוגמאות עם ילדים במשפחה ועם טבלה."
+  },
+  {
+    "youtubeId": "XpGN2f1wXaA",
+    "title": "הסתברות טבלה דו מימדית נעלמים בתוך הטבלה | שאלון 471 | הסתברות",
+    "channel": "Adam - Math",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/05-combined"
+    ],
+    "minutes": 5,
+    "why": "טבלה דו־ממדית שבה חלק מהתאים הם נעלמים, ברמה של שאלון 471."
+  },
+  {
+    "youtubeId": "-LUswHexJHY",
+    "title": "הסתברות מותנית - P(AB)=P(A∩B)⁄P(B) | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/03-conditional/01-definition"
+    ],
+    "minutes": 4,
+    "why": "מצמצום האפשרויות אל נוסחת ההסתברות המותנית; אם כתוב בסרטון $P(A\\mid B)$, זה אותו דבר כמו $P(A/B)$ אצלנו."
+  },
+  {
+    "youtubeId": "vrXDDzYWmRk",
+    "title": "P(AB) אינו P(BA) | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/03-conditional/02-two-directions"
+    ],
+    "minutes": 4,
+    "why": "כמעט כל שחקני הכדורסל גבוהים, אבל מעט מהגבוהים הם שחקנים; אם כתוב $P(A\\mid B)$, אצלנו זה $P(A/B)$."
+  },
+  {
+    "youtubeId": "ddP-zaQFDWQ",
+    "title": "מאורעות בלתי תלויים - שלוש בדיקות שקולות | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/03-conditional/03-independence"
+    ],
+    "minutes": 4,
+    "why": "שלוש בדיקות שקולות לאי־תלות והשלמת טבלה לפיהן; אם כתוב $P(A\\mid B)$, אצלנו זה $P(A/B)$."
+  },
+  {
+    "youtubeId": "7K_wUP9Xqyw",
+    "title": "זרים אינם בלתי תלויים | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/03-conditional/03-independence"
+    ],
+    "minutes": 4,
+    "why": "למה מאורעות זרים ומאורעות בלתי תלויים הם שני דברים שונים, בעזרת קוביות."
+  },
+  {
+    "youtubeId": "Md1242jsllQ",
+    "title": "מה זה מאורעות תלויים ובלתי תלויים-פשוט וקל אך מי שלא ידע לא הצליח להשלים את הטבלה וויתר על השאלה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/03-conditional/04-combined"
+    ],
+    "minutes": 4,
+    "why": "קטע משאלת מתכונת: בעזרת אי־תלות מוצאים את משבצת החיתוך ומשלימים את כל הטבלה."
+  },
+  {
+    "youtubeId": "M7Ui_zs-_3Y",
+    "title": "כפל הסתברויות ועץ הסתברויות | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/01-build-a-tree"
+    ],
+    "minutes": 4,
+    "why": "בונים עץ ראשון: כופלים לאורך מסלול ומחברים בין מסלולים."
+  },
+  {
+    "youtubeId": "7fBVjBEamIA",
+    "title": "עץ הסתברויות רב-שלבי | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/01-build-a-tree",
+      "g10-probability/04-tree/05-three-stages"
+    ],
+    "minutes": 4,
+    "why": "מעץ של שני שלבים ועד \"לפחות שני ניצחונות מתוך שלושה\"."
+  },
+  {
+    "youtubeId": "oM-onkcBy20",
+    "title": "הסתברות עץ הסתברויות הוצאה ללא החזרה | שאלון 471 | הסתברות",
+    "channel": "Adam - Math",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/02-with-and-without-return"
+    ],
+    "minutes": 7,
+    "why": "הוצאה בלי החזרה: איך משתנים ההסתברויות בשלב השני של העץ."
+  },
+  {
+    "youtubeId": "SBwnIBGT328",
+    "title": "הסתברות הוצאה החזרה | שאלון 471 | הסתברות",
+    "channel": "Adam - Math",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/02-with-and-without-return"
+    ],
+    "minutes": 6,
+    "why": "הוצאה עם החזרה: ההסתברויות בשלב השני נשארות כמו בראשון."
+  },
+  {
+    "youtubeId": "CfC4b6mt6uQ",
+    "title": "נוסחת ההסתברות השלמה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/03-total"
+    ],
+    "minutes": 4,
+    "why": "הסתברות שלמה כממוצע משוקלל: שתי קופסאות, שתי מכונות ומציאת משקל חסר."
+  },
+  {
+    "youtubeId": "BGmP5N5jbJE",
+    "title": "נוסחת בייס - בדיקה חיובית למחלה נדירה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/04-backwards"
+    ],
+    "minutes": 4,
+    "why": "בדיקה חיובית למחלה נדירה: סופרים אנשים בעץ ומגלים מה באמת הסיכוי לחלות."
+  },
+  {
+    "youtubeId": "2VKx_jqtP0M",
+    "title": "הסתברות עץ למתחילים 4-5 יחידות.הוצאת כדורים מקופסה ללא החזרה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/05-three-stages"
+    ],
+    "minutes": 8,
+    "why": "מוציאים שלושה כדורים בלי החזרה, בונים עץ של שלוש קומות ומעדכנים את המכנה בכל הוצאה."
+  },
+  {
+    "youtubeId": "YIaQqNc1Q0k",
+    "title": "הסתברות: עץ הסתברויות עם כמות לא ידועה – \"קוראים לזה x ומתגלגלים\" (שאלוני 471 ו-571)",
+    "channel": " NEXT LEVEL - Oriel Tsarfati",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/06-combined"
+    ],
+    "minutes": 6,
+    "why": "כשמספר הכדורים אינו ידוע: מסמנים אותו ב־$x$ ובונים את העץ כרגיל."
+  },
+  {
+    "youtubeId": "M2AxFw1crRg",
+    "title": "פתרון בגרות 471 (35471) קיץ מועד ב 2025 שאלה 3 – הסתברות: תפוחים ואגסים במגירות",
+    "channel": "פשוט להצליח במתמטיקה ",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/06-combined"
+    ],
+    "minutes": 8,
+    "why": "שאלת בגרות 471 מקיץ 2025, סעיף אחר סעיף: עץ בלי החזרה, \"לפחות אחד\" והסתברות מותנית."
+  }
+]

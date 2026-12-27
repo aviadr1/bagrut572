@@ -1,1 +1,439 @@
-[]
+[
+  {
+    "youtubeId": "d2pY7ncGKgs",
+    "title": "מבנה הוכחה — נתון, טענה ונימוק | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/01-claim-and-reason"
+    ],
+    "minutes": 3,
+    "why": "בונים הוכחה קצרה שורה אחר שורה: מה נתון, מה טוענים ומה הנימוק, בלי להסתמך על מה שנראה בציור."
+  },
+  {
+    "youtubeId": "osfZ4-8WNgU",
+    "title": "ישרים מקבילים וזוויות — משפט והיפוכו | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/01-claim-and-reason"
+    ],
+    "minutes": 3,
+    "why": "זוויות בין ישרים מקבילים בשני הכיוונים: מתי מסיקים מהמקבילות על הזוויות, ומתי מהזוויות על המקבילות."
+  },
+  {
+    "youtubeId": "fqvtYsNNeMU",
+    "title": "זווית חיצונית למשולש | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/02-sides-and-angles"
+    ],
+    "minutes": 3,
+    "why": "זווית חיצונית שווה לסכום שתי הזוויות הפנימיות הרחוקות ממנה, עם תרגול ועם הטעות הנפוצה."
+  },
+  {
+    "youtubeId": "2Q8lXrjruqQ",
+    "title": "אי־שוויון המשולש | מתמטיקה כיתה ח'",
+    "channel": "גשר למורה",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/02-sides-and-angles"
+    ],
+    "minutes": 2,
+    "why": "בשתי דקות: אילו שלושה אורכים יכולים להיות צלעות של משולש, ובאיזה תחום נמצאת הצלע השלישית."
+  },
+  {
+    "youtubeId": "vLXrjCpdib0",
+    "title": "מול הצלע הגדולה במשולש נמצאת הזוית הגדולה יותר וההיפך.מול הזוית הגדולה במשולש נמצאת הצלע הגדולה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/02-sides-and-angles"
+    ],
+    "minutes": 3,
+    "why": "הוכחה שמשתמשת בכלל: מול הצלע הגדולה במשולש נמצאת הזווית הגדולה, וגם להפך."
+  },
+  {
+    "youtubeId": "BFfWMGu1AKE",
+    "title": "חפיפה לפי צלע-זווית-צלע | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 3,
+    "why": "חפיפה לפי צ.ז.צ, ולמה הזווית חייבת להיות בין שתי הצלעות."
+  },
+  {
+    "youtubeId": "BoVXhyCLKJc",
+    "title": "חפיפה לפי זווית-צלע-זווית וצלע-צלע-צלע | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 3,
+    "why": "שני המשפטים האחרים, צ.צ.צ וז.צ.ז, עם דגש על מקום הצלע ביחס לזוויות."
+  },
+  {
+    "youtubeId": "sc-9iLxzlvQ",
+    "title": "משפט פיתגורס | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/04-right-triangle"
+    ],
+    "minutes": 3,
+    "why": "משפט פיתגורס מהתחלה: מזהים את היתר, ומחשבים יתר או ניצב חסר."
+  },
+  {
+    "youtubeId": "34ZrB6HTVL8",
+    "title": "התיכון ליתר במשולש ישר זווית | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/04-right-triangle"
+    ],
+    "minutes": 4,
+    "why": "מוכיחים שהתיכון ליתר שווה לחצי היתר בעזרת השלמה למלבן, ובודקים גם את המשפט ההפוך."
+  },
+  {
+    "youtubeId": "zBzSLvcuPd4",
+    "title": "משולש שווה שוקיים — גובה, תיכון וחוצה זווית | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 3,
+    "why": "למה הגובה לבסיס, התיכון לבסיס וחוצה זווית הראש הם אותו קטע, ומה קורה כשהצלעות אינן שוות."
+  },
+  {
+    "youtubeId": "GajPLKBvA2Y",
+    "title": "משולש שווה שוקיים — זוויות הבסיס | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 3,
+    "why": "זוויות הבסיס שוות: מחשבים זוויות גם כשהמשולש מסובב."
+  },
+  {
+    "youtubeId": "9iU7Q1-M_MY",
+    "title": "משולש שווה שוקיים — המשפטים ההפוכים | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 4,
+    "why": "הכיוון ההפוך: איך מוכיחים שמשולש הוא שווה שוקיים, ולמה זו טענה שצריך להוכיח בנפרד."
+  },
+  {
+    "youtubeId": "czIWg51Nclk",
+    "title": "זיהוי מקבילית — משפט והמשפט ההפוך | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 4,
+    "why": "אילו נתונים מספיקים כדי לקבוע שמרובע הוא מקבילית, ואילו לא."
+  },
+  {
+    "youtubeId": "VR98XK437IA",
+    "title": "זיהוי מלבן | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 4,
+    "why": "מתי מרובע הוא מלבן, ולמה אלכסונים שווים לבדם אינם מספיקים."
+  },
+  {
+    "youtubeId": "8JlfXUqRk-A",
+    "title": "מעוין — תכונות ותנאי זיהוי | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 4,
+    "why": "תכונות המעוין ותנאי הזיהוי שלו, עם דוגמאות נגדיות."
+  },
+  {
+    "youtubeId": "A8S0Af6YLHg",
+    "title": "מקבילית כיתה ט-י-איך לפתור שאלה בגיאומטריה-כולל הוכחה מפורטת עם טענה ונימוק",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/07-combined"
+    ],
+    "minutes": 16,
+    "why": "שאלה שלמה על מקבילית: זוויות מתחלפות, חפיפה ופיתגורס בהוכחה אחת, ולבסוף חישוב שטח."
+  },
+  {
+    "youtubeId": "77NLWRmgiMU",
+    "title": "קטע אמצעים במשולש ובטרפז | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/02-midsegment"
+    ],
+    "units": [
+      "g10-geometry/02-midsegment/01-in-triangle",
+      "g10-geometry/02-midsegment/03-in-trapezoid"
+    ],
+    "minutes": 3,
+    "why": "מוכיחים את משפט קטע האמצעים במשולש בעזרת בניית עזר; מדקה 2:18 עוברים לטרפז."
+  },
+  {
+    "youtubeId": "0t3rQiV-GLc",
+    "title": "קטע אמצעים במשולש",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/02-midsegment"
+    ],
+    "units": [
+      "g10-geometry/02-midsegment/01-in-triangle"
+    ],
+    "minutes": 12,
+    "why": "הסבר ארוך יותר על קטע אמצעים במשולש: התכונות, ההיגיון שמאחוריהן ותרגיל לדוגמה."
+  },
+  {
+    "youtubeId": "B1pnBKHPEbg",
+    "title": "קורס גיאומטריה-קטע אמצעים במשולש-שיעור 7-הוכחת קטע אמצעים ומקבילית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/02-midsegment"
+    ],
+    "units": [
+      "g10-geometry/02-midsegment/02-prove-it-is-one"
+    ],
+    "minutes": 4,
+    "why": "ישר שיוצא מאמצע צלע ומקביל לצלע אחרת הוא קטע אמצעים: מוכיחים זאת בתוך שאלה עם מקבילית."
+  },
+  {
+    "youtubeId": "iFby5_tTU3k",
+    "title": "קטע אמצעים בטרפז #טרפז #קטעאמצעים #גיאומטריה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/02-midsegment"
+    ],
+    "units": [
+      "g10-geometry/02-midsegment/03-in-trapezoid"
+    ],
+    "minutes": 6,
+    "why": "קטע אמצעים בטרפז: מה התכונות שלו, איך מוכיחים אותן ואיך משתמשים בהן בתרגיל."
+  },
+  {
+    "youtubeId": "3FrXniaiipE",
+    "title": "קטע אמצעים בטרפז-תרגול 2-הוכחת מאונכות בעזרת קטע אמצעים בטרפז",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/02-midsegment"
+    ],
+    "units": [
+      "g10-geometry/02-midsegment/04-combined"
+    ],
+    "minutes": 4,
+    "why": "טרפז עם קטע אמצעים וחוצה זווית: מוכיחים בשתי דרכים שמתקבלת זווית ישרה."
+  },
+  {
+    "youtubeId": "nmW3Cqff6cA",
+    "title": "קורס גיאומטריה-קטע אמצעים במשולש-שיעור 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/02-midsegment"
+    ],
+    "units": [
+      "g10-geometry/02-midsegment/04-combined"
+    ],
+    "minutes": 3,
+    "why": "הוכחה קצרה שבה קטע אמצעים נותן תיכון שהוא גם גובה, ולכן המשולש שווה שוקיים."
+  },
+  {
+    "youtubeId": "KoioZPHLVys",
+    "title": "משולשים דומים ויחס הדמיון | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/01-ratio"
+    ],
+    "minutes": 3,
+    "why": "מהם משולשים דומים, איך מוצאים את יחס הדמיון, ולמה צריך לבדוק את כל זוגות הצלעות."
+  },
+  {
+    "youtubeId": "L2aQwhbEBJU",
+    "title": "דמיון משולשים לפי זוויות ומציאת צלע חסרה | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/02-two-angles"
+    ],
+    "minutes": 3,
+    "why": "שתי זוויות שוות מספיקות לדמיון: קטע מקביל לבסיס, משולשי שעון חול ומציאת צלע חסרה."
+  },
+  {
+    "youtubeId": "xEDRi_qrevE",
+    "title": "מוצאים משולשים דומים בתוך שרטוט | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/02-two-angles"
+    ],
+    "minutes": 4,
+    "why": "איך מוצאים משולשים דומים בתוך שרטוט, ולמה משווים צלע שלמה לצלע שלמה ולא לחלק ממנה."
+  },
+  {
+    "youtubeId": "UukKWFTtb34",
+    "title": "משפטי הדמיון - ז.ז., צ.צ.צ. וצ.ז.צ. | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/03-by-sides"
+    ],
+    "minutes": 4,
+    "why": "שלושת משפטי הדמיון זה לצד זה, עם דוגמה שבה הזווית אינה בין הצלעות ולכן אין מסקנה."
+  },
+  {
+    "youtubeId": "jNOGofbBiAk",
+    "title": "יחס היקפים, יחס שטחים ויחס קווים מיוחדים | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/04-lines-and-perimeters",
+      "g10-geometry/03-similarity/05-areas"
+    ],
+    "minutes": 4,
+    "why": "היקפים, גבהים ותיכונים משתנים לפי יחס הדמיון, והשטחים לפי הריבוע שלו."
+  },
+  {
+    "youtubeId": "weUAKoZIoc8",
+    "title": "יחס הדמיון ויחס השטחים | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/05-areas"
+    ],
+    "minutes": 3,
+    "why": "יחס השטחים בשני הכיוונים: מיחס הצלעות אל השטח, ומהשטחים בחזרה אל הצלעות."
+  },
+  {
+    "youtubeId": "KWh2ig9cfaQ",
+    "title": "יחסי שטחים בגאומטריה – משולשים דומים, טרפז ואלכסונים, תיכון וקטע אמצעים | הכנה לבגרות במתמטיקה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/06-combined"
+    ],
+    "minutes": 13,
+    "why": "שתי שאלות מלאות שמשלבות דמיון ושטחים: אלכסונים בטרפז, ותיכון עם קטע אמצעים במשולש."
+  }
+]

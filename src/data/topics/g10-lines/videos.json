@@ -1,1 +1,285 @@
-[]
+[
+  {
+    "youtubeId": "yx9o9bt1Mxg",
+    "title": "מרחק בין שתי נקודות | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/01-points"
+    ],
+    "units": [
+      "g10-lines/01-points/02-distance",
+      "g10-lines/01-points/01-coordinates",
+      "g10-lines/01-points/04-combined"
+    ],
+    "minutes": 4,
+    "why": "מתחילים בקטעים מקבילים לצירים, מגיעים לנוסחת המרחק דרך פיתגורס, ומזהים סוג משולש לפי אורכי צלעותיו."
+  },
+  {
+    "youtubeId": "Jz808E8rRAM",
+    "title": "אמצע קטע ומציאת קצה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/01-points",
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/01-points/03-midpoint",
+      "g10-lines/04-shapes/02-missing-vertex"
+    ],
+    "minutes": 4,
+    "why": "אמצע קטע כממוצע, קצה חסר כקפיצה כפולה, ומשם אל הקודקוד הרביעי של מקבילית."
+  },
+  {
+    "youtubeId": "_YozGIOcacY",
+    "title": "פונקציה קווית — קצב שינוי אחיד והשיפוע | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/02-line-equation"
+    ],
+    "units": [
+      "g10-lines/02-line-equation/01-slope"
+    ],
+    "minutes": 3,
+    "why": "שיפוע כקצב שינוי קבוע: קוראים אותו מטבלה, מגרף ומשתי נקודות."
+  },
+  {
+    "youtubeId": "eYIfq_P0n4U",
+    "title": "סימן השיפוע, שיפוע אפס וישרים מקבילים | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/02-line-equation",
+      "g10-lines/03-two-lines"
+    ],
+    "units": [
+      "g10-lines/02-line-equation/01-slope",
+      "g10-lines/03-two-lines/01-parallel"
+    ],
+    "minutes": 3,
+    "why": "שיפוע חיובי, שלילי ואפס, ואיך מזהים ישרים מקבילים לפי השיפוע."
+  },
+  {
+    "youtubeId": "5dOTarV8p-U",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 1 | משוואת ישר ע\"פ שיפוע ונקודה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/02-line-equation"
+    ],
+    "units": [
+      "g10-lines/02-line-equation/02-point-and-slope"
+    ],
+    "minutes": 9,
+    "why": "שתי דרכים לכתוב משוואת ישר מנקודה ושיפוע: הצבה ב־$y=mx+b$, או נוסחת הישר."
+  },
+  {
+    "youtubeId": "_h0vsl9Ivfg",
+    "title": "משוואת ישר משתי נקודות או מנקודה ושיפוע | מתמטיקה לכיתה ח׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/02-line-equation",
+      "g10-lines/03-two-lines"
+    ],
+    "units": [
+      "g10-lines/02-line-equation/03-two-points",
+      "g10-lines/03-two-lines/01-parallel"
+    ],
+    "minutes": 3,
+    "why": "משתי נקודות אל השיפוע ואל המשוואה, ואז ישר מקביל דרך נקודה נתונה."
+  },
+  {
+    "youtubeId": "5RMNIHSCmvM",
+    "title": "משוואת ישר - מפורשת, סתומה ומצבים הדדיים | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/02-line-equation"
+    ],
+    "units": [
+      "g10-lines/02-line-equation/04-two-forms"
+    ],
+    "minutes": 4,
+    "why": "עוברים מצורה סתומה לצורה מפורשת, קוראים את השיפוע ואת החיתוכים, ומבחינים בין ישר אנכי לאופקי."
+  },
+  {
+    "youtubeId": "mC2wv8t2wrY",
+    "title": "פונקציה קוית-חיתוך בין שני ישרים.שאלה מסכמת.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/02-line-equation",
+      "g10-lines/03-two-lines"
+    ],
+    "units": [
+      "g10-lines/02-line-equation/05-combined",
+      "g10-lines/03-two-lines/03-meeting-point"
+    ],
+    "minutes": 7,
+    "why": "שאלה מסכמת על שני ישרים: התאמה לגרפים, חיתוך עם הצירים, אורכי קטעים ונקודת המפגש של הישרים."
+  },
+  {
+    "youtubeId": "tYgA9zEnDgw",
+    "title": "ישרים מאונכים - מכפלת השיפועים היא מינוס 1 | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/03-two-lines"
+    ],
+    "units": [
+      "g10-lines/03-two-lines/02-perpendicular"
+    ],
+    "minutes": 4,
+    "why": "רבע סיבוב של משולש השיפוע מראה למה $m_1m_2=-1$, ואיך כותבים ישר מאונך דרך נקודה."
+  },
+  {
+    "youtubeId": "fYHNGDYI4E0",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 10 | תרגול שטח משולש",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/03-two-lines",
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/03-two-lines/04-combined",
+      "g10-lines/04-shapes/04-area"
+    ],
+    "minutes": 7,
+    "why": "מוצאים את משוואת הגובה, את הנקודה שבה הוא פוגש את הצלע ואת אורכו, ומחשבים את שטח המשולש."
+  },
+  {
+    "youtubeId": "k8WjRC6hu60",
+    "title": "מרובעים במערכת צירים | מתמטיקה לכיתה ט׳",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/01-which-quadrilateral"
+    ],
+    "minutes": 3,
+    "why": "מוכיחים שמרובע הוא מקבילית בשתי דרכים: אמצעי האלכסונים או שיפועי הצלעות."
+  },
+  {
+    "youtubeId": "vEMmqReYPbI",
+    "title": "מרובע אמצעי הצלעות - הוכחה בחישוב | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/01-which-quadrilateral"
+    ],
+    "minutes": 4,
+    "why": "מחברים אמצעי צלעות של מרובע ובודקים בחישוב אם התקבלו מקבילית, מלבן או ריבוע."
+  },
+  {
+    "youtubeId": "RU1v3tnAK64",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 12 | תרגול מקבילית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/02-missing-vertex"
+    ],
+    "minutes": 4,
+    "why": "מוצאים את מפגש האלכסונים של מקבילית, וממנו את הקודקוד החסר."
+  },
+  {
+    "youtubeId": "1HaO5btSASo",
+    "title": "תיכון, גובה ואנך אמצעי במערכת צירים | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/03-special-lines"
+    ],
+    "minutes": 4,
+    "why": "תיכון, גובה ואנך אמצעי לאותה צלע: לכל אחד מאיפה באה הנקודה ומאיפה בא השיפוע."
+  },
+  {
+    "youtubeId": "LRNGGm9Y-hY",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 8 | גובה במשולש",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/03-special-lines"
+    ],
+    "minutes": 4,
+    "why": "דוגמה קצרה וממוקדת למשוואת גובה במשולש."
+  },
+  {
+    "youtubeId": "n4kKxtZBQL0",
+    "title": "גיאומטריה אנליטית 4 יחידות-מציאת משוואת ישר ואמצע קטע במשולש",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/03-special-lines"
+    ],
+    "minutes": 10,
+    "why": "באותו משולש מוצאים גם את משוואת התיכון וגם את משוואת הגובה."
+  },
+  {
+    "youtubeId": "zliwk7ntErA",
+    "title": "כיתה י' 4 יחידות | גיאומטריה אנליטית עם משולש שווה שוקיים (שאלה מסכמת)",
+    "channel": "פתרון פשוט",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 13,
+    "why": "שאלה מסכמת על משולש שווה שוקיים: מרחק, אמצע קטע, משוואות ישרים וישרים מאונכים."
+  },
+  {
+    "youtubeId": "nBfD38ofySg",
+    "title": "שיפוע הישר כטנגנס זווית הנטייה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "channel": "קליק של ידע",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/05-slope-and-angle"
+    ],
+    "units": [
+      "g10-lines/05-slope-and-angle/01-tangent",
+      "g10-lines/05-slope-and-angle/02-between-lines"
+    ],
+    "minutes": 4,
+    "why": "השיפוע הוא הטנגנס של זווית הנטייה, גם בישר יורד, ובסוף מוצאים את הזווית החדה בין שני ישרים."
+  }
+]
