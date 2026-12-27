@@ -1,0 +1,37 @@
+---
+/** The water tunnel of Samos, seen from above. 0.26 px to a metre: the city opening is 800 m east and 600 m north of the spring opening. */
+import SceneBox from '../scene/SceneBox.astro';
+import { arrow } from '../scene/kit';
+interface Props { step: 'scene' | 'guess' | 'walk' | 'sum' | 'aim'; caption?: string }
+const { step, caption } = Astro.props;
+const alt = {
+  scene: 'מבט מלמעלה: הר, מעיין בצד אחד שלו ועיר בצד השני',
+  guess: 'אותו הר. שתי מנהרות יוצאות משני הצדדים ועוברות זו ליד זו בלי להיפגש',
+  walk: 'אותו הר. הולכים מסביבו: 200 מטר דרומה, 900 מזרחה, 800 צפונה ו־100 מערבה',
+  sum: 'אותו הר. חץ ישר דרך ההר, ולידו 800 מטר מזרחה ו־600 מטר צפונה',
+  aim: 'אותו הר. ליד כל פתח משולש קטן של 8 ו־6 מטר, והצלע הארוכה שלו מכוונת אל הפתח השני',
+}[step];
+---
+<SceneBox box="0 0 400 300" alt={alt} caption={caption}>
+  <path class="grass" d="M86 208C66 160 110 92 170 70C212 54 262 44 282 62C304 100 290 172 240 205C190 236 118 236 86 208Z" />
+  <path class="ln off" d="M118 196C106 160 136 116 180 96C214 82 250 78 262 92C272 122 258 158 222 182C186 204 140 208 118 196ZM150 176C146 152 166 130 194 120C216 114 236 114 238 126C240 146 222 164 200 172C180 180 158 184 150 176Z" />
+  <path class="pool" d="M52 224q-14 18 0 22q14 -4 0 -22Z" /><text class="he" x="36" y="206">המעיין</text>
+  <path class="pg" d="M236 34v-14l8 -8 8 8v14ZM254 34v-20l8 -8 8 8v20ZM272 34v-12l8 -8 8 8v12Z" /><text class="he" x="212" y="30">העיר</text>
+  <path class="ln" d={arrow(374, 262, 374, 226, 8)} /><text class="he" x="374" y="280">צפון</text>
+  {step === 'guess' && <g><path class="l4" d="M80 215L236 158" /><path class="l2" d="M288 59L132 128" /><text class="big" x="184" y="140">?</text></g>}
+  {step === 'walk' && <g>
+    <path class="l2" d={arrow(80, 215, 80, 263, 8)} /><path class="l1" d={arrow(80, 267, 310, 267, 8)} /><path class="l2" d={arrow(314, 267, 314, 64, 8)} /><path class="l1" d={arrow(314, 59, 294, 59, 7)} />
+    <text class="t2" x="102" y="250">200</text><text class="t1" x="197" y="288">900</text><text class="t2" x="334" y="168">800</text><text class="t1" x="310" y="48">100</text>
+  </g>}
+  {step === 'sum' && <g>
+    <path class="l1 dash" d="M80 215H288" /><path class="l2 dash" d="M288 215V59" /><path class="l4" d={arrow(80, 215, 284, 62, 10)} />
+    <text class="t1" x="184" y="234">800</text><text class="t2" x="308" y="142">600</text><text class="t4" x="162" y="128">1000</text>
+  </g>}
+  {step === 'aim' && <g>
+    <path class="l4 dash" d="M80 215L288 59" />
+    <path class="a4" d="M80 215H128V179ZM288 59H240V95Z" /><path class="l1" d="M80 215H128M288 59H240" /><path class="l2" d="M128 215V179M240 59V95" /><path class="l4" d="M80 215L128 179M288 59L240 95" />
+    <text class="t1" x="104" y="234">8</text><text class="t2" x="141" y="203">6</text><text class="t1" x="262" y="52">8</text><text class="t2" x="227" y="83">6</text>
+  </g>}
+  <circle class="dot" cx="80" cy="215" r="6" /><circle class="dot" cx="288" cy="59" r="6" />
+</SceneBox>
+<style>.pool { fill: var(--accent-3); stroke: var(--plot-label); stroke-width: 1.2; }</style>

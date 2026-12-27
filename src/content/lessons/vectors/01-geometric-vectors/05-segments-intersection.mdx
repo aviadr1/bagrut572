@@ -13,8 +13,11 @@ import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
 import Solid from '../../../../components/figures/Solid.astro';
+import Drawing from '~/components/ideas/Drawing.astro';
 
 במקבילית $ABCD$ הנקודה $E$ היא אמצע $BC$. הקטעים $AE$ ו־$BD$ נפגשים ב־$P$. איזה חלק מ־$AE$ הוא $AP$? אין אף אורך בשאלה, ובכל זאת יש תשובה.
+
+<Drawing x={[-0.5,4.3]} y={[-0.55,2.5]} width={340} height={216} segments={[{from:[0,0],to:[3,0]},{from:[3,0],to:[3.8,2]},{from:[3.8,2],to:[0.8,2]},{from:[0.8,2],to:[0,0]},{from:[0,0],to:[3.4,1],color:2},{from:[3,0],to:[0.8,2],color:3}]} dots={[{at:[0,0],label:'A',dx:-12,dy:14},{at:[3,0],label:'B',dx:8,dy:20},{at:[3.8,2],label:'C',dx:12,dy:-8},{at:[0.8,2],label:'D',dx:-10,dy:-10},{at:[3.4,1],label:'E',dx:16,dy:6},{at:[2.2667,0.6667],label:'P',dy:-14}]} alt="מקבילית ABCD. הקטע מ-A לאמצע הצלע BC והאלכסון BD נחתכים בנקודה P" />
 
 נסמן $\overrightarrow{AB}=\underline{u}$ ו־$\overrightarrow{AD}=\underline{v}$, ונלך מ־$A$ אל $P$ בשתי דרכים.
 
