@@ -1,24 +1,27 @@
 ---
 /** Systems: two fire lookout towers, 6 km apart, see the same smoke. 34 px to a km. Tower A is at (0,0), B at (6,0), the fire at (2,4). */
 import Scene from './Scene.astro';
-interface Props { step: 'scene' | 'walk' | 'lines'; caption?: string }
+interface Props { step: 'scene' | 'walk' | 'one' | 'lines'; caption?: string }
 const { step, caption } = Astro.props;
+const map = step === 'one' || step === 'lines';
 const X = (x: number) => 78 + 34 * x, Y = (y: number) => 214 - 34 * y;
 const trees = [[30, 90], [58, 60], [110, 40], [196, 66], [232, 104], [300, 80], [326, 130], [262, 150], [196, 150], [112, 150], [34, 150], [268, 46]];
 const alt = {
   scene: 'יער עם שני מגדלי תצפית, א משמאל וב מימין, ועמוד עשן ביניהם, רחוק בתוך היער',
   walk: 'אותו יער. מאותו מגדל א יוצאת דרך מתפתלת בין העצים, ואינה מגיעה לעשן',
+  one: 'אותו יער על מפה משובצת. קו אחד יוצא ממגדל א, וסימן שאלה לידו',
   lines: 'אותו יער על מפה משובצת. קו אחד יוצא ממגדל א וקו שני ממגדל ב, והם נחתכים בעשן, בנקודה (2,4)',
 }[step];
 ---
-<Scene alt={alt} h={step === 'lines' ? 252 : 236} y={12} caption={caption}>
+<Scene alt={alt} h={map ? 252 : 236} y={12} caption={caption}>
   <path class="earth" d="M0 12h360v260h-360z" />
-  {step === 'lines' && <path class="thin faint" d={[0, 1, 2, 3, 4, 5, 6].map((k) => `M${X(k)} 26V214`).join('') + [0, 1, 2, 3, 4, 5].map((k) => `M${X(0)} ${Y(k)}H${X(6)}`).join('')} />}
-  {step !== 'lines' && trees.map(([x, y]) => <path class="f3 soft thin" d={`M${x} ${y - 22}l11 22h-22z`} />)}
-  <circle class="f4" cx={X(2)} cy={Y(4)} r="6" />
-  {step !== 'lines' && <path class="l4" d={`M${X(2)} ${Y(4) - 8}q-10 -10 0 -18t0 -16M${X(2) + 9} ${Y(4) - 6}q-8 -10 2 -18t2 -14`} />}
-  {[['א', 0], ['ב', 6]].map(([n, k]) => <g transform={`translate(${X(k as number)} 214)`}><path d="M-10 0l5 -26h10l5 26M-8 -10h16M-6 -20h12" class={step === 'lines' ? 'thin' : ''} /><path class="wall" d="M-9 -38h18v12h-18z" /><path class="f2" d="M-12 -38l12 -9l12 9z" /><text class="he" x={k === 0 ? -34 : 36} y="-6">{`מגדל ${n}`}</text></g>)}
+  {map && <path class="thin faint" d={[0, 1, 2, 3, 4, 5, 6].map((k) => `M${X(k)} 26V214`).join('') + [0, 1, 2, 3, 4, 5].map((k) => `M${X(0)} ${Y(k)}H${X(6)}`).join('')} />}
+  {!map && trees.map(([x, y]) => <path class="f3 soft thin" d={`M${x} ${y - 22}l11 22h-22z`} />)}
+  {!map && <circle class="f4" cx={X(2)} cy={Y(4)} r="6" />}
+  {!map && <path class="l4" d={`M${X(2)} ${Y(4) - 8}q-10 -10 0 -18t0 -16M${X(2) + 9} ${Y(4) - 6}q-8 -10 2 -18t2 -14`} />}
+  {[['א', 0], ['ב', 6]].map(([n, k]) => <g transform={`translate(${X(k as number)} 214)`}><path d="M-10 0l5 -26h10l5 26M-8 -10h16M-6 -20h12" class={map ? 'thin' : ''} /><path class="wall" d="M-9 -38h18v12h-18z" /><path class="f2" d="M-12 -38l12 -9l12 9z" /><text class="he" x={k === 0 ? -34 : 36} y="-6">{`מגדל ${n}`}</text></g>)}
   {step === 'walk' && <g><path class="ask" d="M84 206q50 -14 26 -40t34 -22t44 -14t10 -40t44 -6" /><path class="solid" d="M251 85l-10 -6v11z" /><text class="big halo" x="270" y="96">?</text></g>}
+  {step === 'one' && <g><path class="l1" d={`M${X(0)} ${Y(0)}L${X(2.6)} ${Y(5.2)}`} /><text class="big" x={X(2) + 24} y={Y(3)}>?</text></g>}
   {step === 'lines' && <g>
     <path class="l1" d={`M${X(0)} ${Y(0)}L${X(2.6)} ${Y(5.2)}`} /><path class="l2" d={`M${X(6)} ${Y(0)}L${X(1)} ${Y(5)}`} /><circle class="f4" cx={X(2)} cy={Y(4)} r="7" />
     <text class="it" x={X(3) + 16} y={Y(4) - 4}>(2, 4)</text>

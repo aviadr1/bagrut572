@@ -1,13 +1,14 @@
 ---
 /** Inequalities: an old bridge with a 12 ton sign, a truck of 4.5 tons and pallets of 0.75 tons. */
 import Scene from './Scene.astro';
-interface Props { step: 'scene' | 'try' | 'solve'; caption?: string }
+interface Props { step: 'scene' | 'try' | 'weigh' | 'solve'; caption?: string }
 const { step, caption } = Astro.props;
 const load = step === 'try' ? 12 : step === 'solve' ? 10 : 0;
-const at = step === 'scene' ? 'translate(8 100)' : step === 'try' ? 'translate(134 118) rotate(24)' : 'translate(118 100)';
+const at = step === 'scene' || step === 'weigh' ? 'translate(8 100)' : step === 'try' ? 'translate(134 118) rotate(24)' : 'translate(118 100)';
 const alt = {
   scene: 'נהר, ומעליו גשר ישן. לפני הגשר שלט עם המספר 12 ומשאית ריקה. מעל המשאית תלוי משטח אחד של סחורה',
   try: 'אותו גשר, שבור באמצע, והמשאית העמוסה נוטה לתוך הנהר',
+  weigh: 'אותו מקום. המשאית הריקה ועליה המספר 4.5, ומשטח אחד ועליו המספר 0.75',
   solve: 'אותו גשר שלם, ועליו המשאית עם עשרה משטחים. מתחת: 4.5 ועוד 10 כפול 0.75 הם 12',
 }[step];
 ---
@@ -20,5 +21,6 @@ const alt = {
   <g transform={at}><path class="wall" d="M0 -12h84v-6h-84z" /><path class="f3" d="M86 -12v-34h18l12 16v18z" /><path class="hole" d="M92 -40h10l8 12h-18z" /><circle class="solid" cx="16" cy="-6" r="6" /><circle class="solid" cx="34" cy="-6" r="6" /><circle class="solid" cx="98" cy="-6" r="6" />
     {[...Array(load).keys()].map((i) => <rect class="f2 soft" x={2 + 16 * (i % 5)} y={-30 - 12 * Math.floor(i / 5)} width="15" height="11" />)}</g>
   {step === 'scene' && <g><path d="M46 18v20l-14 14M46 38l14 14" /><rect class="f2 soft" x="32" y="52" width="28" height="18" /><text class="he" x="106" y="42">משטח אחד</text><text class="he" x="48" y="146">המפעל</text><text class="he" x="322" y="146">העיר</text></g>}
+  {step === 'weigh' && <g><path d="M46 18v20l-14 14M46 38l14 14" /><rect class="f2 soft" x="32" y="52" width="28" height="18" /><text x="88" y="50">0.75</text><text x="146" y="84">4.5</text></g>}
   {step === 'solve' && <text x="180" y="202">4.5 + 10 · 0.75 = 12</text>}
 </Scene>
