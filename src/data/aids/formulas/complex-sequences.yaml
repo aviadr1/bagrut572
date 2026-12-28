@@ -1,0 +1,38 @@
+version: 1
+order: 3
+groups:
+  - id: complex-sequences
+    title: סדרה הנדסית של מספרים מרוכבים
+    items:
+      - id: f-complex-sequences-01
+        title: איבר כללי בהצגה קוטבית
+        tex: a_n=|a_1||q|^{n-1}\,\text{cis}\big(\theta_1+(n-1)\alpha\big)
+        link: complex-sequences/01-spirals
+        note: $\theta_1=\arg a_1$, $\alpha=\arg q$.
+        keys: ספירלה
+      - id: f-complex-sequences-02
+        title: מתי איבר ממשי או מדומה
+        tex: \arg a_n=180^\circ k\;\;\text{או}\;\;\arg a_n=90^\circ+180^\circ k
+        link: complex-sequences/01-spirals
+        note: "הראשון: ממשי. השני: מדומה טהור."
+      - id: f-complex-sequences-03
+        title: מתי הסכום מתאפס
+        tex: S_n=0\iff q^n=1\qquad(q\ne1,\;a_1\ne0)
+        link: complex-sequences/02-sums
+      - id: f-complex-sequences-04
+        title: שורשי היחידה כסדרה
+        tex: q=\text{cis}\,\frac{360^\circ}n\qquad 1+q+q^2+\dots+q^{n-1}=0
+        link: complex-sequences/03-roots-as-sequence
+        note: $n\ge2$. פתרונות של $z^n=w$, לפי סדר הזוויות, הם סדרה הנדסית עם אותה מנה.
+        keys: סכום השורשים
+      - id: f-complex-sequences-05
+        title: שטחים של מצולעים עוקבים
+        tex: \frac{S_{\text{new}}}{S_{\text{old}}}=|q|^{2k}
+        link: complex-sequences/01-spirals
+        note: כשעוברים מ־$k$ איברים עוקבים ל־$k$ האיברים הבאים, כופלים כל קודקוד ב־$q^k$.
+        keys: יחס שטחים מרובע משולש
+      - id: f-complex-sequences-06
+        title: סדרת המודולים
+        tex: "|a_n|=|a_1|\\cdot|q|^{n-1},\\qquad a_n\\overline{a_n}=|a_1|^2|q|^{2(n-1)}"
+        link: complex-sequences/02-sums
+        note: שתיהן סדרות הנדסיות של מספרים ממשיים.

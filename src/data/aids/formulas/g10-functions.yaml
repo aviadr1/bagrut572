@@ -1,0 +1,76 @@
+version: 1
+order: 12
+groups:
+  - id: g10-functions
+    title: "פונקציות: ישר, פרבולה וסימטריה"
+    items:
+      - id: f-g10-functions-01
+        title: שיפוע של ישר דרך שתי נקודות
+        tex: m=\frac{y_2-y_1}{x_2-x_1}
+        official: true
+        link: g10-functions/02-linear-and-quadratic/01-linear
+        note: בנוסחה $f(x)=mx+b$ המספר $b$ הוא הגובה על ציר $y$.
+        keys: קו ישר קצב
+      - id: f-g10-functions-02
+        title: קודקוד של פרבולה
+        tex: x=-\frac{b}{2a}
+        link: g10-functions/02-linear-and-quadratic/02-vertex
+        note: את הגובה מוצאים בהצבה. זה גם ציר הסימטריה, באמצע בין שתי נקודות האפס.
+        keys: מינימום מקסימום ציר סימטריה
+      - id: f-g10-functions-03
+        title: בדיקת פונקציה זוגית
+        tex: f(-x)=f(x)
+        link: g10-functions/03-powers-and-parity/03-parity
+        note: לכל $x$ בתחום. הגרף סימטרי ביחס לציר $y$.
+        keys: סימטריה זוגיות
+      - id: f-g10-functions-04
+        title: בדיקת פונקציה אי־זוגית
+        tex: f(-x)=-f(x)
+        link: g10-functions/03-powers-and-parity/03-parity
+        note: לכל מספר בתחום. הגרף נשאר אותו דבר אחרי חצי סיבוב סביב הראשית.
+        keys: סימטריה זוגיות
+  - id: g10-functions-moves
+    title: "פונקציות: שינויים בגרף"
+    items:
+      - id: f-g10-functions-moves-01
+        title: הזזה למעלה ולמטה
+        tex: f(x)+k:\ (a,b)\to(a,b+k)
+        link: g10-functions/04-transformations/01-vertical-shift
+        note: נקודות האפס משתנות. מקום הקיצון נשאר.
+        keys: הזזה אנכית
+      - id: f-g10-functions-moves-02
+        title: הזזה ימינה ושמאלה
+        tex: f(x-p):\ (a,b)\to(a+p,b)
+        link: g10-functions/04-transformations/02-horizontal-shift
+        note: הגרף זז אל ה־$x$ שמאפס את הסוגריים.
+        keys: הזזה אופקית
+      - id: f-g10-functions-moves-03
+        title: שיקוף בציר x
+        tex: -f(x):\ (a,b)\to(a,-b)
+        link: g10-functions/04-transformations/03-reflections
+        note: מינימום הופך למקסימום.
+        keys: שיקוף איקס
+      - id: f-g10-functions-moves-04
+        title: שיקוף בציר y
+        tex: f(-x):\ (a,b)\to(-a,b)
+        link: g10-functions/04-transformations/03-reflections
+        note: הסוג של כל קיצון נשמר. ימין ושמאל מתחלפים.
+        keys: שיקוף איפסילון
+      - id: f-g10-functions-moves-05
+        title: מתיחה וכיווץ של הגבהים
+        tex: c\cdot f(x):\ (a,b)\to(a,c\,b)
+        link: g10-functions/04-transformations/04-stretch
+        note: נקודות האפס לא זזות. מקדם שלילי הוא גם שיקוף.
+        keys: מתיחה כיווץ כפל
+      - id: f-g10-functions-moves-06
+        title: ערך מוחלט של פונקציה
+        tex: "|f(x)|=\\begin{cases}f(x)&f(x)\\ge0\\\\-f(x)&f(x)\\lt0\\end{cases}"
+        link: g10-functions/05-absolute-value/02-absolute-of-function
+        note: מה שמתחת לציר $x$ מתקפל למעלה.
+        keys: קיפול
+      - id: f-g10-functions-moves-07
+        title: ערך מוחלט כמרחק
+        tex: "|x-p|\\lt d\\iff p-d\\lt x\\lt p+d"
+        link: g10-functions/05-absolute-value/01-absolute-x
+        note: $|x-p|$ הוא המרחק של $x$ מ־$p$.
+        keys: מרחק אי שוויון

@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "order": 13,
+  "items": [
+    {
+      "id": "g10-geometry-t1",
+      "cue": "נתון $AB=DE$, $BC=EF$ ו־$\\sphericalangle B=\\sphericalangle E$. צריך להוכיח $AC=DF$. מה עושים?",
+      "options": [
+        {
+          "id": "a",
+          "text": "חפיפה לפי צ.צ.צ"
+        },
+        {
+          "id": "b",
+          "text": "חפיפה לפי צ.ז.צ"
+        },
+        {
+          "id": "c",
+          "text": "חפיפה לפי ז.צ.ז"
+        },
+        {
+          "id": "d",
+          "text": "משפט פיתגורס"
+        }
+      ],
+      "correct": "b",
+      "why": "הזווית $B$ נמצאת בין $AB$ ל־$BC$. צ.צ.צ דורש את $AC=DF$, וזה מה שצריך להוכיח.",
+      "unit": "g10-geometry/01-toolbox/03-congruence"
+    },
+    {
+      "id": "g10-geometry-t2",
+      "cue": "$\\sphericalangle C=90^\\circ$, $M$ אמצע היתר, וידוע $CM$. מחפשים את היתר. מה הכי קצר?",
+      "options": [
+        {
+          "id": "a",
+          "text": "פיתגורס על שלוש הצלעות"
+        },
+        {
+          "id": "b",
+          "text": "טריגונומטריה"
+        },
+        {
+          "id": "c",
+          "text": "היתר הוא פעמיים התיכון"
+        },
+        {
+          "id": "d",
+          "text": "חפיפת משולשים"
+        }
+      ],
+      "correct": "c",
+      "why": "התיכון ליתר שווה לחצי היתר. לפיתגורס חסרים הניצבים.",
+      "unit": "g10-geometry/01-toolbox/04-right-triangle"
+    },
+    {
+      "id": "g10-geometry-t3",
+      "cue": "במרובע האלכסונים חוצים זה את זה וגם שווים. מה אפשר להסיק?",
+      "options": [
+        {
+          "id": "a",
+          "text": "המרובע מלבן"
+        },
+        {
+          "id": "b",
+          "text": "המרובע מעוין"
+        },
+        {
+          "id": "c",
+          "text": "המרובע ריבוע"
+        },
+        {
+          "id": "d",
+          "text": "רק שהוא מקבילית"
+        }
+      ],
+      "correct": "a",
+      "why": "חוצים זה את זה: מקבילית. מקבילית עם אלכסונים שווים היא מלבן. למעוין צריך אלכסונים מאונכים.",
+      "unit": "g10-geometry/01-toolbox/06-quadrilaterals"
+    },
+    {
+      "id": "g10-geometry-t4",
+      "cue": "$D$ אמצע $AB$, $E$ על $AC$ ו־$DE\\parallel BC$. צריך להוכיח $AE=EC$. מה הנימוק?",
+      "options": [
+        {
+          "id": "a",
+          "text": "קטע אמצעים שווה לחצי הצלע"
+        },
+        {
+          "id": "b",
+          "text": "התיכון חוצה את השטח"
+        },
+        {
+          "id": "c",
+          "text": "צ.צ.צ"
+        },
+        {
+          "id": "d",
+          "text": "קו מאמצע צלע, מקביל לצלע שנייה, חוצה את השלישית"
+        }
+      ],
+      "correct": "d",
+      "why": "עוד לא ידוע ש־$DE$ קטע אמצעים. המשפט ההפוך הוא שמוכיח זאת.",
+      "unit": "g10-geometry/02-midsegment/02-prove-it-is-one"
+    },
+    {
+      "id": "g10-geometry-t5",
+      "cue": "בטרפז ידועים קטע האמצעים והבסיס הגדול. מחפשים את הבסיס הקטן. מה כותבים?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$b=\\frac{MN}2$"
+        },
+        {
+          "id": "b",
+          "text": "$MN=\\frac{a+b}2$, ופותרים"
+        },
+        {
+          "id": "c",
+          "text": "$MN=\\frac{a-b}2$, ופותרים"
+        },
+        {
+          "id": "d",
+          "text": "$b=a-MN$"
+        }
+      ],
+      "correct": "b",
+      "why": "קטע האמצעים הוא ממוצע הבסיסים. מציבים את שני הידועים ומחלצים את השלישי.",
+      "unit": "g10-geometry/02-midsegment/03-in-trapezoid"
+    },
+    {
+      "id": "g10-geometry-t6",
+      "cue": "$D$ על $AB$, $E$ על $AC$ ו־$DE\\parallel BC$, בלי אף אמצע. מחפשים את $DE$. במה מתחילים?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$DE=\\frac{BC}2$"
+        },
+        {
+          "id": "b",
+          "text": "חפיפה לפי ז.צ.ז"
+        },
+        {
+          "id": "c",
+          "text": "$\\triangle ADE\\sim\\triangle ABC$ לפי ז.ז"
+        },
+        {
+          "id": "d",
+          "text": "סכום זוויות"
+        }
+      ],
+      "correct": "c",
+      "why": "המקבילים נותנים זוויות מתאימות שוות, ו־$\\sphericalangle A$ משותפת. חצי נכון רק כשיש אמצע.",
+      "unit": "g10-geometry/03-similarity/02-two-angles"
+    },
+    {
+      "id": "g10-geometry-t7",
+      "cue": "נתונים שטחים של שני משולשים דומים, וצלע באחד. מחפשים את הצלע המתאימה. מה עושים?",
+      "options": [
+        {
+          "id": "a",
+          "text": "מוציאים שורש מיחס השטחים"
+        },
+        {
+          "id": "b",
+          "text": "משתמשים ביחס השטחים כמו שהוא"
+        },
+        {
+          "id": "c",
+          "text": "מעלים את יחס השטחים בריבוע"
+        },
+        {
+          "id": "d",
+          "text": "מחסרים את השטחים"
+        }
+      ],
+      "correct": "a",
+      "why": "יחס השטחים הוא $k^2$, ולצלעות צריך את $k$.",
+      "unit": "g10-geometry/03-similarity/05-areas"
+    },
+    {
+      "id": "g10-geometry-t8",
+      "cue": "$D$ על $BC$ ו־$BD:DC=1:3$. ידוע שטח $\\triangle ABC$, ומחפשים את שטח $\\triangle ABD$. מה משתמשים?",
+      "options": [
+        {
+          "id": "a",
+          "text": "יחס דמיון בריבוע"
+        },
+        {
+          "id": "b",
+          "text": "חפיפת שני המשולשים"
+        },
+        {
+          "id": "c",
+          "text": "$2:1$ של תיכונים"
+        },
+        {
+          "id": "d",
+          "text": "גובה משותף מ־$A$: השטחים ביחס הבסיסים"
+        }
+      ],
+      "correct": "d",
+      "why": "שני המשולשים אינם דומים. יש להם אותו גובה, ולכן $S_{\\triangle ABD}$ הוא רבע מהשלם.",
+      "unit": "g10-geometry/04-medians-and-heights/01-equal-areas"
+    },
+    {
+      "id": "g10-geometry-t9",
+      "cue": "ב־$\\triangle ABC$ הגבהים מ־$A$ ומ־$B$ נפגשים ב־$H$. צריך להוכיח $CH\\perp AB$. מה הנימוק?",
+      "options": [
+        {
+          "id": "a",
+          "text": "שלושת הגבהים נפגשים בנקודה אחת"
+        },
+        {
+          "id": "b",
+          "text": "$H$ מחלקת ביחס $2:1$"
+        },
+        {
+          "id": "c",
+          "text": "$H$ רחוקה באותה מידה מהקודקודים"
+        },
+        {
+          "id": "d",
+          "text": "$CH$ חוצה את $\\sphericalangle C$"
+        }
+      ],
+      "correct": "a",
+      "why": "הגובה השלישי עובר דרך $H$, ולכן $CH$ נמצא עליו.",
+      "unit": "g10-geometry/04-medians-and-heights/03-heights"
+    },
+    {
+      "id": "g10-geometry-t10",
+      "cue": "נתונות $A$ ו־$B$ על הצירים. מחפשים על ציר $x$ נקודה שמרחקה משתיהן שווה. מה עושים?",
+      "options": [
+        {
+          "id": "a",
+          "text": "מוצאים את חיתוך $AB$ עם ציר $x$"
+        },
+        {
+          "id": "b",
+          "text": "לוקחים את שיעור ה־$x$ של האמצע"
+        },
+        {
+          "id": "c",
+          "text": "חותכים את האנך האמצעי של $AB$ עם ציר $x$"
+        },
+        {
+          "id": "d",
+          "text": "מורידים אנך מ־$A$ לציר $x$"
+        }
+      ],
+      "correct": "c",
+      "why": "כל הנקודות שמרחקן מ־$A$ ומ־$B$ שווה נמצאות על האנך האמצעי. לאמצע אותו שיעור $x$ רק אם $AB$ אופקי.",
+      "unit": "g10-geometry/05-bisectors/01-perpendicular-bisector"
+    },
+    {
+      "id": "g10-geometry-t11",
+      "cue": "$\\sphericalangle C=90^\\circ$, $AD$ חוצה את $\\sphericalangle A$, ו־$D$ על $BC$. ידוע $CD$. מה המרחק של $D$ מהיתר?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{CD}2$"
+        },
+        {
+          "id": "b",
+          "text": "$CD$"
+        },
+        {
+          "id": "c",
+          "text": "$BD$"
+        },
+        {
+          "id": "d",
+          "text": "חסר נתון"
+        }
+      ],
+      "correct": "b",
+      "why": "$DC$ מאונך ל־$AC$, ולכן הוא המרחק מהזרוע האחת. $D$ על חוצה הזווית, ולכן המרחק מהזרוע השנייה שווה לו.",
+      "unit": "g10-geometry/05-bisectors/03-angle-bisector"
+    },
+    {
+      "id": "g10-geometry-t12",
+      "cue": "ידועות שלוש הצלעות של $\\triangle ABC$, ו־$AD$ חוצה את $\\sphericalangle A$. מחפשים את $BD$. מה עושים?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$BD=\\frac{BC}2$"
+        },
+        {
+          "id": "b",
+          "text": "פיתגורס ב־$\\triangle ABD$"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{BD}{DC}=\\frac{AC}{AB}$"
+        },
+        {
+          "id": "d",
+          "text": "מחלקים את $BC$ ביחס $AB:AC$"
+        }
+      ],
+      "correct": "d",
+      "why": "$BD$ נוגע ב־$AB$, ולכן היחס הוא $AB:AC$ ולא להפך. חצי נכון בתיכון.",
+      "unit": "g10-geometry/05-bisectors/04-bisector-theorem"
+    }
+  ]
+}

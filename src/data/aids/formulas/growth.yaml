@@ -1,0 +1,35 @@
+version: 1
+order: 8
+groups:
+  - id: growth
+    title: גדילה ודעיכה
+    items:
+      - id: f-growth-01
+        title: המודל
+        tex: f(t)=f(0)\cdot q^t
+        link: growth/01-models/01-model
+        official: true
+        keys: מעריכי M0
+      - id: f-growth-02
+        title: מאחוזים למקדם
+        tex: q=1\pm\frac p{100}
+        link: growth/01-models/02-percent-to-factor
+      - id: f-growth-03
+        title: מציאת הזמן
+        tex: t=\frac{\ln\frac{f(t)}{f(0)}}{\ln q}
+        link: growth/01-models/03-time
+      - id: f-growth-04
+        title: זמן מחצית חיים
+        tex: T=\frac{\ln\frac12}{\ln q}\qquad f(t)=f(0)\left(\frac12\right)^{t/T}
+        link: growth/01-models/04-half-life
+        note: "זמן הכפלה: $T=\\frac{\\ln2}{\\ln q}$."
+        keys: הכפלה
+      - id: f-growth-05
+        title: שתי מדידות
+        tex: q^{\,t_2-t_1}=\frac{f(t_2)}{f(t_1)}
+        link: growth/01-models/05-two-measurements
+      - id: f-growth-06
+        title: קצב שינוי רגעי
+        tex: f'(t)=f(t)\cdot\ln q
+        link: growth/01-models/07-rate-of-change
+        keys: נגזרת

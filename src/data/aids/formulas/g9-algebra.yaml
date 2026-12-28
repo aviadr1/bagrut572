@@ -1,0 +1,88 @@
+version: 1
+order: 19
+groups:
+  - id: g9-algebra
+    title: כפל מקוצר, משוואות וחזקות
+    items:
+      - id: f-g9-algebra-01
+        title: ריבוע של סכום והפרש
+        tex: (a\pm b)^2=a^2\pm2ab+b^2
+        note: האיבר האמצעי הוא פעמיים המכפלה של שני האיברים.
+        official: true
+        link: g9-algebra/01-short-and-equations/01-expand-and-short
+      - id: f-g9-algebra-02
+        title: הפרש ריבועים בכפל מקוצר
+        tex: (a+b)(a-b)=a^2-b^2
+        note: המכפלות האמצעיות מבטלות זו את זו.
+        official: true
+        link: g9-algebra/01-short-and-equations/01-expand-and-short
+      - id: f-g9-algebra-03
+        title: חוק הפילוג המורחב
+        tex: (a+b)(c+d)=ac+ad+bc+bd
+        note: כל איבר בסוגריים הראשונים מוכפל בכל איבר בסוגריים השניים.
+        link: g9-algebra/01-short-and-equations/01-expand-and-short
+      - id: f-g9-algebra-04
+        title: מכפלה שווה לאפס
+        tex: A\cdot B=0\iff A=0\ \text{או}\ B=0
+        note: עובד רק כאשר האגף השני שווה לאפס.
+        link: g9-algebra/01-short-and-equations/03-quadratic-equations
+      - id: f-g9-algebra-05
+        title: נוסחת השורשים למשוואה ריבועית
+        tex: x_{1,2}=\frac{-b\pm\sqrt{b^2-4ac}}{2a}
+        note: למשוואה $ax^2+bx+c=0$ עם $a\ne0$. הדיסקרימיננטה $\Delta=b^2-4ac$ קובעת את מספר הפתרונות.
+        official: true
+        link: g9-algebra/01-short-and-equations/03-quadratic-equations
+      - id: f-g9-algebra-06
+        title: חוקי חזקות עם מעריך שלם
+        tex: a^m\cdot a^n=a^{m+n},\quad \frac{a^m}{a^n}=a^{m-n},\quad (a^m)^n=a^{mn}
+        note: וכן $a^0=1$ ו־$a^{-n}=\frac{1}{a^n}$ עבור $a\ne0$.
+        official: true
+        link: g9-algebra/01-short-and-equations/04-systems-and-powers
+  - id: g9-algebra-factoring
+    title: פירוק לגורמים
+    items:
+      - id: f-g9-algebra-factoring-01
+        title: הוצאת גורם משותף
+        tex: ab+ac=a(b+c)
+        note: תמיד הצעד הראשון בכל פירוק. גם סוגריים שלמים יכולים להיות גורם משותף.
+        link: g9-algebra/02-factoring/01-common-factor
+      - id: f-g9-algebra-factoring-02
+        title: פירוק הפרש ריבועים
+        tex: a^2-b^2=(a-b)(a+b)
+        note: סכום ריבועים $a^2+b^2$ אינו מתפרק מעל הממשיים.
+        official: true
+        link: g9-algebra/02-factoring/02-short-formulas
+      - id: f-g9-algebra-factoring-03
+        title: פירוק ריבוע שלם
+        tex: a^2\pm2ab+b^2=(a\pm b)^2
+        note: בודקים שהקצוות ריבועים והאיבר האמצעי הוא $\pm2ab$.
+        official: true
+        link: g9-algebra/02-factoring/02-short-formulas
+      - id: f-g9-algebra-factoring-04
+        title: פירוק טרינום לפי סכום ומכפלה
+        tex: x^2+(p+q)x+pq=(x+p)(x+q)
+        note: מחפשים שני מספרים שמכפלתם $c$ וסכומם $b$.
+        link: g9-algebra/02-factoring/03-trinomial
+  - id: g9-algebra-fractions
+    title: שברים אלגבריים
+    items:
+      - id: f-g9-algebra-fractions-01
+        title: צמצום שבר אלגברי
+        tex: \frac{A\cdot C}{B\cdot C}=\frac{A}{B}\quad(B\ne0,\ C\ne0)
+        note: קודם רושמים תחום הצבה, מפרקים מונה ומכנה, ורק אז מצמצמים גורמים.
+        link: g9-algebra/03-fractions/01-domain-and-simplify
+      - id: f-g9-algebra-fractions-02
+        title: כפל וחילוק שברים אלגבריים
+        tex: \frac{A}{B}\cdot\frac{C}{D}=\frac{AC}{BD},\quad \frac{A}{B}:\frac{C}{D}=\frac{A}{B}\cdot\frac{D}{C}
+        note: בחילוק כופלים בהופכי ודורשים גם $C\ne0$.
+        link: g9-algebra/03-fractions/02-operations
+      - id: f-g9-algebra-fractions-03
+        title: חיבור וחיסור שברים אלגבריים
+        tex: \frac{A}{M}\pm\frac{B}{M}=\frac{A\pm B}{M}
+        note: מפרקים את המכנים כדי למצוא מכנה משותף קטן ככל האפשר.
+        link: g9-algebra/03-fractions/02-operations
+      - id: f-g9-algebra-fractions-04
+        title: קשר דרך מהירות וזמן
+        tex: t=\frac{s}{v},\quad v=\frac{s}{t}
+        note: "בבעיות הספק: $\\text{זמן}=\\frac{\\text{עבודה}}{\\text{הספק}}$."
+        link: g9-algebra/03-fractions/04-word-problems

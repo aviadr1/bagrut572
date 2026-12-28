@@ -1,0 +1,54 @@
+version: 1
+order: 11
+groups:
+  - id: g10-extremum
+    title: בעיות קיצון
+    items:
+      - id: f-g10-extremum-01
+        title: פונקציה מתוך סיפור
+        tex: \begin{gathered}x+y=k\;\Rightarrow\;y=k-x\\ P(x)=x(k-x)\end{gathered}
+        link: g10-extremum/01-method/01-two-numbers
+        note: הקשר הנתון מחליף את האות השנייה. גוזרים רק אחרי שנשארה אות אחת.
+        keys: אילוץ משתנה מטרה מכפלה סכום
+      - id: f-g10-extremum-02
+        title: הערך הגדול ביותר בתחום
+        tex: S'(x_0)=0,\quad S'\gt0\to S'\lt0
+        link: g10-extremum/01-method/02-range-and-proof
+        note: הנגזרת חיובית לפני הנקודה ושלילית אחריה. אם הקצוות שייכים לתחום, משווים גם אליהם.
+        keys: מקסימום מינימום קצה הוכחה נימוק
+      - id: f-g10-extremum-03
+        title: הכנסה ורווח
+        tex: \begin{gathered}\text{הכנסה}=\text{מחיר}\cdot\text{כמות}\\ \text{רווח}=\text{הכנסה}-\text{עלות}\end{gathered}
+        link: g10-extremum/01-method/03-economics
+        note: כשהמחיר משתנה גם הכמות משתנה. כותבים את שניהם בעזרת מספר הצעדים.
+        keys: כלכלה מחיר מכירה
+      - id: f-g10-extremum-04
+        title: מלבן עם גדר
+        tex: \begin{gathered}2x+y=L\\ S(x)=x(L-2x)\end{gathered}
+        link: g10-extremum/02-geometry/01-rectangle
+        note: כך ליד קיר, כשהגדר עוברת בשלוש צלעות. בלי קיר הקשר הוא $2x+2y=L$.
+        keys: היקף שטח קיר חצר
+      - id: f-g10-extremum-05
+        title: מלבן בתוך משולש
+        tex: \frac{x}{a}=\frac{h-y}{h}
+        link: g10-extremum/02-geometry/03-by-similarity
+        note: המשולש שמעל המלבן דומה למשולש כולו. $a$ הוא הבסיס, $h$ הגובה, $x$ רוחב המלבן ו־$y$ גובהו.
+        keys: דמיון חסום
+      - id: f-g10-extremum-06
+        title: אורך של קטע אנכי בין גרפים
+        tex: d(t)=f(t)-g(t)
+        link: g10-extremum/03-on-graphs/01-vertical-segment
+        note: $f$ הוא הגרף העליון. במקום של הקטע הארוך ביותר $f'(t)=g'(t)$.
+        keys: הפרש פונקציות עליון תחתון
+      - id: f-g10-extremum-07
+        title: מלבן סימטרי מתחת לגרף
+        tex: S(t)=2t\cdot f(t)
+        link: g10-extremum/03-on-graphs/02-rectangle-under-graph
+        note: כשהגרף סימטרי לציר $y$, והפינה הימנית היא $P(t,f(t))$ עם $t\gt0$.
+        keys: פרבולה חסום
+      - id: f-g10-extremum-08
+        title: ריבוע המרחק מנקודה לגרף
+        tex: g(t)=(t-a)^2+(f(t)-b)^2
+        link: g10-extremum/04-with-roots/02-distance
+        note: $A(a,b)$ קבועה. המרחק אינו שלילי, ולכן הוא וריבועו קטנים ביותר באותו $t$. בסוף מוציאים שורש.
+        keys: קרובה ביותר מרחק מינימלי

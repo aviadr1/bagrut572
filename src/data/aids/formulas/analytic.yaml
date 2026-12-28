@@ -1,0 +1,100 @@
+version: 1
+order: 4
+groups:
+  - id: analytic
+    title: גאומטרייה אנליטית
+    items:
+      - id: f-analytic-01
+        title: שיפוע
+        tex: m=\frac{y_2-y_1}{x_2-x_1}
+        link: analytic/01-line-and-circle/01-line-equation
+        official: true
+        keys: ישר
+      - id: f-analytic-02
+        title: משוואת ישר
+        tex: y-y_1=m(x-x_1)
+        link: analytic/01-line-and-circle/01-line-equation
+        official: true
+      - id: f-analytic-03
+        title: ישרים מאונכים
+        tex: m_1\cdot m_2=-1
+        link: analytic/01-line-and-circle/01-line-equation
+        official: true
+        keys: ניצבים
+      - id: f-analytic-04
+        title: מרחק בין נקודות
+        tex: d=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}
+        link: analytic/01-line-and-circle/02-point-line-distance
+        official: true
+      - id: f-analytic-05
+        title: חלוקת קטע ביחס נתון
+        tex: \left(\frac{\ell x_1+kx_2}{k+\ell},\;\frac{\ell y_1+ky_2}{k+\ell}\right)
+        link: analytic/01-line-and-circle/01-line-equation
+        official: true
+        note: "$C$ על הקטע $AB$ ומתקיים $AC:BC=k:\\ell$. אמצע קטע: $k=\\ell$."
+        keys: אמצע
+      - id: f-analytic-06
+        title: מרחק נקודה מישר
+        tex: d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}
+        link: analytic/01-line-and-circle/02-point-line-distance
+        official: true
+      - id: f-analytic-07
+        title: מרחק בין ישרים מקבילים
+        tex: d=\frac{|C_1-C_2|}{\sqrt{A^2+B^2}}
+        link: analytic/01-line-and-circle/02-point-line-distance
+        official: true
+        note: רק כאשר $A$ ו־$B$ זהים בשתי המשוואות.
+      - id: f-analytic-08
+        title: משוואת מעגל
+        tex: (x-a)^2+(y-b)^2=R^2
+        link: analytic/01-line-and-circle/03-circle-equation
+        official: true
+        note: בדף הרשמי היא מופיעה בתוך נוסחת המשיק.
+      - id: f-analytic-09
+        title: משיק למעגל בנקודה שעליו
+        tex: (x_0-a)(x-a)+(y_0-b)(y-b)=R^2
+        link: analytic/01-line-and-circle/04-tangent-at-point
+        official: true
+      - id: f-analytic-10
+        title: מעגלים משיקים
+        tex: d=R_1+R_2\quad\text{או}\quad d=|R_1-R_2|
+        link: analytic/01-line-and-circle/06-two-circles
+        note: "$d$ הוא המרחק בין המרכזים. הראשון: השקה מבחוץ. השני: מבפנים."
+      - id: f-analytic-11
+        title: "פרבולה: מוקד ומדריך"
+        tex: y^2=2px,\qquad F\left(\frac p2,0\right),\qquad x=-\frac p2
+        link: analytic/02-parabola
+        official: true
+        note: כל נקודה על הפרבולה נמצאת במרחקים שווים מהמוקד ומהמדריך.
+      - id: f-analytic-12
+        title: משיק לפרבולה בנקודה שעליה
+        tex: y\cdot y_0=p(x+x_0)
+        link: analytic/02-parabola
+        official: true
+        note: השיפוע $\frac p{y_0}$, כאשר $y_0\ne0$. המשיק חותך את ציר $x$ ב־$(-x_0,0)$.
+      - id: f-analytic-13
+        title: אליפסה
+        tex: \frac{x^2}{a^2}+\frac{y^2}{b^2}=1,\qquad c=\sqrt{a^2-b^2}
+        link: analytic/03-ellipse
+        official: true
+        note: $a>b$, המוקדים $(\pm c,0)$.
+      - id: f-analytic-14
+        title: סכום המרחקים באליפסה
+        tex: PF_1+PF_2=2a
+        link: analytic/03-ellipse
+        keys: מוקדים
+      - id: f-analytic-15
+        title: היפרבולה
+        tex: \frac{x^2}{a^2}-\frac{y^2}{b^2}=1,\qquad c=\sqrt{a^2+b^2}
+        link: analytic/04-hyperbola
+        official: true
+      - id: f-analytic-16
+        title: אסימפטוטות של היפרבולה
+        tex: y=\pm\frac bax
+        link: analytic/04-hyperbola
+        official: true
+      - id: f-analytic-17
+        title: הפרש המרחקים בהיפרבולה
+        tex: "|PF_1-PF_2|=2a"
+        link: analytic/04-hyperbola
+        keys: מוקדים

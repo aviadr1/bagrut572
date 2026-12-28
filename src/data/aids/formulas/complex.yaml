@@ -1,0 +1,94 @@
+version: 1
+order: 1
+groups:
+  - id: complex
+    title: מספרים מרוכבים
+    items:
+      - id: f-complex-01
+        title: חזקות של i
+        tex: i^2=-1,\quad i^3=-i,\quad i^4=1
+        link: complex/01-algebraic-form
+        note: "מחזור של 4: מחלקים את המעריך ב־4 ומסתכלים על השארית."
+      - id: f-complex-02
+        title: צמוד
+        tex: z=a+bi\;\Rightarrow\;\overline z=a-bi
+        link: complex/01-algebraic-form
+        note: $z+\overline z=2a$ ו־$z-\overline z=2bi$.
+      - id: f-complex-03
+        title: מספר כפול הצמוד שלו
+        tex: z\cdot\overline z=a^2+b^2=|z|^2
+        link: complex/01-algebraic-form
+        keys: חילוק מכנה ערך מוחלט מודול
+      - id: f-complex-04
+        title: ערך מוחלט ומרחק
+        tex: "|z|=\\sqrt{a^2+b^2}\\qquad |z_1-z_2|"
+        link: complex/02-gauss-plane
+        note: $|z_1-z_2|$ הוא המרחק בין שתי הנקודות במישור גאוס.
+        keys: מודול
+      - id: f-complex-05
+        title: הצגה קוטבית
+        tex: z=r\,\text{cis}\,\theta=r(\cos\theta+i\sin\theta)
+        link: complex/03-polar-form
+        note: $a=r\cos\theta$, $b=r\sin\theta$. הסימון $\text{cis}$ אינו מופיע בדף הרשמי.
+      - id: f-complex-06
+        title: מציאת הארגומנט
+        tex: \tan\theta=\frac ba
+        link: complex/03-polar-form
+        note: הנוסחה אינה מבדילה בין רביעים נגדיים. מסמנים את הנקודה, ואם $a\lt0$ מוסיפים $180^\circ$ לתוצאת המחשבון.
+        keys: זווית רביע
+      - id: f-complex-07
+        title: מכפלה בהצגה קוטבית
+        tex: r_1\,\text{cis}\,\theta_1\cdot r_2\,\text{cis}\,\theta_2=r_1r_2\,\text{cis}(\theta_1+\theta_2)
+        link: complex/03-polar-form
+        official: true
+        note: סיבוב ומתיחה.
+      - id: f-complex-08
+        title: מנה בהצגה קוטבית
+        tex: \frac{r_1\,\text{cis}\,\theta_1}{r_2\,\text{cis}\,\theta_2}=\frac{r_1}{r_2}\,\text{cis}(\theta_1-\theta_2)
+        link: complex/03-polar-form
+        keys: חילוק
+      - id: f-complex-09
+        title: צמוד והופכי בהצגה קוטבית
+        tex: \overline z=r\,\text{cis}(-\theta)\qquad \frac1z=\frac1r\,\text{cis}(-\theta)
+        link: complex/03-polar-form
+        note: שניהם על אותה קרן מהראשית.
+      - id: f-complex-10
+        title: משפט דה־מואבר
+        tex: (r\,\text{cis}\,\theta)^n=r^n\,\text{cis}(n\theta)
+        link: complex/04-de-moivre
+        official: true
+        keys: חזקה
+      - id: f-complex-11
+        title: שורשים מסדר n
+        tex: z^n=R\,\text{cis}\,\varphi\;\Rightarrow\;z_k=\sqrt[n]R\;\text{cis}\,\frac{\varphi+360^\circ k}n
+        link: complex/05-roots
+        official: true
+        note: $k=0,1,\dots,n-1$. בדף הרשמי הזוויות ברדיאנים.
+      - id: f-complex-12
+        title: שטח המצולע של השורשים
+        tex: S=\frac n2\,r^2\sin\frac{360^\circ}n
+        link: complex/05-roots
+        note: $n\ge3$ קודקודים על מעגל שרדיוסו $r=\sqrt[n]R$.
+        keys: מצולע משוכלל משושה
+      - id: f-complex-13
+        title: סיבוב סביב הראשית
+        tex: z\;\to\;z\cdot\text{cis}\,\alpha
+        link: complex/03-polar-form
+        note: סיבוב ב־$\alpha$ נגד כיוון השעון. כפל ב־$i$ הוא סיבוב ב־$90^\circ$.
+      - id: f-complex-14
+        title: מעגל במישור גאוס
+        tex: "|z-z_0|=R"
+        link: complex/07-loci
+        note: מעגל שמרכזו $z_0$ ורדיוסו $R$.
+        keys: מקום גאומטרי
+      - id: f-complex-15
+        title: אנך אמצעי במישור גאוס
+        tex: "|z-z_1|=|z-z_2|"
+        link: complex/07-loci
+        keys: מקום גאומטרי
+      - id: f-complex-16
+        title: אליפסה במישור גאוס
+        tex: "|z-z_1|+|z-z_2|=2a"
+        link: complex/07-loci
+        note: כאשר $2a>|z_1-z_2|$. הנקודות $z_1,z_2$ הן המוקדים.
+        keys: מקום גאומטרי

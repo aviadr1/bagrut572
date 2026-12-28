@@ -1,0 +1,48 @@
+version: 1
+order: 14
+groups:
+  - id: g10-lines
+    title: ישרים ונקודות
+    items:
+      - id: f-g10-lines-01
+        title: מרחק בין שתי נקודות
+        tex: d=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}
+        official: true
+        link: g10-lines/01-points/02-distance
+        note: משפט פיתגורס על ההפרשים. הסדר של הנקודות לא משנה.
+        keys: אורך קטע פיתגורס
+      - id: f-g10-lines-02
+        title: אמצע קטע
+        tex: x_M=\frac{x_1+x_2}2,\quad y_M=\frac{y_1+y_2}2
+        official: true
+        link: g10-lines/01-points/03-midpoint
+        note: ממוצע של כל שיעור בנפרד. מחברים, לא מחסרים.
+        keys: תיכון אלכסונים
+      - id: f-g10-lines-03
+        title: שיפוע לפי שתי נקודות
+        tex: m=\frac{y_2-y_1}{x_2-x_1}
+        official: true
+        link: g10-lines/02-line-equation/01-slope
+        note: רק כאשר $x_1\ne x_2$. לישר אנכי אין שיפוע.
+        keys: תלילות עלייה
+      - id: f-g10-lines-04
+        title: ישר לפי נקודה ושיפוע
+        tex: y-y_1=m(x-x_1)
+        official: true
+        link: g10-lines/02-line-equation/02-point-and-slope
+        note: אחרי פתיחת סוגריים מגיעים ל־$y=mx+b$.
+        keys: משוואת ישר
+      - id: f-g10-lines-05
+        title: תנאי למאונכות
+        tex: m_1\cdot m_2=-1
+        official: true
+        link: g10-lines/03-two-lines/02-perpendicular
+        note: הופכים את השבר ומחליפים סימן. ישר אופקי וישר אנכי בודקים בלי הנוסחה.
+        keys: ניצבים זווית ישרה גובה
+      - id: f-g10-lines-06
+        title: שיפוע וזווית עם ציר x
+        tex: \tan\alpha=|m|
+        official: true
+        link: g10-lines/05-slope-and-angle/01-tangent
+        note: "$\\alpha$ היא הזווית החדה. בישר עולה $m=\\tan\\alpha$, ובישר יורד $m=-\\tan\\alpha$. לתשובה מוסיפים מילה: עולה או יורד."
+        keys: טנגנס

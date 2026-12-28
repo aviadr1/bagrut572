@@ -1,0 +1,48 @@
+version: 1
+order: 23
+groups:
+  - id: g9-similarity
+    title: דמיון משולשים
+    items:
+      - id: f-g9-similarity-01
+        title: פרופורציית הצלעות בדמיון
+        tex: \frac{AB}{DE}=\frac{BC}{EF}=\frac{AC}{DF}=k
+        link: g9-similarity/01-similarity-theorems/01-ratio-and-aa
+        note: כאשר $\triangle ABC\sim\triangle DEF$. סדר האותיות קובע אילו צלעות מתאימות.
+        keys: יחס דמיון צלעות מתאימות פרופורציה
+      - id: f-g9-similarity-02
+        title: משפט דמיון זווית זווית
+        tex: \sphericalangle A=\sphericalangle D,\;\sphericalangle B=\sphericalangle E\;\Rightarrow\;\triangle ABC\sim\triangle DEF
+        link: g9-similarity/01-similarity-theorems/01-ratio-and-aa
+        note: מספיקות שתי זוויות שוות; הזווית השלישית שווה אוטומטית.
+        keys: ז.ז זוויות שוות דמיון
+      - id: f-g9-similarity-03
+        title: משפט דמיון צלע זווית צלע
+        tex: \frac{AB}{DE}=\frac{AC}{DF},\;\sphericalangle A=\sphericalangle D\;\Rightarrow\;\triangle ABC\sim\triangle DEF
+        link: g9-similarity/01-similarity-theorems/02-sas-and-sss
+        note: הזווית חייבת להיות כלואה בין שתי הצלעות שביחס.
+        keys: צ.ז.צ זווית כלואה
+      - id: f-g9-similarity-04
+        title: משפט דמיון צלע צלע צלע
+        tex: \frac{AB}{DE}=\frac{BC}{EF}=\frac{AC}{DF}\;\Rightarrow\;\triangle ABC\sim\triangle DEF
+        link: g9-similarity/01-similarity-theorems/02-sas-and-sss
+        note: "בודקים התאמה לפי סדר הגודל: קצרה לקצרה, בינונית לבינונית, ארוכה לארוכה."
+        keys: צ.צ.צ שלוש צלעות
+      - id: f-g9-similarity-05
+        title: ישר מקביל לצלע במשולש
+        tex: DE\parallel BC\;\Rightarrow\;\triangle ADE\sim\triangle ABC
+        link: g9-similarity/01-similarity-theorems/03-parallel-similarity
+        note: ולכן $\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}$, וגם $\frac{AD}{DB}=\frac{AE}{EC}$.
+        keys: מקבילים תאלס זוויות מתאימות
+      - id: f-g9-similarity-06
+        title: יחס היקפים וקווים מיוחדים
+        tex: \frac{P_{\triangle ABC}}{P_{\triangle DEF}}=\frac{h_1}{h_2}=\frac{m_1}{m_2}=\frac{l_1}{l_2}=k
+        link: g9-similarity/02-ratios-and-areas/01-perimeters-and-lines
+        note: היקפים, גבהים, תיכונים וחוצי זוויות מתאימים מתייחסים כמו יחס הדמיון.
+        keys: היקף גובה תיכון חוצה זווית
+      - id: f-g9-similarity-07
+        title: יחס שטחים בדמיון משולשים
+        tex: \frac{S_{\triangle ABC}}{S_{\triangle DEF}}=k^2
+        link: g9-similarity/02-ratios-and-areas/02-area-ratio
+        note: "כשמגדילים כל אורך פי $k$, השטח גדל פי $k^2$. בחזרה מיחס שטחים: $k=\\sqrt{\\frac{S_1}{S_2}}$."
+        keys: שטח ריבוע יחס הדמיון

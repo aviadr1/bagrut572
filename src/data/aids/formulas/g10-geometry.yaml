@@ -1,0 +1,123 @@
+version: 1
+order: 13
+groups:
+  - id: g10-geometry
+    title: "גאומטריה: משולשים ומרובעים"
+    items:
+      - id: f-g10-geometry-01
+        title: סכום זוויות במשולש
+        tex: \alpha+\beta+\gamma=180^\circ
+        link: g10-geometry/01-toolbox/02-sides-and-angles
+        note: זווית חיצונית שווה לסכום שתי הפנימיות שאינן צמודות לה.
+        keys: זווית חיצונית
+      - id: f-g10-geometry-02
+        title: אי־שוויון המשולש
+        tex: "|b-c|\\lt a\\lt b+c"
+        link: g10-geometry/01-toolbox/02-sides-and-angles
+        note: כל צלע קצרה מסכום השתיים האחרות.
+        keys: צלעות
+      - id: f-g10-geometry-03
+        title: משפט פיתגורס
+        tex: a^2+b^2=c^2
+        official: true
+        link: g10-geometry/01-toolbox/04-right-triangle
+        note: "$c$ היא היתר. גם להפך: אם השוויון מתקיים, המשולש ישר זווית."
+        keys: ישר זווית ניצב יתר
+      - id: f-g10-geometry-04
+        title: תיכון ליתר
+        tex: CM=\frac{AB}2
+        link: g10-geometry/01-toolbox/04-right-triangle
+        note: כאשר $\sphericalangle C=90^\circ$ ו־$M$ אמצע $AB$.
+        keys: ישר זווית חצי
+      - id: f-g10-geometry-05
+        title: קטע אמצעים במשולש
+        tex: \begin{gathered}MN\parallel BC\\MN=\frac{BC}2\end{gathered}
+        link: g10-geometry/02-midsegment/01-in-triangle
+        note: $M$ ו־$N$ אמצעי $AB$ ו־$AC$.
+        keys: מקביל חצי
+      - id: f-g10-geometry-06
+        title: קטע אמצעים בטרפז
+        tex: MN=\frac{a+b}2
+        link: g10-geometry/02-midsegment/03-in-trapezoid
+        note: מקביל לשני הבסיסים. שטח הטרפז הוא $MN$ כפול הגובה.
+        keys: בסיסים ממוצע
+      - id: f-g10-geometry-07
+        title: שטח מקבילית
+        tex: S=a\cdot h_a
+        official: true
+        link: g10-geometry/01-toolbox/06-quadrilaterals
+        note: $h_a$ הוא הגובה לצלע $a$.
+        keys: שטח גובה
+      - id: f-g10-geometry-08
+        title: שטח טרפז
+        tex: S=\frac{(a+b)\cdot h}2
+        official: true
+        link: g10-geometry/01-toolbox/06-quadrilaterals
+        note: $a$ ו־$b$ הם הבסיסים.
+        keys: שטח בסיסים גובה
+  - id: g10-geometry-similar
+    title: "גאומטריה: דמיון"
+    items:
+      - id: f-g10-geometry-similar-01
+        title: יחס הדמיון
+        tex: \frac{AB}{DE}=\frac{BC}{EF}=\frac{AC}{DF}=k
+        link: g10-geometry/03-similarity/01-ratio
+        note: כאשר $\triangle ABC\sim\triangle DEF$. כותבים לפי סדר האותיות.
+        keys: משולשים דומים פרופורציה
+      - id: f-g10-geometry-similar-02
+        title: היקפים וקווים מיוחדים בדמיון
+        tex: \frac{P_1}{P_2}=\frac{h_1}{h_2}=k
+        link: g10-geometry/03-similarity/04-lines-and-perimeters
+        note: גם תיכונים וחוצי זוויות מתאימים.
+        keys: גובה תיכון היקף
+      - id: f-g10-geometry-similar-03
+        title: יחס השטחים
+        tex: \frac{S_1}{S_2}=k^2
+        link: g10-geometry/03-similarity/05-areas
+        note: "מיחס שטחים ליחס צלעות: $k=\\sqrt{\\frac{S_1}{S_2}}$."
+        keys: ריבוע
+  - id: g10-geometry-lines
+    title: "גאומטריה: קווים מיוחדים במשולש"
+    items:
+      - id: f-g10-geometry-lines-01
+        title: תיכון ושטח
+        tex: S_{\triangle ABM}=S_{\triangle ACM}=\tfrac12S_{\triangle ABC}
+        link: g10-geometry/04-medians-and-heights/01-equal-areas
+        note: בסיסים שווים וגובה משותף.
+        keys: חוצה שטח
+      - id: f-g10-geometry-lines-02
+        title: גובה משותף
+        tex: \frac{S_{\triangle ABD}}{S_{\triangle ADC}}=\frac{BD}{DC}
+        link: g10-geometry/04-medians-and-heights/01-equal-areas
+        note: $D$ היא נקודה כלשהי על $BC$.
+        keys: יחס שטחים בסיס
+      - id: f-g10-geometry-lines-03
+        title: מפגש התיכונים
+        tex: AG:GM=2:1
+        link: g10-geometry/04-medians-and-heights/02-meeting-point
+        note: החלק הארוך ליד הקודקוד.
+        keys: תיכון שני שלישים
+      - id: f-g10-geometry-lines-04
+        title: אנך אמצעי
+        tex: PA=PB
+        link: g10-geometry/05-bisectors/01-perpendicular-bisector
+        note: מתקיים בדיוק כאשר $P$ על האנך האמצעי של $AB$.
+        keys: מרחק שווה
+      - id: f-g10-geometry-lines-05
+        title: מפגש האנכים האמצעיים
+        tex: OA=OB=OC
+        link: g10-geometry/05-bisectors/02-its-meeting-point
+        note: במשולש ישר זווית $O$ היא אמצע היתר.
+        keys: קודקודים מרחק שווה
+      - id: f-g10-geometry-lines-06
+        title: משפט חוצה הזווית
+        tex: \frac{BD}{DC}=\frac{AB}{AC}
+        link: g10-geometry/05-bisectors/04-bisector-theorem
+        note: $D$ על $BC$ ו־$AD$ חוצה את $\sphericalangle A$. נכון גם להפך.
+        keys: יחס צלעות
+      - id: f-g10-geometry-lines-07
+        title: שטח לפי ההיקף
+        tex: S=\frac{P\cdot r}2
+        link: g10-geometry/05-bisectors/03-angle-bisector
+        note: $P$ היקף המשולש, $r$ המרחק של מפגש חוצי הזוויות מכל צלע.
+        keys: חוצי זוויות מרחק מצלעות

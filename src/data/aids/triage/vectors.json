@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "order": 4,
+  "items": [
+    {
+      "id": "vec-1",
+      "cue": "נתונות שלוש נקודות $A,B,C$ במרחב, שאינן על ישר אחד, ומבקשים משוואת מישור $Ax+By+Cz+D=0$. מהו המהלך הראשון?",
+      "options": [
+        {
+          "id": "a",
+          "text": "חיבור קואורדינטות שלוש הנקודות"
+        },
+        {
+          "id": "b",
+          "text": "מציאת אמצע הקטע $AB$"
+        },
+        {
+          "id": "c",
+          "text": "חישוב המרחק בין $A$ ל־$B$"
+        },
+        {
+          "id": "d",
+          "text": "בניית שני וקטורי כיוון $\\overrightarrow{AB},\\overrightarrow{AC}$ ומציאת נורמל שמאונך לשניהם"
+        }
+      ],
+      "correct": "d",
+      "why": "וקטור הנורמל למישור מאונך לשני וקטורי הכיוון שלו, ומתוך $\\underline{n}\\cdot\\overrightarrow{AB}=0,\\quad \\underline{n}\\cdot\\overrightarrow{AC}=0$ מקבלים את מקדמי המישור.",
+      "unit": "vectors/03-lines-and-planes/04-plane-equation"
+    },
+    {
+      "id": "vec-2",
+      "cue": "מבקשים את הזווית $\\alpha$ בין ישר בעל וקטור כיוון $\\underline{v}$ לבין מישור בעל נורמל $\\underline{n}$. באיזו נוסחה משתמשים?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\sin\\alpha=\\frac{|\\underline{v}\\cdot\\underline{n}|}{|\\underline{v}|\\cdot|\\underline{n}|}$"
+        },
+        {
+          "id": "b",
+          "text": "$\\cos\\alpha=\\frac{|\\underline{v}\\cdot\\underline{n}|}{|\\underline{v}|\\cdot|\\underline{n}|}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\tan\\alpha=\\frac{|\\underline{v}\\cdot\\underline{n}|}{|\\underline{v}|\\cdot|\\underline{n}|}$"
+        },
+        {
+          "id": "d",
+          "text": "$\\cos\\alpha=\\frac{\\underline{v}\\cdot\\underline{n}}{|\\underline{v}|+|\\underline{n}|}$"
+        }
+      ],
+      "correct": "a",
+      "why": "הזווית בין $\\underline{v}$ לנורמל $\\underline{n}$ משלימה ל־$90^\\circ$ את הזווית בין הישר למישור, ולכן $\\cos(90^\\circ-\\alpha)=\\sin\\alpha$.",
+      "unit": "vectors/04-relations-and-angles/05-angle-line-plane"
+    },
+    {
+      "id": "vec-3",
+      "cue": "נתונים שני ישרים מצטלבים $\\ell_1,\\ell_2$ במרחב ומבקשים את המרחק ביניהם. מהו המהלך הראשון?",
+      "options": [
+        {
+          "id": "a",
+          "text": "מציאת נקודת החיתוך של שני הישרים"
+        },
+        {
+          "id": "b",
+          "text": "בניית מישור המכיל את $\\ell_1$ ומקביל ל־$\\ell_2$, וחישוב מרחק נקודה מ־$\\ell_2$ אל המישור"
+        },
+        {
+          "id": "c",
+          "text": "חישוב המרחק בין שתי הנקודות הנתונות על הישרים"
+        },
+        {
+          "id": "d",
+          "text": "השוואת וקטורי הכיוון של שני הישרים"
+        }
+      ],
+      "correct": "b",
+      "why": "שני ישרים מצטלבים אינם נחתכים; מישור שמכיל את $\\ell_1$ ומקביל ל־$\\ell_2$ הופך את הבעיה למרחק נקודה ממישור.",
+      "unit": "vectors/05-distances/05-skew-lines"
+    },
+    {
+      "id": "vec-4",
+      "cue": "נתונה נקודה $P$ מחוץ למישור $\\pi$ ומבקשים את עקב האנך מ־$P$ למישור $\\pi$. מהו המהלך הראשון?",
+      "options": [
+        {
+          "id": "a",
+          "text": "הצבת $P$ ישירות במשוואת המישור"
+        },
+        {
+          "id": "b",
+          "text": "בניית מישור מקביל ל־$\\pi$ דרך $P$"
+        },
+        {
+          "id": "c",
+          "text": "כתיבת ישר דרך $P$ בכיוון הנורמל $\\underline{n}$ וחיתוכו עם המישור $\\pi$"
+        },
+        {
+          "id": "d",
+          "text": "חישוב מרחק הנקודה מהראשית"
+        }
+      ],
+      "correct": "c",
+      "why": "עקב האנך הוא הנקודה שבה האנך למישור דרך $P$ פוגש אותו, כלומר נקודת החיתוך של הישר $\\underline{x}=P+t\\underline{n}$ עם $\\pi$.",
+      "unit": "vectors/05-distances/02-foot-and-reflection"
+    },
+    {
+      "id": "vec-5",
+      "cue": "בבעיית וקטורים גאומטריים נתונים בסיס $\\underline{u},\\underline{v},\\underline{w}$ ושני קטעים הנחתכים בנקודה $K$. איך מוצאים את יחס החלוקה?",
+      "options": [
+        {
+          "id": "a",
+          "text": "מציבים מערכת צירים אקראית עם זוויות ישרות"
+        },
+        {
+          "id": "b",
+          "text": "מחשבים את אורכי כל המקצועות"
+        },
+        {
+          "id": "c",
+          "text": "מניחים ש־$K$ היא אמצע שני הקטעים"
+        },
+        {
+          "id": "d",
+          "text": "מבטאים את $\\overrightarrow{OK}$ בשתי דרכים בעזרת פרמטרים $t,s$ ומשווים מקדמי בסיס"
+        }
+      ],
+      "correct": "d",
+      "why": "לכל וקטור יש הצגה יחידה בעזרת $\\underline{u},\\underline{v},\\underline{w}$, ולכן השוואת שתי ההצגות של $\\overrightarrow{OK}$ נותנת מערכת משוואות ל־$t$ ול־$s$.",
+      "unit": "vectors/01-geometric-vectors/05-segments-intersection"
+    }
+  ]
+}

@@ -60,7 +60,7 @@ const withSheet = VISIBLE_COURSES.filter((c) => c.formulaSheet).map((c) => c.id)
           <h2>{g.title}</h2>
           <ul>
             {g.items.map((f) => {
-              const to = target(f.link), why = pageOf(pages, f.title, t.id)?.id;
+              const to = target(f.link), why = pageOf(pages, f.id, t.id)?.id;
               return (
                 <li data-kind={f.official ? 'official' : 'own'} data-text={words(f.title, f.keys, f.note, g.title, f.tex)}>
                   <h3>{f.title}</h3>

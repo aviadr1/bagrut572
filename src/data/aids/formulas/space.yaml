@@ -1,0 +1,48 @@
+version: 1
+order: 6
+groups:
+  - id: space
+    title: הנדסת המרחב וטריגונומטרייה
+    items:
+      - id: f-space-01
+        title: נפח מנסרה
+        tex: V=S\cdot h
+        link: space/02-areas-and-volumes/01-prism
+        official: true
+        note: $S$ שטח הבסיס, $h$ הגובה.
+        keys: תיבה
+      - id: f-space-02
+        title: נפח פירמידה
+        tex: V=\frac{S\cdot h}3
+        link: space/02-areas-and-volumes/02-pyramid
+        official: true
+      - id: f-space-03
+        title: אלכסון תיבה
+        tex: d=\sqrt{a^2+b^2+c^2}
+        link: space/01-angles-in-solids/01-line-and-base
+      - id: f-space-04
+        title: שטח משולש לפי שתי צלעות וזווית
+        tex: S=\frac12\,bc\sin\alpha
+        link: space/02-areas-and-volumes/01-prism
+        official: true
+      - id: f-space-05
+        title: משולש שווה צלעות
+        tex: h=\frac{a\sqrt3}2\qquad S=\frac{a^2\sqrt3}4
+        link: space/02-areas-and-volumes/01-prism
+      - id: f-space-06
+        title: משפט הסינוסים
+        tex: \frac a{\sin\alpha}=\frac b{\sin\beta}=\frac c{\sin\gamma}=2R
+        link: space/02-areas-and-volumes/03-trig-in-the-base
+        official: true
+        note: $R$ רדיוס המעגל החוסם.
+      - id: f-space-07
+        title: משפט הקוסינוסים
+        tex: c^2=a^2+b^2-2ab\cos\gamma
+        link: space/02-areas-and-volumes/03-trig-in-the-base
+        official: true
+      - id: f-space-08
+        title: גופים דומים
+        tex: \frac{S_1}{S_2}=k^2\qquad\frac{V_1}{V_2}=k^3
+        link: space/02-areas-and-volumes/07-similar-solids
+        note: $k$ הוא יחס האורכים.
+        keys: יחס דמיון נפחים

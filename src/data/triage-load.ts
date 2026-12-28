@@ -1,9 +1,14 @@
-/** "Which technique" questions in the browser: only of the topics that are asked for, in the order of triage.ts. */
 import type { TopicId } from './curriculum';
-import type { TriageItem } from './triage';
-const FILES = import.meta.glob<{ default: TriageItem[] }>('./topics/*/triage.ts');
+import type { TriageFile } from './aids/schema';
+import { triageItems, type TriageItem } from './triage-record';
+
+/** One lazy chunk per topic. Keep seeded challenges in their published order,
+ * independent of the selection order and of which chunk arrives first. */
+const files = import.meta.glob<TriageFile>('./aids/triage/*.json', { import: 'default' });
 export async function loadTriage(topics: TopicId[]): Promise<TriageItem[]> {
-  const want = new Set(topics), later = Object.keys(FILES).filter((p) => want.has(p.split('/')[2] as TopicId)).sort();
-  const files = [...(later.length < want.size ? [import('./triage-572')] : []), ...later.map((p) => FILES[p]!())];
-  return (await Promise.all(files)).flatMap((f) => f.default).filter((i) => want.has(i.topic));
+  const requests = [...new Set(topics)].flatMap((topic) => {
+    const load = files[`./aids/triage/${topic}.json`];
+    return load ? [load().then((data) => ({ topic, data }))] : [];
+  });
+  return (await Promise.all(requests)).sort((a, b) => a.data.order - b.data.order).flatMap(triageItems);
 }

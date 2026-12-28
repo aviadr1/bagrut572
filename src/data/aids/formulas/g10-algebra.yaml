@@ -1,0 +1,104 @@
+version: 1
+order: 9
+groups:
+  - id: g10-algebra
+    title: פירוק לגורמים
+    items:
+      - id: f-g10-algebra-01
+        title: גורם משותף
+        tex: ab+ac=a(b+c)
+        note: הבדיקה הראשונה בכל פירוק. אחרי ההוצאה פותחים סוגריים בראש ובודקים.
+        link: g10-algebra/01-factoring/01-common-factor
+      - id: f-g10-algebra-02
+        title: ריבוע של סכום ושל הפרש
+        tex: (a\pm b)^2=a^2\pm2ab+b^2
+        note: האיבר האמצעי הוא שני מלבנים, ולכן כופלים ב־$2$.
+        official: true
+        link: g10-algebra/01-factoring/02-short-formulas
+      - id: f-g10-algebra-03
+        title: הפרש ריבועים
+        tex: a^2-b^2=(a-b)(a+b)
+        note: סכום של שני ריבועים לא מתפרק.
+        official: true
+        link: g10-algebra/01-factoring/02-short-formulas
+      - id: f-g10-algebra-04
+        title: פירוק לפי סכום ומכפלה
+        tex: x^2+(m+n)x+mn=(x+m)(x+n)
+        note: מחפשים שני מספרים לפי המכפלה, ואז בודקים את הסכום.
+        link: g10-algebra/01-factoring/03-trinomial
+  - id: g10-algebra-powers
+    title: חזקות ושורשים
+    items:
+      - id: f-g10-algebra-powers-01
+        title: כפל וחילוק של חזקות
+        tex: a^m\cdot a^n=a^{m+n},\quad\frac{a^m}{a^n}=a^{m-n}
+        note: הבסיס חייב להיות אותו בסיס, ובחילוק $a\ne0$.
+        official: true
+        link: g10-algebra/02-powers-and-roots/01-power-rules
+      - id: f-g10-algebra-powers-02
+        title: חזקה של חזקה, של מכפלה ושל מנה
+        tex: (a^m)^n=a^{mn},\quad(ab)^n=a^nb^n
+        note: וגם $\left(\frac ab\right)^n=\frac{a^n}{b^n}$. בסכום זה לא נכון.
+        official: true
+        link: g10-algebra/02-powers-and-roots/01-power-rules
+      - id: f-g10-algebra-powers-03
+        title: מעריך אפס ומעריך שלילי
+        tex: a^0=1,\quad a^{-n}=\frac1{a^n}
+        note: עבור $a\ne0$. מעריך שלילי הופך את השבר, לא את הסימן.
+        official: true
+        link: g10-algebra/02-powers-and-roots/01-power-rules
+      - id: f-g10-algebra-powers-04
+        title: שורש של מכפלה ושל מנה
+        tex: \sqrt{ab}=\sqrt a\sqrt b,\quad\sqrt{\frac ab}=\frac{\sqrt a}{\sqrt b}
+        note: עבור $a\ge0$ ו־$b\ge0$, ובמנה $b\gt0$. שורש של סכום לא מתפצל.
+        link: g10-algebra/02-powers-and-roots/02-product-and-quotient
+      - id: f-g10-algebra-powers-05
+        title: הוצאת גורם מתוך שורש
+        tex: \sqrt{k^2m}=k\sqrt m
+        note: עבור $k\ge0$. מחפשים את הריבוע הגדול ביותר שמחלק את המספר.
+        link: g10-algebra/02-powers-and-roots/03-in-and-out
+  - id: g10-algebra-equations
+    title: משוואה ריבועית
+    items:
+      - id: f-g10-algebra-equations-01
+        title: נוסחת השורשים
+        tex: x_{1,2}=\frac{-b\pm\sqrt{b^2-4ac}}{2a}
+        note: קודם מביאים לצורה $ax^2+bx+c=0$, עם $a\ne0$.
+        official: true
+        link: g10-algebra/03-equations/03-quadratic-formula
+      - id: f-g10-algebra-equations-02
+        title: מספר הפתרונות
+        tex: \Delta=b^2-4ac
+        note: "חיובי: שני פתרונות. אפס: פתרון אחד. שלילי: אין פתרון."
+        link: g10-algebra/03-equations/04-number-of-solutions
+      - id: f-g10-algebra-equations-03
+        title: מכפלה ששווה לאפס
+        tex: A\cdot B=0\iff A=0\ \text{או}\ B=0
+        note: עובד רק כשבצד השני עומד $0$.
+        link: g10-algebra/03-equations/02-zero-product
+  - id: g10-algebra-inequalities
+    title: אי־שוויונות
+    items:
+      - id: f-g10-algebra-inequalities-01
+        title: כפל במספר שלילי
+        tex: a\lt b,\ k\lt0\ \Rightarrow\ ka\gt kb
+        note: גם בחילוק במספר שלילי הסימן מתהפך.
+        link: g10-algebra/05-inequalities/01-linear
+      - id: f-g10-algebra-inequalities-02
+        title: סימן של פרבולה
+        tex: (x-m)(x-n)\lt0\iff m\lt x\lt n\quad(m\lt n)
+        note: מחוץ לתחום הזה המכפלה חיובית.
+        link: g10-algebra/05-inequalities/02-quadratic
+  - id: g10-algebra-fractions
+    title: שברים אלגבריים
+    items:
+      - id: f-g10-algebra-fractions-01
+        title: צמצום שבר
+        tex: \frac{ac}{bc}=\frac ab,\quad b,c\ne0
+        note: מצמצמים רק גורם של כל המונה ושל כל המכנה.
+        link: g10-algebra/06-fractions/01-simplify
+      - id: f-g10-algebra-fractions-02
+        title: חיבור שברים
+        tex: \frac ab+\frac cd=\frac{ad+bc}{bd}
+        note: אם למכנים יש גורם משותף, המכנה המשותף קטן יותר מ־$bd$.
+        link: g10-algebra/06-fractions/02-common-denominator

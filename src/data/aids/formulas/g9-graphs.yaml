@@ -1,0 +1,52 @@
+version: 1
+order: 21
+groups:
+  - id: g9-graphs
+    title: "תכונות הגרף: חיתוכים, סימן ופתרונות"
+    items:
+      - id: f-g9-graphs-01
+        title: נקודות חיתוך של גרף עם הצירים
+        tex: \text{ציר }y:\ (0,f(0)),\qquad \text{ציר }x:\ f(x)=0
+        link: g9-graphs/01-graph-properties/01-axes-and-extrema
+        note: על ציר $y$ מציבים $x=0$. על ציר $x$ משווים את הפונקציה לאפס.
+        keys: חיתוך ציר איקס ציר וואי נקודת אפס
+      - id: f-g9-graphs-02
+        title: חיוביות ושליליות של גרף
+        tex: f(x)\gt0 \text{ (מעל ציר }x\text{)},\qquad f(x)\lt0 \text{ (מתחת לציר }x\text{)}
+        link: g9-graphs/01-graph-properties/02-monotone-and-sign
+        note: הגבולות הם נקודות האפס, והתשובה נכתבת כאי־שוויונות של $x$.
+        keys: חיובית שלילית סימן ציר איקס
+      - id: f-g9-graphs-03
+        title: מספר פתרונות של משוואה בעזרת קו אופקי
+        tex: f(x)=k \iff \text{חיתוך עם הישר } y=k
+        link: g9-graphs/01-graph-properties/03-solutions-from-graph
+        note: מספר הפתרונות משתנה בגבהי נקודות הקיצון.
+        keys: קו אופקי מספר פתרונות פרמטר
+  - id: g9-graphs-parabola
+    title: הפונקציה הריבועית והפרבולה
+    items:
+      - id: f-g9-graphs-parabola-01
+        title: הצורה הקודקודית של פרבולה
+        tex: "y=a(x-p)^2+k,\\qquad \\text{קודקוד: }(p,k)"
+        link: g9-graphs/02-parabola/01-shifts
+        note: הסוגריים מתאפסים ב־$x=p$. אם $a\gt0$ הקודקוד הוא מינימום, ואם $a\lt0$ מקסימום.
+        keys: הזזה אופקית אנכית קודקודית פרבולה
+      - id: f-g9-graphs-parabola-02
+        title: קודקוד וציר סימטריה בצורה הסטנדרטית
+        tex: x_v=-\frac{b}{2a},\qquad y_v=f(x_v)
+        official: true
+        link: g9-graphs/02-parabola/02-vertex-and-axes
+        note: עבור $y=ax^2+bx+c$. ציר הסימטריה הוא גם האמצע בין שתי נקודות באותו גובה.
+        keys: קודקוד ציר סימטריה פרבולה סטנדרטית
+      - id: f-g9-graphs-parabola-03
+        title: אמצע בין שתי נקודות סימטריות בפרבולה
+        tex: x_v=\frac{x_1+x_2}{2}
+        link: g9-graphs/02-parabola/02-vertex-and-axes
+        note: תקף לכל שתי נקודות על הפרבולה שיש להן אותו גובה $y$, ובפרט לנקודות האפס.
+        keys: סימטריה ממוצע נקודות אפס
+      - id: f-g9-graphs-parabola-04
+        title: אורך קטע אנכי בין שני גרפים
+        tex: d(x)=f_{\text{עליון}}(x)-f_{\text{תחתון}}(x)
+        link: g9-graphs/02-parabola/04-line-and-parabola
+        note: עוטפים את הפונקציה התחתונה בסוגריים, ומחפשים את קודקוד הפרבולה שמתקבלת.
+        keys: קטע אנכי מרחק מקסימלי ישר ופרבולה קיצון

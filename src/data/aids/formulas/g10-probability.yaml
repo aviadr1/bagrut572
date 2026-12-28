@@ -1,0 +1,50 @@
+version: 1
+order: 15
+groups:
+  - id: g10-probability
+    title: הסתברות
+    items:
+      - id: f-g10-probability-01
+        title: הסתברות של מאורע
+        tex: P(A)=\frac{\text{מספר התוצאות המתאימות}}{\text{מספר כל התוצאות}}
+        link: g10-probability/01-events/01-sample-space
+        note: רק כשכל התוצאות שוות סיכוי. התשובה תמיד בין $0$ ל־$1$.
+        keys: מרחב מדגם קובייה
+      - id: f-g10-probability-02
+        title: מאורע משלים
+        tex: P(\overline A)=1-P(A)
+        link: g10-probability/01-events/02-complement
+        note: המילה ״לפחות״ היא רמז לבדוק את המשלים.
+        keys: לא לפחות
+      - id: f-g10-probability-03
+        title: איחוד של שני מאורעות
+        tex: P(A\cup B)=P(A)+P(B)-P(A\cap B)
+        link: g10-probability/01-events/03-union-and-intersection
+        note: במאורעות זרים $P(A\cap B)=0$, ואז רק מחברים.
+        keys: או איחוד חיתוך זרים
+      - id: f-g10-probability-04
+        title: הסתברות מותנית
+        tex: P(A/B)=\frac{P(A\cap B)}{P(B)}
+        link: g10-probability/03-conditional/01-definition
+        official: true
+        note: מה שאחרי הקו הוא הקבוצה שמתוכה סופרים, והוא במכנה.
+        keys: ידוע ש מבין מתוך
+      - id: f-g10-probability-05
+        title: חיתוך לאורך מסלול
+        tex: P(A\cap B)=P(A)\cdot P(B/A)
+        link: g10-probability/04-tree/01-build-a-tree
+        note: זו נוסחת ההסתברות המותנית אחרי כפל במכנה. כך כופלים בעץ.
+        keys: עץ וגם כפל
+      - id: f-g10-probability-06
+        title: מאורעות בלתי תלויים
+        tex: P(A\cap B)=P(A)\cdot P(B)
+        link: g10-probability/03-conditional/03-independence
+        official: true
+        note: "נכון רק כשהמאורעות בלתי תלויים. בדיקה שקולה: $P(A/B)=P(A)$."
+        keys: אי תלות תלויים
+      - id: f-g10-probability-07
+        title: הסתברות שלמה
+        tex: \begin{aligned}P(B)&=P(A)\cdot P(B/A)\\&\quad+P(\overline A)\cdot P(B/\overline A)\end{aligned}
+        link: g10-probability/04-tree/03-total
+        note: מחברים את כל המסלולים שמסתיימים באותה תוצאה.
+        keys: עץ מסלולים סכום

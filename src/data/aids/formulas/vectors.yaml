@@ -1,0 +1,89 @@
+version: 1
+order: 5
+groups:
+  - id: vectors
+    title: וקטורים
+    items:
+      - id: f-vectors-01
+        title: חיבור מסלול
+        tex: \overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{BC}
+        link: vectors/01-geometric-vectors/01-add-and-scale
+      - id: f-vectors-02
+        title: חלוקת קטע
+        tex: \overrightarrow{AP}=t\,\overrightarrow{AB}\;\Rightarrow\;\overrightarrow{OP}=(1-t)\overrightarrow{OA}+t\,\overrightarrow{OB}
+        link: vectors/01-geometric-vectors/03-divide-segment
+        note: "אמצע הקטע: $t=\\frac12$."
+        keys: אמצע
+      - id: f-vectors-03
+        title: אורך וקטור
+        tex: "|\\underline u|=\\sqrt{\\underline u\\cdot\\underline u}=\\sqrt{u_1^2+u_2^2+u_3^2}"
+        link: vectors/02-dot-product
+        official: true
+      - id: f-vectors-04
+        title: מכפלה סקלרית לפי שיעורים
+        tex: \underline u\cdot\underline v=u_1v_1+u_2v_2+u_3v_3
+        link: vectors/02-dot-product
+        official: true
+      - id: f-vectors-05
+        title: מכפלה סקלרית וזווית
+        tex: \underline u\cdot\underline v=|\underline u||\underline v|\cos\alpha
+        link: vectors/02-dot-product
+        official: true
+      - id: f-vectors-06
+        title: וקטורים מאונכים
+        tex: \underline u\cdot\underline v=0
+        link: vectors/02-dot-product
+        note: עבור וקטורים שונים מאפס.
+        keys: ניצבים
+      - id: f-vectors-07
+        title: שטח משולש מווקטורים
+        tex: S=\frac12\sqrt{|\underline u|^2|\underline v|^2-(\underline u\cdot\underline v)^2}
+        link: vectors/02-dot-product
+        note: $\underline u,\underline v$ הם שתי צלעות היוצאות מאותו קודקוד.
+      - id: f-vectors-08
+        title: ישר במרחב
+        tex: \underline x=\underline a+t\,\underline u
+        link: vectors/03-lines-and-planes
+        official: true
+        note: נקודה ועוד כפולה של וקטור הכיוון. בדף הרשמי היא מופיעה בתוך נוסחת הזווית.
+        keys: הצגה פרמטרית
+      - id: f-vectors-09
+        title: מישור
+        tex: ax+by+cz+d=0,\qquad \underline n=(a,b,c)
+        link: vectors/03-lines-and-planes
+        official: true
+        note: $\underline n$ מאונך למישור. בדף הרשמי המשוואה מופיעה בתוך נוסחאות המרחק והזווית.
+        keys: נורמל
+      - id: f-vectors-10
+        title: זווית בין ישרים
+        tex: \cos\alpha=\frac{|\underline u\cdot\underline v|}{|\underline u||\underline v|}
+        link: vectors/04-relations-and-angles
+        note: ערך מוחלט, כי הזווית בין ישרים אינה קהה.
+      - id: f-vectors-11
+        title: זווית בין ישר למישור
+        tex: \sin\beta=\frac{|\underline n\cdot\underline u|}{|\underline n||\underline u|}
+        link: vectors/04-relations-and-angles
+        official: true
+        note: סינוס, ולא קוסינוס.
+      - id: f-vectors-12
+        title: זווית בין מישורים
+        tex: \cos\alpha=\frac{|\underline{n_1}\cdot\underline{n_2}|}{|\underline{n_1}||\underline{n_2}|}
+        link: vectors/04-relations-and-angles
+        official: true
+      - id: f-vectors-13
+        title: מרחק נקודה ממישור
+        tex: d=\frac{|ax_1+by_1+cz_1+d_0|}{\sqrt{a^2+b^2+c^2}}
+        link: vectors/05-distances
+        official: true
+        note: $d_0$ הוא האיבר החופשי במשוואת המישור.
+      - id: f-vectors-14
+        title: מרחק בין מישורים מקבילים
+        tex: d=\frac{|d_1-d_2|}{\sqrt{a^2+b^2+c^2}}
+        link: vectors/05-distances
+        official: true
+        note: רק כאשר $a,b,c$ זהים בשתי המשוואות.
+      - id: f-vectors-15
+        title: מרחק בין ישרים מצטלבים
+        tex: d=\frac{|\overrightarrow{AB}\cdot\underline n|}{|\underline n|}
+        link: vectors/05-distances
+        note: $A$ על ישר אחד, $B$ על השני, ו־$\underline n$ מאונך לשני הכיוונים.

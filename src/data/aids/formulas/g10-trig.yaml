@@ -1,0 +1,93 @@
+version: 1
+order: 18
+groups:
+  - id: g10-trig
+    title: "טריגונומטריה: היחסים"
+    items:
+      - id: f-g10-trig-01
+        title: סינוס במשולש ישר זווית
+        tex: \sin\alpha=\frac{\text{ניצב מול}}{\text{יתר}}
+        official: true
+        link: g10-trig/01-ratios/01-why-fixed
+        note: תמיד בין $0$ ל־$1$, כי היתר הוא הצלע הארוכה.
+        keys: sin יחס
+      - id: f-g10-trig-02
+        title: קוסינוס במשולש ישר זווית
+        tex: \cos\alpha=\frac{\text{ניצב ליד}}{\text{יתר}}
+        official: true
+        link: g10-trig/01-ratios/01-why-fixed
+        note: הניצב שליד הזווית הוא זה שנוגע בקודקוד שלה.
+        keys: cos יחס
+      - id: f-g10-trig-03
+        title: טנגנס במשולש ישר זווית
+        tex: \tan\alpha=\frac{\text{ניצב מול}}{\text{ניצב ליד}}
+        official: true
+        link: g10-trig/01-ratios/01-why-fixed
+        note: שני ניצבים, בלי היתר. גדול מ־$1$ כשהזווית גדולה מ־$45^\circ$.
+        keys: tan tg יחס
+      - id: f-g10-trig-04
+        title: מציאת זווית מתוך יחס
+        tex: \sin\alpha=k\ \Rightarrow\ \alpha=\sin^{-1}(k)
+        link: g10-trig/01-ratios/03-find-an-angle
+        note: כך גם בקוסינוס ובטנגנס. המחשבון צריך להיות במצב מעלות, D או DEG.
+        keys: arcsin shift הפוכה
+  - id: g10-trig-values
+    title: "טריגונומטריה: ערכים וקשרים"
+    items:
+      - id: f-g10-trig-values-01
+        title: ערכים של 30 מעלות
+        tex: \sin30^\circ=\tfrac12,\ \cos30^\circ=\tfrac{\sqrt3}2,\ \tan30^\circ=\tfrac{\sqrt3}3
+        link: g10-trig/02-values/02-special-angles
+        note: הניצב מול $30^\circ$ הוא חצי מהיתר.
+      - id: f-g10-trig-values-02
+        title: ערכים של 45 מעלות
+        tex: \sin45^\circ=\cos45^\circ=\tfrac{\sqrt2}2,\ \tan45^\circ=1
+        link: g10-trig/02-values/02-special-angles
+        note: הניצבים שווים, והיתר גדול מהם פי $\sqrt2$.
+      - id: f-g10-trig-values-03
+        title: ערכים של 60 מעלות
+        tex: \sin60^\circ=\tfrac{\sqrt3}2,\ \cos60^\circ=\tfrac12,\ \tan60^\circ=\sqrt3
+        link: g10-trig/02-values/02-special-angles
+        note: אותו משולש כמו ב־$30^\circ$, מהזווית השנייה.
+      - id: f-g10-trig-values-04
+        title: סינוס וקוסינוס של זוויות משלימות
+        tex: \begin{gathered}\sin(90^\circ-\alpha)=\cos\alpha\\\cos(90^\circ-\alpha)=\sin\alpha\end{gathered}
+        official: true
+        link: g10-trig/02-values/03-identities
+        note: הניצב שמול זווית אחת נמצא ליד השנייה.
+        keys: "90"
+      - id: f-g10-trig-values-05
+        title: סכום הריבועים
+        tex: \sin^2\alpha+\cos^2\alpha=1
+        link: g10-trig/02-values/03-identities
+        note: משפט פיתגורס, במשולש שהיתר שלו $1$.
+        keys: זהות פיתגורס
+      - id: f-g10-trig-values-06
+        title: טנגנס כמנה
+        tex: \tan\alpha=\frac{\sin\alpha}{\cos\alpha}
+        link: g10-trig/02-values/03-identities
+        note: היתר מצטמצם במונה ובמכנה.
+        keys: זהות
+  - id: g10-trig-shapes
+    title: "טריגונומטריה: שטח וזווית קהה"
+    items:
+      - id: f-g10-trig-shapes-01
+        title: שטח משולש עם סינוס
+        tex: S=\tfrac12ab\sin\gamma
+        official: true
+        link: g10-trig/03-shapes/04-area-with-sine
+        note: $\gamma$ היא הזווית שבה הצלעות $a$ ו־$b$ נפגשות.
+        keys: שתי צלעות וזווית ביניהן
+      - id: f-g10-trig-shapes-02
+        title: שטח מקבילית עם סינוס
+        tex: S=ab\sin\alpha
+        link: g10-trig/03-shapes/04-area-with-sine
+        note: "שני משולשים חופפים, ולכן בלי החצי. במעוין: $a^2\\sin\\alpha$."
+        keys: מעוין
+      - id: f-g10-trig-shapes-03
+        title: סינוס של זווית קהה
+        tex: \sin(180^\circ-\alpha)=\sin\alpha
+        official: true
+        link: g10-trig/03-shapes/05-obtuse-angle
+        note: מסינוס ידוע מתקבלות שתי זוויות. המחשבון מראה רק את החדה.
+        keys: 180 קהה

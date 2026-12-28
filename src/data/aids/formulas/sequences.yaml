@@ -1,0 +1,42 @@
+version: 1
+order: 2
+groups:
+  - id: sequences
+    title: סדרה הנדסית
+    items:
+      - id: f-sequences-01
+        title: כלל נסיגה
+        tex: a_{n+1}=a_n\cdot q
+        link: sequences/01-basics/01-find-ratio
+        official: true
+        keys: רקורסיה מנה
+      - id: f-sequences-02
+        title: איבר כללי
+        tex: a_n=a_1\cdot q^{n-1}
+        link: sequences/01-basics/02-general-term
+        official: true
+      - id: f-sequences-03
+        title: יחס בין שני איברים
+        tex: \frac{a_m}{a_k}=q^{m-k}
+        link: sequences/01-basics/03-two-terms
+        note: כשהמנה מרוכבת יש $m-k$ מנות אפשריות.
+      - id: f-sequences-04
+        title: איבר אמצעי
+        tex: a_n^2=a_{n-1}\cdot a_{n+1}
+        link: sequences/01-basics/05-middle-term
+      - id: f-sequences-05
+        title: סכום סופי
+        tex: S_n=\frac{a_1(q^n-1)}{q-1}\qquad(q\ne1)
+        link: sequences/02-finite-sum/01-formula
+        official: true
+      - id: f-sequences-06
+        title: איבר מתוך סכומים
+        tex: a_n=S_n-S_{n-1}\qquad(n\ge2)
+        link: sequences/02-finite-sum/05-term-from-sum
+        note: $a_1=S_1$ בודקים בנפרד.
+      - id: f-sequences-07
+        title: סכום אינסופי
+        tex: S=\frac{a_1}{1-q}\qquad(|q|\lt1)
+        link: sequences/03-infinite-sum
+        official: true
+        keys: מתכנסת אינסופית

@@ -1,0 +1,140 @@
+version: 1
+order: 7
+groups:
+  - id: powers
+    title: חזקות ולוגריתמים
+    items:
+      - id: f-powers-01
+        title: חוקי חזקות
+        tex: a^x\cdot a^y=a^{x+y}\qquad\frac{a^x}{a^y}=a^{x-y}\qquad(a^x)^y=a^{xy}
+        link: exp-log/01-exponential/01-equations
+        official: true
+      - id: f-powers-02
+        title: חזקה שלילית וחזקת שבר
+        tex: a^{-x}=\frac1{a^x}\qquad a^{\frac mn}=\sqrt[n]{a^m}
+        link: exp-log/01-exponential/01-equations
+        official: true
+        keys: שורש
+      - id: f-powers-03
+        title: חזקה של מכפלה ומנה
+        tex: (ab)^x=a^xb^x\qquad\left(\frac ab\right)^x=\frac{a^x}{b^x}
+        link: exp-log/01-exponential/01-equations
+        official: true
+      - id: f-powers-04
+        title: חזקה ולוגריתם מבטלים זה את זה
+        tex: \log_a(a^b)=b\qquad a^{\log_ax}=x
+        link: exp-log/02-logarithmic/02-rules-and-equations
+        official: true
+        note: בפרט $\ln e^x=x$ ו־$e^{\ln x}=x$ עבור $x>0$.
+      - id: f-powers-05
+        title: לוגריתם של מכפלה ומנה
+        tex: \log_ax+\log_ay=\log_a(xy)\qquad\log_ax-\log_ay=\log_a\frac xy
+        link: exp-log/02-logarithmic/02-rules-and-equations
+        official: true
+      - id: f-powers-06
+        title: לוגריתם של חזקה
+        tex: \log_a(x^b)=b\log_ax
+        link: exp-log/02-logarithmic/02-rules-and-equations
+        official: true
+        note: "עבור $x>0$. אם $x$ יכול להיות שלילי: $\\ln x^2=2\\ln|x|$."
+      - id: f-powers-07
+        title: מעבר בסיס
+        tex: \log_cx=\frac{\log_ax}{\log_ac}
+        link: exp-log/02-logarithmic/02-rules-and-equations
+        official: true
+      - id: f-powers-08
+        title: כל חזקה בבסיס e
+        tex: a^x=e^{x\ln a}
+        link: exp-log/02-logarithmic/02-rules-and-equations
+        keys: מעבר בסיס
+  - id: calculus
+    title: נגזרות ואינטגרלים
+    items:
+      - id: f-calculus-01
+        title: נגזרת של פונקציה מעריכית
+        tex: (e^x)'=e^x\qquad(a^x)'=a^x\ln a
+        link: exp-log/01-exponential/02-derivative
+        official: true
+        note: בדף הרשמי מופיעה רק הנוסחה הכללית. עבור $a=e$, $\ln e=1$.
+      - id: f-calculus-02
+        title: נגזרת של לוגריתם
+        tex: (\ln x)'=\frac1x\qquad(\log_ax)'=\frac1{x\ln a}
+        link: exp-log/02-logarithmic/03-derivative
+        official: true
+        note: בדף הרשמי מופיעה רק הנוסחה הכללית.
+      - id: f-calculus-03
+        title: נגזרת מכפלה
+        tex: (f\cdot g)'=f'g+fg'
+        link: exp-log/01-exponential/02-derivative
+        official: true
+      - id: f-calculus-04
+        title: נגזרת מנה
+        tex: \left(\frac fg\right)'=\frac{f'g-fg'}{g^2}
+        link: exp-log/01-exponential/02-derivative
+        official: true
+      - id: f-calculus-05
+        title: כלל השרשרת
+        tex: \big[f(u(x))\big]'=f'(u)\cdot u'(x)
+        link: exp-log/01-exponential/02-derivative
+        official: true
+        keys: פונקציה מורכבת נגזרת פנימית
+      - id: f-calculus-06
+        title: הנגזרות השימושיות ביותר
+        tex: (e^{u})'=u'e^{u}\qquad(\ln u)'=\frac{u'}u
+        link: exp-log/02-logarithmic/03-derivative
+        keys: שרשרת פנימית
+      - id: f-calculus-07
+        title: משוואת משיק
+        tex: y-f(x_0)=f'(x_0)(x-x_0)
+        link: exp-log/01-exponential/03-tangent
+      - id: f-calculus-08
+        title: אינטגרל של חזקה
+        tex: \int x^t\,dx=\frac{x^{t+1}}{t+1}+C\qquad(t\ne-1)
+        link: exp-log/04-integrals/01-basic
+        official: true
+      - id: f-calculus-09
+        title: אינטגרל מעריכי
+        tex: \int e^x\,dx=e^x+C\qquad\int a^x\,dx=\frac{a^x}{\ln a}+C
+        link: exp-log/04-integrals/01-basic
+        official: true
+      - id: f-calculus-10
+        title: אינטגרל של 1 חלקי x
+        tex: \int\frac1x\,dx=\ln|x|+C
+        link: exp-log/04-integrals/01-basic
+        official: true
+      - id: f-calculus-11
+        title: ביטוי פנימי ליניארי
+        tex: \int f(mx+b)\,dx=\frac1mF(mx+b)+C
+        link: exp-log/04-integrals/01-basic
+        official: true
+        note: $F$ קדומה של $f$. לדוגמה $\int\frac1{mx+b}\,dx=\frac1m\ln|mx+b|+C$.
+      - id: f-calculus-12
+        title: זיהוי נגזרת פנימית
+        tex: \int f(u(x))\cdot u'(x)\,dx=F(u(x))+C
+        link: exp-log/04-integrals/02-inner-derivative
+        official: true
+        keys: הצבה
+      - id: f-calculus-13
+        title: תבניות של נגזרת פנימית
+        tex: \int u'e^u\,dx=e^u+C\qquad\int\frac{u'}u\,dx=\ln|u|+C
+        link: exp-log/04-integrals/02-inner-derivative
+        keys: הצבה
+      - id: f-calculus-14
+        title: אינטגרל מסוים
+        tex: \int_a^bf(x)\,dx=F(b)-F(a)
+        link: exp-log/04-integrals/03-area
+      - id: f-calculus-15
+        title: שטח בין גרפים
+        tex: S=\int_a^b\big(f(x)-g(x)\big)dx
+        link: exp-log/04-integrals/03-area
+        note: כאשר $f(x)\ge g(x)$ בכל הקטע.
+      - id: f-calculus-16
+        title: אינטגרל של הנגזרת
+        tex: \int_a^bf'(x)\,dx=f(b)-f(a)
+        link: exp-log/05-derivative-graphs/02-area-under-derivative
+      - id: f-calculus-17
+        title: זוגית ואי־זוגית
+        tex: f(-x)=f(x)\qquad f(-x)=-f(x)
+        link: exp-log/03-investigation/04-symmetry-and-absolute
+        note: הראשונה זוגית (סימטריה לציר $y$), השנייה אי־זוגית (סימטריה לראשית).
+        keys: סימטריה
