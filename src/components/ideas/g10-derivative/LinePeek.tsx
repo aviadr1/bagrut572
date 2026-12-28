@@ -4,14 +4,18 @@ import { Pick, Sim } from '../../../lib/plot/ui';
 import { fmt, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { cube, guide, peekReply, PEEKS, type PeekGuess } from './03-tangent.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-derivative/LinePeek.json';
+
+const wording = bindMoment(wordingData, 'g10-derivative/LinePeek', ['two', 'six', 'eight'], 3);
 
 /** The cube curve and its tangent at 1; the window shrinks with the distance that is asked about. */
 export default function LinePeek() {
   const [guess, setGuess] = useState<PeekGuess | ''>(''); const [id, setId] = useState('1.5'); const [seen, see] = useSeen<number>([1.5]); const x = Number(id), h = x - 1;
   return (
-    <Sim name="LinePeek" title="ישר במקום עקומה" ask="התקרבו אל $x=1$, והשוו בין הגרף לישר."
+    <Sim name="LinePeek" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="בלי מחשבון: מה הכי קרוב ל־$1.02^3$?" value={guess} onChange={setGuess} options={[['two', '$1.02$'], ['six', '$1.06$'], ['eight', '$1.08$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[1 - 0.5 * h, 1 + 1.4 * h]} y={[1 - 2.2 * h, 1 + 6.8 * h]} aspect={0.8} axes={false} grid={false} label={`הגרף של x בשלישית והמשיק ב־1, בחלון סביב 1 עד ${fmt(x)}`}>
           <Seg a={p(x, 1)} b={p(x, cube(x))} stroke={C.muted} width={1.5} dash="4 4" /><Seg a={p(1, 1)} b={p(x, 1)} stroke={C.muted} width={1.5} dash="4 4" />
           <Seg a={p(1 - 0.5 * h, guide(1 - 0.5 * h))} b={p(1 + 1.4 * h, guide(1 + 1.4 * h))} stroke={C.b} width={2.25} /><Fn f={cube} stroke={C.a} />
@@ -21,7 +25,7 @@ export default function LinePeek() {
       <Pick label="המקום $x$:" value={id} onChange={(v) => { setId(v); see(Number(v)); }} options={PEEKS.map((s) => [String(s), `$${s}$`] as const)} />
       <Live items={[{ text: `הגרף $${fmt(cube(x), 4)}$`, tone: C.a }, { text: `הישר $${fmt(guide(x), 4)}$`, tone: C.b, strong: true }]} />
       <Reply {...peekReply(guess, seen.includes(1.02))} />
-      <Found caption="הגרף, הישר וההפרש ביניהם" head={['$x$', '$x^3$', 'הפרש']} rows={PEEKS.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === x, cells: [`$${s}$`, `$${fmt(cube(s), 4)}$`, `$${fmt(cube(s) - guide(s), 4)}$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={PEEKS.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === x, cells: [`$${s}$`, `$${fmt(cube(s), 4)}$`, `$${fmt(cube(s) - guide(s), 4)}$`] }))} />
     </Sim>
   );
 }

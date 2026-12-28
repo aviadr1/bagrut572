@@ -4,6 +4,12 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, fmt, p, snap } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { baseReply, heightReply, ratio, type BaseGuess, type HeightGuess } from './01-exponential.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/exp-log/SlopeAlong.json';
+import otherWordingData from '../../../data/moments/exp-log/SlopeBase.json';
+
+const wording = bindMoment(wordingData, 'exp-log/SlopeAlong', ['same', 'four', 'sixteen'], 3);
+const otherWording = bindMoment(otherWordingData, 'exp-log/SlopeBase', ['up', 'same', 'down'], 2);
 
 const STOPS = [-1, 0, 1, 2]; const BASES = [0.5, 1, 2, 3, 4]; const TOP = 4.3;
 const passed = (list: number[], from: number, to: number) => list.filter((s) => s >= Math.min(from, to) - 1e-9 && s <= Math.max(from, to) + 1e-9);
@@ -16,10 +22,10 @@ export default function SlopeRatio({ part = 'point' }: { part?: 'point' | 'base'
   const moveA = (v: number) => { mark(passed(BASES, a, v)); setA(v); if (v ** x > TOP) setX(snap(Math.floor((Math.log(TOP) / Math.log(v)) * 10) / 10, 0.1)); };
   const reply = point ? heightReply(g1, seen.includes(2)) : baseReply(g2, seen.includes(3)); const rise = Math.abs(m) > 0.12;
   return (
-    <Sim name={point ? 'SlopeAlong' : 'SlopeBase'} title={point ? 'גובה ושיפוע לאורך הגרף' : 'השיפוע חלקי הגובה בבסיסים שונים'} ask={point ? 'הגרף של $2^x$. גררו את הנקודה.' : 'עכשיו מחליפים את הבסיס.'}
+    <Sim name={point ? 'SlopeAlong' : 'SlopeBase'} title={point ? wording.title : otherWording.title} ask={point ? wording.instructions : otherWording.instructions}
       stage={<>
-        {point ? <Guess ask="בגובה $1$ השיפוע הוא $0.69$. ומה יהיה השיפוע בגובה $4$?" value={g1} onChange={setG1} options={[['same', 'שוב $0.69$'], ['four', 'פי $4$'], ['sixteen', 'פי $16$']]} />
-          : <Guess ask="בבסיס $2$ השיפוע חלקי הגובה הוא $0.693$. מה יקרה לו בבסיס $3$?" value={g2} onChange={setG2} options={[['up', 'יגדל'], ['same', 'לא ישתנה'], ['down', 'יקטן']]} />}
+        {point ? <Guess ask={wording.question} value={g1} onChange={setG1} options={wording.options} />
+          : <Guess ask={otherWording.question} value={g2} onChange={setG2} options={otherWording.options} />}
         <Plot x={[-3.6, 4]} y={[-0.9, 7.1]} aspect={1} label={`הגרף של ${fmt(a)} בחזקת x, עם הגובה והשיפוע בנקודה`}>
           <Seg a={p(x - 6, y - 6 * m)} b={p(x + 6, y + 6 * m)} stroke={C.muted} width={1.25} dash="5 5" />
           <Fn f={(t) => a ** t} stroke={C.a} />
@@ -34,8 +40,8 @@ export default function SlopeRatio({ part = 'point' }: { part?: 'point' | 'base'
       <Controls>{point ? <Slider label="המקום $x$" value={x} min={-3} max={2.1} step={0.1} show={fmt(x)} onChange={moveX} /> : <Slider label="הבסיס $a$" value={a} min={0.5} max={4} step={0.1} show={fmt(a)} onChange={(v) => moveA(snap(v, 0.1))} />}</Controls>
       <Live items={[{ text: `גובה $${fmt(y)}$`, tone: C.b }, { text: `שיפוע $${fmt(m)}$`, tone: C.c }, { text: `שיפוע חלקי גובה $${fmt(k, 3)}$`, strong: true }]} />
       <Reply {...reply} />
-      {point ? <Found caption="גובה, שיפוע והיחס ביניהם" head={['גובה', 'שיפוע', 'שיפוע חלקי גובה']} rows={STOPS.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === x, cells: [`$${fmt(2 ** s)}$`, `$${fmt(Math.LN2 * 2 ** s, 3)}$`, `$${fmt(Math.LN2, 3)}$`] }))} />
-        : <Found caption="השיפוע חלקי הגובה בכל בסיס" head={['בסיס', 'שיפוע חלקי גובה']} rows={BASES.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === a, cells: [`$${fmt(s)}$`, `$${fmt(ratio(s), 3)}$`] }))} />}
+      {point ? <Found caption={wording.caption} head={wording.headers} rows={STOPS.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === x, cells: [`$${fmt(2 ** s)}$`, `$${fmt(Math.LN2 * 2 ** s, 3)}$`, `$${fmt(Math.LN2, 3)}$`] }))} />
+        : <Found caption={otherWording.caption} head={otherWording.headers} rows={BASES.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === a, cells: [`$${fmt(s)}$`, `$${fmt(ratio(s), 3)}$`] }))} />}
     </Sim>
   );
 }

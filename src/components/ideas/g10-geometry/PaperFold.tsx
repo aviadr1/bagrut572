@@ -5,6 +5,10 @@ import { fmt, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { Line, Shape } from './draw';
 import { foldReply, folded, keeps, stop, type FoldGuess } from './03-similarity.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-geometry/PaperFold.json';
+
+const wording = bindMoment(wordingData, 'g10-geometry/PaperFold', ['any', 'half', 'one'], 2);
 
 const rect = (x: number, w: number, h: number) => [p(x, 0), p(x + w, 0), p(x + w, h), p(x, h)];
 type Zone = 'short' | 'same' | 'long' | 'two';
@@ -17,9 +21,9 @@ export default function PaperFold() {
   const set = (v: number) => { const x = stop(v); setR(x); see(zone(x)); };
   const k = folded(r), W = 4, h = W * r, half = r / 2 <= 1 ? [h / 2, W] as const : [W, h / 2] as const;
   return (
-    <Sim name="PaperFold" title="מקפלים דף לחצי" ask="משמאל הדף, מימין החצי שלו אחרי סיבוב."
+    <Sim name="PaperFold" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="איזה דף שומר על הצורה שלו אחרי קיפול לחצי?" value={g} onChange={setG} options={[['any', 'כל דף מלבני'], ['half', 'דף שארוך פי 2 מרוחבו'], ['one', 'צורה אחת אחרת']]} />
+        <Guess ask={wording.question} value={g} onChange={setG} options={wording.options} />
         <Plot x={[-0.8, 10]} y={[-1, 8.8]} aspect={0.907} axes={false} grid={false} label={`דף שאורכו פי ${fmt(r, 2)} מרוחבו, וחצי ממנו שאורכו פי ${fmt(k, 2)} מרוחבו`}>
           <Shape pts={rect(0, W, h)} /><Line a={p(0, h / 2)} b={p(W, h / 2)} color={C.muted} dash="6 5" />
           <Shape pts={rect(5.4, half[0], half[1])} color={keeps(r) ? C.c : C.b} fill={0.22} />
@@ -28,7 +32,7 @@ export default function PaperFold() {
       <Controls><Slider label="אורך חלקי רוחב" value={r} min={1.1} max={2} step={0.01} show={fmt(r, 2)} onChange={set} /></Controls>
       <Live items={[{ text: `בדף: $${fmt(r, 2)}$. בחצי: $${fmt(k, 2)}$`, tone: C.b }, { text: keeps(r) ? 'אותה צורה בשניהם' : 'שתי צורות שונות', strong: true }]} />
       <Reply {...foldReply(g, seen.includes('same'))} />
-      <Found caption="הדפים שניסיתם, והחצי שהתקבל" head={['הדף', 'החצי']} rows={ROWS.map(([id, a, b]) => ({ key: id, cells: [a, b], seen: seen.includes(id), now: id === zone(r) }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={ROWS.map(([id, a, b]) => ({ key: id, cells: [a, b], seen: seen.includes(id), now: id === zone(r) }))} />
     </Sim>
   );
 }

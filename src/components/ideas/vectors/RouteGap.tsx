@@ -5,15 +5,19 @@ import { fmt, type V3 } from '../../../lib/plot/math';
 import { Scene, useView } from '../../../lib/plot/Scene';
 import { Guess, Live, Reply } from '../Story';
 import { gapReply, rod, UP, type GapGuess } from './05-distances.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/vectors/RouteGap.json';
+
+const wording = bindMoment(wordingData, 'vectors/RouteGap', ['zero', 'three', 'depends'], 0);
 
 /** A segment between two routes: its horizontal part can shrink to 0, its vertical part cannot change. */
 export default function RouteGap() {
   const [guess, setGuess] = useState<GapGuess | ''>(''); const [a, setA] = useState(4); const [b, setB] = useState(-3); const [done, setDone] = useState(false); const [view, setView] = useView(-30, 38);
   const P: V3 = [a, 0, 0]; const Q: V3 = [0, b, UP]; const under: V3 = [0, b, 0]; const mark = (x: number, y: number) => { if (!x && !y) setDone(true); };
   return (
-    <Sim name="RouteGap" title="קטע בין שני נתיבי טיסה" ask="נתיב אחד מזרחה. השני צפונה, גבוה ממנו ב־$300$ מטר. $PQ$ מחבר נקודה מכאן לנקודה משם."
+    <Sim name="RouteGap" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask={`עכשיו $PQ$ ארוך $${fmt(rod(4, -3), 0)}$ מטר. עד כמה אפשר לקצר אותו?`} value={guess} onChange={setGuess} options={[['zero', 'עד $0$'], ['three', 'עד $300$'], ['depends', 'תלוי מאיפה מתחילים']]} />
+        <Guess ask={wording.question.replace('{{value}}', () => String(fmt(rod(4, -3), 0)))} value={guess} onChange={setGuess} options={wording.options} />
         <Scene half={5} view={view} setView={setView} centre={[0, 0, 1.4]} label={`קטע באורך ${fmt(rod(a, b), 0)} מטר בין שני נתיבים`} aspect={0.8}>{(pr) => <>
           <Seg a={pr([-4.8, 0, 0])} b={pr([4.8, 0, 0])} stroke={C.a} width={3} /><Seg a={pr([0, -4.8, UP])} b={pr([0, 4.8, UP])} stroke={C.b} width={3} />
           <Seg a={pr(P)} b={pr(under)} stroke={C.muted} width={2} dash="5 5" /><Seg a={pr(under)} b={pr(Q)} stroke={C.c} width={5} /><Seg a={pr(P)} b={pr(Q)} stroke={C.d} width={3} />

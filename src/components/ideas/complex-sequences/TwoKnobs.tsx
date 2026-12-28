@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { cis, fmt, geoTerms, p, toP } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { knobReply, type KnobGuess } from './topic.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex-sequences/TwoKnobs.json';
+
+const wording = bindMoment(wordingData, 'complex-sequences/TwoKnobs', ['angle', 'size', 'both'], 0);
 
 const O = p(0, 0); const START = { r: 4, deg: 0 };
 /** The modulus alone decides whether the spiral opens. */
@@ -11,9 +15,9 @@ export default function TwoKnobs() {
   const [guess, setGuess] = useState<KnobGuess | ''>(''); const [r, setR] = useState(0.9); const [deg, setDeg] = useState(30); const [turned, setTurned] = useState(false); const [open, setOpen] = useState(false);
   const pts = geoTerms(START, { r, deg }, 21).map(toP);
   return (
-    <Sim name="TwoKnobs" title="שני כפתורים של ספירלה" ask="הסדרה מתחילה במרחק $4$ מהראשית. שנו כפתור אחד בכל פעם."
+    <Sim name="TwoKnobs" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="הספירלה נסגרת פנימה. מה צריך לשנות כדי שתיפתח החוצה?" value={guess} onChange={setGuess} options={[['angle', 'את הזווית'], ['size', 'את המודול'], ['both', 'את שניהם']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-11.5, 11.5]} aspect={0.95} xName="Re" yName="Im" label={`ספירלה עם מודול ${fmt(r)} וזווית ${deg}`}>
           <Ring at={O} r={4} dash="5 5" /><Poly pts={pts} stroke={C.a} width={1.5} opacity={0.55} />
           {pts.map((q, i) => <Dot key={i} at={q} r={i === 12 ? 7 : 4} fill={i === 12 ? C.b : C.a} />)}

@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, p, snap } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { HOUSES, PLACES, stopReply, walk, type StopGuess } from './03-center.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-statistics/BusStop.json';
+
+const wording = bindMoment(wordingData, 'g10-statistics/BusStop', ['median', 'mean', 'half'], 2);
 
 const NAMES: Record<number, string> = { 2: 'חציון', 4: 'ממוצע', 6: 'אמצע הקצוות' };
 /** The walk of every house is a line of its own above the street; the reader moves the stop. */
@@ -11,9 +15,9 @@ export default function BusStop() {
   const [guess, setGuess] = useState<StopGuess | ''>(''); const [stop, setStop] = useState(9); const [seen, see] = useSeen<number>([]);
   const go = (v: number) => { const x = snap(clamp(v, 0, 12), 1); setStop(x); see(x); };
   return (
-    <Sim name="BusStop" title="היכן לשים תחנה אחת לחמישה בתים" ask="חמישה בתים ברחוב אחד, במקומות $0, 1, 2, 5, 12$. מכל בית הולכים לתחנה."
+    <Sim name="BusStop" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="היכן לשים את התחנה כדי שכולם **ביחד** ילכו הכי מעט?" options={[['median', 'ב־2, החציון'], ['mean', 'ב־4, הממוצע'], ['half', 'ב־6, אמצע הרחוב']]} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
         <Plot x={[-0.9, 12.9]} y={[-1.7, 6.2]} aspect={0.62} axes={false} grid={false} label={`תחנה במקום ${stop}. מרחקי ההליכה: ${HOUSES.map((h) => Math.abs(h - stop)).join(', ')}. ביחד ${walk(HOUSES, stop)}`}>
           {HOUSES.map((h, i) => { const y = 5.4 - i; return <g key={h}>
             <Seg a={p(h, 0)} b={p(h, y)} stroke={C.muted} width={1} dash="2 4" />
@@ -27,7 +31,7 @@ export default function BusStop() {
       <Controls><Slider label="מקום התחנה" value={stop} min={0} max={12} onChange={go} /></Controls>
       <Live items={[{ text: `ההליכות: $${HOUSES.map((h) => Math.abs(h - stop)).join('+')}$`, tone: C.a }, { text: `ביחד $${walk(HOUSES, stop)}$`, tone: C.b, strong: true }]} />
       <Reply {...stopReply(guess, PLACES.every((x) => seen.includes(x)))} />
-      <Found caption="הליכה משותפת לפי מקום התחנה" head={['התחנה', 'ביחד']} rows={PLACES.map((x) => ({ key: String(x), cells: [`${NAMES[x]}, $${x}$`, `$${walk(HOUSES, x)}$`], seen: seen.includes(x), now: x === stop }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={PLACES.map((x) => ({ key: String(x), cells: [`${NAMES[x]}, $${x}$`, `$${walk(HOUSES, x)}$`], seen: seen.includes(x), now: x === stop }))} />
     </Sim>
   );
 }

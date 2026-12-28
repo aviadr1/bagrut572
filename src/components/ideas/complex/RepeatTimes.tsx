@@ -4,6 +4,10 @@ import { Btn, Controls, Row, Sim } from '../../../lib/plot/ui';
 import { abs, cTex, fmt, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { BY, LAST, pathReply, powers, type PathGuess } from './topic.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex/RepeatTimes.json';
+
+const wording = bindMoment(wordingData, 'complex/RepeatTimes', ['line', 'circle', 'spiral'], 4);
 
 /** Multiply by the same number again and again: each time the same turn and the same stretch. */
 export default function RepeatTimes() {
@@ -11,9 +15,9 @@ export default function RepeatTimes() {
   const w = BY[i]!; const pts = powers(w.z, n); const at = pts[n]!; const R = i === 0 ? 9.2 : 1.45; const m = abs(w.z); const turn = i === 0 ? 45 : 90;
   const to = (k: number) => { setN(k); if (i === 0 && k >= 4) setReached(true); };
   return (
-    <Sim name="RepeatTimes" title="כפל חוזר באותו מספר" ask="מתחילים ב־$1$ וכופלים."
+    <Sim name="RepeatTimes" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="נתחיל ב־$1$ ונכפול שוב ושוב ב־$1+i$. איפה יהיו הנקודות?" value={guess} onChange={setGuess} options={[['line', 'על קו ישר'], ['circle', 'על מעגל'], ['spiral', 'יסתובבו ויתרחקו']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-R, R]} aspect={0.95} xName="Re" yName="Im" label={`${n} כפלים, הגענו ל־${cTex(at)}`}>
           {pts.slice(1).map((q, k) => <Seg key={k} a={pts[k]!} b={q} stroke={C.muted} width={1.75} dash="5 5" />)}
           <Seg a={p(0, 0)} b={pts[n - 1] ?? p(1, 0)} stroke={C.a} width={2} /><Arrow a={p(0, 0)} b={at} stroke={C.b} width={3.5} />
@@ -26,7 +30,7 @@ export default function RepeatTimes() {
       </Controls>
       <Live items={[{ text: `כל כפל מסובב ב־$${turn}^\\circ$`, tone: C.b, strong: true }, { text: `ומכפיל את המרחק ב־$${fmt(m)}$`, strong: true }]} />
       <Reply {...pathReply(guess, reached)} />
-      <Found caption="המספר, המרחק והזווית אחרי כל כפל" head={['כפלים', 'המספר', 'מרחק', 'זווית']} rows={powers(w.z, LAST).slice(1).map((q, k) => ({ key: String(k), seen: k + 1 <= n, now: k + 1 === n, cells: [`$${k + 1}$`, `$${cTex(q, 3)}$`, `$${fmt(m ** (k + 1))}$`, `$${turn * (k + 1)}^\\circ$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={powers(w.z, LAST).slice(1).map((q, k) => ({ key: String(k), seen: k + 1 <= n, now: k + 1 === n, cells: [`$${k + 1}$`, `$${cTex(q, 3)}$`, `$${fmt(m ** (k + 1))}$`, `$${turn * (k + 1)}^\\circ$`] }))} />
     </Sim>
   );
 }

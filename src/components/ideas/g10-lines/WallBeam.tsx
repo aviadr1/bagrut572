@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, fmt, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { beamReply, FAR, height, slope, TILTS, type BeamGuess } from './05-slope-and-angle.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-lines/WallBeam.json';
+
+const wording = bindMoment(wordingData, 'g10-lines/WallBeam', ['double', 'more', 'seven'], 3);
 
 const R = 24;
 /** Moment 1: a torch 10 metres from a wall. Doubling the angle does far more than double the height. */
@@ -12,9 +16,9 @@ export default function WallBeam() {
   const move = (n: number) => { const s = clamp(Math.round(n / 5) * 5, 5, 85); setA(s); if ((TILTS as readonly number[]).includes(s)) see(s); };
   const h = height(a); const grip = p(R * Math.cos((a * Math.PI) / 180), R * Math.sin((a * Math.PI) / 180));
   return (
-    <Sim name="WallBeam" title="פנס מול קיר" ask="הפנס על הרצפה, $10$ מטר מהקיר. הרימו את האלומה."
+    <Sim name="WallBeam" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="מעלים את הזווית מ־$40^\circ$ ל־$80^\circ$. פי כמה יעלה כתם האור?" value={guess} onChange={setGuess} options={[['double', 'פי $2$'], ['more', 'פי $3$ בערך'], ['seven', 'כמעט פי $7$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-8, 38]} y={[-3, 60]} aspect={63 / 46} axes={false} label={`אלומת אור בזווית ${a} מעלות אל קיר`}>
           <Seg a={p(-8, 0)} b={p(38, 0)} stroke={C.muted} width={3} /><Seg a={p(FAR, 0)} b={p(FAR, 60)} stroke={C.muted} width={7} opacity={0.5} />
           {R * Math.cos((a * Math.PI) / 180) > FAR && <Seg a={p(FAR, h)} b={grip} stroke={C.a} width={2} dash="4 5" opacity={0.5} />}
@@ -25,7 +29,7 @@ export default function WallBeam() {
       <Controls><Slider label="זווית במעלות" value={a} min={5} max={85} step={5} onChange={move} /></Controls>
       <Live items={[{ text: `זווית $${a}^\\circ$`, tone: C.b }, { text: `שיפוע $${fmt(slope(a))}$`, tone: C.a }, { text: `גובה $${fmt(h)}$ מטר`, tone: C.c, strong: true }]} />
       <Reply {...beamReply(guess, seen.length === TILTS.length)} />
-      <Found caption="השיפוע וגובה האור לפי הזווית" head={['זווית', 'שיפוע', 'גובה']} rows={TILTS.map((t) => ({ key: `${t}`, seen: seen.includes(t), now: t === a, cells: [`$${t}^\\circ$`, `$${fmt(slope(t))}$`, `$${fmt(height(t))}$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={TILTS.map((t) => ({ key: `${t}`, seen: seen.includes(t), now: t === a, cells: [`$${t}^\\circ$`, `$${fmt(slope(t))}$`, `$${fmt(height(t))}$`] }))} />
     </Sim>
   );
 }

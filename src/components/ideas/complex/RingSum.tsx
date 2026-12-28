@@ -6,6 +6,10 @@ import { abs, add, cTex, p, scale } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { chain, root, sumReply, total, type SumGuess } from './05-roots.story';
 import { join } from './talk';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex/RingSum.json';
+
+const wording = bindMoment(wordingData, 'complex/RingSum', ['zero', 'n', 'parity'], 0);
 
 /** The n roots slide from the centre into a chain, head to tail. */
 export default function RingSum() {
@@ -13,9 +17,9 @@ export default function RingSum() {
   const at = (v: number, m = n, c = cut) => { setT(v); if (v >= 1 && !c) setSeen((s) => join(s, [m])); }; const { play, stop } = usePlay(at);
   const list = chain(n, cut ? 0 : -1); const sum = total(n, cut ? 0 : -1); const reached = seen.some((k) => k % 2 === 1) && seen.some((k) => k % 2 === 0);
   return (
-    <Sim name="RingSum" title="סכום של חצים במרווחים שווים" ask="החצים יוצאים מהראשית. חברו אותם זה אחרי זה."
+    <Sim name="RingSum" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="חמישה חצים באורך $1$, במרווחים שווים. מה הסכום שלהם?" value={guess} onChange={setGuess} options={[['zero', '$0$'], ['n', '$5$'], ['parity', '$0$ רק אם המספר זוגי']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-2.15, 2.35]} y={[-1.35, 3.15]} aspect={1} grid={false} xName="Re" yName="Im" label={`${list.length} חצים, הסכום ${cTex(sum)}`}>
           <Ring at={p(0, 0)} r={1} opacity={1 - t * 0.7} dash="4 5" />
           {list.map(({ v, from, k }) => { const a = scale(from, t); return <Arrow key={k} a={a} b={add(a, v)} stroke={k % 2 ? C.a : C.c} width={3} />; })}

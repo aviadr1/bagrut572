@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "analytic/RightAngleView",
+  "title": "לראות קטע בזווית ישרה",
+  "instructions": "גררו את $P$ וחפשו מקומות שמהם רואים את $AB$ בזווית של $90^\\circ$.",
+  "question": "איזה קו יוצרות כל הנקודות האלה?",
+  "options": [
+    {
+      "id": "line",
+      "label": "קו ישר"
+    },
+    {
+      "id": "full",
+      "label": "מעגל שלם"
+    },
+    {
+      "id": "holes",
+      "label": "מעגל שחסרות בו נקודות"
+    }
+  ]
+}

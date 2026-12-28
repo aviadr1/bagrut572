@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { p } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { diceReply, NINE, TEN, upTo, type DiceGuess } from './01-events.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-probability/ThreeDice.json';
+
+const wording = bindMoment(wordingData, 'g10-probability/ThreeDice', ['nine', 'ten', 'same'], 0);
 
 const ROWS = [{ t: NINE, y: 9, name: 'סכום 9', tone: C.a }, { t: TEN, y: 0, name: 'סכום 10', tone: C.b }];
 /** Six triples give each sum. A square is one order in which the triple can fall. */
@@ -11,9 +15,9 @@ export default function ThreeDice() {
   const [guess, setGuess] = useState<DiceGuess | ''>(''); const [k, setK] = useState(0); const [done, setDone] = useState(false);
   const go = (v: number) => { setK(v); if (v === 6) setDone(true); };
   return (
-    <Sim name="ThreeDice" title="הסדרים שבהם שלוש קוביות נותנות סכום 9 וסכום 10" ask="לכל סכום יש $6$ צירופים של שלושה מספרים. כל ריבוע הוא סדר אחד."
+    <Sim name="ThreeDice" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="מטילים שלוש קוביות. איזה סכום יוצא יותר?" options={[['nine', 'סכום 9'], ['ten', 'סכום 10'], ['same', 'שניהם אותו דבר']]} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
         <Plot x={[0, 12]} y={[-1.5, 16.7]} aspect={1} axes={false} grid={false} label={`נספרו ${k} צירופים: ${upTo(NINE, k)} סדרים לסכום 9 ו־${upTo(TEN, k)} לסכום 10`}>
           {ROWS.map(({ t, y, name, tone }) => <g key={name}>
             <Seg a={p(0.2, y)} b={p(11.8, y)} stroke={C.axis} width={1.5} /><Label at={p(6, y + 6.85)} text={name} anchor="middle" dx={0} dy={5} fill={tone} size={16} />

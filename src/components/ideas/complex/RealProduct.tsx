@@ -4,15 +4,19 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, cTex, p, type P } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { isHit, realReply, timesZ, Z, type RealGuess } from './01-algebraic-form.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex/RealProduct.json';
+
+const wording = bindMoment(wordingData, 'complex/RealProduct', ['same', 'conj', 'i'], 0);
 
 /** Look for numbers w that make (2+i)w real. */
 export default function RealProduct() {
   const [guess, setGuess] = useState<RealGuess | ''>(''); const [w, setW] = useState<P>(p(1, 1)); const [hits, setHits] = useState<P[]>([]);
   const q = timesZ(w); const real = isHit(w); const move = (x: number, y: number) => { const v = p(clamp(Math.round(x), -4, 4) || 0, clamp(Math.round(y), -2, 2) || 0); setW(v); if (isHit(v)) setHits((h) => (h.some((o) => o.x === v.x && o.y === v.y) ? h : [...h, v])); };
   return (
-    <Sim name="RealProduct" title="מכפלה שנוחתת על הציר הממשי" ask="גררו את $w$. הנקודה השנייה היא המכפלה $(2+i)w$."
+    <Sim name="RealProduct" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="במה נכפול את $2+i$ כדי שהתוצאה תהיה מספר ממשי?" value={guess} onChange={setGuess} options={[['same', '$2+i$'], ['conj', '$2-i$'], ['i', '$i$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-11.2, 11.2]} aspect={0.86} xName="Re" yName="Im" label={`w הוא ${cTex(w)} והמכפלה ${cTex(q)}`}>
           <Arrow a={p(0, 0)} b={Z} stroke={C.muted} width={2.5} />
           {hits.length > 1 && <Seg a={p(-12, 6)} b={p(12, -6)} stroke={C.a} width={1.5} dash="5 5" />}

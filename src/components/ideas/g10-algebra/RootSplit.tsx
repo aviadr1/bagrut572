@@ -6,15 +6,19 @@ import { join, passed } from '../answer';
 import { Found, Guess, Live, Reply } from '../Story';
 import { short } from './shapes';
 import { direct, LEG, LEGS, walkReply, type WalkGuess } from './02-powers-and-roots.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-algebra/RootSplit.json';
+
+const wording = bindMoment(wordingData, 'g10-algebra/RootSplit', ['five', 'seven', 'twentyfive'], 3);
 
 /** Moment 2: the root of a sum is the shortcut, the sum of the roots is the way around. */
 export default function RootSplit() {
   const [guess, setGuess] = useState<WalkGuess | ''>(''); const [b, setB] = useState(1); const [seen, setSeen] = useState<number[]>([]);
   const d = direct(b); const exact = Number.isInteger(d); const go = (v: number) => { setSeen((s) => join(s, passed(LEGS, b, v))); setB(v); };
   return (
-    <Sim name="RootSplit" title="קיצור דרך" ask="הולכים מ־A אל B: סביב, או באלכסון."
+    <Sim name="RootSplit" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="כמה זה $\sqrt{9+16}$?" value={guess} onChange={setGuess} options={[['five', '$5$'], ['seven', '$7$'], ['twentyfive', '$25$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-0.9, 5]} y={[-0.8, 3.7]} aspect={0.74} axes={false} grid={false} label={`הדרך סביב: ${LEG + b}. הקיצור: ${d.toFixed(2)}`}>
           <Poly pts={[p(0, LEG), p(0, 0), p(b, 0)]} stroke={C.a} width={4} />
           <Seg a={p(0, LEG)} b={p(b, 0)} stroke={C.b} width={4} />
@@ -25,7 +29,7 @@ export default function RootSplit() {
       <Controls><Slider label="הצלע השנייה" value={b} min={0} max={4} step={0.5} onChange={go} /></Controls>
       <Live items={[{ text: `סביב: $3+${short(b)}=${short(3 + b)}$`, tone: C.a }, { text: `$\\sqrt{9+${short(b * b)}}${exact ? '=' : '\\approx'}${short(d)}$`, tone: C.b, strong: true }]} />
       <Reply {...walkReply(guess, seen.includes(4))} />
-      <Found caption="הדרך סביב והקיצור" head={['צלע שנייה', 'סביב', 'קיצור']} rows={LEGS.map((q) => ({ key: String(q), seen: seen.includes(q), now: q === b, cells: [`$${q}$`, `$${LEG + q}$`, `$${short(direct(q))}$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={LEGS.map((q) => ({ key: String(q), seen: seen.includes(q), now: q === b, cells: [`$${q}$`, `$${LEG + q}$`, `$${short(direct(q))}$`] }))} />
     </Sim>
   );
 }

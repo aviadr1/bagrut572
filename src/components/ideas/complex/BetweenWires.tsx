@@ -5,15 +5,19 @@ import { argDeg, clamp, fmt, lerp, p, snap, toP } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { GAPS, gapLen, VOLT, wireReply, type WireGuess } from './03-polar-form.story';
 import { join, passed } from './talk';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex/BetweenWires.json';
+
+const wording = bindMoment(wordingData, 'complex/BetweenWires', ['sum', 'gap', 'one'], 2);
 
 /** Voltage between two wires: the distance between the tips of two arrows of 230. */
 export default function BetweenWires() {
   const [guess, setGuess] = useState<WireGuess | ''>(''); const [deg, setDeg] = useState(60); const [seen, setSeen] = useState<number[]>([60]);
   const a = p(1, 0); const b = toP({ r: 1, deg }); const gap = gapLen(VOLT, VOLT, deg); const set = (v: number) => { const d = snap(clamp(v, 0, 180), 5); setSeen((s) => join(s, passed(GAPS, deg, d))); setDeg(d); };
   return (
-    <Sim name="BetweenWires" title="המתח בין שני מוליכים" ask="כל חץ הוא מוליך של $230$ וולט. גררו את החץ השני."
+    <Sim name="BetweenWires" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="מה יהיה המרחק בין הקצוות כשהזווית $120^\circ$?" value={guess} onChange={setGuess} options={[['sum', '$460$'], ['gap', 'בערך $400$'], ['one', '$230$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1.35, 1.35]} y={[-0.35, 1.35]} aspect={0.63} axes={false} grid={false} label={`שני חצים באורך 230 בזווית ${deg} מעלות, המרחק בין הקצוות ${fmt(gap, 0)}`}>
           {deg > 0 && <Arc at={p(0, 0)} rpx={30} a={0} b={deg} stroke={C.muted} />}
           <Seg a={a} b={b} stroke={C.b} width={4} dash="8 6" /><Arrow a={p(0, 0)} b={a} stroke={C.a} width={3.5} /><Arrow a={p(0, 0)} b={b} stroke={C.c} width={3.5} />
@@ -24,7 +28,7 @@ export default function BetweenWires() {
       <Controls><Slider label="הזווית בין החצים" value={deg} min={0} max={180} step={5} show={`${deg}^\\circ`} onChange={set} /></Controls>
       <Live items={[{ text: 'כל חץ $230$', tone: C.a }, { text: `בין הקצוות $${fmt(gap, 0)}$`, tone: C.b, strong: true }]} />
       <Reply {...wireReply(guess, seen.includes(120))} />
-      <Found caption="המרחק בין הקצוות לפי הזווית" head={['זווית', 'בין הקצוות']} rows={GAPS.map((g) => ({ key: String(g), seen: seen.includes(g), now: g === deg, cells: [`$${g}^\\circ$`, `$${fmt(gapLen(VOLT, VOLT, g), 0)}$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={GAPS.map((g) => ({ key: String(g), seen: seen.includes(g), now: g === deg, cells: [`$${g}^\\circ$`, `$${fmt(gapLen(VOLT, VOLT, g), 0)}$`] }))} />
     </Sim>
   );
 }

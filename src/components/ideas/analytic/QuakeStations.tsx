@@ -4,6 +4,10 @@ import { Btn, Controls, Row, Sim } from '../../../lib/plot/ui';
 import { add, dist, fmt, p, scale, snap, sub, type P } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { DECOY, fits, QUAKE, quakeReply, STATIONS, type QuakeGuess } from './01-line-and-circle.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/analytic/QuakeStations.json';
+
+const wording = bindMoment(wordingData, 'analytic/QuakeStations', ['one', 'two', 'many'], 0);
 
 const TONE = [C.a, C.b, C.c];
 /** Moment 3: a distance is a circle. Every station removes places. */
@@ -12,9 +16,9 @@ export default function QuakeStations() {
   const move = (z: P) => { const spot = [QUAKE, DECOY].find((s) => n > 1 && dist(s, z) < 0.9); const A = STATIONS[0]; const r = dist(z, A.at); setQ(spot ?? (Math.abs(r - A.r) < 0.6 ? add(A.at, scale(sub(z, A.at), A.r / r)) : p(snap(z.x, 0.1), snap(z.y, 0.1)))); };
   const choose = (k: number) => { setN(k); setSeen((s) => [...new Set([...s, k])]); };
   return (
-    <Sim name="QuakeStations" title="לאתר רעש לפי מרחקים" ask="כל תחנה יודעת כמה רחוק היה הרעש, ולא באיזה כיוון."
+    <Sim name="QuakeStations" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="תחנה $A$ מדדה $10$ ק״מ, ותחנה $B$ מדדה $5$. כמה מקומות מתאימים לשתיהן?" value={guess} onChange={setGuess} options={[['one', 'אחד'], ['two', 'שניים'], ['many', 'אינסוף']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-11, 17]} y={[-11, 16]} aspect={0.964} label={`מעגלים סביב ${n} תחנות, ונקודה לבדיקה`}>
           {STATIONS.slice(0, n).map((s, i) => <Ring key={s.name} at={s.at} r={s.r} stroke={TONE[i]} width={2.5} />)}
           {STATIONS.slice(0, n).map((s, i) => <Seg key={s.name} a={s.at} b={q} stroke={TONE[i]} width={1.5} dash="4 5" />)}

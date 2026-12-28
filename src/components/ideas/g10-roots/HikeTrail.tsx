@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { fmt, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { height, MARKS, slope, trailReply, type TrailGuess } from './04-investigation.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-roots/HikeTrail.json';
+
+const wording = bindMoment(wordingData, 'g10-roots/HikeTrail', ['one', 'two', 'three'], 3);
 
 const NAME: Record<number, string> = { 0: 'התחלה', 4: 'עמק', 9: 'סוף' };
 const steep = (x: number) => (x === 0 ? 'אין' : `$${fmt(slope(x))}$`);
@@ -12,9 +16,9 @@ export default function HikeTrail() {
   const [guess, setGuess] = useState<TrailGuess | ''>(''); const [x, setX] = useState(2); const [seen, see] = useSeen<number>([2]);
   const go = (v: number) => { setX(v); see(v); };
   return (
-    <Sim name="HikeTrail" title="שביל עם התחלה וסוף" ask="השביל מתחיל ב־$x=0$ ונגמר ב־$x=9$. צעדו לאורכו."
+    <Sim name="HikeTrail" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="כמה נקודות בשביל גבוהות או נמוכות מכל מה שלידן?" options={[['one', 'אחת'], ['two', 'שתיים'], ['three', 'שלוש']]} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
         <Plot x={[-1, 10]} y={[-0.7, 4.9]} aspect={0.65} label={`שביל שיורד מגובה 4 אל 0 ועולה עד 1. ב־x=${x} הגובה ${fmt(height(x))}`}>
           <Fn f={height} from={0} to={9} stroke={C.a} width={3.5} />
           {MARKS.filter((v) => seen.includes(v)).map((v) => <Dot key={v} at={p(v, height(v))} r={5} fill={C.d} />)}
@@ -23,7 +27,7 @@ export default function HikeTrail() {
       <Controls><Slider label="המקום בשביל, $x$" value={x} min={0} max={9} onChange={go} /></Controls>
       <Live items={[{ text: `הגובה: $${fmt(height(x))}$`, tone: C.a, strong: true }, { text: `השיפוע: ${steep(x)}`, tone: C.b }]} />
       <Reply {...trailReply(guess, MARKS.every((v) => seen.includes(v)))} />
-      <Found caption="שלוש הנקודות המיוחדות" head={['המקום', 'הגובה', 'השיפוע']} rows={MARKS.map((v) => ({ key: String(v), cells: [NAME[v]!, `$${height(v)}$`, steep(v)], seen: seen.includes(v), now: v === x }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={MARKS.map((v) => ({ key: String(v), cells: [NAME[v]!, `$${height(v)}$`, steep(v)], seen: seen.includes(v), now: v === x }))} />
     </Sim>
   );
 }

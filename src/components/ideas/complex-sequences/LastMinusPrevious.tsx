@@ -4,15 +4,19 @@ import { Btn, Controls, Row, Sim, Slider } from '../../../lib/plot/ui';
 import { fmt, p } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { list, listReply, LONG, type ListGuess } from './04-exam-strategy.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex-sequences/LastMinusPrevious.json';
+
+const wording = bindMoment(wordingData, 'complex-sequences/LastMinusPrevious', ['grow', 'zero', 'loop'], 0);
 
 /** Moment 1: a list of plain numbers that comes back after six. */
 export default function LastMinusPrevious() {
   const [guess, setGuess] = useState<ListGuess | ''>(''); const [a, setA] = useState(3); const [b, setB] = useState(8); const [n, setN] = useState(3); const [done, setDone] = useState(false); const t = list(a, b, n);
   const go = (v: number) => { setN(v); if (v >= LONG) setDone(true); }; const row = (l: number[]) => (l.length ? `$${l.map((v) => fmt(v)).join(',\\ ')}$` : '');
   return (
-    <Sim name="LastMinusPrevious" title="האחרון פחות זה שלפניו" ask="כל מספר חדש הוא האחרון פחות זה שלפניו: אחרי $3,8$ בא $8-3=5$."
+    <Sim name="LastMinusPrevious" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="מה יקרה אם נמשיך את הרשימה?" value={guess} onChange={setGuess} options={[['grow', 'המספרים יגדלו'], ['zero', 'יתקרבו ל־$0$'], ['loop', 'יחזרו על עצמם']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1, 13]} y={[-21, 22]} aspect={0.75} xName="n" yName="" label={`הרשימה עד עכשיו: ${t.join(', ')}`}>
           <Poly pts={t.map((v, i) => p(i + 1, v))} stroke={C.a} width={1.5} opacity={0.6} />
           {t.map((v, i) => <Dot key={i} at={p(i + 1, v)} r={5.5} fill={i % 6 < 2 ? C.b : C.a} />)}

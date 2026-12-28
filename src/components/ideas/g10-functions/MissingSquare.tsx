@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, fmt, p, snap } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { area, areaReply, D_ROWS, type AreaGuess } from './02-linear-and-quadratic.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-functions/MissingSquare.json';
+
+const wording = bindMoment(wordingData, 'g10-functions/MissingSquare', ['same', 'more', 'less'], 3);
 
 const box = (w: number, h: number) => [p(0, 0), p(w, 0), p(w, h), p(0, h)];
 /** Moment 2: rectangles with one perimeter. Moving d from one side to the other always loses a small square of side d. */
@@ -14,9 +18,9 @@ export default function MissingSquare() {
   // The strip that was cut off, laid against the other side, does not reach the end: a square of side |d| is missing.
   const strip = d > 0 ? { at: [p(5, 0), p(w, 0), p(w, h), p(5, h)], gap: [p(5, h), p(w, h), p(w, 5), p(5, 5)] } : { at: [p(0, 5), p(w, 5), p(w, h), p(0, h)], gap: [p(w, 5), p(5, 5), p(5, h), p(w, h)] };
   return (
-    <Sim name="MissingSquare" title="מלבנים עם אותו היקף" ask="חוט באורך $20$ סגור לריבוע של $5$ על $5$. גררו את הפינה: צלע אחת מתארכת, והשנייה מתקצרת באותה מידה."
+    <Sim name="MissingSquare" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="ההיקף נשאר $20$. מה יקרה לשטח?" value={guess} onChange={setGuess} options={[['same', 'לא ישתנה'], ['more', 'יגדל'], ['less', 'יקטן']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1, 10]} y={[-1.2, 9.8]} aspect={1} axes={false} grid={false} label={`מלבן ${fmt(w)} על ${fmt(h)}, שטח ${fmt(area(d))}`}>
           <Poly pts={box(5, 5)} close stroke={C.muted} width={1.5} dash="4 5" />
           <Poly pts={box(w, h)} close stroke={C.a} width={3} fill={C.a} fillOpacity={0.18} />
@@ -28,7 +32,7 @@ export default function MissingSquare() {
       <Controls><Slider label="כמה עבר מצלע לצלע" value={d} min={-4} max={4} step={0.5} show={fmt(d)} onChange={go} /></Controls>
       <Live items={[{ text: `$${fmt(w)}\\times${fmt(h)}$` }, { text: `שטח $${fmt(area(d))}$`, tone: C.a, strong: true }, { text: k ? `חסר $${fmt(k * k)}$` : 'ריבוע', tone: C.d }]} />
       <Reply {...reply} />
-      <Found caption="כמה חסר מהריבוע" head={['עבר', 'שטח', 'חסר']} rows={D_ROWS.map((r) => ({ key: String(r), cells: [`$${r}$`, `$${area(r)}$`, `$${25 - area(r)}$`], seen: hit(r), now: k === r }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={D_ROWS.map((r) => ({ key: String(r), cells: [`$${r}$`, `$${area(r)}$`, `$${25 - area(r)}$`], seen: hit(r), now: k === r }))} />
     </Sim>
   );
 }

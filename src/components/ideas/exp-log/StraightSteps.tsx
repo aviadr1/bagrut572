@@ -4,15 +4,19 @@ import { Btn, Controls, Readout, Row, Sim } from '../../../lib/plot/ui';
 import { eq, fmt, p } from '../../../lib/plot/math';
 import { Guess, Reply } from '../Story';
 import { walk, walkReply, type WalkGuess } from './01-exponential.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/exp-log/StraightSteps.json';
+
+const wording = bindMoment(wordingData, 'exp-log/StraightSteps', ['below', 'on', 'above'], 0);
 
 /** Moment 3, the reason: climb with slope = height, frozen during each step. The heights are the bank's money. */
 export default function StraightSteps() {
   const [guess, setGuess] = useState<WalkGuess>(''); const [n, setN] = useState(2); const [k, setK] = useState(1); const pts = walk(n).map((q) => p(q.x, q.y)); const at = pts[k]!; const from = pts[k - 1]; const h = n === 1 ? '1' : `\\frac1{${n}}`;
   const next = k < n ? at.y : undefined;
   return (
-    <Sim name="StraightSteps" title="לעלות בצעדים ישרים" ask="בתחילת כל צעד קובעים: השיפוע שווה לגובה. ואז הולכים ישר."
+    <Sim name="StraightSteps" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="העקומה המקווקות עולה באותו כלל, בלי צעדים. איפה נסיים לעומתה?" value={guess} onChange={setGuess} options={[['below', 'מתחתיה'], ['on', 'בדיוק עליה'], ['above', 'מעליה']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-0.12, 1.28]} y={[-0.3, 3]} aspect={0.9} label={`${k} מתוך ${n} צעדים ישרים מגובה 1`}>
           <Fn f={Math.exp} from={0} to={1} stroke={C.a} dash="7 6" width={2.25} />
           {next !== undefined && <Seg a={at} b={pts[k + 1]!} stroke={C.muted} width={2} dash="2 5" />}

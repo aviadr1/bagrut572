@@ -4,6 +4,10 @@ import { Btn, Controls, Row, Sim } from '../../../lib/plot/ui';
 import { p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { diceReply, reachedAt, rounds, type DiceGuess } from './01-models.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/growth/DiceDecay.json';
+
+const wording = bindMoment(wordingData, 'growth/DiceDecay', ['less', 'same', 'more'], 2);
 
 const PARTS = [['חצי', 0.5], ['רבע', 0.25], ['שמינית', 0.125]] as const; const LAST = 14;
 /** Roll, take out every 6, and see that each halving takes about as long as the one before. */
@@ -11,9 +15,9 @@ export default function DiceDecay() {
   const [guess, setGuess] = useState<DiceGuess | ''>(''); const [n, setN] = useState(100); const [seed, setSeed] = useState(3); const [k, setK] = useState(0);
   const left = rounds(seed, n); const now = left[k]!; const fresh = (m: number) => { setN(m); setSeed(seed + 1); setK(0); };
   return (
-    <Sim name="DiceDecay" title="הטלת קוביות והוצאת כל מי שיצא 6" ask="בכל סיבוב מטילים את כל הקוביות ומוציאים כל $6$."
+    <Sim name="DiceDecay" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="לקח כמה סיבובים לרדת לחצי. כמה ייקח לרדת מחצי לרבע?" options={[['less', 'פחות סיבובים'], ['same', 'בערך אותו מספר'], ['more', 'יותר סיבובים']]} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
         <Plot x={[-1.4, 14.8]} y={[-0.13, 1.12]} aspect={0.72} axes={false} grid={false} label={`אחרי ${k} סיבובים נשארו ${now} קוביות מתוך ${n}`}>
           {PARTS.map(([t, v]) => <Seg key={t} a={p(-0.5, v)} b={p(14.6, v)} stroke={C.c} width={1.25} dash="5 5" />)}
           {PARTS.map(([t, v]) => <Label key={`l${t}`} at={p(14.6, v)} text={t} anchor="end" dx={0} dy={-5} fill={C.c} size={15} />)}
@@ -29,7 +33,7 @@ export default function DiceDecay() {
       </Controls>
       <Live items={[{ text: `סיבוב $${k}$` }, { text: `נשארו $${now}$ מתוך $${n}$`, tone: C.b, strong: true }]} />
       <Reply {...diceReply(guess, left, k)} />
-      <Found caption="הסיבוב שבו הגענו לכל חלק" head={['נשאר', 'בסיבוב']} rows={PARTS.map(([t, v]) => { const r = reachedAt(left, v); return { key: t, cells: [t, `$${r ?? LAST}$`], seen: r !== null && r <= k, now: r === k }; })} />
+      <Found caption={wording.caption} head={wording.headers} rows={PARTS.map(([t, v]) => { const r = reachedAt(left, v); return { key: t, cells: [t, `$${r ?? LAST}$`], seen: r !== null && r <= k, now: r === k }; })} />
     </Sim>
   );
 }

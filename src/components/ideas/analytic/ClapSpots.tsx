@@ -4,6 +4,10 @@ import { Btn, Controls, Row, Sim } from '../../../lib/plot/ui';
 import { clamp, fmt, p, snap, type P } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { A, B, clapReply, DIFF, placeAt, toA, toB, type ClapGuess } from './04-hyperbola.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/analytic/ClapSpots.json';
+
+const wording = bindMoment(wordingData, 'analytic/ClapSpots', ['one', 'two', 'many'], 0);
 
 const HINTS = [0, 30, -30, 60, -60, 75, -75];
 /** Moment 1: hunt for places that are closer to B by 34 m. Each one found leaves a mark. */
@@ -13,9 +17,9 @@ export default function ClapSpots() {
   const put = (y: number) => { setQ(placeAt(y)); setMarks((s) => (s.some((m) => Math.abs(m - y) < 12) ? s : [...s, y])); };
   const move = (z: P, grip = 4) => { const y = snap(clamp(z.y, -80, 80), 1); const on = placeAt(y); if (Math.abs(z.x - on.x) < grip) put(y); else setQ(p(snap(clamp(z.x, -72, 97), 1), y)); };
   return (
-    <Sim name="ClapSpots" title="מקומות שמהם נשמע אותו הפרש" ask="המיקרופונים $A$ ו־$B$ במרחק $100$ מטר. גררו את מוחא הכף עד שההפרש יהיה $34$."
+    <Sim name="ClapSpots" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="ידוע רק שמוחא הכף קרוב ל־$B$ ב־$34$ מטר יותר מאשר ל־$A$. כמה מקומות כאלה יש?" value={guess} onChange={setGuess} options={[['one', 'מקום אחד'], ['two', 'שני מקומות'], ['many', 'קו שלם']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-75, 100]} y={[-86, 86]} aspect={0.983} axes={false} label={`מוחא הכף במרחק ${fmt(toA(q), 1)} מ-A ו-${fmt(toB(q), 1)} מ-B`}>
           {reply.done && <Poly pts={Array.from({ length: 91 }, (_, i) => placeAt(-90 + i * 2))} stroke={C.d} width={3} />}
           <Seg a={A} b={q} stroke={C.a} width={2.5} /><Seg a={B} b={q} stroke={C.b} width={2.5} />

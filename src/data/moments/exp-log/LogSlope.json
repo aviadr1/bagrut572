@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "exp-log/LogSlope",
+  "title": "השיפוע של ln x",
+  "instructions": "גררו את הנקודה על $y=\\ln x$. הציר האנכי הוא הזמן.",
+  "question": "ב־$x=1$ השיפוע הוא $1$. מה יהיה השיפוע ב־$x=4$?",
+  "options": [
+    {
+      "id": "quarter",
+      "label": "$\\frac14$"
+    },
+    {
+      "id": "same",
+      "label": "שוב $1$"
+    },
+    {
+      "id": "four",
+      "label": "$4$"
+    }
+  ],
+  "caption": "השיפוע של ln x בכמה נקודות",
+  "headers": [
+    "$x$",
+    "שיפוע"
+  ]
+}

@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { STICK, SUNS, TREE, shadow, shadowReply, type ShadowGuess } from './topic.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-trig/TreeShadow.json';
+
+const wording = bindMoment(wordingData, 'g10-trig/TreeShadow', ['stick', 'same', 'tree'], 4);
 
 const X = 5; // where the tree stands
 /** A stick of 2 m and a tree of 8 m in the same sunlight: different shadows, one ratio. */
@@ -12,9 +16,9 @@ export default function TreeShadow() {
   const go = (v: number) => { const n = clamp(Math.round(v), 30, 70); SUNS.filter((s) => s >= Math.min(t, n) && s <= Math.max(t, n)).forEach(see); setT(n); };
   const a = shadow(STICK, t), b = shadow(TREE, t); const ratio = Math.tan((t * Math.PI) / 180).toFixed(2);
   return (
-    <Sim name="TreeShadow" title="מקל ועץ באותה שמש" ask="המקל באורך $2$ מטר והעץ בגובה $8$ מטר. גררו את קצה הצל של העץ."
+    <Sim name="TreeShadow" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="השמש יורדת והצללים מתארכים. אצל מי ישתנה יותר היחס בין הגובה לצל?" value={guess} onChange={setGuess} options={[['stick', 'אצל המקל'], ['same', 'אצל שניהם אותו דבר'], ['tree', 'אצל העץ']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-0.8, 20]} y={[-1.8, 10]} aspect={0.567} axes={false} grid={false} label={`השמש בגובה ${t} מעלות. צל המקל ${a.toFixed(2)} מטר, צל העץ ${b.toFixed(2)} מטר`}>
           <Poly pts={[p(0, 0), p(a, 0), p(0, STICK)]} close stroke="none" fill={C.a} fillOpacity={0.16} /><Poly pts={[p(X, 0), p(X + b, 0), p(X, TREE)]} close stroke="none" fill={C.a} fillOpacity={0.16} />
           <Seg a={p(0, STICK)} b={p(a, 0)} stroke={C.muted} width={1.5} dash="6 5" /><Seg a={p(X, TREE)} b={p(X + b, 0)} stroke={C.muted} width={1.5} dash="6 5" />
@@ -28,7 +32,7 @@ export default function TreeShadow() {
       <Controls><Slider label="גובה השמש" value={t} min={30} max={70} show={`${t}°`} onChange={go} /></Controls>
       <Live items={[{ text: `אצל המקל $\\frac{2}{${a.toFixed(2)}}\\approx${ratio}$` }, { text: `אצל העץ $\\frac{8}{${b.toFixed(2)}}\\approx${ratio}$`, strong: true }]} />
       <Reply {...shadowReply(guess, seen.includes(30))} />
-      <Found caption="הצללים והיחס לפי גובה השמש" head={['השמש', 'צל המקל', 'צל העץ', 'גובה חלקי צל']} rows={SUNS.map((s) => ({ key: String(s), cells: [`$${s}^\\circ$`, `$${shadow(STICK, s).toFixed(2)}$`, `$${shadow(TREE, s).toFixed(2)}$`, `$${Math.tan((s * Math.PI) / 180).toFixed(2)}$`], seen: seen.includes(s), now: s === t }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={SUNS.map((s) => ({ key: String(s), cells: [`$${s}^\\circ$`, `$${shadow(STICK, s).toFixed(2)}$`, `$${shadow(TREE, s).toFixed(2)}$`, `$${Math.tan((s * Math.PI) / 180).toFixed(2)}$`], seen: seen.includes(s), now: s === t }))} />
     </Sim>
   );
 }

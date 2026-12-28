@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, fmt, p, snap } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { CREASE_ROWS, creaseAt, F, nearReply, type NearGuess } from './02-parabola.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/analytic/CreasePoint.json';
+
+const wording = bindMoment(wordingData, 'analytic/CreasePoint', ['focus', 'edge', 'same'], 3);
 
 const D = p(-1, 4);
 /** Moment 2, the reason: walk along one crease and compare the way to F with the way to the edge. */
@@ -11,9 +15,9 @@ export default function CreasePoint() {
   const [guess, setGuess] = useState<NearGuess>(''); const [y, setY] = useState(4); const [seen, setSeen] = useState<number[]>([4]); const { q, toF, toEdge } = creaseAt(y);
   const move = (v: number) => { const n = snap(clamp(v, 1.8, 5.2), 0.1); setSeen((s) => [...new Set([...s, ...CREASE_ROWS.filter((k) => k >= Math.min(y, n) && k <= Math.max(y, n))])]); setY(n); };
   return (
-    <Sim name="CreasePoint" title="לטייל לאורך קמט אחד" ask="נשאר קמט אחד, זה שהביא את $D$ אל $F$. גררו את $Q$ לאורכו."
+    <Sim name="CreasePoint" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="$Q$ זזה על הקמט. למי היא קרובה יותר, ל־$F$ או לשפת הדף?" value={guess} onChange={setGuess} options={[['focus', 'ל־$F$'], ['edge', 'לשפה'], ['same', 'המרחקים שווים']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1.8, 7.4]} y={[-0.9, 6.3]} aspect={0.783} axes={false} grid={false} label={`Q בגובה ${fmt(y)} על הקמט, עם המרחק ל-F ולשפה`}>
           <Seg a={p(-1, -2)} b={p(-1, 8)} stroke={C.fg} width={4} />
           <Seg a={p(-4, 0)} b={p(10, 7)} stroke={C.a} width={2.75} />
@@ -26,7 +30,7 @@ export default function CreasePoint() {
       <Controls><Slider label="הגובה של $Q$" value={y} min={1.8} max={5.2} step={0.1} show={fmt(y)} onChange={move} /></Controls>
       <Live items={[{ text: `אל $F$: $${fmt(toF)}$`, tone: C.b, strong: true }, { text: `אל השפה: $${fmt(toEdge)}$`, tone: C.c, strong: true }, { text: `אל $D$: $${fmt(toF)}$`, tone: C.b }]} />
       <Reply {...nearReply(guess, seen)} />
-      <Found caption="המרחקים בכמה גבהים על הקמט" head={['גובה', 'אל $F$', 'אל השפה']} rows={CREASE_ROWS.map((k) => ({ key: String(k), seen: seen.includes(k), now: k === y, cells: [`$${k}$`, `$${fmt(creaseAt(k).toF)}$`, `$${fmt(creaseAt(k).toEdge)}$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={CREASE_ROWS.map((k) => ({ key: String(k), seen: seen.includes(k), now: k === y, cells: [`$${k}$`, `$${fmt(creaseAt(k).toF)}$`, `$${fmt(creaseAt(k).toEdge)}$`] }))} />
     </Sim>
   );
 }

@@ -5,6 +5,12 @@ import { clamp, cTex, p, type P } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { kindOf, mids, shapeReply, SHAPES, sideReply, sides, type Kind, type Quad, type ShapeGuess, type SideGuess } from './02-gauss-plane.story';
 import { join } from './talk';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex/MidpointShape.json';
+import otherWordingData from '../../../data/moments/complex/MidpointSide.json';
+
+const wording = bindMoment(wordingData, 'complex/MidpointShape', ['always', 'convex', 'any'], 3);
+const otherWording = bindMoment(otherWordingData, 'complex/MidpointSide', ['long', 'turn', 'same'], 0);
 
 const KINDS = Object.keys(SHAPES) as Kind[]; const NAME = ['a', 'b', 'c', 'd'];
 /** The middles of the sides of any quadrilateral. part="shape": all vertices move. part="side": only b moves, and one side of the inner figure is watched. */
@@ -14,10 +20,10 @@ export default function MidpointSides({ part = 'shape' }: { part?: 'shape' | 'si
   const m = mids(q); const [s1, s2] = sides(q); const kind = kindOf(q); const set = (n: Quad) => { setQ(n); setSeen((o) => join(o, [kindOf(n)])); if (Math.hypot(n[1].x - 5, n[1].y - 1) >= 2) setFar(true); };
   const move = (i: number, z: P) => { const n = [...q] as Quad; n[i] = p(clamp(Math.round(z.x), 0, 8), clamp(Math.round(z.y), 0, 8)); set(n); };
   return (
-    <Sim name={all ? 'MidpointShape' : 'MidpointSide'} title={all ? 'אמצעי הצלעות של מרובע' : 'צלע אחת של המקבילית'} ask={all ? 'גררו את הקודקודים $a,b,c,d$.' : 'הפעם גוררים רק את $b$.'}
+    <Sim name={all ? 'MidpointShape' : 'MidpointSide'} title={all ? wording.title : otherWording.title} ask={all ? wording.instructions : otherWording.instructions}
       stage={<>
-        {all ? <Guess ask="מחברים את אמצעי הצלעות. איזו צורה תצא?" value={g1} onChange={setG1} options={[['always', 'תמיד מקבילית'], ['convex', 'תלוי במרובע'], ['any', 'בכל פעם צורה אחרת']]} />
-          : <Guess ask="מה יקרה לחץ העבה כשנגרור את $b$?" value={g2} onChange={setG2} options={[['long', 'יתארך או יתקצר'], ['turn', 'יסתובב'], ['same', 'לא ישתנה']]} />}
+        {all ? <Guess ask={wording.question} value={g1} onChange={setG1} options={wording.options} />
+          : <Guess ask={otherWording.question} value={g2} onChange={setG2} options={otherWording.options} />}
         <Plot x={[-0.7, 8.7]} y={[-0.9, 8.7]} aspect={1} xName="Re" yName="Im" label={all ? 'מרובע ובתוכו הצורה שמחברת את אמצעי הצלעות' : 'מרובע, האלכסון מ־a ל־c והחץ בין אמצעי הצלעות שנפגשות ב־b'}>
           <Poly pts={q} close stroke={C.muted} width={2} /><Poly pts={m} close stroke={C.b} width={all ? 2.5 : 1.5} fill={C.b} fillOpacity={0.14} />
           {!all && <Seg a={q[0]} b={q[2]} stroke={C.c} width={2} dash="6 5" />}
@@ -29,7 +35,7 @@ export default function MidpointSides({ part = 'shape' }: { part?: 'shape' | 'si
       {all ? <Live items={[{ text: `חץ אחד $${cTex(s1)}$`, tone: C.b, strong: true }, { text: `החץ שממולו $${cTex(s2)}$`, tone: C.b, strong: true }]} />
         : <Live items={[{ text: `$b=${cTex(q[1])}$`, tone: C.a }, { text: `החץ העבה $${cTex(s1)}$`, tone: C.b, strong: true }]} />}
       <Reply {...(all ? shapeReply(g1, KINDS.every((k) => seen.includes(k))) : sideReply(g2, far))} />
-      {all && <Found caption="שתי צלעות נגדיות בכל סוג של מרובע" head={['מרובע', 'חץ אחד', 'החץ שממולו']} rows={KINDS.map((k) => { const [u, v] = sides(kind === k ? q : SHAPES[k].q); return { key: k, seen: seen.includes(k), now: kind === k, cells: [SHAPES[k].name, `$${cTex(u)}$`, `$${cTex(v)}$`] }; })} />}
+      {all && <Found caption={wording.caption} head={wording.headers} rows={KINDS.map((k) => { const [u, v] = sides(kind === k ? q : SHAPES[k].q); return { key: k, seen: seen.includes(k), now: kind === k, cells: [SHAPES[k].name, `$${cTex(u)}$`, `$${cTex(v)}$`] }; })} />}
     </Sim>
   );
 }

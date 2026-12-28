@@ -4,15 +4,19 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { abs, argDeg, fmt, lerp, mod, p, rad, sub } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { CENTRE, nearReply, RAD, ride, type NearGuess } from './07-loci.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex/NearFar.json';
+
+const wording = bindMoment(wordingData, 'complex/NearFar', ['radius', 'three', 'centre'], 0);
 
 /** z on the circle |z-(3+4i)| = 2: how close to the origin can it get? */
 export default function NearFar() {
   const [guess, setGuess] = useState<NearGuess | ''>(''); const [deg, setDeg] = useState(90); const z = ride(deg); const d = abs(z); const [low, setLow] = useState(d); const [high, setHigh] = useState(d);
   const set = (v: number) => { const n = Math.round(mod(v, 360)) % 360; const q = abs(ride(n)); setDeg(n); setLow((o) => Math.min(o, q)); setHigh((o) => Math.max(o, q)); }; const done = low < 3.0005;
   return (
-    <Sim name="NearFar" title="הנקודה הקרובה ביותר לראשית" ask="$|z-(3+4i)|=2$. גררו את $z$ על המעגל."
+    <Sim name="NearFar" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="מהו $|z|$ הקטן ביותר?" value={guess} onChange={setGuess} options={[['radius', '$2$'], ['three', '$3$'], ['centre', '$5$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1.3, 6.7]} y={[-0.9, 7.1]} aspect={1} xName="Re" yName="Im" label={`z על המעגל, במרחק ${fmt(d)} מהראשית`}>
           {done && <Seg a={p(0, 0)} b={ride(53.13)} stroke={C.muted} width={2} dash="5 5" />}
           <Ring at={CENTRE} r={RAD} stroke={C.a} width={3} /><Seg a={CENTRE} b={z} stroke={C.c} width={2.5} /><Seg a={p(0, 0)} b={z} stroke={C.b} width={4} />

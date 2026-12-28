@@ -6,6 +6,10 @@ import { p, toP } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { join } from '../sequences/talk';
 import { looksText, SPEEDS, SPOKES, turned, wheelReply, type WheelGuess } from './03-roots-as-sequence.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex-sequences/FilmWheel.json';
+
+const wording = bindMoment(wordingData, 'complex-sequences/FilmWheel', ['fast', 'still', 'back'], 3);
 
 const O = p(0, 0); const BASE = 90;
 /** Moment 1: a wheel seen only in still pictures. The film runs slowly, one picture at a time. */
@@ -14,9 +18,9 @@ export default function FilmWheel() {
   const { play, stop } = usePlay((t) => setF(Math.max(1, Math.floor(t)))); const now = BASE - f * turned(v); const was = now + turned(v);
   const spokes = (deg: number) => Array.from({ length: SPOKES }, (_, k) => toP({ r: 1, deg: deg + (k * 360) / SPOKES }));
   return (
-    <Sim name="FilmWheel" title="גלגל בסרט של 24 תמונות בשנייה" ask="הגלגל מסתובב ימינה, עם כיוון השעון. בצבע חלש: התמונה הקודמת."
+    <Sim name="FilmWheel" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="ב־$3$ סיבובים בשנייה הגלגל נראה עומד. איך הוא ייראה ב־$2.9$?" value={guess} onChange={setGuess} options={[['fast', 'מסתובב מהר קדימה'], ['still', 'עומד'], ['back', 'זוחל לאחור']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1.2, 1.2]} aspect={0.85} axes={false} grid={false} label={`גלגל עם 8 חישורים, תמונה ${f}`}>
           <Ring at={O} r={1} stroke={C.fg} width={4} />
           {spokes(was).map((q, i) => <Seg key={i} a={O} b={q} stroke={C.muted} width={2} dash="5 5" opacity={0.8} />)}
@@ -30,7 +34,7 @@ export default function FilmWheel() {
       </Controls>
       <Live items={[{ text: `בין תמונות: $${turned(v)}^\\circ$`, tone: C.a }, { text: `לעין: ${looksText(v)}`, strong: true }]} />
       <Reply {...wheelReply(guess, seen.includes(2.9))} />
-      <Found caption="מה קורה ומה רואים" head={['סיבובים', 'בין תמונות', 'נראה']} rows={SPEEDS.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === v, cells: [`$${s}$`, `$${turned(s)}^\\circ$`, looksText(s)] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={SPEEDS.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === v, cells: [`$${s}$`, `$${turned(s)}^\\circ$`, looksText(s)] }))} />
     </Sim>
   );
 }

@@ -4,6 +4,10 @@ import { Btn, Controls, Row, Sim } from '../../../lib/plot/ui';
 import { fmt, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { rate, STONES, stoneReply, type StoneGuess, type View } from './01-data.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-statistics/TwoTreatments.json';
+
+const wording = bindMoment(wordingData, 'g10-statistics/TwoTreatments', ['a', 'b', 'same'], 3);
 
 const VIEWS: [View, string][] = [['small', 'אבנים קטנות'], ['large', 'אבנים גדולות'], ['all', 'כולם ביחד']];
 /** Width of a column is the number of patients, filled part is the share that got well. */
@@ -12,9 +16,9 @@ export default function TwoTreatments() {
   const now = STONES[view], go = (v: View) => { setView(v); see(v); };
   const cols = [{ x: 1, v: now.a, c: C.a, t: 'טיפול א' }, { x: 3, v: now.b, c: C.b, t: 'טיפול ב' }];
   return (
-    <Sim name="TwoTreatments" title="שני טיפולים באבנים בכליות" ask="רוחב העמודה הוא מספר המטופלים, והחלק הצבוע הוא מי שהטיפול בהם הצליח."
+    <Sim name="TwoTreatments" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="טיפול א מצליח יותר באבנים קטנות וגם בגדולות. מי יוביל כשמחברים את כולם?" options={[['a', 'טיפול א'], ['b', 'טיפול ב'], ['same', 'יצא שווה']]} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
         <Plot x={[0, 4]} y={[-32, 140]} aspect={0.62} axes={false} grid={false} label={`טיפול א ${now.a[0]} מתוך ${now.a[1]}, טיפול ב ${now.b[0]} מתוך ${now.b[1]}`}>
           {cols.map(({ x, v, c, t }) => { const w = (0.9 * v[1]) / 350, r = rate(v); return (
             <g key={x}>
@@ -29,7 +33,7 @@ export default function TwoTreatments() {
       <Controls><Row label="מי נספר">{VIEWS.map(([v, t]) => <Btn key={v} on={v === view} onClick={() => go(v)}>{t}</Btn>)}</Row></Controls>
       <Live items={[{ text: `א: $${fmt(rate(now.a), 0)}\\%$`, tone: C.a }, { text: `ב: $${fmt(rate(now.b), 0)}\\%$`, tone: C.b }, { text: rate(now.a) > rate(now.b) ? 'טיפול א מוביל' : 'טיפול ב מוביל', strong: true }]} />
       <Reply {...stoneReply(guess, seen.includes('all'))} />
-      <Found caption="אחוזי ההצלחה" head={['קבוצה', 'טיפול א', 'טיפול ב']} rows={VIEWS.map(([v, t]) => ({ key: v, cells: [t, `$${fmt(rate(STONES[v].a), 0)}\\%$`, `$${fmt(rate(STONES[v].b), 0)}\\%$`], seen: seen.includes(v), now: v === view }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={VIEWS.map(([v, t]) => ({ key: v, cells: [t, `$${fmt(rate(STONES[v].a), 0)}\\%$`, `$${fmt(rate(STONES[v].b), 0)}\\%$`], seen: seen.includes(v), now: v === view }))} />
     </Sim>
   );
 }

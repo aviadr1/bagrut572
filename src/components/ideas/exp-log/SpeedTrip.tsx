@@ -5,6 +5,10 @@ import { fmt, p, snap } from '../../../lib/plot/math';
 import { usePlay } from '../../../lib/plot/hooks';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { away, speed, STOPS, tripReply, type TripGuess } from './05-derivative-graphs.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/exp-log/SpeedTrip.json';
+
+const wording = bindMoment(wordingData, 'exp-log/SpeedTrip', ['t3', 't6', 't10'], 3);
 
 const ROAD = 37;
 /** The graph is the speed; the road above it shows where the car is. */
@@ -12,9 +16,9 @@ export default function SpeedTrip() {
   const [guess, setGuess] = useState<TripGuess | ''>(''); const [t, setT] = useState(0); const [seen, see] = useSeen<number>([0]);
   const go = (v: number) => { const s = snap(v, 0.1); setT(s); see(s); }; const { play } = usePlay(go); const v = speed(t); const d = away(t); const still = Math.abs(v) < 0.05;
   return (
-    <Sim name="SpeedTrip" title="גרף המהירות והדרך שנסעתם" ask="למעלה הכביש, למטה גרף המהירות. קדמו את הזמן."
+    <Sim name="SpeedTrip" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="הגרף הוא של המהירות. באיזה רגע הייתם הכי רחוק מהבית?" options={[['t3', '$t=3$, בשיא הגרף'], ['t6', '$t=6$'], ['t10', '$t=10$, בסוף']]} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
         <Plot x={[-1, 11]} y={[-17, 46]} aspect={0.8} xName="t" yName="" label={`בזמן ${fmt(t)} המהירות ${fmt(v, 1)} מטר לשנייה והמרחק מהבית ${fmt(d, 0)} מטר`}>
           <Seg a={p(0.6, ROAD - 2)} b={p(10.6, ROAD - 2)} stroke={C.muted} width={3} />
           <Dot at={p(0.6, ROAD - 2)} r={5} fill={C.fg} /><Label at={p(0.6, ROAD - 2)} text="בית" anchor="middle" dx={0} dy={22} size={15} />
@@ -29,7 +33,7 @@ export default function SpeedTrip() {
       </Controls>
       <Live items={[{ text: `מהירות $${fmt(v, 1)}$`, tone: C.a }, { text: `מרחק מהבית $${fmt(d, 0)}$ מטר`, tone: C.b, strong: true }, { text: t === 0 ? 'יוצאים לדרך' : still ? 'רגע של עצירה' : v > 0 ? 'מתרחקים' : 'חוזרים' }]} />
       <Reply {...tripReply(guess, seen.includes(10))} />
-      <Found caption="המהירות והמרחק בכמה רגעים" head={['זמן', 'מהירות', 'מרחק']} rows={STOPS.map((s) => ({ key: String(s), cells: [`$${s}$`, `$${fmt(speed(s), 1)}$`, `$${fmt(away(s), 0)}$`], seen: seen.includes(s), now: s === t }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={STOPS.map((s) => ({ key: String(s), cells: [`$${s}$`, `$${fmt(speed(s), 1)}$`, `$${fmt(away(s), 0)}$`], seen: seen.includes(s), now: s === t }))} />
     </Sim>
   );
 }

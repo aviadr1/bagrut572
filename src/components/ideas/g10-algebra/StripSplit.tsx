@@ -5,6 +5,10 @@ import { p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { rect } from './shapes';
 import { corner, splitReply, STRIPS, UNITS, type SplitGuess } from './01-factoring.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-algebra/StripSplit.json';
+
+const wording = bindMoment(wordingData, 'g10-algebra/StripSplit', ['1', '2', '3'], 2);
 
 const X = 5;
 /** Moment 2: the strips set the sides of the corner, so their numbers must multiply to the free term. */
@@ -12,9 +16,9 @@ export default function StripSplit() {
   const [guess, setGuess] = useState<SplitGuess | ''>(''); const [k, setK] = useState(0); const [seen, add] = useSeen<number>([]);
   const down = STRIPS - k; const room = corner(k); const cells = Math.min(room, UNITS);
   return (
-    <Sim name="StripSplit" title="לסדר למלבן" ask="ריבוע אחד, 7 רצועות ו־12 ריבועים קטנים."
+    <Sim name="StripSplit" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="מסדרים את $x^2+7x+12$ למלבן אחד בלי חורים. איך מחלקים את $7$ הרצועות?" value={guess} onChange={setGuess} options={[['1', '$1$ ו־$6$'], ['2', '$2$ ו־$5$'], ['3', '$3$ ו־$4$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1.4, 9.6]} y={[-7.4, 6.2]} aspect={1.05} axes={false} grid={false} label={`${k} רצועות מימין ו־${down} למטה. בפינה יש מקום ל־${room} ריבועים`}>
           <Poly pts={rect(0, 0, X, X)} close stroke={C.a} fill={C.a} fillOpacity={0.22} width={2.5} />
           <Label at={p(X / 2, X / 2)} text="x^2" dx={0} dy={7} anchor="middle" fill={C.a} size={24} />
@@ -29,7 +33,7 @@ export default function StripSplit() {
       <Controls><Slider label="כמה רצועות מימין" value={k} min={0} max={4} onChange={(v) => { setK(v); add(v); }} /></Controls>
       <Live items={[{ text: `בפינה יש מקום ל־$${room}$`, tone: C.b, strong: true }, { text: room === UNITS ? 'כל $12$ הריבועים נכנסו' : `נשארו בחוץ $${UNITS - room}$` }]} />
       <Reply {...splitReply(guess, seen.includes(3) || seen.includes(4))} />
-      <Found caption="כמה מקום יש בפינה בכל חלוקה" head={['חלוקה', 'מקום בפינה']} rows={[1, 2, 3].map((r) => ({ key: String(r), seen: seen.includes(r) || seen.includes(STRIPS - r), now: k === r || down === r, cells: [`$${r}+${STRIPS - r}$`, `$${corner(r)}$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={[1, 2, 3].map((r) => ({ key: String(r), seen: seen.includes(r) || seen.includes(STRIPS - r), now: k === r || down === r, cells: [`$${r}+${STRIPS - r}$`, `$${corner(r)}$`] }))} />
     </Sim>
   );
 }

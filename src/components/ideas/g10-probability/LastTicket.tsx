@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { stepsTex, TICKETS, ticketReply, type TicketGuess } from './04-tree.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-probability/LastTicket.json';
+
+const wording = bindMoment(wordingData, 'g10-probability/LastTicket', ['first', 'last', 'same'], 3);
 
 const PLACES = [1, 2, 3, 4], NAMES = ['ראשון', 'שני', 'שלישי', 'רביעי'], L = 0.3, R = 7.7;
 /** One winning ticket out of four. A row shows all the draws: who won already, who wins now, and where it is still open. */
@@ -11,9 +15,9 @@ export default function LastTicket() {
   const [guess, setGuess] = useState<TicketGuess | ''>(''); const [k, setK] = useState(1); const [seen, see] = useSeen<number>([1]);
   const x = (part: number) => R - ((R - L) * part) / TICKETS, box = (a: number, b: number, y: number) => [p(x(a), y), p(x(b), y), p(x(b), y + 1), p(x(a), y + 1)];
   return (
-    <Sim name="LastTicket" title="ארבעה פתקים ופתק זוכה אחד" ask="$4$ פתקים בקופסה, אחד זוכה. ארבעה חברים מוציאים בזה אחר זה, בלי להחזיר. כל שורה היא כל המשחקים האפשריים."
+    <Sim name="LastTicket" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="באיזה מקום כדאי להוציא?" options={[['first', 'ראשון'], ['last', 'אחרון'], ['same', 'אין הבדל']]} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
         <Plot x={[0, 10]} y={[-0.2, 5.8]} aspect={0.56} axes={false} grid={false} label={`עד המקום ה${NAMES[k - 1]}. בכל שורה החלק שבו זוכים עכשיו`}>
           {PLACES.map((n) => { const y = 4.6 - 1.45 * (n - 1), on = n <= k; return <g key={n}>
             <Label at={p(8.85, y + 0.5)} text={NAMES[n - 1]!} anchor="middle" dx={0} dy={5} fill={on ? C.fg : C.muted} size={15} />
@@ -24,7 +28,7 @@ export default function LastTicket() {
       <Controls><Slider label="המקום בתור" value={k} min={1} max={TICKETS} onChange={(v) => { setK(v); PLACES.filter((n) => n <= v).forEach(see); }} /></Controls>
       <Live items={[{ text: 'כבר זכו לפניו' }, { text: 'זוכה עכשיו', tone: C.b, strong: true }, ...(k < TICKETS ? [{ text: 'עוד פתוח', tone: C.a }] : [])]} />
       <Reply {...ticketReply(guess, seen.includes(TICKETS))} />
-      <Found caption="הסיכוי של כל מקום" head={['מקום', 'הדרך', 'הסיכוי']} rows={PLACES.map((n) => ({ key: String(n), cells: [NAMES[n - 1]!, `$${stepsTex(n)}$`, '$\\frac14$'], seen: seen.includes(n), now: n === k }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={PLACES.map((n) => ({ key: String(n), cells: [NAMES[n - 1]!, `$${stepsTex(n)}$`, '$\\frac14$'], seen: seen.includes(n), now: n === k }))} />
     </Sim>
   );
 }

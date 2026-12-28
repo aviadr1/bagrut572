@@ -1,14 +1,19 @@
 /** Numbers and replies of the opener "לחשב בלי לדעת את המספר". */
 import { talk } from '../sequences/talk';
+import activity from '../../../data/moments/g10-algebra/NumberTrick.json' with { type: 'json' };
 
 /** What is on the table after each step: bags with the secret number, and single dots. */
+const stepText = (id: string) => {
+  const { text, summary } = activity.cases.find(c => c.id === id)!;
+  return { say: text, tex: summary.slice(1, -1) };
+};
 export const STEPS = [
-  { bags: 1, dots: 0, say: 'בחרתם מספר', tex: 'x' },
-  { bags: 1, dots: 3, say: 'הוספתם $3$', tex: 'x+3' },
-  { bags: 2, dots: 6, say: 'כפלתם ב־$2$', tex: '2x+6' },
-  { bags: 2, dots: 2, say: 'חיסרתם $4$', tex: '2x+2' },
-  { bags: 1, dots: 1, say: 'חילקתם ב־$2$', tex: 'x+1' },
-  { bags: 0, dots: 1, say: 'חיסרתם את המספר שבחרתם', tex: '1' },
+  { bags: 1, dots: 0, ...stepText('start') },
+  { bags: 1, dots: 3, ...stepText('add') },
+  { bags: 2, dots: 6, ...stepText('double') },
+  { bags: 2, dots: 2, ...stepText('subtract') },
+  { bags: 1, dots: 1, ...stepText('halve') },
+  { bags: 0, dots: 1, ...stepText('finish') },
 ] as const;
 export const value = (step: number, x: number): number => STEPS[step]!.bags * x + STEPS[step]!.dots;
 export type TrickGuess = 'depends' | 'one' | 'big';

@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { add, angDiff, argDeg, clamp, fmt, p, scale, snap, sub, toP } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { lineDistance, RADIUS, turnReply, type TurnGuess } from './01-line-and-circle.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/analytic/TurnLine.json';
+
+const wording = bindMoment(wordingData, 'analytic/TurnLine', ['one', 'two', 'none'], 3);
 
 const T = p(4, 3); const O = p(0, 0); const BASE = argDeg(T)!; const TURNS = [0, 20, 40];
 /** Moment 2, the reason: a line through T that is not perpendicular to the radius has a point closer to the centre than T. */
@@ -12,9 +16,9 @@ export default function TurnLine() {
   const move = (v: number) => { const d = snap(clamp(v, 40, 140), 1); setDeg(d); setMost((m) => Math.max(m, Math.abs(d - 90))); };
   const u = toP({ r: 1, deg: BASE + deg }); const d = lineDistance(deg); const foot = add(T, scale(u, -(T.x * u.x + T.y * u.y))); const other = add(T, scale(sub(foot, T), 2)); const one = deg === 90; const out = scale(foot, 1 / d);
   return (
-    <Sim name="TurnLine" title="ישר שמסתובב סביב נקודה על המעגל" ask="מעגל ברדיוס $5$, וישר שנוגע בו ב־$T$. סובבו את הישר סביב $T$."
+    <Sim name="TurnLine" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="עכשיו לישר ולמעגל יש נקודה משותפת אחת. כמה יהיו אם נסובב קצת?" value={guess} onChange={setGuess} options={[['one', 'עדיין אחת'], ['two', 'שתיים'], ['none', 'אף אחת']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-6.6, 8.6]} y={[-6, 8.4]} aspect={0.947} axes={false} label={`ישר דרך T, בזווית ${deg} מעלות לרדיוס`}>
           <Ring at={O} r={RADIUS} stroke={C.a} width={2.75} />
           <Seg a={add(T, scale(u, -20))} b={add(T, scale(u, 20))} stroke={C.b} width={2.75} />
@@ -28,7 +32,7 @@ export default function TurnLine() {
       <Controls><Slider label="הזווית בין הישר לרדיוס" value={deg} min={40} max={140} step={1} show={`${deg}^\\circ`} onChange={move} /></Controls>
       <Live items={[{ text: `נקודות משותפות: $${one ? 1 : 2}$`, tone: C.b }, { text: `מרחק הישר מהמרכז $${fmt(d)}$`, tone: C.c, strong: true }]} />
       <Reply {...turnReply(guess, most >= 20)} />
-      <Found caption="מרחק הישר מהמרכז לפי הזווית" head={['זווית', 'מרחק מהמרכז', 'נקודות משותפות']} rows={TURNS.map((t) => ({ key: String(t), seen: most >= t, now: Math.abs(deg - 90) === t, cells: [t ? `$${90 - t}^\\circ$` : '$90^\\circ$', `$${fmt(lineDistance(90 - t))}$`, t ? '$2$' : '$1$'] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={TURNS.map((t) => ({ key: String(t), seen: most >= t, now: Math.abs(deg - 90) === t, cells: [t ? `$${90 - t}^\\circ$` : '$90^\\circ$', `$${fmt(lineDistance(90 - t))}$`, t ? '$2$' : '$1$'] }))} />
     </Sim>
   );
 }

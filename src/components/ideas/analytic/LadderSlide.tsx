@@ -5,6 +5,12 @@ import { usePlay } from '../../../lib/plot/hooks';
 import { clamp, fmt, p, rad, snap } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { foot, head, LADDER, lowReply, midReply, slid, step, STEPS, type LowGuess, type MidGuess } from './05-loci.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/analytic/LadderMid.json';
+import otherWordingData from '../../../data/moments/analytic/LadderLow.json';
+
+const wording = bindMoment(wordingData, 'analytic/LadderMid', ['in', 'out', 'line'], 0);
+const otherWording = bindMoment(otherWordingData, 'analytic/LadderLow', ['circle', 'flat', 'tall'], 3);
 
 /** Moments 1 and 2. part="mid": who stands in the middle. part="low": who stands lower, and where the clock t disappears. */
 export default function LadderSlide({ part = 'mid' }: { part?: 'mid' | 'low' }) {
@@ -14,10 +20,10 @@ export default function LadderSlide({ part = 'mid' }: { part?: 'mid' | 'low' }) 
   const choose = (n: number) => { stop(); setK(n); setSpan([t, t]); };
   const q = step(k, t); const c = Math.cos(rad(t)), s = Math.sin(rad(t)); const trail = Array.from({ length: 61 }, (_, i) => step(k, span[0] + ((span[1] - span[0]) * i) / 60));
   return (
-    <Sim name={mid ? 'LadderMid' : 'LadderLow'} title={mid ? 'אמצע הסולם המחליק' : 'נקודה נמוכה על הסולם המחליק'} ask={mid ? 'סולם באורך $4$ נשען על הקיר. גררו את הקצה התחתון.' : 'עכשיו עומדים במרחק $1$ מהקצה התחתון.'}
+    <Sim name={mid ? 'LadderMid' : 'LadderLow'} title={mid ? wording.title : otherWording.title} ask={mid ? wording.instructions : otherWording.instructions}
       stage={<>
-        {mid ? <Guess ask="איזה קו מצייר אמצע הסולם?" value={g1} onChange={setG1} options={[['in', 'שוקע אל הפינה'], ['out', 'מתעגל הרחק מהפינה'], ['line', 'ישר']]} />
-          : <Guess ask="ומה מצייר מי שעומד נמוך?" value={g2} onChange={setG2} options={[['circle', 'מעגל קטן יותר'], ['flat', 'קשת נמוכה ורחבה'], ['tall', 'קשת גבוהה וצרה']]} />}
+        {mid ? <Guess ask={wording.question} value={g1} onChange={setG1} options={wording.options} />
+          : <Guess ask={otherWording.question} value={g2} onChange={setG2} options={otherWording.options} />}
         <Plot x={[-0.6, 4.7]} y={[-0.6, 4.5]} aspect={0.962} axes={false} grid={false} label={`סולם בזווית ${fmt(t, 0)} מעלות לרצפה`}>
           <Seg a={p(0, 0)} b={p(6, 0)} stroke={C.fg} width={3} /><Seg a={p(0, 0)} b={p(0, 6)} stroke={C.fg} width={3} />
           {[15, 30, 45, 60, 75].filter((d) => d > span[0] && d < span[1]).map((d) => <Seg key={d} a={foot(d)} b={head(d)} stroke={C.muted} width={1.25} opacity={0.6} />)}
@@ -37,7 +43,7 @@ export default function LadderSlide({ part = 'mid' }: { part?: 'mid' | 'low' }) 
       {mid ? <Live items={[{ text: `אורך הסולם $${LADDER}$`, tone: C.a }, { text: `מהפינה לאמצע $${fmt(Math.hypot(q.x, q.y))}$`, tone: C.c, strong: true }]} />
         : <Live items={[{ text: `$x=${fmt(q.x)}$`, tone: C.c }, { text: `$y=${fmt(q.y)}$`, tone: C.d }, { text: `$\\left(\\frac{x}{${LADDER - k}}\\right)^2+\\left(\\frac{y}{${k}}\\right)^2=${fmt((q.x / (LADDER - k)) ** 2 + (q.y / k) ** 2)}$`, strong: true }]} />}
       <Reply {...(mid ? midReply(g1, seen.includes(2)) : lowReply(g2, seen.includes(1)))} />
-      {!mid && <Found caption="הקצוות של הקשת לפי המקום על הסולם" head={['מהקצה התחתון', 'הכי רחוק מהקיר', 'הכי גבוה']} rows={STEPS.map((n) => ({ key: String(n), seen: seen.includes(n), now: n === k, cells: [`$${n}$`, `$${LADDER - n}$`, `$${n}$`] }))} />}
+      {!mid && <Found caption={otherWording.caption} head={otherWording.headers} rows={STEPS.map((n) => ({ key: String(n), seen: seen.includes(n), now: n === k, cells: [`$${n}$`, `$${LADDER - n}$`, `$${n}$`] }))} />}
     </Sim>
   );
 }

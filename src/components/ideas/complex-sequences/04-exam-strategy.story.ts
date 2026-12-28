@@ -2,6 +2,7 @@
 import { mod, near, type Polar } from '../../../lib/plot/math';
 import type { Said } from '../answer';
 import { talk } from '../sequences/talk';
+import activity from '../../../data/moments/complex-sequences/SortFacts.json' with { type: 'json' };
 
 /** Each number is the last one minus the one before it. */
 export const list = (a: number, b: number, n: number): number[] => { const o = [a, b]; while (o.length < n) o.push(o.at(-1)! - o.at(-2)!); return o.slice(0, n); };
@@ -22,13 +23,17 @@ export const listReply = talk<ListGuess>({
 export type Part = 'size' | 'turn' | 'both';
 export type FactId = 'far' | 'real' | 'value' | 'sum' | 'back' | 'corner';
 export interface Fact { id: FactId; text: string; /** first column of the table */ short: string; part: Part; start: Polar; /** ends of the slider of r */ r: readonly [number, number]; terms: number; /** the term the fact is about */ point: number; view: number; ring?: number; /** what the two sliders showed */ saw: string }
+const factText = (id: FactId) => {
+  const { text, summary, explanation } = activity.cases.find(c => c.id === id)!;
+  return { id, text, short: summary, saw: explanation };
+};
 export const FACTS: readonly Fact[] = [
-  { id: 'far', text: 'המרחק של $a_3$ מהראשית הוא $4$', short: '$|a_3|=4$', part: 'size', start: { r: 2, deg: 40 }, r: [0.5, 2.6], terms: 3, point: 3, view: 7.6, ring: 4, saw: 'בסיבוב $a_3$ נשאר על המעגל המקווקו. הנתון נותן $r^2=4$, ועל $\\theta$ לא אומר דבר.' },
-  { id: 'real', text: '$a_3$ הוא מספר ממשי שלילי', short: '$a_3$ שלילי', part: 'turn', start: { r: 1.5, deg: 90 }, r: [0.5, 2.2], terms: 3, point: 3, view: 5.6, saw: 'כשמשנים את $r$ הנקודה זזה לאורך הציר ונשארת שלילית. הנתון נותן $2\\theta=180^\\circ+360^\\circ k$, ועל $r$ לא אומר דבר.' },
-  { id: 'value', text: '$a_3=-9$', short: '$a_3=-9$', part: 'both', start: { r: 3, deg: 90 }, r: [1.5, 3.4], terms: 3, point: 3, view: 13, saw: 'כל כפתור לבדו מזיז את $a_3$ מהמקום. מספר מרוכב נתון הוא שני נתונים: $r^2=9$, וגם $2\\theta=180^\\circ+360^\\circ k$.' },
-  { id: 'sum', text: 'הסכום האינסופי מתכנס', short: 'מתכנס', part: 'size', start: { r: 0.8, deg: 50 }, r: [0.6, 1.2], terms: 11, point: 11, view: 6.9, saw: 'בכל כיוון הספירלה נסגרת, כל עוד $r\\lt1$. מ־$r=1$ והלאה האיברים כבר לא מתקרבים ל־$0$.' },
-  { id: 'back', text: '$a_7=a_1$', short: '$a_7=a_1$', part: 'both', start: { r: 1, deg: 60 }, r: [0.7, 1.2], terms: 7, point: 7, view: 3.5, saw: 'כדי לחזור לאותה נקודה צריך לחזור גם לכיוון וגם למרחק: $6\\theta=360^\\circ k$, וגם $r=1$.' },
-  { id: 'corner', text: '$a_2$ נמצא ברביע הראשון', short: '$a_2$ ברביע הראשון', part: 'turn', start: { r: 1.3, deg: 40 }, r: [0.5, 2], terms: 2, point: 2, view: 2.5, saw: 'שינוי של $r$ מרחיק ומקרב את $a_2$ על אותה קרן, בתוך הרביע. הנתון אומר רק ש־$\\theta$ בין $0^\\circ$ ל־$90^\\circ$.' },
+  { ...factText('far'), part: 'size', start: { r: 2, deg: 40 }, r: [0.5, 2.6], terms: 3, point: 3, view: 7.6, ring: 4 },
+  { ...factText('real'), part: 'turn', start: { r: 1.5, deg: 90 }, r: [0.5, 2.2], terms: 3, point: 3, view: 5.6 },
+  { ...factText('value'), part: 'both', start: { r: 3, deg: 90 }, r: [1.5, 3.4], terms: 3, point: 3, view: 13 },
+  { ...factText('sum'), part: 'size', start: { r: 0.8, deg: 50 }, r: [0.6, 1.2], terms: 11, point: 11, view: 6.9 },
+  { ...factText('back'), part: 'both', start: { r: 1, deg: 60 }, r: [0.7, 1.2], terms: 7, point: 7, view: 3.5 },
+  { ...factText('corner'), part: 'turn', start: { r: 1.3, deg: 40 }, r: [0.5, 2], terms: 2, point: 2, view: 2.5 },
 ];
 export function holds(id: FactId, { r, deg }: Polar): boolean {
   switch (id) {

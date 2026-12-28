@@ -5,6 +5,10 @@ import { usePlay } from '../../../lib/plot/hooks';
 import { fmt, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { count, DISH_HOURS, DISHES, dishReply, type DishGuess } from './topic.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/growth/ThreeDishes.json';
+
+const wording = bindMoment(wordingData, 'growth/ThreeDishes', ['same', 'two', 'ten'], 1);
 
 const TONE = [C.c, C.a, C.b];
 /** Three dishes that look the same for hours and end far apart: early data does not show the ceiling. */
@@ -13,9 +17,9 @@ export default function ThreeDishes() {
   const go = (v: number) => { const s = Math.round(v * 10) / 10; setT(s); DISH_HOURS.forEach((h) => { if (Math.abs(h - s) < 0.05) see(h); }); }; const { play, stop } = usePlay(go);
   const now = DISHES.map((d) => count(d.food, t)); const top = Math.max(60, now[2]! * 1.13); const apart = now[2]! - now[1]! > 0.09 * top && now[1]! - now[0]! > 0.09 * top;
   return (
-    <Sim name="ThreeDishes" title="שלוש צלוחיות עם כמות מזון שונה" ask="בכל צלוחית התחילו $10$ אלף חיידקים, ובהתחלה מספרם כמעט מוכפל בכל שעה. קדמו את הזמן. קנה המידה משתנה יחד איתם."
+    <Sim name="ThreeDishes" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="אחרי $3$ שעות יש בצלוחיות $75$, $79$ ו־$80$ אלף. פי כמה תהיה הגדולה מהקטנה אחרי $10$ שעות?" options={[['same', 'כמעט אותו דבר'], ['two', 'בערך פי $2$'], ['ten', 'פי $10$ ויותר']]} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
         <Plot x={[-0.9, 13.2]} y={[-0.11 * top, top]} aspect={0.78} xName="" yName="" label={`אחרי ${t} שעות, באלפים: ${now.map((v) => fmt(v, 0)).join(', ')}`}>
           {DISHES.map((d, i) => <Fn key={d.id} f={(x) => count(d.food, x)} from={0} to={t} stroke={TONE[i]} width={3} />)}
           {DISHES.map((d, i) => <Dot key={d.id} at={p(t, now[i]!)} r={6} fill={TONE[i]} />)}
@@ -28,7 +32,7 @@ export default function ThreeDishes() {
       </Controls>
       <Live items={DISHES.map((d, i) => ({ text: `${d.name}: $${fmt(now[i]!, 0)}$`, tone: TONE[i], strong: i === 2 }))} />
       <Reply {...dishReply(guess, seen.includes(10))} />
-      <Found caption="אלפי חיידקים בכל צלוחית" head={['שעה', ...DISHES.map((d) => d.name)]} rows={DISH_HOURS.map((h) => ({ key: String(h), cells: [`$${h}$`, ...DISHES.map((d) => `$${fmt(count(d.food, h), 0)}$`)], seen: seen.includes(h), now: h === t }))} />
+      <Found caption={wording.caption} head={[...wording.headers, ...DISHES.map((d) => d.name)]} rows={DISH_HOURS.map((h) => ({ key: String(h), cells: [`$${h}$`, ...DISHES.map((d) => `$${fmt(count(d.food, h), 0)}$`)], seen: seen.includes(h), now: h === t }))} />
     </Sim>
   );
 }

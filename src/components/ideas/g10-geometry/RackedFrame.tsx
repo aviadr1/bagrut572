@@ -5,6 +5,10 @@ import { clamp, fmt, p } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { Corner, Line, Shape } from './draw';
 import { diagonals, frame, frameReply, type FrameGuess } from './01-toolbox.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-geometry/RackedFrame.json';
+
+const wording = bindMoment(wordingData, 'g10-geometry/RackedFrame', ['both', 'swap', 'same'], 0);
 
 /** Moment 1: a frame of hinged bars is pushed. The sides stay, the diagonals trade length. */
 export default function RackedFrame() {
@@ -12,9 +16,9 @@ export default function RackedFrame() {
   const move = (v: number) => { const n = clamp(Math.round(v), 40, 140); setT(n); setLo((x) => Math.min(x, n)); setHi((x) => Math.max(x, n)); };
   const [A, B, Cc, D] = frame(t), [ac, bd] = diagonals(t), o = p((A.x + Cc.x) / 2, (A.y + Cc.y) / 2);
   return (
-    <Sim name="RackedFrame" title="מסגרת על צירים" ask="ארבעה קרשים באורכים $4,3,4,3$ מחוברים בצירים. גררו את $D$."
+    <Sim name="RackedFrame" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="מה יקרה לשני האלכסונים כשדוחפים את המסגרת?" value={g} onChange={setG} options={[['both', 'שניהם יתקצרו'], ['swap', 'אחד יתארך והשני יתקצר'], ['same', 'לא ישתנו']]} />
+        <Guess ask={wording.question} value={g} onChange={setG} options={wording.options} />
         <Plot x={[-2.9, 7]} y={[-0.7, 3.7]} aspect={0.444} axes={false} grid={false} label={`מסגרת ABCD עם זווית ${t} מעלות בפינה A, ושני אלכסונים`}>
           <Shape pts={[A, B, Cc, D]} width={5} /><Line a={A} b={Cc} color={C.b} /><Line a={B} b={D} color={C.c} />
           <Arc at={A} rpx={20} a={0} b={t} stroke={C.d} />

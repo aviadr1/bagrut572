@@ -5,6 +5,10 @@ import { argDeg, fmt, mod, p, snap, toP } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { countReply, THIRDS, type CountGuess } from './05-roots.story';
 import { join } from './talk';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex/ThriceTurn.json';
+
+const wording = bindMoment(wordingData, 'complex/ThriceTurn', ['one', 'three', 'many'], 2);
 
 /** Three equal turns that end where they began. */
 export default function ThriceTurn() {
@@ -12,9 +16,9 @@ export default function ThriceTurn() {
   const set = (v: number) => { const d = snap(mod(v, 360), 5) % 360; setDeg(d); if ((THIRDS as readonly number[]).includes(d)) setFound((f) => join(f, [d])); };
   const hit = (3 * deg) % 360 === 0; const tones = [C.a, C.c, C.b];
   return (
-    <Sim name="ThriceTurn" title="שלושה סיבובים שווים" ask="המחוג מתחיל ב־$1$ ומסתובב שלוש פעמים באותה זווית. גררו את הסיבוב הראשון."
+    <Sim name="ThriceTurn" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="בכמה זוויות שונות, מ־$0^\circ$ ועד לפני $360^\circ$, המחוג יחזור בדיוק להתחלה?" value={guess} onChange={setGuess} options={[['one', 'רק באחת'], ['three', 'בשלוש'], ['many', 'באינסוף']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1.55, 1.55]} aspect={0.94} axes={false} grid={false} label={`שלושה סיבובים של ${deg} מעלות, ביחד ${3 * deg}`}>
           <Ring at={p(0, 0)} r={1} /><Arrow a={p(0, 0)} b={p(1.22, 0)} stroke={hit ? C.b : C.muted} width={hit ? 4 : 2} dash={hit ? undefined : '5 4'} />
           {[0, 1, 2].map((k) => <Arc key={k} at={p(0, 0)} rpx={30 + 17 * k} a={k * deg} b={(k + 1) * deg} stroke={tones[k]} width={3} />)}
@@ -26,7 +30,7 @@ export default function ThriceTurn() {
       <Controls><Slider label="הזווית בכל סיבוב" value={deg} min={0} max={355} step={5} show={`${deg}^\\circ`} onChange={set} /></Controls>
       <Live items={[{ text: `ביחד $3\\cdot${deg}^\\circ=${3 * deg}^\\circ$`, tone: C.b, strong: true }, { text: hit ? 'חזרנו להתחלה' : `סיבובים שלמים $${fmt((3 * deg) / 360)}$` }]} />
       <Reply {...countReply(guess, found.length)} />
-      <Found caption="הזוויות שמחזירות את המחוג להתחלה" head={['סיבובים שלמים', 'הזווית בכל פעם']} rows={THIRDS.map((d, k) => ({ key: String(d), seen: found.includes(d), now: d === deg, cells: [`$${k}$`, `$${d}^\\circ$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={THIRDS.map((d, k) => ({ key: String(d), seen: found.includes(d), now: d === deg, cells: [`$${k}$`, `$${d}^\\circ$`] }))} />
     </Sim>
   );
 }

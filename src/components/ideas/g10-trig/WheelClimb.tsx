@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { argDeg, clamp, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { TIMES, cosDeg, sinDeg, wheelReply, type WheelGuess } from './02-values.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-trig/WheelClimb.json';
+
+const wording = bindMoment(wordingData, 'g10-trig/WheelClimb', ['third', 'half', 'most'], 3);
 
 /** A quarter turn of a big wheel: the angle grows evenly, the height does not. */
 export default function WheelClimb() {
@@ -11,9 +15,9 @@ export default function WheelClimb() {
   const go = (v: number) => { const n = clamp(Math.round(v), 0, 90); TIMES.filter((s) => s >= Math.min(t, n) && s <= Math.max(t, n)).forEach(see); setT(n); };
   const x = cosDeg(t), y = sinDeg(t); const percent = Math.round(100 * y);
   return (
-    <Sim name="WheelClimb" title="רבע סיבוב בגלגל ענק" ask="הקרון עולה מגובה המרכז אל הפסגה ב־$90$ שניות. סובבו את הגלגל."
+    <Sim name="WheelClimb" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="עברו $30$ שניות, שליש מהזמן. איזה חלק מהגובה כבר עלינו?" value={guess} onChange={setGuess} options={[['third', '$33\\%$'], ['half', '$50\\%$'], ['most', '$67\\%$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1.12, 1.42]} y={[-0.42, 1.16]} aspect={0.622} axes={false} grid={false} label={`גלגל ענק. עברו ${t} שניות והקרון עלה ${percent} אחוז מהגובה`}>
           <Ring at={p(0, 0)} r={1} stroke={C.muted} width={2} /><Seg a={p(-1.05, 0)} b={p(1.05, 0)} stroke={C.muted} width={1} dash="3 5" />
           <Poly pts={[p(0, 0), p(x, 0), p(x, y)]} close stroke="none" fill={C.a} fillOpacity={0.14} />
@@ -25,7 +29,7 @@ export default function WheelClimb() {
       <Controls><Slider label="הזמן בשניות" value={t} min={0} max={90} show={String(t)} onChange={go} /></Controls>
       <Live items={[{ text: `הזווית $${t}^\\circ$` }, { text: `מהרדיוס, אופקית $${x.toFixed(2)}$`, tone: C.b }, { text: `מהרדיוס, למעלה $${y.toFixed(2)}$`, tone: C.c, strong: true }]} />
       <Reply {...wheelReply(guess, seen.includes(30))} />
-      <Found caption="הגובה לפי הזמן" head={['שניות', 'חלק מהזמן', 'חלק מהגובה']} rows={TIMES.map((s) => ({ key: String(s), cells: [`$${s}$`, `$${Math.round((100 * s) / 90)}\\%$`, `$${Math.round(100 * sinDeg(s))}\\%$`], seen: seen.includes(s), now: s === t }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={TIMES.map((s) => ({ key: String(s), cells: [`$${s}$`, `$${Math.round((100 * s) / 90)}\\%$`, `$${Math.round(100 * sinDeg(s))}\\%$`], seen: seen.includes(s), now: s === t }))} />
     </Sim>
   );
 }

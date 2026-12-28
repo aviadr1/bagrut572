@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "complex-sequences/ClosingWalk",
+  "title": "מתי המסלול נסגר",
+  "instructions": "בחרו זווית פנייה, ולכו עד שחוזרים להתחלה.",
+  "question": "אם פונים $144^\\circ$ בכל צעד, אחרי כמה צעדים נחזור להתחלה?",
+  "options": [
+    {
+      "id": "never",
+      "label": "אף פעם"
+    },
+    {
+      "id": "three",
+      "label": "$3$"
+    },
+    {
+      "id": "five",
+      "label": "$5$"
+    }
+  ],
+  "caption": "כמה צעדים עד לסגירה",
+  "headers": [
+    "פנייה",
+    "צעדים",
+    "סיבובים"
+  ]
+}

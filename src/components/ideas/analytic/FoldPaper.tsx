@@ -4,6 +4,10 @@ import { Btn, Controls, Row, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, fmt, p, snap } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { ALL_FOLDS, curve, ENOUGH, F, foldReply, type FoldGuess } from './02-parabola.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/analytic/FoldPaper.json';
+
+const wording = bindMoment(wordingData, 'analytic/FoldPaper', ['closed', 'open', 'lines'], 0);
 
 const crease = (d: number) => (d === 0 ? [p(0, -9), p(0, 9)] : [p(-1, (2 * (-1 + (d * d) / 4)) / d), p(9, (2 * (9 + (d * d) / 4)) / d)]) as [ReturnType<typeof p>, ReturnType<typeof p>];
 /** Moment 1: fold the edge of a sheet onto F again and again. The creases stay and wrap a curve. */
@@ -12,9 +16,9 @@ export default function FoldPaper() {
   const move = (v: number) => { const n = snap(clamp(v, -5, 5), 0.5); const lo = Math.min(d, n), hi = Math.max(d, n); setFolds((s) => [...new Set([...s, ...ALL_FOLDS.filter((k) => k >= lo && k <= hi)])]); setD(n); };
   const [a, b] = crease(d); const mid = p(0, d / 2);
   return (
-    <Sim name="FoldPaper" title="קיפולים שמביאים את שפת הדף לנקודה אחת" ask="הקו העבה משמאל הוא שפת הדף. כל קיפול מביא נקודה $D$ של השפה בדיוק אל $F$."
+    <Sim name="FoldPaper" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="כל קמט הוא קו ישר. אחרי הרבה קיפולים יישאר סביב $F$ אזור בלי קמטים. איזה קו יקיף אותו?" value={guess} onChange={setGuess} options={[['closed', 'קו סגור'], ['open', 'קו שנשאר פתוח'], ['lines', 'שני ישרים שנפגשים']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-2.3, 7.5]} y={[-5.3, 5.3]} aspect={1.05} axes={false} grid={false} label={`דף עם ${folds.length} קמטים`}>
           {folds.map((k) => { const [s, t] = crease(k); return <Seg key={k} a={s} b={t} stroke={C.a} width={1.4} opacity={0.6} />; })}
           {reply.done && <Poly pts={Array.from({ length: 81 }, (_, i) => curve(-5.6 + i * 0.14))} stroke={C.b} width={3.5} />}

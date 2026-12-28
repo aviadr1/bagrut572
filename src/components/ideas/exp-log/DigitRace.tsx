@@ -4,6 +4,10 @@ import { Btn, Controls, Row, Sim, Slider } from '../../../lib/plot/ui';
 import { p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { count, digitsExp, digitsPow, raceReply, type RaceGuess } from './03-investigation.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/exp-log/DigitRace.json';
+
+const wording = bindMoment(wordingData, 'exp-log/DigitRace', ['power', 'early', 'exp'], 3);
 
 const ROWS = [2, 100, 400, 650, 1000];
 /** x^100 against e^x, by the number of digits. */
@@ -11,9 +15,9 @@ export default function DigitRace() {
   const [guess, setGuess] = useState<RaceGuess | ''>(''); const [x, setX] = useState(2); const [seen, see] = useSeen<number>([2]); const go = (v: number) => { setX(v); see(v); };
   const a = digitsExp(x); const b = digitsPow(x);
   return (
-    <Sim name="DigitRace" title="חזקה מול מעריכית" ask="הגובה הוא מספר הספרות, בקירוב. הגדילו את $x$."
+    <Sim name="DigitRace" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="ב־$x=2$ המספר $x^{100}$ גדול בהרבה מ־$e^x$. מה יקרה בהמשך?" options={[['power', '$x^{100}$ תמיד מוביל'], ['early', '$e^x$ עוברת ליד $100$'], ['exp', '$e^x$ עוברת ליד $650$']]} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
         <Plot x={[-170, 1190]} y={[-35, 480]} aspect={0.75} yName="" label={`ב־x=${x}: למעריכית ${count(a)} ספרות ולחזקה ${count(b)}`}>
           <Fn f={(t) => (t >= 1 ? digitsPow(t) : NaN)} from={1} to={x} stroke={C.b} />
           <Fn f={digitsExp} from={0} to={x} stroke={C.a} />
@@ -27,7 +31,7 @@ export default function DigitRace() {
       </Controls>
       <Live items={[{ text: a > b ? 'מובילה המעריכית $e^x$' : 'מובילה החזקה $x^{100}$', tone: a > b ? C.a : C.b, strong: true }]} />
       <Reply {...raceReply(guess, seen.includes(1000))} />
-      <Found caption="מספר הספרות" head={['$x$', '$x^{100}$', '$e^x$']} rows={ROWS.map((r) => ({ key: String(r), cells: [`$${r}$`, `$${count(digitsPow(r))}$`, `$${count(digitsExp(r))}$`], seen: seen.includes(r), now: r === x }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={ROWS.map((r) => ({ key: String(r), cells: [`$${r}$`, `$${count(digitsPow(r))}$`, `$${count(digitsExp(r))}$`], seen: seen.includes(r), now: r === x }))} />
     </Sim>
   );
 }

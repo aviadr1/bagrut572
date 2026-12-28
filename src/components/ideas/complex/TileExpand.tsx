@@ -5,6 +5,10 @@ import { cTex, p } from '../../../lib/plot/math';
 import { Found, Guess, Reply } from '../Story';
 import { tileReply, tiles, timesZ, W, type TileGuess } from './01-algebraic-form.story';
 import { join } from './talk';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex/TileExpand.json';
+
+const wording = bindMoment(wordingData, 'complex/TileExpand', ['plus', 'i', 'minus'], 3);
 
 const AT = [[0, 1], [1, 1], [0, 0], [1, 0]] as const;
 const num = (v: number) => String(v).replace('-', '−');
@@ -15,9 +19,9 @@ export default function TileExpand() {
   const go = (n: number, j = id) => { setK(n); setId(j); if (n >= 5) setSeen((o) => join(o, [j])); };
   const sum = list.slice(0, Math.min(k, 3)).reduce((q, t) => p(q.x + t.re, q.y + t.im), p(0, 0));
   return (
-    <Sim name="TileExpand" title="לפתוח סוגריים במשבצות" ask="כל משבצת היא מכפלה של מה שמעליה ומה שמשמאלה."
+    <Sim name="TileExpand" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="כמה תהיה שווה המשבצת $i\cdot2i$?" value={guess} onChange={setGuess} options={[['plus', '$2$'], ['i', '$2i$'], ['minus', '$-2$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-0.75, 2.15]} y={[-0.15, 2.6]} aspect={0.8} axes={false} grid={false} label={`הכפל של 2+i ב־${cTex(w)} בארבע משבצות, ${Math.min(k, 4)} פתוחות`}>
           {AT.map(([x, y], j) => { const real = j === 0 || j === 3; const c = real ? C.b : C.a; const open = j < k; return <g key={j}>
             <Poly close pts={[p(x + 0.03, y + 0.03), p(x + 0.97, y + 0.03), p(x + 0.97, y + 0.97), p(x + 0.03, y + 0.97)]} stroke={open ? c : C.muted} fill={open ? c : 'none'} fillOpacity={0.16} />
@@ -30,7 +34,7 @@ export default function TileExpand() {
       </Controls>
       <Readout lines={[k === 0 ? 'עוד לא פתחנו משבצות.' : k === 4 ? `עד כאן $${cTex(sum)}$, ועוד המשבצת עם $i^2$.` : k === 5 ? `סך הכול: $${cTex(timesZ(w))}$` : `עד כאן: $${cTex(sum)}$`]} />
       <Reply {...tileReply(guess, seen.length > 0)} />
-      <Found caption="שתי המכפלות וסכום הריבועים של כל אחת" head={['כופלים ב־', 'המכפלה', 'סכום ריבועים']} rows={(['plus', 'minus'] as const).map((j) => { const q = timesZ(W[j]); return { key: j, seen: seen.includes(j), now: j === id, cells: [`$${cTex(W[j])}$`, `$${cTex(q)}$`, `$${q.x}^2+${Math.abs(q.y)}^2$`] }; })} />
+      <Found caption={wording.caption} head={wording.headers} rows={(['plus', 'minus'] as const).map((j) => { const q = timesZ(W[j]); return { key: j, seen: seen.includes(j), now: j === id, cells: [`$${cTex(W[j])}$`, `$${cTex(q)}$`, `$${q.x}^2+${Math.abs(q.y)}^2$`] }; })} />
     </Sim>
   );
 }

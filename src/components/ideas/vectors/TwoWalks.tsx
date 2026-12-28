@@ -5,6 +5,10 @@ import { argDeg, clamp, fmt, lerp, p, rad, snap, sub } from '../../../lib/plot/m
 import { Found, Guess, Live, Reply } from '../Story';
 import { useStops } from './moment';
 import { away, TURNS, walkReply, type WalkGuess } from './topic.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/vectors/TwoWalks.json';
+
+const wording = bindMoment(wordingData, 'vectors/TwoWalks', ['seven', 'five', 'range'], 2);
 
 const O = p(0, 0); const K = p(3, 0); const at = (deg: number) => p(3 + 4 * Math.cos(rad(deg)), 4 * Math.sin(rad(deg)));
 /** 3 km, a turn, 4 km more: how far from the start? */
@@ -12,9 +16,9 @@ export default function TwoWalks() {
   const [guess, setGuess] = useState<WalkGuess | ''>(''); const { v: turn, move, seen, has } = useStops(60, TURNS); const end = at(turn); const d = away(turn);
   const drag = (x: number, y: number) => { const a = argDeg(sub(p(x, y), K)) ?? 0; move(snap(clamp(a > 270 ? 0 : a, 0, 180), 5)); };
   return (
-    <Sim name="TwoWalks" title="שתי הליכות בזו אחר זו" ask="הולכים $3$ ק״מ ימינה, פונים, והולכים עוד $4$."
+    <Sim name="TwoWalks" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="כמה רחוק נהיה מנקודת ההתחלה?" value={guess} onChange={setGuess} options={[['seven', '$7$ ק״מ'], ['five', '$5$ ק״מ'], ['range', 'תלוי בפנייה']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1.8, 7.8]} y={[-1, 5]} aspect={0.625} axes={false} grid={false} label={`שתי הליכות עם פנייה של ${turn} מעלות ביניהן`}>
           <Poly pts={Array.from({ length: 61 }, (_, i) => at(i * 3))} stroke={C.muted} width={1.5} dash="5 5" />
           <Seg a={O} b={end} stroke={C.c} width={3} dash="7 5" />
@@ -27,7 +31,7 @@ export default function TwoWalks() {
       <Controls><Slider label="הפנייה" value={turn} min={0} max={180} step={5} show={`${turn}^\\circ`} onChange={move} /></Controls>
       <Live items={[{ text: `הליכות $3$ ו־$4$` }, { text: `מרחק מההתחלה $${fmt(d)}$`, tone: C.c, strong: true }]} />
       <Reply {...walkReply(guess, has(0, 180))} />
-      <Found caption="המרחק מההתחלה לפי הפנייה" head={['פנייה', 'מרחק']} rows={TURNS.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === turn, cells: [`$${s}^\\circ$`, `$${fmt(away(s))}$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={TURNS.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === turn, cells: [`$${s}^\\circ$`, `$${fmt(away(s))}$`] }))} />
     </Sim>
   );
 }

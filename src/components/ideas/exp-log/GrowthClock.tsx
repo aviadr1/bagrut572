@@ -4,6 +4,10 @@ import { Btn, Controls, Row, Sim } from '../../../lib/plot/ui';
 import { fmt, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { CLOCK_MAX, CLOCK_ROWS, clockReply, timeTo, type ClockGuess } from './02-logarithmic.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/exp-log/GrowthClock.json';
+
+const wording = bindMoment(wordingData, 'exp-log/GrowthClock', ['half', 'double', 'ten'], 2);
 
 const COLORS: Record<number, string> = { 2: C.a, 3: C.c, 10: C.b };
 /** Each multiplication adds its own stretch of time, so multiplying amounts adds times. */
@@ -12,9 +16,9 @@ export default function GrowthClock() {
   const amounts = steps.reduce<number[]>((o, f) => [...o, o[o.length - 1]! * f], [1]); const now = amounts[amounts.length - 1]!;
   const add = (f: number) => { if (now * f > CLOCK_MAX) return; setSteps([...steps, f]); see(now * f); };
   return (
-    <Sim name="GrowthClock" title="כמה זמן לוקח לגדול" ask="הקו הוא ציר הזמן. כל כפתור מגדיל את הכמות, והזמן מתארך."
+    <Sim name="GrowthClock" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="כדי לגדול פי $10$ צריך $2.30$ יחידות זמן. כמה צריך כדי לגדול פי $100$?" options={[['half', '$3.45$'], ['double', '$4.61$'], ['ten', '$23$']]} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
         <Plot x={[-0.35, 7.45]} y={[-1.5, 1.5]} aspect={0.36} axes={false} grid={false} label={`ציר הזמן: הכמות גדלה מ־1 ל־${now} בזמן ${fmt(timeTo(now))}`}>
           <Seg a={p(0, 0)} b={p(7.2, 0)} stroke={C.axis} width={1.5} />
           {steps.map((f, i) => <Seg key={i} a={p(timeTo(amounts[i]!), 0)} b={p(timeTo(amounts[i + 1]!), 0)} stroke={COLORS[f]} width={9} />)}
@@ -28,7 +32,7 @@ export default function GrowthClock() {
       </Controls>
       <Live items={[{ text: `הכמות $${now}$` }, { text: `הזמן $${timeTo(now).toFixed(2)}$`, strong: true }, ...(now * 2 > CLOCK_MAX ? [{ text: 'כאן הציר נגמר.' }] : [])]} />
       <Reply {...clockReply(guess, seen.includes(100))} />
-      <Found caption="הזמן הדרוש לכל גידול" head={['לגדול פי', 'זמן']} rows={CLOCK_ROWS.map((a) => ({ key: String(a), cells: [`$${a}$`, `$${timeTo(a).toFixed(2)}$`], seen: seen.includes(a), now: a === now }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={CLOCK_ROWS.map((a) => ({ key: String(a), cells: [`$${a}$`, `$${timeTo(a).toFixed(2)}$`], seen: seen.includes(a), now: a === now }))} />
     </Sim>
   );
 }

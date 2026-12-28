@@ -5,6 +5,10 @@ import { usePlay } from '../../../lib/plot/hooks';
 import { fmt, p, type P } from '../../../lib/plot/math';
 import { Found, Guess, Reply } from '../Story';
 import { bankReply, during, money, SPLITS, yearEnd, type BankGuess } from './01-exponential.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/exp-log/BankYear.json';
+
+const wording = bindMoment(wordingData, 'exp-log/BankYear', ['under3', 'mid', 'over10'], 3);
 
 /** The stairs of one year up to month `m`. With many periods the stairs are finer than a pixel, so 240 samples are enough. */
 function stairs(n: number, m: number): P[] {
@@ -19,9 +23,9 @@ export default function BankYear() {
   const { n, name } = SPLITS[i]!; const before = SPLITS[i - 1]?.n; const now = during(n, month / 12); const reply = bankReply(guess, seen);
   const choose = (j: number) => { const m = SPLITS[j]!.n; setI(j); setSeen((s) => (s.includes(m) ? s : [...s, m])); play(0, 12, 1600); };
   return (
-    <Sim name="BankYear" title="שקל אחד בבנק הנדיב" ask="בכמה נסיים את השנה?"
+    <Sim name="BankYear" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="אם נחלק את השנה לעוד ועוד חלקים, לאן נגיע?" value={guess} onChange={setGuess} options={[['under3', 'לא נעבור את $3$'], ['mid', 'בין $3$ ל־$10$'], ['over10', 'יותר מ־$10$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-0.7, 15.6]} y={[-0.35, 3.6]} aspect={0.8} xName="" yName="" label={`הכסף לאורך השנה כשמחשבים ריבית ${name}`}>
           <Seg a={p(0, 3)} b={p(15.6, 3)} stroke={C.muted} width={1.5} dash="6 5" />
           {before && <Poly pts={stairs(before, 12)} stroke={C.muted} width={1.75} opacity={0.75} />}
@@ -35,7 +39,7 @@ export default function BankYear() {
         <Row label="מחשבים ריבית">{SPLITS.map((s, j) => <Btn key={s.n} on={j === i} onClick={() => choose(j)}>{s.name}</Btn>)}</Row>
       </Controls>
       <Reply {...reply} />
-      <Found caption="הכסף בסוף השנה לפי מספר החישובים" head={['חישוב', 'בסוף השנה', 'תוספת']}
+      <Found caption={wording.caption} head={wording.headers}
         rows={SPLITS.map((s, j) => ({ key: String(s.n), seen: seen.includes(s.n), now: j === i, cells: [s.name, `$${money(s.n)}$`, j ? `$+${fmt(yearEnd(s.n) - yearEnd(SPLITS[j - 1]!.n), j < 5 ? 2 : 4)}$` : ''] }))} />
     </Sim>
   );

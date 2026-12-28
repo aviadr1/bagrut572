@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "complex/RealProduct",
+  "title": "מכפלה שנוחתת על הציר הממשי",
+  "instructions": "גררו את $w$. הנקודה השנייה היא המכפלה $(2+i)w$.",
+  "question": "במה נכפול את $2+i$ כדי שהתוצאה תהיה מספר ממשי?",
+  "options": [
+    {
+      "id": "same",
+      "label": "$2+i$"
+    },
+    {
+      "id": "conj",
+      "label": "$2-i$"
+    },
+    {
+      "id": "i",
+      "label": "$i$"
+    }
+  ]
+}

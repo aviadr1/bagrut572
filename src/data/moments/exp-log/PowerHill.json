@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "exp-log/PowerHill",
+  "title": "הגרף של ln x חלקי x",
+  "instructions": "גררו את הנקודה על $y=\\frac{\\ln x}x$, או עברו עם הכפתורים.",
+  "question": "מה גדול יותר?",
+  "options": [
+    {
+      "id": "epi",
+      "label": "$e^\\pi$"
+    },
+    {
+      "id": "pie",
+      "label": "$\\pi^e$"
+    },
+    {
+      "id": "same",
+      "label": "הם שווים"
+    }
+  ],
+  "caption": "גובה הגרף",
+  "headers": [
+    "$x$",
+    "$\\frac{\\ln x}x$"
+  ]
+}

@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { fmt, p, rad, type P } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { HALF, hit, kindOf, NAMES, spotE, spotReply, type Kind, type SpotGuess } from './topic.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/analytic/TorchSpot.json';
+
+const wording = bindMoment(wordingData, 'analytic/TorchSpot', ['two', 'three', 'four'], 0);
 
 const WALL = -1.3; const TORCH = WALL - 1; const MID = 1.55;
 /** Moment 1: one torch, one wall. Left: from the side. Right: the spot on the wall at the same heights. */
@@ -14,9 +18,9 @@ export default function TorchSpot() {
   const ray = (deg: number) => { const d = p(Math.cos(rad(deg)), Math.sin(rad(deg))); return p(TORCH + (d.x > 0.02 && d.y / d.x < 9 ? 1 : 9 * Math.max(0, d.x)), d.x > 0.02 && d.y / d.x < 9 ? d.y / d.x : 9 * d.y); };
   const top = ray(t + HALF), low = ray(t - HALF); const o = p(TORCH, 0); const back = p(TORCH - 0.35 * Math.cos(rad(t)), -0.35 * Math.sin(rad(t)));
   return (
-    <Sim name="TorchSpot" title="כתם של פנס על קיר" ask="מימין הקיר מלפנים, ומשמאל אותו קיר מהצד. הטו את הפנס למעלה."
+    <Sim name="TorchSpot" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="כמה צורות שונות יעשה קצה הכתם?" value={guess} onChange={setGuess} options={[['two', 'שתיים'], ['three', 'שלוש'], ['four', 'ארבע']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-2.8, 4]} y={[-1.25, 5.2]} aspect={0.949} axes={false} grid={false} label={`פנס בהטיה של ${t} מעלות. הכתם: ${NAMES[kind]}`}>
           <Poly pts={pts} close={kind === 'circle' || kind === 'ellipse'} stroke={C.a} width={3} fill={C.a} fillOpacity={0.2} />
           <Poly pts={[p(-9, -9), p(WALL, -9), p(WALL, 9), p(-9, 9)]} close stroke="none" fill="var(--plot-bg)" fillOpacity={1} />

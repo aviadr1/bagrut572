@@ -5,15 +5,19 @@ import { clamp, fmt, p } from '../../../lib/plot/math';
 import { Cells } from '../../sims/g10-lines/grid';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { area, BASE, HIGH, perimeter, slideReply, TOPS, type SlideGuess } from './04-shapes.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-lines/SlideTop.json';
+
+const wording = bindMoment(wordingData, 'g10-lines/SlideTop', ['grow', 'shrink', 'same'], 3);
 
 /** Moment 2: the top slides on a rail parallel to the base. The area stays, the perimeter does not. */
 export default function SlideTop() {
   const [guess, setGuess] = useState<SlideGuess | ''>(''); const [x, setX] = useState(4); const [seen, see] = useSeen<number>([]);
   const move = (n: number) => { const s = clamp(Math.round(n), -1, 13); setX(s); if ((TOPS as readonly number[]).includes(s)) see(s); };
   return (
-    <Sim name="SlideTop" title="קודקוד על מסילה" ask="הקודקוד $C$ זז על מסילה מקבילה לבסיס. גררו אותו רחוק."
+    <Sim name="SlideTop" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="מה יקרה לשטח המשולש כש־$C$ תתרחק ימינה?" value={guess} onChange={setGuess} options={[['grow', 'יגדל'], ['shrink', 'יקטן'], ['same', 'לא ישתנה']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-2, 14]} y={[-1.5, 6]} aspect={7.5 / 16} axes={false} grid={false} label={`משולש שהקודקוד שלו ב־${x}`}>
           <Cells x={[-2, 14]} y={[-1.5, 6]} />
           <Seg a={p(-2, HIGH)} b={p(14, HIGH)} stroke={C.muted} width={4} opacity={0.6} />
@@ -24,7 +28,7 @@ export default function SlideTop() {
       <Controls><Slider label="מקום הקודקוד" value={x} min={-1} max={13} onChange={move} /></Controls>
       <Live items={[{ text: `שטח $${area()}$`, tone: C.a, strong: true }, { text: `היקף $${fmt(perimeter(x))}$`, tone: C.b }]} />
       <Reply {...slideReply(guess, seen.length === TOPS.length)} />
-      <Found caption="שטח והיקף לפי מקום הקודקוד" head={['$x_C$', 'שטח', 'היקף']} rows={TOPS.map((s) => ({ key: `${s}`, seen: seen.includes(s), now: s === x, cells: [`$${s}$`, `$${area()}$`, `$${fmt(perimeter(s))}$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={TOPS.map((s) => ({ key: `${s}`, seen: seen.includes(s), now: s === x, cells: [`$${s}$`, `$${area()}$`, `$${fmt(perimeter(s))}$`] }))} />
     </Sim>
   );
 }

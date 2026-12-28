@@ -5,6 +5,10 @@ import { Btn, Controls, Row, Sim, Slider } from '../../../lib/plot/ui';
 import { fmt, p } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { bounce, copyReply, LIMIT, Q, time, type CopyGuess } from './03-infinite-sum.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/sequences/ShrunkCopy.json';
+
+const wording = bindMoment(wordingData, 'sequences/ShrunkCopy', ['all', 'q', 'half'], 0);
 
 /** The whole row of bounces, scaled by k and moved right by `at`. */
 function Strip({ y, k = 1, at = 0, drop }: { y: number; k?: number; at?: number; drop?: boolean }) {
@@ -16,9 +20,9 @@ export default function ShrunkCopy() {
   const [guess, setGuess] = useState<CopyGuess | ''>(''); const [t, setT] = useState(0); const [done, setDone] = useState(false);
   const go = (v: number) => { setT(v); if (v >= 100) setDone(true); }; const { play, stop } = usePlay(go); const k = 1 - (1 - Q) * (t / 100); const at = t / 100;
   return (
-    <Sim name="ShrunkCopy" title="השורה בלי הקפיצה הראשונה" ask="למעלה כל הקפיצות בשורה, והראשונה נמחקה. למטה עותק של השורה המלאה."
+    <Sim name="ShrunkCopy" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="כל הקפיצות יחד נמשכות $5$ שניות. איזה חלק מהזמן נשאר בלי הראשונה?" value={guess} onChange={setGuess} options={[['all', 'הכול, כי נשארו אינסוף'], ['q', '$0.8$ מהזמן'], ['half', 'פחות מחצי']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-0.25, 5.25]} y={[-0.75, 2.5]} aspect={0.55} axes={false} grid={false} label={`העותק מכווץ פי ${fmt(k)} ומוזז ${fmt(at)}`}>
           <Strip y={1.35} drop /><Strip y={0.2} k={k} at={at} />
           {[1, LIMIT].map((x) => <Seg key={x} a={p(x, 0)} b={p(x, 2.3)} stroke={C.fg} width={1.5} dash="5 5" />)}

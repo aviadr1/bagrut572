@@ -4,6 +4,10 @@ import { Controls, Pick, Sim } from '../../../lib/plot/ui';
 import { argDeg, p, type P } from '../../../lib/plot/math';
 import { Found, Guess, Reply, useSeen } from '../Story';
 import { KNOWN, TRI, cutReply, footOf, type Corner } from './03-shapes.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-trig/CutChoice.json';
+
+const wording = bindMoment(wordingData, 'g10-trig/CutChoice', ['A', 'B', 'C'], 3);
 
 const CORNERS: Corner[] = ['A', 'B', 'C'];
 /** The small square at the foot h of the height from v; it opens towards `side`. */
@@ -15,9 +19,9 @@ export default function CutChoice() {
   const { A, B, C: K } = TRI; const pick = (k: Corner) => { setCut(k); see(k); };
   const H = cut ? footOf(cut) : null; const v = cut ? TRI[cut] : A;
   return (
-    <Sim name="CutChoice" title="שלושה גבהים, משולש אחד" ask="ידועים $AB=8$, $AC=10$ ו־$\sphericalangle A=60^\circ$. מחפשים את $BC$."
+    <Sim name="CutChoice" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="אחד הגבהים לא יעזור למצוא את $BC$. איזה?" value={guess} onChange={setGuess} options={[['A', 'מ־$A$'], ['B', 'מ־$B$'], ['C', 'מ־$C$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1.2, 11.2]} y={[-1.4, 8.1]} aspect={0.766} axes={false} grid={false} label={cut ? `משולש ABC והגובה מהקודקוד ${cut}` : 'משולש ABC. AB שווה 8, AC שווה 10, זווית A 60 מעלות'}>
           <Poly pts={[A, B, K]} close stroke={C.a} width={2.5} fill={C.a} fillOpacity={0.08} />
           {H && cut !== 'A' && <Poly pts={[A, H, v]} close stroke="none" fill={C.c} fillOpacity={0.3} />}
@@ -30,7 +34,7 @@ export default function CutChoice() {
         </Plot></>}>
       <Controls><Pick label="הגובה" value={cut as Corner} onChange={pick} options={[['A', 'מ־$A$'], ['B', 'מ־$B$'], ['C', 'מ־$C$']]} /></Controls>
       <Reply {...cutReply(guess, seen.length === 3)} />
-      <Found caption="מה ידוע אחרי כל חיתוך" head={['גובה', 'ידוע במשולש הקטן', '$BC$']} rows={CORNERS.map((k) => ({ key: k, cells: [`מ־$${k}$`, KNOWN[k].data, KNOWN[k].result], seen: seen.includes(k), now: k === cut }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={CORNERS.map((k) => ({ key: k, cells: [`מ־$${k}$`, KNOWN[k].data, KNOWN[k].result], seen: seen.includes(k), now: k === cut }))} />
     </Sim>
   );
 }

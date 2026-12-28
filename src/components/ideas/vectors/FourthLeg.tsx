@@ -5,6 +5,10 @@ import { fmt, near, snap, type V3 } from '../../../lib/plot/math';
 import { Scene, useView } from '../../../lib/plot/Scene';
 import { Found, Guess, Live, Reply } from '../Story';
 import { FLOORS, legReply, needed, type LegGuess } from './03-lines-and-planes.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/vectors/FourthLeg.json';
+
+const wording = bindMoment(wordingData, 'vectors/FourthLeg', ['every', 'one', 'none'], 2);
 
 const AT = [[-1.5, -1.5], [1.5, -1.5], [1.5, 1.5], [-1.5, 1.5]] as const; const NAMES = ['A', 'B', 'C', 'D'];
 /** A board on posts: three always touch, the fourth touches at one height only. */
@@ -15,9 +19,9 @@ export default function FourthLeg() {
   const lift = (v: number) => { setH(v); if (near(v, need)) setFound((s) => (s.includes(i) ? s : [...s, i])); };
   const next = () => { setI((i + 1) % FLOORS.length); setH(0.4); };
   return (
-    <Sim name="FourthLeg" title="לוח על ארבעה עמודים" ask="הרצפה העקומה היא ארבעה עמודים בגבהים שונים, והלוח הישר הוא קצות הרגליים."
+    <Sim name="FourthLeg" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="הלוח מונח על $A$, $B$ ו־$C$. באילו גבהים של $D$ גם הוא ייגע בלוח?" value={guess} onChange={setGuess} options={[['every', 'בכל גובה'], ['one', 'בגובה אחד'], ['none', 'באף גובה']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Scene half={3} view={view} setView={setView} centre={[0, 0, 1]} label={`לוח על שלושה עמודים, העמוד הרביעי בגובה ${fmt(h)} והרווח ${fmt(gap)}`} aspect={0.78}>{(pr) => <>
           <Poly pts={AT.map((_, k) => pr(at(k, 0)))} close stroke={C.muted} width={1} />
           {heights.map((z, k) => <Seg key={k} a={pr(at(k, 0))} b={pr(at(k, z))} stroke={k === 3 ? C.b : C.c} width={8} />)}
@@ -29,7 +33,7 @@ export default function FourthLeg() {
       <Controls><Slider label="הגובה של $D$" value={h} min={0.2} max={2.6} step={0.2} show={fmt(h)} onChange={(v) => lift(snap(v, 0.2))} /><Row><Btn onClick={next}>רצפה אחרת</Btn></Row></Controls>
       <Live items={[{ text: 'שלושה עמודים נוגעים', tone: C.c }, { text: gap > 0 ? `חסרים ל־$D$ $${fmt(gap)}$` : gap < 0 ? `$D$ גבוה מדי ב־$${fmt(-gap)}$` : 'גם $D$ נוגע. הרווח $0$', tone: C.b, strong: true }]} />
       <Reply {...legReply(guess, found.length > 0)} />
-      <Found caption="הגובה היחיד שמתאים לעמוד הרביעי" head={['גבהי $A,B,C$', 'הגובה ל־$D$']} rows={FLOORS.map((f, k) => ({ key: String(k), seen: found.includes(k), now: k === i, cells: [`$${f.join(',\\ ')}$`, `$${fmt(needed(f))}$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={FLOORS.map((f, k) => ({ key: String(k), seen: found.includes(k), now: k === i, cells: [`$${f.join(',\\ ')}$`, `$${fmt(needed(f))}$`] }))} />
     </Sim>
   );
 }

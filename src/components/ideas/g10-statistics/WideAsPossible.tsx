@@ -4,8 +4,12 @@ import { Btn, Controls, Row, Sim } from '../../../lib/plot/ui';
 import { clamp, eq, fmt, p, snap } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { LIMIT, mean, planOf, PLANS, sd, wideReply, type Plan } from './04-spread.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-statistics/WideAsPossible.json';
 
-const NAMES: Record<Plan, string> = { even: 'מרווחים דומים', middle: 'קצוות ואמצע', ends: 'רק קצוות' };
+const wording = bindMoment(wordingData, 'g10-statistics/WideAsPossible', ['even', 'middle', 'ends'], 2);
+
+const NAMES: Record<Plan, string> = { even: wording.options[0]![1], middle: wording.options[1]![1], ends: wording.options[2]![1] };
 const KEYS = Object.keys(PLANS) as Plan[];
 /** Four points between 0 and 10: which arrangement has the largest standard deviation? */
 export default function WideAsPossible() {
@@ -14,9 +18,9 @@ export default function WideAsPossible() {
   const put = (i: number, x: number) => go(v.map((q, k) => (k === i ? snap(clamp(x, 0, LIMIT), 1) : q)));
   const m = mean(v), s = sd(v), now = planOf(v);
   return (
-    <Sim name="WideAsPossible" title="ארבע נקודות עם הפיזור הגדול ביותר" ask="ארבע נקודות בין $0$ ל־$10$. הפס מראה $S$ לכל צד של הממוצע."
+    <Sim name="WideAsPossible" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="איזה סידור נותן את סטיית התקן הגדולה ביותר?" options={KEYS.map((k) => [k, NAMES[k]] as const)} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={KEYS.map((k) => [k, NAMES[k]] as const)} value={guess} onChange={setGuess} />
         <Plot x={[-0.8, 10.8]} y={[-1.2, 4.2]} aspect={0.5} axes={false} grid={false} label={`נקודות ${v.join(', ')}. ממוצע ${fmt(m)}, סטיית תקן ${fmt(s)}`}>
           <Poly close pts={[p(m - s, 0), p(m + s, 0), p(m + s, 3.9), p(m - s, 3.9)]} stroke={C.c} fill={C.c} fillOpacity={0.12} width={1.25} />
           <Seg a={p(-0.5, 0)} b={p(10.5, 0)} stroke={C.axis} width={1.5} /><Seg a={p(m, 0)} b={p(m, 3.9)} stroke={C.b} width={2} dash="5 4" />
@@ -26,7 +30,7 @@ export default function WideAsPossible() {
       <Controls><Row label="לסדר:">{KEYS.map((k) => <Btn key={k} on={now === k} onClick={() => go([...PLANS[k]])}>{NAMES[k]}</Btn>)}</Row></Controls>
       <Live items={[{ text: `ממוצע $${fmt(m)}$`, tone: C.b }, { text: `$S${eq(s)}$`, tone: C.c, strong: true }]} />
       <Reply {...wideReply(guess, KEYS.every((k) => seen.includes(k)))} />
-      <Found caption="סטיית התקן של שלושה סידורים" head={['נקודות', '$S$']} rows={KEYS.map((k) => ({ key: k, cells: [`$${PLANS[k].join(', ')}$`, `$${fmt(sd(PLANS[k]))}$`], seen: seen.includes(k), now: now === k }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={KEYS.map((k) => ({ key: k, cells: [`$${PLANS[k].join(', ')}$`, `$${fmt(sd(PLANS[k]))}$`], seen: seen.includes(k), now: now === k }))} />
     </Sim>
   );
 }

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "g10-roots/SquareSide",
+  "title": "שטח של ריבוע והצלע שלו",
+  "instructions": "הקטינו את השטח. הריבוע המקווקו הוא ריבוע היחידה: שטחו $1$ וצלעו $1$.",
+  "question": "שטח של ריבוע הוא $\\frac14$. מה הצלע?",
+  "options": [
+    {
+      "id": "sixteenth",
+      "label": "$\\frac1{16}$"
+    },
+    {
+      "id": "eighth",
+      "label": "$\\frac18$"
+    },
+    {
+      "id": "half",
+      "label": "$\\frac12$"
+    }
+  ],
+  "caption": "הצלע לפי השטח",
+  "headers": [
+    "שטח",
+    "צלע"
+  ]
+}

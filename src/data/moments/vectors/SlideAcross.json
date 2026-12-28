@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "vectors/SlideAcross",
+  "title": "מכפלה סקלרית כשהקצה נע במאונך",
+  "instructions": "$\\underline v=(3,0)$ קבוע. הקצה של $\\underline u$ נע על הקו המקווקו.",
+  "question": "נגרור את הקצה של $\\underline u$ למעלה. מה יקרה למכפלה $\\underline u\\cdot\\underline v$?",
+  "options": [
+    {
+      "id": "up",
+      "label": "תגדל"
+    },
+    {
+      "id": "same",
+      "label": "לא תשתנה"
+    },
+    {
+      "id": "down",
+      "label": "תקטן"
+    }
+  ],
+  "caption": "אורך, זווית ומכפלה",
+  "headers": [
+    "$|\\underline u|$",
+    "זווית",
+    "מכפלה"
+  ]
+}

@@ -5,6 +5,10 @@ import { useGlide } from '../../../lib/plot/hooks';
 import { add, fmt, p, scale } from '../../../lib/plot/math';
 import { Found, Guess, Reply } from '../Story';
 import { farReply, horizon, km, PLACES, type FarGuess } from './01-line-and-circle.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/analytic/HorizonClimb.json';
+
+const wording = bindMoment(wordingData, 'analytic/HorizonClimb', ['near', 'mid', 'far'], 3);
 
 const R = 4;
 /** Moment 1: how far the horizon is, and how little it gains from height. The height in the picture is exaggerated. */
@@ -14,9 +18,9 @@ export default function HorizonClimb() {
   const h = useGlide(PLACES[i]!.draw); const cos = R / (R + h); const sin = Math.sqrt(1 - cos * cos); const T = p(R * sin, R * cos); const eye = p(0, R + h); const known = seen.includes(i);
   const back = p(-sin, -cos), along = p(-cos, sin), k = 0.32;
   return (
-    <Sim name="HorizonClimb" title="המרחק לאופק מגבהים שונים" ask="קו הראייה נוגע בכדור הארץ בנקודה אחת. שם נגמרים המים."
+    <Sim name="HorizonClimb" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="העיניים בגובה $1.7$ מטר. כמה רחוק האופק?" value={guess} onChange={(g) => { setGuess(g); see(i); }} options={[['near', '$5$ ק״מ'], ['mid', '$20$ ק״מ'], ['far', '$100$ ק״מ']]} />
+        <Guess ask={wording.question} value={guess} onChange={(g) => { setGuess(g); see(i); }} options={wording.options} />
         <Plot x={[-4.6, 4.6]} y={[-0.5, 6.9]} aspect={0.805} axes={false} grid={false} label="כדור הארץ, העין מעליו, וקו הראייה שמשיק לו">
           <Ring at={p(0, 0)} r={R} stroke={C.a} width={2.75} fill={C.a} fillOpacity={0.07} />
           <Seg a={p(0, 0)} b={p(0, R)} stroke={C.muted} width={2} /><Seg a={p(0, R)} b={eye} stroke={C.c} width={4} />
@@ -29,7 +33,7 @@ export default function HorizonClimb() {
         </Plot></>}>
       <Controls><Row label="עומדים על">{PLACES.map((s, j) => <Btn key={s.h} on={known && j === i} onClick={() => see(j)}>{s.name}</Btn>)}</Row></Controls>
       <Reply {...farReply(guess, seen)} />
-      <Found caption="המרחק לאופק לפי הגובה" head={['גובה במטרים', 'ק״מ לאופק', 'מרחק בריבוע חלקי גובה']}
+      <Found caption={wording.caption} head={wording.headers}
         rows={PLACES.map((s, j) => ({ key: String(s.h), seen: seen.includes(j), now: known && j === i, cells: [`$${fmt(s.h)}$`, `$${km(s.h)}$`, `$${fmt(horizon(s.h) ** 2 / s.h, 2)}$`] }))} />
     </Sim>
   );

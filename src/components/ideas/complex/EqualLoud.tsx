@@ -4,6 +4,10 @@ import { Btn, Controls, Row, Sim } from '../../../lib/plot/ui';
 import { abs, dist, fmt, p, type P } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { ENOUGH, lineReply, markOf, onRing, QUIET, ratioAt, ringOf, settleOn, type LineGuess } from './07-loci.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex/EqualLoud.json';
+
+const wording = bindMoment(wordingData, 'complex/EqualLoud', ['quiet', 'loud', 'closed'], 0);
 
 /** Walk around two speakers and collect the places where they sound equal: |z| = 2|z-3|. */
 export default function EqualLoud() {
@@ -12,9 +16,9 @@ export default function EqualLoud() {
   const move = (q: P, snapIt = true) => { let t = snapIt ? settleOn(q) : q; if (dist(t, QUIET) < 0.2) t = p(QUIET.x + 0.2, 0); setZ(t); if (onRing(t)) setMarks((m) => (m[markOf(t)] ? m : { ...m, [markOf(t)]: t })); };
   const side = k < 2 ? 'החזק נשמע חזק יותר' : 'החלש נשמע חזק יותר';
   return (
-    <Sim name="EqualLoud" title="איפה שני הרמקולים נשמעים שווה" ask="גררו את המאזין. כל מקום שבו העוצמות שוות יישאר מסומן."
+    <Sim name="EqualLoud" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="הרמקול ב־$0$ חזק פי $4$ מהרמקול ב־$3$. איך ייראו כל המקומות שבהם שומעים את שניהם שווה?" value={guess} onChange={setGuess} options={[['quiet', 'קו ישר, קרוב לחלש'], ['loud', 'קו ישר, קרוב לחזק'], ['closed', 'עקומה סגורה']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1.5, 7.1]} aspect={0.72} xName="Re" yName="Im" label={`המאזין במרחק ${fmt(abs(z))} מהחזק ו־${fmt(dist(z, QUIET))} מהחלש`}>
           {open && <Ring at={p(ring.c, 0)} r={ring.r} stroke={C.b} width={2.5} fill={C.b} fillOpacity={0.1} />}
           <Seg a={p(0, 0)} b={z} stroke={C.a} width={2.5} /><Seg a={QUIET} b={z} stroke={C.c} width={2.5} />

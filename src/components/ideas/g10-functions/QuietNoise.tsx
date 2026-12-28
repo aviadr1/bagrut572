@@ -4,15 +4,19 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { fmt } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { heard, left, noise, quietReply, type QuietGuess } from './04-transformations.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-functions/QuietNoise.json';
+
+const wording = bindMoment(wordingData, 'g10-functions/QuietNoise', ['weak', 'flip', 'mirror'], 0);
 
 /** Moment 2: noise plus a times the same noise. Silence at a = -1, and only without a delay. */
 export default function QuietNoise() {
   const [guess, setGuess] = useState<QuietGuess | ''>(''); const [a, setA] = useState(0); const [late, setLate] = useState(0); const [met, setMet] = useState(false);
   const go = (na: number, nl: number) => { setA(na); setLate(nl); if (na === -1 && nl === 0) setMet(true); }; const rest = left(a, late); const reply = quietReply(guess, met);
   return (
-    <Sim name="QuietNoise" title="אוזניות שמוסיפות צליל ומקבלות שקט" ask="הקו הדק הוא הרעש. המקווקו הוא מה שהאוזניות משמיעות. העבה הוא מה ששומעים: הסכום."
+    <Sim name="QuietNoise" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="איזה צליל צריך להוסיף לרעש כדי לקבל שקט?" value={guess} onChange={setGuess} options={[['weak', 'רעש חלש יותר, $0.5f(t)$'], ['flip', 'רעש הפוך, $-f(t)$'], ['mirror', 'רעש מהסוף להתחלה, $f(-t)$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[0, 13]} y={[-4, 4]} aspect={0.62} grid={false} xName="t" yName="" label={`הרעש אחרי ההוספה: ${rest} אחוזים מהגובה המקורי`}>
           <Fn f={noise} stroke={C.muted} width={1.75} /><Fn f={(t) => a * noise(t - late)} stroke={C.b} width={2} dash="5 5" /><Fn f={(t) => heard(t, a, late)} stroke={C.a} width={4} />
         </Plot></>}>

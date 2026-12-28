@@ -4,6 +4,10 @@ import { Btn, Controls, Row, Sim } from '../../../lib/plot/ui';
 import { fmt, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { CARDS, chance, deal, SKIPS, skipReply, stopAt, won, type SkipGuess } from './06-optimization.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/exp-log/StopGame.json';
+
+const wording = bindMoment(wordingData, 'exp-log/StopGame', ['s0', 's1', 's3', 's8'], 2);
 
 /** Ten cards: let k go by, then take the first that beats them all. */
 export default function StopGame() {
@@ -11,9 +15,9 @@ export default function StopGame() {
   const cards = deal(seed); const at = stopAt(cards, k); const win = won(cards, k);
   const play = (n: number, skip = k) => { let wins = 0; for (let i = 1; i <= n; i++) if (won(deal(seed + i), skip)) wins++; const fresh = skip !== k; setK(skip); setSeed(seed + n); setScore(fresh ? { wins, games: n } : { wins: score.wins + wins, games: score.games + n }); if (n >= 100) see(skip); };
   return (
-    <Sim name="StopGame" title="משחק העצירה עם עשרה קלפים" ask="הקלפים נחשפים משמאל לימין. מדלגים על הראשונים, ואז לוקחים את הראשון שגבוה מכולם."
+    <Sim name="StopGame" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="על כמה קלפים כדאי לדלג?" options={[['s0', '$0$'], ['s1', '$1$'], ['s3', '$3$'], ['s8', '$8$']]} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
         <Plot x={[-0.6, 10.6]} y={[-2, 11.8]} aspect={0.62} axes={false} grid={false} label={`משחק אחד: מדלגים על ${k} קלפים ועוצרים על קלף מספר ${at + 1}. ${win ? 'ניצחון' : 'הפסד'}`}>
           {cards.map((c, i) => <Poly key={i} close pts={[p(i + 0.12, 0), p(i + 0.88, 0), p(i + 0.88, c), p(i + 0.12, c)]} stroke={i === at ? C.b : i < k ? C.muted : C.a} fill={i === at ? C.b : i < k ? C.muted : C.a} width={i === at ? 2.5 : 1.25} fillOpacity={i === at ? 0.65 : i < k ? 0.25 : i > at ? 0.06 : 0.25} />)}
           {k > 0 && <Seg a={p(k, -0.3)} b={p(k, 11.2)} stroke={C.fg} width={1.5} dash="5 5" />}
@@ -26,7 +30,7 @@ export default function StopGame() {
       </Controls>
       <Live items={[{ text: win ? 'במשחק הזה ניצחתם' : 'במשחק הזה הפסדתם', tone: win ? C.c : C.b }, ...(score.games ? [{ text: `ניצחונות: $${score.wins}$ מתוך $${score.games}$`, strong: true }] : [])]} />
       <Reply {...skipReply(guess, SKIPS.every((s) => seen.includes(s)))} />
-      <Found caption="הסיכוי לנצח לפי מספר הדילוגים" head={['דילוג', 'סיכוי מדויק']} rows={SKIPS.map((s) => ({ key: String(s), cells: [`$${s}$`, `$${fmt(100 * chance(s), 1)}\\%$`], seen: seen.includes(s), now: s === k }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={SKIPS.map((s) => ({ key: String(s), cells: [`$${s}$`, `$${fmt(100 * chance(s), 1)}\\%$`], seen: seen.includes(s), now: s === k }))} />
     </Sim>
   );
 }

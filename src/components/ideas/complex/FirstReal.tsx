@@ -4,6 +4,10 @@ import { Btn, Controls, Row, Sim } from '../../../lib/plot/ui';
 import { fmt, p, rad, toP } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { firstReply, onAxis, RADII, STEP, type FirstGuess } from './04-de-moivre.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex/FirstReal.json';
+
+const wording = bindMoment(wordingData, 'complex/FirstReal', ['five', 'ten', 'depends'], 3);
 
 /** Powers of r cis 36: which is the first one on the real axis, and does r matter? */
 export default function FirstReal() {
@@ -12,9 +16,9 @@ export default function FirstReal() {
   const go = (k: number, q = r) => { setN(k); setR(q); setBest((b) => ({ ...b, [q]: Math.max(b[q] ?? 0, k) })); };
   const done = RADII.filter((q) => (best[q] ?? 0) >= 5).length > 1;
   return (
-    <Sim name="FirstReal" title="החזקה הראשונה על הציר הממשי" ask="$z=r\,\text{cis}\,36^\circ$. כל לחיצה כופלת שוב ב־$z$."
+    <Sim name="FirstReal" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="מהי החזקה הראשונה של $z$ שהיא מספר ממשי?" value={guess} onChange={setGuess} options={[['five', '$z^5$'], ['ten', '$z^{10}$'], ['depends', 'תלוי ב־$r$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-2.95, 2.95]} aspect={0.9} xName="Re" yName="Im" label={`החזקה ה־${n} של z, בזווית ${deg} מעלות`}>
           <Ring at={p(0, 0)} r={1} dash="4 5" /><Poly pts={pts} stroke={C.muted} width={1.5} dash="4 4" />
           <Arc at={p(0, 0)} rpx={26} a={0} b={Math.min(deg, 360)} stroke={C.c} width={3} />
@@ -28,7 +32,7 @@ export default function FirstReal() {
       </Controls>
       <Live items={[{ text: `הזווית $${n}\\cdot36^\\circ=${deg}^\\circ$`, tone: C.c, strong: true }, { text: `המרחק $${fmt(r ** n)}$`, tone: C.a }, ...(axis ? [{ text: axis === 'neg' ? 'ממשי ושלילי' : 'ממשי וחיובי', tone: C.b, strong: true }] : [])]} />
       <Reply {...firstReply(guess, done)} />
-      <Found caption="הפעם הראשונה על הציר הממשי, לכל r" head={['$r$', 'ממשי לראשונה', 'חיובי לראשונה']} rows={RADII.map((q) => ({ key: String(q), seen: (best[q] ?? 0) >= 5, now: q === r, cells: [`$${q}$`, '$z^5$', (best[q] ?? 0) >= 10 ? '$z^{10}$' : '?'] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={RADII.map((q) => ({ key: String(q), seen: (best[q] ?? 0) >= 5, now: q === r, cells: [`$${q}$`, '$z^5$', (best[q] ?? 0) >= 10 ? '$z^{10}$' : '?'] }))} />
     </Sim>
   );
 }

@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, fmt, p, snap } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { STREET, WALKS, angleOf, rise, walkReply, type WalkGuess } from './01-ratios.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-trig/StreetClimb.json';
+
+const wording = bindMoment(wordingData, 'g10-trig/StreetClimb', ['up', 'same', 'down'], 3);
 
 /** Walking up the street: both lengths grow, their quotient does not. */
 export default function StreetClimb() {
@@ -11,9 +15,9 @@ export default function StreetClimb() {
   const go = (v: number) => { const n = clamp(snap(v, 0.5), 1, 10); WALKS.filter((w) => w >= Math.min(d, n) && w <= Math.max(d, n)).forEach(see); setD(n); };
   const h = rise(d);
   return (
-    <Sim name="StreetClimb" title="עולים ברחוב" ask="הקו האפור הוא הרחוב. גררו את הנקודה במעלה הרחוב."
+    <Sim name="StreetClimb" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="אחרי $2$ מטרים, העלייה חלקי המרחק האופקי היא $0.35$. מה יקרה למנה אחרי $10$ מטרים?" value={guess} onChange={setGuess} options={[['up', 'תגדל פי $5$'], ['same', 'לא תשתנה'], ['down', 'תקטן']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1.2, 12.2]} y={[-1.1, 5.2]} aspect={0.47} axes={false} grid={false} label={`רחוב בעלייה. התקדמנו ${fmt(d)} מטרים אופקית ועלינו ${fmt(h)} מטרים`}>
           <Seg a={p(0, 0)} b={p(11.4, 11.4 * STREET)} stroke={C.muted} width={2} />
           <Poly pts={[p(0, 0), p(d, 0), p(d, h)]} close stroke="none" fill={C.a} fillOpacity={0.14} />
@@ -25,7 +29,7 @@ export default function StreetClimb() {
       <Controls><Slider label="המרחק האופקי" value={d} min={1} max={10} step={0.5} show={`${fmt(d)}`} onChange={go} /></Controls>
       <Live items={[{ text: `מרחק $${fmt(d)}$`, tone: C.b }, { text: `עלייה $${h.toFixed(2)}$`, tone: C.c }, { text: `העלייה חלקי המרחק $${(h / d).toFixed(2)}$`, strong: true }]} />
       <Reply {...walkReply(guess, seen.includes(10))} />
-      <Found caption="עלייה לפי מרחק" head={['מרחק', 'עלייה', 'המנה']} rows={WALKS.map((w) => ({ key: String(w), cells: [`$${w}$`, `$${rise(w).toFixed(2)}$`, `$${(rise(w) / w).toFixed(2)}$`], seen: seen.includes(w), now: w === d }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={WALKS.map((w) => ({ key: String(w), cells: [`$${w}$`, `$${rise(w).toFixed(2)}$`, `$${(rise(w) / w).toFixed(2)}$`], seen: seen.includes(w), now: w === d }))} />
     </Sim>
   );
 }

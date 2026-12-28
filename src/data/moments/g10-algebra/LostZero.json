@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "g10-algebra/LostZero",
+  "title": "ריבוע מול פי חמישה",
+  "instructions": "העקומה היא x בריבוע. הישר הוא 5 כפול x.",
+  "question": "כמה מספרים מקיימים $x^2=5x$?",
+  "options": [
+    {
+      "id": "one",
+      "label": "אחד"
+    },
+    {
+      "id": "two",
+      "label": "שניים"
+    },
+    {
+      "id": "all",
+      "label": "כל מספר"
+    }
+  ],
+  "caption": "שני הצדדים של המשוואה",
+  "headers": [
+    "$x$",
+    "$x^2$",
+    "$5x$"
+  ]
+}

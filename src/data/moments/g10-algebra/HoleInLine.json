@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "g10-algebra/HoleInLine",
+  "title": "שבר שאחרי צמצום הוא ישר",
+  "instructions": "הזיזו את x, ועברו גם דרך 2.",
+  "question": "כמה שווה $\\frac{x^2-4}{x-2}$ כאשר $x=2$?",
+  "options": [
+    {
+      "id": "four",
+      "label": "$4$"
+    },
+    {
+      "id": "zero",
+      "label": "$0$"
+    },
+    {
+      "id": "none",
+      "label": "אין ערך"
+    }
+  ],
+  "caption": "המכנה והשבר",
+  "headers": [
+    "$x$",
+    "מכנה",
+    "השבר"
+  ]
+}

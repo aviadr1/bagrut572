@@ -5,6 +5,10 @@ import { fmt, p } from '../../../lib/plot/math';
 import { Guess, Live, Reply, useSeen } from '../Story';
 import { Shape } from './draw';
 import { A3, A4, BEST, fits, zoomReply, type ZoomGuess } from './03-similarity.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-geometry/PageZoom.json';
+
+const wording = bindMoment(wordingData, 'g10-geometry/PageZoom', ['z200', 'z150', 'z141'], 0);
 
 const rect = (w: number, h: number) => [p(0, 0), p(w / 100, 0), p(w / 100, h / 100), p(0, h / 100)];
 /** Moment 2: an A4 page is enlarged until it fills an A3 sheet, which has twice the area. */
@@ -13,9 +17,9 @@ export default function PageZoom() {
   const set = (v: number) => { const x = Math.min(200, Math.max(100, v)); setZ(x); see(x); };
   const w = (A4.w * z) / 100, h = (A4.h * z) / 100, ok = fits(z);
   return (
-    <Sim name="PageZoom" title="מגדילים עמוד" ask="המסגרת היא דף A3. העמוד המלא הוא A4 אחרי ההגדלה."
+    <Sim name="PageZoom" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="שטח A3 כפול משטח A4. בכמה אחוזים צריך להגדיל את העמוד כדי שימלא אותו?" value={g} onChange={setG} options={[['z200', '200 אחוזים'], ['z150', '150 אחוזים'], ['z141', '141 אחוזים']]} />
+        <Guess ask={wording.question} value={g} onChange={setG} options={wording.options} />
         <Plot x={[-0.5, 5]} y={[-0.4, 6.3]} aspect={1.218} axes={false} grid={false} label={`עמוד מוגדל ל־${z} אחוזים על דף A3. ${ok ? 'הוא נכנס' : 'הוא גולש'}`}>
           <Shape pts={rect(w, h)} color={ok ? C.b : C.d} fill={0.22} /><Shape pts={rect(A3.w, A3.h)} fill={0.05} />
         </Plot></>}>

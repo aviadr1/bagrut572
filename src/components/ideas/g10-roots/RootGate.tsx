@@ -4,15 +4,19 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { fmt, p } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { gateReply, inside, type GateGuess } from './01-meet-root.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-roots/RootGate.json';
+
+const wording = bindMoment(wordingData, 'g10-roots/RootGate', ['zero', 'nine', 'never'], 0);
 
 /** The line 9 - x feeds the root; the curve is drawn as x moves, and stops where the line dives under the axis. */
 export default function RootGate() {
   const [guess, setGuess] = useState<GateGuess | ''>(''); const [x, setX] = useState(-7); const [far, setFar] = useState(-7);
   const go = (v: number) => { setX(v); setFar((f) => Math.max(f, v)); }; const u = inside(x); const ok = u >= 0;
   return (
-    <Sim name="RootGate" title="איפה נגמר הגרף של שורש" ask="הישר המקווקו הוא $9-x$, הביטוי שמתחת לשורש. הזיזו את $x$ ימינה, והעקומה $\sqrt{9-x}$ תצויר."
+    <Sim name="RootGate" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="הולכים ימינה לאורך הגרף של $\sqrt{9-x}$. איפה הוא נגמר?" options={[['zero', 'ב־$x=0$'], ['nine', 'ב־$x=9$'], ['never', 'הוא לא נגמר']]} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
         <Plot x={[-8.5, 13.5]} y={[-5, 18]} aspect={0.8} label={`הישר 9 פחות x והגרף של השורש שלו. ב־x=${x} מתחת לשורש יש ${u}`}>
           <Fn f={inside} stroke={C.b} width={2} dash="6 5" />
           <Fn f={(t) => Math.sqrt(9 - t)} from={-7} to={Math.min(far, 9)} stroke={C.a} />

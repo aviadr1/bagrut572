@@ -5,15 +5,19 @@ import { p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { rect } from './shapes';
 import { area, CUTS, cutReply, SIDE, type CutGuess } from './01-factoring.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-algebra/CutCorner.json';
+
+const wording = bindMoment(wordingData, 'g10-algebra/CutCorner', ['square', 'rect', 'no'], 3);
 
 /** Moment 1: a square without a corner is a rectangle of a-b by a+b. */
 export default function CutCorner() {
   const [guess, setGuess] = useState<CutGuess | ''>(''); const [b, setB] = useState(3); const [moved, setMoved] = useState(false); const [seen, add] = useSeen<number>([]);
   const h = SIDE - b;
   return (
-    <Sim name="CutCorner" title="ריבוע בלי פינה" ask="מזיזים חלק אחד, והשטח לא משתנה."
+    <Sim name="CutCorner" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="מריבוע של $10$ על $10$ גזרו פינה של $3$ על $3$. אפשר לסדר את מה שנשאר למלבן?" value={guess} onChange={setGuess} options={[['square', '$7$ על $7$'], ['rect', '$7$ על $13$'], ['no', 'לא ייצא מלבן']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1.8, 15.8]} y={[-1.6, 11]} aspect={0.72} axes={false} grid={false} label={moved ? `מלבן של ${h} על ${SIDE + b}` : `ריבוע של 10 על 10 שחסרה בו פינה של ${b} על ${b}`}>
           <Poly pts={rect(0, 0, SIDE, h)} close stroke={C.a} fill={C.a} fillOpacity={0.22} width={2.5} />
           {!moved && <Poly pts={rect(h, h, b, b)} close stroke={C.muted} dash="5 5" />}
@@ -27,7 +31,7 @@ export default function CutCorner() {
       </Controls>
       <Live items={[{ text: `$10^2-${b}^2=${area(b)}$` }, { text: moved ? `$${h}\\cdot${SIDE + b}=${h * (SIDE + b)}$` : 'עוד לא מלבן', tone: C.b, strong: true }]} />
       <Reply {...cutReply(guess, seen.includes(3))} />
-      <Found caption="השטח ומידות המלבן" head={['פינה', 'שטח', 'מלבן']} rows={CUTS.map((c) => ({ key: String(c), seen: seen.includes(c), now: moved && b === c, cells: [`$${c}$`, `$${area(c)}$`, `$${SIDE - c}\\cdot${SIDE + c}$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={CUTS.map((c) => ({ key: String(c), seen: seen.includes(c), now: moved && b === c, cells: [`$${c}$`, `$${area(c)}$`, `$${SIDE - c}\\cdot${SIDE + c}$`] }))} />
     </Sim>
   );
 }

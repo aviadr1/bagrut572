@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "space/TrueAngle",
+  "title": "זווית בתוך תיבה",
+  "instructions": "בתיבה מסומנת הזווית בין אלכסון הבסיס למקצוע אנכי.",
+  "question": "בציור הזווית נראית כ־${{value}}^\\circ$. מה גודלה בתיבה עצמה?",
+  "options": [
+    {
+      "id": "same",
+      "label": "כמו בציור"
+    },
+    {
+      "id": "right",
+      "label": "$90^\\circ$"
+    },
+    {
+      "id": "unknown",
+      "label": "אי אפשר לדעת"
+    }
+  ]
+}

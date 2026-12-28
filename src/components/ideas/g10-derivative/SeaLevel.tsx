@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { islands, land, seaReply, shores, type SeaGuess } from './04-investigation.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-derivative/SeaLevel.json';
+
+const wording = bindMoment(wordingData, 'g10-derivative/SeaLevel', ['always', 'heights', 'end'], 2);
 
 const R = 5.06; const N = 253;
 const LAND = [p(0, 0), ...Array.from({ length: N + 1 }, (_, i) => p((R * i) / N, Math.max(0, land((R * i) / N)))), p(R, 0)];
@@ -15,9 +19,9 @@ function crossings(k: number): number[] { const out: number[] = []; for (const t
 export default function SeaLevel() {
   const [guess, setGuess] = useState<SeaGuess | ''>(''); const [k, setK] = useState(20); const [top, setTop] = useState(20); const n = shores(k);
   return (
-    <Sim name="SeaLevel" title="המים עולים" ask="העלו את פני המים, וספרו כמה קווי חוף רואים בציור."
+    <Sim name="SeaLevel" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="המים עולים לאט על שתי גבעות. מתי משתנה **מספר** קווי החוף?" value={guess} onChange={setGuess} options={[['always', 'כל הזמן'], ['heights', 'רק בגובה של פסגה או עמק'], ['end', 'רק כשהכול מכוסה']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-0.5, 5.6]} y={[0, 74]} aspect={0.7} axes={false} grid={false} label={`שתי גבעות, והמים בגובה ${k} מטר: ${n} קווי חוף`}>
           <Poly pts={LAND} close stroke={C.a} fill={C.a} fillOpacity={0.25} width={2} />
           <Poly pts={[p(-0.5, 0), p(5.6, 0), p(5.6, k), p(-0.5, k)]} close stroke="none" fill={C.c} fillOpacity={0.32} width={0} />
@@ -27,7 +31,7 @@ export default function SeaLevel() {
       <Controls><Slider label="גובה המים $k$" value={k} min={10} max={70} step={1} show={`${k}`} onChange={(v) => { setK(v); setTop((t) => Math.max(t, v)); }} /></Controls>
       <Live items={[{ text: `קווי חוף $${n}$`, tone: C.b, strong: true }, { text: `איים $${islands(k)}$` }]} />
       <Reply {...seaReply(guess, top > 64)} />
-      <Found caption="מספר קווי החוף לפי גובה המים" head={['גובה המים', 'קווי חוף']} rows={ROWS.map((r) => ({ key: r.key, seen: top >= r.k || r.at(k), now: r.at(k), cells: [r.name, `$${shores(r.k)}$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={ROWS.map((r) => ({ key: r.key, seen: top >= r.k || r.at(k), now: r.at(k), cells: [r.name, `$${shores(r.k)}$`] }))} />
     </Sim>
   );
 }

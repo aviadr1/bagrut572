@@ -4,6 +4,10 @@ import { Btn, Controls, Row, Sim, Slider } from '../../../lib/plot/ui';
 import { dist, fmt, p, rad } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { GAPS, halfHeight, pinReply, STRING, type PinGuess } from './03-ellipse.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/analytic/TwoPins.json';
+
+const wording = bindMoment(wordingData, 'analytic/TwoPins', ['round', 'long', 'small'], 3);
 
 const A = STRING / 2;
 /** Moment 2: a string on two pins. Drag the pencil, then bring the pins together. */
@@ -12,9 +16,9 @@ export default function TwoPins() {
   const b = halfHeight(gap); const P = p(A * Math.cos(rad(deg)), b * Math.sin(rad(deg))); const F1 = p(-gap / 2, 0), F2 = p(gap / 2, 0); const d1 = dist(P, F1), d2 = dist(P, F2);
   const move = (v: number) => { setGap(v); setSeen((s) => [...new Set([...s, ...GAPS.filter((k) => k >= Math.min(v, gap) && k <= Math.max(v, gap))])]); };
   return (
-    <Sim name="TwoPins" title="חוט על שני נעצים" ask="חוט באורך $10$ קשור לשני נעצים, ועיפרון מותח אותו. גררו את העיפרון, ואז קרבו את הנעצים."
+    <Sim name="TwoPins" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="החוט נשאר באותו אורך. מה יקרה לצורה כשנקרב את הנעצים?" value={guess} onChange={setGuess} options={[['round', 'תהיה עגולה יותר'], ['long', 'תהיה מוארכת יותר'], ['small', 'אותה צורה, קטנה יותר']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-6, 6]} y={[-5.7, 5.7]} aspect={0.95} axes={false} label={`שני נעצים במרחק ${fmt(gap)} ועיפרון שמותח חוט באורך 10`}>
           <Poly pts={Array.from({ length: 120 }, (_, i) => p(A * Math.cos((i * Math.PI) / 60), b * Math.sin((i * Math.PI) / 60)))} close stroke={C.a} width={2.5} />
           <Seg a={F1} b={P} stroke={C.b} width={3} /><Seg a={P} b={F2} stroke={C.c} width={3} />
@@ -26,7 +30,7 @@ export default function TwoPins() {
         <Row label="להביא את העיפרון"><Btn onClick={() => setDeg(0)}>לקצה הימני</Btn><Btn onClick={() => setDeg(90)}>לראש הצורה</Btn></Row></Controls>
       <Live items={[{ text: `$PF_1$: $${fmt(d1)}$`, tone: C.b }, { text: `$PF_2$: $${fmt(d2)}$`, tone: C.c }, { text: `ביחד $${fmt(d1 + d2)}$`, strong: true }]} />
       <Reply {...pinReply(guess, seen)} />
-      <Found caption="מידות הצורה לפי המרחק בין הנעצים" head={['בין הנעצים', 'חצי הרוחב', 'חצי הגובה']} rows={GAPS.map((g) => ({ key: String(g), seen: seen.includes(g), now: g === gap, cells: [`$${g}$`, `$${A}$`, `$${fmt(halfHeight(g))}$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={GAPS.map((g) => ({ key: String(g), seen: seen.includes(g), now: g === gap, cells: [`$${g}$`, `$${A}$`, `$${fmt(halfHeight(g))}$`] }))} />
     </Sim>
   );
 }

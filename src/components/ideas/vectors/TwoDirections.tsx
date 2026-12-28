@@ -5,15 +5,19 @@ import { add, fmt, lerp, near, p, scale } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { useStops } from './moment';
 import { ALPHAS, arrive, GOAL, miss, TARGET, U, V, waysReply, type WaysGuess } from './01-geometric-vectors.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/vectors/TwoDirections.json';
+
+const wording = bindMoment(wordingData, 'vectors/TwoDirections', ['one', 'few', 'many'], 2);
 
 /** Reach P with alpha u and then beta v. The dashed line shows everything that some beta can reach. */
 export default function TwoDirections() {
   const [guess, setGuess] = useState<WaysGuess | ''>(''); const { v: a, move, seen } = useStops(0.5, ALPHAS); const [b, setB] = useState(1); const [found, setFound] = useState(false);
   const O = p(0, 0); const mid = scale(U, a); const end = arrive(a, b); const check = (x: number, y: number) => { if (near(x, GOAL.a) && near(y, GOAL.b)) setFound(true); };
   return (
-    <Sim name="TwoDirections" title="להגיע לנקודה בשני כיוונים" ask="מותר ללכת רק בכיוון $\underline u$ ובכיוון $\underline v$. מ־$O$ צריך להגיע ל־$P$."
+    <Sim name="TwoDirections" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="בכמה צירופים של $\alpha$ ו־$\beta$ אפשר להגיע ל־$P$?" value={guess} onChange={setGuess} options={[['one', 'באחד'], ['few', 'בכמה'], ['many', 'באינסוף']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-3, 10]} y={[-2.6, 6.8]} aspect={0.72} axes={false} label={`הולכים ${fmt(a)} פעמים u ואז ${fmt(b)} פעמים v`}>
           <Seg a={add(mid, scale(V, -4))} b={add(mid, scale(V, 6))} stroke={C.b} width={1.75} dash="6 6" />
           <Arrow a={O} b={mid} stroke={C.a} width={4} /><Arrow a={mid} b={end} stroke={C.b} width={4} />
@@ -26,7 +30,7 @@ export default function TwoDirections() {
       </Controls>
       <Live items={[{ text: `$${fmt(a)}\\,\\underline u+${b < 0 ? `(${fmt(b)})` : fmt(b)}\\,\\underline v$` }, { text: `מרחק הקו המקווקו מ־$P$: $${fmt(miss(a))}$`, tone: C.b, strong: true }]} />
       <Reply {...waysReply(guess, found)} />
-      <Found caption="המרחק בין הקו המקווקו לנקודה P" head={['$\\alpha$', 'מרחק הקו מ־$P$']} rows={ALPHAS.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === a, cells: [`$${fmt(s)}$`, `$${fmt(miss(s))}$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={ALPHAS.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === a, cells: [`$${fmt(s)}$`, `$${fmt(miss(s))}$`] }))} />
     </Sim>
   );
 }

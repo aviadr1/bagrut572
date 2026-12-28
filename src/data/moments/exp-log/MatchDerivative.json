@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "exp-log/MatchDerivative",
+  "title": "לזהות נגזרת פנימית",
+  "instructions": "הקו המלא הוא מה שרוצים לקבל. המקווקו הוא הנגזרת של מה שניחשנו. שנו את $k$ עד שיתלכדו.",
+  "question": "$\\int xe^{x^2}dx$ הוא $k\\cdot e^{x^2}+C$. מהו $k$?",
+  "options": [
+    {
+      "id": "half",
+      "label": "$\\frac12$"
+    },
+    {
+      "id": "one",
+      "label": "$1$"
+    },
+    {
+      "id": "two",
+      "label": "$2$"
+    }
+  ],
+  "caption": "המקדם שמתקן כל ניחוש",
+  "headers": [
+    "רוצים",
+    "גוזרים את",
+    "$k$"
+  ]
+}

@@ -2,6 +2,7 @@
 import { p, rad, type P } from '../../../lib/plot/math';
 import { answer } from '../answer';
 import type { Said } from '../Story';
+import activity from '../../../data/moments/g10-geometry/CrossedSticks.json' with { type: 'json' };
 
 /** A frame of four hinged bars, 4 by 3. t is the angle at A, in degrees. */
 export const W = 4, H = 3;
@@ -27,7 +28,7 @@ export const crossed = (u: number, v: number): [P, P, P, P] => {
 };
 export type Kind = 'rect' | 'trap' | 'none';
 export const kind = (u: number, v: number): Kind => (u === v && u === STICK / 2 ? 'rect' : u === v || u === STICK - v ? 'trap' : 'none');
-export const KINDS: [Kind, string, string][] = [['rect', 'באמצע של שניהם', 'מלבן'], ['trap', 'במרחק שווה משני קצוות סמוכים', 'טרפז שווה שוקיים'], ['none', 'בכל מקום אחר', 'מרובע בלי צלעות מקבילות']];
+export const KINDS: [Kind, string, string][] = activity.cases.map(({ id, text, summary }) => [id as Kind, text, summary]);
 export type StickGuess = 'always' | 'middle' | 'never';
 export const STICKS = ['always', 'middle', 'never'] as const;
 export const stickReply = (g: StickGuess | '', reached: boolean): Said => answer(g, reached, {

@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, cTex, p } from '../../../lib/plot/math';
 import { Found, Guess, Reply } from '../Story';
 import { FIRST, isPair, pairReply, prodOf, sumOf, type PairGuess } from './06-equations.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex/PairSearch.json';
+
+const wording = bindMoment(wordingData, 'complex/PairSearch', ['any', 'mirror', 'minus'], 2);
 
 /** One solution is 2+3i. Where must the other be for the coefficients to be real? */
 export default function PairSearch() {
@@ -11,9 +15,9 @@ export default function PairSearch() {
   const move = (x: number, y: number) => { const v = p(clamp(Math.round(x), -4, 4) || 0, clamp(Math.round(y), -4, 4) || 0); setW(v); if (isPair(v)) setFound(true); };
   const yes = (v: { y: number }) => (v.y === 0 ? 'כן' : 'לא');
   return (
-    <Sim name="PairSearch" title="הפתרון השני" ask="$z_1=2+3i$ קבוע. גררו את $z_2$."
+    <Sim name="PairSearch" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="המשוואה $z^2-Sz+P=0$ פתורה על ידי $z_1$ ו־$z_2$. איפה $z_2$, אם $S$ ו־$P$ ממשיים?" value={guess} onChange={setGuess} options={[['any', 'בכל מקום'], ['mirror', '$2-3i$'], ['minus', '$-2-3i$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-5, 5]} aspect={0.95} xName="Re" yName="Im" label={`הפתרון הראשון 2+3i והשני ${cTex(w)}`}>
           {ok && <Seg a={FIRST} b={w} stroke={C.b} width={2.5} dash="6 5" />}
           <Dot at={FIRST} r={7} fill={C.b} /><Label at={FIRST} text="z_1" fill={C.b} size={18} />
@@ -24,7 +28,7 @@ export default function PairSearch() {
         <Slider label="החלק המדומה של $z_2$" value={w.y} min={-4} max={4} onChange={(v) => move(w.x, v)} />
       </Controls>
       <Reply {...pairReply(guess, found)} />
-      <Found caption="הסכום והמכפלה של שני הפתרונות" head={['', 'הערך', 'ממשי?']} rows={[{ key: 's', seen: true, cells: ['הסכום $S$', `$${cTex(s)}$`, yes(s)] }, { key: 'p', seen: true, cells: ['המכפלה $P$', `$${cTex(q)}$`, yes(q)] }]} />
+      <Found caption={wording.caption} head={['', ...wording.headers]} rows={[{ key: 's', seen: true, cells: ['הסכום $S$', `$${cTex(s)}$`, yes(s)] }, { key: 'p', seen: true, cells: ['המכפלה $P$', `$${cTex(q)}$`, yes(q)] }]} />
     </Sim>
   );
 }

@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { abs, argDeg, clamp, cTex, fmt, mul, p, snap } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { SQUARE, squareReply, type SquareGuess } from './04-de-moivre.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex/SquareTimes.json';
+
+const wording = bindMoment(wordingData, 'complex/SquareTimes', ['rect', 'skew', 'square'], 0);
 
 /** Every point of the unit square times w. */
 export default function SquareTimes() {
@@ -11,9 +15,9 @@ export default function SquareTimes() {
   const move = (x: number, y: number) => { const v = p(snap(clamp(x, -2, 2), 0.5), snap(clamp(y, -2, 2), 0.5)); if (!v.x && !v.y) return; setW(v); if (v.x === 1 && v.y === 2) setSeen(true); };
   const img = SQUARE.map((q) => mul(q, w)); const flag = [p(0.2, 0.2), p(0.2, 0.8), p(0.65, 0.65), p(0.2, 0.5)];
   return (
-    <Sim name="SquareTimes" title="ריבוע שכל נקודה בו נכפלת" ask="כל נקודה בריבוע הקטן נכפלת ב־$w$. גררו את $w$."
+    <Sim name="SquareTimes" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="איזו צורה תצא כשנכפול ב־$w=1+2i$?" value={guess} onChange={setGuess} options={[['rect', 'מלבן, צר וגבוה'], ['skew', 'מקבילית נטויה'], ['square', 'ריבוע']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-4.3, 4.3]} aspect={0.96} xName="Re" yName="Im" label={`ריבוע היחידה, ותמונתו אחרי כפל ב־${cTex(w)}`}>
           <Poly pts={SQUARE} close stroke={C.muted} width={2} dash="5 4" /><Poly pts={flag} close stroke={C.muted} fill={C.muted} fillOpacity={0.35} />
           <Poly pts={img} close stroke={C.a} width={2} fill={C.a} fillOpacity={0.14} /><Poly pts={flag.map((q) => mul(q, w))} close stroke={C.a} fill={C.a} fillOpacity={0.45} />

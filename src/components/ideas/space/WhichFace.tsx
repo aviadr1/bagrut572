@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { p, solidEdges, type P, type V3 } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { body, FACES, faceReply, type FaceGuess } from './topic.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/space/WhichFace.json';
+
+const wording = bindMoment(wordingData, 'space/WhichFace', ['low', 'high', 'unknown'], 0);
 
 /** One drawing of the cube. Before it turns, no edge is marked as hidden: this is the ambiguous picture. */
 function Body({ verts, x, near, turned }: { verts: V3[]; x: number; near: number; turned: boolean }) {
@@ -16,9 +20,9 @@ function Body({ verts, x, near, turned }: { verts: V3[]; x: number; near: number
 export default function WhichFace() {
   const [guess, setGuess] = useState<FaceGuess | ''>(''); const [turn, setTurn] = useState(0); const [done, setDone] = useState(false);
   return (
-    <Sim name="WhichFace" title="שתי קוביות עם אותו ציור" ask="שני הציורים זהים. בכל אחד יש ריבוע תחתון, בכתום, וריבוע עליון, בכחול."
+    <Sim name="WhichFace" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="איזה ריבוע קרוב אליכם?" value={guess} onChange={setGuess} options={[['low', 'התחתון'], ['high', 'העליון'], ['unknown', 'אי אפשר לדעת']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-3.9, 3.9]} y={[-2.4, 2.1]} aspect={0.577} axes={false} grid={false} label={`שתי קוביות אחרי סיבוב של ${turn} מעלות`}>
           <Body verts={body(false, turn)} x={-1.95} near={2} turned={turn > 0} /><Body verts={body(true, turn)} x={1.95} near={4} turned={turn > 0} />
           <Label at={p(-1.95, -2.2)} text="גוף ראשון" anchor="middle" dx={0} dy={0} size={15} fill={C.muted} /><Label at={p(1.95, -2.2)} text="גוף שני" anchor="middle" dx={0} dy={0} size={15} fill={C.muted} />

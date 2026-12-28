@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { fmt, p, snap } from '../../../lib/plot/math';
 import { Guess, Live, Reply, useSeen } from '../Story';
 import { H, sideReply, W, type SideGuess } from './02-rules.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-derivative/RectGrow.json';
+
+const wording = bindMoment(wordingData, 'g10-derivative/RectGrow', ['width', 'height', 'same'], 0);
 
 const box = (x: number, y: number, w: number, h: number) => [p(x, y), p(x + w, y), p(x + w, y + h), p(x, y + h)];
 /** A long rectangle; each side can be made longer by itself. */
@@ -11,9 +15,9 @@ export default function RectGrow() {
   const [guess, setGuess] = useState<SideGuess | ''>(''); const [a, setA] = useState(0); const [b, setB] = useState(0); const [seen, see] = useSeen<string>([]);
   const move = (na: number, nb: number) => { setA(na); setB(nb); if (na === 1 && nb === 0) see('w'); if (na === 0 && nb === 1) see('h'); };
   return (
-    <Sim name="RectGrow" title="איזו צלע כדאי להאריך" ask="האריכו כל פעם צלע אחת, והחזירו את השנייה לאפס."
+    <Sim name="RectGrow" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="מלבן ברוחב $8$ ובגובה $3$. מאריכים צלע אחת ב־$1$. איזו הארכה מוסיפה יותר שטח?" value={guess} onChange={setGuess} options={[['width', 'של הרוחב'], ['height', 'של הגובה'], ['same', 'אין הבדל']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1.2, 10.2]} y={[-1.1, 5.2]} aspect={0.56} axes={false} grid={false} label={`מלבן 8 על 3, מוארך ב־${fmt(a)} לרוחב וב־${fmt(b)} לגובה`}>
           <Poly pts={box(0, 0, W, H)} close stroke={C.a} fill={C.a} fillOpacity={0.14} />
           {a > 0 && <Poly pts={box(W, 0, a, H)} close stroke={C.c} fill={C.c} fillOpacity={0.4} width={1.5} />}

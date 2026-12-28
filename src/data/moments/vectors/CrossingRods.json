@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "vectors/CrossingRods",
+  "title": "שני מוטות ישרים במרחב",
+  "instructions": "שני מוטות, וציור אחד שלהם.",
+  "question": "בציור המוטות נחתכים. האם הם נוגעים זה בזה?",
+  "options": [
+    {
+      "id": "yes",
+      "label": "כן"
+    },
+    {
+      "id": "no",
+      "label": "לא"
+    },
+    {
+      "id": "unknown",
+      "label": "אי אפשר לדעת"
+    }
+  ]
+}

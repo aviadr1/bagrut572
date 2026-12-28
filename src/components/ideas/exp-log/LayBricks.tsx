@@ -5,15 +5,19 @@ import { usePlay } from '../../../lib/plot/hooks';
 import { clamp, fmt, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { area, BRICKS, brickReply, harmonic, rest, type BrickGuess } from './04-integrals.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/exp-log/LayBricks.json';
+
+const wording = bindMoment(wordingData, 'exp-log/LayBricks', ['big', 'mid', 'small'], 4);
 
 /** Lay rectangles of width 1 over 1/x. What sticks out above the curve slides into the first square, so it stays under 1. */
 export default function LayBricks() {
   const [guess, setGuess] = useState<BrickGuess | ''>(''); const [n, setN] = useState(1); const [t, setT] = useState(0); const [seen, see] = useSeen<number>([1]); const { play, stop } = usePlay(setT);
   const go = (v: number) => { const k = clamp(Math.round(v), 1, 100); setN(k); BRICKS.forEach((b) => { if (b === k) see(b); }); }; const ks = Array.from({ length: n }, (_, i) => i + 1); const near = ks.filter((k) => k <= 11);
   return (
-    <Sim name="LayBricks" title="מלבנים מעל הגרף של 1 חלקי x" ask="הניחו מלבנים זה ליד זה. כל אחד ברוחב $1$, והפינה השמאלית שלו על הגרף."
+    <Sim name="LayBricks" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="מעל הגרף נשארת מכל מלבן שארית קטנה. כמה יהיו כל השאריות יחד אחרי $100$ מלבנים?" options={[['big', 'יותר מ־$10$'], ['mid', 'בין $1$ ל־$10$'], ['small', 'פחות מ־$1$']]} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
         <Plot x={[-0.7, 11.7]} y={[-0.17, 1.2]} aspect={0.72} yName="" xName="" label={`${n} מלבנים. סכום ${fmt(harmonic(n), 3)}, שטח מתחת לגרף ${fmt(area(n + 1), 3)}`}>
           {near.map((k) => <Poly key={k} close pts={[p(k, 0), p(k + 1, 0), p(k + 1, 1 / k), p(k, 1 / k)]} stroke={C.a} width={1.25} fill={C.a} fillOpacity={0.16} />)}
           <Fn f={(x) => (x > 0 ? 1 / x : NaN)} from={1} stroke={C.fg} width={2.25} />
@@ -28,7 +32,7 @@ export default function LayBricks() {
       </Controls>
       <Live items={[{ text: `כל המלבנים: $${fmt(harmonic(n), 3)}$`, tone: C.a }, { text: `מתחת לגרף: $${fmt(area(n + 1), 3)}$` }, { text: `השאריות: $${fmt(rest(n), 3)}$`, tone: C.b, strong: true }]} />
       <Reply {...brickReply(guess, seen.includes(100))} />
-      <Found caption="סכום המלבנים מול השטח שמתחת לגרף" head={['מלבנים', 'סכום', 'מתחת לגרף', 'שאריות']} rows={BRICKS.map((k) => ({ key: String(k), cells: [`$${k}$`, `$${fmt(harmonic(k), 3)}$`, `$${fmt(area(k + 1), 3)}$`, `$${fmt(rest(k), 3)}$`], seen: seen.includes(k), now: k === n }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={BRICKS.map((k) => ({ key: String(k), cells: [`$${k}$`, `$${fmt(harmonic(k), 3)}$`, `$${fmt(area(k + 1), 3)}$`, `$${fmt(rest(k), 3)}$`], seen: seen.includes(k), now: k === n }))} />
     </Sim>
   );
 }

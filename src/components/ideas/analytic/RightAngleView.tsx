@@ -4,6 +4,10 @@ import { Btn, Controls, Row, Sim } from '../../../lib/plot/ui';
 import { angDiff, argDeg, clamp, fmt, p, snap, toP, type P } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { R, viewAngle, viewReply, type ViewGuess } from './05-loci.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/analytic/RightAngleView.json';
+
+const wording = bindMoment(wordingData, 'analytic/RightAngleView', ['line', 'full', 'holes'], 0);
 
 const HINTS = [90, 40, 140, 250, 300, 200, 340, 70]; const A = p(-R, 0), B = p(R, 0); const same = (a: P, b: P) => Math.hypot(a.x - b.x, a.y - b.y) < 1e-6;
 /** Moment 3: from which points is AB seen at a right angle, and which two points on the curve do not count. */
@@ -15,9 +19,9 @@ export default function RightAngleView() {
   const move = (z: P, grip = 0.3) => { const c = [A, B].find((e) => Math.hypot(z.x - e.x, z.y - e.y) < 0.3); if (c) return corner(c); const r = Math.hypot(z.x, z.y); if (Math.abs(r - R) < grip) put(Math.round(argDeg(z)!)); else setQ(p(snap(clamp(z.x, -4.6, 4.6), 0.1), snap(clamp(z.y, -4.4, 4.4), 0.1))); };
   const arrow = (dx: number, dy: number) => { if (hit) { const n = p(q.x + dx * 0.4, q.y + dy * 0.4); setQ(p(clamp(n.x, -4.6, 4.6), clamp(n.y, -4.4, 4.4))); } else move(p(q.x + dx * 0.2, q.y + dy * 0.2), 0.12); };
   return (
-    <Sim name="RightAngleView" title="לראות קטע בזווית ישרה" ask={'גררו את $P$ וחפשו מקומות שמהם רואים את $AB$ בזווית של $90^\\circ$.'}
+    <Sim name="RightAngleView" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="איזה קו יוצרות כל הנקודות האלה?" value={guess} onChange={setGuess} options={[['line', 'קו ישר'], ['full', 'מעגל שלם'], ['holes', 'מעגל שחסרות בו נקודות']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-5, 5]} y={[-4.8, 4.8]} aspect={0.96} axes={false} label={v === null ? 'P בקצה הקטע, אין זווית' : `רואים את AB בזווית ${fmt(v, 0)} מעלות`}>
           {reply.done && <Ring at={p(0, 0)} r={R} stroke={C.d} width={3} />}
           <Seg a={A} b={B} stroke={C.fg} width={3.5} />

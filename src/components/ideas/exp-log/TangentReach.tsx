@@ -4,6 +4,12 @@ import { Controls, Readout, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, fmt, p, snap } from '../../../lib/plot/math';
 import { Guess, Reply } from '../Story';
 import { doubleReply, reach, reachReply, type DoubleGuess, type ReachGuess } from './01-exponential.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/exp-log/TangentReach1.json';
+import otherWordingData from '../../../data/moments/exp-log/TangentReach2.json';
+
+const wording = bindMoment(wordingData, 'exp-log/TangentReach1', ['more', 'same', 'less'], 0);
+const otherWording = bindMoment(otherWordingData, 'exp-log/TangentReach2', ['half', 'one', 'two', 'show'], 0);
 
 /** Moment 4: how far to the left the tangent of e^{cx} meets the axis. */
 export default function TangentReach({ c = 1 }: { c?: 1 | 2 }) {
@@ -11,10 +17,10 @@ export default function TangentReach({ c = 1 }: { c?: 1 | 2 }) {
   const [x, setX] = useState(start); const [g1, setG1] = useState<ReachGuess>(''); const [g2, setG2] = useState<DoubleGuess>(''); const [moved, setMoved] = useState(false);
   const y = Math.exp(c * x); const m = c * y; const foot = p(x - reach(c), 0); const show = c === 1 || g2 !== ''; const move = (v: number) => { const t = snap(clamp(v, lo, hi), 0.1); setX(t); if (Math.abs(t - start) >= 0.95) setMoved(true); };
   return (
-    <Sim name={`TangentReach${c}`} title={c === 1 ? 'המשיק ל־e בחזקת x והציר' : 'המשיק ל־e בחזקת 2x והציר'} ask={c === 1 ? 'גררו את הנקודה על $e^x$ ועקבו אחרי הקטע העבה על הציר.' : 'אותו ציור, עבור $e^{2x}$.'}
+    <Sim name={`TangentReach${c}`} title={c === 1 ? wording.title : otherWording.title} ask={c === 1 ? wording.instructions : otherWording.instructions}
       stage={<>
-        {c === 1 ? <Guess ask="כשנעלה גבוה יותר, מה יקרה למרחק מהנקודה שעל הציר עד המקום שבו המשיק פוגש אותו?" value={g1} onChange={setG1} options={[['more', 'יגדל'], ['same', 'לא ישתנה'], ['less', 'יקטן']]} />
-          : <Guess ask="מה יהיה המרחק הזה עכשיו?" value={g2} onChange={setG2} options={[['half', '$\\frac12$'], ['one', '$1$'], ['two', '$2$'], ['show', 'הראו לי']]} />}
+        {c === 1 ? <Guess ask={wording.question} value={g1} onChange={setG1} options={wording.options} />
+          : <Guess ask={otherWording.question} value={g2} onChange={setG2} options={otherWording.options} />}
         <Plot x={[-3.2, 3]} y={[-0.8, 6.6]} aspect={0.95} label={`הגרף של e בחזקת ${c === 1 ? '' : '2'}x, נקודה עליו והמשיק בה`}>
           <Fn f={(t) => Math.exp(c * t)} stroke={C.a} />
           <Seg a={p(x, 0)} b={p(x, y)} stroke={C.c} width={3} dash="5 5" />

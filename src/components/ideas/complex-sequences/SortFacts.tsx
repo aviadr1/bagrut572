@@ -5,6 +5,10 @@ import { cis, dist, fmt, geoTerms, p, toP } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { join } from '../sequences/talk';
 import { FACTS, holds, sortReply, tried, type Part } from './04-exam-strategy.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex-sequences/SortFacts.json';
+
+const wording = bindMoment(wordingData, 'complex-sequences/SortFacts', ['size', 'turn', 'both'], 3);
 
 const O = p(0, 0);
 /** Moment 2: change only the size, then only the direction. The knob that breaks a fact is the one it speaks about. */
@@ -14,10 +18,10 @@ export default function SortFacts() {
   const pick = (k: number) => { setI(k); setQ(FACTS[k]!.start); }; const move = (to: typeof q) => { setQ(to); setSeen((s) => join(s, tried(f, to).map((x) => `${f.id}-${x}`))); };
   const side = at.x > f.view * 0.55 ? -1 : 1; const home = f.id === 'back' && dist(at, p(1, 0)) < f.view * 0.16;
   return (
-    <Sim name="SortFacts" title="לאיזה כפתור שייך הנתון" ask="$a_1=1$, והנתון מתקיים. שנו רק את הגודל, ואז רק את הכיוון. מה שובר אותו?"
+    <Sim name="SortFacts" title={wording.title} ask={wording.instructions}
       stage={<>
         <Row label="נתון">{FACTS.map((x, k) => <Btn key={x.id} on={k === i} onClick={() => pick(k)}>{`$${k + 1}$`}</Btn>)}</Row>
-        <Guess ask={`הנתון: **${f.text}**. על מה הוא מדבר?`} options={[['size', 'רק על הגודל'], ['turn', 'רק על הכיוון'], ['both', 'על שניהם']]} value={guesses[f.id] ?? ''} onChange={(g) => setGuesses((s) => ({ ...s, [f.id]: g }))} />
+        <Guess ask={wording.question.replace('{{value}}', () => String(f.text))} options={wording.options} value={guesses[f.id] ?? ''} onChange={(g) => setGuesses((s) => ({ ...s, [f.id]: g }))} />
         <Plot x={[-f.view, f.view]} aspect={0.86} xName="Re" yName="Im" label={`${f.terms} איברים, מודול ${fmt(q.r)} וזווית ${q.deg}. הנתון ${ok ? 'מתקיים' : 'לא מתקיים'}`}>
           {f.ring && <Ring at={O} r={f.ring} dash="5 5" />}
           <Poly pts={pts} stroke={C.a} width={1.5} opacity={0.5} />
@@ -32,7 +36,7 @@ export default function SortFacts() {
       </Controls>
       <Live items={[{ text: `$q=${cis(q)}$` }, { text: ok ? 'הנתון מתקיים' : 'הנתון נשבר', tone: ok ? C.c : C.b, strong: true }]} />
       <Reply {...sortReply(f.id, guesses[f.id] ?? '', done(f.id))} />
-      <Found caption="מה שובר כל נתון" head={['נתון', 'שינוי גודל', 'שינוי כיוון']} rows={FACTS.map((x, k) => ({ key: x.id, cells: [x.short, x.part === 'turn' ? 'נשמר' : 'נשבר', x.part === 'size' ? 'נשמר' : 'נשבר'], seen: done(x.id), now: k === i }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={FACTS.map((x, k) => ({ key: x.id, cells: [x.short, x.part === 'turn' ? 'נשמר' : 'נשבר', x.part === 'size' ? 'נשמר' : 'נשבר'], seen: done(x.id), now: k === i }))} />
     </Sim>
   );
 }

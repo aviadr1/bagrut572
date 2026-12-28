@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "complex/SquareTimes",
+  "title": "ריבוע שכל נקודה בו נכפלת",
+  "instructions": "כל נקודה בריבוע הקטן נכפלת ב־$w$. גררו את $w$.",
+  "question": "איזו צורה תצא כשנכפול ב־$w=1+2i$?",
+  "options": [
+    {
+      "id": "rect",
+      "label": "מלבן, צר וגבוה"
+    },
+    {
+      "id": "skew",
+      "label": "מקבילית נטויה"
+    },
+    {
+      "id": "square",
+      "label": "ריבוע"
+    }
+  ]
+}

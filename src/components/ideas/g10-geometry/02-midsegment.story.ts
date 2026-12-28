@@ -2,6 +2,7 @@
 import { p, rad, type P } from '../../../lib/plot/math';
 import { answer } from '../answer';
 import type { Said } from '../Story';
+import activity from '../../../data/moments/g10-geometry/SquareInside.json' with { type: 'json' };
 
 export type Quad = [P, P, P, P];
 export const START: Quad = [p(-3, 1.5), p(1.5, 3), p(4, -0.5), p(-2, -2.5)];
@@ -26,7 +27,7 @@ export const fromDiagonals = (a: number, b: number, t: number): Quad => {
 };
 export type Inner = 'square' | 'rect' | 'rhombus' | 'par';
 export const inner = (a: number, b: number, t: number): Inner => (a === b ? (t === 90 ? 'square' : 'rhombus') : t === 90 ? 'rect' : 'par');
-export const INNER: [Inner, string, string][] = [['par', 'שונים, לא מאונכים', 'מקבילית'], ['rect', 'שונים, מאונכים', 'מלבן'], ['rhombus', 'שווים, לא מאונכים', 'מעוין'], ['square', 'שווים ומאונכים', 'ריבוע']];
+export const INNER: [Inner, string, string][] = activity.cases.map(({ id, text, summary }) => [id as Inner, text, summary]);
 export type SquareGuess = 'only' | 'equal' | 'both';
 export const SQUARES = ['only', 'equal', 'both'] as const;
 export const squareReply = (g: SquareGuess | '', reached: boolean): Said => answer(g, reached, {

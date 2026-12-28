@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "complex/NearFar",
+  "title": "הנקודה הקרובה ביותר לראשית",
+  "instructions": "$|z-(3+4i)|=2$. גררו את $z$ על המעגל.",
+  "question": "מהו $|z|$ הקטן ביותר?",
+  "options": [
+    {
+      "id": "radius",
+      "label": "$2$"
+    },
+    {
+      "id": "three",
+      "label": "$3$"
+    },
+    {
+      "id": "centre",
+      "label": "$5$"
+    }
+  ]
+}

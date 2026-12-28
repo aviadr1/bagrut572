@@ -5,6 +5,10 @@ import { Btn, Controls, Row, Sim, Slider } from '../../../lib/plot/ui';
 import { fmt, geoTerm, p, toP } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { area, areaReply, Q, R, type AreaGuess } from './01-spirals.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex-sequences/TriangleChain.json';
+
+const wording = bindMoment(wordingData, 'complex-sequences/TriangleChain', ['r', 'r2', 'same'], 0);
 
 const O = p(0, 0); const Z1 = { r: R, deg: 0 }; const pts = Array.from({ length: 9 }, (_, i) => toP(geoTerm(Z1, Q, i + 1)));
 /** Moment 3: one multiplication by q lays each triangle on the next one. */
@@ -13,9 +17,9 @@ export default function TriangleChain() {
   const go = (v: number) => { setT(v); if (v >= 100) setDone(true); }; const { play, stop } = usePlay(go); const s = t / 100; const k = Q.r ** s;
   const moved = [O, toP({ r: R * k, deg: Q.deg * s }), toP({ r: R * Q.r * k, deg: Q.deg * (1 + s) })];
   return (
-    <Sim name="TriangleChain" title="משולשים בין איברים עוקבים" ask={String.raw`כל איבר מחובר לראשית ולאיבר הבא. בכל צעד מסתובבים $40^\circ$ ומתכווצים פי $0.8$.`}
+    <Sim name="TriangleChain" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="השטח של המשולש השני הוא איזה חלק מהשטח של הראשון?" value={guess} onChange={setGuess} options={[['r', '$0.8$'], ['r2', '$0.64$'], ['same', 'אותו שטח']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-7, 11.5]} y={[-4.2, 8.6]} aspect={12.8 / 18.5} xName="Re" yName="Im" label="שרשרת משולשים שהולכים וקטנים סביב הראשית">
           {pts.slice(0, 8).map((q, i) => <Poly key={i} close pts={[O, q, pts[i + 1]!]} stroke={C.a} width={1.5} fill={C.a} fillOpacity={i === 1 ? 0.3 : 0.08} />)}
           <Poly close pts={moved} stroke={C.b} width={3} fill={C.b} fillOpacity={0.3} />

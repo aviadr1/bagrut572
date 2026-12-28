@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "complex-sequences/LastMinusPrevious",
+  "title": "האחרון פחות זה שלפניו",
+  "instructions": "כל מספר חדש הוא האחרון פחות זה שלפניו: אחרי $3,8$ בא $8-3=5$.",
+  "question": "מה יקרה אם נמשיך את הרשימה?",
+  "options": [
+    {
+      "id": "grow",
+      "label": "המספרים יגדלו"
+    },
+    {
+      "id": "zero",
+      "label": "יתקרבו ל־$0$"
+    },
+    {
+      "id": "loop",
+      "label": "יחזרו על עצמם"
+    }
+  ]
+}

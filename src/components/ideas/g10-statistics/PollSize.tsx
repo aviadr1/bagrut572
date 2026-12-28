@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { fmt, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { LOTTERY, PHONES, pollReply, SIZES, VOTE, type PollGuess } from './01-data.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-statistics/PollSize.json';
+
+const wording = bindMoment(wordingData, 'g10-statistics/PollSize', ['exact', 'near', 'wrong'], 3);
 
 /** A bigger sample from the wrong list settles on the wrong number. */
 export default function PollSize() {
@@ -11,9 +15,9 @@ export default function PollSize() {
   const go = (v: number) => { for (let k = Math.min(i, v); k <= Math.max(i, v); k++) if (!seen.includes(k)) see(k); setI(v); };
   const line = (v: number[]) => v.slice(0, i + 1).map((y, x) => p(x, y));
   return (
-    <Sim name="PollSize" title="מדגם גדול מרשימה חלקית מול מדגם בהגרלה" ask="שני סקרים על אותה הצבעה: אחד שואל אנשים מרשימה של עשירים, ואחד בוחר אנשים בהגרלה."
+    <Sim name="PollSize" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="העיתון שאל רק בעלי מכונית וטלפון, אבל קיבל מיליוני תשובות. מה יצא?" options={[['exact', 'תוצאה מדויקת'], ['near', 'טעות קטנה'], ['wrong', 'מנצח לא נכון']]} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
         <Plot x={[-0.75, 4.45]} y={[13, 92]} aspect={0.62} axes={false} grid={false} label={`אחרי ${SIZES[i]} נשאלים: בהגרלה ${fmt(LOTTERY[i], 1)} אחוז, מהרשימה ${fmt(PHONES[i], 1)} אחוז`}>
           <Seg a={p(-0.2, 25)} b={p(4.35, 25)} stroke={C.axis} width={1.5} />
           <Seg a={p(-0.2, 50)} b={p(4.35, 50)} stroke={C.muted} width={1.25} dash="5 5" />
@@ -27,7 +31,7 @@ export default function PollSize() {
       <Controls><Slider label="מספר הנשאלים" value={i} min={0} max={4} show={String(SIZES[i])} onChange={go} /></Controls>
       <Live items={[{ text: `הגרלה $${fmt(LOTTERY[i], 1)}\\%$`, tone: C.a }, { text: `רשימה $${fmt(PHONES[i], 1)}\\%$`, tone: C.b, strong: true }, ...(i === 4 ? [{ text: `בבחירות $${VOTE}\\%$` }] : [])]} />
       <Reply {...pollReply(guess, seen.includes(4))} />
-      <Found caption="אחוז התומכים לפי גודל המדגם" head={['נשאלים', 'הגרלה', 'רשימה']} rows={SIZES.map((n, k) => ({ key: String(n), cells: [`$${n}$`, `$${fmt(LOTTERY[k], 1)}\\%$`, `$${fmt(PHONES[k], 1)}\\%$`], seen: seen.includes(k), now: k === i }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={SIZES.map((n, k) => ({ key: String(n), cells: [`$${n}$`, `$${fmt(LOTTERY[k], 1)}\\%$`, `$${fmt(PHONES[k], 1)}\\%$`], seen: seen.includes(k), now: k === i }))} />
     </Sim>
   );
 }

@@ -6,6 +6,10 @@ import { fmt, lerp, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { join, passed } from '../sequences/talk';
 import { far, farReply, STOPS, walk, type FarGuess } from './02-sums.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/complex-sequences/TurningWalk.json';
+
+const wording = bindMoment(wordingData, 'complex-sequences/TurningWalk', ['36', '11', '0'], 2);
 
 const O = p(0, 0);
 /** Moment 1: 36 equal steps, each turned 10 degrees from the last. */
@@ -13,9 +17,9 @@ export default function TurningWalk() {
   const [guess, setGuess] = useState<FarGuess | ''>(''); const [n, setN] = useState(3); const [seen, setSeen] = useState<number[]>([]); const pts = walk(10, n); const end = pts[n]!; const d = far(n);
   const go = (v: number) => { setN(v); setSeen((s) => join(s, passed(STOPS, 1, v))); }; const { play, stop } = usePlay((v) => go(Math.round(v)));
   return (
-    <Sim name="TurningWalk" title="הליכה שפונה קצת בכל צעד" ask={String.raw`כל צעד באורך $1$, ובכל צעד פונים עוד $10^\circ$ שמאלה.`}
+    <Sim name="TurningWalk" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="כמה רחוק מההתחלה נהיה אחרי $36$ צעדים?" value={guess} onChange={setGuess} options={[['36', '$36$'], ['11', 'בערך $11$'], ['0', '$0$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-7.5, 8.5]} y={[-1.8, 12.8]} aspect={14.6 / 16} xName="" yName="" label={`${n} צעדים, מרחק ${fmt(d, 1)} מההתחלה`}>
           {d > 0.01 && <Seg a={O} b={end} stroke={C.b} width={2.5} dash="6 5" />}
           {pts.slice(1).map((q, i) => <Arrow key={i} a={pts[i]!} b={q} stroke={i % 2 ? C.d : C.a} width={2.5} head={8} />)}
@@ -28,7 +32,7 @@ export default function TurningWalk() {
       </Controls>
       <Live items={[{ text: `סך הפניות $${10 * n}^\\circ$`, tone: C.a }, { text: `המרחק $${fmt(d, 1)}$`, tone: C.b, strong: true }]} />
       <Reply {...farReply(guess, seen.includes(36))} />
-      <Found caption="המרחק מההתחלה" head={['צעדים', 'המרחק']} rows={STOPS.map((k) => ({ key: String(k), seen: seen.includes(k), now: k === n, cells: [`$${k}$`, `$${fmt(far(k), 1)}$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={STOPS.map((k) => ({ key: String(k), seen: seen.includes(k), now: k === n, cells: [`$${k}$`, `$${fmt(far(k), 1)}$`] }))} />
     </Sim>
   );
 }

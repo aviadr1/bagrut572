@@ -5,6 +5,10 @@ import { clamp, dist, fmt, p, type P } from '../../../lib/plot/math';
 import { Cells } from '../../sims/g10-lines/grid';
 import { Guess, Live, Reply, useSeen } from '../Story';
 import { balanceReply, centre, FIRST, middle, type BalanceGuess } from './04-shapes.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-lines/BalancePoint.json';
+
+const wording = bindMoment(wordingData, 'g10-lines/BalancePoint', ['half', 'double', 'varies'], 0);
 
 const NAMES = ['A', 'B', 'C'];
 /** Moment 1: the balance point of a cardboard triangle divides every median 2:1. */
@@ -14,9 +18,9 @@ export default function BalancePoint() {
   /** The corners never fall on one line. */
   const put = (i: number) => (q: P) => { const n = p(clamp(Math.round(q.x), -6, 6), clamp(Math.round(q.y), -5, 5)); const w = v.map((o, j) => (j === i ? n : o)) as [P, P, P]; const s = (w[1].x - w[0].x) * (w[2].y - w[0].y) - (w[2].x - w[0].x) * (w[1].y - w[0].y); if (Math.abs(s) < 8) return; if (n.x !== v[i]!.x || n.y !== v[i]!.y) { setV(w); saw(i); } };
   return (
-    <Sim name="BalancePoint" title="נקודת האיזון של משולש" ask="$G$ היא הנקודה שבה משולש מקרטון מתאזן. גררו את הקודקודים."
+    <Sim name="BalancePoint" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="פי כמה רחוקה $G$ מהקודקוד $C$ מאשר מאמצע הצלע שמולו?" value={guess} onChange={setGuess} options={[['half', 'אותו מרחק'], ['double', 'פי $2$'], ['varies', 'תלוי במשולש']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-6.9, 6.9]} y={[-5.9, 5.9]} aspect={0.855} axes={false} grid={false} label="משולש ונקודת האיזון שלו">
           <Cells x={[-6.9, 6.9]} y={[-5.9, 5.9]} />
           <Poly pts={v} close stroke={C.a} width={3} fill={C.a} fillOpacity={0.14} />

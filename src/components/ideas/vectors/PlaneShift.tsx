@@ -6,6 +6,10 @@ import { corner3, Scene, useView } from '../../../lib/plot/Scene';
 import { Found, Guess, Live, Reply } from '../Story';
 import { useStops } from './moment';
 import { depth, NORMAL, shiftReply, SHIFTS, type ShiftGuess } from './03-lines-and-planes.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/vectors/PlaneShift.json';
+
+const wording = bindMoment(wordingData, 'vectors/PlaneShift', ['tilt', 'move', 'both'], 3);
 
 const N = v3.mul(NORMAL, 1 / v3.len(NORMAL)); const E1 = v3.mul([-1, 2, 0], 1 / Math.sqrt(5)); const E2 = v3.cross(N, E1); const foot = (k: number): V3 => v3.mul(N, k / 3);
 const patch = (k: number) => ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([i, j]) => v3.add(foot(k), v3.add(v3.mul(E1, i * 2), v3.mul(E2, j * 2))));
@@ -13,9 +17,9 @@ const patch = (k: number) => ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map
 export default function PlaneShift() {
   const [guess, setGuess] = useState<ShiftGuess | ''>(''); const { v: k, move, seen, has } = useStops(4, SHIFTS); const [view, setView] = useView(-62, 14); const o: V3 = [0, 0, 0]; const c = foot(k);
   return (
-    <Sim name="PlaneShift" title="משפחה של מישורים" ask={`המישור $2x+y+2z=${k}$ והחץ $(2,1,2)$.`}
+    <Sim name="PlaneShift" title={wording.title} ask={wording.instructions.replace('{{value}}', () => String(k))}
       stage={<>
-        <Guess ask="נגדיל את המספר בצד ימין מ־$4$ ל־$8$. מה יקרה למישור?" value={guess} onChange={setGuess} options={[['tilt', 'ייטה'], ['move', 'יזוז בלי לנטות'], ['both', 'גם וגם']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Scene half={4.2} view={view} setView={setView} centre={[0.7, 0.4, 1]} label={`המישור 2x+y+2z=${k}, במרחק ${fmt(depth(k))} מהראשית`} aspect={0.85}>{(pr) => <>
           {(['x', 'y', 'z'] as const).map((l, i) => { const e: V3 = [0, 0, 0]; e[i] = 3.4; return <g key={l}><Arrow a={pr(o)} b={pr(e)} stroke={C.axis} width={1.5} head={7} /><Label at={pr(e)} text={l} dx={6} dy={-4} fill={C.muted} /></g>; })}
           {k !== 4 && <Poly pts={patch(4).map(pr)} close stroke={C.muted} width={1.5} dash="6 5" />}
@@ -26,7 +30,7 @@ export default function PlaneShift() {
       <Controls><Slider label="המספר בצד ימין" value={k} min={-2} max={8} step={1} show={String(k)} onChange={move} /></Controls>
       <Live items={[{ text: 'מאונך למישור: $(2,1,2)$', tone: C.c, strong: true }, { text: `מרחק מהראשית $${fmt(depth(k))}$`, tone: C.b }]} />
       <Reply {...shiftReply(guess, has(8))} />
-      <Found caption="המרחק מהראשית לפי המספר בצד ימין" head={['צד ימין', 'מרחק מהראשית', 'מאונך']} rows={SHIFTS.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === k, cells: [`$${s}$`, `$${fmt(depth(s))}$`, '$(2,1,2)$'] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={SHIFTS.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === k, cells: [`$${s}$`, `$${fmt(depth(s))}$`, '$(2,1,2)$'] }))} />
     </Sim>
   );
 }

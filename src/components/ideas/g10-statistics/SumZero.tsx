@@ -4,6 +4,10 @@ import { Btn, Controls, Row, Sim } from '../../../lib/plot/ui';
 import { clamp, fmt, p, snap } from '../../../lib/plot/math';
 import { Guess, Live, Reply, useSeen } from '../Story';
 import { above, below, mean, MOVES, START, zeroReply, type ZeroGuess } from './04-spread.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-statistics/SumZero.json';
+
+const wording = bindMoment(wordingData, 'g10-statistics/SumZero', ['most', 'far', 'never'], 0);
 
 /** Every point has a line of its own, joined to the mean. Left and right always have the same total length. */
 export default function SumZero() {
@@ -11,9 +15,9 @@ export default function SumZero() {
   const put = (i: number, x: number) => { const n = v.map((q, k) => (k === i ? snap(clamp(x, 0, 10), 1) : q)); setV(n); see(n.join()); };
   const m = mean(v), up = above(v), down = below(v);
   return (
-    <Sim name="SumZero" title="סכום המרחקים משני צידי הממוצע" ask="כל נקודה מחוברת בקו לממוצע. קו ימינה הוא סטייה חיובית, קו שמאלה שלילית."
+    <Sim name="SumZero" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="אפשר לסדר את הנקודות כך שסכום הסטיות **לא** יהיה $0$?" options={[['most', 'כן, אם רובן מימין'], ['far', 'כן, אם אחת רחוקה מאוד'], ['never', 'לא, אף פעם']]} value={guess} onChange={setGuess} />
+        <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
         <Plot x={[-0.8, 10.8]} y={[-1.2, 5.8]} aspect={0.62} axes={false} grid={false} label={`נקודות ${v.join(', ')}. ממוצע ${fmt(m)}. מימין לממוצע ${fmt(up)}, משמאל ${fmt(down)}`}>
           <Seg a={p(-0.5, 0)} b={p(10.5, 0)} stroke={C.axis} width={1.5} />
           {[0, 2, 4, 6, 8, 10].map((t) => <Label key={t} at={p(t, -0.9)} text={String(t)} anchor="middle" dx={0} dy={0} fill={C.muted} size={15} />)}

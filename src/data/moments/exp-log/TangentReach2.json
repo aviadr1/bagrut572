@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "exp-log/TangentReach2",
+  "title": "המשיק ל־e בחזקת 2x והציר",
+  "instructions": "אותו ציור, עבור $e^{2x}$.",
+  "question": "מה יהיה המרחק הזה עכשיו?",
+  "options": [
+    {
+      "id": "half",
+      "label": "$\\frac12$"
+    },
+    {
+      "id": "one",
+      "label": "$1$"
+    },
+    {
+      "id": "two",
+      "label": "$2$"
+    },
+    {
+      "id": "show",
+      "label": "הראו לי"
+    }
+  ]
+}

@@ -4,6 +4,10 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { fmt, p, snap } from '../../../lib/plot/math';
 import { Guess, Live, Reply } from '../Story';
 import { second, third, wheelReply, type WheelGuess } from './02-rules.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-derivative/WheelChain.json';
+
+const wording = bindMoment(wordingData, 'g10-derivative/WheelChain', ['three', 'five', 'six'], 0);
 
 /** Radii: the first wheel drives a small one (ratio 2); on the same axle sits a large wheel that drives a small one (ratio 3). */
 const A = { x: 0, r: 1.5 }, B = { x: 5, r: 0.75 }, D = { x: 5, r: 1.8 }, E = { x: 10, r: 0.6 };
@@ -12,9 +16,9 @@ const Belt = ({ from: a, to: b, color }: { from: typeof A; to: typeof A; color: 
 export default function WheelChain() {
   const [guess, setGuess] = useState<WheelGuess | ''>(''); const [t, setT] = useState(0); const [full, setFull] = useState(false);
   return (
-    <Sim name="WheelChain" title="שלושה גלגלים" ask="סובבו את הגלגל הראשון, וספרו סיבובים."
+    <Sim name="WheelChain" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="על כל סיבוב של הראשון האמצעי מסתובב $2$ פעמים. על כל סיבוב של האמצעי השלישי מסתובב $3$ פעמים. כמה סיבובים יעשה השלישי על סיבוב אחד של הראשון?" value={guess} onChange={setGuess} options={[['three', '$3$'], ['five', '$5$'], ['six', '$6$']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-2, 11.2]} y={[-2.9, 2.3]} aspect={0.42} axes={false} grid={false} label={`שלושה גלגלים מחוברים ברצועות. הראשון הסתובב ${fmt(t)}, האמצעי ${fmt(second(t))}, השלישי ${fmt(third(t))}`}>
           <Belt from={A} to={B} color={C.a} /><Belt from={D} to={E} color={C.b} />
           <Ring at={p(A.x, 0)} r={A.r} stroke={C.a} width={2.25} /><Ring at={p(D.x, 0)} r={D.r} stroke={C.b} width={2.25} /><Ring at={p(B.x, 0)} r={B.r} stroke={C.a} width={1.75} /><Ring at={p(E.x, 0)} r={E.r} stroke={C.b} width={2.25} />

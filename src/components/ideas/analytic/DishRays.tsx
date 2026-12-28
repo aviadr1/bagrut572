@@ -5,6 +5,10 @@ import { usePlay } from '../../../lib/plot/hooks';
 import { fmt, p, snap } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { after, before, curve, F, rayAt, RAYS, rayReply, TOTAL, type RayGuess } from './02-parabola.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/analytic/DishRays.json';
+
+const wording = bindMoment(wordingData, 'analytic/DishRays', ['inner', 'outer', 'both'], 4);
 
 const TONE = [C.b, C.c, C.d];
 /** Moment 3: parallel rays leave together, bounce off the dish and meet at F at the same moment. */
@@ -12,9 +16,9 @@ export default function DishRays() {
   const [guess, setGuess] = useState<RayGuess>(''); const [t, setT] = useState(0); const [arrived, setArrived] = useState(false); const { play, stop } = usePlay((v) => set(v));
   const set = (v: number) => { setT(v); if (v >= TOTAL - 1e-9) setArrived(true); };
   return (
-    <Sim name="DishRays" title="קרניים מקבילות פוגעות בצלחת" ask="שש קרניים יוצאות יחד, באותה מהירות, ומוחזרות מהצלחת אל $F$."
+    <Sim name="DishRays" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="מי תגיע ל־$F$ ראשונה: הקרן הקרובה לציר או הקרן הרחוקה ממנו?" value={guess} onChange={setGuess} options={[['inner', 'הקרובה'], ['outer', 'הרחוקה'], ['both', 'יגיעו יחד']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-0.7, 6.9]} y={[-4.5, 4.5]} aspect={1.1} axes={false} grid={false} label={`קרניים אחרי דרך באורך ${fmt(t)}`}>
           <Seg a={p(-2, 0)} b={p(8, 0)} stroke={C.muted} width={1.25} dash="6 6" />
           <Poly pts={Array.from({ length: 85 }, (_, i) => curve(-4.2 + i * 0.1))} stroke={C.a} width={4} />
@@ -27,7 +31,7 @@ export default function DishRays() {
       </Controls>
       <Live items={RAYS.map((y, i) => ({ text: `גובה $${y}$: ${t < before(y) - 1e-9 ? 'לפני הצלחת' : t < TOTAL - 1e-9 ? 'אחרי הצלחת' : 'הגיעה'}`, tone: TONE[i] }))} />
       <Reply {...rayReply(guess, arrived)} />
-      <Found caption="אורך הדרך של כל קרן" head={['גובה הקרן', 'עד הצלחת', 'משם ל־$F$', 'ביחד']} rows={RAYS.map((y) => ({ key: String(y), seen: arrived, cells: [`$${y}$`, `$${fmt(before(y))}$`, `$${fmt(after(y))}$`, `$${fmt(before(y) + after(y))}$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={RAYS.map((y) => ({ key: String(y), seen: arrived, cells: [`$${y}$`, `$${fmt(before(y))}$`, `$${fmt(after(y))}$`, `$${fmt(before(y) + after(y))}$`] }))} />
     </Sim>
   );
 }

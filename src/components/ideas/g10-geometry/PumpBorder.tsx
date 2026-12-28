@@ -5,6 +5,10 @@ import { dist, fmt, near, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply, useSeen } from '../Story';
 import { Line } from './draw';
 import { A, B, border, gap, lineReply, STREETS, type LineGuess } from './05-bisectors.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-geometry/PumpBorder.json';
+
+const wording = bindMoment(wordingData, 'g10-geometry/PumpBorder', ['mid', 'line', 'curve'], 2);
 
 const NAMES = ['הדרומי', 'השני', 'השלישי', 'הרביעי', 'הצפוני'];
 /** Moment 1: a house moves along a street; the places that are equally far from both pumps stay marked. */
@@ -14,9 +18,9 @@ export default function PumpBorder() {
   const go = (nx: number, nk: number) => { setX(nx); setK(nk); if (near(gap(p(nx, STREETS[nk]!)), 0)) see(STREETS[nk]!); };
   const say = tie ? 'המרחקים שווים: זה הגבול' : gap(q) < 0 ? 'הבית קרוב יותר למשאבה A' : 'הבית קרוב יותר למשאבה B';
   return (
-    <Sim name="PumpBorder" title="הגבול בין שתי משאבות" ask="הבית זז לאורך רחוב אחד. עברו בין הרחובות."
+    <Sim name="PumpBorder" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="נסמן את כל המקומות שרחוקים באותה מידה משתי המשאבות. מה תתקבל?" value={g} onChange={setG} options={[['mid', 'נקודה אחת, באמצע'], ['line', 'ישר'], ['curve', 'קו עקום']]} />
+        <Guess ask={wording.question} value={g} onChange={setG} options={wording.options} />
         <Plot x={[-0.8, 12.8]} y={[-1.2, 9.2]} aspect={0.765} axes={false} grid={false} label={`שתי משאבות וחמישה רחובות. ${say}`}>
           {STREETS.map((s, i) => <Seg key={s} a={p(-0.5, s)} b={p(12.5, s)} stroke={i === k ? C.fg : C.muted} width={i === k ? 3 : 1.5} opacity={i === k ? 0.6 : 0.4} />)}
           {done && <Line a={p(border(-1), -1)} b={p(border(9), 9)} color={C.c} dash="7 5" />}
@@ -31,7 +35,7 @@ export default function PumpBorder() {
       </Controls>
       <Live items={[{ text: `אל $A$: $${fmt(dist(q, A), 2)}$`, tone: C.a }, { text: `אל $B$: $${fmt(dist(q, B), 2)}$`, tone: C.b }, { text: say, strong: true, tone: tie ? C.c : undefined }]} />
       <Reply {...lineReply(g, done)} />
-      <Found caption="נקודות הגבול שמצאתם" head={['הרחוב', 'מקום הגבול']} rows={STREETS.map((s, i) => ({ key: String(s), cells: [NAMES[i]!, `$${fmt(border(s), 1)}$`], seen: seen.includes(s), now: i === k }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={STREETS.map((s, i) => ({ key: String(s), cells: [NAMES[i]!, `$${fmt(border(s), 1)}$`], seen: seen.includes(s), now: i === k }))} />
     </Sim>
   );
 }

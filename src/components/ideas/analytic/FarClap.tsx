@@ -5,6 +5,10 @@ import { useGlide } from '../../../lib/plot/hooks';
 import { fmt, p, rad, scale } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { A, B, bearing, DIFF, FAR, farPlace, farReply, LIMIT, toA, toB, type FarGuess } from './04-hyperbola.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/analytic/FarClap.json';
+
+const wording = bindMoment(wordingData, 'analytic/FarClap', ['up', 'stop', 'back'], 2);
 
 /** Moment 2: walk far along the branch. The direction settles, and that is the asymptote. */
 export default function FarClap() {
@@ -12,9 +16,9 @@ export default function FarClap() {
   const q = farPlace(r); const s = Math.max(60, r); const end = p(Math.cos(rad(LIMIT)), Math.sin(rad(LIMIT))); const go = (j: number) => { setI(j); setSeen((l) => (l.includes(j) ? l : [...l, j])); };
   const pts = Array.from({ length: 90 }, (_, k) => farPlace(DIFF / 2 + (1.4 * s - DIFF / 2) * (k / 89) ** 2));
   return (
-    <Sim name="FarClap" title="הכיוון אל מוחא כף רחוק" ask="מוחא הכף מתרחק לאורך הקו. ההפרש נשאר $34$, והציור מתרחק יחד איתו."
+    <Sim name="FarClap" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask={'ב־$50$ מטר מהאמצע רואים אותו בזווית $62.2^\\circ$. מה יקרה לזווית כשיתרחק מאוד?'} value={guess} onChange={setGuess} options={[['up', 'תתקרב ל־$90^\\circ$'], ['stop', 'תיעצר לפני כן'], ['back', 'תקטן בחזרה']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-s * 0.95, s * 1.05]} y={[-s * 0.25, s * 1.2]} aspect={0.725} axes={false} grid={false} label={`מוחא הכף במרחק ${fmt(FAR[i]!)} מטר, בזווית ${fmt(bearing(FAR[i]!), 1)} מעלות`}>
           <Seg a={p(-2 * s, 0)} b={p(2 * s, 0)} stroke={C.muted} width={1.25} />
           {reply.done && <Seg a={p(0, 0)} b={scale(end, 2 * s)} stroke={C.fg} width={2} dash="7 6" />}
@@ -27,7 +31,7 @@ export default function FarClap() {
       <Controls><Row label="מטרים מהאמצע">{FAR.map((f, j) => <Btn key={f} on={j === i} onClick={() => go(j)}>{`$${f}$`}</Btn>)}</Row></Controls>
       <Live items={[{ text: `ההפרש $${fmt(toA(farPlace(FAR[i]!)) - toB(farPlace(FAR[i]!)))}$`, tone: C.d }, { text: `הזווית $${fmt(bearing(FAR[i]!), 1)}^\\circ$`, tone: C.c, strong: true }]} />
       <Reply {...reply} />
-      <Found caption="הזווית לפי המרחק" head={['מטרים מהאמצע', 'הזווית']} rows={FAR.map((f, j) => ({ key: String(f), seen: seen.includes(j), now: j === i, cells: [`$${f}$`, `$${fmt(bearing(f), 2)}^\\circ$`] }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={FAR.map((f, j) => ({ key: String(f), seen: seen.includes(j), now: j === i, cells: [`$${f}$`, `$${fmt(bearing(f), 2)}^\\circ$`] }))} />
     </Sim>
   );
 }

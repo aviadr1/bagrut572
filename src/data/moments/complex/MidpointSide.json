@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "complex/MidpointSide",
+  "title": "צלע אחת של המקבילית",
+  "instructions": "הפעם גוררים רק את $b$.",
+  "question": "מה יקרה לחץ העבה כשנגרור את $b$?",
+  "options": [
+    {
+      "id": "long",
+      "label": "יתארך או יתקצר"
+    },
+    {
+      "id": "turn",
+      "label": "יסתובב"
+    },
+    {
+      "id": "same",
+      "label": "לא ישתנה"
+    }
+  ]
+}

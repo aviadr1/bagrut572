@@ -4,15 +4,19 @@ import { Controls, Sim, Slider } from '../../../lib/plot/ui';
 import { clamp, p } from '../../../lib/plot/math';
 import { Found, Guess, Live, Reply } from '../Story';
 import { added, fallen, stepReply, TICKS, type StepGuess } from './02-linear-and-quadratic.story';
+import { bindMoment } from '../../../data/moments/read';
+import wordingData from '../../../data/moments/g10-functions/FallSteps.json';
+
+const wording = bindMoment(wordingData, 'g10-functions/FallSteps', ['one', 'two', 'three'], 3);
 
 /** Moment 1: a falling ball adds 1, 3, 5, 7, 9. */
 export default function FallSteps() {
   const [guess, setGuess] = useState<StepGuess | ''>(''); const [t, setT] = useState(1); const [far, setFar] = useState(1);
   const go = (v: number) => { const n = clamp(Math.round(v), 0, 5); setT(n); setFar(Math.max(far, n)); }; const reply = stepReply(guess, far >= 3);
   return (
-    <Sim name="FallSteps" title="כמה נופל כדור בכל פעימה" ask="הכדור נופל ממנוחה. בפעימה הראשונה הוא נפל יחידה אחת."
+    <Sim name="FallSteps" title={wording.title} ask={wording.instructions}
       stage={<>
-        <Guess ask="כל הפעימות באותו אורך. כמה יחידות ייפול הכדור בפעימה השנייה?" value={guess} onChange={setGuess} options={[['one', 'יחידה אחת'], ['two', 'שתי יחידות'], ['three', 'שלוש יחידות']]} />
+        <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
         <Plot x={[-1.6, 6]} y={[-26.5, 2.5]} aspect={1} axes={false} grid={false} label={`אחרי ${t} פעימות הכדור נפל ${fallen(t)} יחידות`}>
           <Seg a={p(-0.6, 0)} b={p(5.6, 0)} stroke={C.fg} width={2} />
           {TICKS.filter((k) => k <= far).map((k) => <Seg key={k} a={p(-0.6, -fallen(k - 1))} b={p(-0.6, -fallen(k))} stroke={k % 2 ? C.b : C.c} width={k === t ? 9 : 5} />)}
@@ -25,7 +29,7 @@ export default function FallSteps() {
       <Controls><Slider label="הפעימה" value={t} min={0} max={5} step={1} show={String(t)} onChange={go} /></Controls>
       <Live items={[{ text: t ? `בפעימה הזאת: $${added(t)}$` : 'עוד לא נפל' }, { text: `מההתחלה: $${fallen(t)}$`, tone: C.d, strong: true }]} />
       <Reply {...reply} />
-      <Found caption="הנפילה בכל פעימה" head={['פעימה', 'נוסף', 'סך הכול']} rows={TICKS.map((k) => ({ key: String(k), cells: [`$${k}$`, `$${added(k)}$`, `$${fallen(k)}$`], seen: k <= far, now: k === t }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={TICKS.map((k) => ({ key: String(k), cells: [`$${k}$`, `$${added(k)}$`, `$${fallen(k)}$`], seen: k <= far, now: k === t }))} />
     </Sim>
   );
 }
