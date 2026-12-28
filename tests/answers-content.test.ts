@@ -1,12 +1,10 @@
 import katex from 'katex';
 import { describe, expect, it } from 'vitest';
 import { ALL_LESSONS } from '../src/data/curriculum';
-import complex from '../src/data/exercises/complex';
-import complexSequences from '../src/data/exercises/complex-sequences';
-import sequences from '../src/data/exercises/sequences';
+import { EXERCISES } from '../src/data/exercises';
 import { checkAnswer } from '../src/lib/answers';
 
-const all = [...sequences, ...complex, ...complexSequences];
+const all = EXERCISES.filter(e => ['complex', 'complex-sequences', 'sequences'].includes(e.topic) && !/-d\d+$/.test(e.id));
 
 /** Throws on bad LaTeX, on Hebrew or ** left in the wrong place, and on an odd number of $. */
 function checkText(text: string) {

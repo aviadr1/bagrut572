@@ -1,7 +1,14 @@
-/** Exercises in the browser: one topic at a time. Pages that are built from exercises import ./index instead; importing it in a script would send all of them to every student. */
+/** Exercises in the browser are loaded a single topic at a time. */
 import type { TopicId } from '../curriculum';
 import type { Exercise } from '../types';
-const FILES = import.meta.glob<{ default: Exercise[] }>(['./*.ts', '!./index.ts', '!./load.ts', './drills/*.ts', '!./drills/kit.ts', '../topics/*/exercises.ts']);
-/** Every exercise of a topic, in the order of ./index. */
-export const loadTopic = async (topic: TopicId): Promise<Exercise[]> =>
-  (await Promise.all([`./${topic}.ts`, `./drills/${topic}.ts`, `../topics/${topic}/exercises.ts`].flatMap((p) => (FILES[p] ? [FILES[p]()] : [])))).flatMap((f) => f.default);
+import { decodeExercise, isDrill, type StoredExercise } from './wire.ts';
+
+const files = import.meta.glob<StoredExercise[]>('./banks/*.json', { import: 'default' });
+
+export async function loadTopic(topic: TopicId): Promise<Exercise[]> {
+  const bank = files['./banks/' + topic + '.json'];
+  if (!bank) return [];
+  const records = (await bank()).map(decodeExercise);
+  // A regular exercise appended by the CMS still comes before the fixed drills.
+  return [...records.filter(e => !isDrill(e)), ...records.filter(isDrill)];
+}

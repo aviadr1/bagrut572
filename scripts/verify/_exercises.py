@@ -1,19 +1,16 @@
-"""Shared by the vectors / space / analytic checks: loads exercises from TypeScript and compares them with computed answers.
+"""Shared by the vectors / space / analytic checks: loads exercises from CMS records and compares them with computed answers.
 
 Loading uses node, not Bun (Bun mangles Hebrew inside String.raw).
 """
-import json, pathlib, re, subprocess, sys
+import re, sys
+from _bank import bank
 import sympy as sp
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.stdout.reconfigure(encoding="utf-8")
 
 
 def load(topic):
-    path = f"topics/{topic}/exercises.ts" if (ROOT / f"src/data/topics/{topic}/exercises.ts").exists() else f"exercises/{topic}.ts"
-    code = f"import('./src/data/{path}').then(m=>process.stdout.write(JSON.stringify(m.default)))"
-    out = subprocess.run(["node", "--input-type=module", "-e", code], cwd=ROOT, capture_output=True, check=True)
-    return {e["id"]: e for e in json.loads(out.stdout.decode("utf-8"))}
+    return {e["id"]: e for e in bank(topic)}
 
 
 def latex_value(s):

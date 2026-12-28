@@ -3,7 +3,8 @@ Exercises and lesson numbers, computed from the problem data (not from the answe
 import sys
 import numpy as np
 from sympy import *
-from exam_common import load, check, Open, Choice
+from _bank import bank
+from exam_common import check, Open, Choice
 x, t, a, b = symbols('x t a b', real=True)
 ln = log
 def D(f, n=1): return diff(f, x, n)
@@ -303,7 +304,7 @@ d1 = ln(x**2+1)-ln(ap); av = one(solve(d1.subs(x, 2), ap)); d1 = d1.subs(ap, av)
 turn = lambda m: roots_n(d1+m, 0, -9.003, 9)
 assert [turn(m) for m in (-.5, .5, 1.6, 1.62, 3)] == [2, 2, 2, 0, 0] and sum(u*v < 0 for u, v in zip(gr, gr[1:])) in (1, 2, 3) and all(v < 0 for v, p0 in zip(gr, np.arange(-6.05, 9, .1)) if p0 < 2) and gr[-1] > 0
 P(152, av, one([v for v in solve(x**2+1-av, x) if D(d1).subs(x, v) < 0]), Choice(close(G(2), o) for o in (S0/2, -S0, -S0/2, 0)), Open([S0 < 4*N(ln(av))]), 1+sum(u < 0 < v for u, v in zip(gr, gr[1:])), Choice([True, False, False, False]))
-ok = check(load('src/data/exercises/exp-log.ts'), E1)
+ok = check(bank('exp-log'), E1)
 
 # ---------- key numbers in the lessons ----------
 q = lambda v, w, d=0.006: abs(N(v)-w) <= d

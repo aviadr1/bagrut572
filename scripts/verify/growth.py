@@ -1,7 +1,8 @@
 """uv run --with sympy --with numpy python scripts/verify/growth.py   Values come from simulation or root finding on the problem data."""
 import sys
 from sympy import *
-from exam_common import load, check, Choice
+from _bank import bank
+from exam_common import check, Choice
 t, q, s = symbols('t q s', positive=True)
 Q = Rational
 def when(f, target, guess): return nsolve(f-target, t, guess, prec=30)
@@ -93,7 +94,7 @@ E1['growth-68'] = [diff(100*2**t, t).subs(t, 3)]; f = 7*Q(12, 10)**t; E1['growth
 E1['growth-70'] = [run(run(100, 2, 3), Q(1, 2), 2)]; E1['growth-71'] = [run(run(1000, Q(11, 10), 2), Q(9, 10), 2)]
 E1['growth-72'] = [4+when((80*Q(1, 2)+60)*Q(1, 2)**(t/4), 25, 7)]
 E1['growth-73'] = [[v for v in solve(800*q**4-50*q**8, q) if v.is_real and v > 1][0]]
-ok = check(load('src/data/exercises/growth.ts'), E1)
+ok = check(bank('growth'), E1)
 n = lambda v, w, d=0.006: abs(N(v)-w) <= d
 table = lambda f, vs, d: all(n(f(j), w, d) for j, w in vs)                       # numbers in the reading pages, unit by unit
 avg = lambda f, h: (f(h)-f(0))/h

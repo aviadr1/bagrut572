@@ -1,14 +1,6 @@
 """Shared runner. Each topic script computes every answer from the problem data, then run() compares with the site's data."""
-import json, math, subprocess, sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[2]
-
-
-def load(topic):
-    js = f"import('./src/data/exercises/{topic}.ts').then(m=>process.stdout.write(JSON.stringify(m.default)))"
-    out = subprocess.run(["bun", "-e", js], cwd=ROOT, capture_output=True, check=True)
-    return json.loads(out.stdout.decode("utf8"))
+import math, sys
+from _bank import ROOT, bank as load
 
 
 def run(topic, answers, examples):

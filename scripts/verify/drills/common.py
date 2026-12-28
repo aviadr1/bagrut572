@@ -1,8 +1,8 @@
-"""Shared runner for the short exercises in src/data/exercises/drills.
+"""Shared runner for the short exercises in the CMS banks.
 run('sequences', {'d01': value, ...}): every answer is computed from the problem data.
 A choice item is given as a list with the truth of each option; exactly one must be true and it must be the stored one.
 The LaTeX that the student sees is evaluated too, and compared with the stored value."""
-import json, re, subprocess, sys
+import re, sys
 from pathlib import Path
 
 import sympy as sp
@@ -12,10 +12,11 @@ sys.stdout.reconfigure(encoding="utf8")
 sys.path.insert(0, str(ROOT / "scripts" / "verify"))
 
 
+from _bank import bank
+
+
 def load(topic):
-    js = f"import('./src/data/exercises/drills/{topic}.ts').then(m=>process.stdout.write(JSON.stringify(m.default)))"
-    out = subprocess.run(["node", "--no-warnings", "-e", js], cwd=ROOT, capture_output=True, check=True)
-    return json.loads(out.stdout.decode("utf8"))
+    return bank(topic, drills=True)
 
 
 def latex_value(s):

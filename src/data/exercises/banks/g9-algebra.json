@@ -1,0 +1,2135 @@
+[
+  {
+    "id": "g9-algebra-01",
+    "unit": "g9-algebra/01-short-and-equations/01-expand-and-short",
+    "level": 1,
+    "title": "פתיחת ריבוע של סכום",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פתחו את הביטוי $(x+6)^2$.",
+        "hints": [
+          "השתמשו בנוסחה $(a+b)^2=a^2+2ab+b^2$ עם $a=x$ ו־$b=6$."
+        ],
+        "solution": [
+          "$x^2 + 2\\cdot x\\cdot 6 + 6^2 = x^2+12x+36$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$x^2+36$",
+            "$x^2+6x+36$",
+            "$x^2+12x+36$",
+            "$x^2+12x+12$"
+          ],
+          "correct": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-02",
+    "unit": "g9-algebra/01-short-and-equations/01-expand-and-short",
+    "level": 1,
+    "title": "ריבוע של הפרש עם מקדם",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פתחו את הביטוי $(3x-4)^2$.",
+        "hints": [
+          "זכרו להעלות בריבוע גם את המקדם $3$, ולכפול ב־$2$ באיבר האמצעי."
+        ],
+        "solution": [
+          "$(3x)^2 - 2\\cdot 3x\\cdot 4 + 4^2 = 9x^2 - 24x + 16$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$9x^2-16$",
+            "$9x^2-24x+16$",
+            "$3x^2-24x+16$",
+            "$9x^2-12x+16$"
+          ],
+          "correct": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-03",
+    "unit": "g9-algebra/01-short-and-equations/01-expand-and-short",
+    "level": 2,
+    "title": "חישוב מכפלה בעזרת הפרש ריבועים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "חשבו בלי מחשבון בעזרת כפל מקוצר: $41\\cdot 39$.",
+        "hints": [
+          "כתבו $41=40+1$ ו־$39=40-1$."
+        ],
+        "solution": [
+          "$(40+1)(40-1) = 40^2 - 1^2 = 1600 - 1 = 1599$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "1599",
+          "display": "1599"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-04",
+    "unit": "g9-algebra/01-short-and-equations/01-expand-and-short",
+    "level": 3,
+    "title": "פישוט הפרש של שני ריבועים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "לאחר פתיחה וכינוס איברים, הביטוי $(2x+5)^2 - (2x-5)^2$ שווה ל־$kx$. מהו $k$?",
+        "hints": [
+          "פתחו כל ריבוע בסוגריים, ושימו לב למינוס לפני הסוגריים השניים."
+        ],
+        "solution": [
+          "$(4x^2+20x+25)-(4x^2-20x+25) = 40x$, לכן $k=40$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "40",
+          "display": "40"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-05",
+    "unit": "g9-algebra/01-short-and-equations/01-expand-and-short",
+    "level": 1,
+    "title": "סכום כפול הפרש",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פתחו: $(2x+7)(2x-7)$.",
+        "hints": [
+          "השתמשו ב־$(a+b)(a-b)=a^2-b^2$ עם $a=2x$ ו־$b=7$."
+        ],
+        "solution": [
+          "$(2x)^2 - 7^2 = 4x^2 - 49$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$4x^2-49$",
+            "$2x^2-49$",
+            "$4x^2+49$",
+            "$4x^2-28x-49$"
+          ],
+          "correct": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-06",
+    "unit": "g9-algebra/01-short-and-equations/01-expand-and-short",
+    "level": 2,
+    "title": "חוק הפילוג המורחב",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מהו המקדם של $x$ לאחר פתיחת $(x+4)(2x-3)$?",
+        "hints": [
+          "כפלו כל איבר בכל איבר וכנסו את איברי ה־$x$."
+        ],
+        "solution": [
+          "$(x+4)(2x-3) = 2x^2 - 3x + 8x - 12 = 2x^2 + 5x - 12$, ולכן המקדם של $x$ הוא $5$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "5",
+          "display": "5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-07",
+    "unit": "g9-algebra/01-short-and-equations/01-expand-and-short",
+    "level": 2,
+    "title": "הפרש ריבועים מספרי",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "חשבו בלי מחשבון: $53^2 - 47^2$.",
+        "hints": [
+          "השתמשו ב־$a^2-b^2=(a+b)(a-b)$."
+        ],
+        "solution": [
+          "$(53+47)(53-47) = 100\\cdot 6 = 600$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "600",
+          "display": "600"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-08",
+    "unit": "g9-algebra/01-short-and-equations/02-equations-short",
+    "level": 1,
+    "title": "משוואה עם ריבוע שמתבטל",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פתרו את המשוואה: $(x+3)^2 = x^2 + 27$.",
+        "hints": [
+          "פתחו את $(x+3)^2$ וחסרו $x^2$ משני האגפים."
+        ],
+        "solution": [
+          "$x^2+6x+9 = x^2+27 \\implies 6x = 18 \\implies x = 3$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "3",
+          "display": "3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-09",
+    "unit": "g9-algebra/01-short-and-equations/02-equations-short",
+    "level": 2,
+    "title": "משוואה עם שתי נוסחאות כפל מקוצר",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פתרו: $(x-4)^2 - (x-2)(x+2) = 4$.",
+        "hints": [
+          "פתחו כל נוסחה בסוגריים והפכו סימנים אחרי המינוס."
+        ],
+        "solution": [
+          "$(x^2-8x+16) - (x^2-4) = 4 \\implies -8x + 20 = 4 \\implies -8x = -16 \\implies x = 2$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "2",
+          "display": "2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-10",
+    "unit": "g9-algebra/01-short-and-equations/02-equations-short",
+    "level": 2,
+    "title": "משוואה עם מכנים מספריים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פתרו: $\\dfrac{x+2}{3} - \\dfrac{x-1}{2} = 1$.",
+        "hints": [
+          "כפלו את כל המשוואה במכנה המשותף $6$, כולל אגף ימין."
+        ],
+        "solution": [
+          "$2(x+2) - 3(x-1) = 6 \\implies 2x+4 - 3x+3 = 6 \\implies -x+7 = 6 \\implies x = 1$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "1",
+          "display": "1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-11",
+    "unit": "g9-algebra/01-short-and-equations/02-equations-short",
+    "level": 3,
+    "title": "משוואה משולבת עם מכנים וסוגריים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פתרו: $\\dfrac{(x+1)^2}{2} - \\dfrac{x^2-1}{2} = 5$.",
+        "hints": [
+          "כפלו את שני האגפים ב־$2$ ופתחו את המונים בזהירות."
+        ],
+        "solution": [
+          "$(x^2+2x+1) - (x^2-1) = 10 \\implies 2x + 2 = 10 \\implies 2x = 8 \\implies x = 4$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "4",
+          "display": "4"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-12",
+    "unit": "g9-algebra/01-short-and-equations/02-equations-short",
+    "level": 1,
+    "title": "בידוד נעלם אחרי פתיחת ריבוע",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מהו פתרון המשוואה $(x-5)^2 = x^2 - 15$?",
+        "hints": [
+          "פתחו את אגף שמאל וצמצמו $x^2$."
+        ],
+        "solution": [
+          "$x^2-10x+25 = x^2-15 \\implies -10x = -40 \\implies x = 4$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "4",
+          "display": "4"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-13",
+    "unit": "g9-algebra/01-short-and-equations/02-equations-short",
+    "level": 2,
+    "title": "משוואה עם שברים פשוטים",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פתרו: $\\dfrac{2x-1}{5} = \\dfrac{x+2}{3}$.",
+        "hints": [
+          "כפלו בהצלבה (או במכנה המשותף $15$)."
+        ],
+        "solution": [
+          "$3(2x-1) = 5(x+2) \\implies 6x-3 = 5x+10 \\implies x = 13$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "13",
+          "display": "13"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-14",
+    "unit": "g9-algebra/01-short-and-equations/02-equations-short",
+    "level": 2,
+    "title": "משוואה ללא פתרון",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "כמה פתרונות יש למשוואה $(x+2)^2 - x(x+4) = 9$?",
+        "hints": [
+          "פתחו סוגריים וכנסו איברים דומים."
+        ],
+        "solution": [
+          "$x^2+4x+4 - x^2-4x = 9 \\implies 4 = 9$, פסוק שקר, לכן אין פתרון."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "אין פתרון",
+            "פתרון אחד",
+            "שני פתרונות",
+            "אינסוף פתרונות"
+          ],
+          "correct": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-15",
+    "unit": "g9-algebra/01-short-and-equations/03-quadratic-equations",
+    "level": 1,
+    "title": "משוואה ריבועית חסרה",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מצאו את הפתרון החיובי של המשוואה $3x^2 - 15x = 0$.",
+        "hints": [
+          "הוציאו $3x$ כגורם משותף והשוו כל גורם לאפס."
+        ],
+        "solution": [
+          "$3x(x-5) = 0 \\implies x=0$ או $x=5$. הפתרון החיובי הוא $5$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "5",
+          "display": "5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-16",
+    "unit": "g9-algebra/01-short-and-equations/03-quadratic-equations",
+    "level": 2,
+    "title": "פתרון בנוסחת השורשים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מצאו את הפתרון הגדול יותר של המשוואה $x^2 - 5x - 6 = 0$.",
+        "hints": [
+          "הציבו בנוסחת השורשים עם $a=1, b=-5, c=-6$ (או פרקו לטרינום)."
+        ],
+        "solution": [
+          "$\\Delta = 25 + 24 = 49$, לכן $x_{1,2} = \\frac{5\\pm 7}{2}$, כלומר $6$ ו־$-1$. הגדול הוא $6$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "6",
+          "display": "6"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-17",
+    "unit": "g9-algebra/01-short-and-equations/03-quadratic-equations",
+    "level": 2,
+    "title": "משוואה ריבועית עם מקדם מוביל",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מצאו את הפתרון הגדול של המשוואה $2x^2 - 7x + 3 = 0$.",
+        "hints": [
+          "חשבו $\\Delta = (-7)^2 - 4\\cdot 2\\cdot 3 = 25$."
+        ],
+        "solution": [
+          "$x_{1,2} = \\frac{7\\pm 5}{4}$, כלומר $x_1 = 3$ ו־$x_2 = \\frac{1}{2}$. הגדול הוא $3$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "3",
+          "display": "3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-18",
+    "unit": "g9-algebra/01-short-and-equations/03-quadratic-equations",
+    "level": 3,
+    "title": "קביעת פרמטר לפתרון יחיד",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "למשוואה $x^2 - 8x + k = 0$ יש פתרון יחיד. מהו $k$?",
+        "hints": [
+          "פתרון יחיד מתקבל כאשר $\\Delta = b^2-4ac = 0$."
+        ],
+        "solution": [
+          "$(-8)^2 - 4\\cdot 1\\cdot k = 0 \\implies 64 - 4k = 0 \\implies k = 16$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "16",
+          "display": "16"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-19",
+    "unit": "g9-algebra/01-short-and-equations/03-quadratic-equations",
+    "level": 1,
+    "title": "מכפלה שווה לאפס",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מהם הפתרונות של $(x-3)(2x+4) = 0$?",
+        "hints": [
+          "השוו כל זוג סוגריים בנפרד לאפס."
+        ],
+        "solution": [
+          "$x-3=0 \\implies x=3$, ו־$2x+4=0 \\implies x=-2$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$x=3$ ו־$x=2$",
+            "$x=-3$ ו־$x=-2$",
+            "$x=3$ ו־$x=-2$",
+            "$x=3$ ו־$x=-4$"
+          ],
+          "correct": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-20",
+    "unit": "g9-algebra/01-short-and-equations/03-quadratic-equations",
+    "level": 2,
+    "title": "חישוב הדיסקרימיננטה",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מהו ערך הדיסקרימיננטה $\\Delta$ של המשוואה $3x^2 - 2x - 1 = 0$?",
+        "hints": [
+          "חשבו $b^2 - 4ac$ עם $a=3, b=-2, c=-1$."
+        ],
+        "solution": [
+          "$\\Delta = (-2)^2 - 4\\cdot 3\\cdot(-1) = 4 + 12 = 16$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "16",
+          "display": "16"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-21",
+    "unit": "g9-algebra/01-short-and-equations/03-quadratic-equations",
+    "level": 2,
+    "title": "מספר פתרונות של משוואה ריבועית",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "כמה פתרונות ממשיים יש למשוואה $x^2 + 4x + 7 = 0$?",
+        "hints": [
+          "בדקו את הסימן של $\\Delta = b^2 - 4ac$."
+        ],
+        "solution": [
+          "$\\Delta = 4^2 - 4\\cdot 1\\cdot 7 = 16 - 28 = -12 \\lt 0$, לכן יש $0$ פתרונות ממשיים."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "0",
+          "display": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-22",
+    "unit": "g9-algebra/01-short-and-equations/04-systems-and-powers",
+    "level": 2,
+    "title": "חיתוך ישר ופרבולה",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "נתונה המערכת $y = x^2 - 3x$ ו־$y = x - 3$. מהו שיעור ה־$x$ הגדול ביותר של נקודת חיתוך?",
+        "hints": [
+          "השוו $x^2 - 3x = x - 3$ והעבירו לאגף אחד."
+        ],
+        "solution": [
+          "$x^2 - 4x + 3 = 0 \\implies (x-3)(x-1)=0$. שיעורי ה־$x$ הם $3$ ו־$1$, והגדול הוא $3$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "3",
+          "display": "3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-23",
+    "unit": "g9-algebra/01-short-and-equations/04-systems-and-powers",
+    "level": 3,
+    "title": "סכום שיעורי נקודת החיתוך",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "למערכת $y = x^2 + 1$ ו־$y = 2x + 4$ יש נקודת חיתוך ברביע הראשון ($x\\gt 0$). מהו סכום שיעוריה $x+y$?",
+        "hints": [
+          "השוו $x^2+1 = 2x+4$, מצאו את $x\\gt 0$, ואז חשבו את $y$ מהישר."
+        ],
+        "solution": [
+          "$x^2 - 2x - 3 = 0 \\implies (x-3)(x+1)=0$. עבור $x=3$: $y = 2\\cdot 3+4 = 10$, לכן $x+y = 13$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "13",
+          "display": "13"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-24",
+    "unit": "g9-algebra/01-short-and-equations/04-systems-and-powers",
+    "level": 2,
+    "title": "חישוב ביטוי עם חזקות שלמות",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "חשבו את הערך של $\\dfrac{2^7 \\cdot 2^{-3}}{(2^2)^2} \\cdot 2^3$.",
+        "hints": [
+          "אחדו את כל המעריכים על הבסיס $2$: בכפל מחברים, בחילוק מחסרים."
+        ],
+        "solution": [
+          "$\\frac{2^{7-3}}{2^4}\\cdot 2^3 = \\frac{2^4}{2^4}\\cdot 2^3 = 2^3 = 8$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "8",
+          "display": "8"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-25",
+    "unit": "g9-algebra/01-short-and-equations/04-systems-and-powers",
+    "level": 3,
+    "title": "מעריך אפס ומעריך שלילי",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "חשבו את הערך של $5^0 + 2^{-2} \\cdot 12 - 3^{-1} \\cdot 6$.",
+        "hints": [
+          "זכרו ש־$5^0=1$, $2^{-2}=\\frac{1}{4}$ ו־$3^{-1}=\\frac{1}{3}$."
+        ],
+        "solution": [
+          "$1 + \\frac{1}{4}\\cdot 12 - \\frac{1}{3}\\cdot 6 = 1 + 3 - 2 = 2$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "2",
+          "display": "2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-26",
+    "unit": "g9-algebra/01-short-and-equations/04-systems-and-powers",
+    "level": 2,
+    "title": "חזקה של חזקה וחילוק",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "למה שווה $\\dfrac{(a^3)^4}{a^5}$ (עבור $a\\ne 0$)?",
+        "hints": [
+          "בחזקה של חזקה כופלים מעריכים, ובחילוק מחסרים."
+        ],
+        "solution": [
+          "$(a^3)^4 = a^{12}$, ו־$\\frac{a^{12}}{a^5} = a^{12-5} = a^7$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$a^2$",
+            "$a^7$",
+            "$a^{17}$",
+            "$a^{60}$"
+          ],
+          "correct": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-27",
+    "unit": "g9-algebra/01-short-and-equations/04-systems-and-powers",
+    "level": 2,
+    "title": "משמעות מעריך שלילי",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מהו הערך של $\\left(\\dfrac{1}{3}\\right)^{-2}$?",
+        "hints": [
+          "מעריך שלילי הופך את השבר."
+        ],
+        "solution": [
+          "$\\left(\\frac{1}{3}\\right)^{-2} = 3^2 = 9$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "9",
+          "display": "9"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-28",
+    "unit": "g9-algebra/01-short-and-equations/04-systems-and-powers",
+    "level": 3,
+    "title": "גובה נקודת ההשקה",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "הישר $y = 4x - 4$ משיק לפרבולה $y = x^2$ בנקודה אחת. מהו שיעור ה־$y$ של נקודת ההשקה?",
+        "hints": [
+          "השוו $x^2 = 4x - 4$, מצאו את $x$, והציבו כדי למצוא $y$."
+        ],
+        "solution": [
+          "$x^2 - 4x + 4 = 0 \\implies (x-2)^2 = 0 \\implies x = 2$. מכאן $y = 2^2 = 4$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "4",
+          "display": "4"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-29",
+    "unit": "g9-algebra/02-factoring/01-common-factor",
+    "level": 1,
+    "title": "הוצאת גורם משותף מלא",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו לגורמים עד הסוף: $12x^2 - 18x$.",
+        "hints": [
+          "מצאו את המחלק המשותף הגדול של $12$ ו־$18$, והוציאו גם את החזקה הקטנה של $x$."
+        ],
+        "solution": [
+          "הגורם המשותף הגדול ביותר הוא $6x$, ובסוגריים נשאר $2x-3$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$6(2x^2-3x)$",
+            "$3x(4x-6)$",
+            "$6x(2x-3)$",
+            "$6x(2x-18)$"
+          ],
+          "correct": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-30",
+    "unit": "g9-algebra/02-factoring/01-common-factor",
+    "level": 1,
+    "title": "איבר שווה לגורם המשותף",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "השלימו את המספר החסר: $9x^2 + 3x = 3x(3x + \\square)$.",
+        "hints": [
+          "חלקו את האיבר השני $3x$ בגורם המשותף $3x$."
+        ],
+        "solution": [
+          "$\\frac{3x}{3x} = 1$, ולכן $9x^2+3x = 3x(3x+1)$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "1",
+          "display": "1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-31",
+    "unit": "g9-algebra/02-factoring/01-common-factor",
+    "level": 2,
+    "title": "סוגריים הפוכים בסימן",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו לגורמים: $x(a-3) + 5(3-a)$.",
+        "hints": [
+          "שימו לב ש־$(3-a) = -(a-3)$."
+        ],
+        "solution": [
+          "$x(a-3) - 5(a-3) = (a-3)(x-5)$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$(a-3)(x+5)$",
+            "$(a-3)(x-5)$",
+            "$(a+3)(x-5)$",
+            "$5x(a-3)$"
+          ],
+          "correct": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-32",
+    "unit": "g9-algebra/02-factoring/01-common-factor",
+    "level": 3,
+    "title": "פירוק בקבוצות של ארבעה איברים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו לגורמים: $x^3 + 2x^2 - 5x - 10$.",
+        "hints": [
+          "הוציאו $x^2$ מהזוג הראשון ו־$-5$ מהזוג השני."
+        ],
+        "solution": [
+          "$x^2(x+2) - 5(x+2) = (x+2)(x^2-5)$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$(x+2)(x^2-5)$",
+            "$(x-2)(x^2+5)$",
+            "$(x+2)(x^2+5)$",
+            "$(x+5)(x^2-2)$"
+          ],
+          "correct": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-33",
+    "unit": "g9-algebra/02-factoring/01-common-factor",
+    "level": 1,
+    "title": "מחלק משותף גדול ביותר",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מהו המספר הגדול ביותר שאפשר להוציא כגורם משותף מ־$24x + 36$?",
+        "hints": [
+          "בדקו איזה מספר גדול מחלק גם את $24$ וגם את $36$."
+        ],
+        "solution": [
+          "$24 = 12\\cdot 2$ ו־$36 = 12\\cdot 3$, לכן הגורם המספרי הגדול ביותר הוא $12$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "12",
+          "display": "12"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-34",
+    "unit": "g9-algebra/02-factoring/01-common-factor",
+    "level": 2,
+    "title": "חישוב מהיר בהוצאת גורם",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "חשבו בלי מחשבון: $43\\cdot 17 - 43\\cdot 7$.",
+        "hints": [
+          "הוציאו $43$ כגורם משותף."
+        ],
+        "solution": [
+          "$43(17-7) = 43\\cdot 10 = 430$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "430",
+          "display": "430"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-35",
+    "unit": "g9-algebra/02-factoring/01-common-factor",
+    "level": 2,
+    "title": "סוגריים משותפים",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו לגורמים: $a(x+4) - 2(x+4)$.",
+        "hints": [
+          "הסוגריים $(x+4)$ מופיעים בשני המחוברים."
+        ],
+        "solution": [
+          "מוציאים $(x+4)$ פעם אחת: $(x+4)(a-2)$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$-2a(x+4)$",
+            "$(x+4)^2(a-2)$",
+            "$(x+4)(a+2)$",
+            "$(x+4)(a-2)$"
+          ],
+          "correct": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-36",
+    "unit": "g9-algebra/02-factoring/02-short-formulas",
+    "level": 1,
+    "title": "פירוק הפרש ריבועים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו לגורמים: $9x^2 - 16$.",
+        "hints": [
+          "כתבו $9x^2=(3x)^2$ ו־$16=4^2$."
+        ],
+        "solution": [
+          "$(3x)^2 - 4^2 = (3x-4)(3x+4)$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$(9x-4)(9x+4)$",
+            "$(3x-4)(3x+4)$",
+            "$(3x-4)^2$",
+            "$9(x-4)(x+4)$"
+          ],
+          "correct": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-37",
+    "unit": "g9-algebra/02-factoring/02-short-formulas",
+    "level": 2,
+    "title": "פירוק ריבוע שלם",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו לגורמים: $4x^2 - 20x + 25$.",
+        "hints": [
+          "בדקו שורשי הקצוות: $4x^2=(2x)^2$, $25=5^2$, ו־$2\\cdot 2x\\cdot 5 = 20x$."
+        ],
+        "solution": [
+          "זהו ריבוע של הפרש: $(2x-5)^2$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$(2x+5)^2$",
+            "$(4x-5)^2$",
+            "$(2x-5)^2$",
+            "$(2x-5)(2x+5)$"
+          ],
+          "correct": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-38",
+    "unit": "g9-algebra/02-factoring/02-short-formulas",
+    "level": 2,
+    "title": "השלמה לריבוע של סכום",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "הביטוי $16x^2 + kx + 9$ הוא ריבוע של סכום ($k\\gt 0$). מהו $k$?",
+        "hints": [
+          "כאן $a=4x$ ו־$b=3$, והאיבר האמצעי הוא $2ab$."
+        ],
+        "solution": [
+          "$2\\cdot 4x\\cdot 3 = 24x$, לכן $k=24$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "24",
+          "display": "24"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-39",
+    "unit": "g9-algebra/02-factoring/02-short-formulas",
+    "level": 3,
+    "title": "הפרש ריבועים עם סוגריים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו לגורמים: $(x+5)^2 - 16$.",
+        "hints": [
+          "השתמשו ב־$A^2-B^2=(A-B)(A+B)$ עם $A=x+5$ ו־$B=4$."
+        ],
+        "solution": [
+          "$((x+5)-4)((x+5)+4) = (x+1)(x+9)$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$(x+1)(x+9)$",
+            "$(x-11)(x+21)$",
+            "$(x+1)^2$",
+            "$(x-1)(x+9)$"
+          ],
+          "correct": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-40",
+    "unit": "g9-algebra/02-factoring/02-short-formulas",
+    "level": 1,
+    "title": "זיהוי ביטוי שאינו מתפרק",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "איזה מהביטויים הבאים **אינו** ניתן לפירוק מעל המספרים הממשיים?",
+        "hints": [
+          "זכרו שסכום של שני ריבועים אינו מתפרק."
+        ],
+        "solution": [
+          "$x^2+25$ הוא סכום ריבועים ולכן אינו מתפרק; השאר מתפרקים להפרש ריבועים, ריבוע שלם וגורם משותף."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$x^2 - 25$",
+            "$x^2 - 10x + 25$",
+            "$x^2 + 25$",
+            "$x^2 + 5x$"
+          ],
+          "correct": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-41",
+    "unit": "g9-algebra/02-factoring/02-short-formulas",
+    "level": 2,
+    "title": "פירוק ריבוע של סכום",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו לגורמים: $x^2 + 14x + 49$.",
+        "hints": [
+          "$49=7^2$ ו־$2\\cdot x\\cdot 7 = 14x$."
+        ],
+        "solution": [
+          "$x^2+14x+49 = (x+7)^2$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$(x+7)^2$",
+            "$(x-7)^2$",
+            "$(x+7)(x-7)$",
+            "$(x+14)^2$"
+          ],
+          "correct": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-42",
+    "unit": "g9-algebra/02-factoring/02-short-formulas",
+    "level": 2,
+    "title": "חישוב הפרש ריבועים בראש",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "חשבו בלי מחשבון: $75^2 - 25^2$.",
+        "hints": [
+          "השתמשו ב־$a^2-b^2 = (a+b)(a-b)$."
+        ],
+        "solution": [
+          "$(75+25)(75-25) = 100\\cdot 50 = 5000$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "5000",
+          "display": "5000"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-43",
+    "unit": "g9-algebra/02-factoring/03-trinomial",
+    "level": 1,
+    "title": "פירוק טרינום פשוט",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו לגורמים: $x^2 + 9x + 20$.",
+        "hints": [
+          "חפשו שני מספרים שסכומם $9$ ומכפלתם $20$."
+        ],
+        "solution": [
+          "$4+5=9$ ו־$4\\cdot 5=20$, לכן $(x+4)(x+5)$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$(x+2)(x+10)$",
+            "$(x+4)(x+5)$",
+            "$(x-4)(x-5)$",
+            "$(x+1)(x+20)$"
+          ],
+          "correct": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-44",
+    "unit": "g9-algebra/02-factoring/03-trinomial",
+    "level": 2,
+    "title": "טרינום עם מכפלה שלילית",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו לגורמים: $x^2 - 3x - 18$.",
+        "hints": [
+          "המכפלה $-18$ שלילית, לכן לסימנים כיוון מנוגד; הסכום $-3$ קובע שהגדול שלילי."
+        ],
+        "solution": [
+          "$-6+3=-3$ ו־$(-6)\\cdot 3=-18$, לכן $(x-6)(x+3)$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$(x+6)(x-3)$",
+            "$(x-9)(x+2)$",
+            "$(x-6)(x-3)$",
+            "$(x-6)(x+3)$"
+          ],
+          "correct": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-45",
+    "unit": "g9-algebra/02-factoring/03-trinomial",
+    "level": 2,
+    "title": "טרינום עם מקדם מוביל שונה מאחד",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו לגורמים: $2x^2 + 5x - 3$.",
+        "hints": [
+          "מכפלה $a\\cdot c = -6$, סכום $5$: המספרים הם $6$ ו־$-1$. פצלו את $5x$ ופרקו בקבוצות."
+        ],
+        "solution": [
+          "$2x^2+6x-x-3 = 2x(x+3)-1(x+3) = (x+3)(2x-1)$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$(2x-1)(x+3)$",
+            "$(2x+1)(x-3)$",
+            "$(2x-3)(x+1)$",
+            "$(2x+3)(x-1)$"
+          ],
+          "correct": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-46",
+    "unit": "g9-algebra/02-factoring/03-trinomial",
+    "level": 3,
+    "title": "מציאת מספר חסר בפירוק טרינום",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "נתון כי $3x^2 - 11x + 6 = (x-3)(3x - k)$. מהו $k$?",
+        "hints": [
+          "השוו את האיבר החופשי משני הצדדים: $(-3)\\cdot(-k) = 6$."
+        ],
+        "solution": [
+          "$(x-3)(3x-2) = 3x^2 - 2x - 9x + 6 = 3x^2 - 11x + 6$, לכן $k=2$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "2",
+          "display": "2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-47",
+    "unit": "g9-algebra/02-factoring/03-trinomial",
+    "level": 1,
+    "title": "טרינום עם שני מספרים שליליים",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו לגורמים: $x^2 - 8x + 15$.",
+        "hints": [
+          "מכפלה חיובית $+15$ וסכום שלילי $-8$: שני המספרים שליליים."
+        ],
+        "solution": [
+          "$-3 + (-5) = -8$ ו־$(-3)(-5) = 15$, לכן $(x-3)(x-5)$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$(x+3)(x+5)$",
+            "$(x-15)(x+1)$",
+            "$(x-3)(x-5)$",
+            "$(x-3)(x+5)$"
+          ],
+          "correct": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-48",
+    "unit": "g9-algebra/02-factoring/03-trinomial",
+    "level": 2,
+    "title": "המקדם החסר בטרינום",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "אם $(x+6)(x-2) = x^2 + bx - 12$, מהו $b$?",
+        "hints": [
+          "המקדם $b$ הוא סכום שני המספרים $6$ ו־$-2$."
+        ],
+        "solution": [
+          "$6 + (-2) = 4$, ולכן $b=4$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "4",
+          "display": "4"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-49",
+    "unit": "g9-algebra/02-factoring/03-trinomial",
+    "level": 2,
+    "title": "פירוק טרינום עם מקדם שלוש",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו לגורמים: $3x^2 + 7x + 2$.",
+        "hints": [
+          "חפשו שני מספרים שמכפלתם $3\\cdot 2 = 6$ וסכומם $7$: $6$ ו־$1$."
+        ],
+        "solution": [
+          "$3x^2+6x+x+2 = 3x(x+2)+1(x+2) = (3x+1)(x+2)$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$(3x+2)(x+1)$",
+            "$(3x+1)(x+2)$",
+            "$(3x-1)(x-2)$",
+            "$(x+3)(3x+2)$"
+          ],
+          "correct": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-50",
+    "unit": "g9-algebra/02-factoring/04-combined",
+    "level": 2,
+    "title": "גורם משותף ואז הפרש ריבועים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו לגורמים עד הסוף: $3x^2 - 75$.",
+        "hints": [
+          "קודם הוציאו $3$ כגורם משותף, ואז פרקו את מה שנשאר בסוגריים."
+        ],
+        "solution": [
+          "$3x^2-75 = 3(x^2-25) = 3(x-5)(x+5)$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$3(x^2-25)$",
+            "$3(x-5)(x+5)$",
+            "$(3x-5)(x+15)$",
+            "$3(x-5)^2$"
+          ],
+          "correct": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-51",
+    "unit": "g9-algebra/02-factoring/04-combined",
+    "level": 3,
+    "title": "פירוק משולב עם חזקה שלישית",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו לגורמים עד הסוף: $2x^3 - 10x^2 + 12x$.",
+        "hints": [
+          "הוציאו $2x$ כגורם משותף, ואז פרקו את הטרינום."
+        ],
+        "solution": [
+          "$2x(x^2-5x+6) = 2x(x-2)(x-3)$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$2x(x-2)(x-3)$",
+            "$2x(x^2-5x+6)$",
+            "$2x(x+2)(x+3)$",
+            "$2x(x-6)(x+1)$"
+          ],
+          "correct": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-52",
+    "unit": "g9-algebra/02-factoring/04-combined",
+    "level": 3,
+    "title": "פתרון משוואה ממעלה שלישית",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מצאו את הפתרון הגדול ביותר של המשוואה $x^3 - 4x^2 - 12x = 0$.",
+        "hints": [
+          "הוציאו $x$ כגורם משותף ופרקו את הטרינום $x^2-4x-12$."
+        ],
+        "solution": [
+          "$x(x-6)(x+2) = 0 \\implies x=0, 6, -2$. הפתרון הגדול ביותר הוא $6$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "6",
+          "display": "6"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-53",
+    "unit": "g9-algebra/02-factoring/04-combined",
+    "level": 4,
+    "title": "פירוק דו שלבי לחזקה רביעית",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מהו סכום כל הפתרונות הממשיים של המשוואה $x^4 - 81 = 0$?",
+        "hints": [
+          "פרקו $x^4-81 = (x^2-9)(x^2+9) = (x-3)(x+3)(x^2+9)$."
+        ],
+        "solution": [
+          "הפתרונות הממשיים היחידים הם $x=3$ ו־$x=-3$ (כי $x^2+9\\gt 0$ תמיד). סכומם $3+(-3)=0$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "0",
+          "display": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-54",
+    "unit": "g9-algebra/02-factoring/04-combined",
+    "level": 2,
+    "title": "פירוק מלא של הפרש ריבועים עם גורם",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פרקו עד הסוף: $5x^3 - 20x$.",
+        "hints": [
+          "מוציאים $5x$ ואז מפרקים הפרש ריבועים."
+        ],
+        "solution": [
+          "$5x(x^2-4) = 5x(x-2)(x+2)$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$5x(x^2-4)$",
+            "$5(x^3-4x)$",
+            "$5x(x-2)(x+2)$",
+            "$5x(x-2)^2$"
+          ],
+          "correct": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-55",
+    "unit": "g9-algebra/02-factoring/04-combined",
+    "level": 3,
+    "title": "מספר הפתרונות של משוואה ממעלה שלישית",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "כמה פתרונות שונים יש למשוואה $x^3 - 9x = 0$?",
+        "hints": [
+          "פרקו ל־$x(x-3)(x+3) = 0$."
+        ],
+        "solution": [
+          "הפתרונות הם $0$, $3$ ו־$-3$ — בסך הכול $3$ פתרונות שונים."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "3",
+          "display": "3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-56",
+    "unit": "g9-algebra/02-factoring/04-combined",
+    "level": 3,
+    "title": "פתרון משוואה בקבוצות",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מצאו את הפתרון השלילי של המשוואה $x^3 + 2x^2 - 9x - 18 = 0$ שהוא הקטן ביותר.",
+        "hints": [
+          "פרקו בקבוצות: $x^2(x+2) - 9(x+2) = 0$, והמשיכו לפרק את $(x^2-9)$."
+        ],
+        "solution": [
+          "$(x+2)(x-3)(x+3) = 0$. הפתרונות הם $-3, -2, 3$, והקטן ביותר הוא $-3$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "-3",
+          "display": "-3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-57",
+    "unit": "g9-algebra/03-fractions/01-domain-and-simplify",
+    "level": 1,
+    "title": "מציאת תחום הצבה של שבר",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מהו תחום ההצבה של השבר $\\dfrac{x+2}{x^2-16}$?",
+        "hints": [
+          "השוו את המכנה לאפס: $x^2-16=0$."
+        ],
+        "solution": [
+          "$x^2-16 = (x-4)(x+4) \\ne 0$, ולכן $x\\ne 4$ וגם $x\\ne -4$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$x\\ne 4$",
+            "$x\\ne 4$ וגם $x\\ne -4$",
+            "$x\\ne -2$",
+            "$x\\ne 16$"
+          ],
+          "correct": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-58",
+    "unit": "g9-algebra/03-fractions/01-domain-and-simplify",
+    "level": 2,
+    "title": "צמצום שבר אלגברי בסיסי",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "צמצמו בתחום ההצבה: $\\dfrac{x^2-9}{x^2+3x}$.",
+        "hints": [
+          "פרקו מונה כהפרש ריבועים ומכנה בהוצאת גורם משותף."
+        ],
+        "solution": [
+          "$\\frac{(x-3)(x+3)}{x(x+3)} = \\frac{x-3}{x}$ (עבור $x\\ne 0,-3$)."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$\\dfrac{x-3}{x}$",
+            "$\\dfrac{x+3}{x}$",
+            "$-3$",
+            "$\\dfrac{-9}{3x}$"
+          ],
+          "correct": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-59",
+    "unit": "g9-algebra/03-fractions/01-domain-and-simplify",
+    "level": 2,
+    "title": "צמצום עם טרינום",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "צמצמו בתחום ההצבה: $\\dfrac{x^2-5x+6}{x^2-4}$.",
+        "hints": [
+          "פרקו $x^2-5x+6=(x-2)(x-3)$ ו־$x^2-4=(x-2)(x+2)$."
+        ],
+        "solution": [
+          "$\\frac{(x-2)(x-3)}{(x-2)(x+2)} = \\frac{x-3}{x+2}$ (עבור $x\\ne \\pm 2$)."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$\\dfrac{x-3}{x-2}$",
+            "$\\dfrac{x+3}{x+2}$",
+            "$\\dfrac{x-3}{x+2}$",
+            "$\\dfrac{x-2}{x+2}$"
+          ],
+          "correct": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-60",
+    "unit": "g9-algebra/03-fractions/01-domain-and-simplify",
+    "level": 3,
+    "title": "צמצום גורמים נגדיים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מהו ערך השבר $\\dfrac{4x-12}{3-x}$ לכל $x\\ne 3$?",
+        "hints": [
+          "הוציאו $4$ מהמונה וזכרו ש־$\\frac{x-3}{3-x}=-1$."
+        ],
+        "solution": [
+          "$\\frac{4(x-3)}{3-x} = \\frac{-4(3-x)}{3-x} = -4$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "-4",
+          "display": "-4"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-61",
+    "unit": "g9-algebra/03-fractions/01-domain-and-simplify",
+    "level": 1,
+    "title": "ערך אסור במכנה",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "איזה ערך של $x$ אסור להציב בשבר $\\dfrac{x-5}{2x-10}$?",
+        "hints": [
+          "השוו את המכנה $2x-10$ לאפס."
+        ],
+        "solution": [
+          "$2x-10=0 \\implies x=5$, ולכן אסור להציב $x=5$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "5",
+          "display": "5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-62",
+    "unit": "g9-algebra/03-fractions/01-domain-and-simplify",
+    "level": 2,
+    "title": "צמצום ריבוע שלם",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "צמצמו בתחום ההצבה: $\\dfrac{x^2+6x+9}{x^2-9}$.",
+        "hints": [
+          "המונה הוא $(x+3)^2$ והמכנה הוא $(x-3)(x+3)$."
+        ],
+        "solution": [
+          "$\\frac{(x+3)^2}{(x-3)(x+3)} = \\frac{x+3}{x-3}$ (עבור $x\\ne \\pm 3$)."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$\\dfrac{x-3}{x+3}$",
+            "$-1$",
+            "$\\dfrac{6x}{1}$",
+            "$\\dfrac{x+3}{x-3}$"
+          ],
+          "correct": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-63",
+    "unit": "g9-algebra/03-fractions/01-domain-and-simplify",
+    "level": 2,
+    "title": "כמה ערכים אסורים במכנה",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "כמה ערכים של $x$ מאפסים את המכנה של השבר $\\dfrac{x+1}{x^3-4x}$?",
+        "hints": [
+          "פרקו את המכנה: $x^3-4x = x(x-2)(x+2)$."
+        ],
+        "solution": [
+          "המכנה מתאפס ב־$x=0, 2, -2$ — בסך הכול $3$ ערכים אסורים."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "3",
+          "display": "3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-64",
+    "unit": "g9-algebra/03-fractions/02-operations",
+    "level": 2,
+    "title": "כפל שברים אלגבריים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פשטו בתחום ההצבה: $\\dfrac{x^2-16}{3x} \\cdot \\dfrac{6x}{x+4}$.",
+        "hints": [
+          "פרקו $x^2-16=(x-4)(x+4)$ וצמצמו לפני שכופלים."
+        ],
+        "solution": [
+          "$\\frac{(x-4)(x+4)}{3x}\\cdot\\frac{6x}{x+4} = 2(x-4)$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$2(x-4)$",
+            "$2(x+4)$",
+            "$\\dfrac{x-4}{2}$",
+            "$2x(x-4)$"
+          ],
+          "correct": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-65",
+    "unit": "g9-algebra/03-fractions/02-operations",
+    "level": 2,
+    "title": "חילוק שברים אלגבריים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פשטו בתחום ההצבה: $\\dfrac{x^2-9}{x+2} : \\dfrac{x-3}{2x+4}$.",
+        "hints": [
+          "הפכו את השבר השני וכפלו, ואז פרקו וצמצמו."
+        ],
+        "solution": [
+          "$\\frac{(x-3)(x+3)}{x+2}\\cdot\\frac{2(x+2)}{x-3} = 2(x+3)$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$\\dfrac{x+3}{2}$",
+            "$2(x+3)$",
+            "$2(x-3)$",
+            "$\\dfrac{(x-3)^2}{2}$"
+          ],
+          "correct": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-66",
+    "unit": "g9-algebra/03-fractions/02-operations",
+    "level": 2,
+    "title": "חיסור שברים עם מכנה משותף",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פשטו בתחום ההצבה: $\\dfrac{x}{x-1} - \\dfrac{1}{x^2-1}$.",
+        "hints": [
+          "המכנה המשותף הוא $(x-1)(x+1)$. הרחיבו את השבר הראשון ב־$(x+1)$."
+        ],
+        "solution": [
+          "$\\frac{x(x+1)-1}{(x-1)(x+1)} = \\frac{x^2+x-1}{(x-1)(x+1)}$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$\\dfrac{x-1}{x+1}$",
+            "$\\dfrac{x^2-1}{(x-1)(x+1)}$",
+            "$\\dfrac{x^2+x-1}{(x-1)(x+1)}$",
+            "$\\dfrac{x^2-x-1}{(x-1)(x+1)}$"
+          ],
+          "correct": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-67",
+    "unit": "g9-algebra/03-fractions/02-operations",
+    "level": 3,
+    "title": "חיבור שברים עם מכנים נגדיים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מהו ערך הביטוי $\\dfrac{5x}{x-2} + \\dfrac{10}{2-x}$ לכל $x\\ne 2$?",
+        "hints": [
+          "הפכו $2-x = -(x-2)$ ואחדו את שני השברים."
+        ],
+        "solution": [
+          "$\\frac{5x}{x-2} - \\frac{10}{x-2} = \\frac{5(x-2)}{x-2} = 5$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "5",
+          "display": "5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-68",
+    "unit": "g9-algebra/03-fractions/02-operations",
+    "level": 2,
+    "title": "מכנה משותף מינימלי",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מהו המכנה המשותף הקטן ביותר של השברים $\\dfrac{1}{x+3}$ ו־$\\dfrac{2}{x^2-9}$?",
+        "hints": [
+          "פרקו $x^2-9 = (x-3)(x+3)$."
+        ],
+        "solution": [
+          "$(x+3)$ כבר מוכל ב־$(x-3)(x+3)$, ולכן זהו המכנה המשותף המינימלי."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$(x-3)(x+3)$",
+            "$(x+3)^2$",
+            "$x^2-9x$",
+            "$(x+3)(x^2-9)$"
+          ],
+          "correct": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-69",
+    "unit": "g9-algebra/03-fractions/02-operations",
+    "level": 2,
+    "title": "חיבור שני שברים פשוטים",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פשטו בתחום ההצבה: $\\dfrac{2}{x} + \\dfrac{3}{x+1}$.",
+        "hints": [
+          "המכנה המשותף הוא $x(x+1)$."
+        ],
+        "solution": [
+          "$\\frac{2(x+1)+3x}{x(x+1)} = \\frac{5x+2}{x(x+1)}$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$\\dfrac{5}{2x+1}$",
+            "$\\dfrac{5x+1}{x(x+1)}$",
+            "$\\dfrac{5x+3}{x(x+1)}$",
+            "$\\dfrac{5x+2}{x(x+1)}$"
+          ],
+          "correct": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-70",
+    "unit": "g9-algebra/03-fractions/02-operations",
+    "level": 2,
+    "title": "כפל שברים מצומצם למספר",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "חשבו בתחום ההצבה: $\\dfrac{3x-6}{x+5} \\cdot \\dfrac{2x+10}{x-2}$.",
+        "hints": [
+          "הוציאו גורם משותף מכל ביטוי וצמצמו."
+        ],
+        "solution": [
+          "$\\frac{3(x-2)}{x+5}\\cdot\\frac{2(x+5)}{x-2} = 3\\cdot 2 = 6$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "6",
+          "display": "6"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-71",
+    "unit": "g9-algebra/03-fractions/03-fraction-equations",
+    "level": 2,
+    "title": "משוואת שברים קווית",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פתרו את המשוואה: $\\dfrac{3}{x-2} = \\dfrac{5}{x+4}$.",
+        "hints": [
+          "ת״ה: $x\\ne 2,-4$. כפלו בהצלבה ופתרו."
+        ],
+        "solution": [
+          "$3(x+4) = 5(x-2) \\implies 3x+12 = 5x-10 \\implies 2x = 22 \\implies x = 11$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "11",
+          "display": "11"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-72",
+    "unit": "g9-algebra/03-fractions/03-fraction-equations",
+    "level": 3,
+    "title": "משוואת שברים עם פתרון זר",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פתרו את המשוואה: $\\dfrac{x}{x-3} + \\dfrac{3}{x+3} = \\dfrac{18}{x^2-9}$.",
+        "hints": [
+          "ת״ה: $x\\ne \\pm 3$. כפלו ב־$(x-3)(x+3)$ ובדקו בסוף אילו פתרונות נפסלים."
+        ],
+        "solution": [
+          "$x(x+3)+3(x-3)=18 \\implies x^2+6x-9=18 \\implies x^2+6x-27=0 \\implies (x+9)(x-3)=0$. הפתרון $x=3$ נפסל כי הוא מאפס מכנה, ולכן $x=-9$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "-9",
+          "display": "-9"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-73",
+    "unit": "g9-algebra/03-fractions/03-fraction-equations",
+    "level": 3,
+    "title": "משוואת שברים עם מספר שלם",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מצאו את הפתרון החיובי של המשוואה $\\dfrac{12}{x-1} - \\dfrac{12}{x+1} = 1$.",
+        "hints": [
+          "ת״ה: $x\\ne \\pm 1$. כפלו את כל המשוואה ב־$(x-1)(x+1)$, כולל את ה־$1$."
+        ],
+        "solution": [
+          "$12(x+1)-12(x-1) = x^2-1 \\implies 24 = x^2-1 \\implies x^2=25 \\implies x=\\pm 5$. החיובי הוא $5$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "5",
+          "display": "5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-74",
+    "unit": "g9-algebra/03-fractions/03-fraction-equations",
+    "level": 3,
+    "title": "משוואת שברים ללא פתרון",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "כמה פתרונות תקינים יש למשוואה $\\dfrac{2x}{x-4} - 1 = \\dfrac{8}{x-4}$?",
+        "hints": [
+          "ת״ה: $x\\ne 4$. כפלו ב־$(x-4)$ ובדקו אם הפתרון שמתקבל תקין."
+        ],
+        "solution": [
+          "$2x - (x-4) = 8 \\implies x+4=8 \\implies x=4$, שנפסל כי הוא מאפס את המכנה. לכן $0$ פתרונות."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "0",
+          "display": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-75",
+    "unit": "g9-algebra/03-fractions/03-fraction-equations",
+    "level": 2,
+    "title": "פתרון משוואת שברים פשוטה",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פתרו: $\\dfrac{4}{x-1} + \\dfrac{2}{x+1} = \\dfrac{14}{x^2-1}$.",
+        "hints": [
+          "ת״ה: $x\\ne \\pm 1$. כפלו ב־$(x-1)(x+1)$."
+        ],
+        "solution": [
+          "$4(x+1)+2(x-1)=14 \\implies 6x+2=14 \\implies 6x=12 \\implies x=2$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "2",
+          "display": "2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-76",
+    "unit": "g9-algebra/03-fractions/03-fraction-equations",
+    "level": 2,
+    "title": "זיהוי פתרון זר",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשוואה $\\dfrac{x^2}{x-5} = \\dfrac{25}{x-5}$, מהו הפתרון התקין היחיד?",
+        "hints": [
+          "ת״ה: $x\\ne 5$. השוו מונים ופסלו את הפתרון שמאפס מכנה."
+        ],
+        "solution": [
+          "$x^2=25 \\implies x=5$ או $x=-5$. הפתרון $x=5$ נפסל, ונשאר $x=-5$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "-5",
+          "display": "-5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-77",
+    "unit": "g9-algebra/03-fractions/03-fraction-equations",
+    "level": 3,
+    "title": "משוואה עם נעלם במכנה ובמונה",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פתרו: $\\dfrac{x+6}{x} = \\dfrac{5}{2}$.",
+        "hints": [
+          "ת״ה: $x\\ne 0$. כפלו ב־$2x$."
+        ],
+        "solution": [
+          "$2(x+6) = 5x \\implies 2x+12 = 5x \\implies 3x = 12 \\implies x = 4$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "4",
+          "display": "4"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-78",
+    "unit": "g9-algebra/03-fractions/04-word-problems",
+    "level": 3,
+    "title": "בעיית תנועה עם הגדלת מהירות",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "רוכב אופניים עבר $60$ ק״מ. אילו הייתה מהירותו גדולה ב־$5$ קמ״ש, היה עובר את הדרך בשעה אחת פחות. מה הייתה מהירותו המקורית (בקמ״ש)?",
+        "hints": [
+          "סמנו מהירות ב־$x$, וכתבו $\\frac{60}{x} - \\frac{60}{x+5} = 1$."
+        ],
+        "solution": [
+          "$60(x+5)-60x = x(x+5) \\implies x^2+5x-300=0 \\implies (x+20)(x-15)=0 \\implies x=15$ קמ״ש."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "15",
+          "display": "15"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-79",
+    "unit": "g9-algebra/03-fractions/04-word-problems",
+    "level": 3,
+    "title": "בעיית קנייה והוזלת מחיר",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "תלמידה קנתה מחברות ב־$120$ ש״ח. אילו כל מחברת הייתה עולה $2$ ש״ח פחות, הייתה מקבלת באותו סכום $3$ מחברות יותר. מה היה מחיר מחברת אחת (בש״ח)?",
+        "hints": [
+          "כתבו $\\frac{120}{x-2} - \\frac{120}{x} = 3$, וחלקו תחילה ב־$3$."
+        ],
+        "solution": [
+          "$\\frac{40}{x-2}-\\frac{40}{x}=1 \\implies 80=x^2-2x \\implies (x-10)(x+8)=0 \\implies x=10$ ש״ח."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "10",
+          "display": "10"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-80",
+    "unit": "g9-algebra/03-fractions/04-word-problems",
+    "level": 3,
+    "title": "בעיית הספק של שני ברזים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "ברז א׳ ממלא בריכה לבדו ב־$6$ שעות, וברז ב׳ ממלא אותה לבדו ב־$12$ שעות. בתוך כמה שעות ימלאו שניהם יחד את הבריכה?",
+        "hints": [
+          "חברו הספקים: $\\frac{t}{6} + \\frac{t}{12} = 1$."
+        ],
+        "solution": [
+          "$\\frac{2t+t}{12}=1 \\implies \\frac{3t}{12}=1 \\implies t=4$ שעות."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "4",
+          "display": "4"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-81",
+    "unit": "g9-algebra/03-fractions/04-word-problems",
+    "level": 4,
+    "title": "בעיית מספרים עם שברים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "המכנה של שבר גדול ב־$3$ מהמונה שלו. אם מוסיפים $2$ למונה ו־$2$ למכנה, מקבלים את השבר $\\dfrac{2}{3}$. מהו המונה המקורי?",
+        "hints": [
+          "סמנו את המונה ב־$x$, אז השבר המקורי הוא $\\frac{x}{x+3}$ והחדש $\\frac{x+2}{x+5}=\\frac{2}{3}$."
+        ],
+        "solution": [
+          "$3(x+2) = 2(x+5) \\implies 3x+6 = 2x+10 \\implies x = 4$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "4",
+          "display": "4"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-82",
+    "unit": "g9-algebra/03-fractions/04-word-problems",
+    "level": 2,
+    "title": "תרגום בעיית תנועה למשוואה",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מכונית נסעה $120$ ק״מ במהירות $x$ קמ״ש, ואילו נסעה ב־$x+20$ קמ״ש הייתה חוסכת שעה. איזו משוואה מתארת זאת?",
+        "hints": [
+          "זמן איטי פחות זמן מהיר שווה שעה."
+        ],
+        "solution": [
+          "במהירות $x$ הזמן גדול יותר, ולכן $\\frac{120}{x}-\\frac{120}{x+20}=1$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$\\dfrac{120}{x+20}-\\dfrac{120}{x}=1$",
+            "$\\dfrac{120}{x}-\\dfrac{120}{x+20}=1$",
+            "$\\dfrac{120}{x}+\\dfrac{120}{x+20}=1$",
+            "$120x-120(x+20)=1$"
+          ],
+          "correct": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-83",
+    "unit": "g9-algebra/03-fractions/04-word-problems",
+    "level": 3,
+    "title": "עבודה משותפת של שני עובדים",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "פועל א׳ צובע קיר ב־$3$ שעות, ופועל ב׳ ב־$6$ שעות. בתוך כמה שעות יצבעו את הקיר יחד?",
+        "hints": [
+          "פתרו $\\frac{t}{3}+\\frac{t}{6}=1$."
+        ],
+        "solution": [
+          "$\\frac{2t+t}{6}=1 \\implies \\frac{3t}{6}=1 \\implies t=2$ שעות."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "2",
+          "display": "2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-algebra-84",
+    "unit": "g9-algebra/03-fractions/04-word-problems",
+    "level": 3,
+    "title": "בעיית חלוקה שווה",
+    "use": "quiz",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "קבוצת חברים התחלקה שווה בשווה בתשלום של $240$ ש״ח. אילו הצטרפו עוד $2$ חברים, כל אחד היה משלם $20$ ש״ח פחות. כמה חברים היו בקבוצה במקור?",
+        "hints": [
+          "סמנו את מספר החברים המקורי ב־$x$: $\\frac{240}{x} - \\frac{240}{x+2} = 20$."
+        ],
+        "solution": [
+          "נחלק ב־$20$: $\\frac{12}{x}-\\frac{12}{x+2}=1 \\implies 24=x^2+2x \\implies (x+6)(x-4)=0 \\implies x=4$ חברים."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "4",
+          "display": "4"
+        }
+      }
+    ]
+  }
+]

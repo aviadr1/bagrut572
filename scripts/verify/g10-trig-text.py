@@ -3,11 +3,12 @@
 A chain such as AC=\\frac{14\\sin36^\\circ}{\\sin55^\\circ}\\approx10.05 is cut at = and \\approx; neighbours that are both numbers must agree
 (\\approx: up to the last digit shown). Wrong lines that students are asked to find are listed in WRONG. Usage: python scripts/verify/g10-trig-text.py [-v]
 """
+from _bank import reading_text
 import math, pathlib, re, sys
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 FILES = [f for g in ("src/content/lessons/g10-trig/**/*.mdx", "src/content/lessons/g10-trig/*.mdx", "src/content/ideas/g10-trig/*.mdx", "src/content/ideas/g10-trig.mdx", "src/content/formulas/g10-trig*.mdx",
-         "src/data/interactive/g10-trig/**/*.ts", "src/data/topics/g10-trig/*.ts", "src/components/ideas/g10-trig/*.ts") for f in ROOT.glob(g)]
+         "src/data/exercises/banks/g10-trig.json", "src/data/guides/g10-trig/**/*.json", "src/data/interactive/g10-trig/**/*.ts", "src/data/topics/g10-trig/*.ts", "src/components/ideas/g10-trig/*.ts") for f in ROOT.glob(g)]
 # deliberate mistakes: (left, right) as written
 WRONG = {(r"\sin60^\circ", r"\frac12"), (r"\sin60^\circ", "1"), (r"\sin20^\circ", r"\sin70^\circ"), (r"\sin20^\circ", r"\cos20^\circ"), (r"\sin60^\circ", r"2\sin30^\circ"),
          (r"\sin40^\circ", r"2\cdot\sin20^\circ"), (r"8\sin60^\circ", "6.93"), (r"\sqrt3", "1.7320508")}
@@ -66,7 +67,7 @@ def number(s):
 
 bad, count = [], 0
 for f in dict.fromkeys(FILES):
-    text = f.read_text(encoding="utf-8")
+    text = reading_text(f)
     text = re.sub(r"\$\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}", " CODE ", text)
     for block in re.findall(r"\$\$(.+?)\$\$|\$([^$\n]+)\$", text, re.S):
         for line in re.split(r"(?<=[^=x])&(?=[^=\\])|(?<=\d)\s*& (?=\\)|\\\\(?:\[[^\]]*\])?|\\q?quad|\\Rightarrow|\\begin\{\w+\}|\\end\{\w+\}|\\lt|\\gt|\\le|\\ge|(?<!\d),|,(?!\d)", block[0] or block[1]):

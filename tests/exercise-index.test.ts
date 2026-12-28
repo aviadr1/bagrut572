@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { describe, expect, it } from 'vitest';
 import { type TopicId } from '../src/data/curriculum';
 import { EXERCISES } from '../src/data/exercises';
@@ -19,7 +20,8 @@ describe('what the browser loads instead of all exercises', () => {
     let total = 0;
     for (const t of new Set(EXERCISES.map((e) => e.topic))) {
       const loaded = await loadTopic(t), mine = EXERCISES.filter((e) => e.topic === t);
-      expect(loaded.map((e) => e.id).sort(), t).toEqual(mine.map((e) => e.id).sort());
+      expect(loaded.map((e) => e.id), t).toEqual(mine.map((e) => e.id));
+      expect(isDeepStrictEqual(loaded, mine), t + ' has identical published and lazy content').toBe(true);
       total += loaded.length;
     }
     expect(total).toBe(EXERCISES.length);

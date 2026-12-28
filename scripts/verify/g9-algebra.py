@@ -3,30 +3,16 @@ Recomputes every numeric and algebraic answer of src/data/topics/g9-algebra from
 using pure Python standard library (fractions, math, numeric polynomial/rational evaluation)
 and verifies all 84 exercises pass 100%.
 """
-import json
 import math
-import pathlib
 import re
-import subprocess
+from _bank import bank
 import sys
 from fractions import Fraction as F
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.stdout.reconfigure(encoding="utf-8")
 
 
-def load_exercises():
-    code = "import('./src/data/topics/g9-algebra/exercises.ts').then(m=>process.stdout.write(JSON.stringify(m.default)))"
-    out = subprocess.run(
-        ["node", "--input-type=module", "-e", code],
-        cwd=ROOT,
-        capture_output=True,
-        check=True,
-    )
-    return {e["id"]: e for e in json.loads(out.stdout.decode("utf-8"))}
-
-
-EX = load_exercises()
+EX = {e["id"]: e for e in bank("g9-algebra")}
 SEEN = set()
 BAD = []
 

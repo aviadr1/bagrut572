@@ -1,0 +1,1240 @@
+[
+  {
+    "unit": "g9-similarity/01-similarity-theorems/01-ratio-and-aa",
+    "id": "g9-similarity-01",
+    "level": 1,
+    "title": "יחס דמיון וצלע חסרה",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "נתון $\\triangle ABC \\sim \\triangle DEF$, כאשר $AB = 6\\text{ ס״מ}$ ו־$DE = 9\\text{ ס״מ}$. מהו יחס הדמיון $k = \\frac{AB}{DE}$?",
+        "hints": [
+          "חלקו את $AB$ ב־$DE$ וצמצמו את השבר."
+        ],
+        "solution": [
+          "$k = \\frac{AB}{DE} = \\frac{6}{9} = \\frac{2}{3}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "0.6666666666666666",
+          "display": "\\frac{2}{3}"
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "אם $BC = 10\\text{ ס״מ}$, מהו אורך הצלע $EF$ (בס״מ)?",
+        "hints": [
+          "הציבו בפרופורציה $\\frac{BC}{EF} = \\frac{2}{3}$."
+        ],
+        "solution": [
+          "$\\frac{10}{EF} = \\frac{2}{3} \\implies 2 \\cdot EF = 30 \\implies EF = 15\\text{ ס״מ}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "15",
+          "display": "15"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/01-ratio-and-aa",
+    "id": "g9-similarity-02",
+    "level": 1,
+    "title": "זוויות וצלעות במשולשים דומים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "נתון $\\triangle ABC \\sim \\triangle PQR$, כאשר $\\sphericalangle A = 50^\\circ$ ו־$\\sphericalangle Q = 65^\\circ$. מהו גודל הזווית $\\sphericalangle C$ (במעלות)?",
+        "hints": [
+          "בדמיון זוויות מתאימות שוות: $\\sphericalangle B = \\sphericalangle Q = 65^\\circ$. השתמשו בסכום הזוויות במשולש."
+        ],
+        "solution": [
+          "$\\sphericalangle B = \\sphericalangle Q = 65^\\circ$, ולכן $\\sphericalangle C = 180^\\circ - 50^\\circ - 65^\\circ = 65^\\circ$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "65",
+          "display": "65^\\circ",
+          "tol": 0.1
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "אם $AC = 8\\text{ ס״מ}$, $PR = 12\\text{ ס״מ}$ ו־$PQ = 15\\text{ ס״מ}$, מהו אורך $AB$ (בס״מ)?",
+        "hints": [
+          "כתבו $\\frac{AB}{PQ} = \\frac{AC}{PR}$."
+        ],
+        "solution": [
+          "$\\frac{AB}{15} = \\frac{8}{12} = \\frac{2}{3} \\implies AB = 10\\text{ ס״מ}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "10",
+          "display": "10"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/01-ratio-and-aa",
+    "id": "g9-similarity-03",
+    "level": 2,
+    "title": "מדידת גובה תורן בעזרת צל",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "מקל בגובה $1.6\\text{ מ׳}$ ניצב במאונך לקרקע ומטיל צל באורך $2\\text{ מ׳}$. באותה שעה תורן דגל סמוך מטיל צל באורך $12.5\\text{ מ׳}$. מהו גובה התורן (במטרים)?",
+        "hints": [
+          "המשולשים ישרי הזווית דומים לפי ז.ז (זווית ישרה וזווית קרני השמש). השוו $\\frac{h}{1.6} = \\frac{12.5}{2}$."
+        ],
+        "solution": [
+          "לפי דמיון ז.ז: $\\frac{h}{1.6} = \\frac{12.5}{2} = 6.25 \\implies h = 1.6 \\cdot 6.25 = 10\\text{ מ׳}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "10",
+          "display": "10"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/01-ratio-and-aa",
+    "id": "g9-similarity-04",
+    "level": 2,
+    "title": "הוכחת דמיון וחישוב בעזרת זוויות קודקודיות",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "הקטעים $AC$ ו־$BD$ נחתכים בנקודה $O$. נתון $\\sphericalangle A = \\sphericalangle C$. נמקו מדוע $\\triangle AOB \\sim \\triangle COD$.",
+        "hints": [
+          "חפשו זוג זוויות שוות נוסף ליד נקודת החיתוך $O$."
+        ],
+        "solution": [
+          "נתון $\\sphericalangle A = \\sphericalangle C$, ובנוסף $\\sphericalangle AOB = \\sphericalangle COD$ כזוויות קודקודיות. לכן $\\triangle AOB \\sim \\triangle COD$ לפי משפט דמיון ז.ז."
+        ],
+        "answer": {
+          "kind": "open",
+          "display": "$\\sphericalangle A = \\sphericalangle C$ (נתון) וגם $\\sphericalangle AOB = \\sphericalangle COD$ (זוויות קודקודיות), ולכן $\\triangle AOB \\sim \\triangle COD$ לפי ז.ז."
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "נתון גם $AO = 6$, $CO = 9$ ו־$BO = 8$. חשבו את אורך $DO$.",
+        "hints": [
+          "מהדמיון $\\triangle AOB \\sim \\triangle COD$ נובע $\\frac{AO}{CO} = \\frac{BO}{DO}$."
+        ],
+        "solution": [
+          "$\\frac{6}{9} = \\frac{8}{DO} \\implies 6 \\cdot DO = 72 \\implies DO = 12$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "12",
+          "display": "12"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/01-ratio-and-aa",
+    "id": "g9-similarity-05",
+    "use": "quiz",
+    "level": 1,
+    "title": "זיהוי צלע מתאימה לפי שם הדמיון",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "נתון $\\triangle KLM \\sim \\triangle XYZ$. איזו צלע מתאימה לצלע $KM$?",
+        "hints": [
+          "בדקו אילו אותיות נמצאות במקום הראשון והשלישי בשם המשולש."
+        ],
+        "solution": [
+          "$K$ ראשונה ו־$M$ שלישית, ולכן הן מתאימות ל־$X$ ול־$Z$, כלומר הצלע $XZ$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$XY$",
+            "$YZ$",
+            "$XZ$",
+            "$KL$"
+          ],
+          "correct": 2
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/01-ratio-and-aa",
+    "id": "g9-similarity-06",
+    "use": "quiz",
+    "level": 1,
+    "title": "תנאי מספיק למשפט זווית זווית",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולש הראשון שתי זוויות הן $42^\\circ$ ו־$73^\\circ$. במשולש השני שתי זוויות הן $42^\\circ$ ו־$65^\\circ$. האם המשולשים דומים?",
+        "hints": [
+          "חשבו את הזווית השלישית במשולש הראשון: $180^\\circ - 42^\\circ - 73^\\circ$."
+        ],
+        "solution": [
+          "הזווית השלישית במשולש הראשון היא $180^\\circ - 42^\\circ - 73^\\circ = 65^\\circ$, ולכן יש שני זוגות זוויות שוות ($42^\\circ$ ו־$65^\\circ$) והמשולשים דומים לפי ז.ז."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "כן, לפי משפט דמיון ז.ז",
+            "לא, כי $73^circ \\neq 65^circ$",
+            "אי אפשר לדעת בלי אורכי צלעות",
+            "כן, רק אם הצלעות שוות"
+          ],
+          "correct": 0
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/01-ratio-and-aa",
+    "id": "g9-similarity-07",
+    "use": "quiz",
+    "level": 2,
+    "title": "חישוב צלע ביחס דמיון פשוט",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "נתון $\\triangle ABC \\sim \\triangle DEF$, $AB = 5$, $DE = 15$ ו־$AC = 7$. מהו אורך $DF$?",
+        "hints": [
+          "יחס הדמיון הוא $\\frac{15}{5} = 3$."
+        ],
+        "solution": [
+          "$\\frac{AB}{DE} = \\frac{AC}{DF} \\implies \\frac{5}{15} = \\frac{7}{DF} \\implies DF = 21$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "21",
+          "display": "21"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/02-sas-and-sss",
+    "id": "g9-similarity-08",
+    "level": 2,
+    "title": "בדיקת דמיון לפי שלוש צלעות",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "צלעות משולש $\\triangle ABC$ הן $6, 8, 10$, וצלעות משולש $\\triangle DEF$ הן $9, 12, 15$. מהו יחס הדמיון מהמשולש הקטן לגדול?",
+        "hints": [
+          "חלקו קצרה בקצרה, בינונית בבינונית וארוכה בארוכה."
+        ],
+        "solution": [
+          "$\\frac{6}{9} = \\frac{8}{12} = \\frac{10}{15} = \\frac{2}{3}$, ולכן המשולשים דומים לפי צ.צ.צ ביחס $\\frac{2}{3}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "0.6666666666666666",
+          "display": "\\frac{2}{3}"
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "אם הזווית שמול הצלע $10$ ב־$\\triangle ABC$ היא $90^\\circ$, מהי הזווית שמול הצלע $15$ ב־$\\triangle DEF$?",
+        "hints": [
+          "הצלע $15$ מתאימה לצלע $10$, ולכן הזוויות שמולן שוות."
+        ],
+        "solution": [
+          "בדמיון זוויות מתאימות שוות, ולכן הזווית שמול $15$ היא $90^\\circ$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "90",
+          "display": "90^\\circ",
+          "tol": 0.1
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/02-sas-and-sss",
+    "id": "g9-similarity-09",
+    "level": 2,
+    "title": "חישוב צלע באמצעות משפט צלע זווית צלע",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולשים $\\triangle ABC$ ו־$\\triangle PQR$ נתון $\\sphericalangle A = \\sphericalangle P = 55^\\circ$, $AB = 8$, $AC = 12$, $PQ = 10$, $PR = 15$ ו־$BC = 14$. מצאו את אורך $QR$.",
+        "hints": [
+          "בדקו $\\frac{AB}{PQ}$ ו־$\\frac{AC}{PR}$ כדי להוכיח דמיון לפי צ.ז.צ."
+        ],
+        "solution": [
+          "$\\frac{AB}{PQ} = \\frac{8}{10} = \\frac{4}{5}$ וגם $\\frac{AC}{PR} = \\frac{12}{15} = \\frac{4}{5}$, והזווית הכלואה $\\sphericalangle A = \\sphericalangle P$. לכן $\\triangle ABC \\sim \\triangle PQR$ לפי צ.ז.צ, ומכאן $\\frac{14}{QR} = \\frac{4}{5} \\implies QR = 17.5$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "17.5",
+          "display": "17.5"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/02-sas-and-sss",
+    "id": "g9-similarity-10",
+    "level": 2,
+    "title": "משולש קטן בתוך משולש גדול לפי צלע זווית צלע",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולש $\\triangle ABC$ הנקודה $D$ נמצאת על $AB$ והנקודה $E$ על $AC$, כך ש־$AD = 4$, $AB = 12$, $AE = 6$, $AC = 18$ ו־$BC = 21$. חשבו את אורך $DE$.",
+        "hints": [
+          "$\\sphericalangle A$ משותפת ל־$\\triangle ADE$ ו־$\\triangle ABC$. בדקו את היחסים $\\frac{AD}{AB}$ ו־$\\frac{AE}{AC}$."
+        ],
+        "solution": [
+          "$\\frac{AD}{AB} = \\frac{4}{12} = \\frac{1}{3}$ ו־$\\frac{AE}{AC} = \\frac{6}{18} = \\frac{1}{3}$, עם זווית כלואה משותפת $\\sphericalangle A$. לכן $\\triangle ADE \\sim \\triangle ABC$ לפי צ.ז.צ, ומכאן $DE = \\frac{1}{3} \\cdot 21 = 7$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "7",
+          "display": "7"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/02-sas-and-sss",
+    "id": "g9-similarity-11",
+    "level": 3,
+    "title": "משולש הפוך בתוך משולש לפי צלע זווית צלע",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולש $\\triangle ABC$ הנקודה $D$ על $AB$ והנקודה $E$ על $AC$. נתון $AD = 4$, $AE = 6$, $AB = 12$, $AC = 8$. הוכיחו כי $\\triangle ADE \\sim \\triangle ACB$ (שימו לב לסדר!).",
+        "hints": [
+          "נסו להתאים את הצלע הקצרה ב־$\\triangle ADE$ לצלע הקצרה מבין $AB, AC$ ב־$\\triangle ABC$."
+        ],
+        "solution": [
+          "$\\frac{AD}{AC} = \\frac{4}{8} = \\frac{1}{2}$ וגם $\\frac{AE}{AB} = \\frac{6}{12} = \\frac{1}{2}$, ובנוסף $\\sphericalangle A$ משותפת וכלואה בין הצלעות. לכן $\\triangle ADE \\sim \\triangle ACB$ לפי צ.ז.צ."
+        ],
+        "answer": {
+          "kind": "open",
+          "display": "$\\frac{AD}{AC} = \\frac{4}{8} = \\frac{1}{2}$ ו־$\\frac{AE}{AB} = \\frac{6}{12} = \\frac{1}{2}$, והזווית $\\sphericalangle A$ משותפת וכלואה ביניהן, ולכן $\\triangle ADE \\sim \\triangle ACB$ לפי צ.ז.צ."
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "אם $BC = 14\\text{ ס״מ}$, מהו אורך $DE$ (בס״מ)?",
+        "hints": [
+          "יחס הדמיון הוא $\\frac{1}{2}$, ו־$DE$ מתאימה ל־$CB$."
+        ],
+        "solution": [
+          "$\\frac{DE}{BC} = \\frac{1}{2} \\implies DE = \\frac{14}{2} = 7\\text{ ס״מ}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "7",
+          "display": "7"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/02-sas-and-sss",
+    "id": "g9-similarity-12",
+    "use": "quiz",
+    "level": 2,
+    "title": "בחירת משפט הדמיון המתאים לשלוש צלעות",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "צלעות משולש א הן $5, 7, 9$ וצלעות משולש ב הן $15, 21, 27$. לפי איזה משפט המשולשים דומים?",
+        "hints": [
+          "בדקו את היחס בין כל זוג צלעות מתאימות."
+        ],
+        "solution": [
+          "$\\frac{5}{15} = \\frac{7}{21} = \\frac{9}{27} = \\frac{1}{3}$, ולכן המשולשים דומים לפי צ.צ.צ."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "ז.ז",
+            "צ.ז.צ",
+            "צ.צ.צ",
+            "המשולשים אינם דומים"
+          ],
+          "correct": 2
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/02-sas-and-sss",
+    "id": "g9-similarity-13",
+    "use": "quiz",
+    "level": 2,
+    "title": "בדיקת דמיון צלע צלע צלע שלילית",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "איזה מהמשולשים הבאים **דומה** למשולש שצלעותיו $3, 4, 6$?",
+        "hints": [
+          "בדקו באיזו אפשרות כל שלוש הצלעות הוכפלו באותו מספר."
+        ],
+        "solution": [
+          "כאשר מכפילים $3, 4, 6$ ב־$1.5$ מקבלים $4.5, 6, 9$. בשאר האפשרויות היחס אינו אחיד."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$6, 8, 10$",
+            "$4.5, 6, 9$",
+            "$5, 6, 8$",
+            "$9, 12, 16$"
+          ],
+          "correct": 1
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/02-sas-and-sss",
+    "id": "g9-similarity-14",
+    "use": "quiz",
+    "level": 2,
+    "title": "זיהוי הזווית הכלואה במשפט צלע זווית צלע",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "נתון $\\frac{PQ}{XY} = \\frac{QR}{YZ}$. איזו זווית שווה נדרשת כדי להוכיח $\\triangle PQR \\sim \\triangle XYZ$ לפי צ.ז.צ?",
+        "hints": [
+          "איזו אות משותפת לצלעות $PQ$ ו־$QR$?"
+        ],
+        "solution": [
+          "הזווית הכלואה בין $PQ$ ו־$QR$ היא $\\sphericalangle Q$, והזווית הכלואה בין $XY$ ו־$YZ$ היא $\\sphericalangle Y$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$\\sphericalangle P = \\sphericalangle X$",
+            "$\\sphericalangle Q = \\sphericalangle Y$",
+            "$\\sphericalangle R = \\sphericalangle Z$",
+            "$\\sphericalangle P = \\sphericalangle Z$"
+          ],
+          "correct": 1
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/03-parallel-similarity",
+    "id": "g9-similarity-15",
+    "level": 2,
+    "title": "חישוב קטע על צלע באמצעות ישר מקביל",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$). ידוע ש־$AD = 6$, $DB = 4$ ו־$AE = 9$. מצאו את אורך $EC$.",
+        "hints": [
+          "השתמשו ביחס החלקים $\\frac{AD}{DB} = \\frac{AE}{EC}$."
+        ],
+        "solution": [
+          "$\\frac{6}{4} = \\frac{9}{EC} \\implies 6 \\cdot EC = 36 \\implies EC = 6$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "6",
+          "display": "6"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/03-parallel-similarity",
+    "id": "g9-similarity-16",
+    "level": 2,
+    "title": "חישוב בסיס מקביל במשולש",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$). ידוע ש־$AD = 5$, $DB = 10$ ו־$BC = 18$. חשבו את אורך $DE$.",
+        "hints": [
+          "זכרו לחשב קודם את הצלע המלאה $AB = AD + DB$, ואז להציב $\\frac{DE}{BC} = \\frac{AD}{AB}$."
+        ],
+        "solution": [
+          "$AB = 5 + 10 = 15$. מהדמיון $\\triangle ADE \\sim \\triangle ABC$ נקבל $\\frac{DE}{18} = \\frac{5}{15} = \\frac{1}{3} \\implies DE = 6$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "6",
+          "display": "6"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/03-parallel-similarity",
+    "id": "g9-similarity-17",
+    "level": 3,
+    "title": "מציאת נעלם עם ישר מקביל לצלע",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$. ידוע ש־$AD = x$, $DB = 4$, $DE = 6$ ו־$BC = 10$. מצאו את $x$.",
+        "hints": [
+          "כתבו $\\frac{AD}{AB} = \\frac{DE}{BC}$ כאשר $AB = x + 4$."
+        ],
+        "solution": [
+          "$\\frac{x}{x + 4} = \\frac{6}{10} = \\frac{3}{5} \\implies 5x = 3x + 12 \\implies 2x = 12 \\implies x = 6$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "6",
+          "display": "6"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/03-parallel-similarity",
+    "id": "g9-similarity-18",
+    "level": 3,
+    "title": "חישוב קטע בצורת שעון חול",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "הישרים $AB$ ו־$CD$ מקבילים ($AB \\parallel CD$), והקטעים $AD$ ו־$BC$ נחתכים בנקודה $O$. נתון $AO = 4$, $OD = 10$ ו־$AB = 6$. חשבו את אורך $CD$.",
+        "hints": [
+          "הוכיחו $\\triangle AOB \\sim \\triangle DOC$ לפי ז.ז (זוויות מתחלפות וקודקודיות), ואז כתבו $\\frac{AO}{DO} = \\frac{AB}{DC}$."
+        ],
+        "solution": [
+          "מ־$AB \\parallel CD$ מתקיים $\\triangle AOB \\sim \\triangle DOC$ לפי ז.ז. לכן $\\frac{4}{10} = \\frac{6}{CD} \\implies 4 \\cdot CD = 60 \\implies CD = 15$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "15",
+          "display": "15"
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "אם גם $BC = 21$, מהו אורך הקטע $BO$?",
+        "hints": [
+          "נסמן $BO = x$, אז $CO = 21 - x$, ו־$\\frac{BO}{CO} = \\frac{4}{10} = \\frac{2}{5}$."
+        ],
+        "solution": [
+          "$\\frac{x}{21 - x} = \\frac{2}{5} \\implies 5x = 42 - 2x \\implies 7x = 42 \\implies BO = 6$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "6",
+          "display": "6"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/03-parallel-similarity",
+    "id": "g9-similarity-19",
+    "use": "quiz",
+    "level": 2,
+    "title": "זיהוי הפרופורציה הנכונה לבסיס מקביל",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$). איזה שוויון **תמיד** נכון?",
+        "hints": [
+          "הבסיס $DE$ הוא צלע של $\\triangle ADE$ ו־$BC$ היא צלע של $\\triangle ABC$."
+        ],
+        "solution": [
+          "מכיוון ש־$\\triangle ADE \\sim \\triangle ABC$, מתקיים $\\frac{DE}{BC} = \\frac{AD}{AB}$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$\\frac{DE}{BC} = \\frac{AD}{DB}$",
+            "$\\frac{DE}{BC} = \\frac{AD}{AB}$",
+            "$\\frac{DE}{BC} = \\frac{DB}{AB}$",
+            "$\\frac{DE}{BC} = \\frac{AE}{EC}$"
+          ],
+          "correct": 1
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/03-parallel-similarity",
+    "id": "g9-similarity-20",
+    "use": "quiz",
+    "level": 2,
+    "title": "חישוב קטע מהיר בעזרת ישר מקביל",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$, $AD = 3$, $DB = 6$ ו־$AE = 4$. מהו אורך $EC$?",
+        "hints": [
+          "הציבו $\\frac{AD}{DB} = \\frac{AE}{EC}$."
+        ],
+        "solution": [
+          "$\\frac{3}{6} = \\frac{4}{EC} \\implies \\frac{1}{2} = \\frac{4}{EC} \\implies EC = 8$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "8",
+          "display": "8"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/01-similarity-theorems/03-parallel-similarity",
+    "id": "g9-similarity-21",
+    "use": "quiz",
+    "level": 3,
+    "title": "חישוב בסיס גדול מישר מקביל",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$, $AD = 6$, $DB = 3$ ו־$DE = 8$. מהו אורך $BC$?",
+        "hints": [
+          "חשבו $AB = 6 + 3 = 9$, והציבו $\\frac{6}{9} = \\frac{8}{BC}$."
+        ],
+        "solution": [
+          "$AB = 9$, ולכן $\\frac{8}{BC} = \\frac{6}{9} = \\frac{2}{3} \\implies BC = 12$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "12",
+          "display": "12"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/01-perimeters-and-lines",
+    "id": "g9-similarity-22",
+    "level": 2,
+    "title": "חישוב היקף של משולש דומה",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "נתון $\\triangle ABC \\sim \\triangle DEF$. אורכי הצלעות של $\\triangle ABC$ הם $5\\text{ ס״מ}$, $7\\text{ ס״מ}$ ו־$9\\text{ ס״מ}$. הצלע $DE$ המתאימה לצלע $AB = 5\\text{ ס״מ}$ היא באורך $15\\text{ ס״מ}$. חשבו את ההיקף של $\\triangle DEF$ (בס״מ).",
+        "hints": [
+          "חשבו את היקף $\\triangle ABC$ והכפילו ביחס הדמיון $\\frac{15}{5}$."
+        ],
+        "solution": [
+          "$P_{\\triangle ABC} = 5 + 7 + 9 = 21\\text{ ס״מ}$, ויחס הדמיון הוא $\\frac{15}{5} = 3$. לכן $P_{\\triangle DEF} = 21 \\cdot 3 = 63\\text{ ס״מ}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "63",
+          "display": "63"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/01-perimeters-and-lines",
+    "id": "g9-similarity-23",
+    "level": 2,
+    "title": "יחס גבהים מתאימים במשולשים דומים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "נתון $\\triangle ABC \\sim \\triangle PQR$. הגובה לצלע $BC$ הוא $6\\text{ ס״מ}$, והגובה המתאים לצלע $QR$ הוא $10\\text{ ס״מ}$. מהו יחס הדמיון $\\frac{BC}{QR}$?",
+        "hints": [
+          "יחס הגבהים המתאימים שווה ליחס הדמיון."
+        ],
+        "solution": [
+          "$\\frac{BC}{QR} = \\frac{h_1}{h_2} = \\frac{6}{10} = \\frac{3}{5}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "0.6",
+          "display": "\\frac{3}{5}"
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "אם $QR = 25\\text{ ס״מ}$, מהו אורך הצלע $BC$ (בס״מ)?",
+        "hints": [
+          "הציבו $\\frac{BC}{25} = \\frac{3}{5}$."
+        ],
+        "solution": [
+          "$BC = 25 \\cdot \\frac{3}{5} = 15\\text{ ס״מ}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "15",
+          "display": "15"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/01-perimeters-and-lines",
+    "id": "g9-similarity-24",
+    "level": 2,
+    "title": "תיכונים והיקפים במשולשים דומים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "היקפי שני משולשים דומים הם $24\\text{ ס״מ}$ ו־$36\\text{ ס״מ}$. התיכון במשולש הגדול הוא $12\\text{ ס״מ}$. מהו אורך התיכון המתאים במשולש הקטן (בס״מ)?",
+        "hints": [
+          "יחס התיכונים שווה ליחס ההיקפים $\\frac{24}{36} = \\frac{2}{3}$."
+        ],
+        "solution": [
+          "$\\frac{m}{12} = \\frac{24}{36} = \\frac{2}{3} \\implies m = 8\\text{ ס״מ}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "8",
+          "display": "8"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/01-perimeters-and-lines",
+    "id": "g9-similarity-25",
+    "level": 3,
+    "title": "חוצי זוויות וצלע חסרה בדמיון",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולשים דומים $\\triangle ABC \\sim \\triangle DEF$, אורך חוצה הזווית $AL$ הוא $9\\text{ ס״מ}$, ואורך חוצה הזווית המתאים $DM$ הוא $12\\text{ ס״מ}$. אם ההפרש בין היקף $\\triangle DEF$ להיקף $\\triangle ABC$ הוא $14\\text{ ס״מ}$, מצאו את היקף $\\triangle ABC$ (בס״מ).",
+        "hints": [
+          "יחס ההיקפים הוא $\\frac{9}{12} = \\frac{3}{4}$. סמנו את ההיקפים ב־$3x$ ו־$4x$."
+        ],
+        "solution": [
+          "יחס הדמיון הוא $\\frac{9}{12} = \\frac{3}{4}$. נסמן $P_{\\triangle ABC} = 3x$ ו־$P_{\\triangle DEF} = 4x$. מההפרש $4x - 3x = 14$ נקבל $x = 14$, ולכן $P_{\\triangle ABC} = 3 \\cdot 14 = 42\\text{ ס״מ}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "42",
+          "display": "42"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/01-perimeters-and-lines",
+    "id": "g9-similarity-26",
+    "use": "quiz",
+    "level": 2,
+    "title": "יחס היקפים לפי יחס דמיון",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "יחס הדמיון בין שני משולשים הוא $3:7$. מהו יחס ההיקפים שלהם?",
+        "hints": [
+          "היקף הוא אורך חד־ממדי, ולכן יחס ההיקפים שווה בדיוק ליחס הדמיון."
+        ],
+        "solution": [
+          "יחס ההיקפים של משולשים דומים שווה ליחס הדמיון שלהם, כלומר $3:7$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$3:7$",
+            "$9:49$",
+            "$6:14$",
+            "$3:10$"
+          ],
+          "correct": 0
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/01-perimeters-and-lines",
+    "id": "g9-similarity-27",
+    "use": "quiz",
+    "level": 2,
+    "title": "חישוב גובה מתאים במשולש דומה",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "שני משולשים דומים ביחס צלעות $2:5$. הגובה במשולש הקטן הוא $4\\text{ ס״מ}$. מהו אורך הגובה המתאים במשולש הגדול (בס״מ)?",
+        "hints": [
+          "הציבו $\\frac{4}{h} = \\frac{2}{5}$."
+        ],
+        "solution": [
+          "$\\frac{4}{h} = \\frac{2}{5} \\implies 2h = 20 \\implies h = 10\\text{ ס״מ}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "10",
+          "display": "10"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/01-perimeters-and-lines",
+    "id": "g9-similarity-28",
+    "use": "quiz",
+    "level": 2,
+    "title": "יחס קווים מיוחדים במשולשים דומים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "אם יחס הדמיון בין שני משולשים הוא $k$, איזה מהגדלים הבאים **אינו** נמצא ביחס $k$?",
+        "hints": [
+          "בדקו איזה גודל נמדד בסמ״ר ולא בס״מ."
+        ],
+        "solution": [
+          "היקפים, גבהים ותיכונים מתאימים נמצאים ביחס $k$, ואילו השטחים נמצאים ביחס $k^2$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "היקפי המשולשים",
+            "גבהים מתאימים",
+            "תיכונים מתאימים",
+            "שטחי המשולשים"
+          ],
+          "correct": 3
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/02-area-ratio",
+    "id": "g9-similarity-29",
+    "level": 2,
+    "title": "חישוב שטח מתוך יחס צלעות",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "נתון $\\triangle ABC \\sim \\triangle DEF$, $AB = 4\\text{ ס״מ}$ ו־$DE = 6\\text{ ס״מ}$. מהו יחס השטחים $\\frac{S_{\\triangle ABC}}{S_{\\triangle DEF}}$?",
+        "hints": [
+          "מצאו את יחס הדמיון $k = \\frac{4}{6} = \\frac{2}{3}$ והעלו בריבוע."
+        ],
+        "solution": [
+          "$k = \\frac{4}{6} = \\frac{2}{3}$, ולכן $\\frac{S_{\\triangle ABC}}{S_{\\triangle DEF}} = \\left(\\frac{2}{3}\\right)^2 = \\frac{4}{9}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "0.4444444444444444",
+          "display": "\\frac{4}{9}"
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "אם שטח $\\triangle ABC$ הוא $16\\text{ סמ״ר}$, מהו שטח $\\triangle DEF$ (בסמ״ר)?",
+        "hints": [
+          "הציבו $\\frac{16}{S_{\\triangle DEF}} = \\frac{4}{9}$."
+        ],
+        "solution": [
+          "$\\frac{16}{S_{\\triangle DEF}} = \\frac{4}{9} \\implies 4 \\cdot S_{\\triangle DEF} = 144 \\implies S_{\\triangle DEF} = 36\\text{ סמ״ר}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "36",
+          "display": "36"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/02-area-ratio",
+    "id": "g9-similarity-30",
+    "level": 3,
+    "title": "מציאת צלע מתוך יחס שטחים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "שני משולשים דומים שטחיהם $12\\text{ סמ״ר}$ ו־$27\\text{ סמ״ר}$. אורך צלע במשולש הקטן הוא $8\\text{ ס״מ}$. מהו אורך הצלע המתאימה במשולש הגדול (בס״מ)?",
+        "hints": [
+          "צמצמו $\\frac{12}{27}$ והוציאו שורש ריבועי כדי למצוא את יחס הדמיון $k$."
+        ],
+        "solution": [
+          "$k^2 = \\frac{12}{27} = \\frac{4}{9} \\implies k = \\frac{2}{3}$. מכאן $\\frac{8}{x} = \\frac{2}{3} \\implies x = 12\\text{ ס״מ}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "12",
+          "display": "12"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/02-area-ratio",
+    "id": "g9-similarity-31",
+    "level": 3,
+    "title": "יחס שטחים עם ישר מקביל ושטח טרפז",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$), כך ש־$AD = 2\\text{ ס״מ}$ ו־$DB = 4\\text{ ס״מ}$. אם שטח $\\triangle ABC$ הוא $45\\text{ סמ״ר}$, חשבו את שטח $\\triangle ADE$ (בסמ״ר).",
+        "hints": [
+          "$AB = 2 + 4 = 6$, ולכן יחס הדמיון הוא $\\frac{2}{6} = \\frac{1}{3}$. העלו בריבוע ליחס השטחים."
+        ],
+        "solution": [
+          "$k = \\frac{AD}{AB} = \\frac{2}{6} = \\frac{1}{3}$, ולכן $\\frac{S_{\\triangle ADE}}{S_{\\triangle ABC}} = \\frac{1}{9}$. מכאן $S_{\\triangle ADE} = \\frac{45}{9} = 5\\text{ סמ״ר}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "5",
+          "display": "5"
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "מהו שטח הטרפז $DBCE$ (בסמ״ר)?",
+        "hints": [
+          "שטח הטרפז הוא ההפרש בין שטח המשולש הגדול לשטח המשולש הקטן."
+        ],
+        "solution": [
+          "$S_{DBCE} = S_{\\triangle ABC} - S_{\\triangle ADE} = 45 - 5 = 40\\text{ סמ״ר}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "40",
+          "display": "40"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/02-area-ratio",
+    "id": "g9-similarity-32",
+    "level": 3,
+    "title": "מציאת היקף משולש דומה מתוך שטחים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "שני משולשים דומים שטחיהם $25\\text{ סמ״ר}$ ו־$49\\text{ סמ״ר}$. ההיקף של המשולש הגדול הוא $42\\text{ ס״מ}$. מהו ההיקף של המשולש הקטן (בס״מ)?",
+        "hints": [
+          "הוציאו שורש מיחס השטחים לקבלת יחס ההיקפים $k$."
+        ],
+        "solution": [
+          "$k = \\sqrt{\\frac{25}{49}} = \\frac{5}{7}$. לכן $\\frac{P}{42} = \\frac{5}{7} \\implies P = 30\\text{ ס״מ}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "30",
+          "display": "30"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/02-area-ratio",
+    "id": "g9-similarity-33",
+    "use": "quiz",
+    "level": 2,
+    "title": "יחס שטחים לפי יחס דמיון",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "יחס הדמיון בין שני משולשים הוא $3:4$. מהו יחס השטחים שלהם?",
+        "hints": [
+          "העלו את שני איברי היחס בריבוע."
+        ],
+        "solution": [
+          "יחס השטחים הוא $3^2 : 4^2 = 9:16$."
+        ],
+        "answer": {
+          "kind": "choice",
+          "options": [
+            "$3:4$",
+            "$9:16$",
+            "$6:8$",
+            "$16:9$"
+          ],
+          "correct": 1
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/02-area-ratio",
+    "id": "g9-similarity-34",
+    "use": "quiz",
+    "level": 3,
+    "title": "יחס דמיון מתוך יחס שטחים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "שטח משולש אחד גדול פי $16$ משטח משולש דומה לו. פי כמה ארוכה כל צלע במשולש הגדול מהצלע המתאימה בקטן?",
+        "hints": [
+          "הוציאו שורש ריבועי מ־$16$."
+        ],
+        "solution": [
+          "$k^2 = 16 \\implies k = \\sqrt{16} = 4$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "4",
+          "display": "4"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/02-area-ratio",
+    "id": "g9-similarity-35",
+    "use": "quiz",
+    "level": 3,
+    "title": "שטח משולש גדול מנתוני יחס דמיון",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "שני משולשים דומים ביחס צלעות $1:3$. שטח המשולש הקטן הוא $7\\text{ סמ״ר}$. מהו שטח המשולש הגדול (בסמ״ר)?",
+        "hints": [
+          "יחס השטחים הוא $1^2 : 3^2 = 1:9$."
+        ],
+        "solution": [
+          "$S = 7 \\cdot 3^2 = 7 \\cdot 9 = 63\\text{ סמ״ר}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "63",
+          "display": "63"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/03-similarity-combined",
+    "id": "g9-similarity-36",
+    "level": 3,
+    "title": "אלכסוני טרפז וחישוב אורכים ושטחים",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "בטרפז $ABCD$ ($AB \\parallel CD$) האלכסונים $AC$ ו־$BD$ נחתכים בנקודה $O$. נתון $AB = 6$, $CD = 15$ ו־$AO = 4$. חשבו את אורך הקטע $CO$.",
+        "hints": [
+          "$\\triangle AOB \\sim \\triangle COD$ לפי ז.ז. הציבו $\\frac{AO}{CO} = \\frac{AB}{CD}$."
+        ],
+        "solution": [
+          "מ־$AB \\parallel CD$ מתקיים $\\triangle AOB \\sim \\triangle COD$ לפי ז.ז, ויחס הדמיון הוא $\\frac{6}{15} = \\frac{2}{5}$. לכן $\\frac{4}{CO} = \\frac{2}{5} \\implies CO = 10$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "10",
+          "display": "10"
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "אם שטח $\\triangle AOB$ הוא $12\\text{ סמ״ר}$, חשבו את שטח $\\triangle COD$ (בסמ״ר).",
+        "hints": [
+          "יחס השטחים הוא $\\left(\\frac{2}{5}\\right)^2 = \\frac{4}{25}$."
+        ],
+        "solution": [
+          "$\\frac{12}{S_{\\triangle COD}} = \\frac{4}{25} \\implies S_{\\triangle COD} = 75\\text{ סמ״ר}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "75",
+          "display": "75"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/03-similarity-combined",
+    "id": "g9-similarity-37",
+    "level": 3,
+    "title": "גובה ליתר במשולש ישר זווית",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle C = 90^\\circ$) הורידו גובה $CD$ ליתר $AB$. נתון $AD = 3\\text{ ס״מ}$ ו־$DB = 12\\text{ ס״מ}$. חשבו את אורך הגובה $CD$ (בס״מ).",
+        "hints": [
+          "מהדמיון $\\triangle ACD \\sim \\triangle CBD$ מתקיים $CD^2 = AD \\cdot DB$."
+        ],
+        "solution": [
+          "$\\triangle ACD \\sim \\triangle CBD$ לפי ז.ז, ולכן $\\frac{AD}{CD} = \\frac{CD}{DB} \\implies CD^2 = 3 \\cdot 12 = 36 \\implies CD = 6\\text{ ס״מ}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "6",
+          "display": "6"
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "חשבו את שטח המשולש $\\triangle ABC$ (בסמ״ר).",
+        "hints": [
+          "אורך היתר הוא $AB = AD + DB = 15\\text{ ס״מ}$, והגובה אליו הוא $CD = 6\\text{ ס״מ}$."
+        ],
+        "solution": [
+          "$AB = 3 + 12 = 15\\text{ ס״מ}$, ולכן $S_{\\triangle ABC} = \\frac{15 \\cdot 6}{2} = 45\\text{ סמ״ר}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "45",
+          "display": "45"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/03-similarity-combined",
+    "id": "g9-similarity-38",
+    "level": 4,
+    "title": "דמיון משולשים ושילוב משפט פיתגורס",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle B = 90^\\circ$) נתון $AB = 6\\text{ ס״מ}$ ו־$BC = 8\\text{ ס״מ}$. על היתר $AC$ בוחרים נקודה $D$ כך ש־$AD = 5\\text{ ס״מ}$, ומורידים מ־$D$ אנך $DE$ לצלע $AB$ ($E$ על $AB$). חשבו את אורך היתר $AC$ (בס״מ).",
+        "hints": [
+          "השתמשו במשפט פיתגורס ב־$\\triangle ABC$."
+        ],
+        "solution": [
+          "$AC = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = 10\\text{ ס״מ}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "10",
+          "display": "10"
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "חשבו את אורך האנך $DE$ (בס״מ).",
+        "hints": [
+          "$\\triangle ADE \\sim \\triangle ACB$ לפי ז.ז ($\\sphericalangle A$ משותפת וזווית ישרה). הציבו $\\frac{DE}{BC} = \\frac{AD}{AC}$."
+        ],
+        "solution": [
+          "ב־$\\triangle ADE$ ו־$\\triangle ACB$ יש זווית משותפת $\\sphericalangle A$ וזווית $90^\\circ$, ולכן $\\triangle ADE \\sim \\triangle ACB$. מכאן $\\frac{DE}{8} = \\frac{5}{10} = \\frac{1}{2} \\implies DE = 4\\text{ ס״מ}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "4",
+          "display": "4"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/03-similarity-combined",
+    "id": "g9-similarity-39",
+    "level": 4,
+    "title": "דמיון משולש הפוך וחישוב שטח",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולש $\\triangle ABC$ הנקודה $D$ על $AB$ והנקודה $E$ על $AC$, כך ש־$\\sphericalangle ADE = \\sphericalangle C$. הוכיחו כי $\\triangle ADE \\sim \\triangle ACB$.",
+        "hints": [
+          "חפשו את הזווית המשותפת בנוסף לזווית השווה הנתונה."
+        ],
+        "solution": [
+          "במשולשים $\\triangle ADE$ ו־$\\triangle ACB$: הזווית $\\sphericalangle A$ משותפת, ונתון $\\sphericalangle ADE = \\sphericalangle ACB$. לכן $\\triangle ADE \\sim \\triangle ACB$ לפי ז.ז."
+        ],
+        "answer": {
+          "kind": "open",
+          "display": "$\\sphericalangle A$ משותפת לשני המשולשים ונתון $\\sphericalangle ADE = \\sphericalangle C$, ולכן $\\triangle ADE \\sim \\triangle ACB$ לפי ז.ז."
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "נתון גם $AD = 6$, $AE = 4$ ו־$AC = 12$. חשבו את אורך הצלע $AB$.",
+        "hints": [
+          "מהדמיון $\\triangle ADE \\sim \\triangle ACB$ מתקיים $\\frac{AD}{AC} = \\frac{AE}{AB}$."
+        ],
+        "solution": [
+          "$\\frac{6}{12} = \\frac{4}{AB} \\implies \\frac{1}{2} = \\frac{4}{AB} \\implies AB = 8$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "8",
+          "display": "8"
+        }
+      },
+      {
+        "slot": 2,
+        "prompt": "אם שטח $\\triangle ADE$ הוא $10\\text{ סמ״ר}$, מהו שטח $\\triangle ABC$ (בסמ״ר)?",
+        "hints": [
+          "יחס הדמיון הוא $\\frac{6}{12} = \\frac{1}{2}$, ולכן יחס השטחים הוא $\\frac{1}{4}$."
+        ],
+        "solution": [
+          "יחס הדמיון הוא $\\frac{1}{2}$, לכן יחס השטחים הוא $\\frac{1}{4}$, ו־$S_{\\triangle ABC} = 4 \\cdot 10 = 40\\text{ סמ״ר}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "40",
+          "display": "40"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/03-similarity-combined",
+    "id": "g9-similarity-40",
+    "use": "quiz",
+    "level": 3,
+    "title": "יחס שטחים באלכסוני טרפז",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "בטרפז $ABCD$ ($AB \\parallel CD$) האלכסונים נחתכים ב־$O$. נתון $AB = 5$ ו־$CD = 10$. מהו היחס $\\frac{S_{\\triangle AOB}}{S_{\\triangle COD}}$?",
+        "hints": [
+          "$\\triangle AOB \\sim \\triangle COD$ ביחס $\\frac{5}{10} = \\frac{1}{2}$. העלו בריבוע."
+        ],
+        "solution": [
+          "$k = \\frac{AB}{CD} = \\frac{5}{10} = \\frac{1}{2}$, ולכן $\\frac{S_{\\triangle AOB}}{S_{\\triangle COD}} = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "0.25",
+          "display": "\\frac{1}{4}"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/03-similarity-combined",
+    "id": "g9-similarity-41",
+    "use": "quiz",
+    "level": 3,
+    "title": "גובה ליתר במשולש ישר זווית מהיר",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle C = 90^\\circ$) הגובה $CD$ מחלק את היתר לחלקים $AD = 4$ ו־$DB = 16$. מהו אורך הגובה $CD$?",
+        "hints": [
+          "השתמשו בנוסחה $CD^2 = AD \\cdot DB$."
+        ],
+        "solution": [
+          "$CD^2 = 4 \\cdot 16 = 64 \\implies CD = 8$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "8",
+          "display": "8"
+        }
+      }
+    ]
+  },
+  {
+    "unit": "g9-similarity/02-ratios-and-areas/03-similarity-combined",
+    "id": "g9-similarity-42",
+    "use": "quiz",
+    "level": 4,
+    "title": "שטח טרפז מתוך משולש חתוך במקביל",
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "במשולש $\\triangle ABC$ מעבירים $DE \\parallel BC$ כך ש־$\\frac{AD}{AB} = \\frac{2}{3}$. אם שטח $\\triangle ABC$ הוא $27\\text{ סמ״ר}$, מהו שטח הטרפז $DBCE$ (בסמ״ר)?",
+        "hints": [
+          "חשבו קודם את שטח $\\triangle ADE$ לפי יחס שטחים $\\left(\\frac{2}{3}\\right)^2 = \\frac{4}{9}$, ואז החסירו מ־$27$."
+        ],
+        "solution": [
+          "$S_{\\triangle ADE} = \\frac{4}{9} \\cdot 27 = 12\\text{ סמ״ר}$, ולכן $S_{DBCE} = 27 - 12 = 15\\text{ סמ״ר}$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "15",
+          "display": "15"
+        }
+      }
+    ]
+  }
+]

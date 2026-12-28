@@ -2,6 +2,7 @@
 uv run --with sympy python scripts/verify/g10_algebra_tex.py [part of a path] [--list]
 Goes over every formula in the lessons, guided lessons, exercises and ideas of the topic. A chain a=b=c without letters must be
 true. With --list it also prints the chains with letters that are not identities (equations, or mistakes), to be read by a person."""
+from _bank import reading_text
 import pathlib, re, sys
 import sympy as sp
 
@@ -71,7 +72,7 @@ def close(a, b, letters=()):
 
 
 def formulas(path):
-    t = path.read_text(encoding="utf-8")
+    t = reading_text(path)
     for m in re.finditer(r"\$\$([\s\S]+?)\$\$|\$(?!\{)([^$\n]+?)\$", t):
         yield m[1] or m[2]
 
@@ -96,8 +97,8 @@ def chains(tex):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     want = next((a for a in sys.argv[1:] if not a.startswith("--")), "")
-    dirs = ["src/content/lessons", "src/data/interactive", "src/data/topics", "src/content/ideas", "src/components/ideas", "src/content/formulas"]
-    files = sorted(f for d in dirs for f in (ROOT / d).rglob("*") if f.suffix in (".mdx", ".ts", ".tsx") and "g10-algebra" in f.relative_to(ROOT).as_posix() and want in f.as_posix())
+    dirs = ["src/data/exercises/banks", "src/data/guides", "src/content/lessons", "src/data/interactive", "src/data/topics", "src/content/ideas", "src/components/ideas", "src/content/formulas"]
+    files = sorted(f for d in dirs for f in (ROOT / d).rglob("*") if f.suffix in (".mdx", ".ts", ".tsx", ".json") and "g10-algebra" in f.relative_to(ROOT).as_posix() and want in f.as_posix())
     done, bad, contra = 0, 0, 0
     for f in files:
         for tex in formulas(f):
