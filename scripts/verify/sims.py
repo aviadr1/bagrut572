@@ -84,7 +84,13 @@ with sync_playwright() as pw:
         if page.evaluate(G): fail("gallery: a topic is open before choosing")
         page.screenshot(path="shots/gallery.png")
         for t in page.eval_on_selector_all("[data-pick]", "e=>e.map(x=>x.dataset.pick)"):
-            page.locator(f'[data-pick="{t}"]').click(); page.wait_for_timeout(500)
+            pick = page.locator(f'[data-pick="{t}"]')
+            # Topic buttons of other courses are intentionally hidden. Use the same course
+            # URL as a student before testing the button, including the grade 9 gallery.
+            if not pick.is_visible():
+                course = pick.get_attribute('data-for').split()[0]
+                page.goto(f"{a.base}/simulations/?course={course}")
+            pick.click(); page.wait_for_timeout(500)
             if page.evaluate(G) != t or not page.url.endswith("#" + t) or page.locator('[data-pick][aria-pressed="true"]').get_attribute("data-pick") != t: fail("gallery: choosing", t)
             print("  gallery", t, page.evaluate("document.documentElement.scrollHeight"), "px")
         page.goto("about:blank"); page.goto(a.base + "/simulations/#DeMoivre"); page.wait_for_timeout(1200)
