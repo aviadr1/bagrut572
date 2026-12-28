@@ -1,0 +1,107 @@
+[
+  {
+    "youtubeId": "3wpm45-XLFg",
+    "title": "מהם מושגי היסוד בהסתברות? | שיעור 1 בקורס הסתברות לבגרות | מתמטיקה עם רגב",
+    "channel": "מתמטיקה עם רגב",
+    "lang": "he",
+    "topic": "g9-probability",
+    "lessons": [
+      "g9-probability/01-basic-and-two-stage"
+    ],
+    "units": [
+      "g9-probability/01-basic-and-two-stage/01-basic-and-complement"
+    ],
+    "minutes": 6,
+    "why": "מושגי היסוד בהסתברות: מרחב מדגם, הסתברות קלאסית ומאורע משלים."
+  },
+  {
+    "youtubeId": "uzkc-qNVoOk",
+    "title": "Probability explained | Independent and dependent events | Probability and Statistics | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g9-probability",
+    "lessons": [
+      "g9-probability/01-basic-and-two-stage"
+    ],
+    "units": [
+      "g9-probability/01-basic-and-two-stage/01-basic-and-complement"
+    ],
+    "minutes": 8,
+    "why": "מבוא להסתברות קלאסית וחישוב סיכויים בסיסי (באנגלית)."
+  },
+  {
+    "youtubeId": "-vHyuTOALSk",
+    "title": "הסתברות עץ-כיתה ט.\" לפחות אחד יפעל...\" ,\" רק אחד יפעל...\"",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-probability",
+    "lessons": [
+      "g9-probability/01-basic-and-two-stage"
+    ],
+    "units": [
+      "g9-probability/01-basic-and-two-stage/02-table-and-tree"
+    ],
+    "minutes": 11,
+    "why": "הסתברות דו-שלבית עם דיאגרמת עץ לכיתה ט׳, כולל ״לפחות אחד״ ו״רק אחד״."
+  },
+  {
+    "youtubeId": "y363HpFYzmc",
+    "title": "הסתברות - דיאגרמת עץ | שאלון 804 ג' עמ' 546 שאלה 46 | פתרון וידאו",
+    "channel": "MY.GEVA - אתר פתרונות וידאו במתמטיקה מבית יואל גבע",
+    "lang": "he",
+    "topic": "g9-probability",
+    "lessons": [
+      "g9-probability/01-basic-and-two-stage"
+    ],
+    "units": [
+      "g9-probability/01-basic-and-two-stage/02-table-and-tree"
+    ],
+    "minutes": 10,
+    "why": "פתרון שאלת הסתברות דו-שלבית מסודרת בעזרת דיאגרמת עץ."
+  },
+  {
+    "youtubeId": "Zxvc6iPKdec",
+    "title": "Count outcomes using tree diagram | Statistics and probability | 7th grade | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g9-probability",
+    "lessons": [
+      "g9-probability/01-basic-and-two-stage"
+    ],
+    "units": [
+      "g9-probability/01-basic-and-two-stage/02-table-and-tree"
+    ],
+    "minutes": 5,
+    "why": "ספירת אפשרויות וחישוב הסתברות דו-שלבית בעזרת דיאגרמת עץ (באנגלית)."
+  },
+  {
+    "youtubeId": "aqvHGzY8PL4",
+    "title": "דיאגרמת עץ - הוצאה ללא החזרה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-probability",
+    "lessons": [
+      "g9-probability/01-basic-and-two-stage"
+    ],
+    "units": [
+      "g9-probability/01-basic-and-two-stage/03-without-replacement"
+    ],
+    "minutes": 7,
+    "why": "בניית דיאגרמת עץ וחישוב הסתברויות בניסוי ללא החזרה."
+  },
+  {
+    "youtubeId": "6FZZVlgC5oE",
+    "title": "הסתברות - דיאגרמת עץ | שאלון 801 עמ' 497 שאלה 6 | פתרון וידאו",
+    "channel": "MY.GEVA - אתר פתרונות וידאו במתמטיקה מבית יואל גבע",
+    "lang": "he",
+    "topic": "g9-probability",
+    "lessons": [
+      "g9-probability/01-basic-and-two-stage"
+    ],
+    "units": [
+      "g9-probability/01-basic-and-two-stage/03-without-replacement"
+    ],
+    "minutes": 12,
+    "why": "פתרון שאלה משולבת בהסתברות דו-שלבית בעזרת דיאגרמת עץ."
+  }
+]

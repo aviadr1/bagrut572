@@ -22,8 +22,16 @@ const link = (id: string) => {
 };
 const links = Object.fromEntries(MOCK_EXAMS.flatMap((e) => e.questions.flatMap((q) => q.parts.map((p) => p.review ?? q.unit ?? q.lesson))).map((id) => [id, link(id)]));
 
-/** Courses with tests at school (today only grade 10): the tests whose topics are ready, and the test of each ready lesson. */
-const classes = VISIBLE_COURSES.filter((c) => c.exams === 'class').map((c) => c.id).join(' ');
+/** Courses with tests at school: grade 10 has full class tests; other grade courses show their lesson tests. */
+const g10Ready = VISIBLE_COURSES.some((c) => c.id === 'g10-4');
+const g9Course = VISIBLE_COURSES.find((c) => c.id === 'g9-a');
+const g9Lessons = (g9Course?.year ?? []).map((b) => ({
+  name: b.name,
+  lessons: b.lessons.flatMap((id) => {
+    const page = all.find((l) => l.id === id), topic = topicOfLesson(id);
+    return page && topic?.ready && EXERCISES.some((e) => e.lesson === id && e.use === 'quiz') ? [{ href: `/lessons/${id}/#test`, title: page.data.title, topic: topic.id, topicTitle: topic.title }] : [];
+  }),
+})).filter((b) => b.lessons.length);
 const tests = CLASS_TESTS.filter(isReady);
 const testLinks = Object.fromEntries(tests.flatMap((t) => t.questions.flatMap((q) => q.parts.map((p) => p.review!))).map((id) => [id, link(id)]));
 const lessonTests: Record<string, LessonTest[]> = Object.fromEntries(TEST_GROUPS.map((g) => [g.id, g.lessons.flatMap((id) => {
@@ -74,14 +82,32 @@ const rules: [string, string][] = [['משך', 'duration'], ['מבנה', 'structu
     </details>
   </div>
   </div>
-  {classes && (
-    <div data-for={classes}>
+  {g10Ready && (
+    <div data-for="g10-4">
       <div class="exam-about">
         <h1>מבחנים</h1>
         <p class="page-intro">מבחנים מלאים לפי סדר השנה, כל אחד בשתי גרסאות, ולפני כל אחד מבחן קצר על כל שיעור. אחרי ההגשה מקבלים פתרון מלא, ניקוד לכל סעיף וקישור ליחידה שמלמדת אותו.</p>
         <p class="page-intro">את המבנה, האורך והניקוד קבענו אנחנו, לא משרד החינוך. המבחן בכיתה שלכם יכול להיראות אחרת.</p>
       </div>
       <ClassTests client:visible links={testLinks} show={tests.map((t) => t.id)} lessons={lessonTests} />
+    </div>
+  )}
+  {g9Course && (
+    <div data-for="g9-a">
+      <div class="exam-about">
+        <h1>מבחנים</h1>
+        <p class="page-intro">מבחן קצר לכל שיעור בכיתה ט׳, הקבצה א׳, לפי סדר השנה. כל מבחן בודק את כל היחידות של השיעור עם בדיקה מיידית וקישור לחזרה.</p>
+      </div>
+      <section aria-label="מבחני שיעור" class="ct">
+        {g9Lessons.map((g) => (
+          <section class="ct-group">
+            <h2>{g.name}</h2>
+            <ul class="ct-lessons">
+              {g.lessons.map((l) => <li data-topic={l.topic}><a href={l.href}>{l.title} <span class="muted">{l.topicTitle}</span></a></li>)}
+            </ul>
+          </section>
+        ))}
+      </section>
     </div>
   )}
 </Base>

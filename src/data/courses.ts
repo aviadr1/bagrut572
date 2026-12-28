@@ -4,7 +4,7 @@
  */
 import { ALL_TOPICS, topicOf, topicOfLesson, type Topic, type TopicId } from './curriculum.ts';
 
-export type CourseId = '572' | 'g10-4';
+export type CourseId = '572' | 'g10-4' | 'g9-a';
 export interface TopicGroup {
   name: string; /** a few words beside the name */ note?: string;
   /** a label for one topic, on summary pages and the map; without it, `name` */ badge?: string;
@@ -58,6 +58,22 @@ export const COURSES: Course[] = [
       { name: 'טריגונומטריה, נגזרת וקיצון', lessons: ['g10-trig/01-ratios', 'g10-trig/02-values', 'g10-derivative/01-rate-of-change', 'g10-derivative/02-rules', 'g10-trig/03-shapes', 'g10-lines/05-slope-and-angle', 'g10-derivative/03-tangent', 'g10-derivative/04-investigation', 'g10-derivative/05-derivative-graph', 'g10-extremum/01-method', 'g10-extremum/02-geometry', 'g10-extremum/03-on-graphs'] },
       { name: 'קטעים מיוחדים ופונקציית שורש', lessons: ['g10-geometry/04-medians-and-heights', 'g10-geometry/05-bisectors', 'g10-roots/01-meet-root', 'g10-roots/02-equations', 'g10-roots/03-derivative', 'g10-roots/04-investigation', 'g10-extremum/04-with-roots'] },
       { name: 'סטטיסטיקה והסתברות', lessons: ['g10-statistics/01-data', 'g10-statistics/02-graphs', 'g10-statistics/03-center', 'g10-statistics/04-spread', 'g10-probability/01-events', 'g10-probability/02-table', 'g10-probability/03-conditional', 'g10-probability/04-tree'] },
+    ],
+    exams: 'class',
+  },
+  {
+    id: 'g9-a', card: 'g9-graphs', kind: 'grade', name: 'כיתה ט׳, הקבצה א׳', title: 'מתמטיקה לכיתה ט׳, הקבצה א׳',
+    description: 'שיעורים, תרגילים עם פתרונות מלאים וסימולציות במתמטיקה לכיתה ט׳, הקבצה א׳.',
+    groups: [
+      { name: 'אלגברה ופונקציות', topics: ['g9-algebra', 'g9-graphs'] },
+      { name: 'גאומטריה', topics: ['g9-geometry', 'g9-similarity'] },
+      { name: 'הסתברות', topics: ['g9-probability'] },
+    ],
+    year: [
+      { name: 'כפל מקוצר, משוואות וישרים מקבילים', lessons: ['g9-algebra/01-short-and-equations', 'g9-geometry/01-parallel-lines', 'g9-algebra/02-factoring', 'g9-geometry/02-isosceles'] },
+      { name: 'שברים אלגבריים ותכונות הגרף', lessons: ['g9-algebra/03-fractions', 'g9-graphs/01-graph-properties', 'g9-graphs/02-parabola'] },
+      { name: 'מרובעים מיוחדים ודמיון משולשים', lessons: ['g9-geometry/03-quadrilaterals', 'g9-similarity/01-similarity-theorems', 'g9-similarity/02-ratios-and-areas'] },
+      { name: 'הסתברות', lessons: ['g9-probability/01-basic-and-two-stage'] },
     ],
     exams: 'class',
   },

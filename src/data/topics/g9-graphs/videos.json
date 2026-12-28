@@ -1,0 +1,302 @@
+[
+  {
+    "youtubeId": "02i8KOWtNnU",
+    "title": "קדם אנליזה – קריאת גרפים והצבה בפונקציה",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "lang": "he",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/01-graph-properties"
+    ],
+    "units": [
+      "g9-graphs/01-graph-properties/01-axes-and-extrema"
+    ],
+    "minutes": 6,
+    "why": "קריאת גרף פונקציה, מציאת נקודות חיתוך עם הצירים והצבה בפונקציה."
+  },
+  {
+    "youtubeId": "LNSB0N6esPU",
+    "title": "Introduction to intercepts |  Algebra I | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/01-graph-properties"
+    ],
+    "units": [
+      "g9-graphs/01-graph-properties/01-axes-and-extrema"
+    ],
+    "minutes": 7,
+    "why": "זיהוי נקודות חיתוך עם צירי $x$ ו-$y$ מתוך גרף (באנגלית)."
+  },
+  {
+    "youtubeId": "Hoyv3-BMAGc",
+    "title": "Introduction to minimum and maximum points | Functions | Algebra I | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/01-graph-properties"
+    ],
+    "units": [
+      "g9-graphs/01-graph-properties/01-axes-and-extrema"
+    ],
+    "minutes": 6,
+    "why": "מבוא לנקודות מינימום ומקסימום על גרף של פונקציה (באנגלית)."
+  },
+  {
+    "youtubeId": "LJ7PDejA3Ag",
+    "title": "🎓פרבולה כיתה ט-מציאת תחומי עלייה ותחומי ירידה של פרבולה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/01-graph-properties"
+    ],
+    "units": [
+      "g9-graphs/01-graph-properties/02-monotone-and-sign"
+    ],
+    "minutes": 5,
+    "why": "מציאת תחומי עלייה ותחומי ירידה מתוך גרף בכיתה ט׳."
+  },
+  {
+    "youtubeId": "wgKvy39jcHw",
+    "title": "🎓פרבולה כיתה ט-מציאת תחומי חיוביות ושליליות של פרבולה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/01-graph-properties"
+    ],
+    "units": [
+      "g9-graphs/01-graph-properties/02-monotone-and-sign"
+    ],
+    "minutes": 7,
+    "why": "מציאת תחומי חיוביות ושליליות של פונקציה מתוך גרף בכיתה ט׳."
+  },
+  {
+    "youtubeId": "eDv7dk9uNmM",
+    "title": "Positive and negative intervals examples | Functions and their graphs | Algebra II | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/01-graph-properties"
+    ],
+    "units": [
+      "g9-graphs/01-graph-properties/02-monotone-and-sign"
+    ],
+    "minutes": 1,
+    "why": "דוגמאות קצרות לקריאת תחומי חיוביות ושליליות מגרף (באנגלית)."
+  },
+  {
+    "youtubeId": "Z5Wt5T9iCtg",
+    "title": "פתרון בוחן 41 - 5 יחידות-כמה פתרונות יש למשוואה על סמך גרף הפונקציה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/01-graph-properties"
+    ],
+    "units": [
+      "g9-graphs/01-graph-properties/03-solutions-from-graph"
+    ],
+    "minutes": 3,
+    "why": "איך קובעים כמה פתרונות יש למשוואה $f(x)=k$ באמצעות חיתוך עם ישר אופקי בגרף."
+  },
+  {
+    "youtubeId": "EQwrOE86YPw",
+    "title": "Determining the number of solutions of a quadratic graphically | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/01-graph-properties"
+    ],
+    "units": [
+      "g9-graphs/01-graph-properties/03-solutions-from-graph"
+    ],
+    "minutes": 3,
+    "why": "קביעת מספר הפתרונות של משוואה ריבועית מתוך גרף הפונקציה (באנגלית)."
+  },
+  {
+    "youtubeId": "REsYCgrkwmk",
+    "title": "קדם אנליזה -כיתות ט-י-התאמה בין גרף לפונקציה וזיהוי תחומי חיוביות/שליליות.שאלה 2.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/01-graph-properties"
+    ],
+    "units": [
+      "g9-graphs/01-graph-properties/04-graph-combined"
+    ],
+    "minutes": 10,
+    "why": "התאמה בין גרף לביטוי הפונקציה וזיהוי תכונות הגרף לכיתה ט׳."
+  },
+  {
+    "youtubeId": "_5RwkQ8sPA0",
+    "title": "שאלה באוריינות-כיתה ט קריאת גרפים-שני אצנים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/01-graph-properties"
+    ],
+    "units": [
+      "g9-graphs/01-graph-properties/04-graph-combined"
+    ],
+    "minutes": 12,
+    "why": "שאלת אוריינות בקריאת גרפים לכיתה ט׳ המשלבת השוואה בין שני גרפים."
+  },
+  {
+    "youtubeId": "dKTm7NVvPio",
+    "title": "✏️פרבולה כיתה ט-הזזה אפקית והזזה אנכית של פרבולה בהצגה קודקודית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/02-parabola"
+    ],
+    "units": [
+      "g9-graphs/02-parabola/01-shifts"
+    ],
+    "minutes": 4,
+    "why": "הזזה אופקית ואנכית של פרבולה בהצגה הקודקודית לכיתה ט׳."
+  },
+  {
+    "youtubeId": "BSaAJO6Vvbo",
+    "title": "פרבולה כיתה ט-הזזה אנכית למעלה ולמטה-משפחת  y=x^2+c",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/02-parabola"
+    ],
+    "units": [
+      "g9-graphs/02-parabola/01-shifts"
+    ],
+    "minutes": 22,
+    "why": "הסבר מפורט על הזזה אנכית של פרבולות ממשפחת $y=x^2+c$ בכיתה ט׳."
+  },
+  {
+    "youtubeId": "7QMoNY6FzvM",
+    "title": "Graphing a parabola in vertex form | Quadratic equations | Algebra I | Khan Academy",
+    "channel": "Khan Academy",
+    "lang": "en",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/02-parabola"
+    ],
+    "units": [
+      "g9-graphs/02-parabola/01-shifts"
+    ],
+    "minutes": 3,
+    "why": "שרטוט פרבולה מתוך הצורה הקודקודית וההזזות שלה (באנגלית)."
+  },
+  {
+    "youtubeId": "fs7kymwq4CQ",
+    "title": "מציאת קודקוד פרבולה-כיתה ט",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/02-parabola"
+    ],
+    "units": [
+      "g9-graphs/02-parabola/02-vertex-and-axes"
+    ],
+    "minutes": 5,
+    "why": "מציאת שיעורי קודקוד הפרבולה מתוך ההצגה הסטנדרטית לכיתה ט׳."
+  },
+  {
+    "youtubeId": "tDn8vRcf6nM",
+    "title": "פרבולה-מציאת נקודות חיתוך של פרבולה עם הצירים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/02-parabola"
+    ],
+    "units": [
+      "g9-graphs/02-parabola/02-vertex-and-axes"
+    ],
+    "minutes": 11,
+    "why": "מציאת נקודות החיתוך של פרבולה עם צירי $x$ ו-$y$."
+  },
+  {
+    "youtubeId": "8eNdULrXc0g",
+    "title": "מהו ציר סימטריה של פרבולה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/02-parabola"
+    ],
+    "units": [
+      "g9-graphs/02-parabola/02-vertex-and-axes"
+    ],
+    "minutes": 10,
+    "why": "מהו ציר הסימטריה של פרבולה ואיך מוצאים את משוואתו."
+  },
+  {
+    "youtubeId": "DKqNRODDRIw",
+    "title": "פרבולה כיתה ט-חקירת פרבולה,חיתוך עם הצירים,קודקוד,מציאת שטחים ומציאת פרמטר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/02-parabola"
+    ],
+    "units": [
+      "g9-graphs/02-parabola/03-parabola-properties"
+    ],
+    "minutes": 14,
+    "why": "חקירת פרבולה מלאה לכיתה ט׳: קודקוד, נקודות חיתוך עם הצירים וחישוב שטחים."
+  },
+  {
+    "youtubeId": "DBMV2vzSaDA",
+    "title": "חקירת פרבולה כיתה ט-רמה מתקדמת-סעיף חשיבה/הזזה בסוף.כדאי להכיר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/02-parabola"
+    ],
+    "units": [
+      "g9-graphs/02-parabola/03-parabola-properties"
+    ],
+    "minutes": 13,
+    "why": "חקירת פרבולה ברמה מתקדמת לכיתה ט׳ כולל סעיף הזזה וחשיבה."
+  },
+  {
+    "youtubeId": "OdnGT1uF11w",
+    "title": "פרבולה כיתה ט-נחקור פרבולה וישר החותכים זה את זה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/02-parabola"
+    ],
+    "units": [
+      "g9-graphs/02-parabola/04-line-and-parabola"
+    ],
+    "minutes": 10,
+    "why": "חקירת פרבולה וישר החותכים זה את זה ומציאת נקודות החיתוך ביניהם."
+  },
+  {
+    "youtubeId": "yWNooTvlk3o",
+    "title": "פרבולה כיתה ט-רמה מוגברת-חיתוך בין ישר לפרבולה ובאיזה תחום מתקיים f(x) מעל g(x).",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g9-graphs",
+    "lessons": [
+      "g9-graphs/02-parabola"
+    ],
+    "units": [
+      "g9-graphs/02-parabola/04-line-and-parabola"
+    ],
+    "minutes": 9,
+    "why": "חיתוך בין ישר לפרבולה ומציאת התחומים שבהם גרף אחד מעל השני."
+  }
+]
