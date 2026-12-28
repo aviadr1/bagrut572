@@ -1,16 +1,33 @@
 # Simulations: props for embedding in units
 
-Every simulation works without props. In a short unit, keep one idea on screen: preset the values, keep one or two controls, and write your own challenge.
+Use the simulation block in [the editor](cms.md) to select a renderer and a named preset. In a short unit, keep one idea on screen. Set initial values, keep one or two controls and give the student a challenge.
 
 ```mdx
-import GeometricSpiral from '../../../../components/sims/GeometricSpiral';
+import Sim from '~/components/Sim.astro';
 
-<GeometricSpiral client:visible initialQ={{ r: 1, deg: 72 }} initialN={6} controls={['n']} move={[]}
-  lines={[1, 4]} ask="כמה איברים שונים יש בסדרה?"
-  challenge="הגדילו את $n$. מאיזה איבר הסדרה מתחילה לחזור על עצמה?" answer="$a_6=a_1$, כי $q^5=1$." />
+<Sim name="GeometricSpiral" version="1" preset="GeometricSpiral/complex-sequences-04-exam-strategy-02-areas" />
 ```
 
-In MDX attributes, write a string that contains a backslash as `` challenge={String.raw`$\frac12$`} ``.
+The versioned record in `src/data/simulations/GeometricSpiral.json` contains the gallery entry and presets. To author a different starting point, add a preset such as this to its `presets` list.
+
+```json
+{
+  "id": "pentagon",
+  "label": "מחזור של חמישה איברים",
+  "hide": ["move"],
+  "props": {
+    "initialQ": { "r": 1, "deg": 72 },
+    "initialN": 6,
+    "controls": ["n"],
+    "lines": [1, 4],
+    "ask": "כמה איברים שונים יש בסדרה?",
+    "challenge": "הגדילו את $n$. מאיזה איבר הסדרה מתחילה לחזור על עצמה?",
+    "answer": "$a_6=a_1$, כי $q^5=1$."
+  }
+}
+```
+
+After publishing the preset, select it by label or use `preset="GeometricSpiral/pentagon"`. The tables describe the renderer inputs after the preset is resolved. Omit a field to keep its default. Use `hide` to preserve an explicitly empty filter on editor saves. A JSON string needs two backslashes for each LaTeX backslash. In the editor use one. The supported inputs for every renderer are defined in `src/lib/plot/simulation-options.ts`.
 
 ## Props of every simulation
 
@@ -79,7 +96,7 @@ Others, with the generic props:
 
 ## Changing a simulation
 
-Shared code is in `src/lib/plot`: `math.ts` and `functions.ts` (pure, tested), `Plot.tsx` (axes, marks, draggable `Handle`), `Scene.tsx` (rotatable 3D), `ui.tsx` (frame, sliders, challenges). Gallery text is in `src/lib/plot/registry.ts`. To check in a real browser: build, serve on port 4602, then `uv run --with playwright python scripts/verify/sims.py --shots`.
+Shared code is in `src/lib/plot`: `math.ts` and `functions.ts` (pure, tested), `Plot.tsx` (axes, marks, draggable `Handle`), `Scene.tsx` (rotatable 3D), `ui.tsx` (frame, sliders, challenges). The registry loads gallery text from `src/data/simulations/`. Edit the task prompts, explanations and labels under `src/data/sim-copy/`. Preserve numbered placeholders such as `[[1]]` for computed values. To check in a real browser: build, serve on port 4602, then `uv run --with playwright python scripts/verify/sims.py --shots`.
 
 ## Text inside a plot
 `src/lib/plot/labels.ts` keeps labels apart after every change: labels of handles first, then other labels, names of axes, axis numbers. What has no free place is left out until it has one. `dx`, `dy` and `anchor` of a `Label` are the preferred place, not a fixed one.
