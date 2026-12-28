@@ -14,13 +14,13 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import Figure from '~/components/practice/Figure';
-import ParabolaLab from '~/components/sims/g10-functions/ParabolaLab';
+import Sim from '~/components/Sim.astro';
 
 כשהפרבולה נתונה בצורה קודקודית $y=a(x-p)^2+k$, הקודקוד כתוב לנו מול העיניים. אבל ברוב התרגילים הפרבולה מגיעה ״פתוחה״, בצורה הסטנדרטית $y=ax^2+bx+c$. איך שולפים ממנה את הקודקוד בלי לפתוח מחדש ריבוע בכל פעם?
 
 הסוד הוא **הסימטריה של הפרבולה**. גררו את הנקודה $P$ לאורך הפרבולה הבאה ועקבו אחרי הנקודה השנייה שנמצאת איתה באותו גובה, ואחרי המספר שרשום כ״האמצע״.
 
-<ParabolaLab client:visible initialA={1} initialB={-4} initialC={1} initialX={0} controls={['x']} tasks={[]} />
+<Sim name="ParabolaLab" version="1" preset="ParabolaLab/g10-functions-02-linear-and-quadratic-02-vertex" />
 
 לאן שלא גררתם את $P$, האמצע בין שתי הנקודות נשאר תמיד $x=2$ — בדיוק ציר הסימטריה ושיעור ה־$x$ של הקודקוד. כלומר: אם מוצאים זוג אחד של נקודות באותו גובה, הקודקוד חייב לשבת בדיוק באמצע ביניהן.
 

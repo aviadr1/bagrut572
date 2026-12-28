@@ -7,7 +7,7 @@ technique: שימוש בקטע אמצעים במשולש ובטרפז ובמשפ
 goals: [להשתמש בתכונות קטע האמצעים במשולש ובטרפז כולל המשפט ההפוך, להפעיל משפט פיתגורס תיכון ליתר ומשולש שלושים שישים תשעים]
 ---
 import Drawing from '~/components/ideas/Drawing.astro';
-import TriangleLab from '~/components/sims/g10-geometry/TriangleLab';
+import Sim from '~/components/Sim.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
@@ -57,11 +57,7 @@ export const arc = (cx, cy, r, a1, a2, color) => ({ x: (t) => cx + r * Math.cos(
 
 בדקו זאת בעצמכם: גררו את הקודקוד $A$ לכל כיוון שתרצו, ועקבו אחרי היחס $\frac{MN}{BC}$ ואחרי שתי הזוויות המתאימות.
 
-<TriangleLab
-  client:visible
-  show="midsegment"
-  ask="$M$ ו־$N$ הם אמצעי הצלעות. גררו את $A$ לכל מקום — מה נשאר קבוע באורך של $MN$ ובזוויות שלו?"
-/>
+<Sim name="TriangleLab" version="1" preset="TriangleLab/g9-geometry-03-quadrilaterals-04-midsegment-and-right" />
 
 אותו רעיון עובד גם ב**טרפז**: קטע האמצעים שמחבר את אמצעי שתי השוקיים **מקביל לשני הבסיסים**, ואורכו הוא **ממוצע הבסיסים**: $\frac{a + b}{2}$. למה? כי אם מעבירים אלכסון בטרפז, הוא מחלק אותו לשני משולשים, וקטע האמצעים של הטרפז הוא פשוט סכום של שני קטעי אמצעים משולשיים: $\frac{a}{2} + \frac{b}{2} = \frac{a + b}{2}$.
 

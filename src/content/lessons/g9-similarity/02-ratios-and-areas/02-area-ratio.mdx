@@ -7,7 +7,7 @@ technique: העלאת יחס הדמיון בריבוע לשטחים והוצאת
 goals: [לחשב שטח של משולש דומה באמצעות ריבוע יחס הדמיון, למצוא יחס דמיון ואורך צלע מתוך יחס שטחים נתון]
 ---
 import Drawing from '~/components/ideas/Drawing.astro';
-import SimilarLab from '~/components/sims/g10-geometry/SimilarLab';
+import Sim from '~/components/Sim.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -54,7 +54,7 @@ import Mistake from '~/components/lesson/Mistake.astro';
 
 בדקו זאת גם במעבדה: הגדילו את הצלעות פי $2$, פי $3$ ופי $4$, ואז הזיזו את מחוון **צורת המשולש**. שימו לב שמספר המשולשים הקטנים ($k^2$) אינו משתנה כלל כשמשנים את הצורה.
 
-<SimilarLab client:visible show="tiles" />
+<Sim name="SimilarLab" version="1" preset="SimilarLab/g10-geometry-03-similarity-05-areas" />
 
 ## ההוכחה הקצרה והברורה
 

@@ -54,7 +54,8 @@ const issues = (x) => [
   x.broken.length && `קישור שבור: ${x.broken.join(' ')}`,
 ].filter(Boolean);
 
-mkdirSync('docs/review', { recursive: true });
+const reportOnly = process.argv.includes('--report-only');
+if (!reportOnly) mkdirSync('docs/review', { recursive: true });
 const out = ['# מצב החלקים', '', 'נוצר על ידי `node scripts/audit/units.mjs`. לא לערוך ידנית.', '',
   'פערים הם דיווח בלבד, התוכן עדיין נכתב. "המחשה" = סימולציה או ציור בדף הקריאה. "תרגול" = מספר לפי רמות 1/2/3/4.', ''];
 const split = ALL_LESSONS.filter((l) => unitFiles(l).length);
@@ -69,7 +70,7 @@ for (const t of TOPICS) {
   for (const x of rows) out.push(`| \`${x.id.split('/').slice(1).join('/')}\` ${x.title} | ${x.level} | ${x.minutes} | ${x.words} | ${[...x.sims, x.figures ? `${x.figures} ציור` : ''].filter(Boolean).join(', ') || '-'} | ${x.interactive ? 'כן' : '-'} | ${x.examples} | ${x.byLevel.join('/')} | ${x.quiz.length} | ${x.videos.length || '-'} | ${issues(x).filter((s) => !['אין סרטון', 'אין שיעור אינטראקטיבי'].includes(s)).join('; ')} |`);
   out.push('');
 }
-writeFileSync('docs/review/status.md', out.join('\n'));
+if (!reportOnly) writeFileSync('docs/review/status.md', out.join('\n'));
 
 const WAS = { full: 'היה מלא', part: 'היה חלקי', none: '**לא היה**' };
 const tech = ['# מפת הטכניקות לשאלון 572, מיקוד 2027', '',
@@ -84,5 +85,5 @@ for (const t of TOPICS.filter(t => Object.hasOwn(TECHNIQUES, t.id))) {
   }
   tech.push('');
 }
-writeFileSync('docs/review/techniques.md', tech.join('\n'));
+if (!reportOnly) writeFileSync('docs/review/techniques.md', tech.join('\n'));
 for (const x of units) if (issues(x).length) console.log(`${x.id}: ${issues(x).join('; ')}`);

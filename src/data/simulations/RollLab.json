@@ -30,6 +30,19 @@
           3
         ]
       }
+    },
+    {
+      "id": "g9-probability-01-basic-and-two-stage-01-basic-and-complement",
+      "label": "מרחב מדגם הסתברות קלאסית ומאורע משלים",
+      "props": {
+        "initialKind": "die",
+        "controls": [
+          "roll"
+        ],
+        "tasks": [
+          1
+        ]
+      }
     }
   ]
 }

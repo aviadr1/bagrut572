@@ -3,6 +3,8 @@ import { C, Label, Plot, Poly } from '../../../lib/plot/Plot';
 import { Controls, Pick, Readout, Sim, Slider, Tasks, type Task } from '../../../lib/plot/ui';
 import type { Embed } from '../../../lib/plot/embed';
 import { p, type P } from '../../../lib/plot/math';
+import wording from '../../../data/sim-copy/SquareAreaLab.json' with { type: 'json' };
+import { fillSim } from '../../../data/sim-copy/fill';
 
 export type Show = 'sum' | 'diff';
 const box = (x: number, y: number, w: number, h: number): P[] => [p(x, y), p(x + w, y), p(x + w, y + h), p(x, y + h)];
@@ -24,7 +26,7 @@ export default function SquareAreaLab({ show = 'sum', ...embed }: { show?: Show 
 
   const stage = mode === 'sum' ? (
     <Plot x={[-1.4, s + 0.8]} y={[-1.2, s + 0.8]} aspect={(s + 2) / (s + 2.2)} axes={false} grid={false}
-      label={`ריבוע שצלעו ${a} ועוד ${b}, מחולק לארבעה חלקים: ${a * a}, פעמיים ${a * b}, ו־${b * b}`}>
+      label={fillSim(wording.diagram.plot, a, b, a * a, a * b, b * b)}>
       <Poly pts={box(0, 0, a, a)} close stroke={C.a} width={2.5} fill={C.a} fillOpacity={0.2} />
       <Poly pts={box(a, 0, b, a)} close stroke={C.b} width={2.5} fill={C.b} fillOpacity={0.22} />
       <Poly pts={box(0, a, a, b)} close stroke={C.b} width={2.5} fill={C.b} fillOpacity={0.22} />
@@ -40,7 +42,7 @@ export default function SquareAreaLab({ show = 'sum', ...embed }: { show?: Show 
     </Plot>
   ) : (
     <Plot x={[-1.2, dxMax]} y={[dyMin, dyMax]} aspect={(dyMax - dyMin) / (dxMax + 1.2)} axes={false} grid={false}
-      label={`ריבוע ${a} על ${a} שנגזר ממנו ריבוע ${b} על ${b}, ומסודר מחדש כמלבן של ${a + b} על ${a - b}`}>
+      label={fillSim(wording.diagram.plot2, a, a, b, b, a + b, a - b)}>
       <Poly pts={box(0, 0, a, a - b)} close stroke={C.a} width={2.5} fill={C.a} fillOpacity={0.2} />
       <Poly pts={box(0, a - b, a - b, b)} close stroke={C.b} width={2.5} fill={C.b} fillOpacity={0.26} />
       <Poly pts={box(a - b, a - b, b, b)} close stroke={C.d} width={2} dash="5 4" fill={C.d} fillOpacity={0.08} />
@@ -59,7 +61,7 @@ export default function SquareAreaLab({ show = 'sum', ...embed }: { show?: Show 
     ? [
         `$(a+b)^2 = (${a}+${b})^2 = ${s * s}$`,
         `$a^2 + 2ab + b^2 = ${a * a} + 2\\cdot${a * b} + ${b * b} = ${s * s}$`,
-        `שני הפסים המלבניים ($2ab$) מוסיפים יחד $${2 * a * b}$`,
+        fillSim(wording.readouts.readout, 2 * a * b),
       ]
     : [
         `$a^2 - b^2 = ${a}^2 - ${b}^2 = ${a * a} - ${b * b} = ${a * a - b * b}$`,
@@ -68,24 +70,24 @@ export default function SquareAreaLab({ show = 'sum', ...embed }: { show?: Show 
 
   const tasks: Task[] = mode === 'sum'
     ? [{
-        ask: 'השאירו $a=5$ והגדילו את $b$ ל־$3$. בכמה גדל השטח הכולל לעומת $b=2$, ואיזה חלק מזה הוא ריבוע הפינה $b^2$?',
+        ask: wording.tasks.item1.ask,
         ok: a === 5 && b === 3,
-        why: 'השטח גדל מ־$49$ ל־$64$ (תוספת של $15$), אבל ריבוע הפינה גדל רק מ־$4$ ל־$9$. שאר $10$ היחידות באו משני הפסים $ab$.',
+        why: wording.tasks.item1.why,
       }]
     : [{
-        ask: 'כוונו ל־$a=7$ ו־$b=3$. מהן צלעות המלבן מימין ומה שטחו?',
+        ask: wording.tasks.item2.ask,
         ok: a === 7 && b === 3,
-        why: 'הצלעות הן $7+3=10$ ו־$7-3=4$, ולכן השטח הוא $10\\cdot 4=40$, בדיוק כמו $7^2-3^2=49-9$.',
+        why: wording.tasks.item2.why,
       }];
 
   return (
-    <Sim embed={embed} name="SquareAreaLab" title="שטח של כפל מקוצר"
+    <Sim embed={embed} name="SquareAreaLab" title={wording.opening.title}
       ask={mode === 'sum'
-        ? 'הזיזו את $a$ ו־$b$ ועקבו אחרי ארבעת החלקים של הריבוע. למה $(a+b)^2$ גדול יותר מ־$a^2+b^2$?'
-        : 'גזרו ריבוע קטן $b^2$ מתוך ריבוע $a^2$ והעבירו את הפס העליון הצידה. איזה מלבן מתקבל?'}
+        ? wording.opening.ask
+        : wording.opening.ask2}
       stage={stage}>
       <Controls>
-        <Pick k="mode" label="נוסחה" options={[['sum', '$(a+b)^2$'], ['diff', '$a^2-b^2$']]} value={mode} onChange={setMode} />
+        <Pick k="mode" label={wording.controls.pick} options={[['sum', '$(a+b)^2$'], ['diff', '$a^2-b^2$']]} value={mode} onChange={setMode} />
         <Slider k="a" label="$a$" value={a} min={mode === 'sum' ? 2 : 4} max={mode === 'sum' ? 8 : 9} onChange={setA} />
         <Slider k="b" label="$b$" value={b} min={1} max={mode === 'sum' ? 4 : 3} onChange={setB} />
       </Controls>

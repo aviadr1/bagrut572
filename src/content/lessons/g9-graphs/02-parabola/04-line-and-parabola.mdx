@@ -14,13 +14,13 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import Figure from '~/components/practice/Figure';
-import GapLab from '~/components/sims/g10-functions/GapLab';
+import Sim from '~/components/Sim.astro';
 
 דמיינו שיש לכם $40$ מטרים של גדר, ואתם רוצים לגדר מלבן של דשא בחצר כך שהשטח שלו יהיה גדול ככל האפשר. האם כדאי מלבן ארוך וצר כמו $18\times 2$ (שטח $36$), או קרוב יותר לריבוע כמו $10\times 10$ (שטח $100$)? ואם במקום דשא יש לכם פרבולה וישר, מתי המרחק האנכי ביניהם הוא הגדול ביותר?
 
 בדקו זאת מיד בסימולציה למטה. גררו את הקטע האנכי האדום שמאלה וימינה בין הפרבולה לישר: מתי אורכו יורד בדיוק ל־$0$, איזה גרף נמצא למעלה בין שתי נקודות המפגש, ובאיזה $x$ הקטע האדום ארוך ביותר?
 
-<GapLab client:visible />
+<Sim name="GapLab" version="1" preset="GapLab/g10-functions-02-linear-and-quadratic-04-two-graphs" />
 
 ראיתם את שני הרגעים הקריטיים: הקטע מתאפס ב־$x=-1$ וב־$x=4$ (נקודות החיתוך שבהן הגרפים מתחלפים), והקטע הארוך ביותר ביניהן מתקבל בדיוק באמצע, ב־$x=1.5$, באורך $6.25$. כל הבעיות האלה — חיתוך ישר ופרבולה ובעיות קיצון — חוזרות לאותו כלי: משוואה ריבועית וקודקוד של פרבולה.
 

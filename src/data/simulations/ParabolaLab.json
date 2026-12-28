@@ -36,6 +36,40 @@
           "c"
         ]
       }
+    },
+    {
+      "id": "g9-graphs-02-parabola-01-shifts",
+      "label": "הזזות של פרבולה והצורה הקודקודית",
+      "hide": [
+        "tasks"
+      ],
+      "props": {
+        "initialA": 1,
+        "initialB": 0,
+        "initialC": 0,
+        "showPair": false,
+        "ask": "שנו את המקדם $a$ כדי להפוך ולהצר את הפרבולה, ואת $c$ כדי להזיז אותה למעלה ולמטה.",
+        "controls": [
+          "a",
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "g9-graphs-02-parabola-03-parabola-properties",
+      "label": "חקירת פרבולה מלאה",
+      "props": {
+        "initialA": 1,
+        "initialB": -2,
+        "initialC": -3,
+        "showPair": false,
+        "ask": "שנו את המקדמים $a, b, c$ ועקבו אחרי הקודקוד, כיוון הפתיחה ונקודות החיתוך עם ציר $x$.",
+        "controls": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
     }
   ]
 }

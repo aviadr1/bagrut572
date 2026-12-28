@@ -7,7 +7,7 @@ technique: הוכחת מלבן, מעוין וריבוע דרך מקבילית ו
 goals: [לדעת את התכונות המיוחדות של מלבן, מעוין וריבוע, להוכיח שמרובע הוא מלבן, מעוין או ריבוע בדרך הקצרה ביותר]
 ---
 import Drawing from '~/components/ideas/Drawing.astro';
-import QuadLab from '~/components/sims/g10-geometry/QuadLab';
+import Sim from '~/components/Sim.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
@@ -70,11 +70,7 @@ import Mistake from '~/components/lesson/Mistake.astro';
 
 נסו לבנות את שלושתם מתוך אותה מקבילית: גררו את $A$ או את $B$, ועקבו בשורת המדידה אחרי אורכי האלכסונים ($AC, BD$), הצלעות ($AB, BC$) והזווית $\sphericalangle A$.
 
-<QuadLab
-  client:visible
-  show="parallelogram"
-  ask="גררו את $A$ או $B$ כדי להפוך את המקבילית למלבן, למעוין ולריבוע. מה משתנה באלכסונים $AC$ ו־$BD$ בכל מעבר?"
-/>
+<Sim name="QuadLab" version="1" preset="QuadLab/g9-geometry-03-quadrilaterals-02-rectangle-rhombus-square" />
 
 הבנת ההיררכיה הזאת הופכת את ההוכחות לקלות בהרבה: כדי להוכיח שמרובע הוא מלבן או מעוין, לרוב מוכיחים קודם שהוא **מקבילית**, ואז מוסיפים רק **תנאי אחד** שמקפיץ אותו מדרגה.
 

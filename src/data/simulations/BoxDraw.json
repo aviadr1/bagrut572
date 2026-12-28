@@ -14,6 +14,19 @@
           2
         ]
       }
+    },
+    {
+      "id": "g9-probability-01-basic-and-two-stage-03-without-replacement",
+      "label": "ניסוי ללא החזרה ושאלות משולבות",
+      "props": {
+        "initialRed": 2,
+        "initialBlue": 3,
+        "initialBack": "out",
+        "tasks": [
+          1,
+          2
+        ]
+      }
     }
   ]
 }

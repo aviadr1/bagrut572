@@ -110,6 +110,7 @@ export const SIM_OPTIONS = {
   CutAxis: sim('start nums', '', { initial: pair, names: z.tuple([z.string(), z.string()]), initialStart: number }),
   RightTriangleLab: sim('angle size', 'B', { initialAngle: number.gt(0).lt(90), initialSize: positive, show: z.enum(['ratio', 'all']) }),
   ArmsArea: sim('angle mirror', 'זרוע', { initialAngle: number.min(0).max(180), a: positive, b: positive, showMirror: flag, max: number.positive().max(180) }),
+  SquareAreaLab: sim('mode a b', '', { show: z.enum(['sum', 'diff']) }),
 };
 
 export type SimName = keyof typeof SIM_OPTIONS;

@@ -12,7 +12,7 @@ describe('simulation authoring', () => {
   it('offers the entire gallery in order, with editable metadata and renderer-specific fields', () => {
     const names = SIMS.map((s) => s.name);
     expect(names).toEqual(simNames);
-    expect(names).toHaveLength(50);
+    expect(names).toHaveLength(51);
     expect(simComponent(names)).toMatchObject({ fields: expect.arrayContaining([
       { name: 'name', label: 'איזו סימולציה', widget: 'select', options: SIMS.map(({ name, title }) => ({ value: name, label: title })) },
     ]) });
@@ -25,6 +25,13 @@ describe('simulation authoring', () => {
       expect(f.fields).toContainEqual(expect.objectContaining({ name: 'presets', widget: 'list' }));
       expect(resolveSimulation({ name: f.name }).props).toEqual({});
     }
+  });
+
+  it('preserves the empty props and difference mode of the grade 9 area lessons', () => {
+    const name = 'SquareAreaLab';
+    expect(resolveSimulation({ name, preset: 'SquareAreaLab/g9-algebra-01-short-and-equations-01-expand-and-short' }).props).toStrictEqual({});
+    expect(resolveSimulation({ name, preset: 'SquareAreaLab/g9-algebra-02-factoring-02-short-formulas' }).props).toStrictEqual({ show: 'diff' });
+    expect(() => resolveSimulation({ name, show: 'product' })).toThrow();
   });
 
   it('uses distinct fields for polar coordinates and rejects malformed or conflicting presets', () => {
@@ -90,6 +97,6 @@ describe('simulation authoring', () => {
         count++;
       });
     }
-    expect(count).toBeGreaterThanOrEqual(144);
+    expect(count).toBeGreaterThanOrEqual(165);
   });
 });

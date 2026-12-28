@@ -14,14 +14,14 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import Figure from '~/components/practice/Figure';
-import GraphReader from '~/components/sims/g10-functions/GraphReader';
+import Sim from '~/components/Sim.astro';
 import { DRONE, waveCurves } from '~/data/topics/g9-graphs/graphs';
 
 דמיינו רחפן שטס מעל שדה ניסוי, והחיישן שלו מצייר גרף של הגובה שלו ביחס לקו האדמה לאורך הזמן. המהנדסת מסתכלת על הגרף ומסמנת בעיפרון רק כמה נקודות מפתח: מתי הרחפן בגובה הקרקע, באיזה גובה הוא היה ברגע ההתחלה, מהו הגובה המרבי שאליו טיפס, ומהו המקום הנמוך ביותר שאליו ירד.
 
 גררו את הנקודה לאורך הגרף שמתחת ועקבו אחרי שני הקווים המקווקווים: הקו שיורד לציר $x$ מראה את הזמן, והקו שהולך לציר $y$ מראה את הגובה. עצרו לרגע בכל נקודה שבה הגרף חוצה ציר, בפסגה הגבוהה ביותר ובעמק הנמוך ביותר.
 
-<GraphReader client:visible show="value" controls={['x']} />
+<Sim name="GraphReader" version="1" preset="GraphReader/g10-functions-01-read-a-graph-01-what-is-a-function" />
 
 מה ראיתם בגרירה? הגרף חוצה את ציר $x$ בשלוש נקודות ($x=-3$, $x=1$ ו־$x=5$), פוגש את ציר $y$ פעם אחת בלבד, מגיע לשיא ב־$(-1, 3)$ ולשפל ב־$(3, -3)$. ברגע שמסמנים את הנקודות האלה, כל השלד של הגרף כבר בידיים שלכם.
 

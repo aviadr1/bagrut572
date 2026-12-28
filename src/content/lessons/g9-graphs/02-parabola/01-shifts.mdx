@@ -14,13 +14,13 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import Figure from '~/components/practice/Figure';
-import ParabolaLab from '~/components/sims/g10-functions/ParabolaLab';
+import Sim from '~/components/Sim.astro';
 
 תחשבו על חותמת גומי בצורת האות U. אם אתם מטביעים אותה בדיוק בראשית הצירים $(0, 0)$, קיבלתם את הפרבולה הבסיסית $y=x^2$. עכשיו נניח שאתם מרימים את אותה חותמת בלי לשנות את צורתה, מזיזים אותה $3$ משבצות ימינה ו־$2$ משבצות למעלה, ומטביעים שוב. הקודקוד עבר מ־$(0, 0)$ אל $(3, 2)$.
 
 לפני שכותבים את הנוסחה הכללית, נסו להזיז ולשנות את הפרבולה הבסיסית $y=x^2$ בסימולציה הבאה. שנו תחילה את $a$ מחיובי לשלילי ומהגדול לקטן, ואחר כך גררו את $c$ למעלה ולמטה ועקבו אחרי הקודקוד.
 
-<ParabolaLab client:visible initialA={1} initialB={0} initialC={0} showPair={false} ask="שנו את המקדם $a$ כדי להפוך ולהצר את הפרבולה, ואת $c$ כדי להזיז אותה למעלה ולמטה." controls={['a', 'c']} tasks={[]} />
+<Sim name="ParabolaLab" version="1" preset="ParabolaLab/g9-graphs-02-parabola-01-shifts" />
 
 מה ראיתם? שינוי של $a$ הופך את כיוון הפתיחה או מצר ומרחיב את הפרבולה, בלי להזיז את הקודקוד מ־$x=0$. שינוי של $c$ מחליק את כל הפרבולה למעלה או למטה בלי לשנות את צורתה.
 

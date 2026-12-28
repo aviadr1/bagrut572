@@ -4,6 +4,155 @@
     "unit": "g9-geometry/01-parallel-lines/01-angles-on-parallels",
     "title": "זוויות מתאימות וצמודות בין מקבילים",
     "level": 1,
+    "figure": {
+      "kind": "plot",
+      "alt": "ישרים מקבילים AB ו־CD עם חותך EF הנחתך ב־P וב־Q, והזווית EPB היא 64 מעלות",
+      "x": [
+        -1,
+        9
+      ],
+      "y": [
+        -1.2,
+        5.2
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 0.3,
+          "to": 0.3,
+          "label": "A",
+          "color": 1,
+          "f": "3.6",
+          "labelAt": {
+            "x": "0.17352941176470588",
+            "y": "3.4529411764705884"
+          }
+        },
+        {
+          "from": 7.6,
+          "to": 7.6,
+          "label": "B",
+          "color": 1,
+          "f": "3.6",
+          "labelAt": {
+            "x": "7.473529411764705",
+            "y": "3.4529411764705884"
+          }
+        },
+        {
+          "from": 0.3,
+          "to": 0.3,
+          "label": "C",
+          "color": 1,
+          "f": "1.2",
+          "labelAt": {
+            "x": "0.17352941176470588",
+            "y": "1.0529411764705883"
+          }
+        },
+        {
+          "from": 7.6,
+          "to": 7.6,
+          "label": "D",
+          "color": 1,
+          "f": "1.2",
+          "labelAt": {
+            "x": "7.473529411764705",
+            "y": "1.0529411764705883"
+          }
+        },
+        {
+          "from": 5.6,
+          "to": 5.6,
+          "label": "E",
+          "color": 5,
+          "f": "4.5",
+          "labelAt": {
+            "x": "5.473529411764705",
+            "y": "4.352941176470588"
+          }
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "label": "F",
+          "color": 5,
+          "f": "-0.6",
+          "labelAt": {
+            "x": "1.8735294117647059",
+            "y": "-0.7470588235294118"
+          }
+        },
+        {
+          "from": 5.45,
+          "to": 5.45,
+          "label": "64°",
+          "color": 2,
+          "f": "3.7",
+          "labelAt": {
+            "x": "5.070588235294118",
+            "y": "3.5529411764705885"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "0",
+            "y": "3.2"
+          },
+          "to": {
+            "x": "8",
+            "y": "3.2"
+          },
+          "color": 1
+        },
+        {
+          "from": {
+            "x": "0",
+            "y": "0.8"
+          },
+          "to": {
+            "x": "8",
+            "y": "0.8"
+          },
+          "color": 1
+        },
+        {
+          "from": {
+            "x": "2.2",
+            "y": "-0.5"
+          },
+          "to": {
+            "x": "5.4",
+            "y": "4.6"
+          },
+          "color": 5
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "4.52",
+            "y": "3.2"
+          },
+          "label": "P",
+          "pos": "nw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "3.02",
+            "y": "0.8"
+          },
+          "label": "Q",
+          "pos": "se",
+          "color": 1
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -46,6 +195,144 @@
     "unit": "g9-geometry/01-parallel-lines/01-angles-on-parallels",
     "title": "ביטויים אלגבריים בזוויות חד־צדדיות",
     "level": 2,
+    "figure": {
+      "kind": "plot",
+      "alt": "ישרים מקבילים AB ו־CD עם חותך PQ ושתי זוויות חד־צדדיות 3x+15° ו־2x+15°",
+      "x": [
+        -1,
+        9
+      ],
+      "y": [
+        -1,
+        5
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 0.3,
+          "to": 0.3,
+          "label": "A",
+          "color": 1,
+          "f": "3.8",
+          "labelAt": {
+            "x": "0.17352941176470588",
+            "y": "3.652941176470588"
+          }
+        },
+        {
+          "from": 7.6,
+          "to": 7.6,
+          "label": "B",
+          "color": 1,
+          "f": "3.8",
+          "labelAt": {
+            "x": "7.473529411764705",
+            "y": "3.652941176470588"
+          }
+        },
+        {
+          "from": 0.3,
+          "to": 0.3,
+          "label": "C",
+          "color": 1,
+          "f": "1.2",
+          "labelAt": {
+            "x": "0.17352941176470588",
+            "y": "1.0529411764705883"
+          }
+        },
+        {
+          "from": 7.6,
+          "to": 7.6,
+          "label": "D",
+          "color": 1,
+          "f": "1.2",
+          "labelAt": {
+            "x": "7.473529411764705",
+            "y": "1.0529411764705883"
+          }
+        },
+        {
+          "from": 5.4,
+          "to": 5.4,
+          "label": "3x+15°",
+          "color": 2,
+          "f": "2.85",
+          "labelAt": {
+            "x": "4.641176470588236",
+            "y": "2.7029411764705884"
+          }
+        },
+        {
+          "from": 4.6,
+          "to": 4.6,
+          "label": "2x+15°",
+          "color": 3,
+          "f": "1.35",
+          "labelAt": {
+            "x": "3.841176470588235",
+            "y": "1.2029411764705884"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "0",
+            "y": "3.4"
+          },
+          "to": {
+            "x": "8",
+            "y": "3.4"
+          },
+          "color": 1
+        },
+        {
+          "from": {
+            "x": "0",
+            "y": "0.8"
+          },
+          "to": {
+            "x": "8",
+            "y": "0.8"
+          },
+          "color": 1
+        },
+        {
+          "from": {
+            "x": "2.4",
+            "y": "-0.3"
+          },
+          "to": {
+            "x": "4.8",
+            "y": "4.4"
+          },
+          "color": 5
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "4.29",
+            "y": "3.4"
+          },
+          "label": "P",
+          "pos": "nw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "2.96",
+            "y": "0.8"
+          },
+          "label": "Q",
+          "pos": "sw",
+          "color": 1
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -127,6 +414,153 @@
     "unit": "g9-geometry/01-parallel-lines/01-angles-on-parallels",
     "title": "חוצה זווית בין ישרים מקבילים",
     "level": 3,
+    "figure": {
+      "kind": "plot",
+      "alt": "ישרים מקבילים AB ו־CD, חותך PQ וחוצה הזווית PM הפוגש את CD ב־M",
+      "x": [
+        -1,
+        9
+      ],
+      "y": [
+        -0.8,
+        4.8
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 0.3,
+          "to": 0.3,
+          "label": "A",
+          "color": 1,
+          "f": "3.8",
+          "labelAt": {
+            "x": "0.17352941176470588",
+            "y": "3.652941176470588"
+          }
+        },
+        {
+          "from": 7.6,
+          "to": 7.6,
+          "label": "B",
+          "color": 1,
+          "f": "3.8",
+          "labelAt": {
+            "x": "7.473529411764705",
+            "y": "3.652941176470588"
+          }
+        },
+        {
+          "from": 0.3,
+          "to": 0.3,
+          "label": "C",
+          "color": 1,
+          "f": "1.2",
+          "labelAt": {
+            "x": "0.17352941176470588",
+            "y": "1.0529411764705883"
+          }
+        },
+        {
+          "from": 7.6,
+          "to": 7.6,
+          "label": "D",
+          "color": 1,
+          "f": "1.2",
+          "labelAt": {
+            "x": "7.473529411764705",
+            "y": "1.0529411764705883"
+          }
+        },
+        {
+          "from": 3.6,
+          "to": 3.6,
+          "label": "112°",
+          "color": 3,
+          "f": "2.55",
+          "labelAt": {
+            "x": "3.0941176470588236",
+            "y": "2.402941176470588"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "0",
+            "y": "3.4"
+          },
+          "to": {
+            "x": "8",
+            "y": "3.4"
+          },
+          "color": 1
+        },
+        {
+          "from": {
+            "x": "0",
+            "y": "0.8"
+          },
+          "to": {
+            "x": "8",
+            "y": "0.8"
+          },
+          "color": 1
+        },
+        {
+          "from": {
+            "x": "3.2",
+            "y": "3.4"
+          },
+          "to": {
+            "x": "2",
+            "y": "0.8"
+          },
+          "color": 5
+        },
+        {
+          "from": {
+            "x": "3.2",
+            "y": "3.4"
+          },
+          "to": {
+            "x": "6",
+            "y": "0.8"
+          },
+          "color": 2
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "3.2",
+            "y": "3.4"
+          },
+          "label": "P",
+          "pos": "nw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "2",
+            "y": "0.8"
+          },
+          "label": "Q",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "6",
+            "y": "0.8"
+          },
+          "label": "M",
+          "pos": "se",
+          "color": 2
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -415,6 +849,154 @@
     "unit": "g9-geometry/01-parallel-lines/03-parallel-combined",
     "title": "חישוב זווית בקו שבור בין מקבילים",
     "level": 2,
+    "figure": {
+      "kind": "plot",
+      "alt": "ישרים מקבילים AB ו־CD וקו שבור AEC ביניהם עם זוויות 42° ו־51°",
+      "x": [
+        -1,
+        9
+      ],
+      "y": [
+        -0.8,
+        4.8
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 7.5,
+          "to": 7.5,
+          "label": "B",
+          "color": 1,
+          "f": "4",
+          "labelAt": {
+            "x": "7.373529411764705",
+            "y": "3.8529411764705883"
+          }
+        },
+        {
+          "from": 7.5,
+          "to": 7.5,
+          "label": "D",
+          "color": 1,
+          "f": "1",
+          "labelAt": {
+            "x": "7.373529411764705",
+            "y": "0.8529411764705882"
+          }
+        },
+        {
+          "from": 3.1,
+          "to": 3.1,
+          "label": "42°",
+          "color": 2,
+          "f": "3.2",
+          "labelAt": {
+            "x": "2.7205882352941178",
+            "y": "3.0529411764705885"
+          }
+        },
+        {
+          "from": 3.7,
+          "to": 3.7,
+          "label": "51°",
+          "color": 3,
+          "f": "1",
+          "labelAt": {
+            "x": "3.320588235294118",
+            "y": "0.8529411764705882"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "0",
+            "y": "3.6"
+          },
+          "to": {
+            "x": "8",
+            "y": "3.6"
+          },
+          "color": 1
+        },
+        {
+          "from": {
+            "x": "0",
+            "y": "0.6"
+          },
+          "to": {
+            "x": "8",
+            "y": "0.6"
+          },
+          "color": 1
+        },
+        {
+          "from": {
+            "x": "1.6",
+            "y": "3.6"
+          },
+          "to": {
+            "x": "5.4",
+            "y": "2"
+          },
+          "color": 2
+        },
+        {
+          "from": {
+            "x": "5.4",
+            "y": "2"
+          },
+          "to": {
+            "x": "2.2",
+            "y": "0.6"
+          },
+          "color": 2
+        },
+        {
+          "from": {
+            "x": "1.2",
+            "y": "2"
+          },
+          "to": {
+            "x": "7.2",
+            "y": "2"
+          },
+          "color": 5,
+          "dash": true
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "1.6",
+            "y": "3.6"
+          },
+          "label": "A",
+          "pos": "nw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "2.2",
+            "y": "0.6"
+          },
+          "label": "C",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "5.4",
+            "y": "2"
+          },
+          "label": "E",
+          "pos": "ne",
+          "color": 2
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -440,6 +1022,124 @@
     "unit": "g9-geometry/01-parallel-lines/03-parallel-combined",
     "title": "משולש עם ישר מקביל לבסיס",
     "level": 2,
+    "figure": {
+      "kind": "plot",
+      "alt": "משולש ABC עם ישר DE מקביל לבסיס BC, זווית A היא 54° וזווית AED היא 63°",
+      "x": [
+        -1,
+        9
+      ],
+      "y": [
+        -0.8,
+        5.8
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 4.2,
+          "to": 4.2,
+          "label": "54°",
+          "color": 1,
+          "f": "4.15",
+          "labelAt": {
+            "x": "3.820588235294118",
+            "y": "4.002941176470588"
+          }
+        },
+        {
+          "from": 5.1,
+          "to": 5.1,
+          "label": "63°",
+          "color": 2,
+          "f": "3.15",
+          "labelAt": {
+            "x": "4.720588235294118",
+            "y": "3.0029411764705882"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "2.6",
+            "y": "2.75"
+          },
+          "to": {
+            "x": "5.85",
+            "y": "2.75"
+          },
+          "color": 2
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "1",
+              "y": "0.5"
+            },
+            {
+              "x": "7.5",
+              "y": "0.5"
+            },
+            {
+              "x": "4.2",
+              "y": "5"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "4.2",
+            "y": "5"
+          },
+          "label": "A",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "1",
+            "y": "0.5"
+          },
+          "label": "B",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "7.5",
+            "y": "0.5"
+          },
+          "label": "C",
+          "pos": "se",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "2.6",
+            "y": "2.75"
+          },
+          "label": "D",
+          "pos": "nw",
+          "color": 2
+        },
+        {
+          "at": {
+            "x": "5.85",
+            "y": "2.75"
+          },
+          "label": "E",
+          "pos": "ne",
+          "color": 2
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -622,10 +1322,532 @@
     ]
   },
   {
+    "id": "g9-geometry-71",
+    "unit": "g9-geometry/01-parallel-lines/03-parallel-combined",
+    "title": "חוצי זוויות חד צדדיות בין מקבילים",
+    "level": 4,
+    "stem": "נתון $AB \\parallel CD$. הישר $EF$ חותך את $AB$ ב־$P$ ואת $CD$ ב־$Q$ ($E$ מעל $AB$, $B$ ו־$D$ מימין). הקרן $PM$ חוצה את $\\sphericalangle BPQ$ והקרן $QM$ חוצה את $\\sphericalangle PQD$, והן נפגשות בנקודה $M$.",
+    "figure": {
+      "kind": "plot",
+      "alt": "ישרים מקבילים AB ו־CD עם חותך EF ושני חוצי זוויות PM ו־QM הנפגשים בנקודה M",
+      "x": [
+        -1,
+        9
+      ],
+      "y": [
+        -1,
+        5.2
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 0.3,
+          "to": 0.3,
+          "label": "A",
+          "color": 1,
+          "f": "4",
+          "labelAt": {
+            "x": "0.17352941176470588",
+            "y": "3.8529411764705883"
+          }
+        },
+        {
+          "from": 7.6,
+          "to": 7.6,
+          "label": "B",
+          "color": 1,
+          "f": "4",
+          "labelAt": {
+            "x": "7.473529411764705",
+            "y": "3.8529411764705883"
+          }
+        },
+        {
+          "from": 0.3,
+          "to": 0.3,
+          "label": "C",
+          "color": 1,
+          "f": "1",
+          "labelAt": {
+            "x": "0.17352941176470588",
+            "y": "0.8529411764705882"
+          }
+        },
+        {
+          "from": 7.6,
+          "to": 7.6,
+          "label": "D",
+          "color": 1,
+          "f": "1",
+          "labelAt": {
+            "x": "7.473529411764705",
+            "y": "0.8529411764705882"
+          }
+        },
+        {
+          "from": 4.45,
+          "to": 4.45,
+          "label": "E",
+          "color": 5,
+          "f": "4.6",
+          "labelAt": {
+            "x": "4.3235294117647065",
+            "y": "4.4529411764705875"
+          }
+        },
+        {
+          "from": 1.6,
+          "to": 1.6,
+          "label": "F",
+          "color": 5,
+          "f": "-0.5",
+          "labelAt": {
+            "x": "1.473529411764706",
+            "y": "-0.6470588235294118"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "0",
+            "y": "3.6"
+          },
+          "to": {
+            "x": "8",
+            "y": "3.6"
+          },
+          "color": 1
+        },
+        {
+          "from": {
+            "x": "0",
+            "y": "0.6"
+          },
+          "to": {
+            "x": "8",
+            "y": "0.6"
+          },
+          "color": 1
+        },
+        {
+          "from": {
+            "x": "1.8",
+            "y": "-0.4"
+          },
+          "to": {
+            "x": "4.2",
+            "y": "4.6"
+          },
+          "color": 5
+        },
+        {
+          "from": {
+            "x": "3.72",
+            "y": "3.6"
+          },
+          "to": {
+            "x": "5.4",
+            "y": "1.9"
+          },
+          "color": 2
+        },
+        {
+          "from": {
+            "x": "2.28",
+            "y": "0.6"
+          },
+          "to": {
+            "x": "5.4",
+            "y": "1.9"
+          },
+          "color": 3
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "3.72",
+            "y": "3.6"
+          },
+          "label": "P",
+          "pos": "nw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "2.28",
+            "y": "0.6"
+          },
+          "label": "Q",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "5.4",
+            "y": "1.9"
+          },
+          "label": "M",
+          "pos": "ne",
+          "color": 2
+        }
+      ]
+    },
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "הוכיחו כי $\\sphericalangle PMQ = 90^\\circ$ (כלומר $PM \\perp QM$).",
+        "hints": [
+          "התחילו מסכום הזוויות החד־צדדיות $\\sphericalangle BPQ + \\sphericalangle PQD = 180^\\circ$ וחלקו ב־$2$."
+        ],
+        "solution": [
+          "טענה: $\\sphericalangle BPQ + \\sphericalangle PQD = 180^\\circ$. נימוק: זוויות חד־צדדיות בין מקבילים ($AB \\parallel CD$) מסתכמות ל־$180^\\circ$.",
+          "טענה: $\\sphericalangle MPQ = \\frac{1}{2}\\sphericalangle BPQ$ ו־$\\sphericalangle MQP = \\frac{1}{2}\\sphericalangle PQD$. נימוק: נתון כי $PM$ ו־$QM$ חוצי זוויות.",
+          "טענה: $\\sphericalangle MPQ + \\sphericalangle MQP = \\frac{1}{2}(\\sphericalangle BPQ + \\sphericalangle PQD) = \\frac{180^\\circ}{2} = 90^\\circ$. נימוק: חיבור שוויונות והצבה.",
+          "טענה: $\\sphericalangle PMQ = 180^\\circ - 90^\\circ = 90^\\circ$. נימוק: סכום זוויות ב־$\\triangle PMQ$ הוא $180^\\circ$."
+        ],
+        "answer": {
+          "kind": "open",
+          "display": "\\sphericalangle MPQ + \\sphericalangle MQP = 90^\\circ \\Rightarrow \\sphericalangle PMQ = 90^\\circ"
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "נתון כי $\\sphericalangle EPB = 56^\\circ$. חשבו את $\\sphericalangle MQP$.",
+        "hints": [
+          "מצאו את $\\sphericalangle PQD$ כזווית מתאימה ל־$\\sphericalangle EPB$, וחלקו ב־$2$."
+        ],
+        "solution": [
+          "טענה: $\\sphericalangle PQD = \\sphericalangle EPB = 56^\\circ$. נימוק: זוויות מתאימות בין מקבילים ($AB \\parallel CD$).",
+          "טענה: $\\sphericalangle MQP = \\frac{56^\\circ}{2} = 28^\\circ$. נימוק: $QM$ חוצה את $\\sphericalangle PQD$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "28",
+          "tol": 0.01,
+          "display": "28^\\circ"
+        }
+      },
+      {
+        "slot": 2,
+        "prompt": "חשבו את $\\sphericalangle MPQ$.",
+        "hints": [
+          "השתמשו ב־$\\sphericalangle MPQ + \\sphericalangle MQP = 90^\\circ$ (או בצמודה ל־$56^\\circ$)."
+        ],
+        "solution": [
+          "טענה: $\\sphericalangle MPQ = 90^\\circ - 28^\\circ = 62^\\circ$. נימוק: סכום הזוויות החדות במשולש ישר הזווית $\\triangle PMQ$ הוא $90^\\circ$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "62",
+          "tol": 0.01,
+          "display": "62^\\circ"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-geometry-72",
+    "unit": "g9-geometry/01-parallel-lines/03-parallel-combined",
+    "title": "קו שבור אלגברי בין ישרים מקבילים",
+    "level": 4,
+    "stem": "נתון $AB \\parallel CD$. הנקודה $E$ נמצאת בין המקבילים ויוצרת קו שבור $AEC$ כך ש־$\\sphericalangle BAE = 3x + 10^\\circ$, $\\sphericalangle DCE = 2x + 20^\\circ$ (שתיהן פונות לאותו צד) ו־$\\sphericalangle AEC = 105^\\circ$.",
+    "figure": {
+      "kind": "plot",
+      "alt": "ישרים מקבילים AB ו־CD עם קו שבור AEC, זוויות 3x+10° ו־2x+20°, וזווית אמצעית 105°",
+      "x": [
+        -1,
+        9
+      ],
+      "y": [
+        -0.8,
+        4.8
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 7.5,
+          "to": 7.5,
+          "label": "B",
+          "color": 1,
+          "f": "4",
+          "labelAt": {
+            "x": "7.373529411764705",
+            "y": "3.8529411764705883"
+          }
+        },
+        {
+          "from": 7.5,
+          "to": 7.5,
+          "label": "D",
+          "color": 1,
+          "f": "1",
+          "labelAt": {
+            "x": "7.373529411764705",
+            "y": "0.8529411764705882"
+          }
+        },
+        {
+          "from": 3.2,
+          "to": 3.2,
+          "label": "3x+10°",
+          "color": 2,
+          "f": "3.25",
+          "labelAt": {
+            "x": "2.4411764705882355",
+            "y": "3.1029411764705883"
+          }
+        },
+        {
+          "from": 3.6,
+          "to": 3.6,
+          "label": "2x+20°",
+          "color": 3,
+          "f": "0.95",
+          "labelAt": {
+            "x": "2.8411764705882354",
+            "y": "0.8029411764705882"
+          }
+        },
+        {
+          "from": 6.2,
+          "to": 6.2,
+          "label": "105°",
+          "color": 5,
+          "f": "2.35",
+          "labelAt": {
+            "x": "5.694117647058824",
+            "y": "2.2029411764705884"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "0",
+            "y": "3.6"
+          },
+          "to": {
+            "x": "8",
+            "y": "3.6"
+          },
+          "color": 1
+        },
+        {
+          "from": {
+            "x": "0",
+            "y": "0.6"
+          },
+          "to": {
+            "x": "8",
+            "y": "0.6"
+          },
+          "color": 1
+        },
+        {
+          "from": {
+            "x": "1.5",
+            "y": "3.6"
+          },
+          "to": {
+            "x": "5.2",
+            "y": "2"
+          },
+          "color": 2
+        },
+        {
+          "from": {
+            "x": "5.2",
+            "y": "2"
+          },
+          "to": {
+            "x": "2",
+            "y": "0.6"
+          },
+          "color": 2
+        },
+        {
+          "from": {
+            "x": "0.8",
+            "y": "2"
+          },
+          "to": {
+            "x": "7.2",
+            "y": "2"
+          },
+          "color": 5,
+          "dash": true
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "1.5",
+            "y": "3.6"
+          },
+          "label": "A",
+          "pos": "nw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "2",
+            "y": "0.6"
+          },
+          "label": "C",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "5.2",
+            "y": "2"
+          },
+          "label": "E",
+          "pos": "ne",
+          "color": 2
+        }
+      ]
+    },
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "הוכיחו באמצעות קו עזר מקביל דרך $E$ כי $\\sphericalangle AEC = \\sphericalangle BAE + \\sphericalangle DCE$.",
+        "hints": [
+          "העבירו דרך $E$ ישר $EF \\parallel AB$ (ולכן גם $EF \\parallel CD$ לפי חוק המעבר)."
+        ],
+        "solution": [
+          "בניית עזר: מעבירים דרך $E$ ישר $EF \\parallel AB$ (לצד של $A$ ו־$C$).",
+          "טענה: $EF \\parallel CD$. נימוק: שני ישרים המקבילים לישר שלישי ($AB$) מקבילים זה לזה.",
+          "טענה: $\\sphericalangle AEF = \\sphericalangle BAE$ ו־$\\sphericalangle CEF = \\sphericalangle DCE$. נימוק: זוויות מתחלפות בין ישרים מקבילים.",
+          "טענה: $\\sphericalangle AEC = \\sphericalangle AEF + \\sphericalangle CEF = \\sphericalangle BAE + \\sphericalangle DCE$. נימוק: חיבור זוויות סמוכות."
+        ],
+        "answer": {
+          "kind": "open",
+          "display": "\\sphericalangle AEC = \\sphericalangle AEF + \\sphericalangle CEF = \\sphericalangle BAE + \\sphericalangle DCE"
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "מצאו את ערכו של $x$.",
+        "hints": [
+          "הציבו $(3x + 10) + (2x + 20) = 105$."
+        ],
+        "solution": [
+          "טענה: $(3x + 10) + (2x + 20) = 105$. נימוק: מהמשפט שהוכחנו בסעיף הקודם ומהנתון.",
+          "פתרון: $5x + 30 = 105 \\Rightarrow 5x = 75 \\Rightarrow x = 15$."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "15",
+          "tol": 0.01,
+          "display": "15"
+        }
+      },
+      {
+        "slot": 2,
+        "prompt": "חשבו את גודלה של $\\sphericalangle BAE$.",
+        "hints": [
+          "הציבו $x = 15$ בביטוי $3x + 10^\\circ$."
+        ],
+        "solution": [
+          "$\\sphericalangle BAE = 3 \\cdot 15^\\circ + 10^\\circ = 55^\\circ$ (בדיקה: $\\sphericalangle DCE = 2\\cdot 15^\\circ + 20^\\circ = 50^\\circ$, ו־$55^\\circ + 50^\\circ = 105^\\circ$)."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "55",
+          "tol": 0.01,
+          "display": "55^\\circ"
+        }
+      }
+    ]
+  },
+  {
     "id": "g9-geometry-22",
     "unit": "g9-geometry/02-isosceles/01-properties",
     "title": "זוויות בסיס במשולש שווה שוקיים",
     "level": 1,
+    "figure": {
+      "kind": "plot",
+      "alt": "משולש שווה שוקיים ABC שבו AB שווה AC וזווית הראש A היא 48 מעלות",
+      "x": [
+        -1,
+        7
+      ],
+      "y": [
+        -0.8,
+        5.8
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 3,
+          "to": 3,
+          "label": "48°",
+          "color": 2,
+          "f": "3.9",
+          "labelAt": {
+            "x": "2.696470588235294",
+            "y": "3.7823529411764705"
+          }
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "0.5",
+              "y": "0.5"
+            },
+            {
+              "x": "5.5",
+              "y": "0.5"
+            },
+            {
+              "x": "3",
+              "y": "5"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "3",
+            "y": "5"
+          },
+          "label": "A",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "0.5",
+            "y": "0.5"
+          },
+          "label": "B",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "5.5",
+            "y": "0.5"
+          },
+          "label": "C",
+          "pos": "se",
+          "color": 1
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -666,6 +1888,116 @@
     "unit": "g9-geometry/02-isosceles/01-properties",
     "title": "התלכדות חוצה זווית תיכון וגובה",
     "level": 2,
+    "figure": {
+      "kind": "plot",
+      "alt": "משולש שווה שוקיים ABC עם חוצה זווית הראש AD אל הבסיס BC שאורכו 18",
+      "x": [
+        -1,
+        8
+      ],
+      "y": [
+        -1,
+        5.6
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 2.85,
+          "to": 2.85,
+          "label": "27°",
+          "color": 2,
+          "f": "3.55",
+          "labelAt": {
+            "x": "2.508529411764706",
+            "y": "3.4176470588235293"
+          }
+        },
+        {
+          "from": 3.5,
+          "to": 3.5,
+          "label": "BC=18",
+          "color": 5,
+          "f": "-0.1",
+          "labelAt": {
+            "x": "2.9308823529411763",
+            "y": "-0.2323529411764706"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "3.5",
+            "y": "4.8"
+          },
+          "to": {
+            "x": "3.5",
+            "y": "0.6"
+          },
+          "color": 2,
+          "dash": true
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "0.5",
+              "y": "0.6"
+            },
+            {
+              "x": "6.5",
+              "y": "0.6"
+            },
+            {
+              "x": "3.5",
+              "y": "4.8"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "3.5",
+            "y": "4.8"
+          },
+          "label": "A",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "0.5",
+            "y": "0.6"
+          },
+          "label": "B",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "6.5",
+            "y": "0.6"
+          },
+          "label": "C",
+          "pos": "se",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "3.5",
+            "y": "0.6"
+          },
+          "label": "D",
+          "pos": "se",
+          "color": 2
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -746,6 +2078,127 @@
     "unit": "g9-geometry/02-isosceles/01-properties",
     "title": "גובה לבסיס ומשפט פיתגורס בשווה שוקיים",
     "level": 3,
+    "figure": {
+      "kind": "plot",
+      "alt": "משולש שווה שוקיים ABC עם שוקיים באורך 13, בסיס 10 וגובה AD",
+      "x": [
+        -1,
+        8
+      ],
+      "y": [
+        -1,
+        6.2
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 1.65,
+          "to": 1.65,
+          "label": "13",
+          "color": 1,
+          "f": "3.2",
+          "labelAt": {
+            "x": "1.4223529411764706",
+            "y": "3.0676470588235296"
+          }
+        },
+        {
+          "from": 5.35,
+          "to": 5.35,
+          "label": "13",
+          "color": 1,
+          "f": "3.2",
+          "labelAt": {
+            "x": "5.12235294117647",
+            "y": "3.0676470588235296"
+          }
+        },
+        {
+          "from": 3.5,
+          "to": 3.5,
+          "label": "10",
+          "color": 5,
+          "f": "-0.1",
+          "labelAt": {
+            "x": "3.2723529411764707",
+            "y": "-0.2323529411764706"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "3.5",
+            "y": "5.4"
+          },
+          "to": {
+            "x": "3.5",
+            "y": "0.6"
+          },
+          "color": 2,
+          "dash": true
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "1",
+              "y": "0.6"
+            },
+            {
+              "x": "6",
+              "y": "0.6"
+            },
+            {
+              "x": "3.5",
+              "y": "5.4"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "3.5",
+            "y": "5.4"
+          },
+          "label": "A",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "1",
+            "y": "0.6"
+          },
+          "label": "B",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "6",
+            "y": "0.6"
+          },
+          "label": "C",
+          "pos": "se",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "3.5",
+            "y": "0.6"
+          },
+          "label": "D",
+          "pos": "se",
+          "color": 2
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -975,6 +2428,104 @@
     "unit": "g9-geometry/02-isosceles/02-prove-isosceles",
     "title": "שני משולשים שווי שוקיים צמודים",
     "level": 3,
+    "figure": {
+      "kind": "plot",
+      "alt": "משולש ABC ונקודה D על BC כך ש־AB שווה AD שווה DC, וזווית C היא 34 מעלות",
+      "x": [
+        -0.8,
+        9.2
+      ],
+      "y": [
+        -0.8,
+        4.8
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 6.8,
+          "to": 6.8,
+          "label": "34°",
+          "color": 2,
+          "f": "1.05",
+          "labelAt": {
+            "x": "6.420588235294118",
+            "y": "0.9029411764705882"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "2.2",
+            "y": "4"
+          },
+          "to": {
+            "x": "3.9",
+            "y": "0.5"
+          },
+          "color": 2
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "0.5",
+              "y": "0.5"
+            },
+            {
+              "x": "8.2",
+              "y": "0.5"
+            },
+            {
+              "x": "2.2",
+              "y": "4"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "2.2",
+            "y": "4"
+          },
+          "label": "A",
+          "pos": "nw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "0.5",
+            "y": "0.5"
+          },
+          "label": "B",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "8.2",
+            "y": "0.5"
+          },
+          "label": "C",
+          "pos": "se",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "3.9",
+            "y": "0.5"
+          },
+          "label": "D",
+          "pos": "se",
+          "color": 2
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -1088,6 +2639,111 @@
     "unit": "g9-geometry/02-isosceles/03-isosceles-combined",
     "title": "חוצה זווית ומקביל שיוצרים שווה שוקיים",
     "level": 3,
+    "figure": {
+      "kind": "plot",
+      "alt": "משולש ABC עם חוצה זווית BD וקטע DE מקביל ל־BC",
+      "x": [
+        -0.8,
+        8.8
+      ],
+      "y": [
+        -0.8,
+        5.6
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "segments": [
+        {
+          "from": {
+            "x": "0.5",
+            "y": "0.5"
+          },
+          "to": {
+            "x": "5.5",
+            "y": "2.65"
+          },
+          "color": 3
+        },
+        {
+          "from": {
+            "x": "1.85",
+            "y": "2.65"
+          },
+          "to": {
+            "x": "5.5",
+            "y": "2.65"
+          },
+          "color": 2
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "0.5",
+              "y": "0.5"
+            },
+            {
+              "x": "7.8",
+              "y": "0.5"
+            },
+            {
+              "x": "3.2",
+              "y": "4.8"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "3.2",
+            "y": "4.8"
+          },
+          "label": "A",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "0.5",
+            "y": "0.5"
+          },
+          "label": "B",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "7.8",
+            "y": "0.5"
+          },
+          "label": "C",
+          "pos": "se",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "5.5",
+            "y": "2.65"
+          },
+          "label": "D",
+          "pos": "ne",
+          "color": 2
+        },
+        {
+          "at": {
+            "x": "1.85",
+            "y": "2.65"
+          },
+          "label": "E",
+          "pos": "nw",
+          "color": 2
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -1279,10 +2935,466 @@
     ]
   },
   {
+    "id": "g9-geometry-73",
+    "unit": "g9-geometry/02-isosceles/03-isosceles-combined",
+    "title": "משולש שווה שוקיים פנימי על ידי חפיפה",
+    "level": 4,
+    "stem": "במשולש שווה שוקיים $\\triangle ABC$ ($AB = AC$), הנקודות $D$ ו־$E$ נמצאות על הבסיס $BC$ (בסדר $B, D, E, C$) כך ש־$BD = CE$.",
+    "figure": {
+      "kind": "plot",
+      "alt": "משולש שווה שוקיים ABC עם נקודות D ו־E על הבסיס BC כך ש־BD שווה CE",
+      "x": [
+        -0.8,
+        9.2
+      ],
+      "y": [
+        -0.8,
+        4.6
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "segments": [
+        {
+          "from": {
+            "x": "4.5",
+            "y": "3.9"
+          },
+          "to": {
+            "x": "2.6",
+            "y": "0.5"
+          },
+          "color": 2
+        },
+        {
+          "from": {
+            "x": "4.5",
+            "y": "3.9"
+          },
+          "to": {
+            "x": "6.4",
+            "y": "0.5"
+          },
+          "color": 2
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "0.5",
+              "y": "0.5"
+            },
+            {
+              "x": "8.5",
+              "y": "0.5"
+            },
+            {
+              "x": "4.5",
+              "y": "3.9"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "4.5",
+            "y": "3.9"
+          },
+          "label": "A",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "0.5",
+            "y": "0.5"
+          },
+          "label": "B",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "8.5",
+            "y": "0.5"
+          },
+          "label": "C",
+          "pos": "se",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "2.6",
+            "y": "0.5"
+          },
+          "label": "D",
+          "pos": "se",
+          "color": 2
+        },
+        {
+          "at": {
+            "x": "6.4",
+            "y": "0.5"
+          },
+          "label": "E",
+          "pos": "sw",
+          "color": 2
+        }
+      ]
+    },
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "הוכיחו כי המשולש $\\triangle ADE$ הוא משולש שווה שוקיים ($AD = AE$).",
+        "hints": [
+          "הוכיחו חפיפה בין $\\triangle ABD$ ל־$\\triangle ACE$ לפי משפט צ.ז.צ."
+        ],
+        "solution": [
+          "טענה: $AB = AC$. נימוק: נתון כי $\\triangle ABC$ שווה שוקיים.",
+          "טענה: $\\sphericalangle B = \\sphericalangle C$. נימוק: זוויות בסיס במשולש שווה שוקיים שוות.",
+          "טענה: $BD = CE$. נימוק: נתון.",
+          "טענה: $\\triangle ABD \\cong \\triangle ACE$ (צ.ז.צ), ולכן $AD = AE$. נימוק: צלעות מתאימות במשולשים חופפים שוות, ולכן $\\triangle ADE$ שווה שוקיים."
+        ],
+        "answer": {
+          "kind": "open",
+          "display": "\\triangle ABD \\cong \\triangle ACE \\text{ (צ.ז.צ)} \\Rightarrow AD = AE"
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "נתון גם כי $\\sphericalangle BAC = 100^\\circ$ ו־$\\sphericalangle BAD = 25^\\circ$. חשבו את $\\sphericalangle ADE$.",
+        "hints": [
+          "חשבו תחילה את זווית הבסיס $\\sphericalangle B$, ואז השתמשו בכך ש־$\\sphericalangle ADE$ חיצונית ל־$\\triangle ABD$."
+        ],
+        "solution": [
+          "טענה: $\\sphericalangle B = \\frac{180^\\circ - 100^\\circ}{2} = 40^\\circ$. נימוק: סכום זוויות במשולש וזוויות בסיס שוות.",
+          "טענה: $\\sphericalangle ADE = \\sphericalangle B + \\sphericalangle BAD = 40^\\circ + 25^\\circ = 65^\\circ$. נימוק: זווית חיצונית למשולש שווה לסכום שתי הפנימיות שאינן צמודות לה."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "65",
+          "tol": 0.01,
+          "display": "65^\\circ"
+        }
+      },
+      {
+        "slot": 2,
+        "prompt": "חשבו את גודלה של $\\sphericalangle DAE$.",
+        "hints": [
+          "ב־$\\triangle ADE$ השווה שוקיים שתי זוויות הבסיס שוות ל־$65^\\circ$."
+        ],
+        "solution": [
+          "טענה: $\\sphericalangle AED = \\sphericalangle ADE = 65^\\circ$. נימוק: זוויות בסיס במשולש שווה שוקיים $\\triangle ADE$.",
+          "טענה: $\\sphericalangle DAE = 180^\\circ - 65^\\circ - 65^\\circ = 50^\\circ$. נימוק: סכום זוויות במשולש."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "50",
+          "tol": 0.01,
+          "display": "50^\\circ"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-geometry-74",
+    "unit": "g9-geometry/02-isosceles/03-isosceles-combined",
+    "title": "היקף גובה ושטח במשולש שווה שוקיים",
+    "level": 4,
+    "stem": "במשולש שווה שוקיים $\\triangle ABC$ ($AB = AC$) הורידו גובה $AD$ לבסיס $BC$. נתון כי היקף $\\triangle ABC$ הוא $64$ ס״מ ואורך הבסיס $BC = 24$ ס״מ.",
+    "figure": {
+      "kind": "plot",
+      "alt": "משולש שווה שוקיים ABC עם בסיס 24 וגובה AD לבסיס",
+      "x": [
+        -1,
+        8.6
+      ],
+      "y": [
+        -1,
+        5.8
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 3.8,
+          "to": 3.8,
+          "label": "BC=24",
+          "color": 5,
+          "f": "-0.15",
+          "labelAt": {
+            "x": "3.192941176470588",
+            "y": "-0.29117647058823526"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "3.8",
+            "y": "4.8"
+          },
+          "to": {
+            "x": "3.8",
+            "y": "0.6"
+          },
+          "color": 2,
+          "dash": true
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "0.8",
+              "y": "0.6"
+            },
+            {
+              "x": "6.8",
+              "y": "0.6"
+            },
+            {
+              "x": "3.8",
+              "y": "4.8"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "3.8",
+            "y": "4.8"
+          },
+          "label": "A",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "0.8",
+            "y": "0.6"
+          },
+          "label": "B",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "6.8",
+            "y": "0.6"
+          },
+          "label": "C",
+          "pos": "se",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "3.8",
+            "y": "0.6"
+          },
+          "label": "D",
+          "pos": "se",
+          "color": 2
+        }
+      ]
+    },
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "נמקו מדוע $AB = 20$ ס״מ ומדוע $BD = 12$ ס״מ.",
+        "hints": [
+          "השתמשו בהיקף המשולש ובהתלכדות הגובה לבסיס עם התיכון לבסיס."
+        ],
+        "solution": [
+          "טענה: $AB + AC = 64 - 24 = 40$ ס״מ, ומכיוון ש־$AB = AC$ מתקיים $AB = 20$ ס״מ. נימוק: היקף משולש ונתון $AB = AC$.",
+          "טענה: $BD = \\frac{BC}{2} = \\frac{24}{2} = 12$ ס״מ. נימוק: במשולש שווה שוקיים הגובה לבסיס מתלכד עם התיכון לבסיס."
+        ],
+        "answer": {
+          "kind": "open",
+          "display": "AB = \\frac{64-24}{2} = 20,\\quad BD = \\frac{24}{2} = 12"
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "חשבו את אורך הגובה $AD$ (בס״מ).",
+        "hints": [
+          "הפעילו משפט פיתגורס במשולש ישר הזווית $\\triangle ABD$."
+        ],
+        "solution": [
+          "טענה: $\\sphericalangle ADB = 90^\\circ$. נימוק: $AD$ גובה ל־$BC$.",
+          "לפי משפט פיתגורס ב־$\\triangle ABD$: $AD^2 + 12^2 = 20^2 \\Rightarrow AD^2 = 400 - 144 = 256 \\Rightarrow AD = 16$ ס״מ."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "16",
+          "tol": 0.01,
+          "display": "16"
+        }
+      },
+      {
+        "slot": 2,
+        "prompt": "חשבו את שטח המשולש $\\triangle ABC$ (בסמ״ר).",
+        "hints": [
+          "הציבו בנוסחת שטח משולש $S = \\frac{BC \\cdot AD}{2}$."
+        ],
+        "solution": [
+          "$S_{\\triangle ABC} = \\frac{BC \\cdot AD}{2} = \\frac{24 \\cdot 16}{2} = 192$ סמ״ר."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "192",
+          "tol": 0.01,
+          "display": "192"
+        }
+      }
+    ]
+  },
+  {
     "id": "g9-geometry-43",
     "unit": "g9-geometry/03-quadrilaterals/01-kite-and-parallelogram",
     "title": "זוויות ושטח בדלתון",
     "level": 2,
+    "figure": {
+      "kind": "plot",
+      "alt": "דלתון ABCD שאלכסוניו AC ו־BD נחתכים ב־O",
+      "x": [
+        -1,
+        9
+      ],
+      "y": [
+        -3.2,
+        3.2
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 1.85,
+          "to": 1.85,
+          "label": "28°",
+          "color": 2,
+          "f": "0.55",
+          "labelAt": {
+            "x": "1.4705882352941178",
+            "y": "0.40294117647058825"
+          }
+        },
+        {
+          "from": 6.1,
+          "to": 6.1,
+          "label": "37°",
+          "color": 3,
+          "f": "0.45",
+          "labelAt": {
+            "x": "5.720588235294118",
+            "y": "0.30294117647058827"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "0.5",
+            "y": "0"
+          },
+          "to": {
+            "x": "8",
+            "y": "0"
+          },
+          "color": 2,
+          "dash": true
+        },
+        {
+          "from": {
+            "x": "3",
+            "y": "2.3"
+          },
+          "to": {
+            "x": "3",
+            "y": "-2.3"
+          },
+          "color": 3,
+          "dash": true
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "0.5",
+              "y": "0"
+            },
+            {
+              "x": "3",
+              "y": "2.3"
+            },
+            {
+              "x": "8",
+              "y": "0"
+            },
+            {
+              "x": "3",
+              "y": "-2.3"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "0.5",
+            "y": "0"
+          },
+          "label": "A",
+          "pos": "nw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "3",
+            "y": "2.3"
+          },
+          "label": "B",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "8",
+            "y": "0"
+          },
+          "label": "C",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "3",
+            "y": "-2.3"
+          },
+          "label": "D",
+          "pos": "se",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "3",
+            "y": "0"
+          },
+          "label": "O",
+          "pos": "se",
+          "color": 5
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -1324,6 +3436,106 @@
     "unit": "g9-geometry/03-quadrilaterals/01-kite-and-parallelogram",
     "title": "זוויות וצלעות במקבילית",
     "level": 2,
+    "figure": {
+      "kind": "plot",
+      "alt": "מקבילית ABCD עם זוויות סמוכות 2x+24° ו־3x+6°",
+      "x": [
+        -1,
+        9
+      ],
+      "y": [
+        -0.8,
+        4.4
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 1.8,
+          "to": 1.8,
+          "label": "2x+24°",
+          "color": 2,
+          "f": "1.05",
+          "labelAt": {
+            "x": "1.0411764705882356",
+            "y": "0.9029411764705882"
+          }
+        },
+        {
+          "from": 5.6,
+          "to": 5.6,
+          "label": "3x+6°",
+          "color": 3,
+          "f": "1.05",
+          "labelAt": {
+            "x": "4.967647058823529",
+            "y": "0.9029411764705882"
+          }
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "0.5",
+              "y": "0.5"
+            },
+            {
+              "x": "6.5",
+              "y": "0.5"
+            },
+            {
+              "x": "7.8",
+              "y": "3.6"
+            },
+            {
+              "x": "1.8",
+              "y": "3.6"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "0.5",
+            "y": "0.5"
+          },
+          "label": "A",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "6.5",
+            "y": "0.5"
+          },
+          "label": "B",
+          "pos": "se",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "7.8",
+            "y": "3.6"
+          },
+          "label": "C",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "1.8",
+            "y": "3.6"
+          },
+          "label": "D",
+          "pos": "nw",
+          "color": 1
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -1512,6 +3724,128 @@
     "unit": "g9-geometry/03-quadrilaterals/02-rectangle-rhombus-square",
     "title": "זוויות בין אלכסוני מלבן",
     "level": 2,
+    "figure": {
+      "kind": "plot",
+      "alt": "מלבן ABCD שאלכסוניו נחתכים ב־O והזווית AOB היא 64 מעלות",
+      "x": [
+        -0.8,
+        8.2
+      ],
+      "y": [
+        -0.8,
+        5
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 3.75,
+          "to": 3.75,
+          "label": "64°",
+          "color": 3,
+          "f": "1.5",
+          "labelAt": {
+            "x": "3.408529411764706",
+            "y": "1.3676470588235294"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "0.5",
+            "y": "0.5"
+          },
+          "to": {
+            "x": "7",
+            "y": "4.2"
+          },
+          "color": 2
+        },
+        {
+          "from": {
+            "x": "7",
+            "y": "0.5"
+          },
+          "to": {
+            "x": "0.5",
+            "y": "4.2"
+          },
+          "color": 2
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "0.5",
+              "y": "0.5"
+            },
+            {
+              "x": "7",
+              "y": "0.5"
+            },
+            {
+              "x": "7",
+              "y": "4.2"
+            },
+            {
+              "x": "0.5",
+              "y": "4.2"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "0.5",
+            "y": "0.5"
+          },
+          "label": "A",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "7",
+            "y": "0.5"
+          },
+          "label": "B",
+          "pos": "se",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "7",
+            "y": "4.2"
+          },
+          "label": "C",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "0.5",
+            "y": "4.2"
+          },
+          "label": "D",
+          "pos": "nw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "3.75",
+            "y": "2.35"
+          },
+          "label": "O",
+          "pos": "ne",
+          "color": 2
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -1552,6 +3886,132 @@
     "unit": "g9-geometry/03-quadrilaterals/02-rectangle-rhombus-square",
     "title": "צלע היקף ושטח במעוין",
     "level": 2,
+    "figure": {
+      "kind": "plot",
+      "alt": "מעוין ABCD שאלכסוניו AC=24 ו־BD=10 נחתכים במאונך",
+      "x": [
+        -1,
+        9
+      ],
+      "y": [
+        -3,
+        3
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 2.2,
+          "to": 2.2,
+          "label": "12",
+          "color": 2,
+          "f": "0.45",
+          "labelAt": {
+            "x": "1.947058823529412",
+            "y": "0.30294117647058827"
+          }
+        },
+        {
+          "from": 4.45,
+          "to": 4.45,
+          "label": "5",
+          "color": 3,
+          "f": "1.05",
+          "labelAt": {
+            "x": "4.3235294117647065",
+            "y": "0.9029411764705882"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "0.4",
+            "y": "0"
+          },
+          "to": {
+            "x": "7.6",
+            "y": "0"
+          },
+          "color": 2,
+          "dash": true
+        },
+        {
+          "from": {
+            "x": "4",
+            "y": "2.1"
+          },
+          "to": {
+            "x": "4",
+            "y": "-2.1"
+          },
+          "color": 3,
+          "dash": true
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "0.4",
+              "y": "0"
+            },
+            {
+              "x": "4",
+              "y": "2.1"
+            },
+            {
+              "x": "7.6",
+              "y": "0"
+            },
+            {
+              "x": "4",
+              "y": "-2.1"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "0.4",
+            "y": "0"
+          },
+          "label": "A",
+          "pos": "nw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "4",
+            "y": "2.1"
+          },
+          "label": "B",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "7.6",
+            "y": "0"
+          },
+          "label": "C",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "4",
+            "y": "-2.1"
+          },
+          "label": "D",
+          "pos": "se",
+          "color": 1
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -1721,6 +4181,154 @@
     "unit": "g9-geometry/03-quadrilaterals/03-trapezoid",
     "title": "גובה ושטח בטרפז שווה שוקיים",
     "level": 3,
+    "figure": {
+      "kind": "plot",
+      "alt": "טרפז שווה שוקיים ABCD עם בסיסים 26 ו־10, שוקיים 17 ושני גבהים",
+      "x": [
+        -0.8,
+        9.2
+      ],
+      "y": [
+        -1,
+        4.8
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 4.4,
+          "to": 4.4,
+          "label": "10",
+          "color": 1,
+          "f": "4.35",
+          "labelAt": {
+            "x": "4.147058823529412",
+            "y": "4.2029411764705875"
+          }
+        },
+        {
+          "from": 4.4,
+          "to": 4.4,
+          "label": "26",
+          "color": 1,
+          "f": "-0.2",
+          "labelAt": {
+            "x": "4.147058823529412",
+            "y": "-0.34705882352941175"
+          }
+        },
+        {
+          "from": 1.2,
+          "to": 1.2,
+          "label": "17",
+          "color": 3,
+          "f": "2.4",
+          "labelAt": {
+            "x": "0.9470588235294117",
+            "y": "2.2529411764705882"
+          }
+        },
+        {
+          "from": 7.6,
+          "to": 7.6,
+          "label": "17",
+          "color": 3,
+          "f": "2.4",
+          "labelAt": {
+            "x": "7.347058823529411",
+            "y": "2.2529411764705882"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "2.8",
+            "y": "3.9"
+          },
+          "to": {
+            "x": "2.8",
+            "y": "0.5"
+          },
+          "color": 2,
+          "dash": true
+        },
+        {
+          "from": {
+            "x": "6",
+            "y": "3.9"
+          },
+          "to": {
+            "x": "6",
+            "y": "0.5"
+          },
+          "color": 2,
+          "dash": true
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "0.5",
+              "y": "0.5"
+            },
+            {
+              "x": "8.3",
+              "y": "0.5"
+            },
+            {
+              "x": "6",
+              "y": "3.9"
+            },
+            {
+              "x": "2.8",
+              "y": "3.9"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "0.5",
+            "y": "0.5"
+          },
+          "label": "A",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "8.3",
+            "y": "0.5"
+          },
+          "label": "B",
+          "pos": "se",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "6",
+            "y": "3.9"
+          },
+          "label": "C",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "2.8",
+            "y": "3.9"
+          },
+          "label": "D",
+          "pos": "nw",
+          "color": 1
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -1971,6 +4579,157 @@
     "unit": "g9-geometry/03-quadrilaterals/04-midsegment-and-right",
     "title": "קטע אמצעים בטרפז וחלקיו עם האלכסון",
     "level": 3,
+    "figure": {
+      "kind": "plot",
+      "alt": "טרפז ABCD עם בסיסים 22 ו־8, קטע אמצעים MN ואלכסון AC הנחתך ב־K",
+      "x": [
+        -0.8,
+        9.2
+      ],
+      "y": [
+        -1,
+        5
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 4.35,
+          "to": 4.35,
+          "label": "8",
+          "color": 1,
+          "f": "4.6",
+          "labelAt": {
+            "x": "4.223529411764705",
+            "y": "4.4529411764705875"
+          }
+        },
+        {
+          "from": 4.5,
+          "to": 4.5,
+          "label": "22",
+          "color": 1,
+          "f": "-0.15",
+          "labelAt": {
+            "x": "4.247058823529412",
+            "y": "-0.29705882352941176"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "1.5",
+            "y": "2.4"
+          },
+          "to": {
+            "x": "7.35",
+            "y": "2.4"
+          },
+          "color": 2
+        },
+        {
+          "from": {
+            "x": "0.5",
+            "y": "0.6"
+          },
+          "to": {
+            "x": "6.2",
+            "y": "4.2"
+          },
+          "color": 3
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "0.5",
+              "y": "0.6"
+            },
+            {
+              "x": "8.5",
+              "y": "0.6"
+            },
+            {
+              "x": "6.2",
+              "y": "4.2"
+            },
+            {
+              "x": "2.5",
+              "y": "4.2"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "0.5",
+            "y": "0.6"
+          },
+          "label": "A",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "8.5",
+            "y": "0.6"
+          },
+          "label": "B",
+          "pos": "se",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "6.2",
+            "y": "4.2"
+          },
+          "label": "C",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "2.5",
+            "y": "4.2"
+          },
+          "label": "D",
+          "pos": "nw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "1.5",
+            "y": "2.4"
+          },
+          "label": "M",
+          "pos": "nw",
+          "color": 2
+        },
+        {
+          "at": {
+            "x": "7.35",
+            "y": "2.4"
+          },
+          "label": "N",
+          "pos": "ne",
+          "color": 2
+        },
+        {
+          "at": {
+            "x": "3.35",
+            "y": "2.4"
+          },
+          "label": "K",
+          "pos": "se",
+          "color": 3
+        }
+      ]
+    },
     "parts": [
       {
         "slot": 0,
@@ -2163,6 +4922,417 @@
             "חסר נתון על $N$"
           ],
           "correct": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-geometry-75",
+    "unit": "g9-geometry/03-quadrilaterals/01-kite-and-parallelogram",
+    "title": "חוצה זווית במקבילית וחישוב היקף",
+    "level": 4,
+    "stem": "במקבילית $ABCD$, הקטע $AE$ חוצה את הזווית $\\sphericalangle BAD$ וחותך את הצלע $DC$ בנקודה $E$.",
+    "figure": {
+      "kind": "plot",
+      "alt": "מקבילית ABCD עם חוצה זווית AE הפוגש את DC ב־E, כאשר AB=15 ו־EC=6",
+      "x": [
+        -0.8,
+        9.4
+      ],
+      "y": [
+        -1,
+        4.6
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 3.75,
+          "to": 3.75,
+          "label": "15",
+          "color": 1,
+          "f": "-0.2",
+          "labelAt": {
+            "x": "3.492",
+            "y": "-0.35"
+          }
+        },
+        {
+          "from": 7.2,
+          "to": 7.2,
+          "label": "6",
+          "color": 3,
+          "f": "4.05",
+          "labelAt": {
+            "x": "7.071",
+            "y": "3.9"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "0.5",
+            "y": "0.5"
+          },
+          "to": {
+            "x": "5.9",
+            "y": "3.6"
+          },
+          "color": 2
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "0.5",
+              "y": "0.5"
+            },
+            {
+              "x": "7",
+              "y": "0.5"
+            },
+            {
+              "x": "8.5",
+              "y": "3.6"
+            },
+            {
+              "x": "2",
+              "y": "3.6"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "0.5",
+            "y": "0.5"
+          },
+          "label": "A",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "7",
+            "y": "0.5"
+          },
+          "label": "B",
+          "pos": "se",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "8.5",
+            "y": "3.6"
+          },
+          "label": "C",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "2",
+            "y": "3.6"
+          },
+          "label": "D",
+          "pos": "nw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "5.9",
+            "y": "3.6"
+          },
+          "label": "E",
+          "pos": "ne",
+          "color": 2
+        }
+      ]
+    },
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "הוכיחו כי המשולש $\\triangle ADE$ הוא משולש שווה שוקיים ($AD = DE$).",
+        "hints": [
+          "השתמשו בהגדרת חוצה זווית ובזוויות מתחלפות בין המקבילים $AB \\parallel DC$."
+        ],
+        "solution": [
+          "טענה: $\\sphericalangle DAE = \\sphericalangle BAE$. נימוק: נתון כי $AE$ חוצה את $\\sphericalangle BAD$.",
+          "טענה: $\\sphericalangle DEA = \\sphericalangle BAE$. נימוק: זוויות מתחלפות בין צלעות מקבילות במקבילית ($AB \\parallel DC$).",
+          "טענה: $\\sphericalangle DAE = \\sphericalangle DEA$. נימוק: כלל המעבר.",
+          "טענה: $AD = DE$, ולכן $\\triangle ADE$ שווה שוקיים. נימוק: מול זוויות שוות במשולש מונחות צלעות שוות."
+        ],
+        "answer": {
+          "kind": "open",
+          "display": "\\sphericalangle DAE = \\sphericalangle BAE = \\sphericalangle DEA \\Rightarrow AD = DE"
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "נתון גם כי $AB = 15$ ס״מ ו־$EC = 6$ ס״מ. חשבו את אורך הצלע $AD$ (בס״מ).",
+        "hints": [
+          "במקבילית $DC = AB = 15$ ס״מ. מצאו את $DE = DC - EC$ והשתמשו ב־$AD = DE$."
+        ],
+        "solution": [
+          "טענה: $DC = AB = 15$ ס״מ. נימוק: צלעות נגדיות במקבילית שוות.",
+          "טענה: $DE = DC - EC = 15 - 6 = 9$ ס״מ. נימוק: חיסור קטעים.",
+          "טענה: $AD = DE = 9$ ס״מ. נימוק: מהוכחת סעיף א׳."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "9",
+          "tol": 0.01,
+          "display": "9"
+        }
+      },
+      {
+        "slot": 2,
+        "prompt": "חשבו את היקף המקבילית $ABCD$ (בס״מ).",
+        "hints": [
+          "במקבילית הצלעות הנגדיות שוות: $P = 2(AB + AD)$."
+        ],
+        "solution": [
+          "$P_{ABCD} = 2(AB + AD) = 2(15 + 9) = 48$ ס״מ."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "48",
+          "tol": 0.01,
+          "display": "48"
+        }
+      }
+    ]
+  },
+  {
+    "id": "g9-geometry-76",
+    "unit": "g9-geometry/03-quadrilaterals/04-midsegment-and-right",
+    "title": "קטע האמצעים בטרפז והקטע בין שני האלכסונים",
+    "level": 4,
+    "stem": "בטרפז $ABCD$ ($AB \\parallel DC$) אורך הבסיס הגדול $AB = 24$ ס״מ והבסיס הקטן $DC = 10$ ס״מ. $MN$ הוא קטע האמצעים של הטרפז ($M$ על $AD$, $N$ על $BC$). האלכסון $AC$ חותך את $MN$ בנקודה $Q$, והאלכסון $BD$ חותך את $MN$ בנקודה $P$.",
+    "figure": {
+      "kind": "plot",
+      "alt": "טרפז ABCD עם בסיסים 24 ו־10, קטע אמצעים MN ושני האלכסונים AC ו־BD החותכים אותו ב־Q וב־P",
+      "x": [
+        -0.8,
+        9.6
+      ],
+      "y": [
+        -1,
+        5
+      ],
+      "square": true,
+      "axes": false,
+      "numbers": false,
+      "curves": [
+        {
+          "from": 4.4,
+          "to": 4.4,
+          "label": "10",
+          "color": 1,
+          "f": "4.6",
+          "labelAt": {
+            "x": "4.136941176470589",
+            "y": "4.447058823529411"
+          }
+        },
+        {
+          "from": 4.6,
+          "to": 4.6,
+          "label": "24",
+          "color": 1,
+          "f": "-0.15",
+          "labelAt": {
+            "x": "4.336941176470588",
+            "y": "-0.30294117647058827"
+          }
+        }
+      ],
+      "segments": [
+        {
+          "from": {
+            "x": "1.4",
+            "y": "2.4"
+          },
+          "to": {
+            "x": "7.6",
+            "y": "2.4"
+          },
+          "color": 2
+        },
+        {
+          "from": {
+            "x": "0.4",
+            "y": "0.6"
+          },
+          "to": {
+            "x": "6.4",
+            "y": "4.2"
+          },
+          "color": 3
+        },
+        {
+          "from": {
+            "x": "8.8",
+            "y": "0.6"
+          },
+          "to": {
+            "x": "2.4",
+            "y": "4.2"
+          },
+          "color": 4
+        }
+      ],
+      "polygons": [
+        {
+          "of": [
+            {
+              "x": "0.4",
+              "y": "0.6"
+            },
+            {
+              "x": "8.8",
+              "y": "0.6"
+            },
+            {
+              "x": "6.4",
+              "y": "4.2"
+            },
+            {
+              "x": "2.4",
+              "y": "4.2"
+            }
+          ],
+          "color": 1
+        }
+      ],
+      "points": [
+        {
+          "at": {
+            "x": "0.4",
+            "y": "0.6"
+          },
+          "label": "A",
+          "pos": "sw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "8.8",
+            "y": "0.6"
+          },
+          "label": "B",
+          "pos": "se",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "6.4",
+            "y": "4.2"
+          },
+          "label": "C",
+          "pos": "ne",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "2.4",
+            "y": "4.2"
+          },
+          "label": "D",
+          "pos": "nw",
+          "color": 1
+        },
+        {
+          "at": {
+            "x": "1.4",
+            "y": "2.4"
+          },
+          "label": "M",
+          "pos": "nw",
+          "color": 2
+        },
+        {
+          "at": {
+            "x": "7.6",
+            "y": "2.4"
+          },
+          "label": "N",
+          "pos": "ne",
+          "color": 2
+        },
+        {
+          "at": {
+            "x": "3.4",
+            "y": "2.4"
+          },
+          "label": "Q",
+          "pos": "nw",
+          "color": 3
+        },
+        {
+          "at": {
+            "x": "5.6",
+            "y": "2.4"
+          },
+          "label": "P",
+          "pos": "ne",
+          "color": 4
+        }
+      ]
+    },
+    "parts": [
+      {
+        "slot": 0,
+        "prompt": "הוכיחו כי $MQ = 5$ ס״מ ו־$PN = 5$ ס״מ.",
+        "hints": [
+          "הפעילו את המשפט ההפוך לקטע אמצעים במשולשים $\\triangle ADC$ ו־$\\triangle BCD$."
+        ],
+        "solution": [
+          "טענה: $MN \\parallel DC \\parallel AB$. נימוק: קטע אמצעים בטרפז מקביל לבסיסים.",
+          "טענה: ב־$\\triangle ADC$, $M$ אמצע $AD$ ו־$MQ \\parallel DC$, ולכן $MQ$ קטע אמצעים ב־$\\triangle ADC$ ו־$MQ = \\frac{DC}{2} = \\frac{10}{2} = 5$ ס״מ. נימוק: המשפט ההפוך לקטע אמצעים במשולש.",
+          "טענה: באופן דומה ב־$\\triangle BCD$, $N$ אמצע $BC$ ו־$PN \\parallel DC$, ולכן $PN = \\frac{DC}{2} = 5$ ס״מ. נימוק: המשפט ההפוך לקטע אמצעים במשולש."
+        ],
+        "answer": {
+          "kind": "open",
+          "display": "MQ = \\frac{DC}{2} = 5,\\quad PN = \\frac{DC}{2} = 5"
+        }
+      },
+      {
+        "slot": 1,
+        "prompt": "חשבו את אורך קטע האמצעים $MN$ (בס״מ).",
+        "hints": [
+          "$MN = \\frac{AB + DC}{2}$."
+        ],
+        "solution": [
+          "טענה: $MN = \\frac{AB + DC}{2} = \\frac{24 + 10}{2} = 17$ ס״מ. נימוק: קטע אמצעים בטרפז שווה למחצית סכום הבסיסים."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "17",
+          "tol": 0.01,
+          "display": "17"
+        }
+      },
+      {
+        "slot": 2,
+        "prompt": "חשבו את אורך הקטע $QP$ שבין שני האלכסונים (בס״מ).",
+        "hints": [
+          "חסרו מ־$MN$ את $MQ$ ואת $PN$ (או השתמשו ב־$\\frac{AB - DC}{2}$)."
+        ],
+        "solution": [
+          "טענה: $QP = MN - MQ - PN = 17 - 5 - 5 = 7$ ס״מ. נימוק: חיסור קטעים על הישר $MN$.",
+          "הערה שימושית: מתקבל בדיוק מחצית הפרש הבסיסים $\\frac{24 - 10}{2} = 7$ ס״מ."
+        ],
+        "answer": {
+          "kind": "number",
+          "value": "7",
+          "tol": 0.01,
+          "display": "7"
         }
       }
     ]

@@ -7,7 +7,7 @@ technique: שימוש בזוויות הבסיס ובהתלכדות הקווים 
 goals: [לחשב זוויות ואורכים במשולש שווה שוקיים, להשתמש בהתלכדות התיכון הגובה וחוצה זווית הראש]
 ---
 import Drawing from '~/components/ideas/Drawing.astro';
-import TriangleLab from '~/components/sims/g10-geometry/TriangleLab';
+import Sim from '~/components/Sim.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
@@ -59,14 +59,7 @@ export const arc = (cx, cy, r, a1, a2, color) => ({ x: (t) => cx + r * Math.cos(
 
 בדקו את ההתלכדות בעצמכם: במשולש שלמטה הקטע $AD$ הוא חוצה זווית הראש. גררו את הקודקוד $A$ ימינה ושמאלה ועקבו אחרי האורכים $AB$, $AC$, $BD$ ו־$DC$.
 
-<TriangleLab
-  client:visible
-  show="bisector"
-  initial={[[-1.25, 3.25], [-3.5, -2.5], [3.5, -2.5]]}
-  ask="גררו את הקודקוד $A$ ימינה ושמאלה. מתי חוצה הזווית $AD$ פוגע בדיוק באמצע הבסיס $BC$?"
-  challenge="גררו את $A$ עד ש־$BD = DC$. מה קורה אז לשתי השוקיים $AB$ ו־$AC$?"
-  answer="רק כאשר $AB = AC$ (משולש שווה שוקיים), הנקודה $D$ יושבת בדיוק באמצע $BC$ וחוצה הזווית מתלכד עם התיכון."
-/>
+<Sim name="TriangleLab" version="1" preset="TriangleLab/g9-geometry-02-isosceles-01-properties" />
 
 כמו שראיתם בגרירה, בכל משולש רגיל חוצה הזווית מפספס את אמצע הצלע, ורק ברגע ש־$AB = AC$ הוא מתלכד איתו. לכן ברגע שאתם יודעים שבמשולש שווה שוקיים קו מסוים שיוצא מקודקוד הראש הוא **אחד** מהשלושה (למשל רק גובה לבסיס), אתם מקבלים במתנה גם את **שני התפקידים האחרים** (שהוא גם תיכון לבסיס וגם חוצה את זווית הראש).
 

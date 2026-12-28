@@ -7,7 +7,7 @@ technique: בניית טבלת אפשרויות או דיאגרמת עץ וכפ�
 goals: [לבנות טבלת אפשרויות לניסוי דו שלבי ולחשב ממנה הסתברות, לבנות דיאגרמת עץ לניסוי עם החזרה ולהשתמש בכללי הכפל והחיבור]
 ---
 import Drawing from '~/components/ideas/Drawing.astro';
-import TreeFlow from '~/components/sims/g10-probability/TreeFlow';
+import Sim from '~/components/Sim.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -88,7 +88,7 @@ $$
 
 שחקו עם זרימת המסלולים בעץ שמתחת: הזיזו את המחוונים כדי לשנות את ההסתברויות בכל שלב, ועקבו אחרי עובי הענפים. עובי כל ענף בקצה הוא מכפלת ההסתברויות לאורך המסלול, והסך הכול של התוצאה הצבועה הוא סכום שני המסלולים שמובילים אליה.
 
-<TreeFlow client:visible controls={['a', 'p', 'q']} lines={[1, 2]} tasks={[1, 2]} />
+<Sim name="TreeFlow" version="1" preset="TreeFlow/g10-probability-04-tree-03-total" />
 
 <Steps title="איך פותרים ניסוי דו־שלבי עם החזרה">
 1. בוחרים כלי: טבלה (כשהתוצאות שוות סיכוי, כמו שתי קוביות) או עץ (כשהסיכויים שונים, כמו כדורים בצבעים).

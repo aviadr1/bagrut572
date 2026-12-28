@@ -14,13 +14,13 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import Figure from '~/components/practice/Figure';
-import ParabolaLab from '~/components/sims/g10-functions/ParabolaLab';
+import Sim from '~/components/Sim.astro';
 
 אחרי שמצאתם את כיוון הפתיחה, את הקודקוד ואת נקודות החיתוך עם הצירים, יש לכם בעצם את כל הפרבולה ביד. אין צורך לשנן טבלאות מסובכות כדי לדעת מתי היא עולה או מתי היא שלילית: מציירים **סקיצה קטנה של $5$ שניות**, וכל התשובות קופצות ישר מהציור.
 
 נסו זאת בסימולציה למטה לפני שניגשים לכללים. שנו את $a$, $b$ ו־$c$ ועקבו אחרי הקודקוד ונקודות החיתוך עם ציר $x$: נסו להרים את הפרבולה כך שלא יהיו לה חיתוכים כלל, ואז הפכו את סימן $a$ לשלילי.
 
-<ParabolaLab client:visible initialA={1} initialB={-2} initialC={-3} showPair={false} ask="שנו את המקדמים $a, b, c$ ועקבו אחרי הקודקוד, כיוון הפתיחה ונקודות החיתוך עם ציר $x$." controls={['a', 'b', 'c']} />
+<Sim name="ParabolaLab" version="1" preset="ParabolaLab/g9-graphs-02-parabola-03-parabola-properties" />
 
 שמתם לב לשני דברים חשובים: כשהקודקוד מרחף מעל ציר $x$ ו־$a\gt0$, כל הפרבולה חיובית ואין לה נקודות אפס. וכשהופכים את הסימן של $a$, העלייה והירידה מתחלפות סביב הקודקוד.
 

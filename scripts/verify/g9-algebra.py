@@ -1,7 +1,6 @@
 """python scripts/verify/g9-algebra.py
-Recomputes every numeric and algebraic answer of src/data/topics/g9-algebra from the givens
-using pure Python standard library (fractions, math, numeric polynomial/rational evaluation)
-and verifies all 84 exercises pass 100%.
+Recompute numeric and algebraic answers for all 90 exercises in the g9-algebra CMS bank
+using fractions, math and numeric polynomial/rational evaluation.
 """
 import math
 import re

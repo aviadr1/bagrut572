@@ -7,7 +7,7 @@ technique: עדכון ההסתברויות בענפי השלב השני ללא �
 goals: [לבנות דיאגרמת עץ לניסוי דו שלבי ללא החזרה ולחשב הסתברויות מדויקות, לשלב את המאורע המשלים ומשוואות פשוטות בשאלות דו שלביות]
 ---
 import Drawing from '~/components/ideas/Drawing.astro';
-import BoxDraw from '~/components/sims/g10-probability/BoxDraw';
+import Sim from '~/components/Sim.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -60,7 +60,7 @@ import Mistake from '~/components/lesson/Mistake.astro';
 
 בדקו בעצמכם מה נשאר בקופסה אחרי ההוצאה הראשונה: החליפו בין **בלי החזרה** ל**עם החזרה**, ובחרו אם הכדור הראשון אדום או כחול. הסתכלו על הקופסה השמאלית ועל השברים למטה — שימו לב איך בלי החזרה החור הריק מקטין את המכנה מ־$5$ ל־$4$.
 
-<BoxDraw client:visible initialRed={2} initialBlue={3} initialBack="out" tasks={[1, 2]} />
+<Sim name="BoxDraw" version="1" preset="BoxDraw/g9-probability-01-basic-and-two-stage-03-without-replacement" />
 
 ## מה בדיוק משתנה בשלב השני ללא החזרה?
 

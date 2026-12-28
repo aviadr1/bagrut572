@@ -13,13 +13,13 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import SquareAreaLab from '~/components/sims/g9-algebra/SquareAreaLab';
+import Sim from '~/components/Sim.astro';
 
 נניח שיש לכם גינה ריבועית שצלעה $5$ מטרים (שטחה $25$ מ״ר), והחלטתם להרחיב כל צלע ב־$2$ מטרים. כמה שטח נוסף לגינה? התשובה האינסטינקטיבית של רבים היא ״ריבוע קטן של $2^2=4$ מ״ר״. אבל הצלע החדשה היא $7$ מטרים, ולכן השטח החדש הוא $49$ מ״ר — נוספו $24$ מ״ר, לא $4$. לאן נעלמו $20$ מ״ר?
 
 הזיזו את המחוונים למטה ובדקו מה מצטרף לגינה המקורית ($a^2$) כשמגדילים כל צלע ב־$b$: לאורך שתי הצלעות נוספים **שני פסים מלבניים** שטחם $ab$ כל אחד, ורק בפינה נוסף הריבוע הקטן $b^2$.
 
-<SquareAreaLab client:visible />
+<Sim name="SquareAreaLab" version="1" preset="SquareAreaLab/g9-algebra-01-short-and-equations-01-expand-and-short" />
 
 השטח הכולל של הריבוע המוגדל הוא $(a+b)^2$, ומהציור רואים מיד שהוא שווה לסכום ארבעת החלקים: $a^2+ab+ab+b^2=a^2+2ab+b^2$. כך נולדות נוסחאות הכפל המקוצר — לא מרשימה שרירותית, אלא מחוק הפילוג ומגאומטריה פשוטה.
 

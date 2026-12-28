@@ -51,6 +51,7 @@ import DataLine from './sims/g10-statistics/DataLine';
 import GroupWidth from './sims/g10-statistics/GroupWidth';
 import ArmsArea from './sims/g10-trig/ArmsArea';
 import RightTriangleLab from './sims/g10-trig/RightTriangleLab';
+import SquareAreaLab from './sims/g9-algebra/SquareAreaLab';
 interface Props { name: string; version?: number | string; preset?: string; props?: Record<string, unknown>; [key: string]: unknown }
 const { name, props } = resolveSimulation(
   // Scoped styles add compiler-owned attributes to the Astro wrapper.
@@ -107,3 +108,4 @@ const { name, props } = resolveSimulation(
 {name === 'GroupWidth' && <GroupWidth client:visible {...props} />}
 {name === 'ArmsArea' && <ArmsArea client:visible {...props} />}
 {name === 'RightTriangleLab' && <RightTriangleLab client:visible {...props} />}
+{name === 'SquareAreaLab' && <SquareAreaLab client:visible {...props} />}

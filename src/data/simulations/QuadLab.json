@@ -25,6 +25,22 @@
       "props": {
         "show": "parallelogram"
       }
+    },
+    {
+      "id": "g9-geometry-03-quadrilaterals-01-kite-and-parallelogram",
+      "label": "דלתון ומקבילית תכונות והוכחה",
+      "props": {
+        "show": "parallelogram",
+        "ask": "גררו את $A$ או את $B$. הצורה נשארת מקבילית — בדקו מה נשאר שווה בצלעות הנגדיות ובנקודת מפגש האלכסונים."
+      }
+    },
+    {
+      "id": "g9-geometry-03-quadrilaterals-02-rectangle-rhombus-square",
+      "label": "מלבן מעוין וריבוע תכונות והוכחה",
+      "props": {
+        "show": "parallelogram",
+        "ask": "גררו את $A$ או $B$ כדי להפוך את המקבילית למלבן, למעוין ולריבוע. מה משתנה באלכסונים $AC$ ו־$BD$ בכל מעבר?"
+      }
     }
   ]
 }

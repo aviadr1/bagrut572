@@ -7,7 +7,7 @@ technique: ספירת תוצאות מתאימות מתוך מרחב המדגם �
 goals: [לחשב הסתברות קלאסית במרחב מדגם שבו התוצאות שוות סיכוי, להשתמש במאורע המשלים לחישוב הסתברות של שלילה ושל לפחות אחד]
 ---
 import Drawing from '~/components/ideas/Drawing.astro';
-import RollLab from '~/components/sims/g10-probability/RollLab';
+import Sim from '~/components/Sim.astro';
 import Definition from '~/components/lesson/Definition.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Steps from '~/components/lesson/Steps.astro';
@@ -63,7 +63,7 @@ import Mistake from '~/components/lesson/Mistake.astro';
 
 ומה אומר המספר $\frac{1}{6}$ כשמטילים קובייה הוגנת? בדקו במעבדה שמתחת: הטילו קובייה $10$ פעמים והשוו בין גובה העמודות (מה שקרה בפועל) לבין הקו המקווקו (ההסתברות $\frac{1}{6}$). אחר כך לחצו על $100$ ו־$1000$ — שימו לב איך העמודות מתיישרות ומתקרבות לקו המקווקו.
 
-<RollLab client:visible initialKind="die" controls={['roll']} tasks={[1]} />
+<Sim name="RollLab" version="1" preset="RollLab/g9-probability-01-basic-and-two-stage-01-basic-and-complement" />
 
 ## מרחב המדגם וההסתברות הקלאסית
 
