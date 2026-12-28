@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "id": "g10-4",
+  "card": "g10-functions",
+  "kind": "grade",
+  "name": "כיתה י׳, 4 יחידות",
+  "title": "מתמטיקה לכיתה י׳, 4 יחידות",
+  "description": "שיעורים, תרגילים עם פתרונות מלאים ומבחנים קצרים במתמטיקה לכיתה י׳, 4 יחידות.",
+  "groups": [
+    {
+      "name": "אלגברה וחשבון דיפרנציאלי",
+      "topics": [
+        "g10-algebra",
+        "g10-functions",
+        "g10-derivative",
+        "g10-roots",
+        "g10-extremum"
+      ]
+    },
+    {
+      "name": "גאומטריה",
+      "topics": [
+        "g10-geometry",
+        "g10-trig",
+        "g10-lines"
+      ]
+    },
+    {
+      "name": "סטטיסטיקה והסתברות",
+      "topics": [
+        "g10-statistics",
+        "g10-probability"
+      ]
+    }
+  ],
+  "year": [
+    {
+      "name": "אלגברה, ישרים ופרבולה",
+      "lessons": [
+        "g10-algebra/01-factoring",
+        "g10-algebra/02-powers-and-roots",
+        "g10-geometry/01-toolbox",
+        "g10-algebra/03-equations",
+        "g10-algebra/04-systems",
+        "g10-lines/01-points",
+        "g10-lines/02-line-equation",
+        "g10-lines/03-two-lines",
+        "g10-functions/01-read-a-graph",
+        "g10-functions/02-linear-and-quadratic",
+        "g10-algebra/05-inequalities"
+      ]
+    },
+    {
+      "name": "מרובעים, דמיון ותנועה של גרפים",
+      "lessons": [
+        "g10-lines/04-shapes",
+        "g10-algebra/06-fractions",
+        "g10-geometry/02-midsegment",
+        "g10-geometry/03-similarity",
+        "g10-functions/03-powers-and-parity",
+        "g10-functions/04-transformations",
+        "g10-functions/05-absolute-value"
+      ]
+    },
+    {
+      "name": "טריגונומטריה, נגזרת וקיצון",
+      "lessons": [
+        "g10-trig/01-ratios",
+        "g10-trig/02-values",
+        "g10-derivative/01-rate-of-change",
+        "g10-derivative/02-rules",
+        "g10-trig/03-shapes",
+        "g10-lines/05-slope-and-angle",
+        "g10-derivative/03-tangent",
+        "g10-derivative/04-investigation",
+        "g10-derivative/05-derivative-graph",
+        "g10-extremum/01-method",
+        "g10-extremum/02-geometry",
+        "g10-extremum/03-on-graphs"
+      ]
+    },
+    {
+      "name": "קטעים מיוחדים ופונקציית שורש",
+      "lessons": [
+        "g10-geometry/04-medians-and-heights",
+        "g10-geometry/05-bisectors",
+        "g10-roots/01-meet-root",
+        "g10-roots/02-equations",
+        "g10-roots/03-derivative",
+        "g10-roots/04-investigation",
+        "g10-extremum/04-with-roots"
+      ]
+    },
+    {
+      "name": "סטטיסטיקה והסתברות",
+      "lessons": [
+        "g10-statistics/01-data",
+        "g10-statistics/02-graphs",
+        "g10-statistics/03-center",
+        "g10-statistics/04-spread",
+        "g10-probability/01-events",
+        "g10-probability/02-table",
+        "g10-probability/03-conditional",
+        "g10-probability/04-tree"
+      ]
+    }
+  ],
+  "exams": "class"
+}

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "complex-sequences",
+  "title": "מרוכבים בסדרה הנדסית",
+  "blurb": "כשהמנה מרוכבת: ספירלות, מצולעים, סכומים ושורשי יחידה. השילוב שנשאר במיקוד 2027.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "complex-sequences/01-spirals",
+      "needs": [
+        "sequences/01-basics",
+        "complex/03-polar-form"
+      ]
+    },
+    {
+      "id": "complex-sequences/02-sums",
+      "needs": [
+        "complex-sequences/01-spirals",
+        "sequences/02-finite-sum",
+        "sequences/03-infinite-sum"
+      ]
+    },
+    {
+      "id": "complex-sequences/03-roots-as-sequence",
+      "needs": [
+        "complex-sequences/02-sums",
+        "complex/05-roots"
+      ]
+    },
+    {
+      "id": "complex-sequences/04-exam-strategy",
+      "needs": [
+        "complex-sequences/02-sums"
+      ]
+    }
+  ]
+}

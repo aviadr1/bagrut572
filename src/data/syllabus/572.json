@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "572",
+  "card": "complex",
+  "kind": "paper",
+  "name": "שאלון 572",
+  "title": "מתמטיקה 5 יחידות, שאלון 572",
+  "units": "5 יחידות",
+  "description": "שיעורים, תרגילים עם פתרונות מלאים וסימולציות לשאלון 572, מתמטיקה 5 יחידות, לפי מיקוד 2027.",
+  "groups": [
+    {
+      "name": "פרק א",
+      "note": "גאומטרייה, וקטורים ומספרים מרוכבים",
+      "badge": "פרק א׳",
+      "fact": "פרק א׳ בבחינה",
+      "topics": [
+        "analytic",
+        "vectors",
+        "space",
+        "complex",
+        "complex-sequences"
+      ]
+    },
+    {
+      "name": "פרק ב",
+      "note": "פונקציות",
+      "badge": "פרק ב׳",
+      "fact": "פרק ב׳ בבחינה",
+      "topics": [
+        "exp-log",
+        "growth"
+      ]
+    },
+    {
+      "name": "בסיס",
+      "note": "נדרש לשאלה שמשלבת מרוכבים וסדרה",
+      "badge": "רקע משאלון 571",
+      "fact": "בסיס משאלון 571, נדרש לשאלה המשולבת",
+      "topics": [
+        "sequences"
+      ]
+    }
+  ],
+  "exams": "national",
+  "formulaSheet": {
+    "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/5-MATH-Formula_NEW.pdf",
+    "units": "5 יחידות"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "g10-geometry",
+  "title": "גאומטריה במישור",
+  "blurb": "משולשים, מרובעים, דמיון וקווים מיוחדים, עם הוכחות קצרות ומסודרות.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "g10-geometry/01-toolbox"
+    },
+    {
+      "id": "g10-geometry/02-midsegment"
+    },
+    {
+      "id": "g10-geometry/03-similarity"
+    },
+    {
+      "id": "g10-geometry/04-medians-and-heights"
+    },
+    {
+      "id": "g10-geometry/05-bisectors"
+    }
+  ]
+}

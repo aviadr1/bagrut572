@@ -10,12 +10,18 @@
         "@astrojs/react": "^7.1.11",
         "@fontsource/ibm-plex-sans-hebrew": "^6.0.0",
         "@fontsource/karantina": "^6.0.0",
+        "@noble/hashes": "^2.0.0",
         "astro": "^7.5.3",
         "katex": "^0.19.2",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "rehype-katex": "^7.0.1",
+        "remark-gfm": "4.0.1",
         "remark-math": "^6.0.0",
+        "remark-mdx": "3.1.1",
+        "remark-parse": "11.0.0",
+        "unified": "11.0.5",
+        "zod": "4.6.7",
       },
       "devDependencies": {
         "@astrojs/check": "^0.9.12",
@@ -23,6 +29,7 @@
         "@types/katex": "^0.16.8",
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
+        "parse5": "8.1.1",
         "typescript": "^5.9.3",
         "vitest": "^5.1.2",
         "yaml": "2.9.1",
@@ -234,6 +241,8 @@
     "@napi-rs/canvas-win32-x64-msvc": ["@napi-rs/canvas-win32-x64-msvc@1.2.1", "", { "os": "win32", "cpu": "x64" }, "sha512-oPzPLrFlox/NAcqVVT8mHaXF0FsQ2XXX3nWy/l5yV/NksxBf9V/nnCes+O5fz+xzzwDNVjL5EOk7+siz5HmfCA=="],
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.2.7", "", { "dependencies": { "@tybys/wasm-util": "^0.10.3" }, "peerDependencies": { "@emnapi/core": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3", "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3" } }, "sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ=="],
+
+    "@noble/hashes": ["@noble/hashes@2.5.1", "", {}, "sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g=="],
 
     "@oslojs/encoding": ["@oslojs/encoding@1.1.0", "", {}, "sha512-70wQhgYmndg4GCPxPPxPGevRKqTIJ2Nh4OkiMWmDAVYsTQ+Ta7Sq+rPevXyXGdzr30/qZBnyOalCszoMxlyldQ=="],
 

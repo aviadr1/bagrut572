@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "g10-derivative",
+  "title": "נגזרת ופולינומים",
+  "blurb": "שיפוע של גרף, משיק, וחקירה של פולינום.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "g10-derivative/01-rate-of-change"
+    },
+    {
+      "id": "g10-derivative/02-rules"
+    },
+    {
+      "id": "g10-derivative/03-tangent"
+    },
+    {
+      "id": "g10-derivative/04-investigation"
+    },
+    {
+      "id": "g10-derivative/05-derivative-graph"
+    }
+  ]
+}

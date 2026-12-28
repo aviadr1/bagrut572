@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "g9-algebra",
+  "title": "טכניקה אלגברית",
+  "blurb": "כפל מקוצר, משוואות, פירוק לגורמים, שברים אלגבריים, תחום הצבה ושאלות מילוליות.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "g9-algebra/01-short-and-equations"
+    },
+    {
+      "id": "g9-algebra/02-factoring"
+    },
+    {
+      "id": "g9-algebra/03-fractions"
+    }
+  ]
+}

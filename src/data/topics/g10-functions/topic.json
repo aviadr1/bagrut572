@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "g10-functions",
+  "title": "פונקציות וגרפים",
+  "blurb": "קוראים גרף, חוקרים ישר ופרבולה, מזיזים, משקפים ומקפלים גרפים.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "g10-functions/01-read-a-graph"
+    },
+    {
+      "id": "g10-functions/02-linear-and-quadratic"
+    },
+    {
+      "id": "g10-functions/03-powers-and-parity"
+    },
+    {
+      "id": "g10-functions/04-transformations"
+    },
+    {
+      "id": "g10-functions/05-absolute-value"
+    }
+  ]
+}

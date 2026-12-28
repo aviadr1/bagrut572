@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "vectors",
+  "title": "וקטורים",
+  "blurb": "וקטורים גאומטריים ואלגבריים, ישרים ומישורים, זוויות ומרחקים.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "vectors/01-geometric-vectors"
+    },
+    {
+      "id": "vectors/02-dot-product",
+      "needs": [
+        "vectors/01-geometric-vectors"
+      ]
+    },
+    {
+      "id": "vectors/03-lines-and-planes",
+      "needs": [
+        "vectors/02-dot-product"
+      ]
+    },
+    {
+      "id": "vectors/04-relations-and-angles",
+      "needs": [
+        "vectors/03-lines-and-planes"
+      ]
+    },
+    {
+      "id": "vectors/05-distances",
+      "needs": [
+        "vectors/04-relations-and-angles"
+      ]
+    }
+  ]
+}

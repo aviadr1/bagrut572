@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "g10-lines",
+  "title": "ישרים ונקודות",
+  "blurb": "גוררים נקודות וישרים, ורואים איך מקום, שיפוע ומשוואה משתנים יחד.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "g10-lines/01-points"
+    },
+    {
+      "id": "g10-lines/02-line-equation"
+    },
+    {
+      "id": "g10-lines/03-two-lines"
+    },
+    {
+      "id": "g10-lines/04-shapes"
+    },
+    {
+      "id": "g10-lines/05-slope-and-angle"
+    }
+  ]
+}

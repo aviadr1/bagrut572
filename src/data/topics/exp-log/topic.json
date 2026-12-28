@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "exp-log",
+  "title": "פונקציות מעריכיות ולוגריתמיות",
+  "short": "מעריכי ולוגריתמי",
+  "blurb": "נגזרות, חקירה מלאה, אינטגרלים, טרנספורמציות ובעיות קיצון.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "exp-log/01-exponential"
+    },
+    {
+      "id": "exp-log/02-logarithmic",
+      "needs": [
+        "exp-log/01-exponential"
+      ]
+    },
+    {
+      "id": "exp-log/03-investigation",
+      "needs": [
+        "exp-log/02-logarithmic"
+      ]
+    },
+    {
+      "id": "exp-log/04-integrals",
+      "needs": [
+        "exp-log/02-logarithmic"
+      ]
+    },
+    {
+      "id": "exp-log/05-derivative-graphs",
+      "needs": [
+        "exp-log/04-integrals"
+      ]
+    },
+    {
+      "id": "exp-log/06-optimization",
+      "needs": [
+        "exp-log/02-logarithmic"
+      ]
+    }
+  ]
+}

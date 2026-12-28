@@ -1,15 +1,3 @@
-import type { Topic } from '../types';
+import { catalog } from '../../syllabus/catalog.ts';
 
-const topic: Topic = {
-  id: 'g10-statistics',
-  title: 'סטטיסטיקה',
-  blurb: 'טבלאות וגרפים, ממוצע, חציון, שכיח וסטיית תקן.',
-  ready: true,
-  lessons: [
-    'g10-statistics/01-data',
-    'g10-statistics/02-graphs',
-    'g10-statistics/03-center',
-    'g10-statistics/04-spread',
-  ],
-};
-export default topic;
+export default catalog.topics.find(t => t.id === 'g10-statistics')!;

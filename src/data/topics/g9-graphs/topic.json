@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "g9-graphs",
+  "title": "תכונות הגרף והפרבולה",
+  "blurb": "חיתוך עם הצירים, קיצון, עלייה וירידה, חיוביות ושליליות, מספר פתרונות וחקירת פרבולה.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "g9-graphs/01-graph-properties"
+    },
+    {
+      "id": "g9-graphs/02-parabola"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "id": "g9-a",
+  "card": "g9-graphs",
+  "kind": "grade",
+  "name": "כיתה ט׳, הקבצה א׳",
+  "title": "מתמטיקה לכיתה ט׳, הקבצה א׳",
+  "description": "שיעורים, תרגילים עם פתרונות מלאים וסימולציות במתמטיקה לכיתה ט׳, הקבצה א׳.",
+  "groups": [
+    {
+      "name": "אלגברה ופונקציות",
+      "topics": [
+        "g9-algebra",
+        "g9-graphs"
+      ]
+    },
+    {
+      "name": "גאומטריה",
+      "topics": [
+        "g9-geometry",
+        "g9-similarity"
+      ]
+    },
+    {
+      "name": "הסתברות",
+      "topics": [
+        "g9-probability"
+      ]
+    }
+  ],
+  "year": [
+    {
+      "name": "כפל מקוצר, משוואות וישרים מקבילים",
+      "lessons": [
+        "g9-algebra/01-short-and-equations",
+        "g9-geometry/01-parallel-lines",
+        "g9-algebra/02-factoring",
+        "g9-geometry/02-isosceles"
+      ]
+    },
+    {
+      "name": "שברים אלגבריים ותכונות הגרף",
+      "lessons": [
+        "g9-algebra/03-fractions",
+        "g9-graphs/01-graph-properties",
+        "g9-graphs/02-parabola"
+      ]
+    },
+    {
+      "name": "מרובעים מיוחדים ודמיון משולשים",
+      "lessons": [
+        "g9-geometry/03-quadrilaterals",
+        "g9-similarity/01-similarity-theorems",
+        "g9-similarity/02-ratios-and-areas"
+      ]
+    },
+    {
+      "name": "הסתברות",
+      "lessons": [
+        "g9-probability/01-basic-and-two-stage"
+      ]
+    }
+  ],
+  "exams": "class"
+}

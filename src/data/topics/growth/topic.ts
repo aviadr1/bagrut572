@@ -1,12 +1,3 @@
-import type { Topic } from '../types';
+import { catalog } from '../../syllabus/catalog.ts';
 
-const topic: Topic = {
-  id: 'growth',
-  title: 'גדילה ודעיכה',
-  blurb: 'מודל מעריכי, זמן מחצית חיים ושאלות מילוליות.',
-  ready: true,
-  lessons: [
-    'growth/01-models',
-  ],
-};
-export default topic;
+export default catalog.topics.find(t => t.id === 'growth')!;

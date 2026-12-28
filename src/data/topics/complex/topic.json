@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "complex",
+  "title": "מספרים מרוכבים",
+  "blurb": "הצגה אלגברית וקוטבית, מישור גאוס, דה־מואבר, שורשים ומקומות גאומטריים.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "complex/01-algebraic-form"
+    },
+    {
+      "id": "complex/02-gauss-plane",
+      "needs": [
+        "complex/01-algebraic-form"
+      ]
+    },
+    {
+      "id": "complex/03-polar-form",
+      "needs": [
+        "complex/02-gauss-plane"
+      ]
+    },
+    {
+      "id": "complex/04-de-moivre",
+      "needs": [
+        "complex/03-polar-form"
+      ]
+    },
+    {
+      "id": "complex/05-roots",
+      "needs": [
+        "complex/04-de-moivre"
+      ]
+    },
+    {
+      "id": "complex/06-equations",
+      "needs": [
+        "complex/05-roots"
+      ]
+    },
+    {
+      "id": "complex/07-loci",
+      "needs": [
+        "complex/03-polar-form"
+      ]
+    }
+  ]
+}

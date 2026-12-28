@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "g10-algebra",
+  "title": "אלגברה",
+  "blurb": "פירוק, חזקות ושורשים, משוואות, מערכות, אי־שוויונות ושברים.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "g10-algebra/01-factoring"
+    },
+    {
+      "id": "g10-algebra/02-powers-and-roots"
+    },
+    {
+      "id": "g10-algebra/03-equations"
+    },
+    {
+      "id": "g10-algebra/04-systems"
+    },
+    {
+      "id": "g10-algebra/05-inequalities"
+    },
+    {
+      "id": "g10-algebra/06-fractions"
+    }
+  ]
+}

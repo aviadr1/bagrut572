@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "g9-geometry",
+  "title": "משולשים, מקבילים ומרובעים",
+  "blurb": "ישרים מקבילים, משולש שווה שוקיים, דלתון, מקבילית, מלבן, מעוין, ריבוע, טרפז וקטע אמצעים.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "g9-geometry/01-parallel-lines"
+    },
+    {
+      "id": "g9-geometry/02-isosceles"
+    },
+    {
+      "id": "g9-geometry/03-quadrilaterals"
+    }
+  ]
+}

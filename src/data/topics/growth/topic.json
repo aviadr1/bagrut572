@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "growth",
+  "title": "גדילה ודעיכה",
+  "blurb": "מודל מעריכי, זמן מחצית חיים ושאלות מילוליות.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "growth/01-models",
+      "needs": [
+        "exp-log/01-exponential"
+      ]
+    }
+  ]
+}

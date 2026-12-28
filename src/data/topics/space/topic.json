@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "space",
+  "title": "הנדסת המרחב",
+  "blurb": "תיבה, מנסרה ופירמידה: זוויות, שטחים ונפחים.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "space/01-angles-in-solids"
+    },
+    {
+      "id": "space/02-areas-and-volumes",
+      "needs": [
+        "space/01-angles-in-solids"
+      ]
+    }
+  ]
+}

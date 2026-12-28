@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "g10-extremum",
+  "title": "בעיות קיצון",
+  "blurb": "הכי גדול והכי קטן: מתרגמים סיפור לפונקציה ומוצאים את הקיצון.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "g10-extremum/01-method"
+    },
+    {
+      "id": "g10-extremum/02-geometry"
+    },
+    {
+      "id": "g10-extremum/03-on-graphs"
+    },
+    {
+      "id": "g10-extremum/04-with-roots"
+    }
+  ]
+}

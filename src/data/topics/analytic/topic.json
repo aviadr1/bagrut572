@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "analytic",
+  "title": "הנדסה אנליטית",
+  "blurb": "ישר, מעגל, פרבולה, אליפסה, היפרבולה ומקומות גאומטריים.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "analytic/01-line-and-circle"
+    },
+    {
+      "id": "analytic/02-parabola",
+      "needs": [
+        "analytic/01-line-and-circle"
+      ]
+    },
+    {
+      "id": "analytic/03-ellipse",
+      "needs": [
+        "analytic/01-line-and-circle"
+      ]
+    },
+    {
+      "id": "analytic/04-hyperbola",
+      "needs": [
+        "analytic/01-line-and-circle"
+      ]
+    },
+    {
+      "id": "analytic/05-loci",
+      "needs": [
+        "analytic/02-parabola",
+        "analytic/03-ellipse"
+      ]
+    }
+  ]
+}

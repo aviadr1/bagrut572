@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "id": "sequences",
+  "title": "סדרות הנדסיות",
+  "blurb": "איבר כללי, סכום סופי, סדרה אינסופית מתכנסת וכללי נסיגה: הבסיס לשאלות המשולבות.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "sequences/01-basics"
+    },
+    {
+      "id": "sequences/02-finite-sum",
+      "needs": [
+        "sequences/01-basics"
+      ]
+    },
+    {
+      "id": "sequences/03-infinite-sum",
+      "needs": [
+        "sequences/02-finite-sum"
+      ]
+    },
+    {
+      "id": "sequences/04-recursion-and-subsequences",
+      "needs": [
+        "sequences/01-basics"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "g10-statistics",
+  "title": "סטטיסטיקה",
+  "blurb": "טבלאות וגרפים, ממוצע, חציון, שכיח וסטיית תקן.",
+  "ready": true,
+  "lessons": [
+    {
+      "id": "g10-statistics/01-data"
+    },
+    {
+      "id": "g10-statistics/02-graphs"
+    },
+    {
+      "id": "g10-statistics/03-center"
+    },
+    {
+      "id": "g10-statistics/04-spread"
+    }
+  ]
+}
