@@ -1,3 +1,5 @@
+import { policy } from '../../data/exam-catalog/facts.json';
+import { shareUrl as shareMessage } from '../../lib/site-links';
 import { useEffect, useMemo, useState } from 'react';
 import type { TopicId } from '../../data/curriculum';
 import { courseById, topicsOf } from '../../data/courses';
@@ -82,8 +84,8 @@ const DAY_PRESETS = [3, 7, 14, 30] as const;
 const MINUTES_PRESETS = [30, 60, 90, 120, 180, 240] as const;
 /** Nobody is told to study more than this in a day. */
 const MAX_MINUTES_PER_DAY = 480;
-const CHAPTER_A_TOPICS: TopicId[] = ['analytic', 'vectors', 'space', 'complex', 'complex-sequences'];
-const CHAPTER_B_TOPICS: TopicId[] = ['exp-log', 'growth'];
+const [CHAPTER_A_TOPICS, CHAPTER_B_TOPICS] = courseById('572')!.groups.map(g => g.topics);
+const picks = policy.picks;
 const EXAM_TOPIC_SET = new Set<TopicId>([...CHAPTER_A_TOPICS, ...CHAPTER_B_TOPICS]);
 
 /** The order of the steps on a unit page (UnitView.astro). */
@@ -107,7 +109,7 @@ function coreOf(u: CatalogUnit): string {
 }
 
 /** A full question gets a third of the 2.5 hours of the exam. */
-const EXAM_QUESTION_MINUTES = 50;
+const EXAM_QUESTION_MINUTES = Math.round(policy.durationMinutes / picks);
 
 /** The question numbers whose main topic this was in the mapped exams. tests/study-plan.test.ts compares it with EXAM_MAP. */
 export const TOPIC_QUESTIONS: Partial<Record<TopicId, number[]>> = {
@@ -123,14 +125,14 @@ export const TOPIC_QUESTIONS: Partial<Record<TopicId, number[]>> = {
 /** How many of the 3 questions of the exam the chosen topics really prepare for. */
 export function describeCoverage(topics: TopicId[]): { questions: number[]; enough: boolean; text: string; notes: string[] } {
   const questions = [...new Set(topics.flatMap((t) => TOPIC_QUESTIONS[t] ?? []))].sort();
-  const enough = questions.length >= 3 && questions.some((n) => n <= 3) && questions.some((n) => n >= 4);
+  const enough = questions.length >= picks && questions.some((n) => n <= 3) && questions.some((n) => n >= 4);
   const list = questions.length === 1 ? `שאלה ${questions[0]}` : `שאלות ${questions.slice(0, -1).join(', ')} ו־${questions.at(-1)}`;
   const text = enough
-    ? `לפי מבנה הבחינות שמיפינו, הבחירה מכסה את ${list}. זה מספיק ל־3 שאלות משני הפרקים.`
+    ? `לפי מבנה הבחינות שמיפינו, הבחירה מכסה את ${list}. זה מספיק ל־${picks} שאלות משני הפרקים.`
     : questions.length === 0
-      ? 'לפי מבנה הבחינות שמיפינו, הבחירה עוד לא מכסה אף שאלה שלמה, וצריך 3.'
-      : questions.length < 3
-        ? `לפי מבנה הבחינות שמיפינו, הבחירה מכסה רק את ${list}, וצריך 3 שאלות.`
+      ? `לפי מבנה הבחינות שמיפינו, הבחירה עוד לא מכסה אף שאלה שלמה, וצריך ${picks}.`
+      : questions.length < picks
+        ? `לפי מבנה הבחינות שמיפינו, הבחירה מכסה רק את ${list}, וצריך ${picks} שאלות.`
         : `לפי מבנה הבחינות שמיפינו, הבחירה מכסה את ${list}, אבל אין בה שאלה מפרק ב.`;
   const notes: string[] = [];
   if (topics.includes('complex') && topics.includes('complex-sequences')) notes.push('מספרים מרוכבים ומרוכבים בסדרה הנדסית הם אותה שאלה בבחינה, שאלה 3. כדאי ללמוד את שניהם, אבל הם נספרים פעם אחת.');
@@ -221,7 +223,7 @@ export function parseSavedPlan(raw: string | null, today: string): SavedPlan {
     const settled = Array.isArray(parsed.settled) ? parsed.settled.filter((x): x is string => typeof x === 'string') : [];
     const known = Array.isArray(parsed.known) ? parsed.known.filter((x): x is string => typeof x === 'string') : [];
     const topics = Array.isArray(parsed.topics)
-      ? parsed.topics.filter((t): t is TopicId => typeof t === 'string' && EXAM_TOPIC_SET.has(t as TopicId)).slice(0, 3)
+      ? parsed.topics.filter((t): t is TopicId => typeof t === 'string' && EXAM_TOPIC_SET.has(t as TopicId)).slice(0, picks)
       : DEFAULT_PLAN.topics;
     const includeSequencesBg = typeof parsed.includeSequencesBg === 'boolean' ? parsed.includeSequencesBg : true;
     const showAllUnits = typeof parsed.showAllUnits === 'boolean' ? parsed.showAllUnits : false;
@@ -339,7 +341,7 @@ export function rankLessonSets(units: PlanUnit[], topics: TopicId[], bagrutByTop
     const roots = slots.map(Math.sqrt);
     const bothChapters = Math.max(...slots.slice(0, 3)) >= 0.1 && Math.max(...slots.slice(3)) >= 0.1;
     let best = 0;
-    for (const a of [0, 1, 2]) for (const b of [3, 4]) best = Math.max(best, roots[a] + roots[b] + Math.max(...roots.filter((_, i) => i !== a && i !== b)));
+    for (const a of [0, 1, 2]) for (const b of [3, 4]) best = Math.max(best, roots[a] + roots[b] + roots.filter((_, i) => i !== a && i !== b).sort((x, y) => y - x).slice(0, picks - 2).reduce((s, x) => s + x, 0));
     // When the best 3 are even, the other places decide, and then plain use.
     return { units: chosen, minutes: minutesOf(chosen), slots, bothChapters, score: best * (bothChapters ? 1 : 0.5) + 0.05 * roots.reduce((s, r) => s + r, 0) + 1e-5 * chosen.reduce((s, u) => s + u.weight, 0) };
   };
@@ -711,7 +713,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
       if (p.topics.includes(tid)) {
         return { ...p, topics: p.topics.filter((t) => t !== tid) };
       }
-      if (p.topics.length >= 3) return p;
+      if (p.topics.length >= picks) return p;
       return { ...p, topics: [...p.topics, tid] };
     });
   };
@@ -809,7 +811,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
     const heading = assignTitle.trim() ? `משימת לימוד לשאלון 572: ${assignTitle.trim()}` : 'משימת לימוד לשאלון 572';
     const meta = `${countUnits(assignUnits.length)}${assignTriage ? ' + אימון זיהוי טכניקות (60 שניות)' : ''} · ${assignTime}`;
     const text = `${heading}\n${meta}\n${shareUrl}`;
-    return `https://wa.me/?text=${encodeURIComponent(text)}`;
+    return shareMessage(text);
   }, [shareUrl, assignTitle, assignUnits.length, assignTriage, assignTime]);
 
   const copyShareUrl = async () => {
@@ -1134,13 +1136,13 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
           {/* Step B: Pick 3 target topics */}
           <section className="sp-step">
             <div className="sp-step-head">
-              <h2>שלב 3: בחרו 3 נושאי יעד לבחינה</h2>
+              <h2>שלב 3: בחרו {picks} נושאי יעד לבחינה</h2>
               <span className="sp-step-meta">
-                נבחרו <strong className="num">{plan.topics.length}</strong> מתוך <span className="num">3</span>
+                נבחרו <strong className="num">{plan.topics.length}</strong> מתוך <span className="num">{picks}</span>
               </span>
             </div>
             <p className="muted">
-              בשאלון 572 עונים על 3 שאלות מתוך 5 — לפחות שאלה אחת מפרק א ולפחות שאלה אחת מפרק ב.
+              בשאלון 572 עונים על {picks} שאלות מתוך 5 — לפחות שאלה אחת מפרק א ולפחות שאלה אחת מפרק ב.
             </p>
 
             <div className="sp-chapters">
@@ -1150,7 +1152,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                   {CHAPTER_A_TOPICS.map((tid) => {
                     const t = TOPIC_MAP[tid];
                     const selected = plan.topics.includes(tid);
-                    const disabled = !selected && plan.topics.length >= 3;
+                    const disabled = !selected && plan.topics.length >= picks;
                     return (
                       <button
                         key={tid}
@@ -1175,7 +1177,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                   {CHAPTER_B_TOPICS.map((tid) => {
                     const t = TOPIC_MAP[tid];
                     const selected = plan.topics.includes(tid);
-                    const disabled = !selected && plan.topics.length >= 3;
+                    const disabled = !selected && plan.topics.length >= picks;
                     return (
                       <button
                         key={tid}
@@ -1198,7 +1200,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
             {/* Live validation pill */}
             {plan.topics.length === 0 ? (
               <div className="sp-pill sp-pill-warn" role="status">
-                בחרו נושאים כדי לבנות לוח יומי: עד 3, ולפחות אחד מכל פרק.
+                בחרו נושאים כדי לבנות לוח יומי: עד {picks}, ולפחות אחד מכל פרק.
               </div>
             ) : !hasChapterA || !hasChapterB ? (
               <div className="sp-pill sp-pill-bad" role="status">
@@ -1292,7 +1294,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                           <strong>הזמן שקבעתם לא מספיק לכל החומר.</strong>{' '}
                           {mode === 'part' ? (
                             <>
-                              בחרנו <span className="num">{scheduledUnits.length}</span> יחידות מתוך <span className="num">{openPlanUnits.length}</span>. הן מקרבות אתכם ל־3 שאלות משני הפרקים, לפי מה שהופיע הכי הרבה בבחינות שמיפינו, עם מה שצריך ללמוד לפני כן. מה שהופיע בעבר לא מבטיח מה יופיע בבחינה שלכם. בכל יחידה קבענו ליבה. כל השאר, כולל הסרטון והפתרון המשותף, הוא תוספת.
+                              בחרנו <span className="num">{scheduledUnits.length}</span> יחידות מתוך <span className="num">{openPlanUnits.length}</span>. הן מקרבות אתכם ל־{picks} שאלות משני הפרקים, לפי מה שהופיע הכי הרבה בבחינות שמיפינו, עם מה שצריך ללמוד לפני כן. מה שהופיע בעבר לא מבטיח מה יופיע בבחינה שלכם. בכל יחידה קבענו ליבה. כל השאר, כולל הסרטון והפתרון המשותף, הוא תוספת.
                             </>
                           ) : (
                             <>

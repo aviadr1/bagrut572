@@ -53,10 +53,12 @@ export interface Exercise {
 /** What the index of exercises knows (lib/exercise-index.ts). quick: fits one phone screen, see forQuick. Every Exercise is also a Brief. */
 export interface Brief extends Pick<Exercise, 'id' | 'topic' | 'lesson' | 'unit' | 'from' | 'use' | 'title' | 'level'> { parts: { length: number }; quick?: true }
 export interface Video {
-  youtubeId: string; title: string; channel: string; lang: 'he' | 'en'; topic: TopicId;
+  youtubeId: string; url?: string; title: string; channel: string; lang: 'he' | 'en'; topic: TopicId;
   lessons?: string[]; units?: string[]; minutes?: number; start?: number; why: string;       // start: second at which the relevant part begins; why: one Hebrew sentence on what it is good for
 }
 export interface Resource {
+  /** Stable key when referenced by a paper or a mock. */
+  id?: string;
   title: string; url: string; source: string; topic: TopicId | 'exam';
   kind: 'exam' | 'solution' | 'matkonet' | 'worksheet' | 'summary' | 'course' | 'formula-sheet';
   year?: string; note?: string; solved?: boolean;

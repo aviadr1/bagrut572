@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react';
-import { CHAPTERS, CLASS_SHEET, CLASS_TESTS, TEST_GROUPS, type ClassTest } from '../../data/class-tests/index';
+import { CHAPTERS, CLASS_SHEET, CLASS_PRINT, CLASS_DESCRIPTIONS, CLASS_TESTS, TEST_GROUPS, type ClassTest } from '../../data/class-tests/index';
 import MathText from '../MathText';
 import ExamRunner, { type Kind, type Links } from './ExamRunner';
-import { clock, limit, loadScores, type Exam, type Rules } from './examState';
+import { EXTRA, clock, limit, loadScores, type Exam, type Rules } from './examState';
 import './ClassTests.css';
 
-const as = (e: Exam) => e as unknown as ClassTest;
-export const CLASS_RULES: Rules = { key: 'bagrut572:class-exam', scoresKey: 'bagrut572:class-exam-scores', duration: (e) => as(e).minutes * 60_000, picks: (e) => as(e).choose ?? null };
+const byId = new Map(CLASS_TESTS.map(t => [t.id, t]));
+export const CLASS_RULES: Rules = {
+  key: 'bagrut572:class-exam', scoresKey: 'bagrut572:class-exam-scores',
+  duration: e => byId.get(e.id)!.minutes * 60_000, picks: e => byId.get(e.id)!.choose ?? null,
+};
 export interface LessonTest { href: string; title: string; topic: string; topicTitle: string }
 interface Props { links: Links; /** ids of the tests whose topics are all ready */ show: string[]; /** lesson tests by group */ lessons: Record<string, LessonTest[]> }
 
-const HOURS: Record<number, string> = { 90: 'שעה וחצי', 180: '3 שעות' };
 /** What a student should know before starting; also the head of the printed test. */
-const rulesOf = (t: ClassTest) => `${HOURS[t.minutes]}. ${t.choose ? 'שמונה שאלות בשלושה פרקים. עונים על חמש, לפחות אחת מכל פרק, 20 נקודות לשאלה.' : 'ארבע שאלות, עונים על כולן, 25 נקודות לשאלה.'}`;
+const rulesOf = (t: Exam) => CLASS_DESCRIPTIONS.get(t.id);
 
 /** Tests at school for a grade: chosen from a list in the order of the year, together with the tests of the lessons before each. */
 export default function ClassTests({ links, show, lessons }: Props) {
@@ -23,7 +25,7 @@ export default function ClassTests({ links, show, lessons }: Props) {
       words: {
         the: 'המבחן', to: 'למבחן', done: 'סיום וחזרה לרשימת המבחנים', list: 'חזרה לרשימת המבחנים', loading: '', chapters: CHAPTERS,
         partial: 'במבחן מקבלים נקודות גם על הדרך, לכן בסעיף שגוי אפשר לתת לעצמכם ניקוד חלקי.',
-        paper: (e) => ({ title: e.title, rules: <>מתמטיקה, כיתה י׳, 4 יחידות. {rulesOf(as(e))} מותר להשתמש במחשבון ובדף הנוסחאות ל־4 יחידות. כתבו דרך מלאה ונימוקים. המבנה של המבחן הוא של אתר ללמוד, לא של משרד החינוך.</> }),
+        paper: (e) => ({ title: e.title, rules: <>{CLASS_PRINT.heading} {rulesOf(e)} {CLASS_PRINT.instructions}</> }),
       },
       Picker: (props) => <List {...props} exams={exams} lessons={lessons} />,
     };
@@ -41,7 +43,7 @@ function List({ start, view, print, exams, lessons }: Parameters<Kind['Picker']>
     <section aria-label="בחירת מבחן" className="ct">
       <div className="ct-options">
         <label className="exam-extra"><input type="checkbox" checked={noClock} onChange={(e) => setNoClock(e.target.checked)} /> בלי שעון</label>
-        <label className="exam-extra"><input type="checkbox" checked={extra} disabled={noClock} onChange={(e) => setExtra(e.target.checked)} /> תוספת זמן של 25%</label>
+        <label className="exam-extra"><input type="checkbox" checked={extra} disabled={noClock} onChange={(e) => setExtra(e.target.checked)} /> תוספת זמן של {Math.round((EXTRA - 1) * 100)}%</label>
       </div>
       {TEST_GROUPS.map((g) => {
         const tests = g.tests.filter((t) => exams.includes(t)), before = lessons[g.id] ?? [];

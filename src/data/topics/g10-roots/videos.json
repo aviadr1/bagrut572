@@ -1,6 +1,6 @@
 [
   {
-    "youtubeId": "c5sVy-BTFY4",
+    "url": "https://www.youtube.com/watch?v=c5sVy-BTFY4",
     "title": "הפונקציה √x | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -15,7 +15,7 @@
     "why": "איך נראה הגרף של $\\sqrt x$, למה הוא עולה לאט, ולמה $\\sqrt x$ אף פעם לא שלילי."
   },
   {
-    "youtubeId": "FHvX2XCUh3c",
+    "url": "https://www.youtube.com/watch?v=FHvX2XCUh3c",
     "title": "פונקצית שורש #1 - תחום הגדרה",
     "channel": "מתמטיקה עם רגב",
     "lang": "he",
@@ -30,7 +30,7 @@
     "why": "תחום הגדרה בשלוש דוגמאות, גם כשיש שני שורשים באותה פונקציה."
   },
   {
-    "youtubeId": "Ww7dVzT24RA",
+    "url": "https://www.youtube.com/watch?v=Ww7dVzT24RA",
     "title": "תחום ההגדרה של √f(x) | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -45,7 +45,7 @@
     "why": "רואים על הגרף למה רק החלק שמעל הציר נכנס לתוך השורש."
   },
   {
-    "youtubeId": "c1SVpBHu1GM",
+    "url": "https://www.youtube.com/watch?v=c1SVpBHu1GM",
     "title": "פונקציית השורש טרנספורמציה📐 | הזזות, מתיחות ושיקופים | הסבר מלא ודוגמאות",
     "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
     "lang": "he",
@@ -60,7 +60,7 @@
     "why": "הזזות, שיקופים ומתיחות של הגרף של $\\sqrt x$, ומה כל אחד מהם עושה."
   },
   {
-    "youtubeId": "f9m9SzWg9Nw",
+    "url": "https://www.youtube.com/watch?v=f9m9SzWg9Nw",
     "title": "שורש של פונקציה: האתגר 5",
     "channel": "מטח המרכז לטכנולוגיה חינוכית",
     "lang": "he",
@@ -75,7 +75,7 @@
     "why": "שורש של ביטוי ריבועי: מוצאים את התחום בעזרת הפרבולה שבפנים; שם הפונקציה כאן הוא לפעמים $m$ או $h$."
   },
   {
-    "youtubeId": "j65r4jpEwes",
+    "url": "https://www.youtube.com/watch?v=j65r4jpEwes",
     "title": "איך משרטטים את הרגף של פונקצית שורש של פונקציה נתונה",
     "channel": "מתמטיקורס - שיפור בגרות במתמטיקה",
     "lang": "he",
@@ -90,7 +90,7 @@
     "why": "איך עוברים מגרף של פונקציה לגרף של השורש שלה, ולמה בין 0 ל־1 השורש גבוה יותר."
   },
   {
-    "youtubeId": "0oiKdeqz3BA",
+    "url": "https://www.youtube.com/watch?v=0oiKdeqz3BA",
     "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 2-פתרון משוואת עם שורש",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -105,7 +105,7 @@
     "why": "שש משוואות עם שורש אחד, כולל פתרון שנפסל בבדיקה."
   },
   {
-    "youtubeId": "6_8zoIw7egs",
+    "url": "https://www.youtube.com/watch?v=6_8zoIw7egs",
     "title": "משוואות עם שורש - לבודד, לרבע ולבדוק | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -121,7 +121,7 @@
     "why": "מבודדים, מעלים בריבוע ובודקים, ורואים על הגרף מאיפה בא הפתרון הזר."
   },
   {
-    "youtubeId": "h-pUT3TT1zQ",
+    "url": "https://www.youtube.com/watch?v=h-pUT3TT1zQ",
     "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 12",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -136,7 +136,7 @@
     "why": "מעלים בריבוע פעמיים, ומסבירים למה אסור להעלות כל איבר לבד."
   },
   {
-    "youtubeId": "cCPu3vHYpRA",
+    "url": "https://www.youtube.com/watch?v=cCPu3vHYpRA",
     "title": "פתרון משוואה אי רציונלית ( משוואה עם שורש)",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -151,7 +151,7 @@
     "why": "משוואה אחת עם שני שורשים מתחילתה ועד הבדיקה."
   },
   {
-    "youtubeId": "2ZEHkyr1jY0",
+    "url": "https://www.youtube.com/watch?v=2ZEHkyr1jY0",
     "title": "חקירת פונקציית שורש 4 יחידות | שורש של פרבולה וחיתוך עם ישר",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -167,7 +167,7 @@
     "why": "מתחילים בסעיף שבודק אם ישר חותך גרף של שורש; לפניו יש חקירה מלאה של אותה פונקציה."
   },
   {
-    "youtubeId": "2_4M5AUKXks",
+    "url": "https://www.youtube.com/watch?v=2_4M5AUKXks",
     "title": "פונקציית שורש נגזרת בסיסית - סרטון 1 | שאלון 471 | חדו\"א: פונקציית שורש",
     "channel": "Adam - Math",
     "lang": "he",
@@ -182,7 +182,7 @@
     "why": "הנגזרת של $\\sqrt x$ בשלוש דוגמאות קצרות."
   },
   {
-    "youtubeId": "MRDJZ2Y3PuE",
+    "url": "https://www.youtube.com/watch?v=MRDJZ2Y3PuE",
     "title": "הנגזרת של √x ושל √f(x) | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -198,7 +198,7 @@
     "why": "הנגזרת של $\\sqrt x$ ושל $\\sqrt{f(x)}$, ומשוואת משיק לגרף של שורש."
   },
   {
-    "youtubeId": "F3tz5ESwlYs",
+    "url": "https://www.youtube.com/watch?v=F3tz5ESwlYs",
     "title": "איך לגזור מכפלה של שתי פונקציות עם שורש- 4-5- יחידות",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -213,7 +213,7 @@
     "why": "גוזרים את $(4-x)\\sqrt x$ ומגיעים לשבר אחד."
   },
   {
-    "youtubeId": "kIymYtLUC-0",
+    "url": "https://www.youtube.com/watch?v=kIymYtLUC-0",
     "title": "פונקצית שורש #3 - הנגזרת של פונקצית שורש",
     "channel": "מתמטיקה עם רגב",
     "lang": "he",
@@ -229,7 +229,7 @@
     "why": "מאיפה באה הנוסחה, ואיך גוזרים מכפלה של $x$ בשורש."
   },
   {
-    "youtubeId": "4eOYNcv-5JU",
+    "url": "https://www.youtube.com/watch?v=4eOYNcv-5JU",
     "title": "משוואת משיק פונקציית שורש 1",
     "channel": "Yuval Feder",
     "lang": "he",
@@ -244,7 +244,7 @@
     "why": "מוצאים משיק לפונקציה עם שורש לפי נקודה על הגרף, צעד אחר צעד."
   },
   {
-    "youtubeId": "afgyOqB1X6M",
+    "url": "https://www.youtube.com/watch?v=afgyOqB1X6M",
     "title": "חקירת פונקציית שורש וקיצון בקצה התחום | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -260,7 +260,7 @@
     "why": "חוקרים את $x-2\\sqrt x$ ורואים קיצון בקצה התחום, שם הנגזרת לא מוגדרת."
   },
   {
-    "youtubeId": "WEn9KrRtd1w",
+    "url": "https://www.youtube.com/watch?v=WEn9KrRtd1w",
     "title": "פונקצית שורש #2 - נקודות קצה",
     "channel": "מתמטיקה עם רגב",
     "lang": "he",
@@ -275,7 +275,7 @@
     "why": "מה זו נקודת קצה, ולמה גם היא יכולה להיות קיצון."
   },
   {
-    "youtubeId": "lPuyt5bYEFw",
+    "url": "https://www.youtube.com/watch?v=lPuyt5bYEFw",
     "title": "פונקציית שורש נקודות קיצון - סרטון 3 | שאלון 471 | חדו\"א: פונקציית שורש",
     "channel": "Adam - Math",
     "lang": "he",
@@ -290,7 +290,7 @@
     "why": "מוצאים קיצון של $x^2-4\\sqrt x$, כולל הנקודה שבקצה התחום."
   },
   {
-    "youtubeId": "WDn5ok1MMvI",
+    "url": "https://www.youtube.com/watch?v=WDn5ok1MMvI",
     "title": "חקירת fx=1+½x−√2x+9 – פרמטר, תחום וקיצון",
     "channel": "פשוט להצליח במתמטיקה ",
     "lang": "he",
@@ -305,7 +305,7 @@
     "why": "חקירה של סכום עם שורש: מוצאים אות חסרה, תחום, קיצון וגרף נגזרת מתאים."
   },
   {
-    "youtubeId": "75RJ7O1Obj8",
+    "url": "https://www.youtube.com/watch?v=75RJ7O1Obj8",
     "title": "פונקציית שורש נקודות קיצון מכפלה - סרטון 4 | שאלון 471 | חדו\"א: פונקציית שורש",
     "channel": "Adam - Math",
     "lang": "he",
@@ -320,7 +320,7 @@
     "why": "מוצאים את הקיצון של $x\\sqrt{3-x}$ בחמש דקות."
   },
   {
-    "youtubeId": "VeIS0AYiXNo",
+    "url": "https://www.youtube.com/watch?v=VeIS0AYiXNo",
     "title": "חקירה מלאה של פונקציה עם שורש-שאלה התחלתית כיתה י 4-5 יחידות",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -335,7 +335,7 @@
     "why": "חקירה מלאה של $x\\sqrt{6-x}$ עד לשרטוט הגרף."
   },
   {
-    "youtubeId": "S8rQRzTy4xk",
+    "url": "https://www.youtube.com/watch?v=S8rQRzTy4xk",
     "title": "פתרון בגרות 471 (35471) חורף 2026 שאלה 7 – חקירת פונקציה עם שורש",
     "channel": "פשוט להצליח במתמטיקה ",
     "lang": "he",
@@ -350,7 +350,7 @@
     "why": "שאלת בגרות מלאה: חקירה של מכפלה עם שורש, ואז הזזה של הגרף."
   },
   {
-    "youtubeId": "7FTF9PwRKjs",
+    "url": "https://www.youtube.com/watch?v=7FTF9PwRKjs",
     "title": "תחום של פונקציה בשורשים (מתוקן)",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -365,7 +365,7 @@
     "why": "דוגמה של פחות משתי דקות: מה שמתחת לשורש חייב להיות אפס או יותר."
   },
   {
-    "youtubeId": "xg5PcrMk9TQ",
+    "url": "https://www.youtube.com/watch?v=xg5PcrMk9TQ",
     "title": "פתרון משוואות עם שורשים",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -380,7 +380,7 @@
     "why": "מסביר למה העלאה בריבוע מוסיפה פתרון שאינו מתאים, ומאיזו משוואה אחרת הוא הגיע."
   },
   {
-    "youtubeId": "k731kKVEI2E",
+    "url": "https://www.youtube.com/watch?v=k731kKVEI2E",
     "title": "הוכחה: הנגזרת של שורש משתנה",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -395,7 +395,7 @@
     "why": "הוכחה קצרה מהגדרת הנגזרת, בעזרת כפל בצמוד; איכות התמונה בינונית."
   },
   {
-    "youtubeId": "6_Q58gscg0I",
+    "url": "https://www.youtube.com/watch?v=6_Q58gscg0I",
     "title": "מיומנות אלגברית-נגזור ונשווה בין שני ביטויים עם שורש.אימון טכני חשוב.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -411,7 +411,7 @@
     "why": "מתרגל גזירה והשוואה אלגברית בין שני ביטויים המכילים שורש."
   },
   {
-    "youtubeId": "bcWTuWziaxI",
+    "url": "https://www.youtube.com/watch?v=bcWTuWziaxI",
     "title": "🎓מציאת משוואת משיק מנקודה שלא על גרף הפונקציה-פונקציית שורש.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -426,7 +426,7 @@
     "why": "מדגים מציאת משוואת משיק לפונקציית שורש מנקודה שמחוץ לגרף."
   },
   {
-    "youtubeId": "LwnerJKtWjM",
+    "url": "https://www.youtube.com/watch?v=LwnerJKtWjM",
     "title": "סעיפי חשיבה אחרונים בחקירת פונקציה-כיתה י 5 יחידות.שורש.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -441,7 +441,7 @@
     "why": "פותר סעיף חשיבה מסכם בחקירת פונקציה המערב שורש."
   },
   {
-    "youtubeId": "QBDpunkCDuo",
+    "url": "https://www.youtube.com/watch?v=QBDpunkCDuo",
     "title": "סעיפים אחרונים בחקירת פונקציה | כיתה י 5 יחידות | ננתח פונקציית שורש של f(x)/",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -458,7 +458,7 @@
     "why": "מנתח ומשרטט פונקציה המוגדרת כשורש של פונקציה נתונה."
   },
   {
-    "youtubeId": "omHkvTVBDfc",
+    "url": "https://www.youtube.com/watch?v=omHkvTVBDfc",
     "title": "✏️סעיפים אחרונים בחקירת פונקציה כיתה י 5 יחידות-פונקציה שהיאשורש של פונקציה אחרת.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -475,7 +475,7 @@
     "why": "מתרגל הסקת תכונות ושרטוט סקיצה לפונקציה שהיא שורש של גרף נתון."
   },
   {
-    "youtubeId": "rk4LsS2nbjM",
+    "url": "https://www.youtube.com/watch?v=rk4LsS2nbjM",
     "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 1-תחום הגדרה",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -492,7 +492,7 @@
     "why": "שיעור פתיחה המלמד מציאת תחום הגדרה בחקירת פונקציית שורש."
   },
   {
-    "youtubeId": "KJav1Zk26eQ",
+    "url": "https://www.youtube.com/watch?v=KJav1Zk26eQ",
     "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 3-חיתוך עם הצירים",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -508,7 +508,7 @@
     "why": "מדגים מציאת נקודות חיתוך עם הצירים בפונקציית שורש."
   },
   {
-    "youtubeId": "IIZz1S_IY_E",
+    "url": "https://www.youtube.com/watch?v=IIZz1S_IY_E",
     "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 4-הנגזרת",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -523,7 +523,7 @@
     "why": "מלמד את הכלל לגזירת פונקציית שורש בצורה מסודרת."
   },
   {
-    "youtubeId": "qjsqhqm8lCc",
+    "url": "https://www.youtube.com/watch?v=qjsqhqm8lCc",
     "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 5-מציאת קיצון ותחומי עלייה וירידה",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -539,7 +539,7 @@
     "why": "מסביר מציאת נקודות קיצון, נקודות קצה ותחומי עלייה וירידה בפונקציית שורש."
   },
   {
-    "youtubeId": "IugVigeq270",
+    "url": "https://www.youtube.com/watch?v=IugVigeq270",
     "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 6-חקירה מלאה דוגמה 1",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -554,7 +554,7 @@
     "why": "מדגים חקירה מלאה של פונקציית שורש מהתחום ועד השרטוט."
   },
   {
-    "youtubeId": "61yRsM-Lbvo",
+    "url": "https://www.youtube.com/watch?v=61yRsM-Lbvo",
     "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 7-חקירה מלאה דוגמה 2",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -569,7 +569,7 @@
     "why": "פותר דוגמה שנייה של חקירה מלאה של פונקציית שורש."
   },
   {
-    "youtubeId": "cxIWprYasHI",
+    "url": "https://www.youtube.com/watch?v=cxIWprYasHI",
     "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 8 (נספח)-תחום הגדרה עם ביטוי ריבועי.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -585,7 +585,7 @@
     "why": "מלמד מציאת תחום הגדרה של פונקציית שורש כאשר בתוך השורש יש ביטוי ריבועי."
   },
   {
-    "youtubeId": "2nm2UOYPVpU",
+    "url": "https://www.youtube.com/watch?v=2nm2UOYPVpU",
     "title": "פתרון משוואות אי רציונליות (שורשים)-שיעור 1",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -597,7 +597,7 @@
     "why": "שיעור ראשון המציג את העקרונות לפתרון משוואות עם שורשים."
   },
   {
-    "youtubeId": "8EWKZ7rtZZY",
+    "url": "https://www.youtube.com/watch?v=8EWKZ7rtZZY",
     "title": "פתרון משוואות אי רציונליות (שורשים)-שיעור 2",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -609,7 +609,7 @@
     "why": "שיעור שני המתרגל פתרון משוואות אי־רציונליות ובדיקת פתרונות."
   },
   {
-    "youtubeId": "KbWwRLw60Io",
+    "url": "https://www.youtube.com/watch?v=KbWwRLw60Io",
     "title": "פתרון משוואות אי רציונליות (שורשים)-שיעור 3",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -621,7 +621,7 @@
     "why": "שיעור שלישי המדגים פתרון משוואה עם שורש ובדיקת תנאי ההתאמה."
   },
   {
-    "youtubeId": "KAbENxlBNTk",
+    "url": "https://www.youtube.com/watch?v=KAbENxlBNTk",
     "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 4",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -633,7 +633,7 @@
     "why": "שיעור רביעי העוסק בפתרון משוואות עם שורשים."
   },
   {
-    "youtubeId": "5GC3_gonWUw",
+    "url": "https://www.youtube.com/watch?v=5GC3_gonWUw",
     "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 5",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -645,7 +645,7 @@
     "why": "שיעור חמישי המתרגל העלאה בריבוע ופתרון משוואות שורש."
   },
   {
-    "youtubeId": "BRStydVd77I",
+    "url": "https://www.youtube.com/watch?v=BRStydVd77I",
     "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 6",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -657,7 +657,7 @@
     "why": "שיעור שישי המציג דוגמאות נוספות במשוואות עם שורשים."
   },
   {
-    "youtubeId": "UaW4lND1KSs",
+    "url": "https://www.youtube.com/watch?v=UaW4lND1KSs",
     "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 8",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -669,7 +669,7 @@
     "why": "שיעור שמיני המתמקד בפתרון משוואות אי־רציונליות."
   },
   {
-    "youtubeId": "pdLEgZiEDhs",
+    "url": "https://www.youtube.com/watch?v=pdLEgZiEDhs",
     "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 9",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -681,7 +681,7 @@
     "why": "שיעור תשיעי המדגים פתרון משוואות מתקדמות יותר עם שורשים."
   },
   {
-    "youtubeId": "bd1LZPP48ro",
+    "url": "https://www.youtube.com/watch?v=bd1LZPP48ro",
     "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 10",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -693,7 +693,7 @@
     "why": "שיעור עשירי המתרגל משוואות שורש ופסילת פתרונות זרים."
   },
   {
-    "youtubeId": "DT2tuD-Zeec",
+    "url": "https://www.youtube.com/watch?v=DT2tuD-Zeec",
     "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 11",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -705,7 +705,7 @@
     "why": "שיעור אחד עשר העוסק בפתרון משוואות אי־רציונליות."
   },
   {
-    "youtubeId": "OzAZT50O-Qo",
+    "url": "https://www.youtube.com/watch?v=OzAZT50O-Qo",
     "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 13",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -717,7 +717,7 @@
     "why": "שיעור שלושה עשר המדגים טכניקות מתקדמות במשוואות שורש."
   },
   {
-    "youtubeId": "TFIFX198LI0",
+    "url": "https://www.youtube.com/watch?v=TFIFX198LI0",
     "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 14",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -729,7 +729,7 @@
     "why": "שיעור ארבעה עשר הפותר משוואות שורש מפורטות."
   },
   {
-    "youtubeId": "FChayhO9iXc",
+    "url": "https://www.youtube.com/watch?v=FChayhO9iXc",
     "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 15",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -741,7 +741,7 @@
     "why": "שיעור חמישה עשר המתרגל פתרון משוואות עם שורשים."
   },
   {
-    "youtubeId": "HpvHXhT7V6o",
+    "url": "https://www.youtube.com/watch?v=HpvHXhT7V6o",
     "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 16 אחרון",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -753,7 +753,7 @@
     "why": "שיעור סיכום אחרון בסדרת פתרון משוואות אי־רציונליות."
   },
   {
-    "youtubeId": "o-LNrC-yVnQ",
+    "url": "https://www.youtube.com/watch?v=o-LNrC-yVnQ",
     "title": "נגזרת של שורש -יואל גבע",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -768,7 +768,7 @@
     "why": "מדגים בקצרה גזירה של פונקציית שורש מורכבת."
   },
   {
-    "youtubeId": "oPSfrdVmxxg",
+    "url": "https://www.youtube.com/watch?v=oPSfrdVmxxg",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 1",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -783,7 +783,7 @@
     "why": "תרגיל חקירה מלא ראשון של פונקציית שורש."
   },
   {
-    "youtubeId": "pnbvuMFxoRk",
+    "url": "https://www.youtube.com/watch?v=pnbvuMFxoRk",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 2",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -798,7 +798,7 @@
     "why": "תרגיל חקירה מלא שני של פונקציית שורש כולל שרטוט."
   },
   {
-    "youtubeId": "LxNbeV4xD5o",
+    "url": "https://www.youtube.com/watch?v=LxNbeV4xD5o",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 3",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -813,7 +813,7 @@
     "why": "תרגיל חקירה מלא שלישי של פונקציית שורש."
   },
   {
-    "youtubeId": "U8vRcQnGGhI",
+    "url": "https://www.youtube.com/watch?v=U8vRcQnGGhI",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 4",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -828,7 +828,7 @@
     "why": "תרגיל חקירה מלא רביעי של פונקציית שורש."
   },
   {
-    "youtubeId": "TFtDr6uUUPA",
+    "url": "https://www.youtube.com/watch?v=TFtDr6uUUPA",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 5",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -843,7 +843,7 @@
     "why": "תרגיל חקירה מלא חמישי של פונקציית שורש."
   },
   {
-    "youtubeId": "5tdwaDo1bik",
+    "url": "https://www.youtube.com/watch?v=5tdwaDo1bik",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 6",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -858,7 +858,7 @@
     "why": "תרגיל חקירה מלא שישי של פונקציית שורש."
   },
   {
-    "youtubeId": "0KEDPCyI9jw",
+    "url": "https://www.youtube.com/watch?v=0KEDPCyI9jw",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 7",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -873,7 +873,7 @@
     "why": "תרגיל חקירה מלא שביעי של פונקציית שורש."
   },
   {
-    "youtubeId": "CFplDl9tm9M",
+    "url": "https://www.youtube.com/watch?v=CFplDl9tm9M",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 8",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -888,7 +888,7 @@
     "why": "תרגיל חקירה מלא שמיני של פונקציית שורש."
   },
   {
-    "youtubeId": "82S4Mpwxkp8",
+    "url": "https://www.youtube.com/watch?v=82S4Mpwxkp8",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 9",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -903,7 +903,7 @@
     "why": "תרגיל חקירה מלא תשיעי של פונקציית שורש."
   },
   {
-    "youtubeId": "o_o28khmXME",
+    "url": "https://www.youtube.com/watch?v=o_o28khmXME",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 10",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -918,7 +918,7 @@
     "why": "תרגיל חקירה מלא עשירי של פונקציית שורש."
   },
   {
-    "youtubeId": "aMmIusKTZKE",
+    "url": "https://www.youtube.com/watch?v=aMmIusKTZKE",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 11-מכפלה של שתי פונקציות.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -933,7 +933,7 @@
     "why": "מדגים חקירת פונקציית שורש המורכבת ממכפלה של שתי פונקציות."
   },
   {
-    "youtubeId": "ZGRks22nSEg",
+    "url": "https://www.youtube.com/watch?v=ZGRks22nSEg",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 12-מכפלה של שתי פונקציות.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -948,7 +948,7 @@
     "why": "מתרגל חקירה מלאה של פונקציית מכפלה הכוללת שורש."
   },
   {
-    "youtubeId": "c5rTBh75krc",
+    "url": "https://www.youtube.com/watch?v=c5rTBh75krc",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 13-מכפלה של שתי פונקציות.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -963,7 +963,7 @@
     "why": "פותר תרגיל חקירה של פונקציה שהיא מכפלת פולינום בשורש."
   },
   {
-    "youtubeId": "0BqPkhONyl0",
+    "url": "https://www.youtube.com/watch?v=0BqPkhONyl0",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 14-מכפלה של שתי פונקציות.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -978,7 +978,7 @@
     "why": "תרגול נוסף של גזירה וחקירת מכפלת פונקציות עם שורש."
   },
   {
-    "youtubeId": "LqYjVjG2wck",
+    "url": "https://www.youtube.com/watch?v=LqYjVjG2wck",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 15",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -993,7 +993,7 @@
     "why": "תרגיל חקירה של פונקציית שורש כולל קיצון ושרטוט."
   },
   {
-    "youtubeId": "7xXhjjmBy_k",
+    "url": "https://www.youtube.com/watch?v=7xXhjjmBy_k",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 16",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1008,7 +1008,7 @@
     "why": "תרגיל חקירה נוסף של פונקציית שורש."
   },
   {
-    "youtubeId": "ob6Tmq56bas",
+    "url": "https://www.youtube.com/watch?v=ob6Tmq56bas",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 17",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1023,7 +1023,7 @@
     "why": "מתרגל חקירה מלאה של פונקציית שורש מתקדמת."
   },
   {
-    "youtubeId": "ykPlm2WHmTo",
+    "url": "https://www.youtube.com/watch?v=ykPlm2WHmTo",
     "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 18",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1038,7 +1038,7 @@
     "why": "מדגים חקירת פונקציית שורש מלאה כולל תחומי עלייה וירידה."
   },
   {
-    "youtubeId": "H8Q6iOhXh-A",
+    "url": "https://www.youtube.com/watch?v=H8Q6iOhXh-A",
     "title": "✏️חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 19",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1053,7 +1053,7 @@
     "why": "פותר תרגיל חקירת שורש מקיף הכולל גזירה וסקיצה."
   },
   {
-    "youtubeId": "s5C_lB85LoQ",
+    "url": "https://www.youtube.com/watch?v=s5C_lB85LoQ",
     "title": "🔥חקירת פונקציית שורש 5 יחידות למתקדמים-כיתה י.הפרמטר a גדול מאפס.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1068,7 +1068,7 @@
     "why": "חוקר פונקציית שורש עם פרמטר חיובי בדגש על דיון בתחום ובקיצון."
   },
   {
-    "youtubeId": "-C1URv_Dpwo",
+    "url": "https://www.youtube.com/watch?v=-C1URv_Dpwo",
     "title": "🔥חקירת פונקציית שורש 5 יחידות למתקדמים-כיתה י.הפרמטר a קטן מאפס.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1083,7 +1083,7 @@
     "why": "חוקר פונקציית שורש עם פרמטר שלילי והשפעתו על תכונות הגרף."
   },
   {
-    "youtubeId": "Hw76IAwShP8",
+    "url": "https://www.youtube.com/watch?v=Hw76IAwShP8",
     "title": "פונקציית שורש-בדיקת עליה וירידה-התחלת החומר",
     "channel": "עובד לב ארי",
     "lang": "he",

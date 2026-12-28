@@ -1,0 +1,1405 @@
+[
+  {
+    "id": "am-1",
+    "title": "מתכונת 572 לקיץ 2026, מבחן 1",
+    "source": "א.מ. ספרי מתמטיקה",
+    "site": "א.מ. ספרי מתמטיקה",
+    "year": "2026",
+    "note": "קובץ מבחנים וקובץ פתרונות מלאים, פתוחים לכולם.",
+    "paper": "https://www.em-math.com/%D7%9C%D7%9E%D7%95%D7%A8%D7%99%D7%9D%202026/%E2%80%8F%E2%80%8F572%20%D7%9E%D7%91%D7%97%D7%A0%D7%99%D7%9D.pdf",
+    "solution": "https://www.em-math.com/%D7%9C%D7%9E%D7%95%D7%A8%D7%99%D7%9D%202026/%E2%80%8F%E2%80%8F572%20%D7%A4%D7%AA%D7%A8%D7%95%D7%A0%D7%95%D7%AA.pdf",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "שני מעגלים: מצב הדדי לפי פרמטר, משיק משותף ונקודות עם משיקים שווים",
+        "units": [
+          "analytic/01-line-and-circle/06-two-circles",
+          "analytic/01-line-and-circle/04-tangent-at-point",
+          "analytic/05-loci/04-tangents-and-bisectors",
+          "analytic/01-line-and-circle/02-point-line-distance"
+        ],
+        "fragment": "page=1",
+        "solutionFragment": "page=1"
+      },
+      {
+        "n": 2,
+        "asks": "פירמידה ישרה: ניצבות, מישורים, זווית בין ישר למישור וישר חיתוך",
+        "units": [
+          "vectors/01-geometric-vectors/02-basis-in-solid",
+          "vectors/02-dot-product/03-perpendicular-vectors",
+          "vectors/03-lines-and-planes/04-plane-equation",
+          "vectors/04-relations-and-angles/05-angle-line-plane",
+          "vectors/04-relations-and-angles/03-two-planes",
+          "vectors/05-distances/06-volume"
+        ],
+        "fragment": "page=2",
+        "solutionFragment": "page=3"
+      },
+      {
+        "n": 3,
+        "asks": "משוואה עם מנה בחזקה 4, פתרונות על ישר אחד ודלתון חסום במעגל",
+        "units": [
+          "complex/05-roots/01-nth-roots",
+          "complex/06-equations/06-combined",
+          "complex/02-gauss-plane/04-areas",
+          "complex/07-loci/01-circle"
+        ],
+        "fragment": "page=2",
+        "solutionFragment": "page=6"
+      },
+      {
+        "n": 4,
+        "asks": "נגזרת של מכפלה עם $e^x$, קדומה עם אסימפטוטה נתונה ומנה של שתי פונקציות",
+        "units": [
+          "exp-log/01-exponential/02-derivative",
+          "exp-log/03-investigation/01-asymptotes",
+          "exp-log/03-investigation/03-sketch",
+          "exp-log/04-integrals/02-inner-derivative"
+        ],
+        "fragment": "page=3",
+        "solutionFragment": "page=7"
+      },
+      {
+        "n": 5,
+        "asks": "שחזור פונקציה עם ln בריבוע מהנגזרת, משיק, פיתול ואי־שוויון מהגרף",
+        "units": [
+          "exp-log/02-logarithmic/03-derivative",
+          "exp-log/04-integrals/02-inner-derivative",
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/03-investigation/03-sketch"
+        ],
+        "fragment": "page=4",
+        "solutionFragment": "page=8"
+      }
+    ]
+  },
+  {
+    "id": "am-2",
+    "title": "מתכונת 572 לקיץ 2026, מבחן 2",
+    "source": "א.מ. ספרי מתמטיקה",
+    "site": "א.מ. ספרי מתמטיקה",
+    "year": "2026",
+    "note": "קובץ מבחנים וקובץ פתרונות מלאים, פתוחים לכולם.",
+    "paper": "https://www.em-math.com/%D7%9C%D7%9E%D7%95%D7%A8%D7%99%D7%9D%202026/%E2%80%8F%E2%80%8F572%20%D7%9E%D7%91%D7%97%D7%A0%D7%99%D7%9D.pdf",
+    "solution": "https://www.em-math.com/%D7%9C%D7%9E%D7%95%D7%A8%D7%99%D7%9D%202026/%E2%80%8F%E2%80%8F572%20%D7%A4%D7%AA%D7%A8%D7%95%D7%A0%D7%95%D7%AA.pdf",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "מרכזי מעגלים שמשיקים לישר ולמעגל: פרבולה, משיק ואנך מהמוקד",
+        "units": [
+          "analytic/05-loci/03-by-definition",
+          "analytic/05-loci/06-two-moving-points",
+          "analytic/02-parabola/03-tangent-at-point",
+          "analytic/02-parabola/06-combined"
+        ],
+        "fragment": "page=6",
+        "solutionFragment": "page=10"
+      },
+      {
+        "n": 2,
+        "asks": "פירמידה עם מכפלות סקלריות נתונות, מישור מקביל וישרים מצטלבים",
+        "units": [
+          "vectors/02-dot-product/01-definition-and-angle",
+          "vectors/02-dot-product/04-perpendicular-to-plane",
+          "vectors/03-lines-and-planes/04-plane-equation",
+          "vectors/04-relations-and-angles/01-two-lines",
+          "vectors/04-relations-and-angles/04-angle-between-lines"
+        ],
+        "fragment": "page=7",
+        "solutionFragment": "page=11"
+      },
+      {
+        "n": 3,
+        "asks": "שורשים מסדר 5, סדרה הנדסית שנבנית מהם והכנסת איבר בין כל שניים",
+        "units": [
+          "complex/05-roots/01-nth-roots",
+          "complex-sequences/03-roots-as-sequence/01-solutions-as-terms",
+          "complex-sequences/01-spirals/05-real-or-imaginary",
+          "complex-sequences/01-spirals/03-find-q",
+          "complex-sequences/04-exam-strategy/03-derived-sequences"
+        ],
+        "fragment": "page=8",
+        "solutionFragment": "page=13"
+      },
+      {
+        "n": 4,
+        "asks": "פונקציה מעריכית שחוקרים מהנגזרת השנייה חזרה אל הפונקציה",
+        "units": [
+          "exp-log/05-derivative-graphs/01-read-derivative",
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/03-investigation/01-asymptotes",
+          "exp-log/03-investigation/06-reciprocal"
+        ],
+        "fragment": "page=9",
+        "solutionFragment": "page=14"
+      },
+      {
+        "n": 5,
+        "asks": "סכום של ln וההופכי שלו: אסימפטוטות, השקה לציר ופונקציה שמוגדרת באינטגרל",
+        "units": [
+          "exp-log/03-investigation/07-log-in-denominator",
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/03-investigation/05-transformations",
+          "exp-log/04-integrals/02-inner-derivative"
+        ],
+        "fragment": "page=10",
+        "solutionFragment": "page=16"
+      }
+    ]
+  },
+  {
+    "id": "g1",
+    "title": "מתכונת 572 מספר 1",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g1",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "מעגל כמקום גאומטרי, ומתיחה שלו לאליפסה",
+        "units": [
+          "analytic/03-ellipse/04-focal-triangle",
+          "analytic/05-loci/01-condition-to-equation",
+          "analytic/03-ellipse/05-stretch-and-shift"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "מנסרה משולשת: חלוקה ביחס 5:2, מישור ונפח",
+        "units": [
+          "vectors/01-geometric-vectors/03-divide-segment",
+          "vectors/03-lines-and-planes/04-plane-equation",
+          "vectors/05-distances/06-volume"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "מספר וההופכי שלו, ומצולע משוכלל בן 12 צלעות",
+        "units": [
+          "complex/03-polar-form/07-inverse-quadrilateral",
+          "complex/05-roots/02-regular-polygon"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "מעריכית עם פרמטר, ההופכית לה ועוד קבוע, ואינטגרל מקסימלי",
+        "units": [
+          "exp-log/02-logarithmic/04-combined",
+          "exp-log/03-investigation/06-reciprocal",
+          "exp-log/04-integrals/05-without-computing"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "מעריכית עם פרמטר: השקה לציר, ln של הפונקציה וחסם לאינטגרל",
+        "units": [
+          "exp-log/01-exponential/04-combined",
+          "exp-log/03-investigation/08-combined",
+          "exp-log/04-integrals/05-without-computing"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g2",
+    "title": "מתכונת 572 מספר 2",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g2",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "אליפסה, מעגל שמרכזו במוקד, משיק וריבוע",
+        "units": [
+          "analytic/03-ellipse/02-canonical-equation",
+          "analytic/01-line-and-circle/04-tangent-at-point",
+          "analytic/03-ellipse/06-combined"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "שני מישורים עם פרמטר: ישר חיתוך, זווית ושטח משולש",
+        "units": [
+          "vectors/04-relations-and-angles/03-two-planes",
+          "vectors/04-relations-and-angles/06-angle-between-planes",
+          "vectors/04-relations-and-angles/07-unknown-length"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "שורש ריבועי, מקומות גאומטריים מעגליים ושורשים מסדר 3",
+        "units": [
+          "complex/01-algebraic-form/05-square-root",
+          "complex/07-loci/01-circle",
+          "complex/05-roots/01-nth-roots"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "חקירה של פונקציה מעריכית ופרמטר מתוך שטח",
+        "units": [
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/04-integrals/06-combined"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "מנה עם ln: חקירה, זיהוי גרף ומלבן",
+        "units": [
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/03-investigation/03-sketch",
+          "exp-log/06-optimization/01-objective"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g3",
+    "title": "מתכונת 572 מספר 3",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g3",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "מעגל מזווית ישרה, פרבולה שמוקדה במרכזו ומשיקים מקבילים",
+        "units": [
+          "analytic/05-loci/07-excluded-points",
+          "analytic/02-parabola/05-parabola-and-circle",
+          "analytic/02-parabola/03-tangent-at-point"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "מנסרה שבסיסה מעוין: וקטור מאונך למישור, גובה ונפח",
+        "units": [
+          "vectors/02-dot-product/04-perpendicular-to-plane",
+          "vectors/05-distances/06-volume",
+          "vectors/03-lines-and-planes/01-coordinates"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "שורשים מסדר 6 והזזה: מעגל, משושה ודלתון",
+        "units": [
+          "complex/05-roots/01-nth-roots",
+          "complex/05-roots/02-regular-polygon",
+          "complex/02-gauss-plane/04-areas"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "מנה מעריכית עם פרמטר וטענה על אינטגרל",
+        "units": [
+          "exp-log/03-investigation/08-combined",
+          "exp-log/04-integrals/05-without-computing"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "פונקציה עם ln: חקירה, וגרף של $e$ בחזקת הפונקציה",
+        "units": [
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/03-investigation/08-combined"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g4",
+    "title": "מתכונת 572 מספר 4",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g4",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "מעגל חסום במשולש שמרכזו על ישר נתון",
+        "units": [
+          "analytic/01-line-and-circle/07-circle-from-conditions",
+          "analytic/01-line-and-circle/02-point-line-distance",
+          "analytic/01-line-and-circle/06-two-circles"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "פירמידה משולשת: ניצבות, ישר מקביל ויחס נפחים",
+        "units": [
+          "vectors/02-dot-product/03-perpendicular-vectors",
+          "vectors/01-geometric-vectors/04-parallel-and-collinear",
+          "vectors/05-distances/06-volume"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "שורשים מסדר 3 ומשושה",
+        "units": [
+          "complex/05-roots/01-nth-roots",
+          "complex/05-roots/02-regular-polygon"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "שתי פונקציות מעריכיות עם אותו מכנה: גרפים ושטח",
+        "units": [
+          "exp-log/03-investigation/01-asymptotes",
+          "exp-log/03-investigation/03-sketch",
+          "exp-log/04-integrals/03-area"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "ln של ביטוי ריבועי פחות פונקציה קווית, ו־ln של הפונקציה",
+        "units": [
+          "exp-log/02-logarithmic/03-derivative",
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/03-investigation/08-combined"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g5",
+    "title": "מתכונת 572 מספר 5",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g5",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "פרבולה ואליפסה עם מוקד משותף, ומעגל דרך נקודות החיתוך",
+        "units": [
+          "analytic/03-ellipse/03-find-equation",
+          "analytic/02-parabola/02-find-p",
+          "analytic/01-line-and-circle/07-circle-from-conditions"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "ישר ומישור עם פרמטר: ניצבות, נקודת חיתוך ומישור יחיד",
+        "units": [
+          "vectors/04-relations-and-angles/02-line-and-plane",
+          "vectors/03-lines-and-planes/06-plane-through-lines"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "הצגה קוטבית עם פרמטרים, שורשים מסדר 3 ושטח דלתון",
+        "units": [
+          "complex/03-polar-form/03-product-and-quotient",
+          "complex/05-roots/01-nth-roots",
+          "complex/02-gauss-plane/04-areas"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "פונקציה עם ln ופרמטר, ההופכית לה ושטח",
+        "units": [
+          "exp-log/02-logarithmic/04-combined",
+          "exp-log/03-investigation/06-reciprocal",
+          "exp-log/04-integrals/03-area"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "פונקציה אי־זוגית עם ln וההופכית לה",
+        "units": [
+          "exp-log/03-investigation/04-symmetry-and-absolute",
+          "exp-log/03-investigation/06-reciprocal"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g6",
+    "title": "מתכונת 572 מספר 6",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g6",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "אמצע היתר כמקום גאומטרי: פרבולה, משיק ומעגל",
+        "units": [
+          "analytic/05-loci/05-moving-point",
+          "analytic/02-parabola/03-tangent-at-point",
+          "analytic/01-line-and-circle/07-circle-from-conditions"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "שני מישורים בזווית 45°, ישר חיתוך ושטח משולש",
+        "units": [
+          "vectors/04-relations-and-angles/06-angle-between-planes",
+          "vectors/04-relations-and-angles/03-two-planes",
+          "vectors/05-distances/03-point-to-line"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "ארגומנט מתוך מנה בצמוד, דה־מואבר ודלתון",
+        "units": [
+          "complex/03-polar-form/06-ratio-and-angle",
+          "complex/04-de-moivre/02-high-powers",
+          "complex/02-gauss-plane/04-areas"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "מעריכית עם פרמטר: אסימפטוטות, סקיצה ושטח",
+        "units": [
+          "exp-log/03-investigation/01-asymptotes",
+          "exp-log/03-investigation/03-sketch",
+          "exp-log/04-integrals/03-area"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "מנה עם ln וההופכית לה",
+        "units": [
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/03-investigation/06-reciprocal"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g7",
+    "title": "מתכונת 572 מספר 7",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g7",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "פרבולה וישר, מעגל שמרכזו במוקד ומקום גאומטרי",
+        "units": [
+          "analytic/02-parabola/04-parabola-and-line",
+          "analytic/02-parabola/05-parabola-and-circle",
+          "analytic/05-loci/05-moving-point"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "פירמידה שמקצועותיה מאונכים: עקב הגובה ונקודה לפי נפח",
+        "units": [
+          "vectors/02-dot-product/05-foot-of-perpendicular",
+          "vectors/05-distances/06-volume",
+          "vectors/04-relations-and-angles/02-line-and-plane"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "מספרים צמודים, חזקות ומעגל במישור גאוס",
+        "units": [
+          "complex/02-gauss-plane/03-conjugate-symmetry",
+          "complex/04-de-moivre/02-high-powers",
+          "complex/07-loci/01-circle"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "פונקציה שהיא נגזרת של אחרת: חקירה, שטח ואינטגרל",
+        "units": [
+          "exp-log/05-derivative-graphs/01-read-derivative",
+          "exp-log/04-integrals/04-given-primitive",
+          "exp-log/04-integrals/03-area"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "פונקציה עם ln ופרמטר, וגרף של ערך מוחלט",
+        "units": [
+          "exp-log/02-logarithmic/04-combined",
+          "exp-log/03-investigation/04-symmetry-and-absolute"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g8",
+    "title": "מתכונת 572 מספר 8",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g8",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "מרכזי מעגלים על אנך אמצעי, אליפסה ויחס שטחים",
+        "units": [
+          "analytic/01-line-and-circle/07-circle-from-conditions",
+          "analytic/03-ellipse/03-find-equation",
+          "analytic/03-ellipse/06-combined"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "פירמידה: פרמטר על מקצוע, מישור ויחס נפחים",
+        "units": [
+          "vectors/01-geometric-vectors/03-divide-segment",
+          "vectors/03-lines-and-planes/04-plane-equation",
+          "vectors/05-distances/06-volume"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "מעגל, מספרים עם אותו ארגומנט ושורשים מסדר 3",
+        "units": [
+          "complex/07-loci/01-circle",
+          "complex/03-polar-form/06-ratio-and-angle",
+          "complex/05-roots/01-nth-roots"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "פונקציה עם ln ופרמטר, ln של הפונקציה ואינטגרל",
+        "units": [
+          "exp-log/02-logarithmic/04-combined",
+          "exp-log/03-investigation/08-combined",
+          "exp-log/04-integrals/02-inner-derivative"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "פונקציה עם ln, גרף הנגזרת ו־$e$ בחזקת הפונקציה",
+        "units": [
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/05-derivative-graphs/01-read-derivative",
+          "exp-log/03-investigation/08-combined"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g9",
+    "title": "מתכונת 572 מספר 9",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g9",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "מקום גאומטרי, אליפסה ומעגלים שמשיקים לישר ולצירים",
+        "units": [
+          "analytic/05-loci/01-condition-to-equation",
+          "analytic/03-ellipse/02-canonical-equation",
+          "analytic/01-line-and-circle/07-circle-from-conditions"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "ריבוע במרחב ופירמידה שקודקודה על ישר נתון",
+        "units": [
+          "vectors/03-lines-and-planes/02-parametric-line",
+          "vectors/03-lines-and-planes/01-coordinates",
+          "vectors/05-distances/06-volume"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "אנך אמצעי, משוואה ריבועית וריבוע מסובב",
+        "units": [
+          "complex/07-loci/02-perpendicular-bisector",
+          "complex/06-equations/01-complex-quadratic",
+          "complex/02-gauss-plane/05-rotation-by-i"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "פרמטר מתוך שטח מתחת לגרף הנגזרת, וקדומה עם פיתול",
+        "units": [
+          "exp-log/05-derivative-graphs/02-area-under-derivative",
+          "exp-log/04-integrals/04-given-primitive",
+          "exp-log/03-investigation/02-extrema"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "פונקציה עם ln, ln של מינוס הפונקציה והשוואת אינטגרלים",
+        "units": [
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/03-investigation/08-combined",
+          "exp-log/04-integrals/05-without-computing"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g10",
+    "title": "מתכונת 572 מספר 10",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g10",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "שני מעגלים משיקים ומשיקים משותפים",
+        "units": [
+          "analytic/01-line-and-circle/06-two-circles",
+          "analytic/01-line-and-circle/05-tangent-from-point"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "פירמידה: וקטור מקביל למישור, נפח וישרים מצטלבים",
+        "units": [
+          "vectors/01-geometric-vectors/04-parallel-and-collinear",
+          "vectors/05-distances/06-volume",
+          "vectors/04-relations-and-angles/01-two-lines"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "מעוין במישור גאוס, הופכיים ושורשי משוואה",
+        "units": [
+          "complex/03-polar-form/07-inverse-quadrilateral",
+          "complex/05-roots/01-nth-roots"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "מעריכית עם פרמטר: זיהוי גרפים והשוואת אינטגרלים",
+        "units": [
+          "exp-log/03-investigation/03-sketch",
+          "exp-log/03-investigation/08-combined",
+          "exp-log/04-integrals/05-without-computing"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "פונקציה אי־זוגית לפי תכונות, ln שלה וקדומה זוגית",
+        "units": [
+          "exp-log/03-investigation/04-symmetry-and-absolute",
+          "exp-log/03-investigation/08-combined",
+          "exp-log/04-integrals/02-inner-derivative"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g11",
+    "title": "מתכונת 572 מספר 11",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g11",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "אליפסה, מעגל שמרכזו במוקד, משיק וריבוע",
+        "units": [
+          "analytic/03-ellipse/02-canonical-equation",
+          "analytic/01-line-and-circle/04-tangent-at-point",
+          "analytic/03-ellipse/06-combined"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "פירמידה: נקודה במישור, אנך למישור ומרחק הקודקוד",
+        "units": [
+          "vectors/01-geometric-vectors/06-line-meets-plane",
+          "vectors/02-dot-product/04-perpendicular-to-plane",
+          "vectors/05-distances/01-point-to-plane"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "פרבולה במישור גאוס, שורשים, הופכי ויחס שטחים",
+        "units": [
+          "complex/07-loci/05-conics",
+          "complex/05-roots/01-nth-roots",
+          "complex/03-polar-form/07-inverse-quadrilateral",
+          "complex/02-gauss-plane/04-areas"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "מעריכית מתוך הנגזרת שלה, 1 חלקי הנגזרת ו־$e$ בחזקת פונקציה",
+        "units": [
+          "exp-log/04-integrals/02-inner-derivative",
+          "exp-log/03-investigation/06-reciprocal",
+          "exp-log/03-investigation/08-combined"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "פונקציה עם ln ופונקציה שנגזרתה מינוס הפונקציה",
+        "units": [
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/05-derivative-graphs/03-combined",
+          "exp-log/04-integrals/03-area"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g12",
+    "title": "מתכונת 572 מספר 12",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g12",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "חוצי זווית ומעגלים שמשיקים לישרים ולפרבולה",
+        "units": [
+          "analytic/05-loci/04-tangents-and-bisectors",
+          "analytic/01-line-and-circle/07-circle-from-conditions",
+          "analytic/02-parabola/05-parabola-and-circle"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "פירמידה שבסיסה מלבן: נקודות על ישר, מישור, מרחק ונפח",
+        "units": [
+          "vectors/01-geometric-vectors/04-parallel-and-collinear",
+          "vectors/03-lines-and-planes/04-plane-equation",
+          "vectors/05-distances/01-point-to-plane",
+          "vectors/05-distances/06-volume"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "שורשי יחידה מסדר 8, משולש וחזקה מדומה טהורה",
+        "units": [
+          "complex/05-roots/04-roots-of-unity",
+          "complex/02-gauss-plane/04-areas",
+          "complex/04-de-moivre/03-real-or-imaginary"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "חזקה כפול ביטוי עם ln, ההופכית לה ושטח",
+        "units": [
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/03-investigation/06-reciprocal",
+          "exp-log/04-integrals/03-area"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "ln עם שבר ופונקציה קווית, ו־ln של הפונקציה",
+        "units": [
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/03-investigation/01-asymptotes",
+          "exp-log/03-investigation/08-combined"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g13",
+    "title": "מתכונת 572 מספר 13",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g13",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "מעגל שמשיק לפרבולה ולציר, ומקום גאומטרי",
+        "units": [
+          "analytic/02-parabola/05-parabola-and-circle",
+          "analytic/01-line-and-circle/07-circle-from-conditions",
+          "analytic/05-loci/05-moving-point"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "תיבה: נקודה על אלכסון, הקבלה לבסיס ואנך למישור",
+        "units": [
+          "vectors/01-geometric-vectors/03-divide-segment",
+          "vectors/01-geometric-vectors/04-parallel-and-collinear",
+          "vectors/02-dot-product/04-perpendicular-to-plane"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "הצגה קוטבית עם פרמטרים, שורשים מסדר 6 ושטח מרובע",
+        "units": [
+          "complex/03-polar-form/03-product-and-quotient",
+          "complex/05-roots/01-nth-roots",
+          "complex/02-gauss-plane/04-areas"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "מנה של ביטויים ב־$e^x$: גרף הנגזרת והערכת אינטגרל",
+        "units": [
+          "exp-log/03-investigation/08-combined",
+          "exp-log/05-derivative-graphs/01-read-derivative",
+          "exp-log/04-integrals/05-without-computing"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "פונקציה עם ln: חקירה, גרף הנגזרת ושטחים",
+        "units": [
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/05-derivative-graphs/01-read-derivative",
+          "exp-log/05-derivative-graphs/02-area-under-derivative"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g14",
+    "title": "מתכונת 572 מספר 14",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g14",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "פרבולה וישר, מעגל שמרכזו במוקד ומקום גאומטרי",
+        "units": [
+          "analytic/02-parabola/04-parabola-and-line",
+          "analytic/02-parabola/05-parabola-and-circle",
+          "analytic/05-loci/05-moving-point"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "תיבה במערכת צירים: מרחקים, זווית בין ישרים ונפח",
+        "units": [
+          "vectors/03-lines-and-planes/07-solid-in-axes",
+          "vectors/04-relations-and-angles/04-angle-between-lines",
+          "vectors/05-distances/01-point-to-plane",
+          "vectors/05-distances/06-volume"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "חילוק, שורשים מסדר 4 ושטח מצולע",
+        "units": [
+          "complex/01-algebraic-form/03-division",
+          "complex/05-roots/01-nth-roots",
+          "complex/05-roots/02-regular-polygon"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "מעריכית יורדת עם פרמטר בחזקה: שטח וערך מוחלט",
+        "units": [
+          "exp-log/03-investigation/01-asymptotes",
+          "exp-log/04-integrals/03-area",
+          "exp-log/03-investigation/04-symmetry-and-absolute"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "מעריכית ו־ln בפונקציה אחת, גרף הנגזרת ופרמטר",
+        "units": [
+          "exp-log/02-logarithmic/03-derivative",
+          "exp-log/05-derivative-graphs/01-read-derivative",
+          "exp-log/03-investigation/08-combined"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g15",
+    "title": "מתכונת 572 מספר 15",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g15",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "אליפסה, פרבולה ומעגל",
+        "units": [
+          "analytic/03-ellipse/02-canonical-equation",
+          "analytic/02-parabola/02-find-p",
+          "analytic/01-line-and-circle/07-circle-from-conditions"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "תיבה: פרמטר על אלכסון, מישור ויחס נפחים",
+        "units": [
+          "vectors/01-geometric-vectors/03-divide-segment",
+          "vectors/01-geometric-vectors/06-line-meets-plane",
+          "vectors/05-distances/06-volume"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "שורשים מסדר 3, נקודות על ישר דרך הראשית ומשוואה עם צמוד",
+        "units": [
+          "complex/05-roots/01-nth-roots",
+          "complex/03-polar-form/06-ratio-and-angle",
+          "complex/06-equations/02-conjugate-equations"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "נגזרת כפול מעריכית של הפונקציה: סימן, קיצון ושטח",
+        "units": [
+          "exp-log/05-derivative-graphs/01-read-derivative",
+          "exp-log/05-derivative-graphs/03-combined",
+          "exp-log/04-integrals/02-inner-derivative"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "ln בריבוע במכנה, ההופכית לה ושטח",
+        "units": [
+          "exp-log/03-investigation/07-log-in-denominator",
+          "exp-log/03-investigation/06-reciprocal",
+          "exp-log/04-integrals/03-area"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g16",
+    "title": "מתכונת 572 מספר 16",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g16",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "אליפסה, אמצעי קטעים ומעגל שמשיק לשני ישרים",
+        "units": [
+          "analytic/03-ellipse/03-find-equation",
+          "analytic/05-loci/05-moving-point",
+          "analytic/01-line-and-circle/07-circle-from-conditions"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "שני ישרים נחתכים: זווית, מישור ופירמידה",
+        "units": [
+          "vectors/04-relations-and-angles/01-two-lines",
+          "vectors/04-relations-and-angles/04-angle-between-lines",
+          "vectors/03-lines-and-planes/06-plane-through-lines",
+          "vectors/05-distances/06-volume"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "ריבוע של מספר על עקומה, שורשים מסדר 3 ומשולש מסובב",
+        "units": [
+          "complex/07-loci/07-combined",
+          "complex/05-roots/01-nth-roots",
+          "complex/03-polar-form/05-rotation-by-angle"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "סכום שברים עם $e^x$ ופרמטר: אסימפטוטות ושטח",
+        "units": [
+          "exp-log/03-investigation/01-asymptotes",
+          "exp-log/03-investigation/03-sketch",
+          "exp-log/04-integrals/02-inner-derivative",
+          "exp-log/04-integrals/03-area"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "ln עם פרמטר בריבוע, קדומה וגרף של ערך מוחלט",
+        "units": [
+          "exp-log/02-logarithmic/04-combined",
+          "exp-log/04-integrals/02-inner-derivative",
+          "exp-log/03-investigation/04-symmetry-and-absolute"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g17",
+    "title": "מתכונת 572 מספר 17",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g17",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "שני מעגלים ומשיקים, שטח משולש ומשיק לפרבולה",
+        "units": [
+          "analytic/05-loci/04-tangents-and-bisectors",
+          "analytic/01-line-and-circle/06-two-circles",
+          "analytic/02-parabola/03-tangent-at-point"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "פירמידה משולשת: זווית ישרה, ישר מקביל ויחס נפחים",
+        "units": [
+          "vectors/02-dot-product/03-perpendicular-vectors",
+          "vectors/01-geometric-vectors/04-parallel-and-collinear",
+          "vectors/05-distances/06-volume"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "שורשים מסדר 6, מלבן וסיבוב",
+        "units": [
+          "complex/05-roots/01-nth-roots",
+          "complex/03-polar-form/05-rotation-by-angle",
+          "complex/04-de-moivre/03-real-or-imaginary"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "מעריכית לפי סימן הפרמטר: גרפים והשוואת אינטגרלים",
+        "units": [
+          "exp-log/03-investigation/08-combined",
+          "exp-log/03-investigation/03-sketch",
+          "exp-log/04-integrals/05-without-computing"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "פונקציה עם ln וקדומה עם נקודת פיתול",
+        "units": [
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/04-integrals/02-inner-derivative"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g18",
+    "title": "מתכונת 572 מספר 18",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g18",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "מעגל עם פרמטר, משיק ומקום גאומטרי שהוא אליפסה",
+        "units": [
+          "analytic/01-line-and-circle/03-circle-equation",
+          "analytic/01-line-and-circle/04-tangent-at-point",
+          "analytic/05-loci/06-two-moving-points",
+          "analytic/05-loci/02-recognise-curve"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "פירמידה ריבועית: מכפלה סקלרית, זווית עם הבסיס ומישור",
+        "units": [
+          "vectors/01-geometric-vectors/02-basis-in-solid",
+          "vectors/02-dot-product/01-definition-and-angle",
+          "vectors/04-relations-and-angles/05-angle-line-plane",
+          "vectors/03-lines-and-planes/04-plane-equation"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "משוואה, ריבוע חסום וסיבוב",
+        "units": [
+          "complex/05-roots/01-nth-roots",
+          "complex/05-roots/02-regular-polygon",
+          "complex/03-polar-form/05-rotation-by-angle"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "מנה מעריכית, קדומה מהנגזרת הנתונה ופרמטר מתוך שטח",
+        "units": [
+          "exp-log/03-investigation/01-asymptotes",
+          "exp-log/04-integrals/04-given-primitive",
+          "exp-log/04-integrals/06-combined"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "מעריכית וההופכית לה: חקירה ושטח",
+        "units": [
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/03-investigation/06-reciprocal",
+          "exp-log/04-integrals/03-area"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g19",
+    "title": "מתכונת 572 מספר 19",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g19",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "מעגל מזווית ישרה, פרבולה שפתוחה שמאלה ומשיקים מקבילים",
+        "units": [
+          "analytic/05-loci/07-excluded-points",
+          "analytic/02-parabola/02-find-p",
+          "analytic/02-parabola/03-tangent-at-point"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "מנסרה שבסיסה מקבילית: ניצבות ומישור שמקביל לאלכסון",
+        "units": [
+          "vectors/01-geometric-vectors/02-basis-in-solid",
+          "vectors/02-dot-product/03-perpendicular-vectors",
+          "vectors/03-lines-and-planes/06-plane-through-lines"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "סדרה הנדסית מרוכבת: צמוד, איברים ממשיים ומדומים וסכום",
+        "units": [
+          "complex-sequences/01-spirals/03-find-q",
+          "complex-sequences/01-spirals/05-real-or-imaginary",
+          "complex-sequences/02-sums/01-finite-sum"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "חקירה של מעריכית ושל מנה שבנויה ממנה",
+        "units": [
+          "exp-log/01-exponential/02-derivative",
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/03-investigation/08-combined"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "פונקציה עם ln, קדומה, ופרמטר חלקי הפונקציה",
+        "units": [
+          "exp-log/04-integrals/02-inner-derivative",
+          "exp-log/03-investigation/06-reciprocal",
+          "exp-log/02-logarithmic/04-combined"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "g20",
+    "title": "מתכונת 572 מספר 20",
+    "source": "GuyAI",
+    "site": "GuyAI",
+    "note": "השאלות והפתרונות נמצאים באתר GuyAI. הפתרונות נכתבו בבינה מלאכותית ועלולות להיות בהם טעויות.",
+    "resourceId": "mock-g20",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "מעוין עם מעגל חסום, פרבולה כמקום גאומטרי ומעגלים משיקים",
+        "units": [
+          "analytic/01-line-and-circle/07-circle-from-conditions",
+          "analytic/01-line-and-circle/04-tangent-at-point",
+          "analytic/05-loci/03-by-definition",
+          "analytic/01-line-and-circle/06-two-circles"
+        ],
+        "fragment": "q1"
+      },
+      {
+        "n": 2,
+        "asks": "מנסרה משולשת במערכת צירים: מרחקים, זווית ונפח",
+        "units": [
+          "vectors/03-lines-and-planes/07-solid-in-axes",
+          "vectors/05-distances/01-point-to-plane",
+          "vectors/04-relations-and-angles/04-angle-between-lines",
+          "vectors/05-distances/06-volume"
+        ],
+        "fragment": "q2"
+      },
+      {
+        "n": 3,
+        "asks": "מספר ו־i חלקי המספר, ושתי משוואות עם פתרונות משותפים",
+        "units": [
+          "complex/03-polar-form/03-product-and-quotient",
+          "complex/05-roots/01-nth-roots",
+          "complex/02-gauss-plane/04-areas"
+        ],
+        "fragment": "q3"
+      },
+      {
+        "n": 4,
+        "asks": "חזקה כפול ln בריבוע, ההופכית לה ושטח",
+        "units": [
+          "exp-log/03-investigation/02-extrema",
+          "exp-log/03-investigation/06-reciprocal",
+          "exp-log/04-integrals/03-area"
+        ],
+        "fragment": "q4"
+      },
+      {
+        "n": 5,
+        "asks": "ln של הופכי של חזקה: זיהוי גרף וביטוי ריבועי בלוגריתם",
+        "units": [
+          "exp-log/02-logarithmic/02-rules-and-equations",
+          "exp-log/03-investigation/03-sketch",
+          "exp-log/02-logarithmic/04-combined"
+        ],
+        "fragment": "q5"
+      }
+    ]
+  },
+  {
+    "id": "mm",
+    "title": "שאלות דמויות בגרות 582, דוגמה 1",
+    "source": "מרכז המורים הארצי למתמטיקה, באתר מלומד",
+    "site": "מלומד",
+    "note": "השאלות של מרכז המורים, הפתרון של מלומד. פתוח לכולם.",
+    "paper": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%93%D7%95%D7%92%D7%9E%D7%94-572-1/",
+    "questions": [
+      {
+        "n": 1,
+        "asks": "מעגל שמזיזים ומותחים לאליפסה, ואותה אליפסה במישור גאוס",
+        "units": [
+          "analytic/05-loci/02-recognise-curve",
+          "analytic/03-ellipse/05-stretch-and-shift",
+          "analytic/03-ellipse/04-focal-triangle",
+          "complex/07-loci/05-conics"
+        ]
+      },
+      {
+        "n": 2,
+        "asks": "פרבולה שמוקדה על אליפסה, ונקודה שמחלקת מיתר ביחס נתון",
+        "units": [
+          "analytic/02-parabola/02-find-p",
+          "analytic/03-ellipse/02-canonical-equation",
+          "analytic/05-loci/05-moving-point"
+        ]
+      },
+      {
+        "n": 3,
+        "asks": "שלושה מספרים על ישר דרך הראשית, ואיזו משוואה מתאימה להם",
+        "units": [
+          "complex/03-polar-form/06-ratio-and-angle",
+          "complex/04-de-moivre/03-real-or-imaginary"
+        ]
+      },
+      {
+        "n": 4,
+        "asks": "סדרה הנדסית מרוכבת: מכפלת איברים, ומשולש שהוא בסיס של פירמידה",
+        "units": [
+          "complex-sequences/01-spirals/03-find-q",
+          "complex-sequences/02-sums/05-product",
+          "complex-sequences/04-exam-strategy/02-areas",
+          "space/01-angles-in-solids/01-line-and-base",
+          "space/01-angles-in-solids/04-angle-between-planes",
+          "space/02-areas-and-volumes/02-pyramid"
+        ]
+      },
+      {
+        "n": 5,
+        "asks": "ישר ומישור: מצב הדדי של ישרים, מישור דרך ישר ונקודה וניצבות",
+        "units": [
+          "vectors/04-relations-and-angles/01-two-lines",
+          "vectors/03-lines-and-planes/06-plane-through-lines",
+          "vectors/04-relations-and-angles/02-line-and-plane"
+        ]
+      }
+    ]
+  }
+]

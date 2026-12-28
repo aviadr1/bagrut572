@@ -1,0 +1,2344 @@
+[
+  {
+    "id": "571-2026-8",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2026/8/HEB/35571.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/8/pitron-035571-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-571-%D7%91-2026/",
+    "playlist": "https://www.youtube.com/playlist?list=PLPfVf_fJoMbw",
+    "questions": [
+      {
+        "n": 1,
+        "topic": "sequences",
+        "level": 2,
+        "outside": false,
+        "asks": "סעיף ד: שלוש צלעות של משולש ישר זווית הן סדרה הנדסית",
+        "parts": [
+          {
+            "parts": "ד",
+            "technique": "האיבר השני והשלישי בעזרת המנה, ואז משפט פיתגורס כמשוואה על המנה",
+            "units": [
+              "sequences/01-basics/05-middle-term",
+              "sequences/01-basics/04-system"
+            ]
+          }
+        ],
+        "page": 3,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=3JzLFR3cwEc&list=PLPfVf_fJoMbw"
+      },
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": false,
+        "asks": "סדרה של סכומי שלושה איברים סמוכים, סדרה קבועה והחלפת סימנים",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "טווח המנה של סדרה יורדת שכל איבריה חיוביים",
+            "units": [
+              "sequences/01-basics/01-find-ratio",
+              "sequences/03-infinite-sum/01-convergence"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "הוכחה שסכום של שלושה איברים סמוכים נותן סדרה הנדסית",
+            "units": [
+              "sequences/01-basics/06-prove-geometric",
+              "sequences/04-recursion-and-subsequences/02-derived-sequences"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "מנה מתוך יחס בין שני סכומים אינסופיים",
+            "units": [
+              "sequences/03-infinite-sum/03-find-ratio"
+            ]
+          },
+          {
+            "parts": "ד,ה",
+            "technique": "מנה של שתי סדרות שהיא קבועה, וסכום עם סימנים מתחלפים",
+            "units": [
+              "sequences/04-recursion-and-subsequences/02-derived-sequences",
+              "sequences/04-recursion-and-subsequences/01-even-odd"
+            ]
+          }
+        ],
+        "page": 4,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=V1wvT3g3NZQ&list=PLPfVf_fJoMbw"
+      }
+    ]
+  },
+  {
+    "id": "482-2026-8",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2026/8/HEB/35482.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/8/pitron-035482-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-482-%D7%91-2026/",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "space",
+        "level": 2,
+        "outside": false,
+        "asks": "פירמידה ישרה שבסיסה ריבוע, ופירמידה שנייה עם קודקוד על הגובה",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "צלע הבסיס מתוך הנפח והגובה",
+            "units": [
+              "space/02-areas-and-volumes/02-pyramid"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "זווית בין מקצוע צדדי לבסיס",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "גובה של פירמידה שבסיסה חצי ריבוע מתוך זווית, ויחס בין נפחים",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base",
+              "space/02-areas-and-volumes/04-from-angle-to-volume"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2
+      }
+    ]
+  },
+  {
+    "id": "472-2026-8",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2026/8/HEB/35472.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/8/pitron-035472-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-472-%D7%91-2026/",
+    "playlist": "https://www.youtube.com/playlist?list=PLSFGu5x-xajc",
+    "questions": [
+      {
+        "n": 1,
+        "topic": "sequences",
+        "level": 1,
+        "outside": true,
+        "asks": "סיפור עם שתי קבוצות שאוספות: אחת לפי סדרה הנדסית ואחת לפי חשבונית",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "מנה מתוך יחס בין שני איברים",
+            "units": [
+              "sequences/01-basics/03-two-terms",
+              "sequences/01-basics/01-find-ratio"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "איבר ראשון מתוך סכום של שני איברים",
+            "units": [
+              "sequences/01-basics/04-system"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "הפרש של סדרה חשבונית (לא נלמד באתר)",
+            "units": []
+          },
+          {
+            "parts": "ד",
+            "technique": "סכום של חמישה איברים והשוואה לסכום נתון",
+            "units": [
+              "sequences/02-finite-sum/01-formula"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=4CQMdhwVW00&list=PLSFGu5x-xajc"
+      },
+      {
+        "n": 3,
+        "topic": "growth",
+        "level": 2,
+        "outside": false,
+        "asks": "שתי אוכלוסיות שקטנות באחוז קבוע, ואחת מהן מתאוששת",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "למה הירידה בכמות אינה קבועה כשהאחוז קבוע",
+            "units": [
+              "growth/01-models/01-model"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "אחוז ירידה מתוך שוויון בין שתי אוכלוסיות",
+            "units": [
+              "growth/01-models/05-two-measurements",
+              "growth/01-models/06-compare"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "הזמן עד לכמות נתונה",
+            "units": [
+              "growth/01-models/03-time"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "הזמן עד לגידול באחוז נתון",
+            "units": [
+              "growth/01-models/02-percent-to-factor",
+              "growth/01-models/03-time"
+            ]
+          }
+        ],
+        "page": 3,
+        "answerPage": 2
+      }
+    ]
+  },
+  {
+    "id": "571-2026-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2026/6/HEB/35571.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/6/pitron-035571-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-571-2026/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTDb4h2_HAzQxWatSwqz0zsn",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": false,
+        "asks": "מכפלה של שתי סדרות אינסופיות עולות, ושלושה סכומים במשוואה אחת",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "הוכחה שמכפלת איברים מתאימים היא סדרה הנדסית",
+            "units": [
+              "sequences/01-basics/06-prove-geometric",
+              "sequences/04-recursion-and-subsequences/02-derived-sequences"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "מנה מתוך קשר בין איברים",
+            "units": [
+              "sequences/01-basics/02-general-term",
+              "sequences/01-basics/04-system"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "סימן האיבר הראשון ועלייה או ירידה לפי המנה",
+            "units": [
+              "sequences/01-basics/01-find-ratio"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "איבר ראשון מתוך סכום של שלושה סכומים אינסופיים",
+            "units": [
+              "sequences/03-infinite-sum/02-formula",
+              "sequences/03-infinite-sum/03-find-ratio"
+            ]
+          }
+        ],
+        "page": 4,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=cvIXMXikjc0&list=PLejElsCmvhTDb4h2_HAzQxWatSwqz0zsn"
+      }
+    ]
+  },
+  {
+    "id": "482-2026-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2026/6/HEB/35482.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/6/pitron-035482-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-482-2026/",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "space",
+        "level": 2,
+        "outside": false,
+        "asks": "תיבה שבסיסה ריבוע: משולש של אלכסוני פאות וחוצה זווית",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "צלע הבסיס מתוך הנפח, והיקף משולש של אלכסונים",
+            "units": [
+              "space/02-areas-and-volumes/01-prism"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "זווית בין ישר לבסיס",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "שטח משולש בעזרת חוצה זווית",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base",
+              "space/01-angles-in-solids/06-exam-angles"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2
+      }
+    ]
+  },
+  {
+    "id": "472-2026-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2026/6/HEB/35472.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/6/pitron-035472-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-472-2026/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTBUjT6DyNvxrfkWTRCUsvCj",
+    "questions": [
+      {
+        "n": 1,
+        "topic": "sequences",
+        "level": 1,
+        "outside": true,
+        "asks": "ייצור ומכירה לפי ימים: ברובה סדרה חשבונית, ובסוף סדרה הנדסית",
+        "parts": [
+          {
+            "parts": "א,ב,ג",
+            "technique": "סדרה חשבונית (לא נלמד באתר)",
+            "units": []
+          },
+          {
+            "parts": "ד",
+            "technique": "איבר ראשון מתוך סכום של חמישה איברים ומנה",
+            "units": [
+              "sequences/02-finite-sum/01-formula"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=Gy0yn7VxdIk&list=PLejElsCmvhTBUjT6DyNvxrfkWTRCUsvCj"
+      },
+      {
+        "n": 3,
+        "topic": "growth",
+        "level": 2,
+        "outside": false,
+        "asks": "שני כלים שמספר המשתמשים בהם גדל, עם שני גרפים",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "כמות עתידית לפי אחוז גידול",
+            "units": [
+              "growth/01-models/02-percent-to-factor"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "אחוז גידול מתוך יחס בין שתי מדידות",
+            "units": [
+              "growth/01-models/05-two-measurements"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "התאמת גרף לתהליך לפי קצב הגידול",
+            "units": [
+              "growth/01-models/06-compare"
+            ]
+          },
+          {
+            "parts": "ד,ה",
+            "technique": "כמות התחלתית, והזמן שבו הכמויות שוות",
+            "units": [
+              "growth/01-models/01-model",
+              "growth/01-models/06-compare",
+              "growth/01-models/03-time"
+            ]
+          }
+        ],
+        "page": 4,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=zdigraQavfY&list=PLejElsCmvhTBUjT6DyNvxrfkWTRCUsvCj"
+      }
+    ]
+  },
+  {
+    "id": "581-2026-1",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2026/1/HEB/35581.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/1/pitron-035581-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%97%D7%95%D7%A8%D7%A3-581-2026/",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": true,
+        "asks": "סדרה הנדסית וסדרה חשבונית שנבנית ממנה, וסכום שתלוי במנה",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "הוכחה שהסדרה הנבנית היא חשבונית (לא נלמד באתר)",
+            "units": []
+          },
+          {
+            "parts": "ב",
+            "technique": "עלייה או ירידה לפי תחום המנה",
+            "units": [
+              "sequences/01-basics/01-find-ratio"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "איבר ראשון בעזרת המנה מתוך סכום אינסופי",
+            "units": [
+              "sequences/03-infinite-sum/02-formula",
+              "sequences/03-infinite-sum/03-find-ratio"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "סכום של סדרה חשבונית כמשוואה על המנה (לא נלמד באתר)",
+            "units": []
+          }
+        ],
+        "page": 2,
+        "answerPage": 2
+      }
+    ]
+  },
+  {
+    "id": "571-2026-1",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2026/1/HEB/35571.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/1/pitron-035571-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%97%D7%95%D7%A8%D7%A3-571-2026/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTBkhf-QpIKaLni6Ux2rB4I5",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": false,
+        "asks": "סכומי מקומות זוגיים ואי־זוגיים, וסדרה שנבנית מההופכי של מכפלת שכנים",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "מנה מתוך היחס בין סכום המקומות האי־זוגיים לזוגיים",
+            "units": [
+              "sequences/04-recursion-and-subsequences/01-even-odd",
+              "sequences/03-infinite-sum/03-find-ratio"
+            ]
+          },
+          {
+            "parts": "ב,ג",
+            "technique": "איבר ראשון ואיבר כללי של הסדרה החדשה",
+            "units": [
+              "sequences/04-recursion-and-subsequences/02-derived-sequences",
+              "sequences/01-basics/02-general-term"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "הוכחת נוסחה לסכום $n$ איברים",
+            "units": [
+              "sequences/02-finite-sum/01-formula"
+            ]
+          }
+        ],
+        "page": 4,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=5jJeQlCIDp0&list=PLejElsCmvhTBkhf-QpIKaLni6Ux2rB4I5"
+      }
+    ]
+  },
+  {
+    "id": "482-2026-1",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2026/1/HEB/35482.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/1/pitron-035482-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%97%D7%95%D7%A8%D7%A3-482-2026/",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "space",
+        "level": 2,
+        "outside": false,
+        "asks": "פירמידה ישרה שבסיסה מלבן, גובה פאה וזווית",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "גובה פאה מתוך שטח הפאה",
+            "units": [
+              "space/02-areas-and-volumes/02-pyramid"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "צלע הבסיס מתוך הזווית בין גובה הפאה לבסיס",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base",
+              "space/01-angles-in-solids/04-angle-between-planes"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "נפח הפירמידה",
+            "units": [
+              "space/02-areas-and-volumes/04-from-angle-to-volume",
+              "space/02-areas-and-volumes/02-pyramid"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "קובייה לפי אלכסון פאה, ויחס נפחים",
+            "units": [
+              "space/02-areas-and-volumes/01-prism"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2
+      }
+    ]
+  },
+  {
+    "id": "472-2026-1",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2026/1/HEB/35472.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/1/pitron-035472-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%97%D7%95%D7%A8%D7%A3-472-2026/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTA3MRDLkyUcDotMzG9oY5iN",
+    "questions": [
+      {
+        "n": 1,
+        "topic": "sequences",
+        "level": 1,
+        "outside": true,
+        "asks": "מכירות שמוכפלות כל יום, ואחר כך תשלומים בסדרה חשבונית",
+        "parts": [
+          {
+            "parts": "א,ב",
+            "technique": "איבר ראשון מתוך סכום, וסכום של שבעה איברים",
+            "units": [
+              "sequences/02-finite-sum/01-formula"
+            ]
+          },
+          {
+            "parts": "ג,ד",
+            "technique": "סדרה חשבונית (לא נלמד באתר)",
+            "units": []
+          }
+        ],
+        "page": 2,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=E6pyVbUmX1M&list=PLejElsCmvhTA3MRDLkyUcDotMzG9oY5iN"
+      },
+      {
+        "n": 3,
+        "topic": "growth",
+        "level": 2,
+        "outside": false,
+        "asks": "שני חומרים שמתקררים באחוז קבוע",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "השוואת אחוזי ירידה בלי לחשב",
+            "units": [
+              "growth/01-models/06-compare"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "הזמן עד לערך נתון",
+            "units": [
+              "growth/01-models/02-percent-to-factor",
+              "growth/01-models/03-time"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "אחוז ירידה מתוך מדידה אחרי כמה דקות",
+            "units": [
+              "growth/01-models/05-two-measurements"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "ערך התחלתי, והזמן שבו שני הערכים שווים",
+            "units": [
+              "growth/01-models/01-model",
+              "growth/01-models/06-compare"
+            ]
+          }
+        ],
+        "page": 4,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=GLIcXYF4H3s&list=PLejElsCmvhTA3MRDLkyUcDotMzG9oY5iN"
+      }
+    ]
+  },
+  {
+    "id": "571-2025-8",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2025/8/HEB/35571.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2025/8/pitron-035571-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-571-%D7%91-2025/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTCwBuNJg3e78pPQbuz57hqf",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": false,
+        "asks": "סדרה עולה עם מנה בין 0 ל־1, וצירוף של שתי סדרות עם אותה מנה",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "סימן האיברים לפי המנה והעלייה",
+            "units": [
+              "sequences/01-basics/01-find-ratio"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "הוכחה שצירוף של שתי סדרות עם אותה מנה הוא סדרה הנדסית",
+            "units": [
+              "sequences/01-basics/06-prove-geometric",
+              "sequences/04-recursion-and-subsequences/02-derived-sequences"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "איבר ראשון מתוך יחס בין סכומים אינסופיים",
+            "units": [
+              "sequences/03-infinite-sum/02-formula",
+              "sequences/03-infinite-sum/03-find-ratio"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "מנה מתוך ההפרש בין סכום הזוגיים לסכום האי־זוגיים",
+            "units": [
+              "sequences/04-recursion-and-subsequences/01-even-odd"
+            ]
+          }
+        ],
+        "page": 4,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=PuOxndoKk6M&list=PLejElsCmvhTCwBuNJg3e78pPQbuz57hqf"
+      }
+    ]
+  },
+  {
+    "id": "482-2025-8",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2025/8/HEB/35482.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2025/8/pitron-035482-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-482-%D7%91-2025/",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "space",
+        "level": 2,
+        "outside": false,
+        "asks": "פירמידה ישרה שבסיסה מלבן, ופירמידה פנימית עם אותו בסיס",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "אלכסון הבסיס, וזווית בין מקצוע צדדי לבסיס",
+            "units": [
+              "space/02-areas-and-volumes/02-pyramid",
+              "space/01-angles-in-solids/01-line-and-base"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "נפח הפירמידה",
+            "units": [
+              "space/02-areas-and-volumes/02-pyramid",
+              "space/02-areas-and-volumes/04-from-angle-to-volume"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "גובה פנימי מתוך הפרש נפחים, וזווית במשולש חתך",
+            "units": [
+              "space/02-areas-and-volumes/02-pyramid",
+              "space/01-angles-in-solids/06-exam-angles"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2
+      }
+    ]
+  },
+  {
+    "id": "472-2025-8",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2025/8/HEB/35472.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2025/8/pitron-035472-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-472-%D7%91-2025/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTC3IXWjEgMXuYB-dcKK1HFp",
+    "questions": [
+      {
+        "n": 1,
+        "topic": "sequences",
+        "level": 1,
+        "outside": true,
+        "asks": "הפקדות בסדרה חשבונית, ובסוף תשלומים בסדרה הנדסית",
+        "parts": [
+          {
+            "parts": "א,ב",
+            "technique": "סדרה חשבונית (לא נלמד באתר)",
+            "units": []
+          },
+          {
+            "parts": "ג",
+            "technique": "תשלום ראשון מתוך סכום של ארבעה איברים",
+            "units": [
+              "sequences/02-finite-sum/01-formula"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2
+      },
+      {
+        "n": 3,
+        "topic": "growth",
+        "level": 2,
+        "outside": false,
+        "asks": "שני שירים שמספר ההאזנות להם גדל, ואחד מהם מתחיל לרדת",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "התאמת גרף לתהליך לפי אחוז הגידול",
+            "units": [
+              "growth/01-models/06-compare"
+            ]
+          },
+          {
+            "parts": "ב,ג",
+            "technique": "אחוז גידול מתוך מדידה, והשוואה אחרי כמה ימים",
+            "units": [
+              "growth/01-models/05-two-measurements",
+              "growth/01-models/02-percent-to-factor"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "הזמן שבו הכמויות שוות",
+            "units": [
+              "growth/01-models/06-compare",
+              "growth/01-models/03-time"
+            ]
+          },
+          {
+            "parts": "ה",
+            "technique": "המשך בירידה באותו אחוז",
+            "units": [
+              "growth/01-models/02-percent-to-factor",
+              "growth/01-models/03-time"
+            ]
+          }
+        ],
+        "page": 3,
+        "answerPage": 2
+      }
+    ]
+  },
+  {
+    "id": "571-2025-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35571.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2025/6/pitron-035571-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-571-2025/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTC7zhBkP4oMWaKl64SiHEWZ",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": false,
+        "asks": "מנה בשתי אפשרויות, וסדרות של הופכי מכפלת שכנים עם פרמטר",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "איבר מתוך שתי משוואות, עם שתי מנות אפשריות",
+            "units": [
+              "sequences/01-basics/04-system",
+              "sequences/01-basics/05-middle-term"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "הוכחה שההופכי של מכפלת שכנים הוא סדרה הנדסית",
+            "units": [
+              "sequences/01-basics/06-prove-geometric",
+              "sequences/04-recursion-and-subsequences/02-derived-sequences"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "מנה של תת־סדרה, וערכי פרמטר שעבורם היא עולה",
+            "units": [
+              "sequences/04-recursion-and-subsequences/01-even-odd",
+              "sequences/01-basics/01-find-ratio"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "פרמטר מתוך יחס בין שני סכומים אינסופיים",
+            "units": [
+              "sequences/03-infinite-sum/03-find-ratio"
+            ]
+          }
+        ],
+        "page": 5,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=qca6bfIqrFk&list=PLejElsCmvhTC7zhBkP4oMWaKl64SiHEWZ"
+      }
+    ]
+  },
+  {
+    "id": "482-2025-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35482.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2025/6/pitron-035482-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-482-2025/",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "space",
+        "level": 2,
+        "outside": false,
+        "asks": "תיבה שבסיסה ריבוע, זווית אלכסון התיבה ויחס שטחים",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "גובה מתוך הזווית בין אלכסון התיבה לבסיס",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base",
+              "space/02-areas-and-volumes/01-prism"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "שטח פנים",
+            "units": [
+              "space/02-areas-and-volumes/01-prism"
+            ]
+          },
+          {
+            "parts": "ג,ד",
+            "technique": "יחס שטחים של שני חתכים, וזווית בין ישר לבסיס",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base",
+              "space/01-angles-in-solids/06-exam-angles"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2
+      }
+    ]
+  },
+  {
+    "id": "472-2025-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35472.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2025/6/pitron-035472-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-472-2025/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTA3OAdQCUm4ORN89zqB2ZBa",
+    "questions": [
+      {
+        "n": 1,
+        "topic": "sequences",
+        "level": 2,
+        "outside": true,
+        "asks": "סדרה חשבונית שנותנת נתונים על סדרה הנדסית אינסופית",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "סדרה חשבונית (לא נלמד באתר)",
+            "units": []
+          },
+          {
+            "parts": "ב",
+            "technique": "מנה בשתי אפשרויות מתוך שני איברים",
+            "units": [
+              "sequences/01-basics/03-two-terms"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "סכום המקומות הזוגיים בסדרה אינסופית עם מנה שלילית",
+            "units": [
+              "sequences/04-recursion-and-subsequences/01-even-odd",
+              "sequences/03-infinite-sum/02-formula"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=CO9u1Goj7t4&list=PLejElsCmvhTA3OAdQCUm4ORN89zqB2ZBa"
+      },
+      {
+        "n": 3,
+        "topic": "growth",
+        "level": 2,
+        "outside": false,
+        "asks": "שתי משתלות: גידול, השוואה ואחר כך מכירה",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "השוואת כמויות התחלתיות לפי קצב הגידול",
+            "units": [
+              "growth/01-models/06-compare"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "כמות התחלתית מתוך יחס אחרי זמן נתון",
+            "units": [
+              "growth/01-models/01-model",
+              "growth/01-models/02-percent-to-factor"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "אחוז ירידה מתוך מדידה",
+            "units": [
+              "growth/01-models/05-two-measurements"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "הזמן שבו הכמויות שוות",
+            "units": [
+              "growth/01-models/06-compare",
+              "growth/01-models/03-time"
+            ]
+          }
+        ],
+        "page": 3,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=sH4DFblUJfA&list=PLejElsCmvhTA3OAdQCUm4ORN89zqB2ZBa"
+      }
+    ]
+  },
+  {
+    "id": "571-2025-1",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35571.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2025/1/pitron-035571-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%97%D7%95%D7%A8%D7%A3-571-2025/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTAQHSY8Rb101jZ06WTM82DC",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": false,
+        "asks": "סכום האיברים האחרונים מול הראשונים, תחום התכנסות עם פרמטר ומחיקת כל איבר שלישי",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "מנה מתוך יחס בין שני סכומים בני אותו מספר איברים",
+            "units": [
+              "sequences/02-finite-sum/04-ratio-from-sums",
+              "sequences/02-finite-sum/03-partial-sum"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "הוכחה שחזקה חלקי איבר של סדרה היא סדרה הנדסית",
+            "units": [
+              "sequences/01-basics/06-prove-geometric",
+              "sequences/04-recursion-and-subsequences/02-derived-sequences"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "תחום הפרמטר שבו הסדרה מתכנסת",
+            "units": [
+              "sequences/03-infinite-sum/05-parameter",
+              "sequences/03-infinite-sum/01-convergence"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "פרמטר ואיבר ראשון מתוך מנה וסכום",
+            "units": [
+              "sequences/03-infinite-sum/03-find-ratio"
+            ]
+          },
+          {
+            "parts": "ה",
+            "technique": "סכום האיברים שנשארו אחרי שמחקו כל איבר שלישי",
+            "units": [
+              "sequences/04-recursion-and-subsequences/01-even-odd",
+              "sequences/03-infinite-sum/04-tail"
+            ]
+          }
+        ],
+        "page": 4,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=vbzvTwbqBc0&list=PLejElsCmvhTAQHSY8Rb101jZ06WTM82DC"
+      }
+    ]
+  },
+  {
+    "id": "482-2025-1",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35482.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2025/1/pitron-035482-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%97%D7%95%D7%A8%D7%A3-482-2025/",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "space",
+        "level": 3,
+        "outside": false,
+        "asks": "פירמידה ישרה שבסיסה מלבן, חוצה זווית ונפחים",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "זווית בין מקצוע צדדי לבסיס מתוך יחס אורכים",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base",
+              "space/02-areas-and-volumes/05-letters-and-angles"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "גובה מתוך שטח משולש, ונפח",
+            "units": [
+              "space/02-areas-and-volumes/02-pyramid",
+              "space/02-areas-and-volumes/04-from-angle-to-volume"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "קטע על הגובה בעזרת חוצה זווית",
+            "units": [
+              "space/01-angles-in-solids/06-exam-angles"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "יחס נפחים של שתי פירמידות עם בסיס אחר וגובה אחר",
+            "units": [
+              "space/02-areas-and-volumes/02-pyramid",
+              "space/02-areas-and-volumes/08-exam-volumes"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2
+      }
+    ]
+  },
+  {
+    "id": "472-2025-1",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35472.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2025/1/pitron-035472-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%97%D7%95%D7%A8%D7%A3-472-2025/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTCE0FXeCzwT8IsNNqHajc0V",
+    "questions": [
+      {
+        "n": 1,
+        "topic": "sequences",
+        "level": 2,
+        "outside": true,
+        "asks": "סדרה הנדסית בת עשרה איברים, וסדרה חשבונית שקשורה אליה בסכום",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "מנה מתוך יחס בין שני איברים, בשתי אפשרויות",
+            "units": [
+              "sequences/01-basics/03-two-terms"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "איבר ראשון מתוך סכום שני האיברים האמצעיים",
+            "units": [
+              "sequences/01-basics/04-system"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "סכום של עשרה איברים",
+            "units": [
+              "sequences/02-finite-sum/01-formula"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "הפרש של סדרה חשבונית (לא נלמד באתר)",
+            "units": []
+          }
+        ],
+        "page": 2,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=t2txYVCkZ70&list=PLejElsCmvhTCE0FXeCzwT8IsNNqHajc0V"
+      },
+      {
+        "n": 3,
+        "topic": "growth",
+        "level": 2,
+        "outside": false,
+        "asks": "שני גופים שנפחם קטן באחוז קבוע, ואחר כך ניפוח",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "מי גדול יותר לפני ואחרי רגע השוויון",
+            "units": [
+              "growth/01-models/06-compare"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "אחוז ירידה מתוך שוויון בזמן נתון",
+            "units": [
+              "growth/01-models/05-two-measurements",
+              "growth/01-models/06-compare"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "הזמן שבו היחס בין הכמויות נתון",
+            "units": [
+              "growth/01-models/06-compare",
+              "growth/01-models/03-time"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "הזמן עד לגדילה פי מספר נתון",
+            "units": [
+              "growth/01-models/03-time"
+            ]
+          }
+        ],
+        "page": 3,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=MR8DnlVQHEg&list=PLejElsCmvhTCE0FXeCzwT8IsNNqHajc0V"
+      }
+    ]
+  },
+  {
+    "id": "571-2024-8",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2024/8/HEB/35571.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2024/8/pitron-035571-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%A7%D7%99%D7%A5-%D7%91-571-2024/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTAn7WrqD9NveR3siHLKPmRu",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": false,
+        "asks": "סדרה עם מספר אי־זוגי של איברים, וסדרה של הופכי ריבוע של סכום שכנים",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "מנה מתוך שני סכומים חלקיים, ואז מספר האיברים",
+            "units": [
+              "sequences/02-finite-sum/04-ratio-from-sums",
+              "sequences/02-finite-sum/02-number-of-terms",
+              "sequences/02-finite-sum/03-partial-sum"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "הוכחה שההופכי של ריבוע סכום שכנים הוא סדרה הנדסית",
+            "units": [
+              "sequences/01-basics/06-prove-geometric",
+              "sequences/04-recursion-and-subsequences/02-derived-sequences"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "איבר ראשון מתוך סכומי המקומות הזוגיים והאי־זוגיים אחרי הכפלה",
+            "units": [
+              "sequences/04-recursion-and-subsequences/01-even-odd",
+              "sequences/03-infinite-sum/02-formula"
+            ]
+          }
+        ],
+        "page": 4,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=1T49LvV6cUM&list=PLejElsCmvhTAn7WrqD9NveR3siHLKPmRu"
+      }
+    ]
+  },
+  {
+    "id": "482-2024-8",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2024/8/HEB/35482.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2024/8/pitron-035482-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%A7%D7%99%D7%A5-%D7%91-482-2024/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTAio532IO377hJlljdm-w2Z",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "space",
+        "level": 2,
+        "outside": false,
+        "asks": "תיבה שבסיסה ריבוע וגובהה שווה לאלכסון הבסיס",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "זווית בין ישר לבסיס בלי מידות",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base",
+              "space/02-areas-and-volumes/05-letters-and-angles"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "שטח משולש ושטח מעטפת מתוך אורך קטע",
+            "units": [
+              "space/02-areas-and-volumes/01-prism"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "זווית בין ישר מאמצע מקצוע לבסיס",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=6_Z5C9S5Wqc&list=PLejElsCmvhTAio532IO377hJlljdm-w2Z"
+      }
+    ]
+  },
+  {
+    "id": "472-2024-8",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2024/8/HEB/35472.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2024/8/pitron-035472-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%A7%D7%99%D7%A5-%D7%91-472-2024/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTAFi5rk_3vXkZ1UA-FnI-3u",
+    "questions": [
+      {
+        "n": 3,
+        "topic": "growth",
+        "level": 1,
+        "outside": false,
+        "asks": "כמות שקטנה כל חודש באחוז קבוע ואחר כך גדלה",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "אחוז ירידה מתוך מדידה אחת",
+            "units": [
+              "growth/01-models/05-two-measurements"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "אחוז הירידה המצטבר אחרי כמה חודשים",
+            "units": [
+              "growth/01-models/02-percent-to-factor"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "הזמן עד לירידה באחוז נתון",
+            "units": [
+              "growth/01-models/03-time"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "שני תהליכים בזה אחר זה",
+            "units": [
+              "growth/01-models/01-model",
+              "growth/01-models/02-percent-to-factor"
+            ]
+          }
+        ],
+        "page": 3,
+        "answerPage": 2
+      }
+    ]
+  },
+  {
+    "id": "571-2024-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2024/6/HEB/35571.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2024/6/pitron-035571-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-571-2024/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTAi9_WvdUcjRmIATa06vqnh",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": false,
+        "asks": "מנה שלילית, סדרה של מכפלות איברים ומספר האיברים בסכום",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "הוכחה שמכפלת איברים במרחק 2 היא סדרה הנדסית",
+            "units": [
+              "sequences/01-basics/06-prove-geometric",
+              "sequences/04-recursion-and-subsequences/02-derived-sequences"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "עלייה וירידה של סדרה עם מנה שלילית ושל המקומות הזוגיים",
+            "units": [
+              "sequences/01-basics/01-find-ratio",
+              "sequences/04-recursion-and-subsequences/01-even-odd"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "מנה מתוך סכום אינסופי",
+            "units": [
+              "sequences/03-infinite-sum/03-find-ratio"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "מספר איברים מתוך סכום שמתחיל באיבר השלישי",
+            "units": [
+              "sequences/02-finite-sum/02-number-of-terms",
+              "sequences/02-finite-sum/03-partial-sum"
+            ]
+          }
+        ],
+        "page": 4,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=ltaZpRG0NYk&list=PLejElsCmvhTAi9_WvdUcjRmIATa06vqnh"
+      }
+    ]
+  },
+  {
+    "id": "482-2024-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2024/6/HEB/35482.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2024/6/pitron-035482-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-482-2024/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTAmrcJTRK8SCCpI_WgpBtaY",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "space",
+        "level": 2,
+        "outside": false,
+        "asks": "תיבה, ופירמידה ישרה שקודקודה על הקטע בין מרכזי הבסיסים",
+        "parts": [
+          {
+            "parts": "א,ב",
+            "technique": "גובה התיבה מתוך זווית, ושטח פנים",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base",
+              "space/02-areas-and-volumes/01-prism"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "זווית בין מקצוע צדדי של הפירמידה לבסיס",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "נפח הפירמידה",
+            "units": [
+              "space/02-areas-and-volumes/02-pyramid",
+              "space/02-areas-and-volumes/04-from-angle-to-volume"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=ulRxG8QuMx0&list=PLejElsCmvhTAmrcJTRK8SCCpI_WgpBtaY"
+      }
+    ]
+  },
+  {
+    "id": "472-2024-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2024/6/HEB/35472.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2024/6/pitron-035472-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-472-2024/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTC4i6bHws0SjNJyY-AbvZAZ",
+    "questions": [
+      {
+        "n": 3,
+        "topic": "growth",
+        "level": 2,
+        "outside": false,
+        "asks": "מחירי שתי דירות שעולים בקצב שונה, ואחר כך ירידה",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "השוואת מקדמי גידול לפי נקודת שוויון",
+            "units": [
+              "growth/01-models/06-compare"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "ערך עתידי, ואחוז גידול מתוך שתי מדידות",
+            "units": [
+              "growth/01-models/02-percent-to-factor",
+              "growth/01-models/05-two-measurements"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "הזמן עד שהמחיר יורד מתחת לערך ההתחלתי",
+            "units": [
+              "growth/01-models/03-time"
+            ]
+          }
+        ],
+        "page": 3,
+        "answerPage": 2
+      }
+    ]
+  },
+  {
+    "id": "482-2024-1",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2024/1/HEB/35482.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2024/1/pitron-035482-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%97%D7%95%D7%A8%D7%A3-482-2024/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTBDSLeIgU30gMghqO1U0JBb",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "space",
+        "level": 2,
+        "outside": false,
+        "asks": "פירמידה ישרה שבסיסה מלבן, ופירמידה עם קודקוד באמצע הגובה",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "גובה הפירמידה מתוך גובה הפאה",
+            "units": [
+              "space/02-areas-and-volumes/02-pyramid"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "זווית בין ישר לבסיס",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "צלע הבסיס מתוך זווית המקצוע הצדדי, ונפח",
+            "units": [
+              "space/02-areas-and-volumes/04-from-angle-to-volume",
+              "space/01-angles-in-solids/01-line-and-base"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "קובייה בעלת אותו נפח",
+            "units": [
+              "space/02-areas-and-volumes/01-prism"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=FN4Y3swZvZ4&list=PLejElsCmvhTBDSLeIgU30gMghqO1U0JBb"
+      }
+    ]
+  },
+  {
+    "id": "472-2024-1",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2024/1/HEB/35472.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2024/1/pitron-035472-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%97%D7%95%D7%A8%D7%A3-472-2024/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTBu_-HElYs-YobyWhqKbNce",
+    "questions": [
+      {
+        "n": 1,
+        "topic": "sequences",
+        "level": 1,
+        "outside": true,
+        "asks": "ייצור בסדרה חשבונית ומכירה בסדרה הנדסית",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "סדרה חשבונית (לא נלמד באתר)",
+            "units": []
+          },
+          {
+            "parts": "ב",
+            "technique": "איבר ראשון מתוך שני איברים נתונים",
+            "units": [
+              "sequences/01-basics/03-two-terms"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "מספר האיברים מתוך מקום האיבר האמצעי",
+            "units": [
+              "sequences/01-basics/02-general-term"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "סכום הסדרה והשוואה לכמות",
+            "units": [
+              "sequences/02-finite-sum/01-formula"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=lhne5_pV9Pw&list=PLejElsCmvhTBu_-HElYs-YobyWhqKbNce"
+      },
+      {
+        "n": 3,
+        "topic": "growth",
+        "level": 2,
+        "outside": false,
+        "asks": "משקל שני קרחונים לפי נוסחאות וגרפים",
+        "parts": [
+          {
+            "parts": "א,ב",
+            "technique": "התאמת גרף ונוסחה לפי קצב הירידה",
+            "units": [
+              "growth/01-models/06-compare",
+              "growth/01-models/01-model"
+            ]
+          },
+          {
+            "parts": "ג,ד",
+            "technique": "השוואת כמויות בזמן נתון, והזמן שבו הן שוות",
+            "units": [
+              "growth/01-models/06-compare",
+              "growth/01-models/03-time"
+            ]
+          },
+          {
+            "parts": "ה",
+            "technique": "אחוז גידול מתוך יחס אחרי עשר שנים",
+            "units": [
+              "growth/01-models/05-two-measurements"
+            ]
+          }
+        ],
+        "page": 3,
+        "answerPage": 2
+      }
+    ]
+  },
+  {
+    "id": "482-2023-8",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2023/8/HEB/35482.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2023/8/pitron-035482-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%91-482-2023/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTDVszr1gZMmMIPI8eop1p34",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "space",
+        "level": 2,
+        "outside": false,
+        "asks": "תיבה שבסיסה ריבוע, ופירמידה שקודקודה בנקודת מפגש האלכסונים",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "זווית אלכסון התיבה עם הבסיס מתוך יחס אורכים",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base",
+              "space/02-areas-and-volumes/05-letters-and-angles"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "צלע ואלכסון מתוך שטח חתך אלכסוני",
+            "units": [
+              "space/02-areas-and-volumes/01-prism"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "שטח מעטפת של פירמידה ישרה",
+            "units": [
+              "space/02-areas-and-volumes/02-pyramid"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=Jp_t1Qvm-2A&list=PLejElsCmvhTDVszr1gZMmMIPI8eop1p34"
+      }
+    ]
+  },
+  {
+    "id": "571-2023-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2023/6/HEB/35571.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2023/6/pitron-035571-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-571-2023/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTCPTQ7cLtzhoWpa8ASqItuS",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": true,
+        "asks": "מנה של שתי סדרות אינסופיות, וקשר בין סכום המנות למנת הסכומים",
+        "parts": [
+          {
+            "parts": "א,ב",
+            "technique": "מנה של סדרת המנות וקביעת סימנים",
+            "units": [
+              "sequences/04-recursion-and-subsequences/02-derived-sequences",
+              "sequences/01-basics/01-find-ratio"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "שלושה איברים של סדרה חשבונית (לא נלמד באתר)",
+            "units": []
+          },
+          {
+            "parts": "ד",
+            "technique": "מנה מתוך משוואה בין סכומים אינסופיים",
+            "units": [
+              "sequences/03-infinite-sum/03-find-ratio",
+              "sequences/03-infinite-sum/02-formula"
+            ]
+          }
+        ],
+        "page": 4,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=KO563kdvb14&list=PLejElsCmvhTCPTQ7cLtzhoWpa8ASqItuS"
+      }
+    ]
+  },
+  {
+    "id": "482-2023-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2023/6/HEB/35482.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2023/6/pitron-035482-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-482-2023/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTA8_saHd1k_HvbTz0FDiOhu",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "space",
+        "level": 2,
+        "outside": false,
+        "asks": "פירמידה משולשת ישרה שבסיסה משולש שווה צלעות",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "צלע הבסיס ומקצוע צדדי בעזרת גובה בתוך פאה",
+            "units": [
+              "space/02-areas-and-volumes/02-pyramid",
+              "space/02-areas-and-volumes/03-trig-in-the-base"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "זווית בין מקצוע צדדי לבסיס",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base",
+              "space/01-angles-in-solids/05-foot-of-height"
+            ]
+          },
+          {
+            "parts": "ג,ד",
+            "technique": "גובה ונפח",
+            "units": [
+              "space/01-angles-in-solids/05-foot-of-height",
+              "space/02-areas-and-volumes/04-from-angle-to-volume"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=swx5gHia3W8&list=PLejElsCmvhTA8_saHd1k_HvbTz0FDiOhu"
+      }
+    ]
+  },
+  {
+    "id": "571-2023-1",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2023/1/HEB/35571.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2023/1/pitron-035571-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%97%D7%95%D7%A8%D7%A3-571-2023/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTDbeAc0D6qaKIQkK1FYpKQG",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": false,
+        "asks": "סדרה כפול חזקות של המנה שלה: התכנסות, יחס סכומים ומספר איברים",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "הוכחה שסדרת המכפלות היא הנדסית",
+            "units": [
+              "sequences/01-basics/06-prove-geometric",
+              "sequences/04-recursion-and-subsequences/02-derived-sequences"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "האם התכנסות וירידה עוברות מסדרה אחת לאחרת",
+            "units": [
+              "sequences/03-infinite-sum/01-convergence",
+              "sequences/01-basics/01-find-ratio"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "מנה מתוך יחס בין שני סכומים אינסופיים",
+            "units": [
+              "sequences/03-infinite-sum/03-find-ratio"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "מספר איברים מתוך סכום של מנות מתאימות",
+            "units": [
+              "sequences/02-finite-sum/02-number-of-terms",
+              "sequences/02-finite-sum/01-formula"
+            ]
+          }
+        ],
+        "page": 4,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=SY8Cd2pkK_I&list=PLejElsCmvhTDbeAc0D6qaKIQkK1FYpKQG"
+      }
+    ]
+  },
+  {
+    "id": "482-2023-1",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2023/1/HEB/35482.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2023/1/pitron-035482-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%97%D7%95%D7%A8%D7%A3-482-2023/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTBL3drfg8xztPJkNrlBDSGM",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "space",
+        "level": 2,
+        "outside": false,
+        "asks": "תיבה שמידותיה נתונות באות אחת, ופירמידות מנקודת מפגש האלכסונים",
+        "parts": [
+          {
+            "parts": "א,ב",
+            "technique": "אלכסון הבסיס באות אחת, וזווית אלכסון התיבה עם הבסיס",
+            "units": [
+              "space/02-areas-and-volumes/05-letters-and-angles",
+              "space/01-angles-in-solids/01-line-and-base"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "ערך האות מתוך שטח המעטפת",
+            "units": [
+              "space/02-areas-and-volumes/01-prism",
+              "space/02-areas-and-volumes/05-letters-and-angles"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "נפח פירמידה בתוך התיבה",
+            "units": [
+              "space/02-areas-and-volumes/02-pyramid"
+            ]
+          },
+          {
+            "parts": "ה",
+            "technique": "השוואת נפחים, וזווית בין ישר לפאה צדדית",
+            "units": [
+              "space/02-areas-and-volumes/08-exam-volumes",
+              "space/01-angles-in-solids/02-line-and-side-face"
+            ]
+          }
+        ],
+        "page": 3,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=PWdhgylqRXQ&list=PLejElsCmvhTBL3drfg8xztPJkNrlBDSGM"
+      }
+    ]
+  },
+  {
+    "id": "571-2022-8",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2022/8/HEB/35571.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2022/8/pitron-035571-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%99%D7%95%D7%9C%D7%99-571-2022/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTDFcAVkgkP78sFKisd5mllN",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": false,
+        "asks": "מכפלת איברים אמצעיים, סדרת הופכיים וסימנים מתחלפים",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "הוכחת קשר בין מכפלות של איברים",
+            "units": [
+              "sequences/01-basics/02-general-term",
+              "sequences/01-basics/05-middle-term"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "מנה מתוך מכפלת שני האיברים האמצעיים ואיבר נתון, בשתי אפשרויות",
+            "units": [
+              "sequences/01-basics/03-two-terms",
+              "sequences/01-basics/04-system"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "עלייה או ירידה, ומספר האיברים",
+            "units": [
+              "sequences/01-basics/01-find-ratio",
+              "sequences/01-basics/02-general-term"
+            ]
+          },
+          {
+            "parts": "ד,ה",
+            "technique": "סדרת ההופכיים, וסכומה אחרי החלפת סימנים",
+            "units": [
+              "sequences/04-recursion-and-subsequences/02-derived-sequences",
+              "sequences/03-infinite-sum/02-formula"
+            ]
+          }
+        ],
+        "page": 4,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=_j-8y_m6a2o&list=PLejElsCmvhTDFcAVkgkP78sFKisd5mllN"
+      }
+    ]
+  },
+  {
+    "id": "482-2022-8",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2022/8/HEB/35482.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2022/8/pitron-035482-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%A7%D7%99%D7%A5-%D7%91-482-2022/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTD79nuM38Uv0OzZJqj4yGkn",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "space",
+        "level": 2,
+        "outside": false,
+        "asks": "פירמידה ישרה שבסיסה מלבן, ואנך לאלכסון מאמצע מקצוע",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "גובה מתוך נפח",
+            "units": [
+              "space/02-areas-and-volumes/02-pyramid"
+            ]
+          },
+          {
+            "parts": "ב,ג",
+            "technique": "זווית ואורך של מקצוע צדדי",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "אורך אנך לבסיס, וזווית של ישר נוסף עם הבסיס",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base",
+              "space/01-angles-in-solids/06-exam-angles"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=KfZ7dc2Y71w&list=PLejElsCmvhTD79nuM38Uv0OzZJqj4yGkn"
+      }
+    ]
+  },
+  {
+    "id": "571-2022-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2022/6/HEB/35571.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2022/6/pitron-035581-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-571-2022/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTBeRWDER8YFkKieFI8zKGVR",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": false,
+        "asks": "הכנסת איבר בין כל שני איברים, תת־סדרות ויחס בין איבר לזנב",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "מנה חדשה אחרי הכנסת איבר, והסבר להתכנסות",
+            "units": [
+              "sequences/01-basics/05-middle-term",
+              "sequences/03-infinite-sum/01-convergence"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "מנה מתוך יחס בין שני סכומים אינסופיים",
+            "units": [
+              "sequences/03-infinite-sum/03-find-ratio"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "סכום של כל איבר חמישי מתוך סכום המקומות הזוגיים",
+            "units": [
+              "sequences/04-recursion-and-subsequences/01-even-odd"
+            ]
+          },
+          {
+            "parts": "ד,ה",
+            "technique": "יחס בין איבר לסכום כל האיברים שאחריו, והוכחה שהוא קבוע",
+            "units": [
+              "sequences/03-infinite-sum/04-tail"
+            ]
+          }
+        ],
+        "page": 4,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=D9tWH9n_jro&list=PLejElsCmvhTBeRWDER8YFkKieFI8zKGVR"
+      }
+    ]
+  },
+  {
+    "id": "482-2022-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2022/6/HEB/35482.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2022/6/pitron-035482-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-482-2022/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTASjtSoDHRPV63CcqY1qTMd",
+    "questions": [
+      {
+        "n": 1,
+        "topic": "sequences",
+        "level": 2,
+        "outside": true,
+        "asks": "סדרה הנדסית עם פרמטר וסכום אינסופי, ואחריה סדרה חשבונית",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "מנה בשתי אפשרויות מתוך שני איברים עם פרמטר",
+            "units": [
+              "sequences/01-basics/03-two-terms"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "איבר ראשון ופרמטר מתוך סכום אינסופי",
+            "units": [
+              "sequences/03-infinite-sum/03-find-ratio"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "סדרה חשבונית (לא נלמד באתר)",
+            "units": []
+          }
+        ],
+        "page": 2,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=NU6i9ZYV_XA&list=PLejElsCmvhTASjtSoDHRPV63CcqY1qTMd"
+      },
+      {
+        "n": 2,
+        "topic": "space",
+        "level": 3,
+        "outside": false,
+        "asks": "פירמידה ישרה שבסיסה מלבן: הכול בעזרת אות אחת",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "צלע הבסיס מתוך הזווית בין האלכסונים",
+            "units": [
+              "space/02-areas-and-volumes/03-trig-in-the-base",
+              "space/02-areas-and-volumes/05-letters-and-angles"
+            ]
+          },
+          {
+            "parts": "ב,ג",
+            "technique": "זווית בין מקצוע צדדי לבסיס, וזווית הראש של חתך אלכסוני",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base",
+              "space/02-areas-and-volumes/05-letters-and-angles"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "ערך האות מתוך שטח משולש",
+            "units": [
+              "space/02-areas-and-volumes/05-letters-and-angles"
+            ]
+          },
+          {
+            "parts": "ה",
+            "technique": "נפח של פירמידה שקודקודה באמצע הגובה",
+            "units": [
+              "space/02-areas-and-volumes/02-pyramid",
+              "space/02-areas-and-volumes/04-from-angle-to-volume"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=ct1mETNVR90&list=PLejElsCmvhTASjtSoDHRPV63CcqY1qTMd"
+      }
+    ]
+  },
+  {
+    "id": "482-2022-1",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2022/1/HEB/35482.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2022/1/pitron-035482-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%99%D7%A0%D7%95%D7%90%D7%A8-482-2022/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTAp-wL_FQGdLPC5XrHDjIE8",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "space",
+        "level": 2,
+        "outside": false,
+        "asks": "תיבה שבסיסה מלבן: אלכסון פאה, וזווית מאמצע הפאה",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "גובה מתוך אלכסון פאה וזווית עם הבסיס",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "צלעות הבסיס מתוך הנפח",
+            "units": [
+              "space/02-areas-and-volumes/01-prism"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "אורך קטע בבסיס, וזווית בין ישר לבסיס",
+            "units": [
+              "space/01-angles-in-solids/01-line-and-base"
+            ]
+          }
+        ],
+        "page": 2,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=DG6SgMGIc8I&list=PLejElsCmvhTAp-wL_FQGdLPC5XrHDjIE8"
+      }
+    ]
+  },
+  {
+    "id": "472-2022-1",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2022/1/HEB/35472.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%99%D7%A0%D7%95%D7%90%D7%A8-472-2022/",
+    "playlist": "https://www.youtube.com/playlist?list=PLQp5GSewcpXc",
+    "questions": [
+      {
+        "n": 3,
+        "topic": "growth",
+        "level": 2,
+        "outside": false,
+        "asks": "מספר חולים שעולה עד לחיסון ואחר כך יורד",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "מקדם גידול משתי מדידות",
+            "units": [
+              "growth/01-models/05-two-measurements"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "אחוז ירידה מתוך מדידה באחוזים",
+            "units": [
+              "growth/01-models/05-two-measurements",
+              "growth/01-models/02-percent-to-factor"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "זמן כולל של שני תהליכים, והערך אילו הגידול נמשך",
+            "units": [
+              "growth/01-models/03-time",
+              "growth/01-models/01-model"
+            ]
+          }
+        ],
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "581-2021-8",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2021/8/HEB/35581.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2021/8/pitron-035581-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%99%D7%95%D7%9C%D7%99-581-2021/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTCUEMjuUb0fRa51MXjAhdqJ",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": true,
+        "asks": "סכומים של כל איבר שני ושל כל איבר רביעי, וסדרת הופכיים עם סימנים מתחלפים",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "סכומים של תת־סדרות בעזרת האיבר הראשון והמנה",
+            "units": [
+              "sequences/04-recursion-and-subsequences/01-even-odd",
+              "sequences/02-finite-sum/01-formula"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "מנה מתוך יחס בין שני הסכומים",
+            "units": [
+              "sequences/02-finite-sum/04-ratio-from-sums",
+              "sequences/04-recursion-and-subsequences/01-even-odd"
+            ]
+          },
+          {
+            "parts": "ג,ד",
+            "technique": "סדרה נגזרת, וסכום ההופכיים עם סימנים מתחלפים",
+            "units": [
+              "sequences/04-recursion-and-subsequences/02-derived-sequences",
+              "sequences/03-infinite-sum/02-formula"
+            ]
+          },
+          {
+            "parts": "ה",
+            "technique": "שלושה איברים: הנדסית או חשבונית (חשבונית לא נלמדת באתר)",
+            "units": [
+              "sequences/01-basics/05-middle-term"
+            ]
+          }
+        ],
+        "page": 3,
+        "answerPage": 2
+      }
+    ]
+  },
+  {
+    "id": "581-2021-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2021/6/HEB/35581.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2021/6/pitron-035581-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-581-2021/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTDC9ur7iWm6HhkFAIXdsKsP",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 2,
+        "outside": true,
+        "asks": "איבר כללי מתוך נוסחת סכום, ושתי סדרות הנדסיות",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "איבר כללי מתוך נוסחת סכום $S_n$ של סדרה חשבונית",
+            "units": [
+              "sequences/02-finite-sum/05-term-from-sum"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "הסבר להתכנסות לפי המנה",
+            "units": [
+              "sequences/03-infinite-sum/01-convergence"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "מספר איברים מתוך יחס בין סכום סופי לסכום אינסופי",
+            "units": [
+              "sequences/02-finite-sum/02-number-of-terms",
+              "sequences/03-infinite-sum/02-formula"
+            ]
+          },
+          {
+            "parts": "ד",
+            "technique": "עלייה או ירידה",
+            "units": [
+              "sequences/01-basics/01-find-ratio"
+            ]
+          }
+        ],
+        "page": 3,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=sSvHICM-HrM&list=PLejElsCmvhTDC9ur7iWm6HhkFAIXdsKsP"
+      }
+    ]
+  },
+  {
+    "id": "581-2021-1",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2021/1/HEB/35581.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2021/1/pitron-035581-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%97%D7%95%D7%A8%D7%A3-581-2021/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTBTXUJKJ-AFTHRSrJEBcMNC",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": false,
+        "asks": "מנה של איבר מרוחק בסדרה אחת ואיבר בסדרה אחרת",
+        "parts": [
+          {
+            "parts": "א,ב",
+            "technique": "סימן האיברים והוכחה שהסדרה החדשה הנדסית",
+            "units": [
+              "sequences/01-basics/06-prove-geometric",
+              "sequences/04-recursion-and-subsequences/02-derived-sequences"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "תחום המנה, ושתי מנות מתוך סכום אינסופי ויחס איברים",
+            "units": [
+              "sequences/03-infinite-sum/01-convergence",
+              "sequences/03-infinite-sum/03-find-ratio"
+            ]
+          }
+        ],
+        "page": 3,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=oLnwds7aWt8&list=PLejElsCmvhTBiXWsT5jKT3gk6vkXhSVdI"
+      }
+    ]
+  },
+  {
+    "id": "581-2020-8",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2020/8/HEB/35581.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2020/8/pitron-035581-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%91-581-2020/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTAutETIdLbvQ995mplAOkVg",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 2,
+        "outside": false,
+        "asks": "סדרה שנתונה בנוסחת הסכום שלה",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "איבר ראשון, איבר כללי והוכחה שהסדרה הנדסית מתוך $S_n$",
+            "units": [
+              "sequences/02-finite-sum/05-term-from-sum",
+              "sequences/01-basics/06-prove-geometric"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "סדרת הפרשי הסכומים, והשוואת סכומים של $k$ איברים",
+            "units": [
+              "sequences/02-finite-sum/05-term-from-sum",
+              "sequences/02-finite-sum/01-formula"
+            ]
+          }
+        ],
+        "page": 3,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=P9WeETSljJM&list=PLejElsCmvhTAutETIdLbvQ995mplAOkVg"
+      }
+    ]
+  },
+  {
+    "id": "581-2020-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2020/6/HEB/35581.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2020/6/pitron-035581-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%91%D7%92%D7%A8%D7%95%D7%AA-581-2020/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTBxrq4rQXdH0HcGMeRKjWbh",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": false,
+        "asks": "סכום ההתחלה מול סכום ההמשך, וסכומי שלושה איברים סמוכים",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "סכום מהאיבר החמישי, ומנה מתוך יחס סכומים",
+            "units": [
+              "sequences/02-finite-sum/03-partial-sum",
+              "sequences/02-finite-sum/04-ratio-from-sums"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "הוכחה שסכומי שלשות הם סדרה הנדסית, והתחלקות ב־7",
+            "units": [
+              "sequences/01-basics/06-prove-geometric",
+              "sequences/04-recursion-and-subsequences/02-derived-sequences"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "איבר ראשון מתוך סכום אינסופי של הופכיים",
+            "units": [
+              "sequences/04-recursion-and-subsequences/02-derived-sequences",
+              "sequences/03-infinite-sum/03-find-ratio"
+            ]
+          }
+        ],
+        "page": 3,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=mS3uKwH9btM&list=PLejElsCmvhTBxrq4rQXdH0HcGMeRKjWbh"
+      }
+    ]
+  },
+  {
+    "id": "581-2019-6",
+    "paper": "https://meyda.education.gov.il/sheeloney_bagrut/2019/6/HEB/35581.pdf",
+    "answers": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2019/6/pitron-035581-00-HEB.pdf",
+    "solution": "https://www.melumad.co.il/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F-%D7%94%D7%91%D7%92%D7%A8%D7%95%D7%AA-%D7%91%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%A7%D7%94-%D7%A7%D7%99%D7%A5-2019-%D7%A9%D7%90%D7%9C%D7%95%D7%9F-581/",
+    "playlist": "https://www.youtube.com/playlist?list=PLejElsCmvhTBIcH_QSnRsUK3Fczfo1Ky9",
+    "questions": [
+      {
+        "n": 2,
+        "topic": "sequences",
+        "level": 3,
+        "outside": false,
+        "asks": "מכפלת איברים סימטריים, ומכפלה של $k$ איברים ראשונים",
+        "parts": [
+          {
+            "parts": "א",
+            "technique": "איבר אמצעי מתוך מכפלת שני איברים במרחק שווה ממנו",
+            "units": [
+              "sequences/01-basics/05-middle-term"
+            ]
+          },
+          {
+            "parts": "ב",
+            "technique": "הבעת איברים בעזרת המנה, וחיפוש איבר ששווה להופכי של איבר אחר",
+            "units": [
+              "sequences/01-basics/02-general-term"
+            ]
+          },
+          {
+            "parts": "ג",
+            "technique": "מכפלת האיברים הראשונים שווה 1",
+            "units": [
+              "sequences/01-basics/02-general-term",
+              "sequences/01-basics/07-combined"
+            ]
+          }
+        ],
+        "page": 3,
+        "answerPage": 2,
+        "video": "https://www.youtube.com/watch?v=dFSk1DNn90Q&list=PLejElsCmvhTBIcH_QSnRsUK3Fczfo1Ky9"
+      }
+    ]
+  }
+]

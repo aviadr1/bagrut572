@@ -63,7 +63,8 @@
     "title": "בגרות 572: קיץ 2026, מועד ב",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2026/8/HEB/35572.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-572-2026-8"
   },
   {
     "source": "משרד החינוך",
@@ -73,7 +74,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/8/pitron-035572-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-572-2026-8"
   },
   {
     "source": "משרד החינוך",
@@ -82,7 +84,8 @@
     "title": "בגרות 572: קיץ 2026, מועד א",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2026/6/HEB/35572.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-572-2026-6"
   },
   {
     "source": "משרד החינוך",
@@ -92,7 +95,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/6/pitron-035572-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-572-2026-6"
   },
   {
     "source": "משרד החינוך",
@@ -101,7 +105,8 @@
     "title": "בגרות 572: חורף 2026",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2026/1/HEB/35572.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-572-2026-1"
   },
   {
     "source": "משרד החינוך",
@@ -111,7 +116,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/1/pitron-035572-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-572-2026-1"
   },
   {
     "source": "משרד החינוך",
@@ -120,7 +126,8 @@
     "title": "בגרות 572: קיץ 2025, מועד ב",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/8/HEB/35572.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-572-2025-8"
   },
   {
     "source": "משרד החינוך",
@@ -130,7 +137,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2025/8/pitron-035572-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-572-2025-8"
   },
   {
     "source": "משרד החינוך",
@@ -139,7 +147,8 @@
     "title": "בגרות 572: קיץ 2025, מועד א",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35572.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-572-2025-6"
   },
   {
     "source": "משרד החינוך",
@@ -149,7 +158,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2025/6/pitron-035572-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-572-2025-6"
   },
   {
     "source": "משרד החינוך",
@@ -158,7 +168,8 @@
     "title": "בגרות 572: חורף 2025",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35572.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-572-2025-1"
   },
   {
     "source": "משרד החינוך",
@@ -168,7 +179,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2025/1/pitron-035572-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-572-2025-1"
   },
   {
     "source": "משרד החינוך",
@@ -177,7 +189,8 @@
     "title": "בגרות 572: קיץ 2024, מועד ב",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2024/8/HEB/35572.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-572-2024-8"
   },
   {
     "source": "משרד החינוך",
@@ -187,7 +200,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2024/8/pitron-035572-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-572-2024-8"
   },
   {
     "source": "משרד החינוך",
@@ -196,7 +210,8 @@
     "title": "בגרות 572: קיץ 2024, מועד א",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2024/6/HEB/35572.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-572-2024-6"
   },
   {
     "source": "משרד החינוך",
@@ -206,7 +221,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2024/6/pitron-035572-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-572-2024-6"
   },
   {
     "source": "משרד החינוך",
@@ -215,7 +231,8 @@
     "title": "בגרות 572: חורף 2024",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2024/1/HEB/35572.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-572-2024-1"
   },
   {
     "source": "משרד החינוך",
@@ -225,7 +242,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2024/1/pitron-035572-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-572-2024-1"
   },
   {
     "source": "משרד החינוך",
@@ -234,7 +252,8 @@
     "title": "בגרות 572: קיץ 2023, מועד ב",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2023/8/HEB/35572.pdf",
     "kind": "exam",
-    "solved": false
+    "solved": false,
+    "id": "paper-572-2023-8"
   },
   {
     "source": "משרד החינוך",
@@ -243,7 +262,8 @@
     "title": "בגרות 572: קיץ 2023, מועד א",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2023/6/HEB/35572.pdf",
     "kind": "exam",
-    "solved": false
+    "solved": false,
+    "id": "paper-572-2023-6"
   },
   {
     "source": "משרד החינוך",
@@ -252,7 +272,8 @@
     "title": "בגרות 572: חורף 2023",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2023/1/HEB/35572.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-572-2023-1"
   },
   {
     "source": "משרד החינוך",
@@ -262,7 +283,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2023/1/pitron-035572-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-572-2023-1"
   },
   {
     "source": "משרד החינוך",
@@ -271,7 +293,8 @@
     "title": "בגרות 582: קיץ 2026, מועד ב",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2026/8/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2026-8"
   },
   {
     "source": "משרד החינוך",
@@ -281,7 +304,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/8/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2026-8"
   },
   {
     "source": "משרד החינוך",
@@ -290,7 +314,8 @@
     "title": "בגרות 582: קיץ 2026, מועד א",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2026/6/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2026-6"
   },
   {
     "source": "משרד החינוך",
@@ -300,7 +325,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/6/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2026-6"
   },
   {
     "source": "משרד החינוך",
@@ -309,7 +335,8 @@
     "title": "בגרות 582: חורף 2026",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2026/1/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2026-1"
   },
   {
     "source": "משרד החינוך",
@@ -319,7 +346,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2026/1/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2026-1"
   },
   {
     "source": "משרד החינוך",
@@ -328,7 +356,8 @@
     "title": "בגרות 582: קיץ 2025, מועד ב",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/8/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2025-8"
   },
   {
     "source": "משרד החינוך",
@@ -338,7 +367,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2025/8/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2025-8"
   },
   {
     "source": "משרד החינוך",
@@ -347,7 +377,8 @@
     "title": "בגרות 582: קיץ 2025, מועד א",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/6/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2025-6"
   },
   {
     "source": "משרד החינוך",
@@ -357,7 +388,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2025/6/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2025-6"
   },
   {
     "source": "משרד החינוך",
@@ -366,7 +398,8 @@
     "title": "בגרות 582: חורף 2025",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2025/1/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2025-1"
   },
   {
     "source": "משרד החינוך",
@@ -376,7 +409,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2025/1/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2025-1"
   },
   {
     "source": "משרד החינוך",
@@ -385,7 +419,8 @@
     "title": "בגרות 582: קיץ 2024, מועד ב",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2024/8/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2024-8"
   },
   {
     "source": "משרד החינוך",
@@ -395,7 +430,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2024/8/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2024-8"
   },
   {
     "source": "משרד החינוך",
@@ -404,7 +440,8 @@
     "title": "בגרות 582: קיץ 2024, מועד א",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2024/6/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2024-6"
   },
   {
     "source": "משרד החינוך",
@@ -414,7 +451,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2024/6/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2024-6"
   },
   {
     "source": "משרד החינוך",
@@ -423,7 +461,8 @@
     "title": "בגרות 582: חורף 2024",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2024/1/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2024-1"
   },
   {
     "source": "משרד החינוך",
@@ -433,7 +472,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2024/1/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2024-1"
   },
   {
     "source": "משרד החינוך",
@@ -442,7 +482,8 @@
     "title": "בגרות 582: קיץ 2023, מועד ב",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2023/8/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2023-8"
   },
   {
     "source": "משרד החינוך",
@@ -452,7 +493,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2023/8/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2023-8"
   },
   {
     "source": "משרד החינוך",
@@ -461,7 +503,8 @@
     "title": "בגרות 582: קיץ 2023, מועד א",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2023/6/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2023-6"
   },
   {
     "source": "משרד החינוך",
@@ -471,7 +514,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2023/6/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2023-6"
   },
   {
     "source": "משרד החינוך",
@@ -480,7 +524,8 @@
     "title": "בגרות 582: חורף 2023",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2023/1/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2023-1"
   },
   {
     "source": "משרד החינוך",
@@ -490,7 +535,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2023/1/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2023-1"
   },
   {
     "source": "משרד החינוך",
@@ -499,7 +545,8 @@
     "title": "בגרות 582: קיץ 2022, מועד ב",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/8/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2022-8"
   },
   {
     "source": "משרד החינוך",
@@ -509,7 +556,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2022/8/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2022-8"
   },
   {
     "source": "משרד החינוך",
@@ -518,7 +566,8 @@
     "title": "בגרות 582: קיץ 2022, מועד א",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/6/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2022-6"
   },
   {
     "source": "משרד החינוך",
@@ -528,7 +577,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2022/6/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2022-6"
   },
   {
     "source": "משרד החינוך",
@@ -537,7 +587,8 @@
     "title": "בגרות 582: חורף 2022, נבצרים",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/2/HEB/35582.pdf",
     "kind": "exam",
-    "solved": false
+    "solved": false,
+    "id": "paper-582-2022-2"
   },
   {
     "source": "משרד החינוך",
@@ -546,7 +597,8 @@
     "title": "בגרות 582: חורף 2022",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/1/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2022-1"
   },
   {
     "source": "משרד החינוך",
@@ -556,7 +608,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2022/1/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2022-1"
   },
   {
     "source": "משרד החינוך",
@@ -565,7 +618,8 @@
     "title": "בגרות 582: קיץ 2021, מועד מיוחד",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/9/HEB/35582.pdf",
     "kind": "exam",
-    "solved": false
+    "solved": false,
+    "id": "paper-582-2021-9"
   },
   {
     "source": "משרד החינוך",
@@ -574,7 +628,8 @@
     "title": "בגרות 582: קיץ 2021, מועד ב",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/8/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2021-8"
   },
   {
     "source": "משרד החינוך",
@@ -584,7 +639,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2021/8/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2021-8"
   },
   {
     "source": "משרד החינוך",
@@ -593,7 +649,8 @@
     "title": "בגרות 582: קיץ 2021, מועד א",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/6/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2021-6"
   },
   {
     "source": "משרד החינוך",
@@ -603,7 +660,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2021/6/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2021-6"
   },
   {
     "source": "משרד החינוך",
@@ -612,7 +670,8 @@
     "title": "בגרות 582: חורף 2021, מועד מאוחר",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/3/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2021-3"
   },
   {
     "source": "משרד החינוך",
@@ -622,7 +681,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2021/3/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2021-3"
   },
   {
     "source": "משרד החינוך",
@@ -631,7 +691,8 @@
     "title": "בגרות 582: חורף 2021, נבצרים",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/2/HEB/35582.pdf",
     "kind": "exam",
-    "solved": false
+    "solved": false,
+    "id": "paper-582-2021-2"
   },
   {
     "source": "משרד החינוך",
@@ -640,7 +701,8 @@
     "title": "בגרות 582: חורף 2021",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/1/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2021-1"
   },
   {
     "source": "משרד החינוך",
@@ -650,7 +712,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2021/1/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2021-1"
   },
   {
     "source": "משרד החינוך",
@@ -659,7 +722,8 @@
     "title": "בגרות 582: קיץ 2020, מועד ב",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2020/8/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2020-8"
   },
   {
     "source": "משרד החינוך",
@@ -669,7 +733,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2020/8/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2020-8"
   },
   {
     "source": "משרד החינוך",
@@ -678,7 +743,8 @@
     "title": "בגרות 582: קיץ 2020, מועד א",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2020/6/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2020-6"
   },
   {
     "source": "משרד החינוך",
@@ -688,7 +754,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2020/6/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2020-6"
   },
   {
     "source": "משרד החינוך",
@@ -697,7 +764,8 @@
     "title": "בגרות 582: חורף 2020",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2020/1/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2020-1"
   },
   {
     "source": "משרד החינוך",
@@ -707,7 +775,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2020/1/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2020-1"
   },
   {
     "source": "משרד החינוך",
@@ -716,7 +785,8 @@
     "title": "בגרות 582: קיץ 2019, מועד ב",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2019/8/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2019-8"
   },
   {
     "source": "משרד החינוך",
@@ -726,7 +796,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2019/8/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2019-8"
   },
   {
     "source": "משרד החינוך",
@@ -735,7 +806,8 @@
     "title": "בגרות 582: קיץ 2019, מועד א",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2019/6/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2019-6"
   },
   {
     "source": "משרד החינוך",
@@ -745,7 +817,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2019/6/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2019-6"
   },
   {
     "source": "משרד החינוך",
@@ -754,7 +827,8 @@
     "title": "בגרות 582: חורף 2019",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2019/1/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2019-1"
   },
   {
     "source": "משרד החינוך",
@@ -764,7 +838,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2019/1/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2019-1"
   },
   {
     "source": "משרד החינוך",
@@ -773,7 +848,8 @@
     "title": "בגרות 582: קיץ 2018, מועד ב",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2018/8/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2018-8"
   },
   {
     "source": "משרד החינוך",
@@ -783,7 +859,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2018/8/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2018-8"
   },
   {
     "source": "משרד החינוך",
@@ -792,7 +869,8 @@
     "title": "בגרות 582: קיץ 2018, מועד א",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2018/6/HEB/35582.pdf",
     "kind": "exam",
-    "solved": true
+    "solved": true,
+    "id": "paper-582-2018-6"
   },
   {
     "source": "משרד החינוך",
@@ -802,7 +880,8 @@
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/Pitronot_bagrut/2018/6/pitron-035582-00-HEB.pdf",
     "kind": "solution",
     "solved": true,
-    "note": "הצעת פתרון מטעם המשרד."
+    "note": "הצעת פתרון מטעם המשרד.",
+    "id": "answers-582-2018-6"
   },
   {
     "source": "משרד החינוך",
@@ -811,7 +890,8 @@
     "title": "בגרות 582: חורף 2018",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2018/1/HEB/35582.pdf",
     "kind": "exam",
-    "solved": false
+    "solved": false,
+    "id": "paper-582-2018-1"
   },
   {
     "source": "משרד החינוך",
@@ -820,7 +900,8 @@
     "title": "בגרות 582: קיץ 2017, מועד ב",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2017/8/HEB/35582.pdf",
     "kind": "exam",
-    "solved": false
+    "solved": false,
+    "id": "paper-582-2017-8"
   },
   {
     "source": "משרד החינוך",
@@ -829,7 +910,8 @@
     "title": "בגרות 582: קיץ 2017, מועד א",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2017/6/HEB/35582.pdf",
     "kind": "exam",
-    "solved": false
+    "solved": false,
+    "id": "paper-582-2017-6"
   },
   {
     "source": "משרד החינוך",
@@ -838,7 +920,8 @@
     "title": "בגרות 582: חורף 2017",
     "url": "https://meyda.education.gov.il/sheeloney_bagrut/2017/1/HEB/35582.pdf",
     "kind": "exam",
-    "solved": false
+    "solved": false,
+    "id": "paper-582-2017-1"
   },
   {
     "title": "טבלת מיקוד 572: מה נשאר ומה ירד",
@@ -871,7 +954,8 @@
     "source": "לומדים מתמטיקה",
     "topic": "exam",
     "kind": "solution",
-    "solved": true
+    "solved": true,
+    "id": "exam-archive"
   },
   {
     "title": "פתרון 572: קיץ 2023, מועד ב",
@@ -881,7 +965,8 @@
     "kind": "solution",
     "year": "2023",
     "solved": true,
-    "note": "במקום פתרון רשמי שחסר באתר משרד החינוך למועד זה."
+    "note": "במקום פתרון רשמי שחסר באתר משרד החינוך למועד זה.",
+    "id": "melumad-572-2023-8"
   },
   {
     "title": "פתרון 572: קיץ 2023, מועד א",
@@ -891,7 +976,8 @@
     "kind": "solution",
     "year": "2023",
     "solved": true,
-    "note": "במקום פתרון רשמי שחסר באתר משרד החינוך למועד זה."
+    "note": "במקום פתרון רשמי שחסר באתר משרד החינוך למועד זה.",
+    "id": "melumad-572-2023-6"
   },
   {
     "title": "פתרון 572: קיץ 2023, נבצרים",
@@ -909,7 +995,8 @@
     "topic": "exam",
     "kind": "solution",
     "year": "2023",
-    "solved": true
+    "solved": true,
+    "id": "melumad-572-2023-1"
   },
   {
     "title": "מאגר מתכונות לשאלון 582 להורדה",
@@ -925,7 +1012,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g1"
   },
   {
     "title": "מתכונת 572 מספר 2 עם פתרון",
@@ -933,7 +1021,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g2"
   },
   {
     "title": "מתכונת 572 מספר 3 עם פתרון",
@@ -941,7 +1030,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g3"
   },
   {
     "title": "מתכונת 572 מספר 4 עם פתרון",
@@ -949,7 +1039,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g4"
   },
   {
     "title": "מתכונת 572 מספר 5 עם פתרון",
@@ -957,7 +1048,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g5"
   },
   {
     "title": "מתכונת 572 מספר 6 עם פתרון",
@@ -965,7 +1057,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g6"
   },
   {
     "title": "מתכונת 572 מספר 7 עם פתרון",
@@ -973,7 +1066,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g7"
   },
   {
     "title": "מתכונת 572 מספר 8 עם פתרון",
@@ -981,7 +1075,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g8"
   },
   {
     "title": "מתכונת 572 מספר 9 עם פתרון",
@@ -989,7 +1084,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g9"
   },
   {
     "title": "מתכונת 572 מספר 10 עם פתרון",
@@ -997,7 +1093,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g10"
   },
   {
     "title": "מתכונת 572 מספר 11 עם פתרון",
@@ -1005,7 +1102,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g11"
   },
   {
     "title": "מתכונת 572 מספר 12 עם פתרון",
@@ -1013,7 +1111,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g12"
   },
   {
     "title": "מתכונת 572 מספר 13 עם פתרון",
@@ -1021,7 +1120,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g13"
   },
   {
     "title": "מתכונת 572 מספר 14 עם פתרון",
@@ -1029,7 +1129,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g14"
   },
   {
     "title": "מתכונת 572 מספר 15 עם פתרון",
@@ -1037,7 +1138,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g15"
   },
   {
     "title": "מתכונת 572 מספר 16 עם פתרון",
@@ -1045,7 +1147,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g16"
   },
   {
     "title": "מתכונת 572 מספר 17 עם פתרון",
@@ -1053,7 +1156,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g17"
   },
   {
     "title": "מתכונת 572 מספר 18 עם פתרון",
@@ -1061,7 +1165,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g18"
   },
   {
     "title": "מתכונת 572 מספר 19 עם פתרון",
@@ -1069,7 +1174,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g19"
   },
   {
     "title": "מתכונת 572 מספר 20 עם פתרון",
@@ -1077,7 +1183,8 @@
     "source": "GuyAI",
     "topic": "exam",
     "kind": "matkonet",
-    "solved": true
+    "solved": true,
+    "id": "mock-g20"
   },
   {
     "title": "האיבר הכללי של סדרה הנדסית",
@@ -1312,7 +1419,8 @@
     "topic": "complex-sequences",
     "kind": "solution",
     "solved": true,
-    "year": "2019"
+    "year": "2019",
+    "id": "solution-isrageo"
   },
   {
     "title": "כופלים בספירלה",

@@ -1,6 +1,6 @@
 [
   {
-    "youtubeId": "8DGwtwQcaew",
+    "url": "https://www.youtube.com/watch?v=8DGwtwQcaew",
     "title": "סינוס, קוסינוס וטנגנס - יחס שתלוי רק בזווית | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -15,7 +15,7 @@
     "why": "מזהים ניצב מול, ניצב ליד ויתר, ורואים בעזרת דמיון למה היחס תלוי רק בזווית ולא בגודל המשולש."
   },
   {
-    "youtubeId": "pqCa-rIzVoM",
+    "url": "https://www.youtube.com/watch?v=pqCa-rIzVoM",
     "title": "פתרון משולש ישר זווית | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -31,7 +31,7 @@
     "why": "משני נתונים פותרים את כל המשולש: בוחרים יחס, מוצאים צלעות, זוויות ושטח, ומעגלים רק בסוף."
   },
   {
-    "youtubeId": "jsHN0hjFTrY",
+    "url": "https://www.youtube.com/watch?v=jsHN0hjFTrY",
     "title": "טריגונומטריה במשולש ישר זוית-3 יחידות או 4 יחידות התחלה",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -46,7 +46,7 @@
     "why": "תרגיל למתחילים במשולש ישר זווית: מתי בוחרים סינוס, קוסינוס או טנגנס."
   },
   {
-    "youtubeId": "jfAli0XQv-w",
+    "url": "https://www.youtube.com/watch?v=jfAli0XQv-w",
     "title": "מהזווית ליחס ומהיחס לזווית | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -63,7 +63,7 @@
     "why": "איך עוברים במחשבון מזווית ליחס ובחזרה, ואיך היחסים משתנים כשהזווית גדלה."
   },
   {
-    "youtubeId": "N-yaqPtNh7w",
+    "url": "https://www.youtube.com/watch?v=N-yaqPtNh7w",
     "title": "קורס טריגונומטריה במישור -שיעור 4-נתרגל שאלות עם מספרים",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -78,7 +78,7 @@
     "why": "תרגול ארוך של משולשים ישרי זווית: מתחילים בכל פעם מהמשולש שיש בו הכי הרבה נתונים, גם בשאלות עם תיכון."
   },
   {
-    "youtubeId": "E1ujJwIc-SM",
+    "url": "https://www.youtube.com/watch?v=E1ujJwIc-SM",
     "title": "ערכי 0° ו-90° וסינוס של זווית קהה | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -95,7 +95,7 @@
     "why": "הערכים ב־0° וב־90°, ולמה לזווית קהה ולזווית שמשלימה אותה ל־180° יש אותו סינוס."
   },
   {
-    "youtubeId": "aEv87EefYSs",
+    "url": "https://www.youtube.com/watch?v=aEv87EefYSs",
     "title": "זוויות מיוחדות - 30°, 45° ו-60° בערכים מדויקים | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -111,7 +111,7 @@
     "why": "בונים את הערכים המדויקים של 30°, 45° ו־60° ממשולשים, ומחשבים צלעות ושטח עם שורשים."
   },
   {
-    "youtubeId": "vCK7_BG7p5Q",
+    "url": "https://www.youtube.com/watch?v=vCK7_BG7p5Q",
     "title": "זהויות - sin²α+cos²α=1 וזוויות משלימות ל-90° | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -126,7 +126,7 @@
     "why": "מפיתגורס אל $\\sin^2\\alpha+\\cos^2\\alpha=1$, זוויות משלימות, ומציאת כל היחסים מתוך יחס אחד."
   },
   {
-    "youtubeId": "iPtxQ9bOSMM",
+    "url": "https://www.youtube.com/watch?v=iPtxQ9bOSMM",
     "title": "צורות שמתפרקות למשולשים ישרי זווית | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -142,7 +142,7 @@
     "why": "אלכסון או גובה אחד יוצרים משולש ישר זווית: דוגמאות במלבן, במעוין ובטרפז, גם כשאינו שווה שוקיים."
   },
   {
-    "youtubeId": "KZP60gHltsY",
+    "url": "https://www.youtube.com/watch?v=KZP60gHltsY",
     "title": "טריגונומטריה במישור -שאלה על מעויין-3 יחידות",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -157,7 +157,7 @@
     "why": "ממעוין עם צלע וזווית נתונות מוצאים את שני האלכסונים ואת השטח, צעד אחר צעד."
   },
   {
-    "youtubeId": "D2O9mXOO5pA",
+    "url": "https://www.youtube.com/watch?v=D2O9mXOO5pA",
     "title": "שטח משולש - ½ab·sinγ | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -173,7 +173,7 @@
     "why": "מאיפה באה הנוסחה $S=\\frac12ab\\sin\\gamma$, למה הזווית חייבת להיות בין הצלעות, ומתי יש שתי זוויות אפשריות."
   },
   {
-    "youtubeId": "BTw5Yf1I8YU",
+    "url": "https://www.youtube.com/watch?v=BTw5Yf1I8YU",
     "title": "שטח משולש באמצעות טריגו #טריגו #טריגונומטריה #שטחמשולש",
     "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
     "lang": "he",
@@ -188,7 +188,7 @@
     "why": "הסבר קצר ותרגול של שטח משולש לפי שתי צלעות והזווית שביניהן."
   },
   {
-    "youtubeId": "Tc2wppJ8Nsg",
+    "url": "https://www.youtube.com/watch?v=Tc2wppJ8Nsg",
     "title": "קורס טריגונומטריה במישור -שיעור 5-נתרגל שאלות עם פרמטרים",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -203,7 +203,7 @@
     "why": "שיעור ארוך שבו מביעים צלעות וגבהים באמצעות אותיות; ייתכנו בו שתי זוויות שונות, ואצלנו מתחילים מאחת."
   },
   {
-    "youtubeId": "jPcBYVe0Ot8",
+    "url": "https://www.youtube.com/watch?v=jPcBYVe0Ot8",
     "title": "טריגונומטריה בסיסית",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -219,7 +219,7 @@
     "why": "מגדירים סינוס, קוסינוס וטנגנס במשולש 3, 4, 5 ורואים איך ״מול״ ו״ליד״ מתחלפים כשעוברים לזווית השנייה."
   },
   {
-    "youtubeId": "HXi7akCPQ3g",
+    "url": "https://www.youtube.com/watch?v=HXi7akCPQ3g",
     "title": "היחס בין הצלעות של משולש 30-60-90",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -236,7 +236,7 @@
     "why": "חוצים משולש שווה צלעות ומקבלים את היחסים בין הצלעות במשולש של 30, 60 ו־90 מעלות."
   },
   {
-    "youtubeId": "Zi4dhC-PCn4",
+    "url": "https://www.youtube.com/watch?v=Zi4dhC-PCn4",
     "title": "טריגונומטריה בסיסית 2",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -251,7 +251,7 @@
     "why": "מחשבים את כל היחסים של 30 ו־60 מעלות מתוך משולש אחד, ומשאירים תשובות מדויקות עם שורשים."
   },
   {
-    "youtubeId": "jkXoK5Uw8xQ",
+    "url": "https://www.youtube.com/watch?v=jkXoK5Uw8xQ",
     "title": "טריגונומטריה שיעור מס' 7: משולש שווה שוקיים.",
     "channel": "Cesar Gabriel Seidler “‫חוכמטיקה‬‎” Hochmatica",
     "lang": "he",
@@ -266,7 +266,7 @@
     "why": "מזכירים מה הגובה לבסיס עושה ומה הגובה לשוק לא עושה, ואז מוצאים את הגובה ואת זווית הראש מתוך הבסיס והשטח."
   },
   {
-    "youtubeId": "5Snb6JiFGg0",
+    "url": "https://www.youtube.com/watch?v=5Snb6JiFGg0",
     "title": "כיתה יא 802  שיעור 31 - טריגונומטריה - משולש שווה שוקיים",
     "channel": "ani10 אני10",
     "lang": "he",
@@ -281,7 +281,7 @@
     "why": "תרגיל בשני צעדים: מהגובה לבסיס מוצאים את הבסיס, וממנו את הגובה לשוק, כל פעם במשולש ישר זווית אחר."
   },
   {
-    "youtubeId": "IovRHrSBX4o",
+    "url": "https://www.youtube.com/watch?v=IovRHrSBX4o",
     "title": "כיתה י'  | טריגונומטריה (טריגו) - חישוב זוויות (סינוס קוסינוס וטנגנס)",
     "channel": "פתרון פשוט",
     "lang": "he",
@@ -296,7 +296,7 @@
     "why": "שלוש דוגמאות, אחת לכל יחס, עם מה שמקישים במחשבון כדי לקבל זווית."
   },
   {
-    "youtubeId": "qqHV7mx9EVE",
+    "url": "https://www.youtube.com/watch?v=qqHV7mx9EVE",
     "title": "דוגמא: מציאת ערכי היחסים באמצעות טריגונומטריה",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -311,7 +311,7 @@
     "why": "מיחס אחד מוצאים את האחרים בלי לחשב את הזווית; מופיעים גם $\\csc$, $\\sec$ ו־$\\cot$, שאינם בחומר, ואפשר לדלג עליהם."
   },
   {
-    "youtubeId": "cpSel6XEc4s",
+    "url": "https://www.youtube.com/watch?v=cpSel6XEc4s",
     "title": "טריגונומטריה: משולש שוו\"ש בעל תיכוני-שוקיים מאונכים",
     "channel": "שיעורטונים מתמטיים",
     "lang": "he",
@@ -326,7 +326,7 @@
     "why": "קודם מוכיחים בחפיפה ששני התיכונים לשוקיים שווים, משתמשים ביחס 2:1, ורק אז מחשבים את הזוויות בטנגנס."
   },
   {
-    "youtubeId": "hmbrrxlVW6E",
+    "url": "https://www.youtube.com/watch?v=hmbrrxlVW6E",
     "title": "טריגונומטריה שיעור מס' 6 : שני משולשים",
     "channel": "Cesar Gabriel Seidler “‫חוכמטיקה‬‎” Hochmatica",
     "lang": "he",
@@ -341,7 +341,7 @@
     "why": "כשיש בציור כמה משולשים: איך בוחרים את המשולש ישר הזווית שיש בו מספיק נתונים, עם חוצה זווית ועם תיכון."
   },
   {
-    "youtubeId": "QuZMXVJNLCo",
+    "url": "https://www.youtube.com/watch?v=QuZMXVJNLCo",
     "title": "Similarity to define sine, cosine, and tangent | Basic trigonometry | Trigonometry | Khan Academy",
     "channel": "Khan Academy",
     "lang": "en",
@@ -356,7 +356,7 @@
     "why": "באנגלית: למה היחס בין הצלעות תלוי רק בזווית, ישר מתוך דמיון של שני משולשים."
   },
   {
-    "youtubeId": "McINBOFCGH8",
+    "url": "https://www.youtube.com/watch?v=McINBOFCGH8",
     "title": "45-45-90 triangle side ratios | Right triangles and trigonometry | Geometry | Khan Academy",
     "channel": "Khan Academy",
     "lang": "en",
@@ -371,7 +371,7 @@
     "why": "באנגלית, עם כתוביות בעברית: משולש ישר זווית ושווה שוקיים נותן את הערכים של 45 מעלות."
   },
   {
-    "youtubeId": "BLQNL_UGONg",
+    "url": "https://www.youtube.com/watch?v=BLQNL_UGONg",
     "title": "Showing relationship between cosine and sine of complements | Trigonometry | Khan Academy",
     "channel": "Khan Academy",
     "lang": "en",
@@ -386,7 +386,7 @@
     "why": "באנגלית: באותו משולש רואים למה הסינוס של זווית שווה לקוסינוס של הזווית המשלימה ל־90."
   },
   {
-    "youtubeId": "oncl1H4uXHM",
+    "url": "https://www.youtube.com/watch?v=oncl1H4uXHM",
     "title": "קורס טריגונומטריה במישור-שיעור 1-הסינוס,הקוסינוס והטנגנס",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -401,7 +401,7 @@
     "why": "היכרות עם הגדרות הסינוס, הקוסינוס והטנגנס במשולש ישר-זווית וחישוב צלעות."
   },
   {
-    "youtubeId": "HQxR3DkY5kc",
+    "url": "https://www.youtube.com/watch?v=HQxR3DkY5kc",
     "title": "קורס טריגונומטריה במישור -שיעור 2-הסינוס,הקוסינוס והטנגנס-מציאת זוית",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -416,7 +416,7 @@
     "why": "מציאת זוויות במשולש ישר-זווית בעזרת פונקציות טריגונומטריות ומחשבון."
   },
   {
-    "youtubeId": "OvbkS_7mzYg",
+    "url": "https://www.youtube.com/watch?v=OvbkS_7mzYg",
     "title": "קורס טריגונומטריה במישור-שיעור 3-נכיר כמה זהויות טריגונומטריות",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -431,7 +431,7 @@
     "why": "היכרות עם זהויות טריגונומטריות בסיסיות והקשר בין סינוס, קוסינוס וטנגנס."
   },
   {
-    "youtubeId": "ZNLdYK5A_5I",
+    "url": "https://www.youtube.com/watch?v=ZNLdYK5A_5I",
     "title": "קורס טריגונומטריה במישור-שיעור 6-שטח משולש ע\"פ שתי צלעות והזוית שביניהן.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -446,7 +446,7 @@
     "why": "הוכחה ושימוש בנוסחה לשטח משולש לפי שתי צלעות והזווית שביניהן."
   },
   {
-    "youtubeId": "MUZShgo1dA4",
+    "url": "https://www.youtube.com/watch?v=MUZShgo1dA4",
     "title": "קורס טריגונומטריה במישור-שיעור 7-שטח מרובע על פי אלכסוניו והזוית שביניהם",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -462,7 +462,7 @@
     "why": "חישוב שטח מרובע בעזרת אורכי האלכסונים והזווית שביניהם."
   },
   {
-    "youtubeId": "ttrj5PjXWP8",
+    "url": "https://www.youtube.com/watch?v=ttrj5PjXWP8",
     "title": "✏️תרגול זהויות טריגונומטריות.זהות בסיסית וחשובה.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -477,7 +477,7 @@
     "why": "תרגול פישוט והוכחה של זהות טריגונומטרית בסיסית."
   },
   {
-    "youtubeId": "DwHNFP1hoyw",
+    "url": "https://www.youtube.com/watch?v=DwHNFP1hoyw",
     "title": "תרגול זהויות טריגונומטריות -זהות קצרה עם טנגנס",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -492,7 +492,7 @@
     "why": "הוכחת זהות טריגונומטרית קצרה הכוללת טנגנס."
   },
   {
-    "youtubeId": "OKKaydwLWy8",
+    "url": "https://www.youtube.com/watch?v=OKKaydwLWy8",
     "title": "תרגול שימוש בזהויות טריגונומטריות.צמצום שבר וזהות של סינוס/קוסינוס בריבוע.(זהות פיתגורית).",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -507,7 +507,7 @@
     "why": "צמצום שבר טריגונומטרי בעזרת הזהות הפיתגורית של סינוס וקוסינוס בריבוע."
   },
   {
-    "youtubeId": "PFg720OLa7k",
+    "url": "https://www.youtube.com/watch?v=PFg720OLa7k",
     "title": "✏️הוכחת הזהות: למה sin(90+x) שווה ל-cos(x)? | הסבר טריגונומטרי",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -524,7 +524,7 @@
     "why": "הסבר גאומטרי של הזהות בין סינוס של זווית קהה לקוסינוס הזווית המשלימה ל-90."
   },
   {
-    "youtubeId": "bhaUo6-Z670",
+    "url": "https://www.youtube.com/watch?v=bhaUo6-Z670",
     "title": "זהויות טריגונומטריות כיתה י : sin(90+a)=cos(a)",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -541,7 +541,7 @@
     "why": "המחשה והוכחה לכיתה י של הזהות עבור זווית של 90 מעלות ועוד אלפא."
   },
   {
-    "youtubeId": "GK8GGk8WfTg",
+    "url": "https://www.youtube.com/watch?v=GK8GGk8WfTg",
     "title": "✏️זהויות טריגונומטריות | נסביר למה sin(135-a)=sin(45+a)",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -558,7 +558,7 @@
     "why": "הסבר מדוע לשתי זוויות שסכומן 180 מעלות יש אותו סינוס."
   },
   {
-    "youtubeId": "hNGPaCf1VC8",
+    "url": "https://www.youtube.com/watch?v=hNGPaCf1VC8",
     "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 1",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -573,7 +573,7 @@
     "why": "תרגול ראשון בהוכחת ופישוט זהויות טריגונומטריות במישור."
   },
   {
-    "youtubeId": "et8twdM7nFU",
+    "url": "https://www.youtube.com/watch?v=et8twdM7nFU",
     "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 2",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -588,7 +588,7 @@
     "why": "תרגול שני של זהויות טריגונומטריות ברמת כיתה י."
   },
   {
-    "youtubeId": "SMrQ_cHXZTY",
+    "url": "https://www.youtube.com/watch?v=SMrQ_cHXZTY",
     "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 3",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -603,7 +603,7 @@
     "why": "תרגול שלישי של מעבר בין זהויות טריגונומטריות במישור."
   },
   {
-    "youtubeId": "4SKZtLhoFXU",
+    "url": "https://www.youtube.com/watch?v=4SKZtLhoFXU",
     "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 4",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -618,7 +618,7 @@
     "why": "תרגול רביעי בהוכחת זהויות טריגונומטריות."
   },
   {
-    "youtubeId": "0CESMBkcnK4",
+    "url": "https://www.youtube.com/watch?v=0CESMBkcnK4",
     "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 5",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -633,7 +633,7 @@
     "why": "תרגול חמישי של זהויות טריגונומטריות בסיסיות."
   },
   {
-    "youtubeId": "PNGwNajl-J4",
+    "url": "https://www.youtube.com/watch?v=PNGwNajl-J4",
     "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 6",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -648,7 +648,7 @@
     "why": "תרגול שישי קצר בפישוט זהויות טריגונומטריות."
   },
   {
-    "youtubeId": "2GnJ1Ii98E8",
+    "url": "https://www.youtube.com/watch?v=2GnJ1Ii98E8",
     "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 7",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -663,7 +663,7 @@
     "why": "תרגול שביעי בשימוש בזהויות טריגונומטריות במישור."
   },
   {
-    "youtubeId": "EBXkjICHK9k",
+    "url": "https://www.youtube.com/watch?v=EBXkjICHK9k",
     "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 8",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -678,7 +678,7 @@
     "why": "תרגול שמיני בפתרון זהויות טריגונומטריות."
   },
   {
-    "youtubeId": "WQANUrFdILg",
+    "url": "https://www.youtube.com/watch?v=WQANUrFdILg",
     "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 9",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -693,7 +693,7 @@
     "why": "תרגול תשיעי של זהויות טריגונומטריות במישור."
   },
   {
-    "youtubeId": "DEwyJjtiezY",
+    "url": "https://www.youtube.com/watch?v=DEwyJjtiezY",
     "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 10",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -708,7 +708,7 @@
     "why": "תרגול עשירי של פישוט ביטויים בעזרת זהויות."
   },
   {
-    "youtubeId": "83mtRWX7DuI",
+    "url": "https://www.youtube.com/watch?v=83mtRWX7DuI",
     "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 11",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -723,7 +723,7 @@
     "why": "תרגול אחד-עשר של זהויות טריגונומטריות לכיתה י."
   },
   {
-    "youtubeId": "fTE62X4cnBk",
+    "url": "https://www.youtube.com/watch?v=fTE62X4cnBk",
     "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 12",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -738,7 +738,7 @@
     "why": "תרגול שנים-עשר מסכם בזהויות טריגונומטריות במישור."
   },
   {
-    "youtubeId": "tFKU3bImd-k",
+    "url": "https://www.youtube.com/watch?v=tFKU3bImd-k",
     "title": "✏️תרגול זהויות טריגונומטריות | נפשט ביטוי מתוך בגרות תוך שימוש בזהויות",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -753,7 +753,7 @@
     "why": "פישוט ביטוי טריגונומטרי בעזרת הזהויות הבסיסיות."
   },
   {
-    "youtubeId": "gfXWeidAmL4",
+    "url": "https://www.youtube.com/watch?v=gfXWeidAmL4",
     "title": "הוכחת זהויות טריגונומטריות-תרגיל טוב לשינון זהויות וישומן",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -768,7 +768,7 @@
     "why": "תרגיל אימון להוכחת זהות טריגונומטרית ושינון הקשרים."
   },
   {
-    "youtubeId": "iE8PhgQMBAI",
+    "url": "https://www.youtube.com/watch?v=iE8PhgQMBAI",
     "title": "הוכחת זהויות טריגונומטריות-נתרגל 3 זהויות ונתמקצע.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -783,7 +783,7 @@
     "why": "תרגול שלוש זהויות טריגונומטריות ברצף לחיזוק הטכניקה."
   },
   {
-    "youtubeId": "KH0HBOQsu2s",
+    "url": "https://www.youtube.com/watch?v=KH0HBOQsu2s",
     "title": "הוכחת זהות טריגונומטרית.אימון טוב לטריגונומטריה.1 פלוס טנגנס בריבוע.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -798,7 +798,7 @@
     "why": "הוכחת הזהות של אחד ועוד טנגנס בריבוע בעזרת פיתגורס טריגונומטרי."
   },
   {
-    "youtubeId": "c3SpQ7vsSCU",
+    "url": "https://www.youtube.com/watch?v=c3SpQ7vsSCU",
     "title": "קצרים-טריגונומטריה-תרגול זהויות טריגונומטריות והשימוש בהן בבגרות.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -813,7 +813,7 @@
     "why": "תרגול קצר של הוכחת זהויות טריגונומטריות."
   },
   {
-    "youtubeId": "mmylZtdRUGw",
+    "url": "https://www.youtube.com/watch?v=mmylZtdRUGw",
     "title": "זהויות טריגונומטריות-נשתמש בזהות פשוטה כדי להראות  ש sin(45-X)  שווה ל- cos(45+X)",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -828,7 +828,7 @@
     "why": "שימוש בזהות הזוויות המשלימות ל-90 מעלות לקשר בין סינוס לקוסינוס."
   },
   {
-    "youtubeId": "HHh3hlt0rbE",
+    "url": "https://www.youtube.com/watch?v=HHh3hlt0rbE",
     "title": "הוכחת זהויות טריגונומטריות 5 יחידות.תוך כדי נכיר זהויות חשובות.",
     "channel": "עובד לב ארי",
     "lang": "he",

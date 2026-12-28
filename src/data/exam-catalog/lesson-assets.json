@@ -1,0 +1,1077 @@
+[
+  {
+    "id": "asset-001",
+    "title": "סדרה הנדסית: הסבר ותרגול",
+    "url": "https://www.melumad.co.il/סדרה-הנדסית-סידרה/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 12,
+    "members": 3,
+    "paid": 50
+  },
+  {
+    "id": "asset-002",
+    "title": "סיכום סדרה הנדסית",
+    "url": "https://www.guyai.co.il/math-summaries/g11-5u/g11-5u-geom",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-003",
+    "title": "האיבר הכללי",
+    "url": "https://mickmath.co.il/topic/general-term-of-a-geometric-sequence-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-004",
+    "title": "קורס סדרה הנדסית 5 יחידות (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTAgCmdur8-iUQnl-3yLtwt8",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-005",
+    "title": "סכום סדרה הנדסית",
+    "url": "https://mickmath.co.il/topic/sum-of-a-geometric-sequence-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-006",
+    "title": "סדרה הנדסית אינסופית: תרגול",
+    "url": "https://www.melumad.co.il/סדרה-הנדסית-אינסופית-תרגול/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 3,
+    "members": 2,
+    "paid": 18
+  },
+  {
+    "id": "asset-007",
+    "title": "סיכום סדרה הנדסית אינסופית",
+    "url": "https://www.guyai.co.il/math-summaries/g11-5u/g11-5u-geominf",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-008",
+    "title": "סדרה הנדסית אינסופית",
+    "url": "https://mickmath.co.il/topic/infinite-geometric-sequence-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-009",
+    "title": "סדרה הנדסית אינסופית — תרגול (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTDfyqAbNqzaHzB1ZHYpqZ43",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-010",
+    "title": "סיכום סדרות וכלל נסיגה",
+    "url": "https://www.guyai.co.il/math-summaries/g11-5u/g11-5u-seqintro",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-011",
+    "title": "סדרות 5 יחידות (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTBvId1E7OJe9uVo_GRyY0d9",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-012",
+    "title": "פעולות במרוכבים: שיעור בווידאו",
+    "url": "https://www.melumad.co.il/מספרים-מרוכבים-מספר-מרוכב/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 9,
+    "members": 3,
+    "paid": 29
+  },
+  {
+    "id": "asset-013",
+    "title": "פעולות במרוכבים: תרגול",
+    "url": "https://www.melumad.co.il/מספרים-מרוכבים-תרגילים-פעולות/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 3,
+    "members": 3,
+    "paid": 31
+  },
+  {
+    "id": "asset-014",
+    "title": "סיכום ההצגה האלגברית",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-cxalg",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-015",
+    "title": "הגדרות ופעולות",
+    "url": "https://mickmath.co.il/topic/complex-numbers-definitions-and-arithmetic-operations-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-016",
+    "title": "מספרים מרוכבים — שיעורים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTBZQiSMYYYaJ7VKgeKaUEUn",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-017",
+    "title": "מישור גאוס: שיעור בווידאו",
+    "url": "https://www.melumad.co.il/מספרים-מרוכבים-מישור-גאוס/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 4,
+    "members": 0,
+    "paid": 74
+  },
+  {
+    "id": "asset-018",
+    "title": "מישור גאוס: תרגול",
+    "url": "https://www.melumad.co.il/מספרים-מרוכבים-מישור-גאוס-תרגילים/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 5,
+    "members": 0,
+    "paid": 150
+  },
+  {
+    "id": "asset-019",
+    "title": "סיכום מישור גאוס",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-cxplane",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-020",
+    "title": "מישור גאוס",
+    "url": "https://mickmath.co.il/topic/gaussian-plane-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-021",
+    "title": "סיכום ההצגה הקוטבית",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-cxpolar",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-022",
+    "title": "כפל וחילוק בהצגה קוטבית",
+    "url": "https://mickmath.co.il/topic/multiplication-and-division-in-polar-form-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-023",
+    "title": "חזקות לפי דה־מואבר",
+    "url": "https://mickmath.co.il/topic/de-moivre-power-formula-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-024",
+    "title": "סיכום שורשים",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-cxroots",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-025",
+    "title": "הוצאת שורשים",
+    "url": "https://mickmath.co.il/topic/de-moivre-root-extraction-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-026",
+    "title": "מצולע חסום במעגל היחידה",
+    "url": "https://mickmath.co.il/topic/polygon-inscribed-in-the-unit-circle-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-027",
+    "title": "משוואות במרוכבים: שיעור בווידאו",
+    "url": "https://www.melumad.co.il/מספרים-מרוכבים-הסבר-משוואות/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 2,
+    "members": 1,
+    "paid": 15
+  },
+  {
+    "id": "asset-028",
+    "title": "משוואות במרוכבים: תרגול",
+    "url": "https://www.melumad.co.il/מספרים-מרוכבים-משוואות-תרגילים/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 3,
+    "members": 6,
+    "paid": 38
+  },
+  {
+    "id": "asset-029",
+    "title": "משוואות ריבועיות",
+    "url": "https://mickmath.co.il/topic/quadratic-equations-in-complex-numbers-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-030",
+    "title": "מקומות גאומטריים",
+    "url": "https://mickmath.co.il/topic/geometric-loci-in-complex-numbers-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-031",
+    "title": "מרוכבים וסדרות: שיעור",
+    "url": "https://www.melumad.co.il/מספרים-מרוכבים-הסבר-סדרות/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 1,
+    "members": 0,
+    "paid": 3
+  },
+  {
+    "id": "asset-032",
+    "title": "מרוכבים וסדרות: תרגול מבגרויות",
+    "url": "https://www.melumad.co.il/מספר-מרוכב/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 3,
+    "members": 1,
+    "paid": 12
+  },
+  {
+    "id": "asset-033",
+    "title": "סדרה הנדסית במרוכבים",
+    "url": "https://mickmath.co.il/topic/geometric-sequence-in-complex-numbers-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-034",
+    "title": "מציאת וקטור",
+    "url": "https://www.melumad.co.il/מציאת-וקטור-גיאומטרי/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 6,
+    "members": 0,
+    "paid": 29
+  },
+  {
+    "id": "asset-035",
+    "title": "יחסים, פרמטרים והוכחות",
+    "url": "https://www.melumad.co.il/וקטור-גיאומטרי-יחסים/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 8,
+    "members": 0,
+    "paid": 34
+  },
+  {
+    "id": "asset-036",
+    "title": "מסקנות מגופים",
+    "url": "https://www.melumad.co.il/מסקנות-מגופים-במרחב/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 7,
+    "members": 0,
+    "paid": 24
+  },
+  {
+    "id": "asset-037",
+    "title": "סיכום פעולות בווקטורים",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-vecbasic",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-038",
+    "title": "קורס הווקטור הגאומטרי 5 יחידות (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTAEQX2-Zzi_gpelzPMydmsR",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-039",
+    "title": "זוויות, אורכים ומכפלות",
+    "url": "https://www.melumad.co.il/תרגול-וקטור-גיאומטרי/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 16,
+    "members": 3,
+    "paid": 41
+  },
+  {
+    "id": "asset-040",
+    "title": "פעולות בווקטור אלגברי",
+    "url": "https://www.melumad.co.il/וקטור-אלגברי/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 4,
+    "members": 2,
+    "paid": 40
+  },
+  {
+    "id": "asset-041",
+    "title": "סיכום מכפלה סקלרית",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-dot",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-042",
+    "title": "מכפלה סקלרית",
+    "url": "https://mickmath.co.il/topic/dot-product-in-geometric-vectors-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-043",
+    "title": "הצגות של ישר ומישור: שיעור בווידאו",
+    "url": "https://www.melumad.co.il/שיעור-וקטור-אלגברי-הצגות/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 5,
+    "members": 4,
+    "paid": 40
+  },
+  {
+    "id": "asset-044",
+    "title": "הצגות של ישר ומישור: תרגול",
+    "url": "https://www.melumad.co.il/וקטור-תרגול-הצגות/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 4,
+    "members": 0,
+    "paid": 31
+  },
+  {
+    "id": "asset-045",
+    "title": "סיכום ישרים במרחב",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-lines3d",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-046",
+    "title": "סיכום מישורים",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-planes",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-047",
+    "title": "קורס הווקטור האלגברי 5 יחידות (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTA7Vd8UxfE2kDifu_u-syhn",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-048",
+    "title": "מצבים הדדיים: שיעור בווידאו",
+    "url": "https://www.melumad.co.il/וקטור-אלגברי-מצבים-הדדיים/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 10,
+    "members": 0,
+    "paid": 42
+  },
+  {
+    "id": "asset-049",
+    "title": "מצבים הדדיים: תרגול",
+    "url": "https://www.melumad.co.il/וקטור-תרגול-מצבים-הדדיים/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 10,
+    "members": 0,
+    "paid": 69
+  },
+  {
+    "id": "asset-050",
+    "title": "זוויות",
+    "url": "https://www.melumad.co.il/וקטור-זוויות-תרגול/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 8,
+    "members": 1,
+    "paid": 56
+  },
+  {
+    "id": "asset-051",
+    "title": "זוויות",
+    "url": "https://mickmath.co.il/topic/angles-in-algebraic-vectors-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-052",
+    "title": "מרחקים: שיעור בווידאו",
+    "url": "https://www.melumad.co.il/שיעור-וקטור-מרחקים/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 11,
+    "members": 0,
+    "paid": 58
+  },
+  {
+    "id": "asset-053",
+    "title": "מרחקים: תרגול",
+    "url": "https://www.melumad.co.il/תרגול-וקטור-מרחקים/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 14,
+    "members": 0,
+    "paid": 64
+  },
+  {
+    "id": "asset-054",
+    "title": "נפחים",
+    "url": "https://www.melumad.co.il/תרגול-וקטור-נפחים/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 9,
+    "members": 0,
+    "paid": 42
+  },
+  {
+    "id": "asset-055",
+    "title": "סיכום מרחקים",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-dist3d",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-056",
+    "title": "טריגונומטריה במרחב: שיעור",
+    "url": "https://www.melumad.co.il/טריגונומטריה-במרחב-5-יח/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 9,
+    "members": 2,
+    "paid": 41
+  },
+  {
+    "id": "asset-057",
+    "title": "טריגונומטריה במרחב: תרגול",
+    "url": "https://www.melumad.co.il/טריגונומטריה-במרחב-5/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 14,
+    "members": 4,
+    "paid": 96
+  },
+  {
+    "id": "asset-058",
+    "title": "סיכום זוויות במרחב",
+    "url": "https://www.guyai.co.il/math-summaries/g12-4u/g12-4u-space",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-059",
+    "title": "טריגונומטריה במרחב 5 יחידות — שיעורים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTCIoe-Z7zuCNy8zqwmK3ypz",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-060",
+    "title": "סיכום גופים",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-solids",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-061",
+    "title": "נפח ושטח פנים",
+    "url": "https://mickmath.co.il/topic/volume-lateral-area-and-surface-area-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-062",
+    "title": "משולשים ומרובעים",
+    "url": "https://www.melumad.co.il/גיאומטריה-אנליטית/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 23,
+    "members": 7,
+    "paid": 97
+  },
+  {
+    "id": "asset-063",
+    "title": "המעגל",
+    "url": "https://www.melumad.co.il/גיאומטריה-אנליטית-מעגל/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 13,
+    "members": 3,
+    "paid": 104
+  },
+  {
+    "id": "asset-064",
+    "title": "סיכום המעגל",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-ancircle",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-065",
+    "title": "משיק למעגל",
+    "url": "https://mickmath.co.il/topic/tangent-to-a-circle-in-analytic-geometry-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-066",
+    "title": "קורס גאומטריה אנליטית 5 יחידות — המעגל (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTCUl0lLLeCwf467Wj6aq_wo",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-067",
+    "title": "הפרבולה",
+    "url": "https://www.melumad.co.il/גיאומטריה-אנליטית-פרבולה/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 14,
+    "members": 4,
+    "paid": 59
+  },
+  {
+    "id": "asset-068",
+    "title": "סיכום הפרבולה",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-parabola",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-069",
+    "title": "משיק לפרבולה",
+    "url": "https://mickmath.co.il/topic/tangent-to-a-parabola-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-070",
+    "title": "קורס פרבולה קנונית — שיעורים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTC7xgDhN8GQl3hgFjBvcTrB",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-071",
+    "title": "האליפסה",
+    "url": "https://www.melumad.co.il/גיאומטריה-אנליטית-אליפסה/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 11,
+    "members": 2,
+    "paid": 34
+  },
+  {
+    "id": "asset-072",
+    "title": "סיכום האליפסה",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-ellipse",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-073",
+    "title": "האליפסה",
+    "url": "https://mickmath.co.il/topic/ellipse-in-analytic-geometry-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-074",
+    "title": "קורס אליפסה קנונית — שיעורים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTDTHdIzlwVRXHX3k2V4gX2I",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-075",
+    "title": "ההיפרבולה",
+    "url": "https://www.melumad.co.il/היפרבולה-תרגול/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 6,
+    "members": 0,
+    "paid": 11
+  },
+  {
+    "id": "asset-076",
+    "title": "סיכום ההיפרבולה",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-hyperbola",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-077",
+    "title": "ההיפרבולה",
+    "url": "https://mickmath.co.il/topic/hyperbola-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-078",
+    "title": "תרגול היפרבולה (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTDpSlbSP61JHY1kniLOduxc",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-079",
+    "title": "מקומות גאומטריים",
+    "url": "https://www.melumad.co.il/גיאומטריה-אנליטית-מקומות-גיאומטריים/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 10,
+    "members": 2,
+    "paid": 35
+  },
+  {
+    "id": "asset-080",
+    "title": "סיכום חתכי חרוט ומקומות גאומטריים",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-conics",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-081",
+    "title": "מקומות גאומטריים עם פרבולה",
+    "url": "https://mickmath.co.il/topic/geometric-loci-with-parabola-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-082",
+    "title": "מקומות גאומטריים — שיעורים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTAbH-pZh3JVofUFN1QGo9Kf",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-083",
+    "title": "משוואות מעריכיות: שיעור בווידאו",
+    "url": "https://www.melumad.co.il/משוואות-מעריכיות/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 9,
+    "members": 4,
+    "paid": 32
+  },
+  {
+    "id": "asset-084",
+    "title": "משוואות מעריכיות: תרגול",
+    "url": "https://www.melumad.co.il/משוואה-מעריכית/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 6,
+    "members": 2,
+    "paid": 24
+  },
+  {
+    "id": "asset-085",
+    "title": "סיכום הפונקציה המעריכית",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-expfn",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-086",
+    "title": "קורס חקירת פונקציה מעריכית 5 יחידות (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTCeeH3Q-cgc4SQOuR166jlN",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-087",
+    "title": "משוואות לוגריתמיות: שיעור בווידאו",
+    "url": "https://www.melumad.co.il/לוגריתמים-משוואות/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 14,
+    "members": 6,
+    "paid": 53
+  },
+  {
+    "id": "asset-088",
+    "title": "משוואות לוגריתמיות: תרגול",
+    "url": "https://www.melumad.co.il/לוגריתמים-תרגילים/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 20,
+    "members": 5,
+    "paid": 74
+  },
+  {
+    "id": "asset-089",
+    "title": "סיכום הפונקציה הלוגריתמית",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-logfn",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-090",
+    "title": "קורס חקירת פונקציית ln 5 יחידות (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLXIYdCp0DT-0",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-091",
+    "title": "חקירת פונקציה: שיעור בווידאו",
+    "url": "https://www.melumad.co.il/פונקציה-לוגריתמית-חקירה/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 20,
+    "members": 6,
+    "paid": 80
+  },
+  {
+    "id": "asset-092",
+    "title": "חקירת פונקציה: תרגול מבגרויות",
+    "url": "https://www.melumad.co.il/לוגריתמים-חקירת-פונקציה/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 15,
+    "members": 6,
+    "paid": 88
+  },
+  {
+    "id": "asset-093",
+    "title": "חקירת פונקציות ln — שיעורים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTCOtBqzk2WXsy5tAF6rm6ur",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-094",
+    "title": "שטחים",
+    "url": "https://www.melumad.co.il/שטח-אינטגרל-ln-e/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 14,
+    "members": 5,
+    "paid": 74
+  },
+  {
+    "id": "asset-095",
+    "title": "סיכום אינטגרלים של פונקציות מעריכיות",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-expint",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-096",
+    "title": "סיכום אינטגרלים עם ln",
+    "url": "https://www.guyai.co.il/math-summaries/g12-5u/g12-5u-logint",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-097",
+    "title": "אינטגרל של פונקציה מעריכית — שיעורים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTDMVVRWVRknIzQzQinr121r",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-098",
+    "title": "אינטגרל וגרף הנגזרת",
+    "url": "https://mickmath.co.il/topic/integrals-with-derivative-graphs-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-099",
+    "title": "הקשר בין גרף הפונקציה לגרף הנגזרת",
+    "url": "https://mickmath.co.il/topic/relationship-between-function-and-derivative-graphs-5-units",
+    "source": "המרחב המתמטי",
+    "access": "register"
+  },
+  {
+    "id": "asset-100",
+    "title": "הקשר בין גרף הפונקציה לגרף הנגזרת (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTCchloCDLevfM5vcAdFuLRp",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-101",
+    "title": "בעיות קיצון: שיעור בווידאו",
+    "url": "https://www.melumad.co.il/שיעור-קיצון/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 3,
+    "members": 0,
+    "paid": 14
+  },
+  {
+    "id": "asset-102",
+    "title": "בעיות קיצון עם מעריכית ו־ln",
+    "url": "https://www.melumad.co.il/בעיות-מינימום-מקסימום/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 3,
+    "members": 1,
+    "paid": 9
+  },
+  {
+    "id": "asset-103",
+    "title": "קורס בעיות קיצון 5 יחידות (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTBfHTnVj5RHwAHnSQItELZS",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-104",
+    "title": "גידול ודעיכה: שיעור ותרגול",
+    "url": "https://www.melumad.co.il/בעיות-גידול-דעיכה/",
+    "source": "מלומד",
+    "access": "counts",
+    "free": 6,
+    "members": 2,
+    "paid": 33
+  },
+  {
+    "id": "asset-105",
+    "title": "סיכום גידול ודעיכה",
+    "url": "https://www.guyai.co.il/math-summaries/g12-4u/g12-4u-growth",
+    "source": "GuyAI",
+    "access": "free"
+  },
+  {
+    "id": "asset-106",
+    "title": "בעיות גידול ודעיכה — שיעורים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTAy-2n2BCBRN-bD1Qbkp3gy",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-107",
+    "title": "מיומנות אלגברית (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTALSse-0KxjBRkpB5aeh7dF",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-108",
+    "title": "פירוק טרינום (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLVESdI2-ALs0",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-109",
+    "title": "משוואות ריבועיות (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLMhddvNpdYdM",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-110",
+    "title": "משוואות עם נעלם במכנה (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLIvGVJyuEe-8",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-111",
+    "title": "מערכת משוואות בשני נעלמים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTADf1VhOQDLq98jCWeItm9O",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-112",
+    "title": "מערכת משוואות ממעלה שנייה (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTAyshPuEFaAkWXqBKa7Z7LZ",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-113",
+    "title": "אי־שוויון ריבועי (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTBTssibwq_9_dLh4QLjy0S0",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-114",
+    "title": "אי־שוויונים עם ערך מוחלט (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTDnuklmCr_hmMuRRQTZuzwO",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-115",
+    "title": "צמצום שברים אלגבריים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTAiwqza80WDDPtf9tpJSxpb",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-116",
+    "title": "קדם אנליזה כיתה י׳ (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTA2g23jvL8V0z7urq5BK29Z",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-117",
+    "title": "הזזות כיתה י׳ — קורס (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTCuMnIykzbP6xOjET9J9vid",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-118",
+    "title": "קורס חקירת פולינומים 4 יחידות (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLc3dvOVQjlb4",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-119",
+    "title": "שיעורים — משוואת משיק כיתה י׳ (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTB41PLX8KQndnMJHzlcXXb1",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-120",
+    "title": "חקירת פונקציה כיתה י׳ (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTDd4MT_QSodTg-dphPTXS4W",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-121",
+    "title": "הקשר בין גרף הנגזרת לגרף הפונקציה 4 יחידות (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTBW-dX2YZLaUFm4955wNkFs",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-122",
+    "title": "קורס חקירת פונקציית שורש 4 יחידות (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLI3J17W7gRms",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-123",
+    "title": "משוואות אי־רציונליות — שיעורים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTAYxLwN3aTS9r_rpm0enH4y",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-124",
+    "title": "נגזרת של שורש (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTA_PVK-p250mHsdrIrj6pKC",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-125",
+    "title": "קורס בעיות קיצון 4 יחידות (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTDiStBI_DU1rLbv3yZ9ClU2",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-126",
+    "title": "גאומטריה כיתה י׳ 4 יח״ל (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTCY-nlSe7A0mKERwuIMvXP0",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-127",
+    "title": "חפיפת משולשים — שיעורים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTCiIl44ogab-_UK40rJevck",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-128",
+    "title": "קטע אמצעים במשולש — שיעורים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTCHtrSeUsx4VGP5m7GpdvzB",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-129",
+    "title": "קטע אמצעים בטרפז — שיעורים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLW-4UPSipPoc",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-130",
+    "title": "דמיון משולשים — שיעורים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTA0uT18Vq2saUMDHst0e0BV",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-131",
+    "title": "נקודת מפגש תיכונים — שיעורים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTDh_rkA0aLXCLSUXqppWuFj",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-132",
+    "title": "משפט חוצה זווית — שיעורים (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTBPCt5M4mkAZiGOyl3Uz3HO",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-133",
+    "title": "קורס טריגונומטריה ללא מעגל (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTABJaqegvTaYGEArN-OgA6G",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-134",
+    "title": "קורס גאומטריה אנליטית 4 יחידות (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLIItvQbnlbI8",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-135",
+    "title": "קורס סטטיסטיקה 4 יחידות (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTCS6WS28bBavo8wixiiHfkp",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  },
+  {
+    "id": "asset-136",
+    "title": "קורס הסתברות 4 יחידות (פלייליסט)",
+    "url": "https://www.youtube.com/playlist?list=PLejElsCmvhTBRkN9gXa-LNvvffABIv8Ql",
+    "source": "עובד לב ארי (YouTube)",
+    "access": "free"
+  }
+]

@@ -1,6 +1,6 @@
 /** Rules, clock, grading and storage of the exam simulator. No React here, so it can be tested. */
 import type { ExamPart, ExamQuestion as MockQuestion, MockExam } from '../../data/mock-exams';
-import { EXAM_INFO } from '../../data/exam-info';
+import { EXAM_POLICY } from '../../data/exam-info';
 import { checkAnswer } from '../../lib/answers';
 
 /** What the simulator runs: a mock exam of 572, or a class test. */
@@ -15,12 +15,10 @@ export interface Rules {
 
 export const EXAM_KEY = 'bagrut572:exam';
 export const SCORES_KEY = 'bagrut572:exam-scores';
-export const PICKS = 3;
-const { start, end } = EXAM_INFO.winter.slot;
-/** 2.5 hours, taken from the official schedule. */
-export const DURATION = Date.parse(`2027-01-01T${end}Z`) - Date.parse(`2027-01-01T${start}Z`);
+export const PICKS = EXAM_POLICY.picks;
+export const DURATION = EXAM_POLICY.durationMinutes * 60_000;
 export const RULES: Rules = { key: EXAM_KEY, scoresKey: SCORES_KEY, duration: () => DURATION, picks: () => PICKS };
-export const EXTRA = 1.25;
+export const EXTRA = EXAM_POLICY.extraMultiplier;
 /** Longest gap between two ticks that still counts as exam time (a sleeping computer does not use up the exam). */
 export const MAX_GAP = 90_000;
 
@@ -55,7 +53,7 @@ export function whyNot(questions: ExamQuestion[], picked: number[], q: number, p
   const has = new Set(questions.filter((x) => x.number === q || picked.includes(x.number)).map((x) => x.chapter));
   const missing = [...new Set(questions.map((x) => x.chapter))].filter((c) => !has.has(c));
   if (missing.length <= picks - picked.length - 1) return null;
-  return picks === PICKS
+  return picks === 3
     ? `צריך לפחות שאלה אחת מכל פרק. השאלה השלישית חייבת להיות מפרק ${missing[0]}.`
     : `צריך לפחות שאלה אחת מכל פרק. עדיין אין שאלה מפרק ${missing.join(' ומפרק ')}.`;
 }

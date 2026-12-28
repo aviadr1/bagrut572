@@ -10,8 +10,7 @@ import { BAGRUT_SOLUTIONS } from '../data/bagrut-solutions';
 const entries = await getCollection('lessons');
 const lessonTitle = new Map(entries.map((e) => [e.id, e.data.title]));
 const linkFor = (s: (typeof EXAM_MAP)[number], n: number) => {
-  const folder = s.url.match(/\/sheeloney_bagrut\/\d+\/(\d+)\//)?.[1] ?? '0';
-  return BAGRUT_LINKS.find((b) => b.id === `${s.exam}-${s.year}-${folder}-q${n}`);
+  return BAGRUT_LINKS.find((b) => b.id === s.id + '-q' + n);
 };
 
 const SEASON = { winter: 'חורף', summer: 'קיץ' } as const;

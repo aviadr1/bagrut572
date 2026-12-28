@@ -6,3 +6,10 @@ import { checkResources } from './validate.ts';
  * Ministry file layout: <year>/<sitting folder>/HEB/<code>.pdf. Check every link with: node scripts/verify/resources.mjs
  */
 export const RESOURCES: Resource[] = checkResources(data);
+
+const byId = new Map(RESOURCES.flatMap((r) => r.id ? [[r.id, r] as const] : []));
+export function resourceById(id: string, kind?: Resource['kind']): Resource {
+  const item = byId.get(id);
+  if (!item || (kind && kind !== item.kind)) throw new Error('Unknown ' + (kind ?? 'resource') + ' id: ' + id);
+  return item;
+}

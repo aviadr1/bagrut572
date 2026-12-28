@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
 import type { Exercise } from '../src/data/types';
-import expLog from '../src/data/exercises/exp-log';
-import growth from '../src/data/exercises/growth';
+import { EXERCISES } from '../src/data/exercises';
 import { figureProblems } from '../src/lib/figure';
 import { MOCK_EXAMS } from '../src/data/mock-exams';
 import { FORMULAS } from '../src/data/formulas';
@@ -32,7 +31,7 @@ export function checkExercise(ex: Exercise) {
 }
 
 describe('exp-log and growth exercises', () => {
-  const all = [...expLog, ...growth];
+  const all = EXERCISES.filter(e => ['growth', 'exp-log'].includes(e.topic) && !/-d\d+$/.test(e.id));
   it('have unique ids', () => expect(new Set(all.map((e) => e.id)).size).toBe(all.length));
   it.each(all.map((e) => [e.id, e] as const))('%s', (_, e) => checkExercise(e));
 });

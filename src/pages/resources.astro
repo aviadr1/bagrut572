@@ -2,8 +2,10 @@
 import Base from '../layouts/Base.astro';
 import { renderMath } from '../components/MathText';
 import { TOPICS } from '../data/curriculum';
+import { MOED, archiveAnswer } from '../data/exam-catalog/papers';
 import { RESOURCES } from '../data/resources';
-import { MOCKS } from '../data/mocks';
+import { MOCKS, LINKED_MOCK_IDS } from '../data/mocks';
+import { EXCLUSION_WARNING } from '../data/exam-info';
 import { MELUMAD_SITTINGS } from '../data/melumad';
 import { getCollection } from 'astro:content';
 import type { Resource } from '../data/types';
@@ -12,12 +14,13 @@ const OFFICIAL = 'משרד החינוך';
 const COLUMNS = ['חורף', 'קיץ, מועד א', 'קיץ, מועד ב'];
 type Paper = { label: string; year: string; exam: Resource; solution?: Resource };
 
-// Official papers are titled "בגרות 572: קיץ 2026, מועד ב", with a matching "פתרון 572: ...".
-const isPaper = (r: Resource) => r.source === OFFICIAL && /^(בגרות|פתרון) \d+: /.test(r.title);
+// Joining by ID keeps translated titles and changes of PDF host independent.
+const isPaper = (r: Resource) => /^(paper|answers)-(572|582)-\d{4}-[123689]$/.test(r.id ?? '');
 const papers = RESOURCES.filter((r) => isPaper(r) && r.kind === 'exam').map((exam) => {
-  const [, code, label] = exam.title.match(/^בגרות (\d+): (.+)$/)!;
-  const solution = RESOURCES.find((r) => r.title === `פתרון ${code}: ${label}`);
-  return { code, paper: { label: label.replace(` ${exam.year}`, ''), year: exam.year ?? '', exam, solution } };
+  const key = exam.id!.slice('paper-'.length);
+  const [code, year, folder] = key.split('-');
+  const solution = archiveAnswer(key);
+  return { code, paper: { label: MOED[Number(folder)]!, year: year!, exam, solution } };
 });
 const tables = ['572', '582'].map((code) => {
   const list: Paper[] = papers.filter((p) => p.code === code).map((p) => p.paper);
@@ -30,7 +33,7 @@ const tables = ['572', '582'].map((code) => {
 
 const general = RESOURCES.filter((r) => r.topic === 'exam' && !isPaper(r));
 const official = general.filter((r) => r.source === OFFICIAL);
-const mocks = general.filter((r) => r.kind === 'matkonet' && !MOCKS.some((m) => m.questions.some((q) => q.url.startsWith(`${r.url}#`))));
+const mocks = general.filter((r) => r.kind === 'matkonet' && (!r.id || !LINKED_MOCK_IDS.has(r.id)));
 const sites = general.filter((r) => r.source !== OFFICIAL && r.kind !== 'matkonet');
 
 const KINDS: [Resource['kind'], string][] = [
@@ -44,9 +47,9 @@ const topicName = (id: string) => TOPICS.find((t) => t.id === id)?.title;
 const FIRST = 8;
 const unitTitles = new Map((await getCollection('lessons')).map((l) => [l.id, l.data.title]));
 /** Worked solution of an official paper. The 582 papers since 2023 hold the same questions as 572. */
-const worked = (url: string) => {
-  const [, year, folder, code] = url.match(/(\d{4})\/(\d+)\/HEB\/35(\d+)/) ?? [];
-  return MELUMAD_SITTINGS[`${code}-${year}-${folder}`] ?? MELUMAD_SITTINGS[`572-${year}-${folder}`];
+const worked = (exam: Resource) => {
+  const key = exam.id!.slice('paper-'.length);
+  return MELUMAD_SITTINGS[key] ?? MELUMAD_SITTINGS['572-' + key.slice(4)];
 };
 ---
 <Base course="572" title="שאלונים קודמים" description="כל בחינות הבגרות בשאלונים 572 ו־582 עם הפתרונות הרשמיים, מתכונות, דפי עבודה וסיכומים." crumbs={[]}>
@@ -79,7 +82,7 @@ const worked = (url: string) => {
                     <span class="pair">
                       <a href={p.exam.url} target="_blank" rel="noopener" aria-label={p.exam.title}>שאלון</a>
                       {p.solution && <a class="sol" href={p.solution.url} target="_blank" rel="noopener" aria-label={p.solution.title.replace('פתרון', 'תשובות סופיות')}>תשובות</a>}
-                      {worked(p.exam.url) && <a class="sol" href={worked(p.exam.url)} target="_blank" rel="noopener" aria-label={`פתרון מלא במלומד: ${p.exam.title}`}>פתרון מלא</a>}
+                      {worked(p.exam) && <a class="sol" href={worked(p.exam)} target="_blank" rel="noopener" aria-label={`פתרון מלא במלומד: ${p.exam.title}`}>פתרון מלא</a>}
                     </span>
                   ) : <span class="muted" aria-label="אין">–</span>}</td>
                 ))}
@@ -89,13 +92,13 @@ const worked = (url: string) => {
         </table>
         {t.extra.length > 0 && (
           <p class="extra">מועדים נוספים: {t.extra.map((p, i) => (
-            <span>{p.label.split(', ')[0]} {p.year}, {p.label.split(', ')[1]} (<a href={p.exam.url} target="_blank" rel="noopener">שאלון</a>{p.solution && <>, <a class="sol" href={p.solution.url} target="_blank" rel="noopener">תשובות</a></>}{worked(p.exam.url) && <>, <a class="sol" href={worked(p.exam.url)} target="_blank" rel="noopener">פתרון מלא</a></>}){i < t.extra.length - 1 ? '; ' : '.'}</span>
+            <span>{p.label.split(', ')[0]} {p.year}, {p.label.split(', ')[1]} (<a href={p.exam.url} target="_blank" rel="noopener">שאלון</a>{p.solution && <>, <a class="sol" href={p.solution.url} target="_blank" rel="noopener">תשובות</a></>}{worked(p.exam) && <>, <a class="sol" href={worked(p.exam)} target="_blank" rel="noopener">פתרון מלא</a></>}){i < t.extra.length - 1 ? '; ' : '.'}</span>
           ))}</p>
         )}
       </section>
     ))}
   </div>
-  {tables.length > 0 && <p class="card warn">בבחינות עד 2026 יש גם שאלות על נושאים שירדו במיקוד 2027: גליל, חרוט וכדור, מרוכבים עם סדרה חשבונית ועוד. <a href="/exam/#syllabus">מה ירד</a></p>}
+  {tables.length > 0 && <p class="card warn">{EXCLUSION_WARNING} <a href="/exam/#syllabus">מה ירד</a></p>}
 
   {official.length > 0 && (
     <section class="group" id="official">

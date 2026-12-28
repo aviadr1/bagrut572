@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import LessonView from '../../components/lesson/LessonView.astro';
 import UnitView from '../../components/lesson/UnitView.astro';
 import { EXERCISES } from '../../data/exercises';
+import { videosForPage } from '../../lib/video-order';
 import { VIDEOS } from '../../data/videos';
 import { topicOfLesson } from '../../data/curriculum';
 import { lessonsWithNeighbours } from '../../data/courses';
@@ -26,7 +27,7 @@ const lesson = entries.find((l) => l.id === lessonId) ?? entry;
 const own = EXERCISES.filter((e) => (isUnit ? e.unit === entry.id : e.lesson === entry.id && !e.unit));
 const practice = own.filter((e) => e.use !== 'quiz').sort((a, b) => a.level - b.level);
 const quiz = own.filter((e) => e.use === 'quiz');
-const videos = VIDEOS.filter((v) => (isUnit ? v.units?.includes(entry.id) : v.lessons?.includes(entry.id) && !(units.length && v.units?.length)));
+const videos = videosForPage(VIDEOS, entry.id, isUnit);
 const crumbs = [{ href: `/topics/${topic.id}/`, label: topic.title }, ...(isUnit ? [{ href: `/lessons/${lessonId}/`, label: lesson.data.title }] : [])];
 
 const what = (id: string, which: string) => {

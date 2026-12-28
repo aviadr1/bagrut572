@@ -1,6 +1,6 @@
 [
   {
-    "youtubeId": "yx9o9bt1Mxg",
+    "url": "https://www.youtube.com/watch?v=yx9o9bt1Mxg",
     "title": "מרחק בין שתי נקודות | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -17,7 +17,7 @@
     "why": "מתחילים בקטעים מקבילים לצירים, מגיעים לנוסחת המרחק דרך פיתגורס, ומזהים סוג משולש לפי אורכי צלעותיו."
   },
   {
-    "youtubeId": "Jz808E8rRAM",
+    "url": "https://www.youtube.com/watch?v=Jz808E8rRAM",
     "title": "אמצע קטע ומציאת קצה | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -34,7 +34,7 @@
     "why": "אמצע קטע כממוצע, קצה חסר כקפיצה כפולה, ומשם אל הקודקוד הרביעי של מקבילית."
   },
   {
-    "youtubeId": "_YozGIOcacY",
+    "url": "https://www.youtube.com/watch?v=_YozGIOcacY",
     "title": "פונקציה קווית — קצב שינוי אחיד והשיפוע | מתמטיקה לכיתה ח׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -49,7 +49,7 @@
     "why": "שיפוע כקצב שינוי קבוע: קוראים אותו מטבלה, מגרף ומשתי נקודות."
   },
   {
-    "youtubeId": "eYIfq_P0n4U",
+    "url": "https://www.youtube.com/watch?v=eYIfq_P0n4U",
     "title": "סימן השיפוע, שיפוע אפס וישרים מקבילים | מתמטיקה לכיתה ח׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -66,7 +66,7 @@
     "why": "שיפוע חיובי, שלילי ואפס, ואיך מזהים ישרים מקבילים לפי השיפוע."
   },
   {
-    "youtubeId": "5dOTarV8p-U",
+    "url": "https://www.youtube.com/watch?v=5dOTarV8p-U",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 1 | משוואת ישר ע\"פ שיפוע ונקודה",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -81,7 +81,7 @@
     "why": "שתי דרכים לכתוב משוואת ישר מנקודה ושיפוע: הצבה ב־$y=mx+b$, או נוסחת הישר."
   },
   {
-    "youtubeId": "_h0vsl9Ivfg",
+    "url": "https://www.youtube.com/watch?v=_h0vsl9Ivfg",
     "title": "משוואת ישר משתי נקודות או מנקודה ושיפוע | מתמטיקה לכיתה ח׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -98,7 +98,7 @@
     "why": "משתי נקודות אל השיפוע ואל המשוואה, ואז ישר מקביל דרך נקודה נתונה."
   },
   {
-    "youtubeId": "5RMNIHSCmvM",
+    "url": "https://www.youtube.com/watch?v=5RMNIHSCmvM",
     "title": "משוואת ישר - מפורשת, סתומה ומצבים הדדיים | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -113,7 +113,7 @@
     "why": "עוברים מצורה סתומה לצורה מפורשת, קוראים את השיפוע ואת החיתוכים, ומבחינים בין ישר אנכי לאופקי."
   },
   {
-    "youtubeId": "mC2wv8t2wrY",
+    "url": "https://www.youtube.com/watch?v=mC2wv8t2wrY",
     "title": "פונקציה קוית-חיתוך בין שני ישרים.שאלה מסכמת.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -130,7 +130,7 @@
     "why": "שאלה מסכמת על שני ישרים: התאמה לגרפים, חיתוך עם הצירים, אורכי קטעים ונקודת המפגש של הישרים."
   },
   {
-    "youtubeId": "tYgA9zEnDgw",
+    "url": "https://www.youtube.com/watch?v=tYgA9zEnDgw",
     "title": "ישרים מאונכים - מכפלת השיפועים היא מינוס 1 | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -145,7 +145,7 @@
     "why": "רבע סיבוב של משולש השיפוע מראה למה $m_1m_2=-1$, ואיך כותבים ישר מאונך דרך נקודה."
   },
   {
-    "youtubeId": "fYHNGDYI4E0",
+    "url": "https://www.youtube.com/watch?v=fYHNGDYI4E0",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 10 | תרגול שטח משולש",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -162,7 +162,7 @@
     "why": "מוצאים את משוואת הגובה, את הנקודה שבה הוא פוגש את הצלע ואת אורכו, ומחשבים את שטח המשולש."
   },
   {
-    "youtubeId": "k8WjRC6hu60",
+    "url": "https://www.youtube.com/watch?v=k8WjRC6hu60",
     "title": "מרובעים במערכת צירים | מתמטיקה לכיתה ט׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -177,7 +177,7 @@
     "why": "מוכיחים שמרובע הוא מקבילית בשתי דרכים: אמצעי האלכסונים או שיפועי הצלעות."
   },
   {
-    "youtubeId": "vEMmqReYPbI",
+    "url": "https://www.youtube.com/watch?v=vEMmqReYPbI",
     "title": "מרובע אמצעי הצלעות - הוכחה בחישוב | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -192,7 +192,7 @@
     "why": "מחברים אמצעי צלעות של מרובע ובודקים בחישוב אם התקבלו מקבילית, מלבן או ריבוע."
   },
   {
-    "youtubeId": "RU1v3tnAK64",
+    "url": "https://www.youtube.com/watch?v=RU1v3tnAK64",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 12 | תרגול מקבילית",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -207,7 +207,7 @@
     "why": "מוצאים את מפגש האלכסונים של מקבילית, וממנו את הקודקוד החסר."
   },
   {
-    "youtubeId": "1HaO5btSASo",
+    "url": "https://www.youtube.com/watch?v=1HaO5btSASo",
     "title": "תיכון, גובה ואנך אמצעי במערכת צירים | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -222,7 +222,7 @@
     "why": "תיכון, גובה ואנך אמצעי לאותה צלע: לכל אחד מאיפה באה הנקודה ומאיפה בא השיפוע."
   },
   {
-    "youtubeId": "LRNGGm9Y-hY",
+    "url": "https://www.youtube.com/watch?v=LRNGGm9Y-hY",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 8 | גובה במשולש",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -237,7 +237,7 @@
     "why": "דוגמה קצרה וממוקדת למשוואת גובה במשולש."
   },
   {
-    "youtubeId": "n4kKxtZBQL0",
+    "url": "https://www.youtube.com/watch?v=n4kKxtZBQL0",
     "title": "גיאומטריה אנליטית 4 יחידות-מציאת משוואת ישר ואמצע קטע במשולש",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -252,7 +252,7 @@
     "why": "באותו משולש מוצאים גם את משוואת התיכון וגם את משוואת הגובה."
   },
   {
-    "youtubeId": "zliwk7ntErA",
+    "url": "https://www.youtube.com/watch?v=zliwk7ntErA",
     "title": "כיתה י' 4 יחידות | גיאומטריה אנליטית עם משולש שווה שוקיים (שאלה מסכמת)",
     "channel": "פתרון פשוט",
     "lang": "he",
@@ -267,7 +267,7 @@
     "why": "שאלה מסכמת על משולש שווה שוקיים: מרחק, אמצע קטע, משוואות ישרים וישרים מאונכים."
   },
   {
-    "youtubeId": "nBfD38ofySg",
+    "url": "https://www.youtube.com/watch?v=nBfD38ofySg",
     "title": "שיפוע הישר כטנגנס זווית הנטייה | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -283,7 +283,7 @@
     "why": "השיפוע הוא הטנגנס של זווית הנטייה, גם בישר יורד, ובסוף מוצאים את הזווית החדה בין שני ישרים."
   },
   {
-    "youtubeId": "1il__g0_bcY",
+    "url": "https://www.youtube.com/watch?v=1il__g0_bcY",
     "title": "משוואת ישרים מקבילים",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -298,7 +298,7 @@
     "why": "מוצאים ישר מקביל דרך נקודה נתונה, כשהישר הנתון עוד לא כתוב בצורה $y=mx+b$."
   },
   {
-    "youtubeId": "8jETwK8fkow",
+    "url": "https://www.youtube.com/watch?v=8jETwK8fkow",
     "title": "קווים מאונכים",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -313,7 +313,7 @@
     "why": "בודקים אילו משלושה ישרים מאונכים זה לזה לפי מכפלת השיפועים."
   },
   {
-    "youtubeId": "CbgaLx2hczE",
+    "url": "https://www.youtube.com/watch?v=CbgaLx2hczE",
     "title": "משוואות של קווים מקבילים ומאונכים",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -328,7 +328,7 @@
     "why": "תרגול שבו מחליטים לפי שתי נקודות על כל ישר אם הישרים מקבילים, מאונכים או לא זה ולא זה."
   },
   {
-    "youtubeId": "_MzlWbvfcgk",
+    "url": "https://www.youtube.com/watch?v=_MzlWbvfcgk",
     "title": "משוואת קו",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -343,7 +343,7 @@
     "why": "שתי דוגמאות מלאות משתי נקודות למשוואת ישר, האחת עם שברים; הכתב מעט מטושטש."
   },
   {
-    "youtubeId": "SsnE7j7W418",
+    "url": "https://www.youtube.com/watch?v=SsnE7j7W418",
     "title": "מציאת שיפוע הקו המשורטט בגרף",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -358,7 +358,7 @@
     "why": "קוראים שיפוע מהגרף, ורואים שהתוצאה זהה לכל שתי נקודות שבוחרים על הישר."
   },
   {
-    "youtubeId": "TY_elH8974c",
+    "url": "https://www.youtube.com/watch?v=TY_elH8974c",
     "title": "גיאומטריה אנליטית 5 יחידות-שיפוע של ישר והקשר שלו לטנגנס הזוית של הישר",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -374,7 +374,7 @@
     "why": "מהשיפוע לזווית, גם כשהשיפוע שלילי והמחשבון נותן זווית שלילית, ואז כל הזוויות של משולש שיוצרים שני ישרים וציר $x$."
   },
   {
-    "youtubeId": "2lAFy8HeEqU",
+    "url": "https://www.youtube.com/watch?v=2lAFy8HeEqU",
     "title": "תרגול שאלה משולבת - טריגו/גיאומטריה/ אנליטית - 4 יחידות",
     "channel": "אמיתי סער",
     "lang": "he",
@@ -389,7 +389,7 @@
     "why": "שאלה אחת שבה עוברים משיעורי נקודות לאורכים, ומהם לזוויות בעזרת טנגנס ותכונות המעוין."
   },
   {
-    "youtubeId": "j4Vwzl5dch8",
+    "url": "https://www.youtube.com/watch?v=j4Vwzl5dch8",
     "title": "ד'קארט וקואורדינטות קרטזיות",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -404,7 +404,7 @@
     "why": "מי חשב על מערכת הצירים ולמה: כל נקודה היא זוג מספרים, וכל משוואה הופכת לציור."
   },
   {
-    "youtubeId": "nyZuite17Pc",
+    "url": "https://www.youtube.com/watch?v=nyZuite17Pc",
     "title": "Distance formula | Analytic geometry | Geometry | Khan Academy",
     "channel": "Khan Academy",
     "lang": "en",
@@ -419,7 +419,7 @@
     "why": "באנגלית: שתי דוגמאות על רשת משובצת מראות שנוסחת המרחק היא פשוט משפט פיתגורס."
   },
   {
-    "youtubeId": "Ez_-RwV9WVo",
+    "url": "https://www.youtube.com/watch?v=Ez_-RwV9WVo",
     "title": "Midpoint formula | Analytic geometry | Geometry | Khan Academy",
     "channel": "Khan Academy",
     "lang": "en",
@@ -434,7 +434,7 @@
     "why": "באנגלית: רואים בציור למה כל שיעור של האמצע הוא ממוצע, ורק בסוף כותבים נוסחה."
   },
   {
-    "youtubeId": "9ZYoIliBXYE",
+    "url": "https://www.youtube.com/watch?v=9ZYoIliBXYE",
     "title": "Proof: parallel lines have the same slope | High School Math | Khan Academy",
     "channel": "Khan Academy",
     "lang": "en",
@@ -449,7 +449,7 @@
     "why": "באנגלית: הוכחה בעזרת משולשים דומים שלישרים מקבילים יש אותו שיפוע."
   },
   {
-    "youtubeId": "HyThzLRuqXo",
+    "url": "https://www.youtube.com/watch?v=HyThzLRuqXo",
     "title": "Proof: perpendicular lines have negative reciprocal slope | High School Math | Khan Academy",
     "channel": "Khan Academy",
     "lang": "en",
@@ -464,7 +464,7 @@
     "why": "באנגלית: הוכחה בעזרת דמיון שמסבירה מאיפה בא הכלל שמכפלת השיפועים היא $-1$."
   },
   {
-    "youtubeId": "vsgrWDLEzcQ",
+    "url": "https://www.youtube.com/watch?v=vsgrWDLEzcQ",
     "title": "Classifying a quadrilateral on the coordinate plane | Analytic geometry | Geometry | Khan Academy",
     "channel": "Khan Academy",
     "lang": "en",
@@ -479,7 +479,7 @@
     "why": "באנגלית: לפי שיפועי הצלעות מכריעים איזה מרובע זה, במקום לסמוך על הציור."
   },
   {
-    "youtubeId": "VV97hFluDVs",
+    "url": "https://www.youtube.com/watch?v=VV97hFluDVs",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 2 | משוואת ישר ע\"פ שתי נקודות",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -494,7 +494,7 @@
     "why": "מציאת משוואת ישר העובר דרך שתי נקודות נתונות."
   },
   {
-    "youtubeId": "l7Jys67mvdo",
+    "url": "https://www.youtube.com/watch?v=l7Jys67mvdo",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 3 | ישרים מקבילים",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -509,7 +509,7 @@
     "why": "זיהוי ומציאת משוואות של ישרים מקבילים לפי שיפועים שווים."
   },
   {
-    "youtubeId": "dVn9V2EaPLI",
+    "url": "https://www.youtube.com/watch?v=dVn9V2EaPLI",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 4 | ישרים מאונכים",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -524,7 +524,7 @@
     "why": "התנאי לישרים מאונכים בעזרת מכפלת השיפועים ומציאת ישר מאונך."
   },
   {
-    "youtubeId": "pupeunnyDRU",
+    "url": "https://www.youtube.com/watch?v=pupeunnyDRU",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 5 | ישרים מקבילים לצירים",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -540,7 +540,7 @@
     "why": "כתיבת משוואות של ישרים המקבילים לציר x או לציר y."
   },
   {
-    "youtubeId": "SjARtgpu1yU",
+    "url": "https://www.youtube.com/watch?v=SjARtgpu1yU",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 6 | אמצע קטע",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -555,7 +555,7 @@
     "why": "שימוש בנוסחת אמצע קטע למציאת נקודת אמצע או קודקוד חסר."
   },
   {
-    "youtubeId": "2PduJAW-XFs",
+    "url": "https://www.youtube.com/watch?v=2PduJAW-XFs",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 7 | נוסחת דיסטנס ( מרחק בין שתי נקודות)",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -570,7 +570,7 @@
     "why": "היכרות ותרגול של נוסחת המרחק בין שתי נקודות במישור."
   },
   {
-    "youtubeId": "elQxjhkH4dw",
+    "url": "https://www.youtube.com/watch?v=elQxjhkH4dw",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 9 | תרגול במשולש עם קטע אמצעים",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -585,7 +585,7 @@
     "why": "פתרון בעיה אנליטית במשולש המשלבת קטע אמצעים."
   },
   {
-    "youtubeId": "HVe2OPAGjj8",
+    "url": "https://www.youtube.com/watch?v=HVe2OPAGjj8",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 15 | תרגול שני מלבן",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -600,7 +600,7 @@
     "why": "תרגיל נוסף לפתרון שאלה מלאה על מלבן במערכת צירים."
   },
   {
-    "youtubeId": "KMD4gvZMcV8",
+    "url": "https://www.youtube.com/watch?v=KMD4gvZMcV8",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 14 | תרגול מלבן",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -616,7 +616,7 @@
     "why": "תרגול עבודה עם מלבן במערכת הצירים בעזרת ניצבות ומרחק."
   },
   {
-    "youtubeId": "cPLpZERAQWo",
+    "url": "https://www.youtube.com/watch?v=cPLpZERAQWo",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 13 | תרגול שני מקבילית",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -632,7 +632,7 @@
     "why": "מציאת קודקוד חסר ובדיקת תכונות של מקבילית בגאומטריה אנליטית."
   },
   {
-    "youtubeId": "TcaYvCXLrtM",
+    "url": "https://www.youtube.com/watch?v=TcaYvCXLrtM",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 11 | תרגול משולש שווה שוקיים",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -647,7 +647,7 @@
     "why": "תרגול תכונות משולש שווה-שוקיים במערכת הצירים."
   },
   {
-    "youtubeId": "h43nsb9a9cM",
+    "url": "https://www.youtube.com/watch?v=h43nsb9a9cM",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 16 | תרגול מעויין",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -663,7 +663,7 @@
     "why": "פתרון תרגיל על מעוין במערכת הצירים באמצעות שיפועים ואורכי צלעות."
   },
   {
-    "youtubeId": "Ds_5f6DYOCg",
+    "url": "https://www.youtube.com/watch?v=Ds_5f6DYOCg",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 17 | תרגול שני המעויין",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -678,7 +678,7 @@
     "why": "תרגיל המשך בפתרון שאלות מעוין בגאומטריה אנליטית."
   },
   {
-    "youtubeId": "75PewgfMjpk",
+    "url": "https://www.youtube.com/watch?v=75PewgfMjpk",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 20 | דלתון",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -694,7 +694,7 @@
     "why": "יישום תכונות הדלתון במערכת הצירים באמצעות אנכיות ואמצע קטע."
   },
   {
-    "youtubeId": "sVmfRcNjKfw",
+    "url": "https://www.youtube.com/watch?v=sVmfRcNjKfw",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 19 | טרפז",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -710,7 +710,7 @@
     "why": "עבודה עם טרפז במערכת הצירים ובדיקת הקבלת בסיסים."
   },
   {
-    "youtubeId": "7Qz_fyiObHE",
+    "url": "https://www.youtube.com/watch?v=7Qz_fyiObHE",
     "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 18 | ריבוע",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -726,7 +726,7 @@
     "why": "בדיקה ופתרון תכונות של ריבוע במערכת הצירים."
   },
   {
-    "youtubeId": "VAw7TM-a37A",
+    "url": "https://www.youtube.com/watch?v=VAw7TM-a37A",
     "title": "בגרות 382 קיץ 2020 שאלה 2-גיאומטריה אנליטית טרפז ישר זוית",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -741,7 +741,7 @@
     "why": "פתרון שאלת בגרות על טרפז ישר-זווית במערכת הצירים."
   },
   {
-    "youtubeId": "WzI2vK561sU",
+    "url": "https://www.youtube.com/watch?v=WzI2vK561sU",
     "title": "מבחן מיון ומעבר ל-5 יחידות לעולים לכיתה יא-שאלה 1-גיאומטריה אנליטית",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -756,7 +756,7 @@
     "why": "פתרון שאלת גאומטריה אנליטית ברמת מעבר מכיתה י לכיתה יא."
   },
   {
-    "youtubeId": "PLs0DcU8IsI",
+    "url": "https://www.youtube.com/watch?v=PLs0DcU8IsI",
     "title": "גיאומטריה אנליטית-מציאת משוואת ישר במקבילית",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -773,7 +773,7 @@
     "why": "מציאת משוואת ישר של צלע במקבילית מתוך תכונות ההקבלה."
   },
   {
-    "youtubeId": "5rnAwBV6wIY",
+    "url": "https://www.youtube.com/watch?v=5rnAwBV6wIY",
     "title": "בגרות 481 קיץ 2018 מועד א שאלה 2 -גיאומטריה אנליטית בלי מעגל",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -788,7 +788,7 @@
     "why": "פתרון שאלת בגרות בגאומטריה אנליטית על מצולעים וישרים ללא מעגל."
   },
   {
-    "youtubeId": "UGVSWYJOejk",
+    "url": "https://www.youtube.com/watch?v=UGVSWYJOejk",
     "title": "גיאומטריה אנליטית 4 יחידות-שאלת מתכונת-מלבן",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -803,7 +803,7 @@
     "why": "פתרון שאלת מתכונת על מלבן במערכת הצירים."
   },
   {
-    "youtubeId": "ebWs54XE4YI",
+    "url": "https://www.youtube.com/watch?v=ebWs54XE4YI",
     "title": "בגרות 481 חורף 2018 שאלה 2-גיאומטריה אנליטית ללא מעגל",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -818,7 +818,7 @@
     "why": "פתרון שאלת בגרות בגאומטריה אנליטית ללא מעגל."
   },
   {
-    "youtubeId": "RWus8ebjdgY",
+    "url": "https://www.youtube.com/watch?v=RWus8ebjdgY",
     "title": "פתרון בגרות 481 קיץ 2014 מועד א שאלה 2-גיאומטריה אנליטית ללא מעגל",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -833,7 +833,7 @@
     "why": "פתרון שאלה משולבת על ישרים וצורות במערכת הצירים ללא מעגל."
   },
   {
-    "youtubeId": "UlEiyobBxJw",
+    "url": "https://www.youtube.com/watch?v=UlEiyobBxJw",
     "title": "גיאומטריה אנליטית כיתה י .4-5 יחידות.מלבן,משוואת ישר ,ישרים מאונכים,דיסטנס ונוסחת אמצע קטע.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -850,7 +850,7 @@
     "why": "תרגול משולב לכיתה י על מלבן בעזרת משוואת ישר, אנכיות, מרחק ואמצע קטע."
   },
   {
-    "youtubeId": "FloHRAC8m_M",
+    "url": "https://www.youtube.com/watch?v=FloHRAC8m_M",
     "title": "פתרון בגרות 481 קיץ 2012 שאלה 2-גיאומטריה אנליטית ללא מעגל.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -865,7 +865,7 @@
     "why": "פתרון שאלת בגרות בישרים וצורות במערכת הצירים ללא מעגל."
   },
   {
-    "youtubeId": "329OlCQKZOs",
+    "url": "https://www.youtube.com/watch?v=329OlCQKZOs",
     "title": "פתרון בגרות 481 קיץ 2023 מועד ב שאלה 2-גיאומטריה אנליטית ללא מעגל.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -880,7 +880,7 @@
     "why": "פתרון שאלת בגרות מלאה בגאומטריה אנליטית ללא מעגל."
   },
   {
-    "youtubeId": "jTlZM4VQEO0",
+    "url": "https://www.youtube.com/watch?v=jTlZM4VQEO0",
     "title": "גיאומטריה אנליטית 4 יחידות-ישרים מאונכים ונוסחת דיסטנס(מרחק בין שתי נקודות).",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -897,7 +897,7 @@
     "why": "תרגול שימוש בישרים מאונכים ובנוסחת המרחק בין שתי נקודות."
   },
   {
-    "youtubeId": "Vr6saToItEY",
+    "url": "https://www.youtube.com/watch?v=Vr6saToItEY",
     "title": "גיאומטריה אנליטית 4 יחידות-טרפז ללא מעגל-שאלת מתכונת",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -912,7 +912,7 @@
     "why": "פתרון שאלת מתכונת על טרפז במערכת הצירים ללא מעגל."
   },
   {
-    "youtubeId": "aby_llK0g0Y",
+    "url": "https://www.youtube.com/watch?v=aby_llK0g0Y",
     "title": "✏️גיאומטריה אנליטית 4 יחידות|שאלון 471|אמצע קטע,ישרים מקבילים ועוד.",
     "channel": "עובד לב ארי",
     "lang": "he",

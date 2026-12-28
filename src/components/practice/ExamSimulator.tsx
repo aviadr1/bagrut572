@@ -3,7 +3,7 @@ import { EXAM_INFO } from '../../data/exam-info';
 import { MOCK_EXAMS } from '../../data/mock-exams';
 import { useCourse } from '../../lib/use-course';
 import ExamRunner, { type Kind, type Links } from './ExamRunner';
-import { RULES, clock, limit, loadScores } from './examState';
+import { RULES, EXTRA, clock, limit, loadScores } from './examState';
 
 /** The mock exams are those of course 572. In another course nothing runs, so the clock of an open exam stops too. */
 export default function ExamSimulator({ links }: { links: Links }) { return useCourse().id === '572' ? <ExamRunner kind={KIND} links={links} /> : null; }
@@ -17,7 +17,7 @@ function Picker({ start, view, print }: Parameters<Kind['Picker']>[0]) {
   const list = all ? MOCK_EXAMS : MOCK_EXAMS.slice(0, FIRST);
   return (
     <section aria-label="בחירת מתכונת">
-      <label className="exam-extra"><input type="checkbox" checked={extra} onChange={(e) => setExtra(e.target.checked)} /> תוספת זמן של 25% ({clock(limit({ extra: true })).slice(0, 4)} שעות במקום {clock(limit({ extra: false })).slice(0, 4)})</label>
+      <label className="exam-extra"><input type="checkbox" checked={extra} onChange={(e) => setExtra(e.target.checked)} /> תוספת זמן של {Math.round((EXTRA - 1) * 100)}% ({clock(limit({ extra: true })).slice(0, 4)} שעות במקום {clock(limit({ extra: false })).slice(0, 4)})</label>
       <ul className="exam-list">
         {list.map((e) => (
           <li key={e.id}>

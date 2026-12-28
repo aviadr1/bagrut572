@@ -1,6 +1,6 @@
 [
   {
-    "youtubeId": "UnB3oRks6PI",
+    "url": "https://www.youtube.com/watch?v=UnB3oRks6PI",
     "title": "כיתה ט | בואו ללמוד פירוק לגורמים בעזרת גורם משותף ב-4 דקות!",
     "channel": "פתרון פשוט",
     "lang": "he",
@@ -15,7 +15,7 @@
     "why": "מוציאים גורם משותף מביטויים קצרים, בהתחלה מספר ואחר כך גם $x$."
   },
   {
-    "youtubeId": "1rnkY-fOyWw",
+    "url": "https://www.youtube.com/watch?v=1rnkY-fOyWw",
     "title": "ריבוע של סכום וריבוע של הפרש | מתמטיקה לכיתה ט׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -30,7 +30,7 @@
     "why": "ציור של ריבוע מחולק מראה מאיפה מגיע $2ab$, ואחריו תרגילים קצרים בשני הכיוונים."
   },
   {
-    "youtubeId": "18udQdnpV18",
+    "url": "https://www.youtube.com/watch?v=18udQdnpV18",
     "title": "הפרש ריבועים — (a−b)(a+b)=a²−b² | מתמטיקה לכיתה ט׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -45,7 +45,7 @@
     "why": "מפתחים ומפרקים הפרש ריבועים, ומשתמשים בו גם לחישוב מהיר של מספרים."
   },
   {
-    "youtubeId": "JK6CC2AbC6k",
+    "url": "https://www.youtube.com/watch?v=JK6CC2AbC6k",
     "title": "כיתה ט | הבינו פירוק לגורמים בעזרת טרינום ב-6 דקות!",
     "channel": "פתרון פשוט",
     "lang": "he",
@@ -60,7 +60,7 @@
     "why": "ארבעה טרינומים שמתחילים ב־$x^2$, ובכל אחד מחפשים שני מספרים לפי הסכום והמכפלה."
   },
   {
-    "youtubeId": "f1ypXqNA9P8",
+    "url": "https://www.youtube.com/watch?v=f1ypXqNA9P8",
     "title": "פירוק טרינום ארוך-פירוק הטרינום עם a שונה מ 1-פירוק טרינום כיתה ט",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -75,7 +75,7 @@
     "why": "מפרקים טרינום שבו המקדם של $x^2$ אינו 1, בעזרת פיצול האיבר האמצעי."
   },
   {
-    "youtubeId": "sE-aO7aqp70",
+    "url": "https://www.youtube.com/watch?v=sE-aO7aqp70",
     "title": "פירוק לגורמים — גורם משותף, קבוצות ונוסחאות כפל | מתמטיקה לכיתה ט׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -90,7 +90,7 @@
     "why": "בודקים את דרכי הפירוק לפי סדר קבוע, ורואים גם ביטוי שאי אפשר לפרק."
   },
   {
-    "youtubeId": "hjMKsCUR1FY",
+    "url": "https://www.youtube.com/watch?v=hjMKsCUR1FY",
     "title": "✏️- פירוק לגורמים - גורם משותף, נוסחאות כפל מקוצר וטרינום",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -105,7 +105,7 @@
     "why": "שמונה תרגילים ברצף, ובכל אחד מחליטים קודם באיזו דרך פירוק להשתמש."
   },
   {
-    "youtubeId": "wRUibETKXfw",
+    "url": "https://www.youtube.com/watch?v=wRUibETKXfw",
     "title": "מעריך אפס ומעריך שלילי | מתמטיקה לכיתה ט׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -120,7 +120,7 @@
     "why": "למה $a^0=1$ ומה עושה מינוס במעריך, עם תרגול קצר אחרי כל חוק."
   },
   {
-    "youtubeId": "c1TyO6wqwmY",
+    "url": "https://www.youtube.com/watch?v=c1TyO6wqwmY",
     "title": "חוקי חזקות - המדריך המלא | לימוד נעים",
     "channel": "לימוד נעים",
     "lang": "he",
@@ -135,7 +135,7 @@
     "why": "סיכום של חוקי החזקות על לוח אחד, טוב לחזרה לפני תרגול."
   },
   {
-    "youtubeId": "u43C13_mZ3I",
+    "url": "https://www.youtube.com/watch?v=u43C13_mZ3I",
     "title": "למה שווה השורש הריבועי של מכפלת איברים ?",
     "channel": "שיעורטונים מתמטיים",
     "lang": "he",
@@ -150,7 +150,7 @@
     "why": "מסבירים למה $\\sqrt a\\cdot\\sqrt b=\\sqrt{ab}$, ולא רק איך משתמשים בזה."
   },
   {
-    "youtubeId": "woaQrUoh94k",
+    "url": "https://www.youtube.com/watch?v=woaQrUoh94k",
     "title": "חוקי השורשים | מתמטיקה לכיתה ט׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -166,7 +166,7 @@
     "why": "מכפלה ומנה של שורשים, הוצאת מספר מהשורש, והטעות של פירוק שורש של סכום."
   },
   {
-    "youtubeId": "pp715gFU0pI",
+    "url": "https://www.youtube.com/watch?v=pp715gFU0pI",
     "title": "אלגברה - שורשים - כיתה ט - הכנסת גורם לתוך שורש",
     "channel": "מתמטיקס",
     "lang": "he",
@@ -181,7 +181,7 @@
     "why": "הכיוון ההפוך: מכניסים מספר שעומד לפני השורש אל תוך השורש."
   },
   {
-    "youtubeId": "ZTd06-GOdWU",
+    "url": "https://www.youtube.com/watch?v=ZTd06-GOdWU",
     "title": "Pythagorean Example - Radical Answer",
     "channel": "Arthur Morris",
     "lang": "en",
@@ -196,7 +196,7 @@
     "why": "באנגלית: מוצאים צלע במשולש ישר זווית עם פיתגורס, ומשאירים תשובה מדויקת עם שורש מפושט."
   },
   {
-    "youtubeId": "hOTTA_LgciQ",
+    "url": "https://www.youtube.com/watch?v=hOTTA_LgciQ",
     "title": "אלגברה בסיסית: משוואות עם נעלם אחד הכוללות סוגריים ושברים (לכל השאלונים)",
     "channel": " NEXT LEVEL - Oriel Tsarfati",
     "lang": "he",
@@ -211,7 +211,7 @@
     "why": "משוואות עם סוגריים ועם מספרים במכנה, צעד אחר צעד; שימו לב שהנעלם נקרא לפעמים $a$, $b$ או $c$."
   },
   {
-    "youtubeId": "re_nLILZoqg",
+    "url": "https://www.youtube.com/watch?v=re_nLILZoqg",
     "title": "משוואה בלי פתרון או עם אינסוף פתרונות | מתמטיקה לכיתה ח׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -226,7 +226,7 @@
     "why": "מה המשמעות כשהנעלם נעלם: שוויון נכון תמיד או סתירה, כולל שאלה עם פרמטר."
   },
   {
-    "youtubeId": "UQAR8zSLLA8",
+    "url": "https://www.youtube.com/watch?v=UQAR8zSLLA8",
     "title": "כיתה ט' | פתרון משוואות ריבועיות בעזרת פירוק לגורמים",
     "channel": "פתרון פשוט",
     "lang": "he",
@@ -241,7 +241,7 @@
     "why": "פותרים משוואות ריבועיות בפירוק לגורמים, ומשווים כל גורם לאפס."
   },
   {
-    "youtubeId": "xrOHey6E3wo",
+    "url": "https://www.youtube.com/watch?v=xrOHey6E3wo",
     "title": "פירוק לגורמים הוצאת גורם משותף פשוט פתרון משוואות | כיתה ט' | טכניקות אלגבריות",
     "channel": "Adam - Math",
     "lang": "he",
@@ -256,7 +256,7 @@
     "why": "דוגמה קצרה למשוואה בלי מספר חופשי: מוציאים $x$ ולא מחלקים בו."
   },
   {
-    "youtubeId": "1Xvb2WxmrzI",
+    "url": "https://www.youtube.com/watch?v=1Xvb2WxmrzI",
     "title": "כיתה ט' | בואו ללמוד משוואות ריבועיות - נוסחת השורשים",
     "channel": "פתרון פשוט",
     "lang": "he",
@@ -271,7 +271,7 @@
     "why": "מציבים בנוסחת השורשים לאט ומסודר, ומראים איך מזהים את $a$, $b$ ו־$c$."
   },
   {
-    "youtubeId": "Vbf-eXaKNuo",
+    "url": "https://www.youtube.com/watch?v=Vbf-eXaKNuo",
     "title": "נוסחת השורשים והדיסקרימיננטה | מתמטיקה לכיתה ט׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -287,7 +287,7 @@
     "why": "מאיפה מגיעה נוסחת השורשים, ואיך הביטוי שבתוך השורש קובע כמה פתרונות יש."
   },
   {
-    "youtubeId": "EZMPxFjKu0I",
+    "url": "https://www.youtube.com/watch?v=EZMPxFjKu0I",
     "title": "דיסקרימיננטה (Δ) – כמה פתרונות יש למשוואה ריבועית? הסבר מלא",
     "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
     "lang": "he",
@@ -302,7 +302,7 @@
     "why": "מחברים בין מספר הפתרונות לבין מספר המפגשים של הפרבולה עם ציר $x$; הביטוי $b^2-4ac$ מסומן כאן באות $\\Delta$."
   },
   {
-    "youtubeId": "kuQezMo5WkE",
+    "url": "https://www.youtube.com/watch?v=kuQezMo5WkE",
     "title": "משוואה דו-ריבועית ושיטת ההצבה | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -317,7 +317,7 @@
     "why": "מציבים $t$ במקום $x^2$, חוזרים ל־$x$, ופוסלים ערך שלילי של $t$."
   },
   {
-    "youtubeId": "3Qc2gdQfCMU",
+    "url": "https://www.youtube.com/watch?v=3Qc2gdQfCMU",
     "title": "פתרון משוואה דו ריבועית -דוגמא 1",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -332,7 +332,7 @@
     "why": "משוואה אחת עם $x^4$ נפתרת עד הסוף על הלוח."
   },
   {
-    "youtubeId": "ZOCnINgu9WY",
+    "url": "https://www.youtube.com/watch?v=ZOCnINgu9WY",
     "title": "בעיות מילוליות עם משוואה ריבועית | מתמטיקה לכיתה ט׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -349,7 +349,7 @@
     "why": "סיפורים שהופכים למשוואה ריבועית, ובסוף מתנה שמתחלקת בין חברים ונותנת משוואה עם שברים."
   },
   {
-    "youtubeId": "MDc2j4WhEkg",
+    "url": "https://www.youtube.com/watch?v=MDc2j4WhEkg",
     "title": "בעיה מילולית עם משוואה ריבועית - שביל סביב גינה מלבנית | כיתה ט",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -364,7 +364,7 @@
     "why": "שביל סביב גינה: בונים משוואה לשטח ופוסלים פתרון שלילי."
   },
   {
-    "youtubeId": "rE6sIVsvWyA",
+    "url": "https://www.youtube.com/watch?v=rE6sIVsvWyA",
     "title": "פתרון מערכת משוואות בשני נעלמים-שיטת ההצבה",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -379,7 +379,7 @@
     "why": "שתי דקות על שיטת ההצבה במערכת של שתי משוואות."
   },
   {
-    "youtubeId": "22J2y6-nLsI",
+    "url": "https://www.youtube.com/watch?v=22J2y6-nLsI",
     "title": "שתי משוואות בשני נעלמים - איזו שיטה עדיפה",
     "channel": "הטכניון מלמדים - TECHNION TEACHES",
     "lang": "he",
@@ -394,7 +394,7 @@
     "why": "מתי נוח להציב ומתי נוח להשוות מקדמים."
   },
   {
-    "youtubeId": "yJe4nylJndI",
+    "url": "https://www.youtube.com/watch?v=yJe4nylJndI",
     "title": "מתמטיקה לכיתה ח׳ - מערכת משוואות - השוואת מקדמים",
     "channel": "Ask Dani - Math",
     "lang": "he",
@@ -409,7 +409,7 @@
     "why": "השוואת מקדמים, כולל מערכת בלי פתרון ומערכת עם אינסוף פתרונות."
   },
   {
-    "youtubeId": "TKGJPmegfBU",
+    "url": "https://www.youtube.com/watch?v=TKGJPmegfBU",
     "title": "פתרון מערכת משוואות ממעלה שניה-כיתה ט-דוגמה 1",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -424,7 +424,7 @@
     "why": "מבודדים את $y$ בישר, מציבים במשוואה השנייה, ומוצאים לכל $x$ את ה־$y$ שלו."
   },
   {
-    "youtubeId": "zftxBSiO7JA",
+    "url": "https://www.youtube.com/watch?v=zftxBSiO7JA",
     "title": "פרבולה וישר — נקודות חיתוך ומשיק | מתמטיקה לכיתה ט׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -440,7 +440,7 @@
     "why": "אותה פרבולה עם ישרים שונים: חותך, משיק או לא נפגש, ומה רואים במשוואה."
   },
   {
-    "youtubeId": "5kawJk12J1s",
+    "url": "https://www.youtube.com/watch?v=5kawJk12J1s",
     "title": "הקשר בין הדיסקרימיננטה לנקודות החיתוך בין פרבולה וישר | פתרון משוואות ריבועיות | כיתה ט | שיעורטון",
     "channel": "שיעורטונים מתמטיים",
     "lang": "he",
@@ -455,7 +455,7 @@
     "why": "מזיזים ישר לאורך פרבולה ורואים איך מספר המפגשים מתאים לדיסקרימיננטה, שמסומנת כאן $\\Delta$."
   },
   {
-    "youtubeId": "r4rWVX7MSpg",
+    "url": "https://www.youtube.com/watch?v=r4rWVX7MSpg",
     "title": "פתרון מערכת משוואות ממעלה שניה-דוגמא כשכול העלמים בריבוע",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -470,7 +470,7 @@
     "why": "מערכת עם $x^2$ ו־$y^2$ בשתי המשוואות: מחסרים ונשארים עם נעלם אחד."
   },
   {
-    "youtubeId": "x5KJZLk6uSc",
+    "url": "https://www.youtube.com/watch?v=x5KJZLk6uSc",
     "title": "מערכות משוואות לא ליניאריות ושאלות מילוליות | מתמטיקה לכיתה ט׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -485,7 +485,7 @@
     "why": "מוצאים צלעות של מלבן לפי היקף ושטח, ורואים גם מלבן שלא קיים."
   },
   {
-    "youtubeId": "sLWvFoonHBk",
+    "url": "https://www.youtube.com/watch?v=sLWvFoonHBk",
     "title": "פתרון אי שיוויון כיתה ח-אי שיוויון פשוט",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -500,7 +500,7 @@
     "why": "אי־שוויון אחד מתחילתו ועד סימון על ציר המספרים; אין בו חילוק במספר שלילי."
   },
   {
-    "youtubeId": "T5qGpt9jGbg",
+    "url": "https://www.youtube.com/watch?v=T5qGpt9jGbg",
     "title": "אי שוויונות כיתה ח #כיתהח #אלגברה #לימודים",
     "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
     "lang": "he",
@@ -515,7 +515,7 @@
     "why": "מסביר את ההיגיון של אי־שוויון ולא רק את הטכניקה, ואחר כך מתרגלים."
   },
   {
-    "youtubeId": "tPgm5ODEXLQ",
+    "url": "https://www.youtube.com/watch?v=tPgm5ODEXLQ",
     "title": "איך פותרים אי שיוויון ריבועי-הסבר מלא",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -530,7 +530,7 @@
     "why": "פותרים אי־שוויון ריבועי בעזרת שרטוט מהיר של פרבולה."
   },
   {
-    "youtubeId": "wF51q9WENgk",
+    "url": "https://www.youtube.com/watch?v=wF51q9WENgk",
     "title": "אי-שוויונות ריבועיים בעזרת סקיצה | מתמטיקה לכיתה ט׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -545,7 +545,7 @@
     "why": "סקיצה, נקודות אפס ובחירת התחום הנכון, בשלוש דוגמאות קצרות."
   },
   {
-    "youtubeId": "gIdG-glCtWw",
+    "url": "https://www.youtube.com/watch?v=gIdG-glCtWw",
     "title": "f(x)g(x) - אי-שוויון מתוך שני גרפים | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -562,7 +562,7 @@
     "why": "רואים מתי גרף אחד מעל גרף אחר, וכותבים את התשובה כתחום של $x$."
   },
   {
-    "youtubeId": "wOPqOC4bmfY",
+    "url": "https://www.youtube.com/watch?v=wOPqOC4bmfY",
     "title": "כיתה ט-חיתוך בין פרבולה לישר ואי שיוויונים בין ישר לפרבולה",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -579,7 +579,7 @@
     "why": "פרבולה וישר באותה מערכת צירים: נקודות חיתוך ואז אי־שוויון לפי הציור."
   },
   {
-    "youtubeId": "kAslfQgpHc4",
+    "url": "https://www.youtube.com/watch?v=kAslfQgpHc4",
     "title": "טכניקות אלגבריות #5 - אי שוויונות כפולים (מערכות \"וגם\")",
     "channel": "מתמטיקה עם רגב",
     "lang": "he",
@@ -594,7 +594,7 @@
     "why": "שני אי־שוויונות עם \"וגם\": מסמנים את שניהם על אותו ציר ומחפשים את החלק המשותף."
   },
   {
-    "youtubeId": "3KfBysJmg8w",
+    "url": "https://www.youtube.com/watch?v=3KfBysJmg8w",
     "title": "טכניקות אלגבריות #6 -  אי-שוויונות מערכות \"או\"",
     "channel": "מתמטיקה עם רגב",
     "lang": "he",
@@ -609,7 +609,7 @@
     "why": "אי־שוויונות עם \"או\", ואיך זה שונה מ\"וגם\"."
   },
   {
-    "youtubeId": "gfm2WxH6dlo",
+    "url": "https://www.youtube.com/watch?v=gfm2WxH6dlo",
     "title": "שברים אלגבריים — צמצום, כפל וחילוק ותחום הצבה | מתמטיקה לכיתה ט׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -624,7 +624,7 @@
     "why": "מצמצמים, כופלים ומחלקים שברים, וכותבים מה אסור להציב לפי השבר המקורי."
   },
   {
-    "youtubeId": "XffGI4ed1Jc",
+    "url": "https://www.youtube.com/watch?v=XffGI4ed1Jc",
     "title": "צמצום שברים אלגבריים עם טרינום | 8 תרגילים פתורים | מתמטיקה כיתה ט",
     "channel": "מתמטיקה בהנפשה",
     "lang": "he",
@@ -639,7 +639,7 @@
     "why": "שמונה תרגילי צמצום עם תחום הצבה, מהקל אל הקשה."
   },
   {
-    "youtubeId": "RuIzOTPMhl8",
+    "url": "https://www.youtube.com/watch?v=RuIzOTPMhl8",
     "title": "שברים אלגבריים חיבור וחיסור | כיתה ט' | טכניקות אלגבריות",
     "channel": "Adam - Math",
     "lang": "he",
@@ -654,7 +654,7 @@
     "why": "תרגיל חיסור אחד לעומק: מפרקים את המכנים ורק אז בוחרים מכנה משותף."
   },
   {
-    "youtubeId": "GbvXe2yWpzc",
+    "url": "https://www.youtube.com/watch?v=GbvXe2yWpzc",
     "title": "טכניקה אלגברית-חיבור וחיסור שברים אלגבריים.כתות ט-י.(פירוק לגורמים ומכנה משותף)",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -669,7 +669,7 @@
     "why": "תרגול ארוך של חיבור וחיסור שברים; אפשר לצפות בשתי דוגמאות ולנסות לבד את השאר."
   },
   {
-    "youtubeId": "II35LIqeF3E",
+    "url": "https://www.youtube.com/watch?v=II35LIqeF3E",
     "title": "משוואות רציונליות ופתרון שאסור להציב | מתמטיקה לכיתה ט׳",
     "channel": "קליק של ידע",
     "lang": "he",
@@ -684,7 +684,7 @@
     "why": "משוואות עם נעלם במכנה, כולל מקרה שבו הפתרון היחיד נפסל ואין פתרון."
   },
   {
-    "youtubeId": "n3BRa1wYqK4",
+    "url": "https://www.youtube.com/watch?v=n3BRa1wYqK4",
     "title": "שברים אלגבריים משוואות פסילת פתרון עקב תחום הגדרה | כיתה ט' | טכניקות אלגבריות",
     "channel": "Adam - Math",
     "lang": "he",
@@ -699,7 +699,7 @@
     "why": "פותרים משוואה עם שברים ורואים למה פתרון אחד לא מתאים."
   },
   {
-    "youtubeId": "njXT8-TlvSM",
+    "url": "https://www.youtube.com/watch?v=njXT8-TlvSM",
     "title": "פתרון משוואה עם נעלם במכנה",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -714,7 +714,7 @@
     "why": "מפרקים מכנים, פותרים משוואה ריבועית ובודקים את התחום; תרגיל אחד שמחבר את כל השלבים."
   },
   {
-    "youtubeId": "aISr-D-FZLE",
+    "url": "https://www.youtube.com/watch?v=aISr-D-FZLE",
     "title": "מקרים מיוחדים של בינומים (הכפלת בינומים)",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -729,7 +729,7 @@
     "why": "פותחים סוגריים צעד אחר צעד ורואים מאיפה באים $(a+b)^2$ ו־$(a+b)(a-b)$, במקום לשנן את הנוסחאות."
   },
   {
-    "youtubeId": "7XDsU6nAciQ",
+    "url": "https://www.youtube.com/watch?v=7XDsU6nAciQ",
     "title": "פרוק לגורמים של תלת איבר ריבועי",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -744,7 +744,7 @@
     "why": "הכיוון ההפוך: מזהים ש־$25x^2-30x+9$ הוא ריבוע של סוגריים, ומסבירים איך קובעים את הסימן."
   },
   {
-    "youtubeId": "RWhfsp5d3jU",
+    "url": "https://www.youtube.com/watch?v=RWhfsp5d3jU",
     "title": "פירוק טרינום עם גורם משותף",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -759,7 +759,7 @@
     "why": "קודם מוציאים גורם משותף ורק אחר כך מפרקים את הטרינום, צעד שקל לדלג עליו."
   },
   {
-    "youtubeId": "rAjd6nmlvg0",
+    "url": "https://www.youtube.com/watch?v=rAjd6nmlvg0",
     "title": "הפיכת מכנה של שבר למספר רציונלי",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -774,7 +774,7 @@
     "why": "מסלקים שורש מהמכנה, גם כשבמכנה יש הפרש כמו $2-\\sqrt5$, בעזרת נוסחת הכפל המקוצר."
   },
   {
-    "youtubeId": "j0FC_vEB0LE",
+    "url": "https://www.youtube.com/watch?v=j0FC_vEB0LE",
     "title": "מדוע אנחנו עושים את אותו הדבר לשני הצדדים - משוואות בצעדים מרובים",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -789,7 +789,7 @@
     "why": "מאזניים מצוירים מראים למה עושים אותה פעולה בשני האגפים, ולא רק איך."
   },
   {
-    "youtubeId": "LyUs_MIfXUs",
+    "url": "https://www.youtube.com/watch?v=LyUs_MIfXUs",
     "title": "הוכחת נוסחה ריבועית",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -804,7 +804,7 @@
     "why": "הוכחה של נוסחת השורשים בהשלמה לריבוע, למי שרוצה לדעת מאיפה היא באה; איכות התמונה בינונית."
   },
   {
-    "youtubeId": "YVwBiArFR_c",
+    "url": "https://www.youtube.com/watch?v=YVwBiArFR_c",
     "title": "סוגים מיוחדים של משוואות לינאריות",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -821,7 +821,7 @@
     "why": "מה קורה כשהמשתנים נעלמים: מתי אין פתרון, מתי יש אינסוף, ואיך זה נראה בשני ישרים."
   },
   {
-    "youtubeId": "m3HS-PRPx-o",
+    "url": "https://www.youtube.com/watch?v=m3HS-PRPx-o",
     "title": "אי שיוויונים ריבועיים - הסבר גרפי",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -836,7 +836,7 @@
     "why": "פותרים אי־שוויון ריבועי מתוך ציור הפרבולה ובודקים מספר מכל תחום; הכתב מעט מטושטש."
   },
   {
-    "youtubeId": "OMtX5Gmyai8",
+    "url": "https://www.youtube.com/watch?v=OMtX5Gmyai8",
     "title": "חיבור ביטויים רציונלים - דוגמא 2",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -851,7 +851,7 @@
     "why": "משווים לחיבור שברים של מספרים, מפרקים את המכנים ובונים מהם מכנה משותף קטן ככל האפשר."
   },
   {
-    "youtubeId": "l4TDp-gQVSE",
+    "url": "https://www.youtube.com/watch?v=l4TDp-gQVSE",
     "title": "משוואות רציונליות",
     "channel": "KhanAcademyHebrew",
     "lang": "he",
@@ -866,7 +866,7 @@
     "why": "דוגמה קצרה שמתחילה בערכים שאסור להציב ומסתיימת בבדיקת הפתרון."
   },
   {
-    "youtubeId": "bml74_PsfwA",
+    "url": "https://www.youtube.com/watch?v=bml74_PsfwA",
     "title": "Extraneous solutions to rational equations | Algebra II | Khan Academy",
     "channel": "Khan Academy",
     "lang": "en",
@@ -881,7 +881,7 @@
     "why": "באנגלית: שלוש דקות על משוואה שאחד הפתרונות שלה נפסל, כי הוא מאפס את המכנה."
   },
   {
-    "youtubeId": "x_zf6Q4ui9I",
+    "url": "https://www.youtube.com/watch?v=x_zf6Q4ui9I",
     "title": "מיומנות אלגברית-כיתה י-פתרון משוואה ממעלה שניה עם פרמטרים",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -897,7 +897,7 @@
     "why": "מדגים פתרון משוואה ממעלה שנייה עם פרמטרים ודיון במספר הפתרונות."
   },
   {
-    "youtubeId": "Hn31vI6CiA8",
+    "url": "https://www.youtube.com/watch?v=Hn31vI6CiA8",
     "title": "פיתוח מיומנות אלגברית-חיבור שורשים ללא מחשבון-כיתה ט ( ולכולם)-חלק א",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -912,7 +912,7 @@
     "why": "מסביר איך לחבר ולפשט שורשים ללא מחשבון באמצעות הוצאת גורם מהשורש."
   },
   {
-    "youtubeId": "r4ZvMF3AqFI",
+    "url": "https://www.youtube.com/watch?v=r4ZvMF3AqFI",
     "title": "מיומנות אלגברית-משוואה הנפתרת על ידי הצבה",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -927,7 +927,7 @@
     "why": "מציג פתרון משוואה אלגברית בעזרת משתנה עזר והצבה."
   },
   {
-    "youtubeId": "z5cC-I-sap0",
+    "url": "https://www.youtube.com/watch?v=z5cC-I-sap0",
     "title": "פיתוח מיומנות אלגברית-נפתור משוואה ריבועית עם פרמטרים",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -943,7 +943,7 @@
     "why": "מתרגל פתרון משוואה ריבועית עם פרמטרים בעזרת נוסחת השורשים."
   },
   {
-    "youtubeId": "U2TXFTHK3BM",
+    "url": "https://www.youtube.com/watch?v=U2TXFTHK3BM",
     "title": "איך לפשט ביטוי .5 יחידות כיתה י-יב.פישוט של ביטוי מבגרות לשיפור המיומנות האלגברית-חובה",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -959,7 +959,7 @@
     "why": "מדגים פישוט יעיל של ביטוי אלגברי מורכב מתוך שאלת בגרות."
   },
   {
-    "youtubeId": "GqPoMrqgafg",
+    "url": "https://www.youtube.com/watch?v=GqPoMrqgafg",
     "title": "טכניקה אלגברית-שינוי נושא נוסחה או חילוץ משתנה ממשוואה או ביטוי של משתנה אחד בעזרת משתנה אחר.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -974,7 +974,7 @@
     "why": "מלמד כיצד לשנות נושא נוסחה ולבודד משתנה מתוך משוואה."
   },
   {
-    "youtubeId": "sJrwMWnymIc",
+    "url": "https://www.youtube.com/watch?v=sJrwMWnymIc",
     "title": "פתרון משוואה בשישית ע\"י משתנה עזר.קל רק צריך להכיר.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -989,7 +989,7 @@
     "why": "מראה פתרון משוואה ממעלה שישית על ידי הצבת משתנה עזר."
   },
   {
-    "youtubeId": "PZ-4MnQKzDg",
+    "url": "https://www.youtube.com/watch?v=PZ-4MnQKzDg",
     "title": "שיפור מיומנות אלגברית-מציאת שיעור ה-Y של נקודת קיצון כששיעור ה-X הוא פרמטר בתוך שורש.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1005,7 +1005,7 @@
     "why": "מתרגל פישוט ביטוי עם שורש ופרמטר בעת חישוב ערך של פונקציה."
   },
   {
-    "youtubeId": "dwcH_gFCFCU",
+    "url": "https://www.youtube.com/watch?v=dwcH_gFCFCU",
     "title": "שיפור מיומנות אלגברית-נבטא את h באמצעות x.איך לחלץ משתנה ממשוואה או איך לבטא משתנה X באמצעות משתנה Y",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1020,7 +1020,7 @@
     "why": "מדגים בידוד משתנה ממשוואה והבעת משתנה אחד באמצעות אחר."
   },
   {
-    "youtubeId": "Bmg7l2VnmjY",
+    "url": "https://www.youtube.com/watch?v=Bmg7l2VnmjY",
     "title": "מיומנות אלגברית -חיבור של שברים אלגבריים מתוך אחת משאלות הבגרות.משהו פשוט אבל לא כולם מכירים.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1035,7 +1035,7 @@
     "why": "מציג טכניקה פשוטה לחיבור שברים אלגבריים בעזרת מכנה משותף."
   },
   {
-    "youtubeId": "lqUwMMX4PjA",
+    "url": "https://www.youtube.com/watch?v=lqUwMMX4PjA",
     "title": "מיומנות אלגברית-משוואה שבה אפשר בהתחלה לצמצם מונה או מכנה וכך נקבל משוואה פשוטה יותר.כדאי.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1051,7 +1051,7 @@
     "why": "מדגים פישוט משוואה על ידי צמצום מונה או מכנה לפני הפתרון."
   },
   {
-    "youtubeId": "2Pnt8XIP8fU",
+    "url": "https://www.youtube.com/watch?v=2Pnt8XIP8fU",
     "title": "שיפור מיומנות אלגברית-איך נדאג שבתשובה הסופית לא יהיה שורש במכנה.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1066,7 +1066,7 @@
     "why": "מסביר איך לבצע רציונליזציה ולבטל שורש במכנה של ביטוי אלגברי."
   },
   {
-    "youtubeId": "8rOEEoQ_ehk",
+    "url": "https://www.youtube.com/watch?v=8rOEEoQ_ehk",
     "title": "שיפור טכניקה אלגברית-סדרות 5 יחידות-נפתור מערכת משוואות בשני נעלמים ע\"י חלוקת אגפים.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1081,7 +1081,7 @@
     "why": "מציג פתרון מערכת משוואות בשני נעלמים באמצעות חלוקת אגפים."
   },
   {
-    "youtubeId": "99hDyLPXWoM",
+    "url": "https://www.youtube.com/watch?v=99hDyLPXWoM",
     "title": "שיפור מיומנות אלגברית-נפתור מערכת משוואות שחיברנו בשאלת הסתברות .",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1097,7 +1097,7 @@
     "why": "מדגים פתרון מערכת משוואות בשני נעלמים מתוך שאלה מילולית."
   },
   {
-    "youtubeId": "UkMDCW5fC1k",
+    "url": "https://www.youtube.com/watch?v=UkMDCW5fC1k",
     "title": "שיפור מיומנות אלגברית-נבטא את X על ידי המשתנה t.מתוך בעיית קיצון 5 יחידות.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1112,7 +1112,7 @@
     "why": "מתרגל בידוד משתנה והבעתו באמצעות פרמטר במשוואה אלגברית."
   },
   {
-    "youtubeId": "yJpRPxweI0k",
+    "url": "https://www.youtube.com/watch?v=yJpRPxweI0k",
     "title": "שיפור מיומנות אלגברית-הבע את X באמצעות t.איך לבודד את X.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1127,7 +1127,7 @@
     "why": "מראה דוגמה קצרה לבידוד משתנה אחד מתוך משוואה עם פרמטר."
   },
   {
-    "youtubeId": "scO-bM2-s0s",
+    "url": "https://www.youtube.com/watch?v=scO-bM2-s0s",
     "title": "מערכת משוואות בשני נעלמים-נפתור אותה בדרך שונה ממה שאנחנו רגילים(מתוך בעיית תנועה).",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1143,7 +1143,7 @@
     "why": "מדגים דרך חלופית ומהירה לפתרון מערכת משוואות בשני נעלמים."
   },
   {
-    "youtubeId": "aBDg9M1E9XI",
+    "url": "https://www.youtube.com/watch?v=aBDg9M1E9XI",
     "title": "מערכת משוואות בשני נעלמים-נפתור אותה בדרך שונה מהרגיל -על ידי חילוק אגפים.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1158,7 +1158,7 @@
     "why": "מציג פתרון מערכת משוואות בשני נעלמים בעזרת חלוקת משוואות."
   },
   {
-    "youtubeId": "Z7OQ37VG0b8",
+    "url": "https://www.youtube.com/watch?v=Z7OQ37VG0b8",
     "title": "פתרון משוואה בחזקת שלוש -כיתה י 5 יחידות",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1175,7 +1175,7 @@
     "why": "פותר משוואה ממעלה שלישית באמצעות פירוק לגורמים והשוואה לאפס."
   },
   {
-    "youtubeId": "fskVj-Uv-78",
+    "url": "https://www.youtube.com/watch?v=fskVj-Uv-78",
     "title": "מיומנות אלגברית-נפתור מערכת משוואות בשני נעלמים בדרך שונה (נעלים את המכנים מהמשוואות)",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1191,7 +1191,7 @@
     "why": "מדגים פתרון מערכת משוואות עם שברים על ידי סילוק המכנים."
   },
   {
-    "youtubeId": "-Obaf09yDuM",
+    "url": "https://www.youtube.com/watch?v=-Obaf09yDuM",
     "title": "מיומנות אלגברית-צמצום פשוט במשוואה יהפוך אותה לפשוטה הרבה יותר.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1207,7 +1207,7 @@
     "why": "מראה כיצד צמצום מוקדם במשוואה מפשט משמעותית את המשך הפתרון."
   },
   {
-    "youtubeId": "xmaqQ5rDO9s",
+    "url": "https://www.youtube.com/watch?v=xmaqQ5rDO9s",
     "title": "שיפור מיומנות אלגברית כיתה י 5 יח\"ל.פתרון משוואה עם פרמטר ובנוסף אי שיוויון קצר.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1224,7 +1224,7 @@
     "why": "מתרגל פתרון משוואה עם פרמטר בשילוב אי־שוויון פשוט."
   },
   {
-    "youtubeId": "FXeb9Kxd8-k",
+    "url": "https://www.youtube.com/watch?v=FXeb9Kxd8-k",
     "title": "שיפור מיומנות אלגברית-פתרון משוואה עם פרמטר ואי שיוויון קטן על הדרך.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1241,7 +1241,7 @@
     "why": "מדגים פתרון משוואה עם פרמטר וחקירת תנאי בעזרת אי־שוויון."
   },
   {
-    "youtubeId": "77GItwRoOKY",
+    "url": "https://www.youtube.com/watch?v=77GItwRoOKY",
     "title": "מיומנות אלגברית-פתרון משוואה ריבועית עם פרמטר.מתוך בגרות חורף 2024",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1256,7 +1256,7 @@
     "why": "פותר משוואה ריבועית עם פרמטר מתוך שאלת בגרות."
   },
   {
-    "youtubeId": "hafvpvpD2_A",
+    "url": "https://www.youtube.com/watch?v=hafvpvpD2_A",
     "title": "מיומנות אלגברית-התבקשנו להראות ששני ביטויים שוים זה לזה ולא הצלחנו.אז הנה דרך קלה יותר לעשות זאת.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1272,7 +1272,7 @@
     "why": "מציג שיטה פשוטה להוכחת זהות ושוויון בין שני ביטויים אלגבריים."
   },
   {
-    "youtubeId": "JWnWUWEucDU",
+    "url": "https://www.youtube.com/watch?v=JWnWUWEucDU",
     "title": "מיומנות אלגברית-נפתור משוואה ריבועית עם פרמטר ע\"י השלמה לריבוע.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1287,7 +1287,7 @@
     "why": "מדגים פתרון משוואה ריבועית עם פרמטר בשיטת השלמה לריבוע."
   },
   {
-    "youtubeId": "qY26b4XDQ3s",
+    "url": "https://www.youtube.com/watch?v=qY26b4XDQ3s",
     "title": "מיומנות אלגברית-איך לבודד משתנה.בהקשר של בעיות קיצון.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1302,7 +1302,7 @@
     "why": "מלמד טכניקה לבידוד משתנה ממשוואה כהכנה לבעיות קיצון."
   },
   {
-    "youtubeId": "p2ExkNk-sY8",
+    "url": "https://www.youtube.com/watch?v=p2ExkNk-sY8",
     "title": "שיפור מיומנות אלגברית-נבטא את שיעור ה-Y של נקודה כאשר X הוא פרמטר.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1317,7 +1317,7 @@
     "why": "מדגים הצבת פרמטר במשוואה והבעת שיעור ה־y באמצעותו."
   },
   {
-    "youtubeId": "WOVV-RbbU-s",
+    "url": "https://www.youtube.com/watch?v=WOVV-RbbU-s",
     "title": "מיומנות אלגברית-נפתור מערכת משוואות ממעלה ראשונה שהיתה בבגרות מבלי להסתבך(כפי שקרה לרבים).",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1332,7 +1332,7 @@
     "why": "פותר ביעילות מערכת משוואות ליניאריות מתוך שאלת בגרות."
   },
   {
-    "youtubeId": "MpWG_GE4ug8",
+    "url": "https://www.youtube.com/watch?v=MpWG_GE4ug8",
     "title": "שיפור מיומנות אלגברית-תרגיל אלגברי שנתקלנו בו בשאלת בגרות .",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1347,7 +1347,7 @@
     "why": "מתרגל מניפולציה ופישוט של ביטוי אלגברי מורכב מתוך בחינת בגרות."
   },
   {
-    "youtubeId": "DRnpX0csufI",
+    "url": "https://www.youtube.com/watch?v=DRnpX0csufI",
     "title": "✏️פתרון משוואה עם נעלם במכנה +פרמטר.כיתה ט מתקדמים.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1362,7 +1362,7 @@
     "why": "מדגים פתרון משוואה אלגברית עם נעלם במכנה בשילוב פרמטר."
   },
   {
-    "youtubeId": "pFUry4caVG0",
+    "url": "https://www.youtube.com/watch?v=pFUry4caVG0",
     "title": "✏️שיפור מיומנות אלגברית-איך לבודד משתנה כלשהו מתוך משוואה.הפעם בגיאומטריה.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1377,7 +1377,7 @@
     "why": "מראה כיצד לבודד משתנה מבוקש מתוך משוואה גאומטרית."
   },
   {
-    "youtubeId": "DY5nchbtGHQ",
+    "url": "https://www.youtube.com/watch?v=DY5nchbtGHQ",
     "title": "✏️נוסחת הכפל המקוצר 2^(a-b-) -איך לא נתבלבל בפתיחה-מתאים לכיתה ט עד יב.טעויות שעושים.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1392,7 +1392,7 @@
     "why": "מסביר איך להימנע מטעויות סימן נפוצות בפתיחת נוסחת כפל מקוצר."
   },
   {
-    "youtubeId": "ZpJr1OWbe1o",
+    "url": "https://www.youtube.com/watch?v=ZpJr1OWbe1o",
     "title": "✏️איך לפשט חזקות וביטויים אלגבריים בבגרות? | שיפור מיומנות טכנית",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1407,7 +1407,7 @@
     "why": "מדגים פישוט מהיר של חזקות וביטויים אלגבריים בעזרת חוקי חזקות."
   },
   {
-    "youtubeId": "GN0KTdfPnzk",
+    "url": "https://www.youtube.com/watch?v=GN0KTdfPnzk",
     "title": "פתרון משוואות עם פרמטרים - דוגמא 2",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1423,7 +1423,7 @@
     "why": "מתרגל פתרון משוואות עם פרמטרים בדוגמה מפורטת."
   },
   {
-    "youtubeId": "CVeesmzMQPY",
+    "url": "https://www.youtube.com/watch?v=CVeesmzMQPY",
     "title": "צמצום שברים אלגבריים | הוצאת גורם משותף | כיתה ח'-ט'",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1440,7 +1440,7 @@
     "why": "מלמד צמצום שברים אלגבריים באמצעות הוצאת גורם משותף."
   },
   {
-    "youtubeId": "t9uwchTc_0Q",
+    "url": "https://www.youtube.com/watch?v=t9uwchTc_0Q",
     "title": "צמצום שברים אלגבריים כיתה ט-בצורה מפורטת-שיעור 1 ( כולל המסלול לחרדים)",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1455,7 +1455,7 @@
     "why": "שיעור מפורט ראשון בצמצום שברים אלגבריים בעזרת פירוק לגורמים."
   },
   {
-    "youtubeId": "_pgHqzsmtK8",
+    "url": "https://www.youtube.com/watch?v=_pgHqzsmtK8",
     "title": "צמצום שברים אלגבריים כיתה ט-בצורה מפורטת-שיעור 2 ( כולל המסלול לחרדים)",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1470,7 +1470,7 @@
     "why": "שיעור המשך מפורט בצמצום שברים אלגבריים ותרגול טכניקות פירוק."
   },
   {
-    "youtubeId": "kjIK2lNlMdQ",
+    "url": "https://www.youtube.com/watch?v=kjIK2lNlMdQ",
     "title": "צמצום שברים אלגברים כיתה ט-שתי דוגמאות ממבחן.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1485,7 +1485,7 @@
     "why": "פותר שתי דוגמאות של צמצום שברים אלגבריים ברמת מבחן."
   },
   {
-    "youtubeId": "2C3YvMF-SZY",
+    "url": "https://www.youtube.com/watch?v=2C3YvMF-SZY",
     "title": "טעויות נפוצות-צמצום לא נכון של X כאשר יש מכנה משותף.כיתה ט עד יב!!",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1501,7 +1501,7 @@
     "why": "מתריע מפני טעות נפוצה בצמצום שברים אלגבריים עם מכנה משותף."
   },
   {
-    "youtubeId": "SDAJJ8VGHhs",
+    "url": "https://www.youtube.com/watch?v=SDAJJ8VGHhs",
     "title": "כפל שברים אלגבריים-כיתה ט.נצמצם שברים אלגבריים ע\"י פירוק לגורמים.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1517,7 +1517,7 @@
     "why": "מדגים כפל וצמצום של שברים אלגבריים תוך שימוש בפירוק לגורמים."
   },
   {
-    "youtubeId": "k-8B6Pfoudo",
+    "url": "https://www.youtube.com/watch?v=k-8B6Pfoudo",
     "title": "פתרון מערכת משוואות ממעלה שניה-דוגמה 5-כיתה ט.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1533,7 +1533,7 @@
     "why": "מדגים פתרון מערכת משוואות ממעלה שנייה בדוגמה תרגולית."
   },
   {
-    "youtubeId": "QjT0UuwN3KE",
+    "url": "https://www.youtube.com/watch?v=QjT0UuwN3KE",
     "title": "פתרון מערכת משוואות ממעלה שניה-דוגמה 4-כיתה ט.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1549,7 +1549,7 @@
     "why": "פותר מערכת משוואות ממעלה שנייה צעד אחר צעד."
   },
   {
-    "youtubeId": "vzMZqWYEiHc",
+    "url": "https://www.youtube.com/watch?v=vzMZqWYEiHc",
     "title": "פתרון מערכת משוואות ממעלה שניה-דוגמה 6-כיתה ט.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1565,7 +1565,7 @@
     "why": "מתרגל פתרון מערכת משוואות הכוללת משוואה ממעלה שנייה."
   },
   {
-    "youtubeId": "19xPPJAMJaY",
+    "url": "https://www.youtube.com/watch?v=19xPPJAMJaY",
     "title": "תרגול מערכת משוואות ממעלה שנייה-כיתה ט-רמה רגילה.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1580,7 +1580,7 @@
     "why": "מציג תרגיל בסיסי לפתרון מערכת משוואות ממעלה שנייה."
   },
   {
-    "youtubeId": "yShArh1tBvk",
+    "url": "https://www.youtube.com/watch?v=yShArh1tBvk",
     "title": "מערכת משוואות ממעלה שניה עם פרמטר.כיתה ט רמה מתקדמת.מומלץ לתלמידי כיתה י.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1596,7 +1596,7 @@
     "why": "פותר מערכת משוואות ממעלה שנייה הכוללת פרמטר ומנתח פתרונות."
   },
   {
-    "youtubeId": "_HcKnA7Atpg",
+    "url": "https://www.youtube.com/watch?v=_HcKnA7Atpg",
     "title": "מערכת משוואות ממעלה שניה-כיתה ט-דוגמה 2",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1611,7 +1611,7 @@
     "why": "מדגים פתרון מערכת משוואות ממעלה שנייה על ידי הצבה."
   },
   {
-    "youtubeId": "Jh2dyZcyakw",
+    "url": "https://www.youtube.com/watch?v=Jh2dyZcyakw",
     "title": "שיעור 1-שתי משוואות בשני נעלמים-אתי עוזרי כיתה ח",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1626,7 +1626,7 @@
     "why": "שיעור פתיחה בפתרון מערכת של שתי משוואות ליניאריות בשני נעלמים."
   },
   {
-    "youtubeId": "b8D-1QjRg-4",
+    "url": "https://www.youtube.com/watch?v=b8D-1QjRg-4",
     "title": "פתרון של שתי משוואות בשני נעלמים-שיטת השוואת מקדמים",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1641,7 +1641,7 @@
     "why": "מלמד פתרון מערכת משוואות בשני נעלמים בשיטת השוואת מקדמים."
   },
   {
-    "youtubeId": "RwIr7b1SDb0",
+    "url": "https://www.youtube.com/watch?v=RwIr7b1SDb0",
     "title": "פתרון של שתי משוואות בשני נעלמים-כיתה ח",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1656,7 +1656,7 @@
     "why": "מתרגל פתרון של מערכת שתי משוואות ממעלה ראשונה בשני נעלמים."
   },
   {
-    "youtubeId": "K4OJ47quN_8",
+    "url": "https://www.youtube.com/watch?v=K4OJ47quN_8",
     "title": "פתרון של שתי משוואות בשני נעלמים-כיתה ח הקבצה א",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1671,7 +1671,7 @@
     "why": "מציג פתרון מערכת משוואות ליניאריות בשני נעלמים ברמה מוגברת."
   },
   {
-    "youtubeId": "hdgvLIci-rs",
+    "url": "https://www.youtube.com/watch?v=hdgvLIci-rs",
     "title": "פתרון שתי משוואות בשני נעלמים-כיתה ח",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1686,7 +1686,7 @@
     "why": "מדגים שלבי פתרון של שתי משוואות ליניאריות בשני נעלמים."
   },
   {
-    "youtubeId": "BOIB86Eez1Q",
+    "url": "https://www.youtube.com/watch?v=BOIB86Eez1Q",
     "title": "פתרון מערכת משוואות ממעלה ראשונה על ידי שיטת ההצבה.(מערכת משוואות בשני נעלמים כיתה ח).",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1701,7 +1701,7 @@
     "why": "מסביר פתרון מערכת משוואות ממעלה ראשונה בשיטת ההצבה."
   },
   {
-    "youtubeId": "cxz3RSTQBYQ",
+    "url": "https://www.youtube.com/watch?v=cxz3RSTQBYQ",
     "title": "שיעור מסכם-אי שיוויונים כיתה ט ( הקישור לשאלות במידע הנוסף למטה)",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1717,7 +1717,7 @@
     "why": "שיעור מסכם מקיף על פתרון אי־שוויונות ממעלה ראשונה ושנייה."
   },
   {
-    "youtubeId": "Adap2zNk_cQ",
+    "url": "https://www.youtube.com/watch?v=Adap2zNk_cQ",
     "title": "אי שיוויון ריבועי-מערכת וגם כיתה י 5 יחידות",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1733,7 +1733,7 @@
     "why": "פותר מערכת 'וגם' של אי־שוויונות ריבועיים בצורה מסודרת."
   },
   {
-    "youtubeId": "_qzSHnfVIo0",
+    "url": "https://www.youtube.com/watch?v=_qzSHnfVIo0",
     "title": "אי שיוויונים כיתה ט.פתור את האי שיוויון הבא.שתי דרכים לפתור.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1749,7 +1749,7 @@
     "why": "מציג שתי דרכים שונות לפתרון אי־שוויון אלגברי."
   },
   {
-    "youtubeId": "XTgxnAnF0bg",
+    "url": "https://www.youtube.com/watch?v=XTgxnAnF0bg",
     "title": "✏️אי שיוויון מילולי | אי שיוויון ריבועי | תוכנית בר אילן",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1765,7 +1765,7 @@
     "why": "מדגים תרגום שאלה מילולית לאי־שוויון ריבועי ופתרונו."
   },
   {
-    "youtubeId": "0MsaeFleXeo",
+    "url": "https://www.youtube.com/watch?v=0MsaeFleXeo",
     "title": "אי שיויונים עם ערך מוחלט-שיעור 1",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1780,7 +1780,7 @@
     "why": "שיעור ראשון העוסק בכללים ובפתרון של אי־שוויונות עם ערך מוחלט."
   },
   {
-    "youtubeId": "MnW0RuSkQQo",
+    "url": "https://www.youtube.com/watch?v=MnW0RuSkQQo",
     "title": "אי שיוויונים עם ערך מוחלט-שיעור מספר 2",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1795,7 +1795,7 @@
     "why": "שיעור המשך המתרגל פתרון אי־שוויונות הכוללים ערך מוחלט."
   },
   {
-    "youtubeId": "yUoWX9KfIUQ",
+    "url": "https://www.youtube.com/watch?v=yUoWX9KfIUQ",
     "title": "פתרון משוואות דו ריבועיות-דוגמא 2",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1810,7 +1810,7 @@
     "why": "מדגים פתרון משוואה דו־ריבועית באמצעות הצבת משתנה עזר."
   },
   {
-    "youtubeId": "JhcZdAbbgLs",
+    "url": "https://www.youtube.com/watch?v=JhcZdAbbgLs",
     "title": "פתרון משוואות דו ריבועיות-דוגמא 3",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1825,7 +1825,7 @@
     "why": "פותר משוואה דו־ריבועית נוספת בעזרת שיטת ההצבה."
   },
   {
-    "youtubeId": "DVx67l48kaM",
+    "url": "https://www.youtube.com/watch?v=DVx67l48kaM",
     "title": "פתרון משוואה הנפתרת ע\"י הצבה-כיתה י 4-5 יחידות",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1840,7 +1840,7 @@
     "why": "מציג דוגמה קצרה לפתרון משוואה על ידי הצבה."
   },
   {
-    "youtubeId": "mlJoKlxwqG0",
+    "url": "https://www.youtube.com/watch?v=mlJoKlxwqG0",
     "title": "משוואה הנפתרת על ידי הצבה-כיתה י 5 יחידות-דוגמה",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1855,7 +1855,7 @@
     "why": "מתרגל פתרון משוואה בעזרת הצבת משתנה עזר מתאים."
   },
   {
-    "youtubeId": "znh_IKtzTHU",
+    "url": "https://www.youtube.com/watch?v=znh_IKtzTHU",
     "title": "פתרון משוואה דו ריבועית כיתה י 4-5 יחידות-דוגמה 1",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1870,7 +1870,7 @@
     "why": "דוגמה ראשונה לפתרון משוואה דו־ריבועית בשיטת ההצבה."
   },
   {
-    "youtubeId": "O1zBDtB0Xhw",
+    "url": "https://www.youtube.com/watch?v=O1zBDtB0Xhw",
     "title": "פתרון משוואה דו ריבועית כיתה י 4-5 יחידות-דוגמה 2",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1885,7 +1885,7 @@
     "why": "דוגמה שנייה לפתרון משוואה דו־ריבועית בעזרת משתנה עזר."
   },
   {
-    "youtubeId": "q8YkVLW4k2Q",
+    "url": "https://www.youtube.com/watch?v=q8YkVLW4k2Q",
     "title": "פתרון משוואה דו ריבועית כיתה י 5 יחידות-פתרון על ידי שימוש במשתנה עזר t.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1900,7 +1900,7 @@
     "why": "מדגים פתרון משוואה דו־ריבועית באמצעות סימון משתנה העזר t."
   },
   {
-    "youtubeId": "Ult4Kswb0F0",
+    "url": "https://www.youtube.com/watch?v=Ult4Kswb0F0",
     "title": "✏️משוואות הנפתרות ע\"י הצבה-כיתה י 5 יחידות.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1915,7 +1915,7 @@
     "why": "מתרגל זיהוי ביטוי חוזר ופתרון משוואה על ידי הצבה."
   },
   {
-    "youtubeId": "MAZsxkd5WKI",
+    "url": "https://www.youtube.com/watch?v=MAZsxkd5WKI",
     "title": "משוואת הנפתרות ע\"י הצבה.כיתה י 5 יחידות.דוגמה לתרגול.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1930,7 +1930,7 @@
     "why": "דוגמת תרגול לפתרון משוואה בעזרת משתנה עזר והצבה."
   },
   {
-    "youtubeId": "z7abuQk6ncg",
+    "url": "https://www.youtube.com/watch?v=z7abuQk6ncg",
     "title": "פתרון משוואות הנפתרות ע\"י הצבה-כיתה י",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1945,7 +1945,7 @@
     "why": "שיעור תרגול הכולל מספר משוואות הנפתרות בשיטת ההצבה."
   },
   {
-    "youtubeId": "-yXXD_P0hyQ",
+    "url": "https://www.youtube.com/watch?v=-yXXD_P0hyQ",
     "title": "פתרון משוואות הנפתרות ע\"י הצבה",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1960,7 +1960,7 @@
     "why": "מדגים פתרון משוואות אלגבריות על ידי הצבת ביטוי מתאים."
   },
   {
-    "youtubeId": "GU4hqYJEc4c",
+    "url": "https://www.youtube.com/watch?v=GU4hqYJEc4c",
     "title": "פתרון משוואה הנפתרת ע\"י הצבת t במקום ביטוי",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1975,7 +1975,7 @@
     "why": "פותר משוואה אלגברית על ידי הצבת משתנה עזר במקום ביטוי מורכב."
   },
   {
-    "youtubeId": "xEULRecJS_M",
+    "url": "https://www.youtube.com/watch?v=xEULRecJS_M",
     "title": "משוואות מרובות סוגריים הנפתרות ע\"י הצבה-ארכימדס",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -1990,7 +1990,7 @@
     "why": "מראה כיצד לפתור משוואה מרובת סוגריים בעזרת הצבה חכמה."
   },
   {
-    "youtubeId": "SJ6NhfMXCAU",
+    "url": "https://www.youtube.com/watch?v=SJ6NhfMXCAU",
     "title": "פירוק טרינום -לכיתה ט ולכל מי ששכח",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2005,7 +2005,7 @@
     "why": "מלמד ומזכיר את השיטה לפירוק טרינום ריבועי לגורמים."
   },
   {
-    "youtubeId": "DeGuuw8Bdcw",
+    "url": "https://www.youtube.com/watch?v=DeGuuw8Bdcw",
     "title": "איך לפרק  טרינום ארוך ( טרינום שהמקדם של X בריבוע שונה מ-1)",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2020,7 +2020,7 @@
     "why": "מסביר כיצד לפרק טרינום ארוך שבו מקדם החזקה הריבועית שונה מאחד."
   },
   {
-    "youtubeId": "Ofl-rn7NrKg",
+    "url": "https://www.youtube.com/watch?v=Ofl-rn7NrKg",
     "title": "פירוק טרינום בעזרת מחשבון.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2035,7 +2035,7 @@
     "why": "מדגים איך להיעזר במחשבון כדי לפרק טרינום במהירות ובדיוק."
   },
   {
-    "youtubeId": "x9_yr9OlWJM",
+    "url": "https://www.youtube.com/watch?v=x9_yr9OlWJM",
     "title": "פירוק לגורמים כיתה ט הקבצה א",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2050,7 +2050,7 @@
     "why": "תרגול מגוון של פירוק ביטויים אלגבריים לגורמים."
   },
   {
-    "youtubeId": "KkwfNwr_-FM",
+    "url": "https://www.youtube.com/watch?v=KkwfNwr_-FM",
     "title": "פירוק לגורמים לפי קבוצות כיתה ט-פתרון מלא מהספר אפשר גם אחרת",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2066,7 +2066,7 @@
     "why": "מלמד פירוק לגורמים לפי קבוצות והוצאת גורם משותף."
   },
   {
-    "youtubeId": "mamH12YXEps",
+    "url": "https://www.youtube.com/watch?v=mamH12YXEps",
     "title": "פירוק לגורמים-נוסחת כפל מקוצר וטרינום -שאלות סיכום",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2082,7 +2082,7 @@
     "why": "שיעור סיכום מקיף של פירוק לגורמים בעזרת כפל מקוצר וטרינום."
   },
   {
-    "youtubeId": "RbYjjwbxUs0",
+    "url": "https://www.youtube.com/watch?v=RbYjjwbxUs0",
     "title": "פתרון משוואה עם נעלם במכנה-כיתה ט.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2097,7 +2097,7 @@
     "why": "מדגים פתרון משוואה עם נעלם במכנה ומציאת תחום הצבה."
   },
   {
-    "youtubeId": "9tPDYoDVbF0",
+    "url": "https://www.youtube.com/watch?v=9tPDYoDVbF0",
     "title": "מתמטיקה כיתה ט:פתרון של משוואה עם נעלמים במכנה תוך שימוש  בפירוק טרינום.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2112,7 +2112,7 @@
     "why": "פותר משוואה עם נעלמים במכנה תוך שימוש בפירוק טרינום."
   },
   {
-    "youtubeId": "AD2vH9xjDh8",
+    "url": "https://www.youtube.com/watch?v=AD2vH9xjDh8",
     "title": "פתרון משוואה עם נעלם במכנה-כיתה ט-כולל הוצאת גורם משותף וטרינום-דוגמה 1",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2127,7 +2127,7 @@
     "why": "מציג פתרון משוואה עם שברים בעזרת גורם משותף ופירוק טרינום."
   },
   {
-    "youtubeId": "PN5GifW9qls",
+    "url": "https://www.youtube.com/watch?v=PN5GifW9qls",
     "title": "פתרון משוואה עם נעלם במכנה-כיתה ט-כולל הוצאת גורם משותף וטרינום-דוגמה 3",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2142,7 +2142,7 @@
     "why": "מדגים מציאת מכנה משותף ופתרון משוואה עם נעלם במכנה."
   },
   {
-    "youtubeId": "SHqHPvOMNEI",
+    "url": "https://www.youtube.com/watch?v=SHqHPvOMNEI",
     "title": "פתרון משוואה עם נעלם במכנה-כיתה ט-כולל הוצאת גורם משותף וטרינום-דוגמה 3",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2157,7 +2157,7 @@
     "why": "מתרגל פתרון משוואת שברים אלגבריים בעזרת פירוק לגורמים."
   },
   {
-    "youtubeId": "_QsBbAOCch0",
+    "url": "https://www.youtube.com/watch?v=_QsBbAOCch0",
     "title": "פתרון משוואה עם נעלם במכנה-כיתה ט-כולל הוצאת גורם משותף וטרינום-דוגמה 4",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2172,7 +2172,7 @@
     "why": "פותר משוואה עם נעלם במכנה תוך שילוב הוצאת גורם משותף וטרינום."
   },
   {
-    "youtubeId": "QiLEUxDIBvo",
+    "url": "https://www.youtube.com/watch?v=QiLEUxDIBvo",
     "title": "✏️פתרון משוואה עם נעלם במכנה-כיתה ט.(שימוש בפירוק לגורמים)",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2187,7 +2187,7 @@
     "why": "מדגים פירוק מכנים לגורמים כצעד ראשון לפתרון משוואה עם נעלם במכנה."
   },
   {
-    "youtubeId": "bpkTWI3iShs",
+    "url": "https://www.youtube.com/watch?v=bpkTWI3iShs",
     "title": "פתרון משוואה עם נעלמים במכנה ע\"י פירוק לגורמים תוך שימוש בהוצאת גורם משותף,נוסחת כפל מקוצר וטרינום.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2202,7 +2202,7 @@
     "why": "משלב את כל שיטות הפירוק לפתרון משוואה עם נעלמים במכנה."
   },
   {
-    "youtubeId": "NkNv_0eYiwQ",
+    "url": "https://www.youtube.com/watch?v=NkNv_0eYiwQ",
     "title": "פתרון משוואות עם נעלמים במכנה-כיתה ט-דוגמא 1",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2217,7 +2217,7 @@
     "why": "שיעור תרגול מפורט לפתרון משוואות עם נעלמים במכנה."
   },
   {
-    "youtubeId": "yTV7A7kuvuI",
+    "url": "https://www.youtube.com/watch?v=yTV7A7kuvuI",
     "title": "פתרון משוואות עם נעלמים במכנה-כיתה ט-דוגמא 2",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2232,7 +2232,7 @@
     "why": "דוגמה מפורטת נוספת לפתרון משוואות עם נעלמים במכנה."
   },
   {
-    "youtubeId": "jrCJGebmOu8",
+    "url": "https://www.youtube.com/watch?v=jrCJGebmOu8",
     "title": "פתרון של משוואה עם נעלמים במכנה תוך שימוש בטרינום ונוסחאות כפל מקוצר-5 יחידות-כיתות ט-י",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2247,7 +2247,7 @@
     "why": "פותר משוואה עם נעלמים במכנה בעזרת טרינום ונוסחאות כפל מקוצר."
   },
   {
-    "youtubeId": "VAh1k-c8B80",
+    "url": "https://www.youtube.com/watch?v=VAh1k-c8B80",
     "title": "פתרון משוואות ריבועיות כיתה ט-נפתור 3 משוואות .",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2262,7 +2262,7 @@
     "why": "מתרגל פתרון של שלוש משוואות ריבועיות שונות."
   },
   {
-    "youtubeId": "fvT18cTBzLg",
+    "url": "https://www.youtube.com/watch?v=fvT18cTBzLg",
     "title": "פתרון משוואה ריבועית על ידי פירוק לגורמים ומכנה משותף  כיתה ט .",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2279,7 +2279,7 @@
     "why": "מדגים פתרון משוואה ריבועית עם שברים על ידי מכנה משותף ופירוק."
   },
   {
-    "youtubeId": "MP2BEIgf0VM",
+    "url": "https://www.youtube.com/watch?v=MP2BEIgf0VM",
     "title": "🔥 משוואות כיתה ט-פתרון משוואה ריבועית עם מכנה מספרי בדרך קצת שונה.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2294,7 +2294,7 @@
     "why": "מציג טכניקה יעילה לפתרון משוואה ריבועית עם מכנים מספריים."
   },
   {
-    "youtubeId": "sW4B8P2HM2U",
+    "url": "https://www.youtube.com/watch?v=sW4B8P2HM2U",
     "title": "אלגברה כיתה ט-פתרון משוואה ריבועית בדרך נוספת,בלי טרינום ובלי נוסחת שורשים.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2309,7 +2309,7 @@
     "why": "מלמד שיטה חלופית ומהירה לפתרון משוואות ריבועיות ללא נוסחת שורשים."
   },
   {
-    "youtubeId": "7ikemdRIjGo",
+    "url": "https://www.youtube.com/watch?v=7ikemdRIjGo",
     "title": "פתרון משוואה ריבועית ע\"י השלמה לריבוע",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2324,7 +2324,7 @@
     "why": "מסביר לעומק פתרון משוואה ריבועית בשיטת ההשלמה לריבוע."
   },
   {
-    "youtubeId": "GZfWIyycoEo",
+    "url": "https://www.youtube.com/watch?v=GZfWIyycoEo",
     "title": "פתרון משוואה ריבועית כיתה ט מתקדמים-מה ערכו של הפרמטר עבורו יהיה פתרון יחיד למשוואה.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -2339,7 +2339,7 @@
     "why": "מדגים מציאת פרמטר במשוואה ריבועית כך שיתקבל פתרון יחיד."
   },
   {
-    "youtubeId": "fdR42EOccqU",
+    "url": "https://www.youtube.com/watch?v=fdR42EOccqU",
     "title": "✏️אלגברה כיתה ט 5 יחידות-מציאת פרמטר במשוואה ריבועית.",
     "channel": "עובד לב ארי",
     "lang": "he",

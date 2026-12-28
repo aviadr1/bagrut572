@@ -1,56 +1,34 @@
-export type PlotColor = 1 | 2 | 3 | 4 | 5;
+import { z } from 'zod';
+import { text } from '../exam-catalog/base.ts';
 
-export interface BagrutDiagramSpec {
-  /** Accessible Hebrew description of the figure. */
-  alt: string;
-  caption?: string;
-  x: [number, number];
-  y: [number, number];
-  axes?: boolean;
-  xName?: string;
-  yName?: string;
-  grid?: boolean;
-  circles?: { cx: number; cy: number; r: number; color?: PlotColor; dash?: boolean; fill?: boolean }[];
-  polys?: { pts: [number, number][]; color?: PlotColor; close?: boolean; dash?: boolean; fill?: boolean }[];
-  segments?: { from: [number, number]; to: [number, number]; color?: PlotColor; dash?: boolean; arrow?: boolean }[];
-  arcs?: { cx: number; cy: number; r: number; startDeg: number; endDeg: number; color?: PlotColor; label?: string }[];
-  dots?: { at: [number, number]; label?: string; dx?: number; dy?: number; color?: PlotColor; hollow?: boolean }[];
-  texts?: { at: [number, number]; text: string; color?: PlotColor }[];
-}
-
-export interface SolutionStep {
-  /** Short heading for this step. */
-  title: string;
-  /** Clear Hebrew explanation of the move (supports inline $...$). */
-  explain: string;
-  /** Optional display LaTeX formulas (raw LaTeX without $$). */
-  math?: string[];
-  /** Optional exam grader justification ("נימוק לבגרות"). */
-  reason?: string;
-}
-
-export interface SolutionPart {
-  /** Sub-part label, e.g. "סעיף א", "סעיף ב(1)". */
-  label: string;
-  /** Concise original summary of what this sub-part asks. */
-  ask: string;
-  /** Optional per-part diagram. */
-  diagram?: BagrutDiagramSpec;
-  /** Numbered step-by-step derivation. */
-  steps: SolutionStep[];
-  /** Highlighted final answer (supports inline $...$). */
-  answer: string;
-}
-
-export interface BagrutFullSolution {
-  /** Matches BagrutLink.id, e.g. "572-2026-1-q3". */
-  id: string;
-  /** Concise original summary of the givens in our own words. */
-  setup: string;
-  /** Overview diagram for the question. */
-  diagram?: BagrutDiagramSpec;
-  /** Step-by-step justified solution per sub-part. */
-  parts: SolutionPart[];
-  /** Question-specific pitfalls to watch out for. */
-  mistakes?: string[];
-}
+/** CMS objects with labeled coordinates, converted to the existing renderer's tuples. */
+const number = z.number();
+const color = z.literal([1, 2, 3, 4, 5]);
+export type PlotColor = z.infer<typeof color>;
+const pt = z.strictObject({ x: number, y: number }).transform(({ x, y }): [number, number] => [x, y]);
+const range = pt.refine(([min, max]) => min < max, 'Expected an increasing axis range');
+const flag = z.boolean().optional();
+const label = text.optional();
+const style = { color: color.optional(), dash: flag };
+const center = { cx: number, cy: number, r: number.positive() };
+const position = { at: pt, color: color.optional() };
+const offset = { dx: number.optional(), dy: number.optional() };
+const diagram = z.strictObject({
+  alt: text, caption: label, x: range, y: range, axes: flag, xName: label, yName: label, grid: flag,
+  circles: z.strictObject({ ...center, ...style, fill: flag }).array().optional(),
+  polys: z.strictObject({ pts: pt.array().min(2), ...style, close: flag, fill: flag }).array().optional(),
+  segments: z.strictObject({ from: pt, to: pt, ...style, arrow: flag }).array().optional(),
+  arcs: z.strictObject({ ...center, startDeg: number, endDeg: number, color: color.optional(), label }).array().optional(),
+  dots: z.strictObject({ ...position, ...offset, label, hollow: flag }).array().optional(),
+  texts: z.strictObject({ ...position, text }).array().optional(),
+});
+const step = z.strictObject({ title: text, explain: text, math: text.array().optional(), reason: label });
+const part = z.strictObject({ label: text, ask: text, diagram: diagram.optional(), steps: step.array().min(1), answer: text });
+export const solutionSchema = z.strictObject({
+  id: z.string().regex(/^(572|582)-\d{4}-\d+-q[1-5]$/), setup: text, diagram: diagram.optional(),
+  parts: part.array().min(1), mistakes: text.array().optional(),
+});
+export type BagrutDiagramSpec = z.output<typeof diagram>;
+export type SolutionStep = z.output<typeof step>;
+export type SolutionPart = z.output<typeof part>;
+export type BagrutFullSolution = z.output<typeof solutionSchema>;

@@ -1,0 +1,47 @@
+{
+  "step": "מפרקים את השאלה לסעיפים, מזהים את הנתונים הגאומטריים או האלגבריים ומיישמים את נוסחאות הנושא.",
+  "units": [
+    {
+      "topic": "analytic",
+      "unit": "analytic/05-loci/08-combined"
+    },
+    {
+      "topic": "vectors",
+      "unit": "vectors/05-distances/08-combined"
+    },
+    {
+      "topic": "complex",
+      "unit": "complex/06-equations/06-combined"
+    },
+    {
+      "topic": "complex-sequences",
+      "unit": "complex-sequences/04-exam-strategy/05-full-questions"
+    },
+    {
+      "topic": "exp-log",
+      "unit": "exp-log/03-investigation/08-combined"
+    },
+    {
+      "topic": "sequences",
+      "unit": "sequences/01-basics/07-combined"
+    },
+    {
+      "topic": "space",
+      "unit": "space/02-areas-and-volumes/08-exam-volumes"
+    },
+    {
+      "topic": "growth",
+      "unit": "growth/01-models/08-bagrut"
+    }
+  ],
+  "wholeTopics": [
+    {
+      "unit": "complex-sequences/04-exam-strategy/01-recognise",
+      "topic": "complex-sequences"
+    },
+    {
+      "unit": "complex-sequences/04-exam-strategy/05-full-questions",
+      "topic": "complex-sequences"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import NextExam from '../components/site/NextExam.astro';
 import HubLinks from '../components/site/HubLinks.astro';
 import ClassTests, { type LessonTest } from '../components/practice/ClassTests';
 import ExamSimulator from '../components/practice/ExamSimulator';
-import { EXAM_INFO, EXAM_SCHEDULE_PAGE } from '../data/exam-info';
+import { EXAM_INFO, EXAM_DATES, EXCLUSIONS, EXCLUSION_TITLE, EXAM_SCHEDULE_PAGE } from '../data/exam-info';
 import { MOCK_EXAMS } from '../data/mock-exams';
 import { CLASS_TESTS, isReady, TEST_GROUPS } from '../data/class-tests/index';
 import { VISIBLE_COURSES } from '../data/courses';
@@ -40,12 +40,10 @@ const lessonTests: Record<string, LessonTest[]> = Object.fromEntries(TEST_GROUPS
 })]));
 const national = VISIBLE_COURSES.filter((c) => c.exams === 'national').map((c) => c.id).join(' ');
 
-type Fact = { value: string; source: string; asOf?: string; note?: string };
-const I: Record<string, Fact> = EXAM_INFO as never;
-const removed = I.removed.value.split(': ')[1].replace(/\.$/, '').split('; ');
+const I = EXAM_INFO;
+const removed = EXCLUSIONS;
 const day = (iso: string) => iso.split('-').reverse().map(Number).join('.');
-const dates: [string, string, boolean][] = [['חורף 2027', 'winter', false], ['קיץ 2027, מועד א', 'summerA', true], ['קיץ 2027, מועד ב', 'summerB', true]];
-const rules: [string, string][] = [['משך', 'duration'], ['מבנה', 'structure'], ['ניקוד', 'points'], ['תוכן', 'chapters'], ['חומר עזר', 'aids'], ['שאלון מותאם', 'adapted'], ['משקל בציון', 'weight']];
+const rules = [['משך', 'duration'], ['מבנה', 'structure'], ['ניקוד', 'points'], ['תוכן', 'chapters'], ['חומר עזר', 'aids'], ['שאלון מותאם', 'adapted'], ['משקל בציון', 'weight']] as const;
 ---
 <Base title="בחינה" description="מתכונות עם שעון, בדיקה, ציון ופתרונות, שאלות אמיתיות מבגרויות, תוכנית לימוד ומועדי הבחינה הרשמיים.">
   <div data-for={national}>
@@ -61,10 +59,10 @@ const rules: [string, string][] = [['משך', 'duration'], ['מבנה', 'structu
   <div class="exam-about more">
     <details id="dates"><summary>מועדי הבחינה</summary>
     <dl>
-      {dates.map(([name, key, draft]) => (
+      {EXAM_DATES.map(({ label: name, draft, ...f }) => (
         <div><dt>{name}{draft && <span class="draft">טיוטה, לא סופי</span>}</dt>
-          <dd>{I[key].value}
-            <span class="src">{I[key].note} <a href={I[key].source} target="_blank" rel="noopener">מסמך משרד החינוך{I[key].asOf && `, ${day(I[key].asOf!)}`}</a></span></dd></div>
+          <dd>{f.value}
+            <span class="src">{f.note} <a href={f.source} target="_blank" rel="noopener">מסמך משרד החינוך{f.asOf && `, ${day(f.asOf!)}`}</a></span></dd></div>
       ))}
     </dl>
     <p>לפני הבחינה בדקו את <a href={EXAM_SCHEDULE_PAGE} target="_blank" rel="noopener">הלוח העדכני באתר המשרד</a>.</p>
@@ -76,7 +74,7 @@ const rules: [string, string][] = [['משך', 'duration'], ['מבנה', 'structu
       ))}
     </dl>
     </details>
-    <details id="syllabus"><summary>מה ירד במיקוד 2027</summary>
+    <details id="syllabus"><summary>{EXCLUSION_TITLE}</summary>
     <ul>{removed.map((r) => <li>{r}</li>)}</ul>
     <p>{I.removed.note} <a href={I.removed.source} target="_blank" rel="noopener">מסמך המיקוד הרשמי</a></p>
     </details>

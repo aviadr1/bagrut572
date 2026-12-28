@@ -1,8 +1,7 @@
 ---
 /** The next sitting and the days left to it. Use once in a page. */
-import { EXAM_INFO } from '../../data/exam-info';
-const sittings = [['חורף 2027', EXAM_INFO.winter], ['קיץ 2027, מועד א', EXAM_INFO.summerA], ['קיץ 2027, מועד ב', EXAM_INFO.summerB]] as const;
-const dates = sittings.map(([name, f]) => ({ name, date: f.slot.date, text: f.slot.date.split('-').reverse().map(Number).join('.'), draft: f !== EXAM_INFO.winter }));
+import { EXAM_DATES } from '../../data/exam-info';
+const dates = EXAM_DATES.map((f) => ({ name: f.label, date: f.slot.date, text: f.slot.date.split('-').reverse().map(Number).join('.'), draft: f.draft }));
 ---
 <span id="when" data-dates={JSON.stringify(dates)}>הבחינה הקרובה: {dates[0].name}, {dates[0].text}.</span>
 <script>

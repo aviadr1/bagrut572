@@ -1,11 +1,11 @@
 ---
 import { renderMath } from '../MathText';
 import type { Video } from '../../data/types';
-import { madeWithAi } from '../../lib/video-order';
+import { madeWithAi, videoUrl } from '../../lib/video-order';
 interface Props { video: Video }
 const { video: v } = Astro.props;
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-const ytUrl = `https://www.youtube.com/watch?v=${v.youtubeId}${v.start ? `&t=${v.start}s` : ''}`;
+const ytUrl = videoUrl(v);
 ---
 <article class="video" data-lang={v.lang}>
   <a class="video-frame" href={ytUrl} data-start={v.start || undefined} data-yt={v.youtubeId} data-title={v.title} aria-label={`הפעלת הסרטון: ${v.title}`}>

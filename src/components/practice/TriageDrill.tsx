@@ -1,3 +1,4 @@
+import { shareUrl as shareMessage } from '../../lib/site-links';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { topicsOf, type Course } from '../../data/courses';
 import { TOPICS as ALL_READY, type TopicId } from '../../data/curriculum';
@@ -355,7 +356,7 @@ function Drill({ course, all }: { course: Course; all: TriageItem[] }) {
       mode === 'challenge'
         ? `עשיתי ${totalLabel} ב־${elapsedSec} שניות באתגר זיהוי טכניקה (${topicLabel}). נראה אתכם עוקפים אותי על אותן שאלות בדיוק:\n${shareUrl}`
         : `הגעתי ל־${totalLabel} בזיהוי טכניקה (${topicLabel}). בואו נבדוק מה תעשו באתגר 10 שאלות:\n${shareUrl}`;
-    return `https://wa.me/?text=${encodeURIComponent(text)}`;
+    return shareMessage(text);
   }, [mode, topic, score, totalAnswered, elapsedSec, shareUrl]);
 
   const copyLink = async () => {

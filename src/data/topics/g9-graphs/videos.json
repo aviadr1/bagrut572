@@ -1,6 +1,6 @@
 [
   {
-    "youtubeId": "02i8KOWtNnU",
+    "url": "https://www.youtube.com/watch?v=02i8KOWtNnU",
     "title": "קדם אנליזה – קריאת גרפים והצבה בפונקציה",
     "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
     "lang": "he",
@@ -15,7 +15,7 @@
     "why": "קריאת גרף פונקציה, מציאת נקודות חיתוך עם הצירים והצבה בפונקציה."
   },
   {
-    "youtubeId": "LNSB0N6esPU",
+    "url": "https://www.youtube.com/watch?v=LNSB0N6esPU",
     "title": "Introduction to intercepts |  Algebra I | Khan Academy",
     "channel": "Khan Academy",
     "lang": "en",
@@ -30,7 +30,7 @@
     "why": "זיהוי נקודות חיתוך עם צירי $x$ ו-$y$ מתוך גרף (באנגלית)."
   },
   {
-    "youtubeId": "Hoyv3-BMAGc",
+    "url": "https://www.youtube.com/watch?v=Hoyv3-BMAGc",
     "title": "Introduction to minimum and maximum points | Functions | Algebra I | Khan Academy",
     "channel": "Khan Academy",
     "lang": "en",
@@ -45,7 +45,7 @@
     "why": "מבוא לנקודות מינימום ומקסימום על גרף של פונקציה (באנגלית)."
   },
   {
-    "youtubeId": "LJ7PDejA3Ag",
+    "url": "https://www.youtube.com/watch?v=LJ7PDejA3Ag",
     "title": "🎓פרבולה כיתה ט-מציאת תחומי עלייה ותחומי ירידה של פרבולה.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -60,7 +60,7 @@
     "why": "מציאת תחומי עלייה ותחומי ירידה מתוך גרף בכיתה ט׳."
   },
   {
-    "youtubeId": "wgKvy39jcHw",
+    "url": "https://www.youtube.com/watch?v=wgKvy39jcHw",
     "title": "🎓פרבולה כיתה ט-מציאת תחומי חיוביות ושליליות של פרבולה.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -75,7 +75,7 @@
     "why": "מציאת תחומי חיוביות ושליליות של פונקציה מתוך גרף בכיתה ט׳."
   },
   {
-    "youtubeId": "eDv7dk9uNmM",
+    "url": "https://www.youtube.com/watch?v=eDv7dk9uNmM",
     "title": "Positive and negative intervals examples | Functions and their graphs | Algebra II | Khan Academy",
     "channel": "Khan Academy",
     "lang": "en",
@@ -90,7 +90,7 @@
     "why": "דוגמאות קצרות לקריאת תחומי חיוביות ושליליות מגרף (באנגלית)."
   },
   {
-    "youtubeId": "Z5Wt5T9iCtg",
+    "url": "https://www.youtube.com/watch?v=Z5Wt5T9iCtg",
     "title": "פתרון בוחן 41 - 5 יחידות-כמה פתרונות יש למשוואה על סמך גרף הפונקציה.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -105,7 +105,7 @@
     "why": "איך קובעים כמה פתרונות יש למשוואה $f(x)=k$ באמצעות חיתוך עם ישר אופקי בגרף."
   },
   {
-    "youtubeId": "EQwrOE86YPw",
+    "url": "https://www.youtube.com/watch?v=EQwrOE86YPw",
     "title": "Determining the number of solutions of a quadratic graphically | Khan Academy",
     "channel": "Khan Academy",
     "lang": "en",
@@ -120,7 +120,7 @@
     "why": "קביעת מספר הפתרונות של משוואה ריבועית מתוך גרף הפונקציה (באנגלית)."
   },
   {
-    "youtubeId": "REsYCgrkwmk",
+    "url": "https://www.youtube.com/watch?v=REsYCgrkwmk",
     "title": "קדם אנליזה -כיתות ט-י-התאמה בין גרף לפונקציה וזיהוי תחומי חיוביות/שליליות.שאלה 2.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -135,7 +135,7 @@
     "why": "התאמה בין גרף לביטוי הפונקציה וזיהוי תכונות הגרף לכיתה ט׳."
   },
   {
-    "youtubeId": "_5RwkQ8sPA0",
+    "url": "https://www.youtube.com/watch?v=_5RwkQ8sPA0",
     "title": "שאלה באוריינות-כיתה ט קריאת גרפים-שני אצנים",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -150,7 +150,7 @@
     "why": "שאלת אוריינות בקריאת גרפים לכיתה ט׳ המשלבת השוואה בין שני גרפים."
   },
   {
-    "youtubeId": "dKTm7NVvPio",
+    "url": "https://www.youtube.com/watch?v=dKTm7NVvPio",
     "title": "✏️פרבולה כיתה ט-הזזה אפקית והזזה אנכית של פרבולה בהצגה קודקודית.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -165,7 +165,7 @@
     "why": "הזזה אופקית ואנכית של פרבולה בהצגה הקודקודית לכיתה ט׳."
   },
   {
-    "youtubeId": "BSaAJO6Vvbo",
+    "url": "https://www.youtube.com/watch?v=BSaAJO6Vvbo",
     "title": "פרבולה כיתה ט-הזזה אנכית למעלה ולמטה-משפחת  y=x^2+c",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -180,7 +180,7 @@
     "why": "הסבר מפורט על הזזה אנכית של פרבולות ממשפחת $y=x^2+c$ בכיתה ט׳."
   },
   {
-    "youtubeId": "7QMoNY6FzvM",
+    "url": "https://www.youtube.com/watch?v=7QMoNY6FzvM",
     "title": "Graphing a parabola in vertex form | Quadratic equations | Algebra I | Khan Academy",
     "channel": "Khan Academy",
     "lang": "en",
@@ -195,7 +195,7 @@
     "why": "שרטוט פרבולה מתוך הצורה הקודקודית וההזזות שלה (באנגלית)."
   },
   {
-    "youtubeId": "fs7kymwq4CQ",
+    "url": "https://www.youtube.com/watch?v=fs7kymwq4CQ",
     "title": "מציאת קודקוד פרבולה-כיתה ט",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -210,7 +210,7 @@
     "why": "מציאת שיעורי קודקוד הפרבולה מתוך ההצגה הסטנדרטית לכיתה ט׳."
   },
   {
-    "youtubeId": "tDn8vRcf6nM",
+    "url": "https://www.youtube.com/watch?v=tDn8vRcf6nM",
     "title": "פרבולה-מציאת נקודות חיתוך של פרבולה עם הצירים",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -225,7 +225,7 @@
     "why": "מציאת נקודות החיתוך של פרבולה עם צירי $x$ ו-$y$."
   },
   {
-    "youtubeId": "8eNdULrXc0g",
+    "url": "https://www.youtube.com/watch?v=8eNdULrXc0g",
     "title": "מהו ציר סימטריה של פרבולה",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -240,7 +240,7 @@
     "why": "מהו ציר הסימטריה של פרבולה ואיך מוצאים את משוואתו."
   },
   {
-    "youtubeId": "DKqNRODDRIw",
+    "url": "https://www.youtube.com/watch?v=DKqNRODDRIw",
     "title": "פרבולה כיתה ט-חקירת פרבולה,חיתוך עם הצירים,קודקוד,מציאת שטחים ומציאת פרמטר",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -255,7 +255,7 @@
     "why": "חקירת פרבולה מלאה לכיתה ט׳: קודקוד, נקודות חיתוך עם הצירים וחישוב שטחים."
   },
   {
-    "youtubeId": "DBMV2vzSaDA",
+    "url": "https://www.youtube.com/watch?v=DBMV2vzSaDA",
     "title": "חקירת פרבולה כיתה ט-רמה מתקדמת-סעיף חשיבה/הזזה בסוף.כדאי להכיר",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -270,7 +270,7 @@
     "why": "חקירת פרבולה ברמה מתקדמת לכיתה ט׳ כולל סעיף הזזה וחשיבה."
   },
   {
-    "youtubeId": "OdnGT1uF11w",
+    "url": "https://www.youtube.com/watch?v=OdnGT1uF11w",
     "title": "פרבולה כיתה ט-נחקור פרבולה וישר החותכים זה את זה.",
     "channel": "עובד לב ארי",
     "lang": "he",
@@ -285,7 +285,7 @@
     "why": "חקירת פרבולה וישר החותכים זה את זה ומציאת נקודות החיתוך ביניהם."
   },
   {
-    "youtubeId": "yWNooTvlk3o",
+    "url": "https://www.youtube.com/watch?v=yWNooTvlk3o",
     "title": "פרבולה כיתה ט-רמה מוגברת-חיתוך בין ישר לפרבולה ובאיזה תחום מתקיים f(x) מעל g(x).",
     "channel": "עובד לב ארי",
     "lang": "he",

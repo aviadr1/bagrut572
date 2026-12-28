@@ -193,7 +193,7 @@ E['mock-7-q3'] = [Open([re(a1_7) * re(1 / a1_7) + im(a1_7) * im(1 / a1_7) == 0])
   sum(shoelace([Integer(0), N(a1_7 * q7**(j - 1), 25), N(a1_7 * q7**j, 25)]) for j in range(1, 120))]
 f7a = x**2 * (log(x) - 1); xm7 = solve(diff(f7a, x), x)[0]; g7a = 1 / f7a
 E['mock-7-q4'] = [Choice([True, False, False, False]), xm7, [v for v in solve(f7a, x) if v > 0][0],
-  g7a.subs(x, xm7), nsolve(Integral(diff(f7a, x), (x, xm7, s)) - E / 2, 2.7, prec=30)]
+  g7a.subs(x, xm7), nsolve(integrate(diff(f7a, x), (x, xm7, s)) - exp(1) / 2, 2.7, prec=30)]
 f7b = exp(2 * x) - 5 * exp(x) + 2 * x; cr7 = solve(diff(f7b, x), x)
 mx7 = [v for v in cr7 if diff(f7b, x, 2).subs(x, v) < 0][0]
 E['mock-7-q5'] = [Choice([True, False, False, False]), mx7, solve(diff(f7b, x, 2), x)[0],

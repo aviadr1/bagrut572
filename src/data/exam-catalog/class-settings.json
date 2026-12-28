@@ -1,0 +1,144 @@
+{
+  "sheet": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/4-MATH-Formula_NEW.pdf",
+  "heading": "מתמטיקה, כיתה י׳, 4 יחידות.",
+  "instructions": "מותר להשתמש במחשבון ובדף הנוסחאות ל־4 יחידות. כתבו דרך מלאה ונימוקים. המבנה של המבחן הוא של אתר ללמוד, לא של משרד החינוך.",
+  "formats": [
+    {
+      "minutes": 90,
+      "questions": 4,
+      "description": "שעה וחצי. ארבע שאלות, עונים על כולן, 25 נקודות לשאלה."
+    },
+    {
+      "minutes": 180,
+      "questions": 8,
+      "choose": 5,
+      "description": "3 שעות. שמונה שאלות בשלושה פרקים. עונים על חמש, לפחות אחת מכל פרק, 20 נקודות לשאלה."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "א",
+      "name": "סטטיסטיקה והסתברות"
+    },
+    {
+      "id": "ב",
+      "name": "גאומטריה"
+    },
+    {
+      "id": "ג",
+      "name": "חשבון דיפרנציאלי"
+    }
+  ],
+  "groups": [
+    {
+      "id": "test-1",
+      "title": "מבחן 1",
+      "about": "משוואת ישר, משוואות ומערכות, פרבולה, חפיפת משולשים",
+      "lessons": [
+        "g10-algebra/01-factoring",
+        "g10-algebra/02-powers-and-roots",
+        "g10-algebra/03-equations",
+        "g10-algebra/04-systems",
+        "g10-algebra/05-inequalities",
+        "g10-functions/01-read-a-graph",
+        "g10-functions/02-linear-and-quadratic",
+        "g10-geometry/01-toolbox",
+        "g10-lines/01-points",
+        "g10-lines/02-line-equation",
+        "g10-lines/03-two-lines"
+      ],
+      "tests": [
+        "g10-test-1a",
+        "g10-test-1b"
+      ]
+    },
+    {
+      "id": "test-2",
+      "title": "מבחן 2",
+      "about": "מרובע על הצירים, דמיון, הזזת גרפים, ערך מוחלט",
+      "lessons": [
+        "g10-algebra/06-fractions",
+        "g10-functions/03-powers-and-parity",
+        "g10-functions/04-transformations",
+        "g10-functions/05-absolute-value",
+        "g10-geometry/02-midsegment",
+        "g10-geometry/03-similarity",
+        "g10-lines/04-shapes"
+      ],
+      "tests": [
+        "g10-test-2a",
+        "g10-test-2b"
+      ]
+    },
+    {
+      "id": "test-3",
+      "title": "מבחן 3",
+      "about": "טריגונומטריה, שיפוע וזווית, חקירת פולינום, גרף הנגזרת",
+      "lessons": [
+        "g10-trig/01-ratios",
+        "g10-trig/02-values",
+        "g10-trig/03-shapes",
+        "g10-lines/05-slope-and-angle",
+        "g10-derivative/01-rate-of-change",
+        "g10-derivative/02-rules",
+        "g10-derivative/03-tangent",
+        "g10-derivative/04-investigation",
+        "g10-derivative/05-derivative-graph"
+      ],
+      "tests": [
+        "g10-test-3a",
+        "g10-test-3b"
+      ]
+    },
+    {
+      "id": "test-4",
+      "title": "מבחן 4",
+      "about": "קווים מיוחדים במשולש, פונקציית שורש, בעיות קיצון",
+      "lessons": [
+        "g10-geometry/04-medians-and-heights",
+        "g10-geometry/05-bisectors",
+        "g10-roots/01-meet-root",
+        "g10-roots/02-equations",
+        "g10-roots/03-derivative",
+        "g10-roots/04-investigation",
+        "g10-extremum/01-method",
+        "g10-extremum/02-geometry",
+        "g10-extremum/03-on-graphs",
+        "g10-extremum/04-with-roots"
+      ],
+      "tests": [
+        "g10-test-4a",
+        "g10-test-4b"
+      ]
+    },
+    {
+      "id": "test-5",
+      "title": "מבחן 5",
+      "about": "סטטיסטיקה והסתברות",
+      "lessons": [
+        "g10-statistics/01-data",
+        "g10-statistics/02-graphs",
+        "g10-statistics/03-center",
+        "g10-statistics/04-spread",
+        "g10-probability/01-events",
+        "g10-probability/02-table",
+        "g10-probability/03-conditional",
+        "g10-probability/04-tree"
+      ],
+      "tests": [
+        "g10-test-5a",
+        "g10-test-5b"
+      ]
+    },
+    {
+      "id": "test-year",
+      "title": "מבחן שנתי",
+      "about": "כל החומר של השנה",
+      "lessons": [],
+      "tests": [
+        "g10-test-year-a",
+        "g10-test-year-b"
+      ]
+    }
+  ]
+}

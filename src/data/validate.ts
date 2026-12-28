@@ -14,6 +14,7 @@ export const LANGS = ['he', 'en'] as const;
 export const KINDS = ['exam', 'solution', 'matkonet', 'worksheet', 'summary', 'course', 'formula-sheet'] as const;
 
 const VIDEO: Record<keyof Video, Rule> = {
+  url: { ok: v => typeof v === 'string' && URL.canParse(v), want: 'a YouTube URL' },
   youtubeId: must({ ok: (v) => typeof v === 'string' && /^[\w-]{11}$/.test(v), want: 'the 11 characters of a YouTube id' }),
   title: must(text), channel: must(text), lang: must(oneOf(LANGS)), topic: must(oneOf(TOPIC_IDS)),
   lessons: { ok: (v) => Array.isArray(v) && v.every((l) => ALL_LESSONS.includes(l)), want: 'a list of lesson ids from curriculum.ts' },
@@ -23,6 +24,7 @@ const VIDEO: Record<keyof Video, Rule> = {
   why: must(text),
 };
 const RESOURCE: Record<keyof Resource, Rule> = {
+  id: { ok: (v) => typeof v === 'string' && /^[a-z0-9-]+$/.test(v), want: 'stable reference id' },
   title: must(text), source: must(text), kind: must(oneOf(KINDS)), topic: must(oneOf([...TOPIC_IDS, 'exam'])),
   url: must({ ok: (v) => typeof v === 'string' && /^https?:\/\//.test(v) && URL.canParse(v), want: 'a full http(s) address' }),
   year: { ok: (v) => typeof v === 'string' && /^\d{4}$/.test(v), want: 'a year such as "2026", as text' },
@@ -50,4 +52,35 @@ function check<T>(file: string, data: unknown, rules: Record<string, Rule>, key:
   return data as T[];
 }
 export const checkVideos = (data: unknown, file = 'videos.json') => check<Video>(file, data, VIDEO, 'youtubeId');
-export const checkResources = (data: unknown) => check<Resource>('resources.json', data, RESOURCE, 'url');
+/** URL is the only video identity in author records. Keep playlist and attribution parameters
+ * on direct links. Derive the embed ID and normalize timestamped links for the player. */
+export function readVideos(data: unknown, file = 'videos.json'): Video[] {
+  if (!Array.isArray(data)) throw Error(file + ': expected a video list');
+  return checkVideos(data.map(({ url, ...record }, index) => {
+    const invalid = () => new Error(file + ' #' + (index + 1) + ': invalid YouTube URL or timestamp');
+    if (typeof url !== 'string' || !URL.canParse(url) || 'youtubeId' in record) throw invalid();
+    const u = new URL(url);
+    if (!/^https?:$/.test(u.protocol) || u.username || u.password || u.port) throw invalid();
+    const id = u.hostname === 'youtu.be' ? u.pathname.slice(1)
+      : /^(?:(?:www|m|music)\.)?youtube\.com$/.test(u.hostname)
+        ? u.pathname === '/watch' ? u.searchParams.get('v') : u.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]{11})\/?$/)?.[1]
+        : null;
+    if (!id || !/^[\w-]{11}$/.test(id)) throw invalid();
+    const time = u.searchParams.get('t') ?? u.searchParams.get('start') ?? u.hash.match(/^#t=(.+)$/)?.[1];
+    if (time !== undefined) {
+      const m = time.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
+      if (!m || !time) throw invalid();
+      const seconds = Number(m[1] || 0) * 3600 + Number(m[2] || 0) * 60 + Number(m[3] || 0);
+      if (record.start !== undefined && record.start !== seconds) throw invalid();
+      if (seconds) record.start = seconds;
+    }
+    return { ...record, url, youtubeId: id };
+  }), file);
+}
+
+export function checkResources(data: unknown): Resource[] {
+  const resources = check<Resource>('resources.json', data, RESOURCE, 'url');
+  const ids = resources.flatMap((r) => r.id ? [r.id] : []);
+  if (new Set(ids).size !== ids.length) throw new Error('resources.json: the same resource id appears twice');
+  return resources;
+}

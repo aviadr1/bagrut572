@@ -1,0 +1,564 @@
+[
+  {
+    "lesson": "sequences/01-basics",
+    "assets": [
+      "asset-001",
+      "asset-002",
+      "asset-003",
+      "asset-004"
+    ]
+  },
+  {
+    "lesson": "sequences/02-finite-sum",
+    "assets": [
+      "asset-001",
+      "asset-002",
+      "asset-005",
+      "asset-004"
+    ]
+  },
+  {
+    "lesson": "sequences/03-infinite-sum",
+    "assets": [
+      "asset-006",
+      "asset-007",
+      "asset-008",
+      "asset-009"
+    ]
+  },
+  {
+    "lesson": "sequences/04-recursion-and-subsequences",
+    "assets": [
+      "asset-001",
+      "asset-010",
+      "asset-011"
+    ]
+  },
+  {
+    "lesson": "complex/01-algebraic-form",
+    "assets": [
+      "asset-012",
+      "asset-013",
+      "asset-014",
+      "asset-015",
+      "asset-016"
+    ]
+  },
+  {
+    "lesson": "complex/02-gauss-plane",
+    "assets": [
+      "asset-017",
+      "asset-018",
+      "asset-019",
+      "asset-020",
+      "asset-016"
+    ]
+  },
+  {
+    "lesson": "complex/03-polar-form",
+    "assets": [
+      "asset-012",
+      "asset-021",
+      "asset-022",
+      "asset-016"
+    ]
+  },
+  {
+    "lesson": "complex/04-de-moivre",
+    "assets": [
+      "asset-013",
+      "asset-021",
+      "asset-023",
+      "asset-016"
+    ]
+  },
+  {
+    "lesson": "complex/05-roots",
+    "assets": [
+      "asset-024",
+      "asset-025",
+      "asset-026",
+      "asset-016"
+    ]
+  },
+  {
+    "lesson": "complex/06-equations",
+    "assets": [
+      "asset-027",
+      "asset-028",
+      "asset-029",
+      "asset-016"
+    ]
+  },
+  {
+    "lesson": "complex/07-loci",
+    "assets": [
+      "asset-018",
+      "asset-019",
+      "asset-030",
+      "asset-016"
+    ]
+  },
+  {
+    "lesson": "complex-sequences/01-spirals",
+    "assets": [
+      "asset-031",
+      "asset-032",
+      "asset-033",
+      "asset-016"
+    ]
+  },
+  {
+    "lesson": "complex-sequences/02-sums",
+    "assets": [
+      "asset-031",
+      "asset-032",
+      "asset-033",
+      "asset-016"
+    ]
+  },
+  {
+    "lesson": "complex-sequences/03-roots-as-sequence",
+    "assets": [
+      "asset-031",
+      "asset-032",
+      "asset-033",
+      "asset-016"
+    ]
+  },
+  {
+    "lesson": "complex-sequences/04-exam-strategy",
+    "assets": [
+      "asset-031",
+      "asset-032",
+      "asset-033",
+      "asset-016"
+    ]
+  },
+  {
+    "lesson": "vectors/01-geometric-vectors",
+    "assets": [
+      "asset-034",
+      "asset-035",
+      "asset-036",
+      "asset-037",
+      "asset-038"
+    ]
+  },
+  {
+    "lesson": "vectors/02-dot-product",
+    "assets": [
+      "asset-039",
+      "asset-040",
+      "asset-041",
+      "asset-042",
+      "asset-038"
+    ]
+  },
+  {
+    "lesson": "vectors/03-lines-and-planes",
+    "assets": [
+      "asset-043",
+      "asset-044",
+      "asset-045",
+      "asset-046",
+      "asset-047"
+    ]
+  },
+  {
+    "lesson": "vectors/04-relations-and-angles",
+    "assets": [
+      "asset-048",
+      "asset-049",
+      "asset-050",
+      "asset-051",
+      "asset-047"
+    ]
+  },
+  {
+    "lesson": "vectors/05-distances",
+    "assets": [
+      "asset-052",
+      "asset-053",
+      "asset-054",
+      "asset-055",
+      "asset-047"
+    ]
+  },
+  {
+    "lesson": "space/01-angles-in-solids",
+    "assets": [
+      "asset-056",
+      "asset-057",
+      "asset-058",
+      "asset-059"
+    ]
+  },
+  {
+    "lesson": "space/02-areas-and-volumes",
+    "assets": [
+      "asset-057",
+      "asset-060",
+      "asset-061",
+      "asset-059"
+    ]
+  },
+  {
+    "lesson": "analytic/01-line-and-circle",
+    "assets": [
+      "asset-062",
+      "asset-063",
+      "asset-064",
+      "asset-065",
+      "asset-066"
+    ]
+  },
+  {
+    "lesson": "analytic/02-parabola",
+    "assets": [
+      "asset-067",
+      "asset-068",
+      "asset-069",
+      "asset-070"
+    ]
+  },
+  {
+    "lesson": "analytic/03-ellipse",
+    "assets": [
+      "asset-071",
+      "asset-072",
+      "asset-073",
+      "asset-074"
+    ]
+  },
+  {
+    "lesson": "analytic/04-hyperbola",
+    "assets": [
+      "asset-075",
+      "asset-076",
+      "asset-077",
+      "asset-078"
+    ]
+  },
+  {
+    "lesson": "analytic/05-loci",
+    "assets": [
+      "asset-079",
+      "asset-080",
+      "asset-081",
+      "asset-082"
+    ]
+  },
+  {
+    "lesson": "exp-log/01-exponential",
+    "assets": [
+      "asset-083",
+      "asset-084",
+      "asset-085",
+      "asset-086"
+    ]
+  },
+  {
+    "lesson": "exp-log/02-logarithmic",
+    "assets": [
+      "asset-087",
+      "asset-088",
+      "asset-089",
+      "asset-090"
+    ]
+  },
+  {
+    "lesson": "exp-log/03-investigation",
+    "assets": [
+      "asset-091",
+      "asset-092",
+      "asset-093"
+    ]
+  },
+  {
+    "lesson": "exp-log/04-integrals",
+    "assets": [
+      "asset-094",
+      "asset-095",
+      "asset-096",
+      "asset-097"
+    ]
+  },
+  {
+    "lesson": "exp-log/05-derivative-graphs",
+    "assets": [
+      "asset-098",
+      "asset-099",
+      "asset-100"
+    ]
+  },
+  {
+    "lesson": "exp-log/06-optimization",
+    "assets": [
+      "asset-101",
+      "asset-102",
+      "asset-103"
+    ]
+  },
+  {
+    "lesson": "growth/01-models",
+    "assets": [
+      "asset-104",
+      "asset-105",
+      "asset-106"
+    ]
+  },
+  {
+    "lesson": "g10-algebra/01-factoring",
+    "assets": [
+      "asset-107",
+      "asset-108"
+    ]
+  },
+  {
+    "lesson": "g10-algebra/03-equations",
+    "assets": [
+      "asset-109",
+      "asset-110"
+    ]
+  },
+  {
+    "lesson": "g10-algebra/04-systems",
+    "assets": [
+      "asset-111",
+      "asset-112"
+    ]
+  },
+  {
+    "lesson": "g10-algebra/05-inequalities",
+    "assets": [
+      "asset-113",
+      "asset-114"
+    ]
+  },
+  {
+    "lesson": "g10-algebra/06-fractions",
+    "assets": [
+      "asset-115"
+    ]
+  },
+  {
+    "lesson": "g10-functions/01-read-a-graph",
+    "assets": [
+      "asset-116"
+    ]
+  },
+  {
+    "lesson": "g10-functions/02-linear-and-quadratic",
+    "assets": [
+      "asset-116"
+    ]
+  },
+  {
+    "lesson": "g10-functions/04-transformations",
+    "assets": [
+      "asset-117"
+    ]
+  },
+  {
+    "lesson": "g10-derivative/02-rules",
+    "assets": [
+      "asset-118"
+    ]
+  },
+  {
+    "lesson": "g10-derivative/03-tangent",
+    "assets": [
+      "asset-119"
+    ]
+  },
+  {
+    "lesson": "g10-derivative/04-investigation",
+    "assets": [
+      "asset-118",
+      "asset-120"
+    ]
+  },
+  {
+    "lesson": "g10-derivative/05-derivative-graph",
+    "assets": [
+      "asset-121"
+    ]
+  },
+  {
+    "lesson": "g10-roots/01-meet-root",
+    "assets": [
+      "asset-122"
+    ]
+  },
+  {
+    "lesson": "g10-roots/02-equations",
+    "assets": [
+      "asset-123"
+    ]
+  },
+  {
+    "lesson": "g10-roots/03-derivative",
+    "assets": [
+      "asset-124"
+    ]
+  },
+  {
+    "lesson": "g10-roots/04-investigation",
+    "assets": [
+      "asset-122"
+    ]
+  },
+  {
+    "lesson": "g10-extremum/01-method",
+    "assets": [
+      "asset-125"
+    ]
+  },
+  {
+    "lesson": "g10-extremum/02-geometry",
+    "assets": [
+      "asset-125"
+    ]
+  },
+  {
+    "lesson": "g10-extremum/03-on-graphs",
+    "assets": [
+      "asset-125"
+    ]
+  },
+  {
+    "lesson": "g10-extremum/04-with-roots",
+    "assets": [
+      "asset-125"
+    ]
+  },
+  {
+    "lesson": "g10-geometry/01-toolbox",
+    "assets": [
+      "asset-126",
+      "asset-127"
+    ]
+  },
+  {
+    "lesson": "g10-geometry/02-midsegment",
+    "assets": [
+      "asset-128",
+      "asset-129"
+    ]
+  },
+  {
+    "lesson": "g10-geometry/03-similarity",
+    "assets": [
+      "asset-130"
+    ]
+  },
+  {
+    "lesson": "g10-geometry/04-medians-and-heights",
+    "assets": [
+      "asset-131"
+    ]
+  },
+  {
+    "lesson": "g10-geometry/05-bisectors",
+    "assets": [
+      "asset-132"
+    ]
+  },
+  {
+    "lesson": "g10-trig/01-ratios",
+    "assets": [
+      "asset-133"
+    ]
+  },
+  {
+    "lesson": "g10-trig/02-values",
+    "assets": [
+      "asset-133"
+    ]
+  },
+  {
+    "lesson": "g10-trig/03-shapes",
+    "assets": [
+      "asset-133"
+    ]
+  },
+  {
+    "lesson": "g10-lines/01-points",
+    "assets": [
+      "asset-134"
+    ]
+  },
+  {
+    "lesson": "g10-lines/02-line-equation",
+    "assets": [
+      "asset-134"
+    ]
+  },
+  {
+    "lesson": "g10-lines/03-two-lines",
+    "assets": [
+      "asset-134"
+    ]
+  },
+  {
+    "lesson": "g10-lines/04-shapes",
+    "assets": [
+      "asset-134"
+    ]
+  },
+  {
+    "lesson": "g10-lines/05-slope-and-angle",
+    "assets": [
+      "asset-134"
+    ]
+  },
+  {
+    "lesson": "g10-statistics/01-data",
+    "assets": [
+      "asset-135"
+    ]
+  },
+  {
+    "lesson": "g10-statistics/02-graphs",
+    "assets": [
+      "asset-135"
+    ]
+  },
+  {
+    "lesson": "g10-statistics/03-center",
+    "assets": [
+      "asset-135"
+    ]
+  },
+  {
+    "lesson": "g10-statistics/04-spread",
+    "assets": [
+      "asset-135"
+    ]
+  },
+  {
+    "lesson": "g10-probability/01-events",
+    "assets": [
+      "asset-136"
+    ]
+  },
+  {
+    "lesson": "g10-probability/02-table",
+    "assets": [
+      "asset-136"
+    ]
+  },
+  {
+    "lesson": "g10-probability/03-conditional",
+    "assets": [
+      "asset-136"
+    ]
+  },
+  {
+    "lesson": "g10-probability/04-tree",
+    "assets": [
+      "asset-136"
+    ]
+  }
+]
