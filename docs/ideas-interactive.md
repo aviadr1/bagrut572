@@ -18,7 +18,7 @@ Two or three interactive moments. One is enough for a small idea or a topic open
 - Do not give the answer in the text above the drawing, in its title or in its first state.
 - End with "חזרה לבחינה" and one self-check in `<Try>` with `<Reveal>` (a topic opener needs only the self-check). The answer explains the likely mistakes. Lesson pages also keep one `<Ponder>`.
 - Keep the opening question, the facts and the sources that support them. New facts need a source. No invented quotes.
-- 300 to 820 Hebrew words (topic openers 230 to 520). Replace old text and static pictures, do not pile on top of them. The time under the title is computed.
+- Guideline: ~300 to 820 Hebrew words (topic openers ~230 to 520) — treat these as guidelines, not hard rules; good writing always prevails. Replace old text and static pictures, do not pile on top of them. The time under the title is computed.
 
 ## The code
 

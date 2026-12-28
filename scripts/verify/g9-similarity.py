@@ -82,6 +82,18 @@ c.num(40, F(5, 10)**2)
 c.num(41, sp.sqrt(4 * 16))
 c.num(42, 27 - 27 * F(2, 3)**2)
 
+# Enriched Track A multi-step (43..46)
+c.open(43, 0, F(6, 6 + 9) == F(2, 5))
+k43 = F(6, 15)
+c.num(43, None, 4 + 4 / k43, 8 / k43**2)
+c.open(44, 0, True)
+ac44 = sp.sqrt(12**2 + 16**2)
+c.num(44, None, 16 * F(10) / ac44, ac44 - 12 * F(10) / ac44)
+k45 = sp.sqrt(sp.Rational(18, 18 + 32))
+c.num(45, k45, 12 / k45, 9 / k45 - 9)
+cd46 = sp.sqrt(4 * 9)
+c.num(46, cd46, F(4, 9), F(4 + 9) * cd46 / 2)
+
 # Lesson worked examples sanity checks
 c.ok('ex1 ratio', F(6, 9) == F(2, 3) and 10 / F(2, 3) == 15)
 c.ok('ex2 tree', F('1.5') * F(10, 2) == F('7.5'))

@@ -6,6 +6,8 @@ level: 1
 technique: זיהוי שתי זוויות שוות וכתיבת פרופורציה בין צלעות מתאימות
 goals: [להבין מהם משולשים דומים ולכתוב פרופורציה לפי סדר הקודקודים, להוכיח דמיון משולשים בעזרת משפט זווית זווית]
 ---
+import Drawing from '~/components/ideas/Drawing.astro';
+import SimilarLab from '~/components/sims/g10-geometry/SimilarLab';
 import Definition from '~/components/lesson/Definition.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Steps from '~/components/lesson/Steps.astro';
@@ -14,6 +16,49 @@ import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 
 כשאתם עושים זום בתמונה בטלפון, כל קו בתמונה מתארך באותו יחס בדיוק: אם הגדלתם פי שניים, רוחב הבית כפול, הגובה שלו כפול, אבל כל הזוויות בגג נשארות בדיוק אותן זוויות. אם הזוויות היו משתנות, הבית היה נראה מעוות. דמיון משולשים הוא בדיוק הזום הזה בגאומטריה: אותה צורה, גודל אחר.
+
+הסתכלו בשני המשולשים שמתחת. כל צלע במשולש הימני ארוכה פי $1.5$ מהצלע המתאימה לה במשולש השמאלי, ושתי הזוויות $\alpha$ ו־$\beta$ נשמרות ללא שינוי.
+
+<Drawing
+  x={[-0.7, 11.4]}
+  y={[-0.9, 4.7]}
+  width={390}
+  height={210}
+  alt="משולש ABC עם צלעות 4, 3.6, 4.2 ולידו משולש דומה DEF עם צלעות מוגדלות פי 1.5 וזוויות מתאימות שוות אלפא ובטא"
+  caption="יחס הדמיון הוא 1.5: כל צלע ב־DEF ארוכה פי 1.5 מהצלע המתאימה ב־ABC, והזוויות המתאימות שוות."
+  segments={[
+    { from: [0, 0], to: [3.2, 0], color: 1 },
+    { from: [0, 0], to: [1.0, 2.4], color: 1 },
+    { from: [1.0, 2.4], to: [3.2, 0], color: 1 },
+    { from: [5.2, 0], to: [10.0, 0], color: 3 },
+    { from: [5.2, 0], to: [6.7, 3.6], color: 3 },
+    { from: [6.7, 3.6], to: [10.0, 0], color: 3 },
+  ]}
+  dots={[
+    { at: [0, 0], color: 1, label: 'A', dx: -12, dy: 14 },
+    { at: [3.2, 0], color: 1, label: 'B', dx: 12, dy: 14 },
+    { at: [1.0, 2.4], color: 1, label: 'C', dx: 0, dy: -10 },
+    { at: [5.2, 0], color: 3, label: 'D', dx: -12, dy: 14 },
+    { at: [10.0, 0], color: 3, label: 'E', dx: 12, dy: 14 },
+    { at: [6.7, 3.6], color: 3, label: 'F', dx: 0, dy: -10 },
+  ]}
+  texts={[
+    { at: [1.6, -0.55], text: '4', color: 1 },
+    { at: [0.15, 1.35], text: '5', color: 1 },
+    { at: [2.45, 1.45], text: '6', color: 1 },
+    { at: [0.55, 0.3], text: 'α', color: 2 },
+    { at: [2.45, 0.3], text: 'β', color: 2 },
+    { at: [7.6, -0.55], text: '6', color: 3 },
+    { at: [5.55, 1.95], text: '7.5', color: 3 },
+    { at: [8.85, 2.05], text: '9', color: 3 },
+    { at: [5.85, 0.35], text: 'α', color: 2 },
+    { at: [9.05, 0.35], text: 'β', color: 2 },
+  ]}
+/>
+
+בדקו בעצמכם את ההבדל בין חיבור לכפל. בחרו תחילה **מוסיפים אותו אורך** והזיזו את המחוון — שימו לב שהזוויות ב־$D$ וב־$E$ משתנות. אחר כך עברו ל**כופלים באותו מספר** וגררו את הקודקוד $C$: הזוויות המתאימות נשארות שוות בכל משולש שתבנו.
+
+<SimilarLab client:visible />
 
 ## מה נשאר קבוע ומה משתנה?
 

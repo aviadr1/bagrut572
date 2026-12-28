@@ -6,17 +6,55 @@ level: 4
 technique: זיהוי תבנית מקבילים וחוצה זווית היוצרת משולש שווה שוקיים
 goals: [לזהות כיצד חוצה זווית וישר מקביל יוצרים משולש שווה שוקיים, לכתוב הוכחה רב־שלבית המשלבת מקבילים ומשולש שווה שוקיים]
 ---
+import Drawing from '~/components/ideas/Drawing.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 
+export const arc = (cx, cy, r, a1, a2, color) => ({ x: (t) => cx + r * Math.cos(t), y: (t) => cy + r * Math.sin(t), t: [a1, a2], color });
+
 בשאלות מבחן בכיתה ט׳ יש שילוב אחד שחוזר שוב ושוב, וכדאי לזהות אותו כבר במבט ראשון: **חוצה זווית + ישר מקביל = משולש שווה שוקיים**.
 
-למה זה קורה? דמיינו משולש $\triangle ABC$ שבו $BD$ חוצה את $\sphericalangle B$, ומעבירים דרך $D$ קו $DE$ שמקביל לצלע $BC$ ($E$ על $AB$). החוצה מפצל את $\sphericalangle B$ לשתי זוויות שוות, נסמן כל אחת ב־$\alpha$. עכשיו המקביל $DE \parallel BC$ מעתיק את הזווית התחתונה $\alpha$ למעלה כזווית מתחלפת: $\sphericalangle EDB = \alpha$. פתאום ב־$\triangle EBD$ יש שתי זוויות שוות ($\alpha$ ו־$\alpha$) — והופ, נולד משולש שווה שוקיים שבו $EB = ED$!
+למה זה קורה? דמיינו משולש $\triangle ABC$ שבו $BD$ חוצה את $\sphericalangle B$, ומעבירים דרך $D$ קו $DE$ שמקביל לצלע $BC$ ($E$ על $AB$). החוצה מפצל את $\sphericalangle B$ לשתי זוויות שוות, נסמן כל אחת ב־$\alpha$. עכשיו המקביל $DE \parallel BC$ מעתיק את הזווית התחתונה $\alpha$ למעלה כזווית מתחלפת: $\sphericalangle EDB = \alpha$. פתאום ב־$\triangle EBD$ יש שתי זוויות שוות ($\alpha$ ו־$\alpha$) — ונולד משולש שווה שוקיים שבו $EB = ED$.
 
-השילוב עובד גם בכיוון השני: כשנתון משולש שווה שוקיים ($AB = AC$) ומעבירים קו מקביל לבסיס ($DE \parallel BC$), הזוויות המתאימות מעתיקות את זוויות הבסיס השוות למעלה, וכך גם המשולש הקטן $\triangle ADE$ שנוצר למעלה הוא שווה שוקיים ($AD = AE$). ואם דווקא נתון ש־$AD = AE$ בתוך שווה שוקיים גדול, זוויות הבסיס של שני המשולשים שוות — ואז המשפט ההפוך מוכיח ש־$DE \parallel BC$!
+<Drawing
+  x={[-0.3, 7.1]}
+  y={[-0.7, 4.5]}
+  width={400}
+  alt="משולש ABC שבו BD חוצה את זווית B ו־DE מקביל ל־BC. שתי הזוויות ליד B הן α, והזווית המתחלפת EDB גם היא α, ולכן המשולש EBD שווה שוקיים (EB = ED)."
+  caption="עקבו אחרי הזווית α: חוצה הזווית BD יוצר שתי זוויות α ליד B, והמקביל DE ∥ BC מעתיק אותה אל EDB כזווית מתחלפת. במשולש EBD מתקבלות שתי זוויות שוות, ולכן EB = ED."
+  segments={[
+    { from: [0.5, 0], to: [6.5, 0], color: 1 },
+    { from: [0.5, 0], to: [2.4, 4.0], color: 1 },
+    { from: [6.5, 0], to: [2.4, 4.0], color: 1 },
+    { from: [0.5, 0], to: [4.14, 2.3], color: 2 },
+    { from: [1.59, 2.3], to: [4.14, 2.3], color: 3 },
+    { from: [0.88, 1.24], to: [1.22, 1.06], color: 4 },
+    { from: [2.86, 2.12], to: [2.86, 2.48], color: 4 },
+  ]}
+  curves={[
+    arc(0.5, 0, 0.8, 0, 0.563, 2),
+    arc(0.5, 0, 0.96, 0.563, 1.127, 2),
+    arc(4.14, 2.3, 0.78, Math.PI, Math.PI + 0.563, 3),
+  ]}
+  dots={[
+    { at: [2.4, 4.0], color: 1, label: 'A', dy: -12 },
+    { at: [0.5, 0], color: 1, label: 'B', dx: -14, dy: 14 },
+    { at: [6.5, 0], color: 1, label: 'C', dx: 14, dy: 14 },
+    { at: [4.14, 2.3], color: 3, label: 'D', dx: 14, dy: -6 },
+    { at: [1.59, 2.3], color: 3, label: 'E', dx: -14, dy: -6 },
+  ]}
+  texts={[
+    { at: [1.56, 0.25], text: 'α', color: 2 },
+    { at: [1.3, 0.92], text: 'α', color: 2 },
+    { at: [3.12, 1.98], text: 'α', color: 3 },
+    { at: [2.9, 2.68], text: 'DE ∥ BC', color: 3 },
+  ]}
+/>
+
+השילוב עובד גם בכיוון השני: כשנתון משולש שווה שוקיים ($AB = AC$) ומעבירים קו מקביל לבסיס ($DE \parallel BC$), הזוויות המתאימות מעתיקות את זוויות הבסיס השוות למעלה, וכך גם המשולש הקטן $\triangle ADE$ שנוצר למעלה הוא שווה שוקיים ($AD = AE$). ואם דווקא נתון ש־$AD = AE$ בתוך שווה שוקיים גדול, זוויות הבסיס של שני המשולשים שוות — ואז המשפט ההפוך מוכיח ש־$DE \parallel BC$.
 
 <Theorem title="שלוש תבניות הזהב של מקבילים ושווה שוקיים">
 - **חוצה זווית + מקביל $\Leftarrow$ שווה שוקיים:** חוצה הזווית נותן שתי זוויות שוות, והמקביל מעביר אחת מהן כמתחלפת — מתקבלות שתי זוויות שוות באותו משולש.

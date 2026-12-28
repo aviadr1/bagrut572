@@ -259,6 +259,44 @@ check_num(83, F(1, F(1, 3) + F(1, 6)))
 check_num(84, [v for v in solve_quad(1, 2, -24) if v > 0][0])
 assert F(240, 4) - F(240, 6) == 20
 
+# ---------- Enriched Track A multi-step (85..90) ----------
+# 85: A(x) = (x^2 - 7x + 12) / (x^2 - 9) = (x - 4) / (x + 3) for x != +-3
+assert set(solve_quad(1, 0, -9)) == {-3, 3}
+check_choice_idx(85, 1, 0)
+check_num(85, 4, 1)
+check_num(85, 11, 2)
+assert F(11 - 4, 11 + 3) == F(1, 2)
+
+# 86: B(x) = ((x+2)/(x-2) - (x-2)/(x+2)) : (4x/(x^2-4)) = 2 for x != -2, 0, 2
+check_num(86, len({-2, 0, 2}), 0)
+check_num(86, 2, 1)
+assert all(abs((((xv + 2) / (xv - 2) - (xv - 2) / (xv + 2)) / (4 * xv / (xv**2 - 4))) - 2) < 1e-9 for xv in (-5, 1, 3.5))
+
+# 87: (x+2)/(x-2) - 16/(x^2-4) = 2/(x+2) -> x^2 + 2x - 8 = 0 -> x = 2 (extraneous), x = -4 (valid)
+roots87 = solve_quad(1, 2, -8)
+assert set(roots87) == {-4, 2}
+check_num(87, 2, 0)
+check_num(87, -4, 1)
+assert F(-4 + 2, -4 - 2) - F(16, (-4) ** 2 - 4) == F(2, -4 + 2)
+
+# 88: 36/(x-6) - 36/x = 1 -> x^2 - 6x - 216 = 0 -> x = 18; total time = 36/18 + 36/12 = 5
+v88 = [v for v in solve_quad(1, -6, -216) if v > 6][0]
+check_num(88, v88, 0)
+check_num(88, F(36, v88) + F(36, v88 - 6), 1)
+
+# 89: 1/(x-6) + 1/x = 1/4 -> x^2 - 14x + 24 = 0 -> x = 12 (B), x-6 = 6 (A)
+b89 = [v for v in solve_quad(1, -14, 24) if v > 6][0]
+check_num(89, b89 - 6, 0)
+check_num(89, b89, 1)
+assert F(1, b89 - 6) + F(1, b89) == F(1, 4)
+
+# 90: (x+4)(96/x - 2) = 96 -> x^2 + 4x - 192 = 0 -> x = 12, w = 8, P = 40
+x90 = [v for v in solve_quad(1, 4, -192) if v > 0][0]
+w90 = F(96, x90)
+assert (x90 + 4) * (w90 - 2) == 96
+check_num(90, x90, 0)
+check_num(90, 2 * (x90 + w90), 1)
+
 # Verify every single exercise and part was checked
 missing = [
     (eid, i)
@@ -269,8 +307,8 @@ missing = [
 if missing:
     BAD.append(f"Unchecked parts: {missing}")
 
-if len(EX) != 84:
-    BAD.append(f"Expected 84 exercises, found {len(EX)}")
+if len(EX) != 90:
+    BAD.append(f"Expected 90 exercises, found {len(EX)}")
 
 if BAD:
     for msg in BAD:

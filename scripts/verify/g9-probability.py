@@ -68,6 +68,12 @@ c.num(20, t20[('A', 'A')])
 t21 = draw2(4, 2, back=False)
 c.num(21, 1 - t21[('B', 'B')])
 
+# Enriched Track A multi-step (22..23)
+t22 = draw2(5, 3, back=True)
+c.num(22, t22[('A', 'A')] + t22[('B', 'B')], 1 - t22[('A', 'A')], t22[('A', 'B')])
+t23 = draw2(6, 4, back=False)
+c.num(23, t23[('A', 'A')], t23[('A', 'B')] + t23[('B', 'A')], 1 - t23[('B', 'B')])
+
 # Lesson worked examples sanity checks
 c.ok('ex1 dice', P(D, lambda x: x > 4) == F(1, 3) and P(D, lambda x: x % 3 != 0) == F(2, 3))
 c.ok('ex2 bag', F(9, 24) == 1 - F(5, 8))
