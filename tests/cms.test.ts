@@ -12,7 +12,7 @@ const body = (f: string) => readFileSync(`${ROOT}/${f}`, 'utf8').replaceAll('\r\
 describe('content editor', () => {
   it('has a collection for every topic and commits to this repository', () => {
     const config = cmsConfig({});
-    const folders = config.collections!.flatMap((c) => ('folder' in c && c.folder ? [c.folder] : []));
+    const folders = config.collections!.flatMap((c) => ('folder' in c && c.folder && c.name.startsWith('lessons-') ? [c.folder] : []));
     expect(folders).toEqual(ALL_TOPICS.map((t) => `${ROOT}/${t.id}`));
     const videos = config.collections!.flatMap((c) => ('file' in c && /videos\.json$/.test(c.file as string) ? [c.file as string] : []));
     expect(videos.filter((f) => !existsSync(f))).toEqual([]);
@@ -23,12 +23,11 @@ describe('content editor', () => {
   it('Sim.astro knows every simulation', () => {
     const source = readFileSync('src/components/Sim.astro', 'utf8');
     const inFolder = (dir: string) => readdirSync(dir).filter((f) => /^[A-Z]\w*\.tsx$/.test(f)).map((f) => f.replace('.tsx', ''));
-    const sims = inFolder('src/components/sims');
-    for (const t of ALL_TOPICS.filter((x) => existsSync(`src/components/sims/${x.id}`))) {
-      const own = readFileSync(`src/components/sims/${t.id}/Sims.astro`, 'utf8');
-      expect(inFolder(`src/components/sims/${t.id}`).filter((s) => !own.includes(`{name === '${s}' && <${s} client:visible />}`))).toEqual([]);
+    const dirs = ['src/components/sims', ...ALL_TOPICS.map((t) => 'src/components/sims/' + t.id).filter((dir) => existsSync(dir))];
+    for (const dir of dirs) for (const name of inFolder(dir)) {
+      expect(source).toContain(`import ${name} from './${dir.slice('src/components/'.length)}/${name}';`);
+      expect(source).toContain(`{name === '${name}' && <${name} client:visible {...props} />}`);
     }
-    expect(sims.filter((s) => !source.includes(`{name === '${s}' && <${s} client:visible />}`) || !source.includes(`  '${s}',`))).toEqual([]);
   });
   it('is hidden from search engines', () => expect(readFileSync('src/pages/admin/index.astro', 'utf8')).toContain('content="noindex, nofollow"'));
 });

@@ -1,11 +1,11 @@
 ---
 /** The content editor. It loads only here: no student page links to it or shares its script. See docs/cms.md. */
 import { getCollection } from 'astro:content';
-import { readdirSync } from 'node:fs';
+import { SIMS } from '../../lib/plot/registry';
 const lessons = await getCollection('lessons');
 const data = {
   titles: Object.fromEntries(lessons.map((l) => [l.id, l.data.title])),
-  sims: readdirSync('src/components/sims').filter((f) => /^[A-Z]\w*\.tsx$/.test(f)).map((f) => f.replace('.tsx', '')).sort(),
+  sims: SIMS.map(s => s.name).sort(),
 };
 ---
 <!doctype html>
@@ -28,27 +28,13 @@ const data = {
     <script>
       import CMS from '@sveltia/cms';
       import { blockComponents, simComponent } from '../../cms/components';
-      import { formulaErrors, repairBody } from '../../cms/body';
+      import { readDocument, writeDocument } from '../../cms/documents';
+      import { entryErrors } from '../../cms/entry-errors';
       import { cmsConfig } from '../../cms/config';
       const { titles, sims } = JSON.parse(document.getElementById('cms-data')!.textContent!);
       for (const c of [...blockComponents(CMS.renderRichText), simComponent(sims)]) CMS.registerEditorComponent(c);
-      CMS.registerEventListener({
-        name: 'preSave',
-        handler: ({ entry }) => {
-          const body = entry.getIn(['data', 'body']);
-          if (typeof body === 'string' && repairBody(body) !== body) return entry.get('data').set('body', repairBody(body));
-        },
-      });
-      CMS.registerValidator({
-        validate: ({ data }) => {
-          const errors: Record<string, string[]> = {};
-          for (const [key, value] of Object.entries(data)) {
-            const wrong = typeof value === 'string' ? formulaErrors(value) : [];
-            if (wrong.length) errors[key] = wrong;
-          }
-          return errors;
-        },
-      });
+      CMS.registerCustomFormat('teaching-mdx', 'mdx', { fromFile: readDocument, toFile: writeDocument });
+      CMS.registerValidator({ validate: ({ data, collection, slug, file }) => entryErrors(data, collection, slug, file) });
       CMS.registerPreviewStyle(
         `body { direction: rtl; font: 17px/1.7 system-ui, sans-serif; } math { direction: ltr; }
          .cms-block { border-inline-start: 3px solid #0a6d75; padding: .25rem 1rem; margin-block: 1rem; background: #0a6d7512; }
