@@ -1,4 +1,4 @@
-"""Independent check of the numbers in src/data/interactive/exp-log/**. Recomputes from the givens, unit by unit."""
+"""Independent check of the numbers in src/data/guides/exp-log/**. Recomputes from the givens, unit by unit."""
 from sympy import *
 from sympy import sign as sign_f
 x, t, k, m = symbols('x t k m', real=True); a, b = symbols('a b', real=True)

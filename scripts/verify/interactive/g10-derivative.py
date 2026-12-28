@@ -1,4 +1,4 @@
-"""Independent check of the numbers in src/data/interactive/g10-derivative/**. Recomputes from the givens, unit by unit.
+"""Independent check of the numbers in src/data/guides/g10-derivative/**. Recomputes from the givens, unit by unit.
 uv run --with sympy python scripts/verify/interactive/g10-derivative.py"""
 from sympy import *
 x, h, a, b, k, m, t = symbols('x h a b k m t', real=True); Q = Rational

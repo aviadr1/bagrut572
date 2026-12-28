@@ -1,0 +1,480 @@
+{
+  "unit": "vectors/02-dot-product/01-definition-and-angle",
+  "version": 1,
+  "goal": "לחשב מכפלה סקלרית מאורכים וזווית, ולמצוא זווית מתוך מכפלה",
+  "minutes": 7,
+  "steps": [
+    {
+      "slot": 1,
+      "kind": "manipulate",
+      "title": "מספר אחד על שני חצים",
+      "text": "$|\\underline{u}|=4$ ו־$|\\underline{v}|=3$. סובבו את $\\underline{v}$ ועקבו אחרי המספר $\\underline{u}\\cdot\\underline{v}$. הביאו אותו ל־$-6$.",
+      "widget": {
+        "label": "וקטור u אופקי וארוך 4, וקטור v באורך 3 שאפשר לסובב סביב אותה נקודה, וההיטל שלו על הישר של u",
+        "x": [
+          -3.7,
+          4.8
+        ],
+        "y": [
+          -0.8,
+          3.6
+        ],
+        "aspect": 0.52,
+        "axes": "hide",
+        "grid": "hide",
+        "params": [
+          {
+            "id": "t",
+            "label": "$\\alpha$",
+            "min": 0,
+            "max": 180,
+            "step": 15,
+            "init": 30,
+            "show": "format1",
+            "target": 120
+          }
+        ],
+        "drag": [
+          {
+            "name": "v",
+            "label": "\\u{v}",
+            "r": {
+              "kind": "fixed",
+              "value": 3
+            },
+            "deg": {
+              "kind": "param",
+              "param": "t"
+            }
+          }
+        ],
+        "draw": "draw1",
+        "read": "read1"
+      },
+      "goal": {
+        "kind": "all",
+        "tests": [
+          {
+            "param": "t",
+            "op": "eq",
+            "value": 120
+          }
+        ]
+      },
+      "near": [
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "t",
+                "op": "eq",
+                "value": 60
+              }
+            ]
+          },
+          "say": "קיבלתם $+6$. הגודל מתאים, הסימן לא. מה צריך לקרות לזווית כדי שהמספר יהיה שלילי?"
+        },
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "t",
+                "op": "eq",
+                "value": 90
+              }
+            ]
+          },
+          "say": "כאן המכפלה $0$. זה הגבול בין חיובי לשלילי. המשיכו לסובב."
+        },
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "t",
+                "op": "lt",
+                "value": 90
+              }
+            ]
+          },
+          "say": "כל עוד הזווית חדה, המספר חיובי. המשיכו מעבר לזווית ישרה."
+        },
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "t",
+                "op": "gt",
+                "value": 120
+              }
+            ]
+          },
+          "say": "כבר שלילי, אבל יותר מדי. חזרו מעט."
+        },
+        {
+          "say": "שלילי, אבל עדיין לא $-6$. המשיכו עוד מעט."
+        }
+      ],
+      "help": {
+        "nudge": "הסתכלו על הפס המודגש, ה״צל״ של $\\underline{v}$ על הישר של $\\underline{u}$. מתי הוא נופל בצד השני?",
+        "sub": {
+          "ask": "באיזו זווית המכפלה היא $0$?",
+          "options": [
+            {
+              "text": "$90^\\circ$",
+              "ok": true,
+              "say": "כן, אז אין ל־$\\underline{v}$ צל על $\\underline{u}$. מעבר לה המכפלה שלילית."
+            },
+            {
+              "text": "$0^\\circ$",
+              "say": "ב־$0^\\circ$ החצים באותו כיוון והמכפלה הכי גדולה: $12$."
+            }
+          ]
+        },
+        "explain": "ב־$120^\\circ$ הצל של $\\underline{v}$ הוא $1.5$ בצד השני, ו־$4\\cdot(-1.5)=-6$."
+      },
+      "done": "המכפלה היא האורך של $\\underline{u}$ כפול הצל של $\\underline{v}$: $\\underline{u}\\cdot\\underline{v}=|\\underline{u}||\\underline{v}|\\cos\\alpha$. כאן $4\\cdot3\\cdot\\left(-\\frac12\\right)=-6$."
+    },
+    {
+      "slot": 2,
+      "kind": "match",
+      "title": "הסימן מספר על הזווית",
+      "text": "שוב $|\\underline{u}|=4$, $|\\underline{v}|=3$. התאימו זווית למכפלה. נסו קודם לפי הסימן בלבד.",
+      "pairs": [
+        {
+          "left": {
+            "kind": "text",
+            "text": "$\\alpha=60^\\circ$"
+          },
+          "right": "$\\underline{u}\\cdot\\underline{v}=6$",
+          "hint": "זווית חדה, אבל לא $0^\\circ$: חיובי, וקטן מ־$12$."
+        },
+        {
+          "left": {
+            "kind": "text",
+            "text": "$\\alpha=90^\\circ$"
+          },
+          "right": "$\\underline{u}\\cdot\\underline{v}=0$",
+          "hint": "אין צל בכלל."
+        },
+        {
+          "left": {
+            "kind": "text",
+            "text": "$\\alpha=180^\\circ$"
+          },
+          "right": "$\\underline{u}\\cdot\\underline{v}=-12$",
+          "hint": "כיוונים הפוכים: הערך הקטן ביותר האפשרי."
+        },
+        {
+          "left": {
+            "kind": "text",
+            "text": "$\\alpha=0^\\circ$"
+          },
+          "right": "$\\underline{u}\\cdot\\underline{v}=12$",
+          "hint": "אותו כיוון: הערך הגדול ביותר האפשרי."
+        }
+      ],
+      "help": {
+        "nudge": "חדה: חיובי. ישרה: אפס. קהה: שלילי.",
+        "explain": "$12\\cos\\alpha$: ב־$0^\\circ$ יוצא $12$, ב־$60^\\circ$ יוצא $6$, ב־$90^\\circ$ יוצא $0$ וב־$180^\\circ$ יוצא $-12$."
+      },
+      "done": "המכפלה תמיד בין $-|\\underline{u}||\\underline{v}|$ ל־$|\\underline{u}||\\underline{v}|$. תוצאה מחוץ לתחום הזה היא סימן לטעות חישוב."
+    },
+    {
+      "slot": 3,
+      "kind": "choice",
+      "title": "איזו זווית מציבים?",
+      "text": "במשולש $\\angle ABC=140^\\circ$. מהי הזווית בין הווקטורים $\\overrightarrow{AB}$ ו־$\\overrightarrow{BC}$?",
+      "figure": {
+        "label": "חץ מ־A ל־B וחץ מ־B ל־C. הזווית במשולש ליד B היא 140 מעלות",
+        "x": [
+          -3.2,
+          3.6
+        ],
+        "y": [
+          -1.8,
+          1.8
+        ],
+        "aspect": 0.48,
+        "axes": "hide",
+        "grid": "hide",
+        "draw": [
+          {
+            "m": "arrow",
+            "a": [
+              -2.6,
+              1.2
+            ],
+            "b": [
+              0,
+              -1
+            ],
+            "color": "a",
+            "width": 3.5
+          },
+          {
+            "m": "arrow",
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              2.9,
+              -1
+            ],
+            "color": "b",
+            "width": 3.5
+          },
+          {
+            "m": "arc",
+            "at": [
+              0,
+              -1
+            ],
+            "from": 0,
+            "to": 140,
+            "color": "c",
+            "label": "140^∘",
+            "rpx": 24
+          },
+          {
+            "m": "text",
+            "at": [
+              -2.9,
+              1.2
+            ],
+            "text": "A"
+          },
+          {
+            "m": "text",
+            "at": [
+              -0.1,
+              -1.6
+            ],
+            "text": "B"
+          },
+          {
+            "m": "text",
+            "at": [
+              3.25,
+              -1.1
+            ],
+            "text": "C"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "$40^\\circ$",
+          "ok": true,
+          "say": "$\\overrightarrow{AB}$ מסתיים ב־$B$. כשמזיזים אותו כך שיתחיל ב־$B$, הוא ממשיך את הישר, והזווית היא $180^\\circ-140^\\circ$."
+        },
+        {
+          "text": "$140^\\circ$",
+          "say": "זו הזווית בין $\\overrightarrow{BA}$ ל־$\\overrightarrow{BC}$, ששניהם יוצאים מ־$B$. $\\overrightarrow{AB}$ רק **מגיע** ל־$B$."
+        },
+        {
+          "text": "$50^\\circ$",
+          "say": "$50^\\circ$ היא ההפרש מ־$90^\\circ$. כשהופכים חץ, הזווית מתחלפת במשלימה ל־$180^\\circ$."
+        }
+      ],
+      "help": {
+        "nudge": "הזיזו את $\\overrightarrow{AB}$ כך שהזנב שלו יהיה ב־$B$. לאן הוא מצביע?",
+        "explain": "שני החצים צריכים לצאת מאותה נקודה. $\\overrightarrow{AB}=-\\overrightarrow{BA}$, ולכן הזווית היא $180^\\circ-140^\\circ=40^\\circ$."
+      },
+      "done": "לפני כל מכפלה בדקו: **שני החצים יוצאים מאותה נקודה?** אם לא, הפכו אחד מהם והוסיפו מינוס."
+    },
+    {
+      "slot": 4,
+      "kind": "input",
+      "title": "חישוב עם חץ הפוך",
+      "text": "במשולש $AB=6$, $BC=5$ ו־$\\angle ABC=60^\\circ$. חשבו את $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}$.",
+      "before": "\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=",
+      "answer": {
+        "kind": "number",
+        "value": -15,
+        "display": "-15"
+      },
+      "wrong": [
+        {
+          "kind": "number",
+          "value": 15,
+          "say": "זה $\\overrightarrow{BA}\\cdot\\overrightarrow{BC}$. שימו לב מאיפה יוצא $\\overrightarrow{AB}$."
+        },
+        {
+          "kind": "number",
+          "value": 30,
+          "say": "כפלתם רק את האורכים. חסר הקוסינוס של הזווית בין הווקטורים."
+        },
+        {
+          "kind": "number",
+          "value": -30,
+          "say": "הסימן מתאים, אבל חסר $\\cos60^\\circ=\\frac12$."
+        },
+        {
+          "kind": "number",
+          "value": 0,
+          "say": "$0$ מתקבל רק בזווית ישרה."
+        }
+      ],
+      "help": {
+        "nudge": "$\\overrightarrow{AB}=-\\overrightarrow{BA}$. עכשיו שני החצים יוצאים מ־$B$.",
+        "sub": {
+          "ask": "מהי הזווית בין $\\overrightarrow{AB}$ ל־$\\overrightarrow{BC}$?",
+          "options": [
+            {
+              "text": "$120^\\circ$",
+              "ok": true,
+              "say": "כן, $180^\\circ-60^\\circ$. הקוסינוס שלה הוא $-\\frac12$."
+            },
+            {
+              "text": "$60^\\circ$",
+              "say": "$60^\\circ$ היא בין $\\overrightarrow{BA}$ ל־$\\overrightarrow{BC}$. כאן אחד החצים הפוך."
+            }
+          ]
+        },
+        "explain": "$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=-\\overrightarrow{BA}\\cdot\\overrightarrow{BC}$, כלומר $-6\\cdot5\\cdot\\frac12=-15$."
+      },
+      "done": "שתי דרכים, אותה תוצאה: להוסיף מינוס, או להציב $120^\\circ$. לא את שתיהן יחד."
+    },
+    {
+      "slot": 5,
+      "kind": "blanks",
+      "title": "ובכיוון ההפוך: מוצאים זווית",
+      "text": "$|\\underline{u}|=3$, $|\\underline{v}|=4$ ו־$\\underline{u}\\cdot\\underline{v}=-6$. מצאו את הזווית $\\alpha$ בין הווקטורים.",
+      "lines": [
+        "$\\cos\\alpha=\\dfrac{[[1]]}{3\\cdot4}$",
+        "$\\cos\\alpha=[[2]]$",
+        "$\\alpha=[[3]]$"
+      ],
+      "blanks": [
+        {
+          "answer": "-6",
+          "others": [
+            {
+              "tex": "6",
+              "say": "הסימן חשוב: הוא זה שיגיד אם הזווית חדה או קהה."
+            },
+            {
+              "tex": "12",
+              "say": "$12$ כבר במכנה. במונה באה המכפלה הסקלרית עצמה."
+            }
+          ]
+        },
+        {
+          "answer": "-\\tfrac12",
+          "others": [
+            {
+              "tex": "-2",
+              "say": "קוסינוס תמיד בין $-1$ ל־$1$. בדקו מי חלקי מי."
+            },
+            {
+              "tex": "\\tfrac12",
+              "say": "המינוס נעלם בדרך."
+            }
+          ]
+        },
+        {
+          "answer": "120^\\circ",
+          "others": [
+            {
+              "tex": "60^\\circ",
+              "say": "$\\cos60^\\circ=+\\frac12$. מכפלה שלילית מתאימה לזווית קהה."
+            },
+            {
+              "tex": "-60^\\circ",
+              "say": "זווית בין וקטורים היא בין $0^\\circ$ ל־$180^\\circ$."
+            }
+          ]
+        }
+      ],
+      "help": {
+        "nudge": "בודדו את $\\cos\\alpha$ מתוך $\\underline{u}\\cdot\\underline{v}=|\\underline{u}||\\underline{v}|\\cos\\alpha$.",
+        "explain": "$\\cos\\alpha=\\frac{-6}{12}=-\\frac12$, ולכן $\\alpha=120^\\circ$."
+      },
+      "done": "אפשר היה לדעת מראש שהזווית קהה: המכפלה שלילית."
+    },
+    {
+      "slot": 6,
+      "kind": "order",
+      "title": "כשהמכפלה מוסתרת",
+      "text": "$|\\underline{u}|=3$, $|\\underline{v}|=2$, ונתון $\\underline{u}\\cdot(\\underline{u}+\\underline{v})=12$. סדרו את הדרך אל הזווית בין $\\underline{u}$ ל־$\\underline{v}$.",
+      "lines": [
+        {
+          "text": "$\\underline{u}\\cdot\\underline{u}+\\underline{u}\\cdot\\underline{v}=12$",
+          "why": "קודם פותחים סוגריים, כמו באלגברה רגילה."
+        },
+        {
+          "text": "$9+\\underline{u}\\cdot\\underline{v}=12$",
+          "why": "אחרי הפתיחה מופיע $\\underline{u}\\cdot\\underline{u}$, והוא $|\\underline{u}|^2=9$."
+        },
+        {
+          "text": "$\\underline{u}\\cdot\\underline{v}=3$",
+          "why": "רק אחרי שהצבנו את $9$ אפשר לבודד את המכפלה."
+        },
+        {
+          "text": "$\\cos\\alpha=\\frac3{3\\cdot2}=\\frac12$",
+          "why": "לנוסחת הזווית צריך כבר את $\\underline{u}\\cdot\\underline{v}$."
+        },
+        {
+          "text": "$\\alpha=60^\\circ$",
+          "why": "הזווית היא השלב האחרון."
+        }
+      ],
+      "help": {
+        "nudge": "מה יוצא מ־$\\underline{u}\\cdot\\underline{u}$, ומתי מותר להציב אותו?",
+        "explain": "פותחים סוגריים, מציבים $|\\underline{u}|^2=9$, מבודדים $\\underline{u}\\cdot\\underline{v}=3$, ואז קוסינוס."
+      },
+      "done": "$\\underline{u}\\cdot\\underline{u}=|\\underline{u}|^2$, כי הזווית בין וקטור לעצמו היא $0^\\circ$. זה יהיה הכלי של היחידה הבאה."
+    },
+    {
+      "slot": 7,
+      "kind": "find",
+      "title": "מותר לצמצם וקטור?",
+      "text": "נתון $\\underline{u}\\cdot\\underline{v}=\\underline{u}\\cdot\\underline{w}$ ו־$\\underline{u}\\neq\\underline{0}$. תלמיד כתב:",
+      "lines": [
+        {
+          "text": "$\\underline{u}\\cdot\\underline{v}-\\underline{u}\\cdot\\underline{w}=0$",
+          "say": "תקין. אלה שני מספרים שווים, וההפרש ביניהם $0$."
+        },
+        {
+          "text": "$\\underline{u}\\cdot(\\underline{v}-\\underline{w})=0$",
+          "say": "תקין. מותר להוציא גורם משותף."
+        },
+        {
+          "text": "לכן $\\underline{v}-\\underline{w}=\\underline{0}$",
+          "wrong": true,
+          "say": "מכפלה סקלרית יכולה להיות $0$ גם כששני הווקטורים אינם אפס. מספיק שהם מאונכים."
+        },
+        {
+          "text": "$\\underline{v}=\\underline{w}$",
+          "say": "נובע מהשורה הקודמת. המעבר הבעייתי היה שם."
+        }
+      ],
+      "help": {
+        "nudge": "מה אומרת מכפלה סקלרית $0$ על הזווית?",
+        "explain": "מ־$\\underline{u}\\cdot(\\underline{v}-\\underline{w})=0$ נובע רק ש־$\\underline{u}$ מאונך ל־$\\underline{v}-\\underline{w}$, או שההפרש אפס."
+      },
+      "done": "במספרים מותר לצמצם, בווקטורים אסור. אין פעולה של חילוק בווקטור."
+    },
+    {
+      "slot": 8,
+      "kind": "recap",
+      "title": "עכשיו אתם מסבירים",
+      "text": "הסבירו לחבר איך מוצאים זווית במשולש בעזרת מכפלה סקלרית, ומה חייבים לבדוק לפני שמציבים.",
+      "points": [
+        "שני החצים יוצאים מקודקוד הזווית",
+        "$\\cos\\alpha$ הוא המכפלה חלקי מכפלת האורכים",
+        "הסימן מגלה אם הזווית חדה או קהה"
+      ],
+      "model": "בוחרים שני חצים שיוצאים מקודקוד הזווית. מחשבים את המכפלה הסקלרית ואת שני האורכים, ומציבים $\\cos\\alpha=\\frac{\\underline{u}\\cdot\\underline{v}}{|\\underline{u}||\\underline{v}|}$. מכפלה שלילית פירושה זווית קהה. אם חץ אחד הפוך, מחליפים סימן."
+    }
+  ],
+  "takeaways": [
+    "$\\underline{u}\\cdot\\underline{v}=|\\underline{u}||\\underline{v}|\\cos\\alpha$, כששני החצים יוצאים מאותה נקודה.",
+    "חיובי: זווית חדה. אפס: ישרה. שלילי: קהה."
+  ]
+}

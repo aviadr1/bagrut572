@@ -6,17 +6,19 @@ from playwright.async_api import async_playwright
 
 a = argparse.ArgumentParser(); a.add_argument('base'); a.add_argument('units', nargs='+'); a.add_argument('--width', type=int, default=390); a.add_argument('--dark', action='store_true')
 a = a.parse_args()
-root = pathlib.Path(__file__).resolve().parents[3]; data = root / 'src/data/interactive'
-units = sorted({p.relative_to(data).with_suffix('').as_posix() for u in a.units for p in ([data / f'{u}.ts'] if (data / f'{u}.ts').exists() else (data / u).rglob('*.ts'))})
+root = pathlib.Path(__file__).resolve().parents[3]; data = root / 'src/data/guides'
+units = sorted({p.relative_to(data).with_suffix('').as_posix() for u in a.units for p in ([data / f'{u}.json'] if (data / f'{u}.json').exists() else (data / u).rglob('*.json'))})
 JS = r"""
-const { registerHooks } = await import('node:module');
-// the files import each other without an ending, as Vite allows
-registerHooks({ resolve(s, c, next) { try { return next(s, c); } catch (e) { if (s.startsWith('.')) return next(s + '.ts', c); throw e; } } });
+import { createServer } from 'vite';
+const vite = await createServer({ configFile: false, server: { middlewareMode: true, watch: null, hmr: false },
+  appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true } });
+const { loadGuided } = await vite.ssrLoadModule('/src/lib/interactive.ts');
 const out = {};
 for (const u of process.argv.slice(1)) {
-  const { default: g } = await import(new URL(`./src/data/interactive/${u}.ts`, `file:///${process.cwd().replaceAll('\\', '/')}/`));
+  const g = await loadGuided(u);
   out[u] = g.steps.map((s) => ({ kind: s.kind, ok: s.options?.findIndex((o) => o.ok) ?? s.lines?.findIndex((l) => l.wrong), n: (s.pairs ?? s.blanks ?? s.lines ?? []).length, value: s.answer?.value, solution: s.solution && s.widget.params.filter((p) => p.slider !== false).map((p) => s.solution[p.id]) }));
 }
+await vite.close();
 console.log(JSON.stringify(out));
 """
 steps = json.loads(subprocess.run(['node', '--input-type=module', '-e', JS, *units], cwd=root, capture_output=True, text=True, encoding='utf8', check=True).stdout)

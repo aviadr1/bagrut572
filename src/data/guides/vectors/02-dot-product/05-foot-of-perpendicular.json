@@ -1,0 +1,624 @@
+{
+  "unit": "vectors/02-dot-product/05-foot-of-perpendicular",
+  "version": 1,
+  "goal": "למצוא את עקב הגובה על צלע ועל פאה, בעזרת פרמטר ומכפלה אפס",
+  "minutes": 8,
+  "steps": [
+    {
+      "slot": 1,
+      "kind": "manipulate",
+      "title": "מורידים גובה ביד",
+      "text": "$AB=10$, $AC=6$, $\\angle A=60^\\circ$. $H$ נעה על $AB$, ו־$\\overrightarrow{AH}=t\\overrightarrow{AB}$. מצאו את $H$ שעבורה $CH$ הכי קצר.",
+      "widget": {
+        "label": "משולש ABC, ונקודה H שנעה על הצלע AB ומחוברת ל־C",
+        "x": [
+          -1,
+          11
+        ],
+        "y": [
+          -1.4,
+          6.2
+        ],
+        "aspect": 0.63,
+        "axes": "hide",
+        "grid": "hide",
+        "params": [
+          {
+            "id": "t",
+            "label": "$t$",
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "init": 0.6,
+            "target": 0.3
+          }
+        ],
+        "drag": [
+          {
+            "name": "H",
+            "label": "H",
+            "x": {
+              "kind": "computed",
+              "key": "position1"
+            },
+            "y": {
+              "kind": "fixed",
+              "value": 0
+            },
+            "set": "set1"
+          }
+        ],
+        "draw": "draw1",
+        "read": "read1"
+      },
+      "goal": {
+        "kind": "all",
+        "tests": [
+          {
+            "param": "t",
+            "op": "eq",
+            "value": 0.3
+          }
+        ]
+      },
+      "near": [
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "t",
+                "op": "eq",
+                "value": 0.5
+              }
+            ]
+          },
+          "say": "אמצע $AB$ הוא רגל של תיכון. הגובה נופל במקום אחר, אלא אם $CA=CB$."
+        },
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "t",
+                "op": "gt",
+                "value": 0.3
+              }
+            ]
+          },
+          "say": "אפשר לקצר עוד. התקרבו ל־$A$, ושימו לב מה קורה למכפלה."
+        },
+        {
+          "say": "עברתם את הנקודה הקצרה ביותר. מה הסימן של המכפלה עכשיו?"
+        }
+      ],
+      "help": {
+        "nudge": "עקבו אחרי שני המספרים יחד: האורך, והמכפלה $\\overrightarrow{CH}\\cdot\\overrightarrow{AB}$.",
+        "sub": {
+          "ask": "איזו זווית יוצר הקטע הקצר ביותר עם $AB$?",
+          "options": [
+            {
+              "text": "ישרה",
+              "ok": true,
+              "say": "כן. ולכן המכפלה $\\overrightarrow{CH}\\cdot\\overrightarrow{AB}$ צריכה להיות $0$."
+            },
+            {
+              "text": "אותה זווית לכל קטע",
+              "say": "הזיזו את $H$ והסתכלו: הזווית משתנה כל הזמן."
+            }
+          ]
+        },
+        "explain": "ב־$t=0.3$ המכפלה $0$, והאורך הקטן ביותר, בערך $5.2$."
+      },
+      "done": "הקטע הקצר ביותר מתקבל בדיוק כשהמכפלה $0$. זה יהיה התנאי שלנו."
+    },
+    {
+      "slot": 2,
+      "kind": "blanks",
+      "title": "ועכשיו בחישוב",
+      "text": "$\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $|\\underline{u}|=10$, ו־$\\underline{u}\\cdot\\underline{v}=10\\cdot6\\cdot\\frac12=30$. מצאו את $t$ בלי לגרור.",
+      "lines": [
+        "$\\overrightarrow{CH}=\\overrightarrow{AH}-\\overrightarrow{AC}=[[1]]$",
+        "$\\overrightarrow{CH}\\cdot\\underline{u}=[[2]]=0$",
+        "$t=[[3]]$"
+      ],
+      "blanks": [
+        {
+          "answer": "t\\underline{u}-\\underline{v}",
+          "others": [
+            {
+              "tex": "\\underline{v}-t\\underline{u}",
+              "say": "זה $\\overrightarrow{HC}$. גם איתו היינו מגיעים לאותו $t$, אבל כאן רשום $\\overrightarrow{AH}-\\overrightarrow{AC}$."
+            },
+            {
+              "tex": "t\\underline{u}+\\underline{v}",
+              "say": "מ־$C$ ל־$H$ יוצאים נגד $\\overrightarrow{AC}$."
+            }
+          ]
+        },
+        {
+          "answer": "100t-30",
+          "others": [
+            {
+              "tex": "10t-30",
+              "say": "$\\underline{u}\\cdot\\underline{u}=|\\underline{u}|^2=100$, לא $10$."
+            },
+            {
+              "tex": "100t-60",
+              "say": "$60$ הוא מכפלת האורכים בלי הקוסינוס."
+            }
+          ]
+        },
+        {
+          "answer": "\\tfrac3{10}",
+          "others": [
+            {
+              "tex": "\\tfrac{10}3",
+              "say": "$t>1$ אומר ש־$H$ מעבר ל־$B$. בדקו מי חלקי מי."
+            },
+            {
+              "tex": "3",
+              "say": "$3$ הוא האורך $AH$. $t$ הוא החלק מתוך $AB$."
+            }
+          ]
+        }
+      ],
+      "help": {
+        "nudge": "קודם $\\overrightarrow{CH}$, ואז מכפלה עם $\\underline{u}$, שהוא הכיוון של הצלע.",
+        "explain": "$(t\\underline{u}-\\underline{v})\\cdot\\underline{u}=100t-30=0$, ולכן $t=\\frac3{10}$."
+      },
+      "done": "פרמטר אחד ותנאי אחד. $AH=\\frac3{10}\\cdot10=3$, ו־$AH:HB=3:7$."
+    },
+    {
+      "slot": 3,
+      "kind": "input",
+      "title": "משולש עם זווית קהה",
+      "text": "$AB=4$, $AC=6$ ו־$\\angle A=120^\\circ$. $CH$ גובה לישר $AB$, ו־$\\overrightarrow{AH}=t\\overrightarrow{AB}$. מהו $t$?",
+      "figure": {
+        "label": "משולש ABC שבו הזווית ליד A קהה",
+        "x": [
+          -4.2,
+          5
+        ],
+        "y": [
+          -0.9,
+          6
+        ],
+        "aspect": 0.6,
+        "axes": "hide",
+        "grid": "hide",
+        "draw": [
+          {
+            "m": "poly",
+            "pts": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": -3,
+                "y": 5.196
+              }
+            ],
+            "close": true,
+            "color": "muted"
+          },
+          {
+            "m": "arc",
+            "at": [
+              0,
+              0
+            ],
+            "from": 0,
+            "to": 120,
+            "color": "c",
+            "label": "120^∘",
+            "rpx": 20
+          },
+          {
+            "m": "text",
+            "at": [
+              -0.3,
+              -0.6
+            ],
+            "text": "A"
+          },
+          {
+            "m": "text",
+            "at": [
+              4.4,
+              -0.4
+            ],
+            "text": "B"
+          },
+          {
+            "m": "text",
+            "at": [
+              -3.4,
+              5.3
+            ],
+            "text": "C"
+          }
+        ]
+      },
+      "before": "t=",
+      "answer": {
+        "kind": "number",
+        "value": -0.75,
+        "display": "-3/4"
+      },
+      "wrong": [
+        {
+          "kind": "number",
+          "value": 0.75,
+          "say": "הקוסינוס של $120^\\circ$ שלילי, ולכן $\\underline{u}\\cdot\\underline{v}=-12$. מה זה אומר על המקום של $H$?"
+        },
+        {
+          "kind": "number",
+          "value": -3,
+          "say": "זה האורך המכוון של $AH$. $t$ הוא היחס ל־$AB=4$."
+        },
+        {
+          "kind": "number",
+          "value": -1.5,
+          "say": "נראה ששכחתם את ה־$\\frac12$ מהקוסינוס."
+        }
+      ],
+      "help": {
+        "nudge": "אותה משוואה: $|\\underline{u}|^2t-\\underline{u}\\cdot\\underline{v}=0$. חשבו קודם את המכפלה.",
+        "sub": {
+          "ask": "$\\underline{u}\\cdot\\underline{v}=4\\cdot6\\cdot\\cos120^\\circ=?$",
+          "options": [
+            {
+              "text": "$-12$",
+              "ok": true,
+              "say": "כן. נשאר $16t+12=0$."
+            },
+            {
+              "text": "$12$",
+              "say": "$\\cos120^\\circ=-\\frac12$."
+            }
+          ]
+        },
+        "explain": "$16t+12=0$, ולכן $t=-\\frac34$."
+      },
+      "done": "$t$ שלילי: $H$ על **המשך** $BA$, מעבר ל־$A$. זו לא שגיאה, כך נראה גובה במשולש קהה זווית."
+    },
+    {
+      "slot": 4,
+      "kind": "match",
+      "title": "קוראים את t",
+      "text": "$\\overrightarrow{AH}=t\\overrightarrow{AB}$. איפה נמצאת $H$?",
+      "pairs": [
+        {
+          "left": {
+            "kind": "text",
+            "text": "$t=\\frac12$"
+          },
+          "right": "באמצע $AB$",
+          "hint": "חצי מהדרך."
+        },
+        {
+          "left": {
+            "kind": "text",
+            "text": "$t=0$"
+          },
+          "right": "ב־$A$, והזווית $A$ ישרה",
+          "hint": "לא זזנו מ־$A$. אז הגובה הוא הצלע $CA$ עצמה."
+        },
+        {
+          "left": {
+            "kind": "text",
+            "text": "$t=\\frac54$"
+          },
+          "right": "על ההמשך, מעבר ל־$B$",
+          "hint": "יותר מהקטע השלם."
+        },
+        {
+          "left": {
+            "kind": "text",
+            "text": "$t=-\\frac15$"
+          },
+          "right": "על ההמשך, מעבר ל־$A$",
+          "hint": "הליכה נגד הכיוון של $\\overrightarrow{AB}$."
+        }
+      ],
+      "help": {
+        "nudge": "$t=0$ זו $A$ ו־$t=1$ זו $B$. מה מחוץ לתחום הזה?",
+        "explain": "בין $0$ ל־$1$: על הקטע. שלילי: מעבר ל־$A$. גדול מ־$1$: מעבר ל־$B$."
+      },
+      "done": "הפרמטר מספר גם על צורת המשולש: מחוץ לקטע פירושו זווית קהה."
+    },
+    {
+      "slot": 5,
+      "kind": "choice",
+      "title": "עוברים למרחב",
+      "text": "בפירמידה $SABC$: $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. $H$ עקב הגובה מ־$A$ לפאה $SBC$. מה כותבים?",
+      "options": [
+        {
+          "text": "$\\overrightarrow{SH}=y\\underline{v}+z\\underline{w}$, ושני תנאים: $\\overrightarrow{AH}\\cdot\\underline{v}=0$, $\\overrightarrow{AH}\\cdot\\underline{w}=0$",
+          "ok": true,
+          "say": "$H$ במישור, ולכן שני נעלמים. מאונך למישור, ולכן שני תנאים."
+        },
+        {
+          "text": "$\\overrightarrow{SH}=y\\underline{v}+z\\underline{w}$, ותנאי אחד: $\\overrightarrow{AH}\\cdot\\overrightarrow{BC}=0$",
+          "say": "שני נעלמים ומשוואה אחת. וגם: מאונך לישר אחד אינו מאונך למישור."
+        },
+        {
+          "text": "$\\overrightarrow{SH}=\\frac13(\\underline{v}+\\underline{w})$, כי $H$ מפגש התיכונים",
+          "say": "זה נכון רק בגוף סימטרי מאוד. כאן לא נתון דבר כזה."
+        }
+      ],
+      "help": {
+        "nudge": "כמה נעלמים צריך לנקודה במישור? כמה תנאים צריך כדי להיות מאונך לו?",
+        "explain": "שני נעלמים $y,z$ ושני תנאים, מול שני כיוונים נחתכים בפאה."
+      },
+      "done": "על ישר: נעלם אחד ותנאי אחד. במישור: שניים ושניים. המספרים תמיד מתאימים."
+    },
+    {
+      "slot": 6,
+      "kind": "input",
+      "title": "עקב על פאה",
+      "text": "$SB=SC=3$, $\\underline{v}\\cdot\\underline{w}=0$, $\\underline{u}\\cdot\\underline{v}=6$, $\\underline{u}\\cdot\\underline{w}=3$. $\\overrightarrow{SH}=y\\underline{v}+z\\underline{w}$ הוא עקב הגובה מ־$A$. מהו $y$?",
+      "figure": {
+        "label": "פירמידה שבסיסה SBC, הקודקוד A מעליו, והגובה AH מגיע אל הצלע BC",
+        "x": [
+          -1.5643797909038688,
+          3.357397223284588
+        ],
+        "y": [
+          -1.861796250583052,
+          1.2613278890159005
+        ],
+        "aspect": 0.6345521405369721,
+        "axes": "hide",
+        "grid": "hide",
+        "draw": [
+          {
+            "m": "seg",
+            "a": [
+              0,
+              0
+            ],
+            "b": [
+              -1.0260604299770062,
+              -1.3234768896561897
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              0,
+              0
+            ],
+            "b": [
+              2.8190778623577253,
+              -0.4817061935740682
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              -1.0260604299770062,
+              -1.3234768896561897
+            ],
+            "b": [
+              2.8190778623577253,
+              -0.4817061935740682
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              0,
+              0
+            ],
+            "b": [
+              0.255652334134571,
+              0.7230085280890381
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              0.255652334134571,
+              0.7230085280890381
+            ],
+            "b": [
+              -1.0260604299770062,
+              -1.3234768896561897
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              0.255652334134571,
+              0.7230085280890381
+            ],
+            "b": [
+              2.8190778623577253,
+              -0.4817061935740682
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "text",
+            "at": [
+              0.06966365147764476,
+              -0.3368910526020361
+            ],
+            "text": "S",
+            "size": 15
+          },
+          {
+            "m": "text",
+            "at": [
+              0.12107249390285543,
+              0.879204883198177
+            ],
+            "text": "A",
+            "size": 15
+          },
+          {
+            "m": "text",
+            "at": [
+              -1.2591595509328397,
+              -1.5349594957345998
+            ],
+            "text": "B",
+            "size": 15
+          },
+          {
+            "m": "text",
+            "at": [
+              3.0882375428211564,
+              -0.5586089594207628
+            ],
+            "text": "C",
+            "size": 15
+          },
+          {
+            "m": "seg",
+            "a": [
+              0.255652334134571,
+              0.7230085280890381
+            ],
+            "b": [
+              0.255652334134571,
+              -1.0428866576288158
+            ],
+            "width": 2.6,
+            "color": "b",
+            "dash": true
+          },
+          {
+            "m": "dot",
+            "at": [
+              0.255652334134571,
+              -1.0428866576288158
+            ],
+            "color": "b",
+            "r": 5
+          },
+          {
+            "m": "text",
+            "at": [
+              0.305652334134571,
+              -1.2928866576288158
+            ],
+            "text": "H",
+            "color": "b"
+          }
+        ]
+      },
+      "before": "y=",
+      "answer": {
+        "kind": "number",
+        "value": 0.6666666666666666,
+        "display": "2/3"
+      },
+      "wrong": [
+        {
+          "kind": "number",
+          "value": 2,
+          "say": "$\\underline{v}\\cdot\\underline{v}=|\\underline{v}|^2=9$, לא $3$."
+        },
+        {
+          "kind": "number",
+          "value": 0.3333333333333333,
+          "say": "זה $z$, מהתנאי מול $\\underline{w}$."
+        },
+        {
+          "kind": "number",
+          "value": 1.5,
+          "say": "$9y=6$. מי חלקי מי?"
+        },
+        {
+          "kind": "number",
+          "value": 6,
+          "say": "$6$ הוא $\\underline{u}\\cdot\\underline{v}$. חלקו ב־$|\\underline{v}|^2$."
+        }
+      ],
+      "help": {
+        "nudge": "דרשו $(y\\underline{v}+z\\underline{w}-\\underline{u})\\cdot\\underline{v}=0$.",
+        "sub": {
+          "ask": "$(y\\underline{v}+z\\underline{w})\\cdot\\underline{v}=?$",
+          "options": [
+            {
+              "text": "$9y$",
+              "ok": true,
+              "say": "כן, כי $\\underline{w}\\cdot\\underline{v}=0$. השוו ל־$\\underline{u}\\cdot\\underline{v}=6$."
+            },
+            {
+              "text": "$9y+9z$",
+              "say": "$\\underline{w}\\cdot\\underline{v}=0$, ולכן $z$ נעלם מהמשוואה."
+            }
+          ]
+        },
+        "explain": "$9y=6$, ולכן $y=\\frac23$. מול $\\underline{w}$: $9z=3$ ו־$z=\\frac13$."
+      },
+      "done": "$y+z=\\frac23+\\frac13=1$, ולכן $H$ נמצאת בדיוק על $BC$. סכום גדול מ־$1$ היה מוציא אותה מהמשולש."
+    },
+    {
+      "slot": 7,
+      "kind": "find",
+      "title": "עקב הגובה, לא מה שחשבתם",
+      "text": "בפירמידה $SABC$ מתקיים $SA=SB=SC$, ו־$H$ עקב הגובה מ־$S$ לבסיס. תלמיד כתב:",
+      "lines": [
+        {
+          "text": "$HA^2=SA^2-SH^2$, וכך גם $HB^2$ ו־$HC^2$",
+          "say": "תקין: $SH$ מאונך לבסיס, ואלה שלושה משולשים ישרי זווית."
+        },
+        {
+          "text": "לכן $HA=HB=HC$",
+          "say": "תקין: המקצועות שווים ו־$SH$ משותף."
+        },
+        {
+          "text": "לכן $H$ היא מפגש התיכונים",
+          "wrong": true,
+          "say": "נקודה במרחק שווה מהקודקודים היא מרכז המעגל **החוסם**, מפגש האנכים האמצעיים."
+        },
+        {
+          "text": "$\\overrightarrow{SH}=\\frac13(\\overrightarrow{SA}+\\overrightarrow{SB}+\\overrightarrow{SC})$",
+          "say": "זו הנוסחה למפגש התיכונים. היא נובעת מהשורה הקודמת, ולכן נופלת איתה."
+        }
+      ],
+      "help": {
+        "nudge": "איזו נקודה במשולש נמצאת במרחק שווה משלושת הקודקודים?",
+        "explain": "$HA=HB=HC$ מגדיר את מרכז המעגל החוסם. הוא מתלכד עם מפגש התיכונים רק במשולש שווה צלעות."
+      },
+      "done": "למשל, אם הבסיס ישר זווית, $H$ היא אמצע היתר. כשאין סימטריה מלאה, מחשבים."
+    },
+    {
+      "slot": 8,
+      "kind": "recap",
+      "title": "עכשיו אתם מסבירים",
+      "text": "איך מוצאים את עקב הגובה מנקודה לצלע, ומה משתנה כשמורידים גובה לפאה?",
+      "points": [
+        "כותבים את העקב עם פרמטר",
+        "דורשים מכפלה $0$ עם כיוון הישר",
+        "בפאה: שני פרמטרים ושני תנאים"
+      ],
+      "model": "על צלע כותבים $\\overrightarrow{AH}=t\\overrightarrow{AB}$, מחשבים את $\\overrightarrow{CH}$ ודורשים $\\overrightarrow{CH}\\cdot\\overrightarrow{AB}=0$. יוצאת משוואה אחת ב־$t$. בפאה העקב הוא צירוף של שני כיוונים, ולכן יש שני פרמטרים ושתי משוואות, אחת מול כל כיוון."
+    }
+  ],
+  "takeaways": [
+    "$\\overrightarrow{AH}=t\\overrightarrow{AB}$ ו־$\\overrightarrow{CH}\\cdot\\overrightarrow{AB}=0$. אם $t$ לא בין $0$ ל־$1$, העקב על ההמשך.",
+    "במישור: שני פרמטרים, שני תנאים."
+  ]
+}

@@ -1,0 +1,547 @@
+{
+  "unit": "vectors/02-dot-product/02-length",
+  "version": 1,
+  "goal": "לחשב אורך של כל קטע בגוף, גם בלי זוויות ישרות",
+  "minutes": 7,
+  "steps": [
+    {
+      "slot": 1,
+      "kind": "predict",
+      "title": "כמה ארוך הסכום?",
+      "text": "$|\\underline{u}|=5$ ו־$|\\underline{v}|=3$. מהו האורך של $\\underline{u}+\\underline{v}$?",
+      "options": [
+        {
+          "text": "$8$",
+          "say": "זה קורה רק כששני החצים באותו כיוון בדיוק."
+        },
+        {
+          "text": "$\\sqrt{34}$",
+          "say": "זה פיתגורס, והוא נכון רק כשהם מאונכים."
+        },
+        {
+          "text": "אי אפשר לדעת",
+          "say": "נכון שחסר משהו. נראה מיד מהו."
+        }
+      ],
+      "reveal": "זה תלוי בזווית: האורך יכול להיות כל מספר בין $2$ ל־$8$. בצעד הבא תשלטו בזה בעצמכם."
+    },
+    {
+      "slot": 2,
+      "kind": "manipulate",
+      "title": "הזווית קובעת את האורך",
+      "text": "סובבו את $\\underline{v}$ עד שהאורך של הסכום $\\underline{u}+\\underline{v}$ (האלכסון) יהיה בדיוק $7$.",
+      "widget": {
+        "label": "מקבילית שצלעותיה u באורך 5 ו־v באורך 3, והאלכסון u+v",
+        "x": [
+          -3.6,
+          8.6
+        ],
+        "y": [
+          -1.1,
+          3.9
+        ],
+        "aspect": 0.41,
+        "axes": "hide",
+        "grid": "hide",
+        "params": [
+          {
+            "id": "t",
+            "label": "הזווית",
+            "min": 0,
+            "max": 180,
+            "step": 15,
+            "init": 135,
+            "show": "format1",
+            "target": 60
+          }
+        ],
+        "drag": [
+          {
+            "name": "v",
+            "label": "\\u{v}",
+            "r": {
+              "kind": "fixed",
+              "value": 3
+            },
+            "deg": {
+              "kind": "param",
+              "param": "t"
+            }
+          }
+        ],
+        "draw": "draw1",
+        "read": "read1"
+      },
+      "goal": {
+        "kind": "all",
+        "tests": [
+          {
+            "param": "t",
+            "op": "eq",
+            "value": 60
+          }
+        ]
+      },
+      "near": [
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "t",
+                "op": "eq",
+                "value": 120
+              }
+            ]
+          },
+          "say": "ב־$120^\\circ$ האלכסון קצר, כי $\\underline{v}$ מושך אחורה. נסו את הצד של הזוויות החדות."
+        },
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "t",
+                "op": "eq",
+                "value": 90
+              }
+            ]
+          },
+          "say": "זה פיתגורס: $\\sqrt{34}\\approx5.83$. צריך אלכסון ארוך יותר, אז לאן לסובב?"
+        },
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "t",
+                "op": "gt",
+                "value": 60
+              }
+            ]
+          },
+          "say": "האלכסון עדיין קצר מדי. ככל שהחצים מתקרבים בכיוון, הוא מתארך."
+        },
+        {
+          "say": "האלכסון כבר ארוך מ־$7$. פתחו מעט את הזווית."
+        }
+      ],
+      "help": {
+        "nudge": "ב־$90^\\circ$ האורך בערך $5.83$. $7$ גדול יותר, אז הזווית צריכה להיות חדה.",
+        "sub": {
+          "ask": "באיזו זווית האלכסון הכי ארוך?",
+          "options": [
+            {
+              "text": "$0^\\circ$",
+              "ok": true,
+              "say": "כן, אז $5+3=8$. אנחנו צריכים קצת פחות מזה."
+            },
+            {
+              "text": "$180^\\circ$",
+              "say": "אז החצים מנוגדים, והאורך רק $2$."
+            }
+          ]
+        },
+        "explain": "ב־$60^\\circ$ האורך הוא $7$."
+      },
+      "done": "בזווית חדה הסכום ארוך מפיתגורס, ובזווית קהה קצר ממנו. מיד נראה שהמכפלה הסקלרית היא בדיוק ה״תיקון״."
+    },
+    {
+      "slot": 3,
+      "kind": "blanks",
+      "title": "למה יצא בדיוק 7?",
+      "text": "לכל וקטור $\\underline{x}\\cdot\\underline{x}=|\\underline{x}|^2$. נפתח סוגריים ב־$(\\underline{u}+\\underline{v})\\cdot(\\underline{u}+\\underline{v})$, עם $|\\underline{u}|=5$, $|\\underline{v}|=3$ וזווית $60^\\circ$.",
+      "lines": [
+        "$|\\underline{u}+\\underline{v}|^2=|\\underline{u}|^2+[[1]]+|\\underline{v}|^2$",
+        "$\\underline{u}\\cdot\\underline{v}=5\\cdot3\\cdot\\tfrac12=[[2]]$",
+        "$|\\underline{u}+\\underline{v}|^2=25+[[3]]+9=49$"
+      ],
+      "blanks": [
+        {
+          "answer": "2\\,\\underline{u}\\cdot\\underline{v}",
+          "others": [
+            {
+              "tex": "\\underline{u}\\cdot\\underline{v}",
+              "say": "בפתיחת הסוגריים המכפלה מופיעה פעמיים: $\\underline{u}\\cdot\\underline{v}$ וגם $\\underline{v}\\cdot\\underline{u}$."
+            },
+            {
+              "tex": "2|\\underline{u}||\\underline{v}|",
+              "say": "זה נכון רק כשהזווית $0^\\circ$. צריך את המכפלה הסקלרית, עם הקוסינוס."
+            }
+          ]
+        },
+        {
+          "answer": "7.5",
+          "others": [
+            {
+              "tex": "15",
+              "say": "$15$ הוא רק מכפלת האורכים. כפלו גם ב־$\\frac12$."
+            },
+            {
+              "tex": "-7.5",
+              "say": "$60^\\circ$ חדה, ולכן המכפלה חיובית."
+            }
+          ]
+        },
+        {
+          "answer": "15",
+          "others": [
+            {
+              "tex": "7.5",
+              "say": "יש כאן פעמיים המכפלה."
+            },
+            {
+              "tex": "30",
+              "say": "$30$ מתאים ל־$2\\cdot5\\cdot3$, בלי הקוסינוס."
+            }
+          ]
+        }
+      ],
+      "help": {
+        "nudge": "זו הנוסחה $(a+b)^2$, רק עם מכפלה סקלרית.",
+        "explain": "$25+2\\cdot7.5+9=49$, ולכן $|\\underline{u}+\\underline{v}|=7$."
+      },
+      "done": "בלי האיבר $2\\underline{u}\\cdot\\underline{v}$ זה פיתגורס. האיבר הזה מתקן לפי הזווית."
+    },
+    {
+      "slot": 4,
+      "kind": "input",
+      "title": "והאלכסון השני?",
+      "text": "אותם וקטורים: $|\\underline{u}|=5$, $|\\underline{v}|=3$, $\\underline{u}\\cdot\\underline{v}=7.5$. חשבו את $|\\underline{u}-\\underline{v}|$. אפשר לכתוב עם שורש.",
+      "before": "|\\underline{u}-\\underline{v}|=",
+      "answer": {
+        "kind": "number",
+        "value": 4.358898943540674,
+        "tol": 0.01,
+        "display": "\\sqrt{19}"
+      },
+      "wrong": [
+        {
+          "kind": "number",
+          "value": 2,
+          "say": "חיסרתם אורכים. זה נכון רק כששני החצים באותו כיוון."
+        },
+        {
+          "kind": "number",
+          "value": 19,
+          "say": "$19$ הוא הריבוע של האורך. נשאר להוציא שורש."
+        },
+        {
+          "kind": "number",
+          "value": 7,
+          "say": "$7$ הוא האורך של $\\underline{u}+\\underline{v}$. מה משתנה בפתיחת הסוגריים כשיש מינוס?"
+        },
+        {
+          "kind": "number",
+          "value": 1,
+          "say": "בדקו את הסימן של $|\\underline{v}|^2$: מינוס כפול מינוס."
+        }
+      ],
+      "help": {
+        "nudge": "$(\\underline{u}-\\underline{v})\\cdot(\\underline{u}-\\underline{v})$: רק האיבר האמצעי מחליף סימן.",
+        "sub": {
+          "ask": "$|\\underline{u}-\\underline{v}|^2=?$",
+          "options": [
+            {
+              "text": "$25-15+9$",
+              "ok": true,
+              "say": "כן. עכשיו חשבו והוציאו שורש."
+            },
+            {
+              "text": "$25-15-9$",
+              "say": "$(-\\underline{v})\\cdot(-\\underline{v})=+|\\underline{v}|^2$."
+            }
+          ]
+        },
+        "explain": "$|\\underline{u}-\\underline{v}|^2=25-15+9=19$, ולכן האורך הוא $\\sqrt{19}\\approx4.36$."
+      },
+      "done": "אותם שלושה מספרים, $25$, $9$ ו־$7.5$, הספיקו לשני האלכסונים."
+    },
+    {
+      "slot": 5,
+      "kind": "choice",
+      "title": "ומה עם מקדמים?",
+      "text": "איזה פיתוח של $|2\\underline{u}-3\\underline{v}|^2$ נכון?",
+      "options": [
+        {
+          "text": "$4|\\underline{u}|^2-12\\,\\underline{u}\\cdot\\underline{v}+9|\\underline{v}|^2$",
+          "ok": true,
+          "say": "$2^2$, $\\ 2\\cdot2\\cdot3$, $\\ 3^2$."
+        },
+        {
+          "text": "$4|\\underline{u}|^2-6\\,\\underline{u}\\cdot\\underline{v}+9|\\underline{v}|^2$",
+          "say": "$2\\cdot3=6$, אבל המכפלה המעורבת מופיעה פעמיים."
+        },
+        {
+          "text": "$2|\\underline{u}|^2-12\\,\\underline{u}\\cdot\\underline{v}+3|\\underline{v}|^2$",
+          "say": "גם המקדמים עולים בריבוע: $(2\\underline{u})\\cdot(2\\underline{u})=4|\\underline{u}|^2$."
+        },
+        {
+          "text": "$4|\\underline{u}|^2+9|\\underline{v}|^2$",
+          "say": "האיבר האמצעי נעלם רק כאשר $\\underline{u}\\cdot\\underline{v}=0$, וזה לא נתון."
+        }
+      ],
+      "help": {
+        "nudge": "השוו ל־$(2a-3b)^2$.",
+        "explain": "בכפל $(2\\underline{u}-3\\underline{v})\\cdot(2\\underline{u}-3\\underline{v})$ המכפלה המעורבת מופיעה פעמיים, $-6\\underline{u}\\cdot\\underline{v}$ בכל פעם. יחד עם הריבועים: $4|\\underline{u}|^2-12\\underline{u}\\cdot\\underline{v}+9|\\underline{v}|^2$."
+      },
+      "done": "שלושה איברים: ריבוע, פעמיים מכפלה מעורבת, ריבוע. כל המקדמים נכנסים."
+    },
+    {
+      "slot": 6,
+      "kind": "order",
+      "title": "קטע בתוך פירמידה",
+      "text": "$\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$, $SA=2$, $SB=SC=4$. כבר חושב: $\\underline{u}\\cdot\\underline{v}=4$, $\\underline{u}\\cdot\\underline{w}=0$, $\\underline{v}\\cdot\\underline{w}=8$. $K$ אמצע $SA$, $M$ אמצע $BC$. סדרו את חישוב $KM$.",
+      "figure": {
+        "label": "פירמידה SABC. K אמצע SA, M אמצע BC, והקטע KM ביניהם",
+        "x": [
+          -4.0262410234367065,
+          0.4944506520009991
+        ],
+        "y": [
+          -2.246827732696299,
+          1.9797114403227283
+        ],
+        "aspect": 0.9349319698096424,
+        "axes": "hide",
+        "grid": "hide",
+        "draw": [
+          {
+            "m": "seg",
+            "a": [
+              0,
+              0
+            ],
+            "b": [
+              -3.5317903714357075,
+              -0.8232111494532454
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              -1.1538326845863858,
+              1.4852607883217293
+            ],
+            "b": [
+              -3.5317903714357075,
+              -0.8232111494532454
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              -1.1538326845863858,
+              1.4852607883217293
+            ],
+            "b": [
+              -0.13964569222752776,
+              -1.7523770806952998
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              -3.5317903714357075,
+              -0.8232111494532454
+            ],
+            "b": [
+              -0.13964569222752776,
+              -1.7523770806952998
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              0,
+              0
+            ],
+            "b": [
+              -1.1538326845863858,
+              1.4852607883217293
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              0,
+              0
+            ],
+            "b": [
+              -0.13964569222752776,
+              -1.7523770806952998
+            ],
+            "color": "muted",
+            "width": 1.6,
+            "dash": true
+          },
+          {
+            "m": "text",
+            "at": [
+              0.24722532600049954,
+              -0.07063580742871416
+            ],
+            "text": "S",
+            "size": 15
+          },
+          {
+            "m": "text",
+            "at": [
+              -1.089846061785777,
+              1.6534263081896319
+            ],
+            "text": "A",
+            "size": 15
+          },
+          {
+            "m": "text",
+            "at": [
+              -3.7705916987323245,
+              -0.9578335796825682
+            ],
+            "text": "B",
+            "size": 15
+          },
+          {
+            "m": "text",
+            "at": [
+              0.03516901226848029,
+              -1.9978275926200222
+            ],
+            "text": "C",
+            "size": 15
+          },
+          {
+            "m": "seg",
+            "a": [
+              -0.5769163422931929,
+              0.7426303941608646
+            ],
+            "b": [
+              -1.8357180318316175,
+              -1.2877941150742727
+            ],
+            "width": 2.6,
+            "color": "b"
+          },
+          {
+            "m": "dot",
+            "at": [
+              -0.5769163422931929,
+              0.7426303941608646
+            ],
+            "color": "b",
+            "r": 5
+          },
+          {
+            "m": "dot",
+            "at": [
+              -1.8357180318316175,
+              -1.2877941150742727
+            ],
+            "color": "b",
+            "r": 5
+          },
+          {
+            "m": "text",
+            "at": [
+              -0.5569163422931929,
+              1.0426303941608646
+            ],
+            "text": "K",
+            "color": "b"
+          },
+          {
+            "m": "text",
+            "at": [
+              -1.9357180318316176,
+              -1.7377941150742726
+            ],
+            "text": "M",
+            "color": "b"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "text": "$\\overrightarrow{KM}=\\frac12(\\underline{v}+\\underline{w}-\\underline{u})$",
+          "why": "לפני שמעלים בריבוע צריך לדעת את מי."
+        },
+        {
+          "text": "$KM^2=\\frac14\\,|\\underline{v}+\\underline{w}-\\underline{u}|^2$",
+          "why": "אורך בריבוע הוא מכפלה של הווקטור בעצמו. גם $\\frac12$ עולה בריבוע."
+        },
+        {
+          "text": "פותחים ומציבים: $KM^2=\\frac14\\cdot44=11$",
+          "why": "רק אחרי שיש ביטוי בריבוע פותחים סוגריים ומציבים את המכפלות."
+        },
+        {
+          "text": "$KM=\\sqrt{11}$",
+          "why": "השורש אחרון. עד כאן חישבנו את הריבוע."
+        }
+      ],
+      "help": {
+        "nudge": "את מה מביעים קודם, ומתי מציבים מספרים?",
+        "explain": "הבעת הקטע, ריבוע, הצבה, שורש."
+      },
+      "done": "מאיפה $44$? הריבועים $16+16+4$, ועוד $2\\cdot8$ מ־$\\underline{v}\\cdot\\underline{w}$, ופחות $2\\cdot4$ מ־$\\underline{u}\\cdot\\underline{v}$."
+    },
+    {
+      "slot": 7,
+      "kind": "find",
+      "title": "איפה נפלה הטעות?",
+      "text": "$|\\underline{u}|=4$, $|\\underline{v}|=1$ והזווית $120^\\circ$, כלומר $\\underline{u}\\cdot\\underline{v}=-2$. תלמידה חישבה את $|\\underline{u}-2\\underline{v}|$:",
+      "lines": [
+        {
+          "text": "$|\\underline{u}-2\\underline{v}|^2=|\\underline{u}|^2-4\\underline{u}\\cdot\\underline{v}+4|\\underline{v}|^2$",
+          "say": "הפיתוח תקין: $2\\cdot1\\cdot2=4$."
+        },
+        {
+          "text": "$=16-4\\cdot(-2)+4\\cdot1$",
+          "say": "ההצבה תקינה, והמינוס של המכפלה נשמר."
+        },
+        {
+          "text": "$=16-8+4=12$",
+          "wrong": true,
+          "say": "$-4\\cdot(-2)=+8$. שני המינוסים מתבטלים."
+        },
+        {
+          "text": "$|\\underline{u}-2\\underline{v}|=\\sqrt{12}$",
+          "say": "הוצאת השורש נובעת מהשורה הקודמת."
+        }
+      ],
+      "help": {
+        "nudge": "עקבו אחרי הסימן של האיבר האמצעי משורה לשורה.",
+        "explain": "$16+8+4=28$, ולכן האורך $\\sqrt{28}=2\\sqrt7$."
+      },
+      "done": "האורך הוא $\\sqrt{28}\\approx5.29$. בדיקת הגיון: הזווית קהה, ולכן ההפרש ארוך מ־$\\sqrt{16+4}\\approx4.47$."
+    },
+    {
+      "slot": 8,
+      "kind": "recap",
+      "title": "עכשיו אתם מסבירים",
+      "text": "הקטע $KM$ הוא לא מקצוע, ואין במשולשים שלו זווית ישרה. איך בכל זאת מוצאים את אורכו?",
+      "points": [
+        "טבלת מכפלות מוכנה מראש",
+        "מביעים את הקטע לפי $\\underline{u},\\underline{v},\\underline{w}$",
+        "מעלים בריבוע: $|\\underline{x}|^2=\\underline{x}\\cdot\\underline{x}$, עם האיברים הכפולים",
+        "מוציאים שורש"
+      ],
+      "model": "מכינים טבלה של המכפלות הסקלריות. מביעים את הקטע באמצעות $\\underline{u},\\underline{v},\\underline{w}$, וכופלים אותו בעצמו. פותחים סוגריים, זוכרים שכל מכפלה מעורבת מופיעה פעמיים, מציבים מהטבלה ומוציאים שורש."
+    }
+  ],
+  "takeaways": [
+    "$|\\underline{x}|^2=\\underline{x}\\cdot\\underline{x}$. קודם ריבוע, אחר כך שורש.",
+    "$|\\underline{u}\\pm\\underline{v}|^2=|\\underline{u}|^2\\pm2\\underline{u}\\cdot\\underline{v}+|\\underline{v}|^2$."
+  ]
+}

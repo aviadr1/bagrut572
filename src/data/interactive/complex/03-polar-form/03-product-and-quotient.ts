@@ -1,80 +1,16 @@
-import { guided, polar } from '../../types';
-import { angle, cis, miss, near, no, ok, pair, param, plane, sub, tile, turn, vec, wrong } from '../kit';
-const r = String.raw;
-
-export default guided({
-  goal: 'לכפול ולחלק בהצגה קוטבית, ולראות בכפל סיבוב ומתיחה',
-  minutes: 7,
-  steps: [
-    {
-      kind: 'manipulate', title: 'במה כופלים כדי להגיע?', text: r`$z=1.5\,\text{cis}\,40^\circ$. מצאו $w$ שעבורו המכפלה $z\cdot w$ נוחתת בעיגול, על $3\,\text{cis}\,100^\circ$.`,
-      widget: {
-        ...plane(4, 'מישור גאוס עם z קבוע, w שאפשר לגרור, המכפלה שלהם ועיגול יעד'),
-        params: [param('m', r`$|w|$`, 0.5, 2.5, 0.5, 1), angle('t', r`$\arg w$`, 0, 350, 10, 20)],
-        drag: [{ name: 'w', label: 'w', r: 'm', deg: 't' }],
-        draw: ({ m, t }) => [{ m: 'ring', at: polar(3, 100), r: 0.3, color: 'c' }, ...vec(polar(1.5, 40), 'a', 'z'), { m: 'arrow', a: [0, 0], b: polar(m, t), color: 'b' }, ...vec(polar(1.5 * m, 40 + t), 'c', 'zw', true)],
-        read: ({ m, t }) => [`$w=${cis(m, t)}$`, `$zw=${cis(1.5 * m, turn(40 + t))}$`],
-      },
-      goal: ({ m, t }) => m === 2 && t === 60, solution: { m: 2, t: 60 },
-      near: [near(({ t }) => t === 100, r`$100^\circ$ היא הזווית של **התוצאה**. $z$ כבר תרם חלק ממנה.`), near(({ m, t }) => m === 1.5 && t === 60, r`הזווית נכונה. באורך לא מוסיפים $1.5$ אלא כופלים. $1.5$ כפול מה הוא $3$?`), near(({ t }) => t === 60, r`הכיוון נכון. עכשיו האורך.`), near(({ m }) => m === 2, r`האורך נכון. כמה עוד צריך לסובב?`)],
-      help: { nudge: r`שנו רק את הזווית של $w$ וראו בכמה מסתובבת המכפלה.`, sub: sub(r`$z$ בזווית $40^\circ$ והיעד ב־$100^\circ$. כמה חסר?`, ok(r`$60^\circ$`, r`ובאורך: מ־$1.5$ ל־$3$, פי $2$.`), no(r`$140^\circ$`, r`חיברתם. צריך להגיע ל־$100^\circ$, לא לצאת משם.`)), explain: r`זווית: $100^\circ-40^\circ=60^\circ$. אורך: $3:1.5=2$. לכן $w=2\,\text{cis}\,60^\circ$.` },
-      done: r`זוויות **התחברו** ואורכים **נכפלו**. למעשה חילקתם: $w=\dfrac{3\,\text{cis}\,100^\circ}{1.5\,\text{cis}\,40^\circ}$.`,
-    },
-    {
-      kind: 'blanks', title: 'מכפלה עד הסוף', text: r`$z=4\,\text{cis}\,70^\circ$, $w=3\,\text{cis}\,50^\circ$.`,
-      lines: [r`$|zw|=[[1]]$`, r`$\arg(zw)=[[2]]$`, r`$zw=[[3]]$`],
-      blanks: [
-        tile('12', ['7', r`מתיחה פי $4$ ואז פי $3$ היא מתיחה פי $12$.`]), tile(r`120^\circ`, [r`3500^\circ`, r`כפלתם את הזוויות. סיבוב ועוד סיבוב מתחברים.`], [r`20^\circ`, r`זה ההפרש, והוא מתאים לחילוק.`]),
-        tile(r`-6+6\sqrt3\,i`, [r`6+6\sqrt3\,i`, r`$120^\circ$ ברביע השני.`], [r`-6\sqrt3+6i`, r`$\cos120^\circ=-\frac12$, והסינוס הוא $\frac{\sqrt3}2$.`]),
-      ],
-      help: { nudge: r`אורך לחוד, זווית לחוד, ורק בסוף הצגה אלגברית.`, explain: r`$$\begin{aligned}&12\,\text{cis}\,120^\circ\\&=12\left(-\frac12+\frac{\sqrt3}2i\right)\\&=-6+6\sqrt3\,i\end{aligned}$$` },
-      done: r`$\cos70^\circ$ ו־$\cos50^\circ$ לא יפים, ובכל זאת התוצאה מדויקת. בהצגה אלגברית זה היה נעלם.`,
-    },
-    {
-      kind: 'match', title: 'מה עושה הכפל?', text: r`כופלים כל נקודה במישור במספר קבוע. התאימו את הפעולה.`,
-      pairs: [pair(r`$\text{cis}(-30^\circ)$`, r`סיבוב $30^\circ$ עם כיוון השעון`, 'האורך לא משתנה. מה אומר המינוס?'), pair('$-1$', r`חצי סיבוב`, r`$-1=\text{cis}\,180^\circ$.`), pair('$2$', r`מתיחה פי $2$, בלי סיבוב`, r`הזווית של $2$ היא $0^\circ$.`), pair('$1+i$', r`סיבוב $45^\circ$ ומתיחה פי $\sqrt2$`, r`מצאו את המודול והארגומנט של $1+i$.`)],
-      help: { nudge: r`כתבו כל מספר כ־$r\,\text{cis}\,\theta$. $\ r$ מותח ו־$\theta$ מסובב.`, explain: r`$-1=\text{cis}\,180^\circ$, $\ 2=2\,\text{cis}\,0^\circ$, $\ 1+i=\sqrt2\,\text{cis}\,45^\circ$.` },
-      done: r`כל מספר מרוכב הוא גם **פעולה** על המישור: מתיחה ב־$r$ וסיבוב ב־$\theta$.`,
-    },
-    {
-      kind: 'input', title: 'זווית של מנה', text: r`$\arg z=25^\circ$ ו־$\arg w=160^\circ$. מהו $\arg\dfrac zw$, במעלות, בתחום $0^\circ\le\theta<360^\circ$?`,
-      before: r`\theta=`, answer: { kind: 'number', value: 225, display: '225' },
-      wrong: [miss(-135, r`הכיוון נכון. הוסיפו סיבוב שלם כדי להיכנס לתחום.`), miss(135, r`חיסרתם בסדר הפוך: זה $\arg\dfrac wz$.`), miss(185, r`זו הזווית של המכפלה.`)],
-      help: { nudge: r`זווית המונה פחות זווית המכנה.`, sub: sub(r`כמה הוא $25-160$?`, ok('$-135$', r`זווית שלילית מותרת. כדי להיכנס לתחום מוסיפים $360^\circ$.`), no('$135$', r`הסדר חשוב: מונה פחות מכנה.`)), explain: r`$25^\circ-160^\circ=-135^\circ$, ועוד $360^\circ$ נותן $225^\circ$.` },
-      done: r`בכפל ובחילוק הזווית יכולה לצאת מהתחום. סיבוב שלם מחזיר אותה בלי לשנות את הנקודה.`,
-    },
-    {
-      kind: 'find', title: 'שני חוקים, שורה אחת מבולבלת', text: r`תלמיד חישב את $\dfrac{6\,\text{cis}\,40^\circ}{3\,\text{cis}\,100^\circ}$:`,
-      lines: [no(r`המודול: $6:3=2$`, 'בחילוק מחלקים מודולים. תקין.'), wrong(r`הזווית: $100^\circ-40^\circ=60^\circ$`, r`נוח להחסיר קטן מגדול, אבל הסדר הוא מונה פחות מכנה.`), no(r`$2\,\text{cis}\,60^\circ$`, 'הרכבה נכונה של שתי השורות.'), no(r`$1+\sqrt3\,i$`, r`$2\,\text{cis}\,60^\circ=1+\sqrt3\,i$. המעבר נכון.`)],
-      help: { nudge: r`בדקו: האם $2\,\text{cis}\,60^\circ$ כפול $3\,\text{cis}\,100^\circ$ נותן את המונה?`, explain: r`$40^\circ-100^\circ=-60^\circ$. התוצאה: $2\,\text{cis}(-60^\circ)=1-\sqrt3\,i$.` },
-      done: r`היפוך הסדר החליף את התוצאה בצמוד שלה. בדיקה בכפל חוזר מגלה את זה.`,
-    },
-    {
-      kind: 'manipulate', title: 'לבטל סיבוב ומתיחה', text: r`$z=2\,\text{cis}\,50^\circ$. מצאו $w$ שעבורו $z\cdot w=1$.`,
-      widget: {
-        ...plane(2.6, 'מישור גאוס עם z קבוע, w שאפשר לגרור, המכפלה שלהם והנקודה 1'),
-        params: [param('m', r`$|w|$`, 0.5, 2.5, 0.5, 1), angle('t', r`$\arg w$`, 0, 350, 10, 90)],
-        drag: [{ name: 'w', label: 'w', r: 'm', deg: 't' }],
-        draw: ({ m, t }) => [{ m: 'ring', at: [1, 0], r: 0.2, color: 'c' }, ...vec(polar(2, 50), 'a', 'z'), { m: 'arrow', a: [0, 0], b: polar(m, t), color: 'b' }, ...vec(polar(2 * m, 50 + t), 'c', 'zw', true)],
-        read: ({ m, t }) => [`$zw=${cis(2 * m, turn(50 + t))}$`],
-      },
-      goal: ({ m, t }) => m === 0.5 && t === 310, solution: { m: 0.5, t: 310 },
-      near: [near(({ m, t }) => m !== 0.5 && t === 310, r`המכפלה כבר על הציר הממשי החיובי. עכשיו כווצו אותה עד $1$.`), near(({ t }) => t === 130, r`המכפלה על הציר הממשי, אבל בצד השלילי.`), near(({ t }) => t === 50, r`אותה זווית מכפילה את הסיבוב. צריך סיבוב הפוך.`), near(({ m }) => m === 0.5, r`האורך של המכפלה כבר $1$. עכשיו סובבו אותה אל הציר הימני.`)],
-      help: { nudge: r`כמה סיבוב צריך כדי **לחזור** מ־$50^\circ$ ל־$0^\circ$?`, sub: sub(r`$2\cdot|w|=1$. מהו $|w|$?`, ok(r`$\frac12$`, r`והזווית: $-50^\circ$, כלומר $310^\circ$.`), no('$-1$', r`אורכים נכפלים, לא מתחברים.`)), explain: r`$w=\frac12\,\text{cis}(-50^\circ)=\frac12\,\text{cis}\,310^\circ$.` },
-      done: r`מצאתם את $\dfrac1z$: הופכי באורך, ומינוס בזווית.`,
-    },
-    {
-      kind: 'input', title: 'ממירים ואז כופלים', text: r`מצאו את הארגומנט של $(1+\sqrt3\,i)(-2+2i)$ במעלות, בלי לפתוח סוגריים.`,
-      before: r`\theta=`, answer: { kind: 'number', value: 195, display: '195' },
-      wrong: [miss(105, r`לקחתם $45^\circ$ עבור $-2+2i$. באיזה רביע הוא?`), miss(15, r`$-2+2i$ אינו בזווית $-45^\circ$. המחשבון לא רואה רביע.`), miss(75, r`חיסרתם זוויות. במכפלה מחברים.`), miss(165, r`$1+\sqrt3\,i$ קרוב יותר לציר המדומה, ולכן הזווית שלו $60^\circ$ ולא $30^\circ$.`)],
-      help: { nudge: r`מצאו ארגומנט לכל גורם, עם רביע.`, sub: sub(r`מהו הארגומנט של $-2+2i$?`, ok(r`$135^\circ$`, r`רביע שני. והראשון: $60^\circ$.`), no(r`$45^\circ$`, r`זה הכיוון של $2+2i$.`)), explain: r`$60^\circ+135^\circ=195^\circ$.` },
-      done: r`המכפלה היא $4\sqrt2\,\text{cis}\,195^\circ$, ברביע השלישי.`,
-    },
-    {
-      kind: 'recap', title: 'במילים שלכם', text: r`מה עושה למישור כפל ב־$r\,\text{cis}\,\theta$, ואיך זה מסביר את החוקים לכפל ולחילוק?`,
-      points: [r`סיבוב ב־$\theta$ ומתיחה פי $r$`, 'בכפל: מודולים נכפלים, זוויות מתחברות', 'בחילוק: מונה פחות מכנה בזוויות'],
-      model: r`כפל ב־$r\,\text{cis}\,\theta$ מסובב כל נקודה ב־$\theta$ ומרחיק אותה פי $r$. שני סיבובים מצטברים, ולכן זוויות מתחברות. שתי מתיחות נכפלות. חילוק מבטל כפל: מחלקים מודולים ומחסרים את זווית המכנה מזווית המונה.`,
-    },
-  ],
-  takeaways: [r`$r_1\text{cis}\,\alpha\cdot r_2\text{cis}\,\beta=r_1r_2\,\text{cis}(\alpha+\beta)$`, r`בחילוק: $\dfrac{r_1}{r_2}$ וזווית $\alpha-\beta$, בסדר הזה.`],
-});
+import { type GuideBehaviors } from '../../decode.ts';
+import { polar } from '../../types';
+import { deg, cis, turn, vec } from '../kit';
+export default {
+  draw: {
+    draw1: ({ m, t }) => [{ m: 'ring', at: polar(3, 100), r: 0.3, color: 'c' }, ...vec(polar(1.5, 40), 'a', 'z'), { m: 'arrow', a: [0, 0], b: polar(m, t), color: 'b' }, ...vec(polar(1.5 * m, 40 + t), 'c', 'zw', true)],
+    draw2: ({ m, t }) => [{ m: 'ring', at: [1, 0], r: 0.2, color: 'c' }, ...vec(polar(2, 50), 'a', 'z'), { m: 'arrow', a: [0, 0], b: polar(m, t), color: 'b' }, ...vec(polar(2 * m, 50 + t), 'c', 'zw', true)],
+  },
+  read: {
+    read1: ({ m, t }) => [`$w=${cis(m, t)}$`, `$zw=${cis(1.5 * m, turn(40 + t))}$`],
+    read2: ({ m, t }) => [`$zw=${cis(2 * m, turn(50 + t))}$`],
+  },
+  format: {
+    format1: deg,
+  },
+} satisfies GuideBehaviors;

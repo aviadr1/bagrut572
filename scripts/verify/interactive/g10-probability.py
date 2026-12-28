@@ -1,5 +1,5 @@
 """python scripts/verify/interactive/g10-probability.py
-Independent check of the numbers in src/data/interactive/g10-probability/**. Recomputes from the givens; experiments are listed in full, not simulated."""
+Independent check of the numbers in src/data/guides/g10-probability/**. Recomputes from the givens; experiments are listed in full, not simulated."""
 from fractions import Fraction as F
 from itertools import permutations, product
 from math import isclose

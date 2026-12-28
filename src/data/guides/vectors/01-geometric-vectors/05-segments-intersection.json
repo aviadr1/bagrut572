@@ -1,0 +1,595 @@
+{
+  "unit": "vectors/01-geometric-vectors/05-segments-intersection",
+  "version": 1,
+  "goal": "למצוא באיזה יחס שני קטעים חותכים זה את זה, בלי אף מידה",
+  "minutes": 8,
+  "steps": [
+    {
+      "slot": 1,
+      "kind": "predict",
+      "title": "איפה נקודת החיתוך?",
+      "text": "$D$ על $AB$ ומקיימת $AD=\\frac34AB$. $E$ אמצע $AC$. הקטעים $BE$ ו־$CD$ נחתכים ב־$P$. איפה לדעתכם נמצאת $P$ על $BE$?",
+      "figure": {
+        "x": [
+          -0.9,
+          6.9
+        ],
+        "y": [
+          -0.9,
+          5.8
+        ],
+        "aspect": 0.86,
+        "axes": "hide",
+        "grid": "hide",
+        "label": "משולש ABC. D על AB, E אמצע AC, והקטעים BE ו־CD נחתכים",
+        "draw": [
+          {
+            "m": "poly",
+            "pts": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 1.6,
+                "y": 5
+              }
+            ],
+            "close": true,
+            "color": "muted"
+          },
+          {
+            "m": "seg",
+            "a": [
+              6,
+              0
+            ],
+            "b": [
+              0.8,
+              2.5
+            ],
+            "color": "a",
+            "width": 2.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              1.6,
+              5
+            ],
+            "b": [
+              4.5,
+              0
+            ],
+            "color": "c",
+            "width": 2.6
+          },
+          {
+            "m": "text",
+            "at": [
+              -0.3,
+              -0.4
+            ],
+            "text": "A"
+          },
+          {
+            "m": "text",
+            "at": [
+              6.3,
+              -0.4
+            ],
+            "text": "B"
+          },
+          {
+            "m": "text",
+            "at": [
+              1.6,
+              5.2
+            ],
+            "text": "C"
+          },
+          {
+            "m": "text",
+            "at": [
+              4.5,
+              -0.6
+            ],
+            "text": "D"
+          },
+          {
+            "m": "text",
+            "at": [
+              0.4,
+              2.6
+            ],
+            "text": "E"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "קרובה יותר ל־$B$",
+          "say": "נבדוק מיד בדיוק כמה."
+        },
+        {
+          "text": "בדיוק באמצע",
+          "say": "קל להאמין לזה, כי בציור זה נראה כמעט האמצע. נחשב."
+        },
+        {
+          "text": "קרובה יותר ל־$E$",
+          "say": "נבדוק. ציור יכול להטעות, החישוב לא."
+        }
+      ],
+      "reveal": "אין מידות, ולכן אי אפשר למדוד. במקום זה נשלח שני הולכים, אחד על כל קטע, ונבדוק מתי הם נפגשים."
+    },
+    {
+      "slot": 2,
+      "kind": "manipulate",
+      "title": "שני הולכים נפגשים",
+      "text": "$t$ הוא החלק מ־$BE$ שעבר ההולך הראשון, ו־$s$ הוא החלק מ־$CD$ שעבר השני. הביאו אותם לאותה נקודה, ועקבו אחרי הביטויים.",
+      "widget": {
+        "x": [
+          -0.9,
+          6.9
+        ],
+        "y": [
+          -0.9,
+          5.8
+        ],
+        "aspect": 0.86,
+        "axes": "hide",
+        "grid": "hide",
+        "label": "משולש ABC. D על AB, E אמצע AC, והקטעים BE ו־CD נחתכים. נקודה אחת נעה על BE ונקודה שנייה על CD",
+        "params": [
+          {
+            "id": "t",
+            "label": "$t$ (מ־$B$ ל־$E$)",
+            "min": 0,
+            "max": 1,
+            "step": 0.1,
+            "init": 0.8,
+            "target": 0.4
+          },
+          {
+            "id": "s",
+            "label": "$s$ (מ־$C$ ל־$D$)",
+            "min": 0,
+            "max": 1,
+            "step": 0.1,
+            "init": 0.2,
+            "target": 0.8
+          }
+        ],
+        "draw": "draw1",
+        "read": "read1"
+      },
+      "goal": {
+        "kind": "all",
+        "tests": [
+          {
+            "param": "t",
+            "op": "eq",
+            "value": 0.4
+          },
+          {
+            "param": "s",
+            "op": "eq",
+            "value": 0.8
+          }
+        ]
+      },
+      "near": [
+        {
+          "when": {
+            "kind": "predicate",
+            "key": "predicate1"
+          },
+          "say": "בחרתם $t=s$. כל הולך עובר חלק אחר מהקטע שלו, ואין סיבה שיהיו שווים."
+        },
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "t",
+                "op": "eq",
+                "value": 0.4
+              }
+            ]
+          },
+          "say": "ההולך על $BE$ עומד במקום הנכון. עכשיו הזיזו רק את $s$."
+        },
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "s",
+                "op": "eq",
+                "value": 0.8
+              }
+            ]
+          },
+          "say": "ההולך על $CD$ עומד במקום הנכון. עכשיו הזיזו רק את $t$."
+        },
+        {
+          "say": "הם עוד לא באותה נקודה. חפשו את המקום שבו שני הקטעים נחתכים, והביאו לשם אחד בכל פעם."
+        }
+      ],
+      "help": {
+        "nudge": "קודם הביאו את הראשון אל נקודת החיתוך שבציור, ואז את השני.",
+        "sub": {
+          "ask": "איפה נמצא ההולך הראשון כאשר $t=0$?",
+          "options": [
+            {
+              "text": "ב־$B$",
+              "ok": true,
+              "say": "כן. ככל ש־$t$ גדל הוא מתקרב ל־$E$."
+            },
+            {
+              "text": "ב־$A$",
+              "say": "$A$ היא הנקודה שממנה מודדים את $\\overrightarrow{AP}$. ההולך עצמו יוצא מ־$B$."
+            }
+          ]
+        },
+        "explain": "$t=0.4$ ו־$s=0.8$. בשני הביטויים מתקבל $0.6\\underline{u}+0.2\\underline{v}$."
+      },
+      "done": "ברגע הפגישה שני הביטויים זהים: $0.6\\underline{u}+0.2\\underline{v}$. נהפוך את זה לשיטה: במקום לחפש ביד, **נשווה מקדמים**."
+    },
+    {
+      "slot": 3,
+      "kind": "blanks",
+      "title": "הדרך הראשונה אל P",
+      "text": "$\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$. כתבו את $\\overrightarrow{AP}$ דרך $B$, ואז לאורך $BE$.",
+      "lines": [
+        "$\\overrightarrow{BE}=\\overrightarrow{AE}-\\overrightarrow{AB}=[[1]]$",
+        "$\\overrightarrow{AP}=[[2]]+t\\cdot\\overrightarrow{BE}$",
+        "$\\overrightarrow{AP}=[[3]]\\,\\underline{u}+\\tfrac t2\\underline{v}$"
+      ],
+      "blanks": [
+        {
+          "answer": "\\tfrac12\\underline{v}-\\underline{u}",
+          "others": [
+            {
+              "tex": "\\underline{u}-\\tfrac12\\underline{v}",
+              "say": "זה $\\overrightarrow{EB}$. ההולך יוצא מ־$B$ אל $E$."
+            },
+            {
+              "tex": "\\underline{v}-\\underline{u}",
+              "say": "זה $\\overrightarrow{BC}$. $E$ היא רק באמצע $AC$."
+            }
+          ]
+        },
+        {
+          "answer": "\\underline{u}",
+          "others": [
+            {
+              "tex": "\\underline{0}",
+              "say": "בלי צעד ראשון נישאר ב־$A$, אבל ההולך מתחיל ב־$B$."
+            },
+            {
+              "tex": "\\underline{v}",
+              "say": "$\\underline{v}$ מביא אותנו ל־$C$. הקטע הזה מתחיל ב־$B$."
+            }
+          ]
+        },
+        {
+          "answer": "(1-t)",
+          "others": [
+            {
+              "tex": "(-t)",
+              "say": "אספו גם את ה־$\\underline{u}$ שבו הגענו ל־$B$."
+            },
+            {
+              "tex": "(1+t)",
+              "say": "ב־$\\overrightarrow{BE}$ המקדם של $\\underline{u}$ הוא $-1$."
+            }
+          ]
+        }
+      ],
+      "help": {
+        "nudge": "קודם מגיעים לקטע, ורק אז הולכים לאורכו.",
+        "explain": "$\\overrightarrow{AP}=\\underline{u}+t\\left(\\frac12\\underline{v}-\\underline{u}\\right)$. מכנסים: $(1-t)\\underline{u}+\\frac t2\\underline{v}$."
+      },
+      "done": "זה הביטוי שראיתם מתחת לציור. ב־$t=0.4$ הוא נותן $0.6\\underline{u}+0.2\\underline{v}$."
+    },
+    {
+      "slot": 4,
+      "kind": "choice",
+      "title": "הדרך השנייה",
+      "text": "עכשיו אותה $P$, דרך $C$ ולאורך $CD$. זכרו ש־$\\overrightarrow{AD}=\\frac34\\underline{u}$. איזה ביטוי מתאים?",
+      "figure": {
+        "x": [
+          -0.9,
+          6.9
+        ],
+        "y": [
+          -0.9,
+          5.8
+        ],
+        "aspect": 0.86,
+        "axes": "hide",
+        "grid": "hide",
+        "label": "משולש ABC. D על AB, E אמצע AC, והקטעים BE ו־CD נחתכים",
+        "draw": [
+          {
+            "m": "poly",
+            "pts": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 1.6,
+                "y": 5
+              }
+            ],
+            "close": true,
+            "color": "muted"
+          },
+          {
+            "m": "seg",
+            "a": [
+              6,
+              0
+            ],
+            "b": [
+              0.8,
+              2.5
+            ],
+            "color": "a",
+            "width": 2.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              1.6,
+              5
+            ],
+            "b": [
+              4.5,
+              0
+            ],
+            "color": "c",
+            "width": 2.6
+          },
+          {
+            "m": "text",
+            "at": [
+              -0.3,
+              -0.4
+            ],
+            "text": "A"
+          },
+          {
+            "m": "text",
+            "at": [
+              6.3,
+              -0.4
+            ],
+            "text": "B"
+          },
+          {
+            "m": "text",
+            "at": [
+              1.6,
+              5.2
+            ],
+            "text": "C"
+          },
+          {
+            "m": "text",
+            "at": [
+              4.5,
+              -0.6
+            ],
+            "text": "D"
+          },
+          {
+            "m": "text",
+            "at": [
+              0.4,
+              2.6
+            ],
+            "text": "E"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "$\\underline{v}+s\\left(\\frac34\\underline{u}-\\underline{v}\\right)$",
+          "ok": true,
+          "say": "מגיעים ל־$C$, ואז הולכים חלק $s$ מ־$\\overrightarrow{CD}$."
+        },
+        {
+          "text": "$\\underline{v}+t\\left(\\frac34\\underline{u}-\\underline{v}\\right)$",
+          "say": "$t$ כבר תפוס: הוא מודד התקדמות על $BE$. ההולך השני צריך אות משלו."
+        },
+        {
+          "text": "$s\\left(\\frac34\\underline{u}-\\underline{v}\\right)$",
+          "say": "זה $s\\cdot\\overrightarrow{CD}$ בלבד. חסר הצעד מ־$A$ אל תחילת הקטע."
+        },
+        {
+          "text": "$\\underline{v}+s\\left(\\underline{v}-\\frac34\\underline{u}\\right)$",
+          "say": "זה הולך מ־$C$ בכיוון ההפוך, החוצה מהמשולש. $\\overrightarrow{CD}=\\overrightarrow{AD}-\\overrightarrow{AC}$."
+        }
+      ],
+      "help": {
+        "nudge": "שלושה דברים לבדוק: מאיפה מתחילים, לאיזה כיוון, ואיזו אות.",
+        "explain": "$\\overrightarrow{AP}=\\overrightarrow{AC}+s\\cdot\\overrightarrow{CD}$, כלומר $\\underline{v}+s\\left(\\frac34\\underline{u}-\\underline{v}\\right)$. מכנסים: $\\frac{3s}4\\underline{u}+(1-s)\\underline{v}$."
+      },
+      "done": "אותו וקטור, שתי הצגות: $(1-t)\\underline{u}+\\frac t2\\underline{v}$ וגם $\\frac{3s}4\\underline{u}+(1-s)\\underline{v}$."
+    },
+    {
+      "slot": 5,
+      "kind": "match",
+      "title": "מותר להשוות מקדמים?",
+      "text": "נתון $x\\underline{u}+y\\underline{v}=2\\underline{u}+5\\underline{v}$. מה מותר להסיק על $x$ ועל $y$? זה תלוי בקשר בין $\\underline{u}$ ל־$\\underline{v}$.",
+      "pairs": [
+        {
+          "left": {
+            "kind": "text",
+            "text": "$\\underline{u},\\underline{v}$ אינם מקבילים"
+          },
+          "right": "$x=2,\\quad y=5$",
+          "hint": "הכיוונים שונים, ולכן כל אחד מהם נספר לבד."
+        },
+        {
+          "left": {
+            "kind": "text",
+            "text": "$\\underline{v}=\\underline{u}$"
+          },
+          "right": "רק $x+y=7$",
+          "hint": "הציבו $\\underline{u}$ במקום $\\underline{v}$. כמה פעמים $\\underline{u}$ יש בכל אגף?"
+        },
+        {
+          "left": {
+            "kind": "text",
+            "text": "$\\underline{v}=2\\underline{u}$"
+          },
+          "right": "רק $x+2y=12$",
+          "hint": "הציבו $2\\underline{u}$ במקום $\\underline{v}$ בשני האגפים, ואספו."
+        }
+      ],
+      "help": {
+        "nudge": "אם אפשר להחליף את $\\underline{v}$ בכפולה של $\\underline{u}$, הציבו ובדקו מה נשאר.",
+        "explain": "כיוונים שונים: יש דרך אחת לכתוב את הווקטור. כיוונים זהים: מתקבלת משוואה אחת בשני נעלמים, ויש אינסוף הצגות."
+      },
+      "done": "לכן כותבים בבחינה: ״$\\underline{u},\\underline{v}$ אינם מקבילים, ולכן ההצגה יחידה״, ורק אז משווים."
+    },
+    {
+      "slot": 6,
+      "kind": "input",
+      "title": "פותרים",
+      "text": "משווים מקדמים: $1-t=\\frac{3s}4$ וגם $\\frac t2=1-s$. מצאו את $t$.",
+      "before": "t=",
+      "answer": {
+        "kind": "number",
+        "value": 0.4,
+        "display": "2/5"
+      },
+      "wrong": [
+        {
+          "kind": "number",
+          "value": 0.8,
+          "say": "זה $s$. חזרו לאחת המשוואות והציבו אותו."
+        },
+        {
+          "kind": "number",
+          "value": 0.6,
+          "say": "זה $1-t$, המקדם של $\\underline{u}$. נשאר צעד קטן."
+        },
+        {
+          "kind": "number",
+          "value": 0.5714285714285714,
+          "say": "נראה שהנחתם $t=s$. יש כאן שני נעלמים שונים."
+        },
+        {
+          "kind": "number",
+          "value": 0.6666666666666666,
+          "say": "נראה שהנחתם $t=s$ במשוואה השנייה. אלה שני נעלמים שונים."
+        }
+      ],
+      "help": {
+        "nudge": "בודדו את $s$ מהמשוואה השנייה, והציבו בראשונה.",
+        "sub": {
+          "ask": "מה מתקבל מ־$\\frac t2=1-s$?",
+          "options": [
+            {
+              "text": "$s=1-\\frac t2$",
+              "ok": true,
+              "say": "הציבו: $1-t=\\frac34\\left(1-\\frac t2\\right)$."
+            },
+            {
+              "text": "$s=\\frac t2-1$",
+              "say": "בדקו עם $t=0$: אגף שמאל $0$, ולכן $s$ חייב להיות $1$."
+            }
+          ]
+        },
+        "explain": "$1-t=\\frac34-\\frac{3t}8$, ולכן $\\frac14=\\frac{5t}8$ ו־$t=\\frac25$. מכאן $s=\\frac45$."
+      },
+      "done": "$t=\\frac25$ ו־$s=\\frac45$, בדיוק מה שמצאתם ביד. בלי ציור ובלי מידות."
+    },
+    {
+      "slot": 7,
+      "kind": "choice",
+      "title": "מה שאלו?",
+      "text": "$\\overrightarrow{BP}=\\frac25\\overrightarrow{BE}$. מהו היחס $BP:PE$?",
+      "options": [
+        {
+          "text": "$2:3$",
+          "ok": true,
+          "say": "$BP$ הוא $2$ חלקים מתוך $5$, ונשארו $3$."
+        },
+        {
+          "text": "$2:5$",
+          "say": "זה $BP:BE$, היחס לקטע השלם. שאלו על $PE$."
+        },
+        {
+          "text": "$3:2$",
+          "say": "זה $PE:BP$. קראו את האותיות לפי הסדר."
+        }
+      ],
+      "help": {
+        "nudge": "אם $BE$ הוא $5$ חלקים, כמה חלקים נשארו אחרי $P$?",
+        "explain": "$BP=\\frac25BE$ ו־$PE=\\frac35BE$, ולכן $BP:PE=2:3$."
+      },
+      "done": "הפרמטר הוא חלק מהשלם. את היחס בין שני החלקים צריך עוד לתרגם. בנוסף $CP:PD=4:1$."
+    },
+    {
+      "slot": 8,
+      "kind": "find",
+      "title": "איפה נפלה הטעות?",
+      "text": "במקבילית $ABCD$: $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, ו־$E$ אמצע $BC$. $AE$ ו־$BD$ נחתכים ב־$P$. כך כתב תלמיד:",
+      "lines": [
+        {
+          "text": "$\\overrightarrow{AP}=t\\cdot\\overrightarrow{AE}=t\\underline{u}+\\frac t2\\underline{v}$",
+          "say": "תקין: $\\overrightarrow{AE}=\\underline{u}+\\frac12\\underline{v}$."
+        },
+        {
+          "text": "$\\overrightarrow{AP}=\\overrightarrow{AB}+t\\cdot\\overrightarrow{BD}$, כלומר $(1-t)\\underline{u}+t\\underline{v}$",
+          "wrong": true,
+          "say": "המסלול טוב, אבל זו כבר ההתקדמות על קטע אחר. צריך פרמטר חדש, $s$."
+        },
+        {
+          "text": "$\\underline{u},\\underline{v}$ אינם מקבילים, ולכן משווים מקדמים",
+          "say": "זה הנימוק הנדרש, ובמקום המתאים."
+        },
+        {
+          "text": "$t=1-t$, ולכן $t=\\frac12$",
+          "say": "ההשוואה הזו נובעת ממה שנכתב. אגב, במקדם של $\\underline{v}$ יצא $\\frac t2=t$, וזה כבר סימן אזהרה."
+        }
+      ],
+      "help": {
+        "nudge": "בדקו מה מודד $t$ בכל שורה.",
+        "explain": "צריך $\\overrightarrow{AP}=(1-s)\\underline{u}+s\\underline{v}$. אז $t=1-s$, $\\frac t2=s$, ומכאן $t=\\frac23$ ו־$s=\\frac13$."
+      },
+      "done": "הפתרון הנכון: $AP=\\frac23AE$. כשמשוואה אחת סותרת את השנייה, בדקו קודם את הפרמטרים."
+    },
+    {
+      "slot": 9,
+      "kind": "recap",
+      "title": "עכשיו אתם מסבירים",
+      "text": "שני קטעים נחתכים, ושואלים באיזה יחס. מהו הרעיון, ומה חייבים לכתוב לפני שמשווים מקדמים?",
+      "points": [
+        "מגיעים לאותה נקודה בשתי דרכים",
+        "פרמטר נפרד לכל קטע",
+        "מנמקים: שני הווקטורים אינם מקבילים, ולכן ההצגה יחידה",
+        "מתרגמים את הפרמטר ליחס המבוקש"
+      ],
+      "model": "כותבים את $\\overrightarrow{AP}$ פעמיים, פעם לאורך כל קטע, עם פרמטרים $t$ ו־$s$. הווקטורים $\\underline{u},\\underline{v}$ אינם מקבילים, ולכן ההצגה יחידה ומותר להשוות מקדמים. פותרים שתי משוואות, ומתרגמים את הפרמטר ליחס."
+    }
+  ],
+  "takeaways": [
+    "נקודת חיתוך = אותו וקטור בשתי הצגות, עם שני פרמטרים שונים.",
+    "$\\overrightarrow{BP}=t\\overrightarrow{BE}$ נותן $BP:PE=t:(1-t)$."
+  ]
+}

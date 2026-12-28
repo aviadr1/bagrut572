@@ -1,12 +1,15 @@
 """Recomputes the answer of every `input` step in the guided lessons of g10-trig, with coordinates or by search, and compares value and display.
 Numbers inside the texts are checked by scripts/verify/g10-trig-text.py. Usage: python scripts/verify/interactive/g10-trig.py"""
-import json, pathlib, subprocess, sys
+import json, pathlib, sys
 from math import acos, asin, atan, atan2, cos, degrees, hypot, radians, sin, sqrt, tan
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).resolve().parents[3]
-# bun, because these files import each other without an extension; only numbers are read, so its problem with Hebrew does not matter
-code = """const fs=require('fs');const d='./src/data/interactive/g10-trig/';const o={};for(const l of fs.readdirSync(d))for(const f of fs.readdirSync(d+l)){const g=(await import(d+l+'/'+f)).default;o[l+'/'+f.replace('.ts','')]=g.steps.filter(s=>s.kind==='input').map(s=>s.answer);}process.stdout.write(JSON.stringify(o));"""
-got = json.loads(subprocess.run(["bun", "-e", code], cwd=ROOT, capture_output=True, check=True).stdout)
+data = ROOT / "src/data/guides/g10-trig"
+got = {
+    f.relative_to(data).with_suffix("").as_posix(): [
+        step["answer"] for step in json.loads(f.read_text(encoding="utf-8"))["steps"] if step["kind"] == "input"
+    ] for f in data.rglob("*.json")
+}
 S, C, T = (lambda d: sin(radians(d))), (lambda d: cos(radians(d))), (lambda d: tan(radians(d)))
 def find(f, lo, hi):
     up = f(hi) > f(lo)

@@ -1,7 +1,8 @@
-"""Independent check of the numbers in src/data/interactive/g10-extremum/**.
+"""Independent check of the numbers in src/data/guides/g10-extremum/**.
 Part 1 solves every step from its story by a fine search (no derivative), and the derivatives with sympy. Part 2 reads the lesson files and checks every equality between numbers, or between expressions in x.
 Run: uv run --with sympy python scripts/verify/interactive/g10-extremum.py"""
 import pathlib, re
+from guide_text import guide_text
 import sympy as sp
 from sympy import Rational as R, sqrt
 x = sp.symbols('x', positive=True); count = 0
@@ -49,9 +50,9 @@ def conv(s):
     s = re.sub(r'\\d?frac(\d)(\d)', r'(\1/\2)', s); s = re.sub(r'\\sqrt\s*(\w)', r'(sqrt(\1))', s); s = s.replace(r'\cdot', '*').replace(r'\times', '*').replace('^', '**').replace('{', '(').replace('}', ')')
     if re.search(r"\\|'|[a-zA-Z]", re.sub('sqrt|x', '', s)): raise ValueError(s)
     return sp.sympify(re.sub(r'(\d|\)|x)\s*(?=\(|x|sqrt)', r'\1*', s).replace('sqrt*(', 'sqrt('), rational=True)
-numeric = 0; root = pathlib.Path(__file__).resolve().parents[3] / 'src/data/interactive/g10-extremum'; files = sorted(root.rglob('*.ts')); assert len(files) == 15
+numeric = 0; root = pathlib.Path(__file__).resolve().parents[3] / 'src/data/guides/g10-extremum'; files = sorted(root.rglob('*.json')); assert len(files) == 15
 for f in files:
-    for m in re.finditer(r'\$([^$`]+)\$', f.read_text('utf8')):
+    for m in re.finditer(r'\$([^$`]+)\$', guide_text(f)):
         if re.search(r'\\[lg][te]', m[1]): continue
         parts = re.split(r'=|\\approx', m[1])
         for a, b in zip(parts, parts[1:]):

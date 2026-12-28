@@ -1,4 +1,4 @@
-"""Independent check of the numbers in src/data/interactive/g10-functions/**. Recomputes from the givens of each step."""
+"""Independent check of the numbers in src/data/guides/g10-functions/**. Recomputes from the givens of each step."""
 import numpy as np
 import sympy as sp
 

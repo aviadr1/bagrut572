@@ -1,4 +1,4 @@
-"""Independent check of the numbers in src/data/interactive/sequences/**. Recomputes from the givens."""
+"""Independent check of the numbers in src/data/guides/sequences/**. Recomputes from the givens."""
 from sympy import Rational as R, symbols, solve, real_roots, Poly, simplify, sqrt
 q, x, n = symbols('q x n')
 def real(expr): return sorted(set(real_roots(Poly(expr, q))))

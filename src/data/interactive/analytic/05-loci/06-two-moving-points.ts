@@ -1,96 +1,13 @@
-import { guided, type Mark, type XY } from '../../types';
+import { type GuideBehaviors } from '../../decode.ts';
+import { type XY } from '../../types';
 const r = String.raw;
-const sq = (x0: number, x1: number, y0: number, y1: number) => ({ x: [x0, x1] as XY, y: [y0, y1] as XY, aspect: (y1 - y0) / (x1 - x0) });
 const other = (s: number) => Math.sqrt(100 - s * s);
 
-export default guided({
-  goal: 'לתאר נקודה בעזרת פרמטר, ואז למחוק אותו',
-  minutes: 7,
-  steps: [
-    {
-      kind: 'manipulate', title: 'קרש מחליק', text: r`קרש $AB$ באורך $10$: $A$ על ציר $x$ ו־$B$ על ציר $y$. הנקודה $P$ על הקרש, קרובה ל־$A$: $AP:PB=1:4$. החליקו את $A$ עד ש־$P$ בגובה $1.6$.`,
-      widget: {
-        label: 'קטע באורך 10 שקצותיו על הצירים, ונקודה P עליו שמשאירה עקבות', ...sq(-1.5, 11, -1.5, 10.5),
-        params: [{ id: 's', label: '$OA$', min: 0, max: 10, step: 0.5, init: 1 }],
-        draw: ({ s }) => [{ m: 'poly', pts: Array.from({ length: 41 }, (_, i): XY => { const u = (s * i) / 40; return [0.8 * u, 0.2 * other(u)]; }), color: 'b' }, { m: 'seg', a: [s, 0], b: [0, other(s)], color: 'a', width: 4 }, { m: 'dot', at: [s, 0], label: 'A' }, { m: 'dot', at: [0, other(s)], label: 'B' }, { m: 'dot', at: [0.8 * s, 0.2 * other(s)], label: 'P', color: 'b' }],
-        read: ({ s }) => [r`הגובה של $P$: $${Math.round(20 * other(s)) / 100}$`],
-      },
-      goal: ({ s }) => s === 6, solution: { s: 6 },
-      near: [
-        { when: ({ s }) => s === 8, say: r`כאן $OB=6$ וגובה $P$ הוא $1.2$. קרוב, אבל הקרש צריך להיות זקוף יותר.` },
-        { when: ({ s }) => s < 6, say: r`$P$ עדיין גבוהה מ־$1.6$. תנו לקרש להחליק עוד.` },
-        { when: () => true, say: r`$P$ כבר נמוכה מ־$1.6$. חזרו מעט אחורה.` },
-      ],
-      help: {
-        nudge: r`$P$ בחמישית הדרך מ־$A$ ל־$B$. לכן הגובה שלה הוא חמישית מ־$OB$.`,
-        sub: { ask: r`הגובה של $P$ הוא $1.6$. מהו $OB$?`, options: [{ text: r`$8$`, ok: true, say: r`$5\cdot1.6$. ומה $OA$, אם הקרש באורך $10$?` }, { text: r`$6.4$`, say: r`כפלתם ב־$4$. יש $1+4=5$ חלקים.` }] },
-        explain: r`$OB=8$, ולכן $OA=\sqrt{100-64}=6$.`,
-      },
-      done: r`כאן $P(4.8,\,1.6)$. שימו לב לקשר: $OA^2+OB^2=100$ בכל רגע.`,
-    },
-    {
-      kind: 'predict', title: 'מה המסלול?', text: r`הקרש מחליק מעומד לשכיבה. איזה קו $P$ משאירה?`,
-      options: [
-        { text: r`קשת של מעגל סביב $O$`, say: r`כשהקרש עומד $P$ בגובה $2$, וכשהוא שוכב היא במרחק $8$. המרחק מ־$O$ משתנה.` },
-        { text: 'קטע ישר', say: r`בדקו: הנקודה $(4.8,1.6)$ נמצאת מעל הקטע שמחבר את $(0,2)$ ל־$(8,0)$.` },
-        { text: 'קשת של אליפסה', say: r`כן. קצותיה $(8,0)$ ו־$(0,2)$.` },
-      ],
-      reveal: r`רבע אליפסה. עכשיו נוכיח, בעזרת שני מספרי עזר: $s=OA$ ו־$t=OB$.`,
-      revealFigure: { label: 'רבע אליפסה מהנקודה 0,2 לנקודה 8,0 וקרש אחד', ...sq(-1.5, 11, -1.5, 10.5), draw: [{ m: 'poly', pts: Array.from({ length: 41 }, (_, i): XY => [8 * Math.sin((i * Math.PI) / 80), 2 * Math.cos((i * Math.PI) / 80)]), color: 'b' }, { m: 'seg', a: [6, 0], b: [0, 8], color: 'a', width: 4 }, { m: 'dot', at: [4.8, 1.6], label: 'P', color: 'b' }] },
-    },
-    {
-      kind: 'blanks', title: 'מוחקים את s ואת t', text: r`$A(s,0)$, $B(0,t)$, ו־$P(x,y)$ בחמישית הדרך מ־$A$ ל־$B$.`,
-      lines: [r`$x=[[1]],\ y=\tfrac15t$`, r`$s=\tfrac54x,\ t=[[2]]$`, r`$s^2+t^2=100$`, r`$\tfrac{x^2}{64}+\tfrac{y^2}{[[3]]}=1$`],
-      blanks: [
-        { answer: r`\tfrac45s`, others: [{ tex: r`\tfrac15s`, say: r`$P$ קרובה ל־$A$, ולכן ה־$x$ שלה קרוב ל־$s$.` }, { tex: r`\tfrac14s`, say: r`יש $5$ חלקים בסך הכול, ו־$P$ התקדמה חלק אחד מהם.` }] },
-        { answer: '5y', others: [{ tex: r`\tfrac15y`, say: r`$y=\frac15t$. מה כופלים כדי לבודד את $t$?` }, { tex: '4y', say: r`$y$ הוא חמישית מ־$t$, לא רבע.` }] },
-        { answer: '4', others: [{ tex: '2', say: r`$2$ הוא $b$. במכנה $b^2$.` }, { tex: '25', say: r`$25y^2=100-\ldots$. מחלקים ב־$100$: $\frac{25}{100}=\frac14$.` }] },
-      ],
-      help: { nudge: r`מציבים $s$ ו־$t$ בקשר $s^2+t^2=100$ ומחלקים ב־$100$.`, explain: r`$\frac{25}{16}x^2+25y^2=100$, ולכן $\frac{x^2}{64}+\frac{y^2}4=1$.` },
-      done: r`$s$ ו־$t$ עזרו לתאר את המצב, ונעלמו. בתשובה נשארו רק $x$, $y$ ומספרים.`,
-    },
-    {
-      kind: 'choice', title: 'איך מסלקים את m?', text: r`הישרים $y=m(x+3)$ ו־$y=\frac1m(x-3)$ נפגשים ב־$P$, ו־$m$ משתנה. מה הדרך הקצרה למצוא את המקום של $P$?`,
-      options: [
-        { text: 'לכפול את שתי המשוואות', ok: true, say: r`$m\cdot\frac1m=1$, ונשאר $y^2=(x+3)(x-3)$.` },
-        { text: 'לחבר את שתי המשוואות', say: r`נשאר $m+\frac1m$. הפרמטר עדיין שם.` },
-        { text: r`להציב $m=1$`, say: r`אז בודקים מצב אחד בלבד. המקום כולל את כל ערכי $m$.` },
-        { text: r`להשאיר את $x$ ואת $y$ בעזרת $m$`, say: r`זה אומר איפה $P$ ברגע מסוים, ולא על איזו עקומה היא נעה.` },
-      ],
-      help: { nudge: r`באחת מופיע $m$, ובשנייה $\frac1m$.`, explain: r`$y\cdot y=m(x+3)\cdot\frac1m(x-3)$, כלומר $y^2=x^2-9$.` },
-      done: r`$x^2-y^2=9$, היפרבולה. לא היה צורך לפתור את המערכת.`,
-    },
-    {
-      kind: 'input', title: 'רגע אחד שבו אין P', text: r`אותם ישרים, $y=m(x+3)$ ו־$y=\frac1m(x-3)$. לאיזה $m$ **חיובי** הם לא נפגשים כלל?`,
-      before: 'm=', answer: { kind: 'number', value: 1, display: '1' },
-      wrong: [
-        { value: 0, say: r`$0$ אינו חיובי, וגם $\frac1m$ לא מוגדר שם.` },
-        { value: 3, say: r`$\pm3$ הן נקודות החיתוך עם ציר $x$. מתי שני ישרים לא נפגשים?` },
-        { value: -1, say: r`גם שם הם מקבילים, אבל שאלנו על $m$ חיובי.` },
-      ],
-      help: {
-        nudge: 'שני ישרים שונים לא נפגשים רק כשהם מקבילים.',
-        sub: { ask: r`השיפועים $m$ ו־$\frac1m$. מתי הם שווים?`, options: [{ text: r`$m^2=1$`, ok: true, say: r`והחיובי הוא $m=1$.` }, { text: r`$m=0$`, say: r`אז $\frac1m$ לא קיים.` }] },
-        explain: r`$m=\frac1m$ נותן $m=1$. הישרים $y=x+3$ ו־$y=x-3$ מקבילים.`,
-      },
-      done: r`ב־$m=1$ שני הישרים מקבילים לאסימפטוטה $y=x$. $P$ ״ברחה״ לאורך ההיפרבולה.`,
-    },
-    {
-      kind: 'find', title: 'איפה נפלה הטעות?', text: r`״$A(s,0)$ ו־$B(0,t)$ על החלקים החיוביים של הצירים, ו־$OA+OB=12$. מצאו את המקום של אמצע $AB$.״ תלמיד כתב:`,
-      lines: [
-        { text: r`$s+t=12$, $s>0$, $t>0$`, say: 'תקין, כולל ההגבלות.' },
-        { text: r`$s=2x,\ t=2y$`, say: r`תקין: $x=\frac s2$, $y=\frac t2$.` },
-        { text: r`$x+y=6$`, say: r`תקין: $2x+2y=12$.` },
-        { text: r`המקום: כל הישר $x+y=6$`, wrong: true, say: r`$s,t>0$, ולכן גם $x>0$ ו־$y>0$. רק קטע מהישר.` },
-      ],
-      help: { nudge: r`מה קרה להגבלות מהשורה הראשונה?`, explain: r`$x+y=6$ עם $x>0$ ו־$y>0$: הקטע בין $(6,0)$ ל־$(0,6)$, בלי הקצוות.` },
-      done: 'כשמוחקים את הפרמטר, הטווח שלו לא נמחק. מתרגמים אותו להגבלה על הנקודה.',
-    },
-    {
-      kind: 'recap', title: 'עכשיו אתם מסבירים', text: 'הסבירו מה תפקיד הפרמטר, ואיך נפטרים ממנו.',
-      points: ['הפרמטר מתאר מצב אחד', r`מבודדים ומציבים, או כופלים ומחברים משוואות`, 'הטווח של הפרמטר הופך להגבלה בתשובה'],
-      model: r`בוחרים פרמטר שמתאר את המצב, למשל $s$ ו־$t$ או שיפוע $m$, ומביעים בעזרתו את $x$ ו־$y$. אחר כך מסלקים אותו: מבודדים ומציבים בקשר הידוע, או כופלים משוואות כשמופיעים $m$ ו־$\frac1m$. בסוף מתרגמים את הערכים האפשריים שלו להגבלה על $x$ ו־$y$.`,
-    },
-  ],
-  takeaways: [r`בתשובה רק $x$, $y$ ומספרים.`, 'מוחקים את הפרמטר, לא את ההגבלות שלו.'],
-});
+export default {
+  draw: {
+    draw1: ({ s }) => [{ m: 'poly', pts: Array.from({ length: 41 }, (_, i): XY => { const u = (s * i) / 40; return [0.8 * u, 0.2 * other(u)]; }), color: 'b' }, { m: 'seg', a: [s, 0], b: [0, other(s)], color: 'a', width: 4 }, { m: 'dot', at: [s, 0], label: 'A' }, { m: 'dot', at: [0, other(s)], label: 'B' }, { m: 'dot', at: [0.8 * s, 0.2 * other(s)], label: 'P', color: 'b' }],
+  },
+  read: {
+    read1: ({ s }) => [r`הגובה של $P$: $${Math.round(20 * other(s)) / 100}$`],
+  },
+} satisfies GuideBehaviors;

@@ -1,14 +1,10 @@
 """Verify every numeric answer in g9-geometry exercises and interactive lessons."""
 import math
-import re
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-EX_FILES = [
-    ROOT / "src/data/topics/g9-geometry/exercises-01.ts",
-    ROOT / "src/data/topics/g9-geometry/exercises-02.ts",
-    ROOT / "src/data/topics/g9-geometry/exercises-03.ts",
-]
+from _bank import bank
 
 # Independent mathematical recomputation of every numeric part (id -> list of numeric answers)
 EXPECTED: dict[str, list[float]] = {
@@ -75,50 +71,38 @@ EXPECTED: dict[str, list[float]] = {
 
 
 def extract_exercises() -> dict[str, list[float]]:
-    found: dict[str, list[float]] = {}
-    all_ids: list[str] = []
-    for path in EX_FILES:
-        text = path.read_text(encoding="utf-8")
-        # Split on exercise id declarations
-        blocks = re.split(r"(?=id:\s*'g9-geometry-\d+')", text)
-        for block in blocks[1:]:
-            m_id = re.search(r"id:\s*'(g9-geometry-\d+)'", block)
-            assert m_id
-            ex_id = m_id.group(1)
-            all_ids.append(ex_id)
-            nums = [
-                float(m.group(1))
-                for m in re.finditer(r"(?:num|deg)\(r`[^`]*`,\s*([0-9]+(?:\.[0-9]+)?)", block)
-            ]
-            if nums:
-                found[ex_id] = nums
-    assert len(all_ids) == 76, f"Expected 76 exercises, got {len(all_ids)}"
-    assert len(set(all_ids)) == 76, "Duplicate exercise IDs found!"
+    records = bank("g9-geometry")
+    assert len(records) == 76, f"Expected 76 exercises, got {len(records)}"
+    found = {}
+    for ex in records:
+        nums = [p["answer"]["value"] for p in ex["parts"] if p["answer"]["kind"] == "number"]
+        if nums:
+            found[ex["id"]] = nums
     return found
 
 
 def verify_interactive() -> int:
     checks = [
-        ("01-parallel-lines/01-angles-on-parallels.ts", (180 - 10 - 20) / (3 + 2)),
-        ("01-parallel-lines/02-prove-parallel.ts", (180 - 20 - 10) / (3 + 2)),
-        ("01-parallel-lines/03-parallel-combined.ts", 180 - 54 - 68),
-        ("02-isosceles/01-properties.ts", (180 - 52) / 2),
-        ("02-isosceles/02-prove-isosceles.ts", (9 - 3) / (2 - 1)),
-        ("02-isosceles/03-isosceles-combined.ts", 9 + 11),
-        ("03-quadrilaterals/01-kite-and-parallelogram.ts", (180 - 36) / 2),
-        ("03-quadrilaterals/02-rectangle-rhombus-square.ts", (180 - 74) / 2),
-        ("03-quadrilaterals/03-trapezoid.ts", 180 - 68),
-        ("03-quadrilaterals/03-trapezoid.ts", math.sqrt(10**2 - ((22 - 10) / 2) ** 2)),
-        ("03-quadrilaterals/04-midsegment-and-right.ts", 2 * 13 - 8),
-        ("03-quadrilaterals/04-midsegment-and-right.ts", math.sqrt(6**2 + 8**2) / 2),
+        ("01-parallel-lines/01-angles-on-parallels.json", (180 - 10 - 20) / (3 + 2)),
+        ("01-parallel-lines/02-prove-parallel.json", (180 - 20 - 10) / (3 + 2)),
+        ("01-parallel-lines/03-parallel-combined.json", 180 - 54 - 68),
+        ("02-isosceles/01-properties.json", (180 - 52) / 2),
+        ("02-isosceles/02-prove-isosceles.json", (9 - 3) / (2 - 1)),
+        ("02-isosceles/03-isosceles-combined.json", 9 + 11),
+        ("03-quadrilaterals/01-kite-and-parallelogram.json", (180 - 36) / 2),
+        ("03-quadrilaterals/02-rectangle-rhombus-square.json", (180 - 74) / 2),
+        ("03-quadrilaterals/03-trapezoid.json", 180 - 68),
+        ("03-quadrilaterals/03-trapezoid.json", math.sqrt(10**2 - ((22 - 10) / 2) ** 2)),
+        ("03-quadrilaterals/04-midsegment-and-right.json", 2 * 13 - 8),
+        ("03-quadrilaterals/04-midsegment-and-right.json", math.sqrt(6**2 + 8**2) / 2),
     ]
     by_file: dict[str, list[float]] = {}
     for rel, val in checks:
         by_file.setdefault(rel, []).append(val)
     count = 0
     for rel, expected_vals in by_file.items():
-        text = (ROOT / "src/data/interactive/g9-geometry" / rel).read_text(encoding="utf-8")
-        actual_vals = [float(m.group(1)) for m in re.finditer(r"kind:\s*'number',\s*value:\s*([0-9]+(?:\.[0-9]+)?)", text)]
+        data = json.loads((ROOT / "src/data/guides/g9-geometry" / rel).read_text(encoding="utf-8"))
+        actual_vals = [s["answer"]["value"] for s in data["steps"] if s["kind"] == "input" and s["answer"]["kind"] == "number"]
         assert len(actual_vals) == len(expected_vals), f"{rel}: expected {expected_vals}, got {actual_vals}"
         for a, e in zip(actual_vals, expected_vals):
             assert math.isclose(a, e, abs_tol=1e-6), f"{rel}: actual {a} != expected {e}"

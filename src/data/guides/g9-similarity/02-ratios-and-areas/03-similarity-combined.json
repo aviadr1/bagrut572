@@ -1,0 +1,211 @@
+{
+  "unit": "g9-similarity/02-ratios-and-areas/03-similarity-combined",
+  "version": 1,
+  "goal": "לזהות משולשים דומים בטרפז ובמשולש ישר זווית ולשלב חישובי אורכים ושטחים",
+  "minutes": 6,
+  "steps": [
+    {
+      "slot": 1,
+      "kind": "choice",
+      "title": "שעון חול בטרפז",
+      "text": "בטרפז $ABCD$ ($AB \\parallel CD$) האלכסונים נחתכים ב־$O$. אילו שני משולשים דומים תמיד?",
+      "options": [
+        {
+          "text": "$\\triangle AOB \\sim \\triangle COD$",
+          "ok": true,
+          "say": "נכון! זוויות מתחלפות בין הבסיסים המקבילים + זוויות קודקודיות ב־$O$."
+        },
+        {
+          "text": "$\\triangle AOD \\sim \\triangle BOC$",
+          "say": "לשוקיים אין מקביליות, ולכן המשולשים האלה לא דומים בטרפז כללי."
+        },
+        {
+          "text": "$\\triangle ABC \\sim \\triangle DCB$",
+          "say": "אין להם בהכרח שתי זוויות שוות."
+        }
+      ],
+      "help": {
+        "nudge": "הישרים המקבילים הם $AB$ ו־$CD$ — חפשו זוויות מתחלפות עליהם.",
+        "explain": "מ־$AB \\parallel CD$ נובע $\\sphericalangle OAB = \\sphericalangle OCD$ ו־$\\sphericalangle OBA = \\sphericalangle ODC$, ולכן $\\triangle AOB \\sim \\triangle COD$."
+      },
+      "done": "זוהי אחת התבניות הכי נפוצות במבחנים — מזהים אותה בשנייה."
+    },
+    {
+      "slot": 2,
+      "kind": "input",
+      "title": "חישוב קטע ושטח בטרפז",
+      "text": "בטרפז $ABCD$ ($AB \\parallel CD$) האלכסונים נחתכים ב־$O$. נתון $AB = 4$, $CD = 12$ ו־$S_{\\triangle AOB} = 5\\text{ סמ״ר}$. מהו שטח $\\triangle COD$?",
+      "before": "S_{\\triangle COD} =",
+      "answer": {
+        "kind": "number",
+        "value": 45,
+        "display": "45"
+      },
+      "wrong": [
+        {
+          "kind": "number",
+          "value": 15,
+          "say": "הכפלתם ביחס הדמיון $3$ במקום בריבוע שלו $3^2 = 9$."
+        }
+      ],
+      "help": {
+        "nudge": "מצאו את יחס הדמיון $k = \\frac{AB}{CD}$ והעלו אותו בריבוע.",
+        "sub": {
+          "ask": "פי כמה גדול שטח $\\triangle COD$ משטח $\\triangle AOB$?",
+          "options": [
+            {
+              "text": "פי $9$",
+              "ok": true,
+              "say": "נכון! $\\left(\\frac{12}{4}\\right)^2 = 3^2 = 9$. עכשיו הכפילו $5 \\cdot 9$."
+            },
+            {
+              "text": "פי $3$",
+              "say": "צלע גדלה פי $3$, אבל השטח גדל פי $3^2$."
+            }
+          ]
+        },
+        "explain": "יחס הצלעות הוא $1:3$, ולכן יחס השטחים הוא $1:9$. מכאן $S_{\\triangle COD} = 5 \\cdot 9 = 45\\text{ סמ״ר}$."
+      },
+      "done": "דמיון בטרפז + יחס שטחים $k^2$ פותרים את השאלה בשתי שורות."
+    },
+    {
+      "slot": 3,
+      "kind": "input",
+      "title": "גובה ליתר במשולש ישר זווית",
+      "text": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle C = 90^\\circ$) הורידו גובה $CD$ ליתר $AB$. נתון $AD = 2$ ו־$DB = 8$. מהו אורך הגובה $CD$?",
+      "before": "CD =",
+      "answer": {
+        "kind": "number",
+        "value": 4,
+        "display": "4"
+      },
+      "wrong": [
+        {
+          "kind": "number",
+          "value": 16,
+          "say": "$16$ הוא $CD^2$ — אל תשכחו להוציא שורש!"
+        },
+        {
+          "kind": "number",
+          "value": 5,
+          "say": "חישבתם ממוצע חשבוני במקום ממוצע גאומטרי ($CD^2 = AD cdot DB$)."
+        }
+      ],
+      "help": {
+        "nudge": "מהדמיון $\\triangle ACD \\sim \\triangle CBD$ מקבלים $\\frac{AD}{CD} = \\frac{CD}{DB}$.",
+        "sub": {
+          "ask": "למה שווה $CD^2$?",
+          "options": [
+            {
+              "text": "$16$",
+              "ok": true,
+              "say": "נכון, $2 \\cdot 8 = 16$. מהו השורש של $16$?"
+            },
+            {
+              "text": "$10$",
+              "say": "כופלים $AD cdot DB$, לא מחברים."
+            }
+          ]
+        },
+        "explain": "$CD^2 = AD \\cdot DB = 2 \\cdot 8 = 16$, ולכן $CD = 4$."
+      },
+      "done": "במשולש ישר זווית עם גובה ליתר, הגובה הוא תמיד שורש מכפלת שני חלקי היתר."
+    },
+    {
+      "slot": 4,
+      "kind": "blanks",
+      "title": "סדר קודקודים במשולש הפוך",
+      "text": "במשולש $\\triangle ABC$, הנקודה $D$ על $AB$ ו־$E$ על $AC$, כך ש־$\\sphericalangle ADE = \\sphericalangle C$. השלימו את הדמיון והפרופורציה:",
+      "lines": [
+        "$\\triangle ADE \\sim \\triangle [[1]] \\implies \\dfrac{AD}{[[2]]} = \\dfrac{AE}{[[3]]}$"
+      ],
+      "blanks": [
+        {
+          "answer": "ACB",
+          "others": [
+            {
+              "tex": "ABC",
+              "say": "$D$ מתאימה ל־$C$, לא ל־$B$!"
+            },
+            {
+              "tex": "BAC",
+              "say": "$\\sphericalangle A$ משותפת ולכן $A$ חייבת להישאר ראשונה."
+            }
+          ]
+        },
+        {
+          "answer": "AC",
+          "others": [
+            {
+              "tex": "AB",
+              "say": "מהסדר $\\triangle ADE \\sim \\triangle ACB$, $AD$ מתאימה ל־$AC$."
+            },
+            {
+              "tex": "BC",
+              "say": "$BC$ מתאימה ל־$DE$."
+            }
+          ]
+        },
+        {
+          "answer": "AB",
+          "others": [
+            {
+              "tex": "AC",
+              "say": "$AC$ כבר מתאימה ל־$AD$."
+            },
+            {
+              "tex": "BC",
+              "say": "$AE$ היא הראשונה והשלישית, ולכן מתאימה ל־$AB$."
+            }
+          ]
+        }
+      ],
+      "help": {
+        "nudge": "$\\sphericalangle A$ משותפת ו־$\\sphericalangle D = \\sphericalangle C$, ולכן $A \\leftrightarrow A$, $D \\leftrightarrow C$, $E \\leftrightarrow B$.",
+        "explain": "$\\triangle ADE \\sim \\triangle ACB$, ולכן $\\frac{AD}{AC} = \\frac{AE}{AB}$."
+      },
+      "done": "כתיבת סדר הקודקודים הנכון מונעת טעות כשהמשולש הקטן ״הפוך״."
+    },
+    {
+      "slot": 5,
+      "kind": "order",
+      "title": "אסטרטגיה לשאלה משולבת בטרפז",
+      "text": "סדרו את שלבי הפתרון למציאת $S_{\\triangle COD}$ בטרפז $ABCD$ ($AB \\parallel CD$) כשנתונים $AB$, $CD$ ו־$S_{\\triangle AOB}$:",
+      "lines": [
+        {
+          "text": "מוכיחים $\\triangle AOB \\sim \\triangle COD$ לפי ז.ז (זוויות מתחלפות וקודקודיות)",
+          "why": "קודם מוכיחים שהמשולשים דומים."
+        },
+        {
+          "text": "מחשבים את יחס הדמיון $k = \\frac{AB}{CD}$",
+          "why": "הבסיסים המקבילים נותנים את יחס הדמיון."
+        },
+        {
+          "text": "מעלים את $k$ בריבוע ומציבים $\\frac{S_{\\triangle AOB}}{S_{\\triangle COD}} = k^2$",
+          "why": "רק אחרי שיש $k$, עוברים לשטחים בעזרת $k^2$."
+        }
+      ],
+      "help": {
+        "nudge": "הוכחה $\\rightarrow$ יחס צלעות $k$ $\\rightarrow$ יחס שטחים $k^2$.",
+        "explain": "תחילה מוכיחים דמיון, מוצאים $k = \\frac{AB}{CD}$, ומעלים בריבוע לחישוב השטח."
+      },
+      "done": "התרשים הזה חוזר כמעט בכל שאלת מבחן על טרפז ודמיון."
+    },
+    {
+      "slot": 6,
+      "kind": "recap",
+      "title": "במילים שלכם",
+      "text": "איך ניגשים לשאלת דמיון משולבת בטרפז או במשולש ישר זווית?",
+      "points": [
+        "מאתרים זוויות שוות (מתחלפות, קודקודיות, משותפת או $90^circ$) להוכחת ז.ז",
+        "רושמים את הדמיון בסדר הקודקודים המדויק",
+        "משתמשים ב־$k$ לאורכים וב־$k^2$ לשטחים"
+      ],
+      "model": "קודם מסמנים זוויות שוות כדי להוכיח דמיון לפי ז.ז, רושמים את שם הדמיון בסדר הקודקודים הנכון, ואז משתמשים בפרופורציית הצלעות לחישוב אורכים ובריבוע היחס לחישוב שטחים."
+    }
+  ],
+  "takeaways": [
+    "באלכסוני טרפז תמיד מתקיים $\\triangle AOB \\sim \\triangle COD$ לפי ז.ז.",
+    "בגובה ליתר של משולש ישר זווית מתקיים $CD^2 = AD \\cdot DB$."
+  ]
+}

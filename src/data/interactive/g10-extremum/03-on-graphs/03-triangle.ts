@@ -1,76 +1,27 @@
-import { guided } from '../../types';
+import { type GuideBehaviors, asPosition, curveOf } from '../../decode.ts';
 import { asWidget, still, triangle } from '../../../topics/g10-extremum/scenes';
-const r = String.raw;
 const f8 = { tex: '8x-x^2', f: (x: number) => 8 * x - x * x }, f6 = { tex: '6x-x^2', f: (x: number) => 6 * x - x * x };
 const fixed = triangle(f8, { x: [-1, 9], y: [-3, 19] }, 8, 0.5, 8), moving = triangle(f6, { x: [-0.8, 6.8], y: [-1.6, 10.5] }, 6, 0.25);
-
-export default guided({
-  goal: 'לבחור בסיס וגובה למשולש שקודקודו על גרף, ולמצוא את השטח הגדול ביותר',
-  minutes: 8,
-  steps: [
-    {
-      kind: 'manipulate', title: 'בסיס שלא זז', text: r`הבסיס הוא מ־$(0,0)$ עד $(8,0)$. $P$ על $y=8x-x^2$. מצאו את השטח הגדול ביותר.`,
-      widget: asWidget(fixed), goal: ({ t }) => t === 4, solution: { t: 4 },
-      near: [
-        { when: ({ t }) => t < 4, say: r`$P$ עוד עולה כשזזים ימינה. מה זה עושה לגובה?` },
-        { when: ({ t }) => t > 4, say: r`$P$ כבר יורדת. חזרו.` },
-      ],
-      help: { nudge: 'הבסיס קבוע. רק הגובה משנה את השטח.', sub: { ask: 'איפה הפרבולה הכי גבוהה?', options: [{ text: r`ב־$x=4$`, ok: true, say: r`כן, באמצע בין $0$ ל־$8$.` }, { text: r`ב־$x=8$`, say: 'שם היא חותכת את הציר, והגובה אפס.' }] }, explain: r`ב־$t=4$ הגובה $16$, והשטח $\frac{8\cdot16}2=64$.` },
-      done: r`שטח $64$, בדיוק מעל האמצע.`,
-    },
-    {
-      kind: 'predict', title: 'עכשיו גם הבסיס זז', text: r`$P$ על $y=6x-x^2$, והמשולש הוא $O$, הנקודה שמתחת ל־$P$, ו־$P$. הפרבולה הכי גבוהה ב־$x=3$. איפה המשולש הכי גדול?`, figure: still(moving, 2),
-      options: [
-        { text: r`ב־$x=3$, בפסגה`, say: 'כך היה כשהבסיס היה קבוע. נבדוק אם זה עדיין נכון.' },
-        { text: 'מימין לפסגה', say: 'שם הבסיס ארוך יותר. נבדוק אם זה מספיק.' },
-        { text: 'משמאל לפסגה', say: 'שם גם הבסיס קצר וגם הגובה קטן יותר. נבדוק.' },
-      ],
-      reveal: 'גררו ובדקו בשלב הבא. עקבו אחרי הבסיס ואחרי הגובה בנפרד.',
-    },
-    {
-      kind: 'manipulate', title: 'בודקים', text: 'מצאו את המשולש הגדול ביותר.',
-      widget: asWidget(moving), goal: ({ t }) => t === 4, solution: { t: 4 },
-      near: [
-        { when: ({ t }) => t === 3, say: r`זו פסגת הפרבולה, והשטח $13.5$. נסו צעד ימינה.` },
-        { when: ({ t }) => t < 4, say: 'גם הבסיס עוד גדל. המשיכו ימינה.' },
-        { when: ({ t }) => t > 4, say: 'הגובה כבר נופל מהר יותר ממה שהבסיס מוסיף.' },
-      ],
-      help: { nudge: r`השוו את השטח ב־$t=3$ וב־$t=4$.`, sub: { ask: r`ב־$t=4$ הבסיס $4$ והגובה $8$. מה השטח?`, options: [{ text: r`$16$`, ok: true, say: r`כן, יותר מ־$13.5$ שבפסגה.` }, { text: r`$32$`, say: 'חלקו ב־$2$. זה משולש.' }] }, explain: r`ב־$t=4$: $\frac{4\cdot8}2=16$.` },
-      done: r`$16$, מימין לפסגה. ירידה קטנה בגובה, תוספת גדולה בבסיס.`,
-    },
-    {
-      kind: 'blanks', title: 'הפונקציה', text: 'כתבו את השטח של המשולש שגררתם.',
-      lines: [r`בסיס: $[[1]]$`, r`גובה: $[[2]]$`, r`$S'(t)=\frac{[[3]]}2$`],
-      blanks: [
-        { answer: 't', others: [{ tex: '6', say: r`$6$ הוא המקום שבו הפרבולה פוגשת שוב את הציר. הבסיס מגיע רק עד $P$.` }, { tex: '6-t', say: r`זה מה שנשאר מימין. המשולש משמאל ל־$P$.` }] },
-        { answer: '6t-t^2', others: [{ tex: '6-2t', say: 'זו הנגזרת. הגובה הוא ערך הפונקציה.' }, { tex: 't^2', say: r`הציבו $x=t$ בנוסחה של הפרבולה.` }] },
-        { answer: '12t-3t^2', others: [{ tex: '6-2t', say: r`גזרתם את הגובה. צריך לגזור את $6t^2-t^3$.` }, { tex: '12t-2t^2', say: r`הנגזרת של $t^3$ היא $3t^2$.` }] },
-      ],
-      help: { nudge: r`$S(t)=\frac{6t^2-t^3}2$.`, explain: r`$S'(t)=\frac{12t-3t^2}2$.` },
-      done: r`$12t-3t^2=3t(4-t)$: בתחום $0\lt t\lt6$ רק $t=4$.`,
-    },
-    {
-      kind: 'choice', title: 'מתחת לציר', text: r`$P(2,-10)$ היא קודקוד של משולש שבסיסו על ציר $x$, מ־$0$ עד $5$. מה שטחו?`,
-      figure: { label: 'משולש שבסיסו על ציר x וקודקודו מתחתיו', x: [-1.5, 6.5], y: [-12, 2.5], aspect: 0.8, draw: [{ m: 'poly', pts: [[0, 0], [5, 0], [2, -10]], color: 'a', close: true, fill: true }, { m: 'dot', at: [2, -10], color: 'c', label: 'P' }] },
-      options: [
-        { text: r`$25$`, ok: true, say: r`הגובה $10$: $\frac{5\cdot10}2$.` },
-        { text: r`$-25$`, say: r`שטח לא יכול להיות שלילי. הגובה הוא המרחק מהציר, $10$.` },
-        { text: r`$50$`, say: r`חלקו ב־$2$.` },
-      ],
-      help: { nudge: r`כמה רחוקה $P$ מציר $x$?`, explain: r`המרחק $10$, הבסיס $5$, והשטח $25$.` },
-      done: r`כשהגרף מתחת לציר, הגובה הוא $-f(t)$.`,
-    },
-    {
-      kind: 'input', title: 'גרף שלילי', text: r`בתחום $0\lt x\lt3$ הפונקציה $f(x)=x^3-9x$ שלילית. הבסיס מ־$(0,0)$ עד $(2,0)$, ולכן $S(t)=\frac{2(9t-t^3)}2=9t-t^3$. מהו $t^2$ במקום שבו $S'(t)=0$?`, before: 't^2=', answer: { kind: 'number', value: 3, display: '3' },
-      wrong: [{ value: 9, say: r`$t^2=9$ מאפס את $f$, לא את $S'$.` }, { value: 1.7320508, say: r`זה $t$. שאלנו על $t^2$.`, }, { value: 6, say: r`$9-3t^2=0$. חלקו ב־$3$.` }],
-      help: { nudge: r`$S'(t)=9-3t^2$.`, sub: { ask: r`$3t^2=9$. מה עושים?`, options: [{ text: r`מחלקים ב־$3$`, ok: true, say: r`כן: $t^2=3$.` }, { text: 'מוציאים שורש מיד', say: r`קודם מחלקים ב־$3$.` }] }, explain: r`$t^2=3$, כלומר $t=\sqrt3$, והוא בתחום.` },
-      done: r`$t=\sqrt3\approx1.73$. לפניו $S'$ חיובית ואחריו שלילית.`,
-    },
-    {
-      kind: 'recap', title: 'במילים שלכם', text: 'מתי המשולש הגדול ביותר נמצא בפסגת הגרף, ומתי לא?',
-      points: ['אם הבסיס קבוע, השטח תלוי רק בגובה', 'אם גם הבסיס משתנה, גוזרים את המכפלה', 'גובה הוא מרחק, תמיד חיובי'],
-      model: 'כשהבסיס קבוע, השטח הוא מספר כפול הגובה, ולכן שניהם הכי גדולים יחד. כשהבסיס תלוי ב-t, כדאי לפעמים לוותר על מעט גובה בשביל יותר בסיס, ולכן בונים את S וגוזרים אותה. אם הגרף מתחת לציר, הגובה הוא מינוס הפונקציה.',
-    },
-  ],
-  takeaways: ['בסיס קבוע: מחפשים את הגובה הגדול ביותר. בסיס משתנה: גוזרים את השטח.', 'מתחת לציר הגובה הוא מינוס הפונקציה.'],
-});
+const widget1 = asWidget(fixed);
+const widget3 = asWidget(moving);
+export default {
+  draw: {
+    draw1: widget1.draw,
+    draw2: widget3.draw,
+  },
+  read: {
+    read1: widget1.read!,
+    read2: widget3.read!,
+  },
+  format: {
+    format1: widget1.params[0].show!,
+    format2: widget3.params[0].show!,
+  },
+  position: {
+    position1: asPosition(widget1.drag![0].y!),
+    position2: asPosition(widget3.drag![0].y!),
+  },
+  curve: {
+    curve1: curveOf((still(moving, 2)).draw[0]),
+  },
+} satisfies GuideBehaviors;

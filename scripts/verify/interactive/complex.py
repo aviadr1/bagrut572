@@ -1,4 +1,4 @@
-"""Independent check of the numbers in src/data/interactive/complex/**. Recomputes from the givens."""
+"""Independent check of the numbers in src/data/guides/complex/**. Recomputes from the givens."""
 from sympy import I, Rational as R, symbols, solve, expand, conjugate, simplify, sqrt, Abs, re, im, cos, sin, pi, solveset, S
 from itertools import product
 x, y, z, k, m = symbols('x y z k m'); X, Y = symbols('X Y', real=True)

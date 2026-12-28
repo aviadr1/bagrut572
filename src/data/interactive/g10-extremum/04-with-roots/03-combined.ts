@@ -1,68 +1,17 @@
-import { guided } from '../../types';
+import { type GuideBehaviors, asPosition } from '../../decode.ts';
 import { asWidget, rootDown } from '../../../topics/g10-extremum/scenes';
-const r = String.raw;
-
-export default guided({
-  goal: 'להחליט אם להעלות את המטרה בריבוע או לגזור את השורש, ולסיים נכון',
-  minutes: 8,
-  steps: [
-    {
-      kind: 'manipulate', title: 'מלבן קטן', text: r`$P$ על $y=\sqrt{3-x}$. מצאו את המלבן ששטחו גדול ביותר.`,
-      widget: asWidget(rootDown(3, 0.25)), goal: ({ t }) => t === 2, solution: { t: 2 },
-      near: [
-        { when: ({ t }) => t < 2, say: 'השטח עוד גדל כשהמלבן מתרחב.' },
-        { when: ({ t }) => t > 2, say: 'הגובה כבר נופל מהר. חזרו.' },
-      ],
-      help: { nudge: r`השטח בקצוות אפס. חפשו אחרי האמצע.`, sub: { ask: r`ב־$t=2$ הגובה הוא $\sqrt{3-2}$. מה השטח?`, options: [{ text: r`$2$`, ok: true, say: r`כן: $2\cdot1$.` }, { text: r`$1$`, say: r`$1$ הוא הגובה. הרוחב $2$.` }] }, explain: r`ב־$t=2$ הגובה $1$ והשטח $2$.` },
-      done: r`שטח $2$, ב־$t=2$.`,
-    },
-    {
-      kind: 'choice', title: 'להעלות בריבוע או לא', text: r`$S(t)=t\sqrt{3-t}$ חיובית בתחום $0\lt t\lt3$. מהו $S^2$?`,
-      options: [
-        { text: r`$3t^2-t^3$`, ok: true, say: r`$t^2(3-t)$. נשאר פולינום, בלי שורש.` },
-        { text: r`$3t-t^2$`, say: r`גם $t$ עולה בריבוע.` },
-        { text: r`$t^2\sqrt{3-t}$`, say: r`גם השורש עולה בריבוע, והופך ל־$3-t$.` },
-      ],
-      help: { nudge: r`$(ab)^2=a^2b^2$.`, explain: r`$t^2\cdot(3-t)=3t^2-t^3$.` },
-      done: r`$S$ חיובית, ולכן $S$ ו־$S^2$ גדולות ביותר באותו $t$.`,
-    },
-    {
-      kind: 'input', title: 'גוזרים את הריבוע', text: r`$g(t)=3t^2-t^3$. באיזה $t$ בתחום $0\lt t\lt3$ מתאפסת $g'(t)$?`, before: 't=', answer: { kind: 'number', value: 2, display: '2' },
-      wrong: [{ value: 0, say: r`הנגזרת אפס גם שם, אבל $0$ לא בתחום הפתוח, והשטח שם אפס.` }, { value: 3, say: r`$g'(3)=18-27$, לא אפס.` }, { value: 1, say: r`$g'(1)=6-3=3$. עוד עולים.` }],
-      help: { nudge: r`$g'(t)=6t-3t^2$.`, sub: { ask: r`איך מפרקים $6t-3t^2$?`, options: [{ text: r`$3t(2-t)$`, ok: true, say: 'כן. אחד הגורמים מתאפס בתחום.' }, { text: r`$3t(3-t)$`, say: r`$3t\cdot3=9t$.` }] }, explain: r`$3t(2-t)=0$ נותן בתחום $t=2$.` },
-      done: 'אותו מקום כמו בגרירה, בלי שורש בנגזרת.',
-    },
-    {
-      kind: 'match', title: 'באיזו דרך', text: 'התאימו לכל מטרה את הצעד הנכון. בכולן התחום מתאים.',
-      pairs: [
-        { left: r`$t\sqrt{8-t}$`, right: 'חיובית ומכפלה: אפשר להעלות בריבוע', hint: 'אחרי הריבוע נשאר פולינום.' },
-        { left: r`$\sqrt t-\frac t{10}$`, right: 'הפרש: גוזרים ישירות', hint: 'הריבוע של הפרש משאיר איבר אמצעי עם שורש.' },
-        { left: r`$t^2-6t$`, right: 'אין שורש: גוזרים כרגיל', hint: 'זו פרבולה.' },
-      ],
-      help: { nudge: 'העלו כל ביטוי בריבוע. האם עדיין נשאר בו שורש?', explain: 'במכפלה עם שורש הריבוע מבטל את השורש. בסכום או בהפרש נשאר איבר עם שורש, ולכן גוזרים ישירות.' },
-      done: r`למשל $\left(\sqrt t-\frac t{10}\right)^2$ מכיל $\frac{t\sqrt t}5$.`,
-    },
-    {
-      kind: 'input', title: 'קטע בין שורש לישר', text: r`$d(t)=\sqrt t-\frac t{10}$ בין $t=0$ ל־$t=100$. $d'(t)=\frac1{2\sqrt t}-\frac1{10}$. באיזה $t$ הקטע ארוך ביותר?`, before: 't=', answer: { kind: 'number', value: 25, display: '25' },
-      wrong: [{ value: 5, say: r`$\sqrt t=5$. מהו $t$?` }, { value: 100, say: r`שם הגרפים נפגשים והאורך אפס.` }, { value: 2.5, say: r`$2.5$ הוא האורך. שאלנו על $t$.` }, { value: 10, say: r`$2\sqrt t=10$, ולכן $\sqrt t=5$.` }],
-      help: { nudge: r`$\frac1{2\sqrt t}=\frac1{10}$, ולכן המכנים שווים.`, sub: { ask: r`$2\sqrt t=10$. כמה הוא $\sqrt t$?`, options: [{ text: r`$5$`, ok: true, say: r`כן, ו־$t=5^2$.` }, { text: r`$20$`, say: 'מחלקים ב־2, לא כופלים.' }] }, explain: r`$\sqrt t=5$, ולכן $t=25$.` },
-      done: r`האורך: $5-2.5=2.5$. ושם שיפוע השורש שווה לשיפוע הישר, $\frac1{10}$.`,
-    },
-    {
-      kind: 'choice', title: 'תחום קצר', text: r`אותו $d$, אבל מותר רק $0\le t\le16$. איפה הקטע הארוך ביותר?`,
-      options: [
-        { text: r`ב־$t=16$`, ok: true, say: r`לפני $25$ הפונקציה רק עולה, ולכן הקצה הימני.` },
-        { text: r`ב־$t=25$`, say: 'המקום הזה מחוץ לתחום.' },
-        { text: r`ב־$t=0$`, say: r`$d(0)=0$, הקצר ביותר.` },
-      ],
-      help: { nudge: r`מה סימן $d'$ בכל התחום החדש?`, explain: r`$d'$ חיובית לכל $t\lt25$, ולכן $d$ עולה עד $16$. $d(16)=4-1.6=2.4$.` },
-      done: r`$d(16)=2.4$, מעט פחות מ־$2.5$.`,
-    },
-    {
-      kind: 'recap', title: 'במילים שלכם', text: 'מתי כדאי לעבור לריבוע, ומה צריך לכתוב כדי שזה יהיה מנומק?',
-      points: ['המטרה לא שלילית בתחום', 'אחרי ההעלאה בריבוע לא נשאר שורש', 'חוזרים בסוף למטרה המקורית'],
-      model: 'כשהמטרה היא מרחק או מכפלה עם שורש, והיא חיובית בכל התחום, היא וריבועה מגיעים לקיצון באותו מקום. כותבים את זה, גוזרים את הריבוע, ובסוף מציבים במטרה המקורית. בסכום או הפרש גוזרים ישירות.',
-    },
-  ],
-  takeaways: ['מותר להעלות את המטרה בריבוע כשהיא אינה שלילית בתחום.', 'סכום או הפרש עם שורש גוזרים ישירות.'],
-});
+const widget1 = asWidget(rootDown(3, 0.25));
+export default {
+  draw: {
+    draw1: widget1.draw,
+  },
+  read: {
+    read1: widget1.read!,
+  },
+  format: {
+    format1: widget1.params[0].show!,
+  },
+  position: {
+    position1: asPosition(widget1.drag![0].y!),
+  },
+} satisfies GuideBehaviors;

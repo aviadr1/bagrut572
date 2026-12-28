@@ -1,4 +1,4 @@
-"""Independent check of the numbers in src/data/interactive/vectors/**. Recomputes from the givens.
+"""Independent check of the numbers in src/data/guides/vectors/**. Recomputes from the givens.
 Points are rows of coefficients of the basis u, v, w; metric questions use a Gram matrix or real coordinates."""
 from sympy import Matrix, Rational as R, symbols, solve, simplify, sqrt, cos, pi, acos, deg, N, Eq
 k, m, n, s, t, q, x, y, z = symbols('k m n s t q x y z')

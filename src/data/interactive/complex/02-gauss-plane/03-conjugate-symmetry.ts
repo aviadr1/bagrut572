@@ -1,93 +1,23 @@
-import { guided, polar, type XY } from '../../types';
-import { angle, dot, gauss, line, miss, near, no, ok, pair, param, plane, sub, tile, wrong } from '../kit';
+import { type GuideBehaviors } from '../../decode.ts';
+import { polar } from '../../types';
+import { deg, dot } from '../kit';
 const r = String.raw;
-const mirror = (label: string, p: XY) => gauss(3.6, label, [line([2, 2], p), dot([2, 2], 'b', 'z'), dot(p, 'c', 'p')], 0.6);
 
-export default guided({
-  goal: 'לזהות שיקופים לפי הסימנים, ולבנות מהם צורות',
-  minutes: 7,
-  steps: [
-    {
-      kind: 'manipulate', title: 'מלבן שנולד מנקודה אחת', text: r`$z$ קובעת עוד שלוש נקודות: $\overline z$, $-z$ ו־$-\overline z$. גררו את $z$ כך שהצורה תהפוך ל**ריבוע**.`,
-      widget: {
-        ...plane(4.4, 'מישור גאוס. ארבע הנקודות z, הצמוד, הנגדי והנגדי לצמוד יוצרות מלבן שמרכזו בראשית.'),
-        params: [param('a', '$a$', -4, 4, 1, 3), param('b', '$b$', -3, 3, 1, 1)],
-        drag: [{ name: 'z', label: 'z', x: 'a', y: 'b' }],
-        draw: ({ a, b }) => [{ m: 'poly', pts: [[a, b], [a, -b], [-a, -b], [-a, b]], close: true, fill: true, color: 'a' }, dot([a, -b], 'a', '\\bar{z}'), dot([-a, -b], 'a', '−z'), dot([-a, b], 'a', '−\\bar{z}')],
-        read: ({ a, b }) => [r`צלעות: $${2 * Math.abs(a)}$ ו־$${2 * Math.abs(b)}$`],
-      },
-      goal: ({ a, b }) => a !== 0 && Math.abs(a) === Math.abs(b), solution: { a: 2, b: 2 },
-      near: [near(({ a, b }) => a === 0 && b === 0, r`כל הנקודות התכנסו לראשית. התרחקו ממנה.`), near(({ a, b }) => a === 0 || b === 0, r`על ציר הנקודות מתלכדות בזוגות, והמלבן נמעך לקטע.`), near(({ a, b }) => Math.abs(a) > Math.abs(b), r`המלבן רחב מדי.`), near(() => true, r`המלבן גבוה מדי.`)],
-      help: { nudge: r`הצלע האופקית היא $2|a|$ והאנכית $2|b|$.`, sub: sub(r`$z=a+bi$. מה המרחק בין $z$ ל־$\overline z$?`, ok('$2|b|$', r`פעם $|b|$ למעלה מהציר ופעם מתחתיו.`), no('$2|a|$', r`לשתיהן אותו $a$, ולכן אין ביניהן מרחק אופקי.`)), explain: r`צריך $|a|=|b|$, למשל $z=2+2i$.` },
-      done: r`הצלעות הן $2|a|$ ו־$2|b|$. ריבוע מתקבל בדיוק כש־$z$ על אחד הישרים $y=\pm x$.`,
-    },
-    {
-      kind: 'match', title: 'איזה שיקוף?', text: r`בכל תמונה $p$ מתקבלת מ־$z$. התאימו את הביטוי של $p$.`,
-      pairs: [
-        pair(mirror('z ברביע הראשון, p מתחתיה ברביע הרביעי', [2, -2]), r`$p=\overline z$, שיקוף בציר הממשי`, r`$p$ באותו מרחק אופקי. התהפך רק הסימן של $b$.`),
-        pair(mirror('z ברביע הראשון, p מולה ברביע השלישי', [-2, -2]), r`$p=-z$, שיקוף בראשית`, r`הקו עובר בראשית. התהפכו שני הסימנים.`),
-        pair(mirror('z ברביע הראשון, p לצדה ברביע השני', [-2, 2]), r`$p=-\overline z$, שיקוף בציר המדומה`, r`הגובה נשמר. התהפך רק הסימן של $a$.`),
-      ],
-      help: { nudge: r`בדקו מה השתנה: $a$, $b$ או שניהם.`, explain: r`$b$ התהפך: $\overline z$. שניהם: $-z$. רק $a$: $-\overline z$.` },
-      done: r`$-\overline z$ הוא שני שיקופים, אחד אחרי השני: קודם למטה, ואז דרך הראשית. בסך הכול זזנו רק לצד.`,
-    },
-    {
-      kind: 'input', title: 'שני סימנים', text: r`$z=-4+3i$. חשבו את $-\overline z$.`,
-      before: r`-\overline z=`, answer: { kind: 'complex', re: 4, im: 3, display: '4+3i' },
-      wrong: [miss([-4, -3], r`זה $\overline z$. נשאר המינוס שלפניו.`), miss([4, -3], r`זה $-z$. המינוס פעל, אבל הצמוד עוד לא.`), miss([-4, 3], r`זה $z$ עצמו.`)],
-      help: { nudge: r`קודם הצמוד, ואז המינוס.`, sub: sub(r`מהו $\overline z$ עבור $z=-4+3i$?`, ok('$-4-3i$', r`עכשיו כפלו ב־$-1$.`), no('$4-3i$', r`הצמוד לא נוגע בחלק הממשי.`)), explain: r`$\overline z=-4-3i$, ולכן $-\overline z=4+3i$.` },
-      done: r`הגובה נשאר $3$, ורק ימין ושמאל התחלפו.`,
-    },
-    {
-      kind: 'choice', title: 'משולש עם הצמוד', text: r`$z=a+bi$ אינו על הצירים. מהו שטח המשולש שקודקודיו $0,\ z,\ \overline z$?`,
-      figure: gauss(4.4, 'משולש שקודקודיו הראשית, z ברביע הראשון והצמוד שלה ברביע הרביעי', [{ m: 'poly', pts: [[0, 0], [3, 2], [3, -2]], close: true, fill: true, color: 'a' }, dot([3, 2], 'b', 'z'), dot([3, -2], 'a', '\\bar{z}')], 0.66),
-      options: [ok('$|ab|$', r`בסיס $2|b|$ וגובה $|a|$.`), no(r`$\frac12|ab|$`, r`הבסיס הוא כל הקטע מ־$z$ עד $\overline z$, ולא רק עד הציר.`), no('$2|ab|$', r`שכחתם את החצי של שטח משולש.`), no('$a^2+b^2$', r`זה $|z|^2$, ריבוע הצלע המשותפת.`)],
-      help: { nudge: r`הצלע האנכית היא בסיס נוח. מה אורכה, ומה המרחק מהראשית אליה?`, explain: r`$S=\frac12\cdot2|b|\cdot|a|=|ab|$.` },
-      done: r`כשיש צלע אנכית לא צריך נוסחה. בסיס כפול גובה חלקי שתיים.`,
-    },
-    {
-      kind: 'blanks', title: 'מההיקף אל z', text: r`$z$ ברביע הראשון, $\text{Re}(z)=2\,\text{Im}(z)$, והיקף המלבן $z,\overline z,-z,-\overline z$ הוא $36$. מצאו את $z$.`,
-      lines: [r`ההיקף: $\ [[1]]=36$`, r`$a=2b\ \Rightarrow\ b=[[2]]$`, r`$z=[[3]]$`],
-      blanks: [
-        tile('4a+4b', ['2a+2b', r`הצלעות הן $2a$ ו־$2b$, ויש שתיים מכל סוג.`], ['4ab', r`זה השטח של המלבן: $2a\cdot2b$.`]),
-        tile('3', ['6', r`$8b+4b=12b$. חלקו את $36$ ב־$12$.`], ['4.5', r`זה מתאים אם $a=b$. כאן $a$ כפול מ־$b$.`]),
-        tile('6+3i', ['3+6i', r`$\text{Re}(z)=2\,\text{Im}(z)$: החלק הממשי הוא הגדול.`], ['3+3i', r`$a=2b$, ולכן $a=6$.`]),
-      ],
-      help: { nudge: r`סמנו את אורכי הצלעות על המלבן לפני שכותבים משוואה.`, explain: r`$4a+4b=36$ עם $a=2b$ נותן $12b=36$, $b=3$, $a=6$.` },
-      done: r`המלבן הוא $12$ על $6$, וההיקף אכן $36$.`,
-    },
-    {
-      kind: 'manipulate', title: 'משולש שווה צלעות', text: r`$|z|=3$. סובבו את $z$ עד שהמשולש $0,z,\overline z$ יהיה **שווה צלעות**.`,
-      widget: {
-        ...plane(3.8, 'מישור גאוס עם z על מעגל ברדיוס 3 והצמוד שלה, והמשולש שהן יוצרות עם הראשית'),
-        params: [angle('t', r`הזווית של $z$`, 5, 85, 5, 70)],
-        drag: [{ name: 'z', label: 'z', r: 3, deg: 't' }],
-        draw: ({ t }) => [{ m: 'ring', at: [0, 0], r: 3, dash: true }, { m: 'poly', pts: [[0, 0], polar(3, t), polar(3, -t)], close: true, fill: true, color: 'a' }, dot(polar(3, -t), 'a', '\\bar{z}')],
-        read: ({ t }) => [r`שוקיים: $3$, $\quad$ המרחק בין $z$ ל־$\overline z$: $${Math.round(600 * Math.sin((t * Math.PI) / 180)) / 100}$`],
-      },
-      goal: ({ t }) => t === 30, solution: { t: 30 },
-      near: [near(({ t }) => t === 60, r`הזווית של $z$ היא $60^\circ$, אבל הזווית **במשולש** היא מ־$z$ עד $\overline z$.`), near(({ t }) => t === 45, r`כאן הזווית בראשית היא $90^\circ$. זה משולש ישר זווית.`), near(({ t }) => t > 30, r`הבסיס ארוך מהשוקיים. קרבו את $z$ לציר.`), near(() => true, r`הבסיס קצר מהשוקיים.`)],
-      help: { nudge: r`איזו זווית צריכה להיות בראשית? והציר הממשי חוצה אותה.`, sub: sub(r`$\arg z=t$. מהי הזווית בין $z$ ל־$\overline z$?`, ok('$2t$', r`$t$ מעל הציר ועוד $t$ מתחתיו.`), no('$t$', r`זו הזווית רק עד הציר.`)), explain: r`צריך $2t=60^\circ$, ולכן $t=30^\circ$.` },
-      done: r`הציר הממשי חוצה את הזווית בין $z$ ל־$\overline z$. לכן $30^\circ$ נותן שווה צלעות, ו־$45^\circ$ נותן ישר זווית.`,
-    },
-    {
-      kind: 'find', title: 'חסר קודקוד: איפה הטעות?', text: r`$z=-3+2i$. תלמיד רצה לשרטט את המלבן של $z$:`,
-      lines: [no(r`$\overline z=-3-2i$`, r`רק $b$ התהפך. תקין.`), no(r`$-z=3-2i$`, 'שני הסימנים התהפכו. תקין.'), wrong(r`$-\overline z=3-2i$`, r`זה שוב $-z$. צריך להפוך את הסימנים של $\overline z$, לא של $z$.`), no('״יצאו רק שלושה קודקודים״', 'מסקנה נכונה מהשורות שלפניה. שתיים מהן יצאו זהות.')],
-      help: { nudge: r`בדקו כל שורה בציור: באיזה רביע הנקודה צריכה להיות?`, explain: r`$-\overline z=-(-3-2i)=3+2i$, ברביע הראשון.` },
-      done: r`ארבע הנקודות: אחת בכל רביע. אם שתיים יצאו באותו רביע, יש טעות בסימן.`,
-    },
-    {
-      kind: 'input', title: 'שני נתונים, z אחד', text: r`$z$ ברביע הראשון, $|z|^2=34$, שטח המשולש $0,z,\overline z$ הוא $15$, ו־$\text{Re}(z)>\text{Im}(z)$. מצאו את $z$.`,
-      before: 'z=', answer: { kind: 'complex', re: 5, im: 3, display: '5+3i' },
-      wrong: [miss([3, 5], r`המספרים נכונים. החלק הממשי צריך להיות הגדול.`), miss([5, -3], r`זה הצמוד, ברביע הרביעי.`), miss([15, 1], r`המכפלה נכונה, אבל $15^2+1$ אינו $34$.`)],
-      help: { nudge: r`תרגמו: $a^2+b^2=34$ ו־$ab=15$.`, sub: sub(r`איזה זוג מספרים מכפלתו $15$ וסכום ריבועיו $34$?`, ok('$3,5$', r`$9+25=34$.`), no('$1,15$', r`$1+225$ גדול מדי.`)), explain: r`$ab=15$ ו־$a^2+b^2=34$ נותנים $5$ ו־$3$. $\ a>b$, ולכן $z=5+3i$.` },
-      done: r`בלי התנאי האחרון היו שתי תשובות, $5+3i$ ו־$3+5i$, שהן שיקוף זו של זו בישר $y=x$.`,
-    },
-    {
-      kind: 'recap', title: 'במילים שלכם', text: r`תארו מה עושה לנקודה כל אחד מהביטויים $\overline z$, $-z$, $-\overline z$, ואיזו צורה יוצאת מכולם יחד.`,
-      points: [r`$\overline z$: שיקוף בציר הממשי`, r`$-z$: שיקוף בראשית`, r`$-\overline z$: שיקוף בציר המדומה`, 'ארבעתם יוצרים מלבן'],
-      model: r`$\overline z$ הופך את הסימן של $b$, ולכן משקף בציר הממשי. $-z$ הופך את שני הסימנים, שיקוף בראשית. $-\overline z$ הופך רק את $a$, שיקוף בציר המדומה. יחד עם $z$ מתקבל מלבן שצלעותיו $2|a|$ ו־$2|b|$.`,
-    },
-  ],
-  takeaways: [r`$\overline z$ מתחת, $-\overline z$ בצד, $-z$ באלכסון.`, r`שטח המשולש $0,z,\overline z$ הוא $|ab|$, והזווית בראשית כפולה מזו שבין $z$ לציר.`],
-});
+export default {
+  draw: {
+    draw1: ({ a, b }) => [{ m: 'poly', pts: [[a, b], [a, -b], [-a, -b], [-a, b]], close: true, fill: true, color: 'a' }, dot([a, -b], 'a', '\\bar{z}'), dot([-a, -b], 'a', '−z'), dot([-a, b], 'a', '−\\bar{z}')],
+    draw2: ({ t }) => [{ m: 'ring', at: [0, 0], r: 3, dash: true }, { m: 'poly', pts: [[0, 0], polar(3, t), polar(3, -t)], close: true, fill: true, color: 'a' }, dot(polar(3, -t), 'a', '\\bar{z}')],
+  },
+  read: {
+    read1: ({ a, b }) => [r`צלעות: $${2 * Math.abs(a)}$ ו־$${2 * Math.abs(b)}$`],
+    read2: ({ t }) => [r`שוקיים: $3$, $\quad$ המרחק בין $z$ ל־$\overline z$: $${Math.round(600 * Math.sin((t * Math.PI) / 180)) / 100}$`],
+  },
+  predicate: {
+    predicate1: ({ a, b }) => a !== 0 && Math.abs(a) === Math.abs(b),
+    predicate2: ({ a, b }) => a === 0 || b === 0,
+    predicate3: ({ a, b }) => Math.abs(a) > Math.abs(b),
+  },
+  format: {
+    format1: deg,
+  },
+} satisfies GuideBehaviors;

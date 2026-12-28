@@ -1,22 +1,26 @@
-"""Independent check of the numbers in src/data/interactive/g10-roots/**.
+"""Independent check of the numbers in src/data/guides/g10-roots/**.
 Part 1 solves every step that has an answer and compares it with the answer in the lesson: numbers, blanks, the right option, the pairs, the wrong line, and all the positions of a slider that are accepted. A step without a check here is an error.
 Part 2 reads the texts and checks every equality between numbers.
 Run: uv run --with sympy python scripts/verify/interactive/g10-roots.py"""
 import json, pathlib, re, subprocess, sys
+from guide_text import guide_text
 import sympy as sp
 from sympy import Interval, Rational as R, S, Union, oo, sqrt
 sys.stdout.reconfigure(encoding='utf-8')
-ROOT = pathlib.Path(__file__).resolve().parents[3]; DIR = ROOT / 'src/data/interactive/g10-roots'
+ROOT = pathlib.Path(__file__).resolve().parents[3]; DIR = ROOT / 'src/data/guides/g10-roots'
 x, t = sp.symbols('x t', real=True); a = sp.symbols('a', positive=True)
-files = sorted(DIR.rglob('*.ts')); assert len(files) == 14
+files = sorted(DIR.rglob('*.json')); assert len(files) == 14
 
 # The lessons as data. A slider is tried at every position, and the accepted ones are listed. A drawn curve is sampled.
 JS = """
-import { registerHooks } from 'node:module';
-registerHooks({ resolve: (name, ctx, next) => next(/^\\.{1,2}\\//.test(name) && !/\\.\\w+$/.test(name) ? name + '.ts' : name, ctx) });
+import { createServer } from 'vite';
+const vite = await createServer({ configFile: false, server: { middlewareMode: true, watch: null, hmr: false },
+  appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true } });
+const { loadGuided } = await vite.ssrLoadModule('/src/lib/interactive.ts');
 const out = {};
 for (const f of process.argv.slice(1)) {
-  const l = (await import(f)).default, key = f.split('/').slice(-2).join('/').replace('.ts', '');
+  const key = f.split('/').slice(-2).join('/').replace('.json', '');
+  const l = await loadGuided('g10-roots/' + key);
   out[key] = l.steps.map((s) => {
     const o = JSON.parse(JSON.stringify(s));
     if (s.kind === 'manipulate') {
@@ -29,6 +33,7 @@ for (const f of process.argv.slice(1)) {
     return o;
   });
 }
+await vite.close();
 process.stdout.write(JSON.stringify(out));
 """
 run = subprocess.run(['node', '--input-type=module', '-e', JS, *[f.as_uri() for f in files]], cwd=ROOT, capture_output=True)
@@ -202,7 +207,7 @@ for key, steps in L.items():
 # === every written equality between numbers
 numeric = 0
 for f in files:
-    for m in re.finditer(r'\$([^$`]+)\$', f.read_text('utf8')):
+    for m in re.finditer(r'\$([^$`]+)\$', guide_text(f)):
         if re.search(r'\\[lgn][te]|\\pm', m[1]): continue
         parts = re.split(r'=|\\approx', m[1])
         for l, q in zip(parts, parts[1:]):

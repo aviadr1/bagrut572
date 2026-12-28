@@ -1,4 +1,4 @@
-"""Independent check of the numbers in src/data/interactive/growth/**. Recomputes from the givens of each story."""
+"""Independent check of the numbers in src/data/guides/growth/**. Recomputes from the givens of each story."""
 import numpy as np
 from math import log as ln, exp, sqrt
 from sympy import Rational as R, symbols, nsolve, log as L, diff, N

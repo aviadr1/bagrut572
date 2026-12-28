@@ -1,46 +1,12 @@
-import { guided } from '../../types';
-import { line, plane, r, seg } from '../kit';
+import { type GuideBehaviors } from '../../decode.ts';
+import { line, seg } from '../kit';
 const deg = (m: number) => Math.round((Math.atan(Math.abs(m)) * 180) / Math.PI);
 
-export default guided({
-  goal: 'לעבור בין שיפוע לזווית עם ציר x, כולל ישר יורד',
-  minutes: 7,
-  steps: [
-    {
-      kind: 'manipulate', title: 'תלול ויורד', text: r`סובבו את הישר כך שהוא **יורד**, והזווית החדה שלו עם ציר $x$ גדולה מ־$70^\circ$.`,
-      widget: { ...plane('ישר דרך הראשית שאפשר לסובב', [-4.4, 4.4], [-3.8, 3.8]), params: [{ id: 'm', label: '$m$', min: -4, max: 4, step: 0.5, init: 1.5 }], drag: [], draw: ({ m }) => [line(m, 0, 'c'), ...(m === 0 ? [] : [seg([0, 0], [1, 0], 'd'), seg([1, 0], [1, m], 'e')])], read: ({ m }) => [`$\\tan\\alpha=${Math.abs(m)}$, $\\;\\alpha\\approx${deg(m)}^\\circ$`] },
-      goal: ({ m }) => m <= -3, solution: { m: -3 },
-      near: [{ when: ({ m }) => m >= 3, say: 'הזווית מתאימה, אבל הישר עולה.' }, { when: ({ m }) => m > 0, say: 'הישר עולה. השיפוע של ישר יורד שלילי.' }, { when: ({ m }) => m === 0, say: r`הישר אופקי, והזווית $0^\circ$.` }, { when: () => true, say: 'יורד, אבל עדיין לא מספיק תלול.' }],
-      help: { nudge: 'צריך שיפוע שלילי, רחוק מאפס.', sub: { ask: r`מה קורה לזווית כש־$m$ עובר מ־$-1$ ל־$-4$?`, options: [{ text: 'גדלה', ok: true, say: r`הישר נעשה תלול יותר.` }, { text: 'קטנה', say: r`$-4$ קטן מ־$-1$ כמספר, אבל הישר תלול יותר.` }] }, explain: r`$\tan70^\circ\approx2.75$, ולכן $m=-3$ כבר מתאים: $71.57^\circ$, יורד.` },
-      done: r`שני נתונים שונים: הגודל $|m|$ קובע את הזווית, והסימן קובע עולה או יורד.`,
-    },
-    {
-      kind: 'match', title: 'מהזווית אל השיפוע', text: 'התאימו לכל תיאור של ישר את השיפוע המדויק.',
-      pairs: [{ left: r`עולה ב־$45^\circ$`, right: '$1$', hint: 'על כל צעד ימינה עולים צעד.' }, { left: r`יורד ב־$45^\circ$`, right: '$-1$', hint: 'אותה זווית, כיוון הפוך.' }, { left: r`עולה ב־$30^\circ$`, right: r`$\frac{\sqrt3}3$`, hint: r`פחות מ־$45^\circ$, ולכן השיפוע קטן מ־$1$.` }, { left: r`יורד ב־$60^\circ$`, right: r`$-\sqrt3$`, hint: r`יותר מ־$45^\circ$, ולכן תלול יותר מ־$-1$.` }],
-      help: { nudge: r`השוו כל זווית ל־$45^\circ$.`, explain: r`$\tan30^\circ=\frac{\sqrt3}3$, $\tan45^\circ=1$, $\tan60^\circ=\sqrt3$. בישר יורד מוסיפים מינוס.` }, done: r`$\frac{\sqrt3}3\approx0.58$ ו־$\sqrt3\approx1.73$. אחד מכל צד של $1$, כמו ש־$30^\circ$ ו־$60^\circ$ משני צדי $45^\circ$.`,
-    },
-    {
-      kind: 'choice', title: 'איך כותבים תשובה', text: r`שיפוע ישר הוא $-\frac52$. המחשבון נותן $\tan^{-1}\left(-\frac52\right)\approx-68.2^\circ$. מה כותבים?`,
-      options: [{ text: r`זווית חדה $68.2^\circ$, הישר יורד`, ok: true, say: 'הגודל בזווית, הכיוון במילה.' }, { text: r`$-68.2^\circ$`, say: 'זווית בציור אינה שלילית. המינוס הופך למילה ״יורד״.' }, { text: r`$111.8^\circ$`, say: r`זו הזווית הקהה ליד אותו ישר. ביקשו את החדה.` }, { text: r`$68.2^\circ$`, say: r`חסרה מילה. כך נראה גם הישר ששיפועו $+\frac52$.` }],
-      help: { nudge: 'התשובה צריכה להתאים לישר אחד בלבד.', explain: r`$\tan\alpha=2.5$ נותן $68.2^\circ$, והסימן השלילי אומר שהישר יורד.` }, done: 'בתשובה כותבים את גודל הזווית ואת הכיוון, עולה או יורד. בלי הכיוון היא מתאימה לשני ישרים שונים.',
-    },
-    {
-      kind: 'blanks', title: 'משוואה מזווית', text: r`ישר יורד יוצר $30^\circ$ עם ציר $x$ ועובר ב־$(0,2)$. כתבו אותו ומצאו איפה הוא חותך את ציר $x$.`,
-      lines: [r`$m=[[1]]$`, r`$y=mx+[[2]]$`, r`$0=-\frac{\sqrt3}3x+2$`, r`$x=[[3]]$`],
-      blanks: [{ answer: r`-\frac{\sqrt3}3`, others: [{ tex: r`\frac{\sqrt3}3`, say: 'הישר יורד. חסר מינוס.' }, { tex: r`-\sqrt3`, say: r`זה $60^\circ$.` }] }, { answer: '2', others: [{ tex: '0', say: r`הנקודה $(0,2)$ על ציר $y$, ולכן $b=2$.` }] }, { answer: r`2\sqrt3`, others: [{ tex: r`\frac{2\sqrt3}3`, say: r`$x=2:\frac{\sqrt3}3$. מחלקים, לא כופלים.` }, { tex: '-2\\sqrt3', say: 'הישר יורד מגובה חיובי, ולכן הוא חותך את הציר מימין.' }] }],
-      help: { nudge: r`$\tan30^\circ=\frac{\sqrt3}3$, והישר יורד.`, explain: r`$x=\frac{2\cdot3}{\sqrt3}=2\sqrt3$.` }, done: r`אפשר לבדוק במשולש: ניצב $2$ מול $30^\circ$, ולכן $\tan30^\circ=\frac2{2\sqrt3}=\frac{\sqrt3}3$.`,
-    },
-    {
-      kind: 'input', title: 'ממשוואה לזווית', text: r`איזו זווית חדה יוצר הישר $2x-5y+15=0$ עם ציר $x$? עגלו לשתי ספרות אחרי הנקודה.`, before: r`\alpha=`, answer: { kind: 'number', value: 21.8, display: r`21.80^\circ`, tol: 0.06 },
-      wrong: [{ value: 68.2, say: r`$\tan^{-1}\frac52$. השיפוע הוא $\frac25$: מבודדים $5y=2x+15$.` }, { value: 63.43, say: r`$\tan^{-1}2$: $2$ הוא המקדם של $x$, לא השיפוע.` }, { value: 0.38, say: 'המחשבון במצב רדיאנים. העבירו אותו למעלות.' }],
-      help: { nudge: 'קודם שיפוע, אחר כך זווית.', sub: { ask: r`מהו השיפוע?`, options: [{ text: r`$\frac25$`, ok: true, say: r`עכשיו $\tan^{-1}(0.4)$.` }, { text: r`$-\frac25$`, say: r`$-5y=-2x-15$. חלוקה ב־$-5$ נותנת חיובי.` }] }, explain: r`$y=\frac25x+3$, $\tan\alpha=0.4$, $\alpha\approx21.80^\circ$.` },
-      done: r`השיפוע קטן מ־$1$ והזווית קטנה מ־$45^\circ$. מתאים.`,
-    },
-    {
-      kind: 'recap', title: 'עכשיו אתם מסבירים', text: 'למה השיפוע והטנגנס הם אותו מספר?',
-      points: ['המדרגה של הישר היא משולש ישר זווית', 'הזווית עם ציר x נמצאת ליד ההתקדמות ומול העלייה', 'שני המושגים הם עלייה חלקי התקדמות'],
-      model: r`כשמציירים מדרגה מתחת לישר מתקבל משולש ישר זווית. מול הזווית נמצאת העלייה ולידה ההתקדמות. טנגנס הוא ניצב מול חלקי ניצב ליד, וזה בדיוק עלייה חלקי התקדמות, כלומר השיפוע.`,
-    },
-  ],
-  takeaways: [r`$\tan\alpha=|m|$, ומוסיפים מילה: עולה או יורד.`, r`שיפוע $1$ הוא $45^\circ$. זו נקודת ההשוואה.`, r`$\sqrt3$ נשאר $\sqrt3$.`],
-});
+export default {
+  draw: {
+    draw1: ({ m }) => [line(m, 0, 'c'), ...(m === 0 ? [] : [seg([0, 0], [1, 0], 'd'), seg([1, 0], [1, m], 'e')])],
+  },
+  read: {
+    read1: ({ m }) => [`$\\tan\\alpha=${Math.abs(m)}$, $\\;\\alpha\\approx${deg(m)}^\\circ$`],
+  },
+} satisfies GuideBehaviors;

@@ -1,146 +1,24 @@
-import { guided } from '../../types';
-import { angle, num, pick, plus, prism, solid, solidWidget, turn, type V3 } from '../solid';
+import { type GuideBehaviors, type GuideRecord, widgetSettings } from '../../decode.ts';
+import { angle, num, pick, plus, prism, solidWidget, degrees, type V3 } from '../solid';
 const r = String.raw;
-
-/** a = 1: AB = AC = 17, BC = 16, AM = 15, height 5 sqrt(3), so the plane A'BC makes 30 degrees with the base. */
 const A: V3 = [0, 0, 0], P = plus(prism({ A, B: [15, -8, 0], C: [15, 8, 0] }, 5 * Math.sqrt(3)), { M: [15, 0, 0] });
 const ANG = ["A'BA", "A'MA", "AA'M"], AT = { M: [0.1, -1.1] } as Record<string, [number, number]>;
 const parts = (s: string) => (s.match(/[A-Z]'?/g) ?? []).map((n) => P.pts[n]) as [V3, V3, V3];
 
-export default guided({
-  goal: 'לתכנן ולפתור שאלת נפחים שלמה, שבה כל סעיף משרת את הבא',
-  minutes: 8,
-  steps: [
-    {
-      kind: 'predict', title: 'השאלה',
-      text: r`בסיס המנסרה הישרה $ABCA'B'C'$ הוא משולש, $AB=AC=17a$, $BC=16a$. הזווית בין המישור $A'BC$ לבסיס היא $30^\circ$. המישור חותך מהמנסרה את הפירמידה $A'ABC$. איזה חלק מהמנסרה היא?`,
-      figure: solid("מנסרה ישרה עם המישור A'BC", P, { fill: [["A'BC", 'a']], hide: 'M' }, { az: 60, el: 24 }),
-      options: [
-        { text: 'חצי', say: 'המישור נראה כאילו הוא חוצה. נבדוק עם הנוסחאות.' },
-        { text: 'שליש', say: 'נבדוק: מה משותף למנסרה ולפירמידה?' },
-        { text: 'תלוי בזווית', say: 'נבדוק: האם הזווית משנה את היחס, או רק את הגדלים עצמם?' },
-      ],
-      reveal: r`לשתיהן אותו בסיס $ABC$ ואותו גובה $AA'$. לכן הפירמידה היא **שליש** מהמנסרה, בכל זווית.`,
+export default function behaviors(guide: GuideRecord): GuideBehaviors {
+  const widget2 = solidWidget(widgetSettings(guide, 2), P,
+    ({ k }) => ({ fill: [["A'BC", 'a']], segs: k ? [["A'M", 'b'], ['AM', 'c']] : [["A'B", 'b'], ['AB', 'c']], angles: [[ANG[k]]], dots: 'M', at: AT }),
+    { el: 24, read: ({ k }) => [r`$\angle ${ANG[k]}=${num(angle(...parts(ANG[k])))}^\circ$`] });
+  return {
+    draw: {
+      draw1: widget2.draw,
     },
-    {
-      kind: 'manipulate', title: r`היכן ה־$30^\circ$?`,
-      text: r`$M$ אמצע $BC$. בחרו את הזווית בין המישור $A'BC$ **לבסיס**. סובבו כדי לראות אותה טוב יותר.`,
-      widget: solidWidget("המנסרה עם המישור A'BC, וזווית מסומנת שאפשר להחליף", P, [pick('k', 'הזווית', ANG, (n) => r`\angle ${n}`), turn(60, 0, 100)],
-        ({ k }) => ({ fill: [["A'BC", 'a']], segs: k ? [["A'M", 'b'], ['AM', 'c']] : [["A'B", 'b'], ['AB', 'c']], angles: [[ANG[k]]], dots: 'M', at: AT }),
-        { el: 24, read: ({ k }) => [r`$\angle ${ANG[k]}=${num(angle(...parts(ANG[k])))}^\circ$`] }),
-      goal: ({ k }) => k === 1, solution: { k: 1, az: 60 },
-      near: [
-        { when: ({ k }) => k === 0, say: r`זו הזווית של הישר $A'B$ עם הבסיס. $AB$ אינו מאונך לישר החיתוך $BC$.` },
-        { when: ({ k }) => k === 2, say: r`המשולש נכון, אבל הקודקוד $A'$ לא נמצא על ישר החיתוך $BC$.` },
-      ],
-      help: {
-        nudge: r`ישר החיתוך הוא $BC$. הקודקוד צריך להיות עליו, ושתי השוקיים מאונכות לו.`,
-        sub: { ask: r`$AB=AC$ ו־$M$ אמצע $BC$. מה נכון?`, options: [{ text: r`$AM\perp BC$`, ok: true, say: r`תיכון במשולש שווה שוקיים. ולכן גם $A'M\perp BC$.` }, { text: r`$AB\perp BC$`, say: r`אז $AC$ היה היתר, וארוך מ־$AB$. אבל הם שווים.` }] },
-        explain: r`$AM\perp BC$ ו־$A'M\perp BC$, ולכן הזווית היא $\angle A'MA=30^\circ$.`,
-      },
-      done: r`$\angle A'MA=30^\circ$. הנימוק: $M$ אמצע הבסיס במשולש שווה שוקיים, ושלושת האנכים.`,
+    read: {
+      read1: widget2.read!,
     },
-    {
-      kind: 'blanks', title: 'סעיף א: הגובה',
-      text: r`$AB=17a$, $BC=16a$, $\angle A'MA=30^\circ$. הביעו את $AA'$.`,
-      lines: [r`$AM=\sqrt{(17a)^2-[[1]]}=[[2]]$`, r`$AA'=15a\cdot[[3]]=5\sqrt3\,a$`],
-      blanks: [
-        { answer: '(8a)^2', others: [{ tex: '(16a)^2', say: r`במשולש $AMB$ הניצב הוא $BM$, חצי מ־$BC$.` }, { tex: '8a', say: r`בפיתגורס מחסרים ריבועים.` }] },
-        { answer: '15a', others: [{ tex: '9a', say: r`$17-8=9$. מחסרים ריבועים: $289-64=225$.` }, { tex: '225a^2', say: r`זה $AM^2$. נשאר להוציא שורש.` }] },
-        { answer: r`\tan30^\circ`, others: [{ tex: r`\sin30^\circ`, say: r`$AM$ הוא ניצב ולא יתר, ולכן טנגנס.` }, { tex: r`\tan60^\circ`, say: r`$60^\circ$ היא הזווית השנייה במשולש, זו שליד $A'$.` }] },
-      ],
-      help: { nudge: r`קודם המשולש $AMB$ בבסיס, אחר כך $A'AM$.`, explain: r`$AM=\sqrt{289a^2-64a^2}=15a$, ו־$AA'=15a\cdot\frac{1}{\sqrt3}=5\sqrt3\,a$.` },
-      done: r`$AA'=5\sqrt3\,a$. משאירים שורש ואות עד הסוף.`,
+    format: {
+      format1: pick(ANG, (n) => r`\angle ${n}`),
+      format2: degrees,
     },
-    {
-      kind: 'input', title: 'סעיף ב: נפח המנסרה',
-      text: r`נפח המנסרה הוא $k\cdot a^3$. מצאו את $k$. אפשר לכתוב עם שורש.`,
-      before: 'k=', answer: { kind: 'number', value: 600 * Math.sqrt(3), tol: 0.5, display: r`600\sqrt{3}` },
-      wrong: [
-        { value: 200 * Math.sqrt(3), say: r`חילקתם ב־$3$. זה הנפח של הפירמידה $A'ABC$, לא של המנסרה.` },
-        { value: 1200 * Math.sqrt(3), say: r`$16\cdot15$ הוא שטח של מלבן. הבסיס הוא משולש, $120a^2$.` },
-        { value: 680 * Math.sqrt(3), say: r`השתמשתם בשוק $17a$ כגובה של הבסיס. הגובה הוא $AM=15a$.` },
-        { value: 600, say: r`נראה ש־$\sqrt3$ מהגובה נשמט: $AA'=5\sqrt3\,a$.` },
-      ],
-      help: {
-        nudge: r`שטח הבסיס כפול $AA'$.`,
-        sub: { ask: r`מהו שטח הבסיס $ABC$?`, options: [{ text: r`$120a^2$`, ok: true, say: r`$\frac{16a\cdot15a}{2}$.` }, { text: r`$136a^2$`, say: r`השתמשתם בשוק. הגובה לצלע $BC$ הוא $AM$.` }] },
-        explain: r`$V=120a^2\cdot5\sqrt3\,a=600\sqrt3\,a^3$.`,
-      },
-      done: r`$V=600\sqrt3\,a^3$, ולכן הפירמידה $A'ABC$ היא $200\sqrt3\,a^3$. היא תחזור בסעיף ד.`,
-    },
-    {
-      kind: 'choice', title: r`סעיף ג: שטח $A'BC$`,
-      text: r`מהו הגובה לצלע $BC$ במשולש $A'BC$, וכמה הוא?`,
-      figure: solid("המשולש A'BC עם הקטע A'M", P, { fill: [["A'BC", 'a']], segs: [["A'M", 'b'], ['AM', 'c'], ["AA'", 'c']], right: ["A'MC", "A'AM"], dots: 'M', at: AT }, { az: 60, el: 24 }),
-      options: [
-        { text: r`$A'M=\frac{15a}{\cos30^\circ}=10\sqrt3\,a$`, ok: true, say: r`$A'M$ הוא היתר במשולש $A'AM$.` },
-        { text: r`$AA'=5\sqrt3\,a$`, say: r`$AA'$ הוא גובה המנסרה. הוא לא נמצא במישור $A'BC$.` },
-        { text: r`$A'M=15a\cos30^\circ$`, say: r`$A'M$ הוא היתר, ולכן הוא ארוך מ־$AM=15a$. כפל בקוסינוס מקצר.` },
-        { text: r`$A'B$`, say: r`$A'B$ היא שוק במשולש $A'BC$. הגובה יורד לאמצע $BC$.` },
-      ],
-      help: { nudge: r`הקטע צריך להיות בתוך המשולש $A'BC$ ומאונך ל־$BC$.`, explain: r`$A'M\perp BC$, ובמשולש $A'AM$: $\cos30^\circ=\frac{15a}{A'M}$, ולכן $A'M=\frac{30a}{\sqrt3}=10\sqrt3\,a$.` },
-      done: r`השטח: $\frac{16a\cdot10\sqrt3\,a}{2}=80\sqrt3\,a^2$.`,
-    },
-    {
-      kind: 'order', title: r`סעיף ד: המרחק של $A$ מהמישור`,
-      text: r`ידוע שנפח המנסרה $600\sqrt3\,a^3$, ושטח $A'BC$ הוא $80\sqrt3\,a^2$. סדרו את הדרך למרחק $d$ של $A$ מהמישור $A'BC$.`,
-      lines: [
-        { text: r`הפירמידה $A'ABC$ היא שליש מהמנסרה, ולכן נפחה $200\sqrt3\,a^3$`, why: r`המרחק הוא גובה של הפירמידה, ולכן מתחילים מהנפח **שלה**.` },
-        { text: r`מציבים את הנפח הזה ב־$V=\frac{S\cdot d}{3}$, עם הבסיס $S=80\sqrt3\,a^2$`, why: r`מציבים נפח שכבר חושב. הפעם הבסיס הוא $A'BC$, והגובה אליו $d$.` },
-        { text: r`$d=\frac{600\sqrt3\,a^3}{80\sqrt3\,a^2}$, כלומר $d=7.5a$`, why: r`מבודדים את $d$ מהמשוואה שכבר נכתבה.` },
-        { text: r`בדיקה: $AM=15a$ כפול $\sin30^\circ$ הוא $7.5a$`, why: 'בדיקה באה אחרי שיש תוצאה.' },
-      ],
-      help: { nudge: 'איזה גוף, איזה בסיס, חישוב, בדיקה.', explain: r`נפח הפירמידה, כתיבה שלו עם $d$, בידוד $d=7.5a$, ובדיקה במשולש $A'AM$.` },
-      done: r`שתי דרכים, אותה תשובה. האנך מ־$A$ נופל על $A'M$, ולכן $d=AM\sin30^\circ$.`,
-    },
-    {
-      kind: 'input', title: r`סעיף ה: מוצאים את $a$`,
-      text: r`נתון שנפח המנסרה הוא $4800\sqrt3$. מהו המרחק $d=7.5a$ במספר?`,
-      before: 'd=', answer: { kind: 'number', value: 15, display: '15' },
-      wrong: [
-        { value: 2, say: r`זה $a$. נשאר להציב אותו ב־$d=7.5a$.` },
-        { value: 60, say: r`$4800:600=8$ הוא $a^3$, לא $a$.` },
-        { value: 7.5 * Math.sqrt(8), say: r`הוצאתם שורש ריבועי מ־$8$. נפח מתנהג לפי $a^3$, ולכן שורש שלישי.` },
-        { value: 7.5, say: r`$7.5$ הוא המקדם. צריך עוד את $a$ מהנפח.` },
-      ],
-      help: {
-        nudge: r`השוו $600\sqrt3\,a^3=4800\sqrt3$.`,
-        sub: { ask: r`$a^3=8$. מהו $a$?`, options: [{ text: r`$2$`, ok: true, say: r`$2\cdot2\cdot2=8$.` }, { text: r`$8$`, say: r`זה $a^3$.` }] },
-        explain: r`$a^3=8$, $a=2$, ולכן $d=15$.`,
-      },
-      done: r`הפרמטר נשאר עד הסעיף האחרון, ולכן הספיקה הצבה אחת.`,
-    },
-    {
-      kind: 'choice', title: 'סעיף ו: ומה נשאר?',
-      text: r`המישור $A'BC$ מחלק את המנסרה לשני גופים. אחד הוא הפירמידה $A'ABC$. מהו נפח הגוף **השני**?`,
-      figure: solid("המנסרה, והגוף שמעל המישור A'BC", P, { fill: [["A'BC", 'a'], ["BCC'B'", 'b']], hide: 'M' }, { az: 60, el: 24 }),
-      options: [
-        { text: r`$400\sqrt3\,a^3$`, ok: true, say: r`$600\sqrt3-200\sqrt3$.` },
-        { text: r`$200\sqrt3\,a^3$`, say: r`זו שוב הפירמידה $A'ABC$. הגוף השני עומד על המלבן $BCC'B'$, והוא גדול יותר.` },
-        { text: r`$300\sqrt3\,a^3$`, say: r`זה חצי מהמנסרה. ראינו שהפירמידה היא שליש, ולכן נשארו שני שלישים.` },
-      ],
-      help: { nudge: r`שני הגופים יחד הם כל המנסרה.`, explain: r`$600\sqrt3\,a^3-200\sqrt3\,a^3=400\sqrt3\,a^3$.` },
-      done: r`הגוף השני הוא הפירמידה $A'BCC'B'$, שבסיסה מלבן. חיסור חסך את החישוב הישיר שלה.`,
-    },
-    {
-      kind: 'find', title: 'תוצאה שאי אפשר להאמין לה',
-      text: r`תלמיד חישב את המרחק של $A$ מהמישור $A'BC$, וקיבל $22.5a$. אבל $AM=15a$, והמרחק לא יכול להיות ארוך ממנו. מצאו את השורה שגרמה לזה:`,
-      lines: [
-        { text: r`$S_{A'BC}=80\sqrt3\,a^2$`, say: r`השורה תקינה: $\frac{16a\cdot10\sqrt3a}{2}$.` },
-        { text: r`בנוסחה $d=\frac{3V}{S}$ הציב $V=600\sqrt3\,a^3$`, wrong: true, say: r`זה נפח המנסרה. בנוסחה נכנס נפח הפירמידה $A'ABC$, שהוא שליש ממנו.` },
-        { text: r`$d=\frac{1800\sqrt3\,a^3}{80\sqrt3\,a^2}$`, say: r`הכפל ב־$3$ נכון. המספר שהוכפל נבחר בשורה הקודמת.` },
-        { text: r`$d=22.5a$`, say: 'הצמצום נכון. התוצאה גדולה מדי בגלל מה שהוצב קודם.' },
-      ],
-      help: { nudge: r`התוצאה גדולה פי $3$ מהנכונה. מאיפה יכול להגיע פי $3$?`, explain: r`נפח הפירמידה הוא $200\sqrt3\,a^3$, ולכן $d=\frac{600\sqrt3\,a^3}{80\sqrt3\,a^2}=7.5a$.` },
-      done: r`השוואה לקטע שכבר ידוע תופסת שגיאות כאלה: מרחק ממישור קצר מכל קטע אחר אל המישור.`,
-    },
-    {
-      kind: 'recap', title: 'עכשיו אתם מסבירים',
-      text: 'תארו את המסלול של השאלה הזו, מהזווית ועד המרחק. מה כל סעיף נתן לבא אחריו?',
-      points: ['בסיס וזווית נתנו גובה', 'הגובה נתן נפח, וגובה המשולש הנטוי נתן שטח', 'נפח הפירמידה והשטח נתנו מרחק', 'משאירים שורשים ופרמטר עד הסוף, ובודקים היגיון'],
-      model: r`קודם פתרנו את הבסיס וזיהינו את הזווית בנקודה $M$. ממנה קיבלנו את הגובה, ומהגובה את נפח המנסרה. באותו משולש מצאנו גם את $A'M$, וממנו את שטח $A'BC$. נפח הפירמידה יחד עם השטח נתנו את המרחק. רק בסוף הצבנו מספר במקום הפרמטר, ובדקנו שהמרחק קצר מ־$AM$.`,
-    },
-  ],
-  takeaways: [r`המסלול: זווית $\to$ גובה $\to$ נפח ושטח $\to$ מרחק.`, r`בנוסחה $d=\frac{3V}{S}$ מציבים נפח של **פירמידה**.`, 'מרחק ממישור קצר מכל קטע אחר אל המישור.'],
-});
+  };
+}

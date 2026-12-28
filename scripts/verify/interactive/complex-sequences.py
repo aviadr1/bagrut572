@@ -1,4 +1,4 @@
-"""Independent check of the numbers in src/data/interactive/complex-sequences/**. Recomputes from the givens of every step."""
+"""Independent check of the numbers in src/data/guides/complex-sequences/**. Recomputes from the givens of every step."""
 from math import atan2, ceil, cos, degrees, floor, gcd, hypot, isclose, log, pi, radians, sin, sqrt
 s3, s2 = sqrt(3), sqrt(2)
 def cis(r, d): return complex(r * cos(radians(d)), r * sin(radians(d)))

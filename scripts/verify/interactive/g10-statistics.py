@@ -1,5 +1,5 @@
 """python scripts/verify/interactive/g10-statistics.py
-Independent check of the numbers in src/data/interactive/g10-statistics/**. Recomputes from the givens."""
+Independent check of the numbers in src/data/guides/g10-statistics/**. Recomputes from the givens."""
 import statistics as st
 from fractions import Fraction as F
 from itertools import accumulate

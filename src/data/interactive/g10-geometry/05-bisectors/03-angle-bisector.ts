@@ -1,19 +1,16 @@
-import { dist, foot, guided, help, hint, live, n1, no, number, degrees, pic, slider, yes, type XY } from '../kit.ts';
-import { arms, onBC } from '../../../topics/g10-geometry/pics-05.ts';
+import { type GuideBehaviors, type GuideRecord, widgetSettings } from '../../decode.ts';
+import { dist, foot, live, n1, type XY } from '../kit.ts';
 const r = String.raw, A: XY = [0, 12], B: XY = [16, 0], C: XY = [0, 0], far = (d: number) => dist([d, 0], foot([d, 0], A, B));
-const q = arms(50, 7, 9), t = onBC(9, 7, 8);
 
-export default guided({
-  goal: 'להשתמש במרחקים שווים מזרועות של זווית, ולמדוד אותם נכון', minutes: 8,
-  steps: [
-    { kind: 'find', title: 'מה נחשב מרחק?', text: r`$P$ על חוצה הזווית $A$. $PD\perp AB$ ו־$PE\perp AC$. $K$ היא נקודה אחרת על $AC$. מצאו את השורה השגויה.`, figure: pic('זווית A, חוצה הזווית ועליו P, אנכים לשתי הזרועות, ונקודה נוספת K על AC', { ...q, K: [q.C![0] * 0.4, q.C![1] * 0.4] }, { seg: ['AB1', 'AC1', 'AP4', 'PD2', 'PE2', 'PK3-'], right: ['PDB', 'PEC'], eq: ['DAP PAE'] }), lines: [{ text: r`$PD=PE$`, say: 'תקין. אלה שני המרחקים, והם שווים.' }, { text: r`$PK=PD$, כי $K$ ו־$D$ על הזרועות`, wrong: true, say: r`$PK$ לא מאונך ל־$AC$, ולכן הוא לא המרחק. הוא ארוך ממנו.` }, { text: r`$PK\gt PE$`, say: r`תקין. ב־$\triangle PEK$ הקטע $PK$ הוא היתר.` }, { text: r`$AD=AE$`, say: r`תקין: $\triangle ADP\cong\triangle AEP$.` }], help: hint('חפשו קטע שאין לידו זווית ישרה.', r`המרחק מ־$AC$ הוא $PE$ בלבד.`), done: 'מרחק מישר הוא אורך האנך, וכל קטע אחר אליו ארוך יותר.' },
-    { kind: 'manipulate', title: 'אותו מרחק משתי צלעות', text: r`הזיזו את $D$ על $BC$ עד שמרחקה מ־$AB$ יהיה שווה למרחקה מ־$AC$.`, widget: live('משולש ישר זווית ABC, נקודה D על BC והאנך ממנה ליתר', [-1.8, 17.8], [-1.9, 13.6], [slider('d', r`$CD$`, 2, 12, 0.5, 9)], ({ d }) => ({ A, B, C, D: [d!, 0], E: foot([d!, 0], A, B) }), { poly: ['ABC'], seg: ['AD4-', 'DE2', 'CD3'], right: ['ACB', 'DEB'] }, { drag: [{ name: 'D', x: 'd', y: 0 }], read: ({ d }) => [r`$DE=${n1(far(d!), 2)},\quad DC=${n1(d!)}$`] }),
-      goal: ({ d }) => d === 6, solution: { d: 6 }, near: [{ when: ({ d }) => d! > 6, say: r`$D$ קרובה יותר ל־$AB$.` }, { when: () => true, say: r`$D$ קרובה יותר ל־$AC$.` }], help: help(r`$DC$ הוא המרחק מ־$AC$, ו־$DE$ המרחק מ־$AB$. השוו ביניהם.`, r`ב־$CD=6$ גם $DE=6$.`, r`אם $D$ קרובה מדי ל־$AB$, לאן להזיז אותה?`, yes(r`לכיוון $C$`, r`כן, כך מתרחקים מ־$AB$ ומתקרבים ל־$AC$.`), no(r`לכיוון $B$`, r`$B$ נמצאת על $AB$, ושם המרחק יקטן עוד יותר.`)), done: r`לפי הכיוון ההפוך, $AD$ חוצה עכשיו את $\sphericalangle A$.` },
-    { kind: 'order', title: 'למה המרחקים שווים?', text: r`$P$ על חוצה הזווית $A$, ו־$PD$, $PE$ מאונכים לזרועות. סדרו את ההוכחה.`, figure: pic('זווית A, חוצה הזווית ועליו P, ואנכים לזרועות', q, { seg: ['AB1', 'AC1', 'AP4', 'PD2', 'PE2'], right: ['PDB', 'PEC'], eq: ['DAP PAE'] }), lines: [{ text: r`$\sphericalangle DAP=\sphericalangle EAP$ ו־$\sphericalangle ADP=\sphericalangle AEP=90^\circ$`, why: 'אלה הנתונים: חוצה זווית ושני אנכים.' }, { text: r`גם $\sphericalangle APD=\sphericalangle APE$`, why: r`הזווית השלישית משלימה ל־$180^\circ$, ולכן צריך קודם את שתי האחרות.` }, { text: r`$\triangle ADP\cong\triangle AEP$ לפי ז.צ.ז, ולכן $PD=PE$`, why: r`$AP$ נמצאת בין שתי זוויות שהושוו.` }], help: hint('כדי להשתמש בז.צ.ז צריך זווית משני צדי הצלע המשותפת.', 'נתונים, זווית שלישית, חפיפה.'), done: r`$AP$ היא צלע בשני המשולשים, ולכן היא נתנה לנו את השוויון השלישי.` },
-    { kind: 'input', title: 'מהמפגש חזרה לזווית', text: r`חוצי הזוויות מ־$B$ ומ־$C$ נפגשים ב־$I$, ו־$\sphericalangle BIC=124^\circ$. מה גודל $\sphericalangle A$?`, figure: pic('משולש ABC, חוצי הזוויות מ־B ומ־C נפגשים ב־I', { ...onBC(9, 8.1, 8.05), I: [4.55, 2.42] }, { poly: ['ABC'], seg: ['BI2', 'CI3'], ang: ['BIC=124°'] }), before: r`\sphericalangle A=`, answer: degrees(68), wrong: [{ value: 56, say: r`$56^\circ$ הוא סכום החצאים של $B$ ושל $C$. צריך להכפיל, ואז להשלים ל־$180^\circ$.` }, { value: 112, say: r`זה $\sphericalangle B+\sphericalangle C$. נשאר להשלים ל־$180^\circ$.` }], help: help(r`מה סכום הזוויות ליד $B$ וליד $C$ ב־$\triangle BIC$?`, r`$180^\circ-124^\circ=56^\circ$ הוא חצי מ־$\sphericalangle B+\sphericalangle C$. לכן הסכום $112^\circ$, ו־$\sphericalangle A=68^\circ$.`, r`$56^\circ$ הוא איזה חלק מ־$\sphericalangle B+\sphericalangle C$?`, yes('חצי', 'כן, כל חוצה לקח חצי.'), no('הכול', r`ב־$\triangle BIC$ יש רק חצאים של הזוויות.`)), done: 'עבדנו עם סכום של שתי זוויות, בלי לדעת אף אחת מהן.' },
-    { kind: 'choice', title: 'מה שווה במפגש?', text: r`$I$ מפגש חוצי הזוויות של $\triangle ABC$. מה תמיד נכון?`, options: [yes(r`האנכים מ־$I$ לשלוש הצלעות שווים`, r`כל חוצה משווה שני אנכים, ויחד כולם שווים.`), no(r`$IA=IB=IC$`, 'זה מתאים למפגש האנכים האמצעיים: מרחקים מקודקודים.'), no(r`$I$ מחלקת כל חוצה זווית ביחס $2:1$`, r`$2:1$ שייך לתיכונים.`)], help: hint('חוצה זווית משווה מרחקים מנקודות או מישרים?', 'מישרים, כלומר מהצלעות.'), done: 'קודקודים: אנכים אמצעיים. צלעות: חוצי זוויות.' },
-    { kind: 'input', title: 'שטח בלי גובה', text: r`היקף משולש הוא $36$, ושטחו $54$. מה המרחק $r$ של מפגש חוצי הזוויות מכל צלע?`, figure: pic('משולש ABC ומפגש חוצי הזוויות I שמחובר לקודקודים', { ...t, I: [(8 * 0 + 7 * 9 + 9 * t.A![0]) / 24, (9 * t.A![1]) / 24] }, { poly: ['ABI2', 'BCI3', 'ACI4'] }), before: 'r=', answer: number(3), wrong: [{ value: 1.5, say: r`חילקתם שטח בהיקף. שטח משולש הוא **חצי** בסיס כפול גובה, ולכן מחלקים בחצי ההיקף.` }, { value: 6, say: r`בדקו: $\frac{36\cdot6}2=108$, פי שניים מהשטח.` }], help: help(r`לשלושת המשולשים אותו גובה $r$. מה סכום הבסיסים שלהם?`, r`$\frac{36r}2=54$, ולכן $r=3$.`, r`מה סכום שלושת השטחים?`, yes(r`$18r$`, 'כן, חצי ההיקף כפול המרחק.'), no(r`$36r$`, r`שכחתם את ה־$\frac12$ של שטח משולש.`)), done: 'שטח, היקף והמרחק מהצלעות קשורים במשוואה אחת.' },
-    { kind: 'recap', title: 'במילים שלכם', text: 'מה משותף לכל הנקודות על חוצה זווית, ומה מיוחד בנקודה שבה שלושה חוצי זווית נפגשים?', points: ['מרחקים שווים משתי הזרועות', 'מרחק נמדד באנך', 'המפגש רחוק באותה מידה משלוש הצלעות'], model: 'נקודה על חוצה הזווית רחוקה באותה מידה משתי הזרועות, כשמודדים באנך. לכן מפגש שלושת החוצים רחוק באותה מידה משלוש הצלעות, והשטח הוא חצי ההיקף כפול המרחק הזה.' },
-  ],
-  takeaways: ['חוצה זווית: אנכים שווים אל הזרועות.', 'המפגש: מרחק שווה מהצלעות, תמיד בפנים.', 'שטח = חצי היקף כפול המרחק מהצלעות.'],
-});
+export default function behaviors(guide: GuideRecord): GuideBehaviors {
+  const widget2 = live(widgetSettings(guide, 2), ({ d }) => ({ A, B, C, D: [d!, 0], E: foot([d!, 0], A, B) }), { poly: ['ABC'], seg: ['AD4-', 'DE2', 'CD3'], right: ['ACB', 'DEB'] },
+    ({ d }) => [r`$DE=${n1(far(d!), 2)},\quad DC=${n1(d!)}$`]);
+  return {
+    draw: {
+      draw1: widget2.draw,
+    },
+    read: {
+      read1: widget2.read!,
+    },
+  };
+}

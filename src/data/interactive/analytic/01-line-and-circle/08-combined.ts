@@ -1,118 +1,18 @@
-import { guided, type Mark, type XY } from '../../types';
+import { type GuideBehaviors } from '../../decode.ts';
+import { type Mark, type XY } from '../../types';
 const r = String.raw;
-const sq = (x0: number, x1: number, y0: number, y1: number) => ({ x: [x0, x1] as XY, y: [y0, y1] as XY, aspect: (y1 - y0) / (x1 - x0) });
 const K: XY = [1, 2], T: XY = [4, 6], P: XY = [0, 9], S: XY = [-3, 5];
 const names: Mark[] = [{ m: 'dot', at: K, label: 'K' }, { m: 'dot', at: T, label: 'T' }, { m: 'dot', at: P, label: 'P' }, { m: 'dot', at: S, label: 'S' }];
-const view = sq(-7, 9, -4, 11);
-const kite: Mark[] = [{ m: 'ring', at: K, r: 5, color: 'a' }, { m: 'poly', pts: [P, T, K, S], close: true, color: 'b' }, ...names];
 
-export default guided({
-  goal: 'לפתור שאלת מעגל ומשיקים בכמה סעיפים, כשהגאומטריה חוסכת חישוב',
-  minutes: 8,
-  steps: [
-    {
-      kind: 'predict', title: 'קודם מסתכלים', text: r`המעגל $(x-1)^2+(y-2)^2=25$, ומרכזו $K$. המשיק ב־$T(4,6)$ פוגש את ציר $y$ ב־$P$, ו־$PS$ הוא המשיק השני מ־$P$. מה דעתכם על $PTKS$?`,
-      figure: { label: 'מעגל, שני משיקים מ־P לנקודות T ו־S, והמרובע PTKS', ...view, draw: kite },
-      options: [
-        { text: 'סתם דלתון', say: r`דלתון הוא תמיד: $PT=PS$ ו־$KT=KS$. נבדוק אם יש כאן יותר מזה.` },
-        { text: 'ריבוע', say: 'כך זה נראה. ציור הוא רמז ולא הוכחה, ולכן נבדוק במספרים.' },
-        { text: 'אי אפשר לדעת מהציור', say: 'נכון שציור לא מוכיח. הוא כן אומר לנו מה כדאי לבדוק.' },
-      ],
-      reveal: r`בכל שאלה כזו יש שתי זוויות ישרות, ב־$T$ וב־$S$. נתחיל מהמשיק ב־$T$ ונראה מה עוד מתגלה.`,
-    },
-    {
-      kind: 'input', title: 'סעיף א: איפה P?', text: r`$K(1,2)$, $T(4,6)$. המשיק ב־$T$ חותך את ציר $y$ ב־$P(0,b)$. מהו $b$?`,
-      before: 'b=', answer: { kind: 'number', value: 9, display: '9' },
-      wrong: [
-        { value: 3, say: r`השתמשתם בשיפוע $\frac34$. המכפלה עם $\frac43$ צריכה להיות $-1$.` },
-        { value: 2 / 3, say: r`זה המשך של הרדיוס $KT$. המשיק מאונך לו.` },
-        { value: 34 / 3, say: r`החלפתם סימן בלי להפוך את השבר $\frac43$.` },
-        { value: -9, say: r`בדקו את הסימן: $6=-\frac34\cdot4+b$.` },
-      ],
-      help: {
-        nudge: r`שיפוע $KT$, ואז שיפוע מאונך, ואז הצבה של $T$.`,
-        sub: { ask: r`שיפוע $KT$ הוא $\frac43$. מהו שיפוע המשיק?`, options: [{ text: r`$-\frac34$`, ok: true, say: r`הציבו את $T$ ומצאו את $b$.` }, { text: r`$-\frac43$`, say: r`$\frac43\cdot\left(-\frac43\right)$ אינו $-1$.` }] },
-        explain: r`$y=-\frac34x+b$. מציבים $T$: $6=-3+b$, ולכן $b=9$.`,
-      },
-      done: r`$P(0,9)$, והמשיק הוא $y=-\frac34x+9$.`,
-    },
-    {
-      kind: 'choice', title: 'סעיף ב: אורך המשיק השני', text: r`מהו $PS$? עוד לא מצאנו את $S$.`,
-      options: [
-        { text: r`$5$`, ok: true, say: r`$PS=PT=\sqrt{4^2+3^2}=5$. משיקים מאותה נקודה שווים.` },
-        { text: r`$5\sqrt2$`, say: r`זה $PK$, הקו אל המרכז. הוא היתר, והמשיק הוא ניצב.` },
-        { text: r`אי אפשר, צריך קודם את $S$`, say: r`אפשר לעקוף: יש כבר קטע שאורכו שווה ל־$PS$.` },
-        { text: r`$\sqrt{75}$`, say: r`$50+25$: חיברתם. במשולש $PSK$ היתר הוא $PK$, ולכן מחסרים.` },
-      ],
-      help: { nudge: r`מה הקשר בין שני משיקים שיוצאים מאותה נקודה?`, explain: r`$PS=PT$, ו־$PT^2=(4-0)^2+(6-9)^2=25$.` },
-      done: r`חסכנו מציאה של נקודת השקה. זה הרווח הקבוע מ־$PT=PS$.`,
-    },
-    {
-      kind: 'blanks', title: 'סעיף ג: מוכיחים', text: r`הוכיחו ש־$PTKS$ ריבוע, וחשבו את שטחו.`,
-      lines: [r`$PT=PS=5$`, r`$KT=KS=[[1]]$`, r`$\angle PTK=[[2]]$`, r`לכן זהו מעוין עם זווית ישרה: ריבוע`, r`$S_{PTKS}=[[3]]$`],
-      blanks: [
-        { answer: '5', others: [{ tex: '25', say: r`$25$ הוא $R^2$.` }, { tex: r`\sqrt{50}`, say: r`זה $PK$, האלכסון של המרובע.` }] },
-        { answer: r`90^\circ`, others: [{ tex: r`60^\circ`, say: r`$PT$ משיק ו־$KT$ רדיוס. מה הזווית ביניהם תמיד?` }, { tex: r`180^\circ`, say: r`אז $P,T,K$ היו על ישר אחד.` }] },
-        { answer: '25', others: [{ tex: '12.5', say: r`זה שטח של משולש אחד, $PTK$. יש שניים.` }, { tex: '50', say: r`$PT\cdot KT$ כבר כולל את שני המשולשים. לא מכפילים שוב.` }] },
-      ],
-      help: { nudge: 'ארבע צלעות שוות נותנות מעוין. מה עוד חסר לריבוע?', explain: r`כל הצלעות $5$, והזווית בין רדיוס למשיק $90^\circ$. מעוין עם זווית ישרה הוא ריבוע, ושטחו $25$.` },
-      done: r`רדיוס מאונך למשיק נתן כאן את כל ההוכחה, בלי למצוא את $S$.`,
-    },
-    {
-      kind: 'input', title: 'סעיף ד: המשיק השני', text: r`$PTKS$ ריבוע. מהו השיפוע של הישר $PS$?`,
-      figure: { label: 'המעגל והריבוע PTKS', ...view, draw: kite },
-      before: 'm_{PS}=', answer: { kind: 'number', value: 4 / 3, display: r`\frac{4}{3}` },
-      wrong: [
-        { value: -3 / 4, say: r`זה השיפוע של $PT$. בריבוע $PS$ מאונך לו.` },
-        { value: 3 / 4, say: r`החלפתם רק סימן. צריך גם להפוך את השבר.` },
-        { value: -4 / 3, say: r`בציור $PS$ עולה ימינה, אל $P$.` },
-      ],
-      help: {
-        nudge: r`מהי הזווית $TPS$?`,
-        sub: { ask: r`בריבוע, איזו צלע מקבילה ל־$PS$?`, options: [{ text: r`$TK$`, ok: true, say: r`ושיפוע $TK$ כבר ידוע.` }, { text: r`$PT$`, say: r`$PT$ ו־$PS$ נפגשות ב־$P$, אז הן לא מקבילות.` }] },
-        explain: r`$PS\parallel TK$, ולכן השיפוע הוא $\frac{6-2}{4-1}=\frac43$.`,
-      },
-      done: r`המשיק השני: $y=\frac43x+9$. בלי תנאי מרחק ובלי משוואה ריבועית.`,
-    },
-    {
-      kind: 'manipulate', title: 'סעיף ה: מעגל דרך כולם', text: r`יש מעגל אחד שעובר ב־$P,T,K,S$. גררו את המרכז $M$ למקומו.`,
-      widget: {
-        label: 'ארבע הנקודות P, T, K, S, ומעגל סביב M שעובר תמיד ב־P', ...view,
-        params: [{ id: 'x', label: '$x_M$', min: -3, max: 4, step: 0.5, init: 2, slider: false }, { id: 'y', label: '$y_M$', min: 2, max: 9, step: 0.5, init: 7, slider: false }],
-        drag: [{ name: 'M', label: 'M', x: 'x', y: 'y' }],
-        draw: ({ x, y }) => [{ m: 'ring', at: [x, y], r: Math.hypot(x, y - 9), color: 'd' }, { m: 'poly', pts: [P, T, K, S], close: true, color: 'muted', dash: true }, ...names],
-        read: ({ x, y }) => [r`$M\left(${x},\,${y}\right)$`],
-      },
-      goal: ({ x, y }) => x === 0.5 && y === 5.5, solution: { x: 0.5, y: 5.5 },
-      near: [
-        { when: ({ x, y }) => y === 9 && x === 0, say: r`$M$ יושבת על $P$, והמעגל התכווץ לנקודה.` },
-        { when: ({ x, y }) => Math.hypot(x - 0.5, y - 5.5) <= 0.8, say: r`כמעט. כוונו את $M$ בחצי יחידה.` },
-        { when: ({ x, y }) => x * x + (y - 9) ** 2 === (x - 4) ** 2 + (y - 6) ** 2, say: r`המעגל עובר גם ב־$T$. עכשיו צריך גם את $K$ ואת $S$.` },
-        { when: () => true, say: r`הסתכלו אילו מהנקודות עוד לא על המעגל, וחשבו מה מיוחד בזווית $PTK$.` },
-      ],
-      help: {
-        nudge: r`$\angle PTK=90^\circ$. על איזה קטע נשענת זווית היקפית ישרה?`,
-        sub: { ask: r`אם $\angle PTK=90^\circ$, אז $PK$ הוא`, options: [{ text: 'קוטר של המעגל המבוקש', ok: true, say: r`ולכן $M$ היא אמצע $PK$.` }, { text: 'רדיוס של המעגל המבוקש', say: r`זווית היקפית ישרה נשענת על קוטר.` }] },
-        explain: r`$PK$ קוטר, ולכן $M$ היא אמצע הקטע בין $(0,9)$ ל־$(1,2)$: $M(0.5,5.5)$.`,
-      },
-      done: r`$M(0.5,5.5)$ היא אמצע $PK$. זה נכון גם כש־$PTKS$ דלתון רגיל, כי הזוויות ב־$T$ וב־$S$ תמיד ישרות.`,
-    },
-    {
-      kind: 'find', title: 'איפה נפלה הטעות?', text: r`תלמידה חישבה את $TS$ ואת שטח המשולש $PTS$:`,
-      lines: [
-        { text: r`$PT=PS=5$`, say: 'השורה הזו תקינה: שני משיקים מאותה נקודה.' },
-        { text: r`$\angle TPS=90^\circ$`, say: 'השורה הזו תקינה: זווית של הריבוע.' },
-        { text: r`$TS=2R=10$`, wrong: true, say: r`$TS$ הוא מיתר שלא עובר ב־$K$. הוא היה קוטר רק אילו המשיקים היו מקבילים.` },
-        { text: r`$S_{PTS}=\dfrac{5\cdot5}2=12.5$`, say: r`השורה הזו תקינה: היא משתמשת בניצבים ולא ב־$TS$.` },
-      ],
-      help: { nudge: r`מצאו בציור את $TS$. האם $K$ נמצאת עליו?`, explain: r`$TS$ הוא אלכסון של ריבוע שצלעו $5$: $TS=5\sqrt2\approx7.07$.` },
-      done: r`מיתר המשיקים $TS$ קצר תמיד מהקוטר. כדי לקבוע שקטע הוא קוטר, צריך להראות שהוא עובר במרכז.`,
-    },
-    {
-      kind: 'recap', title: 'עכשיו אתם מסבירים', text: 'לפניכם שאלה עם מעגל, נקודה חיצונית ושני משיקים. מה תסמנו על השרטוט עוד לפני שתחשבו?',
-      points: ['זוויות ישרות בנקודות ההשקה', 'שני המשיקים שווים, ושני הרדיוסים שווים', r`$PK$ הוא קוטר של המעגל שעובר ב־$P,T,K,S$`],
-      model: r`מסמנים זווית ישרה בין כל רדיוס למשיק, ושוויון בין שני המשיקים ובין שני הרדיוסים. כך רואים דלתון שמורכב משני משולשים ישרי זווית חופפים. אורכים, שטח וזוויות באים משם, ולפעמים מתגלה ריבוע. רק אחר כך מחשבים מה שחסר.`,
-    },
-  ],
-  takeaways: [r`$PT=PS$ והזוויות ב־$T$ וב־$S$ ישרות: שטח הדלתון $PT\cdot R$.`, 'זווית ישרה נשענת על קוטר, ולכן ארבע הנקודות על מעגל אחד.', 'ציור מציע מה לבדוק. ההוכחה באה מהמספרים ומהמשפטים.'],
-});
+export default {
+  draw: {
+    draw1: ({ x, y }) => [{ m: 'ring', at: [x, y], r: Math.hypot(x, y - 9), color: 'd' }, { m: 'poly', pts: [P, T, K, S], close: true, color: 'muted', dash: true }, ...names],
+  },
+  read: {
+    read1: ({ x, y }) => [r`$M\left(${x},\,${y}\right)$`],
+  },
+  predicate: {
+    predicate1: ({ x, y }) => Math.hypot(x - 0.5, y - 5.5) <= 0.8,
+    predicate2: ({ x, y }) => x * x + (y - 9) ** 2 === (x - 4) ** 2 + (y - 6) ** 2,
+  },
+} satisfies GuideBehaviors;

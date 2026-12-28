@@ -1,0 +1,85 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { guideCollections, guideErrors } from '../src/cms/guides';
+import { guideSchema } from '../src/data/interactive/schema';
+import { decodeGuide } from '../src/data/interactive/decode';
+import { GUIDED_IDS, hasGuided } from '../src/lib/interactive';
+import { initial } from '../src/lib/interactive-logic';
+import exampleBehaviors from '../src/data/interactive/sequences/01-basics/03-two-terms';
+
+const read = (unit: string) => JSON.parse(readFileSync('src/data/guides/' + unit + '.json', 'utf8'));
+const sample = () => guideSchema.parse(read('sequences/01-basics/03-two-terms'));
+
+// Simulate a structured save by retaining only fields that are reachable through the selected
+// Sveltia variants. This catches missing subfields, wrong discriminator keys and lost arrays.
+interface Form {
+  name: string; widget?: string; typeKey?: string; types?: Form[]; field?: Form; fields?: Form[];
+}
+function throughForm(field: Form, value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(v => throughForm(field.field ?? field, v));
+  if (typeof value !== 'object' || !value) return value;
+  const obj = value as Record<string, unknown>;
+  const key = field.typeKey;
+  const selected = key ? field.types!.find(t => t.name === obj[key]) : field;
+  if (!selected?.fields) throw new Error('No form for ' + field.name + ' ' + (key ? obj[key] : ''));
+  const output: Record<string, unknown> = key ? { [key]: obj[key] } : {};
+  for (const f of selected.fields) if (Object.hasOwn(obj, f.name)) output[f.name] = throughForm(f, obj[f.name]);
+  return output;
+}
+
+describe('guided lesson authoring', () => {
+  it('retains every authored field and variant in the CMS, including grade 9', () => {
+    const form = guideCollections({})[0] as Form;
+    expect(GUIDED_IDS.some(id => id.startsWith('g9-'))).toBe(true);
+    for (const unit of GUIDED_IDS) {
+      const record = read(unit);
+      expect(guideErrors(form.name, record), unit).toEqual([]);
+      expect(record.unit, unit).toBe(unit);
+      expect(throughForm(form, record), unit).toEqual(record);
+    }
+  }, 30000);
+
+  it('does not leave behaviors detached from their unit', () => {
+    const paths = Object.keys(import.meta.glob('../src/data/interactive/*/*/*.ts'));
+    expect(paths.filter(path => !hasGuided(path.slice('../src/data/interactive/'.length, -3)))).toEqual([]);
+  });
+
+  it('carries author edits through to the player without replacing the live math', () => {
+    const record = sample();
+    const step = record.steps.find(s => s.kind === 'manipulate')!;
+    step.text = 'בדקו מה קרה למנה.';
+    step.help.nudge = 'שימו לב לסימן';
+    step.widget.params[0].init = 0.5;
+    step.goal = { kind: 'all', tests: [{ param: 'q', op: 'gt', value: 2 }] };
+    step.widget.params[0].target = 3;
+    step.near = [{ say: 'נסו שוב' }];
+    const guide = decodeGuide(guideSchema.parse(record), exampleBehaviors);
+    const live = guide.steps.find(s => s.kind === 'manipulate')!;
+    expect(live.text).toBe(step.text);
+    expect(live.help.nudge).toBe(step.help.nudge);
+    const state = initial(live.widget.params);
+    expect(state).toEqual({ q: 0.5 });
+    expect(live.widget.draw(state)).not.toEqual(live.widget.draw(live.solution));
+    expect(live.goal(state)).toBe(false);
+    expect(live.goal(live.solution)).toBe(true);
+    expect(live.near.find(n => n.when(state))?.say).toBe('נסו שוב');
+  });
+
+  it('protects progress, validates solution witnesses and refuses unbound or inherited callbacks', () => {
+    const record = sample();
+    expect(guideErrors('other', {})).toEqual([]);
+    const step = record.steps.find(s => s.kind === 'manipulate')!;
+    step.slot += 1;
+    expect(guideErrors('guides', record)).not.toEqual([]);
+    step.slot -= 1;
+    const param = step.widget.params[0];
+    const target = param.target;
+    param.target = param.init;
+    expect(guideErrors('guides', record)).not.toEqual([]);
+    param.target = target;
+    step.widget.draw = 'constructor';
+    expect(() => decodeGuide(record, exampleBehaviors)).toThrow('missing draw');
+    step.widget.draw = '(s) => []';
+    expect(guideErrors('guides', record)).not.toEqual([]);
+  });
+});

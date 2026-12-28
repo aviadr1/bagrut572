@@ -1,4 +1,4 @@
-"""Independent check of the numbers in src/data/interactive/g10-geometry/**. Recomputes from the givens, with coordinates.
+"""Independent check of the numbers in src/data/guides/g10-geometry/**. Recomputes from the givens, with coordinates.
 Run: uv run --with sympy --with numpy python scripts/verify/interactive/g10-geometry.py"""
 from math import sqrt, sin, cos, tan, radians, degrees, hypot
 import numpy as np

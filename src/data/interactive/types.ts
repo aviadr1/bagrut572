@@ -1,6 +1,6 @@
 /**
- * Guided lessons ("לנסות יחד"). One file per unit, at src/data/interactive/<unit id>.ts, default export `guided({...})`.
- * Full guide with an example: docs/interactive.md. Text = Hebrew with $...$ / $$...$$ LaTeX and **bold** (use String.raw).
+ * Guided player types. Author src/data/guides/<unit id>.json and bind functions in src/data/interactive/<unit id>.ts.
+ * Full guide with an example: docs/interactive.md. Text = Hebrew with $...$ / $$...$$ LaTeX and **bold**.
  */
 import type { Answer } from '../types';
 export type Text = string;
@@ -33,7 +33,7 @@ export interface Widget extends Frame { params: Param[]; drag?: Drag[]; draw: (s
 
 /* ---------- reactions ---------- */
 /** say = what a tutor answers to exactly this choice. */
-export interface Option { text: Text; say: Text; ok?: true }
+export interface Option { text: Text; say: Text; ok?: boolean }
 export interface SmallQuestion { ask: Text; options: Option[] }
 /** The ladder after wrong answers: 1 nudge, 2 smaller question (sub), 3 explanation, and then the student goes on. */
 export interface Help { nudge: Text; sub?: SmallQuestion; explain: Text }
@@ -57,7 +57,6 @@ export type Step =
   | (Base & { kind: 'recap'; /** What a good answer mentions; the student ticks them. */ points: Text[]; model: Text });
 
 export interface Guided { /** One line under the title: what the student will be able to do. */ goal: Text; minutes: number; steps: Step[]; /** 1-3 lines to remember, shown at the end. */ takeaways: Text[] }
-export const guided = (g: Guided): Guided => g;
 
 /** Point in space to the plane of the picture: x to the lower left, y to the right, z up. */
 export const space = (x: number, y: number, z: number): XY => [y - 0.45 * x, z - 0.35 * x];

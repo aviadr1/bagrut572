@@ -1,69 +1,17 @@
-import { guided } from '../../types';
-import { asWidget, inRight, onBase, still } from '../../../topics/g10-extremum/scenes';
-const r = String.raw;
-
-export default guided({
-  goal: 'לקשור בין צלעות המלבן בעזרת משולשים דומים',
-  minutes: 8,
-  steps: [
-    {
-      kind: 'manipulate', title: 'מלבן בתוך משולש', text: r`הניצבים הם $10$ ו־$5$. מצאו את המלבן ששטחו גדול ביותר.`,
-      widget: asWidget(inRight(10, 5)), goal: ({ x }) => x === 5, solution: { x: 5 },
-      near: [
-        { when: ({ x }) => x > 5, say: 'המלבן רחב אבל נמוך. חזרו מעט.' },
-        { when: ({ x }) => x < 5, say: 'גבוה וצר. הרחיבו אותו עוד.' },
-      ],
-      help: { nudge: 'השטח אפס בשני קצות היתר. איפה סביר שיהיה גדול?', sub: { ask: r`בקצה הימני, $x=10$, השטח הוא:`, options: [{ text: r`$0$`, ok: true, say: r`כן, הגובה $0$. גם ב־$x=0$ השטח אפס.` }, { text: r`$50$`, say: r`שם הפינה על הבסיס, והגובה $0$.` }] }, explain: r`ב־$x=5$ הגובה $2.5$ והשטח $12.5$.` },
-      done: r`$5$ על $2.5$. הפינה באמצע היתר.`,
-    },
-    {
-      kind: 'choice', title: 'המשולש הקטן', text: r`מעל המלבן נשאר משולש קטן. גובה המלבן $y$, והניצב כולו $5$. מה הניצב המאונך של המשולש הקטן?`, figure: still(inRight(10, 5), 4),
-      options: [
-        { text: r`$5-y$`, ok: true, say: 'מה שנשאר מעל המלבן.' },
-        { text: r`$y$`, say: r`$y$ הוא גובה המלבן, מתחת למשולש הקטן.` },
-        { text: r`$10-x$`, say: 'זה הקטע שנשאר מימין, לא למעלה.' },
-      ],
-      help: { nudge: 'הסתכלו רק על הניצב השמאלי. המלבן תופס חלק ממנו.', explain: r`הניצב $5$ מתחלק ל־$y$ של המלבן ול־$5-y$ של המשולש הקטן.` },
-      done: r`הניצב השני של הקטן הוא רוחב המלבן, $x$.`,
-    },
-    {
-      kind: 'choice', title: 'כותבים יחס', text: r`הקטן דומה לגדול. איזו משוואה נכונה?`, figure: still(inRight(10, 5), 4),
-      options: [
-        { text: r`$\frac x{10}=\frac{5-y}5$`, ok: true, say: 'רוחב מול רוחב, גובה מול גובה.' },
-        { text: r`$\frac x{10}=\frac y5$`, say: r`לפי זה הגובה גדל עם $x$. בציור הוא קטן.` },
-        { text: r`$\frac x5=\frac{5-y}{10}$`, say: r`הצלבתם: $x$ מונח על הניצב $10$.` },
-      ],
-      help: { nudge: r`בכל שבר: צלע של הקטן חלקי הצלע המתאימה של הגדול.`, explain: r`הקטן: $x$ ו־$5-y$. הגדול: $10$ ו־$5$. לכן $\frac x{10}=\frac{5-y}5$.` },
-      done: r`מכאן $5-y=\frac x2$.`,
-    },
-    {
-      kind: 'blanks', title: 'עד הנגזרת', text: r`$5-y=\frac x2$. המשיכו.`,
-      lines: [r`$y=[[1]]$`, r`$S(x)=[[2]]$`, r`$S'(x)=[[3]]$`],
-      blanks: [
-        { answer: r`5-\frac x2`, others: [{ tex: r`\frac x2-5`, say: r`הציבו $x=0$: הגובה צריך להיות $5$, לא $-5$.` }, { tex: r`5+\frac x2`, say: 'הגובה קטן כשהרוחב גדל.' }] },
-        { answer: r`5x-\frac{x^2}2`, others: [{ tex: r`5-\frac{x^2}2`, say: r`כפלו ב־$x$ גם את ה־$5$.` }, { tex: r`5x-\frac x2`, say: r`$x\cdot\frac x2=\frac{x^2}2$.` }] },
-        { answer: '5-x', others: [{ tex: '5-2x', say: r`הנגזרת של $\frac{x^2}2$ היא $x$.` }, { tex: r`5-\frac x2`, say: r`$\left(\frac{x^2}2\right)'=\frac{2x}2=x$.` }] },
-      ],
-      help: { nudge: r`הציבו $x=10$ בביטוי ל־$y$. צריך לצאת $0$.`, explain: r`$y=5-\frac x2$, $S(x)=5x-\frac{x^2}2$, $S'(x)=5-x$.` },
-      done: r`$S'(5)=0$, כמו שמצאתם בגרירה.`,
-    },
-    {
-      kind: 'input', title: 'משולש אחר, אותו רעיון', text: r`בסיס משולש $16$ והגובה אליו $12$. מלבן שגובהו $3$ עומד על הבסיס בתוך המשולש. מהו רוחבו?`, figure: still(onBase(16, 12), 3), answer: { kind: 'number', value: 12, display: '12' },
-      wrong: [{ value: 4, say: r`זה $16\cdot\frac3{12}$. השתמשתם בגובה המלבן במקום בגובה המשולש הקטן, $9$.` }, { value: 13, say: r`הרוחב לא קטן באותו מספר כמו הגובה. השתמשו ביחס.` }, { value: 9, say: r`$9$ הוא גובה המשולש הקטן. איזה חלק הוא מ־$12$?` }],
-      help: { nudge: r`גובה המשולש הקטן הוא $12-3=9$.`, sub: { ask: r`איזה חלק הוא $9$ מתוך $12$?`, options: [{ text: r`$\frac34$`, ok: true, say: r`כן. גם הרוחב הוא $\frac34$ מהבסיס.` }, { text: r`$\frac14$`, say: r`$\frac14$ הוא החלק של $3$, גובה המלבן.` }] }, explain: r`$16\cdot\frac9{12}=12$.` },
-      done: r`באופן כללי: $w=16\cdot\frac{12-y}{12}=16-\frac43y$.`,
-    },
-    {
-      kind: 'input', title: 'השטח הגדול ביותר', text: r`$S(y)=y\left(16-\frac43y\right)=16y-\frac43y^2$. מהו השטח הגדול ביותר?`, answer: { kind: 'number', value: 48, display: '48' },
-      wrong: [{ value: 6, say: r`$6$ הוא הגובה הטוב ביותר. מהו השטח?` }, { value: 8, say: r`$8$ הוא הרוחב. כפלו אותו בגובה.` }, { value: 96, say: r`$96$ הוא שטח המשולש כולו.` }],
-      help: { nudge: r`$S'(y)=16-\frac83y$.`, sub: { ask: r`היכן $\frac83y=16$?`, options: [{ text: r`$y=6$`, ok: true, say: r`כן: $\frac83\cdot6=16$.` }, { text: r`$y=12$`, say: r`$\frac83\cdot12=32$.` }] }, explain: r`$y=6$, הרוחב $16-8=8$, והשטח $48$.` },
-      done: 'חצי משטח המשולש, כמו במשולש הראשון. הפינות באמצעי הצלעות.',
-    },
-    {
-      kind: 'recap', title: 'במילים שלכם', text: 'מאיפה בא הקשר בין צלעות המלבן כשהוא חסום במשולש?',
-      points: ['נשאר משולש קטן מעל המלבן', 'הוא דומה לגדול כי יש צלעות מקבילות', 'הגובה שלו הוא הגובה כולו פחות גובה המלבן'],
-      model: r`הצלע העליונה של המלבן מקבילה לבסיס, ולכן המשולש שמעליה דומה לגדול. כותבים צלע קטנה חלקי גדולה בשני הכיוונים, ושמים לב שגובה המשולש הקטן הוא מה שנשאר מעל המלבן.`,
-    },
-  ],
-  takeaways: ['קו מקביל במשולש יוצר משולשים דומים, והיחס הוא הקשר.', 'גובה המשולש הקטן הוא מה שמעל המלבן.'],
-});
+import { type GuideBehaviors, asPosition } from '../../decode.ts';
+import { asWidget, inRight } from '../../../topics/g10-extremum/scenes';
+const widget1 = asWidget(inRight(10, 5));
+export default {
+  draw: {
+    draw1: widget1.draw,
+  },
+  read: {
+    read1: widget1.read!,
+  },
+  format: {
+    format1: widget1.params[0].show!,
+  },
+  position: {
+    position1: asPosition(widget1.drag![0].y!),
+  },
+} satisfies GuideBehaviors;

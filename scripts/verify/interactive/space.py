@@ -1,20 +1,42 @@
-"""Independent check of the numbers in src/data/interactive/space/**. Every solid is rebuilt from the givens with
+"""Independent check of the numbers in src/data/guides/space/**. Every solid is rebuilt from the givens with
 coordinates, every angle and distance is measured there, and each result must appear in the lesson as written.
 Run: uv run --with sympy --with numpy python scripts/verify/interactive/space.py"""
-import pathlib
+import json, pathlib
+from guide_text import guide_text
 import numpy as np
 from math import sqrt, sin, cos, tan, atan, asin, degrees as deg, radians as rad, pi
 from sympy import symbols, simplify, sin as Sin, cos as Cos, tan as Tan, trigsimp, sqrt as Sqrt, Rational as R
 
-ROOT = pathlib.Path(__file__).resolve().parents[3] / 'src/data/interactive/space'
+ROOT = pathlib.Path(__file__).resolve().parents[3] / 'src/data/guides/space'
 text, count = '', 0
 def unit(name):
-    global text; text = (ROOT / f'{name}.ts').read_text(encoding='utf8')
+    global text, answers, tests, targets
+    path = ROOT / f'{name}.json'
+    steps = json.loads(path.read_text(encoding='utf8'))['steps']
+    behavior = ROOT.parent.parent / 'interactive/space' / f'{name}.ts'
+    text = guide_text(path) + (behavior.read_text(encoding='utf8') if behavior.exists() else '')
+    answers = [a for s in steps if s['kind'] == 'input' for a in [s['answer'], *s['wrong']]]
+    targets = [(p["id"], p["target"]) for s in steps if s["kind"] == "manipulate" for p in s["widget"]["params"]]
+    tests = [t for s in steps if s['kind'] == 'manipulate' for rule in [s['goal'], *(n.get('when', {}) for n in s['near'])] for t in rule.get('tests', [])]
 def ok(got, want, *seen, tol=1e-6):
     """got is computed here; want is what the lesson says; seen = text that must be in the lesson."""
     global count; count += 1
     assert abs(float(got) - float(want)) < tol, f'{got} != {want} ({seen})'
-    for s in seen: assert s in text, f'not in the lesson: {s}'
+    for s in seen:
+        if s.startswith('value: '):
+            assert any(a['value'] == float(s[7:]) for a in answers), s
+        elif s.startswith('display: '):
+            assert any(a.get('display') == s[9:] for a in answers), s
+        elif s.startswith('sqrt('):
+            assert any(abs(a['value'] - sqrt(int(s[5:-1]))) < 1e-10 for a in answers), s
+        elif s.startswith('target '):
+            param, value = s[7:].split(': ')
+            assert (param, float(value)) in targets, s
+        elif ' === ' in s:
+            param, n = s.split(' === ')
+            assert dict(param=param, op='eq', value=float(n)) in tests, s
+        else:
+            assert s in text, f'not in the lesson: {s}'
 def d1(got, want, *seen): ok(got, want, *(seen or (f'{want}',)), tol=0.0501)
 P = lambda *v: np.array(v, float)
 L = lambda a, b: float(np.linalg.norm(b - a))
@@ -59,11 +81,11 @@ ok(L(A, B), 17); ok(L(A, C), 17); ok(L(B, C), 16); ok(L(foot(A, B, C, B1), M), 0
 unit('01-angles-in-solids/03-three-perpendiculars')
 A, B, C, S = P(0, 0, 0), P(6, -3, 0), P(6, 8, 0), P(0, 0, 8)
 K = on_line(A, B, C); ok(L(B, K), 3, 'p === 3'); ok(ang(A, K, C), 90); ok(ang(S, K, C), 90); assert ang(A, B, C) < 90
-ok(L(A, K), 6); ok(L(S, K), 10); ok(L(B, C), 11); ok(area(S, B, C), 55, "display: '55'"); ok(11 * 8 / 2, 44, 'value: 44'); ok(area(A, B, C), 33, 'value: 33'); ok(11 * 14 / 2, 77, 'value: 77'); ok(11 * 10, 110)
+ok(L(A, K), 6); ok(L(S, K), 10); ok(L(B, C), 11); ok(area(S, B, C), 55, "display: 55"); ok(11 * 8 / 2, 44, 'value: 44'); ok(area(A, B, C), 33, 'value: 33'); ok(11 * 14 / 2, 77, 'value: 77'); ok(11 * 10, 110)
 for p in range(11): assert (ang(A, P(6, -3 + p, 0), C) < 89.9) == (p < 3) and (ang(A, P(6, -3 + p, 0), C) > 90.1) == (p > 3)
 A, B, C, D, S = P(0, 0, 0), P(6, 0, 0), P(6, 8, 0), P(0, 8, 0), P(0, 0, 15)
 for t in ((S, A, B), (S, B, C), (S, D, C), (S, A, D)): ok(ang(*t), 90)
-ok(area(S, C, D), 51, "display: '51'"); ok(L(S, D), 17); ok(6 * 15 / 2, 45, 'value: 45'); ok(8 * 17 / 2, 68, 'value: 68'); ok(6 * 8 / 2, 24)
+ok(area(S, C, D), 51, "display: 51"); ok(L(S, D), 17); ok(6 * 15 / 2, 45, 'value: 45'); ok(8 * 17 / 2, 68, 'value: 68'); ok(6 * 8 / 2, 24)
 A, S = P(0, 0, 0), P(0, 0, 12); B, C = P(5, -12, 0), P(5, 12, 0); ok(L(A, B), 13); ok(L(B, C), 24); K = (B + C) / 2; ok(L(A, K), 5); ok(L(S, K), 13); ok(area(S, B, C), 156, '$156$')
 x = (49 + 64 - 81) / 16; A = P(0, 0, 0); h = sqrt(49 - x * x); B, C, S = P(h, 0, 0), P(h, 8, 0), P(0, x, 24); A = P(0, x, 0)
 ok(L(A, B), 7); ok(L(A, C), 9); K = (B + C) / 2; ok(L(A, K), 7); ok(L(S, K), 25); ok(L(B, on_line(A, B, C)), 2, 'במרחק $2$'); assert abs(ang(A, K, C) - 90) > 1
@@ -77,7 +99,7 @@ n = nrm(S, B, C); n = n * np.sign(n[0]); ok(n[0], .6, '0.6 * Math.cos(e)'); ok(n
 A, B, C = P(0, 0, 0), P(12, -9, 0), P(12, 16, 0); K, M = on_line(A, B, C), (B + C) / 2
 ok(L(A, B), 15); ok(L(A, C), 20); ok(ang(B, A, C), 90); ok(L(B, C), 25); ok(L(K, P(12, 0, 0)), 0); ok(L(M, P(12, 3.5, 0)), 0); ok(L(A, K), 12); ok(L(A, M), 12.5)
 A1 = P(0, 0, 8); d1(planes((A1, B, C), (A, B, C)), 33.7); assert ang(A1, K, A) > max(ang(A1, B, A), ang(A1, M, A))
-ok(planes((P(0, 0, 12 * sqrt(3)), B, C), (A, B, C)), 60, r'display: r`12\sqrt{3}`'); d1(12 * sqrt(3), 20.8)
+ok(planes((P(0, 0, 12 * sqrt(3)), B, C), (A, B, C)), 60, r'display: 12\sqrt{3}'); d1(12 * sqrt(3), 20.8)
 A, B, C, D, S = P(0, 0, 0), P(15, 0, 0), P(15, 20, 0), P(0, 20, 0), P(0, 0, 12); O = C / 2
 ok(L(B, D), 25); ok(L(A, O), 12.5); d1(ang(S, O, A), 43.8); assert abs(ang(A, O, B) - 90) > 1; ok(L(A, on_line(A, B, D)), 12); ok(planes((S, B, D), (A, B, D)), 45)
 
@@ -112,8 +134,8 @@ ok(ang(N, S, H), 21.8014, 'value: 21.8014', tol=1e-4); ok(deg(atan(5)), 78.6901,
 
 # ---------- 02-areas-and-volumes/01-prism
 unit('02-areas-and-volumes/01-prism')
-ok(sqrt(64 + 225), 17); ok(8 + 15 + 17, 40); ok(40 * 9, 360); ok(60 * 9, 540); ok(360 + 120, 480, "display: '480'"); ok(360 + 60, 420); ok(360 + 240, 600)
-ok(sqrt(169 - 25), 12); ok(60 * 20, 1200, "display: '1200'"); ok(10 * 13 / 2 * 20, 1300, 'value: 1300'); ok(10 * 12 * 20, 2400); ok(200 * 12 / 3, 800); ok(1200 / 3, 400)
+ok(sqrt(64 + 225), 17); ok(8 + 15 + 17, 40); ok(40 * 9, 360); ok(60 * 9, 540); ok(360 + 120, 480, "display: 480"); ok(360 + 60, 420); ok(360 + 240, 600)
+ok(sqrt(169 - 25), 12); ok(60 * 20, 1200, "display: 1200"); ok(10 * 13 / 2 * 20, 1300, 'value: 1300'); ok(10 * 12 * 20, 2400); ok(200 * 12 / 3, 800); ok(1200 / 3, 400)
 A, B, C = P(0, -5, 0), P(0, 5, 0), P(0, 0, 12); ok(L(A, C), 13); ok(L(B, C), 13)
 ok(2 * 36 + 24 * 5, 192); ok(36 * 5, 180); ok(192 / 24, 8); ok((192 - 36) / 24, 6.5)
 ok(12 * 10 / 2, 60); ok(32 * 5 + 120, 280); ok(12 * 8 / 2, 48); ok(160 + 96, 256)
@@ -121,17 +143,17 @@ ok(12 * 10 / 2, 60); ok(32 * 5 + 120, 280); ok(12 * 8 / 2, 48); ok(160 + 96, 256
 # ---------- 02-pyramid
 unit('02-areas-and-volumes/02-pyramid')
 S, O, B, C = P(0, 0, 7), P(0, 0, 0), P(6, -6, 0), P(6, 6, 0); M = (B + C) / 2
-ok(L(S, C), 11); ok(L(S, M)**2, 85); ok(144 * 7 / 3, 336, "display: '336'"); ok(144 * sqrt(85) / 3, 48 * sqrt(85)); ok(144 * 11 / 3, 528); ok(12 * 7 / 3, 28); ok(L(O, C), 6 * sqrt(2)); ang(S, M, C)
+ok(L(S, C), 11); ok(L(S, M)**2, 85); ok(144 * 7 / 3, 336, "display: 336"); ok(144 * sqrt(85) / 3, 48 * sqrt(85)); ok(144 * 11 / 3, 528); ok(12 * 7 / 3, 28); ok(L(O, C), 6 * sqrt(2)); ang(S, M, C)
 A, B, C, D, S = P(-10, -7, 0), P(10, -7, 0), P(10, 7, 0), P(-10, 7, 0), P(0, 0, 24)
 ok(L(A, B), 20); ok(L(B, C), 14); ok(L(S, (B + C) / 2), 26); ok(L(S, (A + B) / 2), 25); ok(L(S, C)**2, 725); ok(L(O, C)**2, 149)
-lat = area(S, A, B) + area(S, B, C) + area(S, C, D) + area(S, D, A); ok(lat, 864, "display: '864'"); ok(20 * 26 + 14 * 25, 870); ok(lat / 2, 432); ok(34 * 24, 816); ok(lat * 2, 1728); ok(lat + 280, 1144); ok(2 * vol(S, A, B, C), 2240); ok(2 * area(S, A, B), 500)
+lat = area(S, A, B) + area(S, B, C) + area(S, C, D) + area(S, D, A); ok(lat, 864, "display: 864"); ok(20 * 26 + 14 * 25, 870); ok(lat / 2, 432); ok(34 * 24, 816); ok(lat * 2, 1728); ok(lat + 280, 1144); ok(2 * vol(S, A, B, C), 2240); ok(2 * area(S, A, B), 500)
 ok(4 * 30 * 17 / 2, 1020); ok(900 * 17 / 3, 5100); ok(sqrt(17**2 - 15**2), 8); ok(900 * 8 / 3, 2400)
 
 # ---------- 03-trig-in-the-base
 unit('02-areas-and-volumes/03-trig-in-the-base')
 ok(35 * sin(rad(30)), 17.5); ok(35 * sin(rad(45)), 24.75, '24.75', tol=.005)
 A, B, C = P(0, 0, 0), P(15, 0, 0), P(8 * cos(pi / 3), 8 * sin(pi / 3), 0)
-ok(L(B, C), 13, "display: '13'"); ok(area(A, B, C), 30 * sqrt(3)); ok(ang(B, A, C), 60); assert max(ang(A, B, C), ang(B, C, A)) < 90
+ok(L(B, C), 13, "display: 13"); ok(area(A, B, C), 30 * sqrt(3)); ok(ang(B, A, C), 60); assert max(ang(A, B, C), ang(B, C, A)) < 90
 ok(sqrt(289), 17); ok(sqrt(49), 7); ok(289 + 120, 409, 'sqrt(409)'); ok(36 * 4, 144); ok(area(A, B, C) * 4, 120 * sqrt(3))
 at = lambda t: P(10 * cos(rad(t)), 10 * sin(rad(t)), 0); B, C = at(210), at(330)
 for t in range(0, 181, 5): ok(ang(B, at(t), C), 60); ok(ang(at(t), B, C), (t + 30) / 2)
@@ -167,8 +189,8 @@ unit('02-areas-and-volumes/06-distance-by-volume')
 A, B, C, S = P(0, 0, 0), P(2, 0, 0), P(0, 4, 0), P(0, 0, 6); ok(vol(S, A, B, C), 8)
 ok(area(A, B, C), 4); ok(area(S, A, B), 6); ok(area(S, A, C), 12); ok(area(S, B, C), 14); F = foot(A, S, B, C); ok(L(A, F), 12 / 7); ok(12 / 7, 1.71, '1.71', tol=.005)
 A, B, C, S = P(0, 0, 0), P(9, 0, 0), P(9, 10, 0), P(0, 0, 12)
-ok(vol(S, A, B, C), 180, "display: '180'"); ok(45 * 12, 540); ok(90 * 12 / 3, 360); ok(90 * 12, 1080); ok(ang(S, B, C), 90); ok(L(S, B), 15); ok(area(S, B, C), 75); ok(180 / 75, 2.4); ok(60 / 75, .8)
-F = foot(A, S, B, C); ok(L(A, F), 7.2); ok(L(B, F), 5.4, 'f: 5.4'); ok(L(F, on_line(F, S, B)), 0)
+ok(vol(S, A, B, C), 180, "display: 180"); ok(45 * 12, 540); ok(90 * 12 / 3, 360); ok(90 * 12, 1080); ok(ang(S, B, C), 90); ok(L(S, B), 15); ok(area(S, B, C), 75); ok(180 / 75, 2.4); ok(60 / 75, .8)
+F = foot(A, S, B, C); ok(L(A, F), 7.2); ok(L(B, F), 5.4, 'target f: 5.4'); ok(L(F, on_line(F, S, B)), 0)
 A, B, C, D, A1, *_ = box(8, 12, 4); ok(area(A1, B, D), 56); ok(L(A, foot(A, A1, B, D)), 24 / 7); ok(vol(A1, A, B, D), 64); ok(3 * 128 / 56, 48 / 7); ok(3 * 384 / 56, 144 / 7); ok(64 / 56, 8 / 7); ok(24 / 7, 3.43, '3.43', tol=.005)
 A, B, C, S = P(0, 0, 0), P(15, -8, 0), P(15, 8, 0), P(0, 0, 8); K = P(15, 0, 0)
 ok(L(A, B), 17); ok(vol(S, A, B, C), 320); ok(L(S, B), 18.79, '18.79', tol=.005); d1(8 * L(S, B), 150.3); ok(960 / (8 * L(S, B)), 6.39, '6.39', tol=.005); ok(L(S, K), 17); ok(area(S, B, C), 136); ok(L(A, foot(A, S, B, C)), 7.06, '7.06', tol=.005)
@@ -176,14 +198,14 @@ ok(L(A, B), 17); ok(vol(S, A, B, C), 320); ok(L(S, B), 18.79, '18.79', tol=.005)
 # ---------- 07-similar-solids
 unit('02-areas-and-volumes/07-similar-solids')
 ks = [round(.1 + .05 * i, 2) for i in range(18)]; ok(min(ks, key=lambda k: abs(k**3 - .5)), .8, 'k === 0.8'); ok(.8**3, .512, '51.2'); ok(.5**3, .125); d1(100 * .7**2, 49, 'k === 0.7')
-ok(320 * R(27, 64), 135); ok(320 - 135, 185, "display: '185'"); ok(320 * R(7, 16), 140); ok(320 * R(1, 64), 5); ok(320 / 4, 80)
-ok(R(2, 5)**2, R(4, 25)); ok(R(2, 5)**3, R(8, 125)); ok(1 - R(8, 125), R(117, 125)); ok(20 - 20 * R(3, 5), 8, "display: '8'"); ok(20 * R(9, 25), 7.2); ok(20 - 7.2, 12.8)
+ok(320 * R(27, 64), 135); ok(320 - 135, 185, "display: 185"); ok(320 * R(7, 16), 140); ok(320 * R(1, 64), 5); ok(320 / 4, 80)
+ok(R(2, 5)**2, R(4, 25)); ok(R(2, 5)**3, R(8, 125)); ok(1 - R(8, 125), R(117, 125)); ok(20 - 20 * R(3, 5), 8, "display: 8"); ok(20 * R(9, 25), 7.2); ok(20 - 7.2, 12.8)
 ok(256 / 64, 4); ok(256 * R(27, 64), 108); ok(256 - 108, 148)
 
 # ---------- 08-exam-volumes
 unit('02-areas-and-volumes/08-exam-volumes')
 A, B, C = P(0, 0, 0), P(15, -8, 0), P(15, 8, 0); A1 = P(0, 0, 5 * sqrt(3)); M = P(15, 0, 0)
 ok(L(A, B), 17); ok(L(B, C), 16); ok(planes((A1, B, C), (A, B, C)), 30); ok(ang(A1, M, A), 30); V = area(A, B, C) * L(A, A1); ok(V, 600 * sqrt(3)); ok(vol(A1, A, B, C), 200 * sqrt(3)); ok(136 * 5, 680); ok(240 * 5, 1200)
-ok(L(A1, M), 10 * sqrt(3)); ok(area(A1, B, C), 80 * sqrt(3)); ok(L(A, foot(A, A1, B, C)), 7.5); ok(15 * sin(pi / 6), 7.5); ok(4800 / 600, 8); ok(7.5 * 2, 15, "display: '15'"); ok(8 * 7.5, 60); ok(3 * V / (80 * sqrt(3)), 22.5)
+ok(L(A1, M), 10 * sqrt(3)); ok(area(A1, B, C), 80 * sqrt(3)); ok(L(A, foot(A, A1, B, C)), 7.5); ok(15 * sin(pi / 6), 7.5); ok(4800 / 600, 8); ok(7.5 * 2, 15, "display: 15"); ok(8 * 7.5, 60); ok(3 * V / (80 * sqrt(3)), 22.5)
 B1, C1 = B + A1, C + A1; ok(vol(A1, B, C, C1) + vol(A1, B, C1, B1), 400 * sqrt(3)); ok(L(foot(A, A1, B, C), on_line(A, A1, M)), 0)
 print('ok', count, 'checks')

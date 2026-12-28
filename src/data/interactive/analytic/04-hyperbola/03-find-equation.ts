@@ -1,115 +1,13 @@
-import { guided, type Mark, type XY } from '../../types';
+import { type GuideBehaviors } from '../../decode.ts';
+import { type Mark, type XY } from '../../types';
 const r = String.raw;
-const sq = (x0: number, x1: number, y0: number, y1: number) => ({ x: [x0, x1] as XY, y: [y0, y1] as XY, aspect: (y1 - y0) / (x1 - x0) });
-/** Both branches of x^2/a^2 - y^2/b^2 = 1 for |y| <= h. */
 const hyp = (a: number, b: number, h: number, color: 'a' | 'muted' = 'a'): Mark[] => [1, -1].map((s): Mark => ({ m: 'poly', color, pts: Array.from({ length: 81 }, (_, i): XY => { const y = -h + (h * i) / 40; return [s * a * Math.sqrt(1 + (y * y) / (b * b)), y]; }) }));
 
-export default guided({
-  goal: 'למצוא היפרבולה מאסימפטוטות, קודקוד, מוקד או נקודה',
-  minutes: 8,
-  steps: [
-    {
-      kind: 'manipulate', title: 'משפחה שלמה', text: r`לכל ההיפרבולות כאן אותן אסימפטוטות, $y=\pm2x$. שנו את $a$ עד שהעקומה עוברת ב־$T(5,8)$.`,
-      widget: {
-        label: 'שתי אסימפטוטות מקווקוות, היפרבולה שמשתנה עם a, והנקודה T', ...sq(-11, 11, -11, 11),
-        params: [{ id: 'a', label: '$a$', min: 0.5, max: 8, step: 0.5, init: 1 }],
-        draw: ({ a }) => [{ m: 'seg', a: [-7, -14], b: [7, 14], color: 'muted', dash: true }, { m: 'seg', a: [-7, 14], b: [7, -14], color: 'muted', dash: true }, ...hyp(a, 2 * a, 13), { m: 'dot', at: [5, 8], label: 'T', color: 'b' }],
-        read: ({ a }) => [r`$a=${a},\ b=${2 * a}$`],
-      },
-      goal: ({ a }) => a === 3, solution: { a: 3 },
-      near: [
-        { when: ({ a }) => a === 5, say: r`$a=5$ הוא ה־$x$ של $T$, אבל $T$ אינה הקודקוד.` },
-        { when: ({ a }) => a < 3, say: r`$T$ נמצאת עוד בתוך הענף. התרחקו מהאסימפטוטות.` },
-        { when: () => true, say: r`עברתם את $T$: היא כעת בין הענף לאסימפטוטה. הקטינו את $a$.` },
-      ],
-      help: {
-        nudge: r`$b=2a$. הציבו את $T(5,8)$ ב־$\frac{x^2}{a^2}-\frac{y^2}{4a^2}=1$.`,
-        sub: { ask: r`$\frac{25}{a^2}-\frac{64}{4a^2}=1$. מהו $a^2$?`, options: [{ text: r`$25-16=9$`, ok: true, say: r`$\frac{64}4=16$.` }, { text: r`$25-64$`, say: r`גם ה־$4$ במכנה: $\frac{64}4=16$.` }] },
-        explain: r`$\frac{25-16}{a^2}=1$, ולכן $a=3$ ו־$b=6$.`,
-      },
-      done: r`האסימפטוטות לא זזו כששיניתם את $a$. נקודה אחת בחרה את העקומה מתוך המשפחה.`,
-    },
-    {
-      kind: 'choice', title: 'מה האסימפטוטות אומרות?', text: r`ידוע רק שהאסימפטוטות הן $y=\pm\frac25x$. מה אפשר להסיק?`,
-      options: [
-        { text: r`$b=\frac25a$`, ok: true, say: 'רק היחס ידוע.' },
-        { text: r`$a=5,\ b=2$`, say: r`זו אפשרות אחת. גם $a=10,\ b=4$ נותנים אותן אסימפטוטות.` },
-        { text: r`$b^2=\frac25a^2$`, say: r`השיפוע הוא $\frac ba$. בריבוע מקבלים $\frac4{25}$.` },
-        { text: r`$a=\frac25b$`, say: r`הפכתם. $b$ שייך ל־$y$, ולכן הוא במונה של השיפוע.` },
-      ],
-      help: { nudge: r`במשפחה מהצעד הקודם, מה השתנה ומה נשאר?`, explain: r`השיפוע הוא $\frac ba=\frac25$. זו משוואה אחת לשני נעלמים.` },
-      done: 'משוואה אחת לשני נעלמים. לכן תמיד מגיע עם האסימפטוטות עוד נתון.',
-    },
-    {
-      kind: 'blanks', title: 'אסימפטוטה ומוקד', text: r`האסימפטוטות $y=\pm\frac34x$ והמוקד $(15,0)$. מצאו את ההיפרבולה.`,
-      lines: [r`$b=\tfrac34a$`, r`$a^2+[[1]]=225$`, r`$\tfrac{25}{16}a^2=225$`, r`$a^2=[[2]]$`, r`$b^2=[[3]]$`],
-      blanks: [
-        { answer: r`\tfrac9{16}a^2`, others: [{ tex: r`\tfrac34a^2`, say: r`$b^2=\left(\frac34a\right)^2$. גם השבר בריבוע.` }, { tex: r`\tfrac34a`, say: r`בקשר $c^2=a^2+b^2$ כל האיברים בריבוע.` }] },
-        { answer: '144', others: [{ tex: '16', say: r`$16$ מתאים לקריאה ישר מהשבר. אז $c$ היה $5$, ולא $15$.` }, { tex: '12', say: r`זה $a$. בשורה כתוב $a^2$.` }] },
-        { answer: '81', others: [{ tex: '9', say: r`זה $b$.` }, { tex: '108', say: r`כפלתם $144$ ב־$\frac34$. צריך $\frac9{16}$.` }] },
-      ],
-      help: { nudge: r`מציבים $b=\frac34a$ ב־$a^2+b^2=c^2$.`, explain: r`$a^2\left(1+\frac9{16}\right)=225$, ולכן $a^2=144$ ו־$b^2=225-144=81$.` },
-      done: r`$\frac{x^2}{144}-\frac{y^2}{81}=1$. בדיקה: $\frac ba=\frac9{12}=\frac34$, ו־$144+81=15^2$.`,
-    },
-    {
-      kind: 'input', title: 'קודקוד ונקודה', text: r`היפרבולה קנונית עם קודקוד $(3,0)$ עוברת ב־$(5,4)$. מהו $b$?`,
-      before: 'b=', answer: { kind: 'number', value: 3, display: '3' },
-      wrong: [
-        { value: 9, say: r`זה $b^2$.` },
-        { value: 4, say: r`$4$ הוא ה־$y$ של הנקודה. $b$ אינו גובה של נקודה על ההיפרבולה.` },
-        { value: 2.0580, say: r`הסימן: $\frac{25}9-\frac{16}{b^2}=1$, ולכן $\frac{16}{b^2}=\frac{25}9-1$.` },
-      ],
-      help: {
-        nudge: r`$a^2=9$. הציבו $(5,4)$.`,
-        sub: { ask: r`$\frac{25}9-\frac{16}{b^2}=1$. מהו $\frac{16}{b^2}$?`, options: [{ text: r`$\frac{16}9$`, ok: true, say: r`$\frac{25}9-\frac99$. המונים שווים.` }, { text: r`$\frac{34}9$`, say: r`חיברתם $1$. מעבירים אותו במינוס.` }] },
-        explain: r`$\frac{16}{b^2}=\frac{16}9$, ולכן $b^2=9$ ו־$b=3$.`,
-      },
-      done: r`$x^2-y^2=9$. כש־$a=b$ האסימפטוטות הן $y=\pm x$, והן מאונכות זו לזו.`,
-    },
-    {
-      kind: 'order', title: 'מוקדים ונקודה', text: r`המוקדים $(\pm12,0)$, וההיפרבולה עוברת ב־$P(12,7)$, בדיוק מעל $F_2$. סדרו את הפתרון הקצר.`,
-      lines: [
-        { text: r`המרחקים: $7$ ו־$25$`, why: r`מתחילים מהנתונים: $PF_2=7$ ו־$PF_1=\sqrt{24^2+7^2}$.` },
-        { text: r`ההפרש: $2a=18$`, why: 'ההגדרה, אחרי שיש שני מרחקים.' },
-        { text: r`$a^2=81$`, why: r`מ־$2a=18$.` },
-        { text: r`$b^2=63$`, why: r`$c^2-a^2=144-81$, ולכן צריך קודם את $a$.` },
-        { text: r`$\frac{x^2}{81}-\frac{y^2}{63}=1$`, why: 'המשוואה בסוף, כששני המכנים ידועים.' },
-      ],
-      help: { nudge: 'מתחילים ממה שאפשר למדוד ישר מהנתונים.', explain: r`מרחקים $7$ ו־$25$, הפרש $18$, $a^2=81$, $b^2=63$.` },
-      done: r`בדיקה: $\frac{144}{81}-\frac{49}{63}=\frac{16}9-\frac79=1$.`,
-    },
-    {
-      kind: 'find', title: 'איפה נפלה הטעות?', text: r`״האסימפטוטות $y=\pm\frac23x$, וההיפרבולה עוברת ב־$(6,2)$.״ תלמיד כתב:`,
-      lines: [
-        { text: r`$b=\frac23a$`, say: 'תקין.' },
-        { text: r`$b^2=\frac23a^2$`, wrong: true, say: r`$\left(\frac23a\right)^2=\frac49a^2$.` },
-        { text: r`$\frac{36}{a^2}-\frac4{\frac23a^2}=1$`, say: r`הצבה נכונה של הנקודה ושל $b^2$ שהתקבל.` },
-        { text: r`$a^2=36-6=30$`, say: r`חישוב נכון: $4:\frac23=6$.` },
-      ],
-      help: { nudge: 'עקבו אחרי השבר במעבר מהשורה הראשונה לשנייה.', explain: r`$b^2=\frac49a^2$, ולכן $a^2=36-9=27$ ו־$b^2=12$.` },
-      done: r`$\frac{x^2}{27}-\frac{y^2}{12}=1$. בדיקה: $\frac{36}{27}-\frac4{12}=\frac43-\frac13=1$.`,
-    },
-    {
-      kind: 'input', title: 'אסימפטוטות מאונכות', text: r`האסימפטוטות של היפרבולה קנונית **מאונכות** זו לזו, והמוקד $(8,0)$. מהו $a^2$?`,
-      before: 'a^2=', answer: { kind: 'number', value: 32, display: '32' },
-      wrong: [
-        { value: 64, say: r`זה $c^2$. הוא מתחלק בין $a^2$ ל־$b^2$.` },
-        { value: 16, say: r`חציתם את $c$ והעליתם בריבוע. חוצים את $c^2$.` },
-        { value: 128, say: r`$c^2=a^2+b^2=2a^2$. מחלקים ב־$2$, לא כופלים.` },
-        { value: 8, say: r`זה $c$.` },
-      ],
-      help: {
-        nudge: r`השיפועים הם $\frac ba$ ו־$-\frac ba$. מתי המכפלה שלהם $-1$?`,
-        sub: { ask: r`$-\frac{b^2}{a^2}=-1$. מה זה אומר?`, options: [{ text: r`$a=b$`, ok: true, say: r`ואז $c^2=2a^2$.` }, { text: r`$a=1$`, say: r`רק היחס ידוע, לא הגודל.` }] },
-        explain: r`$a=b$, ולכן $64=2a^2$ ו־$a^2=32$.`,
-      },
-      done: r`״מאונכות״ הוא נתון על צורה: $a=b$. המוקד קבע את הגודל.`,
-    },
-    {
-      kind: 'recap', title: 'עכשיו אתם מסבירים', text: 'הסבירו למה אסימפטוטות לבדן לא מספיקות, ואיך משלימים.',
-      points: [r`האסימפטוטות נותנות רק את היחס $\frac ba$`, r`נתון שני: מוקד, קודקוד או נקודה`, r`במוקדים ונקודה מתחילים מהפרש המרחקים`],
-      model: r`מהשיפוע מקבלים $b=ma$, וזו משוואה אחת לשני נעלמים. מציבים אותה בנתון השני: במוקד $a^2+b^2=c^2$, ובנקודה במשוואת ההיפרבולה. לא קוראים את $a$ ואת $b$ ישר מהשבר, כי הוא יכול להיות מצומצם. אם ידועים מוקדים ונקודה, הפרש המרחקים נותן $2a$.`,
-    },
-  ],
-  takeaways: [r`אסימפטוטות $y=\pm mx$ אומרות $b=ma$, ולא יותר.`, r`מוקדים ונקודה: $2a=|PF_1-PF_2|$.`],
-});
+export default {
+  draw: {
+    draw1: ({ a }) => [{ m: 'seg', a: [-7, -14], b: [7, 14], color: 'muted', dash: true }, { m: 'seg', a: [-7, 14], b: [7, -14], color: 'muted', dash: true }, ...hyp(a, 2 * a, 13), { m: 'dot', at: [5, 8], label: 'T', color: 'b' }],
+  },
+  read: {
+    read1: ({ a }) => [r`$a=${a},\ b=${2 * a}$`],
+  },
+} satisfies GuideBehaviors;

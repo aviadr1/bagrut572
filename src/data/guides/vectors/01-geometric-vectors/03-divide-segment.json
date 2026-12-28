@@ -1,0 +1,1059 @@
+{
+  "unit": "vectors/01-geometric-vectors/03-divide-segment",
+  "version": 1,
+  "goal": "לתרגם יחס על קטע לווקטור, ולקרוא יחס מתוך וקטור",
+  "minutes": 7,
+  "steps": [
+    {
+      "slot": 1,
+      "kind": "predict",
+      "title": "איזה חלק מהקטע?",
+      "text": "נקודה $P$ על הקטע $AB$ מקיימת $AP:PB=1:3$. איזה חלק מהקטע השלם $AB$ הוא $AP$?",
+      "options": [
+        {
+          "text": "$\\frac13$",
+          "say": "$\\frac13$ הוא $AP$ לעומת $PB$. שאלנו על $AP$ לעומת **כל** $AB$."
+        },
+        {
+          "text": "$\\frac14$",
+          "say": "ספרתם את כל החלקים, גם את החלק של $AP$ עצמו."
+        },
+        {
+          "text": "$\\frac34$",
+          "say": "זה החלק של $PB$, הקטע הארוך יותר."
+        }
+      ],
+      "reveal": "חלק אחד ועוד שלושה חלקים הם **ארבעה** חלקים שווים. $AP$ הוא אחד מהם, ולכן $\\overrightarrow{AP}=\\frac14\\overrightarrow{AB}$.",
+      "revealFigure": {
+        "x": [
+          -3.6,
+          3.6
+        ],
+        "axes": "hide",
+        "grid": "hide",
+        "label": "קטע AB מחולק לארבעה חלקים שווים, P אחרי החלק הראשון",
+        "y": [
+          0.2,
+          1.8
+        ],
+        "aspect": 0.22,
+        "draw": [
+          {
+            "m": "seg",
+            "a": [
+              -3,
+              0.9
+            ],
+            "b": [
+              -1.5,
+              0.9
+            ],
+            "color": "a",
+            "width": 4
+          },
+          {
+            "m": "seg",
+            "a": [
+              -1.5,
+              0.9
+            ],
+            "b": [
+              3,
+              0.9
+            ],
+            "color": "c",
+            "width": 4
+          },
+          {
+            "m": "seg",
+            "a": [
+              -3,
+              0.78
+            ],
+            "b": [
+              -3,
+              1.02
+            ],
+            "color": "muted",
+            "width": 1.5
+          },
+          {
+            "m": "seg",
+            "a": [
+              -1.5,
+              0.78
+            ],
+            "b": [
+              -1.5,
+              1.02
+            ],
+            "color": "muted",
+            "width": 1.5
+          },
+          {
+            "m": "seg",
+            "a": [
+              0,
+              0.78
+            ],
+            "b": [
+              0,
+              1.02
+            ],
+            "color": "muted",
+            "width": 1.5
+          },
+          {
+            "m": "seg",
+            "a": [
+              1.5,
+              0.78
+            ],
+            "b": [
+              1.5,
+              1.02
+            ],
+            "color": "muted",
+            "width": 1.5
+          },
+          {
+            "m": "seg",
+            "a": [
+              3,
+              0.78
+            ],
+            "b": [
+              3,
+              1.02
+            ],
+            "color": "muted",
+            "width": 1.5
+          },
+          {
+            "m": "text",
+            "at": [
+              -3,
+              1.35
+            ],
+            "text": "A"
+          },
+          {
+            "m": "text",
+            "at": [
+              3,
+              1.35
+            ],
+            "text": "B"
+          },
+          {
+            "m": "dot",
+            "at": [
+              -1.5,
+              0.9
+            ],
+            "color": "b",
+            "r": 6
+          },
+          {
+            "m": "text",
+            "at": [
+              -1.5,
+              1.35
+            ],
+            "text": "P",
+            "color": "b"
+          }
+        ]
+      }
+    },
+    {
+      "slot": 2,
+      "kind": "manipulate",
+      "title": "מציבים את P במקום",
+      "text": "הקטע מחולק ל־$12$ יחידות. גררו את $P$ למקום שבו $AP:PB=3:1$.",
+      "widget": {
+        "x": [
+          -3.6,
+          3.6
+        ],
+        "axes": "hide",
+        "grid": "hide",
+        "label": "קטע AB עם 12 יחידות ונקודה P שאפשר לגרור לאורכו",
+        "y": [
+          -0.2,
+          1.9
+        ],
+        "aspect": 0.3,
+        "params": [
+          {
+            "id": "k",
+            "label": "$AP$ ביחידות",
+            "min": 0,
+            "max": 12,
+            "step": 1,
+            "init": 6,
+            "target": 9
+          }
+        ],
+        "drag": [
+          {
+            "name": "P",
+            "label": "P",
+            "x": {
+              "kind": "computed",
+              "key": "position1"
+            },
+            "y": {
+              "kind": "fixed",
+              "value": 0.9
+            },
+            "set": "set1"
+          }
+        ],
+        "draw": "draw1",
+        "read": "read1"
+      },
+      "goal": {
+        "kind": "all",
+        "tests": [
+          {
+            "param": "k",
+            "op": "eq",
+            "value": 9
+          }
+        ]
+      },
+      "near": [
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "k",
+                "op": "eq",
+                "value": 3
+              }
+            ]
+          },
+          "say": "זה היחס ההפוך. $AP$ נכתב ראשון, ולכן הוא הארוך."
+        },
+        {
+          "when": {
+            "kind": "predicate",
+            "key": "predicate1"
+          },
+          "say": "כאן אחד הקטעים גדול מהשני פי $2$. אנחנו צריכים פי $3$."
+        },
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "k",
+                "op": "gt",
+                "value": 6
+              }
+            ]
+          },
+          "say": "$AP$ כבר ארוך יותר. חלקו: האם הוא בדיוק פי $3$ מ־$PB$?"
+        },
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "k",
+                "op": "lte",
+                "value": 6
+              }
+            ]
+          },
+          "say": "$AP$ צריך להיות ארוך יותר מ־$PB$. לאיזה קצה $P$ קרובה?"
+        }
+      ],
+      "help": {
+        "nudge": "כמה חלקים שווים יש בסך הכול ביחס $3:1$? חלקו את $12$ היחידות ביניהם.",
+        "sub": {
+          "ask": "ביחס $3:1$, כמה חלקים שווים יש בכל $AB$?",
+          "options": [
+            {
+              "text": "$4$",
+              "ok": true,
+              "say": "כן, ובכל חלק $12:4=3$ יחידות."
+            },
+            {
+              "text": "$3$",
+              "say": "$3$ הם רק החלקים של $AP$. יש עוד חלק אחד ב־$PB$."
+            }
+          ]
+        },
+        "explain": "ארבעה חלקים, $3$ יחידות בכל אחד. $AP$ הוא שלושה מהם: $9$ יחידות."
+      },
+      "done": "$AP=\\frac{9}{12}AB=\\frac34AB$. החלק מהשלם הוא $\\frac{3}{3+1}$."
+    },
+    {
+      "slot": 3,
+      "kind": "blanks",
+      "title": "מביטים מנקודה אחרת",
+      "text": "אותה $P$, $AP:PB=3:1$. עכשיו יוצאים מנקודה $O$ ומגיעים ל־$P$ דרך $A$.",
+      "figure": {
+        "x": [
+          -3.6,
+          3.6
+        ],
+        "axes": "hide",
+        "grid": "hide",
+        "label": "נקודה O מתחת לקטע AB, וחצים ממנה אל A, אל B ואל P",
+        "y": [
+          -2.4,
+          1.8
+        ],
+        "aspect": 0.58,
+        "draw": [
+          {
+            "m": "seg",
+            "a": [
+              -3,
+              0.9
+            ],
+            "b": [
+              1.5,
+              0.9
+            ],
+            "color": "a",
+            "width": 4
+          },
+          {
+            "m": "seg",
+            "a": [
+              1.5,
+              0.9
+            ],
+            "b": [
+              3,
+              0.9
+            ],
+            "color": "c",
+            "width": 4
+          },
+          {
+            "m": "seg",
+            "a": [
+              -3,
+              0.78
+            ],
+            "b": [
+              -3,
+              1.02
+            ],
+            "color": "muted",
+            "width": 1.5
+          },
+          {
+            "m": "seg",
+            "a": [
+              -1.5,
+              0.78
+            ],
+            "b": [
+              -1.5,
+              1.02
+            ],
+            "color": "muted",
+            "width": 1.5
+          },
+          {
+            "m": "seg",
+            "a": [
+              0,
+              0.78
+            ],
+            "b": [
+              0,
+              1.02
+            ],
+            "color": "muted",
+            "width": 1.5
+          },
+          {
+            "m": "seg",
+            "a": [
+              1.5,
+              0.78
+            ],
+            "b": [
+              1.5,
+              1.02
+            ],
+            "color": "muted",
+            "width": 1.5
+          },
+          {
+            "m": "seg",
+            "a": [
+              3,
+              0.78
+            ],
+            "b": [
+              3,
+              1.02
+            ],
+            "color": "muted",
+            "width": 1.5
+          },
+          {
+            "m": "text",
+            "at": [
+              -3,
+              1.35
+            ],
+            "text": "A"
+          },
+          {
+            "m": "text",
+            "at": [
+              3,
+              1.35
+            ],
+            "text": "B"
+          },
+          {
+            "m": "arrow",
+            "a": [
+              -0.9,
+              -1.7
+            ],
+            "b": [
+              -3,
+              0.9
+            ],
+            "color": "muted",
+            "width": 2
+          },
+          {
+            "m": "arrow",
+            "a": [
+              -0.9,
+              -1.7
+            ],
+            "b": [
+              3,
+              0.9
+            ],
+            "color": "muted",
+            "width": 2
+          },
+          {
+            "m": "arrow",
+            "a": [
+              -0.9,
+              -1.7
+            ],
+            "b": [
+              1.5,
+              0.9
+            ],
+            "color": "b",
+            "width": 3
+          },
+          {
+            "m": "text",
+            "at": [
+              -0.9,
+              -2.15
+            ],
+            "text": "O"
+          },
+          {
+            "m": "text",
+            "at": [
+              1.5,
+              1.35
+            ],
+            "text": "P",
+            "color": "b"
+          }
+        ]
+      },
+      "lines": [
+        "$\\overrightarrow{OP}=\\overrightarrow{OA}+[[1]]\\,\\overrightarrow{AB}$",
+        "$\\overrightarrow{AB}=[[2]]$",
+        "$\\overrightarrow{OP}=[[3]]\\,\\overrightarrow{OA}+\\tfrac34\\overrightarrow{OB}$"
+      ],
+      "blanks": [
+        {
+          "answer": "\\tfrac34",
+          "others": [
+            {
+              "tex": "3",
+              "say": "$3$ פעמים $\\overrightarrow{AB}$ היה מוציא אותנו הרחק מעבר ל־$B$. צריך חלק מהקטע."
+            },
+            {
+              "tex": "\\tfrac14",
+              "say": "זה החלק מ־$P$ ל־$B$. אנחנו צועדים מ־$A$ ל־$P$."
+            }
+          ]
+        },
+        {
+          "answer": "\\overrightarrow{OB}-\\overrightarrow{OA}",
+          "others": [
+            {
+              "tex": "\\overrightarrow{OA}-\\overrightarrow{OB}",
+              "say": "זה $\\overrightarrow{BA}$. סוף פחות התחלה."
+            },
+            {
+              "tex": "\\overrightarrow{OA}+\\overrightarrow{OB}",
+              "say": "שני החצים יוצאים מ־$O$. כדי לצאת מ־$A$ צריך להפוך את $\\overrightarrow{OA}$."
+            }
+          ]
+        },
+        {
+          "answer": "\\tfrac14",
+          "others": [
+            {
+              "tex": "\\tfrac34",
+              "say": "אספו את $\\overrightarrow{OA}$: היה אחד שלם, והורדנו ממנו $\\frac34$."
+            },
+            {
+              "tex": "-\\tfrac34",
+              "say": "שכחתם את $\\overrightarrow{OA}$ הראשון, שהיה שם מההתחלה."
+            }
+          ]
+        }
+      ],
+      "help": {
+        "nudge": "מ־$A$ ל־$P$ הולכים $\\frac34$ מהקטע.",
+        "explain": "$\\overrightarrow{OP}=\\overrightarrow{OA}+\\frac34(\\overrightarrow{OB}-\\overrightarrow{OA})$. מכנסים: $\\overrightarrow{OP}=\\frac14\\overrightarrow{OA}+\\frac34\\overrightarrow{OB}$."
+      },
+      "done": "סכום המקדמים הוא $1$. $P$ קרובה ל־$B$, ולכן דווקא המקדם של $\\overrightarrow{OB}$ גדול."
+    },
+    {
+      "slot": 4,
+      "kind": "match",
+      "title": "לאיזה קצה הנקודה קרובה?",
+      "text": "$P$ על הקטע $AB$. התאימו לכל יחס $AP:PB$ את הביטוי של $\\overrightarrow{OP}$. לפני שמחשבים, שאלו לאיזה קצה $P$ קרובה.",
+      "pairs": [
+        {
+          "left": {
+            "kind": "text",
+            "text": "יחס $1:2$"
+          },
+          "right": "$\\frac23\\overrightarrow{OA}+\\frac13\\overrightarrow{OB}$",
+          "hint": "$P$ קרובה ל־$A$, ולכן $A$ מקבלת את המקדם הגדול."
+        },
+        {
+          "left": {
+            "kind": "text",
+            "text": "יחס $2:1$"
+          },
+          "right": "$\\frac13\\overrightarrow{OA}+\\frac23\\overrightarrow{OB}$",
+          "hint": "$AP$ הוא שני חלקים מתוך שלושה. זה המקדם של $\\overrightarrow{OB}$."
+        },
+        {
+          "left": {
+            "kind": "text",
+            "text": "יחס $1:1$"
+          },
+          "right": "$\\frac12\\overrightarrow{OA}+\\frac12\\overrightarrow{OB}$",
+          "hint": "זו נקודת האמצע. שני הקצוות שווים."
+        },
+        {
+          "left": {
+            "kind": "text",
+            "text": "יחס $4:1$"
+          },
+          "right": "$\\frac15\\overrightarrow{OA}+\\frac45\\overrightarrow{OB}$",
+          "hint": "חמישה חלקים בסך הכול. כמה מהם ב־$AP$?"
+        }
+      ],
+      "help": {
+        "nudge": "המקדם של $\\overrightarrow{OB}$ הוא החלק של $AP$ מתוך $AB$.",
+        "explain": "ביחס $m:n$ המקדם של $\\overrightarrow{OB}$ הוא $\\frac{m}{m+n}$, והמקדם של $\\overrightarrow{OA}$ הוא $\\frac{n}{m+n}$."
+      },
+      "done": "המספרים מתחלפים בצד: $m$ שייך ל־$AP$, אבל הולך עם $\\overrightarrow{OB}$. מי שקרוב יותר, המקדם שלו גדול יותר."
+    },
+    {
+      "slot": 5,
+      "kind": "input",
+      "title": "עוברים לפירמידה",
+      "text": "$\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. הנקודה $D$ על $AB$, ו־$AD:DB=2:1$. כותבים $\\overrightarrow{SD}=x\\underline{u}+y\\underline{v}$. מהו $y$?",
+      "figure": {
+        "label": "פירמידה SABC. D על AB קרובה ל־B, ו־K אמצע SC. חץ מ־K ל־D",
+        "x": [
+          -0.5565756014350294,
+          4.532115611685239
+        ],
+        "y": [
+          -1.2699473130712848,
+          3.6611571010312094
+        ],
+        "aspect": 0.9690319588244095,
+        "axes": "hide",
+        "grid": "hide",
+        "draw": [
+          {
+            "m": "seg",
+            "a": [
+              2.1807577569288794,
+              3.10458149959618
+            ],
+            "b": [
+              0,
+              0
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              2.1807577569288794,
+              3.10458149959618
+            ],
+            "b": [
+              2.621209339421548,
+              -0.7133717116362555
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              2.1807577569288794,
+              3.10458149959618
+            ],
+            "b": [
+              3.9755400102502096,
+              0.436478341715048
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              0,
+              0
+            ],
+            "b": [
+              2.621209339421548,
+              -0.7133717116362555
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              2.621209339421548,
+              -0.7133717116362555
+            ],
+            "b": [
+              3.9755400102502096,
+              0.436478341715048
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              0,
+              0
+            ],
+            "b": [
+              3.9755400102502096,
+              0.436478341715048
+            ],
+            "color": "muted",
+            "width": 1.6,
+            "dash": true
+          },
+          {
+            "m": "text",
+            "at": [
+              2.1807577569288794,
+              3.3033585001086907
+            ],
+            "text": "S",
+            "size": 15
+          },
+          {
+            "m": "text",
+            "at": [
+              -0.2410043049846691,
+              -0.21865470056376146
+            ],
+            "text": "A",
+            "size": 15
+          },
+          {
+            "m": "text",
+            "at": [
+              2.6932355222669355,
+              -1.0616878856954926
+            ],
+            "text": "B",
+            "size": 15
+          },
+          {
+            "m": "text",
+            "at": [
+              4.2443453841044425,
+              0.28494135866465586
+            ],
+            "text": "C",
+            "size": 15
+          },
+          {
+            "m": "arrow",
+            "a": [
+              3.0781488835895443,
+              1.770529920655614
+            ],
+            "b": [
+              1.7474728929476986,
+              -0.47558114109083693
+            ],
+            "color": "b",
+            "width": 3
+          },
+          {
+            "m": "dot",
+            "at": [
+              1.7474728929476986,
+              -0.47558114109083693
+            ],
+            "color": "a",
+            "r": 5
+          },
+          {
+            "m": "dot",
+            "at": [
+              3.0781488835895443,
+              1.770529920655614
+            ],
+            "color": "c",
+            "r": 5
+          },
+          {
+            "m": "text",
+            "at": [
+              1.6974728929476985,
+              -0.8555811410908369
+            ],
+            "text": "D",
+            "color": "a"
+          },
+          {
+            "m": "text",
+            "at": [
+              3.3281488835895443,
+              1.8905299206556139
+            ],
+            "text": "K",
+            "color": "c"
+          }
+        ]
+      },
+      "before": "y=",
+      "answer": {
+        "kind": "number",
+        "value": 0.6666666666666666,
+        "display": "2/3"
+      },
+      "wrong": [
+        {
+          "kind": "number",
+          "value": 0.3333333333333333,
+          "say": "זה המקדם של $\\underline{u}$. $D$ קרובה ל־$B$, אז מי מקבל את המקדם הגדול?"
+        },
+        {
+          "kind": "number",
+          "value": 2,
+          "say": "$2$ הוא היחס בין שני החלקים. חפשו איזה חלק $AD$ מ**כל** $AB$."
+        },
+        {
+          "kind": "number",
+          "value": 0.5,
+          "say": "$\\frac12$ מתאים לאמצע. כאן $AD$ ארוך פי $2$ מ־$DB$."
+        }
+      ],
+      "help": {
+        "nudge": "$S$ ממלאת כאן את התפקיד של $O$. כמה חלקים שווים יש ב־$AB$?",
+        "sub": {
+          "ask": "איזה חלק מ־$AB$ הוא $AD$?",
+          "options": [
+            {
+              "text": "$\\frac23$",
+              "ok": true,
+              "say": "כן, שניים מתוך שלושה. מכאן $\\overrightarrow{SD}=\\underline{u}+\\frac23\\overrightarrow{AB}$."
+            },
+            {
+              "text": "$\\frac12$",
+              "say": "$DB$ הוא חצי מ־$AD$. אבל אנחנו משווים ל־$AB$ השלם."
+            }
+          ]
+        },
+        "explain": "$\\overrightarrow{SD}=\\underline{u}+\\frac23(\\underline{v}-\\underline{u})=\\frac13\\underline{u}+\\frac23\\underline{v}$, ולכן $y=\\frac23$."
+      },
+      "done": "$\\overrightarrow{SD}=\\frac13\\underline{u}+\\frac23\\underline{v}$. סכום המקדמים $1$, כמו תמיד בנקודה על הקטע."
+    },
+    {
+      "slot": 6,
+      "kind": "order",
+      "title": "קטע בין שתי נקודות",
+      "text": "באותה פירמידה $K$ היא אמצע $SC$. סדרו את הדרך אל $\\overrightarrow{KD}$.",
+      "figure": {
+        "label": "פירמידה SABC. D על AB קרובה ל־B, ו־K אמצע SC. חץ מ־K ל־D",
+        "x": [
+          -0.5565756014350294,
+          4.532115611685239
+        ],
+        "y": [
+          -1.2699473130712848,
+          3.6611571010312094
+        ],
+        "aspect": 0.9690319588244095,
+        "axes": "hide",
+        "grid": "hide",
+        "draw": [
+          {
+            "m": "seg",
+            "a": [
+              2.1807577569288794,
+              3.10458149959618
+            ],
+            "b": [
+              0,
+              0
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              2.1807577569288794,
+              3.10458149959618
+            ],
+            "b": [
+              2.621209339421548,
+              -0.7133717116362555
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              2.1807577569288794,
+              3.10458149959618
+            ],
+            "b": [
+              3.9755400102502096,
+              0.436478341715048
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              0,
+              0
+            ],
+            "b": [
+              2.621209339421548,
+              -0.7133717116362555
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              2.621209339421548,
+              -0.7133717116362555
+            ],
+            "b": [
+              3.9755400102502096,
+              0.436478341715048
+            ],
+            "color": "muted",
+            "width": 1.6
+          },
+          {
+            "m": "seg",
+            "a": [
+              0,
+              0
+            ],
+            "b": [
+              3.9755400102502096,
+              0.436478341715048
+            ],
+            "color": "muted",
+            "width": 1.6,
+            "dash": true
+          },
+          {
+            "m": "text",
+            "at": [
+              2.1807577569288794,
+              3.3033585001086907
+            ],
+            "text": "S",
+            "size": 15
+          },
+          {
+            "m": "text",
+            "at": [
+              -0.2410043049846691,
+              -0.21865470056376146
+            ],
+            "text": "A",
+            "size": 15
+          },
+          {
+            "m": "text",
+            "at": [
+              2.6932355222669355,
+              -1.0616878856954926
+            ],
+            "text": "B",
+            "size": 15
+          },
+          {
+            "m": "text",
+            "at": [
+              4.2443453841044425,
+              0.28494135866465586
+            ],
+            "text": "C",
+            "size": 15
+          },
+          {
+            "m": "arrow",
+            "a": [
+              3.0781488835895443,
+              1.770529920655614
+            ],
+            "b": [
+              1.7474728929476986,
+              -0.47558114109083693
+            ],
+            "color": "b",
+            "width": 3
+          },
+          {
+            "m": "dot",
+            "at": [
+              1.7474728929476986,
+              -0.47558114109083693
+            ],
+            "color": "a",
+            "r": 5
+          },
+          {
+            "m": "dot",
+            "at": [
+              3.0781488835895443,
+              1.770529920655614
+            ],
+            "color": "c",
+            "r": 5
+          },
+          {
+            "m": "text",
+            "at": [
+              1.6974728929476985,
+              -0.8555811410908369
+            ],
+            "text": "D",
+            "color": "a"
+          },
+          {
+            "m": "text",
+            "at": [
+              3.3281488835895443,
+              1.8905299206556139
+            ],
+            "text": "K",
+            "color": "c"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "text": "$AD:DB=2:1$, ולכן $\\overrightarrow{AD}=\\frac23\\overrightarrow{AB}$",
+          "why": "קודם מתרגמים את היחס לחלק מהקטע השלם. כל השאר נשען על זה."
+        },
+        {
+          "text": "$\\overrightarrow{SD}=\\underline{u}+\\frac23\\overrightarrow{AB}$",
+          "why": "עכשיו אפשר ללכת מ־$S$ אל $D$, עם החלק שמצאנו."
+        },
+        {
+          "text": "$\\overrightarrow{SD}=\\frac13\\underline{u}+\\frac23\\underline{v}$",
+          "why": "מציבים $\\overrightarrow{AB}=\\underline{v}-\\underline{u}$ ומכנסים."
+        },
+        {
+          "text": "מחסרים $\\overrightarrow{SK}=\\frac12\\underline{w}$: $\\ \\overrightarrow{KD}=\\frac13\\underline{u}+\\frac23\\underline{v}-\\frac12\\underline{w}$",
+          "why": "סוף פחות התחלה, אחרי ש־$\\overrightarrow{SD}$ כבר מפושט."
+        }
+      ],
+      "help": {
+        "nudge": "מהי השורה היחידה שמשתמשת רק בנתון, בלי שום חישוב קודם?",
+        "explain": "יחס, הדרך מ־$S$ אל $D$, פישוט, ואז הפרש."
+      },
+      "done": "כל חץ בין שתי נקודות פנימיות עובד כך: כותבים את שתיהן מאותה נקודת מוצא, ומחסרים."
+    },
+    {
+      "slot": 7,
+      "kind": "find",
+      "title": "מהמקדמים אל היחס",
+      "text": "נתון $\\overrightarrow{OP}=\\frac27\\overrightarrow{OA}+\\frac57\\overrightarrow{OB}$. תלמיד חיפש את $AP:PB$:",
+      "lines": [
+        {
+          "text": "$\\frac27+\\frac57=1$, ולכן $P$ על הישר $AB$",
+          "say": "נכון: סכום מקדמים $1$ מבטיח ש־$P$ על הישר."
+        },
+        {
+          "text": "ליד $\\overrightarrow{OA}$ כתוב $\\frac27$, ולכן $AP=\\frac27AB$",
+          "wrong": true,
+          "say": "המקדם הגדול הוא של $\\overrightarrow{OB}$, ולכן $P$ קרובה ל־$B$ ו־$AP$ הוא דווקא הקטע הארוך."
+        },
+        {
+          "text": "$PB=AB-AP=\\frac57AB$",
+          "say": "השורה נובעת נכון מהשורה שמעליה."
+        },
+        {
+          "text": "$AP:PB=2:5$",
+          "say": "גם כאן החישוב עקבי. הטעות נכנסה קודם."
+        }
+      ],
+      "help": {
+        "nudge": "בלי חישוב: לאיזה קצה $P$ קרובה? האם התשובה הסופית מתאימה לזה?",
+        "explain": "$\\overrightarrow{OP}=\\overrightarrow{OA}+\\frac57\\overrightarrow{AB}$, ולכן $AP=\\frac57AB$ ו־$AP:PB=5:2$."
+      },
+      "done": "$AP:PB=5:2$. בדיקה מהירה: מקדם גדול פירושו קרוב."
+    },
+    {
+      "slot": 8,
+      "kind": "recap",
+      "title": "עכשיו אתם מסבירים",
+      "text": "כתבו לעצמכם הוראה קצרה: איך כותבים את $\\overrightarrow{OP}$ כשנתון $AP:PB=m:n$, ואיך בודקים שלא התבלבלתם בין המקדמים?",
+      "points": [
+        "הקטע כולו הוא $m+n$ חלקים",
+        "$\\overrightarrow{OP}=\\overrightarrow{OA}+\\frac{m}{m+n}\\overrightarrow{AB}$",
+        "הקצה הקרוב מקבל את המקדם הגדול, והסכום הוא $1$"
+      ],
+      "model": "ב־$AB$ יש $m+n$ חלקים, ו־$AP$ הוא $m$ מהם. לכן $\\overrightarrow{OP}=\\overrightarrow{OA}+\\frac{m}{m+n}\\overrightarrow{AB}$, וזה שווה ל־$\\frac{n}{m+n}\\overrightarrow{OA}+\\frac{m}{m+n}\\overrightarrow{OB}$. בודקים שסכום המקדמים $1$ ושהקצה הקרוב ל־$P$ קיבל את המקדם הגדול."
+    }
+  ],
+  "takeaways": [
+    "$AP:PB=m:n$ פירושו $AP=\\frac{m}{m+n}AB$.",
+    "$\\overrightarrow{OP}=\\frac{n}{m+n}\\overrightarrow{OA}+\\frac{m}{m+n}\\overrightarrow{OB}$: הקצה הקרוב מקבל את המקדם הגדול."
+  ]
+}

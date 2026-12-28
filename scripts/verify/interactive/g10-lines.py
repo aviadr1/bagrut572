@@ -1,4 +1,4 @@
-"""Independent check of the numbers in src/data/interactive/g10-lines/**. Recomputes from the givens, not from the lesson files.
+"""Independent check of the numbers in src/data/guides/g10-lines/**. Recomputes from the givens, not from the lesson files.
 Run: uv run --with sympy python scripts/verify/interactive/g10-lines.py"""
 from sympy import Rational as R, sqrt, symbols, solve, simplify, tan, atan, pi, deg, expand, N
 x, y, k, m, a = symbols('x y k m a', real=True)

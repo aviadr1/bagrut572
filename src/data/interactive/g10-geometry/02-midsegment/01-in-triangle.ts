@@ -1,30 +1,16 @@
-import { dist, guided, help, hint, live, mid, n1, no, number, pic, slider, yes, type XY } from '../kit.ts';
-const r = String.raw, B: XY = [0, 0], A0: XY = [3, 5], C0: XY = [10, 0];
-const M0 = mid(A0, B), N0 = mid(A0, C0);
+import { type GuideBehaviors, type GuideRecord, widgetSettings } from '../../decode.ts';
+import { dist, live, mid, n1, type XY } from '../kit.ts';
+const r = String.raw, B: XY = [0, 0];
 
-export default guided({
-  goal: 'להשתמש בקטע אמצעים במשולש: מקביל לצלע השלישית וחצי ממנה', minutes: 6,
-  steps: [
-    { kind: 'manipulate', title: 'מה משנה את האורך?', text: r`$M$ ו־$N$ הם אמצעי $AB$ ו־$AC$. הביאו את $MN$ לאורך $3.5$ בדיוק.`,
-      widget: live('משולש ABC וקטע MN שמחבר אמצעים. אפשר להזיז את A ואת C', [-1, 10], [-1.2, 6.6], [slider('a', r`מיקום $A$`, 1, 8, 1, 2), slider('c', r`מיקום $C$`, 5, 9, 0.5, 9)], ({ a, c }) => { const A: XY = [a!, 5.5], C: XY = [c!, 0]; return { A, B, C, M: mid(A, B), N: mid(A, C) }; }, { poly: ['ABC'], seg: ['MN'] },
-        { drag: [{ name: 'A', x: 'a', y: 5.5 }, { name: 'C', x: 'c', y: 0 }], read: ({ a, c }) => [r`$MN=${n1(dist(mid([a!, 5.5], B), mid([a!, 5.5], [c!, 0])), 2)}$`] }),
-      goal: ({ c }) => c === 7, solution: { a: 2, c: 7 },
-      near: [{ when: ({ a, c }) => a !== 2 && c === 9, say: r`הזזתם את $A$, ו־$MN$ לא השתנה. נסו את הנקודה השנייה.` }, { when: ({ c }) => c! < 7, say: r`עכשיו $MN$ קצר מדי. הרחיקו מעט את $C$.` }, { when: () => true, say: r`$MN$ עדיין ארוך מ־$3.5$. מה קורה לו כש־$C$ מתקרבת ל־$B$?` }],
-      help: help(r`הזיזו נקודה אחת בכל פעם. איזו מהן משנה את $MN$?`, r`$MN$ הוא חצי מ־$BC$. כדי לקבל $3.5$ צריך $BC=7$.`, r`$BC=9$ נתן $MN=4.5$. איזה $BC$ ייתן $3.5$?`, yes(r`$7$`, 'כן, פי שניים.'), no(r`$8$`, r`הפחתתם $1$ משני המספרים. בדקו את היחס ביניהם.`)),
-      done: r`$A$ יכולה לזוז לכל מקום, והאורך של $MN$ לא משתנה. רק $BC$ קובעת אותו.` },
-    { kind: 'choice', title: 'מנסחים', text: r`מה תמיד נכון לגבי $MN$?`,
-      options: [yes(r`$MN\parallel BC$ ו־$MN=\frac12BC$`, 'שתי תכונות יחד: כיוון ואורך.'), no(r`$MN\parallel BC$ ו־$MN=\frac12AB$`, r`$AB$ השתנתה כשהזזתם את $A$, ו־$MN$ לא.`), no(r`$MN\perp AB$ ו־$MN=\frac12BC$`, r`האורך נכון. הזווית ליד $M$ השתנתה כל הזמן, ובדרך כלל אינה ישרה.`)],
-      help: hint(r`איזו צלע לא נוגעת ב־$MN$?`, r`$MN$ מקביל לצלע השלישית $BC$ ושווה לחציה.`), done: r`הצלע שמופיעה במשפט היא תמיד זו ש־$MN$ לא נוגע בה.` },
-    { kind: 'order', title: 'למה זה נכון?', text: r`האריכו את $MN$ עד $P$ כך ש־$NP=MN$. סדרו את ההוכחה.`, figure: pic('משולש ABC, הקטע MN הוארך באורכו עד P, ומחוברים AP, PC ו־MC', { A: A0, B, C: C0, M: M0, N: N0, P: [2 * N0[0] - M0[0], 2.5] }, { poly: ['ABC'], seg: ['MN', 'NP2-', 'PC3-', 'AP5-', 'MC5-'], tick: ['MN NP'] }),
-      lines: [{ text: r`$AMCP$ מקבילית, אלכסוניה חוצים זה את זה ב־$N$`, why: 'מתחילים מהבנייה: היא נתנה אמצע משותף.' }, { text: r`$CP$ שווה ומקביל ל־$AM$, ולכן גם ל־$MB$`, why: r`צריך את המקבילית הראשונה כדי לדעת משהו על $CP$.` }, { text: r`$MBCP$ מקבילית, ולכן $MP$ שווה ומקביל ל־$BC$`, why: r`המקבילית השנייה נשענת על $CP$ ו־$MB$.` }, { text: r`$MN=\frac12MP=\frac12BC$`, why: 'חוצים רק בסוף.' }],
-      help: hint(r`איזו מקבילית מתקבלת ישר מהבנייה?`, 'מקבילית ראשונה מהאלכסונים, העברת השוויון, מקבילית שנייה, ואז חציה.'), done: r`הרעיון: קשה להוכיח דבר על חצי, ולכן הכפלנו את $MN$ והוכחנו על השלם.` },
-    { kind: 'input', title: 'מהקטן לגדול', text: r`$P$ ו־$Q$ הם אמצעי $KL$ ו־$KM$ ב־$\triangle KLM$. נתון $PQ=7.5$. חשבו את $LM$.`, before: 'LM=', answer: number(15),
-      wrong: [{ value: 3.75, say: r`חציתם שוב. $PQ$ הוא כבר הקטן.` }, { value: 7.5, say: r`$PQ$ ו־$LM$ מקבילים, אבל לא שווים.` }], help: help(r`מי גדול יותר, $PQ$ או $LM$?`, r`$LM=2\cdot PQ=15$.`, r`איזה קשר נכון?`, yes(r`$LM=2\cdot PQ$`, 'כן, הצלע כפולה.'), no(r`$PQ=2\cdot LM$`, 'אז הקטע הפנימי היה ארוך מהמשולש.')), done: 'כשנתון קטע האמצעים, מכפילים. כשנתונה הצלע, חוצים.' },
-    { kind: 'find', title: 'איפה זה השתבש?', text: r`ב־$\triangle ABC$: $AB=10$, $BC=14$, $AC=12$. $M$ אמצע $AB$ ו־$N$ אמצע $BC$. מצאו את השורה השגויה.`,
-      lines: [{ text: r`$MN$ קטע אמצעים`, say: 'תקין, הוא מחבר שני אמצעים.' }, { text: r`$MN\parallel AC$`, say: r`תקין: $M$ ו־$N$ על $AB$ ועל $BC$, והשלישית היא $AC$.` }, { text: r`$MN=\frac12BC=7$`, wrong: true, say: r`$N$ נמצאת **על** $BC$. צריך את הצלע ש־$MN$ מקביל לה: $\frac12AC=6$.` }],
-      help: hint('האורך והמקבילות מתייחסים לאותה צלע.', r`$MN=\frac12AC=6$.`), done: 'אם כתבתם קודם את המקבילות, היא כבר אומרת לכם איזו צלע לחצות.' },
-    { kind: 'recap', title: 'במילים שלכם', text: 'מה אפשר לומר על קטע שמחבר אמצעים של שתי צלעות?', points: ['הוא מקביל לצלע השלישית', 'הוא חצי מהצלע השלישית', 'הצלע השלישית היא זו שהוא לא נוגע בה'],
-      model: 'קטע אמצעים מקביל לצלע השלישית ושווה לחציה. כדי לא להתבלבל אני מחפש את הצלע שהקטע לא נוגע בה. הזזת הקודקוד שמולה לא משנה את אורכו.' },
-  ],
-  takeaways: [r`$MN\parallel BC$ ו־$MN=\frac12BC$`, 'הצלע השלישית: זו שהקטע לא נוגע בה.'],
-});
+export default function behaviors(guide: GuideRecord): GuideBehaviors {
+  const widget1 = live(widgetSettings(guide, 1), ({ a, c }) => { const A: XY = [a!, 5.5], C: XY = [c!, 0]; return { A, B, C, M: mid(A, B), N: mid(A, C) }; }, { poly: ['ABC'], seg: ['MN'] },
+    ({ a, c }) => [r`$MN=${n1(dist(mid([a!, 5.5], B), mid([a!, 5.5], [c!, 0])), 2)}$`]);
+  return {
+    draw: {
+      draw1: widget1.draw,
+    },
+    read: {
+      read1: widget1.read!,
+    },
+  };
+}

@@ -1,25 +1,18 @@
-import { apex, guided, help, hint, live, n1, no, number, pic, slider, yes, type Pts, type XY } from '../kit.ts';
-import { duo, LOW, sides } from '../../../topics/g10-geometry/pics-03.ts';
+import { type GuideBehaviors, type GuideRecord, widgetSettings } from '../../decode.ts';
+import { apex, live, n1, type Pts, type XY } from '../kit.ts';
+import { LOW } from '../../../topics/g10-geometry/pics-03.ts';
 const r = String.raw, O: XY = [0, 0], S: Pts = { A: O, B: [4, 0], C: apex(4, 2, 3) };
 const big = (a: number, b: number): Pts => { const F = apex(10, a, b); return { ...S, D: [5.5, 0], E: [15.5, 0], F: [5.5 + F[0], F[1]] }; };
 
-export default guided({
-  goal: 'להתאים קודקודים, לכתוב את יחס הדמיון ולחשב צלעות', minutes: 6,
-  steps: [
-    { kind: 'predict', title: 'אותה צורה?', text: r`משולש אחד: $3,4,5$. משולש שני: $5,6,7$. כל צלע גדלה ב־$2$. האם נשמרה הצורה?`, figure: pic('משולש שצלעותיו 3, 4 ו־5, ולידו משולש שצלעותיו 5, 6 ו־7', duo(sides(4, 3, 5), sides(6, 5, 7), 2.2), { poly: ['ABC', 'DEF3'], len: ['AB=4', 'AC=3', 'BC=5', 'DE3=6', 'DF3=5', 'EF3=7'], mute: 'ABCDEF' }),
-      options: [{ text: 'כן, כולן גדלו באותה מידה', say: r`באותו אורך, אבל לא פי אותו מספר. $3$ גדלה פי $1.67$, ו־$5$ רק פי $1.4$.` }, { text: 'לא, הצורה השתנתה', say: r`נכון. לראשון יש זווית ישרה ולשני אין.` }, { text: 'אי אפשר לדעת', say: r`אפשר: $3^2+4^2=5^2$, ולכן בראשון יש זווית ישרה. בשני $5^2+6^2\ne7^2$.` }],
-      reveal: r`הצורה נשמרת רק כשכל הצלעות **נכפלות** באותו מספר. $6,8,10$ למשל היה דומה ל־$3,4,5$.` },
-    { kind: 'manipulate', title: 'בנו משולש דומה', text: r`ב־$\triangle ABC$: $AB=4$, $AC=2$, $BC=3$. קבעו את $DF$ ואת $EF$ כך ש־$\triangle ABC\sim\triangle DEF$. נתון $DE=10$.`,
-      widget: live('משולש ABC ולידו משולש DEF שאפשר לשנות שתיים מצלעותיו', [-1, 17], [-1.4, 7.4], [slider('a', r`$DF$`, 4, 7, 0.5, 6.5), slider('b', r`$EF$`, 6.5, 9, 0.5, 9)], ({ a, b }) => big(a!, b!), { poly: ['ABC', 'DEF3'], name: LOW }, { read: ({ a, b }) => [r`$\frac{DE}{AB}=2.5,\quad\frac{DF}{AC}=${n1(a! / 2, 2)},\quad\frac{EF}{BC}=${n1(b! / 3, 2)}$`] }),
-      goal: ({ a, b }) => a === 5 && b === 7.5, solution: { a: 5, b: 7.5 }, near: [{ when: ({ a }) => a === 5, say: r`$DF$ במקום. עכשיו הביאו גם את $EF$ לאותו יחס.` }, { when: ({ b }) => b === 7.5, say: r`$EF$ במקום. עכשיו $DF$.` }, { when: () => true, say: r`הביטו בשלושת היחסים. לאיזה מספר הם צריכים להגיע?` }],
-      help: help(r`$DE$ גדולה פי $2.5$ מ־$AB$. מה זה אומר על השאר?`, r`$DF=2.5\cdot2=5$ ו־$EF=2.5\cdot3=7.5$.`, r`פי כמה צריכה לגדול $AC$?`, yes(r`פי $2.5$`, 'כן, כמו כולן.'), no(r`ב־$6$, כמו $AB$`, r`$AB$ באמת גדלה ב־$6$, אבל הצורה נשמרת לפי כפל.`)), done: r`שלושת היחסים שווים, והזוויות שוות גם הן. $k=2.5$.` },
-    { kind: 'match', title: 'רק מהאותיות', text: r`$\triangle PQR\sim\triangle TSV$. התאימו צלעות, בלי ציור.`, pairs: [{ left: r`$PQ$`, right: r`$TS$`, hint: r`אותיות ראשונה ושנייה.` }, { left: r`$QR$`, right: r`$SV$`, hint: r`אותיות שנייה ושלישית.` }, { left: r`$PR$`, right: r`$TV$`, hint: r`אותיות ראשונה ושלישית.` }],
-      help: hint(r`כתבו את שני השמות זה מתחת לזה: $PQR$ ומתחתיו $TSV$.`, r`$P\to T$, $Q\to S$, $R\to V$.`), done: 'סדר האותיות אומר איזה קודקוד מתאים לאיזה, ולכן מקפידים עליו כשכותבים דמיון.' },
-    { kind: 'input', title: 'מחשבים', text: r`$\triangle PQR\sim\triangle TSV$. נתון $PQ=6$, $TS=8$ ו־$TV=20$. חשבו את $PR$.`, before: 'PR=', answer: number(15),
-      wrong: [{ value: 18, say: r`החסרתם $2$. היחס הוא $\frac86$, ולא הפרש.` }, { value: 26.6667, say: r`כפלתם ב־$\frac86$, אבל $\triangle PQR$ הוא **הקטן**. $PR$ צריכה להיות קטנה מ־$20$.` }], help: help(r`$TV$ מתאימה ל־$PR$. באיזה כיוון הולכים, לקטן או לגדול?`, r`$\frac{PR}{TV}=\frac68$, ולכן $PR=\frac34\cdot20=15$.`, r`איזה שוויון נכון?`, yes(r`$\frac{PR}{TV}=\frac{PQ}{TS}$`, r`כן, $\triangle PQR$ במונה בשני הצדדים.`), no(r`$\frac{PR}{TV}=\frac{TS}{PQ}$`, 'בצד אחד הקטן במונה ובצד השני הגדול.')), done: 'לפני שכופלים, החליטו אם התשובה צריכה לגדול או לקטון.' },
-    { kind: 'find', title: 'איפה הטעות?', text: r`$\triangle ABC\sim\triangle DEF$, $AB=10$, $BC=14$, $DE=15$. מצאו את השורה השגויה.`, lines: [{ text: r`$DE$ מתאימה ל־$AB$`, say: 'תקין: אותיות ראשונה ושנייה.' }, { text: r`$k=\frac{15}{10}=1.5$`, say: r`תקין: פי כמה גדולה $DE$.` }, { text: r`$DF$ מתאימה ל־$BC$`, wrong: true, say: r`$BC$ היא אותיות שנייה ושלישית, ולכן מתאימה לה $EF$.` }, { text: r`הצלע שמתאימה ל־$BC$ היא $1.5\cdot14=21$`, say: 'החישוב תקין. רק השם של הצלע היה שגוי.' }],
-      help: hint('בדקו כל שם של צלע לפי מקום האותיות.', r`$BC\to EF$, ולכן $EF=21$.`), done: r`המספר $21$ נכון, אבל הוא שייך ל־$EF$. אילו היה סעיף נוסף שמשתמש ב־$DF$, התשובה בו הייתה יוצאת שגויה.` },
-    { kind: 'recap', title: 'במילים שלכם', text: 'איך מחשבים צלע חסרה במשולשים דומים?', points: ['מתאימים צלעות לפי סדר האותיות', 'מוצאים זוג מתאים ששני אורכיו ידועים', 'כופלים או מחלקים ביחס, ולא מוסיפים'], model: 'אני כותב את שני השמות זה מתחת לזה ומוצא זוג צלעות מתאימות ששתיהן ידועות. החילוק ביניהן הוא יחס הדמיון. אם אני עובר לגדול אני כופל בו, ואם לקטן אני מחלק.' },
-  ],
-  takeaways: ['במשולשים דומים כל הצלעות נכפלות באותו מספר.', 'צלעות מתאימות קוראים מסדר האותיות.'],
-});
+export default function behaviors(guide: GuideRecord): GuideBehaviors {
+  const widget2 = live(widgetSettings(guide, 2), ({ a, b }) => big(a!, b!), { poly: ['ABC', 'DEF3'], name: LOW },
+    ({ a, b }) => [r`$\frac{DE}{AB}=2.5,\quad\frac{DF}{AC}=${n1(a! / 2, 2)},\quad\frac{EF}{BC}=${n1(b! / 3, 2)}$`]);
+  return {
+    draw: {
+      draw1: widget2.draw,
+    },
+    read: {
+      read1: widget2.read!,
+    },
+  };
+}

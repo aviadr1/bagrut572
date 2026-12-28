@@ -1,4 +1,4 @@
-"""Independent check of the numbers in src/data/interactive/analytic/**. Recomputes from the givens, not from the lesson files."""
+"""Independent check of the numbers in src/data/guides/analytic/**. Recomputes from the givens, not from the lesson files."""
 from sympy import Rational as R, symbols, solve, simplify, sqrt, Point, Line, Circle, Abs, expand, diff, Eq, S, solveset, Interval
 x, y, m, n, a, b, c, p, t, k = symbols('x y m n a b c p t k', real=True)
 def eq(got, want, what):

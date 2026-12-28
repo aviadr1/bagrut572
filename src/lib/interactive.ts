@@ -1,7 +1,23 @@
-/** Finds guided lessons by unit id. Each one is its own chunk; nothing is loaded before the student starts. */
+/** Load only this unit's authored record and, where needed, its reviewed math/graphics callbacks. */
 import type { Guided } from '../data/interactive/types';
-const FILES = import.meta.glob<{ default: Guided }>('../data/interactive/*/*/*.ts');
-const path = (unitId: string) => `../data/interactive/${unitId}.ts`;
-export const GUIDED_IDS = Object.keys(FILES).map((p) => p.slice('../data/interactive/'.length, -'.ts'.length)).sort();
-export const hasGuided = (unitId: string): boolean => path(unitId) in FILES;
-export const loadGuided = async (unitId: string): Promise<Guided | null> => (await FILES[path(unitId)]?.())?.default ?? null;
+import type { GuideRecord } from '../data/interactive/schema';
+import type { GuideAdapter } from '../data/interactive/decode';
+
+const records = import.meta.glob<GuideRecord>('../data/guides/*/*/*.json', { import: 'default' });
+const adapters = import.meta.glob<GuideAdapter>('../data/interactive/*/*/*.ts', { import: 'default' });
+const path = (id: string) => '../data/guides/' + id + '.json';
+export const GUIDED_IDS = Object.keys(records).map(p => p.slice('../data/guides/'.length, -'.json'.length)).sort();
+export const hasGuided = (id: string): boolean => path(id) in records;
+
+export async function loadGuided(id: string): Promise<Guided | null> {
+  if (!hasGuided(id)) return null;
+  // The publisher validates all data before generating static pages. No validation library on the student's device.
+  const [raw, behavior, { decodeGuide }, validator] = await Promise.all([
+    records[path(id)](),
+    adapters['../data/interactive/' + id + '.ts']?.(),
+    import('../data/interactive/decode'),
+    import.meta.env.SSR ? import('../data/interactive/schema') : undefined,
+  ]);
+  if (raw.unit !== id) throw new Error('Guide unit does not match filename: ' + id);
+  return decodeGuide(validator ? validator.guideSchema.parse(raw) : raw, behavior);
+}

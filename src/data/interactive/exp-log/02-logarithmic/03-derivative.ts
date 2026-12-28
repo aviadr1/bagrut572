@@ -1,114 +1,16 @@
-import { guided } from '../../types';
-import { dot, fn, line, pic } from '../marks';
+import { type GuideBehaviors } from '../../decode.ts';
+import { dot, fn, line } from '../marks';
 const r = String.raw;
 
-export default guided({
-  goal: 'לגזור לוגריתם של כל ביטוי, ולפשט לפני שגוזרים',
-  minutes: 7,
-  steps: [
-    {
-      kind: 'manipulate', title: 'שיפוע לפי הזמנה',
-      text: r`זה הגרף של $\ln x$. מצאו את הנקודה שבה שיפוע המשיק הוא בדיוק $0.25$.`,
-      widget: {
-        label: 'הגרף של לן x עם משיק בנקודה שאפשר להזיז', x: [-0.6, 6], y: [-2, 2.8], aspect: 0.65,
-        params: [{ id: 'x', label: '$x$', min: 0.5, max: 5, step: 0.5, init: 1 }],
-        draw: ({ x }) => [fn((u) => (u > 0 ? Math.log(u) : NaN)), line(1 / x, x, Math.log(x)), dot(x, Math.log(x))],
-        read: ({ x }) => [r`השיפוע ב־$x=${x}$: $${(1 / x).toFixed(2)}$`],
-      },
-      goal: ({ x }) => x === 4, solution: { x: 4 },
-      near: [
-        { when: ({ x }) => x < 4, say: r`כאן המשיק עדיין תלול מדי. הגרף משתטח ככל שמתקדמים ימינה.` },
-        { when: ({ x }) => x > 4, say: r`עברתם, המשיק כבר מתון יותר מ־$0.25$.` },
-      ],
-      help: {
-        nudge: r`רשמו לעצמכם: ב־$x=1$ השיפוע $1$, ב־$x=2$ השיפוע $0.5$. מה הקשר?`,
-        sub: { ask: r`ב־$x=2$ השיפוע הוא $0.5$. לאיזה כיוון צריך לזוז כדי לקבל $0.25$?`, options: [{ text: 'ימינה', ok: true, say: r`כן, השיפוע קטן כש־$x$ גדל.` }, { text: 'שמאלה', say: r`ליד ציר $y$ הגרף דווקא תלול.` }] },
-        explain: r`ב־$x=4$ השיפוע הוא $\frac14=0.25$.`,
-      },
-      done: r`אם שמתם לב, השיפוע היה תמיד ההופכי של $x$.`,
-    },
-    {
-      kind: 'blanks', title: 'רושמים את הכלל',
-      text: r`לפי מה שראיתם: ב־$x=1,2,4$ השיפועים הם $1$, $\frac12$, $\frac14$.`,
-      lines: [r`$(\ln x)'=[[1]]$`, r`השיפוע ב־$x=10$: $[[2]]$`, r`$(5\ln x)'=[[3]]$`],
-      blanks: [
-        { answer: r`\frac1x`, others: [{ tex: r`-\frac1{x^2}`, say: r`זו הנגזרת של $\frac1x$. הגרף של $\ln x$ עולה, ולכן השיפוע חיובי.` }, { tex: 'e^x', say: r`זו הנגזרת של $e^x$. ב־$x=4$ היא $54.6$, ולא $\frac14$.` }] },
-        { answer: r`\frac1{10}`, others: [{ tex: r`\ln10`, say: r`זה הגובה של הגרף ב־$x=10$. השיפוע הוא $\frac1x$.` }, { tex: '10', say: r`הגרף משתטח ימינה. השיפוע שם קטן מאוד.` }] },
-        { answer: r`\frac5x`, others: [{ tex: r`\frac1{5x}`, say: r`$5$ הוא כופל מבחוץ, והוא כופל גם את הנגזרת.` }, { tex: r`\frac1x`, say: r`הגרף נמתח פי $5$ לגובה, ולכן גם השיפוע.` }] },
-      ],
-      help: { nudge: r`$1\to1$, $\;2\to\frac12$, $\;4\to\frac14$.`, explain: r`$(\ln x)'=\frac1x$. מקדם מבחוץ נשאר כופל.` },
-      done: r`$(\ln x)'=\dfrac1x$, עבור $x>0$.`,
-    },
-    {
-      kind: 'predict', title: r`$\ln x$ מול $\ln(6x)$`,
-      text: r`שני הגרפים לפניכם. ב־$x=2$ השיפוע של $\ln x$ הוא $\frac12$. מה השיפוע של $\ln(6x)$ שם?`,
-      figure: pic('הגרף של לן x והגרף של לן 6x, שנראה כמו אותו גרף מוזז למעלה', [-0.6, 5], [-2, 4.2], [fn((x) => (x > 0 ? Math.log(x) : NaN)), fn((x) => (x > 0 ? Math.log(6 * x) : NaN), 'b'), dot(2, Math.log(2), undefined, 'a'), dot(2, Math.log(12))]),
-      options: [
-        { text: r`$\frac1{12}$`, say: r`זה $\frac1{6x}$. הסתכלו בציור: האם העליון מתון פי $6$ מהתחתון?` },
-        { text: r`$\frac12$`, say: 'כן, הגרפים נראים מקבילים.' },
-        { text: r`$3$`, say: r`כפלתם ב־$6$. בציור העליון לא תלול יותר.` },
-      ],
-      reveal: r`$\ln(6x)=\ln6+\ln x$: אותו גרף, מוזז למעלה, ולכן אותו שיפוע. לפי כלל השרשרת: $\dfrac6{6x}=\dfrac1x$. הנגזרת הפנימית עולה למונה: $(\ln u)'=\dfrac{u'}u$.`,
-    },
-    {
-      kind: 'input', title: 'הנגזרת הפנימית במונה',
-      text: r`$f(x)=\ln(x^2+3x)$. חשבו את $f'(1)$.`,
-      before: "f'(1)=", answer: { kind: 'number', value: 1.25, display: '5/4' },
-      wrong: [
-        { value: 0.25, say: r`כתבתם $\dfrac1{x^2+3x}$. במונה חסרה הנגזרת של מה שבפנים.` },
-        { value: 5, say: r`זה המונה, $2x+3$. חסר המכנה.` },
-        { value: 0.8, say: r`התחלפו המונה והמכנה. הפנימית עצמה היא במכנה.` },
-        { value: Math.log(4), say: r`זה $f(1)$, הגובה. ביקשו נגזרת.` },
-      ],
-      help: {
-        nudge: r`כתבו בצד $u=x^2+3x$ ו־$u'$.`,
-        sub: { ask: r`מהי $u'$?`, options: [{ text: r`$2x+3$`, ok: true, say: r`היא הולכת למונה, ו־$u$ למכנה.` }, { text: r`$2x$`, say: r`גם ל־$3x$ יש נגזרת.` }] },
-        explain: r`$f'(x)=\dfrac{2x+3}{x^2+3x}$, ולכן $f'(1)=\dfrac54$.`,
-      },
-      done: r`$(\ln u)'=\dfrac{u'}u$: נגזרת הפנימית חלקי הפנימית.`,
-    },
-    {
-      kind: 'match', title: 'ארבעה סוגים',
-      text: 'התאימו נגזרת לכל פונקציה. שימו לב איפה נמצאת החזקה.',
-      pairs: [
-        { left: r`$\ln(x^3)$`, right: r`$\dfrac3x$`, hint: r`הוציאו קודם את החזקה: $3\ln x$ עבור $x>0$.` },
-        { left: r`$\ln(x^2+4)$`, right: r`$\dfrac{2x}{x^2+4}$`, hint: r`אין כאן מה לפרק. נגזרת הפנימית חלקי הפנימית.` },
-        { left: r`$\ln^2x$`, right: r`$\dfrac{2\ln x}x$`, hint: r`הלוגריתם עצמו בריבוע: כלל השרשרת על $u^2$ עם $u=\ln x$.` },
-        { left: r`$\log_2x$`, right: r`$\dfrac1{x\ln2}$`, hint: r`$\log_2x=\dfrac{\ln x}{\ln2}$, ו־$\ln2$ הוא מספר.` },
-      ],
-      help: { nudge: r`שאלו: החזקה על $x$, או על כל הלוגריתם?`, explain: r`$\ln(x^3)=3\ln x$ נותן $\frac3x$. $\ln^2x$ נותן $2\ln x\cdot\frac1x$. בבסיס $2$ מחלקים ב־$\ln2$.` },
-      done: r`$\ln(x^2+4)$ לא מתפרק. לסכום בתוך לוגריתם אין חוק.`,
-    },
-    {
-      kind: 'blanks', title: 'קודם מפרקים',
-      text: r`$g(x)=\ln\dfrac{(x-2)^3}x$, $\;x>2$. במקום כלל המנה, השתמשו בחוקי הלוגריתמים.`,
-      lines: [r`$g(x)=[[1]]-[[2]]$`, r`$g'(x)=[[3]]-\dfrac1x$`],
-      blanks: [
-        { answer: r`3\ln(x-2)`, others: [{ tex: r`3\ln x-3\ln2`, say: r`$\ln(x-2)$ אינו $\ln x-\ln2$. אין חוק להפרש בתוך לוגריתם.` }, { tex: r`\ln^3(x-2)`, say: r`החזקה נמצאת על $x-2$, בתוך הלוגריתם, ולכן היא יורדת ככופל.` }] },
-        { answer: r`\ln x`, others: [{ tex: 'x', say: r`המכנה היה בתוך הלוגריתם, ולכן גם הוא מקבל $\ln$.` }] },
-        { answer: r`\dfrac3{x-2}`, others: [{ tex: r`\dfrac1{x-2}`, say: r`המקדם $3$ ממשיך לכפול.` }, { tex: r`\dfrac3{(x-2)^3}`, say: r`אחרי שהחזקה ירדה, בתוך הלוגריתם נשאר $x-2$ בלבד.` }] },
-      ],
-      help: { nudge: r`מנה הופכת להפרש, וחזקה יורדת ככופל.`, explain: r`$g(x)=3\ln(x-2)-\ln x$, ולכן $g'(x)=\dfrac3{x-2}-\dfrac1x$.` },
-      done: r`שתי נגזרות של שורה אחת, במקום מנה של מכפלות.`,
-    },
-    {
-      kind: 'find', title: 'מכפלה עם לוגריתם',
-      text: r`תלמיד חיפש קיצון של $f(x)=x^4\ln x$, $\;x>0$.`,
-      lines: [
-        { text: r`$(x^4)'=4x^3$, $\;(\ln x)'=\dfrac1x$`, say: 'השורה תקינה: שתי הנגזרות נכונות.' },
-        { text: r`$f'(x)=4x^3\cdot\dfrac1x=4x^2$`, wrong: true, say: r`הוא כפל נגזרת בנגזרת. בכלל המכפלה יש **שני** מחוברים.` },
-        { text: r`$4x^2\neq0$ בתחום`, say: r`מסקנה נכונה מהשורה שלפניה. הבעיה התחילה קודם.` },
-        { text: 'אין נקודות קיצון', say: r`גם זה נובע ממה שכתוב למעלה. הבעיה התחילה קודם.` },
-      ],
-      help: { nudge: r`מהו הכלל לנגזרת של $u\cdot v$?`, explain: r`$f'(x)=4x^3\ln x+x^4\cdot\dfrac1x=4x^3\ln x+x^3$.` },
-      done: r`$f'(x)=x^3(4\ln x+1)$ מתאפסת ב־$\ln x=-\frac14$, כלומר $x=e^{-1/4}\approx0.78$. יש קיצון.`,
-    },
-    {
-      kind: 'recap', title: 'עכשיו אתם מסבירים',
-      text: r`איך גוזרים $\ln$ של ביטוי, ומתי כדאי לעשות משהו לפני הגזירה?`,
-      points: [r`$\dfrac{u'}u$: נגזרת הפנימית חלקי הפנימית`, 'אם בפנים יש מכפלה, מנה או חזקה, מפרקים קודם', 'סכום בתוך לוגריתם לא מפרקים'],
-      model: r`כותבים שבר: במונה הנגזרת של מה שבפנים, ובמכנה מה שבפנים. אם בפנים יש מכפלה, מנה או חזקה, מפרקים קודם לפי חוקי הלוגריתמים, ואז הגזירה קצרה. סכום בפנים נשאר כמו שהוא.`,
-    },
-  ],
-  takeaways: [r`$(\ln u)'=\dfrac{u'}u$`, r`מכפלה, מנה או חזקה בתוך $\ln$: מפרקים לפני שגוזרים.`],
-});
+export default {
+  draw: {
+    draw1: ({ x }) => [fn((u) => (u > 0 ? Math.log(u) : NaN)), line(1 / x, x, Math.log(x)), dot(x, Math.log(x))],
+  },
+  read: {
+    read1: ({ x }) => [r`השיפוע ב־$x=${x}$: $${(1 / x).toFixed(2)}$`],
+  },
+  curve: {
+    curve1: (x) => (x > 0 ? Math.log(x) : NaN),
+    curve2: (x) => (x > 0 ? Math.log(6 * x) : NaN),
+  },
+} satisfies GuideBehaviors;

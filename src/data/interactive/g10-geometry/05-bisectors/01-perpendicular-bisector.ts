@@ -1,18 +1,20 @@
-import { dist, guided, help, hint, live, mid, n1, no, number, pic, slider, yes, type XY } from '../kit.ts';
-import { fold } from '../../../topics/g10-geometry/pics-05.ts';
-const r = String.raw, A: XY = [2, 1], B: XY = [8, 5], M = mid(A, B), gap = (x: number, y: number) => dist([x, y], A) - dist([x, y], B);
+import { type GuideBehaviors, type GuideRecord, widgetSettings } from '../../decode.ts';
+import { dist, live, n1, type XY } from '../kit.ts';
+const r = String.raw, A: XY = [2, 1], B: XY = [8, 5], gap = (x: number, y: number) => dist([x, y], A) - dist([x, y], B);
 
-export default guided({
-  goal: 'לזהות אנך אמצעי לפי מרחקים שווים, ולקבל ממנו מרחקים שווים', minutes: 7,
-  steps: [
-    { kind: 'manipulate', title: 'אותו מרחק משתי עיירות', text: r`$A$ ו־$B$ הן עיירות. הביאו את $P$ למקום שרחוק באותה מידה משתיהן, אבל **לא** באמצע הדרך ביניהן.`, widget: live('עיירות A ו־B והנקודה P שזזה במישור', [-0.6, 10.6], [-0.9, 7.9], [slider('x', r`$x$`, 0, 10, 1, 1), slider('y', r`$y$`, 0, 7, 1, 5)], ({ x, y }) => ({ A, B, P: [x!, y!] }), { seg: ['AB1', 'AP2', 'BP3'] }, { drag: [{ name: 'P', x: 'x', y: 'y' }], grid: true, read: ({ x, y }) => [r`$PA\approx${n1(dist([x!, y!], A), 2)},\quad PB\approx${n1(dist([x!, y!], B), 2)}$`] }),
-      goal: ({ x, y }) => Math.abs(gap(x!, y!)) < 1e-9 && !(x === 5 && y === 3), solution: { x: 3, y: 6 }, near: [{ when: ({ x, y }) => x === 5 && y === 3, say: 'זה האמצע. הוא נכון, אבל חפשו מקום נוסף.' }, { when: ({ x, y }) => gap(x!, y!) < 0, say: r`$P$ קרובה יותר ל־$A$.` }, { when: () => true, say: r`$P$ קרובה יותר ל־$B$.` }],
-      help: help(r`התחילו מהאמצע $(5,3)$ וצאו ממנו בכיוון מאונך ל־$AB$.`, r`שיפוע $AB$ הוא $\frac23$, ולכן יוצאים בשיפוע $-\frac32$: מ־$(5,3)$ אל $(3,6)$ או אל $(7,0)$.`, r`לאיזה כיוון כדאי לצאת מהאמצע?`, yes(r`במאונך ל־$AB$`, 'כן, כך לא מתקרבים לאף אחת מהן יותר מלשנייה.'), no(r`לאורך $AB$`, 'כך מתקרבים לאחת ומתרחקים מהשנייה.')), done: r`יצאתם מהאמצע במאונך, והמרחקים נשארו שווים.` },
-    { kind: 'choice', title: 'כל המקומות האלה', text: r`מצאנו את $(3,6)$, את $(5,3)$ ואת $(7,0)$. מה משותף לשלוש הנקודות?`, options: [yes(r`הן על ישר אחד, שמאונך ל־$AB$ ועובר באמצעו`, r`השיפוע ביניהן הוא תמיד $-\frac32$.`), no(r`הן על ישר אחד, שמקביל ל־$AB$`, r`שיפוע $AB$ חיובי, וכאן $y$ יורד כש־$x$ גדל.`), no('הן לא על ישר אחד', r`בדקו: מנקודה לנקודה $x$ גדל ב־$2$ ו־$y$ קטן ב־$3$.`)], help: hint('חשבו את השיפוע בין כל שתי נקודות.', r`$\frac{3-6}{5-3}=-\frac32$ וגם $\frac{0-3}{7-5}=-\frac32$.`), done: r`הישר הזה הוא **האנך האמצעי** של $AB$.` },
-    { kind: 'order', title: 'למה המרחקים שווים?', text: r`$P$ על האנך האמצעי של $AB$, ו־$M$ האמצע. סדרו את ההוכחה.`, figure: pic('קטע AB, האמצע M ונקודה P מעליו', { A: [0, 0], B: [9, 0], M: [4.5, 0], P: [4.5, 4.2] }, { seg: ['AB1', 'PM4', 'PA2', 'PB2'], right: ['PMB'], tick: ['AM MB'] }), lines: [{ text: r`$AM=MB$ ו־$\sphericalangle PMA=\sphericalangle PMB=90^\circ$`, why: 'זה מה שהשם ״אנך אמצעי״ נותן, ולכן מתחילים בו.' }, { text: r`$\triangle PMA\cong\triangle PMB$ לפי צ.ז.צ`, why: r`$PM$ משותפת, ויחד עם השורה הראשונה יש צלע, זווית וצלע.` }, { text: r`$PA=PB$`, why: 'צלעות מתאימות, רק אחרי שהחפיפה הוכחה.' }], help: hint('מה נתון, מה זה מאפשר, ומה מקבלים?', 'נתוני האנך האמצעי, חפיפה, צלעות מתאימות.'), done: 'שתי המילים בשם הן שני הנתונים: ״אנך״ נתן זווית, ״אמצעי״ נתן צלע.' },
-    { kind: 'find', title: 'איפה הטעות?', text: r`הישר $\ell$ מאונך לקטע $AB$ ופוגש אותו ב־$K$. $AK=2$, $KB=5$, ו־$P$ על $\ell$. מצאו את השורה השגויה.`, figure: pic('קטע AB ואנך לו בנקודה K שקרובה ל־A', { A: [0, 0], B: [7, 0], K: [2, 0], P: [2, 4] }, { seg: ['AB1', 'PK4', 'PA2', 'PB3'], right: ['PKB'] }), lines: [{ text: r`$PA^2=PK^2+4$`, say: r`תקין. פיתגורס ב־$\triangle PKA$.` }, { text: r`$PB^2=PK^2+25$`, say: r`תקין. פיתגורס ב־$\triangle PKB$.` }, { text: r`$PA=PB$, כי $\ell$ מאונך ל־$AB$`, wrong: true, say: r`$K$ אינה אמצע $AB$. זה אנך, אבל לא אנך אמצעי.` }, { text: r`$P$ קרובה יותר ל־$A$`, say: r`תקין: $K$ קרובה ל־$A$, ולכן $PA\lt PB$.` }], help: hint(r`השוו את $AK$ ל־$KB$.`, r`$2\ne5$, ולכן הישר לא עובר באמצע.`), done: 'כדי לקבל מרחקים שווים צריך גם אנך וגם אמצע.' },
-    { kind: 'input', title: 'היקף בלי לדעת היכן הנקודה', text: r`האנך האמצעי של $AC$ חותך את $BC$ ב־$D$. נתון $AB=11$ ו־$BC=16$. מה היקף $\triangle ABD$?`, figure: pic('משולש ABC. האנך האמצעי של AC חותך את BC ב־D', fold(16, 11, 12), { poly: ['ABC'], seg: ['DE4', 'AD2'], right: ['DEC'], tick: ['AE EC'] }), before: 'P=', answer: number(27), wrong: [{ value: 43, say: r`הוספתם את $BC$ פעמיים. $AD$ שווה ל־$DC$ בלבד.` }, { value: 16, say: r`זה $BD+DA$. חסרה הצלע $AB$.` }], help: help(r`איזה קטע שווה ל־$DA$?`, r`$DA=DC$, ולכן $BD+DA=BC=16$, וההיקף $11+16$.`, r`$D$ על האנך האמצעי של $AC$. מה נובע?`, yes(r`$DA=DC$`, r`כן, $A$ ו־$C$ הם קצות הקטע.`), no(r`$DB=DC$`, r`זה היה נכון אילו האנך היה של $BC$.`)), done: r`$BD$ ו־$DC$ לא ידועים בנפרד, והסכום שלהם הספיק.` },
-    { kind: 'recap', title: 'במילים שלכם', text: 'מה נותן אנך אמצעי, ואיך יודעים שנקודה נמצאת עליו?', points: ['נקודה עליו רחוקה באותה מידה מהקצוות', 'מרחקים שווים אומרים שהנקודה עליו', 'צריך גם אנך וגם אמצע'], model: 'כל נקודה על האנך האמצעי רחוקה באותה מידה משני קצות הקטע. גם להפך: אם המרחקים שווים, הנקודה על האנך האמצעי. אנך שלא עובר באמצע לא נותן שוויון כזה.' },
-  ],
-  takeaways: ['על האנך האמצעי: מרחקים שווים מהקצוות.', 'מרחקים שווים מהקצוות: על האנך האמצעי.', 'שתי נקודות כאלה קובעות אותו.'],
-});
+export default function behaviors(guide: GuideRecord): GuideBehaviors {
+  const widget1 = live(widgetSettings(guide, 1), ({ x, y }) => ({ A, B, P: [x!, y!] }), { seg: ['AB1', 'AP2', 'BP3'] },
+    ({ x, y }) => [r`$PA\approx${n1(dist([x!, y!], A), 2)},\quad PB\approx${n1(dist([x!, y!], B), 2)}$`]);
+  return {
+    draw: {
+      draw1: widget1.draw,
+    },
+    read: {
+      read1: widget1.read!,
+    },
+    predicate: {
+      predicate1: ({ x, y }) => Math.abs(gap(x!, y!)) < 1e-9 && !(x === 5 && y === 3),
+      predicate2: ({ x, y }) => gap(x!, y!) < 0,
+    },
+  };
+}

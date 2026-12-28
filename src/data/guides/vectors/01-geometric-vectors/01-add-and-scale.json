@@ -1,0 +1,693 @@
+{
+  "unit": "vectors/01-geometric-vectors/01-add-and-scale",
+  "version": 1,
+  "goal": "לחבר, לחסר ולהפוך חצים לפי האותיות שלהם, בלי לצייר",
+  "minutes": 6,
+  "steps": [
+    {
+      "slot": 1,
+      "kind": "predict",
+      "title": "שתי דרכים מ־A ל־C",
+      "text": "נועה הלכה $\\overrightarrow{AB}$ ואחר כך $\\overrightarrow{BC}$. יואב הלך ישר, $\\overrightarrow{AC}$. מה אפשר לומר על התוצאה של שתי ההליכות?",
+      "figure": {
+        "label": "חץ מ־A ל־B, חץ מ־B ל־C, וחץ מקווקו ישיר מ־A ל־C",
+        "x": [
+          -3.2,
+          3.2
+        ],
+        "aspect": 0.5,
+        "axes": "hide",
+        "grid": "hide",
+        "draw": [
+          {
+            "m": "arrow",
+            "a": [
+              -2.4,
+              -0.9
+            ],
+            "b": [
+              0.2,
+              1.3
+            ],
+            "color": "a",
+            "width": 3
+          },
+          {
+            "m": "arrow",
+            "a": [
+              0.2,
+              1.3
+            ],
+            "b": [
+              2.5,
+              -0.5
+            ],
+            "color": "c",
+            "width": 3
+          },
+          {
+            "m": "arrow",
+            "a": [
+              -2.4,
+              -0.9
+            ],
+            "b": [
+              2.5,
+              -0.5
+            ],
+            "color": "b",
+            "width": 3,
+            "dash": true
+          },
+          {
+            "m": "text",
+            "at": [
+              -2.7,
+              -1.1
+            ],
+            "text": "A"
+          },
+          {
+            "m": "text",
+            "at": [
+              0.2,
+              1.5
+            ],
+            "text": "B"
+          },
+          {
+            "m": "text",
+            "at": [
+              2.8,
+              -0.7
+            ],
+            "text": "C"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "שונה, כי נועה הלכה יותר",
+          "say": "האורך שהלכו אכן שונה. אבל וקטור שואל רק מאיפה יצאנו ולאן הגענו."
+        },
+        {
+          "text": "אותה תוצאה",
+          "say": "שניהם יצאו מאותו מקום והגיעו לאותו מקום. זה כל מה שוקטור זוכר."
+        },
+        {
+          "text": "תלוי באורכי הצלעות",
+          "say": "נסו לדמיין את B במקום אחר. גם אז שניהם מסיימים ב־C."
+        }
+      ],
+      "reveal": "בחיבור וקטורים חשובות רק ההתחלה והסוף: $\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$. האורכים לא מתחברים כך, אבל ההזזות כן."
+    },
+    {
+      "slot": 2,
+      "kind": "manipulate",
+      "title": "מגיעים ליעד בשני כיוונים",
+      "text": "מותר לכם לצעוד רק בכיוונים של $\\underline{u}$ ושל $\\underline{v}$. בחרו כמה לצעוד בכל כיוון, כך שהמסלול יסתיים בנקודה $T$.",
+      "widget": {
+        "label": "רשת עם הווקטורים u ו־v, מסלול שמורכב משניהם, ונקודת יעד T",
+        "x": [
+          -5,
+          7
+        ],
+        "y": [
+          -3.4,
+          6
+        ],
+        "aspect": 0.78,
+        "params": [
+          {
+            "id": "x",
+            "label": "כמה פעמים $\\underline{u}$",
+            "min": -2,
+            "max": 3,
+            "step": 1,
+            "init": 1,
+            "target": 2
+          },
+          {
+            "id": "y",
+            "label": "כמה פעמים $\\underline{v}$",
+            "min": -2,
+            "max": 2,
+            "step": 1,
+            "init": 1,
+            "target": -1
+          }
+        ],
+        "draw": "draw1",
+        "read": "read1"
+      },
+      "goal": {
+        "kind": "all",
+        "tests": [
+          {
+            "param": "x",
+            "op": "eq",
+            "value": 2
+          },
+          {
+            "param": "y",
+            "op": "eq",
+            "value": -1
+          }
+        ]
+      },
+      "near": [
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "x",
+                "op": "eq",
+                "value": 2
+              },
+              {
+                "param": "y",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          },
+          "say": "הצעדים לאורך $\\underline{u}$ מתאימים. לאורך $\\underline{v}$ התרחקתם מ־$T$. מה עושה מספר שלילי?"
+        },
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "x",
+                "op": "eq",
+                "value": 2
+              }
+            ]
+          },
+          "say": "$\\underline{u}$ מסודר. עכשיו שנו רק את הצעדים לאורך $\\underline{v}$."
+        },
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "y",
+                "op": "eq",
+                "value": -1
+              }
+            ]
+          },
+          "say": "הליכה נגד $\\underline{v}$, רעיון טוב. עכשיו בדקו כמה פעמים צריך את $\\underline{u}$."
+        },
+        {
+          "when": {
+            "kind": "all",
+            "tests": [
+              {
+                "param": "y",
+                "op": "gt",
+                "value": 0
+              }
+            ]
+          },
+          "say": "$T$ נמצאת מתחת לקו של $\\underline{u}$, ו־$\\underline{v}$ מעלה אותנו. אפשר גם ללכת נגד החץ."
+        }
+      ],
+      "help": {
+        "nudge": "הסתכלו על $T$: כדי להגיע אליה מהקו של $\\underline{u}$ צריך לרדת, ו־$\\underline{v}$ עולה.",
+        "sub": {
+          "ask": "לאן מצביע $-\\underline{v}$?",
+          "options": [
+            {
+              "text": "בדיוק נגד $\\underline{v}$, באותו אורך",
+              "ok": true,
+              "say": "כן. המינוס הופך את הכיוון ושומר על האורך."
+            },
+            {
+              "text": "לאותו כיוון, אבל קצר יותר",
+              "say": "קיצור מתקבל ממספר בין $0$ ל־$1$. מינוס עושה משהו אחר לחץ."
+            }
+          ]
+        },
+        "explain": "$T=2\\underline{u}-\\underline{v}$: שני צעדים לאורך $\\underline{u}$, וצעד אחד נגד הכיוון של $\\underline{v}$."
+      },
+      "done": "קיבלנו $2\\underline{u}-\\underline{v}$. מספר חיובי מותח את החץ, ומינוס הופך את הכיוון שלו."
+    },
+    {
+      "slot": 3,
+      "kind": "blanks",
+      "title": "רק האותיות",
+      "text": "עכשיו בלי ציור. קצרו את $\\overrightarrow{PQ}-\\overrightarrow{RQ}$ לחץ אחד. קודם נדאג שהחצים ימשיכו זה את זה.",
+      "lines": [
+        "$-\\overrightarrow{RQ}=[[1]]$",
+        "$\\overrightarrow{PQ}-\\overrightarrow{RQ}=\\overrightarrow{PQ}+[[2]]$",
+        "$=[[3]]$"
+      ],
+      "blanks": [
+        {
+          "answer": "\\overrightarrow{QR}",
+          "others": [
+            {
+              "tex": "\\overrightarrow{RQ}",
+              "say": "המינוס חייב לשנות משהו. הוא מחליף בין ההתחלה לסוף."
+            },
+            {
+              "tex": "\\overrightarrow{PR}",
+              "say": "$P$ לא מופיעה בחץ הזה. הופכים רק את האותיות $R$ ו־$Q$."
+            }
+          ]
+        },
+        {
+          "answer": "\\overrightarrow{QR}",
+          "others": [
+            {
+              "tex": "\\overrightarrow{RQ}",
+              "say": "אחרי $\\overrightarrow{PQ}$ אנחנו עומדים ב־$Q$, ולכן החץ הבא צריך לצאת מ־$Q$."
+            }
+          ]
+        },
+        {
+          "answer": "\\overrightarrow{PR}",
+          "others": [
+            {
+              "tex": "\\overrightarrow{RP}",
+              "say": "יצאנו מ־$P$ וסיימנו ב־$R$. האות הראשונה היא ההתחלה."
+            },
+            {
+              "tex": "\\overrightarrow{QQ}",
+              "say": "$Q$ היא רק תחנה באמצע. היא נעלמת מהתוצאה."
+            }
+          ]
+        }
+      ],
+      "help": {
+        "nudge": "הסוף של כל חץ צריך להיות ההתחלה של הבא אחריו.",
+        "explain": "$-\\overrightarrow{RQ}=\\overrightarrow{QR}$, ולכן $\\overrightarrow{PQ}+\\overrightarrow{QR}=\\overrightarrow{PR}$."
+      },
+      "done": "מינוס לפני חץ = החלפת סדר האותיות. אחרי שהאותיות מסתדרות בשרשרת, אותיות הביניים נעלמות."
+    },
+    {
+      "slot": 4,
+      "kind": "choice",
+      "title": "חץ מתוך שני חצים",
+      "text": "ידועים רק $\\overrightarrow{OA}$ ו־$\\overrightarrow{OB}$. איך מגיעים מ־$A$ ל־$B$ כשהדרך עוברת ב־$O$?",
+      "figure": {
+        "label": "חצים מהנקודה O אל A ואל B, וחץ מקווקו מ־A ל־B",
+        "x": [
+          -3,
+          3
+        ],
+        "y": [
+          -1.7,
+          1.9
+        ],
+        "aspect": 0.6,
+        "axes": "hide",
+        "grid": "hide",
+        "draw": [
+          {
+            "m": "arrow",
+            "a": [
+              -0.4,
+              -1.1
+            ],
+            "b": [
+              -2,
+              1
+            ],
+            "color": "a",
+            "width": 3
+          },
+          {
+            "m": "arrow",
+            "a": [
+              -0.4,
+              -1.1
+            ],
+            "b": [
+              2.1,
+              0.6
+            ],
+            "color": "c",
+            "width": 3
+          },
+          {
+            "m": "arrow",
+            "a": [
+              -2,
+              1
+            ],
+            "b": [
+              2.1,
+              0.6
+            ],
+            "color": "b",
+            "width": 3,
+            "dash": true
+          },
+          {
+            "m": "text",
+            "at": [
+              -0.4,
+              -1.55
+            ],
+            "text": "O"
+          },
+          {
+            "m": "text",
+            "at": [
+              -2.25,
+              1.15
+            ],
+            "text": "A"
+          },
+          {
+            "m": "text",
+            "at": [
+              2.4,
+              0.6
+            ],
+            "text": "B"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "$\\overrightarrow{AB}=\\overrightarrow{OB}-\\overrightarrow{OA}$",
+          "ok": true,
+          "say": "$\\overrightarrow{AO}+\\overrightarrow{OB}$, ו־$\\overrightarrow{AO}$ הוא $-\\overrightarrow{OA}$."
+        },
+        {
+          "text": "$\\overrightarrow{AB}=\\overrightarrow{OA}-\\overrightarrow{OB}$",
+          "say": "בדקו לפי הכללים: זה $\\overrightarrow{BO}+\\overrightarrow{OA}=\\overrightarrow{BA}$. הגעתם לחץ ההפוך."
+        },
+        {
+          "text": "$\\overrightarrow{AB}=\\overrightarrow{OA}+\\overrightarrow{OB}$",
+          "say": "שני החצים יוצאים מ־$O$, ולכן הם לא ממשיכים זה את זה. אי אפשר לחבר אותם כמסלול."
+        }
+      ],
+      "help": {
+        "nudge": "הצעד הראשון הוא מ־$A$ ל־$O$. זה נגד החץ $\\overrightarrow{OA}$.",
+        "explain": "$\\overrightarrow{AB}=\\overrightarrow{AO}+\\overrightarrow{OB}$, ו־$\\overrightarrow{AO}=-\\overrightarrow{OA}$. לכן $\\overrightarrow{AB}=\\overrightarrow{OB}-\\overrightarrow{OA}$."
+      },
+      "done": "זה הכלל שתשתמשו בו הכי הרבה: **סוף פחות התחלה**, מכל נקודת מוצא משותפת."
+    },
+    {
+      "slot": 5,
+      "kind": "input",
+      "title": "מותחים והופכים",
+      "text": "האורך של $\\underline{u}$ הוא $4$. מהו האורך של הווקטור $-3\\underline{u}$?",
+      "before": "|-3\\underline{u}|=",
+      "answer": {
+        "kind": "number",
+        "value": 12,
+        "display": "12"
+      },
+      "wrong": [
+        {
+          "kind": "number",
+          "value": -12,
+          "say": "המינוס מספר על הכיוון. אורך של קטע אינו יכול להיות שלילי."
+        },
+        {
+          "kind": "number",
+          "value": 4,
+          "say": "המינוס לבדו שומר על האורך, אבל יש כאן גם כפל ב־$3$."
+        },
+        {
+          "kind": "number",
+          "value": 1,
+          "say": "נראה שחיברתם או חיסרתם $3$. כאן **כופלים** את החץ."
+        }
+      ],
+      "help": {
+        "nudge": "הפרידו: מה עושה ה־$3$, ומה עושה המינוס?",
+        "sub": {
+          "ask": "מה עושה המינוס לחץ?",
+          "options": [
+            {
+              "text": "הופך את הכיוון",
+              "ok": true,
+              "say": "ורק את הכיוון. האורך נקבע לפי ה־$3$."
+            },
+            {
+              "text": "מקצר אותו",
+              "say": "חץ ההולך לכיוון ההפוך יכול להיות ארוך באותה מידה."
+            }
+          ]
+        },
+        "explain": "$|-3\\underline{u}|=|-3|\\cdot|\\underline{u}|=3\\cdot4=12$."
+      },
+      "done": "האורך נכפל ב־$|k|$. הסימן של $k$ קובע רק את הכיוון."
+    },
+    {
+      "slot": 6,
+      "kind": "match",
+      "title": "לאן הגענו?",
+      "text": "קצרו כל ביטוי לחץ אחד. אם יש מינוס, הפכו קודם את האותיות.",
+      "pairs": [
+        {
+          "left": {
+            "kind": "text",
+            "text": "$\\overrightarrow{KL}+\\overrightarrow{LM}$"
+          },
+          "right": "$\\overrightarrow{KM}$",
+          "hint": "$L$ היא תחנת ביניים. מה נשאר בקצוות?"
+        },
+        {
+          "left": {
+            "kind": "text",
+            "text": "$\\overrightarrow{KL}-\\overrightarrow{KM}$"
+          },
+          "right": "$\\overrightarrow{ML}$",
+          "hint": "סוף פחות התחלה, מנקודת המוצא $K$: הסוף הוא $L$."
+        },
+        {
+          "left": {
+            "kind": "text",
+            "text": "$-\\overrightarrow{KM}$"
+          },
+          "right": "$\\overrightarrow{MK}$",
+          "hint": "יש כאן חץ אחד בלבד, והמינוס מחליף את סדר האותיות."
+        },
+        {
+          "left": {
+            "kind": "text",
+            "text": "$\\overrightarrow{KL}+\\overrightarrow{LK}$"
+          },
+          "right": "$\\underline{0}$",
+          "hint": "עקבו אחרי המסלול: איפה התחלתם ואיפה סיימתם?"
+        }
+      ],
+      "help": {
+        "nudge": "קראו את האות הראשונה ואת האות האחרונה של השרשרת.",
+        "explain": "$\\overrightarrow{KL}-\\overrightarrow{KM}=\\overrightarrow{MK}+\\overrightarrow{KL}=\\overrightarrow{ML}$. במסלול סגור חוזרים להתחלה, ולכן התוצאה היא וקטור האפס."
+      },
+      "done": "מסלול שחוזר לנקודת ההתחלה הוא וקטור האפס. זה שימושי מאוד לבדיקה עצמית."
+    },
+    {
+      "slot": 7,
+      "kind": "order",
+      "title": "פותרים משוואה",
+      "text": "אותם כללים כמו באלגברה. סדרו את הפתרון של $4(\\underline{x}-\\underline{v})=\\underline{x}+3\\underline{u}-\\underline{v}$.",
+      "lines": [
+        {
+          "text": "$4\\underline{x}-4\\underline{v}=\\underline{x}+3\\underline{u}-\\underline{v}$",
+          "why": "קודם פותחים סוגריים. בלי זה אי אפשר להעביר אגפים."
+        },
+        {
+          "text": "$4\\underline{x}-\\underline{x}=3\\underline{u}-\\underline{v}+4\\underline{v}$",
+          "why": "אחרי הפתיחה מעבירים את $\\underline{x}$ לצד אחד ואת השאר לצד השני."
+        },
+        {
+          "text": "$3\\underline{x}=3\\underline{u}+3\\underline{v}$",
+          "why": "מכנסים רק אחרי שכל האיברים הדומים באותו צד."
+        },
+        {
+          "text": "$\\underline{x}=\\underline{u}+\\underline{v}$",
+          "why": "החילוק ב־$3$ הוא האחרון, כשנשאר רק $3\\underline{x}$."
+        }
+      ],
+      "help": {
+        "nudge": "בכל שורה בדקו: מי נמצא בה שעוד לא טופל בשורה הקודמת?",
+        "explain": "פותחים סוגריים, מעבירים אגפים, מכנסים, ומחלקים במספר."
+      },
+      "done": "בדיקה: $4(\\underline{x}-\\underline{v})=4\\underline{u}$, וגם $\\underline{x}+3\\underline{u}-\\underline{v}=4\\underline{u}$."
+    },
+    {
+      "slot": 8,
+      "kind": "find",
+      "title": "איפה נפלה הטעות?",
+      "text": "במקבילית $ABCD$ נסמן $\\overrightarrow{AB}=\\underline{u}$ ו־$\\overrightarrow{AD}=\\underline{v}$. תלמידה הביעה את $\\overrightarrow{DB}$:",
+      "figure": {
+        "label": "מקבילית ABCD עם החצים u לאורך AB, v לאורך AD, והאלכסון מ־D ל־B",
+        "x": [
+          -3.4,
+          3.4
+        ],
+        "y": [
+          -1.8,
+          1.8
+        ],
+        "aspect": 0.52,
+        "axes": "hide",
+        "grid": "hide",
+        "draw": [
+          {
+            "m": "poly",
+            "pts": [
+              {
+                "x": -2.4,
+                "y": -1
+              },
+              {
+                "x": 1.4,
+                "y": -1
+              },
+              {
+                "x": 2.4,
+                "y": 1
+              },
+              {
+                "x": -1.4,
+                "y": 1
+              }
+            ],
+            "close": true,
+            "color": "muted"
+          },
+          {
+            "m": "arrow",
+            "a": [
+              -2.4,
+              -1
+            ],
+            "b": [
+              1.4,
+              -1
+            ],
+            "color": "a",
+            "width": 3
+          },
+          {
+            "m": "arrow",
+            "a": [
+              -2.4,
+              -1
+            ],
+            "b": [
+              -1.4,
+              1
+            ],
+            "color": "c",
+            "width": 3
+          },
+          {
+            "m": "arrow",
+            "a": [
+              -1.4,
+              1
+            ],
+            "b": [
+              1.4,
+              -1
+            ],
+            "color": "b",
+            "width": 3
+          },
+          {
+            "m": "text",
+            "at": [
+              -2.7,
+              -1.2
+            ],
+            "text": "A"
+          },
+          {
+            "m": "text",
+            "at": [
+              1.6,
+              -1.35
+            ],
+            "text": "B"
+          },
+          {
+            "m": "text",
+            "at": [
+              2.7,
+              1.05
+            ],
+            "text": "C"
+          },
+          {
+            "m": "text",
+            "at": [
+              -1.6,
+              1.2
+            ],
+            "text": "D"
+          },
+          {
+            "m": "text",
+            "at": [
+              -0.5,
+              -1.4
+            ],
+            "text": "\\u{u}",
+            "color": "a"
+          },
+          {
+            "m": "text",
+            "at": [
+              -2.25,
+              0.1
+            ],
+            "text": "\\u{v}",
+            "color": "c"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "text": "$\\overrightarrow{DB}=\\overrightarrow{DA}+\\overrightarrow{AB}$",
+          "say": "מסלול תקין: $A$ היא תחנת ביניים."
+        },
+        {
+          "text": "$\\overrightarrow{DA}=\\underline{v}$",
+          "wrong": true,
+          "say": "החץ $\\underline{v}$ יוצא מ־$A$ אל $D$. כאן הולכים מ־$D$ ל־$A$, ולכן $\\overrightarrow{DA}=-\\underline{v}$."
+        },
+        {
+          "text": "$\\overrightarrow{AB}=\\underline{u}$",
+          "say": "זה בדיוק הנתון."
+        },
+        {
+          "text": "$\\overrightarrow{DB}=\\underline{v}+\\underline{u}$",
+          "say": "השורה נובעת מהשורות שמעליה. הסימן השתבש לפני כן."
+        }
+      ],
+      "help": {
+        "nudge": "השוו את כיוון ההליכה בכל שורה לכיוון החץ שבציור.",
+        "explain": "$\\overrightarrow{DA}=-\\underline{v}$, ולכן $\\overrightarrow{DB}=\\underline{u}-\\underline{v}$."
+      },
+      "done": "$\\overrightarrow{DB}=\\underline{u}-\\underline{v}$. הסכום $\\underline{u}+\\underline{v}$ הוא האלכסון **השני**, $\\overrightarrow{AC}$."
+    },
+    {
+      "slot": 9,
+      "kind": "recap",
+      "title": "עכשיו אתם מסבירים",
+      "text": "חברה שואלת: ״איך כותבים את $\\overrightarrow{AB}$ אם נתונים רק $\\overrightarrow{OA}$ ו־$\\overrightarrow{OB}$, ולמה דווקא בסדר הזה?״",
+      "points": [
+        "הולכים $A\\to O\\to B$",
+        "נגד החץ $\\overrightarrow{OA}$ מקבלים מינוס",
+        "סוף פחות התחלה"
+      ],
+      "model": "כדי להגיע מ־$A$ ל־$B$ עוברים דרך $O$. הצעד הראשון הוא נגד $\\overrightarrow{OA}$, ולכן הוא $-\\overrightarrow{OA}$. הצעד השני הוא $\\overrightarrow{OB}$. ביחד: $\\overrightarrow{OB}-\\overrightarrow{OA}$, סוף פחות התחלה."
+    }
+  ],
+  "takeaways": [
+    "$\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$, וגם $\\overrightarrow{BA}=-\\overrightarrow{AB}$.",
+    "$\\overrightarrow{AB}=\\overrightarrow{OB}-\\overrightarrow{OA}$: סוף פחות התחלה."
+  ]
+}

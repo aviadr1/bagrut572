@@ -1,6 +1,7 @@
 /** Solids for the guided lessons of this topic: real 3D points, a camera that can turn, hidden edges dashed.
  *  Not a unit: the unit lookup only reads files two folders deep. */
-import type { Color, Figure, Mark, Param, State, Text, Widget, XY } from '../types';
+import type { RecordWidget } from '../decode';
+import type { Color, Figure, Mark, State, Widget, XY } from '../types';
 
 export type V3 = [number, number, number];
 export type Pts = Record<string, V3>;
@@ -95,20 +96,15 @@ export function solid(label: string, body: Body, paint: Paint = {}, { az = 35, e
   return { label, x: [-w, w], aspect, axes: false, grid: false, draw: marks(body, paint, (p) => { const q = cam(p); return [q[0] - cx, q[1] - cy]; }, eye, w) };
 }
 
-/** Slider that turns the solid. */
-export const turn = (init: number, min = 0, max = 180, step = 5): Param => ({ id: 'az', label: 'סיבוב הגוף', min, max, step, init, show: (v) => `${v}^\\circ` });
-/** Slider for the height of the eye: 0 = level with the base. */
-export const tilt = (init: number, max = 60, step = 10): Param => ({ id: 'el', label: 'גובה המבט', min: 0, max, step, init, show: (v) => `${v}^\\circ` });
-/** Slider that chooses one of several named things; `tex` writes the name. */
-export const pick = (id: string, label: Text, list: string[], tex = (n: string) => n, init = 0): Param => ({ id, label, min: 0, max: list.length - 1, step: 1, init, show: (v) => tex(list[v]) });
+export const degrees = (v: number) => `${v}^\\circ`;
+export const pick = (list: string[], tex = (n: string) => n) => (v: number) => tex(list[v]);
 
-/** A solid that turns with s.az (and s.el), painted by the state. The frame fits every direction. */
-export function solidWidget(label: string, body: Body | ((s: State) => Body), params: Param[], paint: (s: State) => Paint, o: Look & { read?: Widget['read'] } = {}): Widget {
+/** Center the rotating body for the CMS parameter ranges and scale its marks to the authored frame. */
+export function solidWidget({ params, x }: RecordWidget, body: Body | ((s: State) => Body),
+  paint: (s: State) => Paint, o: Look & { read?: Widget['read'] } = {}): Pick<Widget, 'draw' | 'read'> {
   const at0 = Object.fromEntries(params.map((p) => [p.id, p.max])), of = typeof body === 'function' ? body : () => body, all = Object.values(of(at0).pts);
-  const { az = 35, el = 20, aspect = 0.7 } = o, top = params.find((p) => p.id === 'el')?.max ?? el;
+  const { az = 35, el = 20 } = o;
   const c = [0, 1, 2].map((i) => (Math.min(...all.map((p) => p[i])) + Math.max(...all.map((p) => p[i]))) / 2) as V3;
-  const r = Math.max(...all.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))), h = Math.max(...all.map((p) => p[2])) / 2;
-  const views = [0, top / 2, top], tall = Math.max(...views.map((e) => h * Math.cos(e * RAD) + r * Math.sin(e * RAD)));
-  const w = Math.max(r / 0.82, tall / aspect / 0.84);
-  return { label, x: [-w, w], aspect, axes: false, grid: false, params, read: o.read, draw: (s) => { const e = s.el ?? el, a = s.az ?? az; return marks(of(s), paint(s), camera(a, e, c), towards(a, e), w); } };
+  const w = (x[1] - x[0]) / 2;
+  return { read: o.read, draw: (s) => { const e = s.el ?? el, a = s.az ?? az; return marks(of(s), paint(s), camera(a, e, c), towards(a, e), w); } };
 }
