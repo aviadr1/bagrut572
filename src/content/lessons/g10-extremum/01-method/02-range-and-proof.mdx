@@ -11,11 +11,11 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import ExtremumLab from '~/components/sims/g10-extremum/ExtremumLab';
+import Sim from '~/components/Sim.astro';
 
 חבל באורך $12$ מטר חותכים לשני חלקים, ומכל חלק עושים ריבוע. רוצים שהשטח הכולל יהיה **גדול** ככל האפשר. איפה לחתוך? נחשו, ואז נסו.
 
-<ExtremumLab client:visible initial="ropes" controls={['x']} challenge="מצאו את השטח הגדול ביותר ואת הקטן ביותר. איפה כל אחד מהם?" answer="הקטן ביותר, $4.5$, הוא באמצע. הגדול ביותר, $9$, הוא בקצוות: כשכל החבל הולך לריבוע אחד." />
+<Sim name="ExtremumLab" version="1" preset="ExtremumLab/g10-extremum-01-method-02-range-and-proof" />
 
 עכשיו באלגברה. נסמן ב־$x$ את צלע הריבוע הראשון. הוא צורך $4x$ מטר, ונשארים $12-4x$ לשני, כלומר צלע של $3-x$. השטח:
 

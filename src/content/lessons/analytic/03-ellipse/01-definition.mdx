@@ -8,7 +8,7 @@ goals:
   - להסביר למה הסכום הוא $2a$ ולמה $a^2=b^2+c^2$
   - למצוא מרחק ממוקד אחד לפי המרחק מהשני
 ---
-import ConicExplorer from '../../../../components/sims/ConicExplorer';
+import Sim from '~/components/Sim.astro';
 import Definition from '../../../../components/lesson/Definition.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
@@ -28,7 +28,7 @@ import Plot from '~/components/figures/Plot.astro';
 
 גררו את $M$ וראו: פס אחד מתקצר בדיוק במידה שהשני מתארך.
 
-<ConicExplorer client:visible />
+<Sim name="ConicExplorer" version="1" preset="ConicExplorer/analytic-03-ellipse-01-definition" />
 
 ## שתי נקודות שמהן מוצאים את $a$ ואת $b$
 

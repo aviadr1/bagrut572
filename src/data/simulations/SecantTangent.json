@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "title": "ממיתר למשיק",
+  "topic": "g10-derivative",
+  "tryIt": "קרבו את $B$ אל $A$ מימין, ואחר כך משמאל.",
+  "notice": "השיפוע בין שתי הנקודות מתקרב למספר אחד משני הצדדים. המספר הזה הוא שיפוע המשיק.",
+  "presets": [
+    {
+      "id": "g10-derivative-01-rate-of-change-02-tangent-slope",
+      "label": "שיפוע הגרף בנקודה",
+      "props": {
+        "controls": [
+          "h"
+        ],
+        "tasks": [
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

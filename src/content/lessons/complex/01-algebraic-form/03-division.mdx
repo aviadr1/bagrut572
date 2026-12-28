@@ -8,7 +8,7 @@ goals:
   - "לחשב מנה של מספרים מרוכבים"
   - "לפתור משוואה שבה $z$ מופיע במכנה או עם מקדם מרוכב"
 ---
-import GaussPlane from '../../../../components/sims/GaussPlane';
+import Sim from '~/components/Sim.astro';
 import Definition from '../../../../components/lesson/Definition.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
@@ -45,8 +45,7 @@ $$
 
 הדליקו את הצמוד וגררו את $z$. שתי הנקודות תמיד באותו מרחק מהראשית, והמכפלה נשארת על הציר הממשי. מתי הן מתלכדות? כש־$z$ ממשי, ואז $z\overline z$ הוא ריבוע רגיל.
 
-<GaussPlane client:visible initialZ={{ x: 1, y: -2 }} controls={['conj']} lines={[1, 5]}
-  challenge="מצאו $z$ שאינו על הצירים ושעבורו $z\cdot\overline z=13$." answer="למשל $3+2i$, כי $9+4=13$." />
+<Sim name="GaussPlane" version="1" preset="GaussPlane/complex-01-algebraic-form-03-division" />
 
 ## מתי משתמשים
 

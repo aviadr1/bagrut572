@@ -6,7 +6,7 @@ level: 4
 technique: זיהוי קטעי אמצעים בציור מורכב ושילובם עם תכונות של מרובעים
 goals: [לזהות באיזה משולש או טרפז קטע הוא קטע אמצעים, להוכיח שמרובע הוא מקבילית בעזרת קטעי אמצעים]
 ---
-import QuadLab from '~/components/sims/g10-geometry/QuadLab';
+import Sim from '~/components/Sim.astro';
 import Geo from '~/components/figures/g10-geometry/Geo.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -16,7 +16,7 @@ import ExamTip from '~/components/lesson/ExamTip.astro';
 
 ציירו מרובע עקום, בלי צלעות שוות ובלי זוויות ישרות, סמנו את האמצע של כל צלע וחברו את האמצעים לפי הסדר. אפשר גם לגרור כאן. נסו לקלקל את הצורה הפנימית ככל שתוכלו, וראו אם אתם מצליחים.
 
-<QuadLab client:visible show="midpoints" />
+<Sim name="QuadLab" version="1" preset="QuadLab/g10-geometry-02-midsegment-04-combined" />
 
 תמיד מתקבלת מקבילית, ועכשיו נוכיח את זה. כל צלע של המקבילית מחברת שני אמצעים, ולכן כדאי להשתמש במשפט על קטע אמצעים. אבל המשפט מדבר על משולש, ובציור יש רק מרובע. לכן שואלים על כל קטע כזה: **באיזה משולש הוא קטע אמצעים?**
 

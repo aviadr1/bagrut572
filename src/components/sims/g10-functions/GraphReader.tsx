@@ -4,6 +4,8 @@ import { Controls, Pick, Readout, Sim, Slider, Tasks, type Task } from '../../..
 import type { Embed } from '../../../lib/plot/embed';
 import { clamp, fmt, near, p, snap } from '../../../lib/plot/math';
 import { HILLS, TOUCH, wave } from '../../../data/topics/g10-functions/graphs';
+import wording from '../../../data/sim-copy/GraphReader.json' with { type: 'json' };
+import { fillSim } from '../../../data/sim-copy/fill';
 
 type G = 'hills' | 'touch' | 'parabola' | 'fold' | 'quartic'; type Show = 'value' | 'sign' | 'rise' | 'level';
 interface Info { f: (x: number) => number; tex?: string; dom: [number, number]; ends: boolean; turns: number[]; zeros: number[]; y: [number, number]; x: [number, number] }
@@ -22,8 +24,8 @@ export function solve(g: G, k: number): number[] {
   return out.sort((x, y) => x - y);
 }
 const ASK: Record<Show, string> = {
-  value: 'גררו את הנקודה לאורך הגרף. מתי קוראים על ציר $x$ ומתי על ציר $y$?', sign: 'טיילו לאורך כל הגרף. הצבע על ציר $x$ מראה איפה הגרף מעל הציר ואיפה מתחתיו.',
-  rise: 'טיילו משמאל לימין. בכל רגע אמרו: עולים או יורדים?', level: 'הזיזו את הישר האופקי $y=k$ וספרו כמה פעמים הוא פוגש את הגרף.',
+  value: wording.opening.ask_value, sign: wording.opening.ask_sign,
+  rise: wording.opening.ask_rise, level: wording.opening.ask_level,
 };
 /** One graph read in four ways: value, sign, increase, and the number of solutions of f(x) = k. */
 export default function GraphReader({ initial = 'hills', show = 'value', initialX = 0, initialK = 0, ...embed }: { initial?: G; show?: Show; initialX?: number; initialK?: number } & Embed) {
@@ -33,40 +35,40 @@ export default function GraphReader({ initial = 'hills', show = 'value', initial
   const sols = mode === 'level' ? solve(initial, k) : []; const turn = I.turns.find((t) => near(t, x)); const zero = Math.abs(y) < 1e-9; const end = I.ends && (near(x, I.dom[0]) || near(x, I.dom[1]));
   const up = !end && turn === undefined && I.f(x + 0.01) > I.f(x); const all = near(lo, I.dom[0]) && near(hi, I.dom[1]);
   const vals: Record<Show, Task[]> = {
-    value: [{ ask: 'מהו $f(3)$? הביאו את הנקודה למקום המתאים.', ok: moved && initial === 'hills' && near(x, 3), why: '$f(3)=-3$. התחלנו ב־$3$ על ציר $x$, ירדנו לגרף, וקראנו את הגובה על ציר $y$.' },
-      { ask: 'עכשיו הפוך: מצאו $x$ שעבורו $f(x)=3$.', ok: moved && initial === 'hills' && Math.abs(y - 3) < 0.03, why: 'התחלנו מהגובה $3$ על ציר $y$ וחיפשנו נקודה כזאת על הגרף. $x=-1$ מתאים. יש עוד מקום אחד, קרוב לקצה הימני.' }],
-    sign: [{ ask: 'צבעו את כל התחום. באילו ערכים של $x$ הגרף מעל ציר $x$?', ok: moved && all, why: initial === 'touch' ? '$f(x)\\gt0$ כאשר $-4\\lt x\\lt2$ או $2\\lt x\\le5$. ב־$x=2$ הגרף רק נוגע בציר, ושם הערך $0$.' : '$f(x)\\gt0$ כאשר $-3\\lt x\\lt1$ או $5\\lt x\\le6$. התשובה היא ערכים של $x$, לא גבהים.' }],
-    rise: [{ ask: 'טיילו מקצה לקצה. איפה הפונקציה עולה?', ok: moved && all, why: initial === 'touch' ? 'עולה כאשר $-5\\lt x\\lt-2$ או $2\\lt x\\lt5$.' : 'עולה כאשר $-4\\lt x\\lt-1$ או $3\\lt x\\lt6$. שימו לב: בין $-4$ ל־$-3$ היא שלילית, ובכל זאת עולה.' }],
-    level: [{ ask: initial === 'fold' ? 'מצאו $k$ שנותן בדיוק שלושה פתרונות.' : initial === 'hills' || initial === 'touch' ? 'מצאו $k$ שנותן בדיוק שני פתרונות.' : 'מצאו $k$ שנותן בדיוק פתרון אחד.', ok: sols.length === (initial === 'fold' ? 3 : initial === 'hills' || initial === 'touch' ? 2 : 1), why: `ב־$k=${fmt(k)}$ הישר עובר דרך נקודת קיצון או מחוץ לאזור הפיתולים. שם מספר הפתרונות מתחלף.` }],
+    value: [{ ask: wording.tasks.value1.ask, ok: moved && initial === 'hills' && near(x, 3), why: wording.tasks.value1.why },
+      { ask: wording.tasks.value2.ask, ok: moved && initial === 'hills' && Math.abs(y - 3) < 0.03, why: wording.tasks.value2.why }],
+    sign: [{ ask: wording.tasks.sign1.ask, ok: moved && all, why: initial === 'touch' ? wording.tasks.sign1.why : wording.tasks.sign1.why2 }],
+    rise: [{ ask: wording.tasks.rise1.ask, ok: moved && all, why: initial === 'touch' ? wording.tasks.rise1.why : wording.tasks.rise1.why2 }],
+    level: [{ ask: initial === 'fold' ? wording.tasks.level1.ask : initial === 'hills' || initial === 'touch' ? wording.tasks.level1.ask2 : wording.tasks.level1.ask3, ok: sols.length === (initial === 'fold' ? 3 : initial === 'hills' || initial === 'touch' ? 2 : 1), why: fillSim(wording.tasks.level1.why, fmt(k)) }],
   };
   const tone = (u: boolean) => (u ? C.c : C.d);
   return (
-    <Sim embed={embed} name="GraphReader" title="קוראים גרף" ask={ASK[mode]}
+    <Sim embed={embed} name="GraphReader" title={wording.opening.title} ask={ASK[mode]}
       stage={
-        <Plot x={I.x} y={I.y} aspect={0.86} label={mode === 'level' ? `הישר y=${fmt(k)} פוגש את הגרף ב־${sols.length} נקודות` : `נקודה על הגרף: x=${fmt(x)}, y=${fmt(y)}`}>
+        <Plot x={I.x} y={I.y} aspect={0.86} label={mode === 'level' ? fillSim(wording.diagram.plot, fmt(k), sols.length) : fillSim(wording.diagram.plot2, fmt(x), fmt(y))}>
           {mode === 'rise' && parts.map((q) => Math.min(q.b, hi) > Math.max(q.a, lo) && <Fn key={q.a} f={I.f} from={Math.max(q.a, lo)} to={Math.min(q.b, hi)} stroke={tone(q.up)} width={9} opacity={0.35} />)}
           {mode === 'sign' && parts.map((q) => Math.min(q.b, hi) > Math.max(q.a, lo) && <Seg key={q.a} a={p(Math.max(q.a, lo), 0)} b={p(Math.min(q.b, hi), 0)} stroke={tone(q.up)} width={8} opacity={0.6} />)}
           <Fn f={I.f} from={I.ends ? I.dom[0] : undefined} to={I.ends ? I.dom[1] : undefined} stroke={C.a} width={3} />
           {I.ends && I.dom.map((e) => <Dot key={e} at={p(e, I.f(e))} fill={C.a} />)}
           {mode === 'level' ? <>
             <Seg a={p(I.x[0], k)} b={p(I.x[1], k)} stroke={C.b} width={2.5} />{sols.map((s) => <Dot key={s} at={p(s, k)} r={6} fill={C.d} />)}
-            <Handle at={p(I.x[1] - 0.7, k)} name="הישר" k="k" label="k" color={C.b} onMove={(q) => { setMoved(true); setK(clamp(snap(q.y, 0.5), I.y[0] + 1, I.y[1] - 1)); }} onArrow={(dx, dy) => { setMoved(true); setK(clamp(k + (dx + dy) * 0.5, I.y[0] + 1, I.y[1] - 1)); }} />
+            <Handle at={p(I.x[1] - 0.7, k)} name={wording.diagram.handle} k="k" label="k" color={C.b} onMove={(q) => { setMoved(true); setK(clamp(snap(q.y, 0.5), I.y[0] + 1, I.y[1] - 1)); }} onArrow={(dx, dy) => { setMoved(true); setK(clamp(k + (dx + dy) * 0.5, I.y[0] + 1, I.y[1] - 1)); }} />
           </> : <>
             <Seg a={p(x, 0)} b={p(x, y)} stroke={mode === 'sign' ? tone(y > 0) : C.b} width={2.5} dash="5 4" />
             {mode === 'value' && <><Seg a={p(0, y)} b={p(x, y)} stroke={C.c} width={2.5} dash="5 4" /><Dot at={p(x, 0)} r={5} fill={C.b} /><Dot at={p(0, y)} r={5} fill={C.c} /></>}
-            <Handle at={p(x, y)} name="נקודה על הגרף" k="x" color={C.b} onMove={(q) => go(q.x)} onArrow={(dx) => go(x + dx * 0.25)} />
+            <Handle at={p(x, y)} name={wording.diagram.handle2} k="x" color={C.b} onMove={(q) => go(q.x)} onArrow={(dx) => go(x + dx * 0.25)} />
           </>}
           {I.tex && <Label at={p(I.dom[1], I.y[1])} text={initial === 'quartic' ? 'x^4' : 'f'} dx={-4} dy={22} anchor="end" fill={C.a} />}
         </Plot>
       }>
       {/* `mode` is for the gallery; a unit passes show. */}
-      <Pick k="mode" label="מה קוראים:" value={mode} onChange={(m) => { setMode(m); setSeen([x, x]); setMoved(false); }} options={[['value', 'ערך'], ['sign', 'חיוביות'], ['rise', 'עלייה'], ['level', 'פתרונות']]} />
-      <Readout lines={mode === 'level' ? [I.tex && `$f(x)=${I.tex}$`, `למשוואה $f(x)=${fmt(k)}$ יש ${sols.length === 0 ? 'אפס פתרונות' : sols.length === 1 ? 'פתרון אחד' : `$${sols.length}$ פתרונות`}`, sols.length > 0 && `בקירוב: $x=${sols.map((s) => fmt(s, 1)).join(',\\;')}$`] : [
+      <Pick k="mode" label={wording.controls.pick} value={mode} onChange={(m) => { setMode(m); setSeen([x, x]); setMoved(false); }} options={[['value', wording.controls.pick2], ['sign', wording.controls.pick3], ['rise', wording.controls.pick4], ['level', wording.controls.pick5]]} />
+      <Readout lines={mode === 'level' ? [I.tex && `$f(x)=${I.tex}$`, fillSim(wording.readouts.line, fmt(k), sols.length === 0 ? wording.readouts.line2 : sols.length === 1 ? wording.readouts.line3 : fillSim(wording.readouts.line4, sols.length)), sols.length > 0 && fillSim(wording.readouts.line5, sols.map((s) => fmt(s, 1)).join(',\\;'))] : [
         `$f(${fmt(x)})${near(y, Number(fmt(y))) ? '=' : '\\approx'}${fmt(y)}$`,
-        mode === 'sign' && (zero ? 'הערך $0$: לא חיובי ולא שלילי' : y > 0 ? 'מעל ציר $x$: הפונקציה חיובית כאן' : 'מתחת לציר $x$: הפונקציה שלילית כאן'),
-        mode === 'rise' && (end ? 'קצה התחום' : turn !== undefined ? 'כאן הכיוון מתחלף: נקודת קיצון' : up ? 'בהליכה ימינה: עולים' : 'בהליכה ימינה: יורדים'),
+        mode === 'sign' && (zero ? wording.readouts.line6 : y > 0 ? wording.readouts.line7 : wording.readouts.line8),
+        mode === 'rise' && (end ? wording.readouts.line9 : turn !== undefined ? wording.readouts.line10 : up ? wording.readouts.line11 : wording.readouts.line12),
       ]} />
-      <Controls>{mode === 'level' ? <Slider k="k" label="הגובה $k$" value={k} min={I.y[0] + 1} max={I.y[1] - 1} step={0.5} show={fmt(k)} onChange={(v) => { setMoved(true); setK(v); }} /> : <Slider k="x" label="המקום $x$" value={x} min={I.dom[0]} max={I.dom[1]} step={0.25} show={fmt(x)} onChange={go} />}</Controls>
+      <Controls>{mode === 'level' ? <Slider k="k" label={wording.controls.slider} value={k} min={I.y[0] + 1} max={I.y[1] - 1} step={0.5} show={fmt(k)} onChange={(v) => { setMoved(true); setK(v); }} /> : <Slider k="x" label={wording.controls.slider2} value={x} min={I.dom[0]} max={I.dom[1]} step={0.25} show={fmt(x)} onChange={go} />}</Controls>
       <Tasks key={mode} items={vals[mode]} />
     </Sim>
   );

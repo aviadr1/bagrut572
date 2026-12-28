@@ -9,7 +9,7 @@ goals:
   - 'למצוא את $n$ מתוך קשר בין פתרונות'
 ---
 import Drawing from '~/components/ideas/Drawing.astro';
-import RootsOfUnity from '../../../../components/sims/RootsOfUnity';
+import Sim from '~/components/Sim.astro';
 import Theorem from '../../../../components/lesson/Theorem.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Example from '../../../../components/lesson/Example.astro';
@@ -52,7 +52,7 @@ $$
 
 שימו לב מי משפיע על מה. **המעריך** $n$ קובע את המנה. **המספר** $w$ קובע רק איפה מתחילים: את הרדיוס ואת הזווית של $a_1$. למשוואות $z^6=1$ ו־$z^6=-64$ אותה מנה.
 
-<RootsOfUnity client:visible initialView="seq" initialW={{ r: 1, deg: 180 }} initialN={6} />
+<Sim name="RootsOfUnity" version="1" preset="RootsOfUnity/complex-sequences-03-roots-as-sequence-01-solutions-as-terms" />
 
 סובבו בסימולציה את $w$. כל המצולע מסתובב, אבל הזווית בין שני פתרונות שכנים לא משתנה.
 

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "title": "נתונים על ציר",
+  "topic": "g10-statistics",
+  "tryIt": "גררו נקודה אחת רחוק מהאחרות, ואז קרבו את כולן לממוצע.",
+  "notice": "הממוצע מגיב לכל תזוזה. החציון תלוי רק באמצע. סטיית התקן קטנה כשהנקודות מתקרבות לממוצע.",
+  "presets": [
+    {
+      "id": "g10-statistics-04-spread-03-standard-deviation",
+      "label": "סטיית תקן",
+      "props": {
+        "show": "spread",
+        "initial": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "id": "g10-statistics-03-center-03-mode-and-median",
+      "label": "שכיח וחציון",
+      "props": {
+        "show": "center",
+        "initial": [
+          2,
+          3,
+          5,
+          6,
+          7
+        ]
+      }
+    }
+  ]
+}

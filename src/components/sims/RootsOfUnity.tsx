@@ -4,6 +4,8 @@ import { Btn, cisText, Controls, Pick, Readout, Row, Sim, Slider, Tasks } from '
 import type { Embed } from '../../lib/plot/embed';
 import { useGlide } from '../../lib/plot/hooks';
 import { abs, add, cis, clamp, dist, eq, fmt, mod, near, nthRoots, p, powPolar, snap, snapPolar, toP, type P, type Polar } from '../../lib/plot/math';
+import wording from '../../data/sim-copy/RootsOfUnity.json' with { type: 'json' };
+import { fillSim } from '../../data/sim-copy/fill';
 
 const O = p(0, 0);
 type View = 'search' | 'seq' | 'sum';
@@ -19,9 +21,9 @@ export default function RootsOfUnity({ initialW = { r: 1, deg: 90 }, initialN = 
   const R = useGlide(view === 'sum' ? Math.max(2.3, Math.max(...chain.map(abs)) * 1.12) : 2.3);
   const q = `\\text{cis}\\,\\frac{360^\\circ}{${n}}=\\text{cis}\\,${fmt(360 / n)}^\\circ`;
   return (
-    <Sim embed={embed} name="RootsOfUnity" title="שורשים מסדר n" ask="כמה פתרונות יש ל־$z^n=w$, ואיפה הם? גררו את $z$ עד ש־$z^n$ יפגע ב־$w$."
+    <Sim embed={embed} name="RootsOfUnity" title={wording.opening.title} ask={wording.opening.ask}
       stage={
-        <Plot x={[-R, R]} label="שורשים מסדר n של w" xName="Re" yName="Im">
+        <Plot x={[-R, R]} label={wording.diagram.plot} xName="Re" yName="Im">
           <Ring at={O} r={roots[0].r} dash="5 5" stroke={C.a} />
           {show && <Poly pts={pts} close={n > 2} stroke={C.a} width={view === 'seq' ? 2.25 : 1} fill={C.a} fillOpacity={0.06} />}
           {view === 'seq' && <>{w.deg > 0 && <Arc at={O} rpx={34} a={0} b={roots[0].deg} stroke={C.c} width={3} />}{pts.map((v, i) => <Seg key={i} a={O} b={v} stroke={C.muted} width={1} />)}
@@ -36,25 +38,25 @@ export default function RootsOfUnity({ initialW = { r: 1, deg: 90 }, initialN = 
           {view === 'search' && <Handle at={toP(z)} name="z" label="z" color={C.b} valueText={cisText(z)} ldy={hit >= 0 ? 26 : -12} onMove={move} onArrow={(dx, dy) => move(toP({ r: clamp(z.r + dy * 0.05, 0.05, 2), deg: z.deg + 3 * dx }))} />}
         </Plot>
       }>
-      <Pick k="view" label="מבט:" value={view} onChange={setView} options={[['search', 'חיפוש'], ['seq', 'סדרה הנדסית'], ['sum', 'סכום השורשים']]} />
+      <Pick k="view" label={wording.controls.pick} value={view} onChange={setView} options={[['search', wording.controls.pick2], ['seq', wording.controls.pick3], ['sum', wording.controls.pick4]]} />
       <Readout lines={[
         `$w=${cis(w)}$, $\\;n=${n}$`,
-        view === 'search' && `$z=${cis(z)}$, ולכן $z^{${n}}\\approx ${cis(zn)}$${zn.r > 2.6 ? ' (מחוץ לתמונה)' : ''}`,
-        view === 'search' && (hit >= 0 ? `**פגיעה: $z^{${n}}=w$.** מצאתם ${found.length} מתוך ${n}.` : `נמצאו ${found.length} מתוך ${n}.`),
+        view === 'search' && fillSim(wording.readouts.line, cis(z), n, cis(zn), zn.r > 2.6 ? ' ' + wording.readouts.line2 : ''),
+        view === 'search' && (hit >= 0 ? fillSim(wording.readouts.line3, n, found.length, n) : fillSim(wording.readouts.line4, found.length, n)),
         (show || all) && `$z_k=\\sqrt[${n}]{${fmt(w.r)}}\\;\\text{cis}\\left(\\dfrac{${fmt(w.deg)}^\\circ}{${n}}+k\\cdot\\dfrac{360^\\circ}{${n}}\\right)$, $\\;k=0,\\dots,${n - 1}$`,
-        view === 'seq' && `השורשים הם סדרה הנדסית: $z_0=${cis(roots[0])}$, $\\;q=${q}$. אחרי $${n}$ צעדים חוזרים ל־$z_0$.`,
-        view === 'sum' && `$z_0+z_1+\\dots+z_{${n - 1}}=\\dfrac{z_0(q^{${n}}-1)}{q-1}=0$, כי $q^{${n}}=1$. החיצים נסגרים למצולע.`,
-        show && `כולם על מעגל ברדיוס $|w|^{1/${n}} ${eq(roots[0].r)}$.`,
+        view === 'seq' && fillSim(wording.readouts.line5, cis(roots[0]), q, n),
+        view === 'sum' && fillSim(wording.readouts.line6, n - 1, n, n),
+        show && fillSim(wording.readouts.line7, n, eq(roots[0].r)),
       ]} />
       <Controls>
         <Slider k="n" label="$n$" value={n} min={2} max={12} onChange={(v) => { setN(v); reset(); }} />
         <Slider k="arg" label="$\arg w$" value={w.deg} min={0} max={355} step={5} onChange={(deg) => { setW({ ...w, deg }); reset(); }} show={`${fmt(w.deg)}^\\circ`} />
-        <Row k="presets"><Btn onClick={() => { setW({ r: 1, deg: 0 }); reset(); }}>שורשי יחידה: $w=1$</Btn>{view === 'search' && !all && <Btn onClick={() => setFound(roots.map((_, i) => i))}>גלו את כולם</Btn>}</Row>
+        <Row k="presets"><Btn onClick={() => { setW({ r: 1, deg: 0 }); reset(); }}>{wording.controls.button}</Btn>{view === 'search' && !all && <Btn onClick={() => setFound(roots.map((_, i) => i))}>{wording.controls.button2}</Btn>}</Row>
       </Controls>
       <Tasks items={[
-        { ask: 'במבט החיפוש, מצאו בעצמכם את **כל** השורשים בגרירה של $z$.', ok: view === 'search' && all && hit >= 0, why: 'שורש אחד מספיק: את השאר מקבלים בסיבוב חוזר ב־$\\frac{360^\\circ}{n}$, כי כל סיבוב כזה מוסיף ל־$z^n$ בדיוק $360^\\circ$.' },
-        { ask: 'מצאו $n$ ו־$w$ כך ש**אף** שורש לא יהיה ממשי ואף שורש לא יהיה מדומה טהור, אבל $w$ עצמו ממשי.', ok: near(mod(w.deg, 180), 0) && roots.every((r) => Math.abs(toP(r).x) > 1e-6 && Math.abs(toP(r).y) > 1e-6), why: 'למשל $z^4=-1$: הזוויות הן $45^\\circ,135^\\circ,225^\\circ,315^\\circ$. עבור $w$ חיובי תמיד יש שורש ממשי, ולכן $w$ חייב להיות שלילי.' },
-        { ask: 'שאלה הפוכה: מצאו $n$ ו־$w$ כך ש־$z_0=\\text{cis}\\,20^\\circ$ ו־$z_1=\\text{cis}\\,110^\\circ$ הם שני שורשים סמוכים.', ok: n === 4 && w.deg === 80 && near(w.r, 1), why: 'ההפרש בין שורשים סמוכים הוא $90^\\circ=\\frac{360^\\circ}{n}$, ולכן $n=4$. ואז $w=z_0^4=\\text{cis}\\,80^\\circ$.' },
+        { ask: wording.tasks.item1.ask, ok: view === 'search' && all && hit >= 0, why: wording.tasks.item1.why },
+        { ask: wording.tasks.item2.ask, ok: near(mod(w.deg, 180), 0) && roots.every((r) => Math.abs(toP(r).x) > 1e-6 && Math.abs(toP(r).y) > 1e-6), why: wording.tasks.item2.why },
+        { ask: wording.tasks.item3.ask, ok: n === 4 && w.deg === 80 && near(w.r, 1), why: wording.tasks.item3.why },
       ]} />
     </Sim>
   );

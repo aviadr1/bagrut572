@@ -11,7 +11,7 @@ import Example from '~/components/lesson/Example.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
-import InfiniteSquares from '~/components/sims/InfiniteSquares';
+import Sim from '~/components/Sim.astro';
 
 הולכים לעבר קיר שנמצא במרחק מטר אחד. קודם עוברים חצי מהדרך, אחר כך חצי ממה שנשאר, ושוב חצי ממה שנשאר, בלי להפסיק. המרחק שעברנו הוא
 
@@ -23,8 +23,7 @@ $$
 
 זה אותו סיפור בציור. הריבוע כולו הוא $1$, ובכל צעד צובעים חלק ממה שנשאר לבן. לפני שמגדילים את $n$ נחשו: כמה צעדים יידרשו כדי שהלבן כמעט לא ייראה? הסתכלו על הלבן ולא על הצבוע.
 
-<InfiniteSquares client:visible show="limit"
-  ask="כמה צעדים צריך כדי שהלבן כמעט ייעלם? והאם הצבוע יכול לעבור את הריבוע?" />
+<Sim name="InfiniteSquares" version="1" preset="InfiniteSquares/sequences-03-infinite-sum-01-convergence" />
 
 ## מתי הסכומים מתקרבים למספר
 

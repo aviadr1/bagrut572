@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "title": "זוויות בגופים",
+  "topic": "space",
+  "tryIt": "סובבו את הפירמידה והשוו בין זווית המקצוע לזווית הפאה.",
+  "notice": "בכל המקרים מורידים אנך ומוצאים משולש ישר זווית אחד. המשך הדרך הוא טריגונומטריה במישור.",
+  "presets": [
+    {
+      "id": "vectors-04-relations-and-angles-05-angle-line-plane",
+      "label": "זווית בין ישר למישור",
+      "props": {
+        "controls": [
+          "solid",
+          "a",
+          "b",
+          "h",
+          "triangle"
+        ],
+        "tasks": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "space-01-angles-in-solids-01-line-and-base",
+      "label": "זווית בין ישר לבסיס",
+      "hide": [
+        "tasks"
+      ],
+      "props": {
+        "initial": "pyramid",
+        "initialAngle": "edge",
+        "initialA": 8,
+        "initialB": 8,
+        "initialH": 4,
+        "controls": [
+          "a",
+          "b",
+          "h",
+          "triangle"
+        ],
+        "ask": "איפה הצל של $SA$, ומה קורה לו כשהגובה משתנה?",
+        "challenge": "$a=b=8$. האם גובה כפול נותן זווית כפולה?",
+        "answer": "לא. מ־$h=4$ ל־$h=8$ הזווית גדלה מ־$35.3^\\circ$ ל־$54.7^\\circ$. הטנגנס הוא שמוכפל, כי הצל לא השתנה."
+      }
+    },
+    {
+      "id": "space-01-angles-in-solids-04-angle-between-planes",
+      "label": "זווית בין שני מישורים",
+      "hide": [
+        "tasks"
+      ],
+      "props": {
+        "initial": "pyramid",
+        "initialAngle": "face",
+        "initialA": 8,
+        "initialB": 8,
+        "initialH": 4,
+        "controls": [
+          "a",
+          "b",
+          "h"
+        ],
+        "ask": "מה משנה את הזווית של הפאה: $a$, $b$ או $h$?",
+        "challenge": "למה $b$ לא משנה את הזווית, ו־$a$ כן?",
+        "answer": "$OM=\\frac a2$. הארכה של השדרה מאריכה את הפאה הצידה, אבל לא מרחיקה את $O$ מהשדרה."
+      }
+    }
+  ]
+}

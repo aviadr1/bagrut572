@@ -8,7 +8,7 @@ goals:
   - "לזהות אנך אמצעי ולכתוב את משוואתו"
   - "למצוא נקודה שמרחקיה מכמה נקודות שווים"
 ---
-import LociExplorer from '../../../../components/sims/LociExplorer';
+import Sim from '~/components/Sim.astro';
 import Theorem from '../../../../components/lesson/Theorem.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
@@ -17,7 +17,7 @@ import Reveal from '../../../../components/lesson/Reveal.astro';
 
 קחו שני בתים בנקודות $4$ ו־$2i$. איפה תעמדו כך שהמרחק לשניהם יהיה שווה? נקודה אחת ברורה: האמצע, $2+i$. אבל היא לא היחידה. אפשר להתרחק מהקטע, כל עוד לא מתקרבים לבית אחד יותר מאשר לשני.
 
-<LociExplorer client:visible initial="bisector" initialA={{ x: 4, y: 0 }} initialB={{ x: 0, y: 2 }} controls={['show']} lines={[2, 3, 4, 6]} tasks={[]} challenge="מצאו שלוש נקודות שונות שבהן שני המרחקים שווים. מה משותף להן?" />
+<Sim name="LociExplorer" version="1" preset="LociExplorer/complex-07-loci-02-perpendicular-bisector" />
 
 ## למה יוצא ישר, ולא מעגל
 

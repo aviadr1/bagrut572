@@ -1,0 +1,61 @@
+{
+  "opening": {
+    "title": "צירוף של שלושה וקטורי בסיס",
+    "ask": "איך מגיעים מ־$[[1]]$ אל $[[2]]$ רק בצעדים של $\\underline u,\\underline v,\\underline w$? גררו את ראשי החצים. גרירה על הרקע מסובבת."
+  },
+  "tasks": {
+    "item1": {
+      "ask": "[[1]]. הביאו את המסלול בדיוק אל $[[2]]$, ואז בדקו: האם המקדמים משתנים כשעוברים מתיבה למקבילון?",
+      "why": "[[1]] המקדמים לא תלויים באורכים או בזוויות של הגוף."
+    }
+  },
+  "goals": {
+    "item1": {
+      "def": "$C$ הוא הקודקוד הנגדי ל־$A$ בבסיס",
+      "why": "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{BC}=\\underline u+\\underline v$, כי $\\overrightarrow{BC}=\\overrightarrow{AD}=\\underline v$."
+    },
+    "item2": {
+      "def": "האלכסון השני של הבסיס, מ־$D$ אל $B$",
+      "why": "$\\overrightarrow{DB}=\\overrightarrow{AB}-\\overrightarrow{AD}=\\underline u-\\underline v$: סוף פחות התחלה."
+    },
+    "item3": {
+      "def": "$C'$ הוא הקודקוד שמעל $C$",
+      "why": "$\\overrightarrow{AC'}=\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CC'}=\\underline u+\\underline v+\\underline w$."
+    },
+    "item4": {
+      "def": "$M$ אמצע $CC'$",
+      "why": "$\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{BC}+\\tfrac12\\overrightarrow{CC'}=\\underline u+\\underline v+\\tfrac12\\underline w$."
+    },
+    "item5": {
+      "def": "$K$ מפגש אלכסוני הפאה $BCC'B'$",
+      "why": "מ־$B$ הולכים חצי מ־$\\underline v$ וחצי מ־$\\underline w$: $\\overrightarrow{AK}=\\underline u+\\tfrac12\\underline v+\\tfrac12\\underline w$."
+    },
+    "item6": {
+      "def": "$P$ על $D'C'$, $D'P:PC'=1:3$",
+      "why": "החלק הוא $\\tfrac14$ מהקטע (ולא $\\tfrac13$), כי $1+3=4$: $\\overrightarrow{AP}=\\tfrac14\\underline u+\\underline v+\\underline w$."
+    },
+    "item7": {
+      "def": "$M$ אמצע $BC$ ו־$N$ אמצע $D'C'$",
+      "why": "$\\overrightarrow{MN}=\\overrightarrow{MC}+\\overrightarrow{CC'}+\\overrightarrow{C'N}=\\tfrac12\\underline v+\\underline w-\\tfrac12\\underline u$. אפשר גם $\\overrightarrow{AN}-\\overrightarrow{AM}$."
+    }
+  },
+  "readouts": {
+    "valueText": "מקדם [[1]]",
+    "line": "המסלול שלכם: $[[1]]$",
+    "line2": "**הגעתם:** $\\overrightarrow{[[1]][[2]]}=[[3]]$",
+    "line3": "עדיין לא ב־$[[1]]$."
+  },
+  "diagram": {
+    "scene": "גוף עם וקטורי הבסיס u, v, w"
+  },
+  "controls": {
+    "pick": "יעד:",
+    "slider": "מקדם של $\\underline u$",
+    "slider2": "מקדם של $\\underline v$",
+    "slider3": "מקדם של $\\underline w$",
+    "pick2": "גוף:",
+    "pick3": "תיבה",
+    "pick4": "מקבילון",
+    "button": "החזירו את המבט"
+  }
+}

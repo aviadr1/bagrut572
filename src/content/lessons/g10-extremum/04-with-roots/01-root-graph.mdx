@@ -11,11 +11,11 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import ExtremumLab from '~/components/sims/g10-extremum/ExtremumLab';
+import Sim from '~/components/Sim.astro';
 
 נניח שיש לכם שדה בין נחל מתעקל לבין שני כבישים ישרים, ואתם רוצים לגדר בו מגרש מלבני גדול ככל האפשר. על המפה הכביש הראשון הוא ציר $x$, השני הוא הקו $x=12$, והנחל הוא הגרף של $y=\sqrt x$. המגרש צמוד לשני הכבישים, והפינה השמאלית העליונה שלו נוגעת בנחל, ב־$x=t$. איפה כדאי שהיא תהיה?
 
-<ExtremumLab client:visible initial="root" controls={['x', 'rule']} challenge="הקטינו את $t$ ל־$1$, ואז הגדילו ל־$9$. מה הרוויח המלבן בכל פעם, ומה הפסיד?" answer="ב־$t=1$ הוא רחב ונמוך: $11\cdot1=11$. ב־$t=9$ הוא גבוה וצר: $3\cdot3=9$. הטוב ביותר ביניהם." />
+<Sim name="ExtremumLab" version="1" preset="ExtremumLab/g10-extremum-04-with-roots-01-root-graph" />
 
 ## כותבים את השטח וגוזרים
 

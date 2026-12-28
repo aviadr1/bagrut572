@@ -13,7 +13,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import MirrorLab from '~/components/sims/g10-functions/MirrorLab';
+import Sim from '~/components/Sim.astro';
 
 קחו דף, שימו טיפת צבע רטוב בצד ימין, וקפלו אותו לאורך האמצע. כשפותחים, יש כתם זהה בצד שמאל, **באותו גובה**. זו סימטריה של קיפול.
 
@@ -36,7 +36,7 @@ $f$ **אי־זוגית** אם $f(-x)=-f(x)$ לכל $x$ בתחום. הגרף סי
 
 החליפו פונקציה וגררו את הנקודה הימנית. בכל מקום השוו בין שני הגבהים, ואז ענו על השאלה שמתחת לציור.
 
-<MirrorLab client:visible initial="a" initialX={0.5} />
+<Sim name="MirrorLab" version="1" preset="MirrorLab/g10-functions-03-powers-and-parity-03-parity" />
 
 ב־$x^2+x$ ראיתם גבהים שאינם שווים ואינם נגדיים. רוב הפונקציות כאלה: **לא זוגיות ולא אי־זוגיות**.
 

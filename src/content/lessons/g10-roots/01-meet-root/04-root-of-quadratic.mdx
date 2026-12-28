@@ -12,7 +12,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import RootLab from '~/components/sims/g10-roots/RootLab';
+import Sim from '~/components/Sim.astro';
 
 הפתח של מנהרה הוא חצי עיגול ברוחב $6$ מטרים. נהגת משאית רוצה לדעת מה הגובה של התקרה במרחק $x$ מטרים מהקיר השמאלי.
 
@@ -73,7 +73,7 @@ $$
 
 בסימולציה אפשר לגרור את קודקוד הפרבולה ולהחליף את הכיוון שלה. לפני שאתם מזיזים, נסו לומר מה יהיה תחום ההגדרה, ואז בדקו.
 
-<RootLab client:visible />
+<Sim name="RootLab" version="1" preset="RootLab/g10-roots-01-meet-root-04-root-of-quadratic" />
 
 <Steps>
 1. מוצאים את נקודות האפס של $f$ ואת הקודקוד שלה.

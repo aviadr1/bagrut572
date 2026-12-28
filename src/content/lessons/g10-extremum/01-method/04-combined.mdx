@@ -10,11 +10,11 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import ExtremumLab from '~/components/sims/g10-extremum/ExtremumLab';
+import Sim from '~/components/Sim.astro';
 
 לטיול נרשמו $40$ נוסעים, וכל אחד משלם $90$ שקלים. חברת ההסעות מציעה: על כל נוסע נוסף, המחיר יורד בשקל אחד **לכולם**. כל נוסע חדש מביא כסף, וגם מוזיל לכל האחרים. מתי ההכנסה הגדולה ביותר, וכמה ישלם אז כל נוסע?
 
-<ExtremumLab client:visible initial="trip" controls={['x']} challenge="הוסיפו נוסע אחד. כמה כסף הוא מביא, וכמה מפסידים על ה־40 שכבר רשומים?" answer="הוא משלם $89$. מפסידים שקל מכל אחד מ־$40$ הנוסעים. בסך הכול ההכנסה עולה ב־$49$: מ־$3600$ ל־$3649$." />
+<Sim name="ExtremumLab" version="1" preset="ExtremumLab/g10-extremum-01-method-04-combined" />
 
 ## חמש שאלות, ארבע מהן לפני הגזירה
 

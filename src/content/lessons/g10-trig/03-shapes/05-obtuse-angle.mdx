@@ -7,7 +7,7 @@ technique: "שימוש בשוויון sin(180° − α) = sin α"
 goals: [לחשב שטח של משולש קהה זווית, למצוא את שתי הזוויות שמתאימות לשטח נתון]
 ---
 import Shape from '~/components/figures/g10-trig/Shape';
-import ArmsArea from '~/components/sims/g10-trig/ArmsArea';
+import Sim from '~/components/Sim.astro';
 import Definition from '~/components/lesson/Definition.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -29,7 +29,7 @@ $$
 
 זה אותו שטח שקיבלנו בזווית של $40^\circ$. בדקו עוד זוגות. סמנו את התיבה כדי לראות את שתי הזוויות יחד.
 
-<ArmsArea client:visible initialAngle={140} showMirror />
+<Sim name="ArmsArea" version="1" preset="ArmsArea/g10-trig-03-shapes-05-obtuse-angle" />
 
 ## מה זה סינוס של 140 מעלות
 

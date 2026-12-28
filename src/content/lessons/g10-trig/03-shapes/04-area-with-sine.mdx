@@ -7,7 +7,7 @@ technique: שימוש בנוסחת השטח עם הסינוס
 goals: [להסביר מאיפה באה נוסחת השטח, להשתמש בה כדי למצוא שטח או זווית או צלע]
 ---
 import Shape from '~/components/figures/g10-trig/Shape';
-import ArmsArea from '~/components/sims/g10-trig/ArmsArea';
+import Sim from '~/components/Sim.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -16,7 +16,7 @@ import Mistake from '~/components/lesson/Mistake.astro';
 
 שני קרשים מחוברים בציר, באורכים $8$ ו־$5$. פותחים וסוגרים את הזווית ביניהם. הקרשים לא משתנים, אבל המשולש שביניהם כן. באיזו זווית השטח הכי גדול? נחשו, ואז בדקו.
 
-<ArmsArea client:visible initialAngle={25} max={90} tasks={[1]} />
+<Sim name="ArmsArea" version="1" preset="ArmsArea/g10-trig-03-shapes-04-area-with-sine" />
 
 הקרש התחתון הוא הבסיס, והוא תמיד $8$. מה שמשתנה הוא הגובה: כמה גבוה מגיע הקצה של הקרש השני. את זה כבר יודעים לחשב. הקרש הוא היתר של משולש ישר זווית, והגובה נמצא מול הזווית:
 

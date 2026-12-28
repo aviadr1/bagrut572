@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "title": "מה נשאר בקופסה",
+  "topic": "g10-probability",
+  "tryIt": "הוציאו כדור עם החזרה ובלי החזרה, והשוו את הקופסה לפני הכדור השני.",
+  "notice": "בלי החזרה משתנים גם המונה וגם המכנה.",
+  "presets": [
+    {
+      "id": "g10-probability-04-tree-02-with-and-without-return",
+      "label": "עם החזרה ובלי החזרה",
+      "props": {
+        "tasks": [
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

@@ -4,6 +4,8 @@ import { Btn, Check, Controls, Readout, Row, Sim, Slider, Tasks } from '../../li
 import type { Embed } from '../../lib/plot/embed';
 import { usePlay } from '../../lib/plot/hooks';
 import { abs, angDiff, argDeg, clamp, cTex, fmt, mul, near, p, snap, toP, toPolar, type P } from '../../lib/plot/math';
+import wording from '../../data/sim-copy/ComplexMultiply.json' with { type: 'json' };
+import { fillSim } from '../../data/sim-copy/fill';
 
 const O = p(0, 0); const ONE = p(1, 0);
 /** The integer grid after multiplying the whole plane by m. */
@@ -19,9 +21,9 @@ export default function ComplexMultiply({ initialZ = p(2, 1), initialW = p(1, 1)
   const cart = (v: P, s: number, M: number) => p(clamp(snap(v.x, s), -M, M), clamp(snap(v.y, s), -M, M)); const zero = Z.r === 0 || W.r === 0;
   const a = argDeg(zw);
   return (
-    <Sim embed={embed} name="ComplexMultiply" title="כפל מרוכבים כסיבוב ומתיחה" ask="מה עושה הכפל ב־$w$ לכל המישור בבת אחת? לחצו על ההפעלה ועקבו אחרי הרשת."
+    <Sim embed={embed} name="ComplexMultiply" title={wording.opening.title} ask={wording.opening.ask}
       stage={
-        <Plot x={[-4.6, 4.6]} label="כפל מספרים מרוכבים" xName="Re" yName="Im">
+        <Plot x={[-4.6, 4.6]} label={wording.diagram.plot} xName="Re" yName="Im">
           <Ring at={O} r={1} dash="4 4" />
           {grid && <MovedGrid m={mv} />}
           <Poly pts={[O, ONE, z]} close stroke={C.a} width={1} fill={C.a} fillOpacity={0.12} />
@@ -36,19 +38,19 @@ export default function ComplexMultiply({ initialZ = p(2, 1), initialW = p(1, 1)
       }>
       <Readout lines={[
         `$z=${cTex(z)}$, $\\;w=${cTex(w)}$, $\\;zw=${cTex(zw)}$`,
-        `מתיחה: $|zw|=|z|\\cdot|w| \\approx ${fmt(Z.r)}\\cdot ${fmt(W.r)} \\approx ${fmt(abs(zw))}$`,
-        zero || a === null ? 'כשאחד הגורמים הוא $0$ המכפלה $0$, ואין לה ארגומנט.' : `סיבוב: $${fmt(Z.deg, 1)}^\\circ + ${fmt(W.deg, 1)}^\\circ = ${fmt(Z.deg + W.deg, 1)}^\\circ$${Z.deg + W.deg >= 360 ? `, כלומר $${fmt(a, 1)}^\\circ$` : ''}`,
-        'המשולש $O,1,z$ הופך למשולש $O,w,zw$: אותה צורה, מסובבת ומוגדלת.',
+        fillSim(wording.readouts.line, fmt(Z.r), fmt(W.r), fmt(abs(zw))),
+        zero || a === null ? wording.readouts.line2 : fillSim(wording.readouts.line3, fmt(Z.deg, 1), fmt(W.deg, 1), fmt(Z.deg + W.deg, 1), Z.deg + W.deg >= 360 ? fillSim(wording.readouts.line4, fmt(a, 1)) : ''),
+        wording.readouts.line5,
       ]} />
       <Controls>
-        <Row k="play"><Btn primary onClick={() => (playing ? stop() : play(0, 1, 1800))}>{playing ? 'עצרו' : 'כפלו את המישור ב־$w$'}</Btn></Row>
-        <Slider k="progress" label="התקדמות הכפל" value={Math.round(t * 100)} min={0} max={100} onChange={(v) => { stop(); setT(v / 100); }} show={`${Math.round(t * 100)}\\%`} />
-        <Check k="grid" label="הראו את הרשת אחרי הכפל" on={grid} set={setGrid} />
+        <Row k="play"><Btn primary onClick={() => (playing ? stop() : play(0, 1, 1800))}>{playing ? wording.controls.button : wording.controls.button2}</Btn></Row>
+        <Slider k="progress" label={wording.controls.slider} value={Math.round(t * 100)} min={0} max={100} onChange={(v) => { stop(); setT(v / 100); }} show={`${Math.round(t * 100)}\\%`} />
+        <Check k="grid" label={wording.controls.check} on={grid} set={setGrid} />
       </Controls>
       <Tasks items={[
-        { ask: 'מצאו $w$ שמסובב כל מספר ב־$90^\\circ$ נגד כיוון השעון **בלי** למתוח.', ok: near(w.x, 0) && near(w.y, 1), why: '$w=i$: המודול שלו $1$ והארגומנט $90^\\circ$. זו גם הסיבה ש־$i\\cdot i=-1$: שני רבעי סיבוב הם חצי סיבוב.' },
-        { ask: 'מבלי להזיז את $z$ לציר, הזיזו את $w$ עד ש־$zw$ יהיה ממשי **חיובי**.', ok: !zero && near(zw.y, 0) && zw.x > 0 && !near(z.y, 0), why: 'הסיבוב של $w$ חייב לבטל את הזווית של $z$: $\\arg w=-\\arg z$. לכן $w$ הוא על הקרן של $\\overline z$, ובפרט $z\\cdot\\overline z=|z|^2$.' },
-        { ask: 'מצאו $w$ שמסובב ב־$180^\\circ$ ומקטין פי $2$.', ok: near(w.x, -0.5) && near(w.y, 0), why: '$w=-\\frac12=\\frac12\\,\\text{cis}\\,180^\\circ$. כפל במספר שלילי הוא סיבוב בחצי מעגל.' },
+        { ask: wording.tasks.item1.ask, ok: near(w.x, 0) && near(w.y, 1), why: wording.tasks.item1.why },
+        { ask: wording.tasks.item2.ask, ok: !zero && near(zw.y, 0) && zw.x > 0 && !near(z.y, 0), why: wording.tasks.item2.why },
+        { ask: wording.tasks.item3.ask, ok: near(w.x, -0.5) && near(w.y, 0), why: wording.tasks.item3.why },
       ]} />
     </Sim>
   );

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "title": "זוגית, אי־זוגית או לא זו ולא זו",
+  "topic": "g10-functions",
+  "tryIt": "בחרו פונקציה והשוו בין הגובה ב־$x$ לגובה ב־$-x$.",
+  "notice": "כדי לפסול מספיק מקום אחד. כדי לקבוע שהפונקציה זוגית צריך לבדוק $x$ כללי.",
+  "presets": [
+    {
+      "id": "g10-functions-03-powers-and-parity-03-parity",
+      "label": "פונקציה זוגית ואי־זוגית",
+      "props": {
+        "initial": "a",
+        "initialX": 0.5
+      }
+    },
+    {
+      "id": "g10-functions-03-powers-and-parity-04-use-symmetry",
+      "label": "משלימים גרף לפי סימטריה",
+      "props": {
+        "initial": "b",
+        "initialX": 1
+      }
+    }
+  ]
+}

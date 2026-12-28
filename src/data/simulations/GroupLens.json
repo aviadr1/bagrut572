@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "title": "מסתכלים רק על קבוצה",
+  "topic": "g10-probability",
+  "tryIt": "בחרו קבוצה אחת בטבלה ובדקו במה מחלקים עכשיו.",
+  "notice": "המידע ״ידוע ש...״ מקטין את המכנה לסכום של שורה או עמודה. החלפת התפקידים משנה את המכנה, ולכן גם את התוצאה.",
+  "presets": [
+    {
+      "id": "g10-probability-03-conditional-03-independence",
+      "label": "מאורעות בלתי תלויים",
+      "props": {
+        "initialCells": [
+          6,
+          12,
+          3,
+          10
+        ],
+        "controls": [
+          "group",
+          "cells"
+        ],
+        "tasks": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "g10-probability-02-table-04-inside-a-group",
+      "label": "הסתברות בתוך קבוצה",
+      "props": {
+        "controls": [
+          "group",
+          "ask"
+        ],
+        "tasks": [
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

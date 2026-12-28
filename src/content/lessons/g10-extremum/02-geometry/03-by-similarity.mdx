@@ -11,11 +11,11 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import ExtremumLab from '~/components/sims/g10-extremum/ExtremumLab';
+import Sim from '~/components/Sim.astro';
 
 מלוח בצורת משולש ישר זווית, עם ניצבים $12$ ו־$9$, רוצים לנסר מלבן. פינה אחת של המלבן בזווית הישרה, והפינה שמולה על היתר. איזה מלבן הכי גדול?
 
-<ExtremumLab client:visible initial="right" controls={['x', 'rule']} challenge="כשהרוחב גדל ב־$4$, בכמה קטן הגובה? בדקו בשני מקומות שונים." answer="ב־$3$, בכל מקום. הגובה יורד בקצב קבוע, כי הפינה זזה על קו ישר." />
+<Sim name="ExtremumLab" version="1" preset="ExtremumLab/g10-extremum-02-geometry-03-by-similarity" />
 
 הפעם אין גדר ואין סכום קבוע. ובכל זאת אי אפשר לבחור את הרוחב ואת הגובה בנפרד: אם רוצים מלבן רחב יותר, הפינה צריכה לזוז ימינה לאורך היתר, ושם הלוח נמוך יותר. איך כותבים את זה בנוסחה?
 
@@ -54,7 +54,7 @@ $$
 <Example title="מלבן שעומד על הבסיס">
 בסיס משולש $20$ והגובה אליו $10$. חוסמים בו מלבן שצלע אחת שלו על הבסיס. מהו השטח הגדול ביותר?
 
-<ExtremumLab client:visible initial="base" controls={['x']} lines={[1]} />
+<Sim name="ExtremumLab" version="1" preset="ExtremumLab/g10-extremum-02-geometry-03-by-similarity-2" />
 
 מעל המלבן שוב משולש קטן דומה. הבסיס שלו הוא רוחב המלבן, $x$, והגובה שלו $10-y$. לכן $\frac{x}{20}=\frac{10-y}{10}$.
 

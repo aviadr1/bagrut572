@@ -11,7 +11,7 @@ import Example from '~/components/lesson/Example.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
-import ExpLogGraph from '~/components/sims/ExpLogGraph';
+import Sim from '~/components/Sim.astro';
 
 הקישו במחשבון את $\ln10$ ואת $\ln11$: ההפרש הוא $0.095$, בערך $\frac1{10}$. עכשיו $\ln100$ ו־$\ln101$: ההפרש $0.00995$, בערך $\frac1{100}$. אותו צעד של $1$ מזיז את הלוגריתם הרבה פחות כשהמספר גדול.
 
@@ -23,9 +23,7 @@ import ExpLogGraph from '~/components/sims/ExpLogGraph';
 
 בציור $P$ על $e^x$, ו־$P'$ היא השיקוף שלה על $\ln x$. גררו את $P$ למעלה. השיפוע שלה גדל, והגרף של $\ln$ ליד $P'$ משתטח.
 
-<ExpLogGraph client:visible initialB={2.7} initialX={1} showLog showTangent={false} move={['P']} controls={['log']} lines={[3, 4]} tasks={[]}
-  ask="כש־$P$ עולה על $e^x$, מה קורה לשיפוע ליד $P'$ על $\ln x$?"
-  challenge="הביאו את $P$ לגובה $1$. מה השיפוע של $\ln x$ בנקודה $P'$?" answer="$P$ היא $(0,1)$ והשיפוע שלה $1$. $P'$ היא $(1,0)$, וגם שם השיפוע $1$." />
+<Sim name="ExpLogGraph" version="1" preset="ExpLogGraph/exp-log-02-logarithmic-03-derivative" />
 
 <Theorem title="נגזרת של לוגריתם">
 $$

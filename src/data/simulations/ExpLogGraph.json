@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "title": "מעריכית, לוגריתם והולדת $e$",
+  "topic": "exp-log",
+  "tryIt": "שנו את הבסיס $b$ וחפשו שיפוע $1$ בנקודה $(0,1)$.",
+  "notice": "השיפוע ב־$0$ הוא $\\ln b$. הבסיס היחיד שנותן $1$ הוא $e$, ולכן $(e^x)'=e^x$.",
+  "presets": [
+    {
+      "id": "exp-log-02-logarithmic-03-derivative",
+      "label": "גזירת לוגריתם",
+      "hide": [
+        "tasks"
+      ],
+      "props": {
+        "initialB": 2.7,
+        "initialX": 1,
+        "showLog": true,
+        "showTangent": false,
+        "move": [
+          "P"
+        ],
+        "controls": [
+          "log"
+        ],
+        "lines": [
+          3,
+          4
+        ],
+        "ask": "כש־$P$ עולה על $e^x$, מה קורה לשיפוע ליד $P'$ על $\\ln x$?",
+        "challenge": "הביאו את $P$ לגובה $1$. מה השיפוע של $\\ln x$ בנקודה $P'$?",
+        "answer": "$P$ היא $(0,1)$ והשיפוע שלה $1$. $P'$ היא $(1,0)$, וגם שם השיפוע $1$."
+      }
+    },
+    {
+      "id": "exp-log-01-exponential-02-derivative",
+      "label": "גזירת פונקציה מעריכית",
+      "props": {
+        "show": "exp"
+      }
+    }
+  ]
+}

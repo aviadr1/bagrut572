@@ -10,7 +10,7 @@ goals:
 ---
 import Drawing from '~/components/ideas/Drawing.astro';
 import Terms from '../_Terms.astro';
-import GeometricSpiral from '../../../../components/sims/GeometricSpiral';
+import Sim from '~/components/Sim.astro';
 import Theorem from '../../../../components/lesson/Theorem.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Example from '../../../../components/lesson/Example.astro';
@@ -62,8 +62,7 @@ $$
 
 בסימולציה הסתכלו על המשולש הראשון והשני בלבד. נסו לנחש פי כמה קטן השני, ואז קראו את יחס השטחים בשורת התוצאות.
 
-<GeometricSpiral client:visible initialZ1={{ r: 2, deg: 20 }} initialQ={{ r: 0.8, deg: 60 }} initialN={7} showAxisMarks={false} controls={['r', 'arg']} lines={[1, 5]}
-  challenge="באיזה $|q|$ שטח כל משולש הוא בדיוק חצי מהקודם?" answer="$|q|^2=\frac12$, כלומר $|q|=\frac{\sqrt2}2\approx0.71$." />
+<Sim name="GeometricSpiral" version="1" preset="GeometricSpiral/complex-sequences-04-exam-strategy-02-areas" />
 
 <Steps>
 1. מחשבים את $T_1$ מהמודולים של $a_1,a_2$ ומהסינוס של $\theta$.

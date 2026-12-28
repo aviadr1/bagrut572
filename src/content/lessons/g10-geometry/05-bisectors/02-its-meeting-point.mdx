@@ -6,7 +6,7 @@ level: 2
 technique: שימוש במפגש האנכים האמצעיים של משולש
 goals: [להשתמש בשוויון המרחקים משלושת הקודקודים, למצוא את מפגש האנכים האמצעיים על הצירים]
 ---
-import TriangleLab from '~/components/sims/g10-geometry/TriangleLab';
+import Sim from '~/components/Sim.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Geo from '~/components/figures/g10-geometry/Geo.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -15,7 +15,7 @@ import Mistake from '~/components/lesson/Mistake.astro';
 
 שלושה חברים גרים בשלושה מקומות שאינם על ישר אחד, ורוצים להיפגש בנקודה שרחוקה מכולם באותה מידה. האם תמיד יש נקודה כזאת? גררו את הקודקודים ועקבו אחרי שלושת המרחקים.
 
-<TriangleLab client:visible show="perp" />
+<Sim name="TriangleLab" version="1" preset="TriangleLab/g10-geometry-05-bisectors-02-its-meeting-point" />
 
 תמיד יש נקודה כזאת, ושלושת האנכים האמצעיים עוברים דרכה. לפעמים היא בתוך המשולש ולפעמים מחוצה לו.
 

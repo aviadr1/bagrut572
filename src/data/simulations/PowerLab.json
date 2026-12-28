@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "title": "חזקות זו מול זו",
+  "topic": "g10-functions",
+  "tryIt": "השוו בין שתי חזקות ב־$x=0.5$ וב־$x=1.5$.",
+  "notice": "בין $0$ ל־$1$ חזקה גבוהה נותנת מספר קטן יותר. מעבר ל־$1$ הסדר מתהפך.",
+  "presets": [
+    {
+      "id": "g10-functions-03-powers-and-parity-01-even-powers",
+      "label": "חזקות זוגיות",
+      "props": {
+        "kind": "even",
+        "initialN": 2,
+        "initialM": 4,
+        "initialX": 1.25,
+        "controls": [
+          "x",
+          "m"
+        ]
+      }
+    },
+    {
+      "id": "g10-functions-03-powers-and-parity-02-odd-powers",
+      "label": "חזקות אי־זוגיות",
+      "props": {
+        "kind": "odd",
+        "initialN": 3,
+        "initialM": 5,
+        "initialX": -1.25,
+        "controls": [
+          "x",
+          "m"
+        ],
+        "tasks": [
+          2
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "title": "בונים מקום גאומטרי",
+  "topic": "analytic",
+  "tryIt": "הריצו את $M$, נחשו את העקומה, ורק אז פתחו את המשוואה.",
+  "notice": "השיטה קבועה: מסמנים $P(x,y)$, מבטאים את $M$ בעזרת $P$ ומציבים במשוואה של $M$.",
+  "presets": [
+    {
+      "id": "analytic-05-loci-03-by-definition",
+      "label": "זיהוי לפי ההגדרה, מרכזי מעגלים משיקים",
+      "props": {
+        "initial": "fold"
+      }
+    },
+    {
+      "id": "analytic-05-loci-05-moving-point",
+      "label": "נקודה שתלויה בנקודה נעה",
+      "props": {
+        "initial": "mid"
+      }
+    },
+    {
+      "id": "analytic-03-ellipse-05-stretch-and-shift",
+      "label": "הזזה ומתיחה של עקומות",
+      "props": {
+        "initial": "press",
+        "initialK": 0.6
+      }
+    },
+    {
+      "id": "analytic-02-parabola-01-definition",
+      "label": "הגדרת הפרבולה, מוקד ומדריך",
+      "props": {
+        "initial": "direct"
+      }
+    }
+  ]
+}

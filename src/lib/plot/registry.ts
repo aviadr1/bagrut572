@@ -1,28 +1,67 @@
-import type { TopicId } from '../../data/curriculum';
-import { defaults } from '../../data/topics/collect';
-/** Text of the gallery page: what each simulation asks you to try, and what to notice. Math in $...$. */
+import { z } from 'zod';
+import { ALL_TOPICS, type TopicId } from '../../data/curriculum';
+import { SIM_OPTIONS, simNames, simName, filterNames, type SimName, type SimProps } from './simulation-options';
+
+/** Preserve the public gallery shape and order. The filename is the immutable renderer ID. */
 export interface SimInfo { name: string; title: string; topic: TopicId; tryIt: string; notice: string }
-const OWN: SimInfo[] = [
-  { name: 'GeometricBars', title: 'סדרה הנדסית כעמודות', topic: 'sequences', tryIt: 'גררו את הראש של $a_2$ מעל $a_1$, מתחתיו ומתחת לציר.', notice: 'שני איברים קובעים הכול. הסימן של $q$ קובע אם הסימנים מתחלפים, והגודל $|q|$ קובע אם האיברים דועכים.' },
-  { name: 'InfiniteSquares', title: 'סכום אינסופי כשטח', topic: 'sequences', tryIt: 'הוסיפו צעדים עד שלא רואים יותר שטח לא צבוע, ואז עברו לשורת הריבועים.', notice: 'השארית היא $q^n$, והיא שואפת ל־$0$. סכום השטחים וסכום הצלעות הם שתי סדרות שונות, עם מנות $q^2$ ו־$q$.' },
-  { name: 'GaussPlane', title: 'מישור גאוס', topic: 'complex', tryIt: 'גררו את $z$ בין הרביעים והשוו בין הזווית שבציור לזו של המחשבון.', notice: 'הצמוד הוא שיקוף בציר הממשי, וההופכי נמצא על אותה קרן כמו הצמוד.' },
-  { name: 'ComplexMultiply', title: 'כפל כסיבוב ומתיחה', topic: 'complex', tryIt: 'בחרו $w$ והפעילו את הכפל על כל הרשת.', notice: 'הזוויות מתחברות והמודולים מוכפלים. הרשת נשארת ריבועית: רק מסתובבת וגדלה.' },
-  { name: 'DeMoivre', title: 'משפט דה־מואבר', topic: 'complex', tryIt: 'בנו את $z^n$ צעד צעד, והגדילו את $n$ עד שהזווית עוברת סיבוב שלם.', notice: 'רק שארית הזווית אחרי חלוקה ב־$360^\\circ$ קובעת את הכיוון.' },
-  { name: 'RootsOfUnity', title: 'שורשים מסדר $n$', topic: 'complex', tryIt: 'מצאו את השורשים בגרירה, ואז עברו למבט "סדרה הנדסית".', notice: 'השורשים הם קודקודי מצולע משוכלל, סדרה הנדסית עם $q=\\text{cis}\\frac{360^\\circ}{n}$, וסכומם $0$.' },
-  { name: 'LociExplorer', title: 'מקומות גאומטריים במישור גאוס', topic: 'complex', tryIt: 'סמנו נקודות שמקיימות את התנאי, נחשו את הצורה ורק אז גלו אותה.', notice: '$|z-a|$ הוא מרחק. ברגע שקוראים את התנאי כמשפט על מרחקים, הצורה ברורה גם בלי אלגברה.' },
-  { name: 'GeometricSpiral', title: 'איברי הסדרה כספירלה', topic: 'complex-sequences', tryIt: 'גררו את $q$ דרך מעגל היחידה, מבפנים החוצה.', notice: 'על המעגל עצמו, כשהזווית מחלקת סיבובים שלמים, הספירלה נסגרת למצולע משוכלל.' },
-  { name: 'ComplexSumPath', title: 'מסלול הסכומים', topic: 'complex-sequences', tryIt: 'הוסיפו איברים זה אחר זה עבור $|q|<1$, ואחר כך עבור $|q|=1$.', notice: 'המסלול מתכנס אל $\\frac{a_1}{1-q}$ או סובב סביב אותה נקודה. מצולע סגור פירושו סכום $0$.' },
-  { name: 'DotProduct', title: 'מכפלה סקלרית כהיטל', topic: 'vectors', tryIt: 'גררו את $\\underline v$ לאורך הקו המקווקו.', notice: 'רק החלק של $\\underline v$ שבכיוון $\\underline u$ משפיע על המכפלה. כשההיטל נעלם, הווקטורים מאונכים.' },
-  { name: 'VectorAdd3D', title: 'צירוף של $\\underline u,\\underline v,\\underline w$', topic: 'vectors', tryIt: 'הגיעו לנקודת היעד בשלושה צעדים, ואז החליפו מתיבה למקבילון.', notice: 'המקדמים נקבעים רק מהיחסים על הקטעים. כל מסלול מ־$A$ אל $M$ נותן אותו צירוף.' },
-  { name: 'PlaneLine3D', title: 'ישר ומישור', topic: 'vectors', tryIt: 'שנו את כיוון הישר עד ש־$\\underline n\\cdot\\underline u=0$, ואז הזיזו את $A$.', notice: 'כיוון המאונך לנורמל פירושו ישר מקביל למישור או מוכל בו. ההצבה של נקודה אחת מכריעה.' },
-  { name: 'SolidAngles', title: 'זוויות בגופים', topic: 'space', tryIt: 'סובבו את הפירמידה והשוו בין זווית המקצוע לזווית הפאה.', notice: 'בכל המקרים מורידים אנך ומוצאים משולש ישר זווית אחד. המשך הדרך הוא טריגונומטריה במישור.' },
-  { name: 'ConicExplorer', title: 'חתכי חרוט לפי מרחקים', topic: 'analytic', tryIt: 'גררו את $M$ וצפו בשני הפסים שמתחת לציור.', notice: 'באליפסה סכום אורכי הפסים קבוע, בהיפרבולה ההפרש קבוע, ובפרבולה הם שווים.' },
-  { name: 'LocusBuilder', title: 'בונים מקום גאומטרי', topic: 'analytic', tryIt: 'הריצו את $M$, נחשו את העקומה, ורק אז פתחו את המשוואה.', notice: 'השיטה קבועה: מסמנים $P(x,y)$, מבטאים את $M$ בעזרת $P$ ומציבים במשוואה של $M$.' },
-  { name: 'ExpLogGraph', title: 'מעריכית, לוגריתם והולדת $e$', topic: 'exp-log', tryIt: 'שנו את הבסיס $b$ וחפשו שיפוע $1$ בנקודה $(0,1)$.', notice: 'השיפוע ב־$0$ הוא $\\ln b$. הבסיס היחיד שנותן $1$ הוא $e$, ולכן $(e^x)\'=e^x$.' },
-  { name: 'DerivativeLink', title: 'הקשר בין $f$, $f\'$ ו־$f\'\'$', topic: 'exp-log', tryIt: 'גררו את $x$ והשוו בין שלושת הגרפים. אחר כך עברו לזיהוי.', notice: 'קיצון של $f$ הוא חיתוך של $f\'$ עם הציר, ופיתול של $f$ הוא קיצון של $f\'$.' },
-  { name: 'AreaIntegral', title: 'שטח ואינטגרל', topic: 'exp-log', tryIt: 'הגדילו את מספר המלבנים, ואז גררו את הגבולות.', notice: 'האינטגרל סופר שטח מתחת לציר כשלילי. לשטח גאומטרי מפצלים בנקודות החיתוך.' },
-  { name: 'TransformLab', title: 'מעבדת טרנספורמציות', topic: 'exp-log', tryIt: 'התאימו את הגרף לגרף המטרה.', notice: 'שינוי בתוך הסוגריים פועל על $x$ ובכיוון ההפוך; שינוי מחוץ לפונקציה פועל על $y$.' },
-  { name: 'GrowthDecay', title: 'גדילה ודעיכה', topic: 'growth', tryIt: 'גררו את $t$ ובדקו כמה זמן עובר בין הכפלה להכפלה.', notice: 'זמן ההכפלה (או מחצית החיים) לא תלוי בכמות ההתחלתית ולא ברגע שבו מתחילים.' },
-];
-/** Together with topics/<id>/sims.ts of every later topic. */
-export const SIMS: SimInfo[] = [...OWN, ...defaults(import.meta.glob<{ default: SimInfo[] }>('../../data/topics/*/sims.ts', { eager: true })).flat()];
+const text = z.string().regex(/\S/);
+const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const version = z.literal(1);
+const filters = z.enum(filterNames);
+const file = z.strictObject({
+  version, title: text, topic: z.enum(ALL_TOPICS.map((t) => t.id)), tryIt: text, notice: text,
+  presets: z.array(z.strictObject({
+    id, label: text, props: z.record(z.string(), z.unknown()).optional(),
+    // Sveltia omits empty optional lists on save. Persist "hide all" independently.
+    hide: z.array(filters).optional(),
+  })).optional(),
+});
+
+export function parseSimulation(name: SimName, data: unknown) {
+  const { presets = [], ...metadata } = file.parse(data);
+  const seen = new Set<string>();
+  return { ...metadata, presets: presets.map(({ id, label, props = {}, hide = [] }) => {
+    if (seen.has(id)) throw new Error(`Duplicate simulation preset ${name}/${id}`);
+    seen.add(id);
+    const settings = SIM_OPTIONS[name].parse(props);
+    for (const key of hide) {
+      if (settings[key]?.length) throw new Error(`${name}/${id}: cannot hide and select ${key}`);
+      settings[key] = [];
+    }
+    return { id, label, props: settings };
+  }) };
+}
+
+const files = import.meta.glob('../../data/simulations/*.json', { eager: true, import: 'default' });
+export const simulations = simNames.map((name) => {
+  const path = `../../data/simulations/${name}.json`;
+  try {
+    return { name, ...parseSimulation(name, files[path]) };
+  } catch (error) {
+    throw new Error(`${path}: ${error}`, { cause: error });
+  }
+});
+if (Object.keys(files).length !== simulations.length) throw new Error('Unregistered simulation file in src/data/simulations');
+
+export const SIMS: SimInfo[] = simulations.map(({ name, title, topic, tryIt, notice }) => ({ name, title, topic, tryIt, notice }));
+
+/** MDX can supply typed props directly. The rich-text editor uses simple literal attributes
+ * and named presets for structured values. Overrides replace whole properties, including []. */
+const embed = z.looseObject({
+  name: simName, version: z.union([version, z.literal('1')]).default(1), preset: z.string().min(1).optional(),
+  props: z.record(z.string(), z.unknown()).optional(),
+});
+type ResolvedSimulation = { [N in SimName]: { name: N; version: 1; props: SimProps<N> } }[SimName];
+export function resolveSimulation(input: unknown): ResolvedSimulation {
+  const { name, version, preset, props = {}, ...inline } = embed.parse(input);
+  const base = simulations.find((s) => s.name === name)!.presets.find((p) => p.id === preset || name + '/' + p.id === preset);
+  if (preset && !base) throw new Error(`Unknown simulation preset ${name}/${preset}`);
+  for (const key of filterNames) {
+    const value = inline[key];
+    if (typeof value !== 'string') continue;
+    const items = value === 'none' ? [] : value.split(',').map((s) => s.trim());
+    inline[key] = key === 'lines' || key === 'tasks' ? items.map(Number) : items;
+  }
+  // The schema is looked up by the same discriminant Astro uses for static island dispatch.
+  return { name, version: Number(version), props: SIM_OPTIONS[name].parse({ ...base?.props, ...props, ...inline }) } as ResolvedSimulation;
+}

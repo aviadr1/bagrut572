@@ -8,7 +8,7 @@ goals:
   - "לסובב נקודה ב־$90^\\circ$ סביב כל מרכז"
   - "להשלים ריבוע או משולש ישר זווית ושווה שוקיים"
 ---
-import ComplexMultiply from '../../../../components/sims/ComplexMultiply';
+import Sim from '~/components/Sim.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
@@ -29,8 +29,7 @@ $$
 
 גררו את $z$ בכל המישור, וגם דרך הצירים. הזווית הישרה בין $z$ ל־$iz$ נשמרת בכל מקום.
 
-<ComplexMultiply client:visible initialW={{ x: 0, y: 1 }} move={['z']} lines={[1, 2, 3]}
-  challenge="מצאו $z$ שעבורו $iz=-3+2i$." answer="$z=2+3i$. חוזרים אחורה בסיבוב של $90^\circ$ עם כיוון השעון." />
+<Sim name="ComplexMultiply" version="1" preset="ComplexMultiply/complex-02-gauss-plane-05-rotation-by-i" />
 
 עכשיו ברור מאיפה בא $i^2=-1$. שני רבעי סיבוב הם חצי סיבוב, וחצי סיבוב הופך כל מספר לנגדי שלו.
 

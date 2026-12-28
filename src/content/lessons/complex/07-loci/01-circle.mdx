@@ -8,7 +8,7 @@ goals:
   - "לקרוא מרכז ורדיוס מתוך תנאי עם מודול אחד"
   - "לזהות מעגל בתוך משוואה עם $z\\overline z$"
 ---
-import LociExplorer from '../../../../components/sims/LociExplorer';
+import Sim from '~/components/Sim.astro';
 import Definition from '../../../../components/lesson/Definition.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
@@ -19,7 +19,7 @@ import Reveal from '../../../../components/lesson/Reveal.astro';
 
 מה משותף לאלה שמתאימים? הביטוי בתוך המודול הוא $z-(3+2i)$: החץ שיוצא מהנקודה $3+2i$ ומגיע אל $z$. המודול הוא אורך החץ. התנאי לא אומר דבר על הכיוון שלו, רק שאורכו $2$. אם מסובבים חץ באורך $2$ סביב הנקודה $3+2i$, הקצה שלו מצייר מעגל.
 
-<LociExplorer client:visible initial="circle" initialA={{ x: 1, y: 1 }} initialK={2} controls={['k', 'show']} lines={[2, 3, 4, 6]} tasks={[]} challenge="הזיזו את $a$ כך שהמעגל יעבור בראשית, בלי לשנות את הרדיוס." />
+<Sim name="LociExplorer" version="1" preset="LociExplorer/complex-07-loci-01-circle" />
 
 <Definition title="מקום גאומטרי">
 אוסף **כל** הנקודות שמקיימות תנאי נתון, ורק הן. המקום הגאומטרי של $|z-c|=r$, עבור $r\gt 0$, הוא המעגל שמרכזו $c$ ורדיוסו $r$.

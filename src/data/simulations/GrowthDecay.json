@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "title": "גדילה ודעיכה",
+  "topic": "growth",
+  "tryIt": "גררו את $t$ ובדקו כמה זמן עובר בין הכפלה להכפלה.",
+  "notice": "זמן ההכפלה (או מחצית החיים) לא תלוי בכמות ההתחלתית ולא ברגע שבו מתחילים.",
+  "presets": [
+    {
+      "id": "model",
+      "label": "מודל גדילה בעשרה אחוזים",
+      "props": {
+        "show": "model",
+        "initialM": 40,
+        "initialRate": 10
+      }
+    },
+    {
+      "id": "growth-01-models-04-half-life",
+      "label": "זמן מחצית חיים וזמן הכפלה",
+      "props": {
+        "show": "halflife",
+        "initialM": 80,
+        "initialRate": -15
+      }
+    }
+  ]
+}

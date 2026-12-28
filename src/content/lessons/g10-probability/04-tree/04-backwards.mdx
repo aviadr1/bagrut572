@@ -11,7 +11,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import TreeFlow from '~/components/sims/g10-probability/TreeFlow';
+import Sim from '~/components/Sim.astro';
 
 במפעל אוזניות יש שתי מכונות. מכונה $1$ מייצרת $60\%$ מהאוזניות, ו־$5\%$ מהן תקולות. במכונה $2$ האחוזים הם $40\%$ ו־$10\%$. לקוח מחזיר אוזניות **תקולות**. מאיזו מכונה הן, כנראה?
 
@@ -27,7 +27,7 @@ $$
 
 סמנו בתיבה ״להדגיש״ וראו מה נשאר מהעץ.
 
-<TreeFlow client:visible initialBack tasks={[3]} />
+<Sim name="TreeFlow" version="1" preset="TreeFlow/g10-probability-04-tree-04-backwards" />
 
 זה אותו צמצום שעשיתם בטבלה. שם כיסיתם עמודה. כאן מכסים את כל הקצוות שלא מתאימים למה שידוע. ובהסתברויות: $\frac{0.03}{0.07}$, אותו שבר.
 

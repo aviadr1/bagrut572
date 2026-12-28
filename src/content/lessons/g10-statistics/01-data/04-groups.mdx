@@ -10,7 +10,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import GroupWidth from '~/components/sims/g10-statistics/GroupWidth';
+import Sim from '~/components/Sim.astro';
 
 מאמן מזמין חולצות ל־$12$ שחקנים. החולצות מגיעות במידות: אחת מתאימה לגובה $150$ עד $160$ ס״מ, הבאה ל־$160$ עד $170$, וכן הלאה. הוא מדד את כולם, וזה מה שיצא:
 
@@ -54,7 +54,7 @@ $$
 
 בציור זמן הדרך לבית הספר של $30$ תלמידים. כל עמודה היא קבוצה אחת, והגובה שלה הוא מספר התלמידים בקבוצה. שנו את רוחב הקבוצות, וספרו בכל פעם כמה ״גבעות״ רואים, כלומר מקומות שבהם העמודות עולות ואחר כך יורדות.
 
-<GroupWidth client:visible />
+<Sim name="GroupWidth" version="1" preset="GroupWidth/g10-statistics-01-data-04-groups" />
 
 הנתונים היו אותם נתונים כל הזמן, ורק הרוחב השתנה. קבוצות רחבות מאוד מסתירות את העובדה שיש תלמידים שגרים קרוב ותלמידים שגרים רחוק. קבוצות צרות מאוד מחזירות אותנו לרשימה הארוכה.
 

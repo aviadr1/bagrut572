@@ -12,7 +12,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import GroupLens from '~/components/sims/g10-probability/GroupLens';
+import Sim from '~/components/Sim.astro';
 
 חבר הטיל קובייה והסתיר אותה. נסמן ב־$A$ את המאורע ״יצא מספר זוגי״. הסיכוי שלו הוא $\frac12$, כי שלוש מתוך שש התוצאות זוגיות. נחשו: אם החבר מגלה לכם שהמספר הוא **לכל היותר $4$**, האם הסיכוי לזוגי משתנה? ואם הוא מגלה שהמספר הוא **לכל היותר $3$**?
 
@@ -60,7 +60,7 @@ $$
 
 בטבלה, אי־תלות אומרת שהחלוקה בשתי העמודות היא **באותו יחס**. נסו לבנות כיתה כזאת.
 
-<GroupLens client:visible initialCells={[6, 12, 3, 10]} controls={['group', 'cells']} tasks={[3]} />
+<Sim name="GroupLens" version="1" preset="GroupLens/g10-probability-03-conditional-03-independence" />
 
 ברגע שהיחסים שווים, הבחירה ״בנות״, ״בנים״ או ״כולם״ נותנת אותה הסתברות.
 

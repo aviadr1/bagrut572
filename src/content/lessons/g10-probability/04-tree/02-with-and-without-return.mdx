@@ -12,7 +12,7 @@ import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import Drawing from '~/components/ideas/Drawing.astro';
 import { asDrawing, tree } from '~/data/topics/g10-probability/figs';
-import BoxDraw from '~/components/sims/g10-probability/BoxDraw';
+import Sim from '~/components/Sim.astro';
 
 בקופסה $3$ כדורים אדומים ו־$2$ כחולים. מוציאים כדור, ויצא אדום. עכשיו מוציאים עוד אחד. מה הסיכוי שגם הוא אדום?
 
@@ -22,7 +22,7 @@ import BoxDraw from '~/components/sims/g10-probability/BoxDraw';
 
 לפני כל שינוי נחשו מה יהיה הסיכוי בהוצאה השנייה, ורק אז בדקו.
 
-<BoxDraw client:visible tasks={[1, 2]} />
+<Sim name="BoxDraw" version="1" preset="BoxDraw/g10-probability-04-tree-02-with-and-without-return" />
 
 כשלא מחזירים, **שני** מספרים משתנים: כמה נשארו מהצבע שיצא, וכמה כדורים נשארו בסך הכול. גם הצבע שלא יצא מושפע. שני הכחולים עדיין שם, אבל עכשיו הם $2$ מתוך $4$ ולא מתוך $5$.
 

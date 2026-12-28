@@ -2,6 +2,8 @@
 import { broken, ZIGZAG } from '../../../data/topics/g10-functions/graphs';
 import { fmt, near, sgn } from '../../../lib/plot/math';
 import { ID, transform, type Trans } from '../../../lib/plot/functions';
+import wording from '../../../data/sim-copy/GraphMover.json' with { type: 'json' };
+import { fillSim } from '../../../data/sim-copy/fill';
 
 export type Base = 'square' | 'bowl' | 'cubic' | 'zigzag';
 type Mark = { x: number; y: number; kind: 'max' | 'min' };
@@ -10,7 +12,7 @@ export const GRAPHS: Record<Base, Graph> = {
   square: { f: (x) => x * x, name: 'x^2', poly: (u) => `${u}^2`, marks: [{ x: 0, y: 0, kind: 'min' }], anchor: [0, 0] },
   bowl: { f: (x) => x * x - 4, name: 'x^2-4', poly: (u) => `${u}^2-4`, sum: true, marks: [{ x: 0, y: -4, kind: 'min' }], anchor: [0, -4] },
   cubic: { f: (x) => x ** 3 - 3 * x, name: 'x^3-3x', poly: (u) => `${u}^3-3${u}`, sum: true, marks: [{ x: -1, y: 2, kind: 'max' }, { x: 1, y: -2, kind: 'min' }], anchor: [-1, 2] },
-  zigzag: { f: broken(ZIGZAG), name: '\\text{קו שבור}', marks: [{ x: -1, y: 2, kind: 'max' }, { x: 2, y: -1, kind: 'min' }], anchor: [-1, 2], dom: [-4, 5] },
+  zigzag: { f: broken(ZIGZAG), name: wording.readouts.name, marks: [{ x: -1, y: 2, kind: 'max' }, { x: 2, y: -1, kind: 'min' }], anchor: [-1, 2], dom: [-4, 5] },
 };
 export const trans = (o: Partial<Trans> = {}): Trans => ({ ...ID, ...o });
 const coef = (a: number) => (a === 1 ? '' : a === -1 ? '-' : fmt(a));
@@ -47,27 +49,27 @@ export function extrema(b: Base, t: Trans): Mark[] {
   return [...inner, ...corners].sort((p, q) => p.x - q.x);
 }
 export function words(t: Trans): string {
-  const list = [t.flip && 'שיקוף בציר $y$', t.a < 0 && 'שיקוף בציר $x$', t.a !== 0 && Math.abs(t.a) !== 1 && `${Math.abs(t.a) > 1 ? 'מתיחה' : 'כיווץ'}: כל גובה כפול $${fmt(Math.abs(t.a))}$`,
-    t.h !== 0 && `הזזה ${t.h > 0 ? 'ימינה' : 'שמאלה'} ב־$${fmt(Math.abs(t.h))}$`, t.k !== 0 && `הזזה ${t.k > 0 ? 'למעלה' : 'למטה'} ב־$${fmt(Math.abs(t.k))}$`, t.abs === 'out' && 'קיפול החלק שמתחת לציר $x$'].filter(Boolean);
-  return list.length ? list.join(', ') : 'עוד לא שיניתם דבר.';
+  const list = [t.flip && wording.readouts.list, t.a < 0 && wording.readouts.list2, t.a !== 0 && Math.abs(t.a) !== 1 && fillSim(wording.readouts.list3, Math.abs(t.a) > 1 ? wording.readouts.list4 : wording.readouts.list5, fmt(Math.abs(t.a))),
+    t.h !== 0 && fillSim(wording.readouts.list6, t.h > 0 ? wording.readouts.list7 : wording.readouts.list8, fmt(Math.abs(t.h))), t.k !== 0 && fillSim(wording.readouts.list9, t.k > 0 ? wording.readouts.list10 : wording.readouts.list11, fmt(Math.abs(t.k))), t.abs === 'out' && wording.readouts.list12].filter(Boolean);
+  return list.length ? list.join(', ') : wording.readouts.words;
 }
 export interface Goal { t: Partial<Trans>; why: string }
 export const GOALS: Record<Base, Goal[]> = {
   square: [
-    { t: { k: -3 }, why: '$x^2-3$: כל גובה קטן ב־$3$. הקודקוד ירד ל־$(0,-3)$, ונולדו שתי נקודות חיתוך עם ציר $x$.' },
-    { t: { h: 2 }, why: '$(x-2)^2$: ההזזה היא **ימינה**. הסוגריים מתאפסים ב־$x=2$, ושם נמצא עכשיו הקודקוד.' },
-    { t: { h: -1, a: -1, k: 4 }, why: '$-(x+1)^2+4$: הפרבולה התהפכה, והקודקוד $(-1,4)$ הוא עכשיו מקסימום.' }],
+    { t: { k: -3 }, why: wording.goals.square1.why },
+    { t: { h: 2 }, why: wording.goals.square2.why },
+    { t: { h: -1, a: -1, k: 4 }, why: wording.goals.square3.why }],
   bowl: [
-    { t: { k: 4 }, why: '$x^2-4+4=x^2$. שתי נקודות החיתוך התקרבו עד שהתאחדו לאחת.' },
-    { t: { a: -1 }, why: '$-(x^2-4)=4-x^2$: המינימום הפך למקסימום, והחיתוכים עם ציר $x$ לא זזו.' },
-    { t: { abs: 'out' }, why: '$|x^2-4|$: רק החלק שבין $-2$ ל־$2$ התקפל. הקודקוד עבר ל־$(0,4)$.' }],
+    { t: { k: 4 }, why: wording.goals.bowl1.why },
+    { t: { a: -1 }, why: wording.goals.bowl2.why },
+    { t: { abs: 'out' }, why: wording.goals.bowl3.why }],
   cubic: [
-    { t: { k: 2 }, why: '$x^3-3x+2$: המינימום עלה בדיוק לציר, ולכן נשארו שתי נקודות חיתוך במקום שלוש.' },
-    { t: { a: 2 }, why: '$2(x^3-3x)$: כל גובה הוכפל ב־$2$. החיתוכים נשארו במקום, כי $2\\cdot0=0$.' },
-    { t: { a: -1 }, why: 'שיקוף בציר $x$. כאן גם שיקוף בציר $y$ נותן אותו גרף, כי $x^3-3x$ אי־זוגית.' }],
+    { t: { k: 2 }, why: wording.goals.cubic1.why },
+    { t: { a: 2 }, why: wording.goals.cubic2.why },
+    { t: { a: -1 }, why: wording.goals.cubic3.why }],
   zigzag: [
-    { t: { h: 1 }, why: '$f(x-1)$: כל הגרף עבר $1$ ימינה, וגם תחום ההגדרה: $-3\\le x\\le6$.' },
-    { t: { flip: true }, why: '$f(-x)$: ימין ושמאל התחלפו, והגבהים נשמרו. התחום הוא $-5\\le x\\le4$.' },
-    { t: { h: -2, k: -1 }, why: '$f(x+2)-1$: שמאלה $2$ ולמטה $1$. הפינה $(-1,2)$ עברה ל־$(-3,1)$.' },
-    { t: { abs: 'out' }, why: '$|f(x)|$: כל מה שהיה מתחת לציר התקפל למעלה. שאר הגרף לא זז.' }],
+    { t: { h: 1 }, why: wording.goals.zigzag1.why },
+    { t: { flip: true }, why: wording.goals.zigzag2.why },
+    { t: { h: -2, k: -1 }, why: wording.goals.zigzag3.why },
+    { t: { abs: 'out' }, why: wording.goals.zigzag4.why }],
 };

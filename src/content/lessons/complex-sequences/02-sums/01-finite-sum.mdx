@@ -8,7 +8,7 @@ goals:
   - 'לחשב $S_n$ כאשר $q$ מרוכבת'
 ---
 import Drawing from '~/components/ideas/Drawing.astro';
-import ComplexSumPath from '../../../../components/sims/ComplexSumPath';
+import Sim from '~/components/Sim.astro';
 import Theorem from '../../../../components/lesson/Theorem.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Example from '../../../../components/lesson/Example.astro';
@@ -51,7 +51,7 @@ $$
 
 כדאי גם לראות את הסכום. כאן אותו ציור של חצים, עם מספר איברים שבוחרים. הסכום הוא הנקודה שבה עומדים בסוף. הגדילו את $n$ צעד אחר צעד, ועקבו אחרי קצה המסלול ולא אחרי החצים.
 
-<ComplexSumPath client:visible initialQ={{ r: 1.1, deg: 45 }} initialN={6} showCentre={false} lines={[1, 2]} />
+<Sim name="ComplexSumPath" version="1" preset="ComplexSumPath/complex-sequences-02-sums-01-finite-sum" />
 
 ## איפה הקושי
 

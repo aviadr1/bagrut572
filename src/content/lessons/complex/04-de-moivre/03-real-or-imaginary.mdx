@@ -7,7 +7,7 @@ technique: "פתרון $n\\theta=180^\\circ k$ במספרים שלמים"
 goals:
   - "למצוא את כל ה־$n$ שעבורם $z^n$ ממשי, חיובי, שלילי או מדומה טהור"
 ---
-import DeMoivre from '../../../../components/sims/DeMoivre';
+import Sim from '~/components/Sim.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
@@ -36,8 +36,7 @@ $n$ ו־$k$ שלמים. $9k$ חייב להיות זוגי, ולכן $k$ זוגי
 
 בסימולציה שנו את $\theta$ ואת $n$, ועקבו אחרי הנקודה האחרונה: נחשו מתי תיפול על הציר.
 
-<DeMoivre client:visible initialZ={{ r: 1, deg: 40 }} initialN={4} controls={['n', 'arg']} move={[]} lines={[2, 3]}
-  challenge="עם $\theta=40^\circ$, מהו ה־$n$ הקטן ביותר שעבורו $z^n$ ממשי?" answer="$n=9$: $40n=180k$ נותן $2n=9k$, ולכן $n$ כפולה של $9$. $9\cdot40^\circ=360^\circ$." />
+<Sim name="DeMoivre" version="1" preset="DeMoivre/complex-04-de-moivre-03-real-or-imaginary" />
 
 ## מתי משתמשים
 

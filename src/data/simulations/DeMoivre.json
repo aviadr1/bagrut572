@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "title": "משפט דה־מואבר",
+  "topic": "complex",
+  "tryIt": "בנו את $z^n$ צעד צעד, והגדילו את $n$ עד שהזווית עוברת סיבוב שלם.",
+  "notice": "רק שארית הזווית אחרי חלוקה ב־$360^\\circ$ קובעת את הכיוון.",
+  "presets": [
+    {
+      "id": "complex-04-de-moivre-01-theorem",
+      "label": "המשפט והשימוש הישיר בו",
+      "props": {
+        "initialZ": {
+          "r": 1.2,
+          "deg": 30
+        },
+        "initialN": 3,
+        "controls": [
+          "play",
+          "n"
+        ],
+        "move": [
+          "z"
+        ],
+        "lines": [
+          1,
+          2,
+          3
+        ],
+        "challenge": "עם $\\arg z=30^\\circ$, עבור איזה $n$ החזקה מגיעה לראשונה לציר הממשי?",
+        "answer": "$n=6$, כי $6\\cdot30^\\circ=180^\\circ$."
+      }
+    },
+    {
+      "id": "complex-04-de-moivre-02-high-powers",
+      "label": "חזקות גבוהות של a+bi",
+      "hide": [
+        "move"
+      ],
+      "props": {
+        "initialZ": {
+          "r": 1.1,
+          "deg": 45
+        },
+        "initialN": 5,
+        "controls": [
+          "n"
+        ],
+        "lines": [
+          2,
+          3
+        ],
+        "challenge": "באיזה כיוון נמצאת $z^{5}$, ובאיזה כיוון תהיה $z^{13}$?",
+        "answer": "שתיהן בכיוון $225^\\circ$: $13\\cdot45^\\circ=585^\\circ=360^\\circ+225^\\circ$."
+      }
+    },
+    {
+      "id": "complex-04-de-moivre-03-real-or-imaginary",
+      "label": "מתי החזקה ממשית או מדומה",
+      "hide": [
+        "move"
+      ],
+      "props": {
+        "initialZ": {
+          "r": 1,
+          "deg": 40
+        },
+        "initialN": 4,
+        "controls": [
+          "n",
+          "arg"
+        ],
+        "lines": [
+          2,
+          3
+        ],
+        "challenge": "עם $\\theta=40^\\circ$, מהו ה־$n$ הקטן ביותר שעבורו $z^n$ ממשי?",
+        "answer": "$n=9$: $40n=180k$ נותן $2n=9k$, ולכן $n$ כפולה של $9$. $9\\cdot40^\\circ=360^\\circ$."
+      }
+    }
+  ]
+}

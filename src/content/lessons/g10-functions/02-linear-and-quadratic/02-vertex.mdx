@@ -13,7 +13,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import ParabolaLab from '~/components/sims/g10-functions/ParabolaLab';
+import Sim from '~/components/Sim.astro';
 
 נניח שצילמתם בטלפון חברה שזורקת כדור לסל, ואתם רוצים לדעת איפה הכדור היה הכי גבוה. ברגע השיא הוא יצא מהתמונה, אבל שתי נקודות רואים היטב. במרחק מטר אחד מהזורקת הכדור בגובה $3$ מטרים, בדרך למעלה. במרחק $7$ מטרים הוא שוב בגובה $3$ מטרים, הפעם בדרך למטה, ונכנס לסל. באיזה מרחק הוא היה הכי גבוה?
 
@@ -31,7 +31,7 @@ $$
 
 האם זה עובד רק עם הזוג שבחרנו? גררו את $P$ לאורך הפרבולה. הנקודה השנייה נמצאת תמיד באותו גובה. נחשו לפני שגוררים: האם האמצע ביניהן יזוז?
 
-<ParabolaLab client:visible initialA={1} initialB={-4} initialC={1} initialX={0} controls={['x']} tasks={[]} />
+<Sim name="ParabolaLab" version="1" preset="ParabolaLab/g10-functions-02-linear-and-quadratic-02-vertex" />
 
 האמצע נשאר ב־$x=2$. לישר האנכי הזה קוראים **ציר הסימטריה**, והקודקוד נמצא עליו. כש־$P$ מגיעה אליו, שתי הנקודות מתאחדות לאחת.
 

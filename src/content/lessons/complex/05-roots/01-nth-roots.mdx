@@ -7,7 +7,7 @@ technique: "שורש למודול, זווית חלקי $n$, וקפיצות של 
 goals:
   - "למצוא את כל $n$ הפתרונות של $z^n=w$"
 ---
-import RootsOfUnity from '../../../../components/sims/RootsOfUnity';
+import Sim from '~/components/Sim.astro';
 import Theorem from '../../../../components/lesson/Theorem.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
@@ -38,7 +38,7 @@ $R$ ו־$\varphi$ הם המודול והזווית של $w$, ו־$k$ הוא מס
 
 גררו את $z$ וחפשו את כל הפתרונות של $z^3=i$. שימו לב למרחק בין הנקודות שמצאתם.
 
-<RootsOfUnity client:visible controls={[]} move={['z']} lines={[2, 3]} tasks={[1]} />
+<Sim name="RootsOfUnity" version="1" preset="RootsOfUnity/complex-05-roots-01-nth-roots" />
 
 ## מתי משתמשים
 

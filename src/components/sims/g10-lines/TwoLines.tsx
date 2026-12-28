@@ -5,12 +5,14 @@ import { Cells } from './grid';
 import type { Embed } from '../../../lib/plot/embed';
 import { add, clamp, p, scale, sub, type P } from '../../../lib/plot/math';
 import { cross, dotOf, fracTex, lineTex, meet, same, slopeTex } from './line-math';
+import wording from '../../../data/sim-copy/TwoLines.json' with { type: 'json' };
+import { fillSim } from '../../../data/sim-copy/fill';
 
 export type TwoShow = 'parallel' | 'perpendicular' | 'meeting';
 const ASK: Record<TwoShow, string> = {
-  parallel: 'גררו את $Q$ וסובבו את הישר השני. מתי שני הישרים לא ייפגשו אף פעם?',
-  perpendicular: 'גררו את $Q$ עד שהישרים ייפגשו בזווית ישרה. מה קרה לשני השיפועים?',
-  meeting: 'גררו את הנקודות. מתי יש נקודת חיתוך, ומתי אין?',
+  parallel: wording.opening.ask_parallel,
+  perpendicular: wording.opening.ask_perpendicular,
+  meeting: wording.opening.ask_meeting,
 };
 const Rise = ({ a, b, color }: { a: P; b: P; color: string }) => (a.x === b.x || a.y === b.y ? null : <><Seg a={a} b={p(b.x, a.y)} stroke={color} width={1.75} dash="5 4" /><Seg a={p(b.x, a.y)} b={b} stroke={color} width={1.75} dash="5 4" /></>);
 
@@ -24,27 +26,27 @@ export default function TwoLines({ show = 'meeting', initialA = p(-3, -2), initi
   const inside = !!x && Math.abs(x.at.x) <= 6.8 && Math.abs(x.at.y) <= 5.8; const axes = m1 === null || m2 === null;
   const product = axes ? '' : fracTex((B.y - A.y) * (Q.y - E.y), (B.x - A.x) * (Q.x - E.x));
   const ends = (a: P, b: P) => ({ a: sub(a, scale(sub(b, a), 20)), b: add(b, scale(sub(b, a), 20)) });
-  const relation = equal ? '**אותו ישר.** כל נקודה משותפת.' : flat ? '**מקבילים.** אין נקודה משותפת.' : right ? '**מאונכים.**' : 'נחתכים, לא בזווית ישרה.';
+  const relation = equal ? wording.readouts.relation : flat ? wording.readouts.relation2 : right ? wording.readouts.relation3 : wording.readouts.relation4;
   const tasks: Record<TwoShow, Task[]> = {
     parallel: [
-      { ask: 'הביאו את הישר השני להיות מקביל לראשון.', ok: flat && !equal, why: 'אותו שיפוע, ומספר חופשי אחר. על כל צעד ימינה שניהם עולים אותו דבר, ולכן המרווח ביניהם נשאר קבוע.' },
-      { ask: 'עכשיו הביאו אותם להיות אותו ישר.', ok: equal, why: 'גם השיפוע וגם המספר החופשי שווים. $P$ ו־$Q$ הן פשוט שתי נקודות אחרות על הישר הראשון.' },
-      { ask: 'צרו שני ישרים מקבילים שאין להם שיפוע.', ok: flat && !equal && m1 === null, why: 'שני ישרים אנכיים. אי אפשר להשוות שיפועים שלא קיימים, אבל רואים שהם מקבילים.' },
+      { ask: wording.tasks.parallel1.ask, ok: flat && !equal, why: wording.tasks.parallel1.why },
+      { ask: wording.tasks.parallel2.ask, ok: equal, why: wording.tasks.parallel2.why },
+      { ask: wording.tasks.parallel3.ask, ok: flat && !equal && m1 === null, why: wording.tasks.parallel3.why },
     ],
     perpendicular: [
-      { ask: 'הביאו את הישרים להיות מאונכים.', ok: right && !axes, why: `המכפלה היא $-1$. המונה והמכנה התחלפו, והסימן התהפך.` },
-      { ask: 'סובבו את הישר הראשון לשיפוע $-3$, ומצאו לו מאונך.', ok: right && m1 === '-3', why: 'השיפוע של המאונך הוא $\\frac13$. הישר הראשון תלול ויורד, המאונך מתון ועולה.' },
-      { ask: 'מצאו ישרים מאונכים שהכלל של המכפלה לא מתאים להם.', ok: right && axes, why: 'ישר אופקי וישר אנכי. לאנכי אין שיפוע, ולכן אין מה לכפול.' },
+      { ask: wording.tasks.perpendicular1.ask, ok: right && !axes, why: wording.tasks.perpendicular1.why },
+      { ask: wording.tasks.perpendicular2.ask, ok: right && m1 === '-3', why: wording.tasks.perpendicular2.why },
+      { ask: wording.tasks.perpendicular3.ask, ok: right && axes, why: wording.tasks.perpendicular3.why },
     ],
     meeting: [
-      { ask: 'הביאו את הישרים להיפגש בדיוק ב־$(2,1)$.', ok: !!x && Math.abs(x.at.x - 2) < 1e-9 && Math.abs(x.at.y - 1) < 1e-9, why: 'הנקודה הזאת מקיימת את שתי המשוואות יחד. זו המשמעות של נקודת חיתוך.' },
-      { ask: 'הביאו אותם למצב שאין נקודת חיתוך.', ok: flat && !equal, why: 'שיפועים שווים ומספרים חופשיים שונים. במשוואה ה־$x$ יצטמצם, ותישאר טענה שקרית.' },
-      { ask: 'הביאו אותם להיפגש מחוץ לציור.', ok: !!x && !inside, why: 'הם כמעט מקבילים. האלגברה מוצאת את הנקודה גם כשהדף נגמר.' },
+      { ask: wording.tasks.meeting1.ask, ok: !!x && Math.abs(x.at.x - 2) < 1e-9 && Math.abs(x.at.y - 1) < 1e-9, why: wording.tasks.meeting1.why },
+      { ask: wording.tasks.meeting2.ask, ok: flat && !equal, why: wording.tasks.meeting2.why },
+      { ask: wording.tasks.meeting3.ask, ok: !!x && !inside, why: wording.tasks.meeting3.why },
     ],
   };
   return (
-    <Sim embed={embed} name="TwoLines" title={{ parallel: 'שני ישרים: מתי הם מקבילים', perpendicular: 'שני ישרים: מתי הם מאונכים', meeting: 'שני ישרים ונקודת החיתוך' }[show]} ask={ASK[show]}
-      stage={<Plot x={[-6.8, 6.8]} y={[-5.8, 5.8]} aspect={0.853} grid={false} label="ישר דרך A ו־B וישר דרך P ו־Q">
+    <Sim embed={embed} name="TwoLines" title={{ parallel: wording.readouts.parallel, perpendicular: wording.readouts.perpendicular, meeting: wording.readouts.meeting }[show]} ask={ASK[show]}
+      stage={<Plot x={[-6.8, 6.8]} y={[-5.8, 5.8]} aspect={0.853} grid={false} label={wording.diagram.plot}>
         <Cells x={[-6.8, 6.8]} y={[-5.8, 5.8]} />
         <Seg {...ends(A, B)} stroke={C.a} width={2.75} /><Seg {...ends(E, Q)} stroke={C.b} width={2.75} />
         {step && <><Rise a={A} b={B} color={C.a} /><Rise a={E} b={Q} color={C.b} /></>}
@@ -53,11 +55,11 @@ export default function TwoLines({ show = 'meeting', initialA = p(-3, -2), initi
         <Handle at={E} name="P" label="P" color={C.b} step={1} onMove={put('P', 'Q')} /><Handle at={Q} name="Q" label="Q" color={C.b} step={1} onMove={put('Q', 'P')} />
       </Plot>}>
       <Readout lines={[
-        `הישר הראשון: $${lineTex(A, B)}$`, `הישר השני: $${lineTex(E, Q)}$`,
-        show === 'perpendicular' ? (axes ? 'לישר אנכי אין שיפוע, ולכן אין מכפלה.' : `$m_1\\cdot m_2=${product}$`) : show === 'parallel' && `השיפועים: ${m1 === null ? 'אין' : `$${m1}$`} ו${m2 === null ? 'אין' : `־$${m2}$`}`,
-        show === 'meeting' ? (x ? `נפגשים ב־$${x.tex}$${inside ? '' : ', מחוץ לציור'}` : relation) : relation,
+        fillSim(wording.readouts.line, lineTex(A, B)), fillSim(wording.readouts.line2, lineTex(E, Q)),
+        show === 'perpendicular' ? (axes ? wording.readouts.line3 : `$m_1\\cdot m_2=${product}$`) : show === 'parallel' && fillSim(wording.readouts.line4, m1 === null ? wording.readouts.line5 : `$${m1}$`, m2 === null ? wording.readouts.line6 : `־$${m2}$`),
+        show === 'meeting' ? (x ? fillSim(wording.readouts.line7, x.tex, inside ? '' : wording.readouts.line8) : relation) : relation,
       ]} />
-      <Controls><Check k="step" label="לצייר את המדרגות" on={step} set={setStep} /></Controls>
+      <Controls><Check k="step" label={wording.controls.check} on={step} set={setStep} /></Controls>
       <Tasks key={show} items={tasks[show]} />
     </Sim>
   );

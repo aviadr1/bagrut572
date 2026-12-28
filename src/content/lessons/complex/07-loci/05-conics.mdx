@@ -8,7 +8,7 @@ goals:
   - "לזהות חתך חרוט מתוך תנאי עם מודולים"
   - "לכתוב את משוואתו בלי לפתוח שורשים"
 ---
-import LociExplorer from '../../../../components/sims/LociExplorer';
+import Sim from '~/components/Sim.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
@@ -18,7 +18,7 @@ import Reveal from '../../../../components/lesson/Reveal.astro';
 
 שנו את הסכום בסימולציה. לפני שמקטינים אותו, נחשו לאיזה כיוון האליפסה תתכווץ מהר יותר, לרוחב או לגובה.
 
-<LociExplorer client:visible initial="ellipse" initialA={{ x: 3, y: 0 }} initialB={{ x: -3, y: 0 }} initialK={8} controls={['k', 'show']} lines={[2, 3, 4, 5]} tasks={[]} challenge="הקטינו את הסכום עד $6$, המרחק בין המוקדים. מה נשאר מהאליפסה?" />
+<Sim name="LociExplorer" version="1" preset="LociExplorer/complex-07-loci-05-conics" />
 
 ## מאיפה באים a ו־b
 

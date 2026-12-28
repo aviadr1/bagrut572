@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "title": "שתי נקודות וישר",
+  "topic": "g10-lines",
+  "tryIt": "גררו את $A$ ואת $B$, וראו איך השיפוע והמשוואה משתנים יחד איתן.",
+  "notice": "כל שתי נקודות על אותו ישר נותנות אותה משוואה. ישר אנכי הוא היחיד שאין לו שיפוע.",
+  "presets": [
+    {
+      "id": "g10-lines-02-line-equation-01-slope",
+      "label": "שיפוע",
+      "props": {
+        "show": "slope",
+        "initialA": {
+          "x": -1,
+          "y": -1
+        },
+        "initialB": {
+          "x": 3,
+          "y": 1
+        }
+      }
+    },
+    {
+      "id": "g10-lines-02-line-equation-03-two-points",
+      "label": "ישר לפי שתי נקודות",
+      "props": {
+        "show": "line",
+        "initialA": {
+          "x": 1,
+          "y": -1
+        },
+        "initialB": {
+          "x": 3,
+          "y": 3
+        }
+      }
+    },
+    {
+      "id": "g10-lines-01-points-01-coordinates",
+      "label": "נקודות, אורכים ושטחים על הצירים",
+      "hide": [
+        "controls"
+      ],
+      "props": {
+        "show": "points",
+        "initialA": {
+          "x": -4,
+          "y": 2
+        },
+        "initialB": {
+          "x": 3,
+          "y": 2
+        }
+      }
+    },
+    {
+      "id": "g10-lines-01-points-02-distance",
+      "label": "מרחק בין נקודות",
+      "props": {
+        "show": "distance",
+        "initialA": {
+          "x": -2,
+          "y": -1
+        },
+        "initialB": {
+          "x": 1,
+          "y": 1
+        }
+      }
+    },
+    {
+      "id": "g10-lines-01-points-03-midpoint",
+      "label": "אמצע קטע",
+      "hide": [
+        "controls"
+      ],
+      "props": {
+        "show": "midpoint",
+        "initialA": {
+          "x": -4,
+          "y": -1
+        },
+        "initialB": {
+          "x": 1,
+          "y": 3
+        }
+      }
+    }
+  ]
+}

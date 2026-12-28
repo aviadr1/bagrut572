@@ -14,14 +14,14 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import FnPlot from '~/components/plots/FnPlot.astro';
-import GraphReader from '~/components/sims/g10-functions/GraphReader';
+import Sim from '~/components/Sim.astro';
 import { broken, HILLS, wave } from '~/data/topics/g10-functions/graphs';
 
 יוצאים לטיול רגלי ליד חוף הים. הגרף הוא צורת השביל מהצד: $x$ הוא המקום לאורך השביל, כש־$x=0$ הוא שלט הדרכים, ו־$f(x)$ הוא הגובה ביחס לפני הים. הולכים **משמאל לימין**. באילו קטעים תתנשפו, כי השביל עולה, ובאילו תנוחו, כי הוא יורד?
 
 גררו את $x$ מתחילת השביל ועד סופו, ועקבו אחרי הכיוון.
 
-<GraphReader client:visible show="rise" initialX={-4} controls={['x']} />
+<Sim name="GraphReader" version="1" preset="GraphReader/g10-functions-01-read-a-graph-03-up-and-down" />
 
 טיפסתם פעמיים: מ־$x=-4$ עד $x=-1$, ושוב מ־$x=3$ עד $x=6$. בין לבין ירדתם. שימו לב לתחילת הדרך: בין $-4$ ל־$-3$ הגרף מתחת לציר $x$, ובכל זאת אתם עולים. עלייה היא שאלה על הכיוון. חיוביות היא שאלה על הגובה.
 

@@ -13,7 +13,7 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import Solid from '~/components/figures/Solid.astro';
-import SolidAngles from '~/components/sims/SolidAngles';
+import Sim from '~/components/Sim.astro';
 
 לבית יש גג בצורת פירמידה, מעל ריבוע שצלעו $8$ מטר. הקודקוד של הגג נמצא $4$ מטר מעל מרכז הריבוע. כמה תלול כל צד של הגג? כלומר, מה הזווית בין הפאה המשופעת לבסיס?
 
@@ -46,8 +46,7 @@ $BC$ הוא הישר ששני המישורים חולקים, כמו השדרה �
 
 שנו עכשיו את $b$, אורך השדרה $BC$. מה קורה לזווית?
 
-<SolidAngles client:visible initial="pyramid" initialAngle="face" initialA={8} initialB={8} initialH={4} controls={['a', 'b', 'h']} tasks={[]} ask="מה משנה את הזווית של הפאה: $a$, $b$ או $h$?"
-  challenge="למה $b$ לא משנה את הזווית, ו־$a$ כן?" answer="$OM=\frac a2$. הארכה של השדרה מאריכה את הפאה הצידה, אבל לא מרחיקה את $O$ מהשדרה." />
+<Sim name="SolidAngles" version="1" preset="SolidAngles/space-01-angles-in-solids-04-angle-between-planes" />
 
 <Steps title="הבנייה">
 

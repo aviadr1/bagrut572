@@ -8,7 +8,7 @@ goals:
   - להסביר מאיפה מגיעה המשוואה $y^2=2px$
   - לחשב מרחק של נקודה מהמוקד
 ---
-import LocusBuilder from '../../../../components/sims/LocusBuilder';
+import Sim from '~/components/Sim.astro';
 import Definition from '../../../../components/lesson/Definition.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
@@ -29,7 +29,7 @@ import Plot from '~/components/figures/Plot.astro';
 
 שתי הנקודות שמצאנו אינן מקריות: יש עקומה שלמה כזאת. בסימולציה גררו את $M$ לאורך הישר, והסתכלו על שני הקטעים שיוצאים מ־$P$, אחד אל $M$ ואחד אל $F$. שניהם משתנים, ותמיד הם שווים.
 
-<LocusBuilder client:visible initial="direct" />
+<Sim name="LocusBuilder" version="1" preset="LocusBuilder/analytic-02-parabola-01-definition" />
 
 <Definition title="פרבולה">
 אוסף הנקודות שמרחקן מנקודה קבועה (המוקד $F$) שווה למרחקן מישר קבוע (המדריך).

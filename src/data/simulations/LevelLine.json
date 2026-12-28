@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "title": "כמה פתרונות יש למשוואה",
+  "topic": "g10-derivative",
+  "tryIt": "הרימו את הישר $y=k$ לאט, וספרו נקודות חיתוך.",
+  "notice": "מספר הפתרונות משתנה רק בגבהים של נקודות הקיצון.",
+  "presets": [
+    {
+      "id": "g10-derivative-04-investigation-05-number-of-solutions",
+      "label": "כמה פתרונות יש ל־f(x)=k",
+      "props": {
+        "initial": "quartic",
+        "initialK": -1.5,
+        "controls": [
+          "k"
+        ],
+        "tasks": [
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

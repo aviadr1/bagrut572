@@ -8,7 +8,7 @@ goals:
   - לזהות תהליך של גדילה או דעיכה מעריכית
   - לחשב כמות בכל רגע, גם לפני תחילת המדידה
 ---
-import GrowthDecay from '~/components/sims/GrowthDecay';
+import Sim from '~/components/Sim.astro';
 import TermRow from '~/components/figures/TermRow';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Steps from '~/components/lesson/Steps.astro';
@@ -53,7 +53,7 @@ $$
 
 בסימולציה הכמות נקראת $M$, והכמות ההתחלתית $M_0$. כך כותבים גם בחלק מהשאלות, וזה אותו מודל. הזיזו רק את $M_0$, ובדקו שהמספר $q$ לא משתנה. אחר כך הורידו את אחוז השינוי אל מתחת לאפס. נסו לנחש מראש: האם הגרף יגיע אי פעם לציר?
 
-<GrowthDecay client:visible show="model" initialM={40} initialRate={10} />
+<Sim name="GrowthDecay" version="1" preset="GrowthDecay/model" />
 
 הוא מתקרב לציר ולא נוגע בו. כפל במספר חיובי אף פעם לא נותן אפס.
 

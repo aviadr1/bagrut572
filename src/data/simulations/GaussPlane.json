@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "title": "מישור גאוס",
+  "topic": "complex",
+  "tryIt": "גררו את $z$ בין הרביעים והשוו בין הזווית שבציור לזו של המחשבון.",
+  "notice": "הצמוד הוא שיקוף בציר הממשי, וההופכי נמצא על אותה קרן כמו הצמוד.",
+  "presets": [
+    {
+      "id": "complex-03-polar-form-01-to-polar",
+      "label": "מאלגברית לקוטבית: הארגומנט לפי הרביע",
+      "hide": [
+        "controls"
+      ],
+      "props": {
+        "initialZ": {
+          "x": 2,
+          "y": 2
+        },
+        "lines": [
+          2,
+          3,
+          4
+        ],
+        "showConj": false,
+        "tasks": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "complex-03-polar-form-07-inverse-quadrilateral",
+      "label": "ההופכי והמרובע z, 1/z, −z, −1/z",
+      "props": {
+        "initialZ": {
+          "x": 1.5,
+          "y": 1
+        },
+        "showInv": true,
+        "showNeg": true,
+        "controls": [
+          "conj",
+          "neg",
+          "inv",
+          "fine"
+        ],
+        "lines": [
+          2,
+          3,
+          7
+        ],
+        "tasks": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "complex-02-gauss-plane-02-distance",
+      "label": "מודול ומרחק",
+      "hide": [
+        "controls"
+      ],
+      "props": {
+        "initialZ": {
+          "x": 3,
+          "y": 2
+        },
+        "lines": [
+          1,
+          2
+        ],
+        "showConj": false,
+        "tasks": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "complex-01-algebraic-form-02-add-multiply",
+      "label": "חיבור, חיסור וכפל",
+      "hide": [
+        "controls"
+      ],
+      "props": {
+        "lines": [
+          1
+        ],
+        "showConj": false,
+        "challenge": "גררו את $z$ אל המכפלה $(1+i)(2-3i)$. איפה היא?",
+        "answer": "ב־$5-i$: $2-3i+2i+3=5-i$."
+      }
+    },
+    {
+      "id": "complex-01-algebraic-form-03-division",
+      "label": "חילוק בעזרת הצמוד",
+      "props": {
+        "initialZ": {
+          "x": 1,
+          "y": -2
+        },
+        "controls": [
+          "conj"
+        ],
+        "lines": [
+          1,
+          5
+        ],
+        "challenge": "מצאו $z$ שאינו על הצירים ושעבורו $z\\cdot\\overline z=13$.",
+        "answer": "למשל $3+2i$, כי $9+4=13$."
+      }
+    },
+    {
+      "id": "complex-01-algebraic-form-06-combined",
+      "label": "שילוב: תכונות הצמוד והוכחות",
+      "props": {
+        "initialZ": {
+          "x": 1,
+          "y": 1
+        },
+        "showInv": true,
+        "controls": [
+          "conj",
+          "inv",
+          "fine"
+        ],
+        "lines": [
+          2,
+          5,
+          7
+        ],
+        "tasks": [
+          3
+        ]
+      }
+    }
+  ]
+}

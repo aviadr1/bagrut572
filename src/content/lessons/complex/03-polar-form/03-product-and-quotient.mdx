@@ -8,7 +8,7 @@ goals:
   - "לכפול ולחלק בלי לפתוח סוגריים"
   - "להסביר למה הזוויות מתחברות"
 ---
-import ComplexMultiply from '../../../../components/sims/ComplexMultiply';
+import Sim from '~/components/Sim.astro';
 import Plot from '../../../../components/figures/Plot.astro';
 import Theorem from '../../../../components/lesson/Theorem.astro';
 import Example from '../../../../components/lesson/Example.astro';
@@ -70,7 +70,7 @@ $$
 
 בסימולציה השאירו את $w$ במקומו וגררו את $z$. הזווית בין $z$ למכפלה לא משתנה.
 
-<ComplexMultiply client:visible lines={[1, 2, 3]} />
+<Sim name="ComplexMultiply" version="1" preset="ComplexMultiply/complex-03-polar-form-03-product-and-quotient" />
 
 <Reveal title="הוכחה">
 $$

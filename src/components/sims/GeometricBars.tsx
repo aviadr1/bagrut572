@@ -4,6 +4,8 @@ import { Btn, Check, Controls, Readout, Row, Sim, Slider, Tasks } from '../../li
 import type { Embed } from '../../lib/plot/embed';
 import { useGlide } from '../../lib/plot/hooks';
 import { clamp, eq, fmt, geoSumReal, p, snap } from '../../lib/plot/math';
+import wording from '../../data/sim-copy/GeometricBars.json' with { type: 'json' };
+import { fillSim } from '../../data/sim-copy/fill';
 
 function Bar({ x, y, w = 0.62, fill, opacity }: { x: number; y: number; w?: number; fill: string; opacity?: number }) {
   const { X, Y, ux } = usePlot(); const a = px(Y(Math.max(0, y))); const b = px(Y(Math.min(0, y)));
@@ -18,9 +20,9 @@ export default function GeometricBars({ initialA = 4, initialQ = 0.75, initialN 
   const conv = Math.abs(q) < 1; const hold = { onStart: () => setHeld(top), onEnd: () => setHeld(null) };
   const lim = a1 / (1 - q);
   return (
-    <Sim embed={{ ...(show === 'ratio' ? { controls: ['q', 'n', 'presets'] } : show === 'sum' ? { controls: ['q', 'n', 'sums', 'presets'] } : {}), ...embed }} name="GeometricBars" title="סדרה הנדסית כעמודות" ask="שני איברים קובעים את כל הסדרה. גררו את הראש של $a_1$ ושל $a_2$ וראו מה קורה לשאר."
+    <Sim embed={{ ...(show === 'ratio' ? { controls: ['q', 'n', 'presets'] } : show === 'sum' ? { controls: ['q', 'n', 'sums', 'presets'] } : {}), ...embed }} name="GeometricBars" title={wording.opening.title} ask={wording.opening.ask}
       stage={
-        <Plot x={[-0.15, n + 0.8]} y={[-top * neg, top * pos]} aspect={0.72} label="איברי הסדרה כעמודות" xName="n" yName="">
+        <Plot x={[-0.15, n + 0.8]} y={[-top * neg, top * pos]} aspect={0.72} label={wording.diagram.plot} xName="n" yName="">
           {sums && S.map((s, i) => <Bar key={i} x={i + 1} y={s} w={0.86} fill={C.c} opacity={0.3} />)}
           {a.map((v, i) => <Bar key={i} x={i + 1} y={v} fill={odd && i % 2 === 0 ? C.b : C.a} opacity={odd && i % 2 ? 0.3 : 0.85} />)}
           {sums && conv && show === 'all' && <><Seg a={p(-0.15, lim)} b={p(n + 0.8, lim)} stroke={C.c} width={2} dash="7 5" /><Label at={p(n + 0.6, lim)} text="S" anchor="end" dx={0} dy={-8} fill={C.c} /></>}
@@ -32,36 +34,36 @@ export default function GeometricBars({ initialA = 4, initialQ = 0.75, initialN 
       }>
       <Readout lines={show === 'ratio' ? [
         `$a_1=${fmt(a1)}$, $\\;a_2=${fmt(a1 * q)}$`, `$q=\\dfrac{a_2}{a_1}=\\dfrac{${fmt(a1 * q)}}{${fmt(a1)}}=${fmt(q)}$`,
-        q === 0 ? 'המנה לא יכולה להיות $0$: כל איברי הסדרה שונים מאפס.' : q < 0 ? 'המנה שלילית: הסימן מתחלף בכל צעד.' : 'המנה חיובית: כל האיברים באותו סימן.',
-        q !== 0 && (Math.abs(q) === 1 ? 'גודל המנה הוא $1$: גובה העמודות לא משתנה.' : Math.abs(q) < 1 ? 'גודל המנה קטן מ־$1$: כל עמודה נמוכה מקודמתה.' : 'גודל המנה גדול מ־$1$: כל עמודה גבוהה מקודמתה.'),
+        q === 0 ? wording.readouts.line : q < 0 ? wording.readouts.line2 : wording.readouts.line3,
+        q !== 0 && (Math.abs(q) === 1 ? wording.readouts.line4 : Math.abs(q) < 1 ? wording.readouts.line5 : wording.readouts.line6),
       ] : show === 'sum' ? [
-        `$a_1=${fmt(a1)}$, $\\;q=${fmt(q)}$, $\\;n=${n}$`, q === 1 ? `$q=1$: כל האיברים שווים, $S_{${n}}=${n}\\cdot${par(a1)}=${fmt(S[n - 1])}$` : `$S_{${n}}=\\dfrac{${fmt(a1)}\\left(${par(q)}^{${n}}-1\\right)}{${fmt(q)}-1} ${eq(S[n - 1], 3)}$`,
-        sums ? 'העמודות הרחבות שברקע הן הסכומים $S_1,S_2,S_3,\\ldots$' : 'הדליקו את הסכומים כדי לראות איך הם נבנים.',
+        `$a_1=${fmt(a1)}$, $\\;q=${fmt(q)}$, $\\;n=${n}$`, q === 1 ? fillSim(wording.readouts.line7, n, n, par(a1), fmt(S[n - 1])) : `$S_{${n}}=\\dfrac{${fmt(a1)}\\left(${par(q)}^{${n}}-1\\right)}{${fmt(q)}-1} ${eq(S[n - 1], 3)}$`,
+        sums ? wording.readouts.line8 : wording.readouts.line9,
       ] : [
         `$a_1=${fmt(a1)}$, $\\;q=\\dfrac{a_2}{a_1}=${fmt(q)}$, $\\;a_n=${par(a1)}\\cdot ${par(q)}^{\\,n-1}$`,
         `$a_{${n}} ${eq(a[n - 1], 3)}$, $\\;S_{${n}} ${eq(S[n - 1], 3)}$`,
-        q === 0 ? '$q=0$: בסדרה הנדסית דורשים $q\\neq0$.' : q === 1 ? '$q=1$: סדרה קבועה, $S_n=n\\,a_1$.' : q === -1 ? '$q=-1$: האיברים מתחלפים בסימן ואינם מתקרבים לדבר.' : conv ? `$|q|<1$: האיברים שואפים ל־$0$, והסכום האינסופי הוא $S=\\dfrac{a_1}{1-q} ${eq(lim, 3)}$.` : '$|q|>1$: האיברים מתרחקים מ־$0$, ואין סכום אינסופי.',
-        q < 0 && '$q<0$: הסימנים מתחלפים לסירוגין.',
-        odd && `המקומות האי־זוגיים הם סדרה הנדסית בפני עצמה, עם מנה $q^2 ${eq(q * q, 4)}$${q < 0 ? ' (ותמיד באותו סימן)' : ''}.`,
+        q === 0 ? wording.readouts.line10 : q === 1 ? wording.readouts.line11 : q === -1 ? wording.readouts.line12 : conv ? fillSim(wording.readouts.line13, eq(lim, 3)) : wording.readouts.line14,
+        q < 0 && wording.readouts.line15,
+        odd && fillSim(wording.readouts.line16, eq(q * q, 4), q < 0 ? ' ' + wording.readouts.line17 : ''),
       ]} />
       <Controls>
         <Slider k="q" label="$q$" value={q} min={-2} max={2} step={0.05} onChange={setQ} show={fmt(q)} />
-        <Slider k="n" label="מספר האיברים $n$" value={n} min={3} max={16} onChange={setN} />
-        <Check k="sums" label="סכומים חלקיים $S_n$" on={sums} set={setSums} /><Check k="odd" label="רק המקומות האי־זוגיים" on={odd} set={setOdd} />
+        <Slider k="n" label={wording.controls.slider} value={n} min={3} max={16} onChange={setN} />
+        <Check k="sums" label={wording.controls.check} on={sums} set={setSums} /><Check k="odd" label={wording.controls.check2} on={odd} set={setOdd} />
         <Row k="presets"><Btn onClick={() => { setQ(-0.8); }}>$q=-0.8$</Btn><Btn onClick={() => { setQ(1.4); }}>$q=1.4$</Btn></Row>
       </Controls>
       <Tasks key={show} items={show === 'ratio' ? [
-        { ask: 'גררו את $a_2$ כך שכל איבר יהיה **חצי** מקודמו.', ok: Math.abs(q - 0.5) < 1e-9, why: '$q=\\frac{a_2}{a_1}=\\frac12$. כל עמודה היא חצי מזו שלפניה, ולכן מספיק להשוות שני איברים סמוכים.' },
-        { ask: 'גרמו לסימנים להתחלף **ולעמודות לגדול**.', ok: q < -1, why: 'המנה צריכה להיות שלילית (הסימן מתחלף) וגדולה בגודלה מ־$1$ (העמודות גדלות), למשל $q=-1.5$.' },
-        { ask: 'מצאו $q$ שעבורו כל האיברים שווים.', ok: q === 1, why: 'כשכופלים ב־$1$ שום דבר לא משתנה. גם סדרה קבועה היא סדרה הנדסית.' },
+        { ask: wording.tasks.item1.ask, ok: Math.abs(q - 0.5) < 1e-9, why: wording.tasks.item1.why },
+        { ask: wording.tasks.item2.ask, ok: q < -1, why: wording.tasks.item2.why },
+        { ask: wording.tasks.item3.ask, ok: q === 1, why: wording.tasks.item3.why },
       ] : show === 'sum' ? [
-        { ask: 'מצאו $q$ שעבורו $S_2=3a_1$.', ok: Math.abs(q - 2) < 1e-9, why: '$S_2=a_1+a_1q=a_1(1+q)$, ולכן $1+q=3$ ו־$q=2$.' },
-        { ask: 'מצאו $q$ שעבורו $S_2=S_4=0$. הדליקו את הסכומים ובדקו.', ok: q === -1 && sums, why: 'עם $q=-1$ האיברים מתבטלים בזוגות, ולכן כל סכום של מספר זוגי של איברים הוא $0$.' },
-        { ask: 'קבעו $q=1$. למה אי אפשר להציב בנוסחה, ומהו הסכום?', ok: q === 1, why: 'המכנה $q-1$ מתאפס. כל האיברים שווים ל־$a_1$, ולכן פשוט $S_n=n\\,a_1$.' },
+        { ask: wording.tasks.item4.ask, ok: Math.abs(q - 2) < 1e-9, why: wording.tasks.item4.why },
+        { ask: wording.tasks.item5.ask, ok: q === -1 && sums, why: wording.tasks.item5.why },
+        { ask: wording.tasks.item6.ask, ok: q === 1, why: wording.tasks.item6.why },
       ] : [
-        { ask: 'קבעו $q$ כך ש־$a_4=-8a_1$.', ok: Math.abs(q + 2) < 1e-9, why: '$a_4=a_1q^3$, ולכן $q^3=-8$ ו־$q=-2$. במספרים ממשיים יש רק פתרון אחד; במרוכבים יש שלושה.' },
-        { ask: 'הדליקו סכומים חלקיים, ומצאו סדרה שסכומה האינסופי קטן מ־$a_1>0$.', ok: sums && a1 > 0 && conv && q < 0, why: 'צריך $\\frac{a_1}{1-q}<a_1$, כלומר $1-q>1$ ו־$q<0$: האיבר השני כבר מחסר.' },
-        { ask: 'מצאו $q$ שעבורו הסכום האינסופי גדול פי $4$ מהאיבר הראשון.', ok: Math.abs(q - 0.75) < 1e-9 && sums, why: '$\\frac{1}{1-q}=4$ נותן $q=\\frac34$. שימו לב שהתשובה לא תלויה ב־$a_1$. (הדליקו את הסכומים כדי לראות את הגבול.)' },
+        { ask: wording.tasks.item7.ask, ok: Math.abs(q + 2) < 1e-9, why: wording.tasks.item7.why },
+        { ask: wording.tasks.item8.ask, ok: sums && a1 > 0 && conv && q < 0, why: wording.tasks.item8.why },
+        { ask: wording.tasks.item9.ask, ok: Math.abs(q - 0.75) < 1e-9 && sums, why: wording.tasks.item9.why },
       ]} />
     </Sim>
   );

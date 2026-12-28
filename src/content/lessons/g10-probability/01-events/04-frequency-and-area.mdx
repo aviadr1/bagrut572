@@ -12,7 +12,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import RollLab from '~/components/sims/g10-probability/RollLab';
+import Sim from '~/components/Sim.astro';
 
 אתם זורקים חץ על לוח עגול בעיניים עצומות. נניח שהחץ תמיד פוגע בלוח, אבל במקום אקראי. באמצע הלוח עיגול שהרדיוס שלו הוא חצי מהרדיוס של הלוח. מה הסיכוי לפגוע בו?
 
@@ -43,7 +43,7 @@ $$
 
 נסו. הקובייה הזאת אולי לא הוגנת. הטילו $10$ פעמים ונחשו איזו תוצאה מועדפת. אחר כך הטילו $1000$.
 
-<RollLab client:visible initialKind="secret" controls={['roll']} tasks={[3]} />
+<Sim name="RollLab" version="1" preset="RollLab/g10-probability-01-events-04-frequency-and-area" />
 
 אחרי עשר הטלות אפשר ״לגלות״ כמעט כל דבר. רק כשהעמודות מפסיקות לקפוץ, ועמודה אחת נשארת רחוקה מהקו, יש סיבה לחשוד.
 

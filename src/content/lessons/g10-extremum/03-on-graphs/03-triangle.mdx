@@ -11,11 +11,11 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import ExtremumLab from '~/components/sims/g10-extremum/ExtremumLab';
+import Sim from '~/components/Sim.astro';
 
 נניח שבגן משחקים יש קשת גדולה ממתכת, ורוצים לתלות עליה יריעת צל משולשת. פינה אחת של היריעה קשורה לרגל השמאלית של הקשת, $O$. פינה שנייה, $P$, נקשרת למקום כלשהו על הקשת, והשלישית לקרקע בדיוק מתחת ל־$P$. נניח שהקשת היא הפרבולה $f(x)=9x-x^2$. איפה לקשור את $P$ כדי שהיריעה תהיה הגדולה ביותר?
 
-<ExtremumLab client:visible initial="triangle" controls={['x', 'rule']} challenge="הפרבולה הכי גבוהה ב־$t=4.5$. האם שם גם המשולש הכי גדול?" answer="לא. הוא הכי גדול ב־$t=6$. אחרי הפסגה הגובה קצת יורד, אבל הבסיס ממשיך לגדול." />
+<Sim name="ExtremumLab" version="1" preset="ExtremumLab/g10-extremum-03-on-graphs-03-triangle" />
 
 ## בסיס על הציר, גובה מהגרף
 
@@ -55,7 +55,7 @@ $$
 <Example title="הגרף מתחת לציר">
 $P$ על $f(x)=x^3-12x$ בתחום $0\lt x\lt3$. מהו השטח הגדול ביותר של המשולש שקודקודיו $O$, $A(3,0)$ ו־$P$?
 
-<ExtremumLab client:visible initial="below" controls={['x']} />
+<Sim name="ExtremumLab" version="1" preset="ExtremumLab/g10-extremum-03-on-graphs-03-triangle-2" />
 
 ב־$t=1$ יוצא $f(1)=-11$. אבל גובה לא יכול להיות $-11$. המרחק מהציר הוא $11$, כלומר $-f(t)=12t-t^3$.
 

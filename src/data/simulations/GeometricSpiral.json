@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "title": "איברי הסדרה כספירלה",
+  "topic": "complex-sequences",
+  "tryIt": "גררו את $q$ דרך מעגל היחידה, מבפנים החוצה.",
+  "notice": "על המעגל עצמו, כשהזווית מחלקת סיבובים שלמים, הספירלה נסגרת למצולע משוכלל.",
+  "presets": [
+    {
+      "id": "complex-sequences-04-exam-strategy-02-areas",
+      "label": "שטחים של משולשים ומצולעים",
+      "props": {
+        "initialZ1": {
+          "r": 2,
+          "deg": 20
+        },
+        "initialQ": {
+          "r": 0.8,
+          "deg": 60
+        },
+        "initialN": 7,
+        "showAxisMarks": false,
+        "controls": [
+          "r",
+          "arg"
+        ],
+        "lines": [
+          1,
+          5
+        ],
+        "challenge": "באיזה $|q|$ שטח כל משולש הוא בדיוק חצי מהקודם?",
+        "answer": "$|q|^2=\\frac12$, כלומר $|q|=\\frac{\\sqrt2}2\\approx0.71$."
+      }
+    },
+    {
+      "id": "complex-sequences-01-spirals-01-rotate-and-stretch",
+      "label": "מה עושה מנה מרוכבת: סיבוב ומתיחה",
+      "props": {
+        "show": "spiral"
+      }
+    },
+    {
+      "id": "complex-sequences-01-spirals-05-real-or-imaginary",
+      "label": "מתי איבר הוא ממשי או מדומה טהור",
+      "props": {
+        "showTriangles": false,
+        "initialZ1": {
+          "r": 1,
+          "deg": 60
+        },
+        "initialQ": {
+          "r": 1.1,
+          "deg": 30
+        },
+        "initialN": 12,
+        "controls": [
+          "n"
+        ],
+        "lines": [
+          1,
+          3,
+          7
+        ],
+        "challenge": "סובבו את $a_1$ בצעדים של $5^\\circ$. באילו זוויות של $a_1$ יש איברים על הצירים?",
+        "answer": "רק כאשר הזווית של $a_1$ היא כפולה של $30^\\circ$. אחרת כל הזוויות $\\alpha+30^\\circ(n-1)$ מחמיצות את הצירים."
+      }
+    }
+  ]
+}

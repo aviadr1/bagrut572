@@ -7,7 +7,7 @@ technique: "$a+bi\\to r\\,\\text{cis}\\,\\theta\\to r^n\\,\\text{cis}\\,n\\theta
 goals:
   - "לחשב חזקה גבוהה או שלילית של $a+bi$"
 ---
-import DeMoivre from '../../../../components/sims/DeMoivre';
+import Sim from '~/components/Sim.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
@@ -47,8 +47,7 @@ $$
 
 בציור $z$ נמצא בזווית $45^\circ$. הגדילו את $n$ וספרו אחרי כמה צעדים החזקות חוזרות לאותם כיוונים, אף על פי שהמרחק ממשיך לגדול.
 
-<DeMoivre client:visible initialZ={{ r: 1.1, deg: 45 }} initialN={5} controls={['n']} move={[]} lines={[2, 3]}
-  challenge="באיזה כיוון נמצאת $z^{5}$, ובאיזה כיוון תהיה $z^{13}$?" answer="שתיהן בכיוון $225^\circ$: $13\cdot45^\circ=585^\circ=360^\circ+225^\circ$." />
+<Sim name="DeMoivre" version="1" preset="DeMoivre/complex-04-de-moivre-02-high-powers" />
 
 <Steps title="מהצגה אלגברית וחזרה אליה">
 1. מציירים נקודה כדי לדעת את הרביע, וכותבים את הבסיס כ־$r\,\text{cis}\,\theta$.

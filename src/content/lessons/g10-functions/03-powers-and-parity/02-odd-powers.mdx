@@ -12,7 +12,7 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import FnPlot from '~/components/plots/FnPlot.astro';
-import PowerLab from '~/components/sims/g10-functions/PowerLab';
+import Sim from '~/components/Sim.astro';
 
 נניח שאתם בוחרים מכל לאיסוף מי גשם, והמכלים בחנות הם בצורת קובייה. מכל שהצלע שלו מטר אחד מכיל מטר מעוקב אחד של מים, כלומר $1000$ ליטרים. אם הצלע היא $2$ מטרים, הנפח הוא $2^3=8$ מטרים מעוקבים. ואם הצלע היא רק $0.1$ מטר, $10$ ס״מ, הנפח הוא $0.1^3=0.001$: ליטר אחד, כמו קרטון חלב.
 
@@ -35,7 +35,7 @@ import PowerLab from '~/components/sims/g10-functions/PowerLab';
 
 גררו את $x$ לאורך כל התחום. בכל רגע הגובה של $x^3$ גדל. בדקו גם מה קורה בין $-1$ ל־$0$: מי נמוך יותר?
 
-<PowerLab client:visible kind="odd" initialN={3} initialM={5} initialX={-1.25} controls={['x', 'm']} tasks={[2]} />
+<Sim name="PowerLab" version="1" preset="PowerLab/g10-functions-03-powers-and-parity-02-odd-powers" />
 
 ## מה משותף לכל החזקות האי־זוגיות
 

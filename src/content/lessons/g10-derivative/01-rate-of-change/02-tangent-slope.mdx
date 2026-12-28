@@ -12,7 +12,7 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import FnPlot from '~/components/plots/FnPlot.astro';
-import SecantTangent from '~/components/sims/g10-derivative/SecantTangent';
+import Sim from '~/components/Sim.astro';
 
 בפתיחת השיעור מכונית יצאה מרמזור, ואחרי $x$ שניות היא הייתה במרחק $x^2$ מטרים ממנו. עכשיו נסתכל על הגרף של המרחק. המכונית מאיצה, ולכן הגרף נעשה תלול יותר ויותר. כמה תלול הוא בדיוק ב־$x=3$?
 
@@ -40,7 +40,7 @@ import SecantTangent from '~/components/sims/g10-derivative/SecantTangent';
 
 גררו את $B$ אל $A$ ועקבו אחרי **שיפוע המיתר**. מה קורה לישר שעובר בשתיהן כשהמרחק קטן מאוד?
 
-<SecantTangent client:visible controls={['h']} tasks={[1, 2]} />
+<Sim name="SecantTangent" version="1" preset="SecantTangent/g10-derivative-01-rate-of-change-02-tangent-slope" />
 
 <Definition title="משיק ושיפוע של גרף">
 כשהנקודה השנייה מתקרבת לנקודה $A$, המיתר מתקרב לישר אחד. הישר הזה הוא **המשיק** לגרף ב־$A$. **שיפוע הגרף ב־$A$** הוא שיפוע המשיק.

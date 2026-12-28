@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "title": "מקומות גאומטריים במישור גאוס",
+  "topic": "complex",
+  "tryIt": "סמנו נקודות שמקיימות את התנאי, נחשו את הצורה ורק אז גלו אותה.",
+  "notice": "$|z-a|$ הוא מרחק. ברגע שקוראים את התנאי כמשפט על מרחקים, הצורה ברורה גם בלי אלגברה.",
+  "presets": [
+    {
+      "id": "complex-07-loci-01-circle",
+      "label": "מעגל: מרחק קבוע מנקודה",
+      "hide": [
+        "tasks"
+      ],
+      "props": {
+        "initial": "circle",
+        "initialA": {
+          "x": 1,
+          "y": 1
+        },
+        "initialK": 2,
+        "controls": [
+          "k",
+          "show"
+        ],
+        "lines": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "challenge": "הזיזו את $a$ כך שהמעגל יעבור בראשית, בלי לשנות את הרדיוס."
+      }
+    },
+    {
+      "id": "complex-07-loci-02-perpendicular-bisector",
+      "label": "אנך אמצעי: מרחקים שווים",
+      "hide": [
+        "tasks"
+      ],
+      "props": {
+        "initial": "bisector",
+        "initialA": {
+          "x": 4,
+          "y": 0
+        },
+        "initialB": {
+          "x": 0,
+          "y": 2
+        },
+        "controls": [
+          "show"
+        ],
+        "lines": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "challenge": "מצאו שלוש נקודות שונות שבהן שני המרחקים שווים. מה משותף להן?"
+      }
+    },
+    {
+      "id": "complex-07-loci-03-lines-and-rays",
+      "label": "ישרים וקרניים: תנאי על חלק או על כיוון",
+      "hide": [
+        "tasks"
+      ],
+      "props": {
+        "initial": "ray",
+        "initialA": {
+          "x": 0,
+          "y": 0
+        },
+        "initialK": 45,
+        "controls": [
+          "k",
+          "show"
+        ],
+        "lines": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "challenge": "הזיזו את $a$ ל־$-3-i$. מה קרה לקרן, ומה לא השתנה?"
+      }
+    },
+    {
+      "id": "complex-07-loci-04-apollonius-circle",
+      "label": "מעגל אפולוניוס: יחס מרחקים קבוע",
+      "hide": [
+        "tasks"
+      ],
+      "props": {
+        "initial": "apollonius",
+        "initialA": {
+          "x": 3,
+          "y": 0
+        },
+        "initialB": {
+          "x": 0,
+          "y": 0
+        },
+        "initialK": 2,
+        "controls": [
+          "k",
+          "show"
+        ],
+        "lines": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "challenge": "הקטינו את $k$ לעבר $1$. מה קורה לגודל המעגל?"
+      }
+    },
+    {
+      "id": "complex-07-loci-05-conics",
+      "label": "אליפסה, היפרבולה ופרבולה",
+      "hide": [
+        "tasks"
+      ],
+      "props": {
+        "initial": "ellipse",
+        "initialA": {
+          "x": 3,
+          "y": 0
+        },
+        "initialB": {
+          "x": -3,
+          "y": 0
+        },
+        "initialK": 8,
+        "controls": [
+          "k",
+          "show"
+        ],
+        "lines": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "challenge": "הקטינו את הסכום עד $6$, המרחק בין המוקדים. מה נשאר מהאליפסה?"
+      }
+    },
+    {
+      "id": "complex-07-loci-07-combined",
+      "label": "שאלה משולבת: מקומות גאומטריים",
+      "hide": [
+        "tasks"
+      ],
+      "props": {
+        "initial": "imagratio",
+        "initialA": {
+          "x": 4,
+          "y": 0
+        },
+        "initialB": {
+          "x": 0,
+          "y": 0
+        },
+        "controls": [
+          "show"
+        ],
+        "lines": [
+          1,
+          4,
+          6
+        ],
+        "challenge": "גררו את $z$ לאורך המעגל עד $a$ ועד $b$. למה שתי הנקודות האלה ריקות?"
+      }
+    }
+  ]
+}

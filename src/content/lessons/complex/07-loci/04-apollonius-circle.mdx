@@ -8,7 +8,7 @@ goals:
   - "להפוך יחס מרחקים למשוואת מעגל"
   - "לבדוק את התשובה בעזרת הקוטר"
 ---
-import LociExplorer from '../../../../components/sims/LociExplorer';
+import Sim from '~/components/Sim.astro';
 import Theorem from '../../../../components/lesson/Theorem.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
@@ -22,7 +22,7 @@ import Reveal from '../../../../components/lesson/Reveal.astro';
 
 מימין ל־$3$ אין אף נקודה, כי שם $3$ קרובה יותר. אז מה מחבר בין $1$ ל־$-3$? לא ישר, כי כל מי שמתאים חייב להישאר קרוב לראשית: ככל שמתרחקים, שני המרחקים נעשים כמעט שווים והיחס מתקרב ל־$1$. הקו נסגר סביב הראשית.
 
-<LociExplorer client:visible initial="apollonius" initialA={{ x: 3, y: 0 }} initialB={{ x: 0, y: 0 }} initialK={2} controls={['k', 'show']} lines={[2, 3, 4, 6]} tasks={[]} challenge="הקטינו את $k$ לעבר $1$. מה קורה לגודל המעגל?" />
+<Sim name="LociExplorer" version="1" preset="LociExplorer/complex-07-loci-04-apollonius-circle" />
 
 ## למה בדיוק מעגל
 

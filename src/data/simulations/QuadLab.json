@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "title": "מרובע שאפשר לגרור",
+  "topic": "g10-geometry",
+  "tryIt": "גררו קודקוד של מרובע כלשהו, ועקבו אחרי הצורה שיוצרים אמצעי הצלעות.",
+  "notice": "תמיד יוצאת מקבילית: כל צלע שלה היא קטע אמצעים במשולש שהאלכסון יוצר, ולכן היא מקבילה לאלכסון ושווה לחציו.",
+  "presets": [
+    {
+      "id": "g10-geometry-02-midsegment-03-in-trapezoid",
+      "label": "קטע אמצעים בטרפז",
+      "props": {
+        "show": "trapezoid"
+      }
+    },
+    {
+      "id": "g10-geometry-02-midsegment-04-combined",
+      "label": "קטע אמצעים: שילוב",
+      "props": {
+        "show": "midpoints"
+      }
+    },
+    {
+      "id": "g10-geometry-01-toolbox-06-quadrilaterals",
+      "label": "משפחת המרובעים",
+      "props": {
+        "show": "parallelogram"
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@ level: 3
 technique: מעבר בין יחס הדמיון ליחס השטחים בשני הכיוונים
 goals: [לחשב שטח מתוך יחס הדמיון ולהפך, להבחין בין משולשים דומים למשולשים שחולקים גובה]
 ---
-import SimilarLab from '~/components/sims/g10-geometry/SimilarLab';
+import Sim from '~/components/Sim.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Example from '~/components/lesson/Example.astro';
 import Geo from '~/components/figures/g10-geometry/Geo.astro';
@@ -16,7 +16,7 @@ import Mistake from '~/components/lesson/Mistake.astro';
 
 נניח שאתם מרצפים פינה משולשת בחצר. קניתם מרצפות משולשות קטנות, באותה צורה בדיוק כמו הפינה. כל צלע של הפינה גדולה פי $2$ מהצלע המתאימה של המרצפת. כמה מרצפות צריך? נחשו, ואז בדקו.
 
-<SimilarLab client:visible show="tiles" />
+<Sim name="SimilarLab" version="1" preset="SimilarLab/g10-geometry-03-similarity-05-areas" />
 
 פי $2$ בצלעות נותן $4$ משולשים, פי $3$ נותן $9$, ופי $4$ נותן $16$. ההיקף גדל לאט יותר: רק פי $k$.
 

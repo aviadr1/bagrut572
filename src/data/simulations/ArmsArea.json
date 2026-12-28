@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "title": "שטח משולש ושתי זרועות",
+  "topic": "g10-trig",
+  "tryIt": "פתחו את הזווית מ־$0^\\circ$ עד $180^\\circ$ ועקבו אחרי הגובה.",
+  "notice": "השטח גדל עד $90^\\circ$ ואז קטן בחזרה. $\\alpha$ ו־$180^\\circ-\\alpha$ נותנות אותו גובה, ולכן אותו שטח.",
+  "presets": [
+    {
+      "id": "g10-trig-03-shapes-04-area-with-sine",
+      "label": "שטח משולש לפי שתי צלעות וזווית",
+      "props": {
+        "initialAngle": 25,
+        "max": 90,
+        "tasks": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "g10-trig-03-shapes-05-obtuse-angle",
+      "label": "זווית קהה",
+      "props": {
+        "initialAngle": 140,
+        "showMirror": true
+      }
+    }
+  ]
+}

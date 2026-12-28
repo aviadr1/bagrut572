@@ -8,7 +8,7 @@ goals:
   - להסביר למה אמצעי הקטעים יוצרים עקומה מאותו סוג
   - למצוא מקום של אמצעי קטעים ושל נקודות חלוקה
 ---
-import LocusBuilder from '../../../../components/sims/LocusBuilder';
+import Sim from '~/components/Sim.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
@@ -27,7 +27,7 @@ import Plot from '~/components/figures/Plot.astro';
 
 בסימולציה הנעה היא $M$ והמציירת היא $P$. גררו את $M$ על המעגל, ואחר כך הזיזו את $A$ וראו לאן זז המעגל הקטן.
 
-<LocusBuilder client:visible initial="mid" />
+<Sim name="LocusBuilder" version="1" preset="LocusBuilder/analytic-05-loci-05-moving-point" />
 
 ## אותו דבר במשוואות
 

@@ -13,7 +13,7 @@ import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
-import DotProduct from '../../../../components/sims/DotProduct';
+import Sim from '~/components/Sim.astro';
 import Drawing from '~/components/ideas/Drawing.astro';
 
 הולכים $4$ ק"מ בשביל ישר. השביל לא פונה בדיוק מזרחה: הזווית בינו ובין כיוון מזרח היא $60^\circ$. בסוף ההליכה, כמה התקדמנו **מזרחה**?
@@ -42,7 +42,7 @@ $\alpha$ היא הזווית בין הווקטורים כשהם יוצאים **�
 
 סובבו את $\underline{v}$ והביטו בהיטל שלו על $\underline{u}$. מתי הוא מתאפס?
 
-<DotProduct show="angle" client:visible />
+<Sim name="DotProduct" version="1" preset="DotProduct/vectors-02-dot-product-01-definition-and-angle" />
 
 - בזווית חדה מתקדמים מזרחה, בכיוון $\underline{u}$: המכפלה חיובית.
 - ב־$90^\circ$ הולכים בדיוק צפונה, ולא מתקדמים מזרחה כלל: המכפלה $0$.

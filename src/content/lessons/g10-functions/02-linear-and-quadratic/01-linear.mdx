@@ -13,7 +13,7 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import FnPlot from '~/components/plots/FnPlot.astro';
-import SlopeLab from '~/components/sims/g10-functions/SlopeLab';
+import Sim from '~/components/Sim.astro';
 
 נניח שיש הפסקת חשמל בערב, והדלקתם נר בגובה $12$ ס״מ. בכל שעה הוא מתקצר ב־$2$ ס״מ. אתם רוצים לדעת לכמה זמן יהיה לכם אור. חשבו בראש: מה הגובה אחרי שעה, מה הגובה אחרי שלוש שעות, ומתי הנר ייגמר?
 
@@ -37,7 +37,7 @@ $$
 
 בסימולציה שתי נקודות ריקות. לפני שגוררים, ספרו: כמה צעדים ימינה יש ביניהן, ובכמה השתנה הגובה?
 
-<SlopeLab client:visible />
+<Sim name="SlopeLab" version="1" preset="SlopeLab/g10-functions-02-linear-and-quadratic-01-linear" />
 
 מי שמחלק את שינוי הגובה במספר הצעדים מקבל את $m$ מיד. אחר כך נשאר רק להרים או להוריד את הישר, וזה $b$.
 

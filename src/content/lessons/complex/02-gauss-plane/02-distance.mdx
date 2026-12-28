@@ -8,7 +8,7 @@ goals:
   - "לחשב מרחק בין שתי נקודות"
   - "לקבוע סוג משולש לפי אורכי הצלעות"
 ---
-import GaussPlane from '../../../../components/sims/GaussPlane';
+import Sim from '~/components/Sim.astro';
 import Definition from '../../../../components/lesson/Definition.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
@@ -23,7 +23,7 @@ $|z|=\sqrt{a^2+b^2}$ הוא המרחק של $z$ מהראשית.
 
 גררו את $z$ וחפשו עוד נקודות שהמודול שלהן זהה. כולן באותו מרחק, ולכן הן על מעגל אחד סביב הראשית.
 
-<GaussPlane client:visible initialZ={{ x: 3, y: 2 }} controls={[]} lines={[1, 2]} showConj={false} tasks={[1]} />
+<Sim name="GaussPlane" version="1" preset="GaussPlane/complex-02-gauss-plane-02-distance" />
 
 ## מרחק בין שתי נקודות כלשהן
 

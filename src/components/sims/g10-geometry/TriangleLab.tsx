@@ -4,18 +4,20 @@ import { Controls, Pick, Readout, Sim, Tasks, type Task } from '../../../lib/plo
 import type { Embed } from '../../../lib/plot/embed';
 import { clamp, fmt, p, snap, type P } from '../../../lib/plot/math';
 import { angle, area, bis, circum, cross, dir, dist, foot, inner, mid } from '../../../data/topics/g10-geometry/geo';
+import wording from '../../../data/sim-copy/TriangleLab.json' with { type: 'json' };
+import { fillSim } from '../../../data/sim-copy/fill';
 
 type V = [number, number];
 export type Show = 'angles' | 'right' | 'midsegment' | 'area' | 'medians' | 'heights' | 'perp' | 'bisectors' | 'bisector';
-const SHOWS: [Show, string][] = [['angles', 'צלעות וזוויות'], ['midsegment', 'קטע אמצעים'], ['medians', 'תיכונים'], ['heights', 'גבהים'], ['perp', 'אנכים אמצעיים'], ['bisectors', 'חוצי זוויות'], ['bisector', 'חוצה זווית אחד']];
+const SHOWS: [Show, string][] = [['angles', wording.controls.shows], ['midsegment', wording.controls.shows2], ['medians', wording.controls.shows3], ['heights', wording.controls.shows4], ['perp', wording.controls.shows5], ['bisectors', wording.controls.shows6], ['bisector', wording.controls.shows7]];
 const START: Record<Show, [V, V, V]> = {
   angles: [[-1, 3.5], [-4, -2.5], [4, -2.5]], right: [[-2.5, 2.5], [-4, -2.5], [4, -2.5]], midsegment: [[-1, 3.5], [-4, -2.5], [4, -2.5]], area: [[-1, 3.5], [-4, -2.5], [4, -2.5]], medians: [[-1, 3.5], [-4, -2.5], [4, -2.5]],
   heights: [[-1, 3.5], [-4, -2.5], [4, -2.5]], perp: [[-1, 3.5], [-4, -2.5], [4, -2.5]], bisectors: [[-1, 3.5], [-4, -2.5], [4, -2.5]], bisector: [[-2.5, 3], [-4, -2.5], [4, -2.5]],
 };
 const ASK: Record<Show, string> = {
-  angles: 'גררו את הקודקודים. מול איזו צלע נמצאת הזווית הגדולה?', right: 'גררו את $A$. מתי התיכון $AM$ שווה בדיוק לחצי של $BC$?', midsegment: '$M$ ו־$N$ הם אמצעי הצלעות. גררו את $A$ וחפשו מה לא משתנה.',
-  area: 'גררו את הקודקודים. האם אחד משני החלקים יכול להיות גדול יותר?', medians: 'גררו את הקודקודים. האם שלושת התיכונים יכולים להיפגש בשלוש נקודות שונות?', heights: 'גררו את $A$ עד שהזווית שלה קהה. לאן עוברת נקודת המפגש?',
-  perp: 'גררו את הקודקודים ועקבו אחרי שלושת המרחקים מ־$O$.', bisectors: 'גררו את הקודקודים ועקבו אחרי שלושת המרחקים מ־$I$ אל הצלעות.', bisector: 'גררו את $A$. מתי הנקודה $D$ נמצאת באמצע הצלע?',
+  angles: wording.opening.ask_angles, right: wording.opening.ask_right, midsegment: wording.opening.ask_midsegment,
+  area: wording.opening.ask_area, medians: wording.opening.ask_medians, heights: wording.opening.ask_heights,
+  perp: wording.opening.ask_perp, bisectors: wording.opening.ask_bisectors, bisector: wording.opening.ask_bisector,
 };
 const q2 = (a: V): P => p(a[0], a[1]); const L = (n: number) => fmt(n, 2);
 const ext = (a: V, b: V): [P, P] => { const d = dist(a, b) || 1, k = 30 / d; return [p(a[0] - (b[0] - a[0]) * k, a[1] - (b[1] - a[1]) * k), p(b[0] + (b[0] - a[0]) * k, b[1] + (b[1] - a[1]) * k)]; };
@@ -53,33 +55,33 @@ export default function TriangleLab({ show = 'medians', initial, ...embed }: { s
     angles: [`$\\sphericalangle A=${fmt(al, 0)}^\\circ$, $\\sphericalangle B=${fmt(be, 0)}^\\circ$, $\\sphericalangle C=${fmt(180 - Number(fmt(al, 0)) - Number(fmt(be, 0)), 0)}^\\circ$`, `$BC=${L(a)}$, $AC=${L(b)}$, $AB=${L(c)}$`],
     right: [`$\\sphericalangle A=${fmt(al, 1)}^\\circ$`, `$AM=${L(dist(A, mBC))}$, $\\;BM=MC=${L(a / 2)}$`],
     midsegment: [`$MN=${L(dist(mAB, mAC))}$, $\\;BC=${L(a)}$`, `$\\dfrac{MN}{BC}=${L(dist(mAB, mAC) / a)}$`, `$\\sphericalangle AMN=${fmt(angle(A, mAB, mAC), 0)}^\\circ$, $\\;\\sphericalangle ABC=${fmt(be, 0)}^\\circ$`],
-    area: [`$BM=MC=${L(a / 2)}$, הגובה מ־$A$: $${L((2 * S) / a)}$`, `$S_{\\triangle ABM}=${L(area(A, B, mBC))}$, $\\;S_{\\triangle ACM}=${L(area(A, D, mBC))}$`],
+    area: [fillSim(wording.readouts.area, L(a / 2), L((2 * S) / a)), `$S_{\\triangle ABM}=${L(area(A, B, mBC))}$, $\\;S_{\\triangle ACM}=${L(area(A, D, mBC))}$`],
     medians: [`$AG=${L(dist(A, H))}$, $\\;GM=${L(dist(H, mBC))}$`, `$\\dfrac{AG}{GM}=${L(dist(A, H) / dist(H, mBC))}$`],
-    heights: [`המשולש ${kind}. $\\sphericalangle A=${fmt(al, 0)}^\\circ$`, right >= 0 ? '$H$ נמצאת בדיוק בקודקוד של הזווית הישרה.' : kind === 'חד זווית' ? '$H$ בתוך המשולש.' : '$H$ מחוץ למשולש, על המשכי הגבהים.'],
-    perp: [`$OA=${L(dist(H, A))}$, $\\;OB=${L(dist(H, B))}$, $\\;OC=${L(dist(H, D))}$`, `המשולש ${kind}.`],
-    bisectors: [`המרחקים מ־$I$ לצלעות: $${[[B, D], [A, D], [A, B]].map(([f, g]) => L(dist(H, foot(H, f!, g!)))).join(',\\;')}$`, `המרחקים מ־$I$ לקודקודים: $${t.map((w) => L(dist(H, w))).join(',\\;')}$`],
+    heights: [fillSim(wording.readouts.heights, kind, fmt(al, 0)), right >= 0 ? wording.readouts.heights2 : kind === 'חד זווית' ? wording.readouts.heights3 : wording.readouts.heights4],
+    perp: [`$OA=${L(dist(H, A))}$, $\\;OB=${L(dist(H, B))}$, $\\;OC=${L(dist(H, D))}$`, fillSim(wording.readouts.perp, kind)],
+    bisectors: [fillSim(wording.readouts.bisectors, [[B, D], [A, D], [A, B]].map(([f, g]) => L(dist(H, foot(H, f!, g!)))).join(',\\;')), fillSim(wording.readouts.bisectors2, t.map((w) => L(dist(H, w))).join(',\\;'))],
     bisector: [`$AB=${L(c)}$, $\\;AC=${L(b)}$, $\\;\\dfrac{AB}{AC}=${L(c / b)}$`, `$BD=${L(dist(B, T))}$, $\\;DC=${L(dist(T, D))}$, $\\;\\dfrac{BD}{DC}=${L(dist(B, T) / dist(T, D))}$`],
   };
   const eqv = (x: number, y: number, k = 0.02) => Math.abs(x - y) < k;
   const tasks: Record<Show, Task[]> = {
-    angles: [{ ask: 'הביאו את $\\sphericalangle A$ ליותר מ־$90^\\circ$. איזו צלע היא עכשיו הארוכה ביותר?', ok: al > 90.5, why: '$BC$, הצלע שמול הזווית הקהה. מול הזווית הגדולה נמצאת תמיד הצלע הגדולה.' }],
-    right: [{ ask: 'מצאו מקום ל־$A$ שבו $AM=BM=MC$.', ok: eqv(dist(A, mBC), a / 2, 0.03), why: 'שם $\\sphericalangle A=90^\\circ$. בזווית חדה התיכון ארוך יותר מחצי הצלע, ובזווית קהה הוא קצר יותר.' }],
-    midsegment: [{ ask: 'הביאו את $MN$ לאורך $3$.', ok: eqv(dist(mAB, mAC), 3), why: '$BC$ חייבת להיות $6$. הזזת $A$ לבדה לא עוזרת, כי $MN$ תלוי רק ב־$BC$.' }],
-    area: [{ ask: 'הביאו את שטח $\\triangle ABM$ ל־$8$.', ok: eqv(area(A, B, mBC), 8), why: 'גם שטח $\\triangle ACM$ הוא $8$. לשני החלקים בסיס שווה ואותו גובה.' }],
-    medians: [{ ask: 'בנו משולש שבו $AG=4$. מה יהיה אז $GM$?', ok: eqv(dist(A, H), 4, 0.03), why: '$GM=2$. החלק שליד הקודקוד גדול פי $2$ בכל משולש.' }],
-    heights: [{ ask: 'הביאו את $H$ אל אחד הקודקודים.', ok: right >= 0, why: 'המשולש ישר זווית. שני הניצבים הם גבהים, והם נפגשים בקודקוד הזווית הישרה.' }],
-    perp: [{ ask: 'הביאו את $O$ בדיוק אל צלע המשולש.', ok: right >= 0, why: 'זה קורה במשולש ישר זווית. $O$ היא אז אמצע היתר, והמרחק ממנה לשלושת הקודקודים הוא חצי יתר.' }],
-    bisectors: [{ ask: 'בנו משולש שבו המרחק מ־$I$ לצלעות קטן מ־$1$.', ok: dist(H, foot(H, B, D)) < 0.995, why: 'משולש צר. גם אז שלושת המרחקים שווים, כי $I$ נמצאת על שלושת חוצי הזוויות.' }],
-    bisector: [{ ask: 'הביאו את $D$ לאמצע $BC$.', ok: eqv(dist(B, T), dist(T, D), 0.03), why: 'זה קורה רק כאשר $AB=AC$. אחרת $D$ קרובה יותר לצלע הקצרה.' }],
+    angles: [{ ask: wording.tasks.angles1.ask, ok: al > 90.5, why: wording.tasks.angles1.why }],
+    right: [{ ask: wording.tasks.right1.ask, ok: eqv(dist(A, mBC), a / 2, 0.03), why: wording.tasks.right1.why }],
+    midsegment: [{ ask: wording.tasks.midsegment1.ask, ok: eqv(dist(mAB, mAC), 3), why: wording.tasks.midsegment1.why }],
+    area: [{ ask: wording.tasks.area1.ask, ok: eqv(area(A, B, mBC), 8), why: wording.tasks.area1.why }],
+    medians: [{ ask: wording.tasks.medians1.ask, ok: eqv(dist(A, H), 4, 0.03), why: wording.tasks.medians1.why }],
+    heights: [{ ask: wording.tasks.heights1.ask, ok: right >= 0, why: wording.tasks.heights1.why }],
+    perp: [{ ask: wording.tasks.perp1.ask, ok: right >= 0, why: wording.tasks.perp1.why }],
+    bisectors: [{ ask: wording.tasks.bisectors1.ask, ok: dist(H, foot(H, B, D)) < 0.995, why: wording.tasks.bisectors1.why }],
+    bisector: [{ ask: wording.tasks.bisector1.ask, ok: eqv(dist(B, T), dist(T, D), 0.03), why: wording.tasks.bisector1.why }],
   };
   const names = ['A', 'B', 'C'];
   return (
-    <Sim embed={{ ...(free ? {} : { controls: [] }), ...embed }} name="TriangleLab" title="משולש שאפשר לגרור" ask={ASK[mode]}
-      stage={<Plot x={[-5.4, 5.4]} y={[-4.6, 4.6]} aspect={0.852} axes={false} grid={false} label={`משולש ABC, ${SHOWS.find(([s]) => s === mode)?.[1] ?? 'תיכון'}. אפשר לגרור כל קודקוד`}>
+    <Sim embed={{ ...(free ? {} : { controls: [] }), ...embed }} name="TriangleLab" title={wording.opening.title} ask={ASK[mode]}
+      stage={<Plot x={[-5.4, 5.4]} y={[-4.6, 4.6]} aspect={0.852} axes={false} grid={false} label={fillSim(wording.diagram.plot, SHOWS.find(([s]) => s === mode)?.[1] ?? wording.diagram.plot2)}>
         <Poly pts={t.map(q2)} close stroke={C.a} width={3} fill={C.a} fillOpacity={0.12} />{layer}
         {t.map((w, i) => <Handle key={i} at={q2(w)} name={names[i]!} label={names[i]} color={C.a} step={0.25} ldx={i === 1 ? -26 : 13} ldy={i === 0 ? -10 : 20} onMove={(z) => set(i, z)} />)}
       </Plot>}>
-      <Controls><Pick k="mode" label="מה לצייר" options={SHOWS} value={mode} onChange={(m) => setMode(m)} /></Controls>
+      <Controls><Pick k="mode" label={wording.controls.pick} options={SHOWS} value={mode} onChange={(m) => setMode(m)} /></Controls>
       <Readout lines={read[mode]} />
       <Tasks key={mode} items={tasks[mode]} />
     </Sim>

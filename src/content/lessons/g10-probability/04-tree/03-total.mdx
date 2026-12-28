@@ -11,7 +11,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import TreeFlow from '~/components/sims/g10-probability/TreeFlow';
+import Sim from '~/components/Sim.astro';
 
 קניתם אוזניות, והצד הימני לא עובד. לכמה קונים זה קורה? במפעל שמייצר אותן יש שתי מכונות. מכונה $1$ מייצרת $60\%$ מהמוצרים, ו־$5\%$ מהמוצרים שלה תקולים. מכונה $2$ מייצרת $40\%$, ו־$10\%$ משלה תקולים. איזה חלק מכל המוצרים תקול?
 
@@ -19,7 +19,7 @@ import TreeFlow from '~/components/sims/g10-probability/TreeFlow';
 
 ## שולחים אלף מוצרים
 
-<TreeFlow client:visible controls={['a', 'p', 'q']} lines={[1, 2]} tasks={[1, 2]} />
+<Sim name="TreeFlow" version="1" preset="TreeFlow/g10-probability-04-tree-03-total" />
 
 מתוך $1000$ מוצרים, $600$ באים ממכונה $1$, ומהם $30$ תקולים. $400$ באים ממכונה $2$, ומהם $40$ תקולים. יחד $70$ מתוך $1000$, כלומר $7\%$. פחות מ־$7.5\%$, כי רוב המוצרים באים מהמכונה הטובה.
 

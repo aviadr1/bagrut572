@@ -8,7 +8,7 @@ goals:
   - "להוכיח שסכום השורשים הוא אפס ולהשתמש בכך"
   - "לטפל במצולע שמרכזו אינו בראשית"
 ---
-import RootsOfUnity from '../../../../components/sims/RootsOfUnity';
+import Sim from '~/components/Sim.astro';
 import Theorem from '../../../../components/lesson/Theorem.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
@@ -21,8 +21,7 @@ import Reveal from '../../../../components/lesson/Reveal.astro';
 
 בסימולציה הפתרונות מחוברים כחצים, אחד אחרי השני. עקבו אחרי נקודת הסיום.
 
-<RootsOfUnity client:visible initialView="sum" initialW={{ r: 1, deg: 60 }} initialN={5} controls={['n', 'arg']} lines={[6]} tasks={[]}
-  challenge="שנו את $n$ ואת $w$. מתי המסלול של הסכום לא נסגר?" answer="אף פעם. לכל $n\ge2$ ולכל $w$ החצים חוזרים לנקודת ההתחלה, והסכום $0$." />
+<Sim name="RootsOfUnity" version="1" preset="RootsOfUnity/complex-05-roots-05-sum-and-product" />
 
 <Reveal title="הוכחה בעזרת סדרה הנדסית">
 הפתרונות הם סדרה הנדסית עם $q=\text{cis}\frac{360^\circ}n\ne1$ ו־$q^n=1$. לכן

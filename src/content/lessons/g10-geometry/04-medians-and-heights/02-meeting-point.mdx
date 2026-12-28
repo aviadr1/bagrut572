@@ -6,7 +6,7 @@ level: 2
 technique: שימוש ביחס 2:1 על התיכון
 goals: [לחשב חלקי תיכון לפי מפגש התיכונים, להשתמש בכך ששלושת התיכונים עוברים דרך אותה נקודה]
 ---
-import TriangleLab from '~/components/sims/g10-geometry/TriangleLab';
+import Sim from '~/components/Sim.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Geo from '~/components/figures/g10-geometry/Geo.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -15,7 +15,7 @@ import Mistake from '~/components/lesson/Mistake.astro';
 
 בפתיחת השיעור חיברנו רגל אחת לשולחן משולש, בנקודה שבה נפגשים התיכונים. עכשיו נמצא היכן בדיוק היא נמצאת על כל תיכון. גררו את הקודקודים, ובדקו שני דברים: האם התיכון השלישי תמיד עובר בנקודת החיתוך של שני האחרים, ומה היחס בין שני החלקים של התיכון.
 
-<TriangleLab client:visible show="medians" />
+<Sim name="TriangleLab" version="1" preset="TriangleLab/g10-geometry-04-medians-and-heights-02-meeting-point" />
 
 בכל משולש גם התיכון השלישי עובר דרך אותה נקודה, והיחס בין שני החלקים נשאר $2$. החלק הארוך הוא תמיד זה שליד הקודקוד.
 

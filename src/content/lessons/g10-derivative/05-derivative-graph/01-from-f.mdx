@@ -11,7 +11,7 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import FnPlot from '~/components/plots/FnPlot.astro';
-import PolyDerivative from '~/components/sims/g10-derivative/PolyDerivative';
+import Sim from '~/components/Sim.astro';
 
 רחפן המריא מגג של בניין. הגרף מראה את הגובה שלו ביחס לגג, $f(x)$, כאשר $x$ הוא הזמן בדקות ו־$x=0$ הוא השעה $12:00$. זמן שלילי הוא לפני $12:00$, וגובה שלילי הוא מתחת לגג. מה הראה מד המהירות של הרחפן, חיובי בעלייה ושלילי בירידה? במילים אחרות, איך נראה הגרף של $f'$?
 
@@ -42,7 +42,7 @@ import PolyDerivative from '~/components/sims/g10-derivative/PolyDerivative';
 
 בחרו פונקציה, וגררו את הנקודה. בכל רגע הגובה למטה שווה לשיפוע למעלה.
 
-<PolyDerivative client:visible initial="quartic" initialX={-1.5} controls={['f', 'x']} lines={[2, 3]} tasks={[1]} />
+<Sim name="PolyDerivative" version="1" preset="PolyDerivative/g10-derivative-05-derivative-graph-01-from-f" />
 
 ## מה אפשר לדעת על המעלה
 

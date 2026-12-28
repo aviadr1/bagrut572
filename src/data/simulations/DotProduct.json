@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "title": "מכפלה סקלרית כהיטל",
+  "topic": "vectors",
+  "tryIt": "גררו את $\\underline v$ לאורך הקו המקווקו.",
+  "notice": "רק החלק של $\\underline v$ שבכיוון $\\underline u$ משפיע על המכפלה. כשההיטל נעלם, הווקטורים מאונכים.",
+  "presets": [
+    {
+      "id": "vectors-02-dot-product-01-definition-and-angle",
+      "label": "מכפלה סקלרית וזווית בין וקטורים",
+      "props": {
+        "show": "angle"
+      }
+    }
+  ]
+}

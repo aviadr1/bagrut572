@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "title": "מעבדת הטלות",
+  "topic": "g10-probability",
+  "tryIt": "הטילו $10$ פעמים, ואחר כך $1000$. השוו בין העמודות לקו המקווקו.",
+  "notice": "בהתחלה העמודות קופצות. אחרי הרבה הטלות השכיחות היחסית מתייצבת קרוב להסתברות.",
+  "presets": [
+    {
+      "id": "g10-probability-01-events-01-sample-space",
+      "label": "מרחב מדגם והסתברות",
+      "props": {
+        "initialKind": "sum",
+        "controls": [
+          "roll"
+        ],
+        "tasks": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "g10-probability-01-events-04-frequency-and-area",
+      "label": "הסתברות משכיחות ומשטח",
+      "props": {
+        "initialKind": "secret",
+        "controls": [
+          "roll"
+        ],
+        "tasks": [
+          3
+        ]
+      }
+    }
+  ]
+}

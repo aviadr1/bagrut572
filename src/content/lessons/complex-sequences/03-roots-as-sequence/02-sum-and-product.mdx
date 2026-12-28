@@ -7,7 +7,7 @@ technique: 'סכום אפס ומכפלה עם סימן'
 goals:
   - 'לחשב סכום ומכפלה של פתרונות בלי למצוא אותם'
 ---
-import ComplexSumPath from '../../../../components/sims/ComplexSumPath';
+import Sim from '~/components/Sim.astro';
 import Theorem from '../../../../components/lesson/Theorem.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Example from '../../../../components/lesson/Example.astro';
@@ -44,7 +44,7 @@ import Mistake from '../../../../components/lesson/Mistake.astro';
 
 בסימולציה כל חץ הוא פתרון של $z^6=1$. הסכום הוא קצה המסלול, והוא חוזר לראשית רק אחרי החץ השישי.
 
-<ComplexSumPath client:visible initialA={{ x: 1, y: 0 }} showCentre={false} initialQ={{ r: 1, deg: 60 }} initialN={6} />
+<Sim name="ComplexSumPath" version="1" preset="ComplexSumPath/complex-sequences-03-roots-as-sequence-02-sum-and-product" />
 
 <Reveal title="אותה מכפלה דרך נוסחת המכפלה">
 לפי [נוסחת המכפלה](/lessons/complex-sequences/02-sums/05-product/), $P_n=a_1^n\,q^{\frac{n(n-1)}2}$. כאן $a_1^n=w$, והזווית של החזקה היא $\frac{360^\circ}n\cdot\frac{n(n-1)}2=180^\circ(n-1)$. לכן החזקה היא $(-1)^{n-1}$.

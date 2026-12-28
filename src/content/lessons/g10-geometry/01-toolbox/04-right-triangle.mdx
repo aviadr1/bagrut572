@@ -9,7 +9,7 @@ goals: [לחשב צלע בעזרת משפט פיתגורס ולבדוק אם מ�
 import UnitScene from '~/components/figures/g10-geometry/UnitScene.astro';
 import Geo from '~/components/figures/g10-geometry/Geo.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
-import TriangleLab from '~/components/sims/g10-geometry/TriangleLab';
+import Sim from '~/components/Sim.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
@@ -42,7 +42,7 @@ $$
 
 תיכון הוא קטע מקודקוד אל אמצע הצלע שמולו. גררו את $A$ וחפשו מתי התיכון $AM$ שווה בדיוק לחצי מ־$BC$.
 
-<TriangleLab client:visible show="right" />
+<Sim name="TriangleLab" version="1" preset="TriangleLab/g10-geometry-01-toolbox-04-right-triangle" />
 
 זה קורה בדיוק כש־$\sphericalangle A=90^\circ$. הסיבה: משולש ישר זווית הוא חצי מלבן. האלכסונים של מלבן שווים וחוצים זה את זה, ולכן מנקודת המפגש שלהם יש אותו מרחק לכל ארבע הפינות.
 

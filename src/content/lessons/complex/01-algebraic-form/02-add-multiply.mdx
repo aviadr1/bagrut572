@@ -8,7 +8,7 @@ goals:
   - "לחבר, לחסר ולכפול מספרים מרוכבים"
   - "לחשב חזקות קטנות בלי טעויות סימן"
 ---
-import GaussPlane from '../../../../components/sims/GaussPlane';
+import Sim from '~/components/Sim.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
@@ -33,8 +33,7 @@ $$
 
 בסימולציה גררו את $z$ ימינה בלבד. $a$ משתנה, ו־$b$ נשאר במקומו. אחר כך חשבו את המכפלה שבמשימה ורק אז בדקו איפה היא נמצאת.
 
-<GaussPlane client:visible controls={[]} lines={[1]} showConj={false}
-  challenge="גררו את $z$ אל המכפלה $(1+i)(2-3i)$. איפה היא?" answer="ב־$5-i$: $2-3i+2i+3=5-i$." />
+<Sim name="GaussPlane" version="1" preset="GaussPlane/complex-01-algebraic-form-02-add-multiply" />
 
 ## מתי משתמשים
 

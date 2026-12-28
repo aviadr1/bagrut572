@@ -8,7 +8,7 @@ goals:
   - "לשלב את כל הפעולות בשאלה אחת"
   - "להוכיח שביטוי הוא ממשי או מדומה טהור"
 ---
-import GaussPlane from '../../../../components/sims/GaussPlane';
+import Sim from '~/components/Sim.astro';
 import Theorem from '../../../../components/lesson/Theorem.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
@@ -49,7 +49,7 @@ $$
 
 אם $|z|=1$, אז $z\overline z=1$, ולכן $\overline z=\dfrac1z$. הצמוד וההופכי הם אותה נקודה. זה מסביר את הטענה: $z+\dfrac1z=z+\overline z=2\,\text{Re}(z)$, תמיד ממשי. גררו את $z$ אל המעגל וראו את שתי הנקודות מתלכדות.
 
-<GaussPlane client:visible initialZ={{ x: 1, y: 1 }} showInv controls={['conj', 'inv', 'fine']} lines={[2, 5, 7]} tasks={[3]} />
+<Sim name="GaussPlane" version="1" preset="GaussPlane/complex-01-algebraic-form-06-combined" />
 
 ## מתי משתמשים
 

@@ -11,7 +11,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import GroupLens from '~/components/sims/g10-probability/GroupLens';
+import Sim from '~/components/Sim.astro';
 
 במקהלה $40$ זמרים. הנה הם:
 
@@ -47,7 +47,7 @@ $$
 
 נסו את זה על כיתה. לפני כל בחירה נחשו אם ההסתברות תעלה או תרד. עקבו אחרי המספר שבמכנה.
 
-<GroupLens client:visible controls={['group', 'ask']} tasks={[1, 2]} />
+<Sim name="GroupLens" version="1" preset="GroupLens/g10-probability-02-table-04-inside-a-group" />
 
 ראיתם שאותו תא, בנות מנגנות, נתן פעם $\frac6{18}$ ופעם $\frac69$. המונה זהה, כי שתי השאלות מדברות על אותם אנשים. המכנה שונה, כי בכל שאלה מכסים חלק אחר.
 

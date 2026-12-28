@@ -6,7 +6,7 @@ level: 1
 technique: התאמת קודקודים וחישוב צלעות לפי יחס הדמיון
 goals: [לזהות צלעות מתאימות במשולשים דומים, לחשב צלע חסרה בעזרת יחס הדמיון]
 ---
-import SimilarLab from '~/components/sims/g10-geometry/SimilarLab';
+import Sim from '~/components/Sim.astro';
 import Definition from '~/components/lesson/Definition.astro';
 import Example from '~/components/lesson/Example.astro';
 import Geo from '~/components/figures/g10-geometry/Geo.astro';
@@ -15,7 +15,7 @@ import Mistake from '~/components/lesson/Mistake.astro';
 
 ציירתם סמל משולש למחברת, ועכשיו רוצים אותו גדול על שלט. הצורה צריכה להישאר בדיוק אותה צורה. אפשר להוסיף לכל צלע אותו אורך, ואפשר לכפול את כל הצלעות באותו מספר. נסו את שתי הדרכים, והשוו את הזוויות.
 
-<SimilarLab client:visible />
+<Sim name="SimilarLab" version="1" preset="SimilarLab/g10-geometry-03-similarity-01-ratio" />
 
 כשמוסיפים, הזוויות משתנות והמשולש נראה אחר. כשכופלים, הזוויות של שני המשולשים נשארות שוות.
 

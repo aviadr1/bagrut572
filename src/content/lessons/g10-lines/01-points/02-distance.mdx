@@ -7,7 +7,7 @@ technique: פיתגורס על הפרשי השיעורים
 goals: [לחשב מרחק מדויק בין שתי נקודות, לזהות סוג של משולש לפי אורכי הצלעות]
 ---
 import Grid from '~/components/figures/g10-lines/Grid.astro';
-import LineLab from '~/components/sims/g10-lines/LineLab';
+import Sim from '~/components/Sim.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -45,7 +45,7 @@ $$
 
 ומה אם ההפרש יוצא שלילי? זה לא משנה, כי מיד מעלים אותו בריבוע. לכן מותר להתחיל מכל אחת מהנקודות. ומה אם הקטע אופקי? אחד ההפרשים הוא $0$, ונשאר $\sqrt{(x_2-x_1)^2}$, האורך שכבר הכרנו.
 
-<LineLab client:visible show="distance" initialA={{ x: -2, y: -1 }} initialB={{ x: 1, y: 1 }} />
+<Sim name="LineLab" version="1" preset="LineLab/g10-lines-01-points-02-distance" />
 
 הגדילו את שני הניצבים פי $2$, ותראו שגם המרחק גדל פי $2$. אחר כך הגדילו פי $2$ רק ניצב אחד. עכשיו המרחק גדל בפחות מפי $2$, כי הניצב השני לא השתנה.
 

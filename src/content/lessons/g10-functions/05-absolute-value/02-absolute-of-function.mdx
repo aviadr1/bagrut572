@@ -13,7 +13,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import GraphMover from '~/components/sims/g10-functions/GraphMover';
+import Sim from '~/components/Sim.astro';
 
 נניח שיש לכם חבר צוללן, ואתם עוקבים אחריו מהחוף. הגובה שלו ביחס לפני הים הוא $f(t)$: שלילי כשהוא במים, חיובי כשהוא על הסירה. אבל האפליקציה בטלפון שלכם מראה רק את **המרחק** שלו מפני הים. איך נראה הגרף של האפליקציה?
 
@@ -33,7 +33,7 @@ $$
 
 סמנו את הערך המוחלט וראו איזה חלק זז. אחר כך בחרו פונקציה אחרת, ונחשו לפני הסימון.
 
-<GraphMover client:visible initial="bowl" showGoal={false} controls={['f', 'abs']} lines={[1, 4, 5]} ask="סמנו ״ערך מוחלט״. איזה חלק של הגרף זז, ואיזה נשאר?" />
+<Sim name="GraphMover" version="1" preset="GraphMover/g10-functions-05-absolute-value-02-absolute-of-function" />
 
 ## נקודות קיצון חדשות
 

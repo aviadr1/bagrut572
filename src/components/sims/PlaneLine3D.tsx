@@ -4,6 +4,8 @@ import { Btn, Check, Controls, Pick, Readout, Row, Sim, Slider, Tasks } from '..
 import type { Embed } from '../../lib/plot/embed';
 import { arc3, corner3, Scene, useView, type Proj } from '../../lib/plot/Scene';
 import { eq, fmt, linePlane, near, sgn, toViewer, v3, type V3 } from '../../lib/plot/math';
+import wording from '../../data/sim-copy/PlaneLine3D.json' with { type: 'json' };
+import { fillSim } from '../../data/sim-copy/fill';
 
 const PLANES = { a: { n: [2, 1, 2] as V3, d: -4 }, b: { n: [1, 0, 1] as V3, d: -2 }, c: { n: [0, 0, 1] as V3, d: -1 } };
 type PId = keyof typeof PLANES; const B = 4;
@@ -32,9 +34,9 @@ export default function PlaneLine3D({ initialPlane = 'a', initialU = [1, 2, -3],
   const setK = (i: number, k: number) => { const w = [...u] as V3; w[i] = k; setU(w); };
   const cross = res.kind === 'meet' && near(res.angle, 90, 1e-4);
   return (
-    <Sim embed={embed} name="PlaneLine3D" title="ישר ומישור במרחב" ask="ישר חותך את המישור, מקביל לו או מוכל בו. איך מגלים את זה מהמספרים בלבד?"
+    <Sim embed={embed} name="PlaneLine3D" title={wording.opening.title} ask={wording.opening.ask}
       stage={
-        <Scene half={5.2} view={view} setView={setView} centre={[0, 0, 0.4]} label="ישר ומישור במערכת צירים במרחב" aspect={0.92}>{(pr) => <>
+        <Scene half={5.2} view={view} setView={setView} centre={[0, 0, 0.4]} label={wording.diagram.scene} aspect={0.92}>{(pr) => <>
           {(['x', 'y', 'z'] as const).map((l, i) => { const e = [0, 0, 0] as V3; e[i] = 4.4; return <g key={l}><Arrow a={pr([0, 0, 0])} b={pr(e)} stroke={C.axis} width={1.5} head={7} /><Label at={pr(e)} text={l} dx={6} dy={-4} fill={C.muted} /></g>; })}
           {drawLine(pr, true)}
           <Poly pts={corners.map(pr)} close stroke={C.a} width={1.5} fill={C.a} fillOpacity={0.22} />
@@ -48,23 +50,23 @@ export default function PlaneLine3D({ initialPlane = 'a', initialU = [1, 2, -3],
       }>
       <Readout lines={[
         `$\\pi:\\;${planeTex(n, d)}$, $\\;\\underline n=${vec(n)}$`, `$\\ell:\\;\\underline x=${vec(A)}+t\\,${vec(u)}$`,
-        res.kind === 'invalid' ? 'וקטור הכיוון לא יכול להיות $\\underline 0$.' : `$\\underline n\\cdot\\underline u=${dotTex(n, u)}=${fmt(nu)}$`,
-        res.kind === 'meet' && `לא $0$, ולכן הישר **חותך** את המישור. הצבה: $${fmt(nA)}${sgn(nu)}t=0$, $\\;t ${eq(res.t)}$, $\\;P\\approx${vec(res.point)}$${seen ? '' : ' (מחוץ לציור)'}`,
-        res.kind === 'meet' && `$\\sin\\alpha=\\dfrac{|\\underline n\\cdot\\underline u|}{|\\underline n||\\underline u|}$, $\\;\\alpha ${eq(res.angle, 1)}^\\circ$${cross ? ': הישר **מאונך** למישור, כי $\\underline u$ הוא כפולה של $\\underline n$.' : ''}`,
-        res.kind === 'parallel' && `$\\underline u\\perp\\underline n$, אבל הצבת $A$ נותנת $${fmt(nA)}\\neq0$: הישר **מקביל**. המרחק: $\\dfrac{|${fmt(nA)}|}{|\\underline n|} ${eq(res.dist)}$.`,
-        res.kind === 'inside' && '$\\underline u\\perp\\underline n$ וגם $A$ מקיימת את משוואת המישור: הישר **מוכל** במישור.',
+        res.kind === 'invalid' ? wording.readouts.line : `$\\underline n\\cdot\\underline u=${dotTex(n, u)}=${fmt(nu)}$`,
+        res.kind === 'meet' && fillSim(wording.readouts.line2, fmt(nA), sgn(nu), eq(res.t), vec(res.point), seen ? '' : ' ' + wording.readouts.line3),
+        res.kind === 'meet' && `$\\sin\\alpha=\\dfrac{|\\underline n\\cdot\\underline u|}{|\\underline n||\\underline u|}$, $\\;\\alpha ${eq(res.angle, 1)}^\\circ$${cross ? wording.readouts.line4 : ''}`,
+        res.kind === 'parallel' && fillSim(wording.readouts.line5, fmt(nA), fmt(nA), eq(res.dist)),
+        res.kind === 'inside' && wording.readouts.line6,
       ]} />
       <Controls>
-        <Pick k="plane" label="מישור:" value={pid} onChange={setPid} options={(Object.keys(PLANES) as PId[]).map((k) => [k, `$${planeTex(PLANES[k].n, PLANES[k].d)}$`] as const)} />
-        {[0, 1, 2].map((i) => <Slider k={`u${i + 1}`} key={i} label={`רכיב $${'xyz'[i]}$ של $\\underline u$`} value={u[i]} min={-3} max={3} onChange={(k) => setK(i, k)} />)}
-        <Slider k="A" label="גובה הנקודה $A(1,0,z)$" value={h} min={-3} max={4} step={0.5} onChange={setH} show={fmt(h)} />
-        <Check k="normal" label="הנורמל $\underline n$" on={normal} set={setNormal} /><Check k="angle" label="הזווית והיטל הישר על המישור" on={ang} set={setAng} />
-        <Row k="view" label="מבט:"><Btn onClick={() => setView({ yaw: -35, pitch: 24 })}>רגיל</Btn><Btn onClick={() => setView({ yaw: (Math.atan2(-n[1], n[0]) * 180) / Math.PI, pitch: 0 })}>לאורך המישור</Btn></Row>
+        <Pick k="plane" label={wording.controls.pick} value={pid} onChange={setPid} options={(Object.keys(PLANES) as PId[]).map((k) => [k, `$${planeTex(PLANES[k].n, PLANES[k].d)}$`] as const)} />
+        {[0, 1, 2].map((i) => <Slider k={`u${i + 1}`} key={i} label={fillSim(wording.controls.slider, 'xyz'[i])} value={u[i]} min={-3} max={3} onChange={(k) => setK(i, k)} />)}
+        <Slider k="A" label={wording.controls.slider2} value={h} min={-3} max={4} step={0.5} onChange={setH} show={fmt(h)} />
+        <Check k="normal" label={wording.controls.check} on={normal} set={setNormal} /><Check k="angle" label={wording.controls.check2} on={ang} set={setAng} />
+        <Row k="view" label={wording.controls.row}><Btn onClick={() => setView({ yaw: -35, pitch: 24 })}>{wording.controls.button}</Btn><Btn onClick={() => setView({ yaw: (Math.atan2(-n[1], n[0]) * 180) / Math.PI, pitch: 0 })}>{wording.controls.button2}</Btn></Row>
       </Controls>
       <Tasks items={[
-        { ask: 'במישור $2x+y+2z-4=0$: מצאו כיוון $\\underline u$ שעבורו הישר **מקביל** למישור ואינו מוכל בו.', ok: pid === 'a' && res.kind === 'parallel', why: 'צריך $\\underline n\\cdot\\underline u=2u_1+u_2+2u_3=0$, למשל $(1,-2,0)$ או $(1,0,-1)$. בנוסף, $A$ לא על המישור.' },
-        { ask: 'עכשיו הזיזו את $A$ עד שהישר יהיה **מוכל** במישור.', ok: res.kind === 'inside', why: 'הכיוון כבר מאונך לנורמל, ונשאר לדאוג שנקודה אחת תהיה על המישור. אם $A$ מקיימת את המשוואה, כל הישר מקיים.' },
-        { ask: 'סובבו את הישר עד שיהיה **מאונך** למישור $2x+y+2z-4=0$.', ok: pid === 'a' && cross, why: '$\\underline u$ חייב להיות מקביל לנורמל: $(2,1,2)$ או $(-2,-1,-2)$. זו הטעות הנפוצה: כיוון מאונך לנורמל נותן ישר **מקביל** למישור.' },
+        { ask: wording.tasks.item1.ask, ok: pid === 'a' && res.kind === 'parallel', why: wording.tasks.item1.why },
+        { ask: wording.tasks.item2.ask, ok: res.kind === 'inside', why: wording.tasks.item2.why },
+        { ask: wording.tasks.item3.ask, ok: pid === 'a' && cross, why: wording.tasks.item3.why },
       ]} />
     </Sim>
   );

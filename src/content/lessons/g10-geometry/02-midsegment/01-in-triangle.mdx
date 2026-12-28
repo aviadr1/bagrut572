@@ -6,7 +6,7 @@ level: 2
 technique: שימוש במקבילות ובחצי האורך של קטע אמצעים במשולש
 goals: ["לחשב אורך של קטע אמצעים או של הצלע שמולו", להשתמש במקבילות כדי למצוא זוויות]
 ---
-import TriangleLab from '~/components/sims/g10-geometry/TriangleLab';
+import Sim from '~/components/Sim.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Geo from '~/components/figures/g10-geometry/Geo.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -15,7 +15,7 @@ import Mistake from '~/components/lesson/Mistake.astro';
 
 בפתיחת השיעור מדדנו נהר בלי לחצות אותו. הלכנו $50$ מטרים מ־$M$ עד $N$, וידענו שהמרחק מ־$B$ עד העץ $C$ הוא $100$. האם היינו מקבלים חצי גם אילו עמדנו במקום אחר? בציור הבא אתם עומדים ב־$A$. $MN$ הוא **קטע האמצעים**, שמחבר את האמצעים של $AB$ ושל $AC$. גררו את הקודקודים, וחפשו מה לא משתנה.
 
-<TriangleLab client:visible show="midsegment" />
+<Sim name="TriangleLab" version="1" preset="TriangleLab/g10-geometry-02-midsegment-01-in-triangle" />
 
 כשגוררים את $A$, כל המשולש משתנה, ו־$MN$ נשאר באותו אורך. כלומר לא משנה היכן עומדים. כשמזיזים את $B$ או את $C$, הוא משתנה יחד עם $BC$, והיחס נשאר $0.5$. גם הזוויות ליד $M$ וליד $B$ נשארות שוות, ולכן $MN$ מקביל ל־$BC$.
 

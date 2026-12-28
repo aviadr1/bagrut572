@@ -7,7 +7,7 @@ technique: הפרש הגבהים חלקי הפרש ה־x
 goals: [לחשב שיפוע משתי נקודות ומגרף, להסביר מה אומרים הסימן והגודל שלו]
 ---
 import Grid from '~/components/figures/g10-lines/Grid.astro';
-import LineLab from '~/components/sims/g10-lines/LineLab';
+import Sim from '~/components/Sim.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -39,7 +39,7 @@ $$
 
 גררו את $B$ סביב $A$ ובדקו: מתי השיפוע חיובי? מתי הוא שלילי? מתי הוא $0$, ומתי אין שיפוע?
 
-<LineLab client:visible show="slope" initialA={{ x: -1, y: -1 }} initialB={{ x: 3, y: 1 }} />
+<Sim name="LineLab" version="1" preset="LineLab/g10-lines-02-line-equation-01-slope" />
 
 - **חיובי:** הישר עולה כשהולכים ימינה.
 - **שלילי:** הישר יורד כשהולכים ימינה.

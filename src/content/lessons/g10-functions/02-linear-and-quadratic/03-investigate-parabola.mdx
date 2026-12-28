@@ -13,7 +13,7 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import FnPlot from '~/components/plots/FnPlot.astro';
-import ParabolaLab from '~/components/sims/g10-functions/ParabolaLab';
+import Sim from '~/components/Sim.astro';
 
 פרבולות אפשר לראות ברחוב. כששותים מברזייה, המים עולים, מגיעים לשיא ויורדים. זו פרבולה שנפתחת **למטה**. הכבל של גשר תלוי יורד מעמוד אחד, מגיע לנקודה הנמוכה באמצע ועולה לעמוד השני. הצורה שלו קרובה לפרבולה שנפתחת **למעלה**.
 
@@ -23,7 +23,7 @@ import ParabolaLab from '~/components/sims/g10-functions/ParabolaLab';
 
 בדקו זאת בעצמכם. הזיזו קודם את $c$ ואחר כך את $a$, ופתרו את האתגרים.
 
-<ParabolaLab client:visible initialA={1} initialB={-2} initialC={-3} showPair={false} ask="שנו את המקדמים ועקבו אחרי הפרבולה. מה קובע לאן היא נפתחת?" controls={['a', 'b', 'c']} />
+<Sim name="ParabolaLab" version="1" preset="ParabolaLab/g10-functions-02-linear-and-quadratic-03-investigate-parabola" />
 
 ## שלוש עובדות שמספיקות לציור
 

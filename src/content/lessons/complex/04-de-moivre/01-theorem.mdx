@@ -8,7 +8,7 @@ goals:
   - "להעלות בחזקה מספר שנתון בהצגה קוטבית"
   - "להוכיח את המשפט באינדוקציה"
 ---
-import DeMoivre from '../../../../components/sims/DeMoivre';
+import Sim from '~/components/Sim.astro';
 import Theorem from '../../../../components/lesson/Theorem.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
@@ -38,8 +38,7 @@ $r$ הוא המודול, המרחק מהראשית, ו־$\theta$ היא הזוו
 
 בציור מופיעות החזקות $z,z^2,z^3,\ldots$ הגדילו את $n$ צעד אחר צעד. הסתכלו על הזווית בין שתי חזקות סמוכות, שלא משתנה, ועל המרחק מהראשית, שגדל בכל צעד יותר מבצעד הקודם. אחר כך גררו את $z$ אל תוך מעגל היחידה, ונסו לנחש לפני כן לאן יפנה המסלול.
 
-<DeMoivre client:visible initialZ={{ r: 1.2, deg: 30 }} initialN={3} controls={['play', 'n']} move={['z']} lines={[1, 2, 3]}
-  challenge="עם $\arg z=30^\circ$, עבור איזה $n$ החזקה מגיעה לראשונה לציר הממשי?" answer="$n=6$, כי $6\cdot30^\circ=180^\circ$." />
+<Sim name="DeMoivre" version="1" preset="DeMoivre/complex-04-de-moivre-01-theorem" />
 
 ## האם זה מסכים עם פתיחת סוגריים?
 

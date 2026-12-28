@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "title": "אלף יורדים בעץ",
+  "topic": "g10-probability",
+  "tryIt": "שנו את החלק של כל מקור, ובדקו מאיפה מגיעים אלה שמסומנים בצבע.",
+  "notice": "התוצאה הכוללת נמצאת תמיד בין שני האחוזים, קרוב יותר למקור הגדול.",
+  "presets": [
+    {
+      "id": "g10-probability-04-tree-03-total",
+      "label": "הסתברות שלמה",
+      "props": {
+        "controls": [
+          "a",
+          "p",
+          "q"
+        ],
+        "lines": [
+          1,
+          2
+        ],
+        "tasks": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "g10-probability-04-tree-04-backwards",
+      "label": "מהתוצאה אל המקור",
+      "props": {
+        "initialBack": true,
+        "tasks": [
+          3
+        ]
+      }
+    }
+  ]
+}

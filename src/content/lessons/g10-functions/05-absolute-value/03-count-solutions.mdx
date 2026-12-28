@@ -12,7 +12,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import GraphReader from '~/components/sims/g10-functions/GraphReader';
+import Sim from '~/components/Sim.astro';
 
 נניח שאתם יושבים ברכבת הרים. היא יורדת למנהרה מתחת לאדמה ויוצאת ממנה. הגובה שלה ביחס לקרקע הוא $x^2-4$ מטרים, כש־$x$ הוא הזמן בשניות, ו־$x=0$ הוא הרגע שבו היא הכי נמוכה, $4$ מטרים מתחת לקרקע. כמה פעמים היא נמצאת במרחק של $3$ מטרים מהקרקע?
 
@@ -31,7 +31,7 @@ import GraphReader from '~/components/sims/g10-functions/GraphReader';
 
 הזיזו את הישר מלמטה למעלה. ספרו בכל גובה, וחפשו גובה שבו יש בדיוק שלושה מפגשים.
 
-<GraphReader client:visible initial="fold" show="level" initialK={2} controls={['k']} />
+<Sim name="GraphReader" version="1" preset="GraphReader/g10-functions-05-absolute-value-03-count-solutions" />
 
 רוב הגבהים נותנים מספר זוגי. שלושה מתקבלים רק ב־$k=4$: הישר עובר בדיוק דרך ראש הגבעה שנוצרה מהקיפול, ופוגש אותה פעם אחת במקום פעמיים.
 

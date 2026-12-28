@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "title": "שני ישרים",
+  "topic": "g10-lines",
+  "tryIt": "סובבו את הישר השני עד שהוא מקביל לראשון, ואז עד שהוא מאונך לו.",
+  "notice": "שיפועים שווים: מקבילים או אותו ישר. מכפלת שיפועים $-1$: מאונכים. בכל מקרה אחר יש נקודת חיתוך אחת.",
+  "presets": [
+    {
+      "id": "g10-lines-03-two-lines-01-parallel",
+      "label": "ישרים מקבילים",
+      "props": {
+        "show": "parallel"
+      }
+    },
+    {
+      "id": "g10-lines-03-two-lines-02-perpendicular",
+      "label": "ישרים מאונכים",
+      "props": {
+        "show": "perpendicular"
+      }
+    },
+    {
+      "id": "g10-lines-03-two-lines-03-meeting-point",
+      "label": "נקודת חיתוך",
+      "props": {
+        "show": "meeting"
+      }
+    }
+  ]
+}

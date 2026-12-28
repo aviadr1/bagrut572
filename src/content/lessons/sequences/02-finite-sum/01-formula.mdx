@@ -11,7 +11,7 @@ import Example from '~/components/lesson/Example.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import TermRow from '~/components/figures/TermRow';
-import GeometricBars from '~/components/sims/GeometricBars';
+import Sim from '~/components/Sim.astro';
 
 חברו: $1+2+4+8$. יצא $15$. האיבר הבא היה $16$. נסו עוד אחד: $1+2+4+8+16=31$, והבא הוא $32$. הסכום תמיד קטן ב־$1$ מהאיבר שעוד לא חיברנו.
 
@@ -61,9 +61,7 @@ $n=1$ נותן $\frac{a_1(q-1)}{q-1}=a_1$, סכום של איבר אחד. ב־$q
 
 בציור $a_1=1$ ו־$q=2$. הגדילו את $n$, והשוו את עמודת הסכום לעמודה הבאה של הסדרה.
 
-<GeometricBars client:visible show="sum" initialA={1} initialQ={2} initialN={4} showSums controls={['n']} move={['a1']} lines={[2]} tasks={[]}
-  ask="העמודה הבהירה היא הסכום עד אותו מקום. מה הקשר בין $S_n$ לאיבר הבא?"
-  challenge="עכשיו גררו את $a_1$ למקום אחר. בכמה קטן $S_n$ מהאיבר הבא?" answer="ב־$a_1$. כאן $q-1=1$, ולכן $S_n=a_{n+1}-a_1$." />
+<Sim name="GeometricBars" version="1" preset="GeometricBars/sequences-02-finite-sum-01-formula" />
 
 <Example title="עשרה איברים">
 נחשב את סכום עשרת האיברים הראשונים בסדרה $3,6,12,\ldots$

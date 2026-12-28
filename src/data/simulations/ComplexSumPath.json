@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "title": "מסלול הסכומים",
+  "topic": "complex-sequences",
+  "tryIt": "הוסיפו איברים זה אחר זה עבור $|q|<1$, ואחר כך עבור $|q|=1$.",
+  "notice": "המסלול מתכנס אל $\\frac{a_1}{1-q}$ או סובב סביב אותה נקודה. מצולע סגור פירושו סכום $0$.",
+  "presets": [
+    {
+      "id": "infinite",
+      "label": "סכום אינסופי",
+      "props": {
+        "initialQ": {
+          "r": 0.75,
+          "deg": 60
+        },
+        "initialN": 12
+      }
+    },
+    {
+      "id": "complex-sequences-03-roots-as-sequence-02-sum-and-product",
+      "label": "סכום ומכפלה של כל הפתרונות",
+      "props": {
+        "initialA": {
+          "x": 1,
+          "y": 0
+        },
+        "showCentre": false,
+        "initialQ": {
+          "r": 1,
+          "deg": 60
+        },
+        "initialN": 6
+      }
+    },
+    {
+      "id": "complex-sequences-02-sums-01-finite-sum",
+      "label": "סכום סופי עם מנה מרוכבת",
+      "props": {
+        "initialQ": {
+          "r": 1.1,
+          "deg": 45
+        },
+        "initialN": 6,
+        "showCentre": false,
+        "lines": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "complex-sequences-02-sums-02-zero-sum",
+      "label": "מתי הסכום מתאפס",
+      "props": {
+        "showCentre": false,
+        "initialQ": {
+          "r": 1,
+          "deg": 72
+        },
+        "initialN": 4,
+        "controls": [
+          "n",
+          "arg"
+        ],
+        "lines": [
+          1,
+          2,
+          4
+        ],
+        "challenge": "הגדילו את $n$ באחד. מה קורה למסלול? ומה קורה לו בעוד חמישה צעדים?",
+        "answer": "המסלול נסגר: $S_5=0$, כי $q^5=1$. אחרי עוד חמישה צעדים הוא נסגר שוב, $S_{10}=0$."
+      }
+    },
+    {
+      "id": "complex-sequences-02-sums-04-find-n",
+      "label": "מציאת n מתוך איבר, סכום או מודול",
+      "props": {
+        "showCentre": false,
+        "initialA": {
+          "x": 1,
+          "y": 0
+        },
+        "initialQ": {
+          "r": 1.4,
+          "deg": 315
+        },
+        "initialN": 4
+      }
+    },
+    {
+      "id": "complex-sequences-02-sums-06-combined",
+      "label": "שילוב: סכומים, מנה ומכפלה",
+      "props": {
+        "initialQ": {
+          "r": 0.7,
+          "deg": 45
+        },
+        "initialN": 8
+      }
+    }
+  ]
+}

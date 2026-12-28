@@ -4,9 +4,11 @@ import { Btn, Check, cisText, Controls, Dial, Readout, Row, Sim, Slider, Tasks }
 import type { Embed } from '../../lib/plot/embed';
 import { useGlide } from '../../lib/plot/hooks';
 import { cis, clamp, eq, fmt, geoTerm, geoTerms, isImag, isReal, mod, near, p, polygonOf, snapPolar, toP, type Polar } from '../../lib/plot/math';
+import wording from '../../data/sim-copy/GeometricSpiral.json' with { type: 'json' };
+import { fillSim } from '../../data/sim-copy/fill';
 
 const O = p(0, 0);
-const PRESETS: [string, Polar][] = [['פנימה', { r: 0.85, deg: 30 }], ['על מעגל', { r: 1, deg: 60 }], ['החוצה', { r: 1.15, deg: 30 }], ['$q$ ממשי שלילי', { r: 0.8, deg: 180 }]];
+const PRESETS: [string, Polar][] = [[wording.controls.presets, { r: 0.85, deg: 30 }], [wording.controls.presets2, { r: 1, deg: 60 }], [wording.controls.presets3, { r: 1.15, deg: 30 }], [wording.controls.presets4, { r: 0.8, deg: 180 }]];
 const listTex = (a: number[]) => (a.length > 8 ? `${a.slice(0, 7).join(',')},\\dots` : a.join(','));
 
 export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initialQ = { r: 0.85, deg: 30 }, initialN = 14, show = 'all', showTriangles = show === 'all', showAxisMarks = show === 'all', ...embed }: { show?: 'spiral' | 'all'; initialZ1?: Polar; initialQ?: Polar; initialN?: number; showTriangles?: boolean; showAxisMarks?: boolean } & Embed) {
@@ -17,13 +19,13 @@ export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initial
   const R = useGlide(held ?? clamp(far * 1.25, 2.6, 40));
   const poly = polygonOf(q); const reals = terms.flatMap((t, i) => (isReal(t) ? [i + 1] : [])); const imags = terms.flatMap((t, i) => (isImag(t) ? [i + 1] : []));
   const T = (k: number) => geoTerm(z1, q, k); const live = z1.r > 0 && q.r > 0;
-  const kind = !live ? 'כל האיברים (פרט אולי לראשון) הם 0.' : near(q.r, 1)
-    ? basic ? '$|q|=1$: המרחק מהראשית לא משתנה, וכל האיברים על מעגל אחד.' : poly && poly.k > 2 ? `$|q|=1$: כל האיברים על מעגל ברדיוס $|a_1|=${fmt(z1.r)}$. הסדרה חוזרת כל $${poly.k}$ איברים: **קודקודי מצולע משוכלל בן ${poly.k} צלעות**${poly.turns > 1 ? ` (הקו המחבר קופץ ביניהם ומקיף את הראשית ${poly.turns} פעמים)` : ''}.` : poly?.k === 2 ? '$q=-1$: האיברים קופצים בין שתי נקודות נגדיות.' : '$q=1$: סדרה קבועה.'
-    : q.r < 1 ? '$|q|<1$: המרחק מהראשית קטן בכל צעד, והספירלה נסגרת אל $0$.' : '$|q|>1$: המרחק מהראשית גדל בכל צעד, והספירלה נפתחת.';
+  const kind = !live ? wording.readouts.kind : near(q.r, 1)
+    ? basic ? wording.readouts.kind2 : poly && poly.k > 2 ? fillSim(wording.readouts.kind3, fmt(z1.r), poly.k, poly.k, poly.turns > 1 ? ' ' + fillSim(wording.readouts.kind4, poly.turns) : '') : poly?.k === 2 ? wording.readouts.kind5 : wording.readouts.kind6
+    : q.r < 1 ? wording.readouts.kind7 : wording.readouts.kind8;
   return (
-    <Sim embed={{ ...(basic ? { controls: ['dial', 'r', 'arg', 'n'], lines: [1, 4, 8] } : {}), ...embed }} name="GeometricSpiral" title="איברי סדרה הנדסית במישור גאוס" ask={basic ? 'כל כפל ב־$q$ מסובב ב־$\\arg q$ ומותח פי $|q|$. מתי האיברים מתרחקים מהראשית, ומתי הם מתקרבים אליה?' : 'כל כפל ב־$q$ מסובב ב־$\\arg q$ ומותח פי $|q|$. איזו צורה מציירים האיברים, ומתי היא נסגרת?'}
+    <Sim embed={{ ...(basic ? { controls: ['dial', 'r', 'arg', 'n'], lines: [1, 4, 8] } : {}), ...embed }} name="GeometricSpiral" title={wording.opening.title} ask={basic ? wording.opening.ask : wording.opening.ask2}
       stage={<>
-        <Plot x={[-R, R]} label="איברי הסדרה במישור גאוס" xName="Re" yName="Im">
+        <Plot x={[-R, R]} label={wording.diagram.plot} xName="Re" yName="Im">
           {near(q.r, 1) && <Ring at={O} r={z1.r} dash="5 5" />}
           {tri && live && pts.slice(0, -1).map((a, i) => <Poly key={i} pts={[O, a, pts[i + 1]]} close stroke={C.c} width={1} fill={C.c} fillOpacity={i % 2 ? 0.08 : 0.2} opacity={0.9} />)}
           <Poly pts={pts} stroke={C.a} width={2.25} />
@@ -42,28 +44,28 @@ export default function GeometricSpiral({ initialZ1 = { r: 2, deg: 30 }, initial
         `$a_n = a_1q^{n-1}$`,
         `$|a_n| = ${fmt(z1.r)}\\cdot ${fmt(q.r)}^{\\,n-1}$, $\\;\\arg a_n = ${fmt(z1.deg)}^\\circ+(n-1)\\cdot ${fmt(q.deg)}^\\circ$`,
         kind,
-        tri && live && q.r !== 1 && `משולשים דומים: $\\triangle Oa_2a_3 \\sim \\triangle Oa_1a_2$, יחס דמיון $|q|=${fmt(q.r)}$ ויחס שטחים $|q|^2 ${eq(q.r ** 2, 3)}$.`,
-        tri && live && q.r === 1 && 'כל המשולשים $Oa_na_{n+1}$ חופפים.',
-        axesMark && live && `ממשיים: ${reals.length ? `$n=${listTex(reals)}$` : 'אין'}. מדומים טהורים: ${imags.length ? `$n=${listTex(imags)}$` : 'אין'}.`,
-        basic && live && `בכל צעד: סיבוב ב־$${q.deg}^\\circ$ ומתיחה פי $${fmt(q.r)}$.`,
+        tri && live && q.r !== 1 && fillSim(wording.readouts.line, fmt(q.r), eq(q.r ** 2, 3)),
+        tri && live && q.r === 1 && wording.readouts.line2,
+        axesMark && live && fillSim(wording.readouts.line3, reals.length ? `$n=${listTex(reals)}$` : wording.readouts.line4, imags.length ? `$n=${listTex(imags)}$` : wording.readouts.line5),
+        basic && live && fillSim(wording.readouts.line6, q.deg, fmt(q.r)),
       ]} />
       <Dial q={q} onChange={setQ} />
       <Controls>
         <Slider k="r" label="$|q|$" value={q.r} min={0} max={2} step={0.05} onChange={(r) => setQ({ ...q, r })} show={fmt(q.r)} />
         <Slider k="arg" label="$\arg q$" value={q.deg} min={0} max={359} onChange={(deg) => setQ({ ...q, deg })} show={`${q.deg}^\\circ`} />
-        <Slider k="n" label="מספר האיברים" value={n} min={3} max={36} onChange={setN} />
+        <Slider k="n" label={wording.controls.slider} value={n} min={3} max={36} onChange={setN} />
         <Row k="presets">{PRESETS.map(([t, v]) => <Btn key={t} onClick={() => setQ(v)}>{t}</Btn>)}</Row>
-        <Check k="triangles" label="משולשים $Oa_na_{n+1}$" on={tri} set={setTri} />
-        <Check k="axes" label="סימון איברים על הצירים" on={axesMark} set={setAxesMark} />
+        <Check k="triangles" label={wording.controls.check} on={tri} set={setTri} />
+        <Check k="axes" label={wording.controls.check2} on={axesMark} set={setAxesMark} />
       </Controls>
       <Tasks key={show} items={basic ? [
-        { ask: 'שנו רק את $|q|$ עד שכל האיברים יהיו באותו מרחק מהראשית.', ok: near(q.r, 1), why: 'המרחק מוכפל ב־$|q|$ בכל צעד, ולכן הוא נשאר קבוע רק כש־$|q|=1$.' },
-        { ask: 'בנו מנה שבכל צעד מסובבת **רבע סיבוב** נגד כיוון השעון ומקצרת את המרחק **לחצי**.', ok: q.deg === 90 && near(q.r, 0.5), why: '$|q|=\\frac12$ ו־$\\arg q=90^\\circ$, כלומר $q=\\frac12\\,\\text{cis}\\,90^\\circ=\\frac12i$.' },
-        { ask: 'גרמו לספירלה להסתובב **עם** כיוון השעון ולהיפתח החוצה.', ok: q.deg > 180 && q.r > 1, why: 'סיבוב ב־$330^\\circ$ נראה כמו סיבוב של $30^\\circ$ בכיוון ההפוך. זוויות בין $180^\\circ$ ל־$360^\\circ$ מסתובבות עם השעון, ו־$|q|>1$ פותח את הספירלה.' },
+        { ask: wording.tasks.item1.ask, ok: near(q.r, 1), why: wording.tasks.item1.why },
+        { ask: wording.tasks.item2.ask, ok: q.deg === 90 && near(q.r, 0.5), why: wording.tasks.item2.why },
+        { ask: wording.tasks.item3.ask, ok: q.deg > 180 && q.r > 1, why: wording.tasks.item3.why },
       ] : [
-        { ask: 'מצאו $q$ שעבורו האיברים הם קודקודי **מחומש משוכלל**.', ok: poly?.k === 5, why: 'צריך $|q|=1$ (כל האיברים באותו מרחק מהראשית) ו־$q^5=1$, כלומר $\\arg q$ הוא כפולה של $72^\\circ$ שאינה $360^\\circ$.' },
-        { ask: 'מצאו $q$ שעבורו $a_4=-8a_1$.', ok: near(q.r, 2) && near(mod(3 * q.deg, 360), 180), why: '$a_4=a_1q^3$, ולכן $q^3=-8=8\\,\\text{cis}\\,180^\\circ$: $|q|=2$ ו־$\\arg q$ הוא $60^\\circ$, $180^\\circ$ או $300^\\circ$. שלוש תשובות, כי יש שלושה שורשים.' },
-        { ask: 'הזיזו את $a_1$ ואת $q$ כך שהספירלה תיסגר פנימה, $a_3$ יהיה מדומה טהור ו־$a_5$ יהיה ממשי.', ok: live && q.r < 1 && isImag(T(3)) && isReal(T(5)), why: 'מ־$a_3$ ל־$a_5$ מסתובבים ב־$2\\arg q$. כדי לעבור מציר לציר צריך $2\\arg q = 90^\\circ+180^\\circ k$, כלומר $\\arg q$ הוא $45^\\circ$, $135^\\circ$ וכן הלאה. את הזווית של $a_1$ קובעים כך ש־$a_3$ יהיה על הציר המדומה.' },
+        { ask: wording.tasks.item4.ask, ok: poly?.k === 5, why: wording.tasks.item4.why },
+        { ask: wording.tasks.item5.ask, ok: near(q.r, 2) && near(mod(3 * q.deg, 360), 180), why: wording.tasks.item5.why },
+        { ask: wording.tasks.item6.ask, ok: live && q.r < 1 && isImag(T(3)) && isReal(T(5)), why: wording.tasks.item6.why },
       ]} />
     </Sim>
   );

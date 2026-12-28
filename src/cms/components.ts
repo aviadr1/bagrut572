@@ -1,3 +1,6 @@
+import { simulations, resolveSimulation } from '../lib/plot/registry';
+import { filterNames } from '../lib/plot/simulation-options';
+import { simLabels } from './simulations';
 import type CMS from '@sveltia/cms';
 type Definition = Parameters<typeof CMS.registerEditorComponent>[0];
 
@@ -16,14 +19,7 @@ export const BLOCKS: Record<string, { label: string; icon: string }> = {
   Reveal: { label: 'תוכן נפתח (פתרון)', icon: 'expand_content' },
 };
 
-/** Hebrew names for the insert menu. A simulation without a name here appears under its component name. */
-export const SIM_LABELS: Record<string, string> = {
-  AreaIntegral: 'שטח ואינטגרל', ComplexMultiply: 'כפל מרוכבים', ComplexSumPath: 'סכום מרוכבים כמסלול', ConicExplorer: 'חתכי חרוט',
-  DeMoivre: 'משפט דה־מואבר', DerivativeLink: 'פונקציה ונגזרתה', DotProduct: 'מכפלה סקלרית', ExpLogGraph: 'גרף מעריכי ולוגריתמי',
-  GaussPlane: 'מישור גאוס', GeometricBars: 'סדרה הנדסית בעמודות', GeometricSpiral: 'ספירלה הנדסית', GrowthDecay: 'גדילה ודעיכה',
-  InfiniteSquares: 'טור אינסופי בריבועים', LociExplorer: 'מקומות גאומטריים במישור גאוס', LocusBuilder: 'בניית מקום גאומטרי',
-  PlaneLine3D: 'ישר ומישור במרחב', RootsOfUnity: 'שורשי יחידה', SolidAngles: 'זוויות בגופים', TransformLab: 'טרנספורמציות', VectorAdd3D: 'חיבור וקטורים במרחב',
-};
+export const SIM_LABELS: Record<string, string> = Object.fromEntries(simulations.map((s) => [s.name, s.title]));
 
 export function blockComponents(render: typeof CMS.renderRichText): Definition[] {
   return Object.entries(BLOCKS).map(([name, { label, icon }]) => ({
@@ -46,17 +42,34 @@ export function blockComponents(render: typeof CMS.renderRichText): Definition[]
   }) as Definition);
 }
 
-/** <Sim name="GaussPlane" />: one component with a list of names. The older form <GaussPlane client:visible /> keeps working. */
+/** Keep JSX attributes literal. Presets carry nested, typed values such as a polar ratio. */
 export function simComponent(names: string[]): Definition {
   const labelOf = (name: string) => SIM_LABELS[name] ?? name;
+  const presets = simulations.flatMap((sim) => sim.presets.map((p) => ({
+    value: sim.name + '/' + p.id, label: sim.title + ' · ' + p.label,
+  })));
   return {
-    id: 'sim', label: 'סימולציה', icon: 'animation', summary: '{{name}}',
+    id: 'sim', label: 'סימולציה', icon: 'animation', summary: '{{name}} {{preset}}',
     jsx: { name: 'Sim', import: `import Sim from '${FROM_LESSON}/Sim.astro';` },
-    fields: [{ name: 'name', label: 'איזו סימולציה', widget: 'select', options: names.map((value) => ({ value, label: labelOf(value) })) }],
-    toPreview: ({ name = '' }: Record<string, string>) => {
+    fields: [
+      { name: 'name', label: 'איזו סימולציה', widget: 'select', options: names.map((value) => ({ value, label: labelOf(value) })) },
+      { name: 'version', label: 'גרסה', widget: 'select', options: ['1'], default: '1' },
+      ...(presets.length ? [{ name: 'preset', label: 'הגדרות שמורות לסימולציה שנבחרה', widget: 'select', options: presets, required: false }] : []),
+      ...['ask', 'challenge', 'answer'].map((name) => ({ name, label: simLabels[name], widget: 'string', required: false })),
+      ...filterNames.map((name) => ({
+        name, label: simLabels[name], widget: 'string', required: false,
+        hint: (name === 'lines' || name === 'tasks' ? 'מספרים מ־1' : 'מזהים') + ' מופרדים בפסיקים. כדי להסתיר הכול כתבו none. שדה ריק משאיר את ברירת המחדל.',
+      })),
+    ],
+    toPreview: (data: Record<string, string>) => {
       const p = document.createElement('p');
       p.className = 'cms-sim';
-      p.textContent = `סימולציה: ${labelOf(name)}`;
+      try {
+        const { name, props } = resolveSimulation(data);
+        p.textContent = [labelOf(name), props.ask, props.challenge, props.answer].filter(Boolean).join(' · ');
+      } catch (error) {
+        p.textContent = `בדקו את הגדרות הסימולציה: ${error}`;
+      }
       return p;
     },
   } as Definition;

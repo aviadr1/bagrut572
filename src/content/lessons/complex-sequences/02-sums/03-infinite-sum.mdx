@@ -7,7 +7,7 @@ technique: 'נוסחת הסכום האינסופי למנה מרוכבת'
 goals:
   - 'לבדוק התכנסות לפי $|q|$ ולחשב סכום אינסופי'
 ---
-import ComplexSumPath from '../../../../components/sims/ComplexSumPath';
+import Sim from '~/components/Sim.astro';
 import Theorem from '../../../../components/lesson/Theorem.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Example from '../../../../components/lesson/Example.astro';
@@ -50,7 +50,7 @@ $$
 
 זו הנקודה שראינו בטבלה. שתי הדרכים נפגשו.
 
-<ComplexSumPath client:visible initialQ={{ r: 0.75, deg: 60 }} initialN={12} />
+<Sim name="ComplexSumPath" version="1" preset="ComplexSumPath/infinite" />
 
 הגדילו בסימולציה את $|q|$ אל $1$ ומעבר לו, והסתכלו על קצה המסלול. ב־$|q|=1$ הצעדים לא מתקצרים, והמסלול מסתובב לנצח בלי להתקרב לשום נקודה. מעל $1$ הוא מתרחק בלי גבול.
 

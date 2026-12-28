@@ -1,10 +1,6 @@
 ---
-/**
- * A simulation chosen by name: <Sim name="GaussPlane" />. This is what the editor at /admin/ inserts.
- * Astro needs a static import and tag for every island. The simulations of a topic with a folder of its own are in sims/<topic id>/Sims.astro;
- * those listed here belong to the topics of 572.
- * Only the one that is rendered sends its script to the page.
- */
+/** Astro requires a static import and tag per hydrated island. Only the selected island hydrates. */
+import { resolveSimulation } from '../lib/plot/registry';
 import AreaIntegral from './sims/AreaIntegral';
 import ComplexMultiply from './sims/ComplexMultiply';
 import ComplexSumPath from './sims/ComplexSumPath';
@@ -25,54 +21,89 @@ import RootsOfUnity from './sims/RootsOfUnity';
 import SolidAngles from './sims/SolidAngles';
 import TransformLab from './sims/TransformLab';
 import VectorAdd3D from './sims/VectorAdd3D';
-import { SIMS } from '../lib/plot/registry';
-interface Props { name: string }
-const { name } = Astro.props;
-const TOPIC_SIMS = import.meta.glob<{ default: (props: Props) => unknown }>('./sims/*/Sims.astro', { eager: true });
-const known = [
-  'AreaIntegral',
-  'ComplexMultiply',
-  'ComplexSumPath',
-  'ConicExplorer',
-  'DeMoivre',
-  'DerivativeLink',
-  'DotProduct',
-  'ExpLogGraph',
-  'GaussPlane',
-  'GeometricBars',
-  'GeometricSpiral',
-  'GrowthDecay',
-  'InfiniteSquares',
-  'LociExplorer',
-  'LocusBuilder',
-  'PlaneLine3D',
-  'RootsOfUnity',
-  'SolidAngles',
-  'TransformLab',
-  'VectorAdd3D',
-];
-const topic = SIMS.find((s) => s.name === name)?.topic;
-const Sims = known.includes(name) ? undefined : TOPIC_SIMS[`./sims/${topic}/Sims.astro`]?.default;
-if (!known.includes(name) && !Sims) throw new Error(`Unknown simulation "${name}". Known: ${SIMS.map((s) => s.name).join(', ')}`);
+import LevelLine from './sims/g10-derivative/LevelLine';
+import PolyDerivative from './sims/g10-derivative/PolyDerivative';
+import SecantTangent from './sims/g10-derivative/SecantTangent';
+import ExtremumLab from './sims/g10-extremum/ExtremumLab';
+import DistanceLab from './sims/g10-functions/DistanceLab';
+import FactGraph from './sims/g10-functions/FactGraph';
+import FoldOrder from './sims/g10-functions/FoldOrder';
+import GapLab from './sims/g10-functions/GapLab';
+import GraphMover from './sims/g10-functions/GraphMover';
+import GraphReader from './sims/g10-functions/GraphReader';
+import MirrorLab from './sims/g10-functions/MirrorLab';
+import ParabolaLab from './sims/g10-functions/ParabolaLab';
+import PowerLab from './sims/g10-functions/PowerLab';
+import SlopeLab from './sims/g10-functions/SlopeLab';
+import QuadLab from './sims/g10-geometry/QuadLab';
+import SimilarLab from './sims/g10-geometry/SimilarLab';
+import TriangleLab from './sims/g10-geometry/TriangleLab';
+import LineLab from './sims/g10-lines/LineLab';
+import ShapeLab from './sims/g10-lines/ShapeLab';
+import TwoLines from './sims/g10-lines/TwoLines';
+import BoxDraw from './sims/g10-probability/BoxDraw';
+import GroupLens from './sims/g10-probability/GroupLens';
+import RollLab from './sims/g10-probability/RollLab';
+import TreeFlow from './sims/g10-probability/TreeFlow';
+import RootLab from './sims/g10-roots/RootLab';
+import CutAxis from './sims/g10-statistics/CutAxis';
+import DataLine from './sims/g10-statistics/DataLine';
+import GroupWidth from './sims/g10-statistics/GroupWidth';
+import ArmsArea from './sims/g10-trig/ArmsArea';
+import RightTriangleLab from './sims/g10-trig/RightTriangleLab';
+interface Props { name: string; version?: number | string; preset?: string; props?: Record<string, unknown>; [key: string]: unknown }
+const { name, props } = resolveSimulation(
+  // Scoped styles add compiler-owned attributes to the Astro wrapper.
+  Object.fromEntries(Object.entries(Astro.props).filter(([key]) => !key.startsWith('data-astro-cid-'))),
+);
 ---
-{Sims && <Sims name={name} />}
-{name === 'AreaIntegral' && <AreaIntegral client:visible />}
-{name === 'ComplexMultiply' && <ComplexMultiply client:visible />}
-{name === 'ComplexSumPath' && <ComplexSumPath client:visible />}
-{name === 'ConicExplorer' && <ConicExplorer client:visible />}
-{name === 'DeMoivre' && <DeMoivre client:visible />}
-{name === 'DerivativeLink' && <DerivativeLink client:visible />}
-{name === 'DotProduct' && <DotProduct client:visible />}
-{name === 'ExpLogGraph' && <ExpLogGraph client:visible />}
-{name === 'GaussPlane' && <GaussPlane client:visible />}
-{name === 'GeometricBars' && <GeometricBars client:visible />}
-{name === 'GeometricSpiral' && <GeometricSpiral client:visible />}
-{name === 'GrowthDecay' && <GrowthDecay client:visible />}
-{name === 'InfiniteSquares' && <InfiniteSquares client:visible />}
-{name === 'LociExplorer' && <LociExplorer client:visible />}
-{name === 'LocusBuilder' && <LocusBuilder client:visible />}
-{name === 'PlaneLine3D' && <PlaneLine3D client:visible />}
-{name === 'RootsOfUnity' && <RootsOfUnity client:visible />}
-{name === 'SolidAngles' && <SolidAngles client:visible />}
-{name === 'TransformLab' && <TransformLab client:visible />}
-{name === 'VectorAdd3D' && <VectorAdd3D client:visible />}
+{name === 'AreaIntegral' && <AreaIntegral client:visible {...props} />}
+{name === 'ComplexMultiply' && <ComplexMultiply client:visible {...props} />}
+{name === 'ComplexSumPath' && <ComplexSumPath client:visible {...props} />}
+{name === 'ConicExplorer' && <ConicExplorer client:visible {...props} />}
+{name === 'DeMoivre' && <DeMoivre client:visible {...props} />}
+{name === 'DerivativeLink' && <DerivativeLink client:visible {...props} />}
+{name === 'DotProduct' && <DotProduct client:visible {...props} />}
+{name === 'ExpLogGraph' && <ExpLogGraph client:visible {...props} />}
+{name === 'GaussPlane' && <GaussPlane client:visible {...props} />}
+{name === 'GeometricBars' && <GeometricBars client:visible {...props} />}
+{name === 'GeometricSpiral' && <GeometricSpiral client:visible {...props} />}
+{name === 'GrowthDecay' && <GrowthDecay client:visible {...props} />}
+{name === 'InfiniteSquares' && <InfiniteSquares client:visible {...props} />}
+{name === 'LociExplorer' && <LociExplorer client:visible {...props} />}
+{name === 'LocusBuilder' && <LocusBuilder client:visible {...props} />}
+{name === 'PlaneLine3D' && <PlaneLine3D client:visible {...props} />}
+{name === 'RootsOfUnity' && <RootsOfUnity client:visible {...props} />}
+{name === 'SolidAngles' && <SolidAngles client:visible {...props} />}
+{name === 'TransformLab' && <TransformLab client:visible {...props} />}
+{name === 'VectorAdd3D' && <VectorAdd3D client:visible {...props} />}
+{name === 'LevelLine' && <LevelLine client:visible {...props} />}
+{name === 'PolyDerivative' && <PolyDerivative client:visible {...props} />}
+{name === 'SecantTangent' && <SecantTangent client:visible {...props} />}
+{name === 'ExtremumLab' && <ExtremumLab client:visible {...props} />}
+{name === 'DistanceLab' && <DistanceLab client:visible {...props} />}
+{name === 'FactGraph' && <FactGraph client:visible {...props} />}
+{name === 'FoldOrder' && <FoldOrder client:visible {...props} />}
+{name === 'GapLab' && <GapLab client:visible {...props} />}
+{name === 'GraphMover' && <GraphMover client:visible {...props} />}
+{name === 'GraphReader' && <GraphReader client:visible {...props} />}
+{name === 'MirrorLab' && <MirrorLab client:visible {...props} />}
+{name === 'ParabolaLab' && <ParabolaLab client:visible {...props} />}
+{name === 'PowerLab' && <PowerLab client:visible {...props} />}
+{name === 'SlopeLab' && <SlopeLab client:visible {...props} />}
+{name === 'QuadLab' && <QuadLab client:visible {...props} />}
+{name === 'SimilarLab' && <SimilarLab client:visible {...props} />}
+{name === 'TriangleLab' && <TriangleLab client:visible {...props} />}
+{name === 'LineLab' && <LineLab client:visible {...props} />}
+{name === 'ShapeLab' && <ShapeLab client:visible {...props} />}
+{name === 'TwoLines' && <TwoLines client:visible {...props} />}
+{name === 'BoxDraw' && <BoxDraw client:visible {...props} />}
+{name === 'GroupLens' && <GroupLens client:visible {...props} />}
+{name === 'RollLab' && <RollLab client:visible {...props} />}
+{name === 'TreeFlow' && <TreeFlow client:visible {...props} />}
+{name === 'RootLab' && <RootLab client:visible {...props} />}
+{name === 'CutAxis' && <CutAxis client:visible {...props} />}
+{name === 'DataLine' && <DataLine client:visible {...props} />}
+{name === 'GroupWidth' && <GroupWidth client:visible {...props} />}
+{name === 'ArmsArea' && <ArmsArea client:visible {...props} />}
+{name === 'RightTriangleLab' && <RightTriangleLab client:visible {...props} />}

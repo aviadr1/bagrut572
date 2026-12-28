@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "title": "מזיזים, משקפים ומותחים גרף",
+  "topic": "g10-functions",
+  "tryIt": "הביאו את הגרף אל הקו המנוקד. נסו להחליט מראש אילו שינויים צריך.",
+  "notice": "מספר מחוץ ל־$f$ משנה גבהים. מספר בתוך הסוגריים מזיז לצדדים, ובכיוון שנראה הפוך.",
+  "presets": [
+    {
+      "id": "g10-functions-05-absolute-value-02-absolute-of-function",
+      "label": "ערך מוחלט של פונקציה",
+      "props": {
+        "initial": "bowl",
+        "showGoal": false,
+        "controls": [
+          "f",
+          "abs"
+        ],
+        "lines": [
+          1,
+          4,
+          5
+        ],
+        "ask": "סמנו ״ערך מוחלט״. איזה חלק של הגרף זז, ואיזה נשאר?"
+      }
+    },
+    {
+      "id": "g10-functions-04-transformations-01-vertical-shift",
+      "label": "הזזה אנכית",
+      "props": {
+        "initial": "cubic",
+        "showGoal": false,
+        "controls": [
+          "k",
+          "reset"
+        ],
+        "lines": [
+          1,
+          4,
+          5
+        ],
+        "ask": "הרימו את הגרף עד שתישאר בדיוק נקודת אפס אחת."
+      }
+    },
+    {
+      "id": "g10-functions-04-transformations-02-horizontal-shift",
+      "label": "הזזה אופקית",
+      "props": {
+        "initial": "square",
+        "goal": {
+          "t": {
+            "h": 3
+          },
+          "why": "הקודקוד ב־$x=3$, והנוסחה היא $(x-3)^2$. ב־$x=3$ הסוגריים מתאפסים."
+        },
+        "controls": [
+          "h",
+          "reset"
+        ],
+        "lines": [
+          1,
+          2,
+          5
+        ],
+        "tasks": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "g10-functions-04-transformations-03-reflections",
+      "label": "שיקוף בצירים",
+      "props": {
+        "initial": "zigzag",
+        "goal": {
+          "t": {
+            "flip": true
+          },
+          "why": "$f(-x)$: הפינה $(-1,2)$ עברה ל־$(1,2)$, באותו גובה. התחום עכשיו $-5\\le x\\le4$."
+        },
+        "controls": [
+          "flip",
+          "a",
+          "reset"
+        ],
+        "lines": [
+          1,
+          5
+        ],
+        "tasks": [
+          1
+        ],
+        "ask": "היעד הוא שיקוף אחד. סמנו שיקוף בציר $y$, או גררו את $a$ ל־$-1$ כדי להפוך את הגבהים."
+      }
+    },
+    {
+      "id": "g10-functions-04-transformations-04-stretch",
+      "label": "מתיחה וכיווץ אנכיים",
+      "props": {
+        "initial": "cubic",
+        "goal": {
+          "t": {
+            "a": -1.5
+          },
+          "why": "הגובה $2$ הפך ל־$-3$, ולכן $a=-1.5$. המקסימום הפך למינימום, ונקודות האפס לא זזו."
+        },
+        "controls": [
+          "a",
+          "reset"
+        ],
+        "lines": [
+          1,
+          4,
+          5
+        ],
+        "tasks": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "g10-functions-04-transformations-05-combined",
+      "label": "כמה שינויים יחד",
+      "props": {
+        "initial": "zigzag",
+        "goal": {
+          "t": {
+            "a": -1,
+            "h": 2,
+            "k": 1
+          },
+          "why": "$-f(x-2)+1$: הפינה $(-1,2)$ עברה ל־$(1,-1)$, כי $-2+1=-1$. הפינה $(2,-1)$ עברה ל־$(4,2)$."
+        },
+        "controls": [
+          "h",
+          "k",
+          "a",
+          "reset"
+        ],
+        "lines": [
+          1,
+          3,
+          5
+        ],
+        "tasks": [
+          1
+        ]
+      }
+    }
+  ]
+}

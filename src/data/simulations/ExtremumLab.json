@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "title": "צורה שמשתנה והגודל שנמדד",
+  "topic": "g10-extremum",
+  "tryIt": "שנו את הצלע של המלבן וצפו בנקודות שנרשמות בגרף. נסו לנחש היכן השטח גדול ביותר, ורק אז פתחו את הגרף המלא.",
+  "notice": "לכל צורה מתאימה נקודה אחת בגרף. הגובה שלה הוא השטח, ולכן הצורה הטובה ביותר היא הנקודה הגבוהה ביותר.",
+  "presets": [
+    {
+      "id": "g10-extremum-04-with-roots-01-root-graph",
+      "label": "שטחים בגרף של שורש",
+      "props": {
+        "initial": "root",
+        "controls": [
+          "x",
+          "rule"
+        ],
+        "challenge": "הקטינו את $t$ ל־$1$, ואז הגדילו ל־$9$. מה הרוויח המלבן בכל פעם, ומה הפסיד?",
+        "answer": "ב־$t=1$ הוא רחב ונמוך: $11\\cdot1=11$. ב־$t=9$ הוא גבוה וצר: $3\\cdot3=9$. הטוב ביותר ביניהם."
+      }
+    },
+    {
+      "id": "g10-extremum-04-with-roots-02-distance",
+      "label": "המרחק הקצר ביותר",
+      "props": {
+        "initial": "nearest",
+        "controls": [
+          "x",
+          "rule"
+        ],
+        "challenge": "מצאו נקודה קרובה יותר מזו שבדיוק מעל $A$.",
+        "answer": "ב־$t=2$ המרחק $1.5$, ומעל $A$ הוא כ־$1.58$. כדאי לזוז מעט שמאלה, כי שם הגרף נמוך יותר."
+      }
+    },
+    {
+      "id": "g10-extremum-04-with-roots-02-distance-2",
+      "label": "המרחק הקצר ביותר",
+      "props": {
+        "initial": "nearestSquare",
+        "controls": [
+          "x",
+          "rule"
+        ]
+      }
+    },
+    {
+      "id": "g10-extremum-04-with-roots-03-combined",
+      "label": "שורשים, שילוב: לגזור או להעלות בריבוע",
+      "props": {
+        "initial": "rootDown",
+        "controls": [
+          "x",
+          "rule"
+        ]
+      }
+    },
+    {
+      "id": "g10-extremum-04-with-roots-03-combined-2",
+      "label": "שורשים, שילוב: לגזור או להעלות בריבוע",
+      "props": {
+        "initial": "rootGap",
+        "controls": [
+          "x"
+        ],
+        "lines": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "g10-extremum-03-on-graphs-01-vertical-segment",
+      "label": "קטע אנכי בין שני גרפים",
+      "props": {
+        "initial": "gap",
+        "controls": [
+          "x",
+          "rule"
+        ],
+        "challenge": "עברו על כל התחום. באיזה $t$ הקטע הכי ארוך, ומה אורכו?",
+        "answer": "ב־$t=1$. הקטע מתחיל בגובה $5$ ומסתיים בגובה $1$, ולכן אורכו $4$."
+      }
+    },
+    {
+      "id": "g10-extremum-03-on-graphs-01-vertical-segment-2",
+      "label": "קטע אנכי בין שני גרפים",
+      "props": {
+        "initial": "cubicGap",
+        "controls": [
+          "x"
+        ]
+      }
+    },
+    {
+      "id": "g10-extremum-03-on-graphs-02-rectangle-under-graph",
+      "label": "מלבן מתחת לגרף",
+      "props": {
+        "initial": "arch",
+        "controls": [
+          "x",
+          "rule"
+        ],
+        "challenge": "ב־$t=1$ וב־$t=5$, מה הרוחב ומה הגובה?",
+        "answer": "ב־$t=1$: רוחב $2$, גובה $26$, שטח $52$. ב־$t=5$: רוחב $10$, גובה $2$, שטח $20$. שניהם רחוקים מהטוב ביותר."
+      }
+    },
+    {
+      "id": "g10-extremum-03-on-graphs-03-triangle",
+      "label": "משולש עם קודקוד על הגרף",
+      "props": {
+        "initial": "triangle",
+        "controls": [
+          "x",
+          "rule"
+        ],
+        "challenge": "הפרבולה הכי גבוהה ב־$t=4.5$. האם שם גם המשולש הכי גדול?",
+        "answer": "לא. הוא הכי גדול ב־$t=6$. אחרי הפסגה הגובה קצת יורד, אבל הבסיס ממשיך לגדול."
+      }
+    },
+    {
+      "id": "g10-extremum-03-on-graphs-03-triangle-2",
+      "label": "משולש עם קודקוד על הגרף",
+      "props": {
+        "initial": "below",
+        "controls": [
+          "x"
+        ]
+      }
+    },
+    {
+      "id": "g10-extremum-02-geometry-01-rectangle",
+      "label": "מלבן, גדר ושטח",
+      "props": {
+        "initial": "fence",
+        "controls": [
+          "x",
+          "rule"
+        ],
+        "challenge": "שימו לב מה קורה לצלע השנייה כשמגדילים את $x$ במטר אחד.",
+        "answer": "היא קטנה במטר אחד. סכום שתי הצלעות הוא תמיד $20$, חצי מהגדר."
+      }
+    },
+    {
+      "id": "g10-extremum-02-geometry-01-rectangle-2",
+      "label": "מלבן, גדר ושטח",
+      "props": {
+        "initial": "wall",
+        "controls": [
+          "x"
+        ],
+        "challenge": "מצאו את השטח הגדול ביותר. כמה גדר הולכת לכל כיוון?",
+        "answer": "$x=10$, והצלע המקבילה לקיר היא $20$. השטח $200$. $20$ מטר לשתי הצלעות הקצרות, ו־$20$ מטר לארוכה."
+      }
+    },
+    {
+      "id": "g10-extremum-02-geometry-02-area-by-subtraction",
+      "label": "שטח כהפרש",
+      "props": {
+        "initial": "square",
+        "controls": [
+          "x"
+        ],
+        "challenge": "עקבו אחרי ארבעת המשולשים שבפינות. מתי הם תופסים הכי הרבה מקום?",
+        "answer": "ב־$x=5$. הם תופסים $50$, ולמרובע הנטוי נשאר $50$, השטח הקטן ביותר."
+      }
+    },
+    {
+      "id": "g10-extremum-02-geometry-02-area-by-subtraction-2",
+      "label": "שטח כהפרש",
+      "props": {
+        "initial": "inRectangle",
+        "controls": [
+          "x"
+        ],
+        "move": [
+          "E"
+        ],
+        "lines": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "g10-extremum-02-geometry-02-area-by-subtraction-3",
+      "label": "שטח כהפרש",
+      "props": {
+        "initial": "corner",
+        "controls": [
+          "x"
+        ],
+        "lines": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "g10-extremum-02-geometry-03-by-similarity",
+      "label": "קשר לפי דמיון",
+      "props": {
+        "initial": "right",
+        "controls": [
+          "x",
+          "rule"
+        ],
+        "challenge": "כשהרוחב גדל ב־$4$, בכמה קטן הגובה? בדקו בשני מקומות שונים.",
+        "answer": "ב־$3$, בכל מקום. הגובה יורד בקצב קבוע, כי הפינה זזה על קו ישר."
+      }
+    },
+    {
+      "id": "g10-extremum-02-geometry-03-by-similarity-2",
+      "label": "קשר לפי דמיון",
+      "props": {
+        "initial": "base",
+        "controls": [
+          "x"
+        ],
+        "lines": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "g10-extremum-02-geometry-04-combined",
+      "label": "צורות, שילוב: לבחור את x",
+      "props": {
+        "initial": "rhombus",
+        "controls": [
+          "x"
+        ],
+        "challenge": "מתי השטח הגדול ביותר, ואיזה מעוין זה?",
+        "answer": "כשהאלכסונים שווים, $10$ ו־$10$. מעוין שאלכסוניו שווים הוא ריבוע. השטח $50$."
+      }
+    },
+    {
+      "id": "g10-extremum-01-method-01-two-numbers",
+      "label": "בעיות מספרים: להישאר עם אות אחת",
+      "props": {
+        "initial": "numbers",
+        "controls": [
+          "x",
+          "rule"
+        ],
+        "challenge": "לפני שפותחים את הגרף: בקרו בחמישה מקומות לפחות. איפה הנקודות עולות ואיפה הן יורדות?",
+        "answer": "הן עולות עד $x=10$ ויורדות אחריו. הנקודה הגבוהה ביותר היא $100$."
+      }
+    },
+    {
+      "id": "g10-extremum-01-method-02-range-and-proof",
+      "label": "תחום ונימוק",
+      "props": {
+        "initial": "ropes",
+        "controls": [
+          "x"
+        ],
+        "challenge": "מצאו את השטח הגדול ביותר ואת הקטן ביותר. איפה כל אחד מהם?",
+        "answer": "הקטן ביותר, $4.5$, הוא באמצע. הגדול ביותר, $9$, הוא בקצוות: כשכל החבל הולך לריבוע אחד."
+      }
+    },
+    {
+      "id": "g10-extremum-01-method-03-economics",
+      "label": "בעיות כלכליות: מחיר, כמות ורווח",
+      "props": {
+        "initial": "price",
+        "controls": [
+          "x",
+          "rule"
+        ],
+        "ask": "הרוחב הוא הרווח מכריך, הגובה הוא מספר הכריכים, והשטח הוא הרווח היומי. העלו את המחיר שקל אחר שקל.",
+        "challenge": "מתי המלבן הגדול ביותר? השוו אותו למלבן המקווקו של היום.",
+        "answer": "אחרי $5$ העלאות: $15$ שקלים מכריך, $60$ כריכים, רווח $900$."
+      }
+    },
+    {
+      "id": "g10-extremum-01-method-04-combined",
+      "label": "שילוב: הדרך המלאה",
+      "props": {
+        "initial": "trip",
+        "controls": [
+          "x"
+        ],
+        "challenge": "הוסיפו נוסע אחד. כמה כסף הוא מביא, וכמה מפסידים על ה־40 שכבר רשומים?",
+        "answer": "הוא משלם $89$. מפסידים שקל מכל אחד מ־$40$ הנוסעים. בסך הכול ההכנסה עולה ב־$49$: מ־$3600$ ל־$3649$."
+      }
+    }
+  ]
+}

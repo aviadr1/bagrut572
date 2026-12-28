@@ -8,7 +8,7 @@ goals:
   - "לזהות ישר מתוך תנאי על חלק ממשי או מדומה"
   - "לשרטט $\\arg(z-a)=\\theta$ ולמצוא עליו נקודות"
 ---
-import LociExplorer from '../../../../components/sims/LociExplorer';
+import Sim from '~/components/Sim.astro';
 import Plot from '../../../../components/figures/Plot.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
@@ -21,7 +21,7 @@ import Reveal from '../../../../components/lesson/Reveal.astro';
 
 שנו את הזווית בסימולציה. שימו לב שהקרן מסתובבת כמו מחוג: היא תמיד רק בצד אחד של $a$.
 
-<LociExplorer client:visible initial="ray" initialA={{ x: 0, y: 0 }} initialK={45} controls={['k', 'show']} lines={[2, 3, 4, 5]} tasks={[]} challenge="הזיזו את $a$ ל־$-3-i$. מה קרה לקרן, ומה לא השתנה?" />
+<Sim name="LociExplorer" version="1" preset="LociExplorer/complex-07-loci-03-lines-and-rays" />
 
 ## מה קורה כשהקרן יוצאת מנקודה אחרת
 

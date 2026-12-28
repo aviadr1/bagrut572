@@ -12,7 +12,7 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import FnPlot from '~/components/plots/FnPlot.astro';
-import MirrorLab from '~/components/sims/g10-functions/MirrorLab';
+import Sim from '~/components/Sim.astro';
 import { wave } from '~/data/topics/g10-functions/graphs';
 
 כדי לגזור לב מנייר מקפלים את הדף לשניים וגוזרים רק חצי לב. החצי השני יוצא מעצמו, והוא תמיד מתאים. (מי שגוזר לב בלי לקפל מקבל תפוח אדמה.)
@@ -41,7 +41,7 @@ import { wave } from '~/data/topics/g10-functions/graphs';
 
 בדקו את זה בסימולציה. בחרו את $\frac12x^3-2x$ ואחר כך את $\frac14x^4-x^2$, ונסו לנחש את הנקודה השמאלית לפני שאתם מסתכלים עליה.
 
-<MirrorLab client:visible initial="b" initialX={1} />
+<Sim name="MirrorLab" version="1" preset="MirrorLab/g10-functions-03-powers-and-parity-04-use-symmetry" />
 
 ## איך פותרים שאלה כזאת
 

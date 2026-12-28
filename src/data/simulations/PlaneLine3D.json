@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "title": "ישר ומישור",
+  "topic": "vectors",
+  "tryIt": "שנו את כיוון הישר עד ש־$\\underline n\\cdot\\underline u=0$, ואז הזיזו את $A$.",
+  "notice": "כיוון המאונך לנורמל פירושו ישר מקביל למישור או מוכל בו. ההצבה של נקודה אחת מכריעה.",
+  "presets": [
+    {
+      "id": "vectors-04-relations-and-angles-02-line-and-plane",
+      "label": "ישר ומישור: חיתוך, מקביל או מוכל",
+      "props": {
+        "showAngle": false,
+        "controls": [
+          "plane",
+          "u1",
+          "u2",
+          "u3",
+          "A",
+          "normal",
+          "view"
+        ],
+        "lines": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ]
+      }
+    }
+  ]
+}

@@ -8,7 +8,7 @@ goals:
   - "לבחור דרך לפי מה שמופיע במשוואה"
   - "לענות על שאלות גאומטריות על הפתרונות"
 ---
-import RootsOfUnity from '../../../../components/sims/RootsOfUnity';
+import Sim from '~/components/Sim.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
@@ -27,7 +27,7 @@ $$
 
 בסימולציה הגדילו את $n$, ובכל מצב דמיינו שהקודקוד $1$ חסר.
 
-<RootsOfUnity client:visible initialView="seq" initialW={{ r: 1, deg: 0 }} initialN={5} controls={['n']} lines={[1, 6]} tasks={[]} />
+<Sim name="RootsOfUnity" version="1" preset="RootsOfUnity/complex-06-equations-06-combined" />
 
 זה מה שעושים בשאלה משולבת: קודם מזהים מה רואים, ורק אז מחשבים. מהלכי הפתיחה של כל היחידות:
 

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "title": "פולינום והנגזרת שלו",
+  "topic": "g10-derivative",
+  "tryIt": "גררו את הנקודה על $f$ ועקבו אחרי הגובה בגרף של $f'$.",
+  "notice": "השיפוע למעלה הוא הגובה למטה. קיצון של $f$ נמצא במקום שבו $f'$ חוצה את הציר, ולא במקום שבו היא רק נוגעת בו.",
+  "presets": [
+    {
+      "id": "g10-derivative-05-derivative-graph-01-from-f",
+      "label": "מגרף הפונקציה לגרף הנגזרת",
+      "props": {
+        "initial": "quartic",
+        "initialX": -1.5,
+        "controls": [
+          "f",
+          "x"
+        ],
+        "lines": [
+          2,
+          3
+        ],
+        "tasks": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "g10-derivative-04-investigation-01-increase-decrease",
+      "label": "עלייה וירידה לפי הנגזרת",
+      "props": {
+        "controls": [
+          "x"
+        ],
+        "lines": [
+          2,
+          3
+        ],
+        "tasks": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "g10-derivative-04-investigation-02-extrema",
+      "label": "נקודות קיצון וסוגן",
+      "props": {
+        "initial": "step",
+        "initialX": -0.5,
+        "controls": [
+          "x"
+        ],
+        "lines": [
+          2,
+          3
+        ],
+        "tasks": [
+          1
+        ]
+      }
+    }
+  ]
+}

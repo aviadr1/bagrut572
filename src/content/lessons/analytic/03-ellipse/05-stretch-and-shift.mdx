@@ -8,7 +8,7 @@ goals:
   - להסביר למה כפל הגובה ב־$k$ נותן $\frac yk$ במשוואה
   - לכתוב משוואה של עקומה מוזזת או מתוחה, ולהעביר שטח
 ---
-import LocusBuilder from '../../../../components/sims/LocusBuilder';
+import Sim from '~/components/Sim.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
@@ -35,7 +35,7 @@ $$
 
 גררו את $M$ על המעגל, ועקבו אחרי $P$ שמתחתיה. שנו את יחס הגבהים ובדקו באיזה יחס הצורה חוזרת להיות מעגל.
 
-<LocusBuilder client:visible initial="press" initialK={0.6} />
+<Sim name="LocusBuilder" version="1" preset="LocusBuilder/analytic-03-ellipse-05-stretch-and-shift" />
 
 ## אותו רעיון בהזזה
 

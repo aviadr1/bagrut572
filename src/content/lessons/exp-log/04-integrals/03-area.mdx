@@ -11,14 +11,13 @@ import Steps from '~/components/lesson/Steps.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import FnPlot from '~/components/plots/FnPlot.astro';
-import AreaIntegral from '~/components/sims/AreaIntegral';
+import Sim from '~/components/Sim.astro';
 
 נחשב את האינטגרל של $e^x-2$ מ־$0$ עד $\ln3$. קדומה: $e^x-2x$. התוצאה $(3-2\ln3)-1\approx-0.197$. שטח שלילי? אין דבר כזה. האינטגרל לא שגוי, הוא פשוט עונה על שאלה אחרת.
 
 אינטגרל מסכם פסים דקים. כל פס תורם **גובה כפול רוחב**, והגובה הוא $f(x)$, עם הסימן שלו. פס שמעל הציר מוסיף, ופס שמתחתיו גורע. בדוגמה הגרף מתחת לציר עד $\ln2$ ומעליו אחר כך, והחלקים קיזזו זה את זה. הנה אותה פונקציה בדיוק, חתוכה לשישה פסים:
 
-<AreaIntegral client:visible initial="exp2" initialA={0} initialB={Math.log(3)} controls={['n', 'rects']} tasks={[1]}
-  ask="האינטגרל יצא שלילי. אילו פסים גורעים ואילו מוסיפים? וכמה הוא **השטח**?" />
+<Sim name="AreaIntegral" version="1" preset="AreaIntegral/exp-log-04-integrals-03-area" />
 
 כששואלים על שטח, הגובה של כל פס צריך להיות חיובי. כדי להבטיח זאת, מודדים אותו מלמעלה למטה: **עליון פחות תחתון**. אם $f$ היא הגרף העליון ו־$g$ התחתון:
 

@@ -13,7 +13,7 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import FnPlot from '~/components/plots/FnPlot.astro';
-import GapLab from '~/components/sims/g10-functions/GapLab';
+import Sim from '~/components/Sim.astro';
 
 נניח שאתם רוצים לשכור קורקינט, וליד התחנה עומדים קורקינטים של שתי חברות. חברה א גובה $6$ שקלים בפתיחה, ועוד חצי שקל לכל דקה. חברה ב גובה שקל לכל דקה, בלי פתיחה. באיזו חברה משלמים פחות על נסיעה של $8$ דקות? ועל נסיעה של $20$ דקות?
 
@@ -30,7 +30,7 @@ import GapLab from '~/components/sims/g10-functions/GapLab';
 
 עכשיו פרבולה וישר. גררו את הקטע האנכי. הוא מתחיל בגרף אחד ונגמר בשני.
 
-<GapLab client:visible />
+<Sim name="GapLab" version="1" preset="GapLab/g10-functions-02-linear-and-quadratic-04-two-graphs" />
 
 הקטע מתכווץ לנקודה ב־$x=-1$ וב־$x=4$, ובכל פעם שהוא עובר דרך $0$ הסדר מתהפך.
 

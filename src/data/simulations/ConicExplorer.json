@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "title": "חתכי חרוט לפי מרחקים",
+  "topic": "analytic",
+  "tryIt": "גררו את $M$ וצפו בשני הפסים שמתחת לציור.",
+  "notice": "באליפסה סכום אורכי הפסים קבוע, בהיפרבולה ההפרש קבוע, ובפרבולה הם שווים.",
+  "presets": [
+    {
+      "id": "analytic-04-hyperbola-01-definition",
+      "label": "הגדרת ההיפרבולה, הפרש מרחקים קבוע",
+      "props": {
+        "initial": "hyperbola"
+      }
+    },
+    {
+      "id": "analytic-03-ellipse-01-definition",
+      "label": "הגדרת האליפסה, סכום מרחקים קבוע"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import GraphMover from '~/components/sims/g10-functions/GraphMover';
+import Sim from '~/components/Sim.astro';
 
 עומדים מול אגם שקט. עץ בגובה $5$ מטרים עומד על הגדה, ובמים רואים אותו הפוך, כאילו הוא יורד $5$ מטרים מתחת לפני המים. למעלה ולמטה התחלפו, אבל העץ והבבואה נמצאים באותו מקום לאורך הגדה.
 
@@ -43,7 +43,7 @@ $$
 
 הקו השבור כאן מוגדר כאשר $-4\le x\le5$. הביאו אותו אל הקו המנוקד. באיזה מינוס צריך להשתמש? שימו לב לקצוות.
 
-<GraphMover client:visible initial="zigzag" goal={{ t: { flip: true }, why: '$f(-x)$: הפינה $(-1,2)$ עברה ל־$(1,2)$, באותו גובה. התחום עכשיו $-5\\le x\\le4$.' }} controls={['flip', 'a', 'reset']} lines={[1, 5]} tasks={[1]} ask="היעד הוא שיקוף אחד. סמנו שיקוף בציר $y$, או גררו את $a$ ל־$-1$ כדי להפוך את הגבהים." />
+<Sim name="GraphMover" version="1" preset="GraphMover/g10-functions-04-transformations-03-reflections" />
 
 ## מה קורה לתכונות
 

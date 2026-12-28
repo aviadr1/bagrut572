@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "title": "ישר לפי שיפוע וגובה התחלתי",
+  "topic": "g10-functions",
+  "tryIt": "העבירו את הישר דרך שתי הנקודות הריקות.",
+  "notice": "$b$ הוא גובה על ציר $y$, ו־$m$ הוא מה שקורה לגובה בכל צעד ימינה.",
+  "presets": [
+    {
+      "id": "g10-functions-02-linear-and-quadratic-01-linear",
+      "label": "פונקציה קווית"
+    }
+  ]
+}

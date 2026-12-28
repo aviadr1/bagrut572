@@ -13,7 +13,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import DistanceLab from '~/components/sims/g10-functions/DistanceLab';
+import Sim from '~/components/Sim.astro';
 
 אתם בקומת הכניסה, קומה $0$. חבר נמצא $3$ קומות מכם. הוא יכול להיות בקומה $3$, והוא יכול להיות בחניון, בקומה $-3$. בשני המקרים המרחק הוא $3$.
 
@@ -43,7 +43,7 @@ $$
 
 גררו את $x$ משני הצדדים. אחר כך שנו את הנקודה שממנה מודדים.
 
-<DistanceLab client:visible initialA={2} initialX={3} />
+<Sim name="DistanceLab" version="1" preset="DistanceLab/g10-functions-05-absolute-value-01-absolute-x" />
 
 לכל מרחק חיובי יש שני מספרים, אחד מכל צד. למרחק $0$ יש רק אחד: הנקודה עצמה. ולמרחק שלילי אין אף אחד.
 

@@ -8,7 +8,7 @@ goals:
   - "לחשב עם $\\omega$ בלי לעבור להצגה אלגברית"
   - "לקבל את כל פתרונות $z^n=w$ מפתרון אחד ידוע"
 ---
-import RootsOfUnity from '../../../../components/sims/RootsOfUnity';
+import Sim from '~/components/Sim.astro';
 import Definition from '../../../../components/lesson/Definition.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
@@ -31,7 +31,7 @@ $\omega=\text{cis}\dfrac{360^\circ}n$ הוא המספר שמקדם קודקוד 
 
 לחצו לאורך הסדרה וראו: כל כפל ב־$\omega$ הוא צלע אחת.
 
-<RootsOfUnity client:visible initialView="seq" initialW={{ r: 1, deg: 0 }} initialN={6} controls={['n']} lines={[1, 5]} tasks={[]} />
+<Sim name="RootsOfUnity" version="1" preset="RootsOfUnity/complex-05-roots-04-roots-of-unity" />
 
 ## הזהות של השורש השלישי
 

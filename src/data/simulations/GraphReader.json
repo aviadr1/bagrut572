@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "title": "קוראים גרף",
+  "topic": "g10-functions",
+  "tryIt": "טיילו עם הנקודה לאורך הגרף, ואז החליפו את מה שקוראים: ערך, חיוביות, עלייה או מספר פתרונות.",
+  "notice": "אותו גרף עונה על שאלות שונות. חיוביות ועלייה הן תחומים של $x$, גם כשמסתכלים על גובה.",
+  "presets": [
+    {
+      "id": "g10-functions-05-absolute-value-03-count-solutions",
+      "label": "סופרים פתרונות עם ערך מוחלט",
+      "props": {
+        "initial": "fold",
+        "show": "level",
+        "initialK": 2,
+        "controls": [
+          "k"
+        ]
+      }
+    },
+    {
+      "id": "g10-functions-02-linear-and-quadratic-05-combined",
+      "label": "קווית וריבועית: שילוב",
+      "props": {
+        "initial": "parabola",
+        "show": "level",
+        "initialK": 4,
+        "controls": [
+          "k"
+        ]
+      }
+    },
+    {
+      "id": "g10-functions-01-read-a-graph-01-what-is-a-function",
+      "label": "פונקציה, ערך ותחום",
+      "props": {
+        "show": "value",
+        "controls": [
+          "x"
+        ]
+      }
+    },
+    {
+      "id": "g10-functions-01-read-a-graph-02-zeros-and-sign",
+      "label": "חיתוך עם הצירים, חיוביות ושליליות",
+      "props": {
+        "initial": "touch",
+        "show": "sign",
+        "initialX": -5,
+        "controls": [
+          "x"
+        ]
+      }
+    },
+    {
+      "id": "g10-functions-01-read-a-graph-03-up-and-down",
+      "label": "עלייה, ירידה וקיצון",
+      "props": {
+        "show": "rise",
+        "initialX": -4,
+        "controls": [
+          "x"
+        ]
+      }
+    }
+  ]
+}

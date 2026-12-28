@@ -13,7 +13,7 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import FnPlot from '~/components/plots/FnPlot.astro';
-import FoldOrder from '~/components/sims/g10-functions/FoldOrder';
+import Sim from '~/components/Sim.astro';
 
 נניח שבמקפיא שלכם יש מדחום ישן, והמינוס על המסך שלו כבר לא נדלק. הטמפרטורה היא $-3$ מעלות, והמסך מראה $3$. עכשיו מקררים את המקפיא בעוד $4$ מעלות. מה יראה המסך?
 
@@ -39,7 +39,7 @@ $$
 
 בחרו $k=-4$ והחליפו בין שני הסדרים. איפה הפינות בכל אחד מהם?
 
-<FoldOrder client:visible />
+<Sim name="FoldOrder" version="1" preset="FoldOrder/g10-functions-05-absolute-value-04-combined" />
 
 הפינות נוצרות תמיד במקום שבו הביטוי שבתוך הקווים מתאפס. ב־$|f(x)|-4$ אלה נקודות האפס של $f$, שירדו לגובה $-4$. ב־$|f(x)-4|$ אלה המקומות שבהם $f(x)=4$.
 

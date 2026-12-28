@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "title": "משולש והקווים המיוחדים שלו",
+  "topic": "g10-geometry",
+  "tryIt": "בחרו קו מיוחד, גררו את הקודקודים וחפשו מה נשאר קבוע.",
+  "notice": "התיכונים נפגשים תמיד בתוך המשולש וביחס $2:1$. מפגש הגבהים ומפגש האנכים האמצעיים יוצאים החוצה כשיש זווית קהה.",
+  "presets": [
+    {
+      "id": "g10-geometry-05-bisectors-02-its-meeting-point",
+      "label": "מפגש האנכים האמצעיים",
+      "props": {
+        "show": "perp"
+      }
+    },
+    {
+      "id": "g10-geometry-05-bisectors-03-angle-bisector",
+      "label": "חוצה זווית ומרחקים",
+      "props": {
+        "show": "bisectors"
+      }
+    },
+    {
+      "id": "g10-geometry-05-bisectors-04-bisector-theorem",
+      "label": "משפט חוצה הזווית",
+      "props": {
+        "show": "bisector"
+      }
+    },
+    {
+      "id": "g10-geometry-04-medians-and-heights-01-equal-areas",
+      "label": "התיכון חוצה את השטח",
+      "props": {
+        "show": "area"
+      }
+    },
+    {
+      "id": "g10-geometry-04-medians-and-heights-02-meeting-point",
+      "label": "מפגש התיכונים",
+      "props": {
+        "show": "medians"
+      }
+    },
+    {
+      "id": "g10-geometry-04-medians-and-heights-03-heights",
+      "label": "מפגש הגבהים",
+      "props": {
+        "show": "heights"
+      }
+    },
+    {
+      "id": "g10-geometry-02-midsegment-01-in-triangle",
+      "label": "קטע אמצעים במשולש",
+      "props": {
+        "show": "midsegment"
+      }
+    },
+    {
+      "id": "g10-geometry-01-toolbox-02-sides-and-angles",
+      "label": "צלעות וזוויות במשולש",
+      "props": {
+        "show": "angles",
+        "ask": "גררו קודקודים, ובכל פעם מצאו את הזווית הגדולה ביותר. איפה נמצאת הצלע הארוכה ביותר?",
+        "challenge": "גררו עד ש־$\\sphericalangle A$ תהיה הזווית הקטנה ביותר. איזו צלע היא עכשיו הקצרה ביותר?",
+        "answer": "הצלע $BC$, זו שמול הזווית הקטנה."
+      }
+    },
+    {
+      "id": "g10-geometry-01-toolbox-04-right-triangle",
+      "label": "משולש ישר זווית",
+      "props": {
+        "show": "right"
+      }
+    }
+  ]
+}

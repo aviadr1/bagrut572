@@ -6,7 +6,7 @@ level: 3
 technique: חישוב לפי משפט חוצה הזווית והוכחה לפי המשפט ההפוך
 goals: [לחשב חלקי צלע בעזרת משפט חוצה הזווית, להוכיח שקטע הוא חוצה זווית מתוך יחס]
 ---
-import TriangleLab from '~/components/sims/g10-geometry/TriangleLab';
+import Sim from '~/components/Sim.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Geo from '~/components/figures/g10-geometry/Geo.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -16,7 +16,7 @@ import Mistake from '~/components/lesson/Mistake.astro';
 
 חוצה זווית מחלק את **הזווית** לשני חלקים שווים. האם הוא מחלק גם את **הצלע** שמולה לשני חלקים שווים? גררו את $A$ ובדקו.
 
-<TriangleLab client:visible show="bisector" />
+<Sim name="TriangleLab" version="1" preset="TriangleLab/g10-geometry-05-bisectors-04-bisector-theorem" />
 
 זה קורה רק כש־$AB=AC$. בכל משולש אחר החלק הקצר של $BC$ נמצא ליד הצלע הקצרה. אבל השוו את שני היחסים שמתחת לציור: הם שווים בכל משולש.
 

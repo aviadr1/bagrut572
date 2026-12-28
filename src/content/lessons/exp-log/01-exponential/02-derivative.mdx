@@ -11,7 +11,7 @@ import Example from '~/components/lesson/Example.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
-import ExpLogGraph from '~/components/sims/ExpLogGraph';
+import Sim from '~/components/Sim.astro';
 
 הסתכלו על $2^x$ ב־$x=0,1,2,3,4$: הערכים $1,2,4,8,16$, והתוספות ביניהם $1,2,4,8$. התוספת בכל צעד שווה לערך שבתחילת הצעד. ב־$3^x$ הערכים $1,3,9,27$ והתוספות $2,6,18$: כל תוספת היא פי $2$ מהערך. המספרים שונים, אבל העיקרון משותף: **ככל שיש יותר, כך מתווסף יותר, באותו יחס.**
 
@@ -27,7 +27,7 @@ $$
 
 בין $2$ ל־$3$ חייב להיות בסיס שבו הקבוע הוא בדיוק $1$. מצאו אותו: הזיזו את $b$ והסתכלו על שיפוע המשיק בנקודה $(0,1)$. השיפוע שם הוא הקבוע, כי $a^0=1$.
 
-<ExpLogGraph client:visible show="exp" />
+<Sim name="ExpLogGraph" version="1" preset="ExpLogGraph/exp-log-01-exponential-02-derivative" />
 
 לבסיס הזה קוראים $e\approx2.718$. הוא לא נבחר בגלל יופי, אלא כי בו לא צריך לגרור קבוע: הנגזרת של $e^x$ היא $e^x$. בכל נקודה השיפוע שווה לגובה.
 

@@ -3,6 +3,8 @@ import { C, Label, Plot, Poly, Seg } from '../../../lib/plot/Plot';
 import { Check, Controls, Pick, Readout, Sim, Tasks } from '../../../lib/plot/ui';
 import { p } from '../../../lib/plot/math';
 import type { Embed } from '../../../lib/plot/embed';
+import wording from '../../../data/sim-copy/GroupWidth.json' with { type: 'json' };
+import { fillSim } from '../../../data/sim-copy/fill';
 
 /** Minutes on the way to school of 30 students (invented). */
 export const WAY = [3, 5, 6, 8, 9, 11, 12, 12, 13, 14, 14, 15, 16, 17, 18, 21, 24, 28, 31, 33, 34, 36, 36, 37, 38, 39, 41, 43, 46, 52];
@@ -15,8 +17,8 @@ export default function GroupWidth({ initialWidth = 20, showValues = false, ...e
   const k = Number(w), f = group(WAY, k, 60), top = Math.max(...f), big = f.indexOf(top), holes = f.filter((v, i) => i > 0 && i < f.length - 1 && v < f[i - 1] && v < f[i + 1]).length;
   const h = Math.max(top, 6) * 1.18, low = -h * 0.17;
   return (
-    <Sim name="GroupWidth" title="אותם נתונים, רוחב קבוצה אחר" embed={embed} ask="זמן הדרך לבית הספר של $30$ תלמידים, בדקות. מה מסתתר בקבוצות הרחבות?"
-      stage={<Plot x={[-4, 64]} y={[low, h]} aspect={0.62} axes={false} grid={false} label={`היסטוגרמה ברוחב ${k} דקות. שכיחויות משמאל לימין: ${f.join(', ')}`}>
+    <Sim name="GroupWidth" title={wording.opening.title} embed={embed} ask={wording.opening.ask}
+      stage={<Plot x={[-4, 64]} y={[low, h]} aspect={0.62} axes={false} grid={false} label={fillSim(wording.diagram.plot, k, f.join(', '))}>
         {f.map((v, i) => (v > 0 ? <Poly key={i} close pts={[p(i * k, 0), p((i + 1) * k, 0), p((i + 1) * k, v), p(i * k, v)]} stroke={C.a} fill={C.a} fillOpacity={0.28} /> : null))}
         <Seg a={p(-1, 0)} b={p(61, 0)} stroke={C.axis} width={1.5} />
         {raw && WAY.map((v, i) => <Seg key={i} a={p(v, 0)} b={p(v, h * 0.05)} stroke={C.b} width={2} />)}
@@ -24,16 +26,16 @@ export default function GroupWidth({ initialWidth = 20, showValues = false, ...e
         {Array.from({ length: 7 }, (_, i) => <Label key={`t${i}`} at={p(i * 10, low * 0.75)} text={String(i * 10)} anchor="middle" dx={0} dy={0} size={15} fill={C.muted} />)}
       </Plot>}>
       <Controls>
-        <Pick k="width" label="רוחב קבוצה בדקות" options={WIDTHS} value={w} onChange={setW} />
-        <Check k="raw" label="לסמן כל תלמיד בקו קטן" on={raw} set={setRaw} />
+        <Pick k="width" label={wording.controls.pick} options={WIDTHS} value={w} onChange={setW} />
+        <Check k="raw" label={wording.controls.check} on={raw} set={setRaw} />
       </Controls>
       <Readout lines={[
-        `$${f.length}$ קבוצות, סכום השכיחויות $${f.length > 6 ? '' : `${f.join('+')}=`}${WAY.length}$`,
-        `הקבוצה עם הכי הרבה תלמידים: מ־$${big * k}$ עד $${(big + 1) * k}$ דקות`,
+        fillSim(wording.readouts.line, f.length, f.length > 6 ? '' : `${f.join('+')}=`, WAY.length),
+        fillSim(wording.readouts.line2, big * k, (big + 1) * k),
       ]} />
       <Tasks items={[
-        { ask: 'מצאו רוחב שבו רואים שיש שתי קבוצות של תלמידים: גרים קרוב וגרים רחוק.', ok: holes === 1 && k <= 10, why: 'ברוחב $10$ רואים שתי גבעות: מ־$10$ עד $20$ ומ־$30$ עד $40$ דקות, ועמק ביניהן. ברוחב $30$ נשארות רק שתי עמודות, והעמק נעלם.' },
-        { ask: 'מצאו רוחב שמסתיר לגמרי את ההבדל בין התלמידים.', ok: k === 30, why: 'נשארו שתי עמודות. נשארה גם רק שאלה אחת שאפשר לענות עליה: כמה תלמידים צריכים פחות מחצי שעה.' },
+        { ask: wording.tasks.item1.ask, ok: holes === 1 && k <= 10, why: wording.tasks.item1.why },
+        { ask: wording.tasks.item2.ask, ok: k === 30, why: wording.tasks.item2.why },
       ]} />
     </Sim>
   );

@@ -1,7 +1,7 @@
 ---
 /** Terms of a geometric sequence in the Gauss plane, static. a, q = [modulus, degrees]. */
 import Figure from '../../../components/practice/Figure';
-import { termsFigure, type Terms } from '../../../data/exercises/complex-sequences';
+import { termsFigure, type Terms } from '../../../lib/terms-figure';
 interface Props extends Terms { caption: string }
 const { caption, ...terms } = Astro.props;
 ---

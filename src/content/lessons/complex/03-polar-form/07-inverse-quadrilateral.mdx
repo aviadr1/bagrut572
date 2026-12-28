@@ -8,7 +8,7 @@ goals:
   - "למקם את $\\frac1z$ ואת $\\frac1{\\overline z}$ ביחס ל־$z$"
   - "לקבוע מתי המרובע הוא מעוין, מלבן או ריבוע ולחשב את שטחו"
 ---
-import GaussPlane from '../../../../components/sims/GaussPlane';
+import Sim from '~/components/Sim.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
@@ -25,7 +25,7 @@ $$
 
 ההופכי נמצא על הקרן של $\overline z$. ועל הקרן של $z$ עצמו נמצא $\dfrac1{\overline z}$: הצמוד הופך את סימן הזווית, וההופכי הופך אותו שוב. גררו את $z$ אל תוך מעגל היחידה והחוצה: כשאחד בפנים, השני בחוץ.
 
-<GaussPlane client:visible initialZ={{ x: 1.5, y: 1 }} showInv showNeg controls={['conj', 'neg', 'inv', 'fine']} lines={[2, 3, 7]} tasks={[3]} />
+<Sim name="GaussPlane" version="1" preset="GaussPlane/complex-03-polar-form-07-inverse-quadrilateral" />
 
 ## המרובע z, 1/z, −z, −1/z
 

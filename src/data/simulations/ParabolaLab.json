@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "title": "פרבולה, קודקוד וציר סימטריה",
+  "topic": "g10-functions",
+  "tryIt": "גררו את $P$ והביטו בנקודה השנייה באותו גובה. אחר כך שנו את $a$, $b$ ו־$c$.",
+  "notice": "ציר הסימטריה תמיד באמצע בין שתי נקודות באותו גובה. $c$ לא משפיע על המקום שלו.",
+  "presets": [
+    {
+      "id": "g10-functions-02-linear-and-quadratic-02-vertex",
+      "label": "קודקוד וציר סימטריה",
+      "hide": [
+        "tasks"
+      ],
+      "props": {
+        "initialA": 1,
+        "initialB": -4,
+        "initialC": 1,
+        "initialX": 0,
+        "controls": [
+          "x"
+        ]
+      }
+    },
+    {
+      "id": "g10-functions-02-linear-and-quadratic-03-investigate-parabola",
+      "label": "חקירת פרבולה",
+      "props": {
+        "initialA": 1,
+        "initialB": -2,
+        "initialC": -3,
+        "showPair": false,
+        "ask": "שנו את המקדמים ועקבו אחרי הפרבולה. מה קובע לאן היא נפתחת?",
+        "controls": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  ]
+}

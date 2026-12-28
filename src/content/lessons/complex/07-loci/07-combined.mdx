@@ -8,7 +8,7 @@ goals:
   - "למצוא את המקום של $w$ מתוך המקום של $z$"
   - "לטפל בתנאי ״ממשי״ או ״מדומה טהור״ כולל נקודות שיוצאות"
 ---
-import LociExplorer from '../../../../components/sims/LociExplorer';
+import Sim from '~/components/Sim.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
@@ -33,7 +33,7 @@ $$
 
 נחפש את כל ה־$z$ שעבורם $\dfrac{z-4}z$ מדומה טהור. מנה של שני מספרים מדומה כשהחצים שלהם [מאונכים](/lessons/complex/03-polar-form/06-ratio-and-angle/). החץ $z$ יוצא מ־$0$ והחץ $z-4$ יוצא מ־$4$, ושניהם מגיעים אל $z$. לכן מ־$z$ רואים את הקטע שבין $0$ ל־$4$ בזווית ישרה, ולפי משפט תאלס $z$ על המעגל שהקטע הוא קוטרו.
 
-<LociExplorer client:visible initial="imagratio" initialA={{ x: 4, y: 0 }} initialB={{ x: 0, y: 0 }} controls={['show']} lines={[1, 4, 6]} tasks={[]} challenge="גררו את $z$ לאורך המעגל עד $a$ ועד $b$. למה שתי הנקודות האלה ריקות?" />
+<Sim name="LociExplorer" version="1" preset="LociExplorer/complex-07-loci-07-combined" />
 
 ## מתי משתמשים
 

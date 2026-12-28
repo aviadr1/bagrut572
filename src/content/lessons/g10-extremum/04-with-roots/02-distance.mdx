@@ -11,11 +11,11 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import ExtremumLab from '~/components/sims/g10-extremum/ExtremumLab';
+import Sim from '~/components/Sim.astro';
 
 בפתיחת השיעור חיפשנו לאן לחפור תעלה מבית, הנקודה $A(2.5,0)$, אל כביש שהוא הגרף של $y=\sqrt x$. ישר קדימה, ב־$x=2.5$, יצא $1.58$, וב־$x=2$ יצא $1.5$. אבל אולי יש מקום טוב עוד יותר, למשל $1.9$ או $2.1$? בדקו, ואז נוכיח.
 
-<ExtremumLab client:visible initial="nearest" controls={['x', 'rule']} challenge="מצאו נקודה קרובה יותר מזו שבדיוק מעל $A$." answer="ב־$t=2$ המרחק $1.5$, ומעל $A$ הוא כ־$1.58$. כדאי לזוז מעט שמאלה, כי שם הגרף נמוך יותר." />
+<Sim name="ExtremumLab" version="1" preset="ExtremumLab/g10-extremum-04-with-roots-02-distance" />
 
 ## מרחק הוא פיתגורס
 
@@ -40,7 +40,7 @@ $$
 
 זו פרבולה. $g'(t)=2t-4$ מתאפסת ב־$t=2$, שלילית לפניו וחיובית אחריו. מינימום. $g(2)=4-8+6.25=2.25$, ולכן המרחק הוא $\sqrt{2.25}=1.5$.
 
-<ExtremumLab client:visible initial="nearestSquare" controls={['x', 'rule']} />
+<Sim name="ExtremumLab" version="1" preset="ExtremumLab/g10-extremum-04-with-roots-02-distance-2" />
 
 זה אותו ציור, והפעם נמדד $d^2$. המספרים אחרים וגם צורת הגרף אחרת, אבל הנקודה הנמוכה ביותר נמצאת באותו $t$.
 

@@ -11,11 +11,11 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import ExtremumLab from '~/components/sims/g10-extremum/ExtremumLab';
+import Sim from '~/components/Sim.astro';
 
 קניתם $40$ מטר גדר לגינה מלבנית. אם הגינה היא $5$ על $15$, כל הגדר בשימוש והשטח $75$ מ״ר. אם היא $8$ על $12$, שוב כל הגדר בשימוש, והשטח $96$ מ״ר. לא הוספתם גדר, וקיבלתם עוד $21$ מ״ר, חדר שלם. כמה עוד אפשר להרוויח רק מבחירת הצורה?
 
-<ExtremumLab client:visible initial="fence" controls={['x', 'rule']} challenge="שימו לב מה קורה לצלע השנייה כשמגדילים את $x$ במטר אחד." answer="היא קטנה במטר אחד. סכום שתי הצלעות הוא תמיד $20$, חצי מהגדר." />
+<Sim name="ExtremumLab" version="1" preset="ExtremumLab/g10-extremum-02-geometry-01-rectangle" />
 
 ## איך מוצאים את הצלע השנייה
 
@@ -33,7 +33,7 @@ $$
 
 עכשיו הגינה צמודה לקיר, ובצד הזה לא צריך גדר. עדיין $40$ מטר. האם שוב ריבוע?
 
-<ExtremumLab client:visible initial="wall" controls={['x']} challenge="מצאו את השטח הגדול ביותר. כמה גדר הולכת לכל כיוון?" answer="$x=10$, והצלע המקבילה לקיר היא $20$. השטח $200$. $20$ מטר לשתי הצלעות הקצרות, ו־$20$ מטר לארוכה." />
+<Sim name="ExtremumLab" version="1" preset="ExtremumLab/g10-extremum-02-geometry-01-rectangle-2" />
 
 סופרים את הגדר לפי הציור: שתי צלעות $x$ שיוצאות מהקיר, וצלע אחת $y$ מולו. לכן $2x+y=40$, ו־$y=40-2x$. השטח:
 

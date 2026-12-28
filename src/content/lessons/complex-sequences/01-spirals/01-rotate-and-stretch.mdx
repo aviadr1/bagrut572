@@ -9,7 +9,7 @@ goals:
   - 'לזהות אם הסדרה נסגרת פנימה, נפתחת החוצה או נשארת על מעגל'
 ---
 import Terms from '../_Terms.astro';
-import GeometricSpiral from '../../../../components/sims/GeometricSpiral';
+import Sim from '~/components/Sim.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
@@ -49,7 +49,7 @@ $$
 
 שנו בסימולציה רק את $|q|$. לפני שמזיזים, נחשו: מה יקרה לספירלה כשהמודול יורד מתחת ל־$1$, ומה כשהוא $1$ בדיוק?
 
-<GeometricSpiral show="spiral" client:visible />
+<Sim name="GeometricSpiral" version="1" preset="GeometricSpiral/complex-sequences-01-spirals-01-rotate-and-stretch" />
 
 הסתכלו על המרחק בין נקודות סמוכות. מתחת ל־$1$ כל צעד מקרב לראשית והספירלה נסגרת. מעל $1$ היא נפתחת. וב־$1$ בדיוק המרחק לא משתנה, ולכן כל הנקודות על מעגל אחד. מקרה הקצה הוא $q=1$: אין סיבוב ואין מתיחה, וכל האיברים הם אותה נקודה.
 

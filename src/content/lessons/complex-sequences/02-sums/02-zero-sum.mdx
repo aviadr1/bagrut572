@@ -8,7 +8,7 @@ goals:
   - 'למצוא את כל המנות שמאפסות סכום, ולפסול את $q=1$'
   - 'לקצר סכום ארוך בעזרת מחזוריות'
 ---
-import ComplexSumPath from '../../../../components/sims/ComplexSumPath';
+import Sim from '~/components/Sim.astro';
 import Theorem from '../../../../components/lesson/Theorem.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Example from '../../../../components/lesson/Example.astro';
@@ -28,8 +28,7 @@ $$
 
 עכשיו $q=\text{cis}\,72^\circ$. האורכים שוב שווים, ובכל צעד פונים ב־$72^\circ$. אחרי חמישה צעדים פנינו $360^\circ$ והלכנו על היקף של מחומש. שוב חזרנו. בסימולציה המסלול עצר צעד אחד לפני הסוף. נחשו לאן יגיע הצעד הבא.
 
-<ComplexSumPath client:visible showCentre={false} initialQ={{ r: 1, deg: 72 }} initialN={4} controls={['n', 'arg']} lines={[1, 2, 4]}
-  challenge="הגדילו את $n$ באחד. מה קורה למסלול? ומה קורה לו בעוד חמישה צעדים?" answer="המסלול נסגר: $S_5=0$, כי $q^5=1$. אחרי עוד חמישה צעדים הוא נסגר שוב, $S_{10}=0$." />
+<Sim name="ComplexSumPath" version="1" preset="ComplexSumPath/complex-sequences-02-sums-02-zero-sum" />
 
 ## מתי בדיוק זה קורה
 

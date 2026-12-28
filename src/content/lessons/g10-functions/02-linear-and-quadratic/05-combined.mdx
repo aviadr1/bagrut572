@@ -12,13 +12,13 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import FnPlot from '~/components/plots/FnPlot.astro';
-import GraphReader from '~/components/sims/g10-functions/GraphReader';
+import Sim from '~/components/Sim.astro';
 
 נניח שבשדה עוברת תעלה שמביאה מים לצמחים, ורוצים לדעת מה רוחב המים בה בכל גובה. נצייר את התעלה כאילו חתכנו אותה לרוחב והסתכלנו עליה מהצד. הדפנות והקרקעית יוצרות פרבולה, למשל $f(x)=x^2-4x-5$. פני המים הם ישר אופקי, $y=k$, ו־$k$ הוא הגובה שלהם. הישר פוגש את הפרבולה בשתי נקודות: שתי הגדות.
 
 עכשיו התעלה מתרוקנת לאט, והישר יורד. מה קורה לשתי הגדות? הורידו את הישר והסתכלו. (בסימולציה הפרבולה אחרת, אבל אותו דבר קורה בה.)
 
-<GraphReader client:visible initial="parabola" show="level" initialK={4} controls={['k']} />
+<Sim name="GraphReader" version="1" preset="GraphReader/g10-functions-02-linear-and-quadratic-05-combined" />
 
 ככל שהמים יורדים, הגדות מתקרבות זו לזו. כשהמים מגיעים לתחתית נשארת נקודה אחת, הקודקוד. מתחת לזה כבר אין מים, והישר לא פוגש את הפרבולה. לכן כדי לדעת כמה נקודות משותפות יש, משווים את $k$ **לגובה של הקודקוד**. בתעלה שלנו הקודקוד ב־$x=2$, בגובה $4-8-5=-9$. לכן:
 

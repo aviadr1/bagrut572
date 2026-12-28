@@ -7,7 +7,7 @@ technique: 'קשרים בין סכומים חלקיים'
 goals:
   - 'לפתור שאלה שמשלבת סכום סופי, סכום אינסופי ומכפלה'
 ---
-import ComplexSumPath from '../../../../components/sims/ComplexSumPath';
+import Sim from '~/components/Sim.astro';
 import Theorem from '../../../../components/lesson/Theorem.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Example from '../../../../components/lesson/Example.astro';
@@ -37,7 +37,7 @@ $$
 
 בסימולציה הזיזו את $n$ מ־$4$ ל־$8$. ארבעת הצעדים האחרונים הם העתק מוקטן ומסובב של ארבעת הראשונים.
 
-<ComplexSumPath client:visible initialQ={{ r: 0.7, deg: 45 }} initialN={8} />
+<Sim name="ComplexSumPath" version="1" preset="ComplexSumPath/complex-sequences-02-sums-06-combined" />
 
 <Steps>
 1. מתרגמים את הנתון לקשר בין קבוצות או לנוסחת סכום.

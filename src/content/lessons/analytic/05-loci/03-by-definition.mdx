@@ -8,7 +8,7 @@ goals:
   - להסביר למה מרכזי מעגלים משיקים נמצאים על חתך חרוט
   - למצוא מקום גאומטרי של מרכזי מעגלים משיקים
 ---
-import LocusBuilder from '../../../../components/sims/LocusBuilder';
+import Sim from '~/components/Sim.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
@@ -31,7 +31,7 @@ $$
 
 בסימולציה המעגל הגדול ברדיוס $4$, מרכזו $F_1$, והנקודה הקבועה היא $F_2$. $P$ היא מרכז המעגל שעובר ב־$F_2$ ונוגע בגדול ב־$M$. גררו את $M$ מסביב, ועקבו אחרי $PF_1+PF_2$. אחר כך הוציאו את $F_2$ אל מחוץ למעגל.
 
-<LocusBuilder client:visible initial="fold" />
+<Sim name="LocusBuilder" version="1" preset="LocusBuilder/analytic-05-loci-03-by-definition" />
 
 כש־$F_2$ בחוץ, הסכום הופך להפרש, והעקומה נפתחת להיפרבולה. בענף הקרוב ל־$F_2$ שני המעגלים נוגעים מבחוץ, ולכן $PF_1=R+4$. בענף השני המעגל של $P$ מקיף את המעגל הנתון, ולכן $PF_1=R-4$. בשני המקרים ההפרש בין $PF_1$ ל־$PF_2=R$ הוא $4$.
 

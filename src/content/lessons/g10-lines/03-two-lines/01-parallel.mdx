@@ -12,7 +12,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import TwoLines from '~/components/sims/g10-lines/TwoLines';
+import Sim from '~/components/Sim.astro';
 
 בקניון יש שתי מדרגות נעות, אחת מעל השנייה, ושתיהן תלולות באותה מידה. אתם על התחתונה, וחברה שלכם על העליונה, בדיוק מעליכם. בתחילת הדרך היא גבוהה מכם ב־$3$ מטרים. בכמה היא תהיה גבוהה מכם למעלה, אם שניכם מתקדמים יחד?
 
@@ -34,7 +34,7 @@ import TwoLines from '~/components/sims/g10-lines/TwoLines';
 
 נסו בעצמכם את שלושת המצבים:
 
-<TwoLines client:visible show="parallel" />
+<Sim name="TwoLines" version="1" preset="TwoLines/g10-lines-03-two-lines-01-parallel" />
 
 ## כותבים ישר מקביל דרך נקודה
 

@@ -12,7 +12,7 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import FnPlot from '~/components/plots/FnPlot.astro';
-import PowerLab from '~/components/sims/g10-functions/PowerLab';
+import Sim from '~/components/Sim.astro';
 
 נניח שיש לכם ציור ברוחב $16$ ס״מ, ומכונת צילום שיכולה להגדיל או להקטין. רוצים להפוך אותו לפוסטר גדול או למדבקה קטנה, ולכן מצלמים כמה פעמים: קודם את הציור, אחר כך את הצילום, ואז את הצילום של הצילום. אם המכונה מכפילה את הרוחב ב־$x$ בכל פעם, אחרי שני צילומים הוא מוכפל ב־$x^2$, ואחרי ארבעה ב־$x^4$.
 
@@ -31,7 +31,7 @@ $x^4$ הוא $x^2$ שכפלו אותו עוד פעמיים ב־$x$. כשכופל
 
 גררו את $x$ והשוו את הגבהים. עצרו ב־$0.5$, ב־$1$ וב־$1.5$, ובדקו גם בצד השלילי.
 
-<PowerLab client:visible kind="even" initialN={2} initialM={4} initialX={1.25} controls={['x', 'm']} />
+<Sim name="PowerLab" version="1" preset="PowerLab/g10-functions-03-powers-and-parity-01-even-powers" />
 
 ב־$x=1$ שני הגרפים נפגשים, כי $1$ בכל חזקה הוא $1$. בין $0$ ל־$1$ הגרף של $x^4$ נמצא מתחת לגרף של $x^2$, ומימין ל־$1$ הוא נמצא מעליו.
 

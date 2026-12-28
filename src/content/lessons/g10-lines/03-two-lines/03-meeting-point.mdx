@@ -12,7 +12,7 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import TwoLines from '~/components/sims/g10-lines/TwoLines';
+import Sim from '~/components/Sim.astro';
 
 ביחידה הזאת נלמד למצוא את הנקודה שבה שני ישרים נחתכים. נתחיל בדוגמה: לדנה יש $50$ ₪, והיא חוסכת עוד $10$ ₪ בכל שבוע. ליואב יש $20$ ₪, והוא חוסך עוד $15$ ₪ בכל שבוע. אחרי כמה שבועות יהיה לשניהם אותו סכום?
 
@@ -56,7 +56,7 @@ $5y=-10$, ולכן $y=-2$ ו־$x=6$. הנקודה היא $(6,-2)$. בודקים 
 
 אם $x$ מצטמצם ונשארת טענה נכונה, כמו $3=3$, כל $x$ מתאים. אז שתי המשוואות מתארות **אותו ישר**.
 
-<TwoLines client:visible show="meeting" />
+<Sim name="TwoLines" version="1" preset="TwoLines/g10-lines-03-two-lines-03-meeting-point" />
 
 <Example title="שלושה ישרים דרך נקודה אחת">
 האם $y=3x-5$, $y=-x+3$ ו־$2x+5y-9=0$ עוברים בנקודה אחת?

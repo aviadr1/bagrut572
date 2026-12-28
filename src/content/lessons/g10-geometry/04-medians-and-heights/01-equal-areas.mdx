@@ -6,7 +6,7 @@ level: 1
 technique: השוואת שטחים של משולשים בעלי גובה משותף
 goals: [להסביר מדוע תיכון חוצה את שטח המשולש, לחשב שטחים של חלקי משולש לפי יחס הבסיסים]
 ---
-import TriangleLab from '~/components/sims/g10-geometry/TriangleLab';
+import Sim from '~/components/Sim.astro';
 import Geo from '~/components/figures/g10-geometry/Geo.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -15,7 +15,7 @@ import Mistake from '~/components/lesson/Mistake.astro';
 
 נניח ששתי משפחות קיבלו יחד חלקת אדמה בצורת משולש, ורוצות לחלק אותה לשני שטחים שווים. הן בונות גדר ישרה אחת, מאחת הפינות אל הצלע שממול. היכן הגדר צריכה לפגוש את הצלע? ננסה את אמצע הצלע, כלומר תיכון. גררו את המשולש, ובדקו אם יש מצב שבו אחד החלקים גדול יותר.
 
-<TriangleLab client:visible show="area" />
+<Sim name="TriangleLab" version="1" preset="TriangleLab/g10-geometry-04-medians-and-heights-01-equal-areas" />
 
 אין מצב כזה. שני השטחים נשארים שווים, גם כשלפי הציור נראה שאחד מהם גדול יותר. עכשיו נראה למה.
 

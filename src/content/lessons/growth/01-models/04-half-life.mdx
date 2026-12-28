@@ -8,7 +8,7 @@ goals:
   - לחשב זמן מחצית חיים או הכפלה מתוך q, ולהפך
   - לפתור לפי מספר החציות בלי למצוא את q
 ---
-import GrowthDecay from '~/components/sims/GrowthDecay';
+import Sim from '~/components/Sim.astro';
 import TermRow from '~/components/figures/TermRow';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Steps from '~/components/lesson/Steps.astro';
@@ -31,7 +31,7 @@ import Mistake from '~/components/lesson/Mistake.astro';
 
 בדקו זאת בסימולציה. ראו מהו $T$ כשהנקודה בתחילת הגרף, ונחשו מה יקרה לו כשתזיזו אותה ימינה, למקום שבו הגרף כמעט שטוח. אחר כך הזיזו את $M_0$.
 
-<GrowthDecay client:visible show="halflife" initialM={80} initialRate={-15} />
+<Sim name="GrowthDecay" version="1" preset="GrowthDecay/growth-01-models-04-half-life" />
 
 המדרגות נעשות נמוכות יותר, אבל הרוחב שלהן לא משתנה. רק האחוז משנה אותו.
 

@@ -10,7 +10,7 @@ import Example from '~/components/lesson/Example.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
-import TransformLab from '~/components/sims/TransformLab';
+import Sim from '~/components/Sim.astro';
 
 ל־$f$ יש מקסימום ב־$(2,5)$. ל־$g(x)=f(x-3)$ יש מקסימום ב־$x=5$ או ב־$x=-1$?
 
@@ -18,10 +18,7 @@ import TransformLab from '~/components/sims/TransformLab';
 
 עכשיו פונקציה שאתם מכירים, $x\,e^{-x}$. המקסימום שלה הוא $\left(1,\frac1e\right)$, והוא מסומן בנקודה. עקבו אחריו ואחרי האסימפטוטה:
 
-<TransformLab client:visible initial="xe" showGoal={false} controls={['h', 'k', 'a']} lines={[1, 3]} tasks={[]}
-  ask="איזו הזזה כותבת בנוסחה $x-3$ במקום $x$: ימינה או שמאלה? נחשו, ואז הזיזו."
-  challenge={String.raw`בלי להזיז: היכן המקסימום של $2f(x-2)+1$, ומהי האסימפטוטה? אחר כך בדקו.`}
-  answer={String.raw`המקום: $x-2=1$, ולכן $x=3$. הגובה: $\frac2e+1\approx1.74$. האסימפטוטה: $y=1$.`} />
+<Sim name="TransformLab" version="1" preset="TransformLab/exp-log-03-investigation-05-transformations" />
 
 ## מבפנים ומבחוץ
 

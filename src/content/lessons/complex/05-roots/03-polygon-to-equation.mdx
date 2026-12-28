@@ -8,7 +8,7 @@ goals:
   - "לכתוב את המשוואה שפתרונותיה הם קודקודי מצולע נתון"
   - "למצוא את המצולע הקטן ביותר שמכיל פתרונות של שתי משוואות"
 ---
-import RootsOfUnity from '../../../../components/sims/RootsOfUnity';
+import Sim from '~/components/Sim.astro';
 import Example from '../../../../components/lesson/Example.astro';
 import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
@@ -31,7 +31,7 @@ $$
 
 בסימולציה בחרו $n$ וסובבו את $w$. שימו לב שכש־$w$ מסתובב סיבוב שלם, המצולע מסתובב רק $\frac{360^\circ}n$.
 
-<RootsOfUnity client:visible initialView="seq" initialW={{ r: 1, deg: 0 }} initialN={5} controls={['n', 'arg']} lines={[1, 4]} tasks={[3]} />
+<Sim name="RootsOfUnity" version="1" preset="RootsOfUnity/complex-05-roots-03-polygon-to-equation" />
 
 ## מתי משתמשים
 

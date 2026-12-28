@@ -13,7 +13,7 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import Solid from '~/components/figures/Solid.astro';
-import SolidAngles from '~/components/sims/SolidAngles';
+import Sim from '~/components/Sim.astro';
 
 מקשטים חדר למסיבה. שרשרת נורות נמתחת מפינה אחת שברצפה אל הפינה הנגדית שבתקרה, באלכסון דרך כל החדר. באיזו זווית היא עולה מהרצפה?
 
@@ -55,8 +55,7 @@ $$
 
 בפירמידה שלמטה הישר הוא המקצוע $SA$. לפני שמזיזים את הגובה, נסו להצביע על הצל שלו. אחר כך הגדילו את $h$ וראו מה משתנה במשולש ומה נשאר.
 
-<SolidAngles client:visible initial="pyramid" initialAngle="edge" initialA={8} initialB={8} initialH={4} controls={['a', 'b', 'h', 'triangle']} tasks={[]} ask="איפה הצל של $SA$, ומה קורה לו כשהגובה משתנה?"
-  challenge="$a=b=8$. האם גובה כפול נותן זווית כפולה?" answer="לא. מ־$h=4$ ל־$h=8$ הזווית גדלה מ־$35.3^\circ$ ל־$54.7^\circ$. הטנגנס הוא שמוכפל, כי הצל לא השתנה." />
+<Sim name="SolidAngles" version="1" preset="SolidAngles/space-01-angles-in-solids-01-line-and-base" />
 
 <Steps title="הסדר שבו עובדים">
 

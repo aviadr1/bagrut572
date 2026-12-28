@@ -11,7 +11,7 @@ import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 import FnPlot from '~/components/plots/FnPlot.astro';
-import LevelLine from '~/components/sims/g10-derivative/LevelLine';
+import Sim from '~/components/Sim.astro';
 
 דמיינו שהגרף הוא קו הקרקע של נוף הררי, ומציפים אותו במים עד גובה $k$. פני המים הם ישר אופקי, $y=k$. בכמה מקומות הם פוגשים את הקרקע?
 
@@ -31,7 +31,7 @@ import LevelLine from '~/components/sims/g10-derivative/LevelLine';
 
 העלו את הישר לאט, וחפשו באילו גבהים מספר המפגשים משתנה.
 
-<LevelLine client:visible initial="quartic" initialK={-1.5} controls={['k']} tasks={[1, 2]} />
+<Sim name="LevelLine" version="1" preset="LevelLine/g10-derivative-04-investigation-05-number-of-solutions" />
 
 המספר משתנה רק כשהישר עובר ב**גובה של נקודת קיצון**. על מדרון, כשהמים עולים קצת, המקום שבו הם פוגשים את הקרקע רק זז מעט. ליד פסגה זה אחרת: המים מקיפים אותה משני הצדדים, ושתי נקודות המפגש מתקרבות. כשהמים בגובה הפסגה בדיוק יש מפגש אחד, וכשהם מעליה אין שם מפגש.
 

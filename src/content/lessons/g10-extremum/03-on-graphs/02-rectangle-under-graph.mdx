@@ -11,11 +11,11 @@ import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
-import ExtremumLab from '~/components/sims/g10-extremum/ExtremumLab';
+import Sim from '~/components/Sim.astro';
 
 בפתיחת השיעור חיפשנו מקרר גדול ככל האפשר שיעבור בפתח מקומר, ואמרנו שזה המקרר של $6$ על $18$. עכשיו נראה למה. הקשת היא הפרבולה $f(x)=27-x^2$, הרצפה היא ציר $x$, ושתי הפינות העליונות של המקרר נוגעות בקשת. גררו את הפינה, וראו מה קורה למלבן צר ולמלבן רחב.
 
-<ExtremumLab client:visible initial="arch" controls={['x', 'rule']} challenge="ב־$t=1$ וב־$t=5$, מה הרוחב ומה הגובה?" answer="ב־$t=1$: רוחב $2$, גובה $26$, שטח $52$. ב־$t=5$: רוחב $10$, גובה $2$, שטח $20$. שניהם רחוקים מהטוב ביותר." />
+<Sim name="ExtremumLab" version="1" preset="ExtremumLab/g10-extremum-03-on-graphs-02-rectangle-under-graph" />
 
 ## פינה אחת מספיקה
 

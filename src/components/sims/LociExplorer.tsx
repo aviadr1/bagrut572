@@ -3,7 +3,21 @@ import { C, Contour, Dot, Handle, Label, Plot, Seg } from '../../lib/plot/Plot';
 import { Btn, Controls, Quiz, Readout, Row, Sim, Slider } from '../../lib/plot/ui';
 import type { Embed } from '../../lib/plot/embed';
 import { add, clamp, contour, cTex, dist, fmt, lerp, p, scale, snap, sub, toP, type P } from '../../lib/plot/math';
-import { describe, implicit, LOCI, sides, type LocusId } from '../../lib/plot/loci';
+import { describe, implicit, LOCI, sides, type LocusId, type Shape } from '../../lib/plot/loci';
+import wording from '../../data/sim-copy/LociExplorer.json' with { type: 'json' };
+import { fillSim } from '../../data/sim-copy/fill';
+
+const labels: Record<Shape, string> = {
+  'ישר': wording.answers.line,
+  'מעגל': wording.answers.circle,
+  'אליפסה': wording.answers.ellipse,
+  'היפרבולה': wording.answers.hyperbola,
+  'פרבולה': wording.answers.parabola,
+  'נקודה': wording.answers.point,
+  'קטע': wording.answers.segment,
+  'קרן': wording.answers.ray,
+  'קבוצה ריקה': wording.answers.empty,
+};
 
 const R = 5.4; const BOX = { x0: -R, x1: R, y0: -R, y1: R };
 /** Exact pieces for the cases where a contour does not work. */
@@ -39,11 +53,11 @@ export default function LociExplorer({ initial = 'bisector' as LocusId, initialA
   const lhs: Record<LocusId, [string, string]> = { circle: ['|z-a|', 'r'], bisector: ['|z-a|', '|z-b|'], apollonius: ['|z-a|', `${fmt(k)}|z-b|`], ellipse: ['|z-z_1|+|z-z_2|', '2a'], hyperbola: ['\\big||z-z_1|-|z-z_2|\\big|', '2a'], parabola: ['|z-a|', '|\\text{Re}\\,z-k|'], re: ['\\text{Re}\\,z', 'k'], im: ['\\text{Im}\\,z', 'k\\,\\text{Re}\\,z'], zzbar: ['z\\overline z', 'k'], resq: ['\\text{Re}(z^2)', 'k'], imagratio: ['\\text{Re}\\left((z-a)\\overline{(z-b)}\\right)', '0'], ray: ['\\arg(z-a)', '\\theta'] };
   // With two foci, a and b are the half axes, so the foci are z_1 and z_2.
   const foci = id === 'ellipse' || id === 'hyperbola'; const good = on && !excluded; const dg = id === 'ray' ? '^\\circ' : '';
-  const opts = info.shape === 'קרן' || info.shape === 'קטע' || info.shape === 'קבוצה ריקה' || info.shape === 'נקודה' ? ['ישר', 'מעגל', info.shape] : ['ישר', 'מעגל', 'אליפסה', 'היפרבולה', 'פרבולה'];
+  const opts = info.shape === 'קרן' || info.shape === 'קטע' || info.shape === 'קבוצה ריקה' || info.shape === 'נקודה' ? [wording.answers.line, wording.answers.circle, labels[info.shape]] : [wording.answers.line, wording.answers.circle, wording.answers.ellipse, wording.answers.hyperbola, wording.answers.parabola];
   return (
-    <Sim embed={embed} name="LociExplorer" title="מקומות גאומטריים במישור גאוס" ask="אילו נקודות $z$ מקיימות את התנאי? גררו את $z$: בכל מקום שמתאים נשאר סימן."
+    <Sim embed={embed} name="LociExplorer" title={wording.opening.title} ask={wording.opening.ask}
       stage={<>
-        <Plot x={[-R, R]} label="מקום גאומטרי במישור גאוס" xName="Re" yName="Im">
+        <Plot x={[-R, R]} label={wording.diagram.plot} xName="Re" yName="Im">
           {show && <Contour segs={segs} stroke={C.c} width={3.5} />}
           {trail.map((t, i) => <Dot key={i} at={t} r={3.5} fill={C.c} />)}
           {id === 'parabola' && <Seg a={p(k, -R)} b={p(k, R)} stroke={C.b} width={2} dash="6 5" />}
@@ -65,14 +79,14 @@ export default function LociExplorer({ initial = 'bisector' as LocusId, initialA
         `$z\\approx${cTex(z)}$`,
         `$${lhs[id][0]}\\approx ${fmt(l)}${dg}$`,
         `$${lhs[id][1]}${lhs[id][1] === '0' ? '' : `\\approx ${fmt(r)}${dg}`}$`,
-        excluded ? 'הנקודה עצמה לא שייכת: המנה לא מוגדרת או שווה $0$.' : good ? '**שני הצדדים שווים: $z$ מקיים את התנאי.**' : `עדיין לא: הביטוי הראשון ${l > r ? 'גדול' : 'קטן'} מהשני.`,
-        show && `**${info.shape}**: ${info.note}`, show && `$${info.tex}$`,
+        excluded ? wording.readouts.line : good ? wording.readouts.line2 : fillSim(wording.readouts.line3, l > r ? wording.readouts.line4 : wording.readouts.line5),
+        show && `**${labels[info.shape]}**: ${info.note}`, show && `$${info.tex}$`,
       ]} />
       <Controls>
         {L.k && <Slider k="k" label={`$${L.k.name}$`} value={k} min={L.k.min} max={L.k.max} step={L.k.step} onChange={setK} show={fmt(k) + dg} />}
-        <Row k="show"><Btn primary onClick={() => setShow(!show)}>{show ? 'הסתירו את הצורה' : 'הראו את כל הנקודות'}</Btn><Btn onClick={clear}>נקו סימנים</Btn></Row>
+        <Row k="show"><Btn primary onClick={() => setShow(!show)}>{show ? wording.controls.button : wording.controls.button2}</Btn><Btn onClick={clear}>{wording.controls.button3}</Btn></Row>
       </Controls>
-      <Quiz key={`${id}${info.shape}`} ask={`סמנו כמה נקודות שמקיימות את ${L.chip}. איזו צורה מתקבלת?`} options={opts} answer={info.shape} why={info.note} onAnswer={() => setShow(true)} />
+      <Quiz key={`${id}${info.shape}`} ask={fillSim(wording.quiz.ask, L.chip)} options={opts} answer={labels[info.shape]} why={info.note} onAnswer={() => setShow(true)} />
     </Sim>
   );
 }
