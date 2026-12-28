@@ -6,13 +6,50 @@ level: 3
 technique: שילוב מקבילים עם תכונות המשולש ובניית קו עזר מקביל
 goals: [לשלב זוויות בין מקבילים עם סכום זוויות במשולש וזווית חיצונית, לבנות קו עזר מקביל לפתרון בעיות עם קו שבור]
 ---
+import Drawing from '~/components/ideas/Drawing.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Example from '~/components/lesson/Example.astro';
 import Reveal from '~/components/lesson/Reveal.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 
-האם תהיתם פעם למה סכום הזוויות בכל משולש בעולם הוא תמיד בדיוק $180^\circ$? התשובה מסתתרת בישרים מקבילים! אם נעביר דרך הקודקוד העליון $A$ של $\triangle ABC$ ישר מקביל לבסיס $BC$, שתי זוויות הבסיס $\sphericalangle B$ ו־$\sphericalangle C$ ״קופצות למעלה״ כזוויות מתחלפות ומתיישבות משני צדי $\sphericalangle A$ על קו ישר אחד. שלושתן יחד יוצרות זווית שטוחה — בדיוק $180^\circ$.
+export const arc = (cx, cy, r, a1, a2, color) => ({ x: (t) => cx + r * Math.cos(t), y: (t) => cy + r * Math.sin(t), t: [a1, a2], color });
+
+למה סכום הזוויות בכל משולש בעולם הוא תמיד בדיוק $180^\circ$? התשובה מסתתרת בישרים מקבילים. אם נעביר דרך הקודקוד העליון $A$ של $\triangle ABC$ ישר מקביל לבסיס $BC$, שתי זוויות הבסיס $\sphericalangle B$ ו־$\sphericalangle C$ ״קופצות למעלה״ כזוויות מתחלפות ומתיישבות משני צדי $\sphericalangle A$ על קו ישר אחד. שלושתן יחד יוצרות זווית שטוחה — בדיוק $180^\circ$.
+
+<Drawing
+  x={[-0.3, 7.3]}
+  y={[-0.8, 4.1]}
+  width={400}
+  alt="משולש ABC וישר מקווקו העובר דרך הקודקוד A במקביל לבסיס BC. זוויות הבסיס β ו־γ מועתקות כזוויות מתחלפות משני צדי α ליד הקודקוד A ויוצרות יחד 180 מעלות."
+  caption="הסתכלו סביב הקודקוד A: הישר המקביל לבסיס מעתיק את β משמאל ואת γ מימין כזוויות מתחלפות, ושלוש הזוויות יחד משלימות קו ישר של 180°."
+  segments={[
+    { from: [0.6, 0], to: [6.4, 0], color: 1 },
+    { from: [0.6, 0], to: [2.7, 3.0], color: 1 },
+    { from: [6.4, 0], to: [2.7, 3.0], color: 1 },
+    { from: [0.2, 3.0], to: [6.8, 3.0], color: 3, dash: true },
+  ]}
+  curves={[
+    arc(0.6, 0, 0.72, 0, 0.96, 2),
+    arc(2.7, 3.0, 0.72, Math.PI, Math.PI + 0.96, 2),
+    arc(6.4, 0, 0.78, Math.PI - 0.681, Math.PI, 4),
+    arc(2.7, 3.0, 0.78, -0.681, 0, 4),
+    arc(2.7, 3.0, 0.56, -Math.PI + 0.96, -0.681, 1),
+  ]}
+  dots={[
+    { at: [2.7, 3.0], color: 1, label: 'A', dy: -13 },
+    { at: [0.6, 0], color: 1, label: 'B', dx: -14, dy: 14 },
+    { at: [6.4, 0], color: 1, label: 'C', dx: 14, dy: 14 },
+  ]}
+  texts={[
+    { at: [1.55, 0.35], text: 'β', color: 2 },
+    { at: [1.75, 2.62], text: 'β', color: 2 },
+    { at: [5.32, 0.32], text: 'γ', color: 4 },
+    { at: [3.72, 2.66], text: 'γ', color: 4 },
+    { at: [2.72, 2.15], text: 'α', color: 1 },
+    { at: [5.7, 3.35], text: 'מקביל ל־BC', color: 3 },
+  ]}
+/>
 
 הרעיון הזה — להעביר קו מקביל או לחבר משולש לישרים מקבילים — הוא אחד הכלים הכי שימושיים בגאומטריה של כיתה ט׳. כשיש בשרטוט גם ישרים מקבילים וגם משולשים, המקבילים מעבירים זוויות ממקום למקום, והמשולש משלים את הזוויות החסרות בעזרת שני משפטים שכבר הכרתם: סכום זוויות במשולש ($180^\circ$), ו**זווית חיצונית** למשולש (ששווה לסכום שתי הזוויות הפנימיות שאינן צמודות לה).
 
@@ -68,5 +105,5 @@ import Mistake from '~/components/lesson/Mistake.astro';
 </Example>
 
 <Mistake title="להחיל זוויות מתחלפות על זוג הצלעות הלא־נכון">
-כשיש בשרטוט ארבע צלעות (כמו במרובע $ABCD$ עם אלכסון $AC$), קל מאוד להתבלבל: אם נתון רק $AB \parallel CD$, אז הזוויות המתחלפות השוות הן $\sphericalangle BAC$ ו־$\sphericalangle ACD$ — אלו שנשענות על $AB$ ועל $CD$. אסור להסיק ממקבילות זו ש־$\sphericalangle DAC = \sphericalangle ACB$, כי הן שייכות לזוג הצלעות האחר ($AD$ ו־$BC$), שעליו לא נתונה מקבילות!
+כשיש בשרטוט ארבע צלעות (כמו במרובע $ABCD$ עם אלכסון $AC$), קל מאוד להתבלבל: אם נתון רק $AB \parallel CD$, אז הזוויות המתחלפות השוות הן $\sphericalangle BAC$ ו־$\sphericalangle ACD$ — אלו שנשענות על $AB$ ועל $CD$. אסור להסיק ממקבילות זו ש־$\sphericalangle DAC = \sphericalangle ACB$, כי הן שייכות לזוג הצלעות האחר ($AD$ ו־$BC$), שעליו לא נתונה מקבילות.
 </Mistake>

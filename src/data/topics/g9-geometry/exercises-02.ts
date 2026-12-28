@@ -1,7 +1,12 @@
-import type { Exercise, Part } from '../../types';
+import type { Exercise, Part, PlotFigure, Pt, Tone } from '../../types';
+import { text } from '../g10-algebra/draw.ts';
 
 const r = String.raw;
 const L = 'g9-geometry/02-isosceles';
+const geo = (alt: string, x: Pt, y: Pt, body: Omit<PlotFigure, 'kind' | 'alt' | 'x' | 'y' | 'square' | 'axes' | 'numbers'>): PlotFigure => ({
+  kind: 'plot', alt, x, y, square: true, axes: false, numbers: false, ...body,
+});
+const lbl = (at: Pt, s: string, span: number, color: Tone = 5) => text(at, s, span, color);
 
 const num = (prompt: string, value: number, hints: string[], solution: string[], display = String(value)): Part => ({
   prompt, answer: { kind: 'number', value, tol: 0.01, display }, hints, solution,
@@ -21,6 +26,11 @@ const exercises: Exercise[] = [
   {
     id: 'g9-geometry-22', topic: 'g9-geometry', lesson: L, unit: `${L}/01-properties`,
     title: 'זוויות בסיס במשולש שווה שוקיים', level: 1,
+    figure: geo('משולש שווה שוקיים ABC שבו AB שווה AC וזווית הראש A היא 48 מעלות', [-1, 7], [-0.8, 5.8], {
+      polygons: [{ of: [[0.5, 0.5], [5.5, 0.5], [3, 5.0]], color: 1 }],
+      points: [{ at: [3, 5.0], label: 'A', pos: 'ne', color: 1 }, { at: [0.5, 0.5], label: 'B', pos: 'sw', color: 1 }, { at: [5.5, 0.5], label: 'C', pos: 'se', color: 1 }],
+      curves: [lbl([3, 3.9], '48°', 8, 2)],
+    }),
     parts: [
       deg(r`במשולש שווה שוקיים $\triangle ABC$ ($AB = AC$) זווית הראש היא $\sphericalangle A = 48^\circ$. חשבו את זווית הבסיס $\sphericalangle B$.`, 66,
         [r`שתי זוויות הבסיס שוות, וסכום שלוש הזוויות $180^\circ$.`],
@@ -33,6 +43,12 @@ const exercises: Exercise[] = [
   {
     id: 'g9-geometry-23', topic: 'g9-geometry', lesson: L, unit: `${L}/01-properties`,
     title: 'התלכדות חוצה זווית תיכון וגובה', level: 2,
+    figure: geo('משולש שווה שוקיים ABC עם חוצה זווית הראש AD אל הבסיס BC שאורכו 18', [-1, 8], [-1, 5.6], {
+      polygons: [{ of: [[0.5, 0.6], [6.5, 0.6], [3.5, 4.8]], color: 1 }],
+      segments: [{ from: [3.5, 4.8], to: [3.5, 0.6], color: 2, dash: true }],
+      points: [{ at: [3.5, 4.8], label: 'A', pos: 'ne', color: 1 }, { at: [0.5, 0.6], label: 'B', pos: 'sw', color: 1 }, { at: [6.5, 0.6], label: 'C', pos: 'se', color: 1 }, { at: [3.5, 0.6], label: 'D', pos: 'se', color: 2 }],
+      curves: [lbl([2.85, 3.55], '27°', 9, 2), lbl([3.5, -0.1], 'BC=18', 9, 5)],
+    }),
     parts: [
       num(r`במשולש שווה שוקיים $\triangle ABC$ ($AB = AC$), הקטע $AD$ הוא חוצה זווית הראש $\sphericalangle A$ ($D$ על $BC$). נתון $BC = 18$ ס״מ ו־$\sphericalangle BAD = 27^\circ$. מצאו את אורך $BD$.`, 9,
         ['חוצה זווית הראש מתלכד עם התיכון לבסיס.'],
@@ -57,6 +73,12 @@ const exercises: Exercise[] = [
   {
     id: 'g9-geometry-25', topic: 'g9-geometry', lesson: L, unit: `${L}/01-properties`,
     title: 'גובה לבסיס ומשפט פיתגורס בשווה שוקיים', level: 3,
+    figure: geo('משולש שווה שוקיים ABC עם שוקיים באורך 13, בסיס 10 וגובה AD', [-1, 8], [-1, 6.2], {
+      polygons: [{ of: [[1, 0.6], [6, 0.6], [3.5, 5.4]], color: 1 }],
+      segments: [{ from: [3.5, 5.4], to: [3.5, 0.6], color: 2, dash: true }],
+      points: [{ at: [3.5, 5.4], label: 'A', pos: 'ne', color: 1 }, { at: [1, 0.6], label: 'B', pos: 'sw', color: 1 }, { at: [6, 0.6], label: 'C', pos: 'se', color: 1 }, { at: [3.5, 0.6], label: 'D', pos: 'se', color: 2 }],
+      curves: [lbl([1.65, 3.2], '13', 9, 1), lbl([5.35, 3.2], '13', 9, 1), lbl([3.5, -0.1], '10', 9, 5)],
+    }),
     parts: [
       num(r`במשולש שווה שוקיים $\triangle ABC$ ($AB = AC = 13$ ס״מ) אורך הבסיס $BC = 10$ ס״מ. מורידים גובה $AD$ לבסיס $BC$. חשבו את אורך הגובה $AD$.`, 12,
         [r`$AD$ הוא גם תיכון לבסיס, ולכן $BD = 5$ ס״מ. הפעילו פיתגורס ב־$\triangle ABD$.`],
@@ -141,6 +163,12 @@ const exercises: Exercise[] = [
   {
     id: 'g9-geometry-32', topic: 'g9-geometry', lesson: L, unit: `${L}/02-prove-isosceles`,
     title: 'שני משולשים שווי שוקיים צמודים', level: 3,
+    figure: geo('משולש ABC ונקודה D על BC כך ש־AB שווה AD שווה DC, וזווית C היא 34 מעלות', [-0.8, 9.2], [-0.8, 4.8], {
+      polygons: [{ of: [[0.5, 0.5], [8.2, 0.5], [2.2, 4.0]], color: 1 }],
+      segments: [{ from: [2.2, 4.0], to: [3.9, 0.5], color: 2 }],
+      points: [{ at: [2.2, 4.0], label: 'A', pos: 'nw', color: 1 }, { at: [0.5, 0.5], label: 'B', pos: 'sw', color: 1 }, { at: [8.2, 0.5], label: 'C', pos: 'se', color: 1 }, { at: [3.9, 0.5], label: 'D', pos: 'se', color: 2 }],
+      curves: [lbl([6.8, 1.05], '34°', 10, 2)],
+    }),
     parts: [
       deg(r`במשולש $\triangle ABC$, הנקודה $D$ על הצלע $BC$ כך ש־$AB = AD = DC$. נתון $\sphericalangle C = 34^\circ$. חשבו את $\sphericalangle BAC$.`, 78,
         [r`התחילו מ־$\triangle ADC$ השווה שוקיים, עברו לזווית החיצונית $\sphericalangle ADB$, ואז ל־$\triangle ABD$.`],
@@ -185,6 +213,11 @@ const exercises: Exercise[] = [
   {
     id: 'g9-geometry-36', topic: 'g9-geometry', lesson: L, unit: `${L}/03-isosceles-combined`,
     title: 'חוצה זווית ומקביל שיוצרים שווה שוקיים', level: 3,
+    figure: geo('משולש ABC עם חוצה זווית BD וקטע DE מקביל ל־BC', [-0.8, 8.8], [-0.8, 5.6], {
+      polygons: [{ of: [[0.5, 0.5], [7.8, 0.5], [3.2, 4.8]], color: 1 }],
+      segments: [{ from: [0.5, 0.5], to: [5.5, 2.65], color: 3 }, { from: [1.85, 2.65], to: [5.5, 2.65], color: 2 }],
+      points: [{ at: [3.2, 4.8], label: 'A', pos: 'ne', color: 1 }, { at: [0.5, 0.5], label: 'B', pos: 'sw', color: 1 }, { at: [7.8, 0.5], label: 'C', pos: 'se', color: 1 }, { at: [5.5, 2.65], label: 'D', pos: 'ne', color: 2 }, { at: [1.85, 2.65], label: 'E', pos: 'nw', color: 2 }],
+    }),
     parts: [
       prove(r`ב־$\triangle ABC$, הקטע $BD$ חוצה את $\sphericalangle B$ ($D$ על $AC$). דרך $D$ מעבירים $DE \parallel BC$ ($E$ על $AB$). הוכיחו כי $EB = ED$.`,
         r`\sphericalangle EBD = \sphericalangle DBC = \sphericalangle EDB \Rightarrow EB = ED`,
@@ -257,6 +290,62 @@ const exercises: Exercise[] = [
       deg(r`במשולש שווה שוקיים $\triangle ABC$ ($AB = AC$) זווית הראש $\sphericalangle A = 50^\circ$. מעבירים $DE \parallel BC$ ($D$ על $AB$, $E$ על $AC$). מה גודלה של $\sphericalangle AED$?`, 65,
         [r`$\sphericalangle AED = \sphericalangle C$ (מתאימות).`],
         [r`$\sphericalangle C = \frac{180^\circ - 50^\circ}{2} = 65^\circ$, ולכן $\sphericalangle AED = 65^\circ$.`]),
+    ],
+  },
+  /* ===== Enriched Track A multi-step (73..74) ===== */
+  {
+    id: 'g9-geometry-73', topic: 'g9-geometry', lesson: L, unit: `${L}/03-isosceles-combined`,
+    title: 'משולש שווה שוקיים פנימי על ידי חפיפה', level: 4,
+    stem: r`במשולש שווה שוקיים $\triangle ABC$ ($AB = AC$), הנקודות $D$ ו־$E$ נמצאות על הבסיס $BC$ (בסדר $B, D, E, C$) כך ש־$BD = CE$.`,
+    figure: geo('משולש שווה שוקיים ABC עם נקודות D ו־E על הבסיס BC כך ש־BD שווה CE', [-0.8, 9.2], [-0.8, 4.6], {
+      polygons: [{ of: [[0.5, 0.5], [8.5, 0.5], [4.5, 3.9]], color: 1 }],
+      segments: [{ from: [4.5, 3.9], to: [2.6, 0.5], color: 2 }, { from: [4.5, 3.9], to: [6.4, 0.5], color: 2 }],
+      points: [
+        { at: [4.5, 3.9], label: 'A', pos: 'ne', color: 1 }, { at: [0.5, 0.5], label: 'B', pos: 'sw', color: 1 },
+        { at: [8.5, 0.5], label: 'C', pos: 'se', color: 1 }, { at: [2.6, 0.5], label: 'D', pos: 'se', color: 2 }, { at: [6.4, 0.5], label: 'E', pos: 'sw', color: 2 },
+      ],
+    }),
+    parts: [
+      prove(r`הוכיחו כי המשולש $\triangle ADE$ הוא משולש שווה שוקיים ($AD = AE$).`,
+        r`\triangle ABD \cong \triangle ACE \text{ (צ.ז.צ)} \Rightarrow AD = AE`,
+        [r`הוכיחו חפיפה בין $\triangle ABD$ ל־$\triangle ACE$ לפי משפט צ.ז.צ.`],
+        [r`טענה: $AB = AC$. נימוק: נתון כי $\triangle ABC$ שווה שוקיים.`,
+         r`טענה: $\sphericalangle B = \sphericalangle C$. נימוק: זוויות בסיס במשולש שווה שוקיים שוות.`,
+         r`טענה: $BD = CE$. נימוק: נתון.`,
+         r`טענה: $\triangle ABD \cong \triangle ACE$ (צ.ז.צ), ולכן $AD = AE$. נימוק: צלעות מתאימות במשולשים חופפים שוות, ולכן $\triangle ADE$ שווה שוקיים.`]),
+      deg(r`נתון גם כי $\sphericalangle BAC = 100^\circ$ ו־$\sphericalangle BAD = 25^\circ$. חשבו את $\sphericalangle ADE$.`, 65,
+        [r`חשבו תחילה את זווית הבסיס $\sphericalangle B$, ואז השתמשו בכך ש־$\sphericalangle ADE$ חיצונית ל־$\triangle ABD$.`],
+        [r`טענה: $\sphericalangle B = \frac{180^\circ - 100^\circ}{2} = 40^\circ$. נימוק: סכום זוויות במשולש וזוויות בסיס שוות.`,
+         r`טענה: $\sphericalangle ADE = \sphericalangle B + \sphericalangle BAD = 40^\circ + 25^\circ = 65^\circ$. נימוק: זווית חיצונית למשולש שווה לסכום שתי הפנימיות שאינן צמודות לה.`]),
+      deg(r`חשבו את גודלה של $\sphericalangle DAE$.`, 50,
+        [r`ב־$\triangle ADE$ השווה שוקיים שתי זוויות הבסיס שוות ל־$65^\circ$.`],
+        [r`טענה: $\sphericalangle AED = \sphericalangle ADE = 65^\circ$. נימוק: זוויות בסיס במשולש שווה שוקיים $\triangle ADE$.`,
+         r`טענה: $\sphericalangle DAE = 180^\circ - 65^\circ - 65^\circ = 50^\circ$. נימוק: סכום זוויות במשולש.`]),
+    ],
+  },
+  {
+    id: 'g9-geometry-74', topic: 'g9-geometry', lesson: L, unit: `${L}/03-isosceles-combined`,
+    title: 'היקף גובה ושטח במשולש שווה שוקיים', level: 4,
+    stem: r`במשולש שווה שוקיים $\triangle ABC$ ($AB = AC$) הורידו גובה $AD$ לבסיס $BC$. נתון כי היקף $\triangle ABC$ הוא $64$ ס״מ ואורך הבסיס $BC = 24$ ס״מ.`,
+    figure: geo('משולש שווה שוקיים ABC עם בסיס 24 וגובה AD לבסיס', [-1, 8.6], [-1, 5.8], {
+      polygons: [{ of: [[0.8, 0.6], [6.8, 0.6], [3.8, 4.8]], color: 1 }],
+      segments: [{ from: [3.8, 4.8], to: [3.8, 0.6], color: 2, dash: true }],
+      points: [{ at: [3.8, 4.8], label: 'A', pos: 'ne', color: 1 }, { at: [0.8, 0.6], label: 'B', pos: 'sw', color: 1 }, { at: [6.8, 0.6], label: 'C', pos: 'se', color: 1 }, { at: [3.8, 0.6], label: 'D', pos: 'se', color: 2 }],
+      curves: [lbl([3.8, -0.15], 'BC=24', 9.6, 5)],
+    }),
+    parts: [
+      prove(r`נמקו מדוע $AB = 20$ ס״מ ומדוע $BD = 12$ ס״מ.`,
+        r`AB = \frac{64-24}{2} = 20,\quad BD = \frac{24}{2} = 12`,
+        [r`השתמשו בהיקף המשולש ובהתלכדות הגובה לבסיס עם התיכון לבסיס.`],
+        [r`טענה: $AB + AC = 64 - 24 = 40$ ס״מ, ומכיוון ש־$AB = AC$ מתקיים $AB = 20$ ס״מ. נימוק: היקף משולש ונתון $AB = AC$.`,
+         r`טענה: $BD = \frac{BC}{2} = \frac{24}{2} = 12$ ס״מ. נימוק: במשולש שווה שוקיים הגובה לבסיס מתלכד עם התיכון לבסיס.`]),
+      num(r`חשבו את אורך הגובה $AD$ (בס״מ).`, 16,
+        [r`הפעילו משפט פיתגורס במשולש ישר הזווית $\triangle ABD$.`],
+        [r`טענה: $\sphericalangle ADB = 90^\circ$. נימוק: $AD$ גובה ל־$BC$.`,
+         r`לפי משפט פיתגורס ב־$\triangle ABD$: $AD^2 + 12^2 = 20^2 \Rightarrow AD^2 = 400 - 144 = 256 \Rightarrow AD = 16$ ס״מ.`]),
+      num(r`חשבו את שטח המשולש $\triangle ABC$ (בסמ״ר).`, 192,
+        [r`הציבו בנוסחת שטח משולש $S = \frac{BC \cdot AD}{2}$.`],
+        [r`$S_{\triangle ABC} = \frac{BC \cdot AD}{2} = \frac{24 \cdot 16}{2} = 192$ סמ״ר.`]),
     ],
   },
 ];

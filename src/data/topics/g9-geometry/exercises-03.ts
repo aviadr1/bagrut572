@@ -1,7 +1,12 @@
-import type { Exercise, Part } from '../../types';
+import type { Exercise, Part, PlotFigure, Pt, Tone } from '../../types';
+import { text } from '../g10-algebra/draw.ts';
 
 const r = String.raw;
 const L = 'g9-geometry/03-quadrilaterals';
+const geo = (alt: string, x: Pt, y: Pt, body: Omit<PlotFigure, 'kind' | 'alt' | 'x' | 'y' | 'square' | 'axes' | 'numbers'>): PlotFigure => ({
+  kind: 'plot', alt, x, y, square: true, axes: false, numbers: false, ...body,
+});
+const lbl = (at: Pt, s: string, span: number, color: Tone = 5) => text(at, s, span, color);
 
 const num = (prompt: string, value: number, hints: string[], solution: string[], display = String(value)): Part => ({
   prompt, answer: { kind: 'number', value, tol: 0.01, display }, hints, solution,
@@ -21,6 +26,12 @@ const exercises: Exercise[] = [
   {
     id: 'g9-geometry-43', topic: 'g9-geometry', lesson: L, unit: `${L}/01-kite-and-parallelogram`,
     title: 'זוויות ושטח בדלתון', level: 2,
+    figure: geo('דלתון ABCD שאלכסוניו AC ו־BD נחתכים ב־O', [-1, 9], [-3.2, 3.2], {
+      polygons: [{ of: [[0.5, 0], [3.0, 2.3], [8.0, 0], [3.0, -2.3]], color: 1 }],
+      segments: [{ from: [0.5, 0], to: [8.0, 0], color: 2, dash: true }, { from: [3.0, 2.3], to: [3.0, -2.3], color: 3, dash: true }],
+      points: [{ at: [0.5, 0], label: 'A', pos: 'nw', color: 1 }, { at: [3.0, 2.3], label: 'B', pos: 'ne', color: 1 }, { at: [8.0, 0], label: 'C', pos: 'ne', color: 1 }, { at: [3.0, -2.3], label: 'D', pos: 'se', color: 1 }, { at: [3.0, 0], label: 'O', pos: 'se', color: 5 }],
+      curves: [lbl([1.85, 0.55], '28°', 10, 2), lbl([6.1, 0.45], '37°', 10, 3)],
+    }),
     parts: [
       deg(r`בדלתון $ABCD$ ($AB = AD$, $CB = CD$) האלכסונים נחתכים ב־$O$. נתון $\sphericalangle BAO = 28^\circ$ ו־$\sphericalangle BCO = 37^\circ$. חשבו את $\sphericalangle ABC$.`, 115,
         [r`בדלתון $AC \perp BD$. מצאו את $\sphericalangle ABO$ ב־$\triangle ABO$ ואת $\sphericalangle CBO$ ב־$\triangle CBO$.`],
@@ -34,6 +45,11 @@ const exercises: Exercise[] = [
   {
     id: 'g9-geometry-44', topic: 'g9-geometry', lesson: L, unit: `${L}/01-kite-and-parallelogram`,
     title: 'זוויות וצלעות במקבילית', level: 2,
+    figure: geo('מקבילית ABCD עם זוויות סמוכות 2x+24° ו־3x+6°', [-1, 9], [-0.8, 4.4], {
+      polygons: [{ of: [[0.5, 0.5], [6.5, 0.5], [7.8, 3.6], [1.8, 3.6]], color: 1 }],
+      points: [{ at: [0.5, 0.5], label: 'A', pos: 'sw', color: 1 }, { at: [6.5, 0.5], label: 'B', pos: 'se', color: 1 }, { at: [7.8, 3.6], label: 'C', pos: 'ne', color: 1 }, { at: [1.8, 3.6], label: 'D', pos: 'nw', color: 1 }],
+      curves: [lbl([1.8, 1.05], '2x+24°', 10, 2), lbl([5.6, 1.05], '3x+6°', 10, 3)],
+    }),
     parts: [
       deg(r`במקבילית $ABCD$ נתון $\sphericalangle A = 2x + 24^\circ$ ו־$\sphericalangle B = 3x + 6^\circ$. חשבו את $\sphericalangle A$.`, 84,
         [r`סכום שתי זוויות סמוכות במקבילית הוא $180^\circ$.`],
@@ -102,6 +118,12 @@ const exercises: Exercise[] = [
   {
     id: 'g9-geometry-50', topic: 'g9-geometry', lesson: L, unit: `${L}/02-rectangle-rhombus-square`,
     title: 'זוויות בין אלכסוני מלבן', level: 2,
+    figure: geo('מלבן ABCD שאלכסוניו נחתכים ב־O והזווית AOB היא 64 מעלות', [-0.8, 8.2], [-0.8, 5.0], {
+      polygons: [{ of: [[0.5, 0.5], [7.0, 0.5], [7.0, 4.2], [0.5, 4.2]], color: 1 }],
+      segments: [{ from: [0.5, 0.5], to: [7.0, 4.2], color: 2 }, { from: [7.0, 0.5], to: [0.5, 4.2], color: 2 }],
+      points: [{ at: [0.5, 0.5], label: 'A', pos: 'sw', color: 1 }, { at: [7.0, 0.5], label: 'B', pos: 'se', color: 1 }, { at: [7.0, 4.2], label: 'C', pos: 'ne', color: 1 }, { at: [0.5, 4.2], label: 'D', pos: 'nw', color: 1 }, { at: [3.75, 2.35], label: 'O', pos: 'ne', color: 2 }],
+      curves: [lbl([3.75, 1.5], '64°', 9, 3)],
+    }),
     parts: [
       deg(r`במלבן $ABCD$ האלכסונים נחתכים ב־$O$ ונתון $\sphericalangle AOB = 64^\circ$. חשבו את $\sphericalangle OAB$.`, 58,
         [r`במלבן $AO = BO$, ולכן $\triangle AOB$ שווה שוקיים.`],
@@ -114,6 +136,12 @@ const exercises: Exercise[] = [
   {
     id: 'g9-geometry-51', topic: 'g9-geometry', lesson: L, unit: `${L}/02-rectangle-rhombus-square`,
     title: 'צלע היקף ושטח במעוין', level: 2,
+    figure: geo('מעוין ABCD שאלכסוניו AC=24 ו־BD=10 נחתכים במאונך', [-1, 9], [-3.0, 3.0], {
+      polygons: [{ of: [[0.4, 0], [4.0, 2.1], [7.6, 0], [4.0, -2.1]], color: 1 }],
+      segments: [{ from: [0.4, 0], to: [7.6, 0], color: 2, dash: true }, { from: [4.0, 2.1], to: [4.0, -2.1], color: 3, dash: true }],
+      points: [{ at: [0.4, 0], label: 'A', pos: 'nw', color: 1 }, { at: [4.0, 2.1], label: 'B', pos: 'ne', color: 1 }, { at: [7.6, 0], label: 'C', pos: 'ne', color: 1 }, { at: [4.0, -2.1], label: 'D', pos: 'se', color: 1 }],
+      curves: [lbl([2.2, 0.45], '12', 10, 2), lbl([4.45, 1.05], '5', 10, 3)],
+    }),
     parts: [
       num(r`במעוין $ABCD$ אורכי האלכסונים הם $AC = 24$ ס״מ ו־$BD = 10$ ס״מ. חשבו את אורך צלע המעוין $AB$.`, 13,
         ['חצאי האלכסונים מאונכים זה לזה ויוצרים משולש ישר זווית.'],
@@ -179,6 +207,12 @@ const exercises: Exercise[] = [
   {
     id: 'g9-geometry-57', topic: 'g9-geometry', lesson: L, unit: `${L}/03-trapezoid`,
     title: 'גובה ושטח בטרפז שווה שוקיים', level: 3,
+    figure: geo('טרפז שווה שוקיים ABCD עם בסיסים 26 ו־10, שוקיים 17 ושני גבהים', [-0.8, 9.2], [-1, 4.8], {
+      polygons: [{ of: [[0.5, 0.5], [8.3, 0.5], [6.0, 3.9], [2.8, 3.9]], color: 1 }],
+      segments: [{ from: [2.8, 3.9], to: [2.8, 0.5], color: 2, dash: true }, { from: [6.0, 3.9], to: [6.0, 0.5], color: 2, dash: true }],
+      points: [{ at: [0.5, 0.5], label: 'A', pos: 'sw', color: 1 }, { at: [8.3, 0.5], label: 'B', pos: 'se', color: 1 }, { at: [6.0, 3.9], label: 'C', pos: 'ne', color: 1 }, { at: [2.8, 3.9], label: 'D', pos: 'nw', color: 1 }],
+      curves: [lbl([4.4, 4.35], '10', 10, 1), lbl([4.4, -0.2], '26', 10, 1), lbl([1.2, 2.4], '17', 10, 3), lbl([7.6, 2.4], '17', 10, 3)],
+    }),
     parts: [
       num(r`בטרפז שווה שוקיים $ABCD$ ($AB \parallel DC$, $AD = BC$) נתון $AB = 26$ ס״מ, $DC = 10$ ס״מ, ואורך כל שוק $17$ ס״מ. חשבו את גובה הטרפז.`, 15,
         [r`הורידו שני גבהים מהבסיס הקטן: כל קטע צדדי הוא $\frac{26 - 10}{2} = 8$ ס״מ.`],
@@ -269,6 +303,17 @@ const exercises: Exercise[] = [
   {
     id: 'g9-geometry-65', topic: 'g9-geometry', lesson: L, unit: `${L}/04-midsegment-and-right`,
     title: 'קטע אמצעים בטרפז וחלקיו עם האלכסון', level: 3,
+    figure: geo('טרפז ABCD עם בסיסים 22 ו־8, קטע אמצעים MN ואלכסון AC הנחתך ב־K', [-0.8, 9.2], [-1, 5.0], {
+      polygons: [{ of: [[0.5, 0.6], [8.5, 0.6], [6.2, 4.2], [2.5, 4.2]], color: 1 }],
+      segments: [{ from: [1.5, 2.4], to: [7.35, 2.4], color: 2 }, { from: [0.5, 0.6], to: [6.2, 4.2], color: 3 }],
+      points: [
+        { at: [0.5, 0.6], label: 'A', pos: 'sw', color: 1 }, { at: [8.5, 0.6], label: 'B', pos: 'se', color: 1 },
+        { at: [6.2, 4.2], label: 'C', pos: 'ne', color: 1 }, { at: [2.5, 4.2], label: 'D', pos: 'nw', color: 1 },
+        { at: [1.5, 2.4], label: 'M', pos: 'nw', color: 2 }, { at: [7.35, 2.4], label: 'N', pos: 'ne', color: 2 },
+        { at: [3.35, 2.4], label: 'K', pos: 'se', color: 3 },
+      ],
+      curves: [lbl([4.35, 4.6], '8', 10, 1), lbl([4.5, -0.15], '22', 10, 1)],
+    }),
     parts: [
       num(r`בטרפז $ABCD$ ($AB \parallel DC$) אורך הבסיס הגדול $AB = 22$ ס״מ והבסיס הקטן $DC = 8$ ס״מ. $MN$ הוא קטע האמצעים של הטרפז, והאלכסון $AC$ חותך אותו בנקודה $K$. חשבו את אורך $MN$.`, 15,
         [r`$MN = \frac{AB + DC}{2}$.`],
@@ -330,6 +375,73 @@ const exercises: Exercise[] = [
         [r`$N$ היא אמצע $AC$ ו־$MN = \frac{BC}{2}$`, r`$MN = BC$`, r`$\triangle ABC$ שווה שוקיים`, 'חסר נתון על $N$'], 0,
         ['זהו בדיוק המשפט ההפוך לקטע אמצעים במשולש.'],
         [r`ישר היוצא מאמצע צלע ומקביל לצלע שנייה חוצה את השלישית, ולכן $N$ אמצע $AC$ ו־$MN$ קטע אמצעים.`]),
+    ],
+  },
+  /* ===== Enriched Track A multi-step (75..76) ===== */
+  {
+    id: 'g9-geometry-75', topic: 'g9-geometry', lesson: L, unit: `${L}/01-kite-and-parallelogram`,
+    title: 'חוצה זווית במקבילית וחישוב היקף', level: 4,
+    stem: r`במקבילית $ABCD$, הקטע $AE$ חוצה את הזווית $\sphericalangle BAD$ וחותך את הצלע $DC$ בנקודה $E$.`,
+    figure: geo('מקבילית ABCD עם חוצה זווית AE הפוגש את DC ב־E, כאשר AB=15 ו־EC=6', [-0.8, 9.4], [-1, 4.6], {
+      polygons: [{ of: [[0.5, 0.5], [7.0, 0.5], [8.5, 3.6], [2.0, 3.6]], color: 1 }],
+      segments: [{ from: [0.5, 0.5], to: [5.9, 3.6], color: 2 }],
+      points: [
+        { at: [0.5, 0.5], label: 'A', pos: 'sw', color: 1 }, { at: [7.0, 0.5], label: 'B', pos: 'se', color: 1 },
+        { at: [8.5, 3.6], label: 'C', pos: 'ne', color: 1 }, { at: [2.0, 3.6], label: 'D', pos: 'nw', color: 1 },
+        { at: [5.9, 3.6], label: 'E', pos: 'ne', color: 2 },
+      ],
+      curves: [lbl([3.75, -0.2], '15', 10.2, 1), lbl([7.2, 4.05], '6', 10.2, 3)],
+    }),
+    parts: [
+      prove(r`הוכיחו כי המשולש $\triangle ADE$ הוא משולש שווה שוקיים ($AD = DE$).`,
+        r`\sphericalangle DAE = \sphericalangle BAE = \sphericalangle DEA \Rightarrow AD = DE`,
+        [r`השתמשו בהגדרת חוצה זווית ובזוויות מתחלפות בין המקבילים $AB \parallel DC$.`],
+        [r`טענה: $\sphericalangle DAE = \sphericalangle BAE$. נימוק: נתון כי $AE$ חוצה את $\sphericalangle BAD$.`,
+         r`טענה: $\sphericalangle DEA = \sphericalangle BAE$. נימוק: זוויות מתחלפות בין צלעות מקבילות במקבילית ($AB \parallel DC$).`,
+         r`טענה: $\sphericalangle DAE = \sphericalangle DEA$. נימוק: כלל המעבר.`,
+         r`טענה: $AD = DE$, ולכן $\triangle ADE$ שווה שוקיים. נימוק: מול זוויות שוות במשולש מונחות צלעות שוות.`]),
+      num(r`נתון גם כי $AB = 15$ ס״מ ו־$EC = 6$ ס״מ. חשבו את אורך הצלע $AD$ (בס״מ).`, 9,
+        [r`במקבילית $DC = AB = 15$ ס״מ. מצאו את $DE = DC - EC$ והשתמשו ב־$AD = DE$.`],
+        [r`טענה: $DC = AB = 15$ ס״מ. נימוק: צלעות נגדיות במקבילית שוות.`,
+         r`טענה: $DE = DC - EC = 15 - 6 = 9$ ס״מ. נימוק: חיסור קטעים.`,
+         r`טענה: $AD = DE = 9$ ס״מ. נימוק: מהוכחת סעיף א׳.`]),
+      num(r`חשבו את היקף המקבילית $ABCD$ (בס״מ).`, 48,
+        [r`במקבילית הצלעות הנגדיות שוות: $P = 2(AB + AD)$.`],
+        [r`$P_{ABCD} = 2(AB + AD) = 2(15 + 9) = 48$ ס״מ.`]),
+    ],
+  },
+  {
+    id: 'g9-geometry-76', topic: 'g9-geometry', lesson: L, unit: `${L}/04-midsegment-and-right`,
+    title: 'קטע האמצעים בטרפז והקטע בין שני האלכסונים', level: 4,
+    stem: r`בטרפז $ABCD$ ($AB \parallel DC$) אורך הבסיס הגדול $AB = 24$ ס״מ והבסיס הקטן $DC = 10$ ס״מ. $MN$ הוא קטע האמצעים של הטרפז ($M$ על $AD$, $N$ על $BC$). האלכסון $AC$ חותך את $MN$ בנקודה $Q$, והאלכסון $BD$ חותך את $MN$ בנקודה $P$.`,
+    figure: geo('טרפז ABCD עם בסיסים 24 ו־10, קטע אמצעים MN ושני האלכסונים AC ו־BD החותכים אותו ב־Q וב־P', [-0.8, 9.6], [-1, 5.0], {
+      polygons: [{ of: [[0.4, 0.6], [8.8, 0.6], [6.4, 4.2], [2.4, 4.2]], color: 1 }],
+      segments: [
+        { from: [1.4, 2.4], to: [7.6, 2.4], color: 2 },
+        { from: [0.4, 0.6], to: [6.4, 4.2], color: 3 }, { from: [8.8, 0.6], to: [2.4, 4.2], color: 4 },
+      ],
+      points: [
+        { at: [0.4, 0.6], label: 'A', pos: 'sw', color: 1 }, { at: [8.8, 0.6], label: 'B', pos: 'se', color: 1 },
+        { at: [6.4, 4.2], label: 'C', pos: 'ne', color: 1 }, { at: [2.4, 4.2], label: 'D', pos: 'nw', color: 1 },
+        { at: [1.4, 2.4], label: 'M', pos: 'nw', color: 2 }, { at: [7.6, 2.4], label: 'N', pos: 'ne', color: 2 },
+        { at: [3.4, 2.4], label: 'Q', pos: 'nw', color: 3 }, { at: [5.6, 2.4], label: 'P', pos: 'ne', color: 4 },
+      ],
+      curves: [lbl([4.4, 4.6], '10', 10.4, 1), lbl([4.6, -0.15], '24', 10.4, 1)],
+    }),
+    parts: [
+      prove(r`הוכיחו כי $MQ = 5$ ס״מ ו־$PN = 5$ ס״מ.`,
+        r`MQ = \frac{DC}{2} = 5,\quad PN = \frac{DC}{2} = 5`,
+        [r`הפעילו את המשפט ההפוך לקטע אמצעים במשולשים $\triangle ADC$ ו־$\triangle BCD$.`],
+        [r`טענה: $MN \parallel DC \parallel AB$. נימוק: קטע אמצעים בטרפז מקביל לבסיסים.`,
+         r`טענה: ב־$\triangle ADC$, $M$ אמצע $AD$ ו־$MQ \parallel DC$, ולכן $MQ$ קטע אמצעים ב־$\triangle ADC$ ו־$MQ = \frac{DC}{2} = \frac{10}{2} = 5$ ס״מ. נימוק: המשפט ההפוך לקטע אמצעים במשולש.`,
+         r`טענה: באופן דומה ב־$\triangle BCD$, $N$ אמצע $BC$ ו־$PN \parallel DC$, ולכן $PN = \frac{DC}{2} = 5$ ס״מ. נימוק: המשפט ההפוך לקטע אמצעים במשולש.`]),
+      num(r`חשבו את אורך קטע האמצעים $MN$ (בס״מ).`, 17,
+        [r`$MN = \frac{AB + DC}{2}$.`],
+        [r`טענה: $MN = \frac{AB + DC}{2} = \frac{24 + 10}{2} = 17$ ס״מ. נימוק: קטע אמצעים בטרפז שווה למחצית סכום הבסיסים.`]),
+      num(r`חשבו את אורך הקטע $QP$ שבין שני האלכסונים (בס״מ).`, 7,
+        [r`חסרו מ־$MN$ את $MQ$ ואת $PN$ (או השתמשו ב־$\frac{AB - DC}{2}$).`],
+        [r`טענה: $QP = MN - MQ - PN = 17 - 5 - 5 = 7$ ס״מ. נימוק: חיסור קטעים על הישר $MN$.`,
+         r`הערה שימושית: מתקבל בדיוק מחצית הפרש הבסיסים $\frac{24 - 10}{2} = 7$ ס״מ.`]),
     ],
   },
 ];

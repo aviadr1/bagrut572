@@ -6,6 +6,7 @@ level: 2
 technique: השוואת יחס היקפים או קווים מיוחדים ליחס הדמיון
 goals: [לחשב היקף של משולש דומה באמצעות יחס הדמיון, להשתמש ביחס הדמיון לחישוב גבהים תיכונים וחוצי זוויות מתאימים]
 ---
+import Drawing from '~/components/ideas/Drawing.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Steps from '~/components/lesson/Steps.astro';
 import Example from '~/components/lesson/Example.astro';
@@ -13,6 +14,51 @@ import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 
 תארו לעצמכם שציירתם משולש על דף, סימנתם בו את הגובה ואת התיכון, והכנסתם את הדף למכונת צילום בהגדלה של $150\%$ (כלומר פי $1.5$). כל קו על הדף מתארך פי $1.5$ — לא רק שלוש הצלעות החיצוניות, אלא גם הגובה, התיכון וחוצה הזווית שציירתם בפנים. ומה קורה לאורך הכולל של המסגרת (ההיקף)? אם כל אחת משלוש הצלעות גדלה פי $1.5$, גם הסכום שלהן גדל פי $1.5$.
+
+ראו זאת בשרטוט: המשולש הימני הוא הגדלה של המשולש השמאלי פי $1.5$, ולכן גם הגובה $h$ (באדום) וגם התיכון $m$ (בירוק) התארכו בדיוק פי $1.5$.
+
+<Drawing
+  x={[-0.7, 11.2]}
+  y={[-0.9, 4.4]}
+  width={390}
+  height={205}
+  alt="שני משולשים דומים ABC ו-DEF עם גבהים מתאימים AH ו-DK ותיכונים מתאימים AM ו-DN"
+  caption="כל קו פנימי מתאים — גובה (h) ותיכון (m) — גדל באותו יחס דמיון k בדיוק כמו הצלעות."
+  segments={[
+    { from: [0, 0], to: [3.2, 0], color: 1 },
+    { from: [0, 0], to: [0.9, 2.2], color: 1 },
+    { from: [0.9, 2.2], to: [3.2, 0], color: 1 },
+    { from: [0.9, 2.2], to: [0.9, 0], color: 2, dash: true },
+    { from: [0.9, 2.2], to: [1.6, 0], color: 3, dash: true },
+    { from: [0.9, 0.25], to: [1.15, 0.25], color: 2, thin: true },
+    { from: [1.15, 0.25], to: [1.15, 0], color: 2, thin: true },
+    { from: [5.0, 0], to: [9.8, 0], color: 1 },
+    { from: [5.0, 0], to: [6.35, 3.3], color: 1 },
+    { from: [6.35, 3.3], to: [9.8, 0], color: 1 },
+    { from: [6.35, 3.3], to: [6.35, 0], color: 2, dash: true },
+    { from: [6.35, 3.3], to: [7.4, 0], color: 3, dash: true },
+    { from: [6.35, 0.32], to: [6.67, 0.32], color: 2, thin: true },
+    { from: [6.67, 0.32], to: [6.67, 0], color: 2, thin: true },
+  ]}
+  dots={[
+    { at: [0.9, 2.2], color: 1, label: 'A', dx: 0, dy: -10 },
+    { at: [0, 0], color: 1, label: 'B', dx: -11, dy: 14 },
+    { at: [3.2, 0], color: 1, label: 'C', dx: 11, dy: 14 },
+    { at: [0.9, 0], color: 2, label: 'H', dx: -4, dy: 16 },
+    { at: [1.6, 0], color: 3, label: 'M', dx: 6, dy: 16 },
+    { at: [6.35, 3.3], color: 1, label: 'D', dx: 0, dy: -10 },
+    { at: [5.0, 0], color: 1, label: 'E', dx: -11, dy: 14 },
+    { at: [9.8, 0], color: 1, label: 'F', dx: 11, dy: 14 },
+    { at: [6.35, 0], color: 2, label: 'K', dx: -4, dy: 16 },
+    { at: [7.4, 0], color: 3, label: 'N', dx: 6, dy: 16 },
+  ]}
+  texts={[
+    { at: [0.6, 1.0], text: 'h₁', color: 2 },
+    { at: [1.75, 1.05], text: 'm₁', color: 3 },
+    { at: [5.95, 1.55], text: 'h₂', color: 2 },
+    { at: [7.45, 1.65], text: 'm₂', color: 3 },
+  ]}
+/>
 
 ## למה ההיקף גדל בדיוק פי $k$?
 
@@ -26,7 +72,7 @@ $$
 
 ## ומה לגבי גבהים, תיכונים וחוצי זוויות?
 
-למה גם הגבהים המתאימים נמצאים באותו יחס $k$? אם נוריד גובה $AH$ במשולש $\triangle ABC$ וגובה $DK$ במשולש $\triangle DEF$, נקבל שני משולשים ישרי זווית קטנים $\triangle ABH$ ו־$\triangle DEK$. יש להם זווית ישרה ($90^\circ$) וגם $\sphericalangle B = \sphericalangle E$ מהדמיון המקורי, ולכן הם דומים לפי ז.ז! מכאן $\frac{AH}{DK} = \frac{AB}{DE} = k$. באופן דומה בדיוק מוכיחים זאת עבור תיכונים מתאימים (לפי צ.ז.צ) ועבור חוצי זוויות מתאימים (לפי ז.ז).
+למה גם הגבהים המתאימים נמצאים באותו יחס $k$? אם נוריד גובה $AH$ במשולש $\triangle ABC$ וגובה $DK$ במשולש $\triangle DEF$, נקבל שני משולשים ישרי זווית קטנים $\triangle ABH$ ו־$\triangle DEK$. יש להם זווית ישרה ($90^\circ$) וגם $\sphericalangle B = \sphericalangle E$ מהדמיון המקורי, ולכן הם דומים לפי ז.ז. מכאן $\frac{AH}{DK} = \frac{AB}{DE} = k$. באופן דומה בדיוק מוכיחים זאת עבור תיכונים מתאימים (לפי צ.ז.צ) ועבור חוצי זוויות מתאימים (לפי ז.ז).
 
 <Theorem title="יחס היקפים וקווים מיוחדים במשולשים דומים">
 במשולשים דומים $\triangle ABC \sim \triangle DEF$ עם יחס דמיון $k$:

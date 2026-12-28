@@ -6,6 +6,8 @@ level: 1
 technique: ספירת תוצאות מתאימות מתוך מרחב המדגם ושימוש במאורע המשלים
 goals: [לחשב הסתברות קלאסית במרחב מדגם שבו התוצאות שוות סיכוי, להשתמש במאורע המשלים לחישוב הסתברות של שלילה ושל לפחות אחד]
 ---
+import Drawing from '~/components/ideas/Drawing.astro';
+import RollLab from '~/components/sims/g10-probability/RollLab';
 import Definition from '~/components/lesson/Definition.astro';
 import Theorem from '~/components/lesson/Theorem.astro';
 import Steps from '~/components/lesson/Steps.astro';
@@ -14,6 +16,54 @@ import Reveal from '~/components/lesson/Reveal.astro';
 import Mistake from '~/components/lesson/Mistake.astro';
 
 דמיינו קופסה סגורה שיש בה $12$ פתקים ממוספרים מ־$1$ עד $12$. אתם עוצמים עיניים ושולפים פתק אחד. מה הסיכוי שהמספר שקיבלתם מתחלק ב־$3$? מתוך $12$ פתקים, רק ארבעה ($3, 6, 9, 12$) מתחלקים ב־$3$. מכיוון שלכל פתק יש בדיוק אותו סיכוי להישלף, הסיכוי הוא $4$ מתוך $12$, כלומר $\frac{4}{12} = \frac{1}{3}$. זוהי כל המהות של הסתברות קלאסית: איזה חלק מכלל האפשרויות מתאים לנו.
+
+ראו את כל $12$ הפתקים בשרטוט שמתחת. ארבעת הפתקים הכחולים הם המאורע $A$ (״מתחלק ב־$3$״), ושמונת הפתקים הנותרים הם המאורע המשלים $\overline{A}$ (״אינו מתחלק ב־$3$״). יחד הם מכסים את כל הקופסה בלי חפיפה.
+
+<Drawing
+  x={[-0.6, 8.6]}
+  y={[-1.1, 4.4]}
+  width={380}
+  height={215}
+  alt="מרחב המדגם של 12 פתקים ממוספרים 1 עד 12, כאשר 3, 6, 9, 12 מודגשים כמאורע A ושאר 8 הפתקים הם המאורע המשלים"
+  caption="מרחב המדגם מתחלק לשני חלקים משלימים: 4 פתקים ב־A (שליש) ו־8 פתקים במשלים (שני שליש)."
+  segments={[
+    { from: [0, 0.2], to: [8.0, 0.2], color: 5, thin: true },
+    { from: [0, 1.4], to: [8.0, 1.4], color: 5, thin: true },
+    { from: [0, 2.6], to: [8.0, 2.6], color: 5, thin: true },
+    { from: [0, 3.8], to: [8.0, 3.8], color: 5, thin: true },
+    { from: [0, 0.2], to: [0, 3.8], color: 5, thin: true },
+    { from: [2.0, 0.2], to: [2.0, 3.8], color: 5, thin: true },
+    { from: [4.0, 0.2], to: [4.0, 3.8], color: 5, thin: true },
+    { from: [6.0, 0.2], to: [6.0, 3.8], color: 5, thin: true },
+    { from: [8.0, 0.2], to: [8.0, 3.8], color: 5, thin: true },
+  ]}
+  dots={[
+    { at: [5.0, 3.2], color: 1 },
+    { at: [3.0, 2.0], color: 1 },
+    { at: [1.0, 0.8], color: 1 },
+    { at: [7.0, 0.8], color: 1 },
+  ]}
+  texts={[
+    { at: [1.0, 3.05], text: '1', color: 2 },
+    { at: [3.0, 3.05], text: '2', color: 2 },
+    { at: [5.0, 3.52], text: '3', color: 1 },
+    { at: [7.0, 3.05], text: '4', color: 2 },
+    { at: [1.0, 1.85], text: '5', color: 2 },
+    { at: [3.0, 2.32], text: '6', color: 1 },
+    { at: [5.0, 1.85], text: '7', color: 2 },
+    { at: [7.0, 1.85], text: '8', color: 2 },
+    { at: [1.0, 1.12], text: '9', color: 1 },
+    { at: [3.0, 0.65], text: '10', color: 2 },
+    { at: [5.0, 0.65], text: '11', color: 2 },
+    { at: [7.0, 1.12], text: '12', color: 1 },
+    { at: [2.0, -0.6], text: 'A: 4 מתוך 12', color: 1 },
+    { at: [6.0, -0.6], text: 'המשלים: 8 מתוך 12', color: 2 },
+  ]}
+/>
+
+ומה אומר המספר $\frac{1}{6}$ כשמטילים קובייה הוגנת? בדקו במעבדה שמתחת: הטילו קובייה $10$ פעמים והשוו בין גובה העמודות (מה שקרה בפועל) לבין הקו המקווקו (ההסתברות $\frac{1}{6}$). אחר כך לחצו על $100$ ו־$1000$ — שימו לב איך העמודות מתיישרות ומתקרבות לקו המקווקו.
+
+<RollLab client:visible initialKind="die" controls={['roll']} tasks={[1]} />
 
 ## מרחב המדגם וההסתברות הקלאסית
 

@@ -63,6 +63,14 @@ EXPECTED: dict[str, list[float]] = {
     "g9-geometry-67": [2 * 6, 10 / 2],
     "g9-geometry-68": [2 * 14 - 9],
     "g9-geometry-69": [20 / 2],
+
+    # Enriched Track A multi-step (71..76)
+    "g9-geometry-71": [56 / 2, 90 - 56 / 2],
+    "g9-geometry-72": [(105 - 10 - 20) / (3 + 2), 3 * 15 + 10],
+    "g9-geometry-73": [(180 - 100) / 2 + 25, 180 - 2 * ((180 - 100) / 2 + 25)],
+    "g9-geometry-74": [math.sqrt(((64 - 24) / 2) ** 2 - (24 / 2) ** 2), (24 * 16) / 2],
+    "g9-geometry-75": [15 - 6, 2 * (15 + (15 - 6))],
+    "g9-geometry-76": [(24 + 10) / 2, (24 - 10) / 2],
 }
 
 
@@ -84,8 +92,8 @@ def extract_exercises() -> dict[str, list[float]]:
             ]
             if nums:
                 found[ex_id] = nums
-    assert len(all_ids) == 70, f"Expected 70 exercises, got {len(all_ids)}"
-    assert len(set(all_ids)) == 70, "Duplicate exercise IDs found!"
+    assert len(all_ids) == 76, f"Expected 76 exercises, got {len(all_ids)}"
+    assert len(set(all_ids)) == 76, "Duplicate exercise IDs found!"
     return found
 
 
@@ -134,7 +142,7 @@ def main() -> None:
             assert math.isclose(a, e, abs_tol=1e-6), f"{ex_id} part {idx}: {a} != {e}"
             total_parts += 1
     interactive_count = verify_interactive()
-    print(f"OK: verified 70 unique exercises ({total_parts} numeric parts) and {interactive_count} interactive numeric inputs — 100% pass.")
+    print(f"OK: verified 76 unique exercises ({total_parts} numeric parts) and {interactive_count} interactive numeric inputs — 100% pass.")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,6 @@
 ---
+import SquareAreaLab from './SquareAreaLab';
 interface Props { name: string }
 const { name } = Astro.props;
 ---
+{name === 'SquareAreaLab' && <SquareAreaLab client:visible />}
