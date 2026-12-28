@@ -388,5 +388,111 @@
     ],
     "minutes": 11,
     "why": "באנגלית: בונים פונקציית רווח מהכנסה ומעלות ומוצאים מקסימום; הבדיקה בנגזרת שנייה אינה בחומר, ואפשר לבדוק בטבלה."
+  },
+  {
+    "youtubeId": "292moeulJmk",
+    "title": "בעיות קיצון-שיעור 1 -בעיות קיצון גיאומטריות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/02-geometry"
+    ],
+    "units": [
+      "g10-extremum/02-geometry/01-rectangle",
+      "g10-extremum/02-geometry/04-combined"
+    ],
+    "minutes": 13,
+    "why": "שיעור ראשון בפתרון בעיות קיצון גיאומטריות ובניית פונקציית מטרה."
+  },
+  {
+    "youtubeId": "PxsTpYTeRsw",
+    "title": "הכנה לבגרות-בעיות קיצון גיאומטריות -4 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/02-geometry"
+    ],
+    "units": [
+      "g10-extremum/02-geometry/04-combined"
+    ],
+    "minutes": 10,
+    "why": "מתרגל פתרון בעיות קיצון גיאומטריות ברמת בגרות."
+  },
+  {
+    "youtubeId": "WFnDscPkw8k",
+    "title": "בעיות קיצון גיאומטריות-שטח טרפז-כיתה י 4-5 יחידות-תרגול 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/02-geometry"
+    ],
+    "units": [
+      "g10-extremum/02-geometry/04-combined"
+    ],
+    "minutes": 7,
+    "why": "מדגים פתרון בעיית קיצון גיאומטרית למציאת שטח טרפז מקסימלי."
+  },
+  {
+    "youtubeId": "h6WQx7IPJac",
+    "title": "בעיות קיצון בפונקציות וגרפים-כיתה י 4-5 יחידות-תרגול 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/03-on-graphs"
+    ],
+    "units": [
+      "g10-extremum/03-on-graphs/04-combined"
+    ],
+    "minutes": 15,
+    "why": "מתרגל פתרון בעיית קיצון המשלבת גאומטריה על גבי גרף פונקציה."
+  },
+  {
+    "youtubeId": "_ta5H9nl7o0",
+    "title": "✏️תרגול בעיות קיצון בפונקציות וגרפים | כיתה י 5 יחידות | שטח משולש",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/03-on-graphs"
+    ],
+    "units": [
+      "g10-extremum/03-on-graphs/03-triangle"
+    ],
+    "minutes": 12,
+    "why": "פותר בעיית קיצון למציאת שטח משולש קיצוני על גבי גרף פונקציה."
+  },
+  {
+    "youtubeId": "59tzp9CDpKs",
+    "title": "✏️בעיות קיצון | כיתה י 5 יחידות | בפונקציות וגרפים תרגול 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/03-on-graphs"
+    ],
+    "units": [
+      "g10-extremum/03-on-graphs/04-combined"
+    ],
+    "minutes": 14,
+    "why": "מדגים תרגיל קיצון בפונקציות וגרפים ובחינת תחום ההצבה."
+  },
+  {
+    "youtubeId": "eslo1-yVSP4",
+    "title": "✏️בעיות קיצון | כיתה י 5 יחידות | בפונקציות וגרפים תרגול 5",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-extremum",
+    "lessons": [
+      "g10-extremum/03-on-graphs"
+    ],
+    "units": [
+      "g10-extremum/03-on-graphs/04-combined"
+    ],
+    "minutes": 11,
+    "why": "פותר תרגיל נוסף של בעיית קיצון על גרפים של פונקציות."
   }
 ]

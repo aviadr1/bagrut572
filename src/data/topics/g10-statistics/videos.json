@@ -598,5 +598,207 @@
     ],
     "minutes": 4,
     "why": "באנגלית: משווים סטיות תקן רק לפי ציור של נקודות, בלי אף חישוב."
+  },
+  {
+    "youtubeId": "rBhNzUfpIkU",
+    "title": "✏️קורס סטטיסטיקה 4 יחידות-סטיית תקן.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/04-spread"
+    ],
+    "units": [
+      "g10-statistics/04-spread/03-standard-deviation"
+    ],
+    "minutes": 12,
+    "why": "היכרות עם מושג סטיית התקן ודרך החישוב שלה."
+  },
+  {
+    "youtubeId": "SJUQFeDV1lE",
+    "title": "✏️קורס סטטיסטיקה 4 יחידות-החציון.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/03-mode-and-median"
+    ],
+    "minutes": 11,
+    "why": "מציאת החציון מתוך רשימת נתונים ומטבלת שכיחויות."
+  },
+  {
+    "youtubeId": "vKJUv-e_Y7Y",
+    "title": "✏️קורס סטטיסטיקה 4 יחידות-ממוצע,מציאת נעלם.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/01-mean"
+    ],
+    "minutes": 7,
+    "why": "חישוב הממוצע ומציאת נתון חסר כאשר הממוצע ידוע."
+  },
+  {
+    "youtubeId": "23Vj9CUfazQ",
+    "title": "✏️קורס סטטיסטיקה 4 יחידות-ממוצע ואיך הוא מושפע משינויים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/04-change-the-data"
+    ],
+    "minutes": 11,
+    "why": "השפעת הוספה, כפל או הוספת נתון על הממוצע."
+  },
+  {
+    "youtubeId": "96DPhBsA8Xk",
+    "title": "✏️קורס סטטיסטיקה 4 יחידות-שיעור 4-שכיחות יחסית עם נעלם.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/01-data"
+    ],
+    "units": [
+      "g10-statistics/01-data/03-relative-and-cumulative"
+    ],
+    "minutes": 3,
+    "why": "חישוב ומציאת נעלם בטבלת שכיחות יחסית."
+  },
+  {
+    "youtubeId": "bo49q6U_IYI",
+    "title": "✏️קורס סטטיסטיקה 4 יחידות-שכיחות יחסית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/01-data"
+    ],
+    "units": [
+      "g10-statistics/01-data/03-relative-and-cumulative"
+    ],
+    "minutes": 4,
+    "why": "הסבר מושג השכיחות היחסית ומעבר בין שכיחות לאחוזים."
+  },
+  {
+    "youtubeId": "NQuIs9gmNng",
+    "title": "✏️קורס סטטיסטיקה 4 יחידות-שכיח.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/03-mode-and-median"
+    ],
+    "minutes": 6,
+    "why": "זיהוי ומציאת השכיח בסדרת נתונים ובטבלה."
+  },
+  {
+    "youtubeId": "pmt5BCPOGuc",
+    "title": "✏️קורס סטטיסטיקה 4 יחידות-טווח.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/04-spread"
+    ],
+    "units": [
+      "g10-statistics/04-spread/02-range"
+    ],
+    "minutes": 2,
+    "why": "הגדרת הטווח בסטטיסטיקה וחישובו מרשימת נתונים."
+  },
+  {
+    "youtubeId": "ax4QJUwhka4",
+    "title": "✏️תרגול סטטיסטיקה כיתה י 4 יח\"ל-שכיחות יחסית,שכיח,חציון וממוצע.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/01-data",
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/01-data/03-relative-and-cumulative",
+      "g10-statistics/03-center/03-mode-and-median"
+    ],
+    "minutes": 9,
+    "why": "תרגול משולב של שכיחות יחסית, שכיח, חציון וממוצע."
+  },
+  {
+    "youtubeId": "eBEgnW9pNmE",
+    "title": "✏️סטטיסטיקה כיתה י 4 יחידות-תרגול שכיח,שכיחות יחסית,חציון וממוצע.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/01-data",
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/01-data/03-relative-and-cumulative",
+      "g10-statistics/03-center/01-mean"
+    ],
+    "minutes": 7,
+    "why": "פתרון תרגיל בסטטיסטיקה הכולל שכיחות יחסית ומדדי מרכז."
+  },
+  {
+    "youtubeId": "0A0mWvgZPD4",
+    "title": "✏️סטטיסטיקה כיתה י-תרגיל מסכם 2-חציון וממוצע.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/01-mean",
+      "g10-statistics/03-center/03-mode-and-median"
+    ],
+    "minutes": 10,
+    "why": "תרגיל מסכם במציאת חציון וממוצע."
+  },
+  {
+    "youtubeId": "ibLoCJT7k0Q",
+    "title": "✏️סטטיסטיקה כיתה י-תרגיל מסכם 1-שכיח,חציון ממוצע,שכיחות ועוד.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/01-data",
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/01-data/02-frequency-table",
+      "g10-statistics/03-center/01-mean"
+    ],
+    "minutes": 22,
+    "why": "שאלה מסכמת הכוללת בניית טבלת שכיחויות וחישוב שכיח, חציון וממוצע."
+  },
+  {
+    "youtubeId": "m4apN3jN1S8",
+    "title": "אלגברה כיתה ח-ממוצע של שלושה ציונים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-statistics",
+    "lessons": [
+      "g10-statistics/03-center"
+    ],
+    "units": [
+      "g10-statistics/03-center/01-mean"
+    ],
+    "minutes": 2,
+    "why": "דוגמה קצרה לחישוב ומציאת ממוצע של שלושה ציונים."
   }
 ]

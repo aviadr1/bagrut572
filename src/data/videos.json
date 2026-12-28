@@ -7151,5 +7151,3726 @@
     ],
     "minutes": 10,
     "why": "באנגלית, עם כתוביות בעברית: הנפשה של צירופים של שניים ושלושה וקטורים, ומתי הם מספיקים כדי להגיע לכל נקודה במרחב."
+  },
+  {
+    "youtubeId": "qc1o9ECQrns",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 1-משוואת הישר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 14,
+    "why": "חזרה על $y=mx+b$, ההצגה הכללית של ישר, ומציאת משוואת ישר מנקודה ושיפוע, משתי נקודות ומקווים מקבילים."
+  },
+  {
+    "youtubeId": "8NOJ4Mg4gYY",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 12,
+    "why": "חישוב שטח משולש במערכת צירים ומציאת פרמטר במשוואת ישר לפי שטח המשולש עם הצירים."
+  },
+  {
+    "youtubeId": "bQWxo-scVr4",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 6,
+    "why": "בדיקה אלגברית האם נקודה נמצאת על ישר, מעליו או מתחתיו על ידי הצבת $x$ והשוואת $y$."
+  },
+  {
+    "youtubeId": "13SsI1ZAtWA",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 13,
+    "why": "שיפועים של ישרים מאונכים ($m_1\\cdot m_2=-1$) ומציאת משוואות שלושת הגבהים במשולש."
+  },
+  {
+    "youtubeId": "h8l0FXi20SU",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 5",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 8,
+    "why": "ביטוי קודקוד על ישר בעזרת פרמטר $t$ ומציאת אפשרויות למשולש ישר זווית בעזרת ניצבות ישרים."
+  },
+  {
+    "youtubeId": "usZ5QdDGARE",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 6-נוסחת דיסטנס",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 7,
+    "why": "נוסחת המרחק בין שתי נקודות ומציאת נקודות על ציר $y$ במרחק נתון מנקודה."
+  },
+  {
+    "youtubeId": "PGt4nQ8WnNk",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 7-נוסחת דיסטנס",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 8,
+    "why": "מציאת קודקוד של משולש שווה שוקיים על ישר נתון בעזרת נוסחת המרחק ומשוואת גובה לשוק."
+  },
+  {
+    "youtubeId": "LG1YRhaGYg8",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 9-נוסחת אמצע קטע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 12,
+    "why": "נוסחת אמצע קטע, מציאת קצה קטע חסר, ומשוואת קטע אמצעים במשולש."
+  },
+  {
+    "youtubeId": "LT3P5hP3H5U",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 10-נוסחת אמצע קטע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 12,
+    "why": "מציאת קודקוד שלישי במשולש ישר זווית ושווה שוקיים בעזרת אמצע היתר וניצבות התיכון."
+  },
+  {
+    "youtubeId": "qoGT64tOSFY",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 11-חלוקת קטע ביחס נתון",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 14,
+    "why": "הסבר הנוסחה לחלוקת קטע ביחס נתון ומציאת נקודת החלוקה או היחס עצמו בשתי דרכים."
+  },
+  {
+    "youtubeId": "0-nf3FX6wU8",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 12-חלוקת קטע ביחס נתון",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 15,
+    "why": "חלוקת צלעות משולש ביחס נתון, מציאת נקודת חיתוך של שני ישרים וחישוב יחס החלוקה שלה."
+  },
+  {
+    "youtubeId": "xsljm6cHBqk",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 13-מרכז הכובד (נקודת מפגש תיכונים)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 10,
+    "why": "מציאת שיעורי מרכז הכובד במשולש ושימוש בו לחישוב קודקודים חסרים."
+  },
+  {
+    "youtubeId": "9E5eLKG4468",
+    "title": "גיאומטריה אנליטית 5 יחידות-הישר-מציאת שטח משולש ע\"פ שלושה קודקודים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/02-point-line-distance",
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 9,
+    "why": "חישוב שטח משולש משלושה קודקודים באמצעות אורך צלע ומרחק הקודקוד השלישי מהישר שלה."
+  },
+  {
+    "youtubeId": "dupz3dc_XUI",
+    "title": "גיאומטריה אנליטית 5 יחידות-הישר-שאלה מסכמת-מציאת קודקודי מעויין ועוד",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/02-point-line-distance",
+      "analytic/01-line-and-circle/08-combined"
+    ],
+    "minutes": 17,
+    "why": "שאלה מסכמת בישר: מציאת קודקודי מעוין בעזרת חיתוך ישרים, מרחק נקודה מישר, אלכסונים מאונכים ואמצע קטע."
+  },
+  {
+    "youtubeId": "pUmkSnperKI",
+    "title": "גיאומטריה אנליטית 5 יחידות-הישר-מציאת משוואת צלע משולש ע\"פ נוסחת מרחק נקודה מישר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/02-point-line-distance"
+    ],
+    "minutes": 14,
+    "why": "מציאת משוואת צלע של משולש בעזרת השוואת מרחקי נקודה משתי צלעות בנוסחת מרחק נקודה מישר."
+  },
+  {
+    "youtubeId": "mZ45yUqf6jM",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 14-מרחק בין שני ישרים מקבילים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/02-point-line-distance"
+    ],
+    "minutes": 7,
+    "why": "נוסחת המרחק בין שני ישרים מקבילים בהצגה כללית והסבר על סימן מקדם $y$ והערך המוחלט."
+  },
+  {
+    "youtubeId": "N2Qjd10Cxzg",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 15-מרחק בין שני ישרים מקבילים.מה עושים עם הערך המוחלט שבנוסחה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/02-point-line-distance"
+    ],
+    "minutes": 11,
+    "why": "איך מטפלים בערך המוחלט בנוסחת המרחק בין ישרים מקבילים לפי מיקום הישרים זה ביחס לזה."
+  },
+  {
+    "youtubeId": "mGMkFVfd8NE",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 16-מרחק נקודה מישר.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/02-point-line-distance"
+    ],
+    "minutes": 10,
+    "why": "נוסחת מרחק נקודה מישר והיישום שלה למציאת הנקודה הקרובה ביותר על ישר."
+  },
+  {
+    "youtubeId": "SDnjgbKSEVs",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 17-מרחק נקודה מישר.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/02-point-line-distance"
+    ],
+    "minutes": 17,
+    "why": "תרגול מתקדם במרחק נקודה מישר: ביטוי נקודה בפרמטר $t$ והשוואת שני ערכים מוחלטים."
+  },
+  {
+    "youtubeId": "8NmsHNxLsh8",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 18-מרחק נקודה מישר.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/02-point-line-distance"
+    ],
+    "minutes": 12,
+    "why": "מציאת משוואות ישרים במרחק נתון מנקודה לפי שיפוע נתון או הקבלה לישר נתון."
+  },
+  {
+    "youtubeId": "lKgHzwOmt-k",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 19-מרחק נקודה מישר.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/02-point-line-distance",
+      "analytic/01-line-and-circle/08-combined"
+    ],
+    "minutes": 19,
+    "why": "מציאת קודקוד משולש לפי שטח באמצעות מרחק נקודה מישר וחישוב יחס שטחי משולשים."
+  },
+  {
+    "youtubeId": "tZCM36nx63k",
+    "title": "גיאומטריה אנליטית 5 יח\"ל-הישר-שיעור 20 אחרון -מרחק נקודה מישר.נמשיך תרגול",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/02-point-line-distance",
+      "analytic/01-line-and-circle/08-combined"
+    ],
+    "minutes": 10,
+    "why": "חישוב שטח משולש מתוך אמצעי צלעותיו בעזרת קטע אמצעים, חיתוך ישרים ומרחק נקודה מישר."
+  },
+  {
+    "youtubeId": "PIJ6TdLYcHk",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 1-משוואת המעגל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/03-circle-equation"
+    ],
+    "minutes": 13,
+    "why": "משוואת המעגל $(x-a)^2+(y-b)^2=R^2$, קריאת מרכז ורדיוס, ובניית משוואת מעגל לפי קצות קוטר."
+  },
+  {
+    "youtubeId": "th8EKHAvWaA",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 2-תרגול",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/03-circle-equation",
+      "analytic/01-line-and-circle/08-combined"
+    ],
+    "minutes": 7,
+    "why": "משולש חסום במעגל: ביטוי נקודה בעזרת פרמטר $t$ והצבה במשוואת המעגל יחד עם אמצע קטע."
+  },
+  {
+    "youtubeId": "Is6HmeBbt60",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 3-תרגול מציאת פרמטר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/03-circle-equation"
+    ],
+    "minutes": 8,
+    "why": "תרגול מציאת פרמטר במשוואת מעגל בשאלת שלבים מדורגת."
+  },
+  {
+    "youtubeId": "bRRxkNcn8SE",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 4-תרגול מציאת פרמטר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/03-circle-equation",
+      "analytic/01-line-and-circle/08-combined"
+    ],
+    "minutes": 4,
+    "why": "מציאת נקודת חיתוך של ישר ומעגל על ידי הצבת משוואת הישר במעגל וסינון לפי רביע."
+  },
+  {
+    "youtubeId": "lFVozMU5ilc",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 5-מעגל שמשוואתו אינה מסודרת-השלמה לריבוע.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/03-circle-equation"
+    ],
+    "minutes": 5,
+    "why": "סידור משוואת מעגל כללית בעזרת השלמה לריבוע למציאת המרכז והרדיוס."
+  },
+  {
+    "youtubeId": "3IX1PwvBIpQ",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 6-איזורי המישור ביחס למעגל (כותרת מפחידה אבל לא באמת)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/03-circle-equation"
+    ],
+    "minutes": 6,
+    "why": "בדיקה לאילו ערכי $k$ משוואה ריבועית מתארת מעגל, נקודה או קבוצה ריקה בעזרת השלמה לריבוע."
+  },
+  {
+    "youtubeId": "R6MB5qssV3s",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 7-מרכז מעגל חוסם משולש",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/07-circle-from-conditions",
+      "analytic/01-line-and-circle/08-combined"
+    ],
+    "minutes": 13,
+    "why": "תרגול בגיאומטריה אנליטית של המעגל למציאת מרכז המעגל החוסם משולש."
+  },
+  {
+    "youtubeId": "P1W3G68HWbg",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 8-משיק למעגל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/04-tangent-at-point"
+    ],
+    "minutes": 3,
+    "why": "מציאת משוואת משיק למעגל בנקודה שעליו בעזרת ניצבות הרדיוס למשיק בנקודת ההשקה."
+  },
+  {
+    "youtubeId": "Bs6X_ouEua8",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 9-משיק למעגל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/04-tangent-at-point"
+    ],
+    "minutes": 4,
+    "why": "פתרון שאלת שלבים על משיק למעגל בגיאומטריה אנליטית."
+  },
+  {
+    "youtubeId": "ZyhsxgujfXY",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 10-מעגלים המשיקים לצירים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/07-circle-from-conditions"
+    ],
+    "minutes": 10,
+    "why": "קשר בין מרכז המעגל לרדיוס במעגל המשיק לציר $x$ או לציר $y$, ופתרון תרגיל לפי רביע."
+  },
+  {
+    "youtubeId": "ovqku3kNUUQ",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 10-מעגלים המשיקים לצירים תרגול",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/07-circle-from-conditions"
+    ],
+    "minutes": 8,
+    "why": "שלוש דוגמאות למציאת משוואות של מעגלים המשיקים לצירי הצירים."
+  },
+  {
+    "youtubeId": "4ihFEngl218",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 12-משוואת משיק למעגל.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/05-tangent-from-point"
+    ],
+    "minutes": 8,
+    "why": "מציאת משוואות משיקים למעגל ונקודות ההשקה שלהם כאשר נתון שיפוע המשיק."
+  },
+  {
+    "youtubeId": "KI8rpsF4NrY",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 14-מציאת משוואת מעגל חוסם ומשוואת מעגל חסום במשולש.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/07-circle-from-conditions",
+      "analytic/01-line-and-circle/08-combined"
+    ],
+    "minutes": 11,
+    "why": "מציאת משוואת מעגל חסום ומעגל חוסם במשולש ישר זווית שקודקודיו על הצירים."
+  },
+  {
+    "youtubeId": "6tD8WSlFj_k",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 15-מציאת אורך של משיק למעגל (חשוב)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/05-tangent-from-point"
+    ],
+    "minutes": 4,
+    "why": "חישוב אורך משיק מנקודה מחוץ למעגל בעזרת משולש ישר זווית של רדיוס, משיק ומרחק למרכז."
+  },
+  {
+    "youtubeId": "FOMvXx3x3Is",
+    "title": "קורס גיאומטריה אנליטית-המעגל 5 יח\"ל-שיעור 16 אחרון-אורך של משיק למעגל .תם ונשלם הקורס.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/05-tangent-from-point"
+    ],
+    "minutes": 16,
+    "why": "תרגול חישוב אורך של משיק למעגל בשאלת שלבים לסיום קורס המעגל."
+  },
+  {
+    "youtubeId": "tpqcc6On6DY",
+    "title": "גיאומטריה אנליטית 5 יחידות-המעגל.מציאת משוואת מעגל.תרגול.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/07-circle-from-conditions"
+    ],
+    "minutes": 13,
+    "why": "תרגול מציאת משוואת מעגל לפי תנאים נתונים בשלושה סעיפים."
+  },
+  {
+    "youtubeId": "ddloTRfzGPw",
+    "title": "✏️תרגול גיאומטריה אנליטית 5 יחידות -פרבולה ומעגל שאלה מסכמת.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola",
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/02-parabola/05-parabola-and-circle",
+      "analytic/02-parabola/06-combined"
+    ],
+    "minutes": 22,
+    "why": "שאלה מסכמת ברמת 5 יחידות המשלבת פרבולה ומעגל בשלושה סעיפים."
+  },
+  {
+    "youtubeId": "RqWLictPALo",
+    "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/02-find-p"
+    ],
+    "minutes": 15,
+    "why": "מציאת הפרמטר $p$ ומשוואת פרבולה קנונית בשתי דרכים: נוסחת מרחק והגדרת הפרבולה מול המדריך."
+  },
+  {
+    "youtubeId": "KAlDbBDwZlE",
+    "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/01-definition"
+    ],
+    "minutes": 7,
+    "why": "פתרון שאלת מרחקים בפרבולה קנונית שבה מרחק נקודה מהמוקד שווה למרחקה מהקודקוד."
+  },
+  {
+    "youtubeId": "FYwMCfAJkLk",
+    "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/04-parabola-and-line"
+    ],
+    "minutes": 7,
+    "why": "מציאת קודקודי משולש ישר זווית ושווה שוקיים החסום בפרבולה קנונית בשלוש דרכים ובעזרת סימטריה."
+  },
+  {
+    "youtubeId": "NDRZ68J6yAA",
+    "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 7-משוואת המשיק לפרבולה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/03-tangent-at-point"
+    ],
+    "minutes": 12,
+    "why": "מציאת נקודת השקה משיפוע המשיק לפרבולה, כתיבת משוואת המשיק וחיתוך עם המדריך."
+  },
+  {
+    "youtubeId": "3VSVdGUeowA",
+    "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 8-משוואת המשיק לפרבולה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/03-tangent-at-point"
+    ],
+    "minutes": 9,
+    "why": "בניית משוואת נורמל בנקודה כללית על פרבולה והוכחה שאורך קטע על ציר $x$ קבוע."
+  },
+  {
+    "youtubeId": "j47EIu29ePQ",
+    "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 9-משוואת המשיק לפרבולה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/03-tangent-at-point"
+    ],
+    "minutes": 7,
+    "why": "שימוש במשוואת המשיק לפרבולה $y\\cdot y_1=p(x+x_1)$ למציאת חיתוך עם ציר $x$ ושיעורי נקודת ההשקה."
+  },
+  {
+    "youtubeId": "D9fDMOrZGe8",
+    "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 10-משוואת המשיק לפרבולה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/04-parabola-and-line",
+      "analytic/02-parabola/03-tangent-at-point"
+    ],
+    "minutes": 12,
+    "why": "מצב הדדי בין ישר לפרבולה בעזרת הדיסקרימיננטה, כולל מקרה הקצה שבו $m=0$."
+  },
+  {
+    "youtubeId": "2SrCcyHdU4Q",
+    "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 11-משוואת המשיק לפרבולה פלוס מעגל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/05-parabola-and-circle"
+    ],
+    "minutes": 17,
+    "why": "מציאת פרבולה קנונית המשיקה למעגל דרך השקה משותפת, ניצבות רדיוס למשיק ופתרון יחיד."
+  },
+  {
+    "youtubeId": "HO8dHcm65PI",
+    "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 12-משוואת המשיק לפרבולה פלוס מעגל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/05-parabola-and-circle"
+    ],
+    "minutes": 17,
+    "why": "מציאת משוואת מעגל המשיק לפרבולה בנקודה נתונה באמצעות השוואת רדיוסים וניצבות למשיק."
+  },
+  {
+    "youtubeId": "qel0wsNlllg",
+    "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 13-פרבולה ומעגל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/05-parabola-and-circle"
+    ],
+    "minutes": 12,
+    "why": "פתרון סעיפי בגרות על מעגל ופרבולה קנונית המשיקים זה לזה, כולל השלמה לריבוע ודיסקרימיננטה."
+  },
+  {
+    "youtubeId": "MZYSG03_7mE",
+    "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 14- תרגול פרבולה וישר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/04-parabola-and-line",
+      "analytic/02-parabola/02-find-p"
+    ],
+    "minutes": 14,
+    "why": "תרגול מבגרות 572 על מציאת $p$ מהגדרת הפרבולה וחיתוך ישר $y=mx$ עם הפרבולות."
+  },
+  {
+    "youtubeId": "9APO8p9LfJ0",
+    "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 15- תרגול פרבולה ומשיק",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/03-tangent-at-point",
+      "analytic/02-parabola/06-combined"
+    ],
+    "minutes": 16,
+    "why": "תרגול מבגרות על משיקים מאונכים לשתי פרבולות קנוניות שנחתכים על ציר $y$."
+  },
+  {
+    "youtubeId": "35TrlTwQWLg",
+    "title": "גיאומטריה אנליטית-קורס פרבולה קנונית-שיעור 16- תרגול פרבולה,משיק ומעגל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/02-parabola"
+    ],
+    "units": [
+      "analytic/02-parabola/05-parabola-and-circle",
+      "analytic/02-parabola/06-combined"
+    ],
+    "minutes": 11,
+    "why": "תרגול מבגרות 572 על משיקים לפרבולה מנקודה שמחוצה לה ומעגל המשיק לפרבולה."
+  },
+  {
+    "youtubeId": "UdBegSLY4s4",
+    "title": "גיאומטריה אנליטית-קורס אליפסה קנונית-שיעור 6",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/03-find-equation",
+      "analytic/03-ellipse/06-combined"
+    ],
+    "minutes": 14,
+    "why": "מלבן חסום באליפסה קנונית שצלעותיו עוברות דרך המוקדים ומציאת משוואת האליפסה מהשטח."
+  },
+  {
+    "youtubeId": "mfzEfOnpI28",
+    "title": "גיאומטריה אנליטית-קורס אליפסה קנונית-שיעור 8-איזורי משנה ביחס לאליפסה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/02-canonical-equation"
+    ],
+    "minutes": 8,
+    "why": "קביעה מתי נקודה נמצאת על האליפסה, בתוכה או מחוצה לה לפי הצבה במשוואתה הקנונית."
+  },
+  {
+    "youtubeId": "U1f2U_41CFk",
+    "title": "גיאומטריה אנליטית-קורס אליפסה קנונית-שיעור 10-מעגל ואליפסה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/02-canonical-equation"
+    ],
+    "minutes": 9,
+    "why": "מציאת ערכי פרמטר שעבורם משוואה מתארת מעגל או אליפסה שאינה מעגל."
+  },
+  {
+    "youtubeId": "0Q_DkKzN5KE",
+    "title": "גיאומטריה אנליטית-קורס אליפסה קנונית-שיעור 12 אחרון -ישר ואליפסה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/03-ellipse"
+    ],
+    "units": [
+      "analytic/03-ellipse/06-combined"
+    ],
+    "minutes": 8,
+    "why": "בדיקת מצב הדדי של ישר ואליפסה — חיתוך, השקה או אי-חיתוך — בעזרת הדיסקרימיננטה."
+  },
+  {
+    "youtubeId": "irUnJFZkK3A",
+    "title": "היפרבולה - ציר ראשי, ציר משני ומרחק בין המוקדים | 5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/04-hyperbola"
+    ],
+    "units": [
+      "analytic/04-hyperbola/02-canonical-equation",
+      "analytic/04-hyperbola/03-find-equation"
+    ],
+    "minutes": 13,
+    "why": "היכרות עם ההיפרבולה הקנונית: ציר ראשי ומשני, מוקדים, אסימפטוטות ומציאת משוואה מנתונים."
+  },
+  {
+    "youtubeId": "DP7nf4mAnIo",
+    "title": "היפרבולה - מקום גיאומטרי של אמצעי קטעים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/04-hyperbola",
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/04-hyperbola/04-combined",
+      "analytic/05-loci/05-moving-point"
+    ],
+    "minutes": 19,
+    "why": "מציאת משוואת היפרבולה, בניית מקום גיאומטרי של אמצעי קטעים מהראשית ומציאת תחום הגדרה."
+  },
+  {
+    "youtubeId": "7PNTWdooouI",
+    "title": "מקומות גיאומטריים -שיעור 2-מהו מקום גיאומטרי-מרחק נקודה מישר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/01-condition-to-equation"
+    ],
+    "minutes": 12,
+    "why": "הסבר מושג המקום הגיאומטרי ומציאת מקום גיאומטרי של נקודות במרחקים שווים משני ישרים מקבילים."
+  },
+  {
+    "youtubeId": "GzMYpNalP-s",
+    "title": "מקומות גיאומטריים-שיעור 4-ניצבות של ישרים.מפגש גבהים במשולש",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/01-condition-to-equation"
+    ],
+    "minutes": 6,
+    "why": "פתרון שאלה במקומות גיאומטריים העוסקת בניצבות ישרים ובמפגש גבהים במשולש."
+  },
+  {
+    "youtubeId": "XUGYP4lDojo",
+    "title": "מקומות גיאומטריים-שיעור 5-מקומות גיאומטריים מעגל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/05-moving-point"
+    ],
+    "minutes": 8,
+    "why": "מציאת המקום הגיאומטרי של מרכזי כובד של משולשים החסומים במעגל על ידי ביטוי הקודקוד הנע."
+  },
+  {
+    "youtubeId": "yCmcIrdYp00",
+    "title": "מקומות גיאומטריים-שיעור 6-מקומות גיאומטריים פרבולה-סעיף מבגרות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/05-moving-point",
+      "analytic/05-loci/08-combined"
+    ],
+    "minutes": 9,
+    "why": "פתרון סעיף בגרות במקומות גיאומטריים על פרבולה קנונית בעזרת משיק וסימטריה לציר $x$."
+  },
+  {
+    "youtubeId": "0Hi5Mf7INmI",
+    "title": "מקומות גיאומטריים-שיעור 7-מקומות גיאומטריים אליפסה-סעיף מבגרות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/05-moving-point"
+    ],
+    "minutes": 8,
+    "why": "מציאת המקום הגיאומטרי של מפגש התיכונים במשולש שקודקודו נע על אליפסה."
+  },
+  {
+    "youtubeId": "KCqwLBaj2xU",
+    "title": "מקומות גיאומטריים -שיעור 8-משולש וישר ,מרחק נקודה מישר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/05-loci"
+    ],
+    "units": [
+      "analytic/05-loci/01-condition-to-equation"
+    ],
+    "minutes": 8,
+    "why": "מציאת המקום הגיאומטרי של קודקוד במשולש בעל גובה קבוע בעזרת נוסחת מרחק נקודה מישר."
+  },
+  {
+    "youtubeId": "MFjx112W7CY",
+    "title": "חלוקת קטע ביחס נתון ומרכז הכובד של משולש-גיאומטריה אנליטית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 10,
+    "why": "הוכחת הנוסחה למרכז הכובד של משולש בעזרת אמצע קטע ונוסחת חלוקת קטע ביחס $1:2$."
+  },
+  {
+    "youtubeId": "V9eg09MIOQs",
+    "title": "חלוקת קטע ביחס נתון-הסבר לנוסחה ע\"י תרגיל-גיאומטריה אנליטית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/01-line-equation"
+    ],
+    "minutes": 5,
+    "why": "הסבר נוסחת חלוקת קטע ביחס נתון ומציאת יחס החלוקה מתוך שיעור $x$ של הנקודה."
+  },
+  {
+    "youtubeId": "bNPtQWVjzHc",
+    "title": "מרחק נקודה מישר -גיאומטריה אנליטית 5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "analytic",
+    "lessons": [
+      "analytic/01-line-and-circle"
+    ],
+    "units": [
+      "analytic/01-line-and-circle/02-point-line-distance"
+    ],
+    "minutes": 8,
+    "why": "מעבר מזווית של ישר עם ציר $x$ לשיפוע, סידור למשוואה כללית וחישוב מרחקו מראשית הצירים."
+  },
+  {
+    "youtubeId": "5PHLuQEe2kg",
+    "title": "קורס וקטורים-שיעור 2- חיבור וקטורים , ואיך לבטא וקטור בתוך צורות גיאומטריות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/01-add-and-scale",
+      "vectors/01-geometric-vectors/03-divide-segment"
+    ],
+    "minutes": 8,
+    "why": "חיבור וקטורים כמסלול בתוך מלבן והבעת וקטורים בעזרת $u$ ו־$v$ עם יחסי חלוקת צלעות."
+  },
+  {
+    "youtubeId": "GyzfLixzwzE",
+    "title": "קורס וקטורים-שיעור 3- חיבור וקטורים , ואיך לבטא וקטור בתוך צורות גיאומטריות המשך",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/03-divide-segment"
+    ],
+    "minutes": 7,
+    "why": "הבעת וקטור במשולש עם נקודה המחלקת צלע ביחס $2:1$ והשוואה בין שני מסלולים שונים."
+  },
+  {
+    "youtubeId": "Cuw9hbtYT3g",
+    "title": "קורס וקטורים-שיעור 4-איך לבטא וקטורים במשולש הפעם נקודת מפגש תיכונים לגיוון.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/03-divide-segment"
+    ],
+    "minutes": 15,
+    "why": "הבעת וקטורים במשולש עם מפגש תיכונים ביחס $1:2$, משפט וקטור התיכון וסכום הווקטורים ממרכז הכובד."
+  },
+  {
+    "youtubeId": "WDtuMHwrYoY",
+    "title": "קורס וקטורים-שיעור 5-חיבור וביטוי וקטורים בפירמידה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/02-basis-in-solid"
+    ],
+    "minutes": 8,
+    "why": "הבעת וקטורים בפירמידה משולשת בעזרת שלושת וקטורי הבסיס $u, v, w$ ווקטור התיכון."
+  },
+  {
+    "youtubeId": "DMYgHOp9ReI",
+    "title": "קורס וקטורים-שיעור 6-חיבור וקטורים במקבילון -שיעור אחרון בנושא זה.ממשיכים הלאה...",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/02-basis-in-solid"
+    ],
+    "minutes": 13,
+    "why": "תכונות המקבילון בהבעת וקטורים, אלכסוני פאות צדדיות ומציאת ביטויים הפוכים ממערכת משוואות."
+  },
+  {
+    "youtubeId": "TXvpSOHctFA",
+    "title": "קורס וקטורים-שיעור 7-תלות ליניארית בין שני וקטורים-הסבר ושתי דוגמאות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/04-parallel-and-collinear"
+    ],
+    "minutes": 10,
+    "why": "הגדרת תלות ליניארית בין שני וקטורים והשימוש בה להוכחת מקבילות צלעות וחישוב יחסי אורכים."
+  },
+  {
+    "youtubeId": "khWfQnTPLaM",
+    "title": "קורס וקטורים-שיעור 8-תלות ליניארית בין שני וקטורים-דוגמא עם טרפז.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/04-parallel-and-collinear"
+    ],
+    "minutes": 14,
+    "why": "הוכחת מקבילות בטרפז בעזרת תלות ליניארית והשוואה בין הדרך הווקטורית לדרך הגיאומטרית."
+  },
+  {
+    "youtubeId": "wuLsGVRhRbE",
+    "title": "קורס וקטורים-שיעור 9-תלות ליניארית בין וקטורים-הפעם בטטראדר ( מה?!)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/04-parallel-and-collinear",
+      "vectors/01-geometric-vectors/02-basis-in-solid"
+    ],
+    "minutes": 16,
+    "why": "הבעת וקטורים בטטראדר והוכחת מקבילות של קטעים במרחב בעזרת תלות ליניארית."
+  },
+  {
+    "youtubeId": "PSDxewuNmBs",
+    "title": "קורס וקטורים-שיעור 10-ביטוי וקטורים על ידי פרמטרים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/03-divide-segment"
+    ],
+    "minutes": 7,
+    "why": "הבעת נקודה משתנה על קטע באמצעות פרמטר $t$ והקשר שבין ערכי $t$ ליחס החלוקה."
+  },
+  {
+    "youtubeId": "yX5U6Vc8SRU",
+    "title": "קורס וקטורים-שיעור 11-המשך ביטוי וקטורים על ידי פרמטרים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/03-divide-segment"
+    ],
+    "minutes": 10,
+    "why": "ביטוי צלעות מקבילות בטרפז באמצעות פרמטר $t$ ומציאת ערכו מהשוואת שני ביטויים וקטוריים."
+  },
+  {
+    "youtubeId": "osBr7DyqhQ0",
+    "title": "קורס וקטורים-שיעור 12-ביטוי וקטורים על ידי פרמטרים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/07-combined"
+    ],
+    "minutes": 9,
+    "why": "בניית מסלולים וביטוי וקטורים עם שני פרמטרים $\\alpha$ ו־$\\lambda$ תוך בידוד וקטור והפרדת מקדמים."
+  },
+  {
+    "youtubeId": "JE8G7urwA_g",
+    "title": "קורס וקטורים-שיעור 13-ביטוי וקטורים על ידי פרמטרים ומסקנות גיאומטריות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/04-parallel-and-collinear",
+      "vectors/01-geometric-vectors/07-combined"
+    ],
+    "minutes": 19,
+    "why": "עבודה עם שלושה פרמטרים בביטויים וקטוריים להוכחת מקבילות והסקת יחסי חלוקת קטעים."
+  },
+  {
+    "youtubeId": "kNBk7VasNaI",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 15-המשך ביטוי הוקטור הגיאומטרי ותלות ליניארית בין וקטורים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/04-parallel-and-collinear"
+    ],
+    "minutes": 8,
+    "why": "הוכחה שנקודה נמצאת על תיכון במשולש ומציאת יחס החלוקה בעזרת תלות ליניארית ממוצא משותף."
+  },
+  {
+    "youtubeId": "ZwhDE7vrD3k",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 16- ביטוי הוקטור הגיאומטרי ותלות ליניארית בין וקטורים במקבילון",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/04-parallel-and-collinear",
+      "vectors/01-geometric-vectors/05-segments-intersection"
+    ],
+    "minutes": 14,
+    "why": "בחירת בסיס $u, v, w$ במקבילון, הוכחה שנקודה על ישר בעזרת יחידות ההצגה ומקבילות במרחב."
+  },
+  {
+    "youtubeId": "lRm4iEp9IAs",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 17- וקטורים שמוצאם באותה נקודה וסופם על אותו ישר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/04-parallel-and-collinear"
+    ],
+    "minutes": 10,
+    "why": "המשפט על שלושה וקטורים ממוצא משותף שסופם על ישר אחד (סכום המקדמים 1) והוכחתו מתלות ליניארית."
+  },
+  {
+    "youtubeId": "4k3WD6gtXKc",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 18- וקטורים שמוצאם באותה נקודה וסופם על אותו ישר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/04-parallel-and-collinear",
+      "vectors/01-geometric-vectors/03-divide-segment"
+    ],
+    "minutes": 7,
+    "why": "שימוש בסכום מקדמים שווה $1$ לווקטורים ממוצא משותף למציאת פרמטרים ויחס חלוקת קטע."
+  },
+  {
+    "youtubeId": "jjTmg5MiDY0",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 19- וקטור שהוא קומבינציה ליניארית של שני וקטורים הקובעים מישור...",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/06-line-meets-plane"
+    ],
+    "minutes": 12,
+    "why": "קומבינציה ליניארית של שני וקטורים הפורסים מישור להוכחה שווקטור מוכל במישור או מקביל לו."
+  },
+  {
+    "youtubeId": "8CfHlU1XsnA",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 20- וקטור שהוא קומבינציה ליניארית של שני וקטורים הקובעים מישור...",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/06-line-meets-plane"
+    ],
+    "minutes": 10,
+    "why": "הוכחת שייכות נקודה למישור פאה בטטראדר ומקבילות קטע למישור בעזרת קומבינציה ליניארית."
+  },
+  {
+    "youtubeId": "YxoZNOl_jm8",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 21- וקטור שהוא קומבינציה ליניארית של שני וקטורים הקובעים מישור...",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/06-line-meets-plane"
+    ],
+    "minutes": 13,
+    "why": "מציאת ערכי פרמטר $t$ בקובייה שבהם וקטור מקביל לפאות או לבסיס לפי צירוף ליניארי של שני וקטורים."
+  },
+  {
+    "youtubeId": "svGzyK4unIY",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 22- שיעור קצר בביטוי וקטורים .",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/02-basis-in-solid"
+    ],
+    "minutes": 5,
+    "why": "תרגול קצר של בחירת מסלול, חצאי וקטורים וצמצום איברים מנוגדים בהבעת וקטור בגוף."
+  },
+  {
+    "youtubeId": "snJ-V9W6O8A",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 24- יחידות ההצגה .",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/01-geometric-vectors"
+    ],
+    "units": [
+      "vectors/01-geometric-vectors/05-segments-intersection"
+    ],
+    "minutes": 10,
+    "why": "שיטת הביטוי הכפול ויחידות ההצגה למציאת פרמטרים נעלמים מהשוואת מקדמי וקטורי הבסיס."
+  },
+  {
+    "youtubeId": "1EigmzKqZYY",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 26- אורך של וקטור,זוית בין שני וקטורים,מכפלה סקלרית של שני וקטורים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/01-definition-and-angle",
+      "vectors/02-dot-product/02-length"
+    ],
+    "minutes": 3,
+    "why": "תרגול אורך של וקטור, זווית בין שני וקטורים ומכפלה סקלרית."
+  },
+  {
+    "youtubeId": "YlwYfNLHQ6Q",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 27- אורך של וקטור,זוית בין שני וקטורים,מכפלה סקלרית של שני וקטורים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/01-definition-and-angle",
+      "vectors/02-dot-product/02-length"
+    ],
+    "minutes": 3,
+    "why": "המשך תרגול על אורך של וקטור, זווית בין שני וקטורים ומכפלה סקלרית."
+  },
+  {
+    "youtubeId": "gD-M_0dZJ6U",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 28- אורך של וקטור,זוית בין שני וקטורים,מכפלה סקלרית של שני וקטורים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/02-length"
+    ],
+    "minutes": 5,
+    "why": "חישוב אורך של צירוף ליניארי של שני וקטורים מאונכים על ידי כפל הווקטור בעצמו והוצאת שורש."
+  },
+  {
+    "youtubeId": "JypR1fDPLcQ",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 29- אורך של וקטור,זוית בין שני וקטורים,מכפלה סקלרית של שני וקטורים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/01-definition-and-angle"
+    ],
+    "minutes": 7,
+    "why": "חישוב זווית בין שני וקטורים המורכבים מווקטורים מאונכים בעזרת מכפלה סקלרית ואורכי הווקטורים."
+  },
+  {
+    "youtubeId": "tpAqzX2Uf7k",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 30- בעיות במישור-זוית בין שני וקטורים,מכפלה של שני וקטורים,מלבן",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/01-definition-and-angle"
+    ],
+    "minutes": 21,
+    "why": "מציאת זווית בין שני וקטורים במלבן בעזרת מכפלה סקלרית והזזת וקטור למוצא משותף, וגם בטריגונומטריה."
+  },
+  {
+    "youtubeId": "bY8zriDz1ac",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 31- בעיות במישור-זוית בין שני וקטורים,מכפלה של שני וקטורים,שטח משולש",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/01-definition-and-angle",
+      "vectors/02-dot-product/06-combined"
+    ],
+    "minutes": 11,
+    "why": "מציאת זווית ושטח משולש בתוך משולש ישר זווית בעזרת מכפלה סקלרית וחישוב אורכי וקטורים."
+  },
+  {
+    "youtubeId": "dJkWipOK3Yc",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 32- בעיות במישור-מכפלה סקלרית עם פרמטרים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/01-definition-and-angle",
+      "vectors/02-dot-product/06-combined"
+    ],
+    "minutes": 14,
+    "why": "שימוש בנוסחת הזווית בין וקטורים עם פרמטר $t$ למציאת מיקומי נקודה המקיימים זווית נתונה."
+  },
+  {
+    "youtubeId": "wth8zWyaJuQ",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 33- זוית בין שני וקטורים -בעיות במרחב",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/01-definition-and-angle",
+      "vectors/02-dot-product/02-length"
+    ],
+    "minutes": 13,
+    "why": "חישוב אורכי קטעים והזווית שביניהם בתיבה במרחב בעזרת בסיס אורתוגונלי ומכפלה סקלרית."
+  },
+  {
+    "youtubeId": "2J3K3Fu6IX4",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 34- זוית בין שני וקטורים -בעיות במרחב",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/01-definition-and-angle"
+    ],
+    "minutes": 14,
+    "why": "חישוב זווית בין שני וקטורים בתיבה במרחב באמצעות נוסחת הקוסינוס והבעה בווקטורי הבסיס."
+  },
+  {
+    "youtubeId": "26S-mayiIPM",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 35- זוית בין שני וקטורים -בעיות במרחב,מנסרה ישרה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/01-definition-and-angle",
+      "vectors/02-dot-product/06-combined"
+    ],
+    "minutes": 21,
+    "why": "מציאת אורך מקצוע וזוויות במנסרה ישרה משולשת בעזרת מכפלה סקלרית ואורכי וקטורים."
+  },
+  {
+    "youtubeId": "FBO4LjRdbYk",
+    "title": "קורס הוקטור הגיאומטרי-שיעור 36- בעיות במרחב -פירמידה .",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/03-perpendicular-vectors",
+      "vectors/02-dot-product/06-combined"
+    ],
+    "minutes": 10,
+    "why": "הוכחות בפירמידה שבסיסה מקבילית באמצעות מכפלה סקלרית שווה לאפס לווקטורים מאונכים."
+  },
+  {
+    "youtubeId": "ATnxiCLMTdg",
+    "title": "קורס הוקטור הגיאומטרי-תרגול 1- בעיות במרחב -פירמידה שבסיסה ריבוע,וקטורים מאונכים ועוד",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/02-dot-product"
+    ],
+    "units": [
+      "vectors/02-dot-product/03-perpendicular-vectors",
+      "vectors/02-dot-product/06-combined"
+    ],
+    "minutes": 21,
+    "why": "שאלת תרגול בפירמידה ריבועית המשלבת וקטורים מאונכים, מציאת אורך מקצוע וחישוב שטח משולש."
+  },
+  {
+    "youtubeId": "fLDmlrH8jNI",
+    "title": "קורס הוקטור האלגברי-שיעור 1-הקדמה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/03-lines-and-planes"
+    ],
+    "units": [
+      "vectors/03-lines-and-planes/01-coordinates"
+    ],
+    "minutes": 6,
+    "why": "היכרות עם מערכת הצירים התלת-ממדית $x,y,z$, מיקום נקודות במרחב ובניית גופים מהן."
+  },
+  {
+    "youtubeId": "0IGfZ8L_cpo",
+    "title": "קורס הוקטור האלגברי -שיעור 4-אמצע של קטע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/03-lines-and-planes"
+    ],
+    "units": [
+      "vectors/03-lines-and-planes/01-coordinates"
+    ],
+    "minutes": 19,
+    "why": "נוסחת אמצע קטע במרחב, מציאת קודקודים חסרים וקטע אמצעים בהצגה אלגברית."
+  },
+  {
+    "youtubeId": "RubX5XXxLsg",
+    "title": "קורס הוקטור האלגברי -שיעור 5-חלוקת קטע ביחס נתון",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/03-lines-and-planes"
+    ],
+    "units": [
+      "vectors/03-lines-and-planes/01-coordinates"
+    ],
+    "minutes": 22,
+    "why": "חלוקת קטע ביחס נתון בשלושה ממדים ומציאת נקודת החלוקה או קצה הקטע."
+  },
+  {
+    "youtubeId": "SGCntgdGrTE",
+    "title": "קורס הוקטור האלגברי -שיעור 6-חלוקת קטע ביחס נתון ונקודת מפגש תיכונים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/03-lines-and-planes"
+    ],
+    "units": [
+      "vectors/03-lines-and-planes/01-coordinates"
+    ],
+    "minutes": 21,
+    "why": "מציאת מרכז הכובד במרחב בשלוש דרכים והוכחת מקבילות וקטורים בפירמידה בהצגה אלגברית."
+  },
+  {
+    "youtubeId": "lED48P64G1A",
+    "title": "קורס הוקטור האלגברי -שיעור 7-אורך של וקטור ומרחק בין שתי נקודות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/03-lines-and-planes"
+    ],
+    "units": [
+      "vectors/03-lines-and-planes/01-coordinates"
+    ],
+    "minutes": 13,
+    "why": "אורך וקטור, מרחק בין שתי נקודות במרחב ומציאת נקודה במישור $xy$ במרחק שווה משלוש נקודות."
+  },
+  {
+    "youtubeId": "qLR8LVyaxj0",
+    "title": "קורס הוקטור האלגברי -שיעור 8-אורך של וקטור ומרחק בין שתי נקודות.עוד שתי דוגמאות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/03-lines-and-planes"
+    ],
+    "units": [
+      "vectors/03-lines-and-planes/01-coordinates"
+    ],
+    "minutes": 16,
+    "why": "שתי דוגמאות לחישוב אורך קטע במרחב ומציאת וקטור כיוון החוצה זווית בין שני וקטורים."
+  },
+  {
+    "youtubeId": "A5Fv992CrpE",
+    "title": "קורס הוקטור האלגברי -שיעור 9-מציאת וקטור המאונך לשני וקטורים נתונים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/03-lines-and-planes"
+    ],
+    "units": [
+      "vectors/03-lines-and-planes/04-plane-equation"
+    ],
+    "minutes": 10,
+    "why": "מציאת וקטור המאונך לשני וקטורים נתונים על ידי מערכת של שתי מכפלות סקלריות השוות לאפס."
+  },
+  {
+    "youtubeId": "pq0S03UmWTg",
+    "title": "קורס הוקטור האלגברי -שיעור 11-המצב הדדי בין שני ישרים במרחב",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/01-two-lines"
+    ],
+    "minutes": 17,
+    "why": "זיהוי מצב הדדי בין שני ישרים במרחב — מקבילים, מתלכדים, נחתכים או מצטלבים — ומציאת נקודת חיתוך."
+  },
+  {
+    "youtubeId": "1BSa1JaHTuo",
+    "title": "קורס הוקטור האלגברי -שיעור 14-המשוואה הכללית של מישור (משוואה אלגברית).חלק א.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/03-lines-and-planes"
+    ],
+    "units": [
+      "vectors/03-lines-and-planes/04-plane-equation"
+    ],
+    "minutes": 18,
+    "why": "המשוואה הכללית של מישור, בדיקת נקודות וחיתוך עם הצירים, ומציאת משוואת מישור דרך שלוש נקודות."
+  },
+  {
+    "youtubeId": "103ql1MaOjY",
+    "title": "קורס הוקטור האלגברי -שיעור 15-המשוואה הכללית של מישור. חלק ב.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/03-lines-and-planes"
+    ],
+    "units": [
+      "vectors/03-lines-and-planes/04-plane-equation"
+    ],
+    "minutes": 18,
+    "why": "הנורמל של משוואת מישור כווקטור כיוון לישר המאונך לו, והוכחה שארבע נקודות אינן במישור אחד."
+  },
+  {
+    "youtubeId": "CykVIw20Gp8",
+    "title": "קורס הוקטור האלגברי -שיעור 16-המשוואה הכללית של מישור חלק ג.משוואת מישור ונקודת חיתוך בין ישר למישור",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/03-lines-and-planes",
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/03-lines-and-planes/04-plane-equation",
+      "vectors/04-relations-and-angles/02-line-and-plane"
+    ],
+    "minutes": 15,
+    "why": "מציאת משוואת מישור בעזרת נורמל וחישוב נקודת הפגיעה של גובה הפירמידה במישור הבסיס."
+  },
+  {
+    "youtubeId": "ECvV-FCzsH0",
+    "title": "קורס הוקטור האלגברי -שיעור 17-המשוואה הכללית של מישור. חלק ד.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/03-lines-and-planes"
+    ],
+    "units": [
+      "vectors/03-lines-and-planes/04-plane-equation",
+      "vectors/03-lines-and-planes/06-plane-through-lines"
+    ],
+    "minutes": 17,
+    "why": "משוואות מישורי הצירים ובניית משוואת מישור שנקבע על ידי שני ישרים נחתכים."
+  },
+  {
+    "youtubeId": "yRWOj1ZR_7I",
+    "title": "קורס הוקטור האלגברי -שיעור 18-המשוואה הכללית של מישור. חלק ה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/03-lines-and-planes"
+    ],
+    "units": [
+      "vectors/03-lines-and-planes/04-plane-equation",
+      "vectors/03-lines-and-planes/06-plane-through-lines"
+    ],
+    "minutes": 8,
+    "why": "מציאת מישור הניצב לישר ומכיל ישר שני, ובניית מישור מקביל למישור $xy$."
+  },
+  {
+    "youtubeId": "wrNPBOLc7fk",
+    "title": "קורס הוקטור האלגברי -שיעור 19-המשוואה הכללית של מישור. חלק ו.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/03-lines-and-planes"
+    ],
+    "units": [
+      "vectors/03-lines-and-planes/05-switching-forms"
+    ],
+    "minutes": 13,
+    "why": "מעבר ממשוואה כללית של מישור להצגה פרמטרית ומציאת ישר על מישור בעזרת ניצבות לנורמל."
+  },
+  {
+    "youtubeId": "7rGqyeVqiG4",
+    "title": "קורס הוקטור האלגברי -שיעור 20-המצב ההדדי בין ישר למישור.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles",
+      "vectors/03-lines-and-planes"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/02-line-and-plane",
+      "vectors/03-lines-and-planes/05-switching-forms"
+    ],
+    "minutes": 15,
+    "why": "בדיקת מצב הדדי בין ישר למישור (חותך, מקביל או מוכל) ומעבר מהצגה פרמטרית של מישור למשוואה."
+  },
+  {
+    "youtubeId": "fQU4Mn_LcYY",
+    "title": "קורס הוקטור האלגברי -שיעור 24-מצב הדדי בין שני מישורים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "vectors",
+    "lessons": [
+      "vectors/04-relations-and-angles"
+    ],
+    "units": [
+      "vectors/04-relations-and-angles/03-two-planes"
+    ],
+    "minutes": 13,
+    "why": "זיהוי מצב הדדי בין שני מישורים — מקבילים, מתלכדים או נחתכים — בעזרת תלות ליניארית של הנורמלים."
+  },
+  {
+    "youtubeId": "ZoLxytPQrAk",
+    "title": "קורס טריגונומטריה במרחב-5 יחידות-שיעור 2-ישר המאונך למישור ,מאונך לכל ישר על המישור העובר דרך עקבו.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/01-line-and-base"
+    ],
+    "minutes": 11,
+    "why": "משפט ישר המאונך למישור והשימוש בו למציאת זווית בין מקצוע לבסיס בפירמידה מלבנית."
+  },
+  {
+    "youtubeId": "5delZjeW4XI",
+    "title": "קורס טריגונומטריה במרחב-5 יחידות-שיעור 3-מציאת זוית בין שני מישורים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/04-angle-between-planes",
+      "space/01-angles-in-solids/01-line-and-base"
+    ],
+    "minutes": 11,
+    "why": "מציאת זווית בין שני מישורים בעזרת אנכים לישר החיתוך וזווית בין ישר למישור בסעיף המשך."
+  },
+  {
+    "youtubeId": "W5vuddh0Dec",
+    "title": "קורס טריגונומטריה במרחב-5 יחידות-שיעור 5-תיבה שבסיסה ריבוע.שטח מעטפת ונפח.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes",
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/01-prism",
+      "space/01-angles-in-solids/01-line-and-base"
+    ],
+    "minutes": 11,
+    "why": "היכרות עם תיבה ריבועית, מציאת זווית בין אלכסון פאה לבסיס וחישוב שטח מעטפת ונפח."
+  },
+  {
+    "youtubeId": "-VeJ2uu0vwA",
+    "title": "קורס טריגונומטריה במרחב-5 יחידות-שיעור 6-תיבה שבסיסה ריבוע.שטח פנים ונפח.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes",
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/01-prism",
+      "space/02-areas-and-volumes/04-from-angle-to-volume"
+    ],
+    "minutes": 6,
+    "why": "מעבר מזווית של אלכסון תיבה ריבועית עם הבסיס אל גובה התיבה, נפחה ושטח הפנים שלה."
+  },
+  {
+    "youtubeId": "iYQ3xlX5qVw",
+    "title": "קורס טריגונומטריה במרחב-5 יחידות-שיעור 7-תיבה ריבועית,אלכסון תיבה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/01-prism"
+    ],
+    "minutes": 10,
+    "why": "פתרון שאלה בתיבה ריבועית בעזרת יחס בין אלכסון התיבה לצלע הבסיס וחישוב זווית ושטח משולש."
+  },
+  {
+    "youtubeId": "6xYDnpOEPOA",
+    "title": "קורס טריגונומטריה במרחב-5 יחידות-שיעור 10-נכיר את התכונות של מנסרה משולשת.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/01-prism"
+    ],
+    "minutes": 4,
+    "why": "תכונות המנסרה המשולשת הישרה והמשוכללת ונוסחאות שטח המעטפת, שטח הפנים והנפח."
+  },
+  {
+    "youtubeId": "6PnZdBLuiKw",
+    "title": "קורס טריגונומטריה במרחב-5 יחידות-שיעור 11-מנסרה-זוית בין ישר למישור וזוית בין שני מישורים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/01-line-and-base",
+      "space/01-angles-in-solids/04-angle-between-planes"
+    ],
+    "minutes": 10,
+    "why": "פתרון שאלת מנסרה הכוללת זווית בין ישר למישור וזווית בין שני מישורים."
+  },
+  {
+    "youtubeId": "kbZ-nbU69kI",
+    "title": "קורס טריגונומטריה במרחב-5 יחידות-שיעור 15-מנסרה-שאלה עם פרמטרים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/05-letters-and-angles"
+    ],
+    "minutes": 9,
+    "why": "מנסרה ישרה עם פרמטרים: הבעת צלע הבסיס באמצעות הגובה $H$ והזווית $\\alpha$ בעזרת משפט הסינוסים."
+  },
+  {
+    "youtubeId": "MLcg_o6N_A0",
+    "title": "קורס טריגונומטריה במרחב 5 יח\"ל-שיעור 16-פירמידה ישרה שבסיסה מלבן או ריבוע-נכיר מושגים ואז נתרגל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes",
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/02-pyramid",
+      "space/01-angles-in-solids/05-foot-of-height"
+    ],
+    "minutes": 5,
+    "why": "מושגי היסוד בפירמידה ישרה מרובעת, מקום עקב הגובה במפגש האלכסונים ונוסחאות שטח ונפח."
+  },
+  {
+    "youtubeId": "CvOxnCDoXvw",
+    "title": "קורס טריגונומטריה במרחב 5 יח\"ל-שיעור 17-פירמידה ישרה שבסיסה ריבוע.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids",
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/01-angles-in-solids/01-line-and-base",
+      "space/02-areas-and-volumes/04-from-angle-to-volume"
+    ],
+    "minutes": 5,
+    "why": "זווית בין מקצוע צדדי לבסיס בפירמידה ריבועית ומעבר ממנה לגובה הפירמידה ולנפחה."
+  },
+  {
+    "youtubeId": "tKkhaXnE510",
+    "title": "קורס טריגונומטריה במרחב 5 יח\"ל-שיעור 18-פירמידה ישרה שבסיסה ריבוע.זוית בין שני מישורים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/04-angle-between-planes"
+    ],
+    "minutes": 12,
+    "why": "מציאת זווית בין שני מישורים בפירמידה ישרה שבסיסה ריבוע."
+  },
+  {
+    "youtubeId": "wzdEQZoxQZ4",
+    "title": "קורס טריגונומטריה במרחב 5 יח\"ל-שיעור 19-פירמידה ישרה שבסיסה ריבוע.זוית בין שני מישורים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/04-angle-between-planes"
+    ],
+    "minutes": 10,
+    "why": "תרגול נוסף של זווית בין שני מישורים בפירמידה ישרה שבסיסה ריבוע."
+  },
+  {
+    "youtubeId": "xyuIlu_Ps34",
+    "title": "קורס טריגונומטריה במרחב 5 יח\"ל-שיעור 20-פירמידה ישרה שבסיסה מלבן.זוית בין שני מישורים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/04-angle-between-planes"
+    ],
+    "minutes": 10,
+    "why": "חישוב זווית בין שני מישורים בפירמידה ישרה שבסיסה מלבן."
+  },
+  {
+    "youtubeId": "dHIok6iG9a0",
+    "title": "קורס טריגונומטריה במרחב 5 יח\"ל-שיעור 21-פירמידה ישרה שבסיסה משולש שווה צלעות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/03-trig-in-the-base",
+      "space/02-areas-and-volumes/02-pyramid"
+    ],
+    "minutes": 10,
+    "why": "פתרון שאלה בפירמידה ישרה שבסיסה משולש שווה צלעות ברמת 5 יחידות."
+  },
+  {
+    "youtubeId": "2Soy640syh8",
+    "title": "קורס טריגונומטריה במרחב 5 יח\"ל-שיעור 23-פירמידה ישרה שבסיסה משולש שווה שוקיים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/03-trig-in-the-base",
+      "space/02-areas-and-volumes/02-pyramid"
+    ],
+    "minutes": 11,
+    "why": "פתרון שאלה בפירמידה ישרה שבסיסה משולש שווה שוקיים ברמת 5 יחידות."
+  },
+  {
+    "youtubeId": "RLhQqCby02Q",
+    "title": "קורס טריגונומטריה במרחב 5 יח\"ל-שיעור 24-פירמידה ישרה שבסיסה משולש שווה שוקיים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/03-trig-in-the-base",
+      "space/02-areas-and-volumes/02-pyramid"
+    ],
+    "minutes": 10,
+    "why": "שאלה נוספת בשלושה סעיפים על פירמידה ישרה שבסיסה משולש שווה שוקיים."
+  },
+  {
+    "youtubeId": "lwcDgf4-5RI",
+    "title": "קורס טריגונומטריה במרחב 5 יח\"ל-שיעור 25 אחרון -פירמידה ישרה שבסיסה ישר זוית.(בהמשך יהיה תרגולים) .",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/02-pyramid"
+    ],
+    "minutes": 11,
+    "why": "פתרון שאלה בפירמידה ישרה שבסיסה משולש ישר זווית לסיום הקורס ל־5 יחידות."
+  },
+  {
+    "youtubeId": "dU1VhM3moQA",
+    "title": "קורס טריגונומטריה במרחב 5 יח\"ל-תרגול 1-מנסרה ישרה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids",
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/01-angles-in-solids/04-angle-between-planes",
+      "space/02-areas-and-volumes/05-letters-and-angles"
+    ],
+    "minutes": 13,
+    "why": "מנסרה ישרה עם זווית בין מישורים לפי משפט שלושת האנכים והבעת הנפח באמצעות פרמטר וזוויות."
+  },
+  {
+    "youtubeId": "1Ipo_tsaqn0",
+    "title": "קורס טריגונומטריה במרחב 4 יחידות-שיעור 2-תיבה שבסיסה ריבוע.זוית בין ישר לבסיס",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/01-line-and-base"
+    ],
+    "minutes": 9,
+    "why": "שיטה שיטתית למציאת זווית בין אלכסון פאה לבסיס בתיבה ריבועית דרך ההיטל והורדת אנך."
+  },
+  {
+    "youtubeId": "TWqdQh1kA7I",
+    "title": "קורס טריגונומטריה במרחב 4 יחידות-שיעור 3-תיבה שבסיסה ריבוע.שטח מעטפת.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/01-prism"
+    ],
+    "minutes": 9,
+    "why": "חישוב שטח מעטפת של תיבה שבסיסה ריבוע בשני סעיפים."
+  },
+  {
+    "youtubeId": "vHPVnNbenoU",
+    "title": "קורס טריגונומטריה במרחב 4 יחידות-שיעור 4-תיבה שבסיסה ריבוע.נפח תיבה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/01-prism"
+    ],
+    "minutes": 7,
+    "why": "תרגיל מדורג לחישוב נפח של תיבה שבסיסה ריבוע."
+  },
+  {
+    "youtubeId": "_Ft2LeDaQTo",
+    "title": "קורס טריגונומטריה במרחב 4 יחידות-שיעור 5-תיבה שבסיסה ריבוע.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/01-line-and-base"
+    ],
+    "minutes": 4,
+    "why": "מציאת זווית בין אלכסון תיבה ריבועית לבסיס בעזרת משפט פיתגורס והוצאת המשולש ישר הזווית."
+  },
+  {
+    "youtubeId": "hLWuXHMiknc",
+    "title": "קורס טריגונומטריה במרחב 4 יחידות-שיעור 6-תיבה שבסיסה ריבוע.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids",
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/01-angles-in-solids/01-line-and-base",
+      "space/02-areas-and-volumes/01-prism"
+    ],
+    "minutes": 8,
+    "why": "זיהוי זווית בין ישר למישור בתיבה ריבועית וחישוב גובה התיבה והנפח."
+  },
+  {
+    "youtubeId": "LOSjsMI50Ko",
+    "title": "קורס טריגונומטריה במרחב 4 יחידות-שיעור 9-תיבה שבסיסה מלבן.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/01-prism"
+    ],
+    "minutes": 9,
+    "why": "חישוב אלכסון תיבה מלבנית בשני שלבי פיתגורס ושטח משולש בתוך המלבן שבין אלכסוני התיבה."
+  },
+  {
+    "youtubeId": "8_hQP7EDQug",
+    "title": "קורס טריגונומטריה במרחב 4 יחידות-שיעור 10-קוביה.שטח פנים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes",
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/01-prism",
+      "space/01-angles-in-solids/01-line-and-base"
+    ],
+    "minutes": 6,
+    "why": "מעבר משטח פנים של קובייה אל אורך המקצוע, הנפח והזווית בין אלכסון הקובייה לבסיס."
+  },
+  {
+    "youtubeId": "0DAgzhSA20k",
+    "title": "קורס טריגונומטריה במרחב 4 יחידות-שיעור 14-פירמידה ישרה שבסיסה מלבן.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/01-angles-in-solids"
+    ],
+    "units": [
+      "space/01-angles-in-solids/05-foot-of-height",
+      "space/01-angles-in-solids/04-angle-between-planes"
+    ],
+    "minutes": 9,
+    "why": "פירמידה ישרה מלבנית: הורדת הגובה למפגש האלכסונים וחישוב הזוויות בין גובהי הפאות לבסיס."
+  },
+  {
+    "youtubeId": "p6TMlZWoaZ8",
+    "title": "קורס טריגונומטריה במרחב 4 יחידות-שיעור 15-פירמידה ישרה שבסיסה מלבן.שטח פנים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "space",
+    "lessons": [
+      "space/02-areas-and-volumes"
+    ],
+    "units": [
+      "space/02-areas-and-volumes/02-pyramid"
+    ],
+    "minutes": 10,
+    "why": "תרגול חישוב שטח פנים של פירמידה ישרה שבסיסה מלבן."
+  },
+  {
+    "youtubeId": "3Y1kqYOGMCQ",
+    "title": "מספרים מרוכבים-שיעור 2-חיבור,חיסור וכפל של מספרים מרוכבים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/02-add-multiply"
+    ],
+    "minutes": 8,
+    "why": "חיבור, חיסור וכפל של מספרים מרוכבים בהצגה אלגברית והחלפת $i^2$ ב־$-1$."
+  },
+  {
+    "youtubeId": "yKxa6EyQ0AE",
+    "title": "מספרים מרוכבים-שיעור 3-חילוק של מספרים מרוכבים והכרת המספר הצמוד",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/03-division"
+    ],
+    "minutes": 13,
+    "why": "היכרות עם המספר הצמוד ושיטת הכפל של מונה ומכנה בצמוד לביצוע חילוק במספרים מרוכבים."
+  },
+  {
+    "youtubeId": "mnafD93Z3vE",
+    "title": "מספרים מרוכבים-שיעור 4-שיוויון בין מספרים מרוכבים-פתרון משוואה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/04-equate-parts"
+    ],
+    "minutes": 12,
+    "why": "פתרון משוואות במספרים מרוכבים על ידי השוואת החלק הממשי לחלק הממשי והמדומה למדומה."
+  },
+  {
+    "youtubeId": "js3ovTGXnzE",
+    "title": "מספרים מרוכבים-שיעור 5 -מספרים מרוכבים בסדרה חשבונית והנדסית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex-sequences",
+    "lessons": [
+      "complex-sequences/01-spirals",
+      "complex-sequences/02-sums"
+    ],
+    "units": [
+      "complex-sequences/01-spirals/02-general-term",
+      "complex-sequences/02-sums/01-finite-sum"
+    ],
+    "minutes": 12,
+    "why": "חישוב איבר כללי וסכום איברים בסדרה חשבונית ובסדרה הנדסית שאיבריה והמנה שלה הם מספרים מרוכבים."
+  },
+  {
+    "youtubeId": "Wmwat08ePCc",
+    "title": "מספרים מרוכבים-שיעור 6 -משוואות עם נעלמים מרוכבים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/01-algebraic-form"
+    ],
+    "units": [
+      "complex/01-algebraic-form/03-division",
+      "complex/01-algebraic-form/04-equate-parts"
+    ],
+    "minutes": 10,
+    "why": "פתרון משוואות עם נעלם מרוכב $z$ באמצעות בידוד הנעלם, הוצאת גורם משותף וחילוק בצמוד."
+  },
+  {
+    "youtubeId": "7LkIQWnlz88",
+    "title": "שיעור 14-מספרים מרוכבים-משפט דה מואבר חלק ב",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/04-de-moivre"
+    ],
+    "units": [
+      "complex/04-de-moivre/02-high-powers"
+    ],
+    "minutes": 15,
+    "why": "העלאה בחזקה גבוהה של מספר מרוכב הנתון בהצגה אלגברית: מעבר להצגה קוטבית ושימוש במשפט דה־מואבר."
+  },
+  {
+    "youtubeId": "1E7lKM7zJII",
+    "title": "מספרים מרוכבים -תרגול 1- מקומות גיאומטריים וערך מוחלט",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/07-loci",
+      "complex/06-equations"
+    ],
+    "units": [
+      "complex/07-loci/07-combined",
+      "complex/06-equations/03-modulus-equations"
+    ],
+    "minutes": 5,
+    "why": "הצבת $z=x+yi$ במשוואות עם ערך מוחלט וצמוד כדי לזהות את המקום הגיאומטרי במישור גאוס."
+  },
+  {
+    "youtubeId": "Adp2a9u0X9c",
+    "title": "מספרים מרוכבים -תרגול 2- פתרון משוואה ריבועית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/06-equations"
+    ],
+    "units": [
+      "complex/06-equations/01-complex-quadratic"
+    ],
+    "minutes": 10,
+    "why": "פתרון משוואה ריבועית עם מקדמים מרוכבים בנוסחת השורשים, כולל הוצאת שורש ריבועי מדיסקרימיננטה מרוכבת."
+  },
+  {
+    "youtubeId": "zrd4zSIqsUM",
+    "title": "מספרים מרוכבים -תרגול 3- פתרון משוואה במספרים מרוכבים-שימוש במשפט דה מואבר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/05-roots"
+    ],
+    "units": [
+      "complex/05-roots/01-nth-roots"
+    ],
+    "minutes": 6,
+    "why": "פתרון משוואה מחזקה גבוהה כמו $z^4=-16$ על ידי המרה להצגה קוטבית והוצאת כל השורשים מסדר $n$."
+  },
+  {
+    "youtubeId": "NDykRHoBBxg",
+    "title": "מספרים מרוכבים -תרגול 4- פתרון משוואה במספרים מרוכבים-שימוש במשפט דה מואבר-אבל לפני זה נסדר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/05-roots"
+    ],
+    "units": [
+      "complex/05-roots/01-nth-roots"
+    ],
+    "minutes": 8,
+    "why": "סידור משוואה מרוכבת וחילוק בהצגה קוטבית לפני הוצאת שורשים מסדר $n$ בעזרת משפט דה־מואבר."
+  },
+  {
+    "youtubeId": "np0bBjhn8Rw",
+    "title": "מספרים מרוכבים-פתרון משוואה בהצגה אלגברית -משוואה ברמה של בגרות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "complex",
+    "lessons": [
+      "complex/07-loci",
+      "complex/06-equations"
+    ],
+    "units": [
+      "complex/07-loci/07-combined",
+      "complex/06-equations/03-modulus-equations"
+    ],
+    "minutes": 9,
+    "why": "פירוק ערך מוחלט של מנה במשוואה מרוכבת והצבת $z=x+yi$ למציאת המקום הגיאומטרי ברמת בגרות."
+  },
+  {
+    "youtubeId": "-dkrZV4Opck",
+    "title": "קורס משוואות מעריכיות-שיעור 1: 4-5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/01-equations"
+    ],
+    "minutes": 11,
+    "why": "שיעור פתיחה בפתרון משוואות מעריכיות: השוואת בסיסים והשוואת מעריכים."
+  },
+  {
+    "youtubeId": "NxHY0d25kPU",
+    "title": "קורס משוואות מעריכיות-שיעור 2 : 4-5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/01-equations"
+    ],
+    "minutes": 8,
+    "why": "המשך פתרון משוואות מעריכיות בעזרת חוקי חזקות ופירוק לבסיס משותף."
+  },
+  {
+    "youtubeId": "iphzRcIZA-Y",
+    "title": "קורס משוואות מעריכיות-שיעור 3: 4-5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/01-equations"
+    ],
+    "minutes": 3,
+    "why": "תרגול קצר של משוואות מעריכיות עם פישוט חזקות והשוואת בסיסים."
+  },
+  {
+    "youtubeId": "IVkWgCZ-5YU",
+    "title": "קורס משוואות מעריכיות-שיעור 4: 4-5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/01-equations"
+    ],
+    "minutes": 6,
+    "why": "פתרון משוואות מעריכיות הכוללות חיבור וחיסור של ביטויים מעריכיים."
+  },
+  {
+    "youtubeId": "7N--uf8gO4U",
+    "title": "קורס משוואות מעריכיות-שיעור 5:  לתלמידי 5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/01-equations"
+    ],
+    "minutes": 6,
+    "why": "שיעור לתלמידי 5 יחידות בפתרון משוואות מעריכיות מתקדמות יותר."
+  },
+  {
+    "youtubeId": "gKWipp4ItyM",
+    "title": "קורס משוואות מעריכיות-שיעור 6- רק ל-5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/01-equations"
+    ],
+    "minutes": 10,
+    "why": "טכניקות מתקדמות לפתרון משוואות מעריכיות ברמת 5 יחידות."
+  },
+  {
+    "youtubeId": "ko7zvydPTRQ",
+    "title": "קורס משוואות מעריכיות-שיעור 7: לתלמידי 4-5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/01-equations"
+    ],
+    "minutes": 13,
+    "why": "תרגול מעמיק של משוואות מעריכיות משולבות לתלמידי 4–5 יחידות."
+  },
+  {
+    "youtubeId": "bdbDLHnpPqg",
+    "title": "קורס משוואות מעריכיות-שיעור 8: לתלמידי 4-5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/01-equations"
+    ],
+    "minutes": 16,
+    "why": "פתרון משוואות מעריכיות מורכבות יותר כהכנה לשאלות חקירה ובגרות."
+  },
+  {
+    "youtubeId": "ohBJM_gHY3M",
+    "title": "קורס משוואות מעריכיות-שיעור 9 אחרון: לתלמידי 4-5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/01-equations"
+    ],
+    "minutes": 9,
+    "why": "שיעור הסיכום של קורס המשוואות המעריכיות עם תרגילים מסכמים."
+  },
+  {
+    "youtubeId": "o6cmiQ848kM",
+    "title": "פתרון משוואות לוגריתמיות 5 יחידות שיעור 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 4,
+    "why": "פתרון משוואות לוגריתמיות בסיסיות תוך הקפדה על חוקי הלוגריתמים ותחום ההגדרה."
+  },
+  {
+    "youtubeId": "t8lx7KumsyY",
+    "title": "פתרון משוואות לוגריתמיות 5 יחידות שיעור 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 8,
+    "why": "המשך פתרון משוואות לוגריתמיות באמצעות חוקי לוגריתמים ובדיקת תחום."
+  },
+  {
+    "youtubeId": "VMOMkGc3Mq4",
+    "title": "פתרון משוואות לוגריתמיות 5 יחידות שיעור 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 4,
+    "why": "תרגול נוסף של משוואות לוגריתמיות ברמת 5 יחידות."
+  },
+  {
+    "youtubeId": "2wWnjYlL70s",
+    "title": "פתרון משוואות לוגריתמיות-שיעור 5",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 3,
+    "why": "פתרון משוואה לוגריתמית קצרה תוך פישוט לוגריתמים ובדיקת פתרונות."
+  },
+  {
+    "youtubeId": "e5yPUlbk83A",
+    "title": "פתרון משוואות לוגריתמיות-שיעור  6",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 3,
+    "why": "שיעור קצר בהמשך פישוט ופתרון משוואות לוגריתמיות."
+  },
+  {
+    "youtubeId": "Bc98BowUHgQ",
+    "title": "פתרון משוואות לוגריתמיות-שיעור 7",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 5,
+    "why": "פתרון משוואות לוגריתמיות הדורשות שימוש בחוקי לוגריתמים מתקדמים יותר."
+  },
+  {
+    "youtubeId": "0YuJ2XSGxdI",
+    "title": "פתרון משוואות לוגריתמיות-שיעור  8",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 6,
+    "why": "תרגול משוואות לוגריתמיות עם שילוב של משוואה ריבועית ותחום הגדרה."
+  },
+  {
+    "youtubeId": "CUHlPGzhcsk",
+    "title": "פתרון משוואות לוגריתמיות 5 יחידות שיעור 9",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 3,
+    "why": "תרגיל קצר בפתרון משוואות לוגריתמיות ברמת 5 יחידות."
+  },
+  {
+    "youtubeId": "zbXsWOx8otM",
+    "title": "פתרון משוואות לוגריתמיות 5 יחידות שיעור 10",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 4,
+    "why": "המשך פתרון משוואות לוגריתמיות עם מספר איברים ופסילת פתרונות."
+  },
+  {
+    "youtubeId": "BqJwf6sHyv0",
+    "title": "פתרון משוואות לוגריתמיות 5 יחידות שיעור 11",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 7,
+    "why": "תרגול משוואות לוגריתמיות מורכבות יותר לתלמידי 5 יחידות."
+  },
+  {
+    "youtubeId": "jvmZ-GIj6bk",
+    "title": "פתרון משוואות לוגריתמיות 5 יחידות שיעור 12",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 3,
+    "why": "שיעור קצר בפתרון משוואות לוגריתמיות ברמת 5 יחידות."
+  },
+  {
+    "youtubeId": "YbGWT_0ochc",
+    "title": "פתרון משוואות לוגריתמיות 5 יחידות שיעור 13-הוצאת לוגריתמים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 4,
+    "why": "פתרון משוואות באמצעות הוצאת לוגריתמים משני אגפי המשוואה."
+  },
+  {
+    "youtubeId": "30-LsX4e88w",
+    "title": "פתרון משוואות לוגריתמיות 5 יחידות שיעור 14 אחרון -הוצאת לוגריתמים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 5,
+    "why": "שיעור הסיום בקורס: תרגול מסכם של שיטת הוצאת הלוגריתמים."
+  },
+  {
+    "youtubeId": "_lxp69Y2GIw",
+    "title": "שיעור 1-חקירת פונקציה מעריכית-פתרון משוואות מעריכיות עם e.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential"
+    ],
+    "units": [
+      "exp-log/01-exponential/01-equations"
+    ],
+    "minutes": 30,
+    "why": "שיעור מקיף על פתרון משוואות מעריכיות עם הבסיס $e$ לקראת חקירת פונקציה."
+  },
+  {
+    "youtubeId": "CWj_1SolK_o",
+    "title": "שיעור 2-פונקציה מעריכית-תחום הגדרה וחיתוך עם הצירים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "minutes": 15,
+    "why": "השלבים הראשונים בחקירת פונקציה מעריכית: מציאת תחום הגדרה ונקודות חיתוך עם הצירים."
+  },
+  {
+    "youtubeId": "1zT3DcEf7sI",
+    "title": "שיעור 4-חקירת פונקציה מעריכית-אסימפטוטות המאונכות לצירים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/01-asymptotes"
+    ],
+    "minutes": 27,
+    "why": "מציאת אסימפטוטות אנכיות ואופקיות בחקירת פונקציה מעריכית."
+  },
+  {
+    "youtubeId": "ZAWIVKOMoKc",
+    "title": "שיעור 6-פונקציה מעריכית 5 יחידות-שאלה מסכמת בחקירת פונקציה מעריכית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/08-combined"
+    ],
+    "minutes": 27,
+    "why": "שאלה מסכמת ומלאה בחקירת פונקציה מעריכית ברמת 5 יחידות."
+  },
+  {
+    "youtubeId": "UMfrAvdwtg0",
+    "title": "חקירת פונקציה מעריכית-אינטגרל של פונקציה מעריכית עם e-שיעור 8",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/01-basic",
+      "exp-log/04-integrals/02-inner-derivative"
+    ],
+    "minutes": 20,
+    "why": "אינטגרל של פונקציה מעריכית עם $e$, כולל זיהוי נגזרת פנימית."
+  },
+  {
+    "youtubeId": "c4hUsk8goqI",
+    "title": "👆🏻 קורס חקירת פונקציה מעריכית-שיעור 9 -נגזרת ואינטגרל כשהבסיס הוא לא e ( רק לתלמידי 5 יח\"ל)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential",
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/01-exponential/02-derivative",
+      "exp-log/04-integrals/01-basic"
+    ],
+    "minutes": 15,
+    "why": "גזירה ואינטגרציה של פונקציות מעריכיות בבסיס כללי שאינו $e$ (ל־5 יחידות)."
+  },
+  {
+    "youtubeId": "BcLeCx3plwM",
+    "title": "👆🏻 קורס חקירת פונקציה מעריכית-שיעור 10-תרגול שאלה כשהבסיס הוא לא e ( רק לתלמידי 5 יח\"ל)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/01-exponential",
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/01-exponential/02-derivative",
+      "exp-log/03-investigation/08-combined"
+    ],
+    "minutes": 13,
+    "why": "תרגול שאלה מלאה בפונקציה מעריכית שבסיסה אינו $e$ לתלמידי 5 יחידות."
+  },
+  {
+    "youtubeId": "JJ-z3dmzn1U",
+    "title": "קורס חקירת פונקציית לן 5 יח\"ל -שיעור 2-פתרון משוואות לוגריתמיות עם ln",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/02-logarithmic"
+    ],
+    "units": [
+      "exp-log/02-logarithmic/02-rules-and-equations"
+    ],
+    "minutes": 42,
+    "why": "שיעור יסודי בפתרון משוואות לוגריתמיות עם $\\ln$ כהכנה לחקירת פונקציה."
+  },
+  {
+    "youtubeId": "qOdZorMn86s",
+    "title": "חקירת פונקציית לן 5 יח\"ל-שיעור 5- מציאת אסימפטוטה אנכית ואופקית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/01-asymptotes"
+    ],
+    "minutes": 37,
+    "why": "מציאת אסימפטוטות אנכיות ואופקיות בפונקציות לוגריתמיות עם $\\ln$."
+  },
+  {
+    "youtubeId": "DcMHhajYf0c",
+    "title": "חקירת פונקציית לן 5 יח\"ל -שיעור 6-תרגיל מסכם",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/08-combined"
+    ],
+    "minutes": 17,
+    "why": "תרגיל מסכם בחקירת פונקציית $\\ln$ ברמת 5 יחידות."
+  },
+  {
+    "youtubeId": "zgAXN-zGzL4",
+    "title": "בגרות 482 קיץ 2021 מועד ב שאלה 5-חקירת פונקציית ln",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/03-investigation"
+    ],
+    "units": [
+      "exp-log/03-investigation/08-combined"
+    ],
+    "minutes": 16,
+    "why": "פתרון שאלת בגרות בחקירת פונקציית $\\ln$: תחום הגדרה, אסימפטוטות, קיצון וסקיצה."
+  },
+  {
+    "youtubeId": "WnoeIbJ8sw4",
+    "title": "קורס אינטגרלים -שיעור 1-מציאת האינטגרל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/01-basic"
+    ],
+    "minutes": 13,
+    "why": "היכרות עם מושג האינטגרל וכללי האינטגרציה הבסיסיים הנדרשים להמשך."
+  },
+  {
+    "youtubeId": "BSgOBbKzj5o",
+    "title": "קורס אינטגרלים -שיעור 2-האינטגרל הלא מסויים-מציאת פונקציה קדומה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/01-basic"
+    ],
+    "minutes": 15,
+    "why": "הבנת האינטגרל הלא מסוים ומציאת הפונקציה הקדומה וקבוע האינטגרציה $C$."
+  },
+  {
+    "youtubeId": "l-8iqddx0VM",
+    "title": "קורס אינטגרלים -שיעור 3-האינטגרל המסויים-מציאת שטחים בין גרף פונקציה לצירים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/03-area"
+    ],
+    "minutes": 20,
+    "why": "האינטגרל המסוים ושימושו לחישוב שטח הכלוא בין גרף פונקציה לצירים."
+  },
+  {
+    "youtubeId": "dmZgNHOPWOs",
+    "title": "קורס אינטגרלים -שיעור 4-האינטגרל המסויים-מציאת שטח בין שתי פונקציות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/03-area"
+    ],
+    "minutes": 12,
+    "why": "שיטת חישוב השטח הכלוא בין שתי פונקציות באמצעות אינטגרל מסוים."
+  },
+  {
+    "youtubeId": "ecwoAJ0bQ9Y",
+    "title": "קורס אינטגרלים -שיעור 5-מציאת שטחים מפוצלים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/03-area"
+    ],
+    "minutes": 15,
+    "why": "זיהוי ופיצול שטח לכמה אינטגרלים כשהגבולות או הפונקציה העליונה משתנים."
+  },
+  {
+    "youtubeId": "ZDwIOgxMd5M",
+    "title": "קורס אינטגרלים -שיעור 6-מציאת שטחים מורכבים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/03-area"
+    ],
+    "minutes": 20,
+    "why": "טכניקות לחישוב שטחים מורכבים המשלבים כמה תחומים וקווים."
+  },
+  {
+    "youtubeId": "dRXcEDSkA3g",
+    "title": "קורס אינטגרלים -שיעור 7-האינטגרל של פונקציה מורכבת",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/04-integrals"
+    ],
+    "units": [
+      "exp-log/04-integrals/02-inner-derivative"
+    ],
+    "minutes": 6,
+    "why": "כלל האינטגרציה של פונקציה מורכבת תוך חלוקה בנגזרת הפנימית."
+  },
+  {
+    "youtubeId": "AnKsQ0Kdh0w",
+    "title": "קורס הקשר בין גרף הפונקציה לגרף הנגזרת-שיעור 1-בהנתן גרף הנגזרת ,נמצא את נקודות הקיצון של הפונקציה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/05-derivative-graphs/01-read-derivative"
+    ],
+    "minutes": 18,
+    "why": "מציאת נקודות הקיצון ותחומי העלייה והירידה של הפונקציה מתוך גרף הנגזרת."
+  },
+  {
+    "youtubeId": "sSYrjkpRnSI",
+    "title": "קורס הקשר בין גרף הפונקציה לגרף הנגזרת-שיעור 3-בהנתן גרף הפונקציה וגרף הנגזרת",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/05-derivative-graphs/01-read-derivative"
+    ],
+    "minutes": 17,
+    "why": "השוואה וקישור בין גרף הפונקציה לגרף הנגזרת שלה בבעיות גרפיות."
+  },
+  {
+    "youtubeId": "-j5m_SpO3fY",
+    "title": "הקשר בין גרף הנגזרת לפונקציה-מציאת קיצון,פיתול,קעירות קמירות בהנתן גרף הנגזרת בלבד.תרגול 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/05-derivative-graphs/01-read-derivative"
+    ],
+    "minutes": 15,
+    "why": "הסקת נקודות קיצון, פיתול ותחומי קעירות וקמירות מתוך גרף הנגזרת בלבד."
+  },
+  {
+    "youtubeId": "xyY08vBPkZQ",
+    "title": "הקשר בין גרף הנגזרת לפונקציה-מציאת קיצון,פיתול,קעירות קמירות בהנתן גרף הנגזרת בלבד.תרגול 5",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/05-derivative-graphs/01-read-derivative"
+    ],
+    "minutes": 8,
+    "why": "תרגול נוסף במציאת קיצון, פיתול וקעירות מקריאת גרף הנגזרת בלבד."
+  },
+  {
+    "youtubeId": "vZtG65nk5-A",
+    "title": "הקשר ביו גרף הנגזרת לגרף הפונקציה למתחילים-4-5 יחידות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/05-derivative-graphs/01-read-derivative"
+    ],
+    "minutes": 2,
+    "why": "הסבר תמציתי של שתי דקות על הקשר הבסיסי בין גרף הנגזרת לגרף הפונקציה."
+  },
+  {
+    "youtubeId": "N4ojvjT9P3k",
+    "title": "הקשר ביו גרף הנגזרת לגרף הפונקציה למתחילים-4-5 יחידות.עם פרמטר.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/05-derivative-graphs"
+    ],
+    "units": [
+      "exp-log/05-derivative-graphs/01-read-derivative",
+      "exp-log/05-derivative-graphs/03-combined"
+    ],
+    "minutes": 4,
+    "why": "קריאת גרף הנגזרת לפונקציה עם פרמטר וזיהוי תכונות הפונקציה."
+  },
+  {
+    "youtubeId": "nvr1MXhbP78",
+    "title": "שיעור 2-בעיות קיצון בפונקציות וגרפים -פונקציה רציונלית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/06-optimization"
+    ],
+    "units": [
+      "exp-log/06-optimization/01-objective"
+    ],
+    "minutes": 10,
+    "why": "בניית פונקציית מטרה על גרף פונקציה ומציאת נקודת הקיצון הנדרשת."
+  },
+  {
+    "youtubeId": "I4_ZmHhK7xk",
+    "title": "שיעור 3-בעיות קיצון בפונקציות וגרפים -פונקציה שורש.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/06-optimization"
+    ],
+    "units": [
+      "exp-log/06-optimization/01-objective"
+    ],
+    "minutes": 11,
+    "why": "תרגול בניית פונקציית מטרה משיעורי נקודה על גרף וגזירה למציאת קיצון."
+  },
+  {
+    "youtubeId": "Q3r37qqkIMU",
+    "title": "שיעור 4-בעיות קיצון בפונקציות וגרפים -תרגול משאלת בגרות 4 יח\"ל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/06-optimization"
+    ],
+    "units": [
+      "exp-log/06-optimization/01-objective"
+    ],
+    "minutes": 10,
+    "why": "פתרון שאלת בגרות בבעיות קיצון על גרפים, משלב בניית המטרה ועד הבדיקה."
+  },
+  {
+    "youtubeId": "Udh8cvo154I",
+    "title": "פתרון בגרות 481 קיץ 2021 מועד ב שאלה 8- בעיות קיצון בפונקציות וגרפים.(שיעור 5 בקורס בעיות קיצון)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "exp-log",
+    "lessons": [
+      "exp-log/06-optimization"
+    ],
+    "units": [
+      "exp-log/06-optimization/01-objective"
+    ],
+    "minutes": 12,
+    "why": "פתרון מלא לשאלת בגרות בבעיות קיצון בפונקציות וגרפים."
+  },
+  {
+    "youtubeId": "hCRagjR_IyM",
+    "title": "בעיות גידול ודעיכה 4-5 יחידות-שיעור 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "minutes": 9,
+    "why": "המשך קורס בעיות גדילה ודעיכה לרמת 4–5 יחידות עם תרגול מודל מעריכי."
+  },
+  {
+    "youtubeId": "sUzvU_on5T4",
+    "title": "פתרון בגרות 381 קיץ 2021 מועד מיוחד שאלה 3 -בעיות גידול ודעיכה.( מתאים גם ל-4 יחידות)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/08-bagrut"
+    ],
+    "minutes": 7,
+    "why": "פתרון שאלת בגרות בבעיות גדילה ודעיכה, מבניית המודל ועד מציאת הערכים."
+  },
+  {
+    "youtubeId": "3n6amXvlbA4",
+    "title": "פתרון בגרות 381 קיץ 2021 מועד א שאלה 3 -בעיות גידול ודעיכה.( טוב גם ל-4 יחידות)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/08-bagrut"
+    ],
+    "minutes": 14,
+    "why": "פתרון שאלת בגרות מלאה בגדילה ודעיכה עם הצבה במודל המעריכי."
+  },
+  {
+    "youtubeId": "-4aujIGsy7I",
+    "title": "בעיות גידול ודעיכה 4 יחידות-בעיה עם אחוזים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/02-percent-to-factor"
+    ],
+    "minutes": 15,
+    "why": "תרגול בעיית גדילה ודעיכה המתמקד במעבר מאחוזים למקדם השינוי $q$."
+  },
+  {
+    "youtubeId": "Bm49yszKUH8",
+    "title": "בגרות 582 חורף 2014 שאלה 5 סעיף א-בעיות גידול ודעיכה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/08-bagrut"
+    ],
+    "minutes": 9,
+    "why": "פתרון סעיף משאלת בגרות 5 יחידות בנושא גדילה ודעיכה."
+  },
+  {
+    "youtubeId": "VcZADHoPjIc",
+    "title": "🎓 פתרון בגרות 582 קיץ 2009 מועד ב שאלה 4 סעיף א-בעיות גידול ודעיכה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/08-bagrut"
+    ],
+    "minutes": 8,
+    "why": "פתרון סעיף א' משאלת בגרות 5 יחידות בגדילה ודעיכה."
+  },
+  {
+    "youtubeId": "CfRHZq_QIvw",
+    "title": "🎓 פתרון בגרות 582 חורף 2010 שאלה 4 סעיף א-בעיות גידול ודעיכה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/08-bagrut"
+    ],
+    "minutes": 10,
+    "why": "פתרון סעיף א' משאלת בגרות 5 יחידות בבעיות גדילה ודעיכה."
+  },
+  {
+    "youtubeId": "cja0QEovlxM",
+    "title": "בגרות 582 קיץ 2013 מועד ב שאלה 4 סעיף ב-בעיות גדילה ודעיכה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/08-bagrut"
+    ],
+    "minutes": 12,
+    "why": "פתרון סעיף ב' משאלת בגרות 5 יחידות בגדילה ודעיכה."
+  },
+  {
+    "youtubeId": "L9NW8es0dmY",
+    "title": "✏️גידול ודעיכה | שתי תרביות חיידקים – מציאת כמות התחלתית, ln ושעה עגולה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/06-compare",
+      "growth/01-models/03-time"
+    ],
+    "minutes": 14,
+    "why": "השוואה בין שתי תרביות חיידקים, מציאת כמות התחלתית וזמן בעזרת $\\ln$."
+  },
+  {
+    "youtubeId": "fmeiie6Q6s8",
+    "title": "✏️גדילה ודעיכה 4 יחידות | שתי אפליקציות, קריאת גרף ומציאת t בעזרת ln",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "growth",
+    "lessons": [
+      "growth/01-models"
+    ],
+    "units": [
+      "growth/01-models/06-compare",
+      "growth/01-models/03-time"
+    ],
+    "minutes": 14,
+    "why": "השוואה בין שני תהליכים מתוך גרף ומציאת הזמן $t$ באמצעות $\\ln$."
+  },
+  {
+    "youtubeId": "1J5Im9GhXj0",
+    "title": "סדרה הנדסית-שיעור 2 -המשך האיבר הכללי של סדרה הנדסית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/02-general-term"
+    ],
+    "minutes": 11,
+    "why": "המשך העבודה עם נוסחת האיבר הכללי בסדרה הנדסית."
+  },
+  {
+    "youtubeId": "Qt5Zqn39wyc",
+    "title": "סדרה הנדסית 5 יחידות-שיעור 4-איך נוכיח שסדרה היא סדרה הנדסית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/06-prove-geometric"
+    ],
+    "minutes": 18,
+    "why": "איך מוכיחים שסדרה היא הנדסית על ידי בדיקת המנה $\\frac{a_{n+1}}{a_n}$."
+  },
+  {
+    "youtubeId": "qAHZPpBtFEU",
+    "title": "סדרה הנדסית 5 יחידות-שיעור 6-מציאת נוסחה לסכום איברי סדרה הנדסית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/01-formula"
+    ],
+    "minutes": 13,
+    "why": "פיתוח והסבר של נוסחת הסכום של סדרה הנדסית סופית ושימוש בה."
+  },
+  {
+    "youtubeId": "OBWXOVWM8WI",
+    "title": "סדרה הנדסית-שיעור 7 -מציאת האיבר הכללי של סדרה על ידי נוסחת סכום",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/05-term-from-sum"
+    ],
+    "minutes": 19,
+    "why": "מעבר מנוסחת הסכום $S_n$ אל האיבר הכללי של הסדרה."
+  },
+  {
+    "youtubeId": "et73OKgW9W0",
+    "title": "סדרה הנדסית-שיעור 11-נוכיח כי סדרה היא סדרה הנדסית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/06-prove-geometric"
+    ],
+    "minutes": 5,
+    "why": "תרגול קצר של הוכחה שסדרה נתונה היא סדרה הנדסית."
+  },
+  {
+    "youtubeId": "P0F4pcRbyX4",
+    "title": "🎓קורס סדרה הנדסית| 4 יחידות|שיעור 1-מציאת האיבר הכללי בסדרה הנדסית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/02-general-term"
+    ],
+    "minutes": 7,
+    "why": "היכרות עם נוסחת האיבר הכללי בסדרה הנדסית וחישוב איברים."
+  },
+  {
+    "youtubeId": "NJpPgl1pNDQ",
+    "title": "🎓קורס סדרה הנדסית| 4 יחידות|שיעור 2-האיבר הכללי של סדרה הנדסית,מציאת האיבר הראשון.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/02-general-term"
+    ],
+    "minutes": 4,
+    "why": "מציאת האיבר הראשון $a_1$ מתוך האיבר הכללי של סדרה הנדסית."
+  },
+  {
+    "youtubeId": "mQY1Y2w3Ba8",
+    "title": "🎓קורס סדרה הנדסית| 4 יחידות|שיעור 3-מציאת המנה בסדרה הנדסית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/01-find-ratio"
+    ],
+    "minutes": 5,
+    "why": "איך מוצאים את המנה $q$ של סדרה הנדסית מתוך הנתונים."
+  },
+  {
+    "youtubeId": "LrsBS9bS4TU",
+    "title": "🎓קורס סדרה הנדסית| 4 יחידות|שיעור 4-מציאת המנה וגם את האיבר הראשון.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/03-two-terms"
+    ],
+    "minutes": 13,
+    "why": "מציאת האיבר הראשון והמנה מתוך שתי משוואות על איברי הסדרה."
+  },
+  {
+    "youtubeId": "jAAjwzGonTc",
+    "title": "🎓קורס סדרה הנדסית| 4 יחידות|שיעור 5-מציאת מספר האיברים בסדרה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/02-general-term"
+    ],
+    "minutes": 9,
+    "why": "מציאת מספר האיברים בסדרה הנדסית באמצעות נוסחת האיבר הכללי."
+  },
+  {
+    "youtubeId": "O2FFaZ_iaDM",
+    "title": "🎓קורס סדרה הנדסית| 4 יחידות|שיעור 6-תרגול האיבר הכללי בסדרה הנדסית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/02-general-term"
+    ],
+    "minutes": 8,
+    "why": "תרגול נוסף של שאלות על האיבר הכללי בסדרה הנדסית."
+  },
+  {
+    "youtubeId": "cveeGLj28Ak",
+    "title": "🎓קורס סדרה הנדסית| 4 יחידות|שיעור 7-נוסחת סכום איברים ראשונים בסדרה הנדסית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/01-formula"
+    ],
+    "minutes": 5,
+    "why": "היכרות ושימוש ישיר בנוסחת סכום $n$ האיברים הראשונים בסדרה הנדסית."
+  },
+  {
+    "youtubeId": "EVHbK2W2UsU",
+    "title": "🎓קורס סדרה הנדסית| 4 יחידות|שיעור 8-סכום סדרה הנדסית,מציאת האיבר הראשון.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/02-finite-sum"
+    ],
+    "units": [
+      "sequences/02-finite-sum/04-ratio-from-sums"
+    ],
+    "minutes": 5,
+    "why": "מציאת האיבר הראשון מתוך סכום נתון של איברי סדרה הנדסית."
+  },
+  {
+    "youtubeId": "1iNi6EmJfAE",
+    "title": "🎓קורס סדרה הנדסית| 4 יחידות|שיעור 10-סכום איברים במקומות הזוגיים והאי זוגיים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/04-recursion-and-subsequences"
+    ],
+    "units": [
+      "sequences/04-recursion-and-subsequences/01-even-odd"
+    ],
+    "minutes": 10,
+    "why": "סכומי תת־הסדרות של המקומות הזוגיים והאי־זוגיים בסדרה הנדסית."
+  },
+  {
+    "youtubeId": "pKRcK0REqho",
+    "title": "🎓קורס סדרה הנדסית| 4 יחידות|שיעור 11-תרגול סכום מקומות זוגיים ואי זוגיים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/04-recursion-and-subsequences"
+    ],
+    "units": [
+      "sequences/04-recursion-and-subsequences/01-even-odd"
+    ],
+    "minutes": 10,
+    "why": "תרגול נוסף של שאלות סכום במקומות זוגיים ואי־זוגיים."
+  },
+  {
+    "youtubeId": "KvlxGX_uPIo",
+    "title": "🎓קורס סדרה הנדסית| 4 יחידות|שיעור 12-סדרה הנדסית אינסופית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/02-formula"
+    ],
+    "minutes": 6,
+    "why": "מבוא לסדרה הנדסית אינסופית מתכנסת ונוסחת הסכום שלה."
+  },
+  {
+    "youtubeId": "161Rw12TrpM",
+    "title": "🎓קורס סדרה הנדסית| 4 יחידות|שיעור 13-תרגול סדרה הנדסית אינסופית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/02-formula"
+    ],
+    "minutes": 5,
+    "why": "תרגול בסיסי של חישובים בסדרה הנדסית אינסופית מתכנסת."
+  },
+  {
+    "youtubeId": "guEjpor-X_M",
+    "title": "סכום סדרה הנדסית אינסופית-תרגול קצר 5 יחידות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/06-combined"
+    ],
+    "minutes": 9,
+    "why": "תרגול קצר וממוקד של סכום סדרה הנדסית אינסופית ברמת 5 יחידות."
+  },
+  {
+    "youtubeId": "p_lmOhDA7t4",
+    "title": "סכום של סדרה הנדסית אינסופית-הכנה לבגרות 4 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/06-combined"
+    ],
+    "minutes": 7,
+    "why": "שאלת הכנה לבגרות בסדרה הנדסית אינסופית ברמת 4 יחידות."
+  },
+  {
+    "youtubeId": "ftedXQNq11k",
+    "title": "🎓פתרון בגרות 482 חורף 2018 שאלה 1-סדרה הנדסית אינסופית מתכנסת.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/06-combined"
+    ],
+    "minutes": 9,
+    "why": "פתרון מלא לשאלת בגרות בסדרה הנדסית אינסופית מתכנסת."
+  },
+  {
+    "youtubeId": "cN8mGUaTGv8",
+    "title": "פתרון בגרות 482 קיץ 2011 מועד א שאלה 1-סדרה הנדסית אינסופית מתכנסת.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/06-combined"
+    ],
+    "minutes": 9,
+    "why": "פתרון שאלת בגרות בסדרה הנדסית אינסופית מתכנסת."
+  },
+  {
+    "youtubeId": "ZO8S41CFdbQ",
+    "title": "סדרה הנדסית אינסופית יורדת,שאלת מתכונת 5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/06-combined"
+    ],
+    "minutes": 17,
+    "why": "פתרון שאלת מתכונת ב־5 יחידות על סדרה הנדסית אינסופית מתכנסת."
+  },
+  {
+    "youtubeId": "VN2aKCe1Vys",
+    "title": "סדרה הנדסית אינסופית מתכנסת-תרגול 4-5 יחידות.כולל סכום סדרה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/02-formula",
+      "sequences/03-infinite-sum/06-combined"
+    ],
+    "minutes": 8,
+    "why": "תרגול סדרה הנדסית אינסופית מתכנסת כולל חישוב סכום הסדרה."
+  },
+  {
+    "youtubeId": "zjiK-CD839U",
+    "title": "תרגול סדרה הנדסית 5 יחידות-נמצא איבר האיבר החמישי בסדרה.(סעיף א בבגרות)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/07-combined"
+    ],
+    "minutes": 4,
+    "why": "תרגול סעיף בגרות ב־5 יחידות למציאת איבר בסדרה הנדסית."
+  },
+  {
+    "youtubeId": "O7xrALnWTGw",
+    "title": "סדרה הנדסית-5 יחידות-הכנה לבגרות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics"
+    ],
+    "units": [
+      "sequences/01-basics/07-combined"
+    ],
+    "minutes": 9,
+    "why": "תרגיל הכנה לבגרות ב־5 יחידות בנושא סדרה הנדסית."
+  },
+  {
+    "youtubeId": "JX1v3fH3i8E",
+    "title": "סדרה הנדסית אינסופית -5 יחידות-שאלת מתכונת",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/03-infinite-sum/06-combined"
+    ],
+    "minutes": 15,
+    "why": "פתרון שאלת מתכונת 5 יחידות בסדרה הנדסית אינסופית."
+  },
+  {
+    "youtubeId": "mS3uKwH9btM",
+    "title": "פתרון לשאלון 581 קיץ 2020 שאלה 2-סדרה הנדסית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics",
+      "sequences/03-infinite-sum",
+      "sequences/04-recursion-and-subsequences"
+    ],
+    "units": [
+      "sequences/01-basics/06-prove-geometric",
+      "sequences/04-recursion-and-subsequences/02-derived-sequences"
+    ],
+    "minutes": 31,
+    "why": "פתרון מלא לשאלת בגרות 5 יחידות הכוללת הוכחת סדרה הנדסית, סדרה חדשה של הופכיים וסכום אינסופי."
+  },
+  {
+    "youtubeId": "auWi0Iffp1U",
+    "title": "פתרון בגרות שאלון 581 קיץ 2013 מועד ב שאלה 2 -סדרות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics",
+      "sequences/02-finite-sum",
+      "sequences/03-infinite-sum"
+    ],
+    "units": [
+      "sequences/01-basics/06-prove-geometric",
+      "sequences/02-finite-sum/05-term-from-sum"
+    ],
+    "minutes": 20,
+    "why": "פתרון שאלת בגרות מכלל נסיגה של סכומים להוכחת סדרה הנדסית והשוואת סדרות אינסופיות."
+  },
+  {
+    "youtubeId": "4agAKWOrMcY",
+    "title": "פתרון בגרות 581 קיץ 2017 מועד א שאלה 2 -סדרה הנדסית וסדרה כללית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "sequences",
+    "lessons": [
+      "sequences/01-basics",
+      "sequences/04-recursion-and-subsequences"
+    ],
+    "units": [
+      "sequences/01-basics/07-combined",
+      "sequences/04-recursion-and-subsequences/04-combined"
+    ],
+    "minutes": 24,
+    "why": "פתרון מלא לשאלת בגרות המשלבת סדרה הנדסית עם סדרה כללית ותת־סדרות."
   }
 ]

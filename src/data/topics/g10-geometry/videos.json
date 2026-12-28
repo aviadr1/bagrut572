@@ -860,5 +860,2114 @@
     ],
     "minutes": 9,
     "why": "תרגיל חישוב במשולש ישר זווית: משלבים את היחס 2:1, שטחים שווים ומשפט פיתגורס."
+  },
+  {
+    "youtubeId": "oACRSDK0qNo",
+    "title": "גיאומטריה כיתה י | 4 יחידות | מקבילית ושטחים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 9,
+    "why": "פתרון שאלה בגאומטריה המשלבת תכונות של מקבילית וחישובי שטחים."
+  },
+  {
+    "youtubeId": "jyfpmRTvtwY",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 1-משפט חפיפה צלע זוית צלע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 17,
+    "why": "היכרות עם משפט החפיפה הראשון צלע-זווית-צלע ודוגמת יישום ראשונה."
+  },
+  {
+    "youtubeId": "d9QB_zksHCs",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 2-משפט חפיפה צלע זוית צלע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 9,
+    "why": "תרגול הוכחת חפיפת משולשים לפי משפט צלע-זווית-צלע."
+  },
+  {
+    "youtubeId": "nQ4DTo-Am2w",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 3-משפט חפיפה צלע זוית צלע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 10,
+    "why": "תרגיל המשך בחפיפת משולשים בעזרת משפט צלע-זווית-צלע."
+  },
+  {
+    "youtubeId": "fVM8CGeai84",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 4-משפט חפיפה צלע זוית צלע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 5,
+    "why": "זיהוי צלעות וזוויות מתאימות לחפיפה לפי משפט צלע-זווית-צלע."
+  },
+  {
+    "youtubeId": "xbtJPrPn8Ls",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 5-משפט חפיפה צלע זוית צלע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 8,
+    "why": "פתרון שאלת הוכחה בחפיפת משולשים בשיטת צלע-זווית-צלע."
+  },
+  {
+    "youtubeId": "qWqZqhQeIKY",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 6-משפט חפיפה צלע זוית צלע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 9,
+    "why": "תרגיל מסכם בחפיפת משולשים לפי משפט צלע-זווית-צלע."
+  },
+  {
+    "youtubeId": "7lDzkDQgK1U",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 7-משפט חפיפה זוית צלע זוית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 4,
+    "why": "הסבר משפט החפיפה השני זווית-צלע-זווית והשימוש בו בהוכחה."
+  },
+  {
+    "youtubeId": "ggbJf60RNOk",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 8-משפט חפיפה זוית צלע זוית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 4,
+    "why": "תרגול חפיפת משולשים בעזרת משפט זווית-צלע-זווית."
+  },
+  {
+    "youtubeId": "LaH52pYQ0kI",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 9 -משפט חפיפה זוית צלע זוית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 6,
+    "why": "יישום משפט זווית-צלע-זווית להוכחת שוויון קטעים וזוויות."
+  },
+  {
+    "youtubeId": "zm9L5uS1oYc",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 10 -משפט חפיפה זוית צלע זוית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 9,
+    "why": "פתרון שאלת חפיפה מתקדמת יותר לפי זווית-צלע-זווית."
+  },
+  {
+    "youtubeId": "x29LmLkl9CM",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 11 -משפט חפיפה צלע צלע צלע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 5,
+    "why": "היכרות עם משפט החפיפה השלישי צלע-צלע-צלע ודוגמת פתרון."
+  },
+  {
+    "youtubeId": "GTXZI3xnRvU",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 12 -משפט חפיפה צלע צלע צלע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 4,
+    "why": "תרגול חפיפת משולשים לפי משפט צלע-צלע-צלע."
+  },
+  {
+    "youtubeId": "PNWtwc8p4_o",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 13 -חיבור / חיסור קטעים שוים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 9,
+    "why": "הוכחת חפיפת משולשים תוך שימוש בחיבור וחיסור קטעים שווים."
+  },
+  {
+    "youtubeId": "1dnjTAR2pHU",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 14 -חיבור / חיסור קטעים שוים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 9,
+    "why": "תרגול נוסף של חיבור וחיסור קטעים שווים לפני חפיפת משולשים."
+  },
+  {
+    "youtubeId": "TOVB2EZxC8U",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 15 -חיבור / חיסור קטעים שוים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 10,
+    "why": "בניית הוכחה שלמה בחפיפה הכוללת חיבור וחיסור קטעים שווים."
+  },
+  {
+    "youtubeId": "xs2EdFP5h98",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 16",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 7,
+    "why": "תרגול פתרון שאלות חפיפת משולשים והסקת מסקנות מהחפיפה."
+  },
+  {
+    "youtubeId": "lzXX87Iwb1U",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 17",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 8,
+    "why": "תרגיל הוכחה בחפיפת משולשים ברמת תרגול כיתתית."
+  },
+  {
+    "youtubeId": "IZ2-6i8WqJI",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 18",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 14,
+    "why": "שאלה משולבת הכוללת יותר מזוג אחד של משולשים חופפים."
+  },
+  {
+    "youtubeId": "sCbiGuk5U3o",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 19",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 7,
+    "why": "בחירת משפט החפיפה המתאים וכתיבת הוכחה מסודרת."
+  },
+  {
+    "youtubeId": "AcdjlbcMljk",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 20",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 5,
+    "why": "תרגיל קצר בהוכחת חפיפת משולשים ומסקנות ממנה."
+  },
+  {
+    "youtubeId": "K1c-_bELLEE",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 21",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 7,
+    "why": "תרגול נוסף בכתיבת הוכחת חפיפה בגאומטריה."
+  },
+  {
+    "youtubeId": "ewgheay40rg",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 22-משפט חפיפה רביעי",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 6,
+    "why": "היכרות עם משפט החפיפה הרביעי צלע-צלע-זווית מול הצלע הגדולה."
+  },
+  {
+    "youtubeId": "3mtzRjUbXUA",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 23-משפט חפיפה רביעי",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 7,
+    "why": "תרגול הוכחה בעזרת משפט החפיפה הרביעי."
+  },
+  {
+    "youtubeId": "5sBRDQk1-ww",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 24-משפט חפיפה רביעי",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 7,
+    "why": "יישום משפט החפיפה הרביעי בתרגיל הוכחה נוסף."
+  },
+  {
+    "youtubeId": "QyGphG_7XfA",
+    "title": "קורס גיאומטריה-חפיפת משולשים שיעור 25-משפט חפיפה רביעי-סיימנו משפטי חפיפה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 7,
+    "why": "תרגיל מסכם על משפט החפיפה הרביעי וכל משפטי החפיפה."
+  },
+  {
+    "youtubeId": "6KN7kkwfdFs",
+    "title": "קורס גיאומטריה-משולש שווה שוקיים-שיעור 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 11,
+    "why": "היכרות עם תכונות משולש שווה-שוקיים, זוויות הבסיס ותרגול ראשוני."
+  },
+  {
+    "youtubeId": "mDjbOxSJwkc",
+    "title": "קורס גיאומטריה-משולש שווה שוקיים-שיעור 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 4,
+    "why": "חישובים והוכחות קצרות בעזרת זוויות הבסיס במשולש שווה-שוקיים."
+  },
+  {
+    "youtubeId": "TISbShvZED0",
+    "title": "קורס גיאומטריה-משולש שווה שוקיים-שיעור 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 9,
+    "why": "יישום תכונות משולש שווה-שוקיים והקווים המיוחדים לבסיס."
+  },
+  {
+    "youtubeId": "QIrU9yRe2gg",
+    "title": "קורס גיאומטריה-משולש שווה שוקיים-שיעור 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 8,
+    "why": "תרגול הוכחות במשולש שווה-שוקיים בשילוב חפיפת משולשים."
+  },
+  {
+    "youtubeId": "2y1z1pcF5rI",
+    "title": "קורס גיאומטריה-משולש שווה שוקיים-שיעור 5",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 8,
+    "why": "פתרון שאלת הוכחה במשולש שווה-שוקיים והוכחת שוויון שוקיים."
+  },
+  {
+    "youtubeId": "csrO0IgSoPY",
+    "title": "קורס גיאומטריה-משולש שווה שוקיים-שיעור 6",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 9,
+    "why": "תרגיל נוסף בהוכחת משולש שווה-שוקיים ושימוש בתכונותיו."
+  },
+  {
+    "youtubeId": "-V-VrqGy7Qo",
+    "title": "קורס גיאומטריה-משולש שווה שוקיים-שיעור 7",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 6,
+    "why": "תרגול שימוש בגובה, תיכון וחוצה זווית במשולש שווה-שוקיים."
+  },
+  {
+    "youtubeId": "X0h8yc3a3oc",
+    "title": "קורס גיאומטריה-משולש שווה שוקיים-שיעור 8",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 7,
+    "why": "בניית הוכחה גאומטרית הכוללת משולש שווה-שוקיים."
+  },
+  {
+    "youtubeId": "rJoqknTlSYM",
+    "title": "קורס גיאומטריה-משולש שווה שוקיים-שיעור 9",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 9,
+    "why": "פתרון תרגיל מתקדם יותר במשולש שווה-שוקיים."
+  },
+  {
+    "youtubeId": "4zBUxcAHjOw",
+    "title": "קורס גיאומטריה-משולש שווה שוקיים-שיעור 10",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 6,
+    "why": "תרגול מסכם בתכונות המשולש שווה-השוקיים."
+  },
+  {
+    "youtubeId": "wlqCslVDJrQ",
+    "title": "קורס גיאומטריה-משולש שווה שוקיים-שיעור 11-משולש שווה צלעות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 9,
+    "why": "תכונות משולש שווה-צלעות כמקרה פרטי של משולש שווה-שוקיים ותרגול."
+  },
+  {
+    "youtubeId": "2h2ZN0NipEU",
+    "title": "קורס גיאומטריה-משולש שווה שוקיים-שיעור 12-משולש שווה צלעות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 8,
+    "why": "תרגול הוכחות במשולש שווה-צלעות ובזוויותיו."
+  },
+  {
+    "youtubeId": "5bMuNcwqzf0",
+    "title": "קורס גיאומטריה-משולש ישר זוית-שיעור 1-תיכון ליתר שווה למחצית היתר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/04-right-triangle"
+    ],
+    "minutes": 11,
+    "why": "הסבר המשפט על התיכון ליתר במשולש ישר-זווית ותרגול ראשוני."
+  },
+  {
+    "youtubeId": "dNIKCyh9GJU",
+    "title": "קורס גיאומטריה-משולש ישר זוית-שיעור 2-תיכון ליתר שווה למחצית היתר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/04-right-triangle"
+    ],
+    "minutes": 8,
+    "why": "תרגול הוכחות במשולש ישר-זווית בעזרת המשפט על התיכון ליתר."
+  },
+  {
+    "youtubeId": "m37OMjg_ufo",
+    "title": "קורס גיאומטריה-משולש ישר זוית-שיעור 3-תיכון ליתר שווה למחצית היתר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/04-right-triangle"
+    ],
+    "minutes": 5,
+    "why": "הוכחת משפט התיכון ליתר במשולש ישר-זווית ותרגיל קצר."
+  },
+  {
+    "youtubeId": "G7edGY-DM3U",
+    "title": "קורס גיאומטריה-משולש ישר זוית-שיעור 4-תיכון ליתר שווה למחצית היתר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/04-right-triangle"
+    ],
+    "minutes": 7,
+    "why": "תרגול נוסף של תכונת התיכון ליתר והמשולשים שווי-השוקיים הנוצרים."
+  },
+  {
+    "youtubeId": "a7aQ8GFk9vs",
+    "title": "קורס גיאומטריה-משולש ישר זוית-שיעור 5-משולש הזהב",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/04-right-triangle"
+    ],
+    "minutes": 5,
+    "why": "היכרות עם משולש ישר-זווית בעל זוויות 30 ו-60 מעלות והניצב מול 30 מעלות."
+  },
+  {
+    "youtubeId": "XEkudee__eo",
+    "title": "קורס גיאומטריה-משולש ישר זוית-שיעור 7-משולש הזהב",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/04-right-triangle"
+    ],
+    "minutes": 8,
+    "why": "תרגול שאלות במשולש ישר-זווית עם זווית של 30 מעלות."
+  },
+  {
+    "youtubeId": "QnHWUXr8bsQ",
+    "title": "קורס גיאומטריה-קטע אמצעים במשולש-שיעור 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/02-midsegment"
+    ],
+    "units": [
+      "g10-geometry/02-midsegment/01-in-triangle"
+    ],
+    "minutes": 9,
+    "why": "הגדרת קטע אמצעים במשולש, תכונותיו ותרגול ראשון."
+  },
+  {
+    "youtubeId": "LdjGK8bBNWI",
+    "title": "קורס גיאומטריה-קטע אמצעים במשולש-שיעור 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/02-midsegment"
+    ],
+    "units": [
+      "g10-geometry/02-midsegment/01-in-triangle"
+    ],
+    "minutes": 5,
+    "why": "תרגיל קצר ביישום תכונות קטע אמצעים במשולש."
+  },
+  {
+    "youtubeId": "42zGvktmZ2o",
+    "title": "קורס גיאומטריה-קטע אמצעים במשולש-שיעור 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/02-midsegment"
+    ],
+    "units": [
+      "g10-geometry/02-midsegment/01-in-triangle"
+    ],
+    "minutes": 5,
+    "why": "זיהוי ושימוש בקטע אמצעים במשולש בתוך הוכחה גאומטרית."
+  },
+  {
+    "youtubeId": "VLw3MnNSCCw",
+    "title": "קורס גיאומטריה-קטע אמצעים במשולש-שיעור 5",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/02-midsegment"
+    ],
+    "units": [
+      "g10-geometry/02-midsegment/01-in-triangle"
+    ],
+    "minutes": 9,
+    "why": "פתרון שאלת הוכחה המשלבת קטע אמצעים במשולש."
+  },
+  {
+    "youtubeId": "Uhdyd3ai3Dk",
+    "title": "קורס גיאומטריה-קטע אמצעים במשולש-שיעור 6-הוכחת קטע אמצעים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/02-midsegment"
+    ],
+    "units": [
+      "g10-geometry/02-midsegment/02-prove-it-is-one"
+    ],
+    "minutes": 3,
+    "why": "איך מוכיחים שקטע במשולש הוא קטע אמצעים לפי המשפטים ההפוכים."
+  },
+  {
+    "youtubeId": "3bIUr07_RBI",
+    "title": "קורס גיאומטריה-קטע אמצעים במשולש-שיעור 8-אחרון.ממשיכים לקטע אמצעים בטרפז",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/02-midsegment"
+    ],
+    "units": [
+      "g10-geometry/02-midsegment/04-combined"
+    ],
+    "minutes": 6,
+    "why": "תרגול מסכם בנושא קטע אמצעים במשולש."
+  },
+  {
+    "youtubeId": "91qaxIr-AwI",
+    "title": "✏️גיאומטריה-קטע אמצעים בטרפז | שיעור 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/02-midsegment"
+    ],
+    "units": [
+      "g10-geometry/02-midsegment/03-in-trapezoid"
+    ],
+    "minutes": 14,
+    "why": "תרגול הוכחה וחישוב אורכים בעזרת קטע אמצעים בטרפז."
+  },
+  {
+    "youtubeId": "U3gjD59wz0s",
+    "title": "✏️גיאומטריה-קטע אמצעים בטרפז | שיעור 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/02-midsegment"
+    ],
+    "units": [
+      "g10-geometry/02-midsegment/03-in-trapezoid"
+    ],
+    "minutes": 9,
+    "why": "היכרות עם קטע אמצעים בטרפז, תכונותיו וחישוב אורכו."
+  },
+  {
+    "youtubeId": "nPJfb3CIgSc",
+    "title": "✏️גיאומטריה-קטע אמצעים בטרפז | שיעור 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/02-midsegment"
+    ],
+    "units": [
+      "g10-geometry/02-midsegment/03-in-trapezoid"
+    ],
+    "minutes": 12,
+    "why": "פתרון שאלה מתקדמת בקטע אמצעים בטרפז ובחלוקתו על ידי אלכסון."
+  },
+  {
+    "youtubeId": "8OYeKC3t_2w",
+    "title": "קורס גיאומטריה-הטרפז-שיעור 1-נכיר את תכונות הטרפז (לזכרו של אל\"ם יהונתן שטיינברג, מפקד חטיבת הנח\"ל)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 8,
+    "why": "הכרת הגדרת הטרפז, סוגי טרפזים ותכונות הבסיס."
+  },
+  {
+    "youtubeId": "Lv5oCrkoGhU",
+    "title": "קורס גיאומטריה-הטרפז-שיעור 2-זויות הטרפז (לזכרו של סרן אדיר עבודי, בן 23 ממודיעין)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 6,
+    "why": "חישובי זוויות בטרפז בעזרת זוויות חד-צדדיות בין ישרים מקבילים."
+  },
+  {
+    "youtubeId": "D-Yyrf3gRLk",
+    "title": "קורס גיאומטריה-הטרפז-שיעור 3-תרגול קטן בטרפז שווה שוקיים (לזכרו של סרן יותם בן בסט, בן 24 מבת חפר)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 4,
+    "why": "תרגול תכונות של טרפז שווה-שוקיים."
+  },
+  {
+    "youtubeId": "GzVI3dcF590",
+    "title": "קורס גיאומטריה-הטרפז-שיעור 4-תרגול טרפז וחוצה זוית (לזכרה של סג\"ם אדר בן סימון, בת 20 מנווה זיו)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 4,
+    "why": "פתרון שאלת טרפז בשילוב חוצה זווית ומשולש שווה-שוקיים."
+  },
+  {
+    "youtubeId": "5zUpmIztewI",
+    "title": "קורס גיאומטריה-הטרפז-שיעור 5-תרגול גובה והיקף טרפז (לזכר סמל אופיר ציוני בן 21 מיקנעם)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 6,
+    "why": "חישוב גובה והיקף של טרפז בעזרת הורדת גבהים."
+  },
+  {
+    "youtubeId": "ByuTsJSVtuY",
+    "title": "קורס גיאומטריה-הטרפז-שיעור 6-תרגול מקבילית בתוך טרפז (לזכר משפחת קדם סימן טוב.הורים ושלוש בנותיהם)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 3,
+    "why": "פתרון בעיה המשלבת מקבילית הבנויה בתוך טרפז."
+  },
+  {
+    "youtubeId": "GdwD0mVXhb4",
+    "title": "קורס גיאומטריה-הטרפז-שיעור 7-תרגול מקבילית וטרפז (לזכר אופק ארזי וירון שחר נרצחים תושבי ניר יצחק)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 5,
+    "why": "תרגול בניית עזר של מקבילית בתוך טרפז."
+  },
+  {
+    "youtubeId": "PgNL9nwDitM",
+    "title": "קורס גיאומטריה-הטרפז-שיעור 8-תרגול מסכם 1- מקבילית וטרפז",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/07-combined"
+    ],
+    "minutes": 4,
+    "why": "תרגיל מסכם המשלב תכונות של מקבילית ושל טרפז."
+  },
+  {
+    "youtubeId": "btJjhuvGQhE",
+    "title": "קורס גיאומטריה-הטרפז-שיעור 9-תרגול מסכם 2- מעויין וטרפז",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/07-combined"
+    ],
+    "minutes": 4,
+    "why": "תרגיל מסכם המשלב מעוין וטרפז."
+  },
+  {
+    "youtubeId": "PGxMBjcp0CU",
+    "title": "קורס גיאומטריה-הטרפז-שיעור 10-תרגול מסכם 3-טרפז ומקבילית-כולל טענה ונימוק.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/01-claim-and-reason"
+    ],
+    "minutes": 11,
+    "why": "תרגול כתיבת הוכחת טענה ונימוק מלאה בטרפז ומקבילית."
+  },
+  {
+    "youtubeId": "gYM-xUzMJ4U",
+    "title": "קורס גיאומטריה-הטרפז-שיעור 11-תרגול מסכם 4-טרפז ומעויין-תם ונשלם",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/07-combined"
+    ],
+    "minutes": 10,
+    "why": "תרגיל מסכם על תכונות טרפז ומעוין."
+  },
+  {
+    "youtubeId": "7E6cNhibZm0",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 1: נכיר את תכונות המקבילית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 8,
+    "why": "היכרות עם הגדרת המקבילית וכל תכונותיה המרכזיות."
+  },
+  {
+    "youtubeId": "IadTKjBDs00",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 2: צלעות נגדיות במקבילית שוות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 5,
+    "why": "יישום התכונה שצלעות נגדיות במקבילית שוות זו לזו."
+  },
+  {
+    "youtubeId": "dnAwNlO45q0",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 3: זויות נגדיות במקבילית שוות וזויות סמוכות משלימות ל-180 מעלות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 9,
+    "why": "חישובי זוויות במקבילית בעזרת זוויות נגדיות שוות וסמוכות משלימות ל-180 מעלות."
+  },
+  {
+    "youtubeId": "Qm7vS5MU0Bg",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 4: צלעות נגדיות במקבילית מקבילות זו לזו",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 6,
+    "why": "שימוש בהקבלה בין צלעות נגדיות במקבילית בהוכחות."
+  },
+  {
+    "youtubeId": "nREdz-Hi32k",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 5: אלכסוני מקבילים חוצים זה את זה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 3,
+    "why": "תכונת האלכסונים החוצים זה את זה במקבילית ותרגיל קצר."
+  },
+  {
+    "youtubeId": "VuIsZdrbmyI",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 6: תרגול קצר עם זויות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 6,
+    "why": "תרגול חישוב זוויות בתוך מקבילית."
+  },
+  {
+    "youtubeId": "my-7sNL4Tm8",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 7: תרגול קצר עם זויות וצלעות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 8,
+    "why": "תרגול משולב של זוויות וצלעות במקבילית."
+  },
+  {
+    "youtubeId": "zXHoaonXOhs",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 8: תרגול כולל כתיבת טענה ונימוק בצורה מפורטת.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/01-claim-and-reason"
+    ],
+    "minutes": 7,
+    "why": "תרגול כתיבת טענה ונימוק מפורטת בהוכחות במקבילית."
+  },
+  {
+    "youtubeId": "T0IbgBUc31Y",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 9: חפיפת משולשים בתוך מקבילית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 10,
+    "why": "שימוש בחפיפת משולשים בתוך הוכחות במקבילית."
+  },
+  {
+    "youtubeId": "Uv_CF1w_UnQ",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 10: תכונות המקבילית,זויות מתחלפות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 9,
+    "why": "הוכחות במקבילית בעזרת זוויות מתחלפות ותכונות המקבילית."
+  },
+  {
+    "youtubeId": "stRxghnz664",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 11: מקבילית ומשולש שווה שוקיים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 5,
+    "why": "שילוב מקבילית ומשולש שווה-שוקיים בשאלת הוכחה."
+  },
+  {
+    "youtubeId": "GTPv3zz8Z9M",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 12: מקבילית ומשולש שווה שוקיים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 5,
+    "why": "תרגול נוסף של מקבילית בשילוב משולש שווה-שוקיים."
+  },
+  {
+    "youtubeId": "ZmJOZTCpb9U",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 13: איך נוכיח שמרובע כלשהו הוא מקבילית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 5,
+    "why": "המשפטים להוכחה שמרובע הוא מקבילית."
+  },
+  {
+    "youtubeId": "2DyGFVrNj_A",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 14:נשתמש במשפט : \" מרובע בו כל זוג זויות נגדיות שוות הוא מקבילית\"",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 3,
+    "why": "הוכחת מקבילית בעזרת זוגות של זוויות נגדיות שוות."
+  },
+  {
+    "youtubeId": "Dj3tsH7OdGU",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 15: מרובע שבו האלכסונים חוצים זה את זה הוא מקבילית .(כולל טענה ונימוק)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 8,
+    "why": "הוכחת מקבילית לפי אלכסונים החוצים זה את זה בכתיבת טענה ונימוק."
+  },
+  {
+    "youtubeId": "0R_ju-otFuM",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 16: מרובע שבו האלכסונים חוצים זה את זה הוא מקבילית.(כולל טענה ונימוק).",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 7,
+    "why": "תרגיל נוסף בהוכחת מקבילית על ידי אלכסונים החוצים זה את זה."
+  },
+  {
+    "youtubeId": "J4Lc1knFfYE",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 17: אם זוג צלעות נגדיות שוות ומקבילות זו מקבילית.(כולל טענה ונימוק).",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 8,
+    "why": "הוכחת מקבילית בעזרת זוג צלעות נגדיות שוות ומקבילות."
+  },
+  {
+    "youtubeId": "fvI5b4Aa_Ew",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 18: אם במרובע האלכסונים חוצים זה את זה אז זו מקבילית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 4,
+    "why": "תרגול זיהוי והוכחה של מקבילית לפי חציית האלכסונים."
+  },
+  {
+    "youtubeId": "lEGu_kPctCo",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 19: אם זוג צלעות נגדיות שוות ומקבילות,אז זו מקבילית( כולל טענה ונימוק)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 7,
+    "why": "יישום המשפט על זוג צלעות נגדיות שוות ומקבילות בכתיבת טענה ונימוק."
+  },
+  {
+    "youtubeId": "DLjvhDfc_i0",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 20: שטח מקבילית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 4,
+    "why": "חישוב שטח מקבילית בעזרת צלע והגובה המתאים לה."
+  },
+  {
+    "youtubeId": "W_1dLzOJYno",
+    "title": "קורס גיאומטריה-המקבילית-שיעור 21: גובה מקבילית.משפט פתגורס",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/04-right-triangle"
+    ],
+    "minutes": 5,
+    "why": "מציאת גובה במקבילית בעזרת משפט פיתגורס."
+  },
+  {
+    "youtubeId": "L166v7pf9_k",
+    "title": "קורס גיאומטריה-המלבן-שיעור 1.תכונות המלבן והוכחת מלבן.(דגמאות עם טענה ונימוק)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 13,
+    "why": "תכונות המלבן והמשפטים להוכחה שמרובע הוא מלבן עם טענה ונימוק."
+  },
+  {
+    "youtubeId": "yx9C6UF_f7M",
+    "title": "קורס גיאומטריה-המלבן-שיעור 2.תכונות המלבן .( עם טענה ונימוק)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 9,
+    "why": "פתרון שאלת הוכחה במלבן בכתיבת טענה ונימוק."
+  },
+  {
+    "youtubeId": "lbsC0Lfu7WI",
+    "title": "קורס גיאומטריה-המלבן-שיעור 3.חפיפת משולשים.( עם טענה ונימוק)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 6,
+    "why": "שימוש בחפיפת משולשים להוכחת תכונות במלבן."
+  },
+  {
+    "youtubeId": "UqTO_YEeEog",
+    "title": "קורס גיאומטריה-המלבן-שיעור 4.אלכסוני מלבן שוים וחוצים זה את זה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 5,
+    "why": "תרגול שימוש בתכונת אלכסוני המלבן השווים והחוצים זה את זה."
+  },
+  {
+    "youtubeId": "2g1t1-MBe60",
+    "title": "קורס גיאומטריה-המלבן-שיעור 5.מקבילית ומשולש שווה שוקיים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 6,
+    "why": "שאלה במלבן ומקבילית בשילוב משולש שווה-שוקיים."
+  },
+  {
+    "youtubeId": "xyKxx7Kqq3s",
+    "title": "קורס גיאומטריה-המלבן-שיעור 6 אחרון.מקבילית ומשולש שווה שוקיים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 8,
+    "why": "תרגול מסכם במלבן ובמשולשים שווי-השוקיים שיוצרים האלכסונים."
+  },
+  {
+    "youtubeId": "KCIlS1fT1iw",
+    "title": "קורס גיאומטריה-המעויין-שיעור 1.תכונות המעויין וממרובע כלשהו למעויין.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 8,
+    "why": "היכרות עם תכונות המעוין ואיך מוכיחים שמרובע הוא מעוין."
+  },
+  {
+    "youtubeId": "ahBFglkROBg",
+    "title": "קורס גיאומטריה-המעויין-שיעור 2.תכונות המעויין וחפיפת משולשים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 6,
+    "why": "שימוש בתכונות המעוין ובחפיפת משולשים בהוכחות."
+  },
+  {
+    "youtubeId": "DRZXr_pA4X4",
+    "title": "קורס גיאומטריה-המעויין-שיעור 3.תכונות המעויין וחפיפת משולשים,משולש שווה שוקיים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/05-isosceles"
+    ],
+    "minutes": 4,
+    "why": "שילוב תכונות המעוין עם משולש שווה-שוקיים וחפיפה."
+  },
+  {
+    "youtubeId": "BAVG0Ig_nnQ",
+    "title": "קורס גיאומטריה-המעויין-שיעור 4.תכונות המעויין וחפיפת משולשים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/03-congruence"
+    ],
+    "minutes": 3,
+    "why": "תרגול הוכחת חפיפת משולשים בתוך מעוין."
+  },
+  {
+    "youtubeId": "v8YaAnYXlWQ",
+    "title": "קורס גיאומטריה-המעויין-שיעור 5.תכונות המעויין ,משולש הזהב ותיכון ליתר שווה למחצית היתר.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals",
+      "g10-geometry/01-toolbox/04-right-triangle"
+    ],
+    "minutes": 7,
+    "why": "שאלה במעוין המשלבת משולש ישר-זווית עם 30 מעלות ותיכון ליתר."
+  },
+  {
+    "youtubeId": "mdYmLyQg5Fo",
+    "title": "קורס גיאומטריה-המעויין-שיעור 6.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 6,
+    "why": "תרגול פתרון בעיית הוכחה בתכונות המעוין."
+  },
+  {
+    "youtubeId": "DxESSe1ucm4",
+    "title": "קורס גיאומטריה-המעויין-שיעור 7.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 3,
+    "why": "תרגיל קצר בהוכחה וחישוב זוויות במעוין."
+  },
+  {
+    "youtubeId": "vOS1UcHnax0",
+    "title": "קורס גיאומטריה-המעויין-שיעור 8.אחרון.הקורס הבא \"ריבוע\".",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 6,
+    "why": "תרגול מסכם בתכונות המעוין והוכחתו."
+  },
+  {
+    "youtubeId": "ewwK7DD3DV0",
+    "title": "קורס גיאומטריה-הריבוע-שיעור 1.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 8,
+    "why": "הכרת תכונות הריבוע ואיך מוכיחים שמרובע הוא ריבוע."
+  },
+  {
+    "youtubeId": "VuQhvuAPFE4",
+    "title": "קורס גיאומטריה-הריבוע-שיעור 2.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 4,
+    "why": "תרגיל בסיסי ביישום תכונות הריבוע."
+  },
+  {
+    "youtubeId": "AslFC6JLcE4",
+    "title": "קורס גיאומטריה-הריבוע-שיעור 3.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 7,
+    "why": "הוכחת שוויון קטעים וזוויות בתוך ריבוע."
+  },
+  {
+    "youtubeId": "xawE-xKAuc4",
+    "title": "קורס גיאומטריה-הריבוע-שיעור 4.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 7,
+    "why": "פתרון שאלת הוכחה בריבוע עם חפיפת משולשים."
+  },
+  {
+    "youtubeId": "E9fQ9CU4pnw",
+    "title": "קורס גיאומטריה-הריבוע-שיעור 5.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 5,
+    "why": "תרגול אלכסוני הריבוע והזוויות הנוצרות בהם."
+  },
+  {
+    "youtubeId": "LYOQdZ8twAY",
+    "title": "קורס גיאומטריה-הריבוע-שיעור 6.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 5,
+    "why": "תרגול הוכחת ריבוע מתוך נתונים על מרובע."
+  },
+  {
+    "youtubeId": "2pYfunm_w50",
+    "title": "קורס גיאומטריה-הריבוע-שיעור 7 אחרון.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 5,
+    "why": "תרגול מסכם בתכונות הריבוע."
+  },
+  {
+    "youtubeId": "GYaC2r8M5kM",
+    "title": "קורס גיאומטריה-הדלתון-שיעור 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 12,
+    "why": "היכרות עם הגדרת הדלתון, תכונות האלכסונים שלו והוכחת דלתון."
+  },
+  {
+    "youtubeId": "NoquxGL6G3M",
+    "title": "קורס גיאומטריה-הדלתון-שיעור 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 6,
+    "why": "חישובי זוויות והוכחות בעזרת תכונות הדלתון."
+  },
+  {
+    "youtubeId": "vnxNF48H4Oc",
+    "title": "קורס גיאומטריה-הדלתון-שיעור 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 7,
+    "why": "תרגול הוכחה בדלתון בשילוב משולשים שווי-שוקיים."
+  },
+  {
+    "youtubeId": "45rIavz7jVI",
+    "title": "קורס גיאומטריה-הדלתון-שיעור 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 7,
+    "why": "פתרון שאלת הוכחה בדלתון וזוויות האלכסונים."
+  },
+  {
+    "youtubeId": "NVBR-kxMPDI",
+    "title": "קורס גיאומטריה-הדלתון-שיעור 5-אחרון בדלתון.נמשיך מקבילית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 8,
+    "why": "תרגיל מסכם בתכונות הדלתון."
+  },
+  {
+    "youtubeId": "btVLd47EEn8",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 1-הכרת משפטי הדמיון",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/01-ratio",
+      "g10-geometry/03-similarity/02-two-angles"
+    ],
+    "minutes": 8,
+    "why": "היכרות עם הגדרת הדמיון, יחס הדמיון ושלושת משפטי הדמיון."
+  },
+  {
+    "youtubeId": "UFL7lw_t6UI",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "minutes": 6,
+    "why": "תרגול הוכחת דמיון משולשים ומציאת אורכי צלעות לפי פרופורציה."
+  },
+  {
+    "youtubeId": "Zwu33J5Q0wg",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "minutes": 8,
+    "why": "יישום משפטי הדמיון לכתיבת יחסי צלעות וחישוב אורכים."
+  },
+  {
+    "youtubeId": "9A7XrOQvRgY",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "minutes": 11,
+    "why": "פתרון שאלה בדמיון משולשים והסקת יחסי דמיון."
+  },
+  {
+    "youtubeId": "mrfoQgNkT2Q",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 5",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "minutes": 7,
+    "why": "תרגול זיהוי משולשים דומים וחישוב צלעות מתאימות."
+  },
+  {
+    "youtubeId": "uQI__j8VUVQ",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 6",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "minutes": 5,
+    "why": "תרגיל הוכחה בדמיון משולשים ובניית פרופורציה נכונה."
+  },
+  {
+    "youtubeId": "3npCeD8ENmE",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 7",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "minutes": 8,
+    "why": "פתרון שאלת דמיון המשלבת תכונות מרובעים וזוויות."
+  },
+  {
+    "youtubeId": "8BEeLNxIvVA",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 8",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "minutes": 4,
+    "why": "תרגיל קצר בהוכחת דמיון משולשים וחישוב קטעים."
+  },
+  {
+    "youtubeId": "3YWlJzVgTKY",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 9 - יחס שטחים של משולשים דומים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/05-areas"
+    ],
+    "minutes": 6,
+    "why": "הסבר היחס בין שטחי משולשים דומים כיחס הדמיון בריבוע."
+  },
+  {
+    "youtubeId": "0-lfQnrPQP8",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 10-יחס שטחי משולשים דומים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/05-areas"
+    ],
+    "minutes": 5,
+    "why": "תרגול חישובים עם יחס השטחים של משולשים דומים."
+  },
+  {
+    "youtubeId": "S82uBfzBk0M",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 11",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "minutes": 6,
+    "why": "תרגול מעורב של דמיון משולשים ויחסי אורכים."
+  },
+  {
+    "youtubeId": "AlHFaBCe8TA",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 12",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "minutes": 7,
+    "why": "שאלת דמיון משולשים בהוכחת יחסים ומכפלות קטעים."
+  },
+  {
+    "youtubeId": "QOtErG-MUuM",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 13-שאלה מסכמת",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/06-combined"
+    ],
+    "minutes": 8,
+    "why": "שאלה מסכמת המשלבת הוכחת דמיון וחישוב אורכים ושטחים."
+  },
+  {
+    "youtubeId": "UuiojXmIM6M",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 14-שאלה מסכמת",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/06-combined"
+    ],
+    "minutes": 16,
+    "why": "פתרון שאלה מסכמת ארוכה בנושא דמיון משולשים."
+  },
+  {
+    "youtubeId": "PYohlW6CWEA",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 16-שאלה מסכמת",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/06-combined"
+    ],
+    "minutes": 9,
+    "why": "תרגול מסכם של דמיון משולשים במרובעים ובמשולשים."
+  },
+  {
+    "youtubeId": "x9PL6VC5VLU",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 17-שאלה מסכמת",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/06-combined"
+    ],
+    "minutes": 12,
+    "why": "שאלה מסכמת בדמיון משולשים מהוכחה ועד חישוב שטחים."
+  },
+  {
+    "youtubeId": "JrWJea65bB0",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 18-שאלה מסכמת",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/06-combined"
+    ],
+    "minutes": 10,
+    "why": "תרגול שאלה מסכמת בדמיון משולשים ברמת מבחן."
+  },
+  {
+    "youtubeId": "uWrJCCgOmf0",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 19-שאלה מסכמת",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/06-combined"
+    ],
+    "minutes": 18,
+    "why": "פתרון מפורט של שאלה מסכמת מלאה בדמיון משולשים."
+  },
+  {
+    "youtubeId": "bgNiBL86uRU",
+    "title": "קורס גיאומטריה-דמיון משולשים-שיעור 20-שאלה מסכמת-סוף",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/03-similarity"
+    ],
+    "units": [
+      "g10-geometry/03-similarity/06-combined"
+    ],
+    "minutes": 12,
+    "why": "שאלה מסכמת אחרונה לחיזוק כל הכלים של דמיון משולשים."
+  },
+  {
+    "youtubeId": "bfCl7kurFPs",
+    "title": "גיאומטריה כיתה ט-י,נקודת מפגש תיכונים במשולש-שיעור 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/02-meeting-point"
+    ],
+    "minutes": 7,
+    "why": "היכרות עם נקודת מפגש התיכונים במשולש ויחס החלוקה 2:1."
+  },
+  {
+    "youtubeId": "Ra7E6tts0Iw",
+    "title": "גיאומטריה כיתה ט-י,נקודת מפגש תיכונים במשולש-שיעור 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/02-meeting-point"
+    ],
+    "minutes": 7,
+    "why": "תרגול חישובי אורכים בעזרת נקודת מפגש התיכונים."
+  },
+  {
+    "youtubeId": "UrdilVl0264",
+    "title": "גיאומטריה כיתה ט-י,נקודת מפגש תיכונים במשולש-שיעור 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/02-meeting-point"
+    ],
+    "minutes": 5,
+    "why": "שימוש במשפט מפגש התיכונים בתוך הוכחה גאומטרית."
+  },
+  {
+    "youtubeId": "YPsMA8qVfLw",
+    "title": "גיאומטריה כיתה ט-י,נקודת מפגש תיכונים במשולש-שיעור 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/02-meeting-point"
+    ],
+    "minutes": 8,
+    "why": "פתרון שאלת הוכחה וחישוב הכוללת נקודת מפגש תיכונים."
+  },
+  {
+    "youtubeId": "SxAY4CLUlt0",
+    "title": "נקודת מפגש תיכונים והמשפט: תיכון ליתר שווה למחצית היתר-שיעור 5",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights",
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/02-meeting-point",
+      "g10-geometry/01-toolbox/04-right-triangle"
+    ],
+    "minutes": 3,
+    "why": "שילוב נקודת מפגש התיכונים עם משפט התיכון ליתר במשולש ישר-זווית."
+  },
+  {
+    "youtubeId": "TZ9qmuQOSYY",
+    "title": "נקודת מפגש תיכונים-נקודת מפגש תיכונים ומקבילית-שיעור 6",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/04-medians-and-heights",
+      "g10-geometry/01-toolbox"
+    ],
+    "units": [
+      "g10-geometry/04-medians-and-heights/02-meeting-point",
+      "g10-geometry/01-toolbox/06-quadrilaterals"
+    ],
+    "minutes": 8,
+    "why": "מציאת נקודת מפגש תיכונים וחלוקת קטעים בתוך מקבילית."
+  },
+  {
+    "youtubeId": "OAzGJGG40AA",
+    "title": "קורס גיאומטריה -משפט חוצה זוית -שיעור 1.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/05-bisectors"
+    ],
+    "units": [
+      "g10-geometry/05-bisectors/04-bisector-theorem"
+    ],
+    "minutes": 6,
+    "why": "הצגת משפט חוצה הזווית במשולש ודוגמת יישום ראשונה."
+  },
+  {
+    "youtubeId": "oanXS80vkac",
+    "title": "קורס גיאומטריה -משפט חוצה זוית -שיעור 2.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/05-bisectors"
+    ],
+    "units": [
+      "g10-geometry/05-bisectors/04-bisector-theorem"
+    ],
+    "minutes": 6,
+    "why": "תרגול חישובי צלעות ויחסים בעזרת משפט חוצה הזווית."
+  },
+  {
+    "youtubeId": "lh8ETjNKbA8",
+    "title": "קורס גיאומטריה -משפט חוצה זוית -שיעור 3.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/05-bisectors"
+    ],
+    "units": [
+      "g10-geometry/05-bisectors/04-bisector-theorem"
+    ],
+    "minutes": 6,
+    "why": "פתרון שאלת הוכחה וחישוב עם משפט חוצה הזווית."
+  },
+  {
+    "youtubeId": "9r4eWRRDZPs",
+    "title": "קורס גיאומטריה -משפט חוצה זוית -שיעור 4.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/05-bisectors"
+    ],
+    "units": [
+      "g10-geometry/05-bisectors/04-bisector-theorem"
+    ],
+    "minutes": 4,
+    "why": "תרגיל קצר ביישום משפט חוצה הזווית במשולש."
+  },
+  {
+    "youtubeId": "J2dpCbug_co",
+    "title": "קורס גיאומטריה -משפט חוצה זוית -שיעור 5,המשפט ההפוך למשפט חוצה זוית-שיעור אחרון בנושא",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-geometry",
+    "lessons": [
+      "g10-geometry/05-bisectors"
+    ],
+    "units": [
+      "g10-geometry/05-bisectors/04-bisector-theorem"
+    ],
+    "minutes": 5,
+    "why": "המשפט ההפוך למשפט חוצה הזווית להוכחה שישר הוא חוצה זווית."
   }
 ]

@@ -393,5 +393,708 @@
     ],
     "minutes": 5,
     "why": "הוכחה קצרה מהגדרת הנגזרת, בעזרת כפל בצמוד; איכות התמונה בינונית."
+  },
+  {
+    "youtubeId": "6_Q58gscg0I",
+    "title": "מיומנות אלגברית-נגזור ונשווה בין שני ביטויים עם שורש.אימון טכני חשוב.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/03-derivative"
+    ],
+    "units": [
+      "g10-roots/03-derivative/01-derivative-of-root",
+      "g10-roots/03-derivative/02-sum-and-product"
+    ],
+    "minutes": 4,
+    "why": "מתרגל גזירה והשוואה אלגברית בין שני ביטויים המכילים שורש."
+  },
+  {
+    "youtubeId": "bcWTuWziaxI",
+    "title": "🎓מציאת משוואת משיק מנקודה שלא על גרף הפונקציה-פונקציית שורש.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/03-derivative"
+    ],
+    "units": [
+      "g10-roots/03-derivative/03-tangent"
+    ],
+    "minutes": 6,
+    "why": "מדגים מציאת משוואת משיק לפונקציית שורש מנקודה שמחוץ לגרף."
+  },
+  {
+    "youtubeId": "LwnerJKtWjM",
+    "title": "סעיפי חשיבה אחרונים בחקירת פונקציה-כיתה י 5 יחידות.שורש.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 3,
+    "why": "פותר סעיף חשיבה מסכם בחקירת פונקציה המערב שורש."
+  },
+  {
+    "youtubeId": "QBDpunkCDuo",
+    "title": "סעיפים אחרונים בחקירת פונקציה | כיתה י 5 יחידות | ננתח פונקציית שורש של f(x)/",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/01-meet-root",
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/01-meet-root/04-root-of-quadratic",
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 12,
+    "why": "מנתח ומשרטט פונקציה המוגדרת כשורש של פונקציה נתונה."
+  },
+  {
+    "youtubeId": "omHkvTVBDfc",
+    "title": "✏️סעיפים אחרונים בחקירת פונקציה כיתה י 5 יחידות-פונקציה שהיאשורש של פונקציה אחרת.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/01-meet-root",
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/01-meet-root/04-root-of-quadratic",
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 4,
+    "why": "מתרגל הסקת תכונות ושרטוט סקיצה לפונקציה שהיא שורש של גרף נתון."
+  },
+  {
+    "youtubeId": "rk4LsS2nbjM",
+    "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 1-תחום הגדרה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/01-meet-root",
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/01-meet-root/02-domain",
+      "g10-roots/04-investigation/01-ends-first"
+    ],
+    "minutes": 12,
+    "why": "שיעור פתיחה המלמד מציאת תחום הגדרה בחקירת פונקציית שורש."
+  },
+  {
+    "youtubeId": "KJav1Zk26eQ",
+    "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 3-חיתוך עם הצירים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/01-ends-first",
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 5,
+    "why": "מדגים מציאת נקודות חיתוך עם הצירים בפונקציית שורש."
+  },
+  {
+    "youtubeId": "IIZz1S_IY_E",
+    "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 4-הנגזרת",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/03-derivative"
+    ],
+    "units": [
+      "g10-roots/03-derivative/01-derivative-of-root"
+    ],
+    "minutes": 6,
+    "why": "מלמד את הכלל לגזירת פונקציית שורש בצורה מסודרת."
+  },
+  {
+    "youtubeId": "qjsqhqm8lCc",
+    "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 5-מציאת קיצון ותחומי עלייה וירידה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/01-ends-first",
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 30,
+    "why": "מסביר מציאת נקודות קיצון, נקודות קצה ותחומי עלייה וירידה בפונקציית שורש."
+  },
+  {
+    "youtubeId": "IugVigeq270",
+    "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 6-חקירה מלאה דוגמה 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 8,
+    "why": "מדגים חקירה מלאה של פונקציית שורש מהתחום ועד השרטוט."
+  },
+  {
+    "youtubeId": "61yRsM-Lbvo",
+    "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 7-חקירה מלאה דוגמה 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 7,
+    "why": "פותר דוגמה שנייה של חקירה מלאה של פונקציית שורש."
+  },
+  {
+    "youtubeId": "cxIWprYasHI",
+    "title": "🎓 קורס חקירת פונקציית שורש 4 יחידות-שיעור 8 (נספח)-תחום הגדרה עם ביטוי ריבועי.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/01-meet-root"
+    ],
+    "units": [
+      "g10-roots/01-meet-root/02-domain",
+      "g10-roots/01-meet-root/04-root-of-quadratic"
+    ],
+    "minutes": 6,
+    "why": "מלמד מציאת תחום הגדרה של פונקציית שורש כאשר בתוך השורש יש ביטוי ריבועי."
+  },
+  {
+    "youtubeId": "2nm2UOYPVpU",
+    "title": "פתרון משוואות אי רציונליות (שורשים)-שיעור 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "minutes": 2,
+    "why": "שיעור ראשון המציג את העקרונות לפתרון משוואות עם שורשים."
+  },
+  {
+    "youtubeId": "8EWKZ7rtZZY",
+    "title": "פתרון משוואות אי רציונליות (שורשים)-שיעור 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "minutes": 2,
+    "why": "שיעור שני המתרגל פתרון משוואות אי־רציונליות ובדיקת פתרונות."
+  },
+  {
+    "youtubeId": "KbWwRLw60Io",
+    "title": "פתרון משוואות אי רציונליות (שורשים)-שיעור 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "minutes": 3,
+    "why": "שיעור שלישי המדגים פתרון משוואה עם שורש ובדיקת תנאי ההתאמה."
+  },
+  {
+    "youtubeId": "KAbENxlBNTk",
+    "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "minutes": 3,
+    "why": "שיעור רביעי העוסק בפתרון משוואות עם שורשים."
+  },
+  {
+    "youtubeId": "5GC3_gonWUw",
+    "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 5",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "minutes": 5,
+    "why": "שיעור חמישי המתרגל העלאה בריבוע ופתרון משוואות שורש."
+  },
+  {
+    "youtubeId": "BRStydVd77I",
+    "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 6",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "minutes": 4,
+    "why": "שיעור שישי המציג דוגמאות נוספות במשוואות עם שורשים."
+  },
+  {
+    "youtubeId": "UaW4lND1KSs",
+    "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 8",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "minutes": 2,
+    "why": "שיעור שמיני המתמקד בפתרון משוואות אי־רציונליות."
+  },
+  {
+    "youtubeId": "pdLEgZiEDhs",
+    "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 9",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "minutes": 6,
+    "why": "שיעור תשיעי המדגים פתרון משוואות מתקדמות יותר עם שורשים."
+  },
+  {
+    "youtubeId": "bd1LZPP48ro",
+    "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 10",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "minutes": 5,
+    "why": "שיעור עשירי המתרגל משוואות שורש ופסילת פתרונות זרים."
+  },
+  {
+    "youtubeId": "DT2tuD-Zeec",
+    "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 11",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "minutes": 5,
+    "why": "שיעור אחד עשר העוסק בפתרון משוואות אי־רציונליות."
+  },
+  {
+    "youtubeId": "OzAZT50O-Qo",
+    "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 13",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "minutes": 7,
+    "why": "שיעור שלושה עשר המדגים טכניקות מתקדמות במשוואות שורש."
+  },
+  {
+    "youtubeId": "TFIFX198LI0",
+    "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 14",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "minutes": 11,
+    "why": "שיעור ארבעה עשר הפותר משוואות שורש מפורטות."
+  },
+  {
+    "youtubeId": "FChayhO9iXc",
+    "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 15",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "minutes": 4,
+    "why": "שיעור חמישה עשר המתרגל פתרון משוואות עם שורשים."
+  },
+  {
+    "youtubeId": "HpvHXhT7V6o",
+    "title": "פתרון משוואות אי רציונליות ( משוואות עם שורשים)-שיעור 16 אחרון",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/02-equations"
+    ],
+    "minutes": 6,
+    "why": "שיעור סיכום אחרון בסדרת פתרון משוואות אי־רציונליות."
+  },
+  {
+    "youtubeId": "o-LNrC-yVnQ",
+    "title": "נגזרת של שורש -יואל גבע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/03-derivative"
+    ],
+    "units": [
+      "g10-roots/03-derivative/01-derivative-of-root"
+    ],
+    "minutes": 2,
+    "why": "מדגים בקצרה גזירה של פונקציית שורש מורכבת."
+  },
+  {
+    "youtubeId": "oPSfrdVmxxg",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 13,
+    "why": "תרגיל חקירה מלא ראשון של פונקציית שורש."
+  },
+  {
+    "youtubeId": "pnbvuMFxoRk",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 20,
+    "why": "תרגיל חקירה מלא שני של פונקציית שורש כולל שרטוט."
+  },
+  {
+    "youtubeId": "LxNbeV4xD5o",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 17,
+    "why": "תרגיל חקירה מלא שלישי של פונקציית שורש."
+  },
+  {
+    "youtubeId": "U8vRcQnGGhI",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 15,
+    "why": "תרגיל חקירה מלא רביעי של פונקציית שורש."
+  },
+  {
+    "youtubeId": "TFtDr6uUUPA",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 5",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 15,
+    "why": "תרגיל חקירה מלא חמישי של פונקציית שורש."
+  },
+  {
+    "youtubeId": "5tdwaDo1bik",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 6",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 15,
+    "why": "תרגיל חקירה מלא שישי של פונקציית שורש."
+  },
+  {
+    "youtubeId": "0KEDPCyI9jw",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 7",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 16,
+    "why": "תרגיל חקירה מלא שביעי של פונקציית שורש."
+  },
+  {
+    "youtubeId": "CFplDl9tm9M",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 8",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 19,
+    "why": "תרגיל חקירה מלא שמיני של פונקציית שורש."
+  },
+  {
+    "youtubeId": "82S4Mpwxkp8",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 9",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 13,
+    "why": "תרגיל חקירה מלא תשיעי של פונקציית שורש."
+  },
+  {
+    "youtubeId": "o_o28khmXME",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 10",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 16,
+    "why": "תרגיל חקירה מלא עשירי של פונקציית שורש."
+  },
+  {
+    "youtubeId": "aMmIusKTZKE",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 11-מכפלה של שתי פונקציות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/03-product"
+    ],
+    "minutes": 11,
+    "why": "מדגים חקירת פונקציית שורש המורכבת ממכפלה של שתי פונקציות."
+  },
+  {
+    "youtubeId": "ZGRks22nSEg",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 12-מכפלה של שתי פונקציות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/03-product"
+    ],
+    "minutes": 19,
+    "why": "מתרגל חקירה מלאה של פונקציית מכפלה הכוללת שורש."
+  },
+  {
+    "youtubeId": "c5rTBh75krc",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 13-מכפלה של שתי פונקציות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/03-product"
+    ],
+    "minutes": 18,
+    "why": "פותר תרגיל חקירה של פונקציה שהיא מכפלת פולינום בשורש."
+  },
+  {
+    "youtubeId": "0BqPkhONyl0",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 14-מכפלה של שתי פונקציות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/03-product"
+    ],
+    "minutes": 18,
+    "why": "תרגול נוסף של גזירה וחקירת מכפלת פונקציות עם שורש."
+  },
+  {
+    "youtubeId": "LqYjVjG2wck",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 15",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 16,
+    "why": "תרגיל חקירה של פונקציית שורש כולל קיצון ושרטוט."
+  },
+  {
+    "youtubeId": "7xXhjjmBy_k",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 16",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 12,
+    "why": "תרגיל חקירה נוסף של פונקציית שורש."
+  },
+  {
+    "youtubeId": "ob6Tmq56bas",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 17",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 13,
+    "why": "מתרגל חקירה מלאה של פונקציית שורש מתקדמת."
+  },
+  {
+    "youtubeId": "ykPlm2WHmTo",
+    "title": "חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 18",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 17,
+    "why": "מדגים חקירת פונקציית שורש מלאה כולל תחומי עלייה וירידה."
+  },
+  {
+    "youtubeId": "H8Q6iOhXh-A",
+    "title": "✏️חקירת פונקציית שורש-כיתה י 4-5 יחידות-תרגול 19",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 12,
+    "why": "פותר תרגיל חקירת שורש מקיף הכולל גזירה וסקיצה."
+  },
+  {
+    "youtubeId": "s5C_lB85LoQ",
+    "title": "🔥חקירת פונקציית שורש 5 יחידות למתקדמים-כיתה י.הפרמטר a גדול מאפס.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 16,
+    "why": "חוקר פונקציית שורש עם פרמטר חיובי בדגש על דיון בתחום ובקיצון."
+  },
+  {
+    "youtubeId": "-C1URv_Dpwo",
+    "title": "🔥חקירת פונקציית שורש 5 יחידות למתקדמים-כיתה י.הפרמטר a קטן מאפס.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/04-combined"
+    ],
+    "minutes": 21,
+    "why": "חוקר פונקציית שורש עם פרמטר שלילי והשפעתו על תכונות הגרף."
+  },
+  {
+    "youtubeId": "Hw76IAwShP8",
+    "title": "פונקציית שורש-בדיקת עליה וירידה-התחלת החומר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-roots",
+    "lessons": [
+      "g10-roots/04-investigation"
+    ],
+    "units": [
+      "g10-roots/04-investigation/01-ends-first"
+    ],
+    "minutes": 5,
+    "why": "מדגים בדיקת תחומי עלייה וירידה של פונקציית שורש בתחילת הלמידה."
   }
 ]

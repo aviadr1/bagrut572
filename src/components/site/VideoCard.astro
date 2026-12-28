@@ -5,14 +5,15 @@ import { madeWithAi } from '../../lib/video-order';
 interface Props { video: Video }
 const { video: v } = Astro.props;
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const ytUrl = `https://www.youtube.com/watch?v=${v.youtubeId}${v.start ? `&t=${v.start}s` : ''}`;
 ---
 <article class="video" data-lang={v.lang}>
-  <a class="video-frame" href={`https://www.youtube.com/watch?v=${v.youtubeId}${v.start ? `&t=${v.start}s` : ''}`} data-start={v.start || undefined} data-yt={v.youtubeId} data-title={v.title} aria-label={`הפעלת הסרטון: ${v.title}`}>
+  <a class="video-frame" href={ytUrl} data-start={v.start || undefined} data-yt={v.youtubeId} data-title={v.title} aria-label={`הפעלת הסרטון: ${v.title}`}>
     <img src={`https://i.ytimg.com/vi/${v.youtubeId}/mqdefault.jpg`} alt="" width="320" height="180" loading="lazy" decoding="async" />
     <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" /><path d="M19 15.5v17l14-8.5z" /></svg>
   </a>
   <h3><bdi>{v.title}</bdi></h3>
-  <p class="video-meta"><bdi>{v.channel}</bdi><span>{v.lang === 'he' ? 'עברית' : 'אנגלית'}</span>{madeWithAi(v) && <span>נוצר בעזרת AI</span>}{v.minutes && <span>{Math.round(v.minutes)} דק׳</span>}{v.start ? <span>מתחיל ב־<bdi>{clock(v.start)}</bdi></span> : null}</p>
+  <p class="video-meta"><bdi>{v.channel}</bdi><span>{v.lang === 'he' ? 'עברית' : 'אנגלית'}</span>{madeWithAi(v) && <span>נוצר בעזרת AI</span>}{v.minutes && <span>{Math.round(v.minutes)} דק׳</span>}{v.start ? <span>מתחיל ב־<bdi>{clock(v.start)}</bdi></span> : null}<a class="video-yt" href={ytUrl} target="_blank" rel="noopener">לצפייה ביוטיוב ↗</a></p>
   <p class="video-why" set:html={renderMath(v.why)} />
 </article>
 <script>
@@ -43,5 +44,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
   a.video-frame:hover svg { scale: 1.08; }
   .video h3 { font-family: var(--font-text); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; margin: .7rem 0 .15rem; }
   .video-meta { display: flex; flex-wrap: wrap; gap: 0 .9rem; margin: 0 0 .25rem; color: var(--muted); font-size: .9375rem; }
+  .video-yt { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .video-yt:hover { text-decoration: underline; }
   .video-why { margin: 0; font-size: 1rem; line-height: 1.55; }
 </style>

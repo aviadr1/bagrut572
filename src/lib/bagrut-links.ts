@@ -2,6 +2,7 @@ import { ALL_LESSONS, type TopicId } from '../data/curriculum.ts';
 import { EXAM_MAP, type ExamQuestion, type ExamSitting } from '../data/exam-map.ts';
 import { REAL_QUESTIONS, type ExamPart } from '../data/exam-questions.ts';
 import { GUYAI_SITTINGS, MELUMAD_SITTINGS } from '../data/melumad.ts';
+import { OVAD_SITTING_PLAYLISTS, ovadSolutionFor } from '../data/ovad-bagrut.ts';
 import { RESOURCES } from '../data/resources.ts';
 
 export interface BagrutLink {
@@ -38,6 +39,8 @@ export interface BagrutLink {
   hasDirectSolution: boolean;
   /** Optional extra detailed solution (e.g. blog walkthrough). */
   extraSolution?: { url: string; label: string };
+  /** Direct YouTube video (or sitting playlist) by Ovad Lev Ari. */
+  ovadVideo?: { url: string; label: string; isPlaylist: boolean };
   /** Matching lesson ids (e.g. "analytic/02-parabola"). */
   lessons: string[];
   /** Matching unit ids (e.g. "analytic/02-parabola/03-tangent-at-point"). */
@@ -166,8 +169,9 @@ function mapQuestion(s: ExamSitting, q: ExamQuestion): BagrutLink {
   const guyai = GUYAI_SITTINGS[sittingKey(s)];
   if (guyai) extraSolution = { url: `${guyai}#q${q.n}`, label: 'פתרון השאלה (GuyAI, פתוח לכולם)' };
 
+  const id = `${s.exam}-${s.year}-${folder}-q${q.n}`;
   return {
-    id: `${s.exam}-${s.year}-${folder}-q${q.n}`,
+    id,
     exam: s.exam,
     year: s.year,
     season: s.season,
@@ -187,6 +191,7 @@ function mapQuestion(s: ExamSitting, q: ExamQuestion): BagrutLink {
     answersUrl: real.answers,
     hasDirectSolution: sol.direct,
     extraSolution,
+    ovadVideo: ovadSolutionFor(id),
     lessons,
     units,
     steps,
@@ -231,3 +236,4 @@ export function bagrutForUnit(unitId: string): BagrutLink[] {
   return [...direct, ...focusFirst(whole)];
 }
 export const solutionForSitting = (s: ExamSitting) => findSolution(s);
+export const ovadPlaylistForSitting = (s: ExamSitting) => OVAD_SITTING_PLAYLISTS[sittingKey(s)];

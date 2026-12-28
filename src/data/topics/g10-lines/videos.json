@@ -477,5 +477,455 @@
     ],
     "minutes": 5,
     "why": "באנגלית: לפי שיפועי הצלעות מכריעים איזה מרובע זה, במקום לסמוך על הציור."
+  },
+  {
+    "youtubeId": "VV97hFluDVs",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 2 | משוואת ישר ע\"פ שתי נקודות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/02-line-equation"
+    ],
+    "units": [
+      "g10-lines/02-line-equation/03-two-points"
+    ],
+    "minutes": 6,
+    "why": "מציאת משוואת ישר העובר דרך שתי נקודות נתונות."
+  },
+  {
+    "youtubeId": "l7Jys67mvdo",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 3 | ישרים מקבילים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/03-two-lines"
+    ],
+    "units": [
+      "g10-lines/03-two-lines/01-parallel"
+    ],
+    "minutes": 4,
+    "why": "זיהוי ומציאת משוואות של ישרים מקבילים לפי שיפועים שווים."
+  },
+  {
+    "youtubeId": "dVn9V2EaPLI",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 4 | ישרים מאונכים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/03-two-lines"
+    ],
+    "units": [
+      "g10-lines/03-two-lines/02-perpendicular"
+    ],
+    "minutes": 7,
+    "why": "התנאי לישרים מאונכים בעזרת מכפלת השיפועים ומציאת ישר מאונך."
+  },
+  {
+    "youtubeId": "pupeunnyDRU",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 5 | ישרים מקבילים לצירים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/02-line-equation"
+    ],
+    "units": [
+      "g10-lines/02-line-equation/01-slope",
+      "g10-lines/02-line-equation/02-point-and-slope"
+    ],
+    "minutes": 3,
+    "why": "כתיבת משוואות של ישרים המקבילים לציר x או לציר y."
+  },
+  {
+    "youtubeId": "SjARtgpu1yU",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 6 | אמצע קטע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/01-points"
+    ],
+    "units": [
+      "g10-lines/01-points/03-midpoint"
+    ],
+    "minutes": 5,
+    "why": "שימוש בנוסחת אמצע קטע למציאת נקודת אמצע או קודקוד חסר."
+  },
+  {
+    "youtubeId": "2PduJAW-XFs",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 7 | נוסחת דיסטנס ( מרחק בין שתי נקודות)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/01-points"
+    ],
+    "units": [
+      "g10-lines/01-points/02-distance"
+    ],
+    "minutes": 9,
+    "why": "היכרות ותרגול של נוסחת המרחק בין שתי נקודות במישור."
+  },
+  {
+    "youtubeId": "elQxjhkH4dw",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 9 | תרגול במשולש עם קטע אמצעים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 5,
+    "why": "פתרון בעיה אנליטית במשולש המשלבת קטע אמצעים."
+  },
+  {
+    "youtubeId": "HVe2OPAGjj8",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 15 | תרגול שני מלבן",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 9,
+    "why": "תרגיל נוסף לפתרון שאלה מלאה על מלבן במערכת צירים."
+  },
+  {
+    "youtubeId": "KMD4gvZMcV8",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 14 | תרגול מלבן",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/01-which-quadrilateral",
+      "g10-lines/04-shapes/02-missing-vertex"
+    ],
+    "minutes": 12,
+    "why": "תרגול עבודה עם מלבן במערכת הצירים בעזרת ניצבות ומרחק."
+  },
+  {
+    "youtubeId": "cPLpZERAQWo",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 13 | תרגול שני מקבילית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/01-which-quadrilateral",
+      "g10-lines/04-shapes/02-missing-vertex"
+    ],
+    "minutes": 6,
+    "why": "מציאת קודקוד חסר ובדיקת תכונות של מקבילית בגאומטריה אנליטית."
+  },
+  {
+    "youtubeId": "TcaYvCXLrtM",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 11 | תרגול משולש שווה שוקיים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 8,
+    "why": "תרגול תכונות משולש שווה-שוקיים במערכת הצירים."
+  },
+  {
+    "youtubeId": "h43nsb9a9cM",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 16 | תרגול מעויין",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/01-which-quadrilateral",
+      "g10-lines/04-shapes/02-missing-vertex"
+    ],
+    "minutes": 8,
+    "why": "פתרון תרגיל על מעוין במערכת הצירים באמצעות שיפועים ואורכי צלעות."
+  },
+  {
+    "youtubeId": "Ds_5f6DYOCg",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 17 | תרגול שני המעויין",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 9,
+    "why": "תרגיל המשך בפתרון שאלות מעוין בגאומטריה אנליטית."
+  },
+  {
+    "youtubeId": "75PewgfMjpk",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 20 | דלתון",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/01-which-quadrilateral",
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 11,
+    "why": "יישום תכונות הדלתון במערכת הצירים באמצעות אנכיות ואמצע קטע."
+  },
+  {
+    "youtubeId": "sVmfRcNjKfw",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 19 | טרפז",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/01-which-quadrilateral",
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 6,
+    "why": "עבודה עם טרפז במערכת הצירים ובדיקת הקבלת בסיסים."
+  },
+  {
+    "youtubeId": "7Qz_fyiObHE",
+    "title": "🎓 קורס גיאומטריה אנליטית 4 יח\"ל | שיעור 18 | ריבוע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/01-which-quadrilateral",
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 10,
+    "why": "בדיקה ופתרון תכונות של ריבוע במערכת הצירים."
+  },
+  {
+    "youtubeId": "VAw7TM-a37A",
+    "title": "בגרות 382 קיץ 2020 שאלה 2-גיאומטריה אנליטית טרפז ישר זוית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 16,
+    "why": "פתרון שאלת בגרות על טרפז ישר-זווית במערכת הצירים."
+  },
+  {
+    "youtubeId": "WzI2vK561sU",
+    "title": "מבחן מיון ומעבר ל-5 יחידות לעולים לכיתה יא-שאלה 1-גיאומטריה אנליטית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 9,
+    "why": "פתרון שאלת גאומטריה אנליטית ברמת מעבר מכיתה י לכיתה יא."
+  },
+  {
+    "youtubeId": "PLs0DcU8IsI",
+    "title": "גיאומטריה אנליטית-מציאת משוואת ישר במקבילית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes",
+      "g10-lines/02-line-equation"
+    ],
+    "units": [
+      "g10-lines/04-shapes/01-which-quadrilateral",
+      "g10-lines/02-line-equation/02-point-and-slope"
+    ],
+    "minutes": 4,
+    "why": "מציאת משוואת ישר של צלע במקבילית מתוך תכונות ההקבלה."
+  },
+  {
+    "youtubeId": "5rnAwBV6wIY",
+    "title": "בגרות 481 קיץ 2018 מועד א שאלה 2 -גיאומטריה אנליטית בלי מעגל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 16,
+    "why": "פתרון שאלת בגרות בגאומטריה אנליטית על מצולעים וישרים ללא מעגל."
+  },
+  {
+    "youtubeId": "UGVSWYJOejk",
+    "title": "גיאומטריה אנליטית 4 יחידות-שאלת מתכונת-מלבן",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 13,
+    "why": "פתרון שאלת מתכונת על מלבן במערכת הצירים."
+  },
+  {
+    "youtubeId": "ebWs54XE4YI",
+    "title": "בגרות 481 חורף 2018 שאלה 2-גיאומטריה אנליטית ללא מעגל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 14,
+    "why": "פתרון שאלת בגרות בגאומטריה אנליטית ללא מעגל."
+  },
+  {
+    "youtubeId": "RWus8ebjdgY",
+    "title": "פתרון בגרות 481 קיץ 2014 מועד א שאלה 2-גיאומטריה אנליטית ללא מעגל",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 11,
+    "why": "פתרון שאלה משולבת על ישרים וצורות במערכת הצירים ללא מעגל."
+  },
+  {
+    "youtubeId": "UlEiyobBxJw",
+    "title": "גיאומטריה אנליטית כיתה י .4-5 יחידות.מלבן,משוואת ישר ,ישרים מאונכים,דיסטנס ונוסחת אמצע קטע.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes",
+      "g10-lines/03-two-lines"
+    ],
+    "units": [
+      "g10-lines/04-shapes/05-combined",
+      "g10-lines/03-two-lines/02-perpendicular"
+    ],
+    "minutes": 14,
+    "why": "תרגול משולב לכיתה י על מלבן בעזרת משוואת ישר, אנכיות, מרחק ואמצע קטע."
+  },
+  {
+    "youtubeId": "FloHRAC8m_M",
+    "title": "פתרון בגרות 481 קיץ 2012 שאלה 2-גיאומטריה אנליטית ללא מעגל.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 11,
+    "why": "פתרון שאלת בגרות בישרים וצורות במערכת הצירים ללא מעגל."
+  },
+  {
+    "youtubeId": "329OlCQKZOs",
+    "title": "פתרון בגרות 481 קיץ 2023 מועד ב שאלה 2-גיאומטריה אנליטית ללא מעגל.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 21,
+    "why": "פתרון שאלת בגרות מלאה בגאומטריה אנליטית ללא מעגל."
+  },
+  {
+    "youtubeId": "jTlZM4VQEO0",
+    "title": "גיאומטריה אנליטית 4 יחידות-ישרים מאונכים ונוסחת דיסטנס(מרחק בין שתי נקודות).",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/03-two-lines",
+      "g10-lines/01-points"
+    ],
+    "units": [
+      "g10-lines/03-two-lines/02-perpendicular",
+      "g10-lines/01-points/02-distance"
+    ],
+    "minutes": 5,
+    "why": "תרגול שימוש בישרים מאונכים ובנוסחת המרחק בין שתי נקודות."
+  },
+  {
+    "youtubeId": "Vr6saToItEY",
+    "title": "גיאומטריה אנליטית 4 יחידות-טרפז ללא מעגל-שאלת מתכונת",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/04-shapes"
+    ],
+    "units": [
+      "g10-lines/04-shapes/05-combined"
+    ],
+    "minutes": 15,
+    "why": "פתרון שאלת מתכונת על טרפז במערכת הצירים ללא מעגל."
+  },
+  {
+    "youtubeId": "aby_llK0g0Y",
+    "title": "✏️גיאומטריה אנליטית 4 יחידות|שאלון 471|אמצע קטע,ישרים מקבילים ועוד.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-lines",
+    "lessons": [
+      "g10-lines/01-points",
+      "g10-lines/03-two-lines"
+    ],
+    "units": [
+      "g10-lines/01-points/03-midpoint",
+      "g10-lines/03-two-lines/01-parallel"
+    ],
+    "minutes": 9,
+    "why": "תרגול אמצע קטע, ישרים מקבילים ומציאת משוואות ישר."
   }
 ]

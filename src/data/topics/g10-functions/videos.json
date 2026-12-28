@@ -563,5 +563,588 @@
     ],
     "minutes": 6,
     "why": "באנגלית: על אותו גרף צובעים בנפרד איפה הפונקציה חיובית ואיפה היא עולה, שני דברים שקל לבלבל."
+  },
+  {
+    "youtubeId": "mXn8YQs5eWE",
+    "title": "קדם אנליזה 4-5 יחידות-טרנספורמציה של פונקציות (הזזות)-שיקוף כלפי ציר X.הפונקציה: f(x)-.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/03-reflections"
+    ],
+    "minutes": 4,
+    "why": "מסביר את השפעת השיקוף ביחס לציר x על גרף הפונקציה."
+  },
+  {
+    "youtubeId": "-ljyx3aun40",
+    "title": "קדם אנליזה כיתה י-הזזה אנכית של פונקציה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/01-vertical-shift"
+    ],
+    "minutes": 5,
+    "why": "מלמד כיצד הזזה אנכית משנה את הגרף והתכונות של הפונקציה."
+  },
+  {
+    "youtubeId": "xcDiDv8cN8k",
+    "title": "בוחן 10-כיתה י 4-5 יחידות.קדם אנליזה.איזה גרף מתאים לפונקציה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/01-read-a-graph"
+    ],
+    "units": [
+      "g10-functions/01-read-a-graph/02-zeros-and-sign",
+      "g10-functions/01-read-a-graph/04-draw-from-facts"
+    ],
+    "minutes": 7,
+    "why": "מתרגל התאמה בין ביטוי של פונקציה לגרף שלה לפי תכונות מפתח."
+  },
+  {
+    "youtubeId": "e8Tey3NnO4A",
+    "title": "בוחן 11-כיתה י 4-5 יחידות.קדם אנליזה.איזה גרף מתאים לפונקציה.ע\"פ חיוביות ושליליות של פונקציה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/01-read-a-graph"
+    ],
+    "units": [
+      "g10-functions/01-read-a-graph/02-zeros-and-sign",
+      "g10-functions/01-read-a-graph/04-draw-from-facts"
+    ],
+    "minutes": 5,
+    "why": "מדגים זיהוי גרף מתאים לפונקציה על פי תחומי חיוביות ושליליות."
+  },
+  {
+    "youtubeId": "S6Ec8fm5bOI",
+    "title": "קדם אנליזה כיתה י-התאמה בין גרף לבין ביטוי אלגברי-דוגמה 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/01-read-a-graph"
+    ],
+    "units": [
+      "g10-functions/01-read-a-graph/02-zeros-and-sign",
+      "g10-functions/01-read-a-graph/04-draw-from-facts"
+    ],
+    "minutes": 5,
+    "why": "מציג דוגמה ראשונה להתאמה בין גרף של פונקציה לביטוי האלגברי שלה."
+  },
+  {
+    "youtubeId": "pc_A9WsjAzI",
+    "title": "קדם אנליזה כיתה י-התאמה בין גרף לבין ביטוי אלגברי-דוגמה 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/01-read-a-graph"
+    ],
+    "units": [
+      "g10-functions/01-read-a-graph/02-zeros-and-sign",
+      "g10-functions/01-read-a-graph/04-draw-from-facts"
+    ],
+    "minutes": 3,
+    "why": "מציג דוגמה שנייה לזיהוי והתאמה בין גרף לביטוי אלגברי."
+  },
+  {
+    "youtubeId": "L3A0ZrPQSx4",
+    "title": "קדם אנליזה כיתה י-התאמה בין גרף לבין ביטוי אלגברי-דוגמה 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/01-read-a-graph"
+    ],
+    "units": [
+      "g10-functions/01-read-a-graph/02-zeros-and-sign",
+      "g10-functions/01-read-a-graph/04-draw-from-facts"
+    ],
+    "minutes": 2,
+    "why": "מדגים התאמה בין גרף לביטוי אלגברי באמצעות שיקולי קדם אנליזה."
+  },
+  {
+    "youtubeId": "_CSa2wWvzOc",
+    "title": "קדם אנליזה כיתה י-התאמה בין גרף לבין ביטוי אלגברי-דוגמה 5 אחרונה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/01-read-a-graph"
+    ],
+    "units": [
+      "g10-functions/01-read-a-graph/02-zeros-and-sign",
+      "g10-functions/01-read-a-graph/04-draw-from-facts"
+    ],
+    "minutes": 5,
+    "why": "מציג דוגמה מסכמת להתאמת גרף מתאים לביטוי אלגברי נתון."
+  },
+  {
+    "youtubeId": "AI86vu1HrEc",
+    "title": "קדם אנליזה כיתה י-התאמה בין גרף לבין ביטוי אלגברי-דוגמה 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/01-read-a-graph"
+    ],
+    "units": [
+      "g10-functions/01-read-a-graph/02-zeros-and-sign",
+      "g10-functions/01-read-a-graph/04-draw-from-facts"
+    ],
+    "minutes": 2,
+    "why": "מנתח התאמה בין גרף לביטוי אלגברי בדוגמה קצרה."
+  },
+  {
+    "youtubeId": "H6s4cGlFmGo",
+    "title": "הזזות של פונקציה-כיתה י-חמש יחידות-שיעור 4-פונקציה המוגדרת ע\"י פונקציה בריבוע f(x)^2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/05-combined"
+    ],
+    "minutes": 10,
+    "why": "מלמד כיצד לשרטט ולנתח פונקציה המוגדרת כריבוע של פונקציה נתונה."
+  },
+  {
+    "youtubeId": "LNxpquhwt-Q",
+    "title": "כיווץ ומתיחה אופקית של פונקציה.(שלא נאבד סעיף בבגרות).",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/04-stretch",
+      "g10-functions/04-transformations/05-combined"
+    ],
+    "minutes": 6,
+    "why": "מסביר כיווץ ומתיחה אופקית של גרף פונקציה והשפעתם על שיעורי הנקודות."
+  },
+  {
+    "youtubeId": "feJoKD_OQrQ",
+    "title": "פונקציה קוית כיתה ח-מציאת משוואת ישר על פי שתי נקודות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/01-linear"
+    ],
+    "minutes": 7,
+    "why": "מדגים מציאת משוואת פונקציה קווית על פי שתי נקודות נתונות."
+  },
+  {
+    "youtubeId": "XJMK5MEsrIc",
+    "title": "מציאת משוואת ישר לכיתה ט תוך הכרת פונקציות שונות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/01-linear"
+    ],
+    "minutes": 5,
+    "why": "מתרגל מציאת משוואת ישר והבנת תכונות של פונקציה קווית."
+  },
+  {
+    "youtubeId": "hdCwZUTurQo",
+    "title": "פונקציה קוית-איזה גרף שייך לאיזו פונקציה,מציאת נקודות החיתוך של הישר עם הצירים,חישוב שטח .",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/01-linear",
+      "g10-functions/02-linear-and-quadratic/04-two-graphs"
+    ],
+    "minutes": 10,
+    "why": "מדגים התאמת גרפים לפונקציות קוויות, מציאת חיתוך עם הצירים וחישוב שטח."
+  },
+  {
+    "youtubeId": "wEA__3FLfec",
+    "title": "פונקציה קוית כיתה ח-חיתוך שני ישרים כולל שטחים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/01-linear",
+      "g10-functions/02-linear-and-quadratic/04-two-graphs"
+    ],
+    "minutes": 12,
+    "why": "מציג מציאת נקודת חיתוך בין שני ישרים וחישוב שטח משולש."
+  },
+  {
+    "youtubeId": "lRYC7gunw3A",
+    "title": "פונקציה קוית-שני ישרים,ביטוי של אורך קטע ומציאת שתי נקודות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/04-two-graphs",
+      "g10-functions/02-linear-and-quadratic/05-combined"
+    ],
+    "minutes": 8,
+    "why": "מתרגל עבודה עם שני ישרים במערכת אחת והבעת אורך קטע ביניהם."
+  },
+  {
+    "youtubeId": "JrCaFR8H3GY",
+    "title": "פונקציה קוית-שאלה מסכמת-אלגברה כיתה ח.מיצב במתמטיקה 2010",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/01-linear"
+    ],
+    "minutes": 9,
+    "why": "פותר שאלה מסכמת בפונקציה קווית הכוללת ניתוח גרפי ואלגברי."
+  },
+  {
+    "youtubeId": "OiRWYz9tpCw",
+    "title": "פונקציה קוית -כיתות ח-ט,תרגול מסכם -שאלה 1 מתוך 6.חיוביות,שליליות ועוד",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/01-read-a-graph",
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/01-read-a-graph/02-zeros-and-sign",
+      "g10-functions/02-linear-and-quadratic/01-linear"
+    ],
+    "minutes": 18,
+    "why": "תרגול מסכם בפונקציה קווית העוסק בחיתוך עם הצירים, חיוביות ושליליות."
+  },
+  {
+    "youtubeId": "VeKNJEOHMLw",
+    "title": "פונקציה קוית -כיתות ח-ט,תרגול מסכם -שאלה 2 מתוך 6.מציאת שטחים ועוד",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/01-linear",
+      "g10-functions/02-linear-and-quadratic/05-combined"
+    ],
+    "minutes": 16,
+    "why": "מדגים תרגיל מסכם בפונקציה קווית עם חישובי שטחים על גבי הגרף."
+  },
+  {
+    "youtubeId": "DQPEVdmy0yM",
+    "title": "שאלה מסכמת בפונקציה קוית-כיתה ח-ט -5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/01-linear",
+      "g10-functions/02-linear-and-quadratic/05-combined"
+    ],
+    "minutes": 16,
+    "why": "פותר שאלת סיכום מאתגרת בפונקציה קווית וישרים במערכת צירים."
+  },
+  {
+    "youtubeId": "o9JEN8fMLJc",
+    "title": "פונקציה קוית-מציאת שיפוע של פונקציה עם פרמטר-שאלה מתקדמת קצת-כיתה ח מתקדמים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/01-linear"
+    ],
+    "minutes": 8,
+    "why": "מתרגל מציאת שיפוע ופרמטר במשוואה של פונקציה קווית."
+  },
+  {
+    "youtubeId": "iO6Q5DV40BY",
+    "title": "מציאת משוואת ישר -מיצב כיתה ח 2012 שאלה 12",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/02-linear-and-quadratic"
+    ],
+    "units": [
+      "g10-functions/02-linear-and-quadratic/01-linear"
+    ],
+    "minutes": 5,
+    "why": "מציג מציאת משוואת ישר מתוך נתונים גרפיים בשאלת תרגול."
+  },
+  {
+    "youtubeId": "4UwYrOpkmbw",
+    "title": "סעיפים אחרונים בחקירת פונקציה-כיתה י 5 יחידות-דוגמה 5-פונקציה כפול X .מציאת תחומי חיוביות שליליות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/01-read-a-graph"
+    ],
+    "units": [
+      "g10-functions/01-read-a-graph/02-zeros-and-sign"
+    ],
+    "minutes": 6,
+    "why": "מדגים מציאת תחומי חיוביות ושליליות של מכפלת פונקציה במשתנה x."
+  },
+  {
+    "youtubeId": "5sQKvLmaItk",
+    "title": "נשרטט את גרף f^2 (x) על סמך הגרף של f(x).חמש יחידות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/05-combined"
+    ],
+    "minutes": 6,
+    "why": "מסביר כיצד לשרטט את גרף הפונקציה בריבוע מתוך הגרף הנתון."
+  },
+  {
+    "youtubeId": "8vFe09JPUzM",
+    "title": "סעיפים אחרונים בחקירת פונקציה | כיתה י 5 יחידות | ערך מוחלט.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/05-absolute-value"
+    ],
+    "units": [
+      "g10-functions/05-absolute-value/02-absolute-of-function",
+      "g10-functions/05-absolute-value/04-combined"
+    ],
+    "minutes": 3,
+    "why": "מציג ניתוח ושרטוט של פונקציה עם ערך מוחלט בסעיפי חקירה אחרונים."
+  },
+  {
+    "youtubeId": "HQZ6EsSTfHM",
+    "title": "סעיפים אחרונים בחקירת פונקציה | כיתה י 5 יחידות | הזזה אופקית של פונקציה.(הזזה ימינה).",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/02-horizontal-shift"
+    ],
+    "minutes": 4,
+    "why": "מדגים הזזה אופקית ימינה של גרף פונקציה והשפעתה על נקודות מפתח."
+  },
+  {
+    "youtubeId": "JsXegPS9Ggc",
+    "title": "סעיפים אחרונים בחקירת פונקציה | כיתה י 5 יחידות | הזזה אופקית של פונקציה.(הזזה שמאלה).",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/02-horizontal-shift"
+    ],
+    "minutes": 3,
+    "why": "מדגים הזזה אופקית שמאלה של גרף פונקציה ומעקב אחר תכונותיה."
+  },
+  {
+    "youtubeId": "99eqyFT6yfw",
+    "title": "סעיפים אחרונים בחקירת פונקציה | כיתה י 5 יחידות | הזזה שמאלה ואח\"כ שיקוף כלפי ציר X.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/02-horizontal-shift",
+      "g10-functions/04-transformations/03-reflections"
+    ],
+    "minutes": 4,
+    "why": "משלב הזזה אופקית שמאלה ושיקוף בציר x ליצירת סקיצת גרף חדשה."
+  },
+  {
+    "youtubeId": "LT_tBK2Stl0",
+    "title": "סעיפים אחרונים בחקירת פונקציה | כיתה י 5 יחידות |פונקציה בחזקת n .נבדיל בין זוגי ואי זוגי.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/03-powers-and-parity"
+    ],
+    "units": [
+      "g10-functions/03-powers-and-parity/01-even-powers",
+      "g10-functions/03-powers-and-parity/02-odd-powers"
+    ],
+    "minutes": 14,
+    "why": "משווה בין התנהגות של פונקציה בחזקה זוגית לבין חזקה אי־זוגית."
+  },
+  {
+    "youtubeId": "pVtVnE86QYc",
+    "title": "✏️סעיפים אחרונים בחקירת פונקציה-כיתה י 5 יח\"ל-חיוביות ושליליות של פונקציה בחזקת n.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/03-powers-and-parity"
+    ],
+    "units": [
+      "g10-functions/03-powers-and-parity/01-even-powers",
+      "g10-functions/03-powers-and-parity/02-odd-powers"
+    ],
+    "minutes": 6,
+    "why": "מסביר כיצד לקבוע תחומי חיוביות ושליליות של פונקציה בחזקת n."
+  },
+  {
+    "youtubeId": "4Pe0IaS1wi0",
+    "title": "g(x) = -f(x+3):איך משרטטים גרף אחרי הזזה אופקית ושיקוף (חקירת פונקציה)g(x) ✏️",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/02-horizontal-shift",
+      "g10-functions/04-transformations/03-reflections"
+    ],
+    "minutes": 5,
+    "why": "מדגים שלב אחר שלב שרטוט גרף לאחר הזזה אופקית ושיקוף בציר x."
+  },
+  {
+    "youtubeId": "jB5fYWYwjMw",
+    "title": "סעיפים אחרונים בחקירה-הזזה אופקית של פונקציה-שיעור 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/02-horizontal-shift"
+    ],
+    "minutes": 6,
+    "why": "מציג את יסודות ההזזה האופקית של פונקציה בסעיפי חקירה."
+  },
+  {
+    "youtubeId": "CRP_8erq6O0",
+    "title": "סעיפים אחרונים בחקירת פונקציה-שיעור 11-הזזה למעלה וערך מוחלט",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations",
+      "g10-functions/05-absolute-value"
+    ],
+    "units": [
+      "g10-functions/04-transformations/01-vertical-shift",
+      "g10-functions/05-absolute-value/02-absolute-of-function"
+    ],
+    "minutes": 6,
+    "why": "מראה כיצד לבנות גרף לאחר הזזה אנכית ולאחריה הפעלת ערך מוחלט."
+  },
+  {
+    "youtubeId": "RyOXfzhw3PU",
+    "title": "סעיפים אחרונים בחקירת פונקציה -שיעור 12- ערך מוחלט ואז הזזה למעלה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations",
+      "g10-functions/05-absolute-value"
+    ],
+    "units": [
+      "g10-functions/05-absolute-value/02-absolute-of-function",
+      "g10-functions/04-transformations/01-vertical-shift"
+    ],
+    "minutes": 6,
+    "why": "מראה כיצד להפעיל תחילה ערך מוחלט על פונקציה ולאחר מכן הזזה אנכית."
+  },
+  {
+    "youtubeId": "zDJTfGyxfUk",
+    "title": "סעיפים אחרונים בחקירת פונקציה-שיעור 36- הגדרת פונקציה : f(-x)-  וסרטוט הסקיצה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations"
+    ],
+    "units": [
+      "g10-functions/04-transformations/03-reflections",
+      "g10-functions/04-transformations/05-combined"
+    ],
+    "minutes": 4,
+    "why": "מדגים שיקוף כפול ביחס לשני הצירים ושרטוט הסקיצה המתקבלת."
+  },
+  {
+    "youtubeId": "M5t8Xp-bWl4",
+    "title": "סעיפי חשיבה בבגרות: חקירת f(x)^2, ערך מוחלט ושיקוף הפונקציה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/04-transformations",
+      "g10-functions/05-absolute-value"
+    ],
+    "units": [
+      "g10-functions/04-transformations/05-combined",
+      "g10-functions/05-absolute-value/04-combined"
+    ],
+    "minutes": 9,
+    "why": "מנתח שלוש טרנספורמציות מרכזיות: ריבוע הפונקציה, ערך מוחלט ושיקוף."
+  },
+  {
+    "youtubeId": "pUQSzS02NUw",
+    "title": "פונקציה עם ערך מוחלט-סעיף בבגרות בו התבקשנו להראות שהפונקציה שלנו היא ערך מוחלט של פונקציה קוית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-functions",
+    "lessons": [
+      "g10-functions/05-absolute-value"
+    ],
+    "units": [
+      "g10-functions/05-absolute-value/02-absolute-of-function",
+      "g10-functions/05-absolute-value/04-combined"
+    ],
+    "minutes": 6,
+    "why": "מדגים זיהוי והוכחה שפונקציה נתונה היא ערך מוחלט של פונקציה קווית."
   }
 ]

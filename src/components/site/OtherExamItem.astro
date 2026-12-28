@@ -3,8 +3,10 @@
 import { getCollection } from 'astro:content';
 import { renderMath } from '../MathText';
 import type { OtherQuestion } from '../../data/exam-questions-other';
+import { ovadSolutionFor } from '../../data/ovad-bagrut';
 interface Props { question: OtherQuestion; unit?: string }
 const { question: q, unit } = Astro.props;
+const ovad = ovadSolutionFor(`${q.exam}-${q.year}-${q.folder}-q${q.n}`);
 const mine = unit ? q.parts.filter((p) => p.units.includes(unit)) : [];
 const titles = new Map((await getCollection('lessons')).map((l) => [l.id, l.data.title]));
 const others = [...new Set(q.parts.flatMap((p) => p.units))].filter((u) => u !== unit && titles.has(u));
@@ -22,6 +24,7 @@ const out = { target: '_blank', rel: 'noopener' };
   <div class="other-links">
     <a class="chip" href={q.paper} {...out} aria-label={`לשאלון הרשמי, עמוד ${q.page}: ${name}`}>לשאלה (עמוד {q.page})</a>
     <a class="chip" href={q.solution} {...out} aria-label={`פתרון מלא במלומד: ${name}`}>פתרון מלא (מלומד, פתוח לכולם)</a>
+    {ovad && <a class="chip" href={ovad.url} {...out} aria-label={`${ovad.label}: ${name}`}>{ovad.label}</a>}
     {q.answers && <a class="chip" href={q.answers} {...out} aria-label={`תשובות סופיות של משרד החינוך: ${name}`}>תשובות סופיות (משרד החינוך)</a>}
   </div>
   {q.outside && <p class="other-out">יש בשאלה גם סעיפים על סדרה חשבונית, שלא נלמדת באתר.</p>}

@@ -30,6 +30,7 @@ const out = { target: '_blank', rel: 'noopener' };
     <a class="chip" href={q.examUrl} {...out} aria-label={`לשאלון הרשמי, עמוד ${q.page}: ${name}`}>לשאלה (עמוד {q.page})</a>
     <a class="chip bagrut-sol" href={q.solutionUrl} {...out} aria-label={`${q.solutionLabel}: ${name}`}>{q.solutionLabel}</a>
     {q.extraSolution && <a class="chip bagrut-sol" href={q.extraSolution.url} {...out} aria-label={`${q.extraSolution.label}: ${name}`}>{q.extraSolution.label}</a>}
+    {q.ovadVideo && <a class="chip bagrut-sol" href={q.ovadVideo.url} {...out} aria-label={`${q.ovadVideo.label}: ${name}`}>{q.ovadVideo.label}</a>}
     {q.answersUrl && <a class="chip" href={q.answersUrl} {...out} aria-label={`תשובות סופיות של משרד החינוך: ${name}`}>תשובות סופיות (משרד החינוך)</a>}
   </div>
   {q.outside && <p class="bagrut-out">חלק מהשאלה מחוץ למיקוד 2027 או לחומר של היום.</p>}

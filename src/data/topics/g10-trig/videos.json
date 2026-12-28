@@ -384,5 +384,462 @@
     ],
     "minutes": 4,
     "why": "באנגלית: באותו משולש רואים למה הסינוס של זווית שווה לקוסינוס של הזווית המשלימה ל־90."
+  },
+  {
+    "youtubeId": "oncl1H4uXHM",
+    "title": "קורס טריגונומטריה במישור-שיעור 1-הסינוס,הקוסינוס והטנגנס",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/01-ratios"
+    ],
+    "units": [
+      "g10-trig/01-ratios/02-find-a-side"
+    ],
+    "minutes": 22,
+    "why": "היכרות עם הגדרות הסינוס, הקוסינוס והטנגנס במשולש ישר-זווית וחישוב צלעות."
+  },
+  {
+    "youtubeId": "HQxR3DkY5kc",
+    "title": "קורס טריגונומטריה במישור -שיעור 2-הסינוס,הקוסינוס והטנגנס-מציאת זוית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/01-ratios"
+    ],
+    "units": [
+      "g10-trig/01-ratios/03-find-an-angle"
+    ],
+    "minutes": 10,
+    "why": "מציאת זוויות במשולש ישר-זווית בעזרת פונקציות טריגונומטריות ומחשבון."
+  },
+  {
+    "youtubeId": "OvbkS_7mzYg",
+    "title": "קורס טריגונומטריה במישור-שיעור 3-נכיר כמה זהויות טריגונומטריות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 8,
+    "why": "היכרות עם זהויות טריגונומטריות בסיסיות והקשר בין סינוס, קוסינוס וטנגנס."
+  },
+  {
+    "youtubeId": "ZNLdYK5A_5I",
+    "title": "קורס טריגונומטריה במישור-שיעור 6-שטח משולש ע\"פ שתי צלעות והזוית שביניהן.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/03-shapes"
+    ],
+    "units": [
+      "g10-trig/03-shapes/04-area-with-sine"
+    ],
+    "minutes": 23,
+    "why": "הוכחה ושימוש בנוסחה לשטח משולש לפי שתי צלעות והזווית שביניהן."
+  },
+  {
+    "youtubeId": "MUZShgo1dA4",
+    "title": "קורס טריגונומטריה במישור-שיעור 7-שטח מרובע על פי אלכסוניו והזוית שביניהם",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/03-shapes"
+    ],
+    "units": [
+      "g10-trig/03-shapes/04-area-with-sine",
+      "g10-trig/03-shapes/07-combined"
+    ],
+    "minutes": 18,
+    "why": "חישוב שטח מרובע בעזרת אורכי האלכסונים והזווית שביניהם."
+  },
+  {
+    "youtubeId": "ttrj5PjXWP8",
+    "title": "✏️תרגול זהויות טריגונומטריות.זהות בסיסית וחשובה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 5,
+    "why": "תרגול פישוט והוכחה של זהות טריגונומטרית בסיסית."
+  },
+  {
+    "youtubeId": "DwHNFP1hoyw",
+    "title": "תרגול זהויות טריגונומטריות -זהות קצרה עם טנגנס",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 2,
+    "why": "הוכחת זהות טריגונומטרית קצרה הכוללת טנגנס."
+  },
+  {
+    "youtubeId": "OKKaydwLWy8",
+    "title": "תרגול שימוש בזהויות טריגונומטריות.צמצום שבר וזהות של סינוס/קוסינוס בריבוע.(זהות פיתגורית).",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 4,
+    "why": "צמצום שבר טריגונומטרי בעזרת הזהות הפיתגורית של סינוס וקוסינוס בריבוע."
+  },
+  {
+    "youtubeId": "PFg720OLa7k",
+    "title": "✏️הוכחת הזהות: למה sin(90+x) שווה ל-cos(x)? | הסבר טריגונומטרי",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values",
+      "g10-trig/03-shapes"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities",
+      "g10-trig/03-shapes/05-obtuse-angle"
+    ],
+    "minutes": 3,
+    "why": "הסבר גאומטרי של הזהות בין סינוס של זווית קהה לקוסינוס הזווית המשלימה ל-90."
+  },
+  {
+    "youtubeId": "bhaUo6-Z670",
+    "title": "זהויות טריגונומטריות כיתה י : sin(90+a)=cos(a)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values",
+      "g10-trig/03-shapes"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities",
+      "g10-trig/03-shapes/05-obtuse-angle"
+    ],
+    "minutes": 4,
+    "why": "המחשה והוכחה לכיתה י של הזהות עבור זווית של 90 מעלות ועוד אלפא."
+  },
+  {
+    "youtubeId": "GK8GGk8WfTg",
+    "title": "✏️זהויות טריגונומטריות | נסביר למה sin(135-a)=sin(45+a)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values",
+      "g10-trig/03-shapes"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities",
+      "g10-trig/03-shapes/05-obtuse-angle"
+    ],
+    "minutes": 2,
+    "why": "הסבר מדוע לשתי זוויות שסכומן 180 מעלות יש אותו סינוס."
+  },
+  {
+    "youtubeId": "hNGPaCf1VC8",
+    "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 4,
+    "why": "תרגול ראשון בהוכחת ופישוט זהויות טריגונומטריות במישור."
+  },
+  {
+    "youtubeId": "et8twdM7nFU",
+    "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 4,
+    "why": "תרגול שני של זהויות טריגונומטריות ברמת כיתה י."
+  },
+  {
+    "youtubeId": "SMrQ_cHXZTY",
+    "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 8,
+    "why": "תרגול שלישי של מעבר בין זהויות טריגונומטריות במישור."
+  },
+  {
+    "youtubeId": "4SKZtLhoFXU",
+    "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 3,
+    "why": "תרגול רביעי בהוכחת זהויות טריגונומטריות."
+  },
+  {
+    "youtubeId": "0CESMBkcnK4",
+    "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 5",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 4,
+    "why": "תרגול חמישי של זהויות טריגונומטריות בסיסיות."
+  },
+  {
+    "youtubeId": "PNGwNajl-J4",
+    "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 6",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 2,
+    "why": "תרגול שישי קצר בפישוט זהויות טריגונומטריות."
+  },
+  {
+    "youtubeId": "2GnJ1Ii98E8",
+    "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 7",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 3,
+    "why": "תרגול שביעי בשימוש בזהויות טריגונומטריות במישור."
+  },
+  {
+    "youtubeId": "EBXkjICHK9k",
+    "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 8",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 6,
+    "why": "תרגול שמיני בפתרון זהויות טריגונומטריות."
+  },
+  {
+    "youtubeId": "WQANUrFdILg",
+    "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 9",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 7,
+    "why": "תרגול תשיעי של זהויות טריגונומטריות במישור."
+  },
+  {
+    "youtubeId": "DEwyJjtiezY",
+    "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 10",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 5,
+    "why": "תרגול עשירי של פישוט ביטויים בעזרת זהויות."
+  },
+  {
+    "youtubeId": "83mtRWX7DuI",
+    "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 11",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 6,
+    "why": "תרגול אחד-עשר של זהויות טריגונומטריות לכיתה י."
+  },
+  {
+    "youtubeId": "fTE62X4cnBk",
+    "title": "טריגו במישור כיתה י 5 יחל-תרגול זהויות שנפגוש בבגרות.(לקחתי זהויות שנתקלנו בהם בבגרות)-תרגול 12",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 9,
+    "why": "תרגול שנים-עשר מסכם בזהויות טריגונומטריות במישור."
+  },
+  {
+    "youtubeId": "tFKU3bImd-k",
+    "title": "✏️תרגול זהויות טריגונומטריות | נפשט ביטוי מתוך בגרות תוך שימוש בזהויות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 4,
+    "why": "פישוט ביטוי טריגונומטרי בעזרת הזהויות הבסיסיות."
+  },
+  {
+    "youtubeId": "gfXWeidAmL4",
+    "title": "הוכחת זהויות טריגונומטריות-תרגיל טוב לשינון זהויות וישומן",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 4,
+    "why": "תרגיל אימון להוכחת זהות טריגונומטרית ושינון הקשרים."
+  },
+  {
+    "youtubeId": "iE8PhgQMBAI",
+    "title": "הוכחת זהויות טריגונומטריות-נתרגל 3 זהויות ונתמקצע.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 10,
+    "why": "תרגול שלוש זהויות טריגונומטריות ברצף לחיזוק הטכניקה."
+  },
+  {
+    "youtubeId": "KH0HBOQsu2s",
+    "title": "הוכחת זהות טריגונומטרית.אימון טוב לטריגונומטריה.1 פלוס טנגנס בריבוע.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 2,
+    "why": "הוכחת הזהות של אחד ועוד טנגנס בריבוע בעזרת פיתגורס טריגונומטרי."
+  },
+  {
+    "youtubeId": "c3SpQ7vsSCU",
+    "title": "קצרים-טריגונומטריה-תרגול זהויות טריגונומטריות והשימוש בהן בבגרות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 5,
+    "why": "תרגול קצר של הוכחת זהויות טריגונומטריות."
+  },
+  {
+    "youtubeId": "mmylZtdRUGw",
+    "title": "זהויות טריגונומטריות-נשתמש בזהות פשוטה כדי להראות  ש sin(45-X)  שווה ל- cos(45+X)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 5,
+    "why": "שימוש בזהות הזוויות המשלימות ל-90 מעלות לקשר בין סינוס לקוסינוס."
+  },
+  {
+    "youtubeId": "HHh3hlt0rbE",
+    "title": "הוכחת זהויות טריגונומטריות 5 יחידות.תוך כדי נכיר זהויות חשובות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-trig",
+    "lessons": [
+      "g10-trig/02-values"
+    ],
+    "units": [
+      "g10-trig/02-values/03-identities"
+    ],
+    "minutes": 4,
+    "why": "תרגול הוכחת זהויות טריגונומטריות מרכזיות."
   }
 ]

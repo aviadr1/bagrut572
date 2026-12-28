@@ -51,6 +51,7 @@ const desc = `פתרון מלא, מפורט, מנומק וגרפי לשאלה ${
         <a class="btn btn-primary" href={q.examUrl} target="_blank" rel="noopener">לשאלון הרשמי (PDF)</a>
         <a class="btn" href={q.solutionUrl} target="_blank" rel="noopener">{q.solutionLabel}</a>
         {q.extraSolution && <a class="btn" href={q.extraSolution.url} target="_blank" rel="noopener">{q.extraSolution.label}</a>}
+        {q.ovadVideo && <a class="btn" href={q.ovadVideo.url} target="_blank" rel="noopener">{q.ovadVideo.label}</a>}
         <button class="btn btn-quiet no-print" type="button" onclick="window.print()">הדפסת הפתרון</button>
       </div>
     </header>
@@ -128,7 +129,7 @@ const desc = `פתרון מלא, מפורט, מנומק וגרפי לשאלה ${
     ) : (
       <section class="card bsol-pending">
         <h2>פתרון גרפי מפורט בהכנה</h2>
-        <p>לשאלה הזו טרם נכתב פתרון גרפי מלא באתר. בינתיים אפשר לפתוח את <a href={q.examUrl} target="_blank" rel="noopener">השאלון הרשמי</a> ואת <a href={q.solutionUrl} target="_blank" rel="noopener">{q.solutionLabel}</a>, ולהשתמש במפת הטכניקות שלמטה:</p>
+        <p>לשאלה הזו טרם נכתב פתרון גרפי מלא באתר. בינתיים אפשר לפתוח את <a href={q.examUrl} target="_blank" rel="noopener">השאלון הרשמי</a>, את <a href={q.solutionUrl} target="_blank" rel="noopener">{q.solutionLabel}</a>{q.ovadVideo && <> או את <a href={q.ovadVideo.url} target="_blank" rel="noopener">{q.ovadVideo.label}</a></>}, ולהשתמש במפת הטכניקות שלמטה:</p>
         <ol class="sol-steps">
           {q.steps.map((s, i) => (
             <li class="sol-step">

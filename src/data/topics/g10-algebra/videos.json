@@ -879,5 +879,1479 @@
     ],
     "minutes": 3,
     "why": "באנגלית: שלוש דקות על משוואה שאחד הפתרונות שלה נפסל, כי הוא מאפס את המכנה."
+  },
+  {
+    "youtubeId": "x_zf6Q4ui9I",
+    "title": "מיומנות אלגברית-כיתה י-פתרון משוואה ממעלה שניה עם פרמטרים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/03-quadratic-formula",
+      "g10-algebra/03-equations/04-number-of-solutions"
+    ],
+    "minutes": 8,
+    "why": "מדגים פתרון משוואה ממעלה שנייה עם פרמטרים ודיון במספר הפתרונות."
+  },
+  {
+    "youtubeId": "Hn31vI6CiA8",
+    "title": "פיתוח מיומנות אלגברית-חיבור שורשים ללא מחשבון-כיתה ט ( ולכולם)-חלק א",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/02-powers-and-roots"
+    ],
+    "units": [
+      "g10-algebra/02-powers-and-roots/03-in-and-out"
+    ],
+    "minutes": 12,
+    "why": "מסביר איך לחבר ולפשט שורשים ללא מחשבון באמצעות הוצאת גורם מהשורש."
+  },
+  {
+    "youtubeId": "r4ZvMF3AqFI",
+    "title": "מיומנות אלגברית-משוואה הנפתרת על ידי הצבה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 7,
+    "why": "מציג פתרון משוואה אלגברית בעזרת משתנה עזר והצבה."
+  },
+  {
+    "youtubeId": "z5cC-I-sap0",
+    "title": "פיתוח מיומנות אלגברית-נפתור משוואה ריבועית עם פרמטרים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/03-quadratic-formula",
+      "g10-algebra/03-equations/04-number-of-solutions"
+    ],
+    "minutes": 7,
+    "why": "מתרגל פתרון משוואה ריבועית עם פרמטרים בעזרת נוסחת השורשים."
+  },
+  {
+    "youtubeId": "U2TXFTHK3BM",
+    "title": "איך לפשט ביטוי .5 יחידות כיתה י-יב.פישוט של ביטוי מבגרות לשיפור המיומנות האלגברית-חובה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/01-simplify",
+      "g10-algebra/06-fractions/04-combined"
+    ],
+    "minutes": 5,
+    "why": "מדגים פישוט יעיל של ביטוי אלגברי מורכב מתוך שאלת בגרות."
+  },
+  {
+    "youtubeId": "GqPoMrqgafg",
+    "title": "טכניקה אלגברית-שינוי נושא נוסחה או חילוץ משתנה ממשוואה או ביטוי של משתנה אחד בעזרת משתנה אחר.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/01-linear"
+    ],
+    "minutes": 2,
+    "why": "מלמד כיצד לשנות נושא נוסחה ולבודד משתנה מתוך משוואה."
+  },
+  {
+    "youtubeId": "sJrwMWnymIc",
+    "title": "פתרון משוואה בשישית ע\"י משתנה עזר.קל רק צריך להכיר.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 3,
+    "why": "מראה פתרון משוואה ממעלה שישית על ידי הצבת משתנה עזר."
+  },
+  {
+    "youtubeId": "PZ-4MnQKzDg",
+    "title": "שיפור מיומנות אלגברית-מציאת שיעור ה-Y של נקודת קיצון כששיעור ה-X הוא פרמטר בתוך שורש.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/02-powers-and-roots"
+    ],
+    "units": [
+      "g10-algebra/02-powers-and-roots/01-power-rules",
+      "g10-algebra/02-powers-and-roots/03-in-and-out"
+    ],
+    "minutes": 3,
+    "why": "מתרגל פישוט ביטוי עם שורש ופרמטר בעת חישוב ערך של פונקציה."
+  },
+  {
+    "youtubeId": "dwcH_gFCFCU",
+    "title": "שיפור מיומנות אלגברית-נבטא את h באמצעות x.איך לחלץ משתנה ממשוואה או איך לבטא משתנה X באמצעות משתנה Y",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/01-linear"
+    ],
+    "minutes": 3,
+    "why": "מדגים בידוד משתנה ממשוואה והבעת משתנה אחד באמצעות אחר."
+  },
+  {
+    "youtubeId": "Bmg7l2VnmjY",
+    "title": "מיומנות אלגברית -חיבור של שברים אלגבריים מתוך אחת משאלות הבגרות.משהו פשוט אבל לא כולם מכירים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/02-common-denominator"
+    ],
+    "minutes": 3,
+    "why": "מציג טכניקה פשוטה לחיבור שברים אלגבריים בעזרת מכנה משותף."
+  },
+  {
+    "youtubeId": "lqUwMMX4PjA",
+    "title": "מיומנות אלגברית-משוואה שבה אפשר בהתחלה לצמצם מונה או מכנה וכך נקבל משוואה פשוטה יותר.כדאי.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/01-simplify",
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 4,
+    "why": "מדגים פישוט משוואה על ידי צמצום מונה או מכנה לפני הפתרון."
+  },
+  {
+    "youtubeId": "2Pnt8XIP8fU",
+    "title": "שיפור מיומנות אלגברית-איך נדאג שבתשובה הסופית לא יהיה שורש במכנה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/02-powers-and-roots"
+    ],
+    "units": [
+      "g10-algebra/02-powers-and-roots/02-product-and-quotient"
+    ],
+    "minutes": 3,
+    "why": "מסביר איך לבצע רציונליזציה ולבטל שורש במכנה של ביטוי אלגברי."
+  },
+  {
+    "youtubeId": "8rOEEoQ_ehk",
+    "title": "שיפור טכניקה אלגברית-סדרות 5 יחידות-נפתור מערכת משוואות בשני נעלמים ע\"י חלוקת אגפים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/04-combined"
+    ],
+    "minutes": 6,
+    "why": "מציג פתרון מערכת משוואות בשני נעלמים באמצעות חלוקת אגפים."
+  },
+  {
+    "youtubeId": "99hDyLPXWoM",
+    "title": "שיפור מיומנות אלגברית-נפתור מערכת משוואות שחיברנו בשאלת הסתברות .",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/01-linear-system",
+      "g10-algebra/04-systems/04-combined"
+    ],
+    "minutes": 6,
+    "why": "מדגים פתרון מערכת משוואות בשני נעלמים מתוך שאלה מילולית."
+  },
+  {
+    "youtubeId": "UkMDCW5fC1k",
+    "title": "שיפור מיומנות אלגברית-נבטא את X על ידי המשתנה t.מתוך בעיית קיצון 5 יחידות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/01-linear"
+    ],
+    "minutes": 3,
+    "why": "מתרגל בידוד משתנה והבעתו באמצעות פרמטר במשוואה אלגברית."
+  },
+  {
+    "youtubeId": "yJpRPxweI0k",
+    "title": "שיפור מיומנות אלגברית-הבע את X באמצעות t.איך לבודד את X.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/01-linear"
+    ],
+    "minutes": 2,
+    "why": "מראה דוגמה קצרה לבידוד משתנה אחד מתוך משוואה עם פרמטר."
+  },
+  {
+    "youtubeId": "scO-bM2-s0s",
+    "title": "מערכת משוואות בשני נעלמים-נפתור אותה בדרך שונה ממה שאנחנו רגילים(מתוך בעיית תנועה).",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/01-linear-system",
+      "g10-algebra/04-systems/04-combined"
+    ],
+    "minutes": 4,
+    "why": "מדגים דרך חלופית ומהירה לפתרון מערכת משוואות בשני נעלמים."
+  },
+  {
+    "youtubeId": "aBDg9M1E9XI",
+    "title": "מערכת משוואות בשני נעלמים-נפתור אותה בדרך שונה מהרגיל -על ידי חילוק אגפים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/04-combined"
+    ],
+    "minutes": 4,
+    "why": "מציג פתרון מערכת משוואות בשני נעלמים בעזרת חלוקת משוואות."
+  },
+  {
+    "youtubeId": "Z7OQ37VG0b8",
+    "title": "פתרון משוואה בחזקת שלוש -כיתה י 5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring",
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/01-common-factor",
+      "g10-algebra/03-equations/02-zero-product"
+    ],
+    "minutes": 5,
+    "why": "פותר משוואה ממעלה שלישית באמצעות פירוק לגורמים והשוואה לאפס."
+  },
+  {
+    "youtubeId": "fskVj-Uv-78",
+    "title": "מיומנות אלגברית-נפתור מערכת משוואות בשני נעלמים בדרך שונה (נעלים את המכנים מהמשוואות)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/01-linear-system",
+      "g10-algebra/04-systems/04-combined"
+    ],
+    "minutes": 5,
+    "why": "מדגים פתרון מערכת משוואות עם שברים על ידי סילוק המכנים."
+  },
+  {
+    "youtubeId": "-Obaf09yDuM",
+    "title": "מיומנות אלגברית-צמצום פשוט במשוואה יהפוך אותה לפשוטה הרבה יותר.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/01-linear",
+      "g10-algebra/03-equations/03-quadratic-formula"
+    ],
+    "minutes": 3,
+    "why": "מראה כיצד צמצום מוקדם במשוואה מפשט משמעותית את המשך הפתרון."
+  },
+  {
+    "youtubeId": "xmaqQ5rDO9s",
+    "title": "שיפור מיומנות אלגברית כיתה י 5 יח\"ל.פתרון משוואה עם פרמטר ובנוסף אי שיוויון קצר.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations",
+      "g10-algebra/05-inequalities"
+    ],
+    "units": [
+      "g10-algebra/03-equations/04-number-of-solutions",
+      "g10-algebra/05-inequalities/01-linear"
+    ],
+    "minutes": 10,
+    "why": "מתרגל פתרון משוואה עם פרמטר בשילוב אי־שוויון פשוט."
+  },
+  {
+    "youtubeId": "FXeb9Kxd8-k",
+    "title": "שיפור מיומנות אלגברית-פתרון משוואה עם פרמטר ואי שיוויון קטן על הדרך.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations",
+      "g10-algebra/05-inequalities"
+    ],
+    "units": [
+      "g10-algebra/03-equations/04-number-of-solutions",
+      "g10-algebra/05-inequalities/01-linear"
+    ],
+    "minutes": 9,
+    "why": "מדגים פתרון משוואה עם פרמטר וחקירת תנאי בעזרת אי־שוויון."
+  },
+  {
+    "youtubeId": "77GItwRoOKY",
+    "title": "מיומנות אלגברית-פתרון משוואה ריבועית עם פרמטר.מתוך בגרות חורף 2024",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/03-quadratic-formula"
+    ],
+    "minutes": 4,
+    "why": "פותר משוואה ריבועית עם פרמטר מתוך שאלת בגרות."
+  },
+  {
+    "youtubeId": "hafvpvpD2_A",
+    "title": "מיומנות אלגברית-התבקשנו להראות ששני ביטויים שוים זה לזה ולא הצלחנו.אז הנה דרך קלה יותר לעשות זאת.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/01-simplify",
+      "g10-algebra/06-fractions/04-combined"
+    ],
+    "minutes": 5,
+    "why": "מציג שיטה פשוטה להוכחת זהות ושוויון בין שני ביטויים אלגבריים."
+  },
+  {
+    "youtubeId": "JWnWUWEucDU",
+    "title": "מיומנות אלגברית-נפתור משוואה ריבועית עם פרמטר ע\"י השלמה לריבוע.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/03-quadratic-formula"
+    ],
+    "minutes": 3,
+    "why": "מדגים פתרון משוואה ריבועית עם פרמטר בשיטת השלמה לריבוע."
+  },
+  {
+    "youtubeId": "qY26b4XDQ3s",
+    "title": "מיומנות אלגברית-איך לבודד משתנה.בהקשר של בעיות קיצון.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/01-linear"
+    ],
+    "minutes": 3,
+    "why": "מלמד טכניקה לבידוד משתנה ממשוואה כהכנה לבעיות קיצון."
+  },
+  {
+    "youtubeId": "p2ExkNk-sY8",
+    "title": "שיפור מיומנות אלגברית-נבטא את שיעור ה-Y של נקודה כאשר X הוא פרמטר.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 4,
+    "why": "מדגים הצבת פרמטר במשוואה והבעת שיעור ה־y באמצעותו."
+  },
+  {
+    "youtubeId": "WOVV-RbbU-s",
+    "title": "מיומנות אלגברית-נפתור מערכת משוואות ממעלה ראשונה שהיתה בבגרות מבלי להסתבך(כפי שקרה לרבים).",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/01-linear-system"
+    ],
+    "minutes": 4,
+    "why": "פותר ביעילות מערכת משוואות ליניאריות מתוך שאלת בגרות."
+  },
+  {
+    "youtubeId": "MpWG_GE4ug8",
+    "title": "שיפור מיומנות אלגברית-תרגיל אלגברי שנתקלנו בו בשאלת בגרות .",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/04-combined"
+    ],
+    "minutes": 6,
+    "why": "מתרגל מניפולציה ופישוט של ביטוי אלגברי מורכב מתוך בחינת בגרות."
+  },
+  {
+    "youtubeId": "DRnpX0csufI",
+    "title": "✏️פתרון משוואה עם נעלם במכנה +פרמטר.כיתה ט מתקדמים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 6,
+    "why": "מדגים פתרון משוואה אלגברית עם נעלם במכנה בשילוב פרמטר."
+  },
+  {
+    "youtubeId": "pFUry4caVG0",
+    "title": "✏️שיפור מיומנות אלגברית-איך לבודד משתנה כלשהו מתוך משוואה.הפעם בגיאומטריה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/01-linear"
+    ],
+    "minutes": 9,
+    "why": "מראה כיצד לבודד משתנה מבוקש מתוך משוואה גאומטרית."
+  },
+  {
+    "youtubeId": "DY5nchbtGHQ",
+    "title": "✏️נוסחת הכפל המקוצר 2^(a-b-) -איך לא נתבלבל בפתיחה-מתאים לכיתה ט עד יב.טעויות שעושים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/02-short-formulas"
+    ],
+    "minutes": 3,
+    "why": "מסביר איך להימנע מטעויות סימן נפוצות בפתיחת נוסחת כפל מקוצר."
+  },
+  {
+    "youtubeId": "ZpJr1OWbe1o",
+    "title": "✏️איך לפשט חזקות וביטויים אלגבריים בבגרות? | שיפור מיומנות טכנית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/02-powers-and-roots"
+    ],
+    "units": [
+      "g10-algebra/02-powers-and-roots/01-power-rules"
+    ],
+    "minutes": 2,
+    "why": "מדגים פישוט מהיר של חזקות וביטויים אלגבריים בעזרת חוקי חזקות."
+  },
+  {
+    "youtubeId": "GN0KTdfPnzk",
+    "title": "פתרון משוואות עם פרמטרים - דוגמא 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/01-linear",
+      "g10-algebra/03-equations/04-number-of-solutions"
+    ],
+    "minutes": 7,
+    "why": "מתרגל פתרון משוואות עם פרמטרים בדוגמה מפורטת."
+  },
+  {
+    "youtubeId": "CVeesmzMQPY",
+    "title": "צמצום שברים אלגבריים | הוצאת גורם משותף | כיתה ח'-ט'",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring",
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/01-common-factor",
+      "g10-algebra/06-fractions/01-simplify"
+    ],
+    "minutes": 14,
+    "why": "מלמד צמצום שברים אלגבריים באמצעות הוצאת גורם משותף."
+  },
+  {
+    "youtubeId": "t9uwchTc_0Q",
+    "title": "צמצום שברים אלגבריים כיתה ט-בצורה מפורטת-שיעור 1 ( כולל המסלול לחרדים)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/01-simplify"
+    ],
+    "minutes": 20,
+    "why": "שיעור מפורט ראשון בצמצום שברים אלגבריים בעזרת פירוק לגורמים."
+  },
+  {
+    "youtubeId": "_pgHqzsmtK8",
+    "title": "צמצום שברים אלגבריים כיתה ט-בצורה מפורטת-שיעור 2 ( כולל המסלול לחרדים)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/01-simplify"
+    ],
+    "minutes": 23,
+    "why": "שיעור המשך מפורט בצמצום שברים אלגבריים ותרגול טכניקות פירוק."
+  },
+  {
+    "youtubeId": "kjIK2lNlMdQ",
+    "title": "צמצום שברים אלגברים כיתה ט-שתי דוגמאות ממבחן.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/01-simplify"
+    ],
+    "minutes": 9,
+    "why": "פותר שתי דוגמאות של צמצום שברים אלגבריים ברמת מבחן."
+  },
+  {
+    "youtubeId": "2C3YvMF-SZY",
+    "title": "טעויות נפוצות-צמצום לא נכון של X כאשר יש מכנה משותף.כיתה ט עד יב!!",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/01-simplify",
+      "g10-algebra/06-fractions/02-common-denominator"
+    ],
+    "minutes": 2,
+    "why": "מתריע מפני טעות נפוצה בצמצום שברים אלגבריים עם מכנה משותף."
+  },
+  {
+    "youtubeId": "SDAJJ8VGHhs",
+    "title": "כפל שברים אלגבריים-כיתה ט.נצמצם שברים אלגבריים ע\"י פירוק לגורמים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/01-simplify",
+      "g10-algebra/06-fractions/04-combined"
+    ],
+    "minutes": 12,
+    "why": "מדגים כפל וצמצום של שברים אלגבריים תוך שימוש בפירוק לגורמים."
+  },
+  {
+    "youtubeId": "k-8B6Pfoudo",
+    "title": "פתרון מערכת משוואות ממעלה שניה-דוגמה 5-כיתה ט.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/02-line-and-curve",
+      "g10-algebra/04-systems/04-combined"
+    ],
+    "minutes": 4,
+    "why": "מדגים פתרון מערכת משוואות ממעלה שנייה בדוגמה תרגולית."
+  },
+  {
+    "youtubeId": "QjT0UuwN3KE",
+    "title": "פתרון מערכת משוואות ממעלה שניה-דוגמה 4-כיתה ט.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/02-line-and-curve",
+      "g10-algebra/04-systems/04-combined"
+    ],
+    "minutes": 3,
+    "why": "פותר מערכת משוואות ממעלה שנייה צעד אחר צעד."
+  },
+  {
+    "youtubeId": "vzMZqWYEiHc",
+    "title": "פתרון מערכת משוואות ממעלה שניה-דוגמה 6-כיתה ט.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/02-line-and-curve",
+      "g10-algebra/04-systems/04-combined"
+    ],
+    "minutes": 5,
+    "why": "מתרגל פתרון מערכת משוואות הכוללת משוואה ממעלה שנייה."
+  },
+  {
+    "youtubeId": "19xPPJAMJaY",
+    "title": "תרגול מערכת משוואות ממעלה שנייה-כיתה ט-רמה רגילה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/02-line-and-curve"
+    ],
+    "minutes": 3,
+    "why": "מציג תרגיל בסיסי לפתרון מערכת משוואות ממעלה שנייה."
+  },
+  {
+    "youtubeId": "yShArh1tBvk",
+    "title": "מערכת משוואות ממעלה שניה עם פרמטר.כיתה ט רמה מתקדמת.מומלץ לתלמידי כיתה י.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/02-line-and-curve",
+      "g10-algebra/04-systems/03-how-many-meetings"
+    ],
+    "minutes": 7,
+    "why": "פותר מערכת משוואות ממעלה שנייה הכוללת פרמטר ומנתח פתרונות."
+  },
+  {
+    "youtubeId": "_HcKnA7Atpg",
+    "title": "מערכת משוואות ממעלה שניה-כיתה ט-דוגמה 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/02-line-and-curve"
+    ],
+    "minutes": 6,
+    "why": "מדגים פתרון מערכת משוואות ממעלה שנייה על ידי הצבה."
+  },
+  {
+    "youtubeId": "Jh2dyZcyakw",
+    "title": "שיעור 1-שתי משוואות בשני נעלמים-אתי עוזרי כיתה ח",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/01-linear-system"
+    ],
+    "minutes": 12,
+    "why": "שיעור פתיחה בפתרון מערכת של שתי משוואות ליניאריות בשני נעלמים."
+  },
+  {
+    "youtubeId": "b8D-1QjRg-4",
+    "title": "פתרון של שתי משוואות בשני נעלמים-שיטת השוואת מקדמים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/01-linear-system"
+    ],
+    "minutes": 9,
+    "why": "מלמד פתרון מערכת משוואות בשני נעלמים בשיטת השוואת מקדמים."
+  },
+  {
+    "youtubeId": "RwIr7b1SDb0",
+    "title": "פתרון של שתי משוואות בשני נעלמים-כיתה ח",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/01-linear-system"
+    ],
+    "minutes": 8,
+    "why": "מתרגל פתרון של מערכת שתי משוואות ממעלה ראשונה בשני נעלמים."
+  },
+  {
+    "youtubeId": "K4OJ47quN_8",
+    "title": "פתרון של שתי משוואות בשני נעלמים-כיתה ח הקבצה א",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/01-linear-system"
+    ],
+    "minutes": 8,
+    "why": "מציג פתרון מערכת משוואות ליניאריות בשני נעלמים ברמה מוגברת."
+  },
+  {
+    "youtubeId": "hdgvLIci-rs",
+    "title": "פתרון שתי משוואות בשני נעלמים-כיתה ח",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/01-linear-system"
+    ],
+    "minutes": 7,
+    "why": "מדגים שלבי פתרון של שתי משוואות ליניאריות בשני נעלמים."
+  },
+  {
+    "youtubeId": "BOIB86Eez1Q",
+    "title": "פתרון מערכת משוואות ממעלה ראשונה על ידי שיטת ההצבה.(מערכת משוואות בשני נעלמים כיתה ח).",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/04-systems"
+    ],
+    "units": [
+      "g10-algebra/04-systems/01-linear-system"
+    ],
+    "minutes": 11,
+    "why": "מסביר פתרון מערכת משוואות ממעלה ראשונה בשיטת ההצבה."
+  },
+  {
+    "youtubeId": "cxz3RSTQBYQ",
+    "title": "שיעור מסכם-אי שיוויונים כיתה ט ( הקישור לשאלות במידע הנוסף למטה)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/05-inequalities"
+    ],
+    "units": [
+      "g10-algebra/05-inequalities/01-linear",
+      "g10-algebra/05-inequalities/02-quadratic"
+    ],
+    "minutes": 30,
+    "why": "שיעור מסכם מקיף על פתרון אי־שוויונות ממעלה ראשונה ושנייה."
+  },
+  {
+    "youtubeId": "Adap2zNk_cQ",
+    "title": "אי שיוויון ריבועי-מערכת וגם כיתה י 5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/05-inequalities"
+    ],
+    "units": [
+      "g10-algebra/05-inequalities/02-quadratic",
+      "g10-algebra/05-inequalities/04-combined"
+    ],
+    "minutes": 11,
+    "why": "פותר מערכת 'וגם' של אי־שוויונות ריבועיים בצורה מסודרת."
+  },
+  {
+    "youtubeId": "_qzSHnfVIo0",
+    "title": "אי שיוויונים כיתה ט.פתור את האי שיוויון הבא.שתי דרכים לפתור.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/05-inequalities"
+    ],
+    "units": [
+      "g10-algebra/05-inequalities/01-linear",
+      "g10-algebra/05-inequalities/02-quadratic"
+    ],
+    "minutes": 7,
+    "why": "מציג שתי דרכים שונות לפתרון אי־שוויון אלגברי."
+  },
+  {
+    "youtubeId": "XTgxnAnF0bg",
+    "title": "✏️אי שיוויון מילולי | אי שיוויון ריבועי | תוכנית בר אילן",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/05-inequalities"
+    ],
+    "units": [
+      "g10-algebra/05-inequalities/02-quadratic",
+      "g10-algebra/05-inequalities/04-combined"
+    ],
+    "minutes": 8,
+    "why": "מדגים תרגום שאלה מילולית לאי־שוויון ריבועי ופתרונו."
+  },
+  {
+    "youtubeId": "0MsaeFleXeo",
+    "title": "אי שיויונים עם ערך מוחלט-שיעור 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/05-inequalities"
+    ],
+    "units": [
+      "g10-algebra/05-inequalities/04-combined"
+    ],
+    "minutes": 9,
+    "why": "שיעור ראשון העוסק בכללים ובפתרון של אי־שוויונות עם ערך מוחלט."
+  },
+  {
+    "youtubeId": "MnW0RuSkQQo",
+    "title": "אי שיוויונים עם ערך מוחלט-שיעור מספר 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/05-inequalities"
+    ],
+    "units": [
+      "g10-algebra/05-inequalities/04-combined"
+    ],
+    "minutes": 6,
+    "why": "שיעור המשך המתרגל פתרון אי־שוויונות הכוללים ערך מוחלט."
+  },
+  {
+    "youtubeId": "yUoWX9KfIUQ",
+    "title": "פתרון משוואות דו ריבועיות-דוגמא 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 5,
+    "why": "מדגים פתרון משוואה דו־ריבועית באמצעות הצבת משתנה עזר."
+  },
+  {
+    "youtubeId": "JhcZdAbbgLs",
+    "title": "פתרון משוואות דו ריבועיות-דוגמא 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 5,
+    "why": "פותר משוואה דו־ריבועית נוספת בעזרת שיטת ההצבה."
+  },
+  {
+    "youtubeId": "DVx67l48kaM",
+    "title": "פתרון משוואה הנפתרת ע\"י הצבה-כיתה י 4-5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 3,
+    "why": "מציג דוגמה קצרה לפתרון משוואה על ידי הצבה."
+  },
+  {
+    "youtubeId": "mlJoKlxwqG0",
+    "title": "משוואה הנפתרת על ידי הצבה-כיתה י 5 יחידות-דוגמה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 3,
+    "why": "מתרגל פתרון משוואה בעזרת הצבת משתנה עזר מתאים."
+  },
+  {
+    "youtubeId": "znh_IKtzTHU",
+    "title": "פתרון משוואה דו ריבועית כיתה י 4-5 יחידות-דוגמה 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 3,
+    "why": "דוגמה ראשונה לפתרון משוואה דו־ריבועית בשיטת ההצבה."
+  },
+  {
+    "youtubeId": "O1zBDtB0Xhw",
+    "title": "פתרון משוואה דו ריבועית כיתה י 4-5 יחידות-דוגמה 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 4,
+    "why": "דוגמה שנייה לפתרון משוואה דו־ריבועית בעזרת משתנה עזר."
+  },
+  {
+    "youtubeId": "q8YkVLW4k2Q",
+    "title": "פתרון משוואה דו ריבועית כיתה י 5 יחידות-פתרון על ידי שימוש במשתנה עזר t.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 4,
+    "why": "מדגים פתרון משוואה דו־ריבועית באמצעות סימון משתנה העזר t."
+  },
+  {
+    "youtubeId": "Ult4Kswb0F0",
+    "title": "✏️משוואות הנפתרות ע\"י הצבה-כיתה י 5 יחידות.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 3,
+    "why": "מתרגל זיהוי ביטוי חוזר ופתרון משוואה על ידי הצבה."
+  },
+  {
+    "youtubeId": "MAZsxkd5WKI",
+    "title": "משוואת הנפתרות ע\"י הצבה.כיתה י 5 יחידות.דוגמה לתרגול.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 3,
+    "why": "דוגמת תרגול לפתרון משוואה בעזרת משתנה עזר והצבה."
+  },
+  {
+    "youtubeId": "z7abuQk6ncg",
+    "title": "פתרון משוואות הנפתרות ע\"י הצבה-כיתה י",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 8,
+    "why": "שיעור תרגול הכולל מספר משוואות הנפתרות בשיטת ההצבה."
+  },
+  {
+    "youtubeId": "-yXXD_P0hyQ",
+    "title": "פתרון משוואות הנפתרות ע\"י הצבה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 4,
+    "why": "מדגים פתרון משוואות אלגבריות על ידי הצבת ביטוי מתאים."
+  },
+  {
+    "youtubeId": "GU4hqYJEc4c",
+    "title": "פתרון משוואה הנפתרת ע\"י הצבת t במקום ביטוי",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 4,
+    "why": "פותר משוואה אלגברית על ידי הצבת משתנה עזר במקום ביטוי מורכב."
+  },
+  {
+    "youtubeId": "xEULRecJS_M",
+    "title": "משוואות מרובות סוגריים הנפתרות ע\"י הצבה-ארכימדס",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/05-substitution"
+    ],
+    "minutes": 4,
+    "why": "מראה כיצד לפתור משוואה מרובת סוגריים בעזרת הצבה חכמה."
+  },
+  {
+    "youtubeId": "SJ6NhfMXCAU",
+    "title": "פירוק טרינום -לכיתה ט ולכל מי ששכח",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/03-trinomial"
+    ],
+    "minutes": 13,
+    "why": "מלמד ומזכיר את השיטה לפירוק טרינום ריבועי לגורמים."
+  },
+  {
+    "youtubeId": "DeGuuw8Bdcw",
+    "title": "איך לפרק  טרינום ארוך ( טרינום שהמקדם של X בריבוע שונה מ-1)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/03-trinomial"
+    ],
+    "minutes": 6,
+    "why": "מסביר כיצד לפרק טרינום ארוך שבו מקדם החזקה הריבועית שונה מאחד."
+  },
+  {
+    "youtubeId": "Ofl-rn7NrKg",
+    "title": "פירוק טרינום בעזרת מחשבון.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/03-trinomial"
+    ],
+    "minutes": 3,
+    "why": "מדגים איך להיעזר במחשבון כדי לפרק טרינום במהירות ובדיוק."
+  },
+  {
+    "youtubeId": "x9_yr9OlWJM",
+    "title": "פירוק לגורמים כיתה ט הקבצה א",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/04-choose-method"
+    ],
+    "minutes": 13,
+    "why": "תרגול מגוון של פירוק ביטויים אלגבריים לגורמים."
+  },
+  {
+    "youtubeId": "KkwfNwr_-FM",
+    "title": "פירוק לגורמים לפי קבוצות כיתה ט-פתרון מלא מהספר אפשר גם אחרת",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/01-common-factor",
+      "g10-algebra/01-factoring/04-choose-method"
+    ],
+    "minutes": 7,
+    "why": "מלמד פירוק לגורמים לפי קבוצות והוצאת גורם משותף."
+  },
+  {
+    "youtubeId": "mamH12YXEps",
+    "title": "פירוק לגורמים-נוסחת כפל מקוצר וטרינום -שאלות סיכום",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/01-factoring"
+    ],
+    "units": [
+      "g10-algebra/01-factoring/02-short-formulas",
+      "g10-algebra/01-factoring/03-trinomial"
+    ],
+    "minutes": 22,
+    "why": "שיעור סיכום מקיף של פירוק לגורמים בעזרת כפל מקוצר וטרינום."
+  },
+  {
+    "youtubeId": "RbYjjwbxUs0",
+    "title": "פתרון משוואה עם נעלם במכנה-כיתה ט.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 8,
+    "why": "מדגים פתרון משוואה עם נעלם במכנה ומציאת תחום הצבה."
+  },
+  {
+    "youtubeId": "9tPDYoDVbF0",
+    "title": "מתמטיקה כיתה ט:פתרון של משוואה עם נעלמים במכנה תוך שימוש  בפירוק טרינום.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 8,
+    "why": "פותר משוואה עם נעלמים במכנה תוך שימוש בפירוק טרינום."
+  },
+  {
+    "youtubeId": "AD2vH9xjDh8",
+    "title": "פתרון משוואה עם נעלם במכנה-כיתה ט-כולל הוצאת גורם משותף וטרינום-דוגמה 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 12,
+    "why": "מציג פתרון משוואה עם שברים בעזרת גורם משותף ופירוק טרינום."
+  },
+  {
+    "youtubeId": "PN5GifW9qls",
+    "title": "פתרון משוואה עם נעלם במכנה-כיתה ט-כולל הוצאת גורם משותף וטרינום-דוגמה 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 6,
+    "why": "מדגים מציאת מכנה משותף ופתרון משוואה עם נעלם במכנה."
+  },
+  {
+    "youtubeId": "SHqHPvOMNEI",
+    "title": "פתרון משוואה עם נעלם במכנה-כיתה ט-כולל הוצאת גורם משותף וטרינום-דוגמה 3",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 5,
+    "why": "מתרגל פתרון משוואת שברים אלגבריים בעזרת פירוק לגורמים."
+  },
+  {
+    "youtubeId": "_QsBbAOCch0",
+    "title": "פתרון משוואה עם נעלם במכנה-כיתה ט-כולל הוצאת גורם משותף וטרינום-דוגמה 4",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 9,
+    "why": "פותר משוואה עם נעלם במכנה תוך שילוב הוצאת גורם משותף וטרינום."
+  },
+  {
+    "youtubeId": "QiLEUxDIBvo",
+    "title": "✏️פתרון משוואה עם נעלם במכנה-כיתה ט.(שימוש בפירוק לגורמים)",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 6,
+    "why": "מדגים פירוק מכנים לגורמים כצעד ראשון לפתרון משוואה עם נעלם במכנה."
+  },
+  {
+    "youtubeId": "bpkTWI3iShs",
+    "title": "פתרון משוואה עם נעלמים במכנה ע\"י פירוק לגורמים תוך שימוש בהוצאת גורם משותף,נוסחת כפל מקוצר וטרינום.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 10,
+    "why": "משלב את כל שיטות הפירוק לפתרון משוואה עם נעלמים במכנה."
+  },
+  {
+    "youtubeId": "NkNv_0eYiwQ",
+    "title": "פתרון משוואות עם נעלמים במכנה-כיתה ט-דוגמא 1",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 15,
+    "why": "שיעור תרגול מפורט לפתרון משוואות עם נעלמים במכנה."
+  },
+  {
+    "youtubeId": "yTV7A7kuvuI",
+    "title": "פתרון משוואות עם נעלמים במכנה-כיתה ט-דוגמא 2",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 12,
+    "why": "דוגמה מפורטת נוספת לפתרון משוואות עם נעלמים במכנה."
+  },
+  {
+    "youtubeId": "jrCJGebmOu8",
+    "title": "פתרון של משוואה עם נעלמים במכנה תוך שימוש בטרינום ונוסחאות כפל מקוצר-5 יחידות-כיתות ט-י",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 9,
+    "why": "פותר משוואה עם נעלמים במכנה בעזרת טרינום ונוסחאות כפל מקוצר."
+  },
+  {
+    "youtubeId": "VAh1k-c8B80",
+    "title": "פתרון משוואות ריבועיות כיתה ט-נפתור 3 משוואות .",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/03-quadratic-formula"
+    ],
+    "minutes": 9,
+    "why": "מתרגל פתרון של שלוש משוואות ריבועיות שונות."
+  },
+  {
+    "youtubeId": "fvT18cTBzLg",
+    "title": "פתרון משוואה ריבועית על ידי פירוק לגורמים ומכנה משותף  כיתה ט .",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations",
+      "g10-algebra/06-fractions"
+    ],
+    "units": [
+      "g10-algebra/03-equations/02-zero-product",
+      "g10-algebra/06-fractions/03-equations"
+    ],
+    "minutes": 9,
+    "why": "מדגים פתרון משוואה ריבועית עם שברים על ידי מכנה משותף ופירוק."
+  },
+  {
+    "youtubeId": "MP2BEIgf0VM",
+    "title": "🔥 משוואות כיתה ט-פתרון משוואה ריבועית עם מכנה מספרי בדרך קצת שונה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/03-quadratic-formula"
+    ],
+    "minutes": 4,
+    "why": "מציג טכניקה יעילה לפתרון משוואה ריבועית עם מכנים מספריים."
+  },
+  {
+    "youtubeId": "sW4B8P2HM2U",
+    "title": "אלגברה כיתה ט-פתרון משוואה ריבועית בדרך נוספת,בלי טרינום ובלי נוסחת שורשים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/03-quadratic-formula"
+    ],
+    "minutes": 2,
+    "why": "מלמד שיטה חלופית ומהירה לפתרון משוואות ריבועיות ללא נוסחת שורשים."
+  },
+  {
+    "youtubeId": "7ikemdRIjGo",
+    "title": "פתרון משוואה ריבועית ע\"י השלמה לריבוע",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/03-quadratic-formula"
+    ],
+    "minutes": 16,
+    "why": "מסביר לעומק פתרון משוואה ריבועית בשיטת ההשלמה לריבוע."
+  },
+  {
+    "youtubeId": "GZfWIyycoEo",
+    "title": "פתרון משוואה ריבועית כיתה ט מתקדמים-מה ערכו של הפרמטר עבורו יהיה פתרון יחיד למשוואה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/04-number-of-solutions"
+    ],
+    "minutes": 4,
+    "why": "מדגים מציאת פרמטר במשוואה ריבועית כך שיתקבל פתרון יחיד."
+  },
+  {
+    "youtubeId": "fdR42EOccqU",
+    "title": "✏️אלגברה כיתה ט 5 יחידות-מציאת פרמטר במשוואה ריבועית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-algebra",
+    "lessons": [
+      "g10-algebra/03-equations"
+    ],
+    "units": [
+      "g10-algebra/03-equations/03-quadratic-formula",
+      "g10-algebra/03-equations/04-number-of-solutions"
+    ],
+    "minutes": 5,
+    "why": "מתרגל מציאת פרמטר במשוואה ריבועית בהתאם לתנאי על הפתרונות."
   }
 ]

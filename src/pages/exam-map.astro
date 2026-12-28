@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import { renderMath } from '../components/MathText';
 import { TOPICS, topicOf } from '../data/curriculum';
 import { EXAM_MAP } from '../data/exam-map';
-import { BAGRUT_LINKS, solutionForSitting } from '../lib/bagrut-links';
+import { BAGRUT_LINKS, ovadPlaylistForSitting, solutionForSitting } from '../lib/bagrut-links';
 import { BAGRUT_SOLUTIONS } from '../data/bagrut-solutions';
 
 const entries = await getCollection('lessons');
@@ -84,12 +84,14 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
     <thead><tr><th scope="col">מועד</th>{NUMBERS.map((n) => <th scope="col">שאלה {n}</th>)}</tr></thead>
     <tbody>{g.list.map((s) => {
       const sol = solutionForSitting(s);
+      const ovadPl = ovadPlaylistForSitting(s);
       return (
       <tr data-code={s.exam}>
         <th scope="row">
           {label(s)}<span class="code">שאלון {s.exam}</span>
           <a href={s.url} target="_blank" rel="noopener" aria-label={`השאלון הרשמי, ${s.exam} ${label(s)}`}>לשאלון</a>
           <a class="sol" href={sol.url} target="_blank" rel="noopener" aria-label={`${sol.label}, ${s.exam} ${label(s)}`}>{sol.direct ? 'פתרון מלא (מלומד)' : 'למאגר פתרונות'}</a>
+          {ovadPl && <a class="sol" href={ovadPl} target="_blank" rel="noopener" aria-label={`פלייליסט פתרונות בווידאו של עובד לב ארי ביוטיוב, ${s.exam} ${label(s)}`}>פתרון בווידאו (עובד לב ארי)</a>}
           {linkFor(s, 1)?.answersUrl && <a href={linkFor(s, 1)!.answersUrl!.split('#')[0]} target="_blank" rel="noopener" aria-label={`תשובות סופיות של משרד החינוך, ${s.exam} ${label(s)}`}>תשובות סופיות</a>}
         </th>
         {s.questions.map((q) => {
@@ -116,6 +118,14 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
                 <a class:list={[BAGRUT_SOLUTIONS[info.id] && 'is-full']} href={`/bagrut/${info.id}/`}>
                   {BAGRUT_SOLUTIONS[info.id] ? 'לפתרון מלא וגרפי' : 'לדף השאלה'}
                 </a>
+                {info.ovadVideo && (
+                  <>
+                    {' · '}
+                    <a href={info.ovadVideo.url} target="_blank" rel="noopener" aria-label={`${info.ovadVideo.label}, ${s.exam} ${label(s)}, שאלה ${q.n}`}>
+                      {info.ovadVideo.isPlaylist ? 'פלייליסט וידאו (עובד לב ארי)' : 'וידאו (עובד לב ארי)'}
+                    </a>
+                  </>
+                )}
               </p>
             )}
           </td>

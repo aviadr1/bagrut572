@@ -624,5 +624,520 @@
     ],
     "minutes": 4,
     "why": "באנגלית: בפחות מארבע דקות רואים איך אותו חיתוך מחבר בין $P(A|B)$ ל־$P(B|A)$."
+  },
+  {
+    "youtubeId": "oY4YT91qSqc",
+    "title": "קורס הסתברות-שיעור 11-הסתברות מותנית בעץ.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree",
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/04-tree/04-backwards",
+      "g10-probability/03-conditional/01-definition"
+    ],
+    "minutes": 12,
+    "why": "חישוב הסתברות מותנית מתוך דיאגרמת עץ ומעבר מהתוצאה למקור."
+  },
+  {
+    "youtubeId": "I_qi937r_hA",
+    "title": "קורס הסתברות-שיעור 10-הסתברות עץ חלק ג",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/06-combined"
+    ],
+    "minutes": 13,
+    "why": "המשך פתרון שאלות בדיאגרמת עץ בהסתברות."
+  },
+  {
+    "youtubeId": "2DuGDcyFTGk",
+    "title": "קורס הסתברות-שיעור 8-הסתברות עץ חלק א",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/01-build-a-tree"
+    ],
+    "minutes": 37,
+    "why": "בניית דיאגרמת עץ, כפל לאורך ענפים וחיבור מסלולים."
+  },
+  {
+    "youtubeId": "-DlqHZlQ21Q",
+    "title": "קורס הסתברות-שיעור 9-הסתברות עץ חלק ב",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/02-with-and-without-return"
+    ],
+    "minutes": 28,
+    "why": "תרגול דיאגרמת עץ עם דוגמאות של הוצאה עם החזרה ובלי החזרה."
+  },
+  {
+    "youtubeId": "IKj_VquQgWY",
+    "title": "קורס הסתברות-שיעור 7-הסתברות מותנית טבלה תרגול שאלות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table",
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/02-table/04-inside-a-group",
+      "g10-probability/03-conditional/01-definition"
+    ],
+    "minutes": 21,
+    "why": "תרגול פתרון שאלות הסתברות מותנית באמצעות טבלה דו-ממדית."
+  },
+  {
+    "youtubeId": "2LwuTXjf1Nw",
+    "title": "קורס הסתברות-שיעור 6-הסתברות מותנית טבלה חלק  ב",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table",
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/02-table/04-inside-a-group",
+      "g10-probability/03-conditional/01-definition"
+    ],
+    "minutes": 20,
+    "why": "המשך הסתברות מותנית בטבלה דו-ממדית והבחנה בתנאי."
+  },
+  {
+    "youtubeId": "hVGwU9xhL50",
+    "title": "קורס הסתברות-שיעור 5-הסתברות מותנית טבלה חלק א",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table",
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/02-table/04-inside-a-group",
+      "g10-probability/03-conditional/01-definition"
+    ],
+    "minutes": 19,
+    "why": "היכרות עם חישוב הסתברות מותנית מתוך טבלה דו-ממדית."
+  },
+  {
+    "youtubeId": "_7erGy0tzQQ",
+    "title": "קורס הסתברות-שיעור 3-הסתברות טבלה עם נעלמים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/05-combined"
+    ],
+    "minutes": 20,
+    "why": "פתרון בעיות הסתברות בטבלה דו-ממדית הכוללת נעלמים."
+  },
+  {
+    "youtubeId": "XT18pc_Km_Q",
+    "title": "קורס הסתברות-שיעור 4-הסתברות טבלה תרגול",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/05-combined"
+    ],
+    "minutes": 20,
+    "why": "תרגול השלמה ופתרון של שאלות הסתברות בטבלה."
+  },
+  {
+    "youtubeId": "bVs-W16CFP0",
+    "title": "קורס הסתברות-שיעור 2-הסתברות טבלה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/01-build-from-counts",
+      "g10-probability/02-table/02-build-from-percents"
+    ],
+    "minutes": 22,
+    "why": "איך בונים ומשלימים טבלת הסתברות דו-ממדית מתוך נתוני השאלה."
+  },
+  {
+    "youtubeId": "_8LM43LQ7c4",
+    "title": "קורס הסתברות-שיעור 1 -מהי הסתברות ? שיעור קצר בו נלמד מה זו הסתברות ונרענן קצת  חומר מהעבר",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events"
+    ],
+    "units": [
+      "g10-probability/01-events/01-sample-space"
+    ],
+    "minutes": 12,
+    "why": "מבוא להסתברות קלאסית, מרחב מדגם וחישובי סיכוי בסיסיים."
+  },
+  {
+    "youtubeId": "F5Du4i4JAy8",
+    "title": "הסתברות עץ למתחילים 4-5 יחידות.הוצאת כדורים מ-3 קופסאות שונות.(הוצאה עם החזרה).",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/05-three-stages",
+      "g10-probability/04-tree/02-with-and-without-return"
+    ],
+    "minutes": 7,
+    "why": "פתרון בעיית עץ בת שלושה שלבים של הוצאת כדורים משלוש קופסאות עם החזרה."
+  },
+  {
+    "youtubeId": "0VBbOFFvH3I",
+    "title": "תרגול הסתברות 5 יחידות-דיאגרמת עץ ,הוצאת כדורים מכד .עם ובלי החזרה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/02-with-and-without-return"
+    ],
+    "minutes": 6,
+    "why": "השוואה ותרגול של הוצאת כדורים מכד עם החזרה ובלי החזרה בעץ."
+  },
+  {
+    "youtubeId": "vY_72odNJb8",
+    "title": "תרגול הסתברות 5 יחידות.טבלה כולל הסתברות מותנית.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table",
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/02-table/04-inside-a-group",
+      "g10-probability/03-conditional/01-definition"
+    ],
+    "minutes": 7,
+    "why": "תרגול בניית טבלה וחישוב הסתברות מותנית."
+  },
+  {
+    "youtubeId": "5fFQjc5N2jE",
+    "title": "שאלה העוסקת בהסתברות מותנית עם טבלה דו מימדית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table",
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/02-table/04-inside-a-group",
+      "g10-probability/03-conditional/01-definition"
+    ],
+    "minutes": 7,
+    "why": "פתרון שאלת הסתברות מותנית מתוך טבלה דו-ממדית."
+  },
+  {
+    "youtubeId": "-93RJZ8vVX0",
+    "title": "הסתברות קלאסית-בחירת קלף מתוך חפיסת קלפים-מה זו הסתברות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/01-events"
+    ],
+    "units": [
+      "g10-probability/01-events/01-sample-space"
+    ],
+    "minutes": 7,
+    "why": "הסתברות קלאסית וחישוב סיכוי של שליפת קלף מחפיסה."
+  },
+  {
+    "youtubeId": "IFL8GY_FxxI",
+    "title": "הסתברות 4 יחידות-הסתברות טבלה כולל הסתברות מותנית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table",
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/02-table/04-inside-a-group",
+      "g10-probability/03-conditional/01-definition"
+    ],
+    "minutes": 15,
+    "why": "שאלת בגרות ותרגול בהסתברות בטבלה כולל הסתברות מותנית."
+  },
+  {
+    "youtubeId": "G-eVat3s6m4",
+    "title": "הסתברות עץ- זריקת שתי קוביות-4 יחידות-מתוך ספרו של בני גורן",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/01-build-a-tree"
+    ],
+    "minutes": 11,
+    "why": "בניית עץ הסתברויות לבעיה של הטלת שתי קוביות."
+  },
+  {
+    "youtubeId": "mRCxI_1-SfY",
+    "title": "הסתברות טבלה עם נעלמים 4-5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/05-combined"
+    ],
+    "minutes": 11,
+    "why": "פתרון טבלת הסתברות דו-ממדית עם נעלם ומשוואה."
+  },
+  {
+    "youtubeId": "IsgDQiU6QGo",
+    "title": "הסתברות מותנית עם טבלה-4 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table",
+      "g10-probability/03-conditional"
+    ],
+    "units": [
+      "g10-probability/02-table/04-inside-a-group",
+      "g10-probability/03-conditional/01-definition"
+    ],
+    "minutes": 8,
+    "why": "יישום נוסחת ההסתברות המותנית בעזרת טבלה דו-ממדית."
+  },
+  {
+    "youtubeId": "teMJYNMALTQ",
+    "title": "הסתברות-דוגמא טבלה דו מימדית-בני גורן",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/02-build-from-percents"
+    ],
+    "minutes": 8,
+    "why": "דוגמת בנייה ומילוי של טבלת הסתברויות דו-ממדית."
+  },
+  {
+    "youtubeId": "43VAxngrPSk",
+    "title": "הסתברות עץ 4 יחידות-תלמיד ניגש לשני מבחנים",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/01-build-a-tree"
+    ],
+    "minutes": 7,
+    "why": "בניית עץ הסתברויות לבעיית מעבר בשני מבחנים."
+  },
+  {
+    "youtubeId": "kCCopKjQS0o",
+    "title": "הסתברות טבלה- 4 יחידות לקראת הבגרות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/05-combined"
+    ],
+    "minutes": 9,
+    "why": "פתרון שאלת הכנה לבגרות בטבלה דו-ממדית."
+  },
+  {
+    "youtubeId": "y7njTyUVx2M",
+    "title": "הסתברות טבלה 3 עמודות-שאלת מתכונת 4 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/03-two-by-three"
+    ],
+    "minutes": 17,
+    "why": "בנייה ופתרון של טבלה דו-ממדית בעלת שלוש עמודות."
+  },
+  {
+    "youtubeId": "OLQaZxILwWo",
+    "title": "הסתברות טבלה עם נעלמים-4-5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/05-combined"
+    ],
+    "minutes": 6,
+    "why": "פתרון בעיית טבלה עם נעלמים בהסתברות."
+  },
+  {
+    "youtubeId": "hK4r2GGLTbA",
+    "title": "הסתברות טבלה-4-5 יחידות ללא ברנולי",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/05-combined"
+    ],
+    "minutes": 14,
+    "why": "שאלת הסתברות בטבלה דו-ממדית ללא נוסחת ברנולי."
+  },
+  {
+    "youtubeId": "oMQZa_cKdA8",
+    "title": "הכנה לבגרות במתמטיקה 4 יחידות-הסתברות טבלה",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/05-combined"
+    ],
+    "minutes": 16,
+    "why": "תרגול שאלת בגרות בטבלת הסתברות דו-ממדית."
+  },
+  {
+    "youtubeId": "WXgTQ5QS4WE",
+    "title": "מתכונת שאלון 481 שאלה 3-הסתברות עץ ללא ברנולי-הכנה לבגרות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/06-combined"
+    ],
+    "minutes": 16,
+    "why": "פתרון שאלת עץ הסתברויות ברמת מתכונת ללא נוסחת ברנולי."
+  },
+  {
+    "youtubeId": "1n-M8yw58KI",
+    "title": "שאלה בהסתברות עץ ללא החזרה-שאלת למידה התחלתית",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/02-with-and-without-return"
+    ],
+    "minutes": 7,
+    "why": "תרגיל התחלתי בדיאגרמת עץ להוצאה בלי החזרה."
+  },
+  {
+    "youtubeId": "u7ptm5DqjyY",
+    "title": "שאלה בהסתברות עם טבלה-שאלת למידה תחילת החומר. 4-5 יחידות",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/01-build-from-counts",
+      "g10-probability/02-table/02-build-from-percents"
+    ],
+    "minutes": 7,
+    "why": "תרגיל ראשוני בארגון נתונים לתוך טבלת הסתברות."
+  },
+  {
+    "youtubeId": "eNJVVv_T3fI",
+    "title": "תרגול הסתברות 4 יחידות-טבלה-כדורים בשני צבעים חלקם מחוספסים וחלקם חלקים.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/01-build-from-counts"
+    ],
+    "minutes": 6,
+    "why": "בניית טבלה דו-ממדית וחישוב הסתברויות של כדורים בשני מאפיינים."
+  },
+  {
+    "youtubeId": "Fc80-SHR75k",
+    "title": "תרגול הסתברות עץ 4 יחידות.הוצאת עפרונות בצבעים שונים מהקלמר עם ובלי החזרה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/04-tree"
+    ],
+    "units": [
+      "g10-probability/04-tree/02-with-and-without-return"
+    ],
+    "minutes": 4,
+    "why": "תרגול עץ הסתברות על הוצאה עם ובלי החזרה."
+  },
+  {
+    "youtubeId": "Wf9DkJpvJlc",
+    "title": "תרגול הסתברות טבלה ,4-5 יחידות.נבנה טבלה על סמך נתוני השאלה.",
+    "channel": "עובד לב ארי",
+    "lang": "he",
+    "topic": "g10-probability",
+    "lessons": [
+      "g10-probability/02-table"
+    ],
+    "units": [
+      "g10-probability/02-table/01-build-from-counts",
+      "g10-probability/02-table/02-build-from-percents"
+    ],
+    "minutes": 5,
+    "why": "בנייה שיטתית של טבלה דו-ממדית מתוך נתונים מילוליים."
   }
 ]
