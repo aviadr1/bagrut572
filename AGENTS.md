@@ -1,6 +1,6 @@
 # ללמוד (lilmod): working agreement
 
-Hebrew (RTL) static site that teaches Israeli school maths. The student picks a course: an exam paper (572, 5 units) or a grade before the bagrut (grade 10, 4 units, being written). Later there will be more. The repository is still called bagrut572, and so are the keys in the browser's storage: do not rename them. Astro 7 + MDX + React islands + KaTeX. Readers: teenagers, grade 10 to 12.
+Hebrew (RTL) static site that teaches Israeli school maths. Students choose paper 572 (5 units), grade 10 (4 units) or grade 9 (group A). The repository and browser storage keys still use bagrut572. Do not rename them. Astro 7 + MDX + React islands + KaTeX. Readers are teenagers in grades 9 to 12.
 **Courses, topics, and the exact files for writing one topic: `docs/courses.md`.** Mention an exam paper or a grade only inside its own course.
 Commands: `bun install`, `bun run dev --port N`, `bun run check`, `bun run build`, `bun run test`. Package manager is Bun (`bun.lock`); never run npm install or commit package-lock.json.
 Run `.ts`/`.mjs` scripts that import `src/data/**` with `node`, not `bun`: Bun 1.3.14 turns Hebrew inside `String.raw` into literal `\u05D1` text.
@@ -14,11 +14,14 @@ Run `.ts`/`.mjs` scripts that import `src/data/**` with `node`, not `bun`: Bun 1
 Emphasis: sequences, complex, complex-sequences get the most depth.
 
 ## Contracts
-- `src/data/courses.ts`: courses. `src/data/topics/<topic>/topic.ts`: a topic and its lesson ids. A lesson's file is `src/content/lessons/<id>.mdx`. Do not rename ids.
-- `src/data/types.ts`: Exercise / Video / Resource types. `src/data/topics/<topic>/exercises.ts` (for the topics of 572: `src/data/exercises/<topic>.ts`) default-exports `Exercise[]`; use `String.raw` for LaTeX.
+- Follow `docs/cms.md` for editing and `docs/courses.md` for the full file map. Keep stable IDs, storage keys and published order. Update the schema, editor and reader together when adding a field.
+- Course order and defaults live in `src/data/syllabus/order.json`, each course in `src/data/syllabus/<course>.json`. Edit ordered lessons and prerequisites in `src/data/topics/<topic>/topic.json`. A lesson's file is `src/content/lessons/<id>.mdx`.
+- Practice, drills and quizzes share `src/data/exercises/banks/<topic>.json`. Follow `src/data/exercises/schema.ts`. The unit determines lesson and topic. Keep existing exercise IDs, `from` references and zero-based part slots. Preserve decimal strings for answer values and point coordinates, including `-0`. Escape LaTeX backslashes in JSON. The published types are in `src/data/types.ts`.
+- Write guided steps in `src/data/guides/<unit id>.json` with stable one-based slots. Put executable math and drawing callbacks in the matching `src/data/interactive/<unit id>.ts` only where needed.
+- Use `src/data/aids/` for formula groups, motivation, technique questions and printable sheets. Use `src/data/exam-catalog/` for national exams, solutions, mock exams, class tests and their links. Put outbound content links in the CMS records that own them, including `resources.json`, the video collections and course formula sheets. Keep component code free of editorial URLs.
 - Lesson pages automatically append matching videos and exercises. Never hand-write them in MDX.
-- MDX: `$..$` inline, `$$` on its own lines for display. Import blocks from `components/lesson/` (Callout, Definition, Theorem, Example, Steps, Mistake, ExamTip, Reveal; all take optional `title`) and sims from `components/sims/<Name>` with `client:visible`.
-- Sims take no required props. Names are fixed by the stub files.
+- Use `$..$` inline in MDX and `$$` on its own lines for display. Import blocks from `components/lesson/` (Callout, Definition, Theorem, Example, Steps, Mistake, ExamTip, Reveal, all with optional `title`).
+- Embed simulations through `<Sim name="GrowthDecay" version="1" preset="GrowthDecay/model" />`. Gallery text and presets live in `src/data/simulations/<Name>.json`. Keep renderer names stable and props optional. `src/components/Sim.astro` handles hydration.
 - Use only CSS variables from `src/styles/global.css` for colors, never hex in components. RTL page; math, coordinates and SVG plots are `dir="ltr"`.
 - Israeli conventions: `\text{cis}`, degrees in complex numbers, `\overline{z}`, vectors `\underline{u}`, `S_n`, `a_1`, `q`, `\ln`. Points as `A(2,3)`.
 - Write original questions in the style of bagrut questions. Do not copy text of exams, books or sites; link to them.
@@ -34,7 +37,7 @@ Long lessons are out. Each lesson is split into 3-8 short units (תת-שיעור
 - Videos: `units` on each Video, best match per unit; one video may serve several.
 - The lesson test (מבחן שיעור) draws from the quiz items of all its units.
 
-`tests/content.test.ts` checks the links between lessons, units, exercises and videos.
+`tests/courses.test.ts` checks ready units against the MDX files, guided records and exercise banks. `tests/content.test.ts` checks the links between lessons, units, exercises and videos.
 
 ## Site structure
 - Four sections, in `src/lib/site.ts`: נושאים, לתרגל, בחינה (מבחנים in a grade), נוסחאות. "ללמוד" is the name of the site, not of a section. The header, breadcrumbs and hub lists read that file. A new page is added there, or linked from a page that is.
