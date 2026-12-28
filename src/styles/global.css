@@ -36,6 +36,7 @@
   --t-space: #ff6288; --t-analytic: #c3e84a; --t-exp-log: #17d3c5; --t-growth: #c9a2ff;
   --t-g10-algebra: #c3e84a; --t-g10-functions: #2fd07f; --t-g10-derivative: #ff6288; --t-g10-roots: #29b6ff; --t-g10-extremum: #ff6a2b;
   --t-g10-geometry: #17d3c5; --t-g10-trig: #c9a2ff; --t-g10-lines: #ffd60a; --t-g10-statistics: #8fd3ff; --t-g10-probability: #ffb36b;
+  --t-g9-algebra: #c3e84a; --t-g9-graphs: #2fd07f; --t-g9-geometry: #17d3c5; --t-g9-similarity: #c9a2ff; --t-g9-probability: #ffb36b;
   --topic: var(--t-sequences);
   --radius: 6px; --radius-s: 3px;
   --font-text: 'IBM Plex Sans Hebrew', system-ui, sans-serif;
@@ -204,6 +205,11 @@ th { font-weight: 600; border-bottom-color: var(--control); }
 [data-topic='g10-lines'] { --topic: var(--t-g10-lines); }
 [data-topic='g10-statistics'] { --topic: var(--t-g10-statistics); }
 [data-topic='g10-probability'] { --topic: var(--t-g10-probability); }
+[data-topic='g9-algebra'] { --topic: var(--t-g9-algebra); }
+[data-topic='g9-graphs'] { --topic: var(--t-g9-graphs); }
+[data-topic='g9-geometry'] { --topic: var(--t-g9-geometry); }
+[data-topic='g9-similarity'] { --topic: var(--t-g9-similarity); }
+[data-topic='g9-probability'] { --topic: var(--t-g9-probability); }
 
 .chip {
   display: inline-flex; align-items: center; gap: .4em; min-height: 2.25rem; padding: .2rem .85rem;

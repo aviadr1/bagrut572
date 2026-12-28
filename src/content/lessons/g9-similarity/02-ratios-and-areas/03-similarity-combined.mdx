@@ -1,0 +1,80 @@
+---
+title: הוכחות וחישובים משולבים בדמיון משולשים
+summary: איך מאתרים משולשים דומים בתוך טרפזים, מקביליות ומשולשים ישרי זווית ומשלבים דמיון עם פיתגורס ושטחים.
+minutes: 8
+level: 4
+technique: זיהוי תבניות דמיון נסתרות ושילוב פרופורציות עם משפט פיתגורס ושטחים
+goals: [להוכיח דמיון משולשים במרובעים ובמשולש ישר זווית, לשלב יחסי דמיון עם חישובי שטחים ומשפט פיתגורס בשאלות מרובות סעיפים]
+---
+import Theorem from '~/components/lesson/Theorem.astro';
+import Steps from '~/components/lesson/Steps.astro';
+import Example from '~/components/lesson/Example.astro';
+import Reveal from '~/components/lesson/Reveal.astro';
+import Mistake from '~/components/lesson/Mistake.astro';
+
+במבחן אמיתי, השאלה כמעט אף פעם לא מתחילה במילים ״נתון ששני המשולשים דומים״. במקום זאת נותנים לכם טרפז עם אלכסונים, מקבילית שמתוכה יוצא ישר, או משולש ישר זווית שהורידו בו גובה ליתר — ומבקשים להוכיח דמיון, לחשב קטעים, ובסוף למצוא יחס שטחים. החדשות הטובות הן שרוב השאלות המורכבות בנויות סביב שלוש תבניות קבועות שקל מאוד לזהות.
+
+## שלוש תבניות הדמיון הנפוצות ביותר
+
+1. **תבנית שעון החול בטרפז או במקבילית**: כאשר שני ישרים מקבילים ($AB \parallel CD$) ושני קטעים חותכים אותם בנקודה $O$ (כמו אלכסוני טרפז), נוצרים שני משולשים דומים $\triangle AOB \sim \triangle COD$ לפי ז.ז — בזכות זוויות מתחלפות שוות וזוויות קודקודיות.
+2. **תבנית המשולש בתוך משולש**: שני משולשים החולקים זווית משותפת אחת (למשל $\sphericalangle A$), ויש בהם עוד זווית שווה נתונה (או זווית ישרה $90^\circ$). כאן לעיתים המשולש הקטן ״הפוך״ ביחס לגדול, ולכן קריטי לכתוב את סדר הקודקודים בזהירות.
+3. **גובה ליתר במשולש ישר זווית**: במשולש ישר זווית $\triangle ABC$ ($\sphericalangle C = 90^\circ$), אם מורידים גובה $CD$ ליתר $AB$, מקבלים שלושה משולשים דומים זה לזה: $\triangle ABC \sim \triangle ACD \sim \triangle CBD$.
+
+<Theorem title="כלל הזהב להוכחות משולבות">
+בכל תרגיל מורכב, כתיבת שם הדמיון לפי **סדר הזוויות השוות** היא החוליה שמחברת בין ההוכחה לחישוב. אם $\triangle ABC \sim \triangle EDC$, יחס הצלעות $\frac{AB}{ED} = \frac{BC}{DC} = \frac{AC}{EC}$ ויחס השטחים $\frac{S_{\triangle ABC}}{S_{\triangle EDC}} = k^2$ יוצאים ממנו אוטומטית ובלי טעויות.
+</Theorem>
+
+בשאלות מרובות סעיפים יש רמז פנימי: סעיף א מבקש להוכיח דמיון של שני משולשים, סעיף ב משתמש בפרופורציית הצלעות שלהם (לעיתים יחד עם משפט פיתגורס) כדי למצוא אורך חסר, וסעיף ג שואל על יחס שטחים או על שטח של אחד המשולשים.
+
+<Steps title="אסטרטגיה לשאלה משולבת">
+1. מסמנים על השרטוט את כל הזוויות השוות (מתחלפות, מתאימות, קודקודיות, משותפת, $90^\circ$).
+2. מוכיחים דמיון (בדרך כלל לפי ז.ז) ורושמים את סדר הקודקודים המדויק.
+3. כותבים את שלושת היחסים בפרופורציה ומסמנים אילו צלעות ידועות ואילו נדרשות.
+4. אם חסרה צלע במשולש ישר זווית, משלבים את משפט פיתגורס; אם שואלים על שטח, משתמשים ב־$k^2$.
+</Steps>
+
+<Example title="אלכסוני טרפז ויחס שטחים">
+בטרפז $ABCD$ ($AB \parallel CD$) האלכסונים $AC$ ו־$BD$ נחתכים בנקודה $O$. נתון $AB = 6\text{ ס״מ}$, $CD = 10\text{ ס״מ}$, $AO = 4.5\text{ ס״מ}$ ו־$S_{\triangle AOB} = 18\text{ סמ״ר}$.
+א. הוכיחו $\triangle AOB \sim \triangle COD$.
+ב. חשבו את אורך $CO$ ואת שטח $\triangle COD$.
+
+<Reveal title="פתרון">
+**א.** מכיוון ש־$AB \parallel CD$, הזוויות המתחלפות שוות: $\sphericalangle OAB = \sphericalangle OCD$ ו־$\sphericalangle OBA = \sphericalangle ODC$ (וגם $\sphericalangle AOB = \sphericalangle COD$ קודקודיות). לכן $\triangle AOB \sim \triangle COD$ לפי ז.ז.
+
+**ב.** יחס הדמיון הוא:
+
+$$
+k = \frac{AB}{CD} = \frac{6}{10} = \frac{3}{5}
+$$
+
+למציאת $CO$ נציב בפרופורציה:
+
+$$
+\frac{AO}{CO} = \frac{3}{5} \implies \frac{4.5}{CO} = \frac{3}{5} \implies 3 \cdot CO = 22.5 \implies CO = 7.5\text{ ס״מ}
+$$
+
+יחס השטחים הוא $k^2 = \left(\frac{3}{5}\right)^2 = \frac{9}{25}$, ולכן:
+
+$$
+\frac{18}{S_{\triangle COD}} = \frac{9}{25} \implies S_{\triangle COD} = 50\text{ סמ״ר}
+$$
+</Reveal>
+</Example>
+
+<Example title="גובה ליתר במשולש ישר זווית">
+במשולש ישר זווית $\triangle ABC$ ($\sphericalangle C = 90^\circ$) הורידו גובה $CD$ ליתר $AB$. נתון $AD = 4\text{ ס״מ}$ ו־$DB = 9\text{ ס״מ}$. חשבו את אורך הגובה $CD$.
+
+<Reveal title="פתרון">
+נסמן $\sphericalangle A = \alpha$. אז ב־$\triangle ACD$ מתקיים $\sphericalangle ACD = 90^\circ - \alpha$. מכיוון ש־$\sphericalangle ACB = 90^\circ$, נקבל $\sphericalangle BCD = \alpha$. לכן $\triangle ACD \sim \triangle CBD$ לפי ז.ז (זווית ישרה וזווית $\alpha$).
+
+מהדמיון מתקבלת הפרופורציה:
+
+$$
+\frac{AD}{CD} = \frac{CD}{DB} \implies CD^2 = AD \cdot DB = 4 \cdot 9 = 36 \implies CD = 6\text{ ס״מ}
+$$
+</Reveal>
+</Example>
+
+<Mistake title="להתאים צלעות הפוך כשהמשולש הקטן מסובב">
+בשאלות עם משולש בתוך משולש (למשל $\triangle ADE$ ו־$\triangle ABC$ כאשר $\sphericalangle ADE = \sphericalangle C$ ולא $\sphericalangle B$), הקודקוד $D$ מתאים ל־$C$ ולא ל־$B$. מי שכותב מתוך הרגל $\triangle ADE \sim \triangle ABC$ מקבל פרופורציה שגויה. תמיד בדקו איזו זווית שווה לאיזו זווית לפני שכותבים את שם הדמיון.
+</Mistake>

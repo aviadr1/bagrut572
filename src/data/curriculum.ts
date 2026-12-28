@@ -22,9 +22,15 @@ import g10Trig from './topics/g10-trig/topic.ts';
 import g10Lines from './topics/g10-lines/topic.ts';
 import g10Statistics from './topics/g10-statistics/topic.ts';
 import g10Probability from './topics/g10-probability/topic.ts';
+import g9Algebra from './topics/g9-algebra/topic.ts';
+import g9Graphs from './topics/g9-graphs/topic.ts';
+import g9Geometry from './topics/g9-geometry/topic.ts';
+import g9Similarity from './topics/g9-similarity/topic.ts';
+import g9Probability from './topics/g9-probability/topic.ts';
 export type { Topic };
 export type TopicId = 'analytic' | 'vectors' | 'space' | 'complex' | 'complex-sequences' | 'exp-log' | 'growth' | 'sequences'
-  | 'g10-algebra' | 'g10-functions' | 'g10-derivative' | 'g10-roots' | 'g10-extremum' | 'g10-geometry' | 'g10-trig' | 'g10-lines' | 'g10-statistics' | 'g10-probability';
+  | 'g10-algebra' | 'g10-functions' | 'g10-derivative' | 'g10-roots' | 'g10-extremum' | 'g10-geometry' | 'g10-trig' | 'g10-lines' | 'g10-statistics' | 'g10-probability'
+  | 'g9-algebra' | 'g9-graphs' | 'g9-geometry' | 'g9-similarity' | 'g9-probability';
 
 /** PUBLIC_DRAFTS=1 (a local preview) shows topics that are not ready, exactly as students will see them. */
 const DRAFTS = import.meta.env?.PUBLIC_DRAFTS === '1';
@@ -32,6 +38,7 @@ const DRAFTS = import.meta.env?.PUBLIC_DRAFTS === '1';
 export const ALL_TOPICS: Topic[] = [
   analytic, vectors, space, complex, complexSequences, expLog, growth, sequences,
   g10Algebra, g10Functions, g10Derivative, g10Roots, g10Extremum, g10Geometry, g10Trig, g10Lines, g10Statistics, g10Probability,
+  g9Algebra, g9Graphs, g9Geometry, g9Similarity, g9Probability,
 ].map((t) => (DRAFTS ? { ...t, ready: true } : t));
 /** The topics that students see. Every list on the site is made from these. */
 export const TOPICS = ALL_TOPICS.filter((t) => t.ready);

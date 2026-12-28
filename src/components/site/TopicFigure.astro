@@ -82,6 +82,28 @@ if (topic === 'sequences') {
   // a tree of two steps
   const o: Pt = [-1.05, 0], a: Pt = [0, 0.6], b: Pt = [0, -0.6], end: Pt[] = [[1, 0.95], [1, 0.3], [1, -0.3], [1, -0.95]];
   main = [P([o, b, end[2]]), P([b, end[3]]), P([a, end[1]])]; alt = [P([o, a, end[0]])]; dots = [b, ...end.slice(1)]; altDots = [o, a, end[0]];
+} else if (topic === 'g9-algebra') {
+  // (a+b)(a-b) = a^2 - b^2
+  const a = 0.5, box = (x0: number, y0: number, x1: number, y1: number) => P([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], true);
+  main = [box(-1, -1, 1, 1)]; alt = [P([[a, -1], [a, 1]]), P([[-1, a], [1, a]])]; soft = [box(-1, -1, a, a), box(a, a, 1, 1)];
+} else if (topic === 'g9-graphs') {
+  // parabola with horizontal line y = k showing 2 intersections
+  const f = (x: number) => 1.3 * x * x - 0.85, k = 0.15, r = Math.sqrt((k + 0.85) / 1.3);
+  axes = cross; main = [P(range(-1.15, 1.15).map((x) => [x, f(x)] as Pt))]; alt = [P([[-1.15, k], [1.15, k]])]; dots = [[0, -0.85]]; altDots = [[-r, k], [r, k]];
+} else if (topic === 'g9-geometry') {
+  // parallel lines cut by a transversal with an isosceles triangle
+  const a: Pt = [-0.9, -0.7], b: Pt = [0.9, -0.7], c: Pt = [0, 0.85];
+  axes = [P([[-1.15, 0.85], [1.15, 0.85]]), P([[-1.15, -0.7], [1.15, -0.7]])];
+  main = [P([a, b, c], true)]; soft = [P([a, b, c], true)]; alt = [P([[0, 0.85], [0, -0.7]])]; dots = [a, b, c];
+} else if (topic === 'g9-similarity') {
+  // two similar nested triangles with a parallel base
+  const a: Pt = [0, 0.95], b: Pt = [-1.05, -0.85], c: Pt = [1.05, -0.85];
+  const d: Pt = [-0.525, 0.05], e: Pt = [0.525, 0.05];
+  main = [P([a, b, c], true)]; soft = [P([a, d, e], true)]; alt = [P([d, e])]; dots = [a, b, c]; altDots = [d, e];
+} else if (topic === 'g9-probability') {
+  // two-stage probability tree
+  const o: Pt = [-1.05, 0], a: Pt = [0, 0.6], b: Pt = [0, -0.6], end: Pt[] = [[1, 0.95], [1, 0.3], [1, -0.3], [1, -0.95]];
+  main = [P([o, b, end[2]]), P([b, end[3]]), P([a, end[1]])]; alt = [P([o, a, end[0]])]; dots = [b, ...end.slice(1)]; altDots = [o, a, end[0]];
 } else {
   // each equal time step halves the height
   const y = (x: number) => 2 * Math.pow(0.5, (x + 1) / 0.5) - 0.95;
