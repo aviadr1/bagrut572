@@ -3,6 +3,7 @@
 // Pages of a topic that is not ready (see src/data/courses.ts) are hidden: they must say noindex, and no other page may link to them.
 // Usage: bun run build && bun run check:links
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { destinations } from './audit/destinations.mjs';
 import { join } from 'node:path';
 import { ALL_TOPICS } from '../src/data/curriculum.ts';
 import { SECTIONS, sectionOf } from '../src/lib/site.ts';
@@ -26,6 +27,15 @@ const notReady = process.env.PUBLIC_DRAFTS === '1' ? [] : ALL_TOPICS.filter((t) 
 const hidden = new Set([...pages].filter(([url, p]) => p.noindex && !url.startsWith('/admin/')).map(([url]) => url));
 
 const problems = [];
+const sources = destinations();
+const external = new Set();
+for (const [path, page] of pages) for (const href of page.all) {
+  if (!/^https?:\/\//i.test(href)) continue;
+  const address = new URL(href).href;
+  if (!sources.has(address)) problems.push('External link missing a CMS source on ' + path + ': ' + address);
+  external.add(address);
+}
+console.log(external.size + ' distinct external destinations checked against CMS records (offline)');
 const inside = (href, from) => { const u = new URL(href, ORIGIN + from); return u.origin === ORIGIN ? u : null; };
 for (const [from, page] of pages) for (const href of new Set(page.all)) {
   const u = inside(href, from);

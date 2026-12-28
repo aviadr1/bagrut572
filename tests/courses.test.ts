@@ -1,9 +1,11 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ALL_TOPICS, TOPICS, type TopicId } from '../src/data/curriculum';
 import { lessonsWithNeighbours, yearOf, badgeOf, COURSES, coursesOf, groupsIn, readingRuns, topicsOf, VISIBLE_COURSES, withNeighbours } from '../src/data/courses';
 import { EXERCISES } from '../src/data/exercises';
+import { unitPolicy } from '../src/data/exercises/policy';
 import { FORMULAS } from '../src/data/formulas';
+import { GUIDED_IDS } from '../src/lib/interactive';
 
 const G10: TopicId[] = ['g10-algebra', 'g10-functions', 'g10-derivative', 'g10-roots', 'g10-extremum', 'g10-geometry', 'g10-trig', 'g10-lines', 'g10-statistics', 'g10-probability'];
 const course = (id: string) => COURSES.find((c) => c.id === id)!;
@@ -81,11 +83,20 @@ describe('every topic', () => {
     expect(t.lessons.length).toBeGreaterThan(0);
     for (const lesson of t.lessons) {
       expect(existsSync(`src/content/lessons/${lesson}.mdx`), lesson).toBe(true);
-      const own = EXERCISES.filter((e) => e.lesson === lesson), units = [...new Set(own.map((e) => e.unit).filter((u) => u !== undefined))];
-      expect(units.length, `${lesson}: units with exercises`).toBeGreaterThan(0);
+      // The published MDX is the source of truth. A unit with no exercises
+      // would disappear entirely if the list were derived from the bank.
+      const units = readdirSync(`src/content/lessons/${lesson}`).filter(f => f.endsWith('.mdx'))
+        .map(f => lesson + '/' + f.slice(0, -4)).sort();
+      expect(units.length, lesson).toBeGreaterThanOrEqual(unitPolicy.minUnits);
+      expect(units.length, lesson).toBeLessThanOrEqual(unitPolicy.maxUnits);
+      const own = EXERCISES.filter((e) => e.lesson === lesson);
+      expect([...new Set(own.map(e => e.unit))].sort(), lesson + ' exercise units').toEqual(units);
+      expect(GUIDED_IDS.filter(id => id.startsWith(lesson + '/')), lesson + ' guided units').toEqual(units);
       for (const u of units) {
-        expect(own.filter((e) => e.unit === u && e.use !== 'quiz').length, `${u}: practice`).toBeGreaterThanOrEqual(4);
-        expect(own.filter((e) => e.unit === u && e.use === 'quiz').length, `${u}: quiz`).toBeGreaterThanOrEqual(3);
+        expect(own.filter((e) => e.unit === u && e.use !== 'quiz').length, `${u}: practice`).toBeGreaterThanOrEqual(unitPolicy.minPractice(t.id));
+        const quizzes = own.filter((e) => e.unit === u && e.use === 'quiz').length;
+        expect(quizzes, `${u}: quiz`).toBeGreaterThanOrEqual(unitPolicy.minQuiz);
+        expect(quizzes, `${u}: quiz`).toBeLessThanOrEqual(unitPolicy.maxQuiz);
       }
     }
   });

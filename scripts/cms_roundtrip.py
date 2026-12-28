@@ -16,21 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MARK = 'QQQQ'
 files = {p.relative_to(ROOT).as_posix(): p.read_bytes().decode('utf-8')
          for g in ('src/content/lessons/**/*.mdx', 'src/data/*.json') for p in ROOT.glob(g)}
-SETUP = """async (files) => {
-  const root = await navigator.storage.getDirectory();
-  const put = async (path, text) => {
-    const parts = path.split('/'); let dir = root;
-    for (const p of parts.slice(0, -1)) dir = await dir.getDirectoryHandle(p, { create: true });
-    const w = await (await dir.getFileHandle(parts.at(-1), { create: true })).createWritable(); await w.write(text); await w.close();
-  };
-  await put('.git/HEAD', 'ref: refs/heads/main\\n'); await put('.git/config', '');
-  for (const [k, v] of Object.entries(files)) await put(k, v);
-}"""
-READ = """async (path) => {
-  const parts = path.split('/'); let dir = await navigator.storage.getDirectory();
-  for (const p of parts.slice(0, -1)) dir = await dir.getDirectoryHandle(p);
-  return (await (await dir.getFileHandle(parts.at(-1))).getFile()).text();
-}"""
+from cms_local import SETUP, READ
 # Caret at the end of the first text that is not code; at the very end if there is none.
 CARET = """e => {
   e.dataset.done = '1'; e.focus();
@@ -56,7 +42,7 @@ with sync_playwright() as pw:
         page.wait_for_timeout(1200)
         if MODE == 'meta':
             box = page.get_by_role('spinbutton').first
-            box.fill(str(int(box.input_value()) + 1)); box.press('Tab'); edited = 1
+            box.fill(str(7 if int(box.input_value()) == 8 else int(box.input_value()) + 1)); box.press('Tab'); edited = 1
         else:
             # The editor inside a block is created only when the block scrolls into view, so visit the blocks one by one.
             edited = 0
