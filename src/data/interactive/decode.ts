@@ -120,6 +120,10 @@ export function decodeGuide(record: GuideRecord, adapter: GuideAdapter = {}): Gu
     const handles = w.drag?.map(d => drag(d, ids));
     return {
       ...frame(w),
+      intro: w.preset?.kind === 'functionGraph' && w.preset.intro ? {
+        preset: w.preset, frame: frame(w),
+        params: w.params.map(({ id, label, min, max, step, init }) => ({ id, label, min, max, step, init })),
+      } : undefined,
       draw: marks ? (draw ? s => [...marks, ...draw(s)] : () => marks) : draw ?? bind('draw', w.draw!),
       read: live?.read ?? (w.read ? bind('read', w.read) : undefined),
       params: w.params.map(({ show: key, format, slider, target: _, ...p }) =>

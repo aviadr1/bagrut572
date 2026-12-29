@@ -54,6 +54,7 @@
         ],
         "preset": {
           "kind": "functionGraph",
+          "intro": "גררו את הנקודה על הגרף. איפה שיפוע המשיק שווה ל־$9$?",
           "expression": "x^3 - 3*x",
           "probe": "x",
           "tangent": true,

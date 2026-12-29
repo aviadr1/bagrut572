@@ -67,6 +67,12 @@ For example, this widget lets the student slide or drag a point along a cubic. T
 - Compare a formula of slider values directly with `{"kind":"formula","expression":"a*q^4","op":"eq","value":101.25,"tol":5}`. A Cartesian drag coordinate can also follow a formula such as `{"kind":"formula","expression":"2*t+2"}`. The other coordinate should control a parameter, or provide a custom inverse drag callback.
 - Set a slider's `format` to `degrees` or `degreesRounded` (two decimal places). Use a unit-specific `show` callback for other custom formats.
 
+### Show a graph before starting the guide
+
+Set `intro` on one `functionGraph` preset with a `probe`. Write a short invitation in Hebrew, such as `"גררו את הנקודה על הגרף. איפה שיפוע המשיק שווה ל־$9$?"`. See the [tangent lesson](../src/data/guides/g10-derivative/03-tangent/02-given-slope.json).
+
+Opening the unit at `#learn` shows an editable, ungraded copy of that graph beside the start or resume controls. It uses the preset's axes, sliders and live lines. Lesson-specific background marks and callbacks stay in the guided step. Starting the guide discards the temporary changes and uses the original formula and saved position.
+
 ### Other presets
 
 | Preset | Inputs | Example |

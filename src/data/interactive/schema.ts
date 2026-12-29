@@ -66,6 +66,7 @@ const preset = z.discriminatedUnion('kind', [
   z.strictObject({
     kind: z.literal('functionGraph'), ...formula, probe: id.optional(), tangent: flag,
     derivative: flag, projection: flag, handle: prose.optional(), lines: z.array(prose).min(1).optional(),
+    intro: prose.optional(),
   }),
   z.strictObject({
     kind: z.literal('exponentialFit'), until: n.positive(), samples: z.array(point).min(1),
@@ -140,6 +141,7 @@ export const guideSchema = z.strictObject({
   if (guide.steps.at(-1)?.kind !== 'recap') problem(guide.steps.length - 1, 'הצעד האחרון צריך להיות סיכום');
   if (guide.steps.filter(s => s.kind === 'explain').length > 2) problem(0, 'אפשר לכלול עד שני צעדי הסבר');
   if (new Set(guide.steps.map(s => s.kind)).size < 4) problem(0, 'צריך לכלול לפחות ארבעה סוגי צעדים');
+  let hasIntro = false;
   guide.steps.forEach((s, i) => {
     if (s.slot !== i + 1) problem(i, 'מספר הצעד שמור להתקדמות של תלמידים');
     if (s.kind === 'blanks') {
@@ -161,6 +163,11 @@ export const guideSchema = z.strictObject({
     }
     try {
       const { preset, params, marks, read } = s.widget;
+      if (preset?.kind === 'functionGraph' && preset.intro) {
+        if (hasIntro) problem(i, 'אפשר להציג רק גרף אחד בפתיחה');
+        if (!preset.probe) problem(i, 'גרף בפתיחה דורש נקודת מעקב');
+        hasIntro = true;
+      }
       const live = preset && makePreset(preset, params);
       if (live?.handle && s.widget.drag?.some(d => d.name === live.handle!.name)) problem(i, 'שם נקודת המעקב כבר בשימוש');
       if (live?.read && read) problem(i, 'לתבנית יש כבר חישוב חי');

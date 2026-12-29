@@ -55,6 +55,20 @@ describe('authored real functions', () => {
 });
 
 describe('function graph authoring', () => {
+  it('shares the authored graph with the intro without leaking the solution or progress', () => {
+    const record = guideSchema.parse(raw);
+    const step = decodeGuide(record).steps[1];
+    if (step.kind !== 'manipulate') throw Error('Expected graph');
+    const intro = step.widget.intro!;
+    expect(intro.preset.expression).toBe('x^3 - 3*x');
+    expect(intro.params[0]).not.toHaveProperty('target');
+    expect(JSON.parse(JSON.stringify(intro))).toEqual(intro);
+    const source = record.steps[1];
+    if (source.kind !== 'manipulate' || source.widget.preset?.kind !== 'functionGraph') throw Error('Expected graph');
+    delete source.widget.preset.probe;
+    expect(guideSchema.safeParse(record).success).toBe(false);
+  });
+
   it('uses the same sample for a moving tangent, readouts, drag, success and hints', () => {
     const record = guideSchema.parse(raw);
     const source = record.steps[1];

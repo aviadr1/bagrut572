@@ -108,6 +108,19 @@ def edit(page, base, slug, path, field):
 
 
 def student(page, base):
+    page.goto(f'{base}/lessons/{GRAPH}/#learn')
+    graph = page.locator('.gl-intro[data-ready] .gl-explore')
+    point = graph.get_by_role('slider', name='P', exact=True)
+    point.wait_for()
+    assert point.bounding_box()['y'] < page.viewport_size['height']
+    point.press('ArrowRight')
+    assert point.get_attribute('aria-valuenow') == '0.75'
+    field = graph.get_by_label('ביטוי הפונקציה')
+    field.fill('x^2')
+    assert '1.5' in graph.locator('.gl-read').inner_text()
+    graph.get_by_role('button', name='איפוס').click()
+    assert field.input_value() == 'x^3 - 3*x'
+    assert not page.evaluate("localStorage.getItem('bagrut572:guided:v1')")
     page.goto(f'{base}/lessons/{UNIT}/')
     def show(step):
         page.locator(f'a[href="#{step}"]:visible').first.click()
