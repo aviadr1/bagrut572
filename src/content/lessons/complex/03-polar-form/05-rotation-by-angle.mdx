@@ -14,7 +14,7 @@ import Steps from '../../../../components/lesson/Steps.astro';
 import Mistake from '../../../../components/lesson/Mistake.astro';
 import Reveal from '../../../../components/lesson/Reveal.astro';
 
-$0$ ו־$4$ הם שני קודקודים של משולש שווה צלעות. השלישי באותו מרחק מהראשית, $4$, אבל בכיוון $60^\circ$ או $-60^\circ$. לכן הוא $4\,\text{cis}(\pm60^\circ)=2\pm2\sqrt3i$. קל, כי הצלע הנתונה שכבה על הציר.
+$0$ ו־$4$ הם שני קודקודים של משולש שווה צלעות. השלישי נמצא באותו מרחק מהראשית, $4$, אבל בכיוון $60^\circ$ או $-60^\circ$. לכן הוא $4\,\text{cis}(\pm60^\circ)=2\pm2\sqrt3i$. כאן החישוב מיידי, כי הצלע הנתונה שוכבת על הציר הממשי.
 
 ואם הצלע היא מ־$A$ אל $B$, בכיוון כלשהו? המחשבה לא משתנה: הצלע $AC$ באותו אורך כמו $AB$, והזווית ביניהן $60^\circ$. כלומר $AC$ **היא** $AB$ אחרי סיבוב של $60^\circ$.
 
@@ -36,11 +36,7 @@ $$
 
 אותה נוסחה עובדת בכל זווית. ב־$180^\circ$ המספר המסובב הוא $-1$, ומתקבל $C=A-(B-A)=2A-B$: הנקודה שנמצאת מהצד השני של $A$, באותו מרחק. כך בדיוק חישבנו [קצה חסר של קטע](/lessons/complex/02-gauss-plane/01-points-and-vectors/). ואם הזווית נתונה אבל גם האורך משתנה, למשל צלע כפולה, כופלים ב־$2\,\text{cis}\,\alpha$.
 
-## מתי משתמשים
-
-כשבשאלה יש משולש שווה צלעות, משושה, או צורה שמסתובבת סביב נקודה. סיבוב ב־$90^\circ$ הוא [המקרה הפרטי של כפל ב־i](/lessons/complex/02-gauss-plane/05-rotation-by-i/).
-
-<Steps title="הקודקוד השלישי">
+<Steps title="מציאת הקודקוד השלישי של משולש שווה צלעות">
 1. רושמים את החץ $B-A$.
 2. כופלים ב־$\text{cis}\,60^\circ=\frac12+\frac{\sqrt3}2i$ וגם ב־$\text{cis}(-60^\circ)=\frac12-\frac{\sqrt3}2i$.
 3. מוסיפים את $A$: $C=A+(B-A)\,\text{cis}(\pm60^\circ)$.
@@ -50,7 +46,14 @@ $$
 <Example title="סיבוב סביב הראשית">
 $z=2\,\text{cis}\,70^\circ$. סובבו ב־$50^\circ$ נגד כיוון השעון.
 
-ההצגה כבר קוטבית, ולכן רק מוסיפים לזווית: $2\,\text{cis}\,120^\circ=-1+\sqrt3i$.
+ההצגה כבר קוטבית, ולכן רק מוסיפים $50^\circ$ לזווית ועוברים לצורה אלגברית:
+
+$$
+\begin{aligned}
+2\,\text{cis}(70^\circ+50^\circ)&=2\,\text{cis}\,120^\circ\\[4pt]
+&=2\left(-\tfrac12+\tfrac{\sqrt3}2i\right)=-1+\sqrt3i
+\end{aligned}
+$$
 </Example>
 
 <Example title="בדיקה שמשולש הוא שווה צלעות">
@@ -67,7 +70,7 @@ $A=1$, $B=3+2i$. מצאו את $C$ כך ש־$ABC$ שווה צלעות ו־$C$ מ
 <Reveal>
 $$
 \begin{aligned}
-&(2+2i)\left(\tfrac12+\tfrac{\sqrt3}2i\right)\\[4pt]
+(2+2i)\left(\tfrac12+\tfrac{\sqrt3}2i\right)&=1+\sqrt3i+i+\sqrt3i^2\\[4pt]
 &=(1-\sqrt3)+(1+\sqrt3)i
 \end{aligned}
 $$
