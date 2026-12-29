@@ -3,6 +3,12 @@
 .gl-with-graph .gl-actions { grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0; flex-direction: column; }
 .gl-with-graph > .gl-status, .gl-explore { grid-column: 1 / -1; }
 .gl-explore { min-width: 0; }
+.gl-check { display: flex; align-items: center; gap: .45rem; margin-block: .4rem; }
+.gl-check .btn { padding: .2rem .65rem; min-height: 2.5rem; }
+.gl-explore .gl-box { animation: none; }
+.gl-check strong { font-size: .95rem; line-height: 1.25; }
+.gl-check[data-solved=true] strong { color: var(--good); }
+.gl-check[data-solved=true] ~ .gl-pic, .gl-check[data-solved=true] ~ .gl-editable .gl-pic { outline: 2px solid var(--good); }
 .gl-explore nav { display: flex; flex-wrap: wrap; gap: .25rem; margin-block: .25rem .7rem; }
 .gl-explore nav a { flex: 1 1 8rem; padding: .45rem .6rem; text-align: center; text-wrap: balance; border-radius: var(--radius-s); background: var(--bg); }
 .gl-explore nav a[aria-current] { background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 700; }

@@ -62,7 +62,8 @@ export type Step =
   | (Graded & { kind: 'manipulate'; preview?: 'auto' | 'featured' | 'guidedOnly'; previewText?: Text; widget: Widget; goal: (s: State) => boolean; /** One state that reaches the goal; checked by the tests and shown at the end of the ladder. */ solution: State; near: { when: (s: State) => boolean; say: Text }[]; help: Help & { sub: SmallQuestion } })
   | (Base & { kind: 'recap'; /** What a good answer mentions; the student ticks them. */ points: Text[]; model: Text });
 
-export interface Guided { /** One line under the title: what the student will be able to do. */ goal: Text; minutes: number; steps: Step[]; /** 1-3 lines to remember, shown at the end. */ takeaways: Text[] }
+export type Preview = Pick<Extract<Step, {kind: 'manipulate'}>, 'title' | 'text' | 'widget' | 'preview' | 'previewText' | 'goal' | 'done' | 'near'> & { help: Pick<Help, 'nudge'> };
+export interface Guided { lab?: Preview; /** One line under the title: what the student will be able to do. */ goal: Text; minutes: number; steps: Step[]; /** 1-3 lines to remember, shown at the end. */ takeaways: Text[] }
 
 /** Point in space to the plane of the picture: x to the lower left, y to the right, z up. */
 export const space = (x: number, y: number, z: number): XY => [y - 0.45 * x, z - 0.35 * x];

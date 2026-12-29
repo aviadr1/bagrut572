@@ -1,26 +1,43 @@
 import { useMemo, useState } from 'react';
 import { makePreset } from '../../data/interactive/presets';
-import type { GraphIntro, Widget, Step } from '../../data/interactive/types';
+import type { GraphIntro, Widget, Preview, State } from '../../data/interactive/types';
 import { initial } from '../../lib/interactive-logic';
 import MathText from '../MathText';
 import { WidgetView } from './Picture';
 import './graph-intro.css';
 
-/** Only local widget state. No grading, hints, targets or progress writes. */
-export default function Activity({ step }: { step: Extract<Step, { kind: 'manipulate' }> }) {
+/** Feedback is local. Starting the guide still uses its saved position. */
+export default function Activity({ step }: { step: Preview }) {
   const w = step.widget;
   const [state, setState] = useState(() => initial(w.params));
+  const [checked, setChecked] = useState(false);
+  const [edited, setEdited] = useState(false);
+  const solved = !edited && step.goal(state);
+  const feedback = solved ? step.done : step.near.find(n => n.when(state))?.say || step.help.nudge;
+  function move(next: State) {
+    setChecked(false);
+    setState(next);
+  }
   return <>
     <p><MathText text={step.previewText ?? w.intro?.preset.intro ?? step.text} /></p>
-    {w.intro ? <GraphExplorer {...w.intro} /> : <>
-      <WidgetView w={w} s={state} set={setState} locked={false} />
-      <button type="button" className="btn btn-quiet" onClick={() => setState(initial(w.params))}>איפוס</button>
-    </>}
+    <div className="gl-check" data-solved={solved}>
+      <button type="button" className="btn" disabled={edited} onClick={() => setChecked(true)}>בדיקה</button>
+      {!w.intro && <button type="button" className="btn btn-quiet" onClick={() => move(initial(w.params))}>איפוס</button>}
+      <strong aria-live="polite">{solved ? 'נכון! פתרתם את הפעילות.' : checked && !edited ? 'עוד לא. נסו שוב.' : ''}</strong>
+    </div>
+    {edited && <p>שיניתם את הפונקציה. לבדיקת השאלה המקורית לחצו על ״איפוס״.</p>}
+    {checked && !edited && <div className={'gl-box ' + (solved ? 'is-good' : 'is-nudge')} role="status">
+      <p><MathText text={feedback} /></p>
+    </div>}
+    {w.intro ? <GraphExplorer {...w.intro} state={state} setState={move} onEdit={setEdited} />
+      : <WidgetView w={w} s={state} set={move} locked={false} />}
+    {solved && !checked && <div className="gl-box is-good"><p><strong>נכון! </strong><MathText text={feedback} /></p></div>}
   </>;
 }
 
-function GraphExplorer({ preset, params, frame }: GraphIntro) {
-  const [state, setState] = useState(() => initial(params));
+function GraphExplorer({ preset, params, frame, state, setState, onEdit }: GraphIntro & {
+  state: State; setState: (next: State) => void; onEdit: (edited: boolean) => void;
+}) {
   const [draft, setDraft] = useState(preset.expression);
   const [expression, setExpression] = useState(preset.expression);
   const [tangent, setTangent] = useState(!!preset.tangent);
@@ -37,6 +54,7 @@ function GraphExplorer({ preset, params, frame }: GraphIntro) {
 
   function edit(value: string) {
     setDraft(value);
+    onEdit(value !== preset.expression);
     try {
       makePreset({ ...options, expression: value }, params);
       setExpression(value);
@@ -46,6 +64,7 @@ function GraphExplorer({ preset, params, frame }: GraphIntro) {
     }
   }
   function reset() {
+    onEdit(false);
     setDraft(preset.expression);
     setExpression(preset.expression);
     setError(false);
