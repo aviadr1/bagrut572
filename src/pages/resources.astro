@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { renderMath } from '../components/MathText';
 import { TOPICS } from '../data/curriculum';
+import { coursesOf } from '../data/courses';
 import { MOED, archiveAnswer } from '../data/exam-catalog/papers';
 import { RESOURCES } from '../data/resources';
 import { MOCKS, LINKED_MOCK_IDS } from '../data/mocks';
@@ -40,7 +41,7 @@ const KINDS: [Resource['kind'], string][] = [
   ['worksheet', 'תרגול ודפי עבודה'], ['summary', 'סיכומים'], ['course', 'הסברים וקורסים'], ['solution', 'פתרונות'],
   ['matkonet', 'מתכונות'], ['exam', 'בחינות'], ['formula-sheet', 'דפי נוסחאות'],
 ];
-const byTopic = RESOURCES.filter((r) => r.topic !== 'exam');
+const byTopic = RESOURCES.filter((r) => r.topic !== 'exam' && coursesOf(r.topic).some((c) => c.id === '572'));
 const groups = KINDS.map(([kind, title]) => ({ kind, title, items: byTopic.filter((r) => r.kind === kind) })).filter((g) => g.items.length);
 const topics = TOPICS.filter((t) => byTopic.some((r) => r.topic === t.id));
 const topicName = (id: string) => TOPICS.find((t) => t.id === id)?.title;

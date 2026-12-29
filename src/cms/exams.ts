@@ -52,7 +52,7 @@ const records = (name: string, label: string, fields: Field[], summary = '{{id}}
 
 const schemas: Record<string, z.ZodType> = {
   'exam-sittings': sittingSchema, 'exam-other-papers': otherPaperSchema, 'exam-solutions': solutionSchema,
-  'exam-mock-exams': mockExamSchema, 'exam-class-tests': classTestSchema, 'exam-linked-mocks': mockSchema,
+  'exam-mock-exams': mockExamSchema, 'exam-class-tests': classTestSchema, 'exam-g9-tests': classTestSchema, 'exam-linked-mocks': mockSchema,
   'exam-lesson-assets': assetSchema, 'exam-lesson-links': lessonLinks, 'exam-patterns': pattern,
   'exam-guidance': guidanceSchema, 'exam-facts': examFactsSchema, 'exam-fallback': fallbackSchema,
   'exam-class-settings': settingsSchema,
@@ -176,6 +176,7 @@ export function examCollections(titles: Record<string, string>): Collection[] {
     ]),
     records('mock-exams', 'מתכונות עם שעון', authored(false), '{{title}} ({{id}})'),
     records('class-tests', 'מבחני כיתה', authored(true), '{{title}} ({{id}})'),
+    records('g9-tests', 'דפי עבודה ומבחנים (כיתה ט׳)', authored(true), '{{title}} ({{id}})'),
     records('linked-mocks', 'מתכונות באתרים אחרים', [
       id(), title(), str('source', 'מקור'), str('site', 'אתר'), str('year', 'שנה', false), prose('note', 'הערה'),
       relation('resourceId', 'שאלון במאגר הקישורים', 'resources', false, false),

@@ -4,13 +4,16 @@ import Base from '../layouts/Base.astro';
 import NextExam from '../components/site/NextExam.astro';
 import HubLinks from '../components/site/HubLinks.astro';
 import ClassTests, { type LessonTest } from '../components/practice/ClassTests';
+import G9Tests from '../components/practice/G9Tests';
 import ExamSimulator from '../components/practice/ExamSimulator';
 import { EXAM_INFO, EXAM_DATES, EXCLUSIONS, EXCLUSION_TITLE, EXAM_SCHEDULE_PAGE } from '../data/exam-info';
 import { MOCK_EXAMS } from '../data/mock-exams';
 import { CLASS_TESTS, isReady, TEST_GROUPS } from '../data/class-tests/index';
+import { G9_TESTS } from '../data/g9-tests/index';
 import { VISIBLE_COURSES } from '../data/courses';
 import { topicOfLesson } from '../data/curriculum';
 import { EXERCISES } from '../data/exercises';
+import { RESOURCES } from '../data/resources';
 import { lessonIdOf } from '../lib/units';
 
 const all = await getCollection('lessons');
@@ -32,6 +35,8 @@ const g9Lessons = (g9Course?.year ?? []).map((b) => ({
     return page && topic?.ready && EXERCISES.some((e) => e.lesson === id && e.use === 'quiz') ? [{ href: `/lessons/${id}/#test`, title: page.data.title, topic: topic.id, topicTitle: topic.title }] : [];
   }),
 })).filter((b) => b.lessons.length);
+const g9TestLinks = Object.fromEntries(G9_TESTS.flatMap((t) => t.questions.flatMap((q) => q.parts.map((p) => p.review!))).map((id) => [id, link(id)]));
+const g9Resources = RESOURCES.filter((r) => r.topic.startsWith('g9-'));
 const tests = CLASS_TESTS.filter(isReady);
 const testLinks = Object.fromEntries(tests.flatMap((t) => t.questions.flatMap((q) => q.parts.map((p) => p.review!))).map((id) => [id, link(id)]));
 const lessonTests: Record<string, LessonTest[]> = Object.fromEntries(TEST_GROUPS.map((g) => [g.id, g.lessons.flatMap((id) => {
@@ -93,19 +98,10 @@ const rules = [['משך', 'duration'], ['מבנה', 'structure'], ['ניקוד',
   {g9Course && (
     <div data-for="g9-a">
       <div class="exam-about">
-        <h1>מבחנים</h1>
-        <p class="page-intro">מבחן קצר לכל שיעור בכיתה ט׳, הקבצה א׳, לפי סדר השנה. כל מבחן בודק את כל היחידות של השיעור עם בדיקה מיידית וקישור לחזרה.</p>
+        <h1>מבחנים ודפי עבודה</h1>
+        <p class="page-intro">דפי עבודה ומבחנים מלאים לכיתה ט׳, הקבצה א׳, עם שרטוט, דרך מלאה ופתרון לכל סעיף, הדפסה נוחה, מבחן קצר על כל שיעור ומאגרי תרגול נוספים.</p>
       </div>
-      <section aria-label="מבחני שיעור" class="ct">
-        {g9Lessons.map((g) => (
-          <section class="ct-group">
-            <h2>{g.name}</h2>
-            <ul class="ct-lessons">
-              {g.lessons.map((l) => <li data-topic={l.topic}><a href={l.href}>{l.title} <span class="muted">{l.topicTitle}</span></a></li>)}
-            </ul>
-          </section>
-        ))}
-      </section>
+      <G9Tests client:visible links={g9TestLinks} lessons={g9Lessons} resources={g9Resources} />
     </div>
   )}
 </Base>
