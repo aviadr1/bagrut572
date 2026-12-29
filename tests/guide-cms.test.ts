@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { guideCollections, guideErrors } from '../src/cms/guides';
 import { guideSchema } from '../src/data/interactive/schema';
 import { decodeGuide } from '../src/data/interactive/decode';
-import { GUIDED_IDS, hasGuided } from '../src/lib/interactive';
+import { activities, GUIDED_IDS, hasGuided } from '../src/lib/interactive';
 import { initial } from '../src/lib/interactive-logic';
 import exampleBehaviors from '../src/data/interactive/sequences/01-basics/03-two-terms';
 
@@ -28,6 +28,28 @@ function throughForm(field: Form, value: unknown): unknown {
 }
 
 describe('guided lesson authoring', () => {
+  it('selects previews by stable slot without changing what is taught or graded', () => {
+    const record = guideSchema.parse(read('complex/02-gauss-plane/01-points-and-vectors'));
+    const [a, b] = record.steps.filter(s => s.kind === 'manipulate');
+    const previews = () => activities(decodeGuide(guideSchema.parse(record)));
+    expect(previews().first.slot).toBe(1);
+    b.preview = 'featured';
+    b.previewText = 'גררו את הנקודה.';
+    expect(throughForm(guideCollections({})[0] as Form, record)).toEqual(record);
+    expect(previews().first.slot).toBe(4);
+    expect(previews().first.step.previewText).toBe(b.previewText);
+    expect(previews().first.step.text).toBe(b.text);
+    a.preview = 'featured';
+    expect(guideErrors('guides', record)).not.toEqual([]);
+    a.preview = 'guidedOnly';
+    expect(previews().items.map(p => p.slot)).toEqual([4]);
+    b.preview = 'guidedOnly';
+    expect(previews().first).toBeUndefined();
+    const guide = decodeGuide(record);
+    expect(guide.steps.map(s => s.kind)).toEqual(record.steps.map(s => s.kind));
+    for (const s of guide.steps) if (s.kind === 'manipulate') expect(s.goal(s.solution)).toBe(true);
+  });
+
   it('retains every authored field and variant in the CMS, including grade 9', () => {
     const form = guideCollections({})[0] as Form;
     expect(GUIDED_IDS.some(id => id.startsWith('g9-'))).toBe(true);

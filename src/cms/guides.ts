@@ -23,7 +23,8 @@ const labels: Record<string, string> = {
   fixed: 'ערך קבוע', computed: 'חישוב', dot: 'נקודה', seg: 'קטע', arrow: 'חץ', poly: 'מצולע', ring: 'מעגל', arc: 'קשת',
   formula: 'ביטוי לפי מחוונים', preset: 'תבנית אינטראקטיבית', functionGraph: 'גרף פונקציה', expression: 'ביטוי מתמטי', variable: 'משתנה חופשי',
   tangent: 'משיק', derivative: 'גרף הנגזרת', projection: 'אנך לציר', angles: 'יחידות זווית', probe: 'נקודת מעקב',
-  intro: 'הנחיה להצגת הגרף להתנסות חופשית לפני תחילת השיעור',
+  intro: 'הנחיה לגרף עם עריכת פונקציה בהתנסות חופשית',
+  preview: 'הצגה בהתנסות חופשית', previewText: 'הנחיה עצמאית להתנסות חופשית במקום נוסח הצעד',
   handle: 'שם נקודה לגרירה על הגרף', quantity: 'גודל להשוואה', format: 'תצוגת מחוון', exponentialFit: 'התאמת מודל מעריכי', samples: 'מדידות',
   intercept: 'סדר הצגת נקודת ההתחלה', until: 'קצה הגרף', readout: 'תצוגת התוצאה', complexPoint: 'נקודה במישור גאוס',
   symbol: 'סימון', difference: 'הפרש וקטורים', geometricBars: 'סדרה הנדסית בעמודות', count: 'מספר איברים',
@@ -60,6 +61,7 @@ function field(name: string, n: Node, required: boolean): Field {
       degrees: 'מעלות', radians: 'רדיאנים', degreesRounded: 'מעלות בעיגול למאיות',
       inFront: 'לפני המדידות', behindSamples: 'מאחורי המדידות', equation: 'משוואה', atSamples: 'ערכים בזמני המדידות',
       value: 'ערך הפונקציה', slope: 'שיפוע המשיק',
+      auto: 'בחירה אוטומטית', featured: 'ראשונה בתצוגה', guidedOnly: 'רק בתוך השיעור',
     };
     return { ...common, widget: 'select', options: n.enum.map(value => ({ value, label: choices[value] ?? value })) };
   }

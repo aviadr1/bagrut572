@@ -59,7 +59,7 @@ export type Step =
   /** One line is wrong. Every other line needs a `say` that explains why it is fine. */
   | (Graded & { kind: 'find'; lines: { text: Text; say: Text; wrong?: true }[] })
   | (Graded & { kind: 'match'; pairs: { left: Text | Figure; right: Text; hint: Text }[] })
-  | (Graded & { kind: 'manipulate'; widget: Widget; goal: (s: State) => boolean; /** One state that reaches the goal; checked by the tests and shown at the end of the ladder. */ solution: State; near: { when: (s: State) => boolean; say: Text }[]; help: Help & { sub: SmallQuestion } })
+  | (Graded & { kind: 'manipulate'; preview?: 'auto' | 'featured' | 'guidedOnly'; previewText?: Text; widget: Widget; goal: (s: State) => boolean; /** One state that reaches the goal; checked by the tests and shown at the end of the ladder. */ solution: State; near: { when: (s: State) => boolean; say: Text }[]; help: Help & { sub: SmallQuestion } })
   | (Base & { kind: 'recap'; /** What a good answer mentions; the student ticks them. */ points: Text[]; model: Text });
 
 export interface Guided { /** One line under the title: what the student will be able to do. */ goal: Text; minutes: number; steps: Step[]; /** 1-3 lines to remember, shown at the end. */ takeaways: Text[] }

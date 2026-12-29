@@ -9,6 +9,14 @@ const path = (id: string) => '../data/guides/' + id + '.json';
 export const GUIDED_IDS = Object.keys(records).map(p => p.slice('../data/guides/'.length, -'.json'.length)).sort();
 export const hasGuided = (id: string): boolean => path(id) in records;
 
+/** Stable guide slots double as link targets, even if other previews are hidden. */
+export function activities(guide: Guided) {
+  const items = guide.steps.flatMap((step, index) =>
+    step.kind === 'manipulate' && step.preview !== 'guidedOnly' ? [{ slot: index + 1, step }] : []);
+  const first = items.find(a => a.step.preview === 'featured') ?? items.find(a => a.step.widget.intro) ?? items[0];
+  return { items, first };
+}
+
 export async function loadGuided(id: string): Promise<Guided | null> {
   if (!hasGuided(id)) return null;
   // The publisher validates all data before generating static pages. No validation library on the student's device.

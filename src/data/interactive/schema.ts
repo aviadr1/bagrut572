@@ -129,6 +129,7 @@ const step = z.discriminatedUnion('kind', [
     right: prose, hint: prose,
   })).min(3) }),
   z.strictObject({ kind: z.literal('manipulate'), ...graded, help: help.extend({ sub }), widget, goal: condition,
+    preview: z.enum(['auto', 'featured', 'guidedOnly']).optional(), previewText: prose.optional(),
     near: z.array(z.strictObject({ when: condition.optional(), say: prose })).min(1) }),
   z.strictObject({ kind: z.literal('recap'), ...base, points: z.array(prose).min(2), model: prose }),
 ]);
@@ -141,7 +142,7 @@ export const guideSchema = z.strictObject({
   if (guide.steps.at(-1)?.kind !== 'recap') problem(guide.steps.length - 1, 'הצעד האחרון צריך להיות סיכום');
   if (guide.steps.filter(s => s.kind === 'explain').length > 2) problem(0, 'אפשר לכלול עד שני צעדי הסבר');
   if (new Set(guide.steps.map(s => s.kind)).size < 4) problem(0, 'צריך לכלול לפחות ארבעה סוגי צעדים');
-  let hasIntro = false;
+  let hasFeatured = false;
   guide.steps.forEach((s, i) => {
     if (s.slot !== i + 1) problem(i, 'מספר הצעד שמור להתקדמות של תלמידים');
     if (s.kind === 'blanks') {
@@ -150,6 +151,10 @@ export const guideSchema = z.strictObject({
     }
     if (s.kind === 'input' && s.wrong.some(w => w.kind !== s.answer.kind)) problem(i, 'סוג התשובה השגויה צריך להתאים לתשובה הנכונה');
     if (s.kind !== 'manipulate') return;
+    if (s.preview === 'featured') {
+      if (hasFeatured) problem(i, 'אפשר לבחור רק פעילות אחת להצגה ראשונה');
+      hasFeatured = true;
+    }
     const ids = new Set(s.widget.params.map(p => p.id));
     if (ids.size !== s.widget.params.length) problem(i, 'לכל מחוון צריך להיות מזהה שונה');
     for (const p of s.widget.params) {
@@ -164,9 +169,7 @@ export const guideSchema = z.strictObject({
     try {
       const { preset, params, marks, read } = s.widget;
       if (preset?.kind === 'functionGraph' && preset.intro) {
-        if (hasIntro) problem(i, 'אפשר להציג רק גרף אחד בפתיחה');
         if (!preset.probe) problem(i, 'גרף בפתיחה דורש נקודת מעקב');
-        hasIntro = true;
       }
       const live = preset && makePreset(preset, params);
       if (live?.handle && s.widget.drag?.some(d => d.name === live.handle!.name)) problem(i, 'שם נקודת המעקב כבר בשימוש');
