@@ -73,7 +73,7 @@ After (shortened):
 
 > מסדרה הנדסית נשארו רק שני איברים: $a_3=12$ ו־$a_6=96$. ניחוש ראשון טבעי הוא לחלק את הדרך לשלוש תוספות שוות של $28$: $12,40,68,96$. בדקו את היחסים: לא קבועים. זו סדרה של חיבור, ואנחנו צריכים סדרה של כפל.
 >
-> אז נשאל בשפת הכפל. מ־$12$ ל־$96$ גדלנו פי $8$, בשלושה כפלים **שווים**. איזה מספר, אם כופלים בו שלוש פעמים, נותן פי $8$? $2$.
+> אז נשאל בשפת הכפל. מ־$12$ ל־$96$ גדלנו פי $8$, בשלושה צעדי כפל **שווים**. איזה מספר, אם כופלים בו שלוש פעמים, נותן פי $8$? $2$.
 >
 > … $\frac{a_m}{a_k}=q^{m-k}$. במילים: היחס בין שני איברים הוא $q$ בחזקת מספר הצעדים ביניהם.
 
@@ -84,11 +84,30 @@ Why it is better:
 - The sentence after the formula is what stays in memory, and the formula can be rebuilt from it.
 - The two values $\pm$ are not a warning in step 3. Two drawings show two roads from $6$ to $54$, and "three flips leave a minus" explains why an odd number of steps gives one road.
 
+## Natural Hebrew and anti-patterns (user decision, 29.12.2026)
+
+Write like a clear Israeli maths teacher at the board, not like a dramatic essayist.
+
+- **No empty aphorisms.** Never open a unit or a "למה זה מעניין" box with hollow meta-commentary that says nothing (e.g., *"סיפור ארוך מסתיר מעט מאוד מספרים: כמות בהתחלה, מקדם וזמן"*). State concretely what problem the student will solve or why the technique matters.
+- **No staccato rhetorical Q&A or dramatic fragments.** Do not write clipped "mic-drop" lines like *"צריך שתיים. מה מחבר ביניהן? הכמות."*, *"זו עוד לא התשובה."*, or *"הכמות משותפת, המקדם לא:"*. State the idea plainly in connected, natural sentences.
+- **No translated-sounding Hebrew (תרגומית).** Avoid *"הביטוי נכשל"* (use *"נותן תוצאה שגויה"* / *"לא מתאים לנתונים"*), *"מפתה להציב"* (use *"קל להתבלבל ולהציב"*), *"מחייבים $f'(x)=0$"* (use *"משווים לאפס"*), *"כפלים"* for repeated multiplications (use *"צעדי כפל"* / *"פעמים שכופלים ב־$q$"*), or *"שתי הארבעות"*.
+- **Keep terminology consistent** within a unit (e.g. do not mix *"גדילה"* and *"גידול"*).
+- **Format multi-part problems cleanly.** Never cram sub-questions (`א.`, `ב.`, `ג.`, `ד.`) into one inline paragraph — put them in a vertical list, and keep the worked solution visually clear with no skipped algebra steps and no rounding contradictions (e.g. writing `≈ 3.11` and then *"ופעמיים זה 6.21"*).
+
+## Combined / Bagrut capstone units (`*-combined`, `*-bagrut`)
+
+- **Teach every pattern the unit tests.** Before finishing a unit, check its exercises and quiz: if practice includes additive jumps mid-process, two parallel processes where only one changes stage, or symbolic parameters, `#read` must actually model them. Do not bolt on an unrelated bonus technique (like an optimization problem) that is never practiced in the unit.
+- **Make summary tables actionable.** The right column should give the actual formula or move, not vague names of earlier units.
+- **No spoilers and clear rounding.** A figure at the top of an exercise must not spoil a later sub-part; a later exercise must not give away an earlier exercise's numeric answer; and numeric questions with tight tolerances must state the required rounding precision.
+
 ## Checklist
 
 Read the page as a tired student, on a phone, without the solution in your head.
 
 - [ ] Can the first two sentences be answered or guessed without knowing the technique?
+- [ ] No empty "למה זה מעניין" aphorisms, no staccato rhetorical Q&A fragments, and no translated-sounding Hebrew (`נכשל`, `מפתה`, `מחייבים`, `כפלים`)?
+- [ ] Does `#read` cover every pattern tested in the unit's exercises and quiz, with no unrelated orphan examples?
+- [ ] Are multi-part examples listed vertically (not crammed inline), with every algebra step shown and no rounding contradictions?
 - [ ] Is there one sentence that says **why** the rule is true, without algebra?
 - [ ] Is each formula followed or preceded by the same thing in Hebrew? Is every letter introduced?
 - [ ] Do two independent ways meet somewhere on the page?
