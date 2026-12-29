@@ -67,11 +67,17 @@ For example, this widget lets the student slide or drag a point along a cubic. T
 - Compare a formula of slider values directly with `{"kind":"formula","expression":"a*q^4","op":"eq","value":101.25,"tol":5}`. A Cartesian drag coordinate can also follow a formula such as `{"kind":"formula","expression":"2*t+2"}`. The other coordinate should control a parameter, or provide a custom inverse drag callback.
 - Set a slider's `format` to `degrees` or `degreesRounded` (two decimal places). Use a unit-specific `show` callback for other custom formats.
 
-### Show a graph before starting the guide
+### Free exploration before starting the guide
 
-Set `intro` on one `functionGraph` preset with a `probe`. Write a short invitation in Hebrew, such as `"גררו את הנקודה על הגרף. איפה שיפוע המשיק שווה ל־$9$?"`. See the [tangent lesson](../src/data/guides/g10-derivative/03-tangent/02-given-slope.json).
+Each `manipulate` step automatically offers an ungraded copy of its widget in the opening card. The student can reset it, switch activities or copy a direct link. For example, `#learn-4` opens the midpoint activity in the [Gauss plane lesson](../src/data/guides/complex/02-gauss-plane/01-points-and-vectors.json). The number is the stable step slot. Do not renumber steps to change the opening activity.
 
-Opening the unit at `#learn` shows an editable, ungraded copy of that graph beside the start or resume controls. It uses the preset's axes, sliders and live lines. Lesson-specific background marks and callbacks stay in the guided step. Starting the guide discards the temporary changes and uses the original formula and saved position.
+Optional fields on the step control the preview.
+
+- Set `preview` to `featured` on one step to open it first at `#learn`. With `auto` or no selection, an editable graph comes first if available, otherwise the first eligible widget opens.
+- Set `preview` to `guidedOnly` if the diagram would give away an earlier prediction. It stays in the guided sequence and cannot be opened from a preview link. If all previews are hidden, only the regular start or resume card appears.
+- Use `previewText` for a self-contained Hebrew invitation when the step text assumes earlier work. The original question stays in the guide.
+
+For an editable function, set `intro` on a `functionGraph` preset with a `probe`. Its invitation replaces the step text unless `previewText` is set. See the [tangent lesson](../src/data/guides/g10-derivative/03-tangent/02-given-slope.json). This editor uses the preset's axes, sliders and live lines. Lesson-specific background marks and callbacks stay in the guided step. Starting the guide discards temporary edits and uses the original formula and saved position.
 
 ### Other presets
 

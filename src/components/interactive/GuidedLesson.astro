@@ -1,14 +1,16 @@
 ---
 /** The guided lesson of a unit ("לנסות יחד"). Renders nothing when the unit has none. `next` = where to go when it is finished. */
 import Guided from './Guided';
-import GuidedWithGraph from './GuidedWithGraph';
-import { loadGuided } from '../../lib/interactive';
+import GuidedWithActivities from './GuidedWithActivities';
+import Activity from './Activity';
+import { activities, loadGuided } from '../../lib/interactive';
 interface Props { unit: string; next?: { href: string; label: string } }
 const { unit, next } = Astro.props;
 const g = await loadGuided(unit);
-const intro = g?.steps.map(s => s.kind === 'manipulate' && s.widget.intro).find(Boolean);
+const previews = g && activities(g);
 const props = g && { unit, goal: g.goal, minutes: g.minutes, count: g.steps.length, next };
 ---
-{props && (intro
-  ? <GuidedWithGraph client:visible {...props} intro={intro} />
+{previews?.items.map(({ slot }) => <span hidden id={`learn-${slot}`} />)}
+{props && (previews?.first
+  ? <GuidedWithActivities client:visible {...props}><Activity step={previews.first.step} /></GuidedWithActivities>
   : <Guided client:visible {...props} />)}

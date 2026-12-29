@@ -1,15 +1,22 @@
 import { useMemo, useState } from 'react';
 import { makePreset } from '../../data/interactive/presets';
-import type { GraphIntro, Widget } from '../../data/interactive/types';
+import type { GraphIntro, Widget, Step } from '../../data/interactive/types';
 import { initial } from '../../lib/interactive-logic';
 import MathText from '../MathText';
-import Guided, { type GuidedProps } from './Guided';
 import { WidgetView } from './Picture';
 import './graph-intro.css';
 
-/** This island runs only on units with a graph invitation. Starting the guide unmounts it. */
-export default function GuidedWithGraph({ intro, ...props }: GuidedProps & { intro: GraphIntro }) {
-  return <Guided {...props}><GraphExplorer {...intro} /></Guided>;
+/** Only local widget state. No grading, hints, targets or progress writes. */
+export default function Activity({ step }: { step: Extract<Step, { kind: 'manipulate' }> }) {
+  const w = step.widget;
+  const [state, setState] = useState(() => initial(w.params));
+  return <>
+    <p><MathText text={step.previewText ?? w.intro?.preset.intro ?? step.text} /></p>
+    {w.intro ? <GraphExplorer {...w.intro} /> : <>
+      <WidgetView w={w} s={state} set={setState} locked={false} />
+      <button type="button" className="btn btn-quiet" onClick={() => setState(initial(w.params))}>איפוס</button>
+    </>}
+  </>;
 }
 
 function GraphExplorer({ preset, params, frame }: GraphIntro) {
@@ -48,8 +55,7 @@ function GraphExplorer({ preset, params, frame }: GraphIntro) {
   }
 
   return (
-    <section className="gl-explore" aria-label="התנסות חופשית">
-      <p><MathText text={preset.intro!} /></p>
+    <div className="gl-editable">
       <div className="gl-graph-tools">
         <label className="gl-expression" dir="ltr">
           f({preset.variable ?? 'x'}) =
@@ -62,6 +68,6 @@ function GraphExplorer({ preset, params, frame }: GraphIntro) {
       </div>
       {error && <p className="gl-status" role="status">בדקו את הביטוי. הגרף מציג את הפונקציה התקינה האחרונה.</p>}
       <WidgetView w={widget} s={state} set={setState} locked={false} />
-    </section>
+    </div>
   );
 }

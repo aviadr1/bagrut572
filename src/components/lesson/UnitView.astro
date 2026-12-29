@@ -137,6 +137,10 @@ const nextLabel = after && (after.sameLesson ? `ליחידה הבאה: ${after.t
 
   // ---- steps: the address (#practice) decides which one is shown
   const fromHash = () => {
+    if (/^#learn-\d+$/.test(location.hash)) {
+      const panel = panels.find(p => p.id === 'learn');
+      if (panel) return { panel, el: panel };
+    }
     const el = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
     return { panel: el?.closest<HTMLElement>('.panel') ?? panels[0], el };
   };

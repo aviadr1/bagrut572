@@ -108,6 +108,21 @@ def edit(page, base, slug, path, field):
 
 
 def student(page, base):
+    page.goto(f'{base}/lessons/complex/02-gauss-plane/01-points-and-vectors/#learn-4')
+    activity = page.locator('#learn.is-active .gl-explore[data-activity="4"]')
+    slider = activity.locator('input[type=range]').first
+    slider.press('ArrowRight')
+    assert slider.input_value() == '3'
+    activity.get_by_role('button', name='איפוס').click()
+    assert slider.input_value() == '2'
+    page.evaluate("Object.defineProperty(navigator, 'clipboard', {value: {writeText: async url => window.copied = url}})")
+    activity.get_by_role('button', name='העתקת קישור לפעילות').click()
+    assert page.evaluate('window.copied') == page.url
+    activity.locator('a[href="#learn-1"]').click()
+    page.locator('.gl-explore[data-activity="1"]').wait_for()
+    page.go_back()
+    activity.wait_for()
+    assert not page.evaluate("localStorage.getItem('bagrut572:guided:v1')")
     page.goto(f'{base}/lessons/{GRAPH}/#learn')
     graph = page.locator('.gl-intro[data-ready] .gl-explore')
     point = graph.get_by_role('slider', name='P', exact=True)
