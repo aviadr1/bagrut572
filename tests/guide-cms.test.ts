@@ -59,6 +59,10 @@ describe('guided lesson authoring', () => {
     expect(first.step.goal({ t: 3, q: 2 })).toBe(true);
     expect(first.step.goal({ t: 4, q: 2 })).toBe(false);
     expect(first.step.widget.read?.({ t: 3, q: 2 })).toContain('$a_1+a_2 = 9$');
+    const readings = first.step.widget.read!({ t: 3, q: 2 });
+    expect(readings[0]).toBe('$a_1 = 3$');
+    const stats = decodeGuide(guideSchema.parse(read('g10-statistics/01-data/05-combined'))).lab!;
+    expect(stats.widget.read!({ t: 6 }).at(-1)).toBe('שכיחות מצטברת עד $80$ · $9$');
     source.lab!.residual = 'missing+1';
     expect(guideSchema.safeParse(source).success).toBe(false);
     source.lab!.residual = '0';

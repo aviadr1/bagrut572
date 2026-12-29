@@ -61,15 +61,15 @@
     ],
     "readings": [
       {
-        "label": "1. $a_1$",
+        "label": "$a_1$",
         "expression": "t"
       },
       {
-        "label": "2. $a_2$",
+        "label": "$a_2$",
         "expression": "t*q"
       },
       {
-        "label": "3. $a_3$",
+        "label": "$a_3$",
         "expression": "t*q^2"
       },
       {

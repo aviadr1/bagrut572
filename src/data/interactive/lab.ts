@@ -49,10 +49,12 @@ export function makeLab(spec: Lab): Preview {
       read: s => readings.map(({ label, get }) => {
         const value = get(s), rounded = Number(value.toFixed(3));
         if (!Number.isFinite(value)) return label + ' לא מוגדר';
-        // Keep a trailing formula and its result in a single LTR math span on Hebrew pages.
-        const op = Math.abs(value - rounded) < 1e-9 ? '= ' : '\\approx ';
-        const prefix = /\$[^$]+\$$/.test(label) ? label.slice(0, -1) : label + ' $';
-        return prefix + ' ' + op + rounded + '$';
+        // A prose label may already end in math, e.g. "height at x=3".
+        // Only a formula on its own is the left side of an equation.
+        const exact = Math.abs(value - rounded) < 1e-9;
+        if (/^\$[^$]+\$$/.test(label))
+          return label.slice(0, -1) + (exact ? ' = ' : ' \\approx ') + rounded + '$';
+        return label + ' · $' + (exact ? '' : '\\approx ') + rounded + '$';
       }),
     },
   };

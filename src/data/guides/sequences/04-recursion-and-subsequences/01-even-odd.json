@@ -59,19 +59,19 @@
     ],
     "readings": [
       {
-        "label": "1. $a_1$",
+        "label": "$a_1$",
         "expression": "1"
       },
       {
-        "label": "2. $a_2$",
+        "label": "$a_2$",
         "expression": "1*t"
       },
       {
-        "label": "3. $a_3$",
+        "label": "$a_3$",
         "expression": "1*t^2"
       },
       {
-        "label": "4. $a_4$",
+        "label": "$a_4$",
         "expression": "1*t^3"
       },
       {

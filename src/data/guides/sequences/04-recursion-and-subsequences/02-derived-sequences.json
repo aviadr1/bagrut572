@@ -52,15 +52,15 @@
     ],
     "readings": [
       {
-        "label": "1. $a_1^2$",
+        "label": "$a_1^2$",
         "expression": "1"
       },
       {
-        "label": "2. $a_2^2$",
+        "label": "$a_2^2$",
         "expression": "t^2"
       },
       {
-        "label": "3. $a_3^2$",
+        "label": "$a_3^2$",
         "expression": "t^4"
       }
     ],
