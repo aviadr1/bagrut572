@@ -77,7 +77,7 @@ Connect exercises with `unit: '<lesson id>/<nn-slug>'` (below), and videos throu
 ### A lesson
 
 1. Add its id, `<topic>/<nn-slug>`, to `lessons` in `src/data/topics/<topic>/topic.json`. The position in the list is the order on the site.
-2. In the same commit create `src/content/lessons/<topic>/<nn-slug>.mdx`, the short overview. A test fails if there is a file without an id in `topic.json`. Fill in `story`, the real problem the lesson opens with, as one question of at most 200 characters.
+2. In the same commit create `src/content/lessons/<topic>/<nn-slug>.mdx`, the short overview. A test fails if there is a file without an id in `topic.json`. Fill in `story`, the real problem the lesson opens with, as a question of at most 300 characters.
 3. Create the units in the folder `src/content/lessons/<topic>/<nn-slug>/`.
 4. Write its big idea, `src/content/ideas/<topic>/<nn-slug>.mdx`, and a motivation for each unit in `src/data/aids/motivation/<topic>.yaml`. The story, the idea and the motivations are required: tests fail without them, and the site is not deployed.
 

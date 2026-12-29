@@ -27,6 +27,18 @@ Take the scene from wherever the mathematics was needed most: any era or people,
 
 The lesson's `story` field holds this problem as one question. It is what students see on every unit page, on the ideas page and at home, so it names the people and the difficulty, not the technique: "הצבא הרומי צריך לבנות גשר, ובגדה השנייה מחכה האויב. איך מודדים את רוחב הנהר בלי לחצות אותו?"
 
+**Learn each opening from a great reference (user decision, 29.12.2026).** Before writing, find the best explanation of this idea that you can open, and learn how it presents it: what it shows first, where the surprise is, which wrong answer it takes seriously. Use the move in your own words and for our scene, and link the source of every fact. Moves that worked:
+
+| Opening | Reference | What we learned from it |
+|---|---|---|
+| `g9-probability/01` | [NRICH](https://nrich.maths.org/12153), [Cut the Knot](https://www.cut-the-knot.org/Probability/dAlembert.shtml) | Three answers argue, one of them a famous mathematician's mistake. The reader picks before reading on |
+| `g9-graphs/02` | [Galileo, University of Virginia](https://galileoandeinstein.phys.virginia.edu/tns244.htm) | Show each motion alone beside the combined one, at equal time steps |
+| `g9-geometry/02` | [A frame calibration](https://permies.com/t/34007/permaculture/Frame-Calibration) | Ask how we know that the tool is honest. Swapping the legs shows the symmetry |
+| `g9-algebra/02` | [BetterExplained](https://betterexplained.com/articles/understanding-algebra-why-do-we-factor-equations/) | A product is a tent of sticks: remove one and all of it falls |
+| `g9-geometry/03` | [Roberval balance](https://en.wikipedia.org/wiki/Roberval_balance) | A true puzzle that the shape alone answers |
+| `g9-geometry/01` | [Science Museum Group](https://www.sciencemuseumgroup.org.uk/learning/resources/periscope/) | Follow the light mirror by mirror, then twist one and look again |
+| `g9-algebra/01` | [MacTutor](https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_mathematics/) | Put the ancient table in the reader's hands first, then ask what it cannot do |
+
 1. **Set the scene.** Where are we, who needs what, and why. Never open with "ה..." about a thing the reader has not met. "רוצים לדעת מה רוחב האגם" fails: which lake? "נניח שאתם מודדי קרקע בצבא הרומי. הצבא הגיע לנהר וצריך לבנות עליו גשר" works.
 2. **A drawing of the scene comes at once**, right after the opening sentences and before any solution. No letters or numbers in it that were not introduced.
 3. **First the obvious way**, and it must really fail: an enemy on the other bank, a distance no tape can reach. The first version of the model measured a quiet lake from a boat, and the user said that the boat was the better idea. If the simple way is good enough, the problem does not need the maths: choose another problem.
@@ -51,7 +63,7 @@ Letters for points come when they are needed, in the solution. When a topic has 
 
 The opposite fault is a dry, correct text without a real thing, a picture or a smile. That is not the goal either.
 
-Headings say what the section is about, and may be warm, but not a teaser that is understood only afterwards. A lesson overview takes up to about 200 words, with a small drawing or table when it helps.
+Headings say what the section is about, and may be warm, but not a teaser that is understood only afterwards. A lesson overview is as long as clarity and interest need: **clear and interesting beats short** (user decision, 29.12.2026). Cut what adds neither.
 
 **Test:** read it aloud to a teenager who does not know the topic. Can they say what it was about, why it is true, and where they would meet it? Did they want to hear the next sentence?
 

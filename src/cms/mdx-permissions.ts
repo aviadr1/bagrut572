@@ -693,7 +693,7 @@ export const permissions: Record<string, readonly string[]> = {
     "6288fd5373f554284638a9f4b2ae2e6772e6a03e49598d688372c31d378b2dc8", // lessons/g10-derivative/01-rate-of-change/03-definition
     "66ff1e94c827dec4db79a52c6a3ab60438ec5db704703adf1aaf1a211cb09e7c", // lessons/vectors/04-relations-and-angles/04-angle-between-lines
     "8b7cbee209f6f8466afdf78c910bfc9b94b917c7d5bc3bb8e2d7ca400563bfaa", // lessons/growth/01-models/03-time
-    "925f201423aaa0b1984fece8dfc945c70522e17461b68c3a229f076509b18803", // ideas/g9-graphs/01-graph-properties, ideas/g9-graphs/02-parabola
+    "925f201423aaa0b1984fece8dfc945c70522e17461b68c3a229f076509b18803", // ideas/g9-graphs/01-graph-properties, ideas/g9-graphs/02-parabola, lessons/g9-graphs/02-parabola
     "c016d84273a1078f31c633e3a209803fa03a950d6026b04ba57f8c4e8322fcd8", // lessons/growth/01-models/02-percent-to-factor
     "c2d6b9a08337acc85f23a4122853672c1677abcf04084c7b4d02ea530cc8e365", // lessons/sequences/01-basics/05-middle-term
     "c34715d8c9539f5002a3b9db0d4676b7cc898345e9ceb78c54626e14875faba5", // lessons/growth/01-models/02-percent-to-factor
@@ -719,6 +719,7 @@ export const permissions: Record<string, readonly string[]> = {
     "d5321d7abcae3b3faa20bd0d7d82f652ce7a2249b4cbc4f2b5c7db29eebce457", // lessons/vectors/04-relations-and-angles/04-angle-between-lines
     "daf7f51678aa0b312b834a563302031c7b84e5c241b5d335a10fa759b6b1330d", // lessons/g10-probability/01-events/04-frequency-and-area
     "dce9f85d64ed1294527223ed74d1dab0f656c6c8d808babb2902abd2384822e5", // lessons/sequences/01-basics/05-middle-term
+    "ef37e42c59d5335fde7e5526d4df8acdbced7b06940ebeb5e470105d99dd8d2a", // lessons/g9-graphs/02-parabola
     "f62bdc2b59ed9d9f0e6eb3930333786d442d85f430fb9573ad446ab2518291be", // lessons/growth/01-models/02-percent-to-factor
     "f871cc95525a72b0b025191d91f52e5b5bb9c5ab6a0b37e546c7666a6337adfc", // lessons/space/02-areas-and-volumes/03-trig-in-the-base
   ],
@@ -1019,7 +1020,6 @@ export const permissions: Record<string, readonly string[]> = {
     "a7e57b02d6343ebdd6c8e31d9193045778688a2d391bfa1a46527f08a6ea58ae", // lessons/exp-log/01-exponential/04-combined
     "ac2b79838be0a1bec817624f478b9e1b11a81aaff14e0397341e1d0850d666cd", // lessons/g10-functions/05-absolute-value
     "ae06a74ab2b85cb3ea573b58fb272d848474030758a1483f423a00a74d147a53", // lessons/exp-log/06-optimization/01-objective, lessons/exp-log/06-optimization/03-combined
-    "ae47b4555b138438498b39751e1843c4eb6d92f2b3d3b72958932c81f5c643a5", // lessons/g9-graphs/02-parabola
     "b6fe51781674da28f130c3294726b6d2b05df0ac20018089dc3318c1758cd981", // lessons/g10-derivative/02-rules/03-chain
     "b94b71d923bd955f88dcd700dc33b9d9999f34114a2abf3ebe985d1525beba59", // lessons/g10-roots/03-derivative/01-derivative-of-root
     "b9c06d429eb3972d1bd54c7b9210fd62515c8c3b8cf3ab1da26f55328809a8bf", // lessons/exp-log/05-derivative-graphs/03-combined

@@ -67,7 +67,7 @@ const lessonFields: Field[] = [
   ] },
   { name: 'title', label: 'כותרת', widget: 'string', hint: 'ביחידה: שם הטכניקה, למשל "מציאת המנה משני איברים"' },
   { name: 'summary', label: 'תקציר', widget: 'text' },
-  { name: 'story', label: 'הסיפור מהעולם האמיתי', widget: 'text', maxlength: 200, condition: { field: 'documentType', value: 'overview' },
+  { name: 'story', label: 'הסיפור מהעולם האמיתי', widget: 'text', maxlength: 300, condition: { field: 'documentType', value: 'overview' },
     hint: 'חובה בפתיחת שיעור. שאלה אחת מהבעיה שפותחת אותו: מי צריך מה, ומה מקשה עליו. היא מופיעה בכל יחידה של השיעור, בעמוד הרעיונות הגדולים ובדף הבית.' },
   { name: 'minutes', label: 'משך בדקות', widget: 'number', value_type: 'int', min: 1, default: 8, hint: 'ביחידה: עד 8 דקות' },
   { name: 'level', label: 'רמה', widget: 'number', value_type: 'int', min: 1, max: 4, condition: unitOnly, hint: '1 קל, 2 רגיל, 3 מאתגר, 4 בגרות. בשיעור הראשי משאירים ריק.' },
