@@ -8,7 +8,7 @@
       "slot": 1,
       "kind": "manipulate",
       "title": "שני קווים שמתלכדים",
-      "text": "$AM$ תיכון ו־$AH$ גובה. הזיזו את $A$ עד ששני הקווים הופכים לקו אחד.",
+      "text": "$AM$ תיכון ו $AH$ גובה. הזיזו את $A$ עד ששני הקווים הופכים לקו אחד.",
       "widget": {
         "label": "משולש ABC עם תיכון AM וגובה AH. הקודקוד A זז ימינה ושמאלה",
         "x": [
@@ -68,14 +68,14 @@
           "say": "הקווים כמעט נוגעים. השוו את שני האורכים שמתחת לציור."
         },
         {
-          "say": "הגובה נוחת רחוק מ־$M$. לאיזה צד צריך להזיז את $A$?"
+          "say": "הגובה נוחת רחוק מ $M$. לאיזה צד צריך להזיז את $A$?"
         }
       ],
       "help": {
         "nudge": "$H$ צריכה להגיע אל $M$.",
-        "explain": "כש־$A$ בדיוק מעל $M$, הגובה והתיכון מתלכדים, ואז $AB=AC$.",
+        "explain": "כש $A$ בדיוק מעל $M$, הגובה והתיכון מתלכדים, ואז $AB=AC$.",
         "sub": {
-          "ask": "איפה נמצאת $H$ ביחס ל־$A$?",
+          "ask": "איפה נמצאת $H$ ביחס ל $A$?",
           "options": [
             {
               "text": "בדיוק מתחתיה",
@@ -89,13 +89,13 @@
           ]
         }
       },
-      "done": "זה קרה בדיוק כש־$AB=AC$. בכל מיקום אחר התיכון והגובה הם שני קווים שונים."
+      "done": "זה קרה בדיוק כש $AB=AC$. בכל מיקום אחר התיכון והגובה הם שני קווים שונים."
     },
     {
       "slot": 2,
       "kind": "blanks",
       "title": "מנסחים את מה שראיתם",
-      "text": "ב־$\\triangle ABC$ נתון $AB=AC$, ו־$AM$ תיכון לבסיס $BC$.",
+      "text": "ב $\\triangle ABC$ נתון $AB=AC$, ו $AM$ תיכון לבסיס $BC$.",
       "lines": [
         "$\\sphericalangle AMB=[[1]]^\\circ$, כי התיכון לבסיס הוא גם גובה",
         "$\\sphericalangle BAM=[[2]]$, כי הוא גם חוצה זווית"
@@ -119,7 +119,7 @@
             },
             {
               "tex": "\\sphericalangle ACM",
-              "say": "$\\sphericalangle ACM$ היא זווית הבסיס $C$. היא שווה ל־$\\sphericalangle B$."
+              "say": "$\\sphericalangle ACM$ היא זווית הבסיס $C$. היא שווה ל $\\sphericalangle B$."
             }
           ]
         }
@@ -312,7 +312,7 @@
         {
           "kind": "number",
           "value": 44,
-          "say": "$\\sphericalangle B$ שווה ל־$\\sphericalangle C$, לא ל־$\\sphericalangle A$."
+          "say": "$\\sphericalangle B$ שווה ל $\\sphericalangle C$, לא ל $\\sphericalangle A$."
         },
         {
           "kind": "number",
@@ -338,7 +338,7 @@
             },
             {
               "text": "$44^\\circ$",
-              "say": "זו $\\sphericalangle A$. השלימו אותה ל־$180^\\circ$."
+              "say": "זו $\\sphericalangle A$. השלימו אותה ל $180^\\circ$."
             }
           ]
         }
@@ -349,9 +349,9 @@
       "slot": 4,
       "kind": "choice",
       "title": "בכיוון ההפוך",
-      "text": "ב־$\\triangle ABC$ נתון $\\sphericalangle A=70^\\circ$ ו־$\\sphericalangle B=40^\\circ$. אילו צלעות שוות?",
+      "text": "ב $\\triangle ABC$ נתון $\\sphericalangle A=70^\\circ$ ו $\\sphericalangle B=40^\\circ$. אילו צלעות שוות?",
       "figure": {
-        "label": "משולש ABC עם זוויות 70 ו־40 מעלות",
+        "label": "משולש ABC עם זוויות 70 ו 40 מעלות",
         "x": [
           -0.7241,
           7.7241
@@ -498,16 +498,16 @@
         },
         {
           "text": "$AC=BC$",
-          "say": "הן נפגשות ב־$C$. אילו היו שוות, הזוויות $A$ ו־$B$ היו שוות."
+          "say": "הן נפגשות ב $C$. אילו היו שוות, הזוויות $A$ ו $B$ היו שוות."
         },
         {
           "text": "$AB=AC$",
-          "say": "אז $\\sphericalangle B$ ו־$\\sphericalangle C$ היו שוות, והן $40^\\circ$ ו־$70^\\circ$."
+          "say": "אז $\\sphericalangle B$ ו $\\sphericalangle C$ היו שוות, והן $40^\\circ$ ו $70^\\circ$."
         }
       ],
       "help": {
         "nudge": "חשבו את $\\sphericalangle C$, ומצאו את הצלעות **שמול** הזוויות השוות.",
-        "explain": "$\\sphericalangle C=70^\\circ$. מול $\\sphericalangle A$ ו־$\\sphericalangle C$ נמצאות $BC$ ו־$AB$."
+        "explain": "$\\sphericalangle C=70^\\circ$. מול $\\sphericalangle A$ ו $\\sphericalangle C$ נמצאות $BC$ ו $AB$."
       },
       "done": "$B$ הוא הראש, והבסיס הוא $AC$. הבסיס לא חייב להיות למטה."
     },
@@ -515,7 +515,7 @@
       "slot": 5,
       "kind": "find",
       "title": "איזו שורה בלי נימוק?",
-      "text": "ב־$\\triangle ABC$ נתון ש־$AM$ תיכון ל־$BC$. תלמיד רצה לחשב את $AM$. באיזו שורה אין נימוק?",
+      "text": "ב $\\triangle ABC$ נתון ש $AM$ תיכון ל $BC$. תלמיד רצה לחשב את $AM$. באיזו שורה אין נימוק?",
       "figure": {
         "label": "משולש ABC ותיכון AM",
         "x": [
@@ -697,7 +697,7 @@
       "slot": 6,
       "kind": "input",
       "title": "גובה לבסיס",
-      "text": "$AB=AC=20$ ו־$BC=24$. חשבו את הגובה מ־$A$.",
+      "text": "$AB=AC=20$ ו $BC=24$. חשבו את הגובה מ $A$.",
       "before": "h=",
       "answer": {
         "kind": "number",
@@ -723,12 +723,12 @@
           "ask": "מה הניצבים במשולש שנוצר?",
           "options": [
             {
-              "text": "$h$ ו־$12$",
+              "text": "$h$ ו $12$",
               "say": "כן, והיתר $20$.",
               "ok": true
             },
             {
-              "text": "$h$ ו־$24$",
+              "text": "$h$ ו $24$",
               "say": "$24$ הוא הבסיס כולו, והגובה מגיע לאמצע שלו. וניצב לא יכול להיות ארוך מהיתר $20$."
             }
           ]

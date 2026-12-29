@@ -17,12 +17,12 @@ export default function SecondMeeting() {
     <Sim name="SecondMeeting" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-3.4, 2.6]} y={[-32, 12]} aspect={0.85} yName="" label={`הגרף של x בשלישית והמשיק ב־${fmt(a)}, שפוגש אותו שוב ב־${fmt(b)}`}>
+        <Plot x={[-3.4, 2.6]} y={[-32, 12]} aspect={0.85} yName="" label={`הגרף של x בשלישית והמשיק ב ${fmt(a)}, שפוגש אותו שוב ב ${fmt(b)}`}>
           <Seg a={p(lo, t(lo))} b={p(hi, t(hi))} stroke={C.b} width={2.25} /><Fn f={cube} stroke={C.a} />
           <Dot at={p(a, cube(a))} r={6.5} fill={C.c} /><Dot at={p(b, cube(b))} r={6.5} fill={C.d} />
         </Plot></>}>
       <Controls><Slider label="נקודת ההשקה $a$" value={a} min={0.5} max={1.5} step={0.25} show={fmt(a)} onChange={(v) => { const s = snap(v, 0.25); setA(s); see(s); }} /></Controls>
-      <Live items={[{ text: `השקה ב־$${fmt(a)}$`, tone: C.c }, { text: `פגישה נוספת ב־$${fmt(b)}$`, tone: C.d, strong: true }]} />
+      <Live items={[{ text: `השקה ב $${fmt(a)}$`, tone: C.c }, { text: `פגישה נוספת ב $${fmt(b)}$`, tone: C.d, strong: true }]} />
       <Reply {...againReply(guess, AGAIN.every((s) => seen.includes(s)))} />
       <Found caption={wording.caption} head={wording.headers} rows={AGAIN.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === a, cells: [`$${s}$`, `$${fmt(again(s))}$`] }))} />
     </Sim>

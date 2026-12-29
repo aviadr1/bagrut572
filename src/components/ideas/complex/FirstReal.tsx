@@ -19,7 +19,7 @@ export default function FirstReal() {
     <Sim name="FirstReal" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-2.95, 2.95]} aspect={0.9} xName="Re" yName="Im" label={`החזקה ה־${n} של z, בזווית ${deg} מעלות`}>
+        <Plot x={[-2.95, 2.95]} aspect={0.9} xName="Re" yName="Im" label={`החזקה ה ${n} של z, בזווית ${deg} מעלות`}>
           <Ring at={p(0, 0)} r={1} dash="4 5" /><Poly pts={pts} stroke={C.muted} width={1.5} dash="4 4" />
           <Arc at={p(0, 0)} rpx={26} a={0} b={Math.min(deg, 360)} stroke={C.c} width={3} />
           {pts.map((q, k) => <Dot key={k} at={q} r={4.5} fill={C.a} />)}

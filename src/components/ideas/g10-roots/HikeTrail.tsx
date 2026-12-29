@@ -19,7 +19,7 @@ export default function HikeTrail() {
     <Sim name="HikeTrail" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
-        <Plot x={[-1, 10]} y={[-0.7, 4.9]} aspect={0.65} label={`שביל שיורד מגובה 4 אל 0 ועולה עד 1. ב־x=${x} הגובה ${fmt(height(x))}`}>
+        <Plot x={[-1, 10]} y={[-0.7, 4.9]} aspect={0.65} label={`שביל שיורד מגובה 4 אל 0 ועולה עד 1. ב x=${x} הגובה ${fmt(height(x))}`}>
           <Fn f={height} from={0} to={9} stroke={C.a} width={3.5} />
           {MARKS.filter((v) => seen.includes(v)).map((v) => <Dot key={v} at={p(v, height(v))} r={5} fill={C.d} />)}
           <Dot at={p(x, height(x))} r={7} fill={C.b} />

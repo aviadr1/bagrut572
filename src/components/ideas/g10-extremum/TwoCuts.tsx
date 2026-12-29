@@ -17,7 +17,7 @@ export default function TwoCuts() {
     <Sim name="TwoCuts" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-1.2, 11]} y={[-9, 30]} aspect={0.95} axes={false} grid={false} label={a === null ? `אין חיתוך עם מכפלה ${k}` : `חיתוכים ב־${fmt(a)} וב־${fmt(LEN - a)}, מכפלה ${k}`}>
+        <Plot x={[-1.2, 11]} y={[-9, 30]} aspect={0.95} axes={false} grid={false} label={a === null ? `אין חיתוך עם מכפלה ${k}` : `חיתוכים ב ${fmt(a)} וב ${fmt(LEN - a)}, מכפלה ${k}`}>
           <Seg a={p(0, 0)} b={p(LEN, 0)} stroke={C.axis} width={1.5} />
           {seen.filter((v) => v !== k && v <= 25).flatMap((v) => [cut(v)!, LEN - cut(v)!].map((x, i) => <Dot key={`${v}${i}`} at={p(x, v)} r={3.5} fill={C.muted} />))}
           <Seg a={p(0, k)} b={p(LEN, k)} stroke={C.a} width={1.75} dash="5 5" />
@@ -27,9 +27,9 @@ export default function TwoCuts() {
             <Dot at={p(a, k)} r={7} fill={C.a} /><Dot at={p(LEN - a, k)} r={7} fill={C.a} /><Stick y={-3.2} at={a} /><Stick y={-6.4} at={LEN - a} /></>}
         </Plot></>}>
       <Controls><Slider label="המכפלה שדורשים" value={k} min={9} max={27} onChange={(v) => { setK(v); see(v); }} /></Controls>
-      <Live items={a === null ? [{ text: `מכפלה $${k}$`, tone: C.a }, { text: 'אין חיתוך כזה', strong: true }] : [{ text: `מכפלה $${k}$`, tone: C.a }, { text: `חיתוך ב־$${fmt(a)}$ או ב־$${fmt(LEN - a)}$`, strong: true }]} />
+      <Live items={a === null ? [{ text: `מכפלה $${k}$`, tone: C.a }, { text: 'אין חיתוך כזה', strong: true }] : [{ text: `מכפלה $${k}$`, tone: C.a }, { text: `חיתוך ב $${fmt(a)}$ או ב $${fmt(LEN - a)}$`, strong: true }]} />
       <Reply {...mergeReply(guess, seen.some((v) => v >= 26))} />
-      <Found caption={wording.caption} head={wording.headers} rows={LEVELS.map((v) => { const c = cut(v); return { key: String(v), seen: seen.includes(v), now: v === k, cells: [`$${v}$`, c === null ? 'אין' : c === 5 ? '$5$ בלבד' : `$${fmt(c)}$ ו־$${fmt(LEN - c)}$`] }; })} />
+      <Found caption={wording.caption} head={wording.headers} rows={LEVELS.map((v) => { const c = cut(v); return { key: String(v), seen: seen.includes(v), now: v === k, cells: [`$${v}$`, c === null ? 'אין' : c === 5 ? '$5$ בלבד' : `$${fmt(c)}$ ו $${fmt(LEN - c)}$`] }; })} />
     </Sim>
   );
 }

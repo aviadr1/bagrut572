@@ -17,7 +17,7 @@ export default function RootGate() {
     <Sim name="RootGate" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
-        <Plot x={[-8.5, 13.5]} y={[-5, 18]} aspect={0.8} label={`הישר 9 פחות x והגרף של השורש שלו. ב־x=${x} מתחת לשורש יש ${u}`}>
+        <Plot x={[-8.5, 13.5]} y={[-5, 18]} aspect={0.8} label={`הישר 9 פחות x והגרף של השורש שלו. ב x=${x} מתחת לשורש יש ${u}`}>
           <Fn f={inside} stroke={C.b} width={2} dash="6 5" />
           <Fn f={(t) => Math.sqrt(9 - t)} from={-7} to={Math.min(far, 9)} stroke={C.a} />
           <Seg a={p(x, 0)} b={p(x, u)} stroke={C.b} width={2.5} />

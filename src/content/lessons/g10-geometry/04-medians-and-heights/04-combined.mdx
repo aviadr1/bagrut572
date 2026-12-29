@@ -28,32 +28,32 @@ import ExamTip from '~/components/lesson/ExamTip.astro';
 </Steps>
 
 <Example title="מפגש התיכונים על הצירים">
-נתונות $A(1,6)$, $B(-1,0)$ ו־$C(9,0)$. מצאו את מפגש התיכונים $G$.
+נתונות $A(1,6)$, $B(-1,0)$ ו $C(9,0)$. מצאו את מפגש התיכונים $G$.
 
 <Geo name="g-axes" />
 
-אמצע $BC$ הוא $M(4,0)$. $G$ נמצאת על $AM$, במרחק שני שלישים מ־$A$.
+אמצע $BC$ הוא $M(4,0)$. $G$ נמצאת על $AM$, במרחק שני שלישים מ $A$.
 
-מ־$A$ ל־$M$: ה־$x$ גדל ב־$3$, וה־$y$ קטן ב־$6$. שני שלישים מזה: $x$ גדל ב־$2$ ו־$y$ קטן ב־$4$. לכן $G(3,2)$.
+מ $A$ ל $M$: ה $x$ גדל ב $3$, וה $y$ קטן ב $6$. שני שלישים מזה: $x$ גדל ב $2$ ו $y$ קטן ב $4$. לכן $G(3,2)$.
 
-יש גם דרך קצרה יותר. $\frac{1+(-1)+9}3=3$ ו־$\frac{6+0+0}3=2$. כל שיעור של $G$ הוא **הממוצע** של שיעורי שלושת הקודקודים.
+יש גם דרך קצרה יותר. $\frac{1+(-1)+9}3=3$ ו $\frac{6+0+0}3=2$. כל שיעור של $G$ הוא **הממוצע** של שיעורי שלושת הקודקודים.
 
-זה נכון בכל משולש. למשל, שיעור ה־$x$ של נקודה שנמצאת שני שלישים מהדרך מ־$A$ ל־$M$ הוא $\frac{x_A+2x_M}3$. $M$ היא האמצע של $BC$, ולכן $2x_M=x_B+x_C$. ביחד מקבלים $\frac{x_A+x_B+x_C}3$.
+זה נכון בכל משולש. למשל, שיעור ה $x$ של נקודה שנמצאת שני שלישים מהדרך מ $A$ ל $M$ הוא $\frac{x_A+2x_M}3$. $M$ היא האמצע של $BC$, ולכן $2x_M=x_B+x_C$. ביחד מקבלים $\frac{x_A+x_B+x_C}3$.
 </Example>
 
 <Example title="שני גבהים ודמיון">
-הגבהים $AD$ ו־$BE$ נפגשים ב־$H$. נתון $AE=4$, $BE=8$ ו־$EC=6$. חשבו את $HE$.
+הגבהים $AD$ ו $BE$ נפגשים ב $H$. נתון $AE=4$, $BE=8$ ו $EC=6$. חשבו את $HE$.
 
 <Geo name="h-similar" />
 
 <Reveal title="פתרון">
-$\triangle AHE$ ו־$\triangle BCE$ ישרי זווית ב־$E$. $\sphericalangle HAE=90^\circ-\sphericalangle C$ מתוך $\triangle ADC$, וגם $\sphericalangle CBE=90^\circ-\sphericalangle C$ מתוך $\triangle BCE$. לכן $\triangle AHE\sim\triangle BCE$ לפי ז.ז.
+$\triangle AHE$ ו $\triangle BCE$ ישרי זווית ב $E$. $\sphericalangle HAE=90^\circ-\sphericalangle C$ מתוך $\triangle ADC$, וגם $\sphericalangle CBE=90^\circ-\sphericalangle C$ מתוך $\triangle BCE$. לכן $\triangle AHE\sim\triangle BCE$ לפי ז.ז.
 
 $$
 \frac{HE}{CE}=\frac{AE}{BE}
 $$
 
-$HE=6\cdot\frac48=3$. שימו לב: $BH=5$, ו־$5:3$ אינו $2:1$. $H$ היא מפגש גבהים ולא מפגש תיכונים.
+$HE=6\cdot\frac48=3$. שימו לב: $BH=5$, ו $5:3$ אינו $2:1$. $H$ היא מפגש גבהים ולא מפגש תיכונים.
 </Reveal>
 </Example>
 

@@ -9,7 +9,7 @@ export default {
     draw1: ({ k }) => { const x = meet(k); return [...hyp(5, 4, 19), { m: 'seg', a: [-25, -25 * k], b: [25, 25 * k], color: 'b' }, ...(x ? [[x, k * x], [-x, -k * x]] as XY[] : []).map((at): Mark => ({ m: 'dot', at, color: 'c' }))]; },
   },
   read: {
-    read1: ({ k }) => { const x = meet(k); return [x ? r`נפגשים ב־$x\approx\pm${Math.round(x * 10) / 10}$` : 'אין נקודות משותפות']; },
+    read1: ({ k }) => { const x = meet(k); return [x ? r`נפגשים ב $x\approx\pm${Math.round(x * 10) / 10}$` : 'אין נקודות משותפות']; },
   },
   predicate: {
     predicate1: ({ k }) => Math.abs(k - 0.8) < 0.01,

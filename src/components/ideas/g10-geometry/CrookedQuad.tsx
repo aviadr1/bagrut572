@@ -26,7 +26,7 @@ export default function CrookedQuad() {
           {q.map((a, i) => <Handle key={i} at={a} name={`הפינה ${NAMES[i]}`} label={NAMES[i]} color={C.a} step={0.25} ldx={OUT[i]![0]} ldy={OUT[i]![1]} onMove={(z) => set(i, z)} />)}
         </Plot></>}>
       <Controls><Row><Btn onClick={() => { setQ(OTHER[n % OTHER.length]!); setN(n + 1); touch(n % 4); }}>מרובע אחר</Btn></Row></Controls>
-      <Live items={[{ text: `צלעות נגדיות: $${fmt(len(m[0], m[1]), 2)}$ ו־$${fmt(len(m[2], m[3]), 2)}$`, tone: C.b, strong: true }, { text: `ועוד זוג: $${fmt(len(m[1], m[2]), 2)}$ ו־$${fmt(len(m[3], m[0]), 2)}$`, tone: C.b, strong: true }, { text: `השטח הפנימי הוא $${fmt((100 * areaOf(m)) / areaOf(q), 0)}\\%$ מהחיצוני` }]} />
+      <Live items={[{ text: `צלעות נגדיות: $${fmt(len(m[0], m[1]), 2)}$ ו $${fmt(len(m[2], m[3]), 2)}$`, tone: C.b, strong: true }, { text: `ועוד זוג: $${fmt(len(m[1], m[2]), 2)}$ ו $${fmt(len(m[3], m[0]), 2)}$`, tone: C.b, strong: true }, { text: `השטח הפנימי הוא $${fmt((100 * areaOf(m)) / areaOf(q), 0)}\\%$ מהחיצוני` }]} />
       <Reply {...shapeReply(g, moved.length >= 3)} />
     </Sim>
   );

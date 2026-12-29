@@ -17,7 +17,7 @@ export default function GhostTop() {
     <Sim name="GhostTop" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
-        <Plot x={[-1, 9]} y={[-5.5, 13]} aspect={0.85} label={`הפרבולה והשורש שלה. ב־x=${x} מתחת לשורש ${u}`}>
+        <Plot x={[-1, 9]} y={[-5.5, 13]} aspect={0.85} label={`הפרבולה והשורש שלה. ב x=${x} מתחת לשורש ${u}`}>
           <Fn f={under} stroke={C.b} width={2} dash="6 5" /><Fn f={g} to={2} stroke={C.a} width={3.5} /><Fn f={g} from={6} stroke={C.a} width={3.5} />
           <Dot at={p(2, 0)} r={4.5} fill={C.a} /><Dot at={p(6, 0)} r={4.5} fill={C.a} />
           <Dot at={p(x, u)} r={6} fill={C.b} />{ok && <Dot at={p(x, g(x))} r={6} fill={C.d} />}

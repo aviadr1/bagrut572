@@ -154,7 +154,7 @@ export function examCollections(titles: Record<string, string>): Collection[] {
           lesson(), { name: 'unit', label: 'יחידת לימוד', widget: 'select', options: unitOptions, ...optional },
           title(), prose('stem', 'נתונים משותפים', false), figureField('figure', 'שרטוט לכל השאלה'),
           { name: 'parts', label: 'סעיפים', widget: 'list', min: 1, ...fixed, summary: '{{prompt}}', fields: [
-            int('slot', 'מקום שמור בהתקדמות, החל מ־0', true, 0),
+            int('slot', 'מקום שמור בהתקדמות, החל מ 0', true, 0),
             { name: 'points', label: 'ניקוד מדויק', widget: 'string', pattern: [decimalPattern.source, 'מספר עשרוני עם נקודה'] },
             { name: 'review', label: 'לחזרה', widget: 'select', options: school ? unitOptions : [...lessonOptions, ...unitOptions], required: school },
             ...partFields(),
@@ -164,7 +164,7 @@ export function examCollections(titles: Record<string, string>): Collection[] {
     ];
   }
   return [
-    records('sittings', 'בגרויות 572 ו־582', paper(true)),
+    records('sittings', 'בגרויות 572 ו 582', paper(true)),
     records('other-papers', 'בגרויות בשאלונים אחרים', paper(false)),
     records('solutions', 'פתרונות מלאים לבגרויות', [
       id('מזהה שאלה, למשל 572-2026-8-q3'), prose('setup', 'נתוני השאלה'), diagram(),

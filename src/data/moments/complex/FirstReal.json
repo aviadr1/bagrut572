@@ -2,7 +2,7 @@
   "version": 1,
   "id": "complex/FirstReal",
   "title": "החזקה הראשונה על הציר הממשי",
-  "instructions": "$z=r\\,\\text{cis}\\,36^\\circ$. כל לחיצה כופלת שוב ב־$z$.",
+  "instructions": "$z=r\\,\\text{cis}\\,36^\\circ$. כל לחיצה כופלת שוב ב $z$.",
   "question": "מהי החזקה הראשונה של $z$ שהיא מספר ממשי?",
   "options": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "id": "depends",
-      "label": "תלוי ב־$r$"
+      "label": "תלוי ב $r$"
     }
   ],
   "caption": "הפעם הראשונה על הציר הממשי, לכל r",

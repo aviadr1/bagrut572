@@ -7,7 +7,7 @@ export default {
     draw1: ({ a }) => [line(1, 0, 1, 'muted', true), fn((x) => a ** x), line(Math.log(a), 0, 1, 'b'), dot(0, 1)],
   },
   read: {
-    read1: ({ a }) => [r`השיפוע ב־$(0,1)$: $${Math.log(a).toFixed(3)}$`],
+    read1: ({ a }) => [r`השיפוע ב $(0,1)$: $${Math.log(a).toFixed(3)}$`],
   },
   curve: {
     curve1: Math.exp,

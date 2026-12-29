@@ -5,7 +5,7 @@
   "minutes": 7,
   "lab": {
     "title": "לשלב ישרים מקבילים עם סכום זוויות במשולש, זווית חיצונית וקווי עזר",
-    "text": "במשולש שתי זוויות של $50^\\circ$ ו־$65^\\circ$. התאימו את נטיית הישר הימני לזווית השלישית כך שיהיה מקביל לשמאלי.",
+    "text": "במשולש שתי זוויות של $50^\\circ$ ו $65^\\circ$. התאימו את נטיית הישר הימני לזווית השלישית כך שיהיה מקביל לשמאלי.",
     "hint": "השוו את הזוויות ששני הישרים יוצרים עם אותו חותך.",
     "done": "השוויון בין הזוויות המתאימות מוכיח שהישרים מקבילים.",
     "x": [
@@ -83,7 +83,7 @@
         "expression": "t"
       },
       {
-        "label": "סכום חד־צדדיות",
+        "label": "סכום חד צדדיות",
         "expression": "115+t"
       }
     ],
@@ -94,7 +94,7 @@
       "slot": 1,
       "kind": "predict",
       "title": "קו שבור בין מקבילים",
-      "text": "נתון $AB \\parallel CD$, ונקודה $E$ ביניהם יוצרת קו שבור $AEC$ כך ש־$\\sphericalangle BAE = 35^\\circ$ ו־$\\sphericalangle DCE = 50^\\circ$ (פונות לאותו צד). מה יהיה $\\sphericalangle AEC$?",
+      "text": "נתון $AB \\parallel CD$, ונקודה $E$ ביניהם יוצרת קו שבור $AEC$ כך ש $\\sphericalangle BAE = 35^\\circ$ ו $\\sphericalangle DCE = 50^\\circ$ (פונות לאותו צד). מה יהיה $\\sphericalangle AEC$?",
       "options": [
         {
           "text": "$85^\\circ$ (סכום שתי הזוויות)",
@@ -102,20 +102,20 @@
         },
         {
           "text": "$95^\\circ$",
-          "say": "קרוב — בואו נבדוק בעזרת קו עזר מקביל."
+          "say": "קרוב, בואו נבדוק בעזרת קו עזר מקביל."
         },
         {
           "text": "$15^\\circ$ (הפרש שתי הזוויות)",
-          "say": "שימו לב ש־$\\sphericalangle AEC$ רחבה מכל אחת מהן. בואו נראה את החישוב המדויק."
+          "say": "שימו לב ש $\\sphericalangle AEC$ רחבה מכל אחת מהן. בואו נראה את החישוב המדויק."
         }
       ],
-      "reveal": "כשמעבירים דרך $E$ קו עזר $EF \\parallel AB$, הוא מקביל גם ל־$CD$. הוא מחלק את $\\sphericalangle AEC$ לשתי זוויות מתחלפות: $35^\\circ$ ו־$50^\\circ$, ולכן $\\sphericalangle AEC = 35^\\circ + 50^\\circ = 85^\\circ$."
+      "reveal": "כשמעבירים דרך $E$ קו עזר $EF \\parallel AB$, הוא מקביל גם ל $CD$. הוא מחלק את $\\sphericalangle AEC$ לשתי זוויות מתחלפות: $35^\\circ$ ו $50^\\circ$, ולכן $\\sphericalangle AEC = 35^\\circ + 50^\\circ = 85^\\circ$."
     },
     {
       "slot": 2,
       "kind": "input",
       "title": "משולש בין שני מקבילים",
-      "text": "ב־$\\triangle ABC$ מעבירים דרך $A$ ישר $DE \\parallel BC$ ($D$ בצד של $B$, $E$ בצד של $C$). נתון $\\sphericalangle DAB = 54^\\circ$ ו־$\\sphericalangle EAC = 68^\\circ$. חשבו את $\\sphericalangle BAC$.",
+      "text": "ב $\\triangle ABC$ מעבירים דרך $A$ ישר $DE \\parallel BC$ ($D$ בצד של $B$, $E$ בצד של $C$). נתון $\\sphericalangle DAB = 54^\\circ$ ו $\\sphericalangle EAC = 68^\\circ$. חשבו את $\\sphericalangle BAC$.",
       "before": "\\sphericalangle BAC =",
       "answer": {
         "kind": "number",
@@ -127,7 +127,7 @@
         {
           "kind": "number",
           "value": 122,
-          "say": "$122^\\circ$ הוא סכום שתי הזוויות החיצוניות; חסרו אותו מ־$180^\\circ$."
+          "say": "$122^\\circ$ הוא סכום שתי הזוויות החיצוניות; חסרו אותו מ $180^\\circ$."
         },
         {
           "kind": "number",
@@ -136,7 +136,7 @@
         }
       ],
       "help": {
-        "nudge": "שלוש הזוויות $\\sphericalangle DAB$, $\\sphericalangle BAC$ ו־$\\sphericalangle EAC$ יוצרות יחד קו ישר.",
+        "nudge": "שלוש הזוויות $\\sphericalangle DAB$, $\\sphericalangle BAC$ ו $\\sphericalangle EAC$ יוצרות יחד קו ישר.",
         "sub": {
           "ask": "מהו סכום שלוש הזוויות על הישר $DE$ בנקודה $A$?",
           "options": [
@@ -151,7 +151,7 @@
             }
           ]
         },
-        "explain": "$\\sphericalangle BAC = 180^\\circ - 54^\\circ - 68^\\circ = 58^\\circ$. ושימו לב: $\\sphericalangle B = 54^\\circ$ ו־$\\sphericalangle C = 68^\\circ$ (מתחלפות), כך שגם במשולש $54+68+58=180^\\circ$."
+        "explain": "$\\sphericalangle BAC = 180^\\circ - 54^\\circ - 68^\\circ = 58^\\circ$. ושימו לב: $\\sphericalangle B = 54^\\circ$ ו $\\sphericalangle C = 68^\\circ$ (מתחלפות), כך שגם במשולש $54+68+58=180^\\circ$."
       },
       "done": "זו בדיוק גם ההוכחה שסכום הזוויות בכל משולש הוא $180^\\circ$!"
     },
@@ -159,11 +159,11 @@
       "slot": 3,
       "kind": "choice",
       "title": "זווית חיצונית ומקבילים",
-      "text": "ב־$\\triangle ABC$, הישר $DE$ מקביל ל־$BC$ ($D$ על $AB$, $E$ על $AC$). נתון $\\sphericalangle ADE = 62^\\circ$ ו־$\\sphericalangle A = 45^\\circ$. מהי הזווית החיצונית למשולש $\\triangle ABC$ ליד קודקוד $C$?",
+      "text": "ב $\\triangle ABC$, הישר $DE$ מקביל ל $BC$ ($D$ על $AB$, $E$ על $AC$). נתון $\\sphericalangle ADE = 62^\\circ$ ו $\\sphericalangle A = 45^\\circ$. מהי הזווית החיצונית למשולש $\\triangle ABC$ ליד קודקוד $C$?",
       "options": [
         {
           "text": "$107^\\circ$",
-          "say": "מדויק! $\\sphericalangle B = \\sphericalangle ADE = 62^\\circ$ (מתאימות), והחיצונית ב־$C$ היא $\\sphericalangle A + \\sphericalangle B = 45^\\circ + 62^\\circ = 107^\\circ$.",
+          "say": "מדויק! $\\sphericalangle B = \\sphericalangle ADE = 62^\\circ$ (מתאימות), והחיצונית ב $C$ היא $\\sphericalangle A + \\sphericalangle B = 45^\\circ + 62^\\circ = 107^\\circ$.",
           "ok": true
         },
         {
@@ -172,12 +172,12 @@
         },
         {
           "text": "$118^\\circ$",
-          "say": "החסרתם את $62^\\circ$ מ־$180^\\circ$, אבל הזווית החיצונית ב־$C$ היא סכום $\\sphericalangle A + \\sphericalangle B$."
+          "say": "החסרתם את $62^\\circ$ מ $180^\\circ$, אבל הזווית החיצונית ב $C$ היא סכום $\\sphericalangle A + \\sphericalangle B$."
         }
       ],
       "help": {
         "nudge": "מצאו קודם את $\\sphericalangle B$ באמצעות זוויות מתאימות, ואז חברו $\\sphericalangle A + \\sphericalangle B$.",
-        "explain": "$\\sphericalangle B = \\sphericalangle ADE = 62^\\circ$ (מתאימות בין מקבילים). הזווית החיצונית ב־$C$ שווה לסכום שתי הפנימיות שאינן צמודות לה: $45^\\circ + 62^\\circ = 107^\\circ$."
+        "explain": "$\\sphericalangle B = \\sphericalangle ADE = 62^\\circ$ (מתאימות בין מקבילים). הזווית החיצונית ב $C$ שווה לסכום שתי הפנימיות שאינן צמודות לה: $45^\\circ + 62^\\circ = 107^\\circ$."
       },
       "done": "שילוב של מתאימות וזווית חיצונית חוסך שלב מיותר של חישוב הזווית הפנימית."
     },
@@ -185,14 +185,14 @@
       "slot": 4,
       "kind": "order",
       "title": "סדרו את ההוכחה בקו שבור",
-      "text": "נתון $AB \\parallel CD$ ונקודה $E$ ביניהם עם $\\sphericalangle BAE = 35^\\circ$ ו־$\\sphericalangle DCE = 50^\\circ$. סדרו את שלבי החישוב של $\\sphericalangle AEC$.",
+      "text": "נתון $AB \\parallel CD$ ונקודה $E$ ביניהם עם $\\sphericalangle BAE = 35^\\circ$ ו $\\sphericalangle DCE = 50^\\circ$. סדרו את שלבי החישוב של $\\sphericalangle AEC$.",
       "lines": [
         {
           "text": "מעבירים דרך $E$ קו עזר $EF \\parallel AB$, ולכן $EF \\parallel CD$ (חוק המעבר)",
           "why": "קודם בונים את קו העזר ומסבירים למה הוא מקביל לשני הישרים."
         },
         {
-          "text": "$\\sphericalangle AEF = 35^\\circ$ ו־$\\sphericalangle CEF = 50^\\circ$, זוויות מתחלפות בין מקבילים",
+          "text": "$\\sphericalangle AEF = 35^\\circ$ ו $\\sphericalangle CEF = 50^\\circ$, זוויות מתחלפות בין מקבילים",
           "why": "משתמשים במקבילות של קו העזר כדי להעביר את שתי הזוויות."
         },
         {
@@ -218,7 +218,7 @@
         },
         {
           "text": "$\\sphericalangle DAC = \\sphericalangle ACB$, מתחלפות בין מקבילים",
-          "say": "זו הטעות! הזוויות הללו שייכות לזוג $AD$ ו־$BC$, שעליו לא נתונה מקבילות.",
+          "say": "זו הטעות! הזוויות הללו שייכות לזוג $AD$ ו $BC$, שעליו לא נתונה מקבילות.",
           "wrong": true
         }
       ],
@@ -236,9 +236,9 @@
       "points": [
         "כשיש קו שבור (ברך) בין שני מקבילים בלי חותך ישר",
         "שני ישרים המקבילים לישר שלישי מקבילים זה לזה",
-        "הקו מפצל את הזווית לשני חלקים שמתחברים למקבילים כמתחלפות או חד־צדדיות"
+        "הקו מפצל את הזווית לשני חלקים שמתחברים למקבילים כמתחלפות או חד צדדיות"
       ],
-      "model": "כשיש קודקוד שבור בין שני מקבילים, מעבירים דרכו קו עזר מקביל לאחד מהם. לפי חוק המעבר הוא מקביל גם לשני, וכך מתקבלות זוויות מתחלפות או חד־צדדיות שמאפשרות לחשב את הזווית."
+      "model": "כשיש קודקוד שבור בין שני מקבילים, מעבירים דרכו קו עזר מקביל לאחד מהם. לפי חוק המעבר הוא מקביל גם לשני, וכך מתקבלות זוויות מתחלפות או חד צדדיות שמאפשרות לחשב את הזווית."
     }
   ],
   "takeaways": [

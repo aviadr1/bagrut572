@@ -14,6 +14,6 @@ export default {
     draw1: ({ x, y, z }) => walk(x, y, z),
   },
   read: {
-    read1: ({ x, y, z }) => [r`הגעתם ל־$(${2 + x},\ ${1 + y},\ ${z})$`],
+    read1: ({ x, y, z }) => [r`הגעתם ל $(${2 + x},\ ${1 + y},\ ${z})$`],
   },
 } satisfies GuideBehaviors;

@@ -27,7 +27,7 @@ export default function RampLength() {
           <Handle at={p(d, 0)} name="תחתית הרמפה" color={ok ? C.a : C.c} valueText={`${fmt(d)} מטרים על הקרקע`} onMove={(q) => go(q.x)} onArrow={(dx, dy) => go(d + (dx + dy) * 0.3)} />
         </Plot></>}>
       <Controls><Slider label="המרחק על הקרקע" value={d} min={1.2} max={TOP} step={0.3} show={fmt(d)} onChange={go} /></Controls>
-      <Live items={[{ text: `זווית $${angleOf(DOOR / d).toFixed(1)}^\\circ$` }, { text: `היחס $${(DOOR / d).toFixed(3)}$`, strong: true }, { text: ok ? 'לא יותר מ־$\\frac1{12}$' : 'תלול מדי: יותר מ־$\\frac1{12}$', tone: ok ? C.a : C.c }]} />
+      <Live items={[{ text: `זווית $${angleOf(DOOR / d).toFixed(1)}^\\circ$` }, { text: `היחס $${(DOOR / d).toFixed(3)}$`, strong: true }, { text: ok ? 'לא יותר מ $\\frac1{12}$' : 'תלול מדי: יותר מ $\\frac1{12}$', tone: ok ? C.a : C.c }]} />
       <Reply {...rampReply(guess, seen.includes(7.2))} />
       <Found caption={wording.caption} head={wording.headers} rows={RAMPS.map((w) => ({ key: String(w), cells: [`$${w}$`, `$${(DOOR / w).toFixed(3)}$`, `$${angleOf(DOOR / w).toFixed(1)}^\\circ$`], seen: seen.includes(w), now: Math.abs(w - d) < 1e-9 }))} />
     </Sim>

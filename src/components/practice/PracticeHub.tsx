@@ -130,7 +130,7 @@ function Hub({ course, index, lessonTitles, more: ways }: Props & { course: Cour
     return (
       <div key={e.id} className="hub-item">
         <LazyExercise brief={e} />
-        {steps.length > 0 && <button type="button" className="btn btn-quiet" onClick={() => openSet(steps.map((s) => s.id))}>קשה מדי? לפרק ל־{steps.length} צעדים</button>}
+        {steps.length > 0 && <button type="button" className="btn btn-quiet" onClick={() => openSet(steps.map((s) => s.id))}>קשה מדי? לפרק ל {steps.length} צעדים</button>}
         {e.from && byId.has(e.from) && <button type="button" className="btn btn-quiet" onClick={() => openSet([e.from!])}>חזרה לשאלה המלאה</button>}
       </div>
     );

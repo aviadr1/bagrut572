@@ -15,43 +15,43 @@ import Reveal from '../../../../components/lesson/Reveal.astro';
 import Solid from '../../../../components/figures/Solid.astro';
 import Drawing from '~/components/ideas/Drawing.astro';
 
-במקבילית $ABCD$ הנקודה $E$ היא אמצע $BC$. הקטעים $AE$ ו־$BD$ נפגשים ב־$P$. איזה חלק מ־$AE$ הוא $AP$? לא נתון אף אורך, ולא צריך: נגלה שהתשובה זהה בכל מקבילית.
+במקבילית $ABCD$ הנקודה $E$ היא אמצע $BC$. הקטעים $AE$ ו $BD$ נפגשים ב $P$. איזה חלק מ $AE$ הוא $AP$? לא נתון אף אורך, ולא צריך: נגלה שהתשובה זהה בכל מקבילית.
 
 <Drawing x={[-0.5,4.3]} y={[-0.55,2.5]} width={340} height={216} segments={[{from:[0,0],to:[3,0]},{from:[3,0],to:[3.8,2]},{from:[3.8,2],to:[0.8,2]},{from:[0.8,2],to:[0,0]},{from:[0,0],to:[3.4,1],color:2},{from:[3,0],to:[0.8,2],color:3}]} dots={[{at:[0,0],label:'A',dx:-12,dy:14},{at:[3,0],label:'B',dx:8,dy:20},{at:[3.8,2],label:'C',dx:12,dy:-8},{at:[0.8,2],label:'D',dx:-10,dy:-10},{at:[3.4,1],label:'E',dx:16,dy:6},{at:[2.2667,0.6667],label:'P',dy:-14}]} alt="מקבילית ABCD. הקטע מ-A לאמצע הצלע BC והאלכסון BD נחתכים בנקודה P" />
 
-**הרעיון:** $P$ נמצאת על שני הקטעים. לכן אפשר לכתוב את החץ מ־$A$ אל $P$ פעם אחת לפי $AE$ ופעם אחת לפי $BD$. אלה שתי כתיבות של אותו חץ, וכשנשווה ביניהן נקבל משוואות.
+**הרעיון:** $P$ נמצאת על שני הקטעים. לכן אפשר לכתוב את החץ מ $A$ אל $P$ פעם אחת לפי $AE$ ופעם אחת לפי $BD$. אלה שתי כתיבות של אותו חץ, וכשנשווה ביניהן נקבל משוואות.
 
-נסמן $\overrightarrow{AB}=\underline{u}$ ו־$\overrightarrow{AD}=\underline{v}$.
+נסמן $\overrightarrow{AB}=\underline{u}$ ו $\overrightarrow{AD}=\underline{v}$.
 
-**דרך ראשונה, על $AE$.** מ־$A$ ל־$E$ הולכים $\underline{u}$ ואז חצי $\underline{v}$. לא ידוע איזה חלק של הדרך הזאת מביא אותנו ל־$P$, ולכן קוראים לו $t$:
+**דרך ראשונה, על $AE$.** מ $A$ ל $E$ הולכים $\underline{u}$ ואז חצי $\underline{v}$. לא ידוע איזה חלק של הדרך הזאת מביא אותנו ל $P$, ולכן קוראים לו $t$:
 
 $$
 \begin{aligned}\overrightarrow{AP}&=t\left(\underline{u}+\tfrac12\underline{v}\right)\\ &=t\underline{u}+\tfrac t2\underline{v}\end{aligned}
 $$
 
-**דרך שנייה, דרך $B$ ואז על $BD$.** מ־$B$ ל־$D$ הולכים $\underline{v}-\underline{u}$. גם כאן ההתקדמות לא ידועה, ואין סיבה שתהיה זהה, ולכן אות אחרת, $s$:
+**דרך שנייה, דרך $B$ ואז על $BD$.** מ $B$ ל $D$ הולכים $\underline{v}-\underline{u}$. גם כאן ההתקדמות לא ידועה, ואין סיבה שתהיה זהה, ולכן אות אחרת, $s$:
 
 $$
 \begin{aligned}\overrightarrow{AP}&=\underline{u}+s\left(\underline{v}-\underline{u}\right)\\ &=(1-s)\underline{u}+s\underline{v}\end{aligned}
 $$
 
-שתי הדרכים מגיעות לאותה נקודה. לכן כמות ה־$\underline{u}$ חייבת להיות זהה, וגם כמות ה־$\underline{v}$: $t=1-s$ ו־$\frac t2=s$. מציבים את השנייה בראשונה: $t=1-\frac t2$, ומכאן $t=\frac23$. כלומר $AP$ הוא שני שלישים מ־$AE$.
+שתי הדרכים מגיעות לאותה נקודה. לכן כמות ה $\underline{u}$ חייבת להיות זהה, וגם כמות ה $\underline{v}$: $t=1-s$ ו $\frac t2=s$. מציבים את השנייה בראשונה: $t=1-\frac t2$, ומכאן $t=\frac23$. כלומר $AP$ הוא שני שלישים מ $AE$.
 
 ## למה מותר להשוות מקדמים
 
-כשהכיוונים $\underline{u}$ ו־$\underline{v}$ שונים, הם יוצרים רשת על המישור, כמו רחובות בעיר. לכל נקודה יש כתובת אחת: כמה צעדי $\underline{u}$ וכמה צעדי $\underline{v}$. לא ייתכן שלאותה נקודה יהיו שתי כתובות.
+כשהכיוונים $\underline{u}$ ו $\underline{v}$ שונים, הם יוצרים רשת על המישור, כמו רחובות בעיר. לכל נקודה יש כתובת אחת: כמה צעדי $\underline{u}$ וכמה צעדי $\underline{v}$. לא ייתכן שלאותה נקודה יהיו שתי כתובות.
 
 <Theorem title="יחידות ההצגה במישור">
 
-אם $\underline{u},\underline{v}$ אינם מקבילים ו־$x_1\underline{u}+y_1\underline{v}=x_2\underline{u}+y_2\underline{v}$, אז $x_1=x_2$ וגם $y_1=y_2$.
+אם $\underline{u},\underline{v}$ אינם מקבילים ו $x_1\underline{u}+y_1\underline{v}=x_2\underline{u}+y_2\underline{v}$, אז $x_1=x_2$ וגם $y_1=y_2$.
 
 </Theorem>
 
-ההוכחה קצרה. נעביר אגפים: $(x_1-x_2)\underline{u}=(y_2-y_1)\underline{v}$. אילו $x_1\neq x_2$, היה אפשר לחלק ולקבל ש־$\underline{u}$ הוא כפולה של $\underline{v}$. אבל נתון שאינם מקבילים. לכן $x_1=x_2$, ואז גם $y_1=y_2$.
+ההוכחה קצרה. נעביר אגפים: $(x_1-x_2)\underline{u}=(y_2-y_1)\underline{v}$. אילו $x_1\neq x_2$, היה אפשר לחלק ולקבל ש $\underline{u}$ הוא כפולה של $\underline{v}$. אבל נתון שאינם מקבילים. לכן $x_1=x_2$, ואז גם $y_1=y_2$.
 
 אם $\underline{u}\parallel\underline{v}$ זה נכשל: שני "הרחובות" הם אותו רחוב, ואפשר להחליף צעד מסוג אחד בצעד מהסוג השני. לכן בבחינה כותבים את התנאי לפני שמשווים.
 
-**באילו שאלות זה מופיע?** שני קטעים במקבילית, במשולש או בחתך של גוף נפגשים ב־$P$, ושואלים על היחס $AP:PE$. הסימן: אין מידות, רק יחסים.
+**באילו שאלות זה מופיע?** שני קטעים במקבילית, במשולש או בחתך של גוף נפגשים ב $P$, ושואלים על היחס $AP:PE$. הסימן: אין מידות, רק יחסים.
 
 <Steps title="השיטה">
 
@@ -66,11 +66,11 @@ $$
 
 <Example title="משולש עם שני קטעים">
 
-במשולש $ABC$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$. $D$ אמצע $AB$, ו־$E$ על $AC$ מקיימת $AE:EC=2:1$. $BE$ ו־$CD$ נחתכים ב־$P$. מצאו את $\frac{BP}{BE}$.
+במשולש $ABC$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$. $D$ אמצע $AB$, ו $E$ על $AC$ מקיימת $AE:EC=2:1$. $BE$ ו $CD$ נחתכים ב $P$. מצאו את $\frac{BP}{BE}$.
 
 <Solid points={{A:[0,0,0],B:[0,5,0],C:[0,1.5,3.6],D:[0,2.5,0],E:[0,1,2.4],P:[0,2,1.8]}} faces={[['A','B','C']]} segments={[{from:'B',to:'E',color:1},{from:'C',to:'D',color:2}]} dots={['D','E','P']} az={0} el={0} width={340} alt="משולש ABC והקטעים BE ו-CD שנחתכים בנקודה P" />
 
-שני הקטעים יוצאים מ־$B$ ומ־$C$. נבחר מוצא $A$, כי ממנו יוצאים $\underline{u}$ ו־$\underline{v}$, ונגיע ל־$P$ פעם דרך $B$ ופעם דרך $C$.
+שני הקטעים יוצאים מ $B$ ומ $C$. נבחר מוצא $A$, כי ממנו יוצאים $\underline{u}$ ו $\underline{v}$, ונגיע ל $P$ פעם דרך $B$ ופעם דרך $C$.
 
 **דרך $B$**, חלק $t$ מהקטע $BE$. כאן $\overrightarrow{BE}=\frac23\underline{v}-\underline{u}$:
 
@@ -84,7 +84,7 @@ $$
 \begin{aligned}\overrightarrow{AP}&=\underline{v}+s\left(\tfrac12\underline{u}-\underline{v}\right)\\ &=\tfrac s2\underline{u}+(1-s)\underline{v}\end{aligned}
 $$
 
-$\underline{u},\underline{v}$ אינם מקבילים, ולכן משווים: $1-t=\frac s2$ ו־$\frac{2t}3=1-s$. מהראשונה $s=2-2t$. נציב בשנייה: $\frac{2t}3=2t-1$, ומכאן $t=\frac34$.
+$\underline{u},\underline{v}$ אינם מקבילים, ולכן משווים: $1-t=\frac s2$ ו $\frac{2t}3=1-s$. מהראשונה $s=2-2t$. נציב בשנייה: $\frac{2t}3=2t-1$, ומכאן $t=\frac34$.
 
 **מה מצאנו?** הגדרנו את $t$ כחלק של $BP$ מתוך $BE$, ולכן $\frac{BP}{BE}=\frac34$ בלי חישוב נוסף.
 
@@ -97,15 +97,15 @@ $\underline{u},\underline{v}$ אינם מקבילים, ולכן משווים: $1
 
 <Reveal>
 
-נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$. $M$ אמצע $BC$ ו־$N$ אמצע $AC$, ו־$P$ נקודת החיתוך. על $AM$ ועל $BN$:
+נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$. $M$ אמצע $BC$ ו $N$ אמצע $AC$, ו $P$ נקודת החיתוך. על $AM$ ועל $BN$:
 
-$\overrightarrow{AP}=\frac t2(\underline{u}+\underline{v})$ וגם $\overrightarrow{AP}=\underline{u}+s\left(\frac12\underline{v}-\underline{u}\right)$. לכן $\frac t2=1-s$ ו־$\frac t2=\frac s2$. מכאן $s=t=\frac23$, ולכן $AP:PM=2:1$ וגם $BP:PN=2:1$.
+$\overrightarrow{AP}=\frac t2(\underline{u}+\underline{v})$ וגם $\overrightarrow{AP}=\underline{u}+s\left(\frac12\underline{v}-\underline{u}\right)$. לכן $\frac t2=1-s$ ו $\frac t2=\frac s2$. מכאן $s=t=\frac23$, ולכן $AP:PM=2:1$ וגם $BP:PN=2:1$.
 
 </Reveal>
 </Example>
 
 <Mistake title="אותו פרמטר לשני הקטעים">
 
-$t$ מודד התקדמות על $AE$, ו־$s$ מודד התקדמות על $BD$. אין סיבה שיהיו שווים. מי שכותב $t$ בשניהם מוסיף בלי לשים לב נתון שלא היה בשאלה. בדוגמת הפתיחה זה היה נותן $t=1-t$ וגם $\frac t2=t$, ואין $t$ שמקיים את שתיהן. מערכת בלי פתרון היא סימן לבדוק את האותיות.
+$t$ מודד התקדמות על $AE$, ו $s$ מודד התקדמות על $BD$. אין סיבה שיהיו שווים. מי שכותב $t$ בשניהם מוסיף בלי לשים לב נתון שלא היה בשאלה. בדוגמת הפתיחה זה היה נותן $t=1-t$ וגם $\frac t2=t$, ואין $t$ שמקיים את שתיהן. מערכת בלי פתרון היא סימן לבדוק את האותיות.
 
 </Mistake>

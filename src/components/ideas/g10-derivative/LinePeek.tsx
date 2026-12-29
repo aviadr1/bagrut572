@@ -16,7 +16,7 @@ export default function LinePeek() {
     <Sim name="LinePeek" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[1 - 0.5 * h, 1 + 1.4 * h]} y={[1 - 2.2 * h, 1 + 6.8 * h]} aspect={0.8} axes={false} grid={false} label={`הגרף של x בשלישית והמשיק ב־1, בחלון סביב 1 עד ${fmt(x)}`}>
+        <Plot x={[1 - 0.5 * h, 1 + 1.4 * h]} y={[1 - 2.2 * h, 1 + 6.8 * h]} aspect={0.8} axes={false} grid={false} label={`הגרף של x בשלישית והמשיק ב 1, בחלון סביב 1 עד ${fmt(x)}`}>
           <Seg a={p(x, 1)} b={p(x, cube(x))} stroke={C.muted} width={1.5} dash="4 4" /><Seg a={p(1, 1)} b={p(x, 1)} stroke={C.muted} width={1.5} dash="4 4" />
           <Seg a={p(1 - 0.5 * h, guide(1 - 0.5 * h))} b={p(1 + 1.4 * h, guide(1 + 1.4 * h))} stroke={C.b} width={2.25} /><Fn f={cube} stroke={C.a} />
           <Dot at={p(1, 1)} r={6} fill={C.c} /><Dot at={p(x, cube(x))} r={5.5} fill={C.a} /><Dot at={p(x, guide(x))} r={5.5} fill={C.b} />

@@ -23,9 +23,9 @@ export const miss = (a: number): number => { const w = sub(TARGET, scale(U, a));
 export const ALPHAS = [0.5, 1, 1.5, 2, 2.5] as const;
 export type WaysGuess = 'one' | 'few' | 'many';
 export const waysReply = (g: WaysGuess | '', done: boolean): Said => answer(g, done, {
-  ask: 'בחרו ניחוש, ואז נסו להגיע ל־$P$ בשני המחוונים.', todo: 'קודם הזיזו את $\\alpha$ עד שהקו המקווקו עובר דרך $P$. אחר כך כוונו את $\\beta$.',
+  ask: 'בחרו ניחוש, ואז נסו להגיע ל $P$ בשני המחוונים.', todo: 'קודם הזיזו את $\\alpha$ עד שהקו המקווקו עובר דרך $P$. אחר כך כוונו את $\\beta$.',
   said: { one: 'ניחשתם דרך אחת.', few: 'ניחשתם כמה דרכים.', many: 'ניחשתם אינסוף דרכים.' },
-  end: { one: 'הגעתם עם $\\alpha=1.5$ ו־$\\beta=2$. בכל $\\alpha$ אחר הקו המקווקו לא עובר דרך $P$, ואז שום $\\beta$ לא יעזור.', few: 'אבל רק ב־$\\alpha=1.5$ הקו המקווקו עובר דרך $P$, ועליו רק $\\beta=2$ מגיע אליה. אין צירוף שני.', many: 'יש אינסוף מסלולים מפותלים, אבל בכולם סך הצעדים אותו סך: $1.5$ פעמים $\\underline u$ ו־$2$ פעמים $\\underline v$. צירוף אחר של $\\alpha$ ו־$\\beta$ מסתיים במקום אחר.' },
+  end: { one: 'הגעתם עם $\\alpha=1.5$ ו $\\beta=2$. בכל $\\alpha$ אחר הקו המקווקו לא עובר דרך $P$, ואז שום $\\beta$ לא יעזור.', few: 'אבל רק ב $\\alpha=1.5$ הקו המקווקו עובר דרך $P$, ועליו רק $\\beta=2$ מגיע אליה. אין צירוף שני.', many: 'יש אינסוף מסלולים מפותלים, אבל בכולם סך הצעדים אותו סך: $1.5$ פעמים $\\underline u$ ו $2$ פעמים $\\underline v$. צירוף אחר של $\\alpha$ ו $\\beta$ מסתיים במקום אחר.' },
 });
 
 export const centroid = (a: P, b: P, c: P): P => scale(add(add(a, b), c), 1 / 3);

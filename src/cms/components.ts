@@ -58,7 +58,7 @@ export function simComponent(names: string[]): Definition {
       ...['ask', 'challenge', 'answer'].map((name) => ({ name, label: simLabels[name], widget: 'string', required: false })),
       ...filterNames.map((name) => ({
         name, label: simLabels[name], widget: 'string', required: false,
-        hint: (name === 'lines' || name === 'tasks' ? 'מספרים מ־1' : 'מזהים') + ' מופרדים בפסיקים. כדי להסתיר הכול כתבו none. שדה ריק משאיר את ברירת המחדל.',
+        hint: (name === 'lines' || name === 'tasks' ? 'מספרים מ 1' : 'מזהים') + ' מופרדים בפסיקים. כדי להסתיר הכול כתבו none. שדה ריק משאיר את ברירת המחדל.',
       })),
     ],
     toPreview: (data: Record<string, string>) => {

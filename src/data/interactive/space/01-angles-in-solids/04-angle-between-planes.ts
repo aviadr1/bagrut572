@@ -18,7 +18,7 @@ export default function behaviors(guide: GuideRecord): GuideBehaviors {
     { read: ({ p }) => [r`$\angle OPC=${num(angle(O, onBC(p), P1.pts.C))}^\circ$, $\quad\angle SPO=${num(angle(S, onBC(p), O))}^\circ$`] });
   const widget6 = solidWidget(widgetSettings(guide, 6), P2,
     ({ k }) => ({ fill: [["A'BC", 'a']], segs: [[`A${FEET[k]}`, 'c'], [`A'${FEET[k]}`, 'b']], dots: 'KM', at: { K: [-0.2, -1.1], M: [0.3, -1.1] } }),
-    { el: 24, read: ({ k }) => { const f = P2.pts[FEET[k]], n = FEET[k]; return [r`הזווית בין $A${n}$ ל־$BC$: $${num(angle(O, f, P2.pts.C))}^\circ$`, r`$\angle A'${n}A=${num(angle(P2.pts["A'"], f, O))}^\circ$`]; } });
+    { el: 24, read: ({ k }) => { const f = P2.pts[FEET[k]], n = FEET[k]; return [r`הזווית בין $A${n}$ ל $BC$: $${num(angle(O, f, P2.pts.C))}^\circ$`, r`$\angle A'${n}A=${num(angle(P2.pts["A'"], f, O))}^\circ$`]; } });
   return {
     draw: {
       draw1: widget2.draw,

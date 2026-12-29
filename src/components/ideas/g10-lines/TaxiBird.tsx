@@ -18,7 +18,7 @@ export default function TaxiBird() {
     <Sim name="TaxiBird" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-0.9, 9]} y={[-1, 7]} aspect={0.808} axes={false} grid={false} label={`יעד ${q.x} רחובות ימינה ו־${q.y} למעלה`}>
+        <Plot x={[-0.9, 9]} y={[-1, 7]} aspect={0.808} axes={false} grid={false} label={`יעד ${q.x} רחובות ימינה ו ${q.y} למעלה`}>
           <Cells x={[-0.9, 9]} y={[-1, 7]} />
           <Seg a={p(0, 0)} b={p(q.x, 0)} stroke={C.a} width={5} /><Seg a={p(q.x, 0)} b={q} stroke={C.a} width={5} />
           <Seg a={p(0, 0)} b={q} stroke={C.b} width={3} dash="7 5" />

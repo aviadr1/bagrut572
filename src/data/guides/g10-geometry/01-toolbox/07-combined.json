@@ -90,9 +90,9 @@
       "slot": 1,
       "kind": "choice",
       "title": "מתחילים מהמטרה",
-      "text": "$ABCD$ מקבילית. $E$ ו־$F$ על האלכסון $BD$, ונתון $BE=DF$. צריך להוכיח $AE=CF$. באיזו חפיפה כדאי לבחור?",
+      "text": "$ABCD$ מקבילית. $E$ ו $F$ על האלכסון $BD$, ונתון $BE=DF$. צריך להוכיח $AE=CF$. באיזו חפיפה כדאי לבחור?",
       "figure": {
-        "label": "מקבילית ABCD, אלכסון BD, והקטעים AE ו־CF",
+        "label": "מקבילית ABCD, אלכסון BD, והקטעים AE ו CF",
         "x": [
           -1.0345,
           11.0345
@@ -322,21 +322,21 @@
       "options": [
         {
           "text": "$\\triangle ABE\\cong\\triangle CDF$",
-          "say": "$AE$ ו־$CF$ הן צלעות מתאימות בהם, והנתון $BE=DF$ נמצא שם גם הוא.",
+          "say": "$AE$ ו $CF$ הן צלעות מתאימות בהם, והנתון $BE=DF$ נמצא שם גם הוא.",
           "ok": true
         },
         {
           "text": "$\\triangle ABD\\cong\\triangle CDB$",
-          "say": "הם באמת חופפים, אבל $AE$ ו־$CF$ אינן צלעות שלהם."
+          "say": "הם באמת חופפים, אבל $AE$ ו $CF$ אינן צלעות שלהם."
         },
         {
           "text": "$\\triangle ABE\\cong\\triangle ADE$",
-          "say": "$AE$ נמצאת בשניהם, ו־$CF$ באף אחד מהם."
+          "say": "$AE$ נמצאת בשניהם, ו $CF$ באף אחד מהם."
         }
       ],
       "help": {
         "nudge": "חפשו שני משולשים שאחד מכיל את $AE$ והשני את $CF$.",
-        "explain": "$AE$ ב־$\\triangle ABE$ ו־$CF$ ב־$\\triangle CDF$."
+        "explain": "$AE$ ב $\\triangle ABE$ ו $CF$ ב $\\triangle CDF$."
       },
       "done": "זו השאלה הראשונה בכל תכנון: באילו משולשים נמצא מה שצריך להוכיח?"
     },
@@ -346,7 +346,7 @@
       "title": "אוספים שלושה שוויונות",
       "text": "רוצים $\\triangle ABE\\cong\\triangle CDF$. השלימו את מה שחסר.",
       "figure": {
-        "label": "מקבילית ABCD עם המשולשים ABE ו־CDF מודגשים",
+        "label": "מקבילית ABCD עם המשולשים ABE ו CDF מודגשים",
         "x": [
           -1.0345,
           11.0345
@@ -570,11 +570,11 @@
           "others": [
             {
               "tex": "AD",
-              "say": "$AD$ סמוכה ל־$AB$. צלעות סמוכות במקבילית לא חייבות להיות שוות."
+              "say": "$AD$ סמוכה ל $AB$. צלעות סמוכות במקבילית לא חייבות להיות שוות."
             },
             {
               "tex": "BC",
-              "say": "$BC$ נוגעת ב־$AB$. חפשו את הצלע שמולה."
+              "say": "$BC$ נוגעת ב $AB$. חפשו את הצלע שמולה."
             }
           ]
         },
@@ -583,18 +583,18 @@
           "others": [
             {
               "tex": "\\sphericalangle DCF",
-              "say": "הזווית צריכה להיות בין $DC$ ל־$DF$, כלומר ליד $D$."
+              "say": "הזווית צריכה להיות בין $DC$ ל $DF$, כלומר ליד $D$."
             },
             {
               "tex": "\\sphericalangle CFD",
-              "say": "הזווית הזאת ליד $F$. היא מתאימה ל־$\\sphericalangle AEB$."
+              "say": "הזווית הזאת ליד $F$. היא מתאימה ל $\\sphericalangle AEB$."
             }
           ]
         }
       ],
       "help": {
-        "nudge": "$A$ מתאימה ל־$C$, $B$ ל־$D$ ו־$E$ ל־$F$.",
-        "explain": "$AB=CD$ ו־$\\sphericalangle ABE=\\sphericalangle CDF$."
+        "nudge": "$A$ מתאימה ל $C$, $B$ ל $D$ ו $E$ ל $F$.",
+        "explain": "$AB=CD$ ו $\\sphericalangle ABE=\\sphericalangle CDF$."
       },
       "done": "שתי צלעות והזווית ביניהן: צ.ז.צ. התכנון מוכן, ואפשר לכתוב את ההוכחה."
     },
@@ -631,7 +631,7 @@
       "slot": 4,
       "kind": "find",
       "title": "איזו שורה פסולה?",
-      "text": "ב־$\\triangle ABC$ נתון $\\sphericalangle B=\\sphericalangle C$ ו־$AH$ גובה. צריך להוכיח $AB=AC$. איזו שורה פסולה?",
+      "text": "ב $\\triangle ABC$ נתון $\\sphericalangle B=\\sphericalangle C$ ו $AH$ גובה. צריך להוכיח $AB=AC$. איזו שורה פסולה?",
       "figure": {
         "label": "משולש ABC וגובה AH",
         "x": [
@@ -818,7 +818,7 @@
         {
           "text": "$BH=HC$, במשולש שווה שוקיים הגובה הוא גם תיכון",
           "wrong": true,
-          "say": "השורה מניחה ש־$AB=AC$, וזה מה שצריך להוכיח."
+          "say": "השורה מניחה ש $AB=AC$, וזה מה שצריך להוכיח."
         },
         {
           "text": "$\\triangle ABH\\cong\\triangle ACH$, צ.ז.צ",
@@ -831,9 +831,9 @@
       ],
       "help": {
         "nudge": "איזו שורה הייתה נכונה רק אם כבר ידענו את המסקנה?",
-        "explain": "בשורה השנייה הניחו ש־$\\triangle ABC$ שווה שוקיים."
+        "explain": "בשורה השנייה הניחו ש $\\triangle ABC$ שווה שוקיים."
       },
-      "done": "תיקון: $\\sphericalangle BAH=\\sphericalangle CAH$ (השלמה ל־$180^\\circ$) ו־$AH$ משותפת. החפיפה היא ז.צ.ז."
+      "done": "תיקון: $\\sphericalangle BAH=\\sphericalangle CAH$ (השלמה ל $180^\\circ$) ו $AH$ משותפת. החפיפה היא ז.צ.ז."
     },
     {
       "slot": 5,
@@ -855,7 +855,7 @@
         {
           "kind": "number",
           "value": 480,
-          "say": "$16\\cdot30$ הוא שטח המלבן שחוסם את המעוין. צריך לחלק ב־$2$."
+          "say": "$16\\cdot30$ הוא שטח המלבן שחוסם את המעוין. צריך לחלק ב $2$."
         },
         {
           "kind": "number",
@@ -887,7 +887,7 @@
       "slot": 6,
       "kind": "choice",
       "title": "מה הכי קצר?",
-      "text": "במרובע $KLMN$ כבר הוכח $KL=NM$ ו־$KL\\parallel NM$. צריך להוכיח $\\sphericalangle K=\\sphericalangle M$. מה הצעד הבא?",
+      "text": "במרובע $KLMN$ כבר הוכח $KL=NM$ ו $KL\\parallel NM$. צריך להוכיח $\\sphericalangle K=\\sphericalangle M$. מה הצעד הבא?",
       "options": [
         {
           "text": "$KLMN$ מקבילית, ולכן זוויות נגדיות שוות",

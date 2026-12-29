@@ -53,7 +53,7 @@ const worked = (exam: Resource) => {
   return MELUMAD_SITTINGS[key] ?? MELUMAD_SITTINGS['572-' + key.slice(4)];
 };
 ---
-<Base course="572" title="שאלונים קודמים" description="כל בחינות הבגרות בשאלונים 572 ו־582 עם הפתרונות הרשמיים, מתכונות, דפי עבודה וסיכומים." crumbs={[]}>
+<Base course="572" title="שאלונים קודמים" description="כל בחינות הבגרות בשאלונים 572 ו 582 עם הפתרונות הרשמיים, מתכונות, דפי עבודה וסיכומים." crumbs={[]}>
   <h1>שאלונים קודמים</h1>
   <p class="page-intro">קישורים לבחינות הרשמיות ולפתרונות, ולמתכונות ודפי עבודה מאתרים אחרים. מחפשים בחינה עם פתרון מלא ודרך? יש <a href="/exam/">שבע מתכונות באתר</a>.</p>
   {RESOURCES.length === 0 && <p class="card">הרשימה עדיין בהכנה. בינתיים אפשר <a href="/practice/">לתרגל באתר</a>.</p>}
@@ -71,7 +71,7 @@ const worked = (exam: Resource) => {
     {tables.map((t) => (
       <section id={`p${t.code}`}>
         <h2>בחינות בגרות {t.code}</h2>
-        <p class="muted">{t.code === '572' ? 'השאלון הנוכחי. מקור: משרד החינוך ׳תשובות׳ הן התשובות הסופיות הרשמיות, ו׳פתרון מלא׳ הוא של אתר מלומד, פתוח לכולם.' : 'השאלון הקודם. מ־2023 השאלות בו זהות לשאלות של 572.'}</p>
+        <p class="muted">{t.code === '572' ? 'השאלון הנוכחי. מקור: משרד החינוך ׳תשובות׳ הן התשובות הסופיות הרשמיות, ו׳פתרון מלא׳ הוא של אתר מלומד, פתוח לכולם.' : 'השאלון הקודם. מ 2023 השאלות בו זהות לשאלות של 572.'}</p>
         <table>
           <thead><tr><th scope="col">שנה</th>{COLUMNS.map((c) => <th scope="col">{c}</th>)}</tr></thead>
           <tbody>
@@ -85,7 +85,7 @@ const worked = (exam: Resource) => {
                       {p.solution && <a class="sol" href={p.solution.url} target="_blank" rel="noopener" aria-label={p.solution.title.replace('פתרון', 'תשובות סופיות')}>תשובות</a>}
                       {worked(p.exam) && <a class="sol" href={worked(p.exam)} target="_blank" rel="noopener" aria-label={`פתרון מלא במלומד: ${p.exam.title}`}>פתרון מלא</a>}
                     </span>
-                  ) : <span class="muted" aria-label="אין">–</span>}</td>
+                  ) : <span class="muted" aria-label="אין"> </span>}</td>
                 ))}
               </tr>
             ))}

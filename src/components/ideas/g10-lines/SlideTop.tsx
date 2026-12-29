@@ -18,7 +18,7 @@ export default function SlideTop() {
     <Sim name="SlideTop" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-2, 14]} y={[-1.5, 6]} aspect={7.5 / 16} axes={false} grid={false} label={`משולש שהקודקוד שלו ב־${x}`}>
+        <Plot x={[-2, 14]} y={[-1.5, 6]} aspect={7.5 / 16} axes={false} grid={false} label={`משולש שהקודקוד שלו ב ${x}`}>
           <Cells x={[-2, 14]} y={[-1.5, 6]} />
           <Seg a={p(-2, HIGH)} b={p(14, HIGH)} stroke={C.muted} width={4} opacity={0.6} />
           <Poly pts={[p(0, 0), p(BASE, 0), p(x, HIGH)]} close stroke={C.a} width={3} fill={C.a} fillOpacity={0.18} />

@@ -54,7 +54,7 @@ export function matches(tests: Extract<Condition, { kind: 'all' }>['tests'], sta
   return tests.every(t => compare[t.op](state[t.param], t.value));
 }
 function comparison({ op, value, tol }: { op: keyof typeof compare; value: number; tol?: number }) {
-  if (tol !== undefined && op !== 'eq' && op !== 'ne') throw new Error('סבילות מתאימה רק להשוואת שוויון או אי־שוויון מדויק');
+  if (tol !== undefined && op !== 'eq' && op !== 'ne') throw new Error('סבילות מתאימה רק להשוואת שוויון או אי שוויון מדויק');
   return (actual: number) => Number.isFinite(actual) && (tol === undefined
     ? compare[op](actual, value) : (Math.abs(actual - value) < tol) === (op === 'eq'));
 }

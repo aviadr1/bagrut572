@@ -21,7 +21,7 @@ export default function KeyPairs() {
     <Sim name="KeyPairs" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-0.4, 21.4]} y={[-60, 1560]} aspect={0.75} axes={false} grid={false} label={`קלידים ${k} ו־${m} מודגשים`}>
+        <Plot x={[-0.4, 21.4]} y={[-60, 1560]} aspect={0.75} axes={false} grid={false} label={`קלידים ${k} ו ${m} מודגשים`}>
           <Bars half={0.36} bars={Array.from({ length: 21 }, (_, n) => ({ v: n ? key(n) : 0, faint: n !== k && n !== m, fill: n === m ? C.b : n === k ? C.c : C.a, top: n === k || n === m ? fmt(key(n), 0) : undefined }))} />
         </Plot></>}>
       <Controls>

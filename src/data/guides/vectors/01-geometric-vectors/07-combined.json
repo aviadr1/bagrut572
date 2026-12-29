@@ -21,23 +21,23 @@
         {
           "left": {
             "kind": "text",
-            "text": "״המישור חותך את $SB$ ב־$N$. באיזה יחס?״"
+            "text": "״המישור חותך את $SB$ ב $N$. באיזה יחס?״"
           },
-          "right": "שתי הצגות ל־$\\overrightarrow{AN}$ והשוואת מקדמים",
+          "right": "שתי הצגות ל $\\overrightarrow{AN}$ והשוואת מקדמים",
           "hint": "נקודת חיתוך נמצאת גם על הישר וגם במישור."
         },
         {
           "left": {
             "kind": "text",
-            "text": "״הוכיחו ש־$MN\\parallel AD$״"
+            "text": "״הוכיחו ש $MN\\parallel AD$״"
           },
-          "right": "להראות ש־$\\overrightarrow{MN}=k\\overrightarrow{AD}$",
+          "right": "להראות ש $\\overrightarrow{MN}=k\\overrightarrow{AD}$",
           "hint": "מקבילות היא כפל במספר אחד."
         },
         {
           "left": {
             "kind": "text",
-            "text": "״הוכיחו ש־$E,F,G$ על ישר אחד״"
+            "text": "״הוכיחו ש $E,F,G$ על ישר אחד״"
           },
           "right": "שני חצים מאותה נקודה, אחד כפולה של השני",
           "hint": "כאן צריך גם נקודה משותפת."
@@ -53,9 +53,9 @@
       "slot": 2,
       "kind": "input",
       "title": "סעיף א: מביעים",
-      "text": "בסיס הפירמידה $SABCD$ הוא מקבילית. $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$. $M$ על $SC$, ו־$SM:MC=1:2$. כותבים $\\overrightarrow{AM}=x\\underline{u}+y\\underline{v}+z\\underline{w}$. מהו $z$?",
+      "text": "בסיס הפירמידה $SABCD$ הוא מקבילית. $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$. $M$ על $SC$, ו $SM:MC=1:2$. כותבים $\\overrightarrow{AM}=x\\underline{u}+y\\underline{v}+z\\underline{w}$. מהו $z$?",
       "figure": {
-        "label": "פירמידה SABCD שבסיסה מקבילית, החצים u, v, w יוצאים מ־A, ו־M על SC",
+        "label": "פירמידה SABCD שבסיסה מקבילית, החצים u, v, w יוצאים מ A, ו M על SC",
         "x": [
           -2.33322293742525,
           4.370529633319893
@@ -274,12 +274,12 @@
         {
           "kind": "number",
           "value": 0.3333333333333333,
-          "say": "$\\frac13$ הוא המקדם של $\\underline{u}$ ושל $\\underline{v}$. $M$ קרובה ל־$S$, אז $\\underline{w}$ צריך לקבל יותר."
+          "say": "$\\frac13$ הוא המקדם של $\\underline{u}$ ושל $\\underline{v}$. $M$ קרובה ל $S$, אז $\\underline{w}$ צריך לקבל יותר."
         },
         {
           "kind": "number",
           "value": 1,
-          "say": "$\\underline{w}$ הביא אתכם ל־$S$. בדרך מ־$S$ ל־$C$ יורדים, וזה מחסיר חלק מ־$\\underline{w}$."
+          "say": "$\\underline{w}$ הביא אתכם ל $S$. בדרך מ $S$ ל $C$ יורדים, וזה מחסיר חלק מ $\\underline{w}$."
         },
         {
           "kind": "number",
@@ -304,7 +304,7 @@
             },
             {
               "text": "$\\underline{u}+\\underline{v}+\\underline{w}$",
-              "say": "מ־$S$ יורדים ל־$A$, וזה נגד $\\underline{w}$."
+              "say": "מ $S$ יורדים ל $A$, וזה נגד $\\underline{w}$."
             }
           ]
         },
@@ -316,9 +316,9 @@
       "slot": 3,
       "kind": "choice",
       "title": "סעיף ב: מתכננים",
-      "text": "המישור $ADM$ חותך את $SB$ בנקודה $N$. איזה זוג הצגות יתאים ל־$\\overrightarrow{AN}$?",
+      "text": "המישור $ADM$ חותך את $SB$ בנקודה $N$. איזה זוג הצגות יתאים ל $\\overrightarrow{AN}$?",
       "figure": {
-        "label": "פירמידה SABCD שבסיסה מקבילית, החצים u, v, w יוצאים מ־A, ו־M על SC. המישור ADM חותך את SB בנקודה N",
+        "label": "פירמידה SABCD שבסיסה מקבילית, החצים u, v, w יוצאים מ A, ו M על SC. המישור ADM חותך את SB בנקודה N",
         "x": [
           -2.33322293742525,
           4.370529633319893
@@ -603,7 +603,7 @@
         },
         {
           "text": "בישר: $k(\\underline{u}-\\underline{w})$. במישור: $s\\underline{v}+r\\overrightarrow{AM}$",
-          "say": "$k\\overrightarrow{SB}$ מתחיל ב־$S$. מ־$A$ צריך קודם להגיע אליה."
+          "say": "$k\\overrightarrow{SB}$ מתחיל ב $S$. מ $A$ צריך קודם להגיע אליה."
         },
         {
           "text": "בישר: $\\underline{w}+k(\\underline{u}-\\underline{w})$. במישור: $\\underline{w}+s\\underline{v}+r\\overrightarrow{AM}$",
@@ -616,7 +616,7 @@
       ],
       "help": {
         "nudge": "בדקו בכל הצגה מאיפה מתחילים, וכמה אותיות שונות יש.",
-        "explain": "על הישר: $\\overrightarrow{AN}=\\overrightarrow{AS}+k\\overrightarrow{SB}$. במישור: $A$ היא נקודת הכניסה והכיוונים הם $\\overrightarrow{AD}$ ו־$\\overrightarrow{AM}$."
+        "explain": "על הישר: $\\overrightarrow{AN}=\\overrightarrow{AS}+k\\overrightarrow{SB}$. במישור: $A$ היא נקודת הכניסה והכיוונים הם $\\overrightarrow{AD}$ ו $\\overrightarrow{AM}$."
       },
       "done": "המישור עובר דרך נקודת המוצא $A$, ולכן אין צורך בצעד כניסה. לכן $A$ היא בחירה טובה כאן."
     },
@@ -636,7 +636,7 @@
           "others": [
             {
               "tex": "r",
-              "say": "המקדם של $\\underline{u}$ ב־$\\overrightarrow{AM}$ הוא $\\frac13$, לא $1$."
+              "say": "המקדם של $\\underline{u}$ ב $\\overrightarrow{AM}$ הוא $\\frac13$, לא $1$."
             },
             {
               "tex": "s+\\tfrac r3",
@@ -649,7 +649,7 @@
           "others": [
             {
               "tex": "s",
-              "say": "גם ב־$\\overrightarrow{AM}$ יש $\\underline{v}$. ספרו את שני המקורות."
+              "say": "גם ב $\\overrightarrow{AM}$ יש $\\underline{v}$. ספרו את שני המקורות."
             },
             {
               "tex": "\\tfrac r3",
@@ -681,7 +681,7 @@
       "slot": 5,
       "kind": "input",
       "title": "היחס",
-      "text": "$1-k=2k$, ו־$\\overrightarrow{SN}=k\\overrightarrow{SB}$. חשבו את $\\dfrac{SN}{NB}$.",
+      "text": "$1-k=2k$, ו $\\overrightarrow{SN}=k\\overrightarrow{SB}$. חשבו את $\\dfrac{SN}{NB}$.",
       "before": "\\frac{SN}{NB}=",
       "answer": {
         "kind": "number",
@@ -706,14 +706,14 @@
         }
       ],
       "help": {
-        "nudge": "$k=\\frac13$. איזה חלק מ־$SB$ נשאר ל־$NB$?",
+        "nudge": "$k=\\frac13$. איזה חלק מ $SB$ נשאר ל $NB$?",
         "sub": {
           "ask": "אם $SN=\\frac13SB$, מהו $NB$?",
           "options": [
             {
               "text": "$\\frac23SB$",
               "ok": true,
-              "say": "כן. עכשיו חלקו $\\frac13$ ב־$\\frac23$."
+              "say": "כן. עכשיו חלקו $\\frac13$ ב $\\frac23$."
             },
             {
               "text": "$\\frac13SB$",
@@ -729,9 +729,9 @@
       "slot": 6,
       "kind": "choice",
       "title": "סעיף ג: איזה מרובע?",
-      "text": "$\\overrightarrow{AN}=\\frac13\\underline{u}+\\frac23\\underline{w}$ ו־$\\overrightarrow{AM}=\\frac13\\underline{u}+\\frac13\\underline{v}+\\frac23\\underline{w}$. מה אפשר לומר על המרובע $ANMD$?",
+      "text": "$\\overrightarrow{AN}=\\frac13\\underline{u}+\\frac23\\underline{w}$ ו $\\overrightarrow{AM}=\\frac13\\underline{u}+\\frac13\\underline{v}+\\frac23\\underline{w}$. מה אפשר לומר על המרובע $ANMD$?",
       "figure": {
-        "label": "פירמידה SABCD שבסיסה מקבילית, החצים u, v, w יוצאים מ־A, ו־M על SC. המישור ADM חותך את SB בנקודה N",
+        "label": "פירמידה SABCD שבסיסה מקבילית, החצים u, v, w יוצאים מ A, ו M על SC. המישור ADM חותך את SB בנקודה N",
         "x": [
           -2.33322293742525,
           4.370529633319893
@@ -1033,7 +1033,7 @@
       "slot": 7,
       "kind": "manipulate",
       "title": "מה אם מזיזים את M?",
-      "text": "עכשיו $\\overrightarrow{SM}=m\\,\\overrightarrow{SC}$. הזיזו את $M$, ומצאו את המקום שבו $NM$ הוא **חצי** מ־$AD$.",
+      "text": "עכשיו $\\overrightarrow{SM}=m\\,\\overrightarrow{SC}$. הזיזו את $M$, ומצאו את המקום שבו $NM$ הוא **חצי** מ $AD$.",
       "previewText": "בסיס הפירמידה $SABCD$ הוא מקבילית. המישור $ADM$ חותך את $SB$ בנקודה $N$. הזיזו את $M$ לאורך $SC$ עד שאורך $NM$ יהיה **חצי** מאורך $AD$.",
       "widget": {
         "label": "אותה פירמידה עם החתך ADM. אפשר להזיז את M לאורך SC, והנקודה N זזה איתה",
@@ -1097,16 +1097,16 @@
               }
             ]
           },
-          "say": "$NM$ קצר מחצי $AD$. ככל ש־$M$ יורדת, מה קורה לו?"
+          "say": "$NM$ קצר מחצי $AD$. ככל ש $M$ יורדת, מה קורה לו?"
         },
         {
           "say": "$NM$ כבר ארוך מחצי $AD$. עלו מעט."
         }
       ],
       "help": {
-        "nudge": "ב־$m=\\frac13$ קיבלנו $NM=\\frac13AD$. נחשו את הכלל.",
+        "nudge": "ב $m=\\frac13$ קיבלנו $NM=\\frac13AD$. נחשו את הכלל.",
         "sub": {
-          "ask": "מה קורה כאשר $m=1$, כלומר $M=C$ ו־$N=B$?",
+          "ask": "מה קורה כאשר $m=1$, כלומר $M=C$ ו $N=B$?",
           "options": [
             {
               "text": "$NM=AD$",
@@ -1115,7 +1115,7 @@
             },
             {
               "text": "$NM=0$",
-              "say": "זה קורה ב־$m=0$, כששתי הנקודות ב־$S$."
+              "say": "זה קורה ב $m=0$, כששתי הנקודות ב $S$."
             }
           ]
         },
@@ -1127,7 +1127,7 @@
       "slot": 8,
       "kind": "order",
       "title": "כותבים תשובה לסעיף ג",
-      "text": "סדרו הוכחה מסודרת לכך ש־$ANMD$ טרפז (כאשר $SM:MC=1:2$).",
+      "text": "סדרו הוכחה מסודרת לכך ש $ANMD$ טרפז (כאשר $SM:MC=1:2$).",
       "lines": [
         {
           "text": "$\\overrightarrow{NM}=\\overrightarrow{AM}-\\overrightarrow{AN}$",

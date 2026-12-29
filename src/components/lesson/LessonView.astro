@@ -36,7 +36,7 @@ const toc = split ? [] : [
       <p class="lesson-meta">
         <span>שיעור {topic.lessons.indexOf(lesson.id) + 1} מתוך {topic.lessons.length}</span>
         {split && <span>{units.length === 1 ? 'יחידה אחת' : `${units.length} יחידות`}</span>}
-        <span>כ־{minutes} דקות קריאה</span>
+        <span>בערך {minutes} דקות קריאה</span>
       </p>
       {split && <p class="resume"><a class="btn btn-primary" id="resume" href={`/lessons/${units[0].id}/`} data-units={JSON.stringify(units.map(unitInfo))}>להתחיל ביחידה הראשונה</a> <span class="muted" id="resume-note"></span></p>}
     </header>

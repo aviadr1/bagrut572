@@ -75,7 +75,7 @@ export function partFields(): Field[] {
       { name: 'open', label: 'תשובה פתוחה', fields: [display()] },
       { name: 'choice', label: 'בחירה', fields: [
         { name: 'options', label: 'אפשרויות', widget: 'list', min: 2, field: prose('option', 'אפשרות'), allow_reorder: false },
-        { name: 'correct', label: 'מספר התשובה הנכונה, החל מ־0', widget: 'number', min: 0 },
+        { name: 'correct', label: 'מספר התשובה הנכונה, החל מ 0', widget: 'number', min: 0 },
       ] },
     ] },
     { name: 'optionFigures', label: 'שרטוטים לפי סדר האפשרויות', widget: 'list', typeKey: 'kind', types: figureTypes(), collapsed: true, ...optional },
@@ -102,7 +102,7 @@ export function exerciseCollections(titles: Record<string, string>): Collection[
       figureField('figure', 'שרטוט לכל התרגיל'),
       { name: 'parts', label: 'סעיפים', widget: 'list', min: 1, allow_reorder: false, allow_duplicate: false,
         allow_remove: false, summary: '{{prompt}}', fields: [
-          { name: 'slot', label: 'מספר הסעיף בהתקדמות, החל מ־0', widget: 'number', min: 0, default: 0,
+          { name: 'slot', label: 'מספר הסעיף בהתקדמות, החל מ 0', widget: 'number', min: 0, default: 0,
             hint: 'השאירו מספרים קיימים ללא שינוי. בסעיף חדש כתבו את המספר הבא.' },
           ...partFields(),
         ] },

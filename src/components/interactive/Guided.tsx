@@ -42,9 +42,9 @@ export default function Guided({ unit, goal, minutes, count, next, children, loa
   if (content) return <Suspense fallback={<div className="gl" />}><Player unit={unit} content={content} next={next} /></Suspense>;
   return (
     <section className={children ? 'gl gl-intro gl-with-graph' : 'gl gl-intro'} aria-label="לנסות יחד" data-ready={saved && (!children || loaded) ? '' : undefined}>
-      <p className="gl-kicker">{children ? <>התנסות חופשית<span className="gl-meta"> · בשיעור {count} צעדים · כ־{minutes} דקות</span></> : 'לנסות יחד'}</p>
+      <p className="gl-kicker">{children ? <>התנסות חופשית<span className="gl-meta"> · בשיעור {count} צעדים · בערך {minutes} דקות</span></> : 'לנסות יחד'}</p>
       <p className="gl-goal">{goal}</p>
-      {!children && <p className="gl-meta">{count} צעדים קצרים, כ־{minutes} דקות. אתם פותרים, ומקבלים תגובה על כל צעד.</p>}
+      {!children && <p className="gl-meta">{count} צעדים קצרים, בערך {minutes} דקות. אתם פותרים, ומקבלים תגובה על כל צעד.</p>}
       <div className="gl-actions">
         <button type="button" className="btn btn-primary" disabled={!saved || state === 'loading'} onClick={start}>
           {state === 'loading' ? 'טוען…' : middle ? `ממשיכים מצעד ${saved.at + 1}` : saved?.done ? 'עוד פעם' : 'מתחילים'}

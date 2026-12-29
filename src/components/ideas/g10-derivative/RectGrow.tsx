@@ -18,7 +18,7 @@ export default function RectGrow() {
     <Sim name="RectGrow" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-1.2, 10.2]} y={[-1.1, 5.2]} aspect={0.56} axes={false} grid={false} label={`מלבן 8 על 3, מוארך ב־${fmt(a)} לרוחב וב־${fmt(b)} לגובה`}>
+        <Plot x={[-1.2, 10.2]} y={[-1.1, 5.2]} aspect={0.56} axes={false} grid={false} label={`מלבן 8 על 3, מוארך ב ${fmt(a)} לרוחב וב ${fmt(b)} לגובה`}>
           <Poly pts={box(0, 0, W, H)} close stroke={C.a} fill={C.a} fillOpacity={0.14} />
           {a > 0 && <Poly pts={box(W, 0, a, H)} close stroke={C.c} fill={C.c} fillOpacity={0.4} width={1.5} />}
           {b > 0 && <Poly pts={box(0, H, W, b)} close stroke={C.b} fill={C.b} fillOpacity={0.35} width={1.5} />}

@@ -1,6 +1,6 @@
 [
   {
-    "title": "דפי נוסחאות ל־5 יחידות, תוכנית חדשה",
+    "title": "דפי נוסחאות ל 5 יחידות, תוכנית חדשה",
     "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/5-MATH-Formula_NEW.pdf",
     "source": "משרד החינוך",
     "topic": "exam",
@@ -42,7 +42,7 @@
     "note": "מה הבודקים מצפים לראות כתוב במחברת."
   },
   {
-    "title": "המלצות הוראה ל־5 יחידות, תשפ\"ז",
+    "title": "המלצות הוראה ל 5 יחידות, תשפ\"ז",
     "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/mafmar/5-points-tashpaz.pdf",
     "source": "משרד החינוך",
     "topic": "exam",
@@ -941,7 +941,7 @@
     "solved": true
   },
   {
-    "title": "כל בגרויות 572 ו־582 עם סרטוני פתרון",
+    "title": "כל בגרויות 572 ו 582 עם סרטוני פתרון",
     "url": "https://mickmath.co.il/topic-category/5-units-math-grade-12/exams-572",
     "source": "המרחב המתמטי",
     "topic": "exam",
@@ -949,7 +949,7 @@
     "solved": true
   },
   {
-    "title": "בגרויות 582 ו־572 עם פתרון כתוב",
+    "title": "בגרויות 582 ו 572 עם פתרון כתוב",
     "url": "https://www.m-math.co.il/5/582/exam-582/",
     "source": "לומדים מתמטיקה",
     "topic": "exam",
@@ -1285,7 +1285,7 @@
     "kind": "course"
   },
   {
-    "title": "משפט דה־מואבר",
+    "title": "משפט דה מואבר",
     "url": "https://mickmath.co.il/topic-category/5-units-math-grade-12/complex-numbers-5-units/de-moivre-theorems-5-units",
     "source": "המרחב המתמטי",
     "topic": "complex",
@@ -1344,7 +1344,7 @@
     "kind": "summary"
   },
   {
-    "title": "נוסחת דה־מואבר",
+    "title": "נוסחת דה מואבר",
     "url": "https://www.m-math.co.il/5/582/de-moivres-formula/",
     "source": "לומדים מתמטיקה",
     "topic": "complex",
@@ -1709,7 +1709,7 @@
     "source": "GuyAI",
     "topic": "growth",
     "kind": "summary",
-    "note": "נכתב ל־4 יחידות. העקרונות זהים."
+    "note": "נכתב ל 4 יחידות. העקרונות זהים."
   },
   {
     "title": "גידול מעריכי מול דעיכה",
@@ -1720,7 +1720,7 @@
     "note": "באנגלית."
   },
   {
-    "title": "המרחב הפדגוגי למתמטיקה — כיתה ט׳",
+    "title": "המרחב הפדגוגי למתמטיקה, כיתה ט׳",
     "url": "https://pop.education.gov.il/tchumey_daat/matmatika/",
     "source": "משרד החינוך",
     "topic": "g9-algebra",
@@ -1729,7 +1729,7 @@
     "note": "מקבצי שאלות, משימות אוריינות ומבחני מפמ\"ר לכיתה ט׳."
   },
   {
-    "title": "Mode53 — דפי עבודה ומבחנים לכיתה ט׳",
+    "title": "Mode53, דפי עבודה ומבחנים לכיתה ט׳",
     "url": "https://www.mode53.com/",
     "source": "עובד לב ארי",
     "topic": "g9-algebra",
@@ -1738,7 +1738,7 @@
     "note": "דפי עבודה, תרגילים ומבחנים עם פתרונות לכיתה ט׳."
   },
   {
-    "title": "קיבינימטיקה — פתרונות מלאים לכיתה ט׳",
+    "title": "קיבינימטיקה, פתרונות מלאים לכיתה ט׳",
     "url": "https://kibinimatika.org/",
     "source": "עובד לב ארי",
     "topic": "g9-geometry",
@@ -1747,7 +1747,7 @@
     "note": "פתרונות מלאים לספרי לימוד ודפי תרגול באלגברה ובגאומטריה."
   },
   {
-    "title": "MyGeva — פתרונות וידאו לספרי כיתה ט׳",
+    "title": "MyGeva, פתרונות וידאו לספרי כיתה ט׳",
     "url": "https://my.geva.co.il/",
     "source": "יואל גבע",
     "topic": "g9-graphs",

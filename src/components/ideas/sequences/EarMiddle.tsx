@@ -20,7 +20,7 @@ export default function EarMiddle() {
     <Sim name="EarMiddle" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-0.6, 2.6]} y={[-150, 990]} aspect={0.8} axes={false} grid={false} label={`שלושה צלילים: 440, ${f} ו־880 הרץ`}>
+        <Plot x={[-0.6, 2.6]} y={[-150, 990]} aspect={0.8} axes={false} grid={false} label={`שלושה צלילים: 440, ${f} ו 880 הרץ`}>
           <Bars bars={[{ v: LOW, top: '440' }, { v: f, top: String(f), fill: C.b }, { v: HIGH, top: '880' }]} gaps={[`×${fmt(up, 3)}`, `×${fmt(on, 3)}`]} gapFill={ok ? C.b : C.fg} />
           <Handle at={p(1, f - 42)} name="הצליל האמצעי" color={C.b} valueText={`${f} הרץ`} onMove={(q) => move(q.y + 42)} onArrow={(dx, dy) => move(f + (dx + dy) * 5)} />
         </Plot></>}>

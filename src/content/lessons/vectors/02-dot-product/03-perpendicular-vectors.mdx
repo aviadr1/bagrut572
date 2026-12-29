@@ -17,7 +17,7 @@ import Drawing from '~/components/ideas/Drawing.astro';
 
 export const boxF = [['A','B','C','D'], ["A'","B'","C'","D'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','D',"D'","C'"], ['D','A',"A'","D'"]];
 
-בשאלות על גופים מבקשים שוב ושוב להוכיח ששני קטעים מאונכים. בציור של גוף תלת־ממדי הזווית נראית אחרת מהזווית האמיתית, ולכן אי אפשר לסמוך על העין. המכפלה הסקלרית נותנת מבחן במספרים.
+בשאלות על גופים מבקשים שוב ושוב להוכיח ששני קטעים מאונכים. בציור של גוף תלת ממדי הזווית נראית אחרת מהזווית האמיתית, ולכן אי אפשר לסמוך על העין. המכפלה הסקלרית נותנת מבחן במספרים.
 
 נניח שהשמש נמצאת בדיוק מעל הראש. מוט נטוי מטיל צל על הרצפה. מוט שעומד זקוף לא מטיל צל.
 
@@ -33,19 +33,19 @@ $$
 
 במילים: שני וקטורים מאונכים בדיוק כשהמכפלה הסקלרית שלהם היא אפס. בגאומטריה רגילה, כדי להוכיח מאונכות מחפשים משולשים חופפים או זוויות. כאן מחשבים מספר אחד.
 
-**ומה אם הקטעים לא נפגשים?** גם אז אפשר לשאול. לווקטור אין מקום קבוע, ולכן אפשר להזיז חץ אחד עד שיצא מאותה נקודה של השני. בקובייה $AB'$ מאונך ל־$CD'$ אף שהם בפאות נפרדות:
+**ומה אם הקטעים לא נפגשים?** גם אז אפשר לשאול. לווקטור אין מקום קבוע, ולכן אפשר להזיז חץ אחד עד שיצא מאותה נקודה של השני. בקובייה $AB'$ מאונך ל $CD'$ אף שהם בפאות נפרדות:
 
 <Solid points={{A:[0,0,0],B:[3,0,0],C:[3,3,0],D:[0,3,0],"A'":[0,0,3],"B'":[3,0,3],"C'":[3,3,3],"D'":[0,3,3]}} faces={boxF} segments={[{from:'A',to:"B'",color:1},{from:'C',to:"D'",color:2}]} az={35} alt="קובייה עם האלכסונים AB' ו-CD' בפאות נגדיות" />
 
-**ומה אם יש פרמטר?** "מאונך" הוא משוואה אחת: המכפלה שווה ל־$0$. משוואה אחת מספיקה כדי למצוא נעלם אחד.
+**ומה אם יש פרמטר?** "מאונך" הוא משוואה אחת: המכפלה שווה ל $0$. משוואה אחת מספיקה כדי למצוא נעלם אחד.
 
-**באילו שאלות זה מופיע?** "הוכיחו ש־$AB\perp SC$", "מצאו לאיזה $k$ הזווית ישרה", או "איזה מרובע זה?".
+**באילו שאלות זה מופיע?** "הוכיחו ש $AB\perp SC$", "מצאו לאיזה $k$ הזווית ישרה", או "איזה מרובע זה?".
 
 <Steps title="השיטה">
 
 1. מביעים את שני הווקטורים באמצעות הבסיס.
 2. כופלים, פותחים סוגריים, ומציבים מטבלת המכפלות.
-3. בהוכחה: מראים שהתוצאה $0$. עם פרמטר: משווים ל־$0$ ופותרים.
+3. בהוכחה: מראים שהתוצאה $0$. עם פרמטר: משווים ל $0$ ופותרים.
 
 </Steps>
 
@@ -53,11 +53,11 @@ $$
 
 <Example title="הזוג שבציור">
 
-בקובייה שמקצועה $a$ נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. הוכיחו ש־$AB'\perp CD'$.
+בקובייה שמקצועה $a$ נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. הוכיחו ש $AB'\perp CD'$.
 
 מה ידוע על קובייה? כל המקצועות שווים, וכל שניים שנפגשים מאונכים. לכן כל מכפלה מעורבת היא $0$. נביע את האלכסונים במקצועות:
 
-$\overrightarrow{AB'}=\underline{u}+\underline{w}$, כי הולכים מ־$A$ ל־$B$ ועולים. $\overrightarrow{CD'}=\underline{w}-\underline{u}$, כי עולים מ־$C$ ל־$C'$ והולכים ל־$D'$, נגד $\underline{u}$.
+$\overrightarrow{AB'}=\underline{u}+\underline{w}$, כי הולכים מ $A$ ל $B$ ועולים. $\overrightarrow{CD'}=\underline{w}-\underline{u}$, כי עולים מ $C$ ל $C'$ והולכים ל $D'$, נגד $\underline{u}$.
 
 $$
 \begin{aligned}(\underline{u}+\underline{w})\cdot(\underline{w}-\underline{u})&=|\underline{w}|^2-|\underline{u}|^2\\&=a^2-a^2=0\end{aligned}
@@ -72,7 +72,7 @@ $$
 
 <Reveal>
 
-נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$. האלכסונים הם $\underline{u}+\underline{v}$ ו־$\underline{v}-\underline{u}$, והם שווים באורכם. לכן $|\underline{u}+\underline{v}|^2=|\underline{u}-\underline{v}|^2$. פותחים סוגריים ומצמצמים: $2\underline{u}\cdot\underline{v}=-2\underline{u}\cdot\underline{v}$, ולכן $\underline{u}\cdot\underline{v}=0$. יש זווית ישרה, והמקבילית היא מלבן.
+נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$. האלכסונים הם $\underline{u}+\underline{v}$ ו $\underline{v}-\underline{u}$, והם שווים באורכם. לכן $|\underline{u}+\underline{v}|^2=|\underline{u}-\underline{v}|^2$. פותחים סוגריים ומצמצמים: $2\underline{u}\cdot\underline{v}=-2\underline{u}\cdot\underline{v}$, ולכן $\underline{u}\cdot\underline{v}=0$. יש זווית ישרה, והמקבילית היא מלבן.
 
 באותה דרך:
 
@@ -89,13 +89,13 @@ $$
 
 <Example title="נקודה על מקצוע">
 
-$|\underline{u}|=3$, $|\underline{v}|=2$, $\underline{u}\cdot\underline{v}=3$. לאיזה $k$ הווקטור $\underline{v}-k\underline{u}$ מאונך ל־$\underline{u}$?
+$|\underline{u}|=3$, $|\underline{v}|=2$, $\underline{u}\cdot\underline{v}=3$. לאיזה $k$ הווקטור $\underline{v}-k\underline{u}$ מאונך ל $\underline{u}$?
 
 <Reveal>
 
 $(\underline{v}-k\underline{u})\cdot\underline{u}=3-9k=0$, ולכן $k=\frac13$.
 
-**מה עשינו?** הורדנו מ־$\underline{v}$ את החלק שהולך בכיוון $\underline{u}$. מה שנשאר מאונך ל־$\underline{u}$. ברעיון הזה נשתמש שוב כשנחפש [עקב של אנך](/lessons/vectors/02-dot-product/05-foot-of-perpendicular/).
+**מה עשינו?** הורדנו מ $\underline{v}$ את החלק שהולך בכיוון $\underline{u}$. מה שנשאר מאונך ל $\underline{u}$. ברעיון הזה נשתמש שוב כשנחפש [עקב של אנך](/lessons/vectors/02-dot-product/05-foot-of-perpendicular/).
 
 </Reveal>
 </Example>

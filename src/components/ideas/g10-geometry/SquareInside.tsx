@@ -19,7 +19,7 @@ export default function SquareInside() {
     <Sim name="SquareInside" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={g} onChange={setG} options={wording.options} />
-        <Plot x={[-4.6, 6.8]} y={[-5.3, 3.9]} aspect={0.807} axes={false} grid={false} label={`מרובע עם אלכסונים ${a} ו־${b} וזווית ${t} מעלות ביניהם. בפנים ${INNER.find(([x]) => x === k)![2]}`}>
+        <Plot x={[-4.6, 6.8]} y={[-5.3, 3.9]} aspect={0.807} axes={false} grid={false} label={`מרובע עם אלכסונים ${a} ו ${b} וזווית ${t} מעלות ביניהם. בפנים ${INNER.find(([x]) => x === k)![2]}`}>
           <Shape pts={q} /><Shape pts={middles(q)} color={C.b} fill={0.25} /><Line a={A} b={Cc} color={C.c} dash="6 5" /><Line a={B} b={D} color={C.d} dash="6 5" />
           {([[A, 'A'], [B, 'B'], [Cc, 'C'], [D, 'D']] as const).map(([at, n]) => <Corner key={n} at={at} name={n} from={o} />)}
         </Plot></>}>
@@ -28,7 +28,7 @@ export default function SquareInside() {
         <Slider label="$BD$" value={b} min={4} max={8} step={1} show={`${b}`} onChange={(v) => move(a, v, t)} />
         <Slider label="הזווית ביניהם" value={t} min={50} max={130} step={10} show={`${t}^\\circ`} onChange={(v) => move(a, b, v)} />
       </Controls>
-      <Live items={[{ text: `הצלעות הפנימיות: $${a / 2}$ ו־$${b / 2}$`, tone: C.b }, { text: `עכשיו בפנים: ${INNER.find(([x]) => x === k)![2]}`, strong: true }]} />
+      <Live items={[{ text: `הצלעות הפנימיות: $${a / 2}$ ו $${b / 2}$`, tone: C.b }, { text: `עכשיו בפנים: ${INNER.find(([x]) => x === k)![2]}`, strong: true }]} />
       <Reply {...squareReply(g, seen.includes('square'))} />
       <Found caption={wording.caption} head={wording.headers} rows={INNER.map(([id, d, what]) => ({ key: id, cells: [d, what], seen: seen.includes(id), now: id === k }))} />
     </Sim>

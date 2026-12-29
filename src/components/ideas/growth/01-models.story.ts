@@ -28,7 +28,7 @@ export const carbon = (years: number): number => 0.5 ** (years / HALF_LIFE);
 export const AGES = [5730, 11460, 17190, 57300] as const;
 export type CarbonGuess = 'none' | 'quarter' | 'half';
 export const carbonReply = (g: CarbonGuess | '', reached: boolean): Said => answer(g, reached, {
-  ask: 'בחרו ניחוש, ואז קדמו את השנים ל־$11460$.', go: `קדמו את השנים ל־$${2 * HALF_LIFE}$ ובדקו.`,
+  ask: 'בחרו ניחוש, ואז קדמו את השנים ל $11460$.', go: `קדמו את השנים ל $${2 * HALF_LIFE}$ ובדקו.`,
   options: {
     none: ['ניחשתם שלא יישאר כלום.', 'כך היה אילו אותה כמות הייתה מתפרקת בכל תקופה. אבל אחרי התקופה הראשונה יש רק חצי מהאטומים, ולכן מתפרקים חצי ממה שהתפרק קודם. נשאר רבע.'],
     quarter: ['ניחשתם רבע.', 'בכל $5730$ שנה נשאר חצי ממה שהיה בתחילת התקופה. חצי של חצי הוא רבע.'],
@@ -41,7 +41,7 @@ export const doubling = (r: number): number => Math.log(2) / Math.log1p(r / 100)
 export const RATES = [1, 2, 7, 10, 20] as const;
 export type DoubleGuess = 'y7' | 'y10' | 'y14';
 export const doubleReply = (g: DoubleGuess | '', reached: boolean): Said => answer(g, reached, {
-  ask: 'בחרו ניחוש, ואז הזיזו את הריבית ל־$7\\%$.', go: 'הזיזו את הריבית ל־$7\\%$ ובדקו.',
+  ask: 'בחרו ניחוש, ואז הזיזו את הריבית ל $7\\%$.', go: 'הזיזו את הריבית ל $7\\%$ ובדקו.',
   options: {
     y7: ['ניחשתם $7$ שנים.', `זה מוקדם מדי: אחרי $7$ שנים יש פי $${fmt(1.07 ** 7)}$. ההכפלה מגיעה אחרי $${fmt(doubling(7), 1)}$ שנים.`],
     y10: ['ניחשתם $10$ שנים.', `יצא $${fmt(doubling(7), 1)}$. הכסף מגיע להכפלה לפני $14$ שנים, כי גם הריבית צוברת ריבית.`],

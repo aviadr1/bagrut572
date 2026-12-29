@@ -71,11 +71,11 @@
           "others": [
             {
               "tex": "\\frac53",
-              "say": "בכל השברים הקטן במונה, ולכן היחס קטן מ־$1$."
+              "say": "בכל השברים הקטן במונה, ולכן היחס קטן מ $1$."
             },
             {
               "tex": "\\frac34",
-              "say": "בדקו: $\\frac9{15}$ מצטמצם ב־$3$."
+              "say": "בדקו: $\\frac9{15}$ מצטמצם ב $3$."
             }
           ]
         }
@@ -90,7 +90,7 @@
       "slot": 3,
       "kind": "manipulate",
       "title": "דומה, אבל לא מקביל",
-      "text": "$AB=10$, $AC=8$, $AD=4$. הזיזו את $E$ עד ש־$\\triangle ADE\\sim\\triangle ACB$. שימו לב לסדר האותיות.",
+      "text": "$AB=10$, $AC=8$, $AD=4$. הזיזו את $E$ עד ש $\\triangle ADE\\sim\\triangle ACB$. שימו לב לסדר האותיות.",
       "widget": {
         "label": "משולש ABC, נקודה D על AB, ונקודה E שזזה על AC",
         "x": [
@@ -128,7 +128,7 @@
             "kind": "predicate",
             "key": "predicate2"
           },
-          "say": "כאן $DE\\parallel BC$, ו־$\\triangle ADE\\sim\\triangle ABC$. ביקשנו שהאות $D$ תתאים ל־$C$."
+          "say": "כאן $DE\\parallel BC$, ו $\\triangle ADE\\sim\\triangle ABC$. ביקשנו שהאות $D$ תתאים ל $C$."
         },
         {
           "when": {
@@ -141,17 +141,17 @@
               }
             ]
           },
-          "say": "$\\frac{AE}{AB}$ עדיין קטן מ־$0.5$."
+          "say": "$\\frac{AE}{AB}$ עדיין קטן מ $0.5$."
         },
         {
-          "say": "$\\frac{AE}{AB}$ כבר גדול מ־$0.5$."
+          "say": "$\\frac{AE}{AB}$ כבר גדול מ $0.5$."
         }
       ],
       "help": {
         "nudge": "הזווית $\\sphericalangle A$ משותפת. צריך ששני היחסים יהיו שווים.",
         "explain": "$\\frac{AE}{10}=\\frac12$, ולכן $AE=5$.",
         "sub": {
-          "ask": "בדמיון $\\triangle ADE\\sim\\triangle ACB$, איזו צלע מתאימה ל־$AE$?",
+          "ask": "בדמיון $\\triangle ADE\\sim\\triangle ACB$, איזו צלע מתאימה ל $AE$?",
           "options": [
             {
               "text": "$AB$",
@@ -165,13 +165,13 @@
           ]
         }
       },
-      "done": "שני יחסים שווים והזווית ביניהם משותפת: צ.ז.צ. ו־$DE$ נטוי, לא מקביל ל־$BC$."
+      "done": "שני יחסים שווים והזווית ביניהם משותפת: צ.ז.צ. ו $DE$ נטוי, לא מקביל ל $BC$."
     },
     {
       "slot": 4,
       "kind": "find",
       "title": "איזו שורה לא נובעת מהנתונים?",
-      "text": "$KL=6$, $LM=8$, $PQ=9$, $QR=12$ ו־$\\sphericalangle K=\\sphericalangle P$. מצאו את השורה השגויה.",
+      "text": "$KL=6$, $LM=8$, $PQ=9$, $QR=12$ ו $\\sphericalangle K=\\sphericalangle P$. מצאו את השורה השגויה.",
       "lines": [
         {
           "text": "$\\frac{KL}{PQ}=\\frac69=\\frac23$",
@@ -184,12 +184,12 @@
         {
           "text": "$\\triangle KLM\\sim\\triangle PQR$ לפי צ.ז.צ",
           "wrong": true,
-          "say": "הזווית שבין $KL$ ל־$LM$ היא $\\sphericalangle L$, ונתנו את $\\sphericalangle K$. המשפט לא חל."
+          "say": "הזווית שבין $KL$ ל $LM$ היא $\\sphericalangle L$, ונתנו את $\\sphericalangle K$. המשפט לא חל."
         }
       ],
       "help": {
         "nudge": "סמנו את שתי הצלעות והקיפו את הזווית שביניהן.",
-        "explain": "$KL$ ו־$LM$ נפגשות ב־$L$. $\\sphericalangle K$ לא ביניהן."
+        "explain": "$KL$ ו $LM$ נפגשות ב $L$. $\\sphericalangle K$ לא ביניהן."
       },
       "done": "עם $\\sphericalangle L=\\sphericalangle Q$ ההוכחה הייתה תקינה."
     },
@@ -197,9 +197,9 @@
       "slot": 5,
       "kind": "order",
       "title": "מיחסים למקבילות",
-      "text": "$D$ על $AB$ ו־$E$ על $AC$. $AD=5$, $DB=15$, $AE=7$, $EC=21$. סדרו הוכחה ש־$DE\\parallel BC$.",
+      "text": "$D$ על $AB$ ו $E$ על $AC$. $AD=5$, $DB=15$, $AE=7$, $EC=21$. סדרו הוכחה ש $DE\\parallel BC$.",
       "figure": {
-        "label": "משולש ABC וקטע DE שקרוב ל־A",
+        "label": "משולש ABC וקטע DE שקרוב ל A",
         "x": [
           -1.4483,
           15.4483
@@ -350,11 +350,11 @@
       },
       "lines": [
         {
-          "text": "$AB=20$ ו־$AC=28$",
+          "text": "$AB=20$ ו $AC=28$",
           "why": "היחסים צריכים צלעות שלמות של המשולש הגדול."
         },
         {
-          "text": "$\\frac{AD}{AB}=\\frac{AE}{AC}=\\frac14$, ו־$\\sphericalangle A$ משותפת",
+          "text": "$\\frac{AD}{AB}=\\frac{AE}{AC}=\\frac14$, ו $\\sphericalangle A$ משותפת",
           "why": "אחרי שיש צלעות שלמות אפשר לחשב יחסים."
         },
         {

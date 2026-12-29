@@ -351,11 +351,11 @@ function Drill({ course, all }: { course: Course; all: TriageItem[] }) {
 
   const whatsappHref = useMemo(() => {
     const topicLabel = topic === 'all' ? `כל הנושאים, ${course.name}` : TOPIC_MAP[topic].title;
-    const totalLabel = mode === 'challenge' ? `${score}/${totalAnswered}` : `${score} תשובות נכונות ב־60 שניות`;
+    const totalLabel = mode === 'challenge' ? `${score}/${totalAnswered}` : `${score} תשובות נכונות ב 60 שניות`;
     const text =
       mode === 'challenge'
-        ? `עשיתי ${totalLabel} ב־${elapsedSec} שניות באתגר זיהוי טכניקה (${topicLabel}). נראה אתכם עוקפים אותי על אותן שאלות בדיוק:\n${shareUrl}`
-        : `הגעתי ל־${totalLabel} בזיהוי טכניקה (${topicLabel}). בואו נבדוק מה תעשו באתגר 10 שאלות:\n${shareUrl}`;
+        ? `עשיתי ${totalLabel} ב ${elapsedSec} שניות באתגר זיהוי טכניקה (${topicLabel}). נראה אתכם עוקפים אותי על אותן שאלות בדיוק:\n${shareUrl}`
+        : `הגעתי ל ${totalLabel} בזיהוי טכניקה (${topicLabel}). בואו נבדוק מה תעשו באתגר 10 שאלות:\n${shareUrl}`;
     return shareMessage(text);
   }, [mode, topic, score, totalAnswered, elapsedSec, shareUrl]);
 
@@ -393,7 +393,7 @@ function Drill({ course, all }: { course: Course; all: TriageItem[] }) {
       {friend && (
         <div className="triage-banner" role="status">
           <strong>
-            אתגר מחבר: לעקוף <span className="num">{friend.beat}/{challengeCount}</span> ב־<span className="num">{friend.time}</span> שניות
+            אתגר מחבר: לעקוף <span className="num">{friend.beat}/{challengeCount}</span> ב <span className="num">{friend.time}</span> שניות
           </strong>
           {friend.topic !== 'all' && <span> · נושא: {TOPIC_MAP[friend.topic].title}</span>}
         </div>
@@ -472,7 +472,7 @@ function Drill({ course, all }: { course: Course; all: TriageItem[] }) {
                   <strong className="num">
                     {best.challengeBest.score}/{best.challengeBest.total}
                   </strong>{' '}
-                  ב־<span className="num">{best.challengeBest.time}</span> שניות
+                  ב <span className="num">{best.challengeBest.time}</span> שניות
                 </span>
               )}
             </div>
@@ -486,7 +486,7 @@ function Drill({ course, all }: { course: Course; all: TriageItem[] }) {
             >
               {mode === 'sprint' ? 'התחלת ספרינט 60 שניות' : `התחלת אתגר (${challengeCount} שאלות)`}
             </button>
-            <span className="muted triage-hint">קיצורי מקלדת: 1–4 לבחירה, Enter להמשך.</span>
+            <span className="muted triage-hint">קיצורי מקלדת: 1 עד 4 לבחירה, Enter להמשך.</span>
           </div>
         </div>
       )}
@@ -582,7 +582,7 @@ function Drill({ course, all }: { course: Course; all: TriageItem[] }) {
               <div className="triage-feedback-actions">
                 {picked !== currentItem.correct && (
                   <a className="btn" href={`/lessons/${currentItem.unit}/`} target="_blank" rel="noreferrer">
-                    לתת־השיעור המתאים
+                    לתת השיעור המתאים
                   </a>
                 )}
                 <button ref={nextBtnRef} type="button" className="btn btn-primary" onClick={advance}>
@@ -601,8 +601,8 @@ function Drill({ course, all }: { course: Course; all: TriageItem[] }) {
           {friend && mode === 'challenge' && friend.seed === seed && (
             <p className={`triage-verdict ${beatFriend ? 'is-good' : 'is-bad'}`}>
               {beatFriend
-                ? `עקפתם את האתגר (${friend.beat}/${challengeCount} ב־${friend.time} שניות).`
-                : `הפעם לא עקפתם את האתגר (${friend.beat}/${challengeCount} ב־${friend.time} שניות). נסו שוב.`}
+                ? `עקפתם את האתגר (${friend.beat}/${challengeCount} ב ${friend.time} שניות).`
+                : `הפעם לא עקפתם את האתגר (${friend.beat}/${challengeCount} ב ${friend.time} שניות). נסו שוב.`}
             </p>
           )}
 
@@ -629,7 +629,7 @@ function Drill({ course, all }: { course: Course; all: TriageItem[] }) {
 
           <div className="triage-share">
             <a className="btn btn-primary" href={whatsappHref} target="_blank" rel="noreferrer">
-              שיתוף אתגר ב־WhatsApp
+              שיתוף אתגר ב WhatsApp
             </a>
             <button type="button" className="btn" onClick={copyLink}>
               {copied ? 'הקישור הועתק' : 'העתקת קישור אתגר'}
@@ -666,7 +666,7 @@ function Drill({ course, all }: { course: Course; all: TriageItem[] }) {
                   <li key={`${m.item.id}-${idx}`} data-topic={m.item.topic}>
                     <div className="triage-missed-head">
                       <span className="tag plate">{TOPIC_MAP[m.item.topic].title}</span>
-                      <a href={`/lessons/${m.item.unit}/`}>חזרה לתת־השיעור</a>
+                      <a href={`/lessons/${m.item.unit}/`}>חזרה לתת השיעור</a>
                     </div>
                     <p className="triage-missed-cue">
                       <MathText text={m.item.cue} />

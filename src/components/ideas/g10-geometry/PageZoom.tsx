@@ -20,7 +20,7 @@ export default function PageZoom() {
     <Sim name="PageZoom" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={g} onChange={setG} options={wording.options} />
-        <Plot x={[-0.5, 5]} y={[-0.4, 6.3]} aspect={1.218} axes={false} grid={false} label={`עמוד מוגדל ל־${z} אחוזים על דף A3. ${ok ? 'הוא נכנס' : 'הוא גולש'}`}>
+        <Plot x={[-0.5, 5]} y={[-0.4, 6.3]} aspect={1.218} axes={false} grid={false} label={`עמוד מוגדל ל ${z} אחוזים על דף A3. ${ok ? 'הוא נכנס' : 'הוא גולש'}`}>
           <Shape pts={rect(w, h)} color={ok ? C.b : C.d} fill={0.22} /><Shape pts={rect(A3.w, A3.h)} fill={0.05} />
         </Plot></>}>
       <Controls>

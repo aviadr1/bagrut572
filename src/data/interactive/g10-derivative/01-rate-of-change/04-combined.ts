@@ -14,6 +14,6 @@ export default {
     draw1: ({ x }) => { const y = 8 - (x - 3) ** 2 / 2, k = 3 - x; return [fn((t) => 8 - (t - 3) ** 2 / 2), line(k, x, y), dot(x, y, undefined, 'c')]; },
   },
   read: {
-    read1: ({ x }) => [r`גובה $f(${n2(x)})=${n2(8 - (x - 3) ** 2 / 2)}$`, r`המשיק עובר גם ב־$(${n2(x + 1)},${n2(8 - (x - 3) ** 2 / 2 + 3 - x)})$`],
+    read1: ({ x }) => [r`גובה $f(${n2(x)})=${n2(8 - (x - 3) ** 2 / 2)}$`, r`המשיק עובר גם ב $(${n2(x + 1)},${n2(8 - (x - 3) ** 2 / 2 + 3 - x)})$`],
   },
 } satisfies GuideBehaviors;

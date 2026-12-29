@@ -18,7 +18,7 @@ export default function TwoArms() {
     <Sim name="TwoArms" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-8.4, 11]} y={[-1.6, 7]} aspect={0.443} axes={false} grid={false} label={`שני מקלות באורך 10 ו־6, זווית ${t} מעלות ביניהם, והגובה ${fmt(h)}`}>
+        <Plot x={[-8.4, 11]} y={[-1.6, 7]} aspect={0.443} axes={false} grid={false} label={`שני מקלות באורך 10 ו 6, זווית ${t} מעלות ביניהם, והגובה ${fmt(h)}`}>
           <Seg a={p(-8.4, 0)} b={O} stroke={C.muted} width={1} dash="3 5" />
           <Seg a={p(-8.4, 3)} b={p(11, 3)} stroke={C.muted} width={1} dash="3 5" />
           <Poly pts={[O, A, B]} close stroke={C.a} width={1.5} fill={C.a} fillOpacity={0.16} />

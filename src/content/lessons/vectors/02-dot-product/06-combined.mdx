@@ -14,7 +14,7 @@ import Solid from '../../../../components/figures/Solid.astro';
 
 ## איך חושבים לפני שמתחילים
 
-כאן נפתור שאלת בגרות שלמה על פירמידה, בלי מערכת צירים. מסמנים שלושה מקצועות שיוצאים מקודקוד אחד ב־$\underline{u},\underline{v},\underline{w}$. כל אורך, זווית או מאונכות בשאלה כזו יוצאים מאותם **שישה מספרים**: שלושה ריבועי אורכים ושלוש מכפלות מעורבות. אחרי שהם כתובים, כבר לא צריך את הציור, ונשאר רק לחשב. לכן הטבלה באה לפני סעיף א, גם אם אף אחד לא ביקש אותה.
+כאן נפתור שאלת בגרות שלמה על פירמידה, בלי מערכת צירים. מסמנים שלושה מקצועות שיוצאים מקודקוד אחד ב $\underline{u},\underline{v},\underline{w}$. כל אורך, זווית או מאונכות בשאלה כזו יוצאים מאותם **שישה מספרים**: שלושה ריבועי אורכים ושלוש מכפלות מעורבות. אחרי שהם כתובים, כבר לא צריך את הציור, ונשאר רק לחשב. לכן הטבלה באה לפני סעיף א, גם אם אף אחד לא ביקש אותה.
 
 אחר כך מתרגמים כל סעיף לשאלה על וקטור אחד או שניים:
 
@@ -31,7 +31,7 @@ import Solid from '../../../../components/figures/Solid.astro';
 
 בפירמידה $SABC$: $SA=6$, $SB=SC=4$, $\angle ASB=\angle ASC=60^\circ$, $\angle BSC=90^\circ$. $M$ אמצע $BC$.
 
-**א.** חשבו את $SM$ ואת $\angle ASM$. **ב.** מצאו את עקב הגובה $H$ מ־$A$ לפאה $SBC$. **ג.** חשבו את נפח הפירמידה.
+**א.** חשבו את $SM$ ואת $\angle ASM$. **ב.** מצאו את עקב הגובה $H$ מ $A$ לפאה $SBC$. **ג.** חשבו את נפח הפירמידה.
 
 <Solid points={{S:[0,0,0],B:[4,0,0],C:[0,4,0],A:[3,3,4.243],M:[2,2,0],H:[3,3,0]}} faces={[['S','B','C'],['A','S','B'],['A','B','C'],['A','S','C']]} segments={[{from:'A',to:'H',color:2,dash:true},{from:'S',to:'H',color:1,dash:true}]} dots={['M','H']} az={-30} el={25} alt="פירמידה שבסיסה SBC, הגובה AH נופל מחוץ לבסיס" caption="הפאה SBC כבסיס. העקב H נמצא על המשך SM, מחוץ למשולש." />
 
@@ -39,9 +39,9 @@ import Solid from '../../../../components/figures/Solid.astro';
 
 $|\underline{u}|^2=36$, $|\underline{v}|^2=|\underline{w}|^2=16$, $\underline{u}\cdot\underline{v}=\underline{u}\cdot\underline{w}=12$, $\underline{v}\cdot\underline{w}=0$.
 
-נסמן $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$, כי כל הזוויות הנתונות נמצאות ב־$S$.
+נסמן $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$, כי כל הזוויות הנתונות נמצאות ב $S$.
 
-$\overrightarrow{SM}=\frac12(\underline{v}+\underline{w})$, ולכן $SM^2=\frac14(16+16)=8$ ו־$SM=2\sqrt2$.
+$\overrightarrow{SM}=\frac12(\underline{v}+\underline{w})$, ולכן $SM^2=\frac14(16+16)=8$ ו $SM=2\sqrt2$.
 
 $\underline{u}\cdot\overrightarrow{SM}=12$, ולכן $\cos\angle ASM=\frac{12}{6\cdot2\sqrt2}=\frac1{\sqrt2}$ והזווית $45^\circ$.
 
@@ -49,11 +49,11 @@ $\underline{u}\cdot\overrightarrow{SM}=12$, ולכן $\cos\angle ASM=\frac{12}{6
 
 <Reveal title="סעיפים ב, ג">
 
-**ב.** $H$ בפאה $SBC$, ולכן יש לה רק רכיבים של $\underline{v}$ ו־$\underline{w}$: $\overrightarrow{SH}=x\underline{v}+y\underline{w}$. הגובה $\overrightarrow{AH}=\overrightarrow{SH}-\underline{u}$ מאונך לשני כיווני הפאה. מ־$(\overrightarrow{SH}-\underline{u})\cdot\underline{v}=0$: $16x=12$. מ־$(\overrightarrow{SH}-\underline{u})\cdot\underline{w}=0$: $16y=12$.
+**ב.** $H$ בפאה $SBC$, ולכן יש לה רק רכיבים של $\underline{v}$ ו $\underline{w}$: $\overrightarrow{SH}=x\underline{v}+y\underline{w}$. הגובה $\overrightarrow{AH}=\overrightarrow{SH}-\underline{u}$ מאונך לשני כיווני הפאה. מ $(\overrightarrow{SH}-\underline{u})\cdot\underline{v}=0$: $16x=12$. מ $(\overrightarrow{SH}-\underline{u})\cdot\underline{w}=0$: $16y=12$.
 
-$\overrightarrow{SH}=\frac34(\underline{v}+\underline{w})=\frac32\overrightarrow{SM}$. סכום המקדמים גדול מ־$1$, ולכן $H$ מעבר ל־$BC$.
+$\overrightarrow{SH}=\frac34(\underline{v}+\underline{w})=\frac32\overrightarrow{SM}$. סכום המקדמים גדול מ $1$, ולכן $H$ מעבר ל $BC$.
 
-**ג.** הבסיס $SBC$ ישר זווית, ולכן נוח. חסר הגובה $AH$, ואותו נותן פיתגורס במשולש $SHA$. $SH=\frac32\cdot2\sqrt2=3\sqrt2$, ולכן $AH^2=36-18=18$ ו־$AH=3\sqrt2$.
+**ג.** הבסיס $SBC$ ישר זווית, ולכן נוח. חסר הגובה $AH$, ואותו נותן פיתגורס במשולש $SHA$. $SH=\frac32\cdot2\sqrt2=3\sqrt2$, ולכן $AH^2=36-18=18$ ו $AH=3\sqrt2$.
 
 $V=\frac13\cdot\frac{4\cdot4}2\cdot3\sqrt2=8\sqrt2$.
 

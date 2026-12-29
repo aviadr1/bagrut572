@@ -13,7 +13,7 @@ interface Live {
   handle?: Drag;
 }
 const pair = ([x, y]: number[]): XY => [x, y];
-const display = (v: number) => Number.isFinite(v) ? n2(v) : '\\text{—}';
+const display = (v: number) => Number.isFinite(v) ? n2(v) : '\\text{, }';
 
 /** Shared by the editor validator and the player. Compile expressions outside the render loop. */
 export function makePreset(p: InteractionPreset, params: { id: string; min: number }[]): Live {

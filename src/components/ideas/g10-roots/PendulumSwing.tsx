@@ -31,7 +31,7 @@ export default function PendulumSwing() {
         <Slider label="אורך החוט במטרים" value={len} min={0.25} max={4} step={0.25} show={fmt(len)} onChange={go} />
         <Row><Btn primary onClick={() => play(0, 4, 4000)}>{playing ? 'מתנדנד' : 'נדנדו 4 שניות'}</Btn></Row>
       </Controls>
-      <Live items={[{ text: `אורך $${fmt(len)}$ מטר`, tone: C.a }, { text: `הלוך־חזור: $${fmt(swing(len))}$ שניות`, strong: true }]} />
+      <Live items={[{ text: `אורך $${fmt(len)}$ מטר`, tone: C.a }, { text: `הלוך חזור: $${fmt(swing(len))}$ שניות`, strong: true }]} />
       <Reply {...swingReply(guess, seen.includes(4))} />
       <Found caption={wording.caption} head={wording.headers} rows={LENGTHS.map((l) => ({ key: String(l), cells: [`$${l}$`, `$${fmt(swing(l))}$`], seen: seen.includes(l), now: l === len }))} />
     </Sim>

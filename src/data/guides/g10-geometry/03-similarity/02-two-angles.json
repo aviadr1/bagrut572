@@ -8,7 +8,7 @@
       "slot": 1,
       "kind": "manipulate",
       "title": "מתי נוצר משולש דומה?",
-      "text": "$D$ קבועה על $AB$. הזיזו את $E$ על $AC$ עד ש־$\\sphericalangle ADE=\\sphericalangle B$.",
+      "text": "$D$ קבועה על $AB$. הזיזו את $E$ על $AC$ עד ש $\\sphericalangle ADE=\\sphericalangle B$.",
       "widget": {
         "label": "משולש ABC, נקודה D קבועה על AB, ונקודה E שזזה על AC",
         "x": [
@@ -58,17 +58,17 @@
               }
             ]
           },
-          "say": "$\\sphericalangle ADE$ עדיין קטנה מ־$\\sphericalangle B$. לאן להזיז את $E$?"
+          "say": "$\\sphericalangle ADE$ עדיין קטנה מ $\\sphericalangle B$. לאן להזיז את $E$?"
         },
         {
-          "say": "עברתם: $\\sphericalangle ADE$ כבר גדולה מ־$\\sphericalangle B$."
+          "say": "עברתם: $\\sphericalangle ADE$ כבר גדולה מ $\\sphericalangle B$."
         }
       ],
       "help": {
-        "nudge": "כשהזוויות שוות, מה הקשר בין $DE$ ל־$BC$?",
+        "nudge": "כשהזוויות שוות, מה הקשר בין $DE$ ל $BC$?",
         "explain": "$AE=6$. שם $DE\\parallel BC$.",
         "sub": {
-          "ask": "אם $E$ מתרחקת מ־$A$, מה קורה ל־$\\sphericalangle ADE$?",
+          "ask": "אם $E$ מתרחקת מ $A$, מה קורה ל $\\sphericalangle ADE$?",
           "options": [
             {
               "text": "גדלה",
@@ -88,9 +88,9 @@
       "slot": 2,
       "kind": "match",
       "title": "זווית מול זווית",
-      "text": "$DE\\parallel BC$. לכל זווית ב־$\\triangle ADE$ מצאו את השווה לה ב־$\\triangle ABC$.",
+      "text": "$DE\\parallel BC$. לכל זווית ב $\\triangle ADE$ מצאו את השווה לה ב $\\triangle ABC$.",
       "figure": {
-        "label": "משולש ABC וקטע DE מקביל ל־BC",
+        "label": "משולש ABC וקטע DE מקביל ל BC",
         "x": [
           -1.0233,
           10.7494
@@ -298,7 +298,7 @@
             "text": "$\\sphericalangle ADE$"
           },
           "right": "$\\sphericalangle B$",
-          "hint": "שתיהן נוגעות ב־$AB$, מאותו צד."
+          "hint": "שתיהן נוגעות ב $AB$, מאותו צד."
         },
         {
           "left": {
@@ -306,7 +306,7 @@
             "text": "$\\sphericalangle AED$"
           },
           "right": "$\\sphericalangle C$",
-          "hint": "שתיהן נוגעות ב־$AC$."
+          "hint": "שתיהן נוגעות ב $AC$."
         },
         {
           "left": {
@@ -327,7 +327,7 @@
       "slot": 3,
       "kind": "input",
       "title": "אורך הצלע",
-      "text": "באותו ציור $AD=9$, $DB=6$ ו־$DE=12$. חשבו את $BC$.",
+      "text": "באותו ציור $AD=9$, $DB=6$ ו $DE=12$. חשבו את $BC$.",
       "before": "BC=",
       "answer": {
         "kind": "number",
@@ -338,12 +338,12 @@
         {
           "kind": "number",
           "value": 18,
-          "say": "השתמשתם ב־$\\frac{AD}{DB}$. $DB$ אינה צלע של $\\triangle ABC$. הצלע היא $AB$."
+          "say": "השתמשתם ב $\\frac{AD}{DB}$. $DB$ אינה צלע של $\\triangle ABC$. הצלע היא $AB$."
         },
         {
           "kind": "number",
           "value": 8,
-          "say": "חילקתם במקום לכפול ולקחתם את $DB$. $BC$ ארוכה מ־$DE$."
+          "say": "חילקתם במקום לכפול ולקחתם את $DB$. $BC$ ארוכה מ $DE$."
         },
         {
           "kind": "number",
@@ -352,10 +352,10 @@
         }
       ],
       "help": {
-        "nudge": "איזו צלע של $\\triangle ABC$ מתאימה ל־$AD$?",
-        "explain": "$AB=15$, $k=\\frac{15}9=\\frac53$ ו־$BC=\\frac53\\cdot12=20$.",
+        "nudge": "איזו צלע של $\\triangle ABC$ מתאימה ל $AD$?",
+        "explain": "$AB=15$, $k=\\frac{15}9=\\frac53$ ו $BC=\\frac53\\cdot12=20$.",
         "sub": {
-          "ask": "מה מתאים ל־$AD$?",
+          "ask": "מה מתאים ל $AD$?",
           "options": [
             {
               "text": "$AB=15$",
@@ -375,9 +375,9 @@
       "slot": 4,
       "kind": "order",
       "title": "משולשים בצורת שעון חול",
-      "text": "$PQ\\parallel RS$, ו־$PS$ ו־$QR$ נחתכים ב־$T$. סדרו הוכחה ש־$PT\\cdot RT=ST\\cdot QT$.",
+      "text": "$PQ\\parallel RS$, ו $PS$ ו $QR$ נחתכים ב $T$. סדרו הוכחה ש $PT\\cdot RT=ST\\cdot QT$.",
       "figure": {
-        "label": "PQ מקביל ל־RS. PS ו־QR נחתכים ב־T",
+        "label": "PQ מקביל ל RS. PS ו QR נחתכים ב T",
         "x": [
           -1.9828,
           9.4828
@@ -628,7 +628,7 @@
       "slot": 5,
       "kind": "find",
       "title": "אותיות שהתבלבלו",
-      "text": "$\\sphericalangle ACB=90^\\circ$ ו־$CD$ גובה ליתר. מצאו את השורה השגויה.",
+      "text": "$\\sphericalangle ACB=90^\\circ$ ו $CD$ גובה ליתר. מצאו את השורה השגויה.",
       "figure": {
         "label": "משולש ישר זווית ABC עם גובה CD ליתר",
         "x": [
@@ -813,8 +813,8 @@
       },
       "lines": [
         {
-          "text": "$\\sphericalangle A$ משותפת ל־$\\triangle ACD$ ול־$\\triangle ABC$",
-          "say": "תקין: בשניהם זו הזווית בין $AB$ ל־$AC$."
+          "text": "$\\sphericalangle A$ משותפת ל $\\triangle ACD$ ול $\\triangle ABC$",
+          "say": "תקין: בשניהם זו הזווית בין $AB$ ל $AC$."
         },
         {
           "text": "$\\sphericalangle ADC=\\sphericalangle ACB=90^\\circ$",

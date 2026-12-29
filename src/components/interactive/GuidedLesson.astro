@@ -12,5 +12,5 @@ const props = g && { unit, goal: g.goal, minutes: g.minutes, count: g.steps.leng
 ---
 {previews?.items.map(({ slot }) => <span hidden id={`learn-${slot}`} />)}
 {props && (previews?.first
-  ? <GuidedWithActivities client:visible {...props}><Activity step={previews.first.step} /></GuidedWithActivities>
+  ? <GuidedWithActivities client:visible {...props}><Activity step={previews.first.step} goal={props.goal} /></GuidedWithActivities>
   : <Guided client:visible {...props} />)}

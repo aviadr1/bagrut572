@@ -1,4 +1,4 @@
-/** Numbers and replies of the page "מלבן בלי מד־זווית". */
+/** Numbers and replies of the page "מלבן בלי מד זווית". */
 import { p, rad, type P } from '../../../lib/plot/math';
 import { answer } from '../answer';
 import type { Said } from '../Story';

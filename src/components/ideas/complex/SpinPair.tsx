@@ -21,7 +21,7 @@ export default function SpinPair() {
     <Sim name="SpinPair" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-7.8, 7.8]} aspect={0.98} xName="" yName="" label={`חצים באורך 3 ו־4 בזווית ${gap} מעלות, וסכום באורך ${fmt(L)}`}>
+        <Plot x={[-7.8, 7.8]} aspect={0.98} xName="" yName="" label={`חצים באורך 3 ו 4 בזווית ${gap} מעלות, וסכום באורך ${fmt(L)}`}>
           <Ring at={p(0, 0)} r={L} stroke={C.b} dash="4 5" />
           <Seg a={s} b={p(0, s.y)} stroke={C.muted} width={1.5} dash="4 4" /><Seg a={p(0, 0)} b={p(0, s.y)} stroke={C.d} width={6} opacity={0.75} />
           <Arrow a={p(0, 0)} b={u} stroke={C.a} width={3} /><Arrow a={u} b={s} stroke={C.c} width={3} /><Arrow a={p(0, 0)} b={s} stroke={C.b} width={4} />

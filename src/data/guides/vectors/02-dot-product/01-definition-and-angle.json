@@ -8,7 +8,7 @@
       "slot": 1,
       "kind": "manipulate",
       "title": "מספר אחד על שני חצים",
-      "text": "$|\\underline{u}|=4$ ו־$|\\underline{v}|=3$. סובבו את $\\underline{v}$ ועקבו אחרי המספר $\\underline{u}\\cdot\\underline{v}$. הביאו אותו ל־$-6$.",
+      "text": "$|\\underline{u}|=4$ ו $|\\underline{v}|=3$. סובבו את $\\underline{v}$ ועקבו אחרי המספר $\\underline{u}\\cdot\\underline{v}$. הביאו אותו ל $-6$.",
       "widget": {
         "label": "וקטור u אופקי וארוך 4, וקטור v באורך 3 שאפשר לסובב סביב אותה נקודה, וההיטל שלו על הישר של u",
         "x": [
@@ -126,15 +126,15 @@
             {
               "text": "$90^\\circ$",
               "ok": true,
-              "say": "כן, אז אין ל־$\\underline{v}$ צל על $\\underline{u}$. מעבר לה המכפלה שלילית."
+              "say": "כן, אז אין ל $\\underline{v}$ צל על $\\underline{u}$. מעבר לה המכפלה שלילית."
             },
             {
               "text": "$0^\\circ$",
-              "say": "ב־$0^\\circ$ החצים באותו כיוון והמכפלה הכי גדולה: $12$."
+              "say": "ב $0^\\circ$ החצים באותו כיוון והמכפלה הכי גדולה: $12$."
             }
           ]
         },
-        "explain": "ב־$120^\\circ$ הצל של $\\underline{v}$ הוא $1.5$ בצד השני, ו־$4\\cdot(-1.5)=-6$."
+        "explain": "ב $120^\\circ$ הצל של $\\underline{v}$ הוא $1.5$ בצד השני, ו $4\\cdot(-1.5)=-6$."
       },
       "done": "המכפלה היא האורך של $\\underline{u}$ כפול הצל של $\\underline{v}$: $\\underline{u}\\cdot\\underline{v}=|\\underline{u}||\\underline{v}|\\cos\\alpha$. כאן $4\\cdot3\\cdot\\left(-\\frac12\\right)=-6$."
     },
@@ -150,7 +150,7 @@
             "text": "$\\alpha=60^\\circ$"
           },
           "right": "$\\underline{u}\\cdot\\underline{v}=6$",
-          "hint": "זווית חדה, אבל לא $0^\\circ$: חיובי, וקטן מ־$12$."
+          "hint": "זווית חדה, אבל לא $0^\\circ$: חיובי, וקטן מ $12$."
         },
         {
           "left": {
@@ -179,17 +179,17 @@
       ],
       "help": {
         "nudge": "חדה: חיובי. ישרה: אפס. קהה: שלילי.",
-        "explain": "$12\\cos\\alpha$: ב־$0^\\circ$ יוצא $12$, ב־$60^\\circ$ יוצא $6$, ב־$90^\\circ$ יוצא $0$ וב־$180^\\circ$ יוצא $-12$."
+        "explain": "$12\\cos\\alpha$: ב $0^\\circ$ יוצא $12$, ב $60^\\circ$ יוצא $6$, ב $90^\\circ$ יוצא $0$ וב $180^\\circ$ יוצא $-12$."
       },
-      "done": "המכפלה תמיד בין $-|\\underline{u}||\\underline{v}|$ ל־$|\\underline{u}||\\underline{v}|$. תוצאה מחוץ לתחום הזה היא סימן לטעות חישוב."
+      "done": "המכפלה תמיד בין $-|\\underline{u}||\\underline{v}|$ ל $|\\underline{u}||\\underline{v}|$. תוצאה מחוץ לתחום הזה היא סימן לטעות חישוב."
     },
     {
       "slot": 3,
       "kind": "choice",
       "title": "איזו זווית מציבים?",
-      "text": "במשולש $\\angle ABC=140^\\circ$. מהי הזווית בין הווקטורים $\\overrightarrow{AB}$ ו־$\\overrightarrow{BC}$?",
+      "text": "במשולש $\\angle ABC=140^\\circ$. מהי הזווית בין הווקטורים $\\overrightarrow{AB}$ ו $\\overrightarrow{BC}$?",
       "figure": {
-        "label": "חץ מ־A ל־B וחץ מ־B ל־C. הזווית במשולש ליד B היא 140 מעלות",
+        "label": "חץ מ A ל B וחץ מ B ל C. הזווית במשולש ליד B היא 140 מעלות",
         "x": [
           -3.2,
           3.6
@@ -270,19 +270,19 @@
         {
           "text": "$40^\\circ$",
           "ok": true,
-          "say": "$\\overrightarrow{AB}$ מסתיים ב־$B$. כשמזיזים אותו כך שיתחיל ב־$B$, הוא ממשיך את הישר, והזווית היא $180^\\circ-140^\\circ$."
+          "say": "$\\overrightarrow{AB}$ מסתיים ב $B$. כשמזיזים אותו כך שיתחיל ב $B$, הוא ממשיך את הישר, והזווית היא $180^\\circ-140^\\circ$."
         },
         {
           "text": "$140^\\circ$",
-          "say": "זו הזווית בין $\\overrightarrow{BA}$ ל־$\\overrightarrow{BC}$, ששניהם יוצאים מ־$B$. $\\overrightarrow{AB}$ רק **מגיע** ל־$B$."
+          "say": "זו הזווית בין $\\overrightarrow{BA}$ ל $\\overrightarrow{BC}$, ששניהם יוצאים מ $B$. $\\overrightarrow{AB}$ רק **מגיע** ל $B$."
         },
         {
           "text": "$50^\\circ$",
-          "say": "$50^\\circ$ היא ההפרש מ־$90^\\circ$. כשהופכים חץ, הזווית מתחלפת במשלימה ל־$180^\\circ$."
+          "say": "$50^\\circ$ היא ההפרש מ $90^\\circ$. כשהופכים חץ, הזווית מתחלפת במשלימה ל $180^\\circ$."
         }
       ],
       "help": {
-        "nudge": "הזיזו את $\\overrightarrow{AB}$ כך שהזנב שלו יהיה ב־$B$. לאן הוא מצביע?",
+        "nudge": "הזיזו את $\\overrightarrow{AB}$ כך שהזנב שלו יהיה ב $B$. לאן הוא מצביע?",
         "explain": "שני החצים צריכים לצאת מאותה נקודה. $\\overrightarrow{AB}=-\\overrightarrow{BA}$, ולכן הזווית היא $180^\\circ-140^\\circ=40^\\circ$."
       },
       "done": "לפני כל מכפלה בדקו: **שני החצים יוצאים מאותה נקודה?** אם לא, הפכו אחד מהם והוסיפו מינוס."
@@ -291,7 +291,7 @@
       "slot": 4,
       "kind": "input",
       "title": "חישוב עם חץ הפוך",
-      "text": "במשולש $AB=6$, $BC=5$ ו־$\\angle ABC=60^\\circ$. חשבו את $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}$.",
+      "text": "במשולש $AB=6$, $BC=5$ ו $\\angle ABC=60^\\circ$. חשבו את $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}$.",
       "before": "\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=",
       "answer": {
         "kind": "number",
@@ -321,9 +321,9 @@
         }
       ],
       "help": {
-        "nudge": "$\\overrightarrow{AB}=-\\overrightarrow{BA}$. עכשיו שני החצים יוצאים מ־$B$.",
+        "nudge": "$\\overrightarrow{AB}=-\\overrightarrow{BA}$. עכשיו שני החצים יוצאים מ $B$.",
         "sub": {
-          "ask": "מהי הזווית בין $\\overrightarrow{AB}$ ל־$\\overrightarrow{BC}$?",
+          "ask": "מהי הזווית בין $\\overrightarrow{AB}$ ל $\\overrightarrow{BC}$?",
           "options": [
             {
               "text": "$120^\\circ$",
@@ -332,7 +332,7 @@
             },
             {
               "text": "$60^\\circ$",
-              "say": "$60^\\circ$ היא בין $\\overrightarrow{BA}$ ל־$\\overrightarrow{BC}$. כאן אחד החצים הפוך."
+              "say": "$60^\\circ$ היא בין $\\overrightarrow{BA}$ ל $\\overrightarrow{BC}$. כאן אחד החצים הפוך."
             }
           ]
         },
@@ -344,7 +344,7 @@
       "slot": 5,
       "kind": "blanks",
       "title": "ובכיוון ההפוך: מוצאים זווית",
-      "text": "$|\\underline{u}|=3$, $|\\underline{v}|=4$ ו־$\\underline{u}\\cdot\\underline{v}=-6$. מצאו את הזווית $\\alpha$ בין הווקטורים.",
+      "text": "$|\\underline{u}|=3$, $|\\underline{v}|=4$ ו $\\underline{u}\\cdot\\underline{v}=-6$. מצאו את הזווית $\\alpha$ בין הווקטורים.",
       "lines": [
         "$\\cos\\alpha=\\dfrac{[[1]]}{3\\cdot4}$",
         "$\\cos\\alpha=[[2]]$",
@@ -369,7 +369,7 @@
           "others": [
             {
               "tex": "-2",
-              "say": "קוסינוס תמיד בין $-1$ ל־$1$. בדקו מי חלקי מי."
+              "say": "קוסינוס תמיד בין $-1$ ל $1$. בדקו מי חלקי מי."
             },
             {
               "tex": "\\tfrac12",
@@ -386,7 +386,7 @@
             },
             {
               "tex": "-60^\\circ",
-              "say": "זווית בין וקטורים היא בין $0^\\circ$ ל־$180^\\circ$."
+              "say": "זווית בין וקטורים היא בין $0^\\circ$ ל $180^\\circ$."
             }
           ]
         }
@@ -401,7 +401,7 @@
       "slot": 6,
       "kind": "order",
       "title": "כשהמכפלה מוסתרת",
-      "text": "$|\\underline{u}|=3$, $|\\underline{v}|=2$, ונתון $\\underline{u}\\cdot(\\underline{u}+\\underline{v})=12$. סדרו את הדרך אל הזווית בין $\\underline{u}$ ל־$\\underline{v}$.",
+      "text": "$|\\underline{u}|=3$, $|\\underline{v}|=2$, ונתון $\\underline{u}\\cdot(\\underline{u}+\\underline{v})=12$. סדרו את הדרך אל הזווית בין $\\underline{u}$ ל $\\underline{v}$.",
       "lines": [
         {
           "text": "$\\underline{u}\\cdot\\underline{u}+\\underline{u}\\cdot\\underline{v}=12$",
@@ -425,7 +425,7 @@
         }
       ],
       "help": {
-        "nudge": "מה יוצא מ־$\\underline{u}\\cdot\\underline{u}$, ומתי מותר להציב אותו?",
+        "nudge": "מה יוצא מ $\\underline{u}\\cdot\\underline{u}$, ומתי מותר להציב אותו?",
         "explain": "פותחים סוגריים, מציבים $|\\underline{u}|^2=9$, מבודדים $\\underline{u}\\cdot\\underline{v}=3$, ואז קוסינוס."
       },
       "done": "$\\underline{u}\\cdot\\underline{u}=|\\underline{u}|^2$, כי הזווית בין וקטור לעצמו היא $0^\\circ$. זה יהיה הכלי של היחידה הבאה."
@@ -434,7 +434,7 @@
       "slot": 7,
       "kind": "find",
       "title": "מותר לצמצם וקטור?",
-      "text": "נתון $\\underline{u}\\cdot\\underline{v}=\\underline{u}\\cdot\\underline{w}$ ו־$\\underline{u}\\neq\\underline{0}$. תלמיד כתב:",
+      "text": "נתון $\\underline{u}\\cdot\\underline{v}=\\underline{u}\\cdot\\underline{w}$ ו $\\underline{u}\\neq\\underline{0}$. תלמיד כתב:",
       "lines": [
         {
           "text": "$\\underline{u}\\cdot\\underline{v}-\\underline{u}\\cdot\\underline{w}=0$",
@@ -456,7 +456,7 @@
       ],
       "help": {
         "nudge": "מה אומרת מכפלה סקלרית $0$ על הזווית?",
-        "explain": "מ־$\\underline{u}\\cdot(\\underline{v}-\\underline{w})=0$ נובע רק ש־$\\underline{u}$ מאונך ל־$\\underline{v}-\\underline{w}$, או שההפרש אפס."
+        "explain": "מ $\\underline{u}\\cdot(\\underline{v}-\\underline{w})=0$ נובע רק ש $\\underline{u}$ מאונך ל $\\underline{v}-\\underline{w}$, או שההפרש אפס."
       },
       "done": "במספרים מותר לצמצם, בווקטורים אסור. אין פעולה של חילוק בווקטור."
     },

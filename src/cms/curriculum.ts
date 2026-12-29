@@ -51,7 +51,7 @@ const mapFields: Field[] = [
     fields: [
       { name: 'id', label: 'מזהה קשר', widget: 'string', pattern: ['^[a-z0-9-]+$', 'אותיות אנגליות קטנות, ספרות ומקפים'] },
       select('from', 'מנושא', topics), select('to', 'לנושא', topics),
-      { name: 'bidirectional', label: 'קשר דו־כיווני', widget: 'boolean', default: false },
+      { name: 'bidirectional', label: 'קשר דו כיווני', widget: 'boolean', default: false },
       line('label', 'כיתוב על החץ'),
       coordinate('x1', 'תחילת החץ בציר האופקי', 920), coordinate('y1', 'תחילת החץ בציר האנכי', 580),
       coordinate('x2', 'סוף החץ בציר האופקי', 920), coordinate('y2', 'סוף החץ בציר האנכי', 580),

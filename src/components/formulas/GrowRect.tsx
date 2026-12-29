@@ -19,7 +19,7 @@ export default function GrowRect() {
       <Readout lines={[
         `רצועה מימין: $f'h\\cdot g=${fmt(df * g, 3)}$. רצועה מלמעלה: $f\\cdot g'h=${fmt(f * dg, 3)}$.`,
         `הפינה: $f'h\\cdot g'h=${fmt(df * dg, 4)}$`,
-        `קצב הגידול: $\\dfrac{${fmt(df * g + f * dg + df * dg, 4)}}{${fmt(h)}}=${fmt(7 + 2 * h)}$. כש־$h$ קטן הוא מתקרב ל־$7=2\\cdot2+3\\cdot1$.`,
+        `קצב הגידול: $\\dfrac{${fmt(df * g + f * dg + df * dg, 4)}}{${fmt(h)}}=${fmt(7 + 2 * h)}$. כש $h$ קטן הוא מתקרב ל $7=2\\cdot2+3\\cdot1$.`,
       ]} />
       <Controls><Slider label="הזמן שעבר $h$" value={h} min={0.02} max={1} step={0.02} show={fmt(h)} onChange={setH} /></Controls>
     </Sim>

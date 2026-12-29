@@ -18,7 +18,7 @@ export function play(p: Played, times: number): Played {
 export const percent = (k: number, n: number): string => fmt((100 * k) / n, 1);
 export type DoorGuess = 'same' | 'swap' | 'stay';
 export const doorReply = (g: DoorGuess | '', p: Played): Said => {
-  const seen = p.n ? `עד עכשיו החלפה ניצחה ב־$${percent(p.swap, p.n)}\\%$ מהמשחקים` : '';
+  const seen = p.n ? `עד עכשיו החלפה ניצחה ב $${percent(p.swap, p.n)}\\%$ מהמשחקים` : '';
   return answer(g, p.n >= 100, {
     ask: 'בחרו ניחוש, ואז שחקו.', go: 'שחקו לפחות $100$ משחקים.',
     options: {

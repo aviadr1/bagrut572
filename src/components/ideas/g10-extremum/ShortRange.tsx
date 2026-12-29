@@ -16,7 +16,7 @@ export default function ShortRange() {
     <Sim name="ShortRange" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-1, 10.8]} y={[-3, 30]} aspect={0.85} yName="" label={`מכפלת החלקים, מותר עד ${m}, הטוב ביותר ב־${x}`}>
+        <Plot x={[-1, 10.8]} y={[-3, 30]} aspect={0.85} yName="" label={`מכפלת החלקים, מותר עד ${m}, הטוב ביותר ב ${x}`}>
           <Fn f={prod} from={0} to={10} stroke={C.muted} width={1.5} dash="4 5" /><Fn f={prod} from={0} to={m} stroke={C.a} width={4} />
           <Seg a={p(m, 0)} b={p(m, 28)} stroke={C.d} width={2} dash="6 5" />
           <Seg a={p(x - 1.4, prod(x) - 1.4 * s)} b={p(x + 1.4, prod(x) + 1.4 * s)} stroke={C.b} width={2.25} />

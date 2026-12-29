@@ -90,7 +90,7 @@
       "slot": 1,
       "kind": "predict",
       "title": "מה הציור מוכיח?",
-      "text": "בציור נראה ש־$AB=AC$. האם מותר לכתוב את זה בהוכחה?",
+      "text": "בציור נראה ש $AB=AC$. האם מותר לכתוב את זה בהוכחה?",
       "figure": {
         "label": "משולש ABC שנראה שווה שוקיים, בלי שום סימון",
         "x": [
@@ -201,9 +201,9 @@
           "say": "נכון להתעקש על נימוק. הנה מה שמסתתר בציור."
         }
       ],
-      "reveal": "האורכים שונים: $5.2$ ו־$5.4$. ציור עוזר לנחש, אבל הוא לא נימוק. בהוכחה כל שורה נשענת על נתון, על משפט, או על שורה שכבר הוכחנו.",
+      "reveal": "האורכים שונים: $5.2$ ו $5.4$. ציור עוזר לנחש, אבל הוא לא נימוק. בהוכחה כל שורה נשענת על נתון, על משפט, או על שורה שכבר הוכחנו.",
       "revealFigure": {
-        "label": "אותו משולש עם אורכי הצלעות 5.2 ו־5.4",
+        "label": "אותו משולש עם אורכי הצלעות 5.2 ו 5.4",
         "x": [
           -0.6207,
           6.6207
@@ -327,7 +327,7 @@
       "title": "לכל טענה, הנימוק שלה",
       "text": "נתון $AB\\parallel CD$, והישר $EF$ חותך אותם. התאימו נימוק לכל טענה.",
       "figure": {
-        "label": "ישרים מקבילים AB ו־CD, וישר EF שחותך אותם ב־P וב־Q",
+        "label": "ישרים מקבילים AB ו CD, וישר EF שחותך אותם ב P וב Q",
         "x": [
           -4.2548,
           5.718
@@ -626,13 +626,13 @@
             "kind": "text",
             "text": "$\\sphericalangle BPQ+\\sphericalangle PQD=180^\\circ$"
           },
-          "right": "זוויות חד־צדדיות בין מקבילים",
+          "right": "זוויות חד צדדיות בין מקבילים",
           "hint": "שתיהן בין הישרים, מאותו צד. כאן יש סכום ולא שוויון."
         }
       ],
       "help": {
         "nudge": "מצאו כל זווית בציור עם האצבע. האם שתי הזוויות ליד אותה נקודה או ליד שתי נקודות?",
-        "explain": "קודקודיות: אותה נקודה, זו מול זו. מתחלפות: בין הישרים, משני צדי החותך, והן שוות. חד־צדדיות: בין הישרים, מאותו צד, וסכומן $180^\\circ$."
+        "explain": "קודקודיות: אותה נקודה, זו מול זו. מתחלפות: בין הישרים, משני צדי החותך, והן שוות. חד צדדיות: בין הישרים, מאותו צד, וסכומן $180^\\circ$."
       },
       "done": "שימו לב לשתי המילים ״בין מקבילים״. בלי מקבילות, הטענות השלישית והרביעית לא מוצדקות."
     },
@@ -640,7 +640,7 @@
       "slot": 3,
       "kind": "input",
       "title": "חישוב עם נימוק",
-      "text": "נתון $AB\\parallel CD$ ו־$\\sphericalangle APQ=118^\\circ$. חשבו את $\\sphericalangle PQC$.",
+      "text": "נתון $AB\\parallel CD$ ו $\\sphericalangle APQ=118^\\circ$. חשבו את $\\sphericalangle PQC$.",
       "figure": {
         "label": "ישרים מקבילים וחותך. הזווית APQ היא 118 מעלות והזווית PQC מסומנת בסימן שאלה",
         "x": [
@@ -971,14 +971,14 @@
         {
           "kind": "number",
           "value": 28,
-          "say": "החסרתם $90^\\circ$. זוויות חד־צדדיות משלימות יחד ל־$180^\\circ$."
+          "say": "החסרתם $90^\\circ$. זוויות חד צדדיות משלימות יחד ל $180^\\circ$."
         }
       ],
       "help": {
         "nudge": "האם שתי הזוויות מאותו צד של החותך או משני צדיו?",
-        "explain": "הזוויות חד־צדדיות בין מקבילים, ולכן סכומן $180^\\circ$. $180^\\circ-118^\\circ=62^\\circ$.",
+        "explain": "הזוויות חד צדדיות בין מקבילים, ולכן סכומן $180^\\circ$. $180^\\circ-118^\\circ=62^\\circ$.",
         "sub": {
-          "ask": "מה הסכום של זוויות חד־צדדיות בין מקבילים?",
+          "ask": "מה הסכום של זוויות חד צדדיות בין מקבילים?",
           "options": [
             {
               "text": "$180^\\circ$",
@@ -992,13 +992,13 @@
           ]
         }
       },
-      "done": "השורה המלאה: $\\sphericalangle PQC=62^\\circ$, זוויות חד־צדדיות בין מקבילים."
+      "done": "השורה המלאה: $\\sphericalangle PQC=62^\\circ$, זוויות חד צדדיות בין מקבילים."
     },
     {
       "slot": 4,
       "kind": "choice",
       "title": "באיזה כיוון המשפט?",
-      "text": "כעת **לא** נתון ש־$AB\\parallel CD$. חישבנו ומצאנו $\\sphericalangle APQ=\\sphericalangle PQD$. איזו שורה מותר לכתוב?",
+      "text": "כעת **לא** נתון ש $AB\\parallel CD$. חישבנו ומצאנו $\\sphericalangle APQ=\\sphericalangle PQD$. איזו שורה מותר לכתוב?",
       "options": [
         {
           "text": "$AB\\parallel CD$, כי זוויות מתחלפות שוות",
@@ -1024,7 +1024,7 @@
       "slot": 5,
       "kind": "order",
       "title": "הוכחה בשלושה צעדים",
-      "text": "נתון $AB\\parallel CD$. $PM$ חוצה את $\\sphericalangle QPB$, ו־$QN$ חוצה את $\\sphericalangle PQC$. סדרו את ההוכחה ש־$PM\\parallel QN$.",
+      "text": "נתון $AB\\parallel CD$. $PM$ חוצה את $\\sphericalangle QPB$, ו $QN$ חוצה את $\\sphericalangle PQC$. סדרו את ההוכחה ש $PM\\parallel QN$.",
       "figure": {
         "label": "מקבילים וחותך. חוצה הזווית PM מצד ימין וחוצה הזווית QN מצד שמאל",
         "x": [
@@ -1361,7 +1361,7 @@
       "slot": 6,
       "kind": "find",
       "title": "איפה הנימוק לא מתאים?",
-      "text": "נתון $AB\\parallel CD$ ו־$\\sphericalangle EPB=75^\\circ$. חישבו את $\\sphericalangle PQC$. באיזו שורה הבעיה?",
+      "text": "נתון $AB\\parallel CD$ ו $\\sphericalangle EPB=75^\\circ$. חישבו את $\\sphericalangle PQC$. באיזו שורה הבעיה?",
       "figure": {
         "label": "מקבילים וחותך. הזווית EPB היא 75 מעלות",
         "x": [
@@ -1678,22 +1678,22 @@
       },
       "lines": [
         {
-          "text": "$\\sphericalangle APQ=75^\\circ$, קודקודית ל־$\\sphericalangle EPB$",
+          "text": "$\\sphericalangle APQ=75^\\circ$, קודקודית ל $\\sphericalangle EPB$",
           "say": "תקין: שתיהן ליד $P$, זו מול זו."
         },
         {
-          "text": "$\\sphericalangle PQD=75^\\circ$, מתחלפת ל־$\\sphericalangle APQ$ בין מקבילים",
+          "text": "$\\sphericalangle PQD=75^\\circ$, מתחלפת ל $\\sphericalangle APQ$ בין מקבילים",
           "say": "תקין: בין הישרים, משני צדי החותך, והמקבילות נתונה."
         },
         {
-          "text": "$\\sphericalangle PQC=75^\\circ$, קודקודית ל־$\\sphericalangle PQD$",
+          "text": "$\\sphericalangle PQC=75^\\circ$, קודקודית ל $\\sphericalangle PQD$",
           "say": "הן באמת ליד אותה נקודה, אבל זו ליד זו: הן צמודות. לכן $\\sphericalangle PQC=105^\\circ$.",
           "wrong": true
         }
       ],
       "help": {
         "nudge": "בדקו כל שם של זוג זוויות מול הציור.",
-        "explain": "$\\sphericalangle PQC$ ו־$\\sphericalangle PQD$ צמודות, ולכן $\\sphericalangle PQC=180^\\circ-75^\\circ=105^\\circ$."
+        "explain": "$\\sphericalangle PQC$ ו $\\sphericalangle PQD$ צמודות, ולכן $\\sphericalangle PQC=180^\\circ-75^\\circ=105^\\circ$."
       },
       "done": "נימוק צריך להיות משפט נכון, והוא צריך גם להתאים לזוויות שבשורה."
     },

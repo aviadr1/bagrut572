@@ -164,7 +164,7 @@ function List({
               <li key={s.url}>
                 <h3>
                   <a href={s.url} target="_blank" rel="noopener noreferrer">
-                    {s.source} — {s.title}
+                    {s.source} · {s.title}
                   </a>
                 </h3>
                 {s.note && <p className="muted">{s.note}</p>}

@@ -41,25 +41,25 @@ export const prismF = [['A','B','C'], ["A'","B'","C'"], ['A','B',"B'","A'"], ['B
 
 <Example title="מנסרה, חיתוך ומקבילות">
 
-במנסרה $ABCA'B'C'$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. $M$ אמצע $BC$, ו־$N$ אמצע $A'C'$.
+במנסרה $ABCA'B'C'$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. $M$ אמצע $BC$, ו $N$ אמצע $A'C'$.
 
-**א.** הביעו את $\overrightarrow{MN}$. **ב.** הוכיחו ש־$MN$ מקביל למישור $ABB'A'$. **ג.** הישר $AM$ והמישור $BNC$: באיזו נקודה הם נפגשים? **ד.** $T$ היא נקודת החיתוך של $A'M$ עם המישור $ABN$. מצאו את $\frac{A'T}{A'M}$.
+**א.** הביעו את $\overrightarrow{MN}$. **ב.** הוכיחו ש $MN$ מקביל למישור $ABB'A'$. **ג.** הישר $AM$ והמישור $BNC$: באיזו נקודה הם נפגשים? **ד.** $T$ היא נקודת החיתוך של $A'M$ עם המישור $ABN$. מצאו את $\frac{A'T}{A'M}$.
 
 <Solid points={{...prism,M:[1.8,1.8,0],N:[0.3,1.8,3]}} faces={prismF} segments={[{from:'M',to:'N',arrow:true,color:2},{from:"A'",to:'M',color:1}]} shade={[{of:['A','B','N'],color:3}]} dots={['M','N']} alt="מנסרה משולשת עם הקטע MN והמישור ABN" />
 
 <Reveal title="פתרון א, ב">
 
-**א.** $M$ ו־$N$ אינן קודקודים, ולכן נכתוב כל אחת מ־$A$. $M$ אמצע $BC$: $\overrightarrow{AM}=\frac12\underline{u}+\frac12\underline{v}$. אל $N$ עולים ל־$A'$ והולכים חצי $\underline{v}$: $\overrightarrow{AN}=\underline{w}+\frac12\underline{v}$. סוף פחות התחלה: $\overrightarrow{MN}=-\frac12\underline{u}+\underline{w}$.
+**א.** $M$ ו $N$ אינן קודקודים, ולכן נכתוב כל אחת מ $A$. $M$ אמצע $BC$: $\overrightarrow{AM}=\frac12\underline{u}+\frac12\underline{v}$. אל $N$ עולים ל $A'$ והולכים חצי $\underline{v}$: $\overrightarrow{AN}=\underline{w}+\frac12\underline{v}$. סוף פחות התחלה: $\overrightarrow{MN}=-\frac12\underline{u}+\underline{w}$.
 
-**ב.** נביט בתוצאה: $\underline{v}$ נעלם. $\underline{u}$ ו־$\underline{w}$ הם בדיוק כיווני הפאה $ABB'A'$. לכן $\overrightarrow{MN}$ הוא צירוף של $\overrightarrow{AB}$ ו־$\overrightarrow{AA'}$ בלבד, ו־$M$ אינה במישור $ABB'A'$. לכן $MN$ מקביל למישור.
+**ב.** נביט בתוצאה: $\underline{v}$ נעלם. $\underline{u}$ ו $\underline{w}$ הם בדיוק כיווני הפאה $ABB'A'$. לכן $\overrightarrow{MN}$ הוא צירוף של $\overrightarrow{AB}$ ו $\overrightarrow{AA'}$ בלבד, ו $M$ אינה במישור $ABB'A'$. לכן $MN$ מקביל למישור.
 
 </Reveal>
 
 <Reveal title="פתרון ג, ד">
 
-**ג.** $M$ על $BC$, ולכן היא כבר במישור $BNC$. הישר $AM$ פוגש אותו ב־$M$. לפני שפותחים מערכת משוואות, בודקים אם אחת הנקודות כבר נמצאת בשני העצמים.
+**ג.** $M$ על $BC$, ולכן היא כבר במישור $BNC$. הישר $AM$ פוגש אותו ב $M$. לפני שפותחים מערכת משוואות, בודקים אם אחת הנקודות כבר נמצאת בשני העצמים.
 
-**ד.** נקודה על ישר ובמישור: שתי דרכים מ־$A$. על הישר נכנסים ב־$A'$. במישור $ABN$ כבר נמצאת $A$, ולכן אין צורך בנקודת כניסה:
+**ד.** נקודה על ישר ובמישור: שתי דרכים מ $A$. על הישר נכנסים ב $A'$. במישור $ABN$ כבר נמצאת $A$, ולכן אין צורך בנקודת כניסה:
 
 $$
 \begin{aligned}
@@ -68,7 +68,7 @@ $$
 \end{aligned}
 $$
 
-$\underline{u},\underline{v},\underline{w}$ אינם במישור אחד, ולכן $\frac k2=s$, $\frac k2=\frac r2$, $1-k=r$. מכאן $r=k$ ו־$k=\frac12$: $T$ היא אמצע $A'M$. בדיקה: אמצע $A'M$ הוא $\frac14\underline{u}+\frac14\underline{v}+\frac12\underline{w}$, וזה גם $\frac14\underline{u}+\frac12\overrightarrow{AN}$.
+$\underline{u},\underline{v},\underline{w}$ אינם במישור אחד, ולכן $\frac k2=s$, $\frac k2=\frac r2$, $1-k=r$. מכאן $r=k$ ו $k=\frac12$: $T$ היא אמצע $A'M$. בדיקה: אמצע $A'M$ הוא $\frac14\underline{u}+\frac14\underline{v}+\frac12\underline{w}$, וזה גם $\frac14\underline{u}+\frac12\overrightarrow{AN}$.
 
 </Reveal>
 </Example>

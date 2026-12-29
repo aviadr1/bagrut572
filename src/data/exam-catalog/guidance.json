@@ -4,7 +4,7 @@
     "units": [
       "analytic/02-parabola/03-tangent-at-point"
     ],
-    "step": "משיק לפרבולה בנקודה $(x_0,y_0)$: משתמשים ב־$yy_0=p(x+x_0)$ ובשיפוע $\\frac{p}{y_0}$."
+    "step": "משיק לפרבולה בנקודה $(x_0,y_0)$: משתמשים ב $yy_0=p(x+x_0)$ ובשיפוע $\\frac{p}{y_0}$."
   },
   {
     "id": "analytic-2",
@@ -24,7 +24,7 @@
       "analytic/03-ellipse/04-focal-triangle",
       "analytic/03-ellipse/06-combined"
     ],
-    "step": "באליפסה $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$: משתמשים ב־$c^2=a^2-b^2$ ובסכום המרחקים מהמוקדים $PF_1+PF_2=2a$."
+    "step": "באליפסה $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$: משתמשים ב $c^2=a^2-b^2$ ובסכום המרחקים מהמוקדים $PF_1+PF_2=2a$."
   },
   {
     "id": "analytic-4",
@@ -33,7 +33,7 @@
       "analytic/04-hyperbola/03-find-equation",
       "analytic/04-hyperbola/04-combined"
     ],
-    "step": "בהיפרבולה: משתמשים ב־$c^2=a^2+b^2$ ובהפרש המרחקים $|PF_1-PF_2|=2a$."
+    "step": "בהיפרבולה: משתמשים ב $c^2=a^2+b^2$ ובהפרש המרחקים $|PF_1-PF_2|=2a$."
   },
   {
     "id": "analytic-5",
@@ -184,7 +184,7 @@
       "complex/04-de-moivre/03-real-or-imaginary",
       "complex/04-de-moivre/05-combined"
     ],
-    "step": "מפעילים דה־מואבר $(r\\,\\text{cis}\\,\\theta)^n=r^n\\,\\text{cis}(n\\theta)$ ובודקים מתי הזווית כפולה של $180^\\circ$ (ממשי) או $90^\\circ+180^\\circ k$ (מדומה טהור)."
+    "step": "מפעילים דה מואבר $(r\\,\\text{cis}\\,\\theta)^n=r^n\\,\\text{cis}(n\\theta)$ ובודקים מתי הזווית כפולה של $180^\\circ$ (ממשי) או $90^\\circ+180^\\circ k$ (מדומה טהור)."
   },
   {
     "id": "complex-3",
@@ -194,7 +194,7 @@
       "complex/03-polar-form/07-inverse-quadrilateral",
       "complex/03-polar-form/08-combined"
     ],
-    "step": "בהצגה קוטבית: כפל הוא מתיחה וסיבוב, הופכי הוא $\\frac{1}{r}\\,\\text{cis}(-\\theta)$, וסיבוב ב־$\\alpha$ הוא כפל ב־$\\text{cis}\\,\\alpha$."
+    "step": "בהצגה קוטבית: כפל הוא מתיחה וסיבוב, הופכי הוא $\\frac{1}{r}\\,\\text{cis}(-\\theta)$, וסיבוב ב $\\alpha$ הוא כפל ב $\\text{cis}\\,\\alpha$."
   },
   {
     "id": "complex-4",
@@ -204,7 +204,7 @@
       "complex/06-equations/04-substitution",
       "complex/06-equations/06-combined"
     ],
-    "step": "במשוואות עם $z$ ו־$\\overline{z}$ מציבים $z=a+bi$ או משתמשים ב־$z\\overline{z}=|z|^2$; במשוואות מנה בודקים ופוסלים מאפסי מכנה."
+    "step": "במשוואות עם $z$ ו $\\overline{z}$ מציבים $z=a+bi$ או משתמשים ב $z\\overline{z}=|z|^2$; במשוואות מנה בודקים ופוסלים מאפסי מכנה."
   },
   {
     "id": "complex-5",
@@ -251,7 +251,7 @@
       "complex-sequences/03-roots-as-sequence/03-polynomial-by-sum",
       "sequences/02-finite-sum/01-formula"
     ],
-    "step": "מפעילים את נוסחת הסכום $S_n=\\frac{a_1(q^n-1)}{q-1}$; מתאפס בדיוק כש־$q^n=1$ ($q\\ne1$), ותמיד פוסלים את מאפס המכנה."
+    "step": "מפעילים את נוסחת הסכום $S_n=\\frac{a_1(q^n-1)}{q-1}$; מתאפס בדיוק כש $q^n=1$ ($q\\ne1$), ותמיד פוסלים את מאפס המכנה."
   },
   {
     "id": "complex-sequences-3",
@@ -275,7 +275,7 @@
       "complex-sequences/01-spirals/06-rays-and-polygons",
       "complex-sequences/04-exam-strategy/02-areas"
     ],
-    "step": "מעבר ל־$k$ האיברים הבאים כופל כל קודקוד ב־$q^k$, ולכן האורכים גדלים פי $|q|^k$ והשטח פי $|q|^{2k}$."
+    "step": "מעבר ל $k$ האיברים הבאים כופל כל קודקוד ב $q^k$, ולכן האורכים גדלים פי $|q|^k$ והשטח פי $|q|^{2k}$."
   },
   {
     "id": "complex-sequences-6",
@@ -283,7 +283,7 @@
       "complex-sequences/04-exam-strategy/04-loci-and-parameters",
       "complex-sequences/04-exam-strategy/05-full-questions"
     ],
-    "step": "משתמשים ב־$z_n\\overline{z_n}=|z_n|^2$ (סדרת מודולים ממשית) ומתרגמים תנאים על $a_1,q$ למקום גאומטרי במישור גאוס."
+    "step": "משתמשים ב $z_n\\overline{z_n}=|z_n|^2$ (סדרת מודולים ממשית) ומתרגמים תנאים על $a_1,q$ למקום גאומטרי במישור גאוס."
   },
   {
     "id": "exp-log-1",
@@ -330,7 +330,7 @@
       "exp-log/04-integrals/05-without-computing",
       "exp-log/04-integrals/06-combined"
     ],
-    "step": "מזהים תבנית נגזרת פנימית ($u'e^u$ או $\\frac{u'}{u}$) או גוזרים קדומה נתונה, ומחשבים שטח כ־$\\int_a^b(\\text{עליון}-\\text{תחתון})\\,dx$."
+    "step": "מזהים תבנית נגזרת פנימית ($u'e^u$ או $\\frac{u'}{u}$) או גוזרים קדומה נתונה, ומחשבים שטח בערך $\\int_a^b(\\text{עליון}-\\text{תחתון})\\,dx$."
   },
   {
     "id": "exp-log-6",

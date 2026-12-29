@@ -18,7 +18,7 @@ export default function SwingRatio() {
     <Sim name="SwingRatio" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-3, 26]} y={[-12.5, 13.5]} aspect={0.75} xName="n" yName="" label={`מקום הנדנדה ב־25 תמונות, סיבוב ${deg} מעלות בכל צעד`}>
+        <Plot x={[-3, 26]} y={[-12.5, 13.5]} aspect={0.75} xName="n" yName="" label={`מקום הנדנדה ב 25 תמונות, סיבוב ${deg} מעלות בכל צעד`}>
           <Poly pts={pts} stroke={C.a} width={1.5} opacity={0.55} />{pts.map((q) => <Dot key={q.x} at={q} r={4.5} fill={C.a} />)}
           <Label at={p(26, 13.5)} text="צד אחד" anchor="end" dx={-6} dy={18} fill={C.muted} size={15} /><Label at={p(26, -12.5)} text="הצד השני" anchor="end" dx={-6} dy={-8} fill={C.muted} size={15} />
         </Plot></>}>

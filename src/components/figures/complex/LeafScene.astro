@@ -9,13 +9,13 @@ const leaf = (k: number) => { const L = u * Math.SQRT2 ** k, w = L * 0.16; retur
 const at = (k: number, extra: number) => { const L = u * Math.SQRT2 ** k + extra, t = (Math.PI * k) / 4; return [cx + L * Math.cos(t), cy - L * Math.sin(t) + 5]; };
 const alt = {
   scene: 'שלושה עלים יוצאים מנקודה אחת. הראשון פונה ימינה, השני ארוך יותר ופונה באלכסון, והשלישי ארוך עוד יותר ופונה למעלה',
-  eight: 'שמונה עלים מסביב לנקודה אחת, מאפס עד שבע העתקות. כל עלה ארוך מהקודם ומסובב ב־45 מעלות שמאלה',
+  eight: 'שמונה עלים מסביב לנקודה אחת, מאפס עד שבע העתקות. כל עלה ארוך מהקודם ומסובב ב 45 מעלות שמאלה',
   huge: 'עלה באורך עשרה מטרים, ולידו אדם קטן',
 }[step];
 ---
 <SceneBox box={step === 'huge' ? '0 0 400 104' : step === 'scene' ? '0 26 400 118' : '0 112 400 206'} alt={alt} caption={caption}>
   {step === 'huge' ? <g>
-    <path class="grass" style="stroke:none" d="M0 78H400V104H0Z" /><path class="c3" d="M20 46Q170 2 360 46Q170 90 20 46Z" /><path class="ln" d="M20 46H330" /><Person x={378} y={84} s={1.7} c="c2" /><text x="180" y="98" class="he">יותר מ־10 מטרים</text>
+    <path class="grass" style="stroke:none" d="M0 78H400V104H0Z" /><path class="c3" d="M20 46Q170 2 360 46Q170 90 20 46Z" /><path class="ln" d="M20 46H330" /><Person x={378} y={84} s={1.7} c="c2" /><text x="180" y="98" class="he">יותר מ 10 מטרים</text>
   </g> : <g>
     {Array.from({ length: n }, (_, k) => leaf(k)).reverse().map((l, i) => <path class={(n - 1 - i) % 2 ? 'c1' : 'c3'} transform={`translate(${cx} ${cy}) rotate(${l.a})`} d={l.d} />)}
     <circle class="dot" cx={cx} cy={cy} r="3" />

@@ -49,7 +49,7 @@ const nextLabel = after && (after.sameLesson ? `ליחידה הבאה: ${after.t
       <p class="summary" set:html={renderMath(unit.data.summary)} />
       <p class="lesson-meta">
         {unit.data.level && <span>רמה: <Level level={unit.data.level} /></span>}
-        <span>כ־{unit.data.minutes} דקות קריאה</span>
+        <span>בערך {unit.data.minutes} דקות קריאה</span>
       </p>
       {(videos.length > 0 || guided) && (
         <p class="prefer">

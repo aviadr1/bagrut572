@@ -21,14 +21,14 @@ export default function HalfMinus() {
     <Sim name="HalfMinus" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={(g) => { setGuess(g); go(g, deg, from); }} options={NAMES} />
-        <Plot x={[-3.9, 3.9]} aspect={0.95} xName="" yName="" label={`חץ שמתחיל ב־${from}, אחרי פעולה אחת ואחרי שתיים`}>
+        <Plot x={[-3.9, 3.9]} aspect={0.95} xName="" yName="" label={`חץ שמתחיל ב ${from}, אחרי פעולה אחת ואחרי שתיים`}>
           <Ring at={p(0, 0)} r={from} stroke={C.muted} dash="4 5" />
           <Ring at={goal} r={0.27} stroke={hit ? C.b : C.muted} width={2.5} /><Label at={goal} text="היעד" anchor="middle" dx={0} dy={-22} fill={C.muted} />
           <Arrow a={p(0, 0)} b={z} stroke={C.a} width={3} /><Arrow a={p(0, 0)} b={one} stroke={C.c} width={3} /><Arrow a={p(0, 0)} b={two} stroke={C.b} width={4} dash="7 5" />
           <Dot at={one} r={5} fill={C.c} /><Dot at={two} r={6} fill={C.b} />
         </Plot></>}>
       <Controls>
-        <Row label="מתחילים מ־">{[1, 2, 3].map((n) => <Btn key={n} on={n === from} onClick={() => go(a, deg, n)}>{`$${n}$`}</Btn>)}</Row>
+        <Row label="מתחילים מ ">{[1, 2, 3].map((n) => <Btn key={n} on={n === from} onClick={() => go(a, deg, n)}>{`$${n}$`}</Btn>)}</Row>
         <Row label="הפעולה">{NAMES.map(([id, t]) => <Btn key={id} on={id === a} onClick={() => go(id, deg, from)}>{t}</Btn>)}</Row>
         {a === 'turn' && <Slider label="זווית הסיבוב" value={deg} min={0} max={360} step={10} show={`${deg}^\\circ`} onChange={(v) => go(a, snap(v, 10), from)} />}
       </Controls>

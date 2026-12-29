@@ -31,7 +31,7 @@
       "title": "מטיילים בתוך מישור",
       "text": "$K$ אמצע $AB$. נכנסתם למישור $KDA'$ בנקודה $K$. הביאו את הנקודה הנעה אל $Q$, אמצע $DA'$.",
       "widget": {
-        "label": "תיבה עם המשולש KDA'. נקודה נעה בתוך המישור לפי s ו־r, והיעד Q באמצע DA'",
+        "label": "תיבה עם המשולש KDA'. נקודה נעה בתוך המישור לפי s ו r, והיעד Q באמצע DA'",
         "x": [
           -0.7271485036226041,
           5.921066386641204
@@ -103,7 +103,7 @@
             "kind": "predicate",
             "key": "predicate4"
           },
-          "say": "$Q$ באמצע בין $D$ ל־$A'$. מה זה אומר על שני הכיוונים?"
+          "say": "$Q$ באמצע בין $D$ ל $A'$. מה זה אומר על שני הכיוונים?"
         },
         {
           "say": "אתם בכיוון של $Q$, אבל עוד לא הגעתם אל $DA'$."
@@ -115,12 +115,12 @@
           "ask": "לאן מגיעים עם $s=1$, $r=0$?",
           "options": [
             {
-              "text": "ל־$D$",
+              "text": "ל $D$",
               "ok": true,
-              "say": "כן. ועם $s=0$, $r=1$ מגיעים ל־$A'$. $Q$ באמצע ביניהם."
+              "say": "כן. ועם $s=0$, $r=1$ מגיעים ל $A'$. $Q$ באמצע ביניהם."
             },
             {
-              "text": "ל־$Q$",
+              "text": "ל $Q$",
               "say": "$s=1$ לבדו עובר את כל $KD$, עד הקצה שלו."
             }
           ]
@@ -135,7 +135,7 @@
       "title": "כותבים נקודה כללית במישור",
       "text": "$\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. כתבו את $\\overrightarrow{AP}$ עבור $P$ במישור $KDA'$.",
       "figure": {
-        "label": "תיבה עם המישור דרך K, D ו־A'",
+        "label": "תיבה עם המישור דרך K, D ו A'",
         "x": [
           -0.7271485036226041,
           5.921066386641204
@@ -456,7 +456,7 @@
           "others": [
             {
               "tex": "\\underline{u}",
-              "say": "$\\underline{u}$ מביא ל־$B$, שאינה במישור. נכנסים ב־$K$, אמצע $AB$."
+              "say": "$\\underline{u}$ מביא ל $B$, שאינה במישור. נכנסים ב $K$, אמצע $AB$."
             },
             {
               "tex": "\\underline{0}",
@@ -473,7 +473,7 @@
             },
             {
               "tex": "\\underline{v}-\\underline{u}",
-              "say": "זה $\\overrightarrow{BD}$. אנחנו יוצאים מ־$K$."
+              "say": "זה $\\overrightarrow{BD}$. אנחנו יוצאים מ $K$."
             }
           ]
         },
@@ -482,18 +482,18 @@
           "others": [
             {
               "tex": "\\underline{w}+\\tfrac12\\underline{u}",
-              "say": "מ־$K$ חוזרים קודם אל $A$, נגד $\\underline{u}$."
+              "say": "מ $K$ חוזרים קודם אל $A$, נגד $\\underline{u}$."
             },
             {
               "tex": "\\underline{w}-\\underline{u}",
-              "say": "זה $\\overrightarrow{BA'}$. אנחנו יוצאים מ־$K$."
+              "say": "זה $\\overrightarrow{BA'}$. אנחנו יוצאים מ $K$."
             }
           ]
         }
       ],
       "help": {
-        "nudge": "קודם הולכים מ־$A$ אל $K$, ורק אז נעים בתוך המישור.",
-        "explain": "נכנסים עם $\\frac12\\underline{u}$, ומוסיפים $s\\left(\\underline{v}-\\frac12\\underline{u}\\right)$ ו־$r\\left(\\underline{w}-\\frac12\\underline{u}\\right)$."
+        "nudge": "קודם הולכים מ $A$ אל $K$, ורק אז נעים בתוך המישור.",
+        "explain": "נכנסים עם $\\frac12\\underline{u}$, ומוסיפים $s\\left(\\underline{v}-\\frac12\\underline{u}\\right)$ ו $r\\left(\\underline{w}-\\frac12\\underline{u}\\right)$."
       },
       "done": "נקודת כניסה ועוד שני כיוונים. בלי נקודת הכניסה היינו מתארים מישור אחר, דרך $A$."
     },
@@ -501,9 +501,9 @@
       "slot": 4,
       "kind": "choice",
       "title": "עכשיו הישר",
-      "text": "$M$ מרכז הפאה $BCC'B'$, והישר $AM$ פוגש את המישור ב־$P$. איך כותבים את $P$ לפי הישר?",
+      "text": "$M$ מרכז הפאה $BCC'B'$, והישר $AM$ פוגש את המישור ב $P$. איך כותבים את $P$ לפי הישר?",
       "figure": {
-        "label": "תיבה עם המישור שעובר דרך K אמצע AB, D ו־A', והקטע מ־A אל M מרכז הפאה הימנית",
+        "label": "תיבה עם המישור שעובר דרך K אמצע AB, D ו A', והקטע מ A אל M מרכז הפאה הימנית",
         "x": [
           -0.7271485036226041,
           5.921066386641204
@@ -822,7 +822,7 @@
         {
           "text": "$\\overrightarrow{AP}=k\\left(\\underline{u}+\\frac12\\underline{v}+\\frac12\\underline{w}\\right)$",
           "ok": true,
-          "say": "$\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{BM}$, ו־$\\overrightarrow{BM}$ הוא חצי מהאלכסון $\\overrightarrow{BC'}$."
+          "say": "$\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{BM}$, ו $\\overrightarrow{BM}$ הוא חצי מהאלכסון $\\overrightarrow{BC'}$."
         },
         {
           "text": "$\\overrightarrow{AP}=k(\\underline{u}+\\underline{v}+\\underline{w})$",
@@ -830,14 +830,14 @@
         },
         {
           "text": "$\\overrightarrow{AP}=k\\left(\\frac12\\underline{u}+\\frac12\\underline{v}+\\frac12\\underline{w}\\right)$",
-          "say": "זה מכוון למרכז התיבה. הפאה $BCC'B'$ נמצאת במרחק $\\underline{u}$ **שלם** מ־$A$."
+          "say": "זה מכוון למרכז התיבה. הפאה $BCC'B'$ נמצאת במרחק $\\underline{u}$ **שלם** מ $A$."
         }
       ],
       "help": {
-        "nudge": "לכו קודם מ־$A$ ל־$B$, ומשם אל מרכז הפאה.",
+        "nudge": "לכו קודם מ $A$ ל $B$, ומשם אל מרכז הפאה.",
         "explain": "$\\overrightarrow{BM}=\\frac12(\\underline{v}+\\underline{w})$, ולכן $\\overrightarrow{AM}=\\underline{u}+\\frac12\\underline{v}+\\frac12\\underline{w}$."
       },
-      "done": "שתי הצגות ל־$\\overrightarrow{AP}$: עם $k$ לאורך הישר, ועם $s,r$ בתוך המישור."
+      "done": "שתי הצגות ל $\\overrightarrow{AP}$: עם $k$ לאורך הישר, ועם $s,r$ בתוך המישור."
     },
     {
       "slot": 5,
@@ -859,7 +859,7 @@
             "text": "$\\underline{v}$"
           },
           "right": "$\\frac k2=s$",
-          "hint": "במישור, $\\underline{v}$ מופיע רק ב־$\\overrightarrow{KD}$, שנכפל ב־$s$."
+          "hint": "במישור, $\\underline{v}$ מופיע רק ב $\\overrightarrow{KD}$, שנכפל ב $s$."
         },
         {
           "left": {
@@ -867,7 +867,7 @@
             "text": "$\\underline{w}$"
           },
           "right": "$\\frac k2=r$",
-          "hint": "במישור, $\\underline{w}$ מופיע רק ב־$\\overrightarrow{KA'}$, שנכפל ב־$r$."
+          "hint": "במישור, $\\underline{w}$ מופיע רק ב $\\overrightarrow{KA'}$, שנכפל ב $r$."
         }
       ],
       "help": {
@@ -896,12 +896,12 @@
         {
           "kind": "number",
           "value": 0.25,
-          "say": "נראה שהצבתם $s=r=k$. כאן כל אחד מהם הוא **חצי** מ־$k$."
+          "say": "נראה שהצבתם $s=r=k$. כאן כל אחד מהם הוא **חצי** מ $k$."
         },
         {
           "kind": "number",
           "value": 1,
-          "say": "בדקו את הסימן: $-\\frac s2-\\frac r2$ הוא $-\\frac k2$, ובהעברת אגף הוא מצטרף ל־$k$."
+          "say": "בדקו את הסימן: $-\\frac s2-\\frac r2$ הוא $-\\frac k2$, ובהעברת אגף הוא מצטרף ל $k$."
         }
       ],
       "help": {
@@ -920,9 +920,9 @@
             }
           ]
         },
-        "explain": "$k=\\frac12-\\frac k2$, ולכן $\\frac{3k}2=\\frac12$ ו־$k=\\frac13$."
+        "explain": "$k=\\frac12-\\frac k2$, ולכן $\\frac{3k}2=\\frac12$ ו $k=\\frac13$."
       },
-      "done": "$\\overrightarrow{AP}=\\frac13\\overrightarrow{AM}$, כלומר $AP:PM=1:2$. וגם $s=r=\\frac16$: שניהם חיוביים וסכומם קטן מ־$1$, ולכן $P$ בתוך המשולש $KDA'$."
+      "done": "$\\overrightarrow{AP}=\\frac13\\overrightarrow{AM}$, כלומר $AP:PM=1:2$. וגם $s=r=\\frac16$: שניהם חיוביים וסכומם קטן מ $1$, ולכן $P$ בתוך המשולש $KDA'$."
     },
     {
       "slot": 7,
@@ -1300,7 +1300,7 @@
         {
           "text": "על הישר: $\\overrightarrow{AP}=k(-\\underline{u}+\\underline{v}+\\underline{w})$",
           "wrong": true,
-          "say": "$k\\overrightarrow{BD'}$ הוא רק $\\overrightarrow{BP}$. מ־$A$ צריך קודם להגיע אל $B$, ולכן חסר $\\underline{u}$."
+          "say": "$k\\overrightarrow{BD'}$ הוא רק $\\overrightarrow{BP}$. מ $A$ צריך קודם להגיע אל $B$, ולכן חסר $\\underline{u}$."
         },
         {
           "text": "במישור: $\\overrightarrow{AP}=s(\\underline{u}+\\underline{v})+r(\\underline{u}+\\underline{w})$",
@@ -1312,8 +1312,8 @@
         }
       ],
       "help": {
-        "nudge": "בכל הצגה של $\\overrightarrow{AP}$ בדקו: האם יצאנו באמת מ־$A$?",
-        "explain": "$\\overrightarrow{AP}=\\underline{u}+k(-\\underline{u}+\\underline{v}+\\underline{w})$. אז $1-k=2k$ ו־$k=\\frac13$."
+        "nudge": "בכל הצגה של $\\overrightarrow{AP}$ בדקו: האם יצאנו באמת מ $A$?",
+        "explain": "$\\overrightarrow{AP}=\\underline{u}+k(-\\underline{u}+\\underline{v}+\\underline{w})$. אז $1-k=2k$ ו $k=\\frac13$."
       },
       "done": "עם נקודת ההתחלה: $1-k=s+r=2k$, ולכן $k=\\frac13$. תוצאה מוזרה היא רמז לבדוק מאיפה יצאתם."
     },

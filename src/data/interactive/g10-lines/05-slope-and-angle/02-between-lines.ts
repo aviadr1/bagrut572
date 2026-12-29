@@ -12,7 +12,7 @@ export default {
     draw1: ({ d }) => [seg(ray(200, 6), ray(20, 6), 'a'), seg(ray(d + 180, 6), ray(d, 6), 'c')],
   },
   read: {
-    read1: ({ d }) => [d >= 0 ? `השני עולה ב־$${d}^\\circ$` : `השני יורד ב־$${-d}^\\circ$`],
+    read1: ({ d }) => [d >= 0 ? `השני עולה ב $${d}^\\circ$` : `השני יורד ב $${-d}^\\circ$`],
   },
   predicate: {
     predicate1: ({ d }) => Math.abs(d - 20) === 60,

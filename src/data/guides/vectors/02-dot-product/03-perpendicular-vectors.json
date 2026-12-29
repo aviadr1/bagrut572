@@ -10,7 +10,7 @@
       "title": "מאונכים בלי להיפגש?",
       "text": "בקובייה, המקצוע $AA'$ והמקצוע $BC$ לא נפגשים לעולם. אפשר לומר עליהם שהם מאונכים?",
       "figure": {
-        "label": "קובייה שבה מודגשים המקצועות AA' ו־BC",
+        "label": "קובייה שבה מודגשים המקצועות AA' ו BC",
         "x": [
           -2.305675270921954,
           3.0424020947357913
@@ -289,7 +289,7 @@
         },
         {
           "text": "כן",
-          "say": "הכיוונים $\\overrightarrow{AA'}$ ו־$\\overrightarrow{BC}=\\overrightarrow{AD}$ יוצרים זווית ישרה."
+          "say": "הכיוונים $\\overrightarrow{AA'}$ ו $\\overrightarrow{BC}=\\overrightarrow{AD}$ יוצרים זווית ישרה."
         }
       ],
       "reveal": "כן. וקטור אפשר להזיז, ולכן שואלים רק על הכיוונים. המבחן יהיה המכפלה הסקלרית, כי $\\cos90^\\circ=0$."
@@ -298,7 +298,7 @@
       "slot": 2,
       "kind": "manipulate",
       "title": "מחפשים זווית ישרה",
-      "text": "במלבן $AB=4$ ו־$AD=2$. $E$ נעה על $DC$, ו־$\\overrightarrow{DE}=k\\overrightarrow{AB}$. מצאו את המקום שבו $AE\\perp BD$.",
+      "text": "במלבן $AB=4$ ו $AD=2$. $E$ נעה על $DC$, ו $\\overrightarrow{DE}=k\\overrightarrow{AB}$. מצאו את המקום שבו $AE\\perp BD$.",
       "widget": {
         "x": [
           -0.7,
@@ -376,10 +376,10 @@
               }
             ]
           },
-          "say": "המכפלה שלילית, כלומר הזווית בין $\\overrightarrow{AE}$ ל־$\\overrightarrow{BD}$ קהה. התקרבו ל־$D$."
+          "say": "המכפלה שלילית, כלומר הזווית בין $\\overrightarrow{AE}$ ל $\\overrightarrow{BD}$ קהה. התקרבו ל $D$."
         },
         {
-          "say": "המכפלה חיובית, כלומר הזווית חדה. התרחקו מעט מ־$D$."
+          "say": "המכפלה חיובית, כלומר הזווית חדה. התרחקו מעט מ $D$."
         }
       ],
       "help": {
@@ -398,7 +398,7 @@
             }
           ]
         },
-        "explain": "ב־$k=\\frac14$ המכפלה $0$, והקטעים מאונכים."
+        "explain": "ב $k=\\frac14$ המכפלה $0$, והקטעים מאונכים."
       },
       "done": "מאונכים **בדיוק** כשהמכפלה $0$. עכשיו נמצא את $\\frac14$ בלי לגרור."
     },
@@ -418,7 +418,7 @@
           "others": [
             {
               "tex": "(1-k)",
-              "say": "$1-k$ הוא החלק מ־$E$ ל־$C$. אנחנו הולכים מ־$D$ ל־$E$."
+              "say": "$1-k$ הוא החלק מ $E$ ל $C$. אנחנו הולכים מ $D$ ל $E$."
             },
             {
               "tex": "4k",
@@ -463,7 +463,7 @@
       "slot": 4,
       "kind": "input",
       "title": "עכשיו בלי מלבן",
-      "text": "$ABCD$ מקבילית: $|\\underline{u}|=4$, $|\\underline{v}|=3$ ו־$\\underline{u}\\cdot\\underline{v}=6$. שוב $\\overrightarrow{AE}=\\underline{v}+k\\underline{u}$. לאיזה $k$ מתקיים $AE\\perp BD$?",
+      "text": "$ABCD$ מקבילית: $|\\underline{u}|=4$, $|\\underline{v}|=3$ ו $\\underline{u}\\cdot\\underline{v}=6$. שוב $\\overrightarrow{AE}=\\underline{v}+k\\underline{u}$. לאיזה $k$ מתקיים $AE\\perp BD$?",
       "before": "k=",
       "answer": {
         "kind": "number",
@@ -511,7 +511,7 @@
       "slot": 5,
       "kind": "match",
       "title": "איזו מקבילית זו?",
-      "text": "במקבילית $\\overrightarrow{AB}=\\underline{u}$ ו־$\\overrightarrow{AD}=\\underline{v}$. התאימו לכל תנאי את המסקנה החזקה ביותר.",
+      "text": "במקבילית $\\overrightarrow{AB}=\\underline{u}$ ו $\\overrightarrow{AD}=\\underline{v}$. התאימו לכל תנאי את המסקנה החזקה ביותר.",
       "pairs": [
         {
           "left": {
@@ -524,7 +524,7 @@
         {
           "left": {
             "kind": "text",
-            "text": "$\\underline{u}+\\underline{v}$ מאונך ל־$\\underline{u}-\\underline{v}$"
+            "text": "$\\underline{u}+\\underline{v}$ מאונך ל $\\underline{u}-\\underline{v}$"
           },
           "right": "מעוין",
           "hint": "$(\\underline{u}+\\underline{v})\\cdot(\\underline{u}-\\underline{v})=|\\underline{u}|^2-|\\underline{v}|^2=0$. מה זה אומר על הצלעות?"
@@ -556,7 +556,7 @@
       "slot": 6,
       "kind": "order",
       "title": "הוכחה בקובייה",
-      "text": "בקובייה שמקצועה $a$: $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. סדרו הוכחה לכך ש־$A'C\\perp BD$.",
+      "text": "בקובייה שמקצועה $a$: $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. סדרו הוכחה לכך ש $A'C\\perp BD$.",
       "figure": {
         "label": "קובייה עם האלכסון A'C ואלכסון הבסיס BD",
         "x": [
@@ -891,10 +891,10 @@
       "text": "״מצאו לאיזה $k$ הקטעים מאונכים״. מה כותבים, ומתי מותר למחוק את $\\underline{u}\\cdot\\underline{v}$?",
       "points": [
         "מביעים את שני הווקטורים",
-        "משווים את המכפלה הסקלרית ל־$0$",
+        "משווים את המכפלה הסקלרית ל $0$",
         "מוחקים מכפלה מעורבת רק אם נתון שהם מאונכים"
       ],
-      "model": "מביעים את שני הווקטורים באמצעות הבסיס, פותחים סוגריים במכפלה, ומשווים ל־$0$. מתקבלת משוואה ב־$k$. את $\\underline{u}\\cdot\\underline{v}$ מוחקים רק כשנתון מלבן, תיבה או זווית ישרה. אחרת מציבים את הערך שלו."
+      "model": "מביעים את שני הווקטורים באמצעות הבסיס, פותחים סוגריים במכפלה, ומשווים ל $0$. מתקבלת משוואה ב $k$. את $\\underline{u}\\cdot\\underline{v}$ מוחקים רק כשנתון מלבן, תיבה או זווית ישרה. אחרת מציבים את הערך שלו."
     }
   ],
   "takeaways": [

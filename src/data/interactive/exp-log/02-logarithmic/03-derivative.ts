@@ -7,7 +7,7 @@ export default {
     draw1: ({ x }) => [fn((u) => (u > 0 ? Math.log(u) : NaN)), line(1 / x, x, Math.log(x)), dot(x, Math.log(x))],
   },
   read: {
-    read1: ({ x }) => [r`השיפוע ב־$x=${x}$: $${(1 / x).toFixed(2)}$`],
+    read1: ({ x }) => [r`השיפוע ב $x=${x}$: $${(1 / x).toFixed(2)}$`],
   },
   curve: {
     curve1: (x) => (x > 0 ? Math.log(x) : NaN),

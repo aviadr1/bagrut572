@@ -45,7 +45,7 @@ const desc = `פתרון מלא, מפורט, מנומק וגרפי לשאלה ${
         <span>שאלה {q.n}</span>
         {full && <span class="bsol-full-tag">פתרון מלא וגרפי</span>}
       </div>
-      <h1>{topic.title} — שאלה {q.n}</h1>
+      <h1>{topic.title} · שאלה {q.n}</h1>
       <p class="bsol-skills" set:html={renderMath(q.skills.join(' · '))} />
       <div class="bsol-actions">
         <a class="btn btn-primary" href={q.examUrl} target="_blank" rel="noopener">לשאלון הרשמי (PDF)</a>

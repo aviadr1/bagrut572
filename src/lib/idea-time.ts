@@ -9,6 +9,6 @@ export function ideaParts(body: string): { words: number; moments: number } {
 }
 export function ideaTime(body: string): string {
   const { words, moments } = ideaParts(body); const min = Math.max(2, Math.round(words / WORDS_PER_MINUTE + moments * MINUTES_PER_MOMENT));
-  if (!moments) return `כ־${min} דקות קריאה`;
-  return `כ־${min} דקות, כולל ${moments === 1 ? 'התנסות אחת' : `${moments} התנסויות`}`;
+  if (!moments) return `בערך ${min} דקות קריאה`;
+  return `בערך ${min} דקות, כולל ${moments === 1 ? 'התנסות אחת' : `${moments} התנסויות`}`;
 }

@@ -51,6 +51,43 @@ Headings say what the section is about, and may be warm, but not a teaser that i
 
 **Test:** read it aloud to a teenager who does not know the topic. Can they say what it was about, why it is true, and where they would meet it? Did they want to hear the next sentence?
 
+## Problem statements vs. solution recipes (user decision, 29.12.2026)
+
+Problem statements and solution recipes serve opposite purposes and must have **clearly different styles**. Never write a problem statement like a recipe, and never write a recipe like a riddle.
+
+### Problem statements (exercises, guided questions, interactive labs)
+
+A problem statement describes a **situation and a target**, never a step-by-step procedure ("מתחילים ב...", "כופלים...", "עושים...").
+
+1. **State the object and given facts first**, using the exact labels shown in the drawing.
+   - Bad (recipe tone + end-loaded stop condition): *"מתחילים ב־3 וכופלים כל פעם באותו מספר מרוכב שאורכו 1. באיזו זווית צריך לסובב בכל צעד כדי להגיע אל −3 בצעד השני?"*
+   - Good (problem statement): *"בציור מופיעים שלושת האיברים הראשונים של סדרה הנדסית מרוכבת, כשהאיבר הראשון הוא $a_1 = 3$ ואורך המנה הוא $|q| = 1$. כל מעבר מאיבר לאיבר מסובב את הנקודה סביב הראשית בזווית $\arg q$. כוונו את $\arg q$ כך שהאיבר השלישי $a_3$ יגיע אל $-3$."*
+2. **Never bury a stopping condition or constraint at the end of a long sentence** (`בצעד השני`, `לכל $n$ חיובי`, `ברביע השני`). Put the count, domain, and named target up front.
+3. **1-to-1 symbol lock:** every symbol on the graph, control, and readout must appear in the text with the exact same name. Never call the same object three different things (`הצעד השני`, `$a_3$`, `האיבר האחרון`).
+4. **Anchor every control visually and show real readouts:** if a slider controls an angle, draw the rays and angle from the origin; display the mathematical quantities the student is reasoning about, not an internal grading proxy.
+5. **Never silently hide valid solutions:** if an equation has multiple roots (such as $q^2 = -1 \implies \arg q = 90^\circ$ or $270^\circ$), either allow the control to reach all of them or state the domain restriction explicitly in the prompt.
+6. **No decorative or off-topic labs:** if an interactive lab does not carry the technique of the unit, do not bolt it on. Always render the lab's own title below the unit heading so the unit goal never masquerades as the puzzle title.
+7. **5-second cold-reader check:** reading only the prompt and drawing, can a student tell immediately what is given, what moves, when it stops, and what exact state counts as solved?
+
+### Solution recipes (`<Steps>`, worked-example plans, exam checklists)
+
+A solution recipe gives **direct instructions on how to solve a problem**:
+
+1. **Always precede the recipe with the idea** (2–3 sentences explaining *why* this plan works before step 1).
+2. **Use numbered, imperative action steps** ("1. קוראים את כל הסעיפים...", "2. ממירים את $a_1$ ואת $q$ לקוטבית...", "3. מציירים ארבעה איברים..."). Each step is one concrete, checkable action.
+3. **Keep each step self-contained and verifiable** — say how the student knows they did it right (e.g., an edge-case check or plugging one term back in).
+
+## Zero dashes in prose (user decision, 29.12.2026)
+
+**Strictly forbidden in all prose across the entire site:** ASCII hyphen `-`, Hebrew maqaf `־`, en-dash `–`, and em-dash `—`. They are allowed **only** inside `$...$` math expressions, URLs, and code/identifiers.
+
+In Hebrew RTL text mixed with mathematics, any dash collides visually with minus signs (`−`) and makes negative numbers hard to parse.
+
+- **Prefix + math/number:** never write `ב־$3$`, `ל־$x$`, `מ־$1$`, `ו־$a_2$`. Write full Hebrew words: `בנקודה $3$`, `במספר $3$`, `אל $x$`, `מן $1$`, `וגם $a_2$`.
+- **Ranges:** never write `1–5`. Write `בין $1$ לבין $5$` or `מערך $1$ עד $5$`.
+- **Clause breaks:** never use `—` or `–` inside sentences. Use periods, colons, or commas.
+- **No wrapping inside negative numbers:** keep inline math non-breaking (`white-space: nowrap`) so `−` never detaches from its number across a line break.
+
 ## Principles
 
 1. **Open with a case the reader can touch.** Numbers they can compute in their head, a guess that fails, or a blank to fill. Not "when to use" and not a definition. The wrong guess is best: it shows why a rule is needed.
@@ -98,6 +135,9 @@ Read the page as a tired student, on a phone, without the solution in your head.
 - [ ] Does the reader know what to look at in the figure or simulation?
 - [ ] Is the main reasoning visible, and only "try it yourself" solutions and long proofs in a Reveal?
 - [ ] Delete each sentence in turn. If nothing is lost, leave it deleted.
+- [ ] Does every problem statement read like a situation + target (never a recipe), with no buried stopping condition and exact 1-to-1 symbol names with its drawing?
+- [ ] Does every solution recipe use numbered imperative action steps, preceded by the idea behind it?
+- [ ] Are there **zero** dashes (`-`, `־`, `–`, `—`) in prose outside math mode, URLs, and code?
 - [ ] Numbers checked in `scripts/verify/`. Page checked at 390 px: `uv run --with playwright python scripts/verify/unit_shots.py <unit id>`. Text in drawings is at least 11 px on phones: `uv run --with playwright python scripts/verify/svg_text.py <part of the page path>`.
 
 ## Common faults

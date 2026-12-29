@@ -29,7 +29,7 @@ export default function StraightSteps() {
         <Row><Btn primary onClick={() => setK(k < n ? k + 1 : 0)}>{k < n ? 'עוד צעד' : 'מההתחלה'}</Btn><Btn onClick={() => setK(n)}>עד הסוף</Btn></Row>
       </Controls>
       <Readout lines={[
-        k === 0 ? `אנחנו בגובה $1$, ולכן השיפוע $1$. אורך הצעד $${h}$.` : `בצעד ${fmt(k)} יצאנו מגובה $${fmt(from!.y, 3)}$, בשיפוע $${fmt(from!.y, 3)}$. עלינו $${fmt(from!.y, 3)}\\cdot${h}$, והגובה נכפל ב־$1+${h}$.`,
+        k === 0 ? `אנחנו בגובה $1$, ולכן השיפוע $1$. אורך הצעד $${h}$.` : `בצעד ${fmt(k)} יצאנו מגובה $${fmt(from!.y, 3)}$, בשיפוע $${fmt(from!.y, 3)}$. עלינו $${fmt(from!.y, 3)}\\cdot${h}$, והגובה נכפל ב $1+${h}$.`,
         k > 0 && `$\\left(1+${h}\\right)^{${k}}${eq((1 + 1 / n) ** k, 3)}$`,
       ]} />
       <Reply {...walkReply(guess, n, k)} />

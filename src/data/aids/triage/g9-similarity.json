@@ -4,7 +4,7 @@
   "items": [
     {
       "id": "g9-similarity-t1",
-      "cue": "נתון $\\triangle ABC\\sim\\triangle DEF$, $AB=6$, $DE=9$ ו־$BC=8$. איך מוצאים את $EF$?",
+      "cue": "נתון $\\triangle ABC\\sim\\triangle DEF$, $AB=6$, $DE=9$ ו $BC=8$. איך מוצאים את $EF$?",
       "options": [
         {
           "id": "a",
@@ -16,7 +16,7 @@
         },
         {
           "id": "c",
-          "text": "מוסיפים ל־$BC$ את ההפרש $9-6=3$"
+          "text": "מוסיפים ל $BC$ את ההפרש $9-6=3$"
         },
         {
           "id": "d",
@@ -24,24 +24,24 @@
         }
       ],
       "correct": "a",
-      "why": "סדר האותיות קובע: $AB$ מתאימה ל־$DE$ ו־$BC$ מתאימה ל־$EF$. דמיון שומר על יחס, לא על הפרש, ולכן כותבים פרופורציה בין צלעות מתאימות.",
+      "why": "סדר האותיות קובע: $AB$ מתאימה ל $DE$ ו $BC$ מתאימה ל $EF$. דמיון שומר על יחס, לא על הפרש, ולכן כותבים פרופורציה בין צלעות מתאימות.",
       "unit": "g9-similarity/01-similarity-theorems/01-ratio-and-aa"
     },
     {
       "id": "g9-similarity-t2",
-      "cue": "בשני משולשים נתונות כל שלוש הצלעות: $4, 6, 8$ במשולש הראשון ו־$6, 9, 12$ בשני. באיזה משפט דמיון נשתמש?",
+      "cue": "בשני משולשים נתונות כל שלוש הצלעות: $4, 6, 8$ במשולש הראשון ו $6, 9, 12$ בשני. באיזה משפט דמיון נשתמש?",
       "options": [
         {
           "id": "a",
-          "text": "ז.ז — כי הצלעות גדלות בקפיצות שוות"
+          "text": "ז.ז, כי הצלעות גדלות בקפיצות שוות"
         },
         {
           "id": "b",
-          "text": "צ.ז.צ — כי תמיד יש זווית כלואה"
+          "text": "צ.ז.צ, כי תמיד יש זווית כלואה"
         },
         {
           "id": "c",
-          "text": "צ.צ.צ — בודקים שכל שלושת היחסים בין הצלעות המתאימות שווים"
+          "text": "צ.צ.צ, בודקים שכל שלושת היחסים בין הצלעות המתאימות שווים"
         },
         {
           "id": "d",
@@ -54,7 +54,7 @@
     },
     {
       "id": "g9-similarity-t3",
-      "cue": "במשולש $ABC$ הנקודה $D$ על $AB$ והנקודה $E$ על $AC$, כך ש־$DE\\parallel BC$. נתונים $AD=4$, $DB=2$, $BC=9$. מה המכנה של $AD$ כשמחשבים את $DE$?",
+      "cue": "במשולש $ABC$ הנקודה $D$ על $AB$ והנקודה $E$ על $AC$, כך ש $DE\\parallel BC$. נתונים $AD=4$, $DB=2$, $BC=9$. מה המכנה של $AD$ כשמחשבים את $DE$?",
       "options": [
         {
           "id": "a",
@@ -62,7 +62,7 @@
         },
         {
           "id": "b",
-          "text": "$AB=4+2=6$, כי $DE$ ו־$BC$ הן צלעות של המשולשים הדומים $\\triangle ADE$ ו־$\\triangle ABC$"
+          "text": "$AB=4+2=6$, כי $DE$ ו $BC$ הן צלעות של המשולשים הדומים $\\triangle ADE$ ו $\\triangle ABC$"
         },
         {
           "id": "c",
@@ -74,7 +74,7 @@
         }
       ],
       "correct": "b",
-      "why": "הבסיסים $DE$ ו־$BC$ שייכים למשולש הקטן $\\triangle ADE$ ולמשולש הגדול $\\triangle ABC$, ולכן משווים $\\frac{DE}{BC}=\\frac{AD}{AB}=\\frac{4}{6}$, ולא $\\frac{AD}{DB}$.",
+      "why": "הבסיסים $DE$ ו $BC$ שייכים למשולש הקטן $\\triangle ADE$ ולמשולש הגדול $\\triangle ABC$, ולכן משווים $\\frac{DE}{BC}=\\frac{AD}{AB}=\\frac{4}{6}$, ולא $\\frac{AD}{DB}$.",
       "unit": "g9-similarity/01-similarity-theorems/03-parallel-similarity"
     },
     {
@@ -99,7 +99,7 @@
         }
       ],
       "correct": "b",
-      "why": "גובה, תיכון, חוצה זווית והיקף הם כולם אורכים חד־ממדיים, ולכן היחס ביניהם שווה בדיוק ליחס הדמיון $3:5$.",
+      "why": "גובה, תיכון, חוצה זווית והיקף הם כולם אורכים חד ממדיים, ולכן היחס ביניהם שווה בדיוק ליחס הדמיון $3:5$.",
       "unit": "g9-similarity/02-ratios-and-areas/01-perimeters-and-lines"
     },
     {
@@ -108,7 +108,7 @@
       "options": [
         {
           "id": "a",
-          "text": "להכפיל $12$ ב־$\\frac{3}{2}$"
+          "text": "להכפיל $12$ ב $\\frac{3}{2}$"
         },
         {
           "id": "b",
@@ -149,7 +149,7 @@
         }
       ],
       "correct": "a",
-      "why": "מ־$AB\\parallel CD$ נובעות זוויות מתחלפות שוות ($\\sphericalangle OAB=\\sphericalangle OCD$ ו־$\\sphericalangle OBA=\\sphericalangle ODC$), וגם זוויות קודקודיות ב־$O$, ולכן $\\triangle AOB\\sim\\triangle COD$ לפי ז.ז.",
+      "why": "מ $AB\\parallel CD$ נובעות זוויות מתחלפות שוות ($\\sphericalangle OAB=\\sphericalangle OCD$ ו $\\sphericalangle OBA=\\sphericalangle ODC$), וגם זוויות קודקודיות ב $O$, ולכן $\\triangle AOB\\sim\\triangle COD$ לפי ז.ז.",
       "unit": "g9-similarity/02-ratios-and-areas/03-similarity-combined"
     }
   ]

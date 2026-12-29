@@ -17,7 +17,7 @@ export default function GeyserWait() {
     <Sim name="GeyserWait" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
-        <Plot x={[36, 104]} y={[-0.17, 1.3]} aspect={0.62} axes={false} grid={false} label={`היסטוגרמה ברוחב ${w} דקות, מ־40 עד 100. שכיחויות משמאל לימין: ${f.join(', ')}`}>
+        <Plot x={[36, 104]} y={[-0.17, 1.3]} aspect={0.62} axes={false} grid={false} label={`היסטוגרמה ברוחב ${w} דקות, מ 40 עד 100. שכיחויות משמאל לימין: ${f.join(', ')}`}>
           {f.map((v, k) => <Poly key={k} close pts={[p(FROM + k * w, 0), p(FROM + (k + 1) * w, 0), p(FROM + (k + 1) * w, v / top), p(FROM + k * w, v / top)]} stroke={C.a} fill={C.a} fillOpacity={0.3} width={1.25} />)}
           {w > 5 && w < 60 && f.map((v, k) => <Label key={k} at={p(FROM + (k + 0.5) * w, (v / top) * 0.5)} text={String(v)} anchor="middle" dx={0} dy={5} fill={C.a} size={15} />)}
           <Seg a={p(FROM - 1, 0)} b={p(TO + 1, 0)} stroke={C.axis} width={1.5} />

@@ -18,7 +18,7 @@ export default function NoiseRing() {
     <Sim name="NoiseRing" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-1.65, 1.65]} aspect={0.98} axes={false} grid={false} label={`${n} נקודות על מעגל, ו־${bad} טעויות מתוך ${SENT}`}>
+        <Plot x={[-1.65, 1.65]} aspect={0.98} axes={false} grid={false} label={`${n} נקודות על מעגל, ו ${bad} טעויות מתוך ${SENT}`}>
           <Ring at={p(0, 0)} r={1} dash="4 5" />
           {pts.map((q, i) => <Dot key={i} at={q.at} r={q.wrong ? 3.5 : 2.25} fill={q.wrong ? C.c : C.a} stroke="none" opacity={q.wrong ? 1 : 0.55} />)}
           <Seg a={root(n, 0)} b={root(n, 1)} stroke={C.b} width={4} />

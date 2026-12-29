@@ -158,7 +158,7 @@ const initialLinks = EDGES.filter((e) => e.from === initialNode.id || e.to === i
               role="button"
               tabindex="0"
               aria-pressed={n.id === DEFAULT_TOPIC ? 'true' : 'false'}
-              aria-label={`${n.title} — ${n.chapterLabel}`}
+              aria-label={`${n.title} · ${n.chapterLabel}`}
             >
               <!-- Outer progress track -->
               <circle r={RING_R} class="ring-track" />

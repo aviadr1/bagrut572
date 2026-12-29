@@ -27,7 +27,7 @@ export default function FarTerm() {
         <Slider label="מספר האיבר" value={Math.min(m, 24)} min={1} max={24} show={String(m)} onChange={go} />
         <Row label="לקפוץ אל">{FAR.map((v) => <Btn key={v} on={v === m} onClick={() => go(v)}>{`$a_{${v}}$`}</Btn>)}</Row>
       </Controls>
-      <Live items={[{ text: `מ־$a_1$ יש $${m - 1}$ צעדים` }, { text: `$a_{${m}}=${cis(term(m))}$`, tone: C.b, strong: true }]} />
+      <Live items={[{ text: `מ $a_1$ יש $${m - 1}$ צעדים` }, { text: `$a_{${m}}=${cis(term(m))}$`, tone: C.b, strong: true }]} />
       <Reply {...farReply(guess, seen.includes(100))} />
       <Found caption={wording.caption} head={wording.headers} rows={FAR.map((v) => ({ key: String(v), seen: seen.includes(v), now: v === m, cells: [`$a_{${v}}$`, `$${v - 1}$`, `$${(v - 1) % 6}$`] }))} />
     </Sim>

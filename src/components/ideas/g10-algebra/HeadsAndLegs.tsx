@@ -18,7 +18,7 @@ export default function HeadsAndLegs() {
     <Sim name="HeadsAndLegs" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-0.7, 6.7]} y={[-0.75, 4.55]} aspect={0.72} axes={false} grid={false} label={`${r} ארנבים ו־${HEADS - r} פסיונים, ${n} רגליים`}>
+        <Plot x={[-0.7, 6.7]} y={[-0.75, 4.55]} aspect={0.72} axes={false} grid={false} label={`${r} ארנבים ו ${HEADS - r} פסיונים, ${n} רגליים`}>
           {Array.from({ length: HEADS }, (_, i) => { const x = i % 7; const y = 4 - Math.floor(i / 7); const rabbit = i < r; const c = rabbit ? C.b : C.a;
             return <g key={i}>{(rabbit ? [-0.27, -0.09, 0.09, 0.27] : [-0.09, 0.09]).map((d) => <Seg key={d} a={p(x + d * 0.7, y)} b={p(x + d, y - 0.45)} stroke={c} width={2.5} />)}<Dot at={p(x, y)} r={9} fill={c} /></g>; })}
         </Plot></>}>

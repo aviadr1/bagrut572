@@ -26,7 +26,7 @@ export default function RopeRectangle() {
           {at.map((x) => <Dot key={x} at={p(x, HALF - x)} r={7} fill={C.b} />)}
         </Plot></>}>
       <Controls><Slider label="השטח הנדרש" value={s} min={9} max={30} onChange={go} /></Controls>
-      <Live items={[{ text: '$x+y=10$', tone: C.a }, { text: `$xy=${s}$`, tone: C.c }, { text: at.length === 0 ? 'אין מפגש' : at.length === 1 ? 'מפגש אחד' : `הצלעות: $${short(at[0]!, 1)}$ ו־$${short(at[1]!, 1)}$`, tone: C.b, strong: true }]} />
+      <Live items={[{ text: '$x+y=10$', tone: C.a }, { text: `$xy=${s}$`, tone: C.c }, { text: at.length === 0 ? 'אין מפגש' : at.length === 1 ? 'מפגש אחד' : `הצלעות: $${short(at[0]!, 1)}$ ו $${short(at[1]!, 1)}$`, tone: C.b, strong: true }]} />
       <Reply {...ropeReply(guess, seen.includes(25) && seen.includes(30))} />
       <Found caption={wording.caption} head={wording.headers} rows={AREAS.map((q) => ({ key: String(q), seen: seen.includes(q), now: q === s, cells: [`$${q}$`, `$${sides(q).length}$`] }))} />
     </Sim>

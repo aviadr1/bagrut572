@@ -17,7 +17,7 @@ export default function DogPark() {
     <Sim name="DogPark" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
-        <Plot x={[-3, 21]} y={[-0.75, 5.1]} aspect={0.55} axes={false} grid={false} label={`${DOGS - k} כלבים עם 4 רגליים ו־${k} עם 3`}>
+        <Plot x={[-3, 21]} y={[-0.75, 5.1]} aspect={0.55} axes={false} grid={false} label={`${DOGS - k} כלבים עם 4 רגליים ו ${k} עם 3`}>
           {Array.from({ length: DOGS }, (_, i) => { const n = i < k ? 3 : 4, col = !guess || n > m ? C.a : C.d; return <Poly key={i} close pts={[p(i + 0.12, 0), p(i + 0.88, 0), p(i + 0.88, n), p(i + 0.12, n)]} stroke={col} fill={col} fillOpacity={0.3} width={1.25} />; })}
           <Seg a={p(-0.4, 0)} b={p(20.4, 0)} stroke={C.axis} width={1.5} />
           {guess && <Seg a={p(-0.4, m)} b={p(20.6, m)} stroke={C.b} width={2.5} />}

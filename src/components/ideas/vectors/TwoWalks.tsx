@@ -29,7 +29,7 @@ export default function TwoWalks() {
           <Handle at={end} name="סוף ההליכה השנייה" color={C.b} valueText={`פנייה ${turn} מעלות, מרחק ${fmt(d)}`} onMove={(q) => drag(q.x, q.y)} onArrow={(dx, dy) => move(clamp(turn + 5 * (dy - dx), 0, 180))} />
         </Plot></>}>
       <Controls><Slider label="הפנייה" value={turn} min={0} max={180} step={5} show={`${turn}^\\circ`} onChange={move} /></Controls>
-      <Live items={[{ text: `הליכות $3$ ו־$4$` }, { text: `מרחק מההתחלה $${fmt(d)}$`, tone: C.c, strong: true }]} />
+      <Live items={[{ text: `הליכות $3$ ו $4$` }, { text: `מרחק מההתחלה $${fmt(d)}$`, tone: C.c, strong: true }]} />
       <Reply {...walkReply(guess, has(0, 180))} />
       <Found caption={wording.caption} head={wording.headers} rows={TURNS.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === turn, cells: [`$${s}^\\circ$`, `$${fmt(away(s))}$`] }))} />
     </Sim>

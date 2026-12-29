@@ -18,7 +18,7 @@ export default function RatioRing() {
     <Sim name="RatioRing" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-1.5, 12.5]} aspect={0.8} xName="Re" yName="Im" label={flat ? 'האנך האמצעי בין 0 ל־3' : `מעגל שמרכזו ${fmt(c)} ורדיוסו ${fmt(r)}`}>
+        <Plot x={[-1.5, 12.5]} aspect={0.8} xName="Re" yName="Im" label={flat ? 'האנך האמצעי בין 0 ל 3' : `מעגל שמרכזו ${fmt(c)} ורדיוסו ${fmt(r)}`}>
           {flat ? <Seg a={p(1.5, -9)} b={p(1.5, 9)} stroke={C.b} width={3.5} /> : <><Ring at={p(c, 0)} r={r} stroke={C.b} width={3.5} fill={C.b} fillOpacity={0.09} /><Dot at={p(c, 0)} r={5} fill={C.b} hollow /></>}
           <Dot at={p(0, 0)} r={7} fill={C.a} /><Dot at={QUIET} r={7} fill={C.c} />
           <Dot at={p(nearSide(k), 0)} r={6} fill={C.d} /><Label at={p(nearSide(k), 0)} text={fmt(nearSide(k))} anchor="end" dx={-8} dy={-14} fill={C.d} />

@@ -14,6 +14,6 @@ describe('interactive moments of the ideas', () => {
   }
   it('time counts the moments', () => {
     expect(ideaParts('import A from "a";\n\nשלום לכם $x$.\n\n<A client:visible />\n')).toEqual({ words: 3, moments: 1 });
-    expect(ideaTime('<A client:visible />\n<B client:visible />')).toBe('כ־3 דקות, כולל 2 התנסויות'); expect(ideaTime('שלום')).toBe('כ־2 דקות קריאה');
+    expect(ideaTime('<A client:visible />\n<B client:visible />')).toBe('בערך 3 דקות, כולל 2 התנסויות'); expect(ideaTime('שלום')).toBe('בערך 2 דקות קריאה');
   });
 });

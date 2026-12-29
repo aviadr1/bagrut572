@@ -9,7 +9,7 @@ const groups = TOPICS.map((t) => ({ t, sims: SIMS.filter((s) => s.topic === t.id
 ---
 <Base title="סימולציות" description="סימולציות אינטראקטיביות במתמטיקה: גוררים נקודות, משנים מספרים ורואים מה קורה לגרף." crumbs={[]}>
   <h1>סימולציות</h1>
-  <p class="intro">בחרו נושא. כל סימולציה מראה רעיון אחד: גוררים את הנקודות העבות (או בוחרים אותן ב־Tab ומזיזים בחצים), ומנסים לפתור את האתגר שמתחת.</p>
+  <p class="intro">בחרו נושא. כל סימולציה מראה רעיון אחד: גוררים את הנקודות העבות (או בוחרים אותן ב Tab ומזיזים בחצים), ומנסים לפתור את האתגר שמתחת.</p>
   <div class="topic-pick" role="group" aria-label="בחירת נושא">
     {groups.map(({ t, sims }) => <button type="button" data-for={forTopic(t.id)} data-topic={t.id} data-pick={t.id} aria-pressed="false">{t.title}<small>{sims.length === 1 ? 'סימולציה אחת' : `${sims.length} סימולציות`}</small></button>)}
   </div>

@@ -32,9 +32,9 @@ export default function CutChoice() {
           <Label at={p(2, 2 * Math.sqrt(3))} text="8" anchor="end" dx={-9} dy={0} fill={C.a} /><Label at={p(5, 0)} text="10" anchor="middle" dx={cut === 'B' ? 18 : 0} dy={20} fill={C.a} /><Label at={p(7, 2 * Math.sqrt(3))} text="?" dx={10} dy={0} fill={C.b} />
           <Label at={A} text="A" anchor="end" dx={-6} dy={12} /><Label at={B} text="B" anchor="middle" dx={0} dy={-9} /><Label at={K} text="C" dx={6} dy={12} />
         </Plot></>}>
-      <Controls><Pick label="הגובה" value={cut as Corner} onChange={pick} options={[['A', 'מ־$A$'], ['B', 'מ־$B$'], ['C', 'מ־$C$']]} /></Controls>
+      <Controls><Pick label="הגובה" value={cut as Corner} onChange={pick} options={[['A', 'מ $A$'], ['B', 'מ $B$'], ['C', 'מ $C$']]} /></Controls>
       <Reply {...cutReply(guess, seen.length === 3)} />
-      <Found caption={wording.caption} head={wording.headers} rows={CORNERS.map((k) => ({ key: k, cells: [`מ־$${k}$`, KNOWN[k].data, KNOWN[k].result], seen: seen.includes(k), now: k === cut }))} />
+      <Found caption={wording.caption} head={wording.headers} rows={CORNERS.map((k) => ({ key: k, cells: [`מ $${k}$`, KNOWN[k].data, KNOWN[k].result], seen: seen.includes(k), now: k === cut }))} />
     </Sim>
   );
 }

@@ -6,15 +6,15 @@ import { clamp, fmt, near, p, snap } from '../../../lib/plot/math';
 import wording from '../../../data/sim-copy/MirrorLab.json' with { type: 'json' };
 import { fillSim } from '../../../data/sim-copy/fill';
 
-type Id = 'a' | 'b' | 'c' | 'd'; type Kind = 'זוגית' | 'אי־זוגית' | 'לא זו ולא זו';
+type Id = 'a' | 'b' | 'c' | 'd'; type Kind = 'זוגית' | 'אי זוגית' | 'לא זו ולא זו';
 const labels: Record<Kind, string> = {
   'זוגית': wording.answers.even,
-  'אי־זוגית': wording.answers.odd,
+  'אי זוגית': wording.answers.odd,
   'לא זו ולא זו': wording.answers.neither,
 };
 export const MIRROR: Record<Id, { f: (x: number) => number; tex: string; kind: Kind; why: string }> = {
   a: { f: (x) => x * x - 3, tex: 'x^2-3', kind: 'זוגית', why: wording.goals.a1.why },
-  b: { f: (x) => (x ** 3 - 4 * x) / 2, tex: '\\frac12x^3-2x', kind: 'אי־זוגית', why: wording.goals.b1.why },
+  b: { f: (x) => (x ** 3 - 4 * x) / 2, tex: '\\frac12x^3-2x', kind: 'אי זוגית', why: wording.goals.b1.why },
   c: { f: (x) => x * x + x, tex: 'x^2+x', kind: 'לא זו ולא זו', why: wording.goals.c1.why },
   d: { f: (x) => x ** 4 / 4 - x * x, tex: '\\frac14x^4-x^2', kind: 'זוגית', why: wording.goals.d1.why },
 };

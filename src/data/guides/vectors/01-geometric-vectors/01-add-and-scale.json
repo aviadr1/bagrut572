@@ -7,10 +7,10 @@
     {
       "slot": 1,
       "kind": "predict",
-      "title": "שתי דרכים מ־A ל־C",
+      "title": "שתי דרכים מ A ל C",
       "text": "נועה הלכה $\\overrightarrow{AB}$ ואחר כך $\\overrightarrow{BC}$. יואב הלך ישר, $\\overrightarrow{AC}$. מה אפשר לומר על התוצאה של שתי ההליכות?",
       "figure": {
-        "label": "חץ מ־A ל־B, חץ מ־B ל־C, וחץ מקווקו ישיר מ־A ל־C",
+        "label": "חץ מ A ל B, חץ מ B ל C, וחץ מקווקו ישיר מ A ל C",
         "x": [
           -3.2,
           3.2
@@ -96,7 +96,7 @@
         },
         {
           "text": "תלוי באורכי הצלעות",
-          "say": "נסו לדמיין את B במקום אחר. גם אז שניהם מסיימים ב־C."
+          "say": "נסו לדמיין את B במקום אחר. גם אז שניהם מסיימים ב C."
         }
       ],
       "reveal": "בחיבור וקטורים חשובות רק ההתחלה והסוף: $\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$. האורכים לא מתחברים כך, אבל ההזזות כן."
@@ -107,7 +107,7 @@
       "title": "מגיעים ליעד בשני כיוונים",
       "text": "מותר לכם לצעוד רק בכיוונים של $\\underline{u}$ ושל $\\underline{v}$. בחרו כמה לצעוד בכל כיוון, כך שהמסלול יסתיים בנקודה $T$.",
       "widget": {
-        "label": "רשת עם הווקטורים u ו־v, מסלול שמורכב משניהם, ונקודת יעד T",
+        "label": "רשת עם הווקטורים u ו v, מסלול שמורכב משניהם, ונקודת יעד T",
         "x": [
           -5,
           7
@@ -172,7 +172,7 @@
               }
             ]
           },
-          "say": "הצעדים לאורך $\\underline{u}$ מתאימים. לאורך $\\underline{v}$ התרחקתם מ־$T$. מה עושה מספר שלילי?"
+          "say": "הצעדים לאורך $\\underline{u}$ מתאימים. לאורך $\\underline{v}$ התרחקתם מ $T$. מה עושה מספר שלילי?"
         },
         {
           "when": {
@@ -211,11 +211,11 @@
               }
             ]
           },
-          "say": "$T$ נמצאת מתחת לקו של $\\underline{u}$, ו־$\\underline{v}$ מעלה אותנו. אפשר גם ללכת נגד החץ."
+          "say": "$T$ נמצאת מתחת לקו של $\\underline{u}$, ו $\\underline{v}$ מעלה אותנו. אפשר גם ללכת נגד החץ."
         }
       ],
       "help": {
-        "nudge": "הסתכלו על $T$: כדי להגיע אליה מהקו של $\\underline{u}$ צריך לרדת, ו־$\\underline{v}$ עולה.",
+        "nudge": "הסתכלו על $T$: כדי להגיע אליה מהקו של $\\underline{u}$ צריך לרדת, ו $\\underline{v}$ עולה.",
         "sub": {
           "ask": "לאן מצביע $-\\underline{v}$?",
           "options": [
@@ -226,7 +226,7 @@
             },
             {
               "text": "לאותו כיוון, אבל קצר יותר",
-              "say": "קיצור מתקבל ממספר בין $0$ ל־$1$. מינוס עושה משהו אחר לחץ."
+              "say": "קיצור מתקבל ממספר בין $0$ ל $1$. מינוס עושה משהו אחר לחץ."
             }
           ]
         },
@@ -254,7 +254,7 @@
             },
             {
               "tex": "\\overrightarrow{PR}",
-              "say": "$P$ לא מופיעה בחץ הזה. הופכים רק את האותיות $R$ ו־$Q$."
+              "say": "$P$ לא מופיעה בחץ הזה. הופכים רק את האותיות $R$ ו $Q$."
             }
           ]
         },
@@ -263,7 +263,7 @@
           "others": [
             {
               "tex": "\\overrightarrow{RQ}",
-              "say": "אחרי $\\overrightarrow{PQ}$ אנחנו עומדים ב־$Q$, ולכן החץ הבא צריך לצאת מ־$Q$."
+              "say": "אחרי $\\overrightarrow{PQ}$ אנחנו עומדים ב $Q$, ולכן החץ הבא צריך לצאת מ $Q$."
             }
           ]
         },
@@ -272,7 +272,7 @@
           "others": [
             {
               "tex": "\\overrightarrow{RP}",
-              "say": "יצאנו מ־$P$ וסיימנו ב־$R$. האות הראשונה היא ההתחלה."
+              "say": "יצאנו מ $P$ וסיימנו ב $R$. האות הראשונה היא ההתחלה."
             },
             {
               "tex": "\\overrightarrow{QQ}",
@@ -291,9 +291,9 @@
       "slot": 4,
       "kind": "choice",
       "title": "חץ מתוך שני חצים",
-      "text": "ידועים רק $\\overrightarrow{OA}$ ו־$\\overrightarrow{OB}$. איך מגיעים מ־$A$ ל־$B$ כשהדרך עוברת ב־$O$?",
+      "text": "ידועים רק $\\overrightarrow{OA}$ ו $\\overrightarrow{OB}$. איך מגיעים מ $A$ ל $B$ כשהדרך עוברת ב $O$?",
       "figure": {
-        "label": "חצים מהנקודה O אל A ואל B, וחץ מקווקו מ־A ל־B",
+        "label": "חצים מהנקודה O אל A ואל B, וחץ מקווקו מ A ל B",
         "x": [
           -3,
           3
@@ -376,7 +376,7 @@
         {
           "text": "$\\overrightarrow{AB}=\\overrightarrow{OB}-\\overrightarrow{OA}$",
           "ok": true,
-          "say": "$\\overrightarrow{AO}+\\overrightarrow{OB}$, ו־$\\overrightarrow{AO}$ הוא $-\\overrightarrow{OA}$."
+          "say": "$\\overrightarrow{AO}+\\overrightarrow{OB}$, ו $\\overrightarrow{AO}$ הוא $-\\overrightarrow{OA}$."
         },
         {
           "text": "$\\overrightarrow{AB}=\\overrightarrow{OA}-\\overrightarrow{OB}$",
@@ -384,12 +384,12 @@
         },
         {
           "text": "$\\overrightarrow{AB}=\\overrightarrow{OA}+\\overrightarrow{OB}$",
-          "say": "שני החצים יוצאים מ־$O$, ולכן הם לא ממשיכים זה את זה. אי אפשר לחבר אותם כמסלול."
+          "say": "שני החצים יוצאים מ $O$, ולכן הם לא ממשיכים זה את זה. אי אפשר לחבר אותם כמסלול."
         }
       ],
       "help": {
-        "nudge": "הצעד הראשון הוא מ־$A$ ל־$O$. זה נגד החץ $\\overrightarrow{OA}$.",
-        "explain": "$\\overrightarrow{AB}=\\overrightarrow{AO}+\\overrightarrow{OB}$, ו־$\\overrightarrow{AO}=-\\overrightarrow{OA}$. לכן $\\overrightarrow{AB}=\\overrightarrow{OB}-\\overrightarrow{OA}$."
+        "nudge": "הצעד הראשון הוא מ $A$ ל $O$. זה נגד החץ $\\overrightarrow{OA}$.",
+        "explain": "$\\overrightarrow{AB}=\\overrightarrow{AO}+\\overrightarrow{OB}$, ו $\\overrightarrow{AO}=-\\overrightarrow{OA}$. לכן $\\overrightarrow{AB}=\\overrightarrow{OB}-\\overrightarrow{OA}$."
       },
       "done": "זה הכלל שתשתמשו בו הכי הרבה: **סוף פחות התחלה**, מכל נקודת מוצא משותפת."
     },
@@ -413,7 +413,7 @@
         {
           "kind": "number",
           "value": 4,
-          "say": "המינוס לבדו שומר על האורך, אבל יש כאן גם כפל ב־$3$."
+          "say": "המינוס לבדו שומר על האורך, אבל יש כאן גם כפל ב $3$."
         },
         {
           "kind": "number",
@@ -422,14 +422,14 @@
         }
       ],
       "help": {
-        "nudge": "הפרידו: מה עושה ה־$3$, ומה עושה המינוס?",
+        "nudge": "הפרידו: מה עושה ה $3$, ומה עושה המינוס?",
         "sub": {
           "ask": "מה עושה המינוס לחץ?",
           "options": [
             {
               "text": "הופך את הכיוון",
               "ok": true,
-              "say": "ורק את הכיוון. האורך נקבע לפי ה־$3$."
+              "say": "ורק את הכיוון. האורך נקבע לפי ה $3$."
             },
             {
               "text": "מקצר אותו",
@@ -439,7 +439,7 @@
         },
         "explain": "$|-3\\underline{u}|=|-3|\\cdot|\\underline{u}|=3\\cdot4=12$."
       },
-      "done": "האורך נכפל ב־$|k|$. הסימן של $k$ קובע רק את הכיוון."
+      "done": "האורך נכפל ב $|k|$. הסימן של $k$ קובע רק את הכיוון."
     },
     {
       "slot": 6,
@@ -506,7 +506,7 @@
         },
         {
           "text": "$\\underline{x}=\\underline{u}+\\underline{v}$",
-          "why": "החילוק ב־$3$ הוא האחרון, כשנשאר רק $3\\underline{x}$."
+          "why": "החילוק ב $3$ הוא האחרון, כשנשאר רק $3\\underline{x}$."
         }
       ],
       "help": {
@@ -519,9 +519,9 @@
       "slot": 8,
       "kind": "find",
       "title": "איפה נפלה הטעות?",
-      "text": "במקבילית $ABCD$ נסמן $\\overrightarrow{AB}=\\underline{u}$ ו־$\\overrightarrow{AD}=\\underline{v}$. תלמידה הביעה את $\\overrightarrow{DB}$:",
+      "text": "במקבילית $ABCD$ נסמן $\\overrightarrow{AB}=\\underline{u}$ ו $\\overrightarrow{AD}=\\underline{v}$. תלמידה הביעה את $\\overrightarrow{DB}$:",
       "figure": {
-        "label": "מקבילית ABCD עם החצים u לאורך AB, v לאורך AD, והאלכסון מ־D ל־B",
+        "label": "מקבילית ABCD עם החצים u לאורך AB, v לאורך AD, והאלכסון מ D ל B",
         "x": [
           -3.4,
           3.4
@@ -656,7 +656,7 @@
         {
           "text": "$\\overrightarrow{DA}=\\underline{v}$",
           "wrong": true,
-          "say": "החץ $\\underline{v}$ יוצא מ־$A$ אל $D$. כאן הולכים מ־$D$ ל־$A$, ולכן $\\overrightarrow{DA}=-\\underline{v}$."
+          "say": "החץ $\\underline{v}$ יוצא מ $A$ אל $D$. כאן הולכים מ $D$ ל $A$, ולכן $\\overrightarrow{DA}=-\\underline{v}$."
         },
         {
           "text": "$\\overrightarrow{AB}=\\underline{u}$",
@@ -677,13 +677,13 @@
       "slot": 9,
       "kind": "recap",
       "title": "עכשיו אתם מסבירים",
-      "text": "חברה שואלת: ״איך כותבים את $\\overrightarrow{AB}$ אם נתונים רק $\\overrightarrow{OA}$ ו־$\\overrightarrow{OB}$, ולמה דווקא בסדר הזה?״",
+      "text": "חברה שואלת: ״איך כותבים את $\\overrightarrow{AB}$ אם נתונים רק $\\overrightarrow{OA}$ ו $\\overrightarrow{OB}$, ולמה דווקא בסדר הזה?״",
       "points": [
         "הולכים $A\\to O\\to B$",
         "נגד החץ $\\overrightarrow{OA}$ מקבלים מינוס",
         "סוף פחות התחלה"
       ],
-      "model": "כדי להגיע מ־$A$ ל־$B$ עוברים דרך $O$. הצעד הראשון הוא נגד $\\overrightarrow{OA}$, ולכן הוא $-\\overrightarrow{OA}$. הצעד השני הוא $\\overrightarrow{OB}$. ביחד: $\\overrightarrow{OB}-\\overrightarrow{OA}$, סוף פחות התחלה."
+      "model": "כדי להגיע מ $A$ ל $B$ עוברים דרך $O$. הצעד הראשון הוא נגד $\\overrightarrow{OA}$, ולכן הוא $-\\overrightarrow{OA}$. הצעד השני הוא $\\overrightarrow{OB}$. ביחד: $\\overrightarrow{OB}-\\overrightarrow{OA}$, סוף פחות התחלה."
     }
   ],
   "takeaways": [

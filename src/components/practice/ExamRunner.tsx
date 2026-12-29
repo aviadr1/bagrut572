@@ -69,7 +69,7 @@ function SolutionsView({ exam, words, links, back, start }: { exam: Exam; words:
   return (
     <section aria-label={`פתרונות ${exam.title}`}>
       <div className="exam-bar">
-        <strong className="exam-name">{exam.title} — פתרונות מלאים</strong>
+        <strong className="exam-name">{exam.title} · פתרונות מלאים</strong>
         <button type="button" className="btn" onClick={back}>חזרה לרשימה</button>
         <button type="button" className="btn btn-primary" onClick={() => start(false)}>פתרון עם שעון</button>
       </div>
@@ -142,7 +142,7 @@ function Run({ exam, kind, state, set, submit, quit, print }: { exam: Exam; kind
         {!untimed && <button type="button" className="btn" onClick={() => update({ paused: !paused })}>{paused ? 'המשך' : 'השהיה'}</button>}
         <button type="button" className="btn btn-primary" onClick={() => setAsking('submit')}>הגשה</button>
       </div>
-      <p className="visually-hidden" role="status">{untimed ? '' : left < 0 ? 'הזמן נגמר.' : left < 15 * 60_000 ? 'נשארו פחות מ־15 דקות.' : ''}</p>
+      <p className="visually-hidden" role="status">{untimed ? '' : left < 0 ? 'הזמן נגמר.' : left < 15 * 60_000 ? 'נשארו פחות מ 15 דקות.' : ''}</p>
       {!untimed && left < 0 && <p className="card exam-warn">הזמן נגמר. אפשר להגיש עכשיו, או להמשיך ולראות כמה זמן חסר.</p>}
 
       {asking && (

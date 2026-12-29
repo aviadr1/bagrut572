@@ -2,7 +2,7 @@
   "version": 1,
   "id": "g10-algebra/RootSplit",
   "title": "קיצור דרך",
-  "instructions": "הולכים מ־A אל B: סביב, או באלכסון.",
+  "instructions": "הולכים מ A אל B: סביב, או באלכסון.",
   "question": "כמה זה $\\sqrt{9+16}$?",
   "options": [
     {

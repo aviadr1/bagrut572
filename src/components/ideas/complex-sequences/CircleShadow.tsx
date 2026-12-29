@@ -19,7 +19,7 @@ export default function CircleShadow() {
     <Sim name="CircleShadow" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-12, 12]} aspect={0.95} xName="Re" yName="Im" label={`הכדור בזווית ${TURN * n}, הצל ב־${fmt(shadow(n), 1)}`}>
+        <Plot x={[-12, 12]} aspect={0.95} xName="Re" yName="Im" label={`הכדור בזווית ${TURN * n}, הצל ב ${fmt(shadow(n), 1)}`}>
           <Ring at={O} r={R} />{Array.from({ length: n }, (_, k) => <Dot key={k} at={p(shadow(k), 0)} r={4.5} fill={C.b} opacity={0.45} />)}
           {Array.from({ length: n }, (_, k) => <Dot key={k} at={toP({ r: R, deg: TURN * k })} r={4.5} opacity={0.45} />)}
           {n > 0 && <Seg a={p(shadow(n - 1), 0)} b={p(shadow(n), 0)} stroke={C.b} width={6} />}

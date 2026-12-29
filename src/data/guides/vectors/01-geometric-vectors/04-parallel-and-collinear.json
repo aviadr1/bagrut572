@@ -70,7 +70,7 @@
               }
             ]
           },
-          "say": "השיעור הראשון נכפל ב־$-2$, והשני ב־$2$. כדי לא לסובב את החץ צריך אותו מספר בשניהם."
+          "say": "השיעור הראשון נכפל ב $-2$, והשני ב $2$. כדי לא לסובב את החץ צריך אותו מספר בשניהם."
         },
         {
           "when": {
@@ -83,7 +83,7 @@
               }
             ]
           },
-          "say": "$-4$ כמו השיעור הראשון? בדקו: ב־$\\underline{a}$ השיעור השני קטן פי שניים מהראשון."
+          "say": "$-4$ כמו השיעור הראשון? בדקו: ב $\\underline{a}$ השיעור השני קטן פי שניים מהראשון."
         },
         {
           "when": {
@@ -126,12 +126,12 @@
       "slot": 2,
       "kind": "choice",
       "title": "אותו רעיון בלי רשת",
-      "text": "$\\underline{u}$ ו־$\\underline{v}$ אינם מקבילים. איזה וקטור מקביל ל־$3\\underline{u}+2\\underline{v}$?",
+      "text": "$\\underline{u}$ ו $\\underline{v}$ אינם מקבילים. איזה וקטור מקביל ל $3\\underline{u}+2\\underline{v}$?",
       "options": [
         {
           "text": "$6\\underline{u}+4\\underline{v}$",
           "ok": true,
-          "say": "שני המקדמים נכפלו ב־$2$."
+          "say": "שני המקדמים נכפלו ב $2$."
         },
         {
           "text": "$4\\underline{u}+3\\underline{v}$",
@@ -143,11 +143,11 @@
         },
         {
           "text": "$2\\underline{u}+3\\underline{v}$",
-          "say": "החלפתם בין המקדמים. $3:2$ ו־$2:3$ הם יחסים שונים."
+          "say": "החלפתם בין המקדמים. $3:2$ ו $2:3$ הם יחסים שונים."
         }
       ],
       "help": {
-        "nudge": "חלקו מקדם במקדם: $\\frac{?}{3}$ ו־$\\frac{?}{2}$. צריך לצאת אותו מספר.",
+        "nudge": "חלקו מקדם במקדם: $\\frac{?}{3}$ ו $\\frac{?}{2}$. צריך לצאת אותו מספר.",
         "explain": "$6\\underline{u}+4\\underline{v}=2(3\\underline{u}+2\\underline{v})$."
       },
       "done": "מספיק מקדם אחד שלא מסתדר, והווקטורים אינם מקבילים."
@@ -156,7 +156,7 @@
       "slot": 3,
       "kind": "input",
       "title": "מקדם חסר",
-      "text": "הווקטורים $4\\underline{u}-2\\underline{v}+8\\underline{w}$ ו־$-6\\underline{u}+3\\underline{v}+m\\underline{w}$ מקבילים. מהו $m$?",
+      "text": "הווקטורים $4\\underline{u}-2\\underline{v}+8\\underline{w}$ ו $-6\\underline{u}+3\\underline{v}+m\\underline{w}$ מקבילים. מהו $m$?",
       "before": "m=",
       "answer": {
         "kind": "number",
@@ -167,17 +167,17 @@
         {
           "kind": "number",
           "value": 12,
-          "say": "הגודל מתאים. עכשיו הסימן: $4$ הפך ל־$-6$, אז מה קורה ל־$8$?"
+          "say": "הגודל מתאים. עכשיו הסימן: $4$ הפך ל $-6$, אז מה קורה ל $8$?"
         },
         {
           "kind": "number",
           "value": -2,
-          "say": "נראה שהוספתם $-10$, כמו בין $4$ ל־$-6$. בין וקטורים מקבילים עוברים בכפל."
+          "say": "נראה שהוספתם $-10$, כמו בין $4$ ל $-6$. בין וקטורים מקבילים עוברים בכפל."
         },
         {
           "kind": "number",
           "value": -5.333333333333333,
-          "say": "חילקתם ב־$k$ במקום לכפול. בדקו: לאן $k$ מוביל, מהראשון לשני או להפך?"
+          "say": "חילקתם ב $k$ במקום לכפול. בדקו: לאן $k$ מוביל, מהראשון לשני או להפך?"
         },
         {
           "kind": "number",
@@ -197,7 +197,7 @@
             },
             {
               "text": "$-\\frac23$",
-              "say": "זה המספר לדרך חזרה, מ־$-6$ אל $4$."
+              "say": "זה המספר לדרך חזרה, מ $-6$ אל $4$."
             }
           ]
         },
@@ -217,12 +217,12 @@
             "text": "$\\overrightarrow{AB}=3\\overrightarrow{AC}$"
           },
           "right": "$A,B,C$ על ישר אחד",
-          "hint": "$A$ מופיעה פעמיים. משתי הליכות מ־$A$ באותו כיוון, לאן מגיעים?"
+          "hint": "$A$ מופיעה פעמיים. משתי הליכות מ $A$ באותו כיוון, לאן מגיעים?"
         },
         {
           "left": {
             "kind": "text",
-            "text": "$\\overrightarrow{AB}=3\\overrightarrow{CD}$, ו־$C$ אינה על הישר $AB$"
+            "text": "$\\overrightarrow{AB}=3\\overrightarrow{CD}$, ו $C$ אינה על הישר $AB$"
           },
           "right": "$AB\\parallel CD$, שני ישרים נפרדים",
           "hint": "אותו כיוון, אבל אין נקודה משותפת."
@@ -233,7 +233,7 @@
             "text": "$\\overrightarrow{AB}=-\\overrightarrow{AC}$"
           },
           "right": "$A$ היא אמצע $BC$",
-          "hint": "אותו מרחק מ־$A$, לכיוונים הפוכים."
+          "hint": "אותו מרחק מ $A$, לכיוונים הפוכים."
         },
         {
           "left": {
@@ -254,9 +254,9 @@
       "slot": 5,
       "kind": "order",
       "title": "הוכחה שלמה: קטעים מקבילים",
-      "text": "$\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$. $SP=\\frac13SA$ ו־$SQ=\\frac13SB$. סדרו הוכחה לכך ש־$PQ\\parallel AB$.",
+      "text": "$\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$. $SP=\\frac13SA$ ו $SQ=\\frac13SB$. סדרו הוכחה לכך ש $PQ\\parallel AB$.",
       "figure": {
-        "label": "פירמידה SABC. P על SA ו־Q על SB, שתיהן בשליש הדרך מ־S",
+        "label": "פירמידה SABC. P על SA ו Q על SB, שתיהן בשליש הדרך מ S",
         "x": [
           -0.5565756014350294,
           4.532115611685239
@@ -465,7 +465,7 @@
       "slot": 6,
       "kind": "find",
       "title": "החישוב נכון, והמסקנה?",
-      "text": "במקבילית $ABCD$: $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$. $E$ אמצע $BC$, ו־$F$ על המשך $DC$ כך ש־$\\overrightarrow{DF}=2\\underline{u}$. תלמידה כתבה:",
+      "text": "במקבילית $ABCD$: $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$. $E$ אמצע $BC$, ו $F$ על המשך $DC$ כך ש $\\overrightarrow{DF}=2\\underline{u}$. תלמידה כתבה:",
       "figure": {
         "label": "מקבילית ABCD, הנקודה E באמצע BC, והנקודה F על המשך DC",
         "x": [
@@ -587,7 +587,7 @@
       "lines": [
         {
           "text": "$\\overrightarrow{AE}=\\overrightarrow{AB}+\\overrightarrow{BE}=\\underline{u}+\\frac12\\underline{v}$",
-          "say": "תקין: $\\overrightarrow{BE}$ הוא חצי מ־$\\overrightarrow{BC}=\\underline{v}$."
+          "say": "תקין: $\\overrightarrow{BE}$ הוא חצי מ $\\overrightarrow{BC}=\\underline{v}$."
         },
         {
           "text": "$\\overrightarrow{AF}=\\overrightarrow{AD}+\\overrightarrow{DF}=\\underline{v}+2\\underline{u}$",
@@ -598,28 +598,28 @@
           "say": "תקין: $2(\\underline{u}+\\frac12\\underline{v})=2\\underline{u}+\\underline{v}$."
         },
         {
-          "text": "לכן $AF$ ו־$AE$ מקבילים ואינם נפגשים",
+          "text": "לכן $AF$ ו $AE$ מקבילים ואינם נפגשים",
           "wrong": true,
           "say": "$A$ משותפת לשני החצים. שני ישרים באותו כיוון דרך אותה נקודה הם אותו ישר."
         }
       ],
       "help": {
         "nudge": "החישובים מתאימים. בדקו את המילים, וחפשו אות שמופיעה פעמיים.",
-        "explain": "$\\overrightarrow{AF}=2\\overrightarrow{AE}$ ו־$A$ משותפת. לכן $A,E,F$ על ישר אחד, ו־$E$ אמצע $AF$."
+        "explain": "$\\overrightarrow{AF}=2\\overrightarrow{AE}$ ו $A$ משותפת. לכן $A,E,F$ על ישר אחד, ו $E$ אמצע $AF$."
       },
-      "done": "המסקנה הנכונה: $A,E,F$ על ישר אחד, ו־$AE=EF$. בבחינה חובה לכתוב ״$A$ משותפת״."
+      "done": "המסקנה הנכונה: $A,E,F$ על ישר אחד, ו $AE=EF$. בבחינה חובה לכתוב ״$A$ משותפת״."
     },
     {
       "slot": 7,
       "kind": "recap",
       "title": "עכשיו אתם מסבירים",
-      "text": "מה ההבדל בין הוכחה ששני קטעים מקבילים לבין הוכחה ששלוש נקודות על ישר אחד? כתבו בשניים־שלושה משפטים.",
+      "text": "מה ההבדל בין הוכחה ששני קטעים מקבילים לבין הוכחה ששלוש נקודות על ישר אחד? כתבו בשניים שלושה משפטים.",
       "points": [
         "בשתיהן מראים $\\underline{a}=k\\underline{b}$, עם אותו $k$ בכל המקדמים",
         "עם נקודה משותפת: ישר אחד",
         "בלי נקודה משותפת: ישרים מקבילים"
       ],
-      "model": "בשני המקרים מביעים שני חצים ומראים שאחד הוא כפולה של השני, עם אותו מספר בכל המקדמים. אם לחצים יש נקודה משותפת, כל הנקודות על ישר אחד. אם הם על ישרים שונים, הקטעים מקבילים, ו־$|k|$ הוא יחס האורכים."
+      "model": "בשני המקרים מביעים שני חצים ומראים שאחד הוא כפולה של השני, עם אותו מספר בכל המקדמים. אם לחצים יש נקודה משותפת, כל הנקודות על ישר אחד. אם הם על ישרים שונים, הקטעים מקבילים, ו $|k|$ הוא יחס האורכים."
     }
   ],
   "takeaways": [

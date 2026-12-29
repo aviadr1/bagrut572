@@ -19,7 +19,7 @@ export default function HoleInLine() {
     <Sim name="HoleInLine" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-1.2, 5]} y={[-1, 7.4]} aspect={0.9} label={q === null ? 'ב־2 אין לשבר ערך' : `כאשר x הוא ${x}, השבר שווה ${q}`}>
+        <Plot x={[-1.2, 5]} y={[-1, 7.4]} aspect={0.9} label={q === null ? 'ב 2 אין לשבר ערך' : `כאשר x הוא ${x}, השבר שווה ${q}`}>
           <Fn f={(t) => t + 2} stroke={C.a} />{q !== null && <Seg a={p(x, 0)} b={p(x, q)} stroke={C.b} dash="4 4" />}
           {q !== null && <Dot at={p(x, q)} r={7} fill={C.b} />}{seen.includes(2) && <Dot at={p(2, 4)} r={7} fill={C.a} hollow />}
         </Plot></>}>

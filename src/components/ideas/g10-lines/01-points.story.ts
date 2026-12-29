@@ -11,7 +11,7 @@ export const taxiReply = (g: TaxiGuess | '', reached: boolean): Said => answer(g
   ask: 'בחרו ניחוש, ואז גררו את היעד לכל המקומות שבטבלה.', go: 'גררו את היעד למקומות שבטבלה, ושימו לב לעמודה האחרונה.',
   options: {
     small: ['ניחשתם שהיחס לא יעבור $1.5$.', 'כך יצא: הגרוע ביותר הוא $1.41$, כשהולכים אותו דבר לשני הכיוונים. אפשר להתרחק כמה שרוצים, והיחס לא יעלה.'],
-    two: ['ניחשתם שהיחס יכול להגיע עד $2$.', 'נראה הגיוני, כי המונית נוסעת שתי צלעות. אבל האלכסון ארוך מכל צלע, ולכן היחס נעצר ב־$1.41$.'],
+    two: ['ניחשתם שהיחס יכול להגיע עד $2$.', 'נראה הגיוני, כי המונית נוסעת שתי צלעות. אבל האלכסון ארוך מכל צלע, ולכן היחס נעצר ב $1.41$.'],
     none: ['ניחשתם שאין ליחס גבול.', 'ההפרש בקילומטרים באמת גדל בלי גבול ככל שמתרחקים. היחס לא: הוא תלוי רק בכיוון, והגרוע ביותר הוא $1.41$.'],
   },
 });
@@ -21,7 +21,7 @@ export const START: P[] = [{ x: -5, y: -2 }, { x: 3, y: -4 }, { x: 5, y: 2 }, { 
 export const middles = (v: P[]): P[] => v.map((a, i) => { const b = v[(i + 1) % 4]!; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; });
 export const way = (a: P, b: P): string => {
   const dx = b.x - a.x, dy = b.y - a.y; const side = dx === 0 ? '' : `$${Math.abs(dx)}$ ${dx > 0 ? 'ימינה' : 'שמאלה'}`; const up = dy === 0 ? '' : `$${Math.abs(dy)}$ ${dy > 0 ? 'למעלה' : 'למטה'}`;
-  return [side, up].filter(Boolean).join(' ו־') || 'אין צעד';
+  return [side, up].filter(Boolean).join(' ו ') || 'אין צעד';
 };
 export type MiddleGuess = 'any' | 'para' | 'rect';
 export const middleReply = (g: MiddleGuess | '', reached: boolean): Said => answer(g, reached, {

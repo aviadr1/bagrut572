@@ -1,7 +1,7 @@
 [
   {
     "url": "https://www.youtube.com/watch?v=_KUNq-XCqYE",
-    "title": "נוסחאות כפל מקוצר כיתה ט-נפשט ביטוי ע\"י נוסחאת כפל מקוצר (הנוסחה להפרש ריבועים).",
+    "title": "נוסחאות כפל מקוצר כיתה ט נפשט ביטוי ע\"י נוסחאת כפל מקוצר (הנוסחה להפרש ריבועים).",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g9-algebra",
@@ -16,7 +16,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=49NirUOYsQs",
-    "title": "אלגברה כיתה ט-נוסחאות כפל מקוצר למתקדמים-דוגמה 1 (תשפ\"ה)",
+    "title": "אלגברה כיתה ט נוסחאות כפל מקוצר למתקדמים דוגמה 1 (תשפ\"ה)",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g9-algebra",
@@ -76,8 +76,8 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=PqJx1u7juG0",
-    "title": "פתרון משוואה ריבועית – כל השיטות | כיתה ט׳ | נוסחת השורשים + פירוק לגורמים",
-    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "title": "פתרון משוואה ריבועית · כל השיטות | כיתה ט׳ | נוסחת השורשים + פירוק לגורמים",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה · Level Up ",
     "lang": "he",
     "topic": "g9-algebra",
     "lessons": [
@@ -106,7 +106,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=ze79lu7nJWQ",
-    "title": "סיכום חוקי חזקות-כיתה ט",
+    "title": "סיכום חוקי חזקות כיתה ט",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g9-algebra",
@@ -136,7 +136,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=eO4-3JMWirA",
-    "title": "מיומנות אלגברית-פתרון משוואה בשלישית על ידי פירוק לקבוצות.כיתה ט או י.",
+    "title": "מיומנות אלגברית פתרון משוואה בשלישית על ידי פירוק לקבוצות.כיתה ט או י.",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g9-algebra",
@@ -197,7 +197,7 @@
   {
     "url": "https://www.youtube.com/watch?v=b6mD_WHSo6A",
     "title": "איך עושים טרינום ? #אילוןפרץ #מתמטיקה #טרינום",
-    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה · Level Up ",
     "lang": "he",
     "topic": "g9-algebra",
     "lessons": [
@@ -212,7 +212,7 @@
   {
     "url": "https://www.youtube.com/watch?v=AWY7TMdjJZk",
     "title": "טרינום מורכב / ארוך ( טרינום עם a שונה מ 1)  #מתמטיקה #אלגברה #אילוןפרץ",
-    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה · Level Up ",
     "lang": "he",
     "topic": "g9-algebra",
     "lessons": [
@@ -222,7 +222,7 @@
       "g9-algebra/02-factoring/03-trinomial"
     ],
     "minutes": 8,
-    "why": "פירוק טרינום ארוך כאשר המקדם של $x^2$ שונה מ-1."
+    "why": "פירוק טרינום ארוך כאשר המקדם של $x^2$ שונה מ 1."
   },
   {
     "url": "https://www.youtube.com/watch?v=ISPxJ6JXT8o",
@@ -237,11 +237,11 @@
       "g9-algebra/02-factoring/03-trinomial"
     ],
     "minutes": 6,
-    "why": "פירוק טרינום ריבועי עם מקדם מוביל שונה מ-1 בשיטת הקבוצות (באנגלית)."
+    "why": "פירוק טרינום ריבועי עם מקדם מוביל שונה מ 1 בשיטת הקבוצות (באנגלית)."
   },
   {
     "url": "https://www.youtube.com/watch?v=XH7Hn9SiJbk",
-    "title": "אלגברה כיתה ט-פישוט ביטוי אלגברי-הוצאת גורם משותף,טרינום וגם \" טריק המינוס\".",
+    "title": "אלגברה כיתה ט פישוט ביטוי אלגברי הוצאת גורם משותף,טרינום וגם \" טריק המינוס\".",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g9-algebra",
@@ -257,7 +257,7 @@
   {
     "url": "https://www.youtube.com/watch?v=9OegtrRdPo8",
     "title": "פירוק לגורמים |כל הפירוקים וסדר פעולות- הסבר פשוט",
-    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה · Level Up ",
     "lang": "he",
     "topic": "g9-algebra",
     "lessons": [
@@ -286,7 +286,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=nU9BIGeDN24",
-    "title": "פישוט שברים אלגבריים-פירוק לגורמים-כיתה ט",
+    "title": "פישוט שברים אלגבריים פירוק לגורמים כיתה ט",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g9-algebra",
@@ -316,7 +316,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=JCPLFPNlUgQ",
-    "title": "כפל וחילוק שברים אלגבריים,כולל תחום הצבה,שימוש בפירוק לגורמים,כיתה ט-שיעור 1",
+    "title": "כפל וחילוק שברים אלגבריים,כולל תחום הצבה,שימוש בפירוק לגורמים,כיתה ט שיעור 1",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g9-algebra",
@@ -332,7 +332,7 @@
   {
     "url": "https://www.youtube.com/watch?v=fOvoi2ZTrZ0",
     "title": "חיבור וחיסור שברים אלגבריים #מתמטיקה #בגרות #אלגברה",
-    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה · Level Up ",
     "lang": "he",
     "topic": "g9-algebra",
     "lessons": [
@@ -362,7 +362,7 @@
   {
     "url": "https://www.youtube.com/watch?v=LErTMX-u-d4",
     "title": "משוואות ריבועית נעלם במכנה #מתמטיקה #אלגברה",
-    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה – Level Up ",
+    "channel": "אילון פרץ | מתמטיקה לבגרות ולחטיבה · Level Up ",
     "lang": "he",
     "topic": "g9-algebra",
     "lessons": [
@@ -391,7 +391,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=TzHb0R-eRaE",
-    "title": "בעיות מילוליות כיתה ט-חישוב כמה מטיילים בקבוצה אם מקבלים הנחה על כל נוסע נוסף",
+    "title": "בעיות מילוליות כיתה ט חישוב כמה מטיילים בקבוצה אם מקבלים הנחה על כל נוסע נוסף",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g9-algebra",
@@ -406,7 +406,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=AAlIcSLbj2Y",
-    "title": "שאלה מילולית לדוגמא-כיתה ט",
+    "title": "שאלה מילולית לדוגמא כיתה ט",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g9-algebra",
