@@ -37,7 +37,7 @@ const minutes = lessons.reduce((s, l) => s + (unitsOf(all, l.id).reduce((m, u) =
       <p class="page-intro">{topic.blurb}</p>
       <p class="facts">
         <span>{fact}</span>
-        {minutes > 0 && <span>כ־{minutes} דקות קריאה</span>}
+        {minutes > 0 && <span>בערך {minutes} דקות קריאה</span>}
         {exercises > 0 && <span>{exercises} תרגילים</span>}
       </p>
     </div>

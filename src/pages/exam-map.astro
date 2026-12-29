@@ -44,8 +44,8 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
 ---
 <Base course="572" title="שאלות מבגרויות לפי טכניקה" description="כל מועדי הבגרות בשאלון 572 ובשאלון הקודם 582: הנושא והטכניקות בכל שאלה, שכיחות וקישור לשאלון הרשמי." crumbs={[]}>
   <h1>שאלות מבגרויות לפי טכניקה</h1>
-  <p class="page-intro">{EXAM_MAP.length} מועדים: {totals[0]} של שאלון {codes[0]} ו־{totals[1]} של השאלון הקודם, {codes[1]}. בכל שאלה רשום מה צריך היה לדעת לעשות.</p>
-  <p>המבנה כמעט קבוע: שאלה 1 בגאומטרייה אנליטית, 2 בווקטורים, 3 במרוכבים, ו־4 ו־5 בפונקציות. עכשיו אפשר <a href="/exam/">לפתור מתכונת שלמה</a>.</p>
+  <p class="page-intro">{EXAM_MAP.length} מועדים: {totals[0]} של שאלון {codes[0]} ו {totals[1]} של השאלון הקודם, {codes[1]}. בכל שאלה רשום מה צריך היה לדעת לעשות.</p>
+  <p>המבנה כמעט קבוע: שאלה 1 בגאומטרייה אנליטית, 2 בווקטורים, 3 במרוכבים, ו 4 ו 5 בפונקציות. עכשיו אפשר <a href="/exam/">לפתור מתכונת שלמה</a>.</p>
 
   <h2>שכיחות הנושאים</h2>
   <p class="muted">בכמה שאלונים הופיעה לפחות שאלה אחת בנושא.</p>
@@ -236,7 +236,7 @@ const show = (w: string) => (w === 'אסימפטוט' ? 'אסימפטוטות' :
     searching = narrow;
     picks.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.only === topic)));
     words.forEach((w) => w.setAttribute('aria-pressed', String(w.dataset.word!.toLowerCase() === q)));
-    document.getElementById('count')!.textContent = narrow ? `${questions} שאלות ב־${papers} מועדים` : `${papers} מועדים`;
+    document.getElementById('count')!.textContent = narrow ? `${questions} שאלות ב ${papers} מועדים` : `${papers} מועדים`;
     document.getElementById('none')!.hidden = papers > 0;
   };
   input.addEventListener('input', apply);

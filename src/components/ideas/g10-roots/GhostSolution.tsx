@@ -18,7 +18,7 @@ export default function GhostSolution() {
     <Sim name="GhostSolution" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
-        <Plot x={[-4.5, 9.5]} y={[-6.8, 6.8]} aspect={0.9} label={`ב־x=${x} השורש הוא ${fmt(a)} והישר בגובה ${b}. הגבהים ${SAY[s]}`}>
+        <Plot x={[-4.5, 9.5]} y={[-6.8, 6.8]} aspect={0.9} label={`ב x=${x} השורש הוא ${fmt(a)} והישר בגובה ${b}. הגבהים ${SAY[s]}`}>
           <Fn f={left} from={-3} stroke={C.a} width={3} /><Fn f={(t) => -left(t)} from={-3} stroke={C.a} width={2} dash="6 5" /><Fn f={right} stroke={C.b} />
           <Seg a={p(x, a)} b={p(x, b)} stroke={C.d} width={3} dash="3 4" />
           <Dot at={p(x, a)} r={6} fill={C.a} /><Dot at={p(x, b)} r={6} fill={C.b} />

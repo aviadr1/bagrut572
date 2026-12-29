@@ -10,6 +10,6 @@ export default {
   },
   read: {
     read1: ({ m, t }) => [`$p=${cis(m, t)}$`],
-    read2: ({ m, t }) => [r`זווית בין האלכסונים: $${2 * t}^\circ$`, r`אורכי האלכסונים: $${2 * m}$ ו־$${Math.round(200 / m) / 100}$`],
+    read2: ({ m, t }) => [r`זווית בין האלכסונים: $${2 * t}^\circ$`, r`אורכי האלכסונים: $${2 * m}$ ו $${Math.round(200 / m) / 100}$`],
   },
 } satisfies GuideBehaviors;

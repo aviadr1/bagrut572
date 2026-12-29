@@ -110,7 +110,7 @@
         },
         {
           "text": "מקבילית",
-          "say": "השוקיים של המשולש מתכנסות ולכן אינן מקבילות — מתקבל טרפז שווה שוקיים."
+          "say": "השוקיים של המשולש מתכנסות ולכן אינן מקבילות, מתקבל טרפז שווה שוקיים."
         }
       ],
       "reveal": "טרפז שווה שוקיים יורש מהמשולש שווה השוקיים זוויות בסיס שוות ואלכסונים שווים."
@@ -136,26 +136,26 @@
         {
           "kind": "number",
           "value": 22,
-          "say": "זוויות שליד אותה שוק משלימות ל־$180^\\circ$, לא ל־$90^\\circ$."
+          "say": "זוויות שליד אותה שוק משלימות ל $180^\\circ$, לא ל $90^\\circ$."
         }
       ],
       "help": {
-        "nudge": "מצאו קודם את $\\sphericalangle B$ (זוויות בסיס שוות), ואז השתמשו בזוויות חד־צדדיות בין הבסיסים המקבילים.",
+        "nudge": "מצאו קודם את $\\sphericalangle B$ (זוויות בסיס שוות), ואז השתמשו בזוויות חד צדדיות בין הבסיסים המקבילים.",
         "sub": {
           "ask": "מהו סכום $\\sphericalangle B + \\sphericalangle C$ בטרפז שבו $AB \\parallel DC$?",
           "options": [
             {
               "text": "$180^\\circ$",
-              "say": "נכון! ומאחר ש־$\\sphericalangle B = \\sphericalangle A = 68^\\circ$, מקבלים $\\sphericalangle C = 180^\\circ - 68^\\circ = 112^\\circ$.",
+              "say": "נכון! ומאחר ש $\\sphericalangle B = \\sphericalangle A = 68^\\circ$, מקבלים $\\sphericalangle C = 180^\\circ - 68^\\circ = 112^\\circ$.",
               "ok": true
             },
             {
               "text": "$90^\\circ$",
-              "say": "הבסיסים מקבילים, ולכן $\\sphericalangle B$ ו־$\\sphericalangle C$ חד־צדדיות וסכומן $180^\\circ$."
+              "say": "הבסיסים מקבילים, ולכן $\\sphericalangle B$ ו $\\sphericalangle C$ חד צדדיות וסכומן $180^\\circ$."
             }
           ]
         },
-        "explain": "בטרפז שווה שוקיים $\\sphericalangle B = \\sphericalangle A = 68^\\circ$, ו־$\\sphericalangle C = 180^\\circ - \\sphericalangle B = 112^\\circ$."
+        "explain": "בטרפז שווה שוקיים $\\sphericalangle B = \\sphericalangle A = 68^\\circ$, ו $\\sphericalangle C = 180^\\circ - \\sphericalangle B = 112^\\circ$."
       },
       "done": "שימו לב לתוצאה היפה: בטרפז שווה שוקיים סכום כל שתי זוויות **נגדיות** הוא $180^\\circ$!"
     },
@@ -163,7 +163,7 @@
       "slot": 3,
       "kind": "input",
       "title": "הורדת שני גבהים",
-      "text": "בטרפז שווה שוקיים $ABCD$ ($AB \\parallel DC$) אורך הבסיס הגדול $AB = 22$ ס״מ, הבסיס הקטן $DC = 10$ ס״מ, ואורך כל שוק $10$ ס״מ. מורידים שני גבהים $DE$ ו־$CF$ לבסיס $AB$. מהו גובה הטרפז $DE$?",
+      "text": "בטרפז שווה שוקיים $ABCD$ ($AB \\parallel DC$) אורך הבסיס הגדול $AB = 22$ ס״מ, הבסיס הקטן $DC = 10$ ס״מ, ואורך כל שוק $10$ ס״מ. מורידים שני גבהים $DE$ ו $CF$ לבסיס $AB$. מהו גובה הטרפז $DE$?",
       "before": "DE=",
       "answer": {
         "kind": "number",
@@ -180,22 +180,22 @@
         {
           "kind": "number",
           "value": 12,
-          "say": "$12$ הוא ההפרש $22-10$ של שני הקצוות יחד. חלקו ב־$2$ ואז פיתגורס."
+          "say": "$12$ הוא ההפרש $22-10$ של שני הקצוות יחד. חלקו ב $2$ ואז פיתגורס."
         }
       ],
       "help": {
-        "nudge": "מצאו קודם את $AE = \\frac{AB - DC}{2}$, ואז הפעילו משפט פיתגורס ב־$\\triangle AED$.",
+        "nudge": "מצאו קודם את $AE = \\frac{AB - DC}{2}$, ואז הפעילו משפט פיתגורס ב $\\triangle AED$.",
         "sub": {
           "ask": "מהו אורך הקטע $AE$?",
           "options": [
             {
               "text": "$6$ ס״מ",
-              "say": "נכון! עכשיו ב־$\\triangle AED$: $DE^2 + 6^2 = 10^2$.",
+              "say": "נכון! עכשיו ב $\\triangle AED$: $DE^2 + 6^2 = 10^2$.",
               "ok": true
             },
             {
               "text": "$12$ ס״מ",
-              "say": "$22 - 10 = 12$ מתחלק שווה בשווה בין שני הצדדים $AE$ ו־$FB$."
+              "say": "$22 - 10 = 12$ מתחלק שווה בשווה בין שני הצדדים $AE$ ו $FB$."
             }
           ]
         },
@@ -215,7 +215,7 @@
         },
         {
           "text": "האלכסונים שווים, אך אינם חוצים זה את זה",
-          "say": "מדויק! האלכסונים שווים ($AC=BD$), ונקודת החיתוך שלהם יוצרת שני משולשים שווי שוקיים ($OA=OB$ ו־$OC=OD$).",
+          "say": "מדויק! האלכסונים שווים ($AC=BD$), ונקודת החיתוך שלהם יוצרת שני משולשים שווי שוקיים ($OA=OB$ ו $OC=OD$).",
           "ok": true
         },
         {
@@ -233,15 +233,15 @@
       "slot": 5,
       "kind": "order",
       "title": "הוכחה שטרפז הוא שווה שוקיים",
-      "text": "בטרפז $ABCD$ ($AB \\parallel DC$) נתון $\\sphericalangle A = 64^\\circ$ ו־$\\sphericalangle C = 116^\\circ$. סדרו את ההוכחה שהטרפז שווה שוקיים.",
+      "text": "בטרפז $ABCD$ ($AB \\parallel DC$) נתון $\\sphericalangle A = 64^\\circ$ ו $\\sphericalangle C = 116^\\circ$. סדרו את ההוכחה שהטרפז שווה שוקיים.",
       "lines": [
         {
-          "text": "$\\sphericalangle B + \\sphericalangle C = 180^\\circ$, זוויות חד־צדדיות בין מקבילים",
-          "why": "קודם מוצאים קשר בין $\\sphericalangle B$ ל־$\\sphericalangle C$."
+          "text": "$\\sphericalangle B + \\sphericalangle C = 180^\\circ$, זוויות חד צדדיות בין מקבילים",
+          "why": "קודם מוצאים קשר בין $\\sphericalangle B$ ל $\\sphericalangle C$."
         },
         {
           "text": "$\\sphericalangle B = 180^\\circ - 116^\\circ = 64^\\circ = \\sphericalangle A$",
-          "why": "מחשבים את $\\sphericalangle B$ ומשווים ל־$\\sphericalangle A$."
+          "why": "מחשבים את $\\sphericalangle B$ ומשווים ל $\\sphericalangle A$."
         },
         {
           "text": "הטרפז שווה שוקיים, כי זוויות הבסיס שלו שוות",
@@ -249,7 +249,7 @@
         }
       ],
       "help": {
-        "nudge": "קודם חד־צדדיות, אחר כך חישוב והשוואה, ובסוף המסקנה.",
+        "nudge": "קודם חד צדדיות, אחר כך חישוב והשוואה, ובסוף המסקנה.",
         "explain": "מחשבים $\\sphericalangle B = 64^\\circ = \\sphericalangle A$, ומסיקים שהטרפז שווה שוקיים."
       },
       "done": "שוויון זוויות שליד אותו בסיס הוא הדרך הכי מהירה להוכיח טרפז שווה שוקיים."

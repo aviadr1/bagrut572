@@ -19,7 +19,7 @@ export default function GrowthClock() {
     <Sim name="GrowthClock" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
-        <Plot x={[-0.35, 7.45]} y={[-1.5, 1.5]} aspect={0.36} axes={false} grid={false} label={`ציר הזמן: הכמות גדלה מ־1 ל־${now} בזמן ${fmt(timeTo(now))}`}>
+        <Plot x={[-0.35, 7.45]} y={[-1.5, 1.5]} aspect={0.36} axes={false} grid={false} label={`ציר הזמן: הכמות גדלה מ 1 ל ${now} בזמן ${fmt(timeTo(now))}`}>
           <Seg a={p(0, 0)} b={p(7.2, 0)} stroke={C.axis} width={1.5} />
           {steps.map((f, i) => <Seg key={i} a={p(timeTo(amounts[i]!), 0)} b={p(timeTo(amounts[i + 1]!), 0)} stroke={COLORS[f]} width={9} />)}
           {steps.map((f, i) => <Label key={`f${i}`} at={p((timeTo(amounts[i]!) + timeTo(amounts[i + 1]!)) / 2, 0)} text={`×${f}`} anchor="middle" dx={0} dy={-14} fill={COLORS[f]} />)}

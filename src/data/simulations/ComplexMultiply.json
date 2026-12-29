@@ -18,7 +18,7 @@
     },
     {
       "id": "complex-02-gauss-plane-05-rotation-by-i",
-      "label": "כפל ב־i הוא סיבוב ב־90 מעלות",
+      "label": "כפל ב i הוא סיבוב ב 90 מעלות",
       "props": {
         "initialW": {
           "x": 0,

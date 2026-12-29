@@ -9,7 +9,7 @@ const markBold = (text: string) => {
 };
 export function renderMath(text: string): string {
   const parts = markBold(text).split(MATH);
-  // Odd entries are formulas. Move an attached prefix ("ב־") and punctuation into the formula's own span.
+  // Odd entries are formulas. Move an attached prefix ("ב ") and punctuation into the formula's own span.
   const glue = parts.map((p, i) => {
     if (i % 2 === 0 || p.startsWith('$$')) return ['', ''];
     const before = parts[i - 1].match(BEFORE)?.[0].split(/[\u0001\u0002]/).at(-1) ?? ''; // the prefix must not take a bold mark along
@@ -23,7 +23,7 @@ export function renderMath(text: string): string {
     if (p.startsWith('$')) {
       const html = katex.renderToString(p.slice(1, -1), { throwOnError: false, strict: false, minRuleThickness: 0.06 });
       const [before, after] = glue[i];
-      const cls = ['math-glue', before.endsWith('־') && 'has-maqaf', after && 'has-after'].filter(Boolean).join(' ');
+      const cls = ['math-glue', before.endsWith(' ') && 'has-maqaf', after && 'has-after'].filter(Boolean).join(' ');
       return before || after ? `<span class="${cls}">${esc(before)}${html}${esc(after)}</span>` : html;
     }
     return esc(p).replace(/\u0001/g, '<strong>').replace(/\u0002/g, '</strong>').replace(/\n/g, '<br/>');

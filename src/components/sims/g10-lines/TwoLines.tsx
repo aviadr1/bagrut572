@@ -56,7 +56,7 @@ export default function TwoLines({ show = 'meeting', initialA = p(-3, -2), initi
       </Plot>}>
       <Readout lines={[
         fillSim(wording.readouts.line, lineTex(A, B)), fillSim(wording.readouts.line2, lineTex(E, Q)),
-        show === 'perpendicular' ? (axes ? wording.readouts.line3 : `$m_1\\cdot m_2=${product}$`) : show === 'parallel' && fillSim(wording.readouts.line4, m1 === null ? wording.readouts.line5 : `$${m1}$`, m2 === null ? wording.readouts.line6 : `־$${m2}$`),
+        show === 'perpendicular' ? (axes ? wording.readouts.line3 : `$m_1\\cdot m_2=${product}$`) : show === 'parallel' && fillSim(wording.readouts.line4, m1 === null ? wording.readouts.line5 : `$${m1}$`, m2 === null ? wording.readouts.line6 : ` $${m2}$`),
         show === 'meeting' ? (x ? fillSim(wording.readouts.line7, x.tex, inside ? '' : wording.readouts.line8) : relation) : relation,
       ]} />
       <Controls><Check k="step" label={wording.controls.check} on={step} set={setStep} /></Controls>

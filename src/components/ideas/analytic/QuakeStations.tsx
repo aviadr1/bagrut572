@@ -31,7 +31,7 @@ export default function QuakeStations() {
         <Row label="תחנות">{[1, 2, 3].map((k) => <Btn key={k} on={k === n} onClick={() => choose(k)}>{['אחת', 'שתיים', 'שלוש'][k - 1]!}</Btn>)}</Row>
         {n > 1 && <Row label="להזיז את הנקודה"><Btn onClick={() => setQ(QUAKE)}>לחיתוך העליון</Btn><Btn onClick={() => setQ(DECOY)}>לחיתוך התחתון</Btn></Row>}
       </Controls>
-      <Live items={[...STATIONS.slice(0, n).map((s, i) => ({ text: `מ־$${s.name}$: $${fmt(dist(q, s.at), 1)}$ מתוך $${s.r}$`, tone: TONE[i] })), { text: ok ? 'המקום מתאים' : 'המקום לא מתאים', strong: true }]} />
+      <Live items={[...STATIONS.slice(0, n).map((s, i) => ({ text: `מ $${s.name}$: $${fmt(dist(q, s.at), 1)}$ מתוך $${s.r}$`, tone: TONE[i] })), { text: ok ? 'המקום מתאים' : 'המקום לא מתאים', strong: true }]} />
       <Reply {...quakeReply(guess, seen)} />
     </Sim>
   );

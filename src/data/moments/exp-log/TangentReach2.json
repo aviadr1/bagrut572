@@ -1,7 +1,7 @@
 {
   "version": 1,
   "id": "exp-log/TangentReach2",
-  "title": "המשיק ל־e בחזקת 2x והציר",
+  "title": "המשיק ל e בחזקת 2x והציר",
   "instructions": "אותו ציור, עבור $e^{2x}$.",
   "question": "מה יהיה המרחק הזה עכשיו?",
   "options": [

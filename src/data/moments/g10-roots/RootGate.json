@@ -7,11 +7,11 @@
   "options": [
     {
       "id": "zero",
-      "label": "ב־$x=0$"
+      "label": "ב $x=0$"
     },
     {
       "id": "nine",
-      "label": "ב־$x=9$"
+      "label": "ב $x=9$"
     },
     {
       "id": "never",

@@ -425,11 +425,11 @@
         "topic": "sequences",
         "level": 3,
         "outside": false,
-        "asks": "סכומי מקומות זוגיים ואי־זוגיים, וסדרה שנבנית מההופכי של מכפלת שכנים",
+        "asks": "סכומי מקומות זוגיים ואי זוגיים, וסדרה שנבנית מההופכי של מכפלת שכנים",
         "parts": [
           {
             "parts": "א",
-            "technique": "מנה מתוך היחס בין סכום המקומות האי־זוגיים לזוגיים",
+            "technique": "מנה מתוך היחס בין סכום המקומות האי זוגיים לזוגיים",
             "units": [
               "sequences/04-recursion-and-subsequences/01-even-odd",
               "sequences/03-infinite-sum/03-find-ratio"
@@ -593,7 +593,7 @@
         "topic": "sequences",
         "level": 3,
         "outside": false,
-        "asks": "סדרה עולה עם מנה בין 0 ל־1, וצירוף של שתי סדרות עם אותה מנה",
+        "asks": "סדרה עולה עם מנה בין 0 ל 1, וצירוף של שתי סדרות עם אותה מנה",
         "parts": [
           {
             "parts": "א",
@@ -620,7 +620,7 @@
           },
           {
             "parts": "ד",
-            "technique": "מנה מתוך ההפרש בין סכום הזוגיים לסכום האי־זוגיים",
+            "technique": "מנה מתוך ההפרש בין סכום הזוגיים לסכום האי זוגיים",
             "units": [
               "sequences/04-recursion-and-subsequences/01-even-odd"
             ]
@@ -781,7 +781,7 @@
           },
           {
             "parts": "ג",
-            "technique": "מנה של תת־סדרה, וערכי פרמטר שעבורם היא עולה",
+            "technique": "מנה של תת סדרה, וערכי פרמטר שעבורם היא עולה",
             "units": [
               "sequences/04-recursion-and-subsequences/01-even-odd",
               "sequences/01-basics/01-find-ratio"
@@ -1137,7 +1137,7 @@
         "topic": "sequences",
         "level": 3,
         "outside": false,
-        "asks": "סדרה עם מספר אי־זוגי של איברים, וסדרה של הופכי ריבוע של סכום שכנים",
+        "asks": "סדרה עם מספר אי זוגי של איברים, וסדרה של הופכי ריבוע של סכום שכנים",
         "parts": [
           {
             "parts": "א",
@@ -1158,7 +1158,7 @@
           },
           {
             "parts": "ג",
-            "technique": "איבר ראשון מתוך סכומי המקומות הזוגיים והאי־זוגיים אחרי הכפלה",
+            "technique": "איבר ראשון מתוך סכומי המקומות הזוגיים והאי זוגיים אחרי הכפלה",
             "units": [
               "sequences/04-recursion-and-subsequences/01-even-odd",
               "sequences/03-infinite-sum/02-formula"
@@ -1874,7 +1874,7 @@
         "topic": "sequences",
         "level": 3,
         "outside": false,
-        "asks": "הכנסת איבר בין כל שני איברים, תת־סדרות ויחס בין איבר לזנב",
+        "asks": "הכנסת איבר בין כל שני איברים, תת סדרות ויחס בין איבר לזנב",
         "parts": [
           {
             "parts": "א",
@@ -2094,7 +2094,7 @@
         "parts": [
           {
             "parts": "א",
-            "technique": "סכומים של תת־סדרות בעזרת האיבר הראשון והמנה",
+            "technique": "סכומים של תת סדרות בעזרת האיבר הראשון והמנה",
             "units": [
               "sequences/04-recursion-and-subsequences/01-even-odd",
               "sequences/02-finite-sum/01-formula"
@@ -2277,7 +2277,7 @@
           },
           {
             "parts": "ב",
-            "technique": "הוכחה שסכומי שלשות הם סדרה הנדסית, והתחלקות ב־7",
+            "technique": "הוכחה שסכומי שלשות הם סדרה הנדסית, והתחלקות ב 7",
             "units": [
               "sequences/01-basics/06-prove-geometric",
               "sequences/04-recursion-and-subsequences/02-derived-sequences"

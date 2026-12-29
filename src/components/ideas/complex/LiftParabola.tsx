@@ -19,7 +19,7 @@ export default function LiftParabola() {
     <Sim name="LiftParabola" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-4.2, 8.2]} y={[-4.9, 11.1]} aspect={16 / 12.4} yName="" label={`הפרבולה עם h=${h}, והפתרונות ${cTex(a)} ו־${cTex(b)}`}>
+        <Plot x={[-4.2, 8.2]} y={[-4.9, 11.1]} aspect={16 / 12.4} yName="" label={`הפרבולה עם h=${h}, והפתרונות ${cTex(a)} ו ${cTex(b)}`}>
           {flip && h > 0 && <><Fn f={(x) => h - (x - 2) ** 2} stroke={C.c} width={2} dash="7 5" />
             {[0, 180].map((d) => <Poly key={d} pts={Array.from({ length: 19 }, (_, k) => add(p(2, 0), toP({ r: s, deg: d + 5 * k })))} stroke={C.muted} width={2} dash="3 4" />)}
             <Dot at={p(2 - s, 0)} r={5.5} fill={C.c} /><Dot at={p(2 + s, 0)} r={5.5} fill={C.c} /></>}

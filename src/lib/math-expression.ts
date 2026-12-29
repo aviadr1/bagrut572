@@ -58,7 +58,7 @@ function tokenize(s: string, names?: ReadonlySet<string>): Tok[] {
     if (/[\u0590-\u05ff]/.test(c)) fail('כתבו רק מספר או ביטוי, בלי מילים.');
     if (c === '=') fail('כתבו רק את הערך, בלי סימן שוויון.');
     if (c === ',' || c === ';') fail('כתבו תשובה אחת בלבד.');
-    if (/[a-z]/i.test(c)) fail(`האות ${c} לא מוכרת כאן. אפשר להשתמש ב־i, e, pi, sqrt, ln, cis.`);
+    if (/[a-z]/i.test(c)) fail(`האות ${c} לא מוכרת כאן. אפשר להשתמש ב i, e, pi, sqrt, ln, cis.`);
     fail(`התו ${c} לא מוכר.`);
   }
   return out;

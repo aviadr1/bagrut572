@@ -18,13 +18,13 @@ export default function MeasureFrom() {
     <Sim name="MeasureFrom" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={(g) => { setGuess(g); move(Number(g)); }} options={wording.options} />
-        <Plot x={[-8, 30]} y={[-0.55, 3.7]} aspect={0.7} xName="" yName="n" grid={false} label={`מרחקים של 1, 7 ו־25 מ־${fmt(c)}`}>
+        <Plot x={[-8, 30]} y={[-0.55, 3.7]} aspect={0.7} xName="" yName="n" grid={false} label={`מרחקים של 1, 7 ו 25 מ ${fmt(c)}`}>
           <Seg a={p(c, 0)} b={p(c, 3.5)} stroke={col} width={2} dash="6 5" />
           {TERMS.slice(0, 3).map((a, i) => <g key={a}><Seg a={p(c, i + 1)} b={p(a, i + 1)} stroke={col} width={5} /><Dot at={p(a, i + 1)} r={6} fill={C.a} /></g>)}
           {TERMS.slice(0, 3).map((a, i) => <Label key={a} at={p(Math.max(a, c), i + 1)} text={fmt(a - c).replace('-', '−')} dx={11} dy={5} fill={col} size={17} />)}
-          <Handle at={p(c, 0)} name="נקודת המדידה" color={col} valueText={`מודדים מ־${fmt(c)}`} onMove={(q) => move(q.x)} onArrow={(dx, dy) => move(c + (dx + dy) * 0.5)} />
+          <Handle at={p(c, 0)} name="נקודת המדידה" color={col} valueText={`מודדים מ ${fmt(c)}`} onMove={(q) => move(q.x)} onArrow={(dx, dy) => move(c + (dx + dy) * 0.5)} />
         </Plot></>}>
-      <Controls><Slider label="מודדים מ־" value={c} min={-6} max={6} step={0.5} show={fmt(c)} onChange={move} /></Controls>
+      <Controls><Slider label="מודדים מ " value={c} min={-6} max={6} step={0.5} show={fmt(c)} onChange={move} /></Controls>
       <Live items={[{ text: `מרחקים: $${TERMS.slice(0, 3).map((a) => fmt(a - c)).join(',\\ ')}$`, tone: col }, { text: `יחסים: $${show(r1)}$ ואז $${show(r2)}$`, strong: true }]} />
       <Reply {...fromReply(guess, found)} />
     </Sim>

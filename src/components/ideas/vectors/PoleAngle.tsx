@@ -18,7 +18,7 @@ export default function PoleAngle() {
     <Sim name="PoleAngle" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-2.6, 4.4]} y={[-2.1, 4.1]} aspect={0.886} axes={false} grid={false} label={`מוט בזווית ${measured} מעלות לנורמל ו־${floor} מעלות לרצפה`}>
+        <Plot x={[-2.6, 4.4]} y={[-2.1, 4.1]} aspect={0.886} axes={false} grid={false} label={`מוט בזווית ${measured} מעלות לנורמל ו ${floor} מעלות לרצפה`}>
           <Poly pts={[p(-2.6, 0), p(4.4, 0), p(4.4, -2.1), p(-2.6, -2.1)]} close stroke="none" width={0} fill={C.muted} fillOpacity={0.12} /><Seg a={p(-2.6, 0)} b={p(4.4, 0)} stroke={C.fg} width={2.5} />
           {floor > 0 && <Arc at={O} rpx={58} a={0} b={top} stroke={C.b} width={3} fill={C.b} />}{lean > 0 && <Arc at={O} rpx={40} a={top} b={90} stroke={C.c} width={3} fill={C.c} />}
           <Arrow a={O} b={p(0, 3.4)} stroke={C.c} width={3} /><Seg a={at(top + 180, 1.6)} b={at(top, 3.4)} stroke={C.a} width={2} opacity={0.6} /><Arrow a={O} b={tip} stroke={C.a} width={4.5} />

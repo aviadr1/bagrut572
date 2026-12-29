@@ -22,8 +22,8 @@ export const prismF = [['A','B','C'], ["A'","B'","C'"], ['A','B',"B'","A'"], ['B
 
 | מה מבקשים בשאלה | הפעולה והנוסחה |
 |---|---|
-| "הביעו את $\overrightarrow{PQ}$ באמצעות $\underline{u},\underline{v},\underline{w}$" | כותבים $\overrightarrow{OP}$ ו־$\overrightarrow{OQ}$ מאותה נקודת מוצא $O$, ומחסרים $\overrightarrow{PQ}=\overrightarrow{OQ}-\overrightarrow{OP}$ ([יחידה 2](/lessons/vectors/01-geometric-vectors/02-basis-in-solid/)) |
-| "הוכיחו ש־$MN\parallel AC$" או "על ישר אחד" | מראים $\underline{a}=k\underline{b}$; לנקודות על ישר אחד מציינים גם נקודה משותפת ([יחידה 4](/lessons/vectors/01-geometric-vectors/04-parallel-and-collinear/)) |
+| "הביעו את $\overrightarrow{PQ}$ באמצעות $\underline{u},\underline{v},\underline{w}$" | כותבים $\overrightarrow{OP}$ ו $\overrightarrow{OQ}$ מאותה נקודת מוצא $O$, ומחסרים $\overrightarrow{PQ}=\overrightarrow{OQ}-\overrightarrow{OP}$ ([יחידה 2](/lessons/vectors/01-geometric-vectors/02-basis-in-solid/)) |
+| "הוכיחו ש $MN\parallel AC$" או "על ישר אחד" | מראים $\underline{a}=k\underline{b}$; לנקודות על ישר אחד מציינים גם נקודה משותפת ([יחידה 4](/lessons/vectors/01-geometric-vectors/04-parallel-and-collinear/)) |
 | "באיזה יחס מחלקת $P$ שני קטעים?" | מביעים $\overrightarrow{OP}$ בשתי דרכים (עם $t$ ועם $s$) ומשווים מקדמים ([יחידה 5](/lessons/vectors/01-geometric-vectors/05-segments-intersection/)) |
 | "חיתוך של ישר עם מישור" | מביעים $\overrightarrow{OT}$ פעם על הישר (פרמטר $k$) ופעם במישור (שני פרמטרים $s,r$) ומשווים את שלושת המקדמים ([יחידה 6](/lessons/vectors/01-geometric-vectors/06-line-meets-plane/)) |
 | "הוכיחו שישר מקביל למישור" | מראים שכיוון הישר הוא צירוף של שני כיווני המישור בלבד, ושנקודה מהישר אינה במישור |
@@ -40,18 +40,18 @@ export const prismF = [['A','B','C'], ["A'","B'","C'"], ['A','B',"B'","A'"], ['B
 
 <Example title="מנסרה, חיתוך ומקבילות">
 
-במנסרה משולשת $ABCA'B'C'$ מסמנים $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$ ו־$\overrightarrow{AA'}=\underline{w}$. הנקודה $M$ היא אמצע $BC$, והנקודה $N$ היא אמצע $A'C'$.
+במנסרה משולשת $ABCA'B'C'$ מסמנים $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$ ו $\overrightarrow{AA'}=\underline{w}$. הנקודה $M$ היא אמצע $BC$, והנקודה $N$ היא אמצע $A'C'$.
 
 - **א.** הביעו את $\overrightarrow{MN}$ באמצעות $\underline{u},\underline{v},\underline{w}$.
 - **ב.** הוכיחו שהישר $MN$ מקביל למישור $ABB'A'$.
 - **ג.** מצאו את נקודת החיתוך של הישר $AM$ עם המישור $BNC$.
 - **ד.** $T$ היא נקודת החיתוך של הישר $A'M$ עם המישור $ABN$. מצאו את היחס $\dfrac{A'T}{A'M}$.
 
-<Solid points={{...prism,M:[1.8,1.8,0],N:[0.3,1.8,3]}} faces={prismF} segments={[{from:'M',to:'N',arrow:true,color:2},{from:"A'",to:'M',color:1}]} shade={[{of:['A','B','N'],color:3}]} dots={['M','N']} alt="מנסרה משולשת עם הקטע MN והמישור ABN" caption="במנסרה מסומנים הקטע MN, הישר A'M והמישור ABN. נתחיל מהבעת M ו־N מאותה נקודת מוצא A." />
+<Solid points={{...prism,M:[1.8,1.8,0],N:[0.3,1.8,3]}} faces={prismF} segments={[{from:'M',to:'N',arrow:true,color:2},{from:"A'",to:'M',color:1}]} shade={[{of:['A','B','N'],color:3}]} dots={['M','N']} alt="מנסרה משולשת עם הקטע MN והמישור ABN" caption="במנסרה מסומנים הקטע MN, הישר A'M והמישור ABN. נתחיל מהבעת M ו N מאותה נקודת מוצא A." />
 
-**הכנה:** כל שלושת הווקטורים $\underline{u},\underline{v},\underline{w}$ יוצאים מ־$A$, ולכן נכתוב את $M$ ואת $N$ מ־$A$:
+**הכנה:** כל שלושת הווקטורים $\underline{u},\underline{v},\underline{w}$ יוצאים מ $A$, ולכן נכתוב את $M$ ואת $N$ מ $A$:
 - $M$ אמצע $BC$, ולכן $\overrightarrow{AM}=\frac12\left(\overrightarrow{AB}+\overrightarrow{AC}\right)=\frac12\underline{u}+\frac12\underline{v}$.
-- אל $N$ עולים מ־$A$ אל $A'$ ואז חצי הדרך ל־$C'$, ולכן $\overrightarrow{AN}=\overrightarrow{AA'}+\frac12\overrightarrow{A'C'}=\underline{w}+\frac12\underline{v}$.
+- אל $N$ עולים מ $A$ אל $A'$ ואז חצי הדרך ל $C'$, ולכן $\overrightarrow{AN}=\overrightarrow{AA'}+\frac12\overrightarrow{A'C'}=\underline{w}+\frac12\underline{v}$.
 
 **סעיף א:** מחסרים סוף פחות התחלה:
 
@@ -63,13 +63,13 @@ $$
 \end{aligned}
 $$
 
-**סעיף ב:** מסתכלים על התוצאה מסעיף א ורואים ש־$\underline{v}$ הצטמצם לגמרי. כיווני הפאה $ABB'A'$ הם $\overrightarrow{AB}=\underline{u}$ ו־$\overrightarrow{AA'}=\underline{w}$, וקיבלנו $\overrightarrow{MN}=-\frac12\underline{u}+1\cdot\underline{w}$, כלומר צירוף ליניארי של שני כיווני המישור בלבד. כדי לוודא שהישר לא מוכל במישור, בודקים את הנקודה $M$: בביטוי $\overrightarrow{AM}=\frac12\underline{u}+\frac12\underline{v}$ המקדם של $\underline{v}$ אינו אפס, ולכן $M$ אינה נמצאת במישור $ABB'A'$. מכאן ש־$MN$ מקביל למישור $ABB'A'$.
+**סעיף ב:** מסתכלים על התוצאה מסעיף א ורואים ש $\underline{v}$ הצטמצם לגמרי. כיווני הפאה $ABB'A'$ הם $\overrightarrow{AB}=\underline{u}$ ו $\overrightarrow{AA'}=\underline{w}$, וקיבלנו $\overrightarrow{MN}=-\frac12\underline{u}+1\cdot\underline{w}$, כלומר צירוף ליניארי של שני כיווני המישור בלבד. כדי לוודא שהישר לא מוכל במישור, בודקים את הנקודה $M$: בביטוי $\overrightarrow{AM}=\frac12\underline{u}+\frac12\underline{v}$ המקדם של $\underline{v}$ אינו אפס, ולכן $M$ אינה נמצאת במישור $ABB'A'$. מכאן ש $MN$ מקביל למישור $ABB'A'$.
 
 **סעיף ג:** לפני שפותחים מערכת משוואות, בודקים אם אחת הנקודות שכבר בשם הישר נמצאת גם במישור. הנקודה $M$ היא אמצע $BC$, והצלע $BC$ מוכלת כולה במישור $BNC$. לכן $M$ נמצאת גם על הישר $AM$ וגם במישור $BNC$, והיא נקודת החיתוך המבוקשת.
 
 **סעיף ד:** כאן $T$ נמצאת גם על הישר $A'M$ וגם במישור $ABN$, ולכן נביע את $\overrightarrow{AT}$ בשתי דרכים.
 
-בדרך הראשונה הולכים מ־$A$ אל $A'$, ומשם חלק $k$ לאורך $\overrightarrow{A'M}=\overrightarrow{AM}-\overrightarrow{AA'}=\frac12\underline{u}+\frac12\underline{v}-\underline{w}$:
+בדרך הראשונה הולכים מ $A$ אל $A'$, ומשם חלק $k$ לאורך $\overrightarrow{A'M}=\overrightarrow{AM}-\overrightarrow{AA'}=\frac12\underline{u}+\frac12\underline{v}-\underline{w}$:
 
 $$
 \begin{aligned}
@@ -79,7 +79,7 @@ $$
 \end{aligned}
 $$
 
-בדרך השנייה משתמשים בכך ש־$A$ עצמה נמצאת במישור $ABN$, ולכן כל נקודה במישור היא צירוף של $\overrightarrow{AB}=\underline{u}$ ו־$\overrightarrow{AN}=\frac12\underline{v}+\underline{w}$:
+בדרך השנייה משתמשים בכך ש $A$ עצמה נמצאת במישור $ABN$, ולכן כל נקודה במישור היא צירוף של $\overrightarrow{AB}=\underline{u}$ ו $\overrightarrow{AN}=\frac12\underline{v}+\underline{w}$:
 
 $$
 \begin{aligned}
@@ -101,17 +101,17 @@ $$
 
 מציבים $r=k$ במשוואה השלישית ומקבלים $1-k=k$, כלומר $2k=1$ ומכאן $k=\frac12$ (וגם $r=\frac12$, $s=\frac14$). כיוון שהגדרנו את $k$ כחלק של $A'T$ מתוך $A'M$, מקבלים $\dfrac{A'T}{A'M}=\dfrac12$, כלומר $T$ היא אמצע $A'M$.
 
-**בדיקה:** אמצע $A'M$ הוא $\frac12\left(\overrightarrow{AA'}+\overrightarrow{AM}\right)=\frac14\underline{u}+\frac14\underline{v}+\frac12\underline{w}$. אם מציבים $s=\frac14$ ו־$r=\frac12$ בהצגה השנייה, מקבלים $\frac14\underline{u}+\frac12\left(\frac12\underline{v}+\underline{w}\right)=\frac14\underline{u}+\frac14\underline{v}+\frac12\underline{w}$ — בדיוק אותו וקטור.
+**בדיקה:** אמצע $A'M$ הוא $\frac12\left(\overrightarrow{AA'}+\overrightarrow{AM}\right)=\frac14\underline{u}+\frac14\underline{v}+\frac12\underline{w}$. אם מציבים $s=\frac14$ ו $r=\frac12$ בהצגה השנייה, מקבלים $\frac14\underline{u}+\frac12\left(\frac12\underline{v}+\underline{w}\right)=\frac14\underline{u}+\frac14\underline{v}+\frac12\underline{w}$, בדיוק אותו וקטור.
 
 </Example>
 
 <Example title="בדקו את עצמכם: נקודה נוספת דרך T">
 
-באותה מנסרה, $K$ היא אמצע $AB$. הראו ש־$T$ (שמצאנו בסעיף ד) היא גם אמצע הקטע $KN$.
+באותה מנסרה, $K$ היא אמצע $AB$. הראו ש $T$ (שמצאנו בסעיף ד) היא גם אמצע הקטע $KN$.
 
 <Reveal>
 
-נכתוב את $K$ ואת $N$ מאותה נקודת מוצא $A$: $\overrightarrow{AK}=\frac12\underline{u}$ ו־$\overrightarrow{AN}=\frac12\underline{v}+\underline{w}$.
+נכתוב את $K$ ואת $N$ מאותה נקודת מוצא $A$: $\overrightarrow{AK}=\frac12\underline{u}$ ו $\overrightarrow{AN}=\frac12\underline{v}+\underline{w}$.
 
 אמצע הקטע $KN$ הוא הממוצע שלהם:
 

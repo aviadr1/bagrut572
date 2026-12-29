@@ -8,9 +8,9 @@
       "slot": 1,
       "kind": "manipulate",
       "title": "מורידים גובה ביד",
-      "text": "$AB=10$, $AC=6$, $\\angle A=60^\\circ$. $H$ נעה על $AB$, ו־$\\overrightarrow{AH}=t\\overrightarrow{AB}$. מצאו את $H$ שעבורה $CH$ הכי קצר.",
+      "text": "$AB=10$, $AC=6$, $\\angle A=60^\\circ$. $H$ נעה על $AB$, ו $\\overrightarrow{AH}=t\\overrightarrow{AB}$. מצאו את $H$ שעבורה $CH$ הכי קצר.",
       "widget": {
-        "label": "משולש ABC, ונקודה H שנעה על הצלע AB ומחוברת ל־C",
+        "label": "משולש ABC, ונקודה H שנעה על הצלע AB ומחוברת ל C",
         "x": [
           -1,
           11
@@ -86,7 +86,7 @@
               }
             ]
           },
-          "say": "אפשר לקצר עוד. התקרבו ל־$A$, ושימו לב מה קורה למכפלה."
+          "say": "אפשר לקצר עוד. התקרבו ל $A$, ושימו לב מה קורה למכפלה."
         },
         {
           "say": "עברתם את הנקודה הקצרה ביותר. מה הסימן של המכפלה עכשיו?"
@@ -108,7 +108,7 @@
             }
           ]
         },
-        "explain": "ב־$t=0.3$ המכפלה $0$, והאורך הקטן ביותר, בערך $5.2$."
+        "explain": "ב $t=0.3$ המכפלה $0$, והאורך הקטן ביותר, בערך $5.2$."
       },
       "done": "הקטע הקצר ביותר מתקבל בדיוק כשהמכפלה $0$. זה יהיה התנאי שלנו."
     },
@@ -116,7 +116,7 @@
       "slot": 2,
       "kind": "blanks",
       "title": "ועכשיו בחישוב",
-      "text": "$\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $|\\underline{u}|=10$, ו־$\\underline{u}\\cdot\\underline{v}=10\\cdot6\\cdot\\frac12=30$. מצאו את $t$ בלי לגרור.",
+      "text": "$\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $|\\underline{u}|=10$, ו $\\underline{u}\\cdot\\underline{v}=10\\cdot6\\cdot\\frac12=30$. מצאו את $t$ בלי לגרור.",
       "lines": [
         "$\\overrightarrow{CH}=\\overrightarrow{AH}-\\overrightarrow{AC}=[[1]]$",
         "$\\overrightarrow{CH}\\cdot\\underline{u}=[[2]]=0$",
@@ -132,7 +132,7 @@
             },
             {
               "tex": "t\\underline{u}+\\underline{v}",
-              "say": "מ־$C$ ל־$H$ יוצאים נגד $\\overrightarrow{AC}$."
+              "say": "מ $C$ ל $H$ יוצאים נגד $\\overrightarrow{AC}$."
             }
           ]
         },
@@ -154,7 +154,7 @@
           "others": [
             {
               "tex": "\\tfrac{10}3",
-              "say": "$t>1$ אומר ש־$H$ מעבר ל־$B$. בדקו מי חלקי מי."
+              "say": "$t>1$ אומר ש $H$ מעבר ל $B$. בדקו מי חלקי מי."
             },
             {
               "tex": "3",
@@ -167,13 +167,13 @@
         "nudge": "קודם $\\overrightarrow{CH}$, ואז מכפלה עם $\\underline{u}$, שהוא הכיוון של הצלע.",
         "explain": "$(t\\underline{u}-\\underline{v})\\cdot\\underline{u}=100t-30=0$, ולכן $t=\\frac3{10}$."
       },
-      "done": "פרמטר אחד ותנאי אחד. $AH=\\frac3{10}\\cdot10=3$, ו־$AH:HB=3:7$."
+      "done": "פרמטר אחד ותנאי אחד. $AH=\\frac3{10}\\cdot10=3$, ו $AH:HB=3:7$."
     },
     {
       "slot": 3,
       "kind": "input",
       "title": "משולש עם זווית קהה",
-      "text": "$AB=4$, $AC=6$ ו־$\\angle A=120^\\circ$. $CH$ גובה לישר $AB$, ו־$\\overrightarrow{AH}=t\\overrightarrow{AB}$. מהו $t$?",
+      "text": "$AB=4$, $AC=6$ ו $\\angle A=120^\\circ$. $CH$ גובה לישר $AB$, ו $\\overrightarrow{AH}=t\\overrightarrow{AB}$. מהו $t$?",
       "figure": {
         "label": "משולש ABC שבו הזווית ליד A קהה",
         "x": [
@@ -260,12 +260,12 @@
         {
           "kind": "number",
           "value": -3,
-          "say": "זה האורך המכוון של $AH$. $t$ הוא היחס ל־$AB=4$."
+          "say": "זה האורך המכוון של $AH$. $t$ הוא היחס ל $AB=4$."
         },
         {
           "kind": "number",
           "value": -1.5,
-          "say": "נראה ששכחתם את ה־$\\frac12$ מהקוסינוס."
+          "say": "נראה ששכחתם את ה $\\frac12$ מהקוסינוס."
         }
       ],
       "help": {
@@ -286,7 +286,7 @@
         },
         "explain": "$16t+12=0$, ולכן $t=-\\frac34$."
       },
-      "done": "$t$ שלילי: $H$ על **המשך** $BA$, מעבר ל־$A$. זו לא שגיאה, כך נראה גובה במשולש קהה זווית."
+      "done": "$t$ שלילי: $H$ על **המשך** $BA$, מעבר ל $A$. זו לא שגיאה, כך נראה גובה במשולש קהה זווית."
     },
     {
       "slot": 4,
@@ -307,15 +307,15 @@
             "kind": "text",
             "text": "$t=0$"
           },
-          "right": "ב־$A$, והזווית $A$ ישרה",
-          "hint": "לא זזנו מ־$A$. אז הגובה הוא הצלע $CA$ עצמה."
+          "right": "ב $A$, והזווית $A$ ישרה",
+          "hint": "לא זזנו מ $A$. אז הגובה הוא הצלע $CA$ עצמה."
         },
         {
           "left": {
             "kind": "text",
             "text": "$t=\\frac54$"
           },
-          "right": "על ההמשך, מעבר ל־$B$",
+          "right": "על ההמשך, מעבר ל $B$",
           "hint": "יותר מהקטע השלם."
         },
         {
@@ -323,13 +323,13 @@
             "kind": "text",
             "text": "$t=-\\frac15$"
           },
-          "right": "על ההמשך, מעבר ל־$A$",
+          "right": "על ההמשך, מעבר ל $A$",
           "hint": "הליכה נגד הכיוון של $\\overrightarrow{AB}$."
         }
       ],
       "help": {
-        "nudge": "$t=0$ זו $A$ ו־$t=1$ זו $B$. מה מחוץ לתחום הזה?",
-        "explain": "בין $0$ ל־$1$: על הקטע. שלילי: מעבר ל־$A$. גדול מ־$1$: מעבר ל־$B$."
+        "nudge": "$t=0$ זו $A$ ו $t=1$ זו $B$. מה מחוץ לתחום הזה?",
+        "explain": "בין $0$ ל $1$: על הקטע. שלילי: מעבר ל $A$. גדול מ $1$: מעבר ל $B$."
       },
       "done": "הפרמטר מספר גם על צורת המשולש: מחוץ לקטע פירושו זווית קהה."
     },
@@ -337,7 +337,7 @@
       "slot": 5,
       "kind": "choice",
       "title": "עוברים למרחב",
-      "text": "בפירמידה $SABC$: $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. $H$ עקב הגובה מ־$A$ לפאה $SBC$. מה כותבים?",
+      "text": "בפירמידה $SABC$: $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. $H$ עקב הגובה מ $A$ לפאה $SBC$. מה כותבים?",
       "options": [
         {
           "text": "$\\overrightarrow{SH}=y\\underline{v}+z\\underline{w}$, ושני תנאים: $\\overrightarrow{AH}\\cdot\\underline{v}=0$, $\\overrightarrow{AH}\\cdot\\underline{w}=0$",
@@ -363,7 +363,7 @@
       "slot": 6,
       "kind": "input",
       "title": "עקב על פאה",
-      "text": "$SB=SC=3$, $\\underline{v}\\cdot\\underline{w}=0$, $\\underline{u}\\cdot\\underline{v}=6$, $\\underline{u}\\cdot\\underline{w}=3$. $\\overrightarrow{SH}=y\\underline{v}+z\\underline{w}$ הוא עקב הגובה מ־$A$. מהו $y$?",
+      "text": "$SB=SC=3$, $\\underline{v}\\cdot\\underline{w}=0$, $\\underline{u}\\cdot\\underline{v}=6$, $\\underline{u}\\cdot\\underline{w}=3$. $\\overrightarrow{SH}=y\\underline{v}+z\\underline{w}$ הוא עקב הגובה מ $A$. מהו $y$?",
       "figure": {
         "label": "פירמידה שבסיסה SBC, הקודקוד A מעליו, והגובה AH מגיע אל הצלע BC",
         "x": [
@@ -551,7 +551,7 @@
         {
           "kind": "number",
           "value": 6,
-          "say": "$6$ הוא $\\underline{u}\\cdot\\underline{v}$. חלקו ב־$|\\underline{v}|^2$."
+          "say": "$6$ הוא $\\underline{u}\\cdot\\underline{v}$. חלקו ב $|\\underline{v}|^2$."
         }
       ],
       "help": {
@@ -562,7 +562,7 @@
             {
               "text": "$9y$",
               "ok": true,
-              "say": "כן, כי $\\underline{w}\\cdot\\underline{v}=0$. השוו ל־$\\underline{u}\\cdot\\underline{v}=6$."
+              "say": "כן, כי $\\underline{w}\\cdot\\underline{v}=0$. השוו ל $\\underline{u}\\cdot\\underline{v}=6$."
             },
             {
               "text": "$9y+9z$",
@@ -570,23 +570,23 @@
             }
           ]
         },
-        "explain": "$9y=6$, ולכן $y=\\frac23$. מול $\\underline{w}$: $9z=3$ ו־$z=\\frac13$."
+        "explain": "$9y=6$, ולכן $y=\\frac23$. מול $\\underline{w}$: $9z=3$ ו $z=\\frac13$."
       },
-      "done": "$y+z=\\frac23+\\frac13=1$, ולכן $H$ נמצאת בדיוק על $BC$. סכום גדול מ־$1$ היה מוציא אותה מהמשולש."
+      "done": "$y+z=\\frac23+\\frac13=1$, ולכן $H$ נמצאת בדיוק על $BC$. סכום גדול מ $1$ היה מוציא אותה מהמשולש."
     },
     {
       "slot": 7,
       "kind": "find",
       "title": "עקב הגובה, לא מה שחשבתם",
-      "text": "בפירמידה $SABC$ מתקיים $SA=SB=SC$, ו־$H$ עקב הגובה מ־$S$ לבסיס. תלמיד כתב:",
+      "text": "בפירמידה $SABC$ מתקיים $SA=SB=SC$, ו $H$ עקב הגובה מ $S$ לבסיס. תלמיד כתב:",
       "lines": [
         {
-          "text": "$HA^2=SA^2-SH^2$, וכך גם $HB^2$ ו־$HC^2$",
+          "text": "$HA^2=SA^2-SH^2$, וכך גם $HB^2$ ו $HC^2$",
           "say": "תקין: $SH$ מאונך לבסיס, ואלה שלושה משולשים ישרי זווית."
         },
         {
           "text": "לכן $HA=HB=HC$",
-          "say": "תקין: המקצועות שווים ו־$SH$ משותף."
+          "say": "תקין: המקצועות שווים ו $SH$ משותף."
         },
         {
           "text": "לכן $H$ היא מפגש התיכונים",
@@ -614,11 +614,11 @@
         "דורשים מכפלה $0$ עם כיוון הישר",
         "בפאה: שני פרמטרים ושני תנאים"
       ],
-      "model": "על צלע כותבים $\\overrightarrow{AH}=t\\overrightarrow{AB}$, מחשבים את $\\overrightarrow{CH}$ ודורשים $\\overrightarrow{CH}\\cdot\\overrightarrow{AB}=0$. יוצאת משוואה אחת ב־$t$. בפאה העקב הוא צירוף של שני כיוונים, ולכן יש שני פרמטרים ושתי משוואות, אחת מול כל כיוון."
+      "model": "על צלע כותבים $\\overrightarrow{AH}=t\\overrightarrow{AB}$, מחשבים את $\\overrightarrow{CH}$ ודורשים $\\overrightarrow{CH}\\cdot\\overrightarrow{AB}=0$. יוצאת משוואה אחת ב $t$. בפאה העקב הוא צירוף של שני כיוונים, ולכן יש שני פרמטרים ושתי משוואות, אחת מול כל כיוון."
     }
   ],
   "takeaways": [
-    "$\\overrightarrow{AH}=t\\overrightarrow{AB}$ ו־$\\overrightarrow{CH}\\cdot\\overrightarrow{AB}=0$. אם $t$ לא בין $0$ ל־$1$, העקב על ההמשך.",
+    "$\\overrightarrow{AH}=t\\overrightarrow{AB}$ ו $\\overrightarrow{CH}\\cdot\\overrightarrow{AB}=0$. אם $t$ לא בין $0$ ל $1$, העקב על ההמשך.",
     "במישור: שני פרמטרים, שני תנאים."
   ]
 }

@@ -28,7 +28,7 @@ export default function FingerTip() {
           <Label at={end(-t)} text="A" anchor="middle" dy={-12} fill={C.fg} /><Label at={end(MEDIAN - t)} text="M" anchor="middle" dy={-12} fill={C.fg} />
         </Plot></>}>
       <Controls><Slider label="מרחק האצבע מהקודקוד" value={t} min={3} max={11} step={0.5} show={fmt(t, 1)} onChange={set} /></Controls>
-      <Live items={[{ text: `התיכון: $12$. מ־$A$ לאצבע: $${fmt(t, 1)}$, ומשם ל־$M$: $${fmt(MEDIAN - t, 1)}$` }, { text: say, strong: true, tone: t === POINT ? C.c : undefined }]} />
+      <Live items={[{ text: `התיכון: $12$. מ $A$ לאצבע: $${fmt(t, 1)}$, ומשם ל $M$: $${fmt(MEDIAN - t, 1)}$` }, { text: say, strong: true, tone: t === POINT ? C.c : undefined }]} />
       <Reply {...spotReply(g, seen.includes(POINT))} />
     </Sim>
   );

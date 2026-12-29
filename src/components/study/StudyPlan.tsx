@@ -99,7 +99,7 @@ const countUnits = (n: number) => (n === 1 ? 'יחידה אחת' : `${n} יחי�
 function timeOf(units: CatalogUnit[], triage = false): string {
   const extra = triage ? 1 : 0;
   const core = units.reduce((s, u) => s + u.core, extra), full = units.reduce((s, u) => s + u.full, extra);
-  return core === full ? `כ־${core} דקות` : `${core} עד ${full} דקות`;
+  return core === full ? `כ ${core} דקות` : `${core} עד ${full} דקות`;
 }
 
 /** What the core of a unit is, in the words of the unit page. */
@@ -126,9 +126,9 @@ export const TOPIC_QUESTIONS: Partial<Record<TopicId, number[]>> = {
 export function describeCoverage(topics: TopicId[]): { questions: number[]; enough: boolean; text: string; notes: string[] } {
   const questions = [...new Set(topics.flatMap((t) => TOPIC_QUESTIONS[t] ?? []))].sort();
   const enough = questions.length >= picks && questions.some((n) => n <= 3) && questions.some((n) => n >= 4);
-  const list = questions.length === 1 ? `שאלה ${questions[0]}` : `שאלות ${questions.slice(0, -1).join(', ')} ו־${questions.at(-1)}`;
+  const list = questions.length === 1 ? `שאלה ${questions[0]}` : `שאלות ${questions.slice(0, -1).join(', ')} ו ${questions.at(-1)}`;
   const text = enough
-    ? `לפי מבנה הבחינות שמיפינו, הבחירה מכסה את ${list}. זה מספיק ל־${picks} שאלות משני הפרקים.`
+    ? `לפי מבנה הבחינות שמיפינו, הבחירה מכסה את ${list}. זה מספיק ל ${picks} שאלות משני הפרקים.`
     : questions.length === 0
       ? `לפי מבנה הבחינות שמיפינו, הבחירה עוד לא מכסה אף שאלה שלמה, וצריך ${picks}.`
       : questions.length < picks
@@ -137,8 +137,8 @@ export function describeCoverage(topics: TopicId[]): { questions: number[]; enou
   const notes: string[] = [];
   if (topics.includes('complex') && topics.includes('complex-sequences')) notes.push('מספרים מרוכבים ומרוכבים בסדרה הנדסית הם אותה שאלה בבחינה, שאלה 3. כדאי ללמוד את שניהם, אבל הם נספרים פעם אחת.');
   if (topics.includes('vectors') && topics.includes('space')) notes.push('וקטורים והנדסת המרחב הם אותה שאלה בבחינה, שאלה 2. כדאי ללמוד את שניהם, אבל הם נספרים פעם אחת.');
-  if (topics.includes('growth')) notes.push('גדילה ודעיכה נמצאת בתוכנית הלימודים ויכולה להופיע, אבל היא לא הייתה הנושא המרכזי של אף שאלה בבחינות 572 ו־582 שמיפינו. לכן היא לא נספרת כאן כשאלה.');
-  if (!enough && topics.length > 0 && !topics.includes('exp-log')) notes.push('פונקציות מעריכיות ולוגריתמיות מכסות את שתי השאלות של פרק ב, 4 ו־5.');
+  if (topics.includes('growth')) notes.push('גדילה ודעיכה נמצאת בתוכנית הלימודים ויכולה להופיע, אבל היא לא הייתה הנושא המרכזי של אף שאלה בבחינות 572 ו 582 שמיפינו. לכן היא לא נספרת כאן כשאלה.');
+  if (!enough && topics.length > 0 && !topics.includes('exp-log')) notes.push('פונקציות מעריכיות ולוגריתמיות מכסות את שתי השאלות של פרק ב, 4 ו 5.');
   return { questions, enough, text, notes };
 }
 
@@ -944,7 +944,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
             )}
           </div>
           <div className="sp-day-meta">
-            <span className="num">כ־{day.totalMinutes} דק&apos;</span>
+            <span className="num">בערך {day.totalMinutes} דק&apos;</span>
             <span className={dayComplete ? 'sp-day-done-badge num' : 'num'}>
               {doneInDay}/{totalInDay}
             </span>
@@ -984,7 +984,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                     {mode !== 'all' && (
                       <div className="sp-item-sub">
                         <span>הליבה: {coreOf(u)}.</span>
-                        {u.full - u.core >= 5 && <span>תוספת: עוד כ־<span className="num">{u.full - u.core}</span> דק&apos;</span>}
+                        {u.full - u.core >= 5 && <span>תוספת: עוד כ <span className="num">{u.full - u.core}</span> דק&apos;</span>}
                       </div>
                     )}
                   </div>
@@ -1014,7 +1014,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                 </strong>
               </div>
               <span className="muted" style={{ fontSize: '.875rem' }}>
-                פתרו במחברת ובדקו מול הפתרון המפורט (כ־<span className="num">{EXAM_QUESTION_MINUTES}</span> דק&apos;, כמו בבחינה).
+                פתרו במחברת ובדקו מול הפתרון המפורט (כ <span className="num">{EXAM_QUESTION_MINUTES}</span> דק&apos;, כמו בבחינה).
                 {day.beyond && ' יש בה גם חומר שלא נמצא בתוכנית. פתרו את הסעיפים שלמדתם, ואת השאר קראו בפתרון.'}
               </span>
             </div>
@@ -1129,7 +1129,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
               {mode === 'all'
                 ? 'הזמן ליד כל יחידה הוא הערכה לכל היחידה: הסבר, סרטון, פתרון משותף, תרגול ומבחן קצר.'
                 : 'הזמן ליד כל יחידה הוא הערכה לליבה בלבד: הסבר, חלק מהתרגול ומבחן קצר. הסרטון, הפתרון המשותף ושאר התרגול לא כלולים בו.'}{' '}
-              שאלת בגרות מלאה היא כ־<span className="num">{EXAM_QUESTION_MINUTES}</span> דקות.
+              שאלת בגרות מלאה היא כ <span className="num">{EXAM_QUESTION_MINUTES}</span> דקות.
             </p>
           </section>
 
@@ -1142,7 +1142,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
               </span>
             </div>
             <p className="muted">
-              בשאלון 572 עונים על {picks} שאלות מתוך 5 — לפחות שאלה אחת מפרק א ולפחות שאלה אחת מפרק ב.
+              בשאלון 572 עונים על {picks} שאלות מתוך 5 · לפחות שאלה אחת מפרק א ולפחות שאלה אחת מפרק ב.
             </p>
 
             <div className="sp-chapters">
@@ -1220,7 +1220,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
               <div className="sp-bg-note">
                 <p>
                   <strong>רקע נדרש למרוכבים בסדרה הנדסית:</strong> שאלות משולבות נשענות על נוסחאות{' '}
-                  <a href="/topics/sequences/">סדרות הנדסיות</a> (חומר מ־571).
+                  <a href="/topics/sequences/">סדרות הנדסיות</a> (חומר מ 571).
                 </p>
                 <label className="sp-check-inline">
                   <input
@@ -1268,7 +1268,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                     </span>
                     <span>·</span>
                     <span>
-                      סה&quot;כ כ־<strong className="num">{Math.round(planTotals.totalMins / Math.max(1, plan.days))}</strong> דק&apos; ביום בממוצע
+                      סה&quot;כ כ <strong className="num">{Math.round(planTotals.totalMins / Math.max(1, plan.days))}</strong> דק&apos; ביום בממוצע
                     </span>
                     <span>·</span>
                     <span>
@@ -1286,7 +1286,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                         <p>
                           <strong>כל היחידות נכנסות, אבל לא כל התרגול.</strong> לכל יחידה קבענו ליבה, וזה הזמן שמופיע כאן. כל השאר, כולל הסרטון והפתרון המשותף, הוא תוספת אם נשאר לכם זמן.{' '}
                           {allNeeds > 0
-                            ? <>כדי להספיק גם את התוספות צריך כ־<span className="num">{allNeeds}</span> דקות ביום.</>
+                            ? <>כדי להספיק גם את התוספות צריך כ <span className="num">{allNeeds}</span> דקות ביום.</>
                             : 'גם 8 שעות ביום לא יספיקו לכל התוספות.'}
                         </p>
                       ) : (
@@ -1294,7 +1294,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                           <strong>הזמן שקבעתם לא מספיק לכל החומר.</strong>{' '}
                           {mode === 'part' ? (
                             <>
-                              בחרנו <span className="num">{scheduledUnits.length}</span> יחידות מתוך <span className="num">{openPlanUnits.length}</span>. הן מקרבות אתכם ל־{picks} שאלות משני הפרקים, לפי מה שהופיע הכי הרבה בבחינות שמיפינו, עם מה שצריך ללמוד לפני כן. מה שהופיע בעבר לא מבטיח מה יופיע בבחינה שלכם. בכל יחידה קבענו ליבה. כל השאר, כולל הסרטון והפתרון המשותף, הוא תוספת.
+                              בחרנו <span className="num">{scheduledUnits.length}</span> יחידות מתוך <span className="num">{openPlanUnits.length}</span>. הן מקרבות אתכם ל {picks} שאלות משני הפרקים, לפי מה שהופיע הכי הרבה בבחינות שמיפינו, עם מה שצריך ללמוד לפני כן. מה שהופיע בעבר לא מבטיח מה יופיע בבחינה שלכם. בכל יחידה קבענו ליבה. כל השאר, כולל הסרטון והפתרון המשותף, הוא תוספת.
                             </>
                           ) : (
                             <>
@@ -1302,7 +1302,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                             </>
                           )}{' '}
                           {coreNeeds > 0
-                            ? <>כדי להספיק את הליבה של כל היחידות צריך כ־<span className="num">{coreNeeds}</span> דקות ביום.</>
+                            ? <>כדי להספיק את הליבה של כל היחידות צריך כ <span className="num">{coreNeeds}</span> דקות ביום.</>
                             : 'גם 8 שעות ביום לא יספיקו לליבה של כל היחידות.'}{' '}
                           <button
                             type="button"
@@ -1354,7 +1354,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                         )}
                         <span className="muted">
                           {l.asked === 0 ? 'לא הופיע בשאלות שמיפינו, ולכן הוא אחרון בתור. הוא עדיין בתוכנית הלימודים ויכול להופיע.'
-                            : <>הופיע ב־<span className="num">{l.asked}</span> מהשאלות שמיפינו. אין מספיק זמן: הליבה שחסרה היא כ־<span className="num">{l.units.reduce((s, u) => s + u.core, 0)}</span> דקות.</>}
+                            : <>הופיע ב <span className="num">{l.asked}</span> מהשאלות שמיפינו. אין מספיק זמן: הליבה שחסרה היא כ <span className="num">{l.units.reduce((s, u) => s + u.core, 0)}</span> דקות.</>}
                         </span>
                       </li>
                     ))}
@@ -1419,7 +1419,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                       id="sp-assign-title"
                       type="text"
                       style={{ direction: 'rtl', textAlign: 'right' }}
-                      placeholder="לדוגמה: שיעורי בית — מרוכבים"
+                      placeholder="לדוגמה: שיעורי בית · מרוכבים"
                       value={assignTitle}
                       onChange={(e) => setAssignTitle(e.target.value)}
                     />
@@ -1555,7 +1555,7 @@ export default function StudyPlan({ catalog, bagrutByTopic }: Props) {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      שיתוף ב־WhatsApp
+                      שיתוף ב WhatsApp
                     </a>
                     <button
                       type="button"

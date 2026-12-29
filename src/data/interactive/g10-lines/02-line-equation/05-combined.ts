@@ -5,6 +5,6 @@ export default {
     draw1: ({ a }) => [poly([[0, 0], [a, 0], [0, 4]]), line(-4 / a, 4, 'c')],
   },
   read: {
-    read1: ({ a }) => [`הניצבים: $4$ ו־$${a}$`],
+    read1: ({ a }) => [`הניצבים: $4$ ו $${a}$`],
   },
 } satisfies GuideBehaviors;

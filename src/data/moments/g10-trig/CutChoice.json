@@ -2,20 +2,20 @@
   "version": 1,
   "id": "g10-trig/CutChoice",
   "title": "שלושה גבהים, משולש אחד",
-  "instructions": "ידועים $AB=8$, $AC=10$ ו־$\\sphericalangle A=60^\\circ$. מחפשים את $BC$.",
+  "instructions": "ידועים $AB=8$, $AC=10$ ו $\\sphericalangle A=60^\\circ$. מחפשים את $BC$.",
   "question": "אחד הגבהים לא יעזור למצוא את $BC$. איזה?",
   "options": [
     {
       "id": "A",
-      "label": "מ־$A$"
+      "label": "מ $A$"
     },
     {
       "id": "B",
-      "label": "מ־$B$"
+      "label": "מ $B$"
     },
     {
       "id": "C",
-      "label": "מ־$C$"
+      "label": "מ $C$"
     }
   ],
   "caption": "מה ידוע אחרי כל חיתוך",

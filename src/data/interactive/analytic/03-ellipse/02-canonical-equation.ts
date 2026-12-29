@@ -8,6 +8,6 @@ export default {
     draw1: ({ a, b }) => [{ m: 'poly', pts: ell(a, b), color: 'a' }, { m: 'dot', at: [a, 0], color: 'b' }, { m: 'dot', at: [0, b], color: 'c' }],
   },
   read: {
-    read1: ({ a, b }) => [r`הקצוות: $(\pm${a},0)$ ו־$(0,\pm${b})$`],
+    read1: ({ a, b }) => [r`הקצוות: $(\pm${a},0)$ ו $(0,\pm${b})$`],
   },
 } satisfies GuideBehaviors;

@@ -21,7 +21,7 @@ export default function NumberTrick() {
     <Sim name="NumberTrick" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[0, 7.2]} y={[0, 3.6]} aspect={0.5} axes={false} grid={false} label={`על השולחן ${now.bags} שקים ו־${now.dots} נקודות`}>
+        <Plot x={[0, 7.2]} y={[0, 3.6]} aspect={0.5} axes={false} grid={false} label={`על השולחן ${now.bags} שקים ו ${now.dots} נקודות`}>
           {Array.from({ length: now.bags }, (_, i) => <g key={`b${i}`}>
             <Poly pts={rect(0.35 + i * 1.8, 0.9, 1.5, 1.6)} close stroke={C.a} fill={C.a} fillOpacity={0.2} width={2.5} />
             <Label at={p(1.1 + i * 1.8, 1.7)} text="x" dx={0} dy={7} anchor="middle" fill={C.a} size={24} /></g>)}

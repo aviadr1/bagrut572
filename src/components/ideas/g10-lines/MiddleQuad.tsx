@@ -29,7 +29,7 @@ export default function MiddleQuad() {
           {v.map((q, i) => <Handle key={i} at={q} name={NAMES[i]!} label={NAMES[i]} color={C.a} step={1} ldx={q.x >= mid.x ? 12 : -24} ldy={q.y >= mid.y ? -12 : 24} onMove={put(i)} />)}
         </Plot></>}>
       <Controls><Row><Btn on={diag} onClick={() => setDiag(!diag)}>להראות את האלכסון $AC$</Btn></Row></Controls>
-      <Live items={[{ text: `צלע אחת של הפנימי: ${way(m[0]!, m[1]!)}`, tone: C.b }, { text: `הצלע שמולה: ${way(m[3]!, m[2]!)}`, tone: C.b, strong: true }, ...(diag ? [{ text: `מ־$A$ ל־$C$: ${way(v[0]!, v[2]!)}`, tone: C.c }] : [])]} />
+      <Live items={[{ text: `צלע אחת של הפנימי: ${way(m[0]!, m[1]!)}`, tone: C.b }, { text: `הצלע שמולה: ${way(m[3]!, m[2]!)}`, tone: C.b, strong: true }, ...(diag ? [{ text: `מ $A$ ל $C$: ${way(v[0]!, v[2]!)}`, tone: C.c }] : [])]} />
       <Reply {...middleReply(guess, moved.length > 1)} />
     </Sim>
   );

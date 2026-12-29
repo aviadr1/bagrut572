@@ -7,9 +7,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $\\triangle ABC \\sim \\triangle DEF$, כאשר $AB = 6\\text{ ס״מ}$ ו־$DE = 9\\text{ ס״מ}$. מהו יחס הדמיון $k = \\frac{AB}{DE}$?",
+        "prompt": "נתון $\\triangle ABC \\sim \\triangle DEF$, כאשר $AB = 6\\text{ ס״מ}$ ו $DE = 9\\text{ ס״מ}$. מהו יחס הדמיון $k = \\frac{AB}{DE}$?",
         "hints": [
-          "חלקו את $AB$ ב־$DE$ וצמצמו את השבר."
+          "חלקו את $AB$ ב $DE$ וצמצמו את השבר."
         ],
         "solution": [
           "$k = \\frac{AB}{DE} = \\frac{6}{9} = \\frac{2}{3}$."
@@ -45,7 +45,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $\\triangle ABC \\sim \\triangle PQR$, כאשר $\\sphericalangle A = 50^\\circ$ ו־$\\sphericalangle Q = 65^\\circ$. מהו גודל הזווית $\\sphericalangle C$ (במעלות)?",
+        "prompt": "נתון $\\triangle ABC \\sim \\triangle PQR$, כאשר $\\sphericalangle A = 50^\\circ$ ו $\\sphericalangle Q = 65^\\circ$. מהו גודל הזווית $\\sphericalangle C$ (במעלות)?",
         "hints": [
           "בדמיון זוויות מתאימות שוות: $\\sphericalangle B = \\sphericalangle Q = 65^\\circ$. השתמשו בסכום הזוויות במשולש."
         ],
@@ -61,7 +61,7 @@
       },
       {
         "slot": 1,
-        "prompt": "אם $AC = 8\\text{ ס״מ}$, $PR = 12\\text{ ס״מ}$ ו־$PQ = 15\\text{ ס״מ}$, מהו אורך $AB$ (בס״מ)?",
+        "prompt": "אם $AC = 8\\text{ ס״מ}$, $PR = 12\\text{ ס״מ}$ ו $PQ = 15\\text{ ס״מ}$, מהו אורך $AB$ (בס״מ)?",
         "hints": [
           "כתבו $\\frac{AB}{PQ} = \\frac{AC}{PR}$."
         ],
@@ -106,7 +106,7 @@
     "title": "הוכחת דמיון וחישוב בעזרת זוויות קודקודיות",
     "figure": {
       "kind": "plot",
-      "alt": "שני משולשים AOB ו־COD הנחתכים בקודקוד O בצורת שעון חול עם AO=6, BO=8, CO=9",
+      "alt": "שני משולשים AOB ו COD הנחתכים בקודקוד O בצורת שעון חול עם AO=6, BO=8, CO=9",
       "x": [
         -1,
         9.5
@@ -240,7 +240,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הקטעים $AC$ ו־$BD$ נחתכים בנקודה $O$. נתון $\\sphericalangle A = \\sphericalangle C$. נמקו מדוע $\\triangle AOB \\sim \\triangle COD$.",
+        "prompt": "הקטעים $AC$ ו $BD$ נחתכים בנקודה $O$. נתון $\\sphericalangle A = \\sphericalangle C$. נמקו מדוע $\\triangle AOB \\sim \\triangle COD$.",
         "hints": [
           "חפשו זוג זוויות שוות נוסף ליד נקודת החיתוך $O$."
         ],
@@ -254,7 +254,7 @@
       },
       {
         "slot": 1,
-        "prompt": "נתון גם $AO = 6$, $CO = 9$ ו־$BO = 8$. חשבו את אורך $DO$.",
+        "prompt": "נתון גם $AO = 6$, $CO = 9$ ו $BO = 8$. חשבו את אורך $DO$.",
         "hints": [
           "מהדמיון $\\triangle AOB \\sim \\triangle COD$ נובע $\\frac{AO}{CO} = \\frac{BO}{DO}$."
         ],
@@ -283,7 +283,7 @@
           "בדקו אילו אותיות נמצאות במקום הראשון והשלישי בשם המשולש."
         ],
         "solution": [
-          "$K$ ראשונה ו־$M$ שלישית, ולכן הן מתאימות ל־$X$ ול־$Z$, כלומר הצלע $XZ$."
+          "$K$ ראשונה ו $M$ שלישית, ולכן הן מתאימות ל $X$ ול $Z$, כלומר הצלע $XZ$."
         ],
         "answer": {
           "kind": "choice",
@@ -307,12 +307,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש הראשון שתי זוויות הן $42^\\circ$ ו־$73^\\circ$. במשולש השני שתי זוויות הן $42^\\circ$ ו־$65^\\circ$. האם המשולשים דומים?",
+        "prompt": "במשולש הראשון שתי זוויות הן $42^\\circ$ ו $73^\\circ$. במשולש השני שתי זוויות הן $42^\\circ$ ו $65^\\circ$. האם המשולשים דומים?",
         "hints": [
           "חשבו את הזווית השלישית במשולש הראשון: $180^\\circ - 42^\\circ - 73^\\circ$."
         ],
         "solution": [
-          "הזווית השלישית במשולש הראשון היא $180^\\circ - 42^\\circ - 73^\\circ = 65^\\circ$, ולכן יש שני זוגות זוויות שוות ($42^\\circ$ ו־$65^\\circ$) והמשולשים דומים לפי ז.ז."
+          "הזווית השלישית במשולש הראשון היא $180^\\circ - 42^\\circ - 73^\\circ = 65^\\circ$, ולכן יש שני זוגות זוויות שוות ($42^\\circ$ ו $65^\\circ$) והמשולשים דומים לפי ז.ז."
         ],
         "answer": {
           "kind": "choice",
@@ -336,7 +336,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $\\triangle ABC \\sim \\triangle DEF$, $AB = 5$, $DE = 15$ ו־$AC = 7$. מהו אורך $DF$?",
+        "prompt": "נתון $\\triangle ABC \\sim \\triangle DEF$, $AB = 5$, $DE = 15$ ו $AC = 7$. מהו אורך $DF$?",
         "hints": [
           "יחס הדמיון הוא $\\frac{15}{5} = 3$."
         ],
@@ -374,7 +374,7 @@
       },
       {
         "slot": 1,
-        "prompt": "אם הזווית שמול הצלע $10$ ב־$\\triangle ABC$ היא $90^\\circ$, מהי הזווית שמול הצלע $15$ ב־$\\triangle DEF$?",
+        "prompt": "אם הזווית שמול הצלע $10$ ב $\\triangle ABC$ היא $90^\\circ$, מהי הזווית שמול הצלע $15$ ב $\\triangle DEF$?",
         "hints": [
           "הצלע $15$ מתאימה לצלע $10$, ולכן הזוויות שמולן שוות."
         ],
@@ -398,9 +398,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולשים $\\triangle ABC$ ו־$\\triangle PQR$ נתון $\\sphericalangle A = \\sphericalangle P = 55^\\circ$, $AB = 8$, $AC = 12$, $PQ = 10$, $PR = 15$ ו־$BC = 14$. מצאו את אורך $QR$.",
+        "prompt": "במשולשים $\\triangle ABC$ ו $\\triangle PQR$ נתון $\\sphericalangle A = \\sphericalangle P = 55^\\circ$, $AB = 8$, $AC = 12$, $PQ = 10$, $PR = 15$ ו $BC = 14$. מצאו את אורך $QR$.",
         "hints": [
-          "בדקו $\\frac{AB}{PQ}$ ו־$\\frac{AC}{PR}$ כדי להוכיח דמיון לפי צ.ז.צ."
+          "בדקו $\\frac{AB}{PQ}$ ו $\\frac{AC}{PR}$ כדי להוכיח דמיון לפי צ.ז.צ."
         ],
         "solution": [
           "$\\frac{AB}{PQ} = \\frac{8}{10} = \\frac{4}{5}$ וגם $\\frac{AC}{PR} = \\frac{12}{15} = \\frac{4}{5}$, והזווית הכלואה $\\sphericalangle A = \\sphericalangle P$. לכן $\\triangle ABC \\sim \\triangle PQR$ לפי צ.ז.צ, ומכאן $\\frac{14}{QR} = \\frac{4}{5} \\implies QR = 17.5$."
@@ -550,12 +550,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $\\triangle ABC$ הנקודה $D$ נמצאת על $AB$ והנקודה $E$ על $AC$, כך ש־$AD = 4$, $AB = 12$, $AE = 6$, $AC = 18$ ו־$BC = 21$. חשבו את אורך $DE$.",
+        "prompt": "במשולש $\\triangle ABC$ הנקודה $D$ נמצאת על $AB$ והנקודה $E$ על $AC$, כך ש $AD = 4$, $AB = 12$, $AE = 6$, $AC = 18$ ו $BC = 21$. חשבו את אורך $DE$.",
         "hints": [
-          "$\\sphericalangle A$ משותפת ל־$\\triangle ADE$ ו־$\\triangle ABC$. בדקו את היחסים $\\frac{AD}{AB}$ ו־$\\frac{AE}{AC}$."
+          "$\\sphericalangle A$ משותפת ל $\\triangle ADE$ ו $\\triangle ABC$. בדקו את היחסים $\\frac{AD}{AB}$ ו $\\frac{AE}{AC}$."
         ],
         "solution": [
-          "$\\frac{AD}{AB} = \\frac{4}{12} = \\frac{1}{3}$ ו־$\\frac{AE}{AC} = \\frac{6}{18} = \\frac{1}{3}$, עם זווית כלואה משותפת $\\sphericalangle A$. לכן $\\triangle ADE \\sim \\triangle ABC$ לפי צ.ז.צ, ומכאן $DE = \\frac{1}{3} \\cdot 21 = 7$."
+          "$\\frac{AD}{AB} = \\frac{4}{12} = \\frac{1}{3}$ ו $\\frac{AE}{AC} = \\frac{6}{18} = \\frac{1}{3}$, עם זווית כלואה משותפת $\\sphericalangle A$. לכן $\\triangle ADE \\sim \\triangle ABC$ לפי צ.ז.צ, ומכאן $DE = \\frac{1}{3} \\cdot 21 = 7$."
         ],
         "answer": {
           "kind": "number",
@@ -704,21 +704,21 @@
         "slot": 0,
         "prompt": "במשולש $\\triangle ABC$ הנקודה $D$ על $AB$ והנקודה $E$ על $AC$. נתון $AD = 4$, $AE = 6$, $AB = 12$, $AC = 8$. הוכיחו כי $\\triangle ADE \\sim \\triangle ACB$ (שימו לב לסדר!).",
         "hints": [
-          "נסו להתאים את הצלע הקצרה ב־$\\triangle ADE$ לצלע הקצרה מבין $AB, AC$ ב־$\\triangle ABC$."
+          "נסו להתאים את הצלע הקצרה ב $\\triangle ADE$ לצלע הקצרה מבין $AB, AC$ ב $\\triangle ABC$."
         ],
         "solution": [
           "$\\frac{AD}{AC} = \\frac{4}{8} = \\frac{1}{2}$ וגם $\\frac{AE}{AB} = \\frac{6}{12} = \\frac{1}{2}$, ובנוסף $\\sphericalangle A$ משותפת וכלואה בין הצלעות. לכן $\\triangle ADE \\sim \\triangle ACB$ לפי צ.ז.צ."
         ],
         "answer": {
           "kind": "open",
-          "display": "$\\frac{AD}{AC} = \\frac{4}{8} = \\frac{1}{2}$ ו־$\\frac{AE}{AB} = \\frac{6}{12} = \\frac{1}{2}$, והזווית $\\sphericalangle A$ משותפת וכלואה ביניהן, ולכן $\\triangle ADE \\sim \\triangle ACB$ לפי צ.ז.צ."
+          "display": "$\\frac{AD}{AC} = \\frac{4}{8} = \\frac{1}{2}$ ו $\\frac{AE}{AB} = \\frac{6}{12} = \\frac{1}{2}$, והזווית $\\sphericalangle A$ משותפת וכלואה ביניהן, ולכן $\\triangle ADE \\sim \\triangle ACB$ לפי צ.ז.צ."
         }
       },
       {
         "slot": 1,
         "prompt": "אם $BC = 14\\text{ ס״מ}$, מהו אורך $DE$ (בס״מ)?",
         "hints": [
-          "יחס הדמיון הוא $\\frac{1}{2}$, ו־$DE$ מתאימה ל־$CB$."
+          "יחס הדמיון הוא $\\frac{1}{2}$, ו $DE$ מתאימה ל $CB$."
         ],
         "solution": [
           "$\\frac{DE}{BC} = \\frac{1}{2} \\implies DE = \\frac{14}{2} = 7\\text{ ס״מ}$."
@@ -774,7 +774,7 @@
           "בדקו באיזו אפשרות כל שלוש הצלעות הוכפלו באותו מספר."
         ],
         "solution": [
-          "כאשר מכפילים $3, 4, 6$ ב־$1.5$ מקבלים $4.5, 6, 9$. בשאר האפשרויות היחס אינו אחיד."
+          "כאשר מכפילים $3, 4, 6$ ב $1.5$ מקבלים $4.5, 6, 9$. בשאר האפשרויות היחס אינו אחיד."
         ],
         "answer": {
           "kind": "choice",
@@ -800,10 +800,10 @@
         "slot": 0,
         "prompt": "נתון $\\frac{PQ}{XY} = \\frac{QR}{YZ}$. איזו זווית שווה נדרשת כדי להוכיח $\\triangle PQR \\sim \\triangle XYZ$ לפי צ.ז.צ?",
         "hints": [
-          "איזו אות משותפת לצלעות $PQ$ ו־$QR$?"
+          "איזו אות משותפת לצלעות $PQ$ ו $QR$?"
         ],
         "solution": [
-          "הזווית הכלואה בין $PQ$ ו־$QR$ היא $\\sphericalangle Q$, והזווית הכלואה בין $XY$ ו־$YZ$ היא $\\sphericalangle Y$."
+          "הזווית הכלואה בין $PQ$ ו $QR$ היא $\\sphericalangle Q$, והזווית הכלואה בין $XY$ ו $YZ$ היא $\\sphericalangle Y$."
         ],
         "answer": {
           "kind": "choice",
@@ -955,7 +955,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$). ידוע ש־$AD = 6$, $DB = 4$ ו־$AE = 9$. מצאו את אורך $EC$.",
+        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$). ידוע ש $AD = 6$, $DB = 4$ ו $AE = 9$. מצאו את אורך $EC$.",
         "hints": [
           "השתמשו ביחס החלקים $\\frac{AD}{DB} = \\frac{AE}{EC}$."
         ],
@@ -977,7 +977,7 @@
     "title": "חישוב בסיס מקביל במשולש",
     "figure": {
       "kind": "plot",
-      "alt": "משולש ABC עם קטע DE מקביל לבסיס BC=18, כאשר AD=5 ו־DB=10",
+      "alt": "משולש ABC עם קטע DE מקביל לבסיס BC=18, כאשר AD=5 ו DB=10",
       "x": [
         -0.8,
         8.8
@@ -1107,7 +1107,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$). ידוע ש־$AD = 5$, $DB = 10$ ו־$BC = 18$. חשבו את אורך $DE$.",
+        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$). ידוע ש $AD = 5$, $DB = 10$ ו $BC = 18$. חשבו את אורך $DE$.",
         "hints": [
           "זכרו לחשב קודם את הצלע המלאה $AB = AD + DB$, ואז להציב $\\frac{DE}{BC} = \\frac{AD}{AB}$."
         ],
@@ -1130,7 +1130,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$. ידוע ש־$AD = x$, $DB = 4$, $DE = 6$ ו־$BC = 10$. מצאו את $x$.",
+        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$. ידוע ש $AD = x$, $DB = 4$, $DE = 6$ ו $BC = 10$. מצאו את $x$.",
         "hints": [
           "כתבו $\\frac{AD}{AB} = \\frac{DE}{BC}$ כאשר $AB = x + 4$."
         ],
@@ -1152,7 +1152,7 @@
     "title": "חישוב קטע בצורת שעון חול",
     "figure": {
       "kind": "plot",
-      "alt": "שני קטעים מקבילים AB ו־CD שביניהם משולשי שעון חול AOB ו־DOC הנחתכים ב־O",
+      "alt": "שני קטעים מקבילים AB ו CD שביניהם משולשי שעון חול AOB ו DOC הנחתכים ב O",
       "x": [
         -0.8,
         9.2
@@ -1286,12 +1286,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הישרים $AB$ ו־$CD$ מקבילים ($AB \\parallel CD$), והקטעים $AD$ ו־$BC$ נחתכים בנקודה $O$. נתון $AO = 4$, $OD = 10$ ו־$AB = 6$. חשבו את אורך $CD$.",
+        "prompt": "הישרים $AB$ ו $CD$ מקבילים ($AB \\parallel CD$), והקטעים $AD$ ו $BC$ נחתכים בנקודה $O$. נתון $AO = 4$, $OD = 10$ ו $AB = 6$. חשבו את אורך $CD$.",
         "hints": [
           "הוכיחו $\\triangle AOB \\sim \\triangle DOC$ לפי ז.ז (זוויות מתחלפות וקודקודיות), ואז כתבו $\\frac{AO}{DO} = \\frac{AB}{DC}$."
         ],
         "solution": [
-          "מ־$AB \\parallel CD$ מתקיים $\\triangle AOB \\sim \\triangle DOC$ לפי ז.ז. לכן $\\frac{4}{10} = \\frac{6}{CD} \\implies 4 \\cdot CD = 60 \\implies CD = 15$."
+          "מ $AB \\parallel CD$ מתקיים $\\triangle AOB \\sim \\triangle DOC$ לפי ז.ז. לכן $\\frac{4}{10} = \\frac{6}{CD} \\implies 4 \\cdot CD = 60 \\implies CD = 15$."
         ],
         "answer": {
           "kind": "number",
@@ -1303,7 +1303,7 @@
         "slot": 1,
         "prompt": "אם גם $BC = 21$, מהו אורך הקטע $BO$?",
         "hints": [
-          "נסמן $BO = x$, אז $CO = 21 - x$, ו־$\\frac{BO}{CO} = \\frac{4}{10} = \\frac{2}{5}$."
+          "נסמן $BO = x$, אז $CO = 21 - x$, ו $\\frac{BO}{CO} = \\frac{4}{10} = \\frac{2}{5}$."
         ],
         "solution": [
           "$\\frac{x}{21 - x} = \\frac{2}{5} \\implies 5x = 42 - 2x \\implies 7x = 42 \\implies BO = 6$."
@@ -1327,10 +1327,10 @@
         "slot": 0,
         "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$). איזה שוויון **תמיד** נכון?",
         "hints": [
-          "הבסיס $DE$ הוא צלע של $\\triangle ADE$ ו־$BC$ היא צלע של $\\triangle ABC$."
+          "הבסיס $DE$ הוא צלע של $\\triangle ADE$ ו $BC$ היא צלע של $\\triangle ABC$."
         ],
         "solution": [
-          "מכיוון ש־$\\triangle ADE \\sim \\triangle ABC$, מתקיים $\\frac{DE}{BC} = \\frac{AD}{AB}$."
+          "מכיוון ש $\\triangle ADE \\sim \\triangle ABC$, מתקיים $\\frac{DE}{BC} = \\frac{AD}{AB}$."
         ],
         "answer": {
           "kind": "choice",
@@ -1354,7 +1354,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$, $AD = 3$, $DB = 6$ ו־$AE = 4$. מהו אורך $EC$?",
+        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$, $AD = 3$, $DB = 6$ ו $AE = 4$. מהו אורך $EC$?",
         "hints": [
           "הציבו $\\frac{AD}{DB} = \\frac{AE}{EC}$."
         ],
@@ -1378,7 +1378,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$, $AD = 6$, $DB = 3$ ו־$DE = 8$. מהו אורך $BC$?",
+        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$, $AD = 6$, $DB = 3$ ו $DE = 8$. מהו אורך $BC$?",
         "hints": [
           "חשבו $AB = 6 + 3 = 9$, והציבו $\\frac{6}{9} = \\frac{8}{BC}$."
         ],
@@ -1398,7 +1398,7 @@
     "id": "g9-similarity-43",
     "level": 4,
     "title": "דמיון משולשים במקבילית וחישוב אלכסון ושטח",
-    "stem": "במקבילית $ABCD$, הנקודה $E$ נמצאת על הצלע $AB$ כך ש־$AE = 6\\text{ ס״מ}$ ו־$EB = 9\\text{ ס״מ}$. הקטע $DE$ חותך את האלכסון $AC$ בנקודה $O$.",
+    "stem": "במקבילית $ABCD$, הנקודה $E$ נמצאת על הצלע $AB$ כך ש $AE = 6\\text{ ס״מ}$ ו $EB = 9\\text{ ס״מ}$. הקטע $DE$ חותך את האלכסון $AC$ בנקודה $O$.",
     "figure": {
       "kind": "plot",
       "alt": "מקבילית ABCD עם נקודה E על AB, אלכסון AC וקטע DE הנחתכים בנקודה O",
@@ -1546,16 +1546,16 @@
         "slot": 0,
         "prompt": "הוכיחו כי $\\triangle AOE \\sim \\triangle COD$ ומצאו את יחס הדמיון $\\frac{AE}{CD}$.",
         "hints": [
-          "במקבילית $AB \\parallel DC$ ו־$DC = AB = AE + EB$. השתמשו בזוויות מתחלפות."
+          "במקבילית $AB \\parallel DC$ ו $DC = AB = AE + EB$. השתמשו בזוויות מתחלפות."
         ],
         "solution": [
-          "שלב 1 — מציאת $DC$: במקבילית צלעות נגדיות שוות, לכן $DC = AB = 6 + 9 = 15\\text{ ס״מ}$.",
-          "שלב 2 — הוכחת דמיון: מכיוון ש־$AE \\parallel DC$, הזוויות $\\sphericalangle EAO = \\sphericalangle DCO$ (מתחלפות בין מקבילים) ו־$\\sphericalangle AOE = \\sphericalangle COD$ (קודקודיות). לכן $\\triangle AOE \\sim \\triangle COD$ לפי משפט ז.ז.",
-          "שלב 3 — יחס הדמיון: $k = \\frac{AE}{CD} = \\frac{6}{15} = \\frac{2}{5}$."
+          "שלב 1, מציאת $DC$: במקבילית צלעות נגדיות שוות, לכן $DC = AB = 6 + 9 = 15\\text{ ס״מ}$.",
+          "שלב 2, הוכחת דמיון: מכיוון ש $AE \\parallel DC$, הזוויות $\\sphericalangle EAO = \\sphericalangle DCO$ (מתחלפות בין מקבילים) ו $\\sphericalangle AOE = \\sphericalangle COD$ (קודקודיות). לכן $\\triangle AOE \\sim \\triangle COD$ לפי משפט ז.ז.",
+          "שלב 3, יחס הדמיון: $k = \\frac{AE}{CD} = \\frac{6}{15} = \\frac{2}{5}$."
         ],
         "answer": {
           "kind": "open",
-          "display": "$\\sphericalangle EAO = \\sphericalangle DCO$ ו־$\\sphericalangle AEO = \\sphericalangle CDO$ (מתחלפות בין מקבילים $AB \\parallel DC$), לכן $\\triangle AOE \\sim \\triangle COD$ לפי ז.ז, ביחס $\\frac{6}{15} = \\frac{2}{5}$."
+          "display": "$\\sphericalangle EAO = \\sphericalangle DCO$ ו $\\sphericalangle AEO = \\sphericalangle CDO$ (מתחלפות בין מקבילים $AB \\parallel DC$), לכן $\\triangle AOE \\sim \\triangle COD$ לפי ז.ז, ביחס $\\frac{6}{15} = \\frac{2}{5}$."
         }
       },
       {
@@ -1598,10 +1598,10 @@
     "id": "g9-similarity-44",
     "level": 4,
     "title": "דמיון במשולש ישר זווית עם אנך ליתר",
-    "stem": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle B = 90^\\circ$) נתון $AB = 12\\text{ ס״מ}$ ו־$BC = 16\\text{ ס״מ}$. על הניצב $AB$ בוחרים נקודה $D$ כך ש־$AD = 10\\text{ ס״מ}$, ומורידים מ־$D$ אנך $DE$ ליתר $AC$ ($E$ על $AC$).",
+    "stem": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle B = 90^\\circ$) נתון $AB = 12\\text{ ס״מ}$ ו $BC = 16\\text{ ס״מ}$. על הניצב $AB$ בוחרים נקודה $D$ כך ש $AD = 10\\text{ ס״מ}$, ומורידים מ $D$ אנך $DE$ ליתר $AC$ ($E$ על $AC$).",
     "figure": {
       "kind": "plot",
-      "alt": "משולש ישר זווית ABC עם ניצבים 12 ו־16, נקודה D על AB ואנך DE ליתר AC",
+      "alt": "משולש ישר זווית ABC עם ניצבים 12 ו 16, נקודה D על AB ואנך DE ליתר AC",
       "x": [
         -1,
         9.2
@@ -1726,12 +1726,12 @@
         ],
         "solution": [
           "טענה: $\\sphericalangle DAE = \\sphericalangle CAB$. נימוק: זווית משותפת לשני המשולשים.",
-          "טענה: $\\sphericalangle AED = \\sphericalangle ABC = 90^\\circ$. נימוק: נתון $DE \\perp AC$ ו־$\\sphericalangle B = 90^\\circ$.",
+          "טענה: $\\sphericalangle AED = \\sphericalangle ABC = 90^\\circ$. נימוק: נתון $DE \\perp AC$ ו $\\sphericalangle B = 90^\\circ$.",
           "מסקנה: $\\triangle AED \\sim \\triangle ABC$ לפי משפט דמיון ז.ז."
         ],
         "answer": {
           "kind": "open",
-          "display": "$\\sphericalangle A$ משותפת לשני המשולשים ו־$\\sphericalangle AED = \\sphericalangle ABC = 90^\\circ$, ולכן $\\triangle AED \\sim \\triangle ABC$ לפי משפט דמיון ז.ז."
+          "display": "$\\sphericalangle A$ משותפת לשני המשולשים ו $\\sphericalangle AED = \\sphericalangle ABC = 90^\\circ$, ולכן $\\triangle AED \\sim \\triangle ABC$ לפי משפט דמיון ז.ז."
         }
       },
       {
@@ -1741,9 +1741,9 @@
           "חשבו תחילה את היתר $AC$ במשפט פיתגורס, ואז הציבו $\\frac{DE}{BC} = \\frac{AD}{AC}$."
         ],
         "solution": [
-          "שלב 1 — חישוב היתר $AC$: לפי משפט פיתגורס ב־$\\triangle ABC$, $AC = \\sqrt{12^2 + 16^2} = \\sqrt{144 + 256} = 20\\text{ ס״מ}$.",
-          "שלב 2 — פרופורציה מהדמיון $\\triangle AED \\sim \\triangle ABC$: $\\frac{DE}{BC} = \\frac{AD}{AC}$ (צלעות מתאימות).",
-          "שלב 3 — הצבה: $\\frac{DE}{16} = \\frac{10}{20} = \\frac{1}{2} \\implies DE = 8\\text{ ס״מ}$."
+          "שלב 1, חישוב היתר $AC$: לפי משפט פיתגורס ב $\\triangle ABC$, $AC = \\sqrt{12^2 + 16^2} = \\sqrt{144 + 256} = 20\\text{ ס״מ}$.",
+          "שלב 2, פרופורציה מהדמיון $\\triangle AED \\sim \\triangle ABC$: $\\frac{DE}{BC} = \\frac{AD}{AC}$ (צלעות מתאימות).",
+          "שלב 3, הצבה: $\\frac{DE}{16} = \\frac{10}{20} = \\frac{1}{2} \\implies DE = 8\\text{ ס״מ}$."
         ],
         "answer": {
           "kind": "number",
@@ -1755,7 +1755,7 @@
         "slot": 2,
         "prompt": "חשבו את אורך הקטע $EC$ (בס״מ).",
         "hints": [
-          "מצאו את $AE$ מהדמיון (או מפיתגורס ב־$\\triangle AED$), וחסרו מ־$AC = 20$."
+          "מצאו את $AE$ מהדמיון (או מפיתגורס ב $\\triangle AED$), וחסרו מ $AC = 20$."
         ],
         "solution": [
           "מהדמיון $\\frac{AE}{AB} = \\frac{1}{2} \\implies AE = \\frac{12}{2} = 6\\text{ ס״מ}$ (בדיקה: $6^2+8^2=10^2$).",
@@ -1777,7 +1777,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $\\triangle ABC \\sim \\triangle DEF$. אורכי הצלעות של $\\triangle ABC$ הם $5\\text{ ס״מ}$, $7\\text{ ס״מ}$ ו־$9\\text{ ס״מ}$. הצלע $DE$ המתאימה לצלע $AB = 5\\text{ ס״מ}$ היא באורך $15\\text{ ס״מ}$. חשבו את ההיקף של $\\triangle DEF$ (בס״מ).",
+        "prompt": "נתון $\\triangle ABC \\sim \\triangle DEF$. אורכי הצלעות של $\\triangle ABC$ הם $5\\text{ ס״מ}$, $7\\text{ ס״מ}$ ו $9\\text{ ס״מ}$. הצלע $DE$ המתאימה לצלע $AB = 5\\text{ ס״מ}$ היא באורך $15\\text{ ס״מ}$. חשבו את ההיקף של $\\triangle DEF$ (בס״מ).",
         "hints": [
           "חשבו את היקף $\\triangle ABC$ והכפילו ביחס הדמיון $\\frac{15}{5}$."
         ],
@@ -1838,7 +1838,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "היקפי שני משולשים דומים הם $24\\text{ ס״מ}$ ו־$36\\text{ ס״מ}$. התיכון במשולש הגדול הוא $12\\text{ ס״מ}$. מהו אורך התיכון המתאים במשולש הקטן (בס״מ)?",
+        "prompt": "היקפי שני משולשים דומים הם $24\\text{ ס״מ}$ ו $36\\text{ ס״מ}$. התיכון במשולש הגדול הוא $12\\text{ ס״מ}$. מהו אורך התיכון המתאים במשולש הקטן (בס״מ)?",
         "hints": [
           "יחס התיכונים שווה ליחס ההיקפים $\\frac{24}{36} = \\frac{2}{3}$."
         ],
@@ -1863,10 +1863,10 @@
         "slot": 0,
         "prompt": "במשולשים דומים $\\triangle ABC \\sim \\triangle DEF$, אורך חוצה הזווית $AL$ הוא $9\\text{ ס״מ}$, ואורך חוצה הזווית המתאים $DM$ הוא $12\\text{ ס״מ}$. אם ההפרש בין היקף $\\triangle DEF$ להיקף $\\triangle ABC$ הוא $14\\text{ ס״מ}$, מצאו את היקף $\\triangle ABC$ (בס״מ).",
         "hints": [
-          "יחס ההיקפים הוא $\\frac{9}{12} = \\frac{3}{4}$. סמנו את ההיקפים ב־$3x$ ו־$4x$."
+          "יחס ההיקפים הוא $\\frac{9}{12} = \\frac{3}{4}$. סמנו את ההיקפים ב $3x$ ו $4x$."
         ],
         "solution": [
-          "יחס הדמיון הוא $\\frac{9}{12} = \\frac{3}{4}$. נסמן $P_{\\triangle ABC} = 3x$ ו־$P_{\\triangle DEF} = 4x$. מההפרש $4x - 3x = 14$ נקבל $x = 14$, ולכן $P_{\\triangle ABC} = 3 \\cdot 14 = 42\\text{ ס״מ}$."
+          "יחס הדמיון הוא $\\frac{9}{12} = \\frac{3}{4}$. נסמן $P_{\\triangle ABC} = 3x$ ו $P_{\\triangle DEF} = 4x$. מההפרש $4x - 3x = 14$ נקבל $x = 14$, ולכן $P_{\\triangle ABC} = 3 \\cdot 14 = 42\\text{ ס״מ}$."
         ],
         "answer": {
           "kind": "number",
@@ -1887,7 +1887,7 @@
         "slot": 0,
         "prompt": "יחס הדמיון בין שני משולשים הוא $3:7$. מהו יחס ההיקפים שלהם?",
         "hints": [
-          "היקף הוא אורך חד־ממדי, ולכן יחס ההיקפים שווה בדיוק ליחס הדמיון."
+          "היקף הוא אורך חד ממדי, ולכן יחס ההיקפים שווה בדיוק ליחס הדמיון."
         ],
         "solution": [
           "יחס ההיקפים של משולשים דומים שווה ליחס הדמיון שלהם, כלומר $3:7$."
@@ -1965,7 +1965,7 @@
     "title": "חישוב שטח מתוך יחס צלעות",
     "figure": {
       "kind": "plot",
-      "alt": "שני משולשים דומים ABC ו־DEF עם צלעות מתאימות 4 ו־6",
+      "alt": "שני משולשים דומים ABC ו DEF עם צלעות מתאימות 4 ו 6",
       "x": [
         -0.6,
         10.6
@@ -2097,7 +2097,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $\\triangle ABC \\sim \\triangle DEF$, $AB = 4\\text{ ס״מ}$ ו־$DE = 6\\text{ ס״מ}$. מהו יחס השטחים $\\frac{S_{\\triangle ABC}}{S_{\\triangle DEF}}$?",
+        "prompt": "נתון $\\triangle ABC \\sim \\triangle DEF$, $AB = 4\\text{ ס״מ}$ ו $DE = 6\\text{ ס״מ}$. מהו יחס השטחים $\\frac{S_{\\triangle ABC}}{S_{\\triangle DEF}}$?",
         "hints": [
           "מצאו את יחס הדמיון $k = \\frac{4}{6} = \\frac{2}{3}$ והעלו בריבוע."
         ],
@@ -2135,7 +2135,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "שני משולשים דומים שטחיהם $12\\text{ סמ״ר}$ ו־$27\\text{ סמ״ר}$. אורך צלע במשולש הקטן הוא $8\\text{ ס״מ}$. מהו אורך הצלע המתאימה במשולש הגדול (בס״מ)?",
+        "prompt": "שני משולשים דומים שטחיהם $12\\text{ סמ״ר}$ ו $27\\text{ סמ״ר}$. אורך צלע במשולש הקטן הוא $8\\text{ ס״מ}$. מהו אורך הצלע המתאימה במשולש הגדול (בס״מ)?",
         "hints": [
           "צמצמו $\\frac{12}{27}$ והוציאו שורש ריבועי כדי למצוא את יחס הדמיון $k$."
         ],
@@ -2157,7 +2157,7 @@
     "title": "יחס שטחים עם ישר מקביל ושטח טרפז",
     "figure": {
       "kind": "plot",
-      "alt": "משולש ABC עם קטע DE מקביל ל־BC המחלק אותו למשולש ADE ולטרפז DBCE",
+      "alt": "משולש ABC עם קטע DE מקביל ל BC המחלק אותו למשולש ADE ולטרפז DBCE",
       "x": [
         -0.8,
         8.8
@@ -2280,7 +2280,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$), כך ש־$AD = 2\\text{ ס״מ}$ ו־$DB = 4\\text{ ס״מ}$. אם שטח $\\triangle ABC$ הוא $45\\text{ סמ״ר}$, חשבו את שטח $\\triangle ADE$ (בסמ״ר).",
+        "prompt": "במשולש $\\triangle ABC$ נתון $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$), כך ש $AD = 2\\text{ ס״מ}$ ו $DB = 4\\text{ ס״מ}$. אם שטח $\\triangle ABC$ הוא $45\\text{ סמ״ר}$, חשבו את שטח $\\triangle ADE$ (בסמ״ר).",
         "hints": [
           "$AB = 2 + 4 = 6$, ולכן יחס הדמיון הוא $\\frac{2}{6} = \\frac{1}{3}$. העלו בריבוע ליחס השטחים."
         ],
@@ -2318,7 +2318,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "שני משולשים דומים שטחיהם $25\\text{ סמ״ר}$ ו־$49\\text{ סמ״ר}$. ההיקף של המשולש הגדול הוא $42\\text{ ס״מ}$. מהו ההיקף של המשולש הקטן (בס״מ)?",
+        "prompt": "שני משולשים דומים שטחיהם $25\\text{ סמ״ר}$ ו $49\\text{ סמ״ר}$. ההיקף של המשולש הגדול הוא $42\\text{ ס״מ}$. מהו ההיקף של המשולש הקטן (בס״מ)?",
         "hints": [
           "הוציאו שורש מיחס השטחים לקבלת יחס ההיקפים $k$."
         ],
@@ -2373,7 +2373,7 @@
         "slot": 0,
         "prompt": "שטח משולש אחד גדול פי $16$ משטח משולש דומה לו. פי כמה ארוכה כל צלע במשולש הגדול מהצלע המתאימה בקטן?",
         "hints": [
-          "הוציאו שורש ריבועי מ־$16$."
+          "הוציאו שורש ריבועי מ $16$."
         ],
         "solution": [
           "$k^2 = 16 \\implies k = \\sqrt{16} = 4$."
@@ -2417,7 +2417,7 @@
     "title": "אלכסוני טרפז וחישוב אורכים ושטחים",
     "figure": {
       "kind": "plot",
-      "alt": "טרפז ABCD עם בסיסים AB=6 ו־CD=15 ואלכסונים הנחתכים ב־O",
+      "alt": "טרפז ABCD עם בסיסים AB=6 ו CD=15 ואלכסונים הנחתכים ב O",
       "x": [
         -0.8,
         9.4
@@ -2551,12 +2551,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בטרפז $ABCD$ ($AB \\parallel CD$) האלכסונים $AC$ ו־$BD$ נחתכים בנקודה $O$. נתון $AB = 6$, $CD = 15$ ו־$AO = 4$. חשבו את אורך הקטע $CO$.",
+        "prompt": "בטרפז $ABCD$ ($AB \\parallel CD$) האלכסונים $AC$ ו $BD$ נחתכים בנקודה $O$. נתון $AB = 6$, $CD = 15$ ו $AO = 4$. חשבו את אורך הקטע $CO$.",
         "hints": [
           "$\\triangle AOB \\sim \\triangle COD$ לפי ז.ז. הציבו $\\frac{AO}{CO} = \\frac{AB}{CD}$."
         ],
         "solution": [
-          "מ־$AB \\parallel CD$ מתקיים $\\triangle AOB \\sim \\triangle COD$ לפי ז.ז, ויחס הדמיון הוא $\\frac{6}{15} = \\frac{2}{5}$. לכן $\\frac{4}{CO} = \\frac{2}{5} \\implies CO = 10$."
+          "מ $AB \\parallel CD$ מתקיים $\\triangle AOB \\sim \\triangle COD$ לפי ז.ז, ויחס הדמיון הוא $\\frac{6}{15} = \\frac{2}{5}$. לכן $\\frac{4}{CO} = \\frac{2}{5} \\implies CO = 10$."
         ],
         "answer": {
           "kind": "number",
@@ -2588,7 +2588,7 @@
     "title": "גובה ליתר במשולש ישר זווית",
     "figure": {
       "kind": "plot",
-      "alt": "משולש ישר זווית ABC עם גובה CD ליתר AB המחלק אותו ל־3 ו־12",
+      "alt": "משולש ישר זווית ABC עם גובה CD ליתר AB המחלק אותו ל 3 ו 12",
       "x": [
         -0.8,
         9.2
@@ -2699,7 +2699,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle C = 90^\\circ$) הורידו גובה $CD$ ליתר $AB$. נתון $AD = 3\\text{ ס״מ}$ ו־$DB = 12\\text{ ס״מ}$. חשבו את אורך הגובה $CD$ (בס״מ).",
+        "prompt": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle C = 90^\\circ$) הורידו גובה $CD$ ליתר $AB$. נתון $AD = 3\\text{ ס״מ}$ ו $DB = 12\\text{ ס״מ}$. חשבו את אורך הגובה $CD$ (בס״מ).",
         "hints": [
           "מהדמיון $\\triangle ACD \\sim \\triangle CBD$ מתקיים $CD^2 = AD \\cdot DB$."
         ],
@@ -2737,9 +2737,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle B = 90^\\circ$) נתון $AB = 6\\text{ ס״מ}$ ו־$BC = 8\\text{ ס״מ}$. על היתר $AC$ בוחרים נקודה $D$ כך ש־$AD = 5\\text{ ס״מ}$, ומורידים מ־$D$ אנך $DE$ לצלע $AB$ ($E$ על $AB$). חשבו את אורך היתר $AC$ (בס״מ).",
+        "prompt": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle B = 90^\\circ$) נתון $AB = 6\\text{ ס״מ}$ ו $BC = 8\\text{ ס״מ}$. על היתר $AC$ בוחרים נקודה $D$ כך ש $AD = 5\\text{ ס״מ}$, ומורידים מ $D$ אנך $DE$ לצלע $AB$ ($E$ על $AB$). חשבו את אורך היתר $AC$ (בס״מ).",
         "hints": [
-          "השתמשו במשפט פיתגורס ב־$\\triangle ABC$."
+          "השתמשו במשפט פיתגורס ב $\\triangle ABC$."
         ],
         "solution": [
           "$AC = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = 10\\text{ ס״מ}$."
@@ -2757,7 +2757,7 @@
           "$\\triangle ADE \\sim \\triangle ACB$ לפי ז.ז ($\\sphericalangle A$ משותפת וזווית ישרה). הציבו $\\frac{DE}{BC} = \\frac{AD}{AC}$."
         ],
         "solution": [
-          "ב־$\\triangle ADE$ ו־$\\triangle ACB$ יש זווית משותפת $\\sphericalangle A$ וזווית $90^\\circ$, ולכן $\\triangle ADE \\sim \\triangle ACB$. מכאן $\\frac{DE}{8} = \\frac{5}{10} = \\frac{1}{2} \\implies DE = 4\\text{ ס״מ}$."
+          "ב $\\triangle ADE$ ו $\\triangle ACB$ יש זווית משותפת $\\sphericalangle A$ וזווית $90^\\circ$, ולכן $\\triangle ADE \\sim \\triangle ACB$. מכאן $\\frac{DE}{8} = \\frac{5}{10} = \\frac{1}{2} \\implies DE = 4\\text{ ס״מ}$."
         ],
         "answer": {
           "kind": "number",
@@ -2775,12 +2775,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $\\triangle ABC$ הנקודה $D$ על $AB$ והנקודה $E$ על $AC$, כך ש־$\\sphericalangle ADE = \\sphericalangle C$. הוכיחו כי $\\triangle ADE \\sim \\triangle ACB$.",
+        "prompt": "במשולש $\\triangle ABC$ הנקודה $D$ על $AB$ והנקודה $E$ על $AC$, כך ש $\\sphericalangle ADE = \\sphericalangle C$. הוכיחו כי $\\triangle ADE \\sim \\triangle ACB$.",
         "hints": [
           "חפשו את הזווית המשותפת בנוסף לזווית השווה הנתונה."
         ],
         "solution": [
-          "במשולשים $\\triangle ADE$ ו־$\\triangle ACB$: הזווית $\\sphericalangle A$ משותפת, ונתון $\\sphericalangle ADE = \\sphericalangle ACB$. לכן $\\triangle ADE \\sim \\triangle ACB$ לפי ז.ז."
+          "במשולשים $\\triangle ADE$ ו $\\triangle ACB$: הזווית $\\sphericalangle A$ משותפת, ונתון $\\sphericalangle ADE = \\sphericalangle ACB$. לכן $\\triangle ADE \\sim \\triangle ACB$ לפי ז.ז."
         ],
         "answer": {
           "kind": "open",
@@ -2789,7 +2789,7 @@
       },
       {
         "slot": 1,
-        "prompt": "נתון גם $AD = 6$, $AE = 4$ ו־$AC = 12$. חשבו את אורך הצלע $AB$.",
+        "prompt": "נתון גם $AD = 6$, $AE = 4$ ו $AC = 12$. חשבו את אורך הצלע $AB$.",
         "hints": [
           "מהדמיון $\\triangle ADE \\sim \\triangle ACB$ מתקיים $\\frac{AD}{AC} = \\frac{AE}{AB}$."
         ],
@@ -2809,7 +2809,7 @@
           "יחס הדמיון הוא $\\frac{6}{12} = \\frac{1}{2}$, ולכן יחס השטחים הוא $\\frac{1}{4}$."
         ],
         "solution": [
-          "יחס הדמיון הוא $\\frac{1}{2}$, לכן יחס השטחים הוא $\\frac{1}{4}$, ו־$S_{\\triangle ABC} = 4 \\cdot 10 = 40\\text{ סמ״ר}$."
+          "יחס הדמיון הוא $\\frac{1}{2}$, לכן יחס השטחים הוא $\\frac{1}{4}$, ו $S_{\\triangle ABC} = 4 \\cdot 10 = 40\\text{ סמ״ר}$."
         ],
         "answer": {
           "kind": "number",
@@ -2828,7 +2828,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בטרפז $ABCD$ ($AB \\parallel CD$) האלכסונים נחתכים ב־$O$. נתון $AB = 5$ ו־$CD = 10$. מהו היחס $\\frac{S_{\\triangle AOB}}{S_{\\triangle COD}}$?",
+        "prompt": "בטרפז $ABCD$ ($AB \\parallel CD$) האלכסונים נחתכים ב $O$. נתון $AB = 5$ ו $CD = 10$. מהו היחס $\\frac{S_{\\triangle AOB}}{S_{\\triangle COD}}$?",
         "hints": [
           "$\\triangle AOB \\sim \\triangle COD$ ביחס $\\frac{5}{10} = \\frac{1}{2}$. העלו בריבוע."
         ],
@@ -2852,7 +2852,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle C = 90^\\circ$) הגובה $CD$ מחלק את היתר לחלקים $AD = 4$ ו־$DB = 16$. מהו אורך הגובה $CD$?",
+        "prompt": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle C = 90^\\circ$) הגובה $CD$ מחלק את היתר לחלקים $AD = 4$ ו $DB = 16$. מהו אורך הגובה $CD$?",
         "hints": [
           "השתמשו בנוסחה $CD^2 = AD \\cdot DB$."
         ],
@@ -2876,9 +2876,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $\\triangle ABC$ מעבירים $DE \\parallel BC$ כך ש־$\\frac{AD}{AB} = \\frac{2}{3}$. אם שטח $\\triangle ABC$ הוא $27\\text{ סמ״ר}$, מהו שטח הטרפז $DBCE$ (בסמ״ר)?",
+        "prompt": "במשולש $\\triangle ABC$ מעבירים $DE \\parallel BC$ כך ש $\\frac{AD}{AB} = \\frac{2}{3}$. אם שטח $\\triangle ABC$ הוא $27\\text{ סמ״ר}$, מהו שטח הטרפז $DBCE$ (בסמ״ר)?",
         "hints": [
-          "חשבו קודם את שטח $\\triangle ADE$ לפי יחס שטחים $\\left(\\frac{2}{3}\\right)^2 = \\frac{4}{9}$, ואז החסירו מ־$27$."
+          "חשבו קודם את שטח $\\triangle ADE$ לפי יחס שטחים $\\left(\\frac{2}{3}\\right)^2 = \\frac{4}{9}$, ואז החסירו מ $27$."
         ],
         "solution": [
           "$S_{\\triangle ADE} = \\frac{4}{9} \\cdot 27 = 12\\text{ סמ״ר}$, ולכן $S_{DBCE} = 27 - 12 = 15\\text{ סמ״ר}$."
@@ -2899,7 +2899,7 @@
     "stem": "במשולש $\\triangle ABC$ מעבירים ישר $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$). נתון כי שטח $\\triangle ADE$ הוא $18\\text{ סמ״ר}$ ושטח הטרפז $DBCE$ הוא $32\\text{ סמ״ר}$.",
     "figure": {
       "kind": "plot",
-      "alt": "משולש ABC עם קטע DE מקביל ל־BC, שטח המשולש העליון 18 ושטח הטרפז 32",
+      "alt": "משולש ABC עם קטע DE מקביל ל BC, שטח המשולש העליון 18 ושטח הטרפז 32",
       "x": [
         -0.8,
         8.8
@@ -3027,9 +3027,9 @@
           "חשבו תחילה את השטח הכולל $S_{\\triangle ABC} = S_{\\triangle ADE} + S_{DBCE}$, ואז הוציאו שורש מיחס השטחים."
         ],
         "solution": [
-          "שלב 1 — שטח המשולש הגדול: $S_{\\triangle ABC} = 18 + 32 = 50\\text{ סמ״ר}$ (חיבור שטחים זרים).",
-          "שלב 2 — דמיון המשולשים: מ־$DE \\parallel BC$ מתקיים $\\triangle ADE \\sim \\triangle ABC$ (זוויות מתאימות שוות, ז.ז).",
-          "שלב 3 — מיחס שטחים ליחס דמיון: $k^2 = \\frac{S_{\\triangle ADE}}{S_{\\triangle ABC}} = \\frac{18}{50} = \\frac{9}{25} \\implies k = \\sqrt{\\frac{9}{25}} = \\frac{3}{5}$."
+          "שלב 1, שטח המשולש הגדול: $S_{\\triangle ABC} = 18 + 32 = 50\\text{ סמ״ר}$ (חיבור שטחים זרים).",
+          "שלב 2, דמיון המשולשים: מ $DE \\parallel BC$ מתקיים $\\triangle ADE \\sim \\triangle ABC$ (זוויות מתאימות שוות, ז.ז).",
+          "שלב 3, מיחס שטחים ליחס דמיון: $k^2 = \\frac{S_{\\triangle ADE}}{S_{\\triangle ABC}} = \\frac{18}{50} = \\frac{9}{25} \\implies k = \\sqrt{\\frac{9}{25}} = \\frac{3}{5}$."
         ],
         "answer": {
           "kind": "number",
@@ -3076,10 +3076,10 @@
     "id": "g9-similarity-46",
     "level": 4,
     "title": "דמיון תת משולשים ויחס שטחים בגובה ליתר",
-    "stem": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle C = 90^\\circ$) הורידו גובה $CD$ ליתר $AB$. נתון כי $AD = 4\\text{ ס״מ}$ ו־$DB = 9\\text{ ס״מ}$.",
+    "stem": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle C = 90^\\circ$) הורידו גובה $CD$ ליתר $AB$. נתון כי $AD = 4\\text{ ס״מ}$ ו $DB = 9\\text{ ס״מ}$.",
     "figure": {
       "kind": "plot",
-      "alt": "משולש ישר זווית ABC עם גובה CD ליתר AB, כאשר AD=4 ו־DB=9",
+      "alt": "משולש ישר זווית ABC עם גובה CD ליתר AB, כאשר AD=4 ו DB=9",
       "x": [
         -0.8,
         9.2
@@ -3195,8 +3195,8 @@
           "מהדמיון $\\triangle ACD \\sim \\triangle CBD$ מתקיים $CD^2 = AD \\cdot DB$."
         ],
         "solution": [
-          "שלב 1 — הוכחת דמיון: ב־$\\triangle ACD$ ו־$\\triangle CBD$ יש זווית ישרה ($\\sphericalangle ADC = \\sphericalangle BDC = 90^\\circ$) ו־$\\sphericalangle ACD = 90^\\circ - \\sphericalangle A = \\sphericalangle B$, לכן $\\triangle ACD \\sim \\triangle CBD$ לפי ז.ז.",
-          "שלב 2 — חישוב הגובה: $\\frac{AD}{CD} = \\frac{CD}{DB} \\implies CD^2 = AD \\cdot DB = 4 \\cdot 9 = 36 \\implies CD = 6\\text{ ס״מ}$."
+          "שלב 1, הוכחת דמיון: ב $\\triangle ACD$ ו $\\triangle CBD$ יש זווית ישרה ($\\sphericalangle ADC = \\sphericalangle BDC = 90^\\circ$) ו $\\sphericalangle ACD = 90^\\circ - \\sphericalangle A = \\sphericalangle B$, לכן $\\triangle ACD \\sim \\triangle CBD$ לפי ז.ז.",
+          "שלב 2, חישוב הגובה: $\\frac{AD}{CD} = \\frac{CD}{DB} \\implies CD^2 = AD \\cdot DB = 4 \\cdot 9 = 36 \\implies CD = 6\\text{ ס״מ}$."
         ],
         "answer": {
           "kind": "number",
@@ -3208,11 +3208,11 @@
         "slot": 1,
         "prompt": "מהו יחס השטחים $\\dfrac{S_{\\triangle ACD}}{S_{\\triangle CBD}}$?",
         "hints": [
-          "יחס הדמיון בין $\\triangle ACD$ ל־$\\triangle CBD$ הוא $\\frac{AD}{CD} = \\frac{4}{6} = \\frac{2}{3}$; העלו בריבוע (או חלקו את שני השטחים ישירות)."
+          "יחס הדמיון בין $\\triangle ACD$ ל $\\triangle CBD$ הוא $\\frac{AD}{CD} = \\frac{4}{6} = \\frac{2}{3}$; העלו בריבוע (או חלקו את שני השטחים ישירות)."
         ],
         "solution": [
           "דרך א׳ (דמיון): יחס הדמיון הוא $k = \\frac{AD}{CD} = \\frac{4}{6} = \\frac{2}{3}$, ולכן יחס השטחים הוא $k^2 = \\left(\\frac{2}{3}\\right)^2 = \\frac{4}{9}$.",
-          "דרך ב׳ (בדיקה ישירה): $S_{\\triangle ACD} = \\frac{4\\cdot 6}{2} = 12$ ו־$S_{\\triangle CBD} = \\frac{9\\cdot 6}{2} = 27$, ויחסם $\\frac{12}{27} = \\frac{4}{9}$."
+          "דרך ב׳ (בדיקה ישירה): $S_{\\triangle ACD} = \\frac{4\\cdot 6}{2} = 12$ ו $S_{\\triangle CBD} = \\frac{9\\cdot 6}{2} = 27$, ויחסם $\\frac{12}{27} = \\frac{4}{9}$."
         ],
         "answer": {
           "kind": "number",

@@ -19,7 +19,7 @@ export default function StripSplit() {
     <Sim name="StripSplit" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-1.4, 9.6]} y={[-7.4, 6.2]} aspect={1.05} axes={false} grid={false} label={`${k} רצועות מימין ו־${down} למטה. בפינה יש מקום ל־${room} ריבועים`}>
+        <Plot x={[-1.4, 9.6]} y={[-7.4, 6.2]} aspect={1.05} axes={false} grid={false} label={`${k} רצועות מימין ו ${down} למטה. בפינה יש מקום ל ${room} ריבועים`}>
           <Poly pts={rect(0, 0, X, X)} close stroke={C.a} fill={C.a} fillOpacity={0.22} width={2.5} />
           <Label at={p(X / 2, X / 2)} text="x^2" dx={0} dy={7} anchor="middle" fill={C.a} size={24} />
           {Array.from({ length: k }, (_, i) => <Poly key={`r${i}`} pts={rect(X + i, 0, 1, X)} close stroke={C.c} fill={C.c} fillOpacity={0.25} />)}
@@ -31,7 +31,7 @@ export default function StripSplit() {
           <Label at={p(0, -down / 2)} text={String(down)} dx={-8} dy={5} anchor="end" fill={C.c} size={18} />
         </Plot></>}>
       <Controls><Slider label="כמה רצועות מימין" value={k} min={0} max={4} onChange={(v) => { setK(v); add(v); }} /></Controls>
-      <Live items={[{ text: `בפינה יש מקום ל־$${room}$`, tone: C.b, strong: true }, { text: room === UNITS ? 'כל $12$ הריבועים נכנסו' : `נשארו בחוץ $${UNITS - room}$` }]} />
+      <Live items={[{ text: `בפינה יש מקום ל $${room}$`, tone: C.b, strong: true }, { text: room === UNITS ? 'כל $12$ הריבועים נכנסו' : `נשארו בחוץ $${UNITS - room}$` }]} />
       <Reply {...splitReply(guess, seen.includes(3) || seen.includes(4))} />
       <Found caption={wording.caption} head={wording.headers} rows={[1, 2, 3].map((r) => ({ key: String(r), seen: seen.includes(r) || seen.includes(STRIPS - r), now: k === r || down === r, cells: [`$${r}+${STRIPS - r}$`, `$${corner(r)}$`] }))} />
     </Sim>

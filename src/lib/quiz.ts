@@ -33,4 +33,4 @@ export function byUnit(exercises: Exercise[], right: boolean[]): UnitScore[] {
   return [...map.values()].sort((a, b) => a.unit.localeCompare(b.unit));
 }
 /** The passing rule in words, from the same numbers as the score. */
-export const ruleText = (mistakes: number) => (mistakes === 0 ? 'כדי לעבור צריך לענות נכון על הכול.' : mistakes === 1 ? 'אפשר לטעות בשאלה אחת ועדיין לעבור.' : `אפשר לטעות ב־${mistakes} שאלות ועדיין לעבור.`);
+export const ruleText = (mistakes: number) => (mistakes === 0 ? 'כדי לעבור צריך לענות נכון על הכול.' : mistakes === 1 ? 'אפשר לטעות בשאלה אחת ועדיין לעבור.' : `אפשר לטעות ב ${mistakes} שאלות ועדיין לעבור.`);

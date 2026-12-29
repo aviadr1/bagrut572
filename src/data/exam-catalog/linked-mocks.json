@@ -61,7 +61,7 @@
       },
       {
         "n": 5,
-        "asks": "שחזור פונקציה עם ln בריבוע מהנגזרת, משיק, פיתול ואי־שוויון מהגרף",
+        "asks": "שחזור פונקציה עם ln בריבוע מהנגזרת, משיק, פיתול ואי שוויון מהגרף",
         "units": [
           "exp-log/02-logarithmic/03-derivative",
           "exp-log/04-integrals/02-inner-derivative",
@@ -372,7 +372,7 @@
       },
       {
         "n": 5,
-        "asks": "ln של ביטוי ריבועי פחות פונקציה קווית, ו־ln של הפונקציה",
+        "asks": "ln של ביטוי ריבועי פחות פונקציה קווית, ו ln של הפונקציה",
         "units": [
           "exp-log/02-logarithmic/03-derivative",
           "exp-log/03-investigation/02-extrema",
@@ -431,7 +431,7 @@
       },
       {
         "n": 5,
-        "asks": "פונקציה אי־זוגית עם ln וההופכית לה",
+        "asks": "פונקציה אי זוגית עם ln וההופכית לה",
         "units": [
           "exp-log/03-investigation/04-symmetry-and-absolute",
           "exp-log/03-investigation/06-reciprocal"
@@ -470,7 +470,7 @@
       },
       {
         "n": 3,
-        "asks": "ארגומנט מתוך מנה בצמוד, דה־מואבר ודלתון",
+        "asks": "ארגומנט מתוך מנה בצמוד, דה מואבר ודלתון",
         "units": [
           "complex/03-polar-form/06-ratio-and-angle",
           "complex/04-de-moivre/02-high-powers",
@@ -608,7 +608,7 @@
       },
       {
         "n": 5,
-        "asks": "פונקציה עם ln, גרף הנגזרת ו־$e$ בחזקת הפונקציה",
+        "asks": "פונקציה עם ln, גרף הנגזרת ו $e$ בחזקת הפונקציה",
         "units": [
           "exp-log/03-investigation/02-extrema",
           "exp-log/05-derivative-graphs/01-read-derivative",
@@ -726,7 +726,7 @@
       },
       {
         "n": 5,
-        "asks": "פונקציה אי־זוגית לפי תכונות, ln שלה וקדומה זוגית",
+        "asks": "פונקציה אי זוגית לפי תכונות, ln שלה וקדומה זוגית",
         "units": [
           "exp-log/03-investigation/04-symmetry-and-absolute",
           "exp-log/03-investigation/08-combined",
@@ -777,7 +777,7 @@
       },
       {
         "n": 4,
-        "asks": "מעריכית מתוך הנגזרת שלה, 1 חלקי הנגזרת ו־$e$ בחזקת פונקציה",
+        "asks": "מעריכית מתוך הנגזרת שלה, 1 חלקי הנגזרת ו $e$ בחזקת פונקציה",
         "units": [
           "exp-log/04-integrals/02-inner-derivative",
           "exp-log/03-investigation/06-reciprocal",
@@ -848,7 +848,7 @@
       },
       {
         "n": 5,
-        "asks": "ln עם שבר ופונקציה קווית, ו־ln של הפונקציה",
+        "asks": "ln עם שבר ופונקציה קווית, ו ln של הפונקציה",
         "units": [
           "exp-log/03-investigation/02-extrema",
           "exp-log/03-investigation/01-asymptotes",
@@ -898,7 +898,7 @@
       },
       {
         "n": 4,
-        "asks": "מנה של ביטויים ב־$e^x$: גרף הנגזרת והערכת אינטגרל",
+        "asks": "מנה של ביטויים ב $e^x$: גרף הנגזרת והערכת אינטגרל",
         "units": [
           "exp-log/03-investigation/08-combined",
           "exp-log/05-derivative-graphs/01-read-derivative",
@@ -969,7 +969,7 @@
       },
       {
         "n": 5,
-        "asks": "מעריכית ו־ln בפונקציה אחת, גרף הנגזרת ופרמטר",
+        "asks": "מעריכית ו ln בפונקציה אחת, גרף הנגזרת ופרמטר",
         "units": [
           "exp-log/02-logarithmic/03-derivative",
           "exp-log/05-derivative-graphs/01-read-derivative",
@@ -1314,7 +1314,7 @@
       },
       {
         "n": 3,
-        "asks": "מספר ו־i חלקי המספר, ושתי משוואות עם פתרונות משותפים",
+        "asks": "מספר ו i חלקי המספר, ושתי משוואות עם פתרונות משותפים",
         "units": [
           "complex/03-polar-form/03-product-and-quotient",
           "complex/05-roots/01-nth-roots",

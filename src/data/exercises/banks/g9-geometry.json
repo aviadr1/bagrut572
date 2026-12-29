@@ -6,7 +6,7 @@
     "level": 1,
     "figure": {
       "kind": "plot",
-      "alt": "ישרים מקבילים AB ו־CD עם חותך EF הנחתך ב־P וב־Q, והזווית EPB היא 64 מעלות",
+      "alt": "ישרים מקבילים AB ו CD עם חותך EF הנחתך ב P וב Q, והזווית EPB היא 64 מעלות",
       "x": [
         -1,
         9
@@ -156,12 +156,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $AB \\parallel CD$. הישר $EF$ חותך את $AB$ ב־$P$ ואת $CD$ ב־$Q$ ($E$ מעל $AB$, $A$ ו־$C$ משמאל). נתון $\\sphericalangle EPB = 64^\\circ$. חשבו את $\\sphericalangle PQD$.",
+        "prompt": "נתון $AB \\parallel CD$. הישר $EF$ חותך את $AB$ ב $P$ ואת $CD$ ב $Q$ ($E$ מעל $AB$, $A$ ו $C$ משמאל). נתון $\\sphericalangle EPB = 64^\\circ$. חשבו את $\\sphericalangle PQD$.",
         "hints": [
-          "בדקו את מיקום $\\sphericalangle EPB$ ו־$\\sphericalangle PQD$ יחסית למקבילים ולחותך."
+          "בדקו את מיקום $\\sphericalangle EPB$ ו $\\sphericalangle PQD$ יחסית למקבילים ולחותך."
         ],
         "solution": [
-          "שתי הזוויות נמצאות מעל הישר המקביל ומימין לחותך — אלו זוויות מתאימות בין מקבילים.",
+          "שתי הזוויות נמצאות מעל הישר המקביל ומימין לחותך, אלו זוויות מתאימות בין מקבילים.",
           "לכן $\\sphericalangle PQD = \\sphericalangle EPB = 64^\\circ$."
         ],
         "answer": {
@@ -175,10 +175,10 @@
         "slot": 1,
         "prompt": "חשבו את $\\sphericalangle PQC$.",
         "hints": [
-          "$\\sphericalangle PQC$ ו־$\\sphericalangle PQD$ נמצאות זו ליד זו על הישר $CD$."
+          "$\\sphericalangle PQC$ ו $\\sphericalangle PQD$ נמצאות זו ליד זו על הישר $CD$."
         ],
         "solution": [
-          "זוויות צמודות על קו ישר מסתכמות ל־$180^\\circ$.",
+          "זוויות צמודות על קו ישר מסתכמות ל $180^\\circ$.",
           "$\\sphericalangle PQC = 180^\\circ - 64^\\circ = 116^\\circ$."
         ],
         "answer": {
@@ -193,11 +193,11 @@
   {
     "id": "g9-geometry-02",
     "unit": "g9-geometry/01-parallel-lines/01-angles-on-parallels",
-    "title": "ביטויים אלגבריים בזוויות חד־צדדיות",
+    "title": "ביטויים אלגבריים בזוויות חד צדדיות",
     "level": 2,
     "figure": {
       "kind": "plot",
-      "alt": "ישרים מקבילים AB ו־CD עם חותך PQ ושתי זוויות חד־צדדיות 3x+15° ו־2x+15°",
+      "alt": "ישרים מקבילים AB ו CD עם חותך PQ ושתי זוויות חד צדדיות 3x+15° ו 2x+15°",
       "x": [
         -1,
         9
@@ -336,9 +336,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $AB \\parallel CD$ וחותך $PQ$. שתי זוויות חד־צדדיות בין המקבילים הן $\\sphericalangle BPQ = 3x + 15^\\circ$ ו־$\\sphericalangle PQD = 2x + 15^\\circ$. מצאו את $x$.",
+        "prompt": "נתון $AB \\parallel CD$ וחותך $PQ$. שתי זוויות חד צדדיות בין המקבילים הן $\\sphericalangle BPQ = 3x + 15^\\circ$ ו $\\sphericalangle PQD = 2x + 15^\\circ$. מצאו את $x$.",
         "hints": [
-          "סכום זוויות חד־צדדיות בין מקבילים הוא $180^\\circ$."
+          "סכום זוויות חד צדדיות בין מקבילים הוא $180^\\circ$."
         ],
         "solution": [
           "$(3x + 15) + (2x + 15) = 180 \\Rightarrow 5x + 30 = 180$.",
@@ -377,7 +377,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $AB \\parallel CD$ וחותך $PQ$. הזוויות המתחלפות הן $\\sphericalangle APQ = 4x - 10^\\circ$ ו־$\\sphericalangle PQD = 2x + 34^\\circ$. מצאו את $x$.",
+        "prompt": "נתון $AB \\parallel CD$ וחותך $PQ$. הזוויות המתחלפות הן $\\sphericalangle APQ = 4x - 10^\\circ$ ו $\\sphericalangle PQD = 2x + 34^\\circ$. מצאו את $x$.",
         "hints": [
           "זוויות מתחלפות בין ישרים מקבילים הן שוות."
         ],
@@ -416,7 +416,7 @@
     "level": 3,
     "figure": {
       "kind": "plot",
-      "alt": "ישרים מקבילים AB ו־CD, חותך PQ וחוצה הזווית PM הפוגש את CD ב־M",
+      "alt": "ישרים מקבילים AB ו CD, חותך PQ וחוצה הזווית PM הפוגש את CD ב M",
       "x": [
         -1,
         9
@@ -564,7 +564,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $AB \\parallel CD$. הישר $PQ$ חותך את $AB$ ב־$P$ ואת $CD$ ב־$Q$, ונתון $\\sphericalangle BPQ = 112^\\circ$. הקרן $PM$ חוצה את $\\sphericalangle BPQ$ וחותכת את $CD$ ב־$M$. חשבו את $\\sphericalangle PMQ$.",
+        "prompt": "נתון $AB \\parallel CD$. הישר $PQ$ חותך את $AB$ ב $P$ ואת $CD$ ב $Q$, ונתון $\\sphericalangle BPQ = 112^\\circ$. הקרן $PM$ חוצה את $\\sphericalangle BPQ$ וחותכת את $CD$ ב $M$. חשבו את $\\sphericalangle PMQ$.",
         "hints": [
           "חשבו קודם את חצי הזווית $\\sphericalangle BPM$, ואז חפשו זווית מתחלפת אליה."
         ],
@@ -595,14 +595,14 @@
           "שתיהן בין המקבילים ובאותו צד של החותך."
         ],
         "solution": [
-          "זוויות בין המקבילים ומאותו צד של החותך נקראות זוויות חד־צדדיות, וסכומן $180^\\circ$."
+          "זוויות בין המקבילים ומאותו צד של החותך נקראות זוויות חד צדדיות, וסכומן $180^\\circ$."
         ],
         "answer": {
           "kind": "choice",
           "options": [
             "מתאימות",
             "מתחלפות",
-            "חד־צדדיות",
+            "חד צדדיות",
             "קודקודיות"
           ],
           "correct": 2
@@ -614,14 +614,14 @@
     "id": "g9-geometry-06",
     "unit": "g9-geometry/01-parallel-lines/01-angles-on-parallels",
     "use": "quiz",
-    "title": "חישוב זווית חד־צדדית",
+    "title": "חישוב זווית חד צדדית",
     "level": 1,
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $a \\parallel b$. שתי זוויות חד־צדדיות ביניהן הן $\\alpha$ ו־$\\beta$. אם $\\alpha = 123^\\circ$, מה גודלה של $\\beta$?",
+        "prompt": "נתון $a \\parallel b$. שתי זוויות חד צדדיות ביניהן הן $\\alpha$ ו $\\beta$. אם $\\alpha = 123^\\circ$, מה גודלה של $\\beta$?",
         "hints": [
-          "סכום חד־צדדיות בין מקבילים הוא $180^\\circ$."
+          "סכום חד צדדיות בין מקבילים הוא $180^\\circ$."
         ],
         "solution": [
           "$\\beta = 180^\\circ - 123^\\circ = 57^\\circ$."
@@ -644,7 +644,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "שתי זוויות מתאימות בין ישרים מקבילים הן $5x - 14^\\circ$ ו־$3x + 18^\\circ$. מהו ערכו של $x$?",
+        "prompt": "שתי זוויות מתאימות בין ישרים מקבילים הן $5x - 14^\\circ$ ו $3x + 18^\\circ$. מהו ערכו של $x$?",
         "hints": [
           "זוויות מתאימות בין מקבילים שוות זו לזו."
         ],
@@ -668,9 +668,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הישר $EF$ חותך את $AB$ ב־$P$ ואת $CD$ ב־$Q$ ($E$ מעל $AB$, $A$ ו־$C$ משמאל). נתון $\\sphericalangle EPA = 118^\\circ$ ו־$\\sphericalangle PQD = 62^\\circ$. הוכיחו כי $AB \\parallel CD$.",
+        "prompt": "הישר $EF$ חותך את $AB$ ב $P$ ואת $CD$ ב $Q$ ($E$ מעל $AB$, $A$ ו $C$ משמאל). נתון $\\sphericalangle EPA = 118^\\circ$ ו $\\sphericalangle PQD = 62^\\circ$. הוכיחו כי $AB \\parallel CD$.",
         "hints": [
-          "חשבו את $\\sphericalangle EPB$ הצמודה ל־$\\sphericalangle EPA$."
+          "חשבו את $\\sphericalangle EPB$ הצמודה ל $\\sphericalangle EPA$."
         ],
         "solution": [
           "טענה: $\\sphericalangle EPB = 180^\\circ - 118^\\circ = 62^\\circ$. נימוק: זוויות צמודות על $AB$.",
@@ -692,9 +692,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "ישר חותך שני ישרים $a$ ו־$b$. זוג זוויות חד־צדדיות הן $4x + 8^\\circ$ ו־$2x + 22^\\circ$. עבור איזה ערך של $x$ יתקיים $a \\parallel b$?",
+        "prompt": "ישר חותך שני ישרים $a$ ו $b$. זוג זוויות חד צדדיות הן $4x + 8^\\circ$ ו $2x + 22^\\circ$. עבור איזה ערך של $x$ יתקיים $a \\parallel b$?",
         "hints": [
-          "כדי ש־$a \\parallel b$, סכום החד־צדדיות חייב להיות $180^\\circ$."
+          "כדי ש $a \\parallel b$, סכום החד צדדיות חייב להיות $180^\\circ$."
         ],
         "solution": [
           "$(4x + 8) + (2x + 22) = 180 \\Rightarrow 6x + 30 = 180 \\Rightarrow 6x = 150 \\Rightarrow x = 25$."
@@ -716,13 +716,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $AB \\parallel CD$ וחותך $PQ$. $PM$ חוצה את $\\sphericalangle BPQ$ ו־$QN$ חוצה את $\\sphericalangle PQC$. הוכיחו כי $PM \\parallel QN$.",
+        "prompt": "נתון $AB \\parallel CD$ וחותך $PQ$. $PM$ חוצה את $\\sphericalangle BPQ$ ו $QN$ חוצה את $\\sphericalangle PQC$. הוכיחו כי $PM \\parallel QN$.",
         "hints": [
           "השתמשו קודם במתחלפות בין $AB \\parallel CD$, ואז בחצאים של זוויות שוות."
         ],
         "solution": [
           "טענה: $\\sphericalangle BPQ = \\sphericalangle PQC$. נימוק: זוויות מתחלפות בין מקבילים ($AB \\parallel CD$).",
-          "טענה: $\\sphericalangle MPQ = \\frac{1}{2}\\sphericalangle BPQ = \\frac{1}{2}\\sphericalangle PQC = \\sphericalangle PQN$. נימוק: חצאים של זוויות שוות — שווים.",
+          "טענה: $\\sphericalangle MPQ = \\frac{1}{2}\\sphericalangle BPQ = \\frac{1}{2}\\sphericalangle PQC = \\sphericalangle PQN$. נימוק: חצאים של זוויות שוות, שווים.",
           "טענה: $PM \\parallel QN$. נימוק: זוויות מתחלפות שוות (ביחס לחותך $PQ$), ולכן הישרים מקבילים."
         ],
         "answer": {
@@ -740,13 +740,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במרובע $ABCD$ נתון $\\sphericalangle A = 74^\\circ$, $\\sphericalangle B = 106^\\circ$, $\\sphericalangle C = 80^\\circ$ ו־$\\sphericalangle D = 100^\\circ$. איזה זוג צלעות מקביל?",
+        "prompt": "במרובע $ABCD$ נתון $\\sphericalangle A = 74^\\circ$, $\\sphericalangle B = 106^\\circ$, $\\sphericalangle C = 80^\\circ$ ו $\\sphericalangle D = 100^\\circ$. איזה זוג צלעות מקביל?",
         "hints": [
-          "בדקו איזה זוג זוויות סמוכות מסתכם ל־$180^\\circ$."
+          "בדקו איזה זוג זוויות סמוכות מסתכם ל $180^\\circ$."
         ],
         "solution": [
-          "$\\sphericalangle A + \\sphericalangle B = 74^\\circ + 106^\\circ = 180^\\circ$ (חד־צדדיות ביחס לחותך $AB$), ולכן $AD \\parallel BC$.",
-          "לעומת זאת $\\sphericalangle A + \\sphericalangle D = 174^\\circ \\neq 180^\\circ$, ולכן $AB$ ו־$DC$ אינן מקבילות."
+          "$\\sphericalangle A + \\sphericalangle B = 74^\\circ + 106^\\circ = 180^\\circ$ (חד צדדיות ביחס לחותך $AB$), ולכן $AD \\parallel BC$.",
+          "לעומת זאת $\\sphericalangle A + \\sphericalangle D = 174^\\circ \\neq 180^\\circ$, ולכן $AB$ ו $DC$ אינן מקבילות."
         ],
         "answer": {
           "kind": "choice",
@@ -799,19 +799,19 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $a \\perp c$ וגם $b \\perp c$ (באותו מישור). מה היחס בין $a$ ל־$b$?",
+        "prompt": "נתון $a \\perp c$ וגם $b \\perp c$ (באותו מישור). מה היחס בין $a$ ל $b$?",
         "hints": [
-          "בדקו את הזוויות המתאימות (או החד־צדדיות) שיוצרים $a$ ו־$b$ עם $c$."
+          "בדקו את הזוויות המתאימות (או החד צדדיות) שיוצרים $a$ ו $b$ עם $c$."
         ],
         "solution": [
-          "הזוויות המתאימות שוות ל־$90^\\circ$ (וגם סכום החד־צדדיות $90^\\circ + 90^\\circ = 180^\\circ$), ולכן $a \\parallel b$."
+          "הזוויות המתאימות שוות ל $90^\\circ$ (וגם סכום החד צדדיות $90^\\circ + 90^\\circ = 180^\\circ$), ולכן $a \\parallel b$."
         ],
         "answer": {
           "kind": "choice",
           "options": [
             "$a \\perp b$",
             "$a \\parallel b$",
-            "$a$ ו־$b$ נחתכים ב־$45^\\circ$",
+            "$a$ ו $b$ נחתכים ב $45^\\circ$",
             "אין מספיק נתונים"
           ],
           "correct": 1
@@ -828,7 +828,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "ישר חותך שני ישרים $a$ ו־$b$. זוג זוויות מתחלפות הן $3x + 7^\\circ$ ו־$5x - 21^\\circ$. עבור איזה $x$ מתקיים $a \\parallel b$?",
+        "prompt": "ישר חותך שני ישרים $a$ ו $b$. זוג זוויות מתחלפות הן $3x + 7^\\circ$ ו $5x - 21^\\circ$. עבור איזה $x$ מתקיים $a \\parallel b$?",
         "hints": [
           "השוו בין שתי הזוויות המתחלפות."
         ],
@@ -851,7 +851,7 @@
     "level": 2,
     "figure": {
       "kind": "plot",
-      "alt": "ישרים מקבילים AB ו־CD וקו שבור AEC ביניהם עם זוויות 42° ו־51°",
+      "alt": "ישרים מקבילים AB ו CD וקו שבור AEC ביניהם עם זוויות 42° ו 51°",
       "x": [
         -1,
         9
@@ -1000,12 +1000,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $AB \\parallel CD$. הנקודה $E$ בין המקבילים יוצרת קו שבור $AEC$ כך ש־$\\sphericalangle BAE = 42^\\circ$ ו־$\\sphericalangle DCE = 51^\\circ$ (פונות לאותו צד). חשבו את $\\sphericalangle AEC$.",
+        "prompt": "נתון $AB \\parallel CD$. הנקודה $E$ בין המקבילים יוצרת קו שבור $AEC$ כך ש $\\sphericalangle BAE = 42^\\circ$ ו $\\sphericalangle DCE = 51^\\circ$ (פונות לאותו צד). חשבו את $\\sphericalangle AEC$.",
         "hints": [
           "העבירו דרך $E$ קו עזר $EF \\parallel AB$ (ולכן גם $EF \\parallel CD$)."
         ],
         "solution": [
-          "קו העזר $EF$ מפצל את $\\sphericalangle AEC$ לשתי זוויות מתחלפות: $\\sphericalangle AEF = 42^\\circ$ ו־$\\sphericalangle CEF = 51^\\circ$.",
+          "קו העזר $EF$ מפצל את $\\sphericalangle AEC$ לשתי זוויות מתחלפות: $\\sphericalangle AEF = 42^\\circ$ ו $\\sphericalangle CEF = 51^\\circ$.",
           "לכן $\\sphericalangle AEC = 42^\\circ + 51^\\circ = 93^\\circ$."
         ],
         "answer": {
@@ -1143,12 +1143,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "ב־$\\triangle ABC$ מעבירים $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$). נתון $\\sphericalangle A = 54^\\circ$ ו־$\\sphericalangle AED = 63^\\circ$. חשבו את $\\sphericalangle B$.",
+        "prompt": "ב $\\triangle ABC$ מעבירים $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$). נתון $\\sphericalangle A = 54^\\circ$ ו $\\sphericalangle AED = 63^\\circ$. חשבו את $\\sphericalangle B$.",
         "hints": [
-          "חשבו קודם את $\\sphericalangle ADE$ ב־$\\triangle ADE$, ואז השתמשו בזוויות מתאימות."
+          "חשבו קודם את $\\sphericalangle ADE$ ב $\\triangle ADE$, ואז השתמשו בזוויות מתאימות."
         ],
         "solution": [
-          "ב־$\\triangle ADE$: $\\sphericalangle ADE = 180^\\circ - 54^\\circ - 63^\\circ = 63^\\circ$.",
+          "ב $\\triangle ADE$: $\\sphericalangle ADE = 180^\\circ - 54^\\circ - 63^\\circ = 63^\\circ$.",
           "$\\sphericalangle B = \\sphericalangle ADE = 63^\\circ$ (זוויות מתאימות בין מקבילים $DE \\parallel BC$)."
         ],
         "answer": {
@@ -1160,12 +1160,12 @@
       },
       {
         "slot": 1,
-        "prompt": "מהי הזווית החיצונית ל־$\\triangle ABC$ ליד קודקוד $C$?",
+        "prompt": "מהי הזווית החיצונית ל $\\triangle ABC$ ליד קודקוד $C$?",
         "hints": [
           "$\\sphericalangle C = \\sphericalangle AED = 63^\\circ$, או השתמשו בסכום $\\sphericalangle A + \\sphericalangle B$."
         ],
         "solution": [
-          "הזווית החיצונית ב־$C$ היא $\\sphericalangle A + \\sphericalangle B = 54^\\circ + 63^\\circ = 117^\\circ$."
+          "הזווית החיצונית ב $C$ היא $\\sphericalangle A + \\sphericalangle B = 54^\\circ + 63^\\circ = 117^\\circ$."
         ],
         "answer": {
           "kind": "number",
@@ -1184,9 +1184,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הקטעים $AC$ ו־$BD$ נחתכים בנקודה $O$. נתון $AB \\parallel CD$ ו־$AO = CO$. הוכיחו כי $AB = CD$.",
+        "prompt": "הקטעים $AC$ ו $BD$ נחתכים בנקודה $O$. נתון $AB \\parallel CD$ ו $AO = CO$. הוכיחו כי $AB = CD$.",
         "hints": [
-          "מצאו שתי זוויות שוות במשולשים $\\triangle ABO$ ו־$\\triangle CDO$ בעזרת מקבילים וקודקודיות."
+          "מצאו שתי זוויות שוות במשולשים $\\triangle ABO$ ו $\\triangle CDO$ בעזרת מקבילים וקודקודיות."
         ],
         "solution": [
           "טענה: $\\sphericalangle BAO = \\sphericalangle DCO$. נימוק: זוויות מתחלפות בין מקבילים ($AB \\parallel CD$).",
@@ -1209,9 +1209,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "ב־$\\triangle ABC$ ממשיכים את $BC$ מעבר ל־$C$ לנקודה $D$, ומעבירים דרך $C$ קרן $CE \\parallel AB$ בתוך הזווית החיצונית $\\sphericalangle ACD$. נתון $\\sphericalangle ACE = 48^\\circ$ ו־$\\sphericalangle ECD = 65^\\circ$. חשבו את $\\sphericalangle ACB$.",
+        "prompt": "ב $\\triangle ABC$ ממשיכים את $BC$ מעבר ל $C$ לנקודה $D$, ומעבירים דרך $C$ קרן $CE \\parallel AB$ בתוך הזווית החיצונית $\\sphericalangle ACD$. נתון $\\sphericalangle ACE = 48^\\circ$ ו $\\sphericalangle ECD = 65^\\circ$. חשבו את $\\sphericalangle ACB$.",
         "hints": [
-          "הזווית החיצונית $\\sphericalangle ACD$ היא סכום שני חלקיה, והיא צמודה ל־$\\sphericalangle ACB$."
+          "הזווית החיצונית $\\sphericalangle ACD$ היא סכום שני חלקיה, והיא צמודה ל $\\sphericalangle ACB$."
         ],
         "solution": [
           "$\\sphericalangle ACD = 48^\\circ + 65^\\circ = 113^\\circ$.",
@@ -1228,7 +1228,7 @@
         "slot": 1,
         "prompt": "חשבו את $\\sphericalangle A$.",
         "hints": [
-          "חפשו זווית מתחלפת ל־$\\sphericalangle ACE$ בין המקבילים $AB \\parallel CE$."
+          "חפשו זווית מתחלפת ל $\\sphericalangle ACE$ בין המקבילים $AB \\parallel CE$."
         ],
         "solution": [
           "$\\sphericalangle A = \\sphericalangle ACE = 48^\\circ$ (זוויות מתחלפות בין מקבילים $AB \\parallel CE$, חותך $AC$)."
@@ -1251,7 +1251,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $AB \\parallel CD$ וקו שבור $AEC$ ביניהם עם $\\sphericalangle BAE = 29^\\circ$ ו־$\\sphericalangle DCE = 46^\\circ$ (פונות לאותו צד). מה גודלה של $\\sphericalangle AEC$?",
+        "prompt": "נתון $AB \\parallel CD$ וקו שבור $AEC$ ביניהם עם $\\sphericalangle BAE = 29^\\circ$ ו $\\sphericalangle DCE = 46^\\circ$ (פונות לאותו צד). מה גודלה של $\\sphericalangle AEC$?",
         "hints": [
           "קו עזר מקביל דרך $E$ מחלק את הזווית לשתי מתחלפות."
         ],
@@ -1276,9 +1276,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "ב־$\\triangle ABC$ מעבירים $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$). נתון $\\sphericalangle B = 58^\\circ$ ו־$\\sphericalangle C = 71^\\circ$. מה גודלה של $\\sphericalangle ADE$?",
+        "prompt": "ב $\\triangle ABC$ מעבירים $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$). נתון $\\sphericalangle B = 58^\\circ$ ו $\\sphericalangle C = 71^\\circ$. מה גודלה של $\\sphericalangle ADE$?",
         "hints": [
-          "$\\sphericalangle ADE$ ו־$\\sphericalangle B$ הן זוויות מתאימות."
+          "$\\sphericalangle ADE$ ו $\\sphericalangle B$ הן זוויות מתאימות."
         ],
         "solution": [
           "$\\sphericalangle ADE = \\sphericalangle B = 58^\\circ$ (מתאימות בין מקבילים)."
@@ -1313,7 +1313,7 @@
           "options": [
             "$a \\perp c$",
             "$a \\parallel c$",
-            "$a$ ו־$c$ נחתכים",
+            "$a$ ו $c$ נחתכים",
             "אי אפשר לדעת"
           ],
           "correct": 1
@@ -1326,10 +1326,10 @@
     "unit": "g9-geometry/01-parallel-lines/03-parallel-combined",
     "title": "חוצי זוויות חד צדדיות בין מקבילים",
     "level": 4,
-    "stem": "נתון $AB \\parallel CD$. הישר $EF$ חותך את $AB$ ב־$P$ ואת $CD$ ב־$Q$ ($E$ מעל $AB$, $B$ ו־$D$ מימין). הקרן $PM$ חוצה את $\\sphericalangle BPQ$ והקרן $QM$ חוצה את $\\sphericalangle PQD$, והן נפגשות בנקודה $M$.",
+    "stem": "נתון $AB \\parallel CD$. הישר $EF$ חותך את $AB$ ב $P$ ואת $CD$ ב $Q$ ($E$ מעל $AB$, $B$ ו $D$ מימין). הקרן $PM$ חוצה את $\\sphericalangle BPQ$ והקרן $QM$ חוצה את $\\sphericalangle PQD$, והן נפגשות בנקודה $M$.",
     "figure": {
       "kind": "plot",
-      "alt": "ישרים מקבילים AB ו־CD עם חותך EF ושני חוצי זוויות PM ו־QM הנפגשים בנקודה M",
+      "alt": "ישרים מקבילים AB ו CD עם חותך EF ושני חוצי זוויות PM ו QM הנפגשים בנקודה M",
       "x": [
         -1,
         9
@@ -1501,13 +1501,13 @@
         "slot": 0,
         "prompt": "הוכיחו כי $\\sphericalangle PMQ = 90^\\circ$ (כלומר $PM \\perp QM$).",
         "hints": [
-          "התחילו מסכום הזוויות החד־צדדיות $\\sphericalangle BPQ + \\sphericalangle PQD = 180^\\circ$ וחלקו ב־$2$."
+          "התחילו מסכום הזוויות החד צדדיות $\\sphericalangle BPQ + \\sphericalangle PQD = 180^\\circ$ וחלקו ב $2$."
         ],
         "solution": [
-          "טענה: $\\sphericalangle BPQ + \\sphericalangle PQD = 180^\\circ$. נימוק: זוויות חד־צדדיות בין מקבילים ($AB \\parallel CD$) מסתכמות ל־$180^\\circ$.",
-          "טענה: $\\sphericalangle MPQ = \\frac{1}{2}\\sphericalangle BPQ$ ו־$\\sphericalangle MQP = \\frac{1}{2}\\sphericalangle PQD$. נימוק: נתון כי $PM$ ו־$QM$ חוצי זוויות.",
+          "טענה: $\\sphericalangle BPQ + \\sphericalangle PQD = 180^\\circ$. נימוק: זוויות חד צדדיות בין מקבילים ($AB \\parallel CD$) מסתכמות ל $180^\\circ$.",
+          "טענה: $\\sphericalangle MPQ = \\frac{1}{2}\\sphericalangle BPQ$ ו $\\sphericalangle MQP = \\frac{1}{2}\\sphericalangle PQD$. נימוק: נתון כי $PM$ ו $QM$ חוצי זוויות.",
           "טענה: $\\sphericalangle MPQ + \\sphericalangle MQP = \\frac{1}{2}(\\sphericalangle BPQ + \\sphericalangle PQD) = \\frac{180^\\circ}{2} = 90^\\circ$. נימוק: חיבור שוויונות והצבה.",
-          "טענה: $\\sphericalangle PMQ = 180^\\circ - 90^\\circ = 90^\\circ$. נימוק: סכום זוויות ב־$\\triangle PMQ$ הוא $180^\\circ$."
+          "טענה: $\\sphericalangle PMQ = 180^\\circ - 90^\\circ = 90^\\circ$. נימוק: סכום זוויות ב $\\triangle PMQ$ הוא $180^\\circ$."
         ],
         "answer": {
           "kind": "open",
@@ -1518,7 +1518,7 @@
         "slot": 1,
         "prompt": "נתון כי $\\sphericalangle EPB = 56^\\circ$. חשבו את $\\sphericalangle MQP$.",
         "hints": [
-          "מצאו את $\\sphericalangle PQD$ כזווית מתאימה ל־$\\sphericalangle EPB$, וחלקו ב־$2$."
+          "מצאו את $\\sphericalangle PQD$ כזווית מתאימה ל $\\sphericalangle EPB$, וחלקו ב $2$."
         ],
         "solution": [
           "טענה: $\\sphericalangle PQD = \\sphericalangle EPB = 56^\\circ$. נימוק: זוויות מתאימות בין מקבילים ($AB \\parallel CD$).",
@@ -1535,7 +1535,7 @@
         "slot": 2,
         "prompt": "חשבו את $\\sphericalangle MPQ$.",
         "hints": [
-          "השתמשו ב־$\\sphericalangle MPQ + \\sphericalangle MQP = 90^\\circ$ (או בצמודה ל־$56^\\circ$)."
+          "השתמשו ב $\\sphericalangle MPQ + \\sphericalangle MQP = 90^\\circ$ (או בצמודה ל $56^\\circ$)."
         ],
         "solution": [
           "טענה: $\\sphericalangle MPQ = 90^\\circ - 28^\\circ = 62^\\circ$. נימוק: סכום הזוויות החדות במשולש ישר הזווית $\\triangle PMQ$ הוא $90^\\circ$."
@@ -1554,10 +1554,10 @@
     "unit": "g9-geometry/01-parallel-lines/03-parallel-combined",
     "title": "קו שבור אלגברי בין ישרים מקבילים",
     "level": 4,
-    "stem": "נתון $AB \\parallel CD$. הנקודה $E$ נמצאת בין המקבילים ויוצרת קו שבור $AEC$ כך ש־$\\sphericalangle BAE = 3x + 10^\\circ$, $\\sphericalangle DCE = 2x + 20^\\circ$ (שתיהן פונות לאותו צד) ו־$\\sphericalangle AEC = 105^\\circ$.",
+    "stem": "נתון $AB \\parallel CD$. הנקודה $E$ נמצאת בין המקבילים ויוצרת קו שבור $AEC$ כך ש $\\sphericalangle BAE = 3x + 10^\\circ$, $\\sphericalangle DCE = 2x + 20^\\circ$ (שתיהן פונות לאותו צד) ו $\\sphericalangle AEC = 105^\\circ$.",
     "figure": {
       "kind": "plot",
-      "alt": "ישרים מקבילים AB ו־CD עם קו שבור AEC, זוויות 3x+10° ו־2x+20°, וזווית אמצעית 105°",
+      "alt": "ישרים מקבילים AB ו CD עם קו שבור AEC, זוויות 3x+10° ו 2x+20°, וזווית אמצעית 105°",
       "x": [
         -1,
         9
@@ -1722,9 +1722,9 @@
           "העבירו דרך $E$ ישר $EF \\parallel AB$ (ולכן גם $EF \\parallel CD$ לפי חוק המעבר)."
         ],
         "solution": [
-          "בניית עזר: מעבירים דרך $E$ ישר $EF \\parallel AB$ (לצד של $A$ ו־$C$).",
+          "בניית עזר: מעבירים דרך $E$ ישר $EF \\parallel AB$ (לצד של $A$ ו $C$).",
           "טענה: $EF \\parallel CD$. נימוק: שני ישרים המקבילים לישר שלישי ($AB$) מקבילים זה לזה.",
-          "טענה: $\\sphericalangle AEF = \\sphericalangle BAE$ ו־$\\sphericalangle CEF = \\sphericalangle DCE$. נימוק: זוויות מתחלפות בין ישרים מקבילים.",
+          "טענה: $\\sphericalangle AEF = \\sphericalangle BAE$ ו $\\sphericalangle CEF = \\sphericalangle DCE$. נימוק: זוויות מתחלפות בין ישרים מקבילים.",
           "טענה: $\\sphericalangle AEC = \\sphericalangle AEF + \\sphericalangle CEF = \\sphericalangle BAE + \\sphericalangle DCE$. נימוק: חיבור זוויות סמוכות."
         ],
         "answer": {
@@ -1756,7 +1756,7 @@
           "הציבו $x = 15$ בביטוי $3x + 10^\\circ$."
         ],
         "solution": [
-          "$\\sphericalangle BAE = 3 \\cdot 15^\\circ + 10^\\circ = 55^\\circ$ (בדיקה: $\\sphericalangle DCE = 2\\cdot 15^\\circ + 20^\\circ = 50^\\circ$, ו־$55^\\circ + 50^\\circ = 105^\\circ$)."
+          "$\\sphericalangle BAE = 3 \\cdot 15^\\circ + 10^\\circ = 55^\\circ$ (בדיקה: $\\sphericalangle DCE = 2\\cdot 15^\\circ + 20^\\circ = 50^\\circ$, ו $55^\\circ + 50^\\circ = 105^\\circ$)."
         ],
         "answer": {
           "kind": "number",
@@ -1869,7 +1869,7 @@
         "slot": 1,
         "prompt": "מהי הזווית החיצונית למשולש ליד קודקוד $C$?",
         "hints": [
-          "צמודה ל־$\\sphericalangle C$ (או סכום $\\sphericalangle A + \\sphericalangle B$)."
+          "צמודה ל $\\sphericalangle C$ (או סכום $\\sphericalangle A + \\sphericalangle B$)."
         ],
         "solution": [
           "$180^\\circ - 66^\\circ = 114^\\circ$."
@@ -2001,7 +2001,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש שווה שוקיים $\\triangle ABC$ ($AB = AC$), הקטע $AD$ הוא חוצה זווית הראש $\\sphericalangle A$ ($D$ על $BC$). נתון $BC = 18$ ס״מ ו־$\\sphericalangle BAD = 27^\\circ$. מצאו את אורך $BD$.",
+        "prompt": "במשולש שווה שוקיים $\\triangle ABC$ ($AB = AC$), הקטע $AD$ הוא חוצה זווית הראש $\\sphericalangle A$ ($D$ על $BC$). נתון $BC = 18$ ס״מ ו $\\sphericalangle BAD = 27^\\circ$. מצאו את אורך $BD$.",
         "hints": [
           "חוצה זווית הראש מתלכד עם התיכון לבסיס."
         ],
@@ -2043,7 +2043,7 @@
         "slot": 0,
         "prompt": "במשולש שווה שוקיים זווית הראש גדולה פי $3$ מזווית הבסיס. חשבו את גודל זווית הבסיס.",
         "hints": [
-          "סמנו זווית בסיס ב־$x$; אז זווית הראש היא $3x$."
+          "סמנו זווית בסיס ב $x$; אז זווית הראש היא $3x$."
         ],
         "solution": [
           "$x + x + 3x = 180 \\Rightarrow 5x = 180 \\Rightarrow x = 36^\\circ$."
@@ -2059,7 +2059,7 @@
         "slot": 1,
         "prompt": "מה גודל זווית הראש?",
         "hints": [
-          "כפלו את זווית הבסיס ב־$3$."
+          "כפלו את זווית הבסיס ב $3$."
         ],
         "solution": [
           "$3 \\cdot 36^\\circ = 108^\\circ$. בדיקה: $108 + 36 + 36 = 180^\\circ$."
@@ -2204,7 +2204,7 @@
         "slot": 0,
         "prompt": "במשולש שווה שוקיים $\\triangle ABC$ ($AB = AC = 13$ ס״מ) אורך הבסיס $BC = 10$ ס״מ. מורידים גובה $AD$ לבסיס $BC$. חשבו את אורך הגובה $AD$.",
         "hints": [
-          "$AD$ הוא גם תיכון לבסיס, ולכן $BD = 5$ ס״מ. הפעילו פיתגורס ב־$\\triangle ABD$."
+          "$AD$ הוא גם תיכון לבסיס, ולכן $BD = 5$ ס״מ. הפעילו פיתגורס ב $\\triangle ABD$."
         ],
         "solution": [
           "$BD = \\frac{10}{2} = 5$ ס״מ.",
@@ -2246,7 +2246,7 @@
         "slot": 0,
         "prompt": "במשולש שווה שוקיים זווית הבסיס היא $72^\\circ$. מה גודל זווית הראש?",
         "hints": [
-          "שתי זוויות הבסיס שוות ל־$72^\\circ$."
+          "שתי זוויות הבסיס שוות ל $72^\\circ$."
         ],
         "solution": [
           "$180^\\circ - 72^\\circ - 72^\\circ = 36^\\circ$."
@@ -2327,7 +2327,7 @@
         "slot": 0,
         "prompt": "במשולש $\\triangle ABC$ נתון $\\sphericalangle A = 44^\\circ$, והזווית החיצונית ליד קודקוד $C$ היא $112^\\circ$. הוכיחו כי $\\triangle ABC$ שווה שוקיים וציינו אילו צלעות שוות.",
         "hints": [
-          "חשבו את $\\sphericalangle ACB$ הצמודה ל־$112^\\circ$, ואז את $\\sphericalangle B$."
+          "חשבו את $\\sphericalangle ACB$ הצמודה ל $112^\\circ$, ואז את $\\sphericalangle B$."
         ],
         "solution": [
           "טענה: $\\sphericalangle ACB = 180^\\circ - 112^\\circ = 68^\\circ$. נימוק: זוויות צמודות.",
@@ -2354,7 +2354,7 @@
           "הראו קודם שהמשולש שווה שוקיים לפי התלכדות גובה ותיכון, ואז חשבו את הזוויות."
         ],
         "solution": [
-          "טענה: $AD$ הוא תיכון וגם גובה ל־$BC$, ולכן $AB = AC$. נימוק: התלכדות גובה ותיכון מוכיחה שווה שוקיים.",
+          "טענה: $AD$ הוא תיכון וגם גובה ל $BC$, ולכן $AB = AC$. נימוק: התלכדות גובה ותיכון מוכיחה שווה שוקיים.",
           "טענה: $\\sphericalangle C = \\sphericalangle B = 60^\\circ$, ומסכום זוויות $\\sphericalangle A = 60^\\circ$.",
           "טענה: $\\triangle ABC$ שווה צלעות. נימוק: משולש שכל זוויותיו $60^\\circ$ הוא שווה צלעות."
         ],
@@ -2365,7 +2365,7 @@
       },
       {
         "slot": 1,
-        "prompt": "אם נתון גם ש־$BD = 4.5$ ס״מ, מהו היקף המשולש $\\triangle ABC$?",
+        "prompt": "אם נתון גם ש $BD = 4.5$ ס״מ, מהו היקף המשולש $\\triangle ABC$?",
         "hints": [
           "מצאו את $BC = 2 \\cdot BD$, ובשווה צלעות כל שלוש הצלעות שוות."
         ],
@@ -2389,7 +2389,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $\\triangle ABC$ נתון $\\sphericalangle A = 50^\\circ$ ו־$\\sphericalangle B = 80^\\circ$. עוד נתון $AB = 3x - 4$ ו־$BC = x + 10$. מצאו את $x$.",
+        "prompt": "במשולש $\\triangle ABC$ נתון $\\sphericalangle A = 50^\\circ$ ו $\\sphericalangle B = 80^\\circ$. עוד נתון $AB = 3x - 4$ ו $BC = x + 10$. מצאו את $x$.",
         "hints": [
           "חשבו את $\\sphericalangle C$ ובדקו אילו שתי צלעות שוות מול הזוויות השוות."
         ],
@@ -2430,7 +2430,7 @@
     "level": 3,
     "figure": {
       "kind": "plot",
-      "alt": "משולש ABC ונקודה D על BC כך ש־AB שווה AD שווה DC, וזווית C היא 34 מעלות",
+      "alt": "משולש ABC ונקודה D על BC כך ש AB שווה AD שווה DC, וזווית C היא 34 מעלות",
       "x": [
         -0.8,
         9.2
@@ -2529,14 +2529,14 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $\\triangle ABC$, הנקודה $D$ על הצלע $BC$ כך ש־$AB = AD = DC$. נתון $\\sphericalangle C = 34^\\circ$. חשבו את $\\sphericalangle BAC$.",
+        "prompt": "במשולש $\\triangle ABC$, הנקודה $D$ על הצלע $BC$ כך ש $AB = AD = DC$. נתון $\\sphericalangle C = 34^\\circ$. חשבו את $\\sphericalangle BAC$.",
         "hints": [
-          "התחילו מ־$\\triangle ADC$ השווה שוקיים, עברו לזווית החיצונית $\\sphericalangle ADB$, ואז ל־$\\triangle ABD$."
+          "התחילו מ $\\triangle ADC$ השווה שוקיים, עברו לזווית החיצונית $\\sphericalangle ADB$, ואז ל $\\triangle ABD$."
         ],
         "solution": [
-          "ב־$\\triangle ADC$ ($AD = DC$): $\\sphericalangle DAC = \\sphericalangle C = 34^\\circ$.",
-          "$\\sphericalangle ADB = 34^\\circ + 34^\\circ = 68^\\circ$ (זווית חיצונית ל־$\\triangle ADC$).",
-          "ב־$\\triangle ABD$ ($AB = AD$): $\\sphericalangle B = \\sphericalangle ADB = 68^\\circ$, ולכן $\\sphericalangle BAD = 180^\\circ - 68^\\circ - 68^\\circ = 44^\\circ$.",
+          "ב $\\triangle ADC$ ($AD = DC$): $\\sphericalangle DAC = \\sphericalangle C = 34^\\circ$.",
+          "$\\sphericalangle ADB = 34^\\circ + 34^\\circ = 68^\\circ$ (זווית חיצונית ל $\\triangle ADC$).",
+          "ב $\\triangle ABD$ ($AB = AD$): $\\sphericalangle B = \\sphericalangle ADB = 68^\\circ$, ולכן $\\sphericalangle BAD = 180^\\circ - 68^\\circ - 68^\\circ = 44^\\circ$.",
           "לכן $\\sphericalangle BAC = 44^\\circ + 34^\\circ = 78^\\circ$."
         ],
         "answer": {
@@ -2598,7 +2598,7 @@
           "options": [
             "משולש שווה שוקיים עם זווית אחת של $60^\\circ$",
             "משולש שווה שוקיים עם זווית אחת של $90^\\circ$",
-            "משולש שבו שתי זוויות הן $50^\\circ$ ו־$65^\\circ$"
+            "משולש שבו שתי זוויות הן $50^\\circ$ ו $65^\\circ$"
           ],
           "correct": 0
         }
@@ -2614,7 +2614,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $\\triangle ABC$, הקטע $AD$ הוא גם גובה ל־$BC$ וגם חוצה את $\\sphericalangle A$. מה מותר להסיק מיד?",
+        "prompt": "במשולש $\\triangle ABC$, הקטע $AD$ הוא גם גובה ל $BC$ וגם חוצה את $\\sphericalangle A$. מה מותר להסיק מיד?",
         "hints": [
           "התלכדות של שניים מבין תיכון, גובה וחוצה זווית מאותו קודקוד מוכיחה שווה שוקיים."
         ],
@@ -2641,7 +2641,7 @@
     "level": 3,
     "figure": {
       "kind": "plot",
-      "alt": "משולש ABC עם חוצה זווית BD וקטע DE מקביל ל־BC",
+      "alt": "משולש ABC עם חוצה זווית BD וקטע DE מקביל ל BC",
       "x": [
         -0.8,
         8.8
@@ -2747,15 +2747,15 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "ב־$\\triangle ABC$, הקטע $BD$ חוצה את $\\sphericalangle B$ ($D$ על $AC$). דרך $D$ מעבירים $DE \\parallel BC$ ($E$ על $AB$). הוכיחו כי $EB = ED$.",
+        "prompt": "ב $\\triangle ABC$, הקטע $BD$ חוצה את $\\sphericalangle B$ ($D$ על $AC$). דרך $D$ מעבירים $DE \\parallel BC$ ($E$ על $AB$). הוכיחו כי $EB = ED$.",
         "hints": [
-          "הראו ש־$\\sphericalangle EBD = \\sphericalangle EDB$ בעזרת חוצה זווית ומקבילים."
+          "הראו ש $\\sphericalangle EBD = \\sphericalangle EDB$ בעזרת חוצה זווית ומקבילים."
         ],
         "solution": [
-          "טענה: $\\sphericalangle EBD = \\sphericalangle DBC$. נימוק: נתון ש־$BD$ חוצה זווית.",
+          "טענה: $\\sphericalangle EBD = \\sphericalangle DBC$. נימוק: נתון ש $BD$ חוצה זווית.",
           "טענה: $\\sphericalangle EDB = \\sphericalangle DBC$. נימוק: זוויות מתחלפות בין מקבילים ($DE \\parallel BC$).",
           "טענה: $\\sphericalangle EBD = \\sphericalangle EDB$. נימוק: כלל המעבר.",
-          "טענה: $EB = ED$. נימוק: מול זוויות שוות ב־$\\triangle EBD$ מונחות צלעות שוות."
+          "טענה: $EB = ED$. נימוק: מול זוויות שוות ב $\\triangle EBD$ מונחות צלעות שוות."
         ],
         "answer": {
           "kind": "open",
@@ -2764,9 +2764,9 @@
       },
       {
         "slot": 1,
-        "prompt": "נתון גם $AB = 14$ ס״מ ו־$AE = 6$ ס״מ. חשבו את אורך $ED$.",
+        "prompt": "נתון גם $AB = 14$ ס״מ ו $AE = 6$ ס״מ. חשבו את אורך $ED$.",
         "hints": [
-          "חשבו את $EB = AB - AE$, והשתמשו ב־$ED = EB$."
+          "חשבו את $EB = AB - AE$, והשתמשו ב $ED = EB$."
         ],
         "solution": [
           "$EB = 14 - 6 = 8$ ס״מ, ולכן $ED = EB = 8$ ס״מ."
@@ -2788,12 +2788,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "ב־$\\triangle ABC$, חוצי הזוויות $\\sphericalangle B$ ו־$\\sphericalangle C$ נפגשים בנקודה $I$. דרך $I$ מעבירים ישר מקביל ל־$BC$ החותך את $AB$ ב־$E$ ואת $AC$ ב־$F$. נתון $AB = 12$ ס״מ ו־$AC = 15$ ס״מ. חשבו את היקף $\\triangle AEF$.",
+        "prompt": "ב $\\triangle ABC$, חוצי הזוויות $\\sphericalangle B$ ו $\\sphericalangle C$ נפגשים בנקודה $I$. דרך $I$ מעבירים ישר מקביל ל $BC$ החותך את $AB$ ב $E$ ואת $AC$ ב $F$. נתון $AB = 12$ ס״מ ו $AC = 15$ ס״מ. חשבו את היקף $\\triangle AEF$.",
         "hints": [
-          "הוכיחו כי $EI = EB$ ו־$FI = FC$, והחליפו את $EF = EI + IF$ בסכום $EB + FC$."
+          "הוכיחו כי $EI = EB$ ו $FI = FC$, והחליפו את $EF = EI + IF$ בסכום $EB + FC$."
         ],
         "solution": [
-          "לפי תבנית חוצה זווית + מקביל: $EI = EB$ ו־$FI = FC$.",
+          "לפי תבנית חוצה זווית + מקביל: $EI = EB$ ו $FI = FC$.",
           "היקף $\\triangle AEF$ הוא $AE + EI + IF + AF = (AE + EB) + (AF + FC) = AB + AC = 12 + 15 = 27$ ס״מ."
         ],
         "answer": {
@@ -2813,7 +2813,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש שווה שוקיים $\\triangle ABC$ ($AB = AC$) ממשיכים את $BA$ מעבר ל־$A$ לנקודה $E$. הקרן $AD$ חוצה את הזווית החיצונית $\\sphericalangle CAE$. הוכיחו כי $AD \\parallel BC$.",
+        "prompt": "במשולש שווה שוקיים $\\triangle ABC$ ($AB = AC$) ממשיכים את $BA$ מעבר ל $A$ לנקודה $E$. הקרן $AD$ חוצה את הזווית החיצונית $\\sphericalangle CAE$. הוכיחו כי $AD \\parallel BC$.",
         "hints": [
           "סמנו $\\sphericalangle B = \\sphericalangle C = \\alpha$, מצאו את $\\sphericalangle CAE$ ואת מחציתה."
         ],
@@ -2840,7 +2840,7 @@
         "slot": 0,
         "prompt": "במשולש שווה שוקיים $\\triangle ABC$ ($AB = AC = 16$ ס״מ) מעבירים $DE \\parallel BC$ ($D$ על $AB$, $E$ על $AC$). נתון $AD = 7$ ס״מ. חשבו את אורך $EC$.",
         "hints": [
-          "הראו ש־$\\triangle ADE$ גם הוא שווה שוקיים ($AD = AE$), ואז חסרו מ־$AC$."
+          "הראו ש $\\triangle ADE$ גם הוא שווה שוקיים ($AD = AE$), ואז חסרו מ $AC$."
         ],
         "solution": [
           "$\\sphericalangle ADE = \\sphericalangle B = \\sphericalangle C = \\sphericalangle AED$ (מתאימות בין מקבילים וזוויות בסיס שוות).",
@@ -2864,9 +2864,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "ב־$\\triangle ABC$, $BD$ חוצה את $\\sphericalangle B$ ו־$DE \\parallel BC$ ($E$ על $AB$). איזה שוויון מתקיים בהכרח?",
+        "prompt": "ב $\\triangle ABC$, $BD$ חוצה את $\\sphericalangle B$ ו $DE \\parallel BC$ ($E$ על $AB$). איזה שוויון מתקיים בהכרח?",
         "hints": [
-          "חפשו את הזוויות המתחלפות ב־$\\triangle EBD$."
+          "חפשו את הזוויות המתחלפות ב $\\triangle EBD$."
         ],
         "solution": [
           "$\\sphericalangle EBD = \\sphericalangle DBC = \\sphericalangle EDB$, ולכן $EB = ED$."
@@ -2893,7 +2893,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "ב־$\\triangle ABC$, $BD$ חוצה את $\\sphericalangle B$ ו־$DE \\parallel BC$ ($E$ על $AB$). אם $AB = 11$ ס״מ ו־$AE = 4$ ס״מ, מהו אורך $ED$?",
+        "prompt": "ב $\\triangle ABC$, $BD$ חוצה את $\\sphericalangle B$ ו $DE \\parallel BC$ ($E$ על $AB$). אם $AB = 11$ ס״מ ו $AE = 4$ ס״מ, מהו אורך $ED$?",
         "hints": [
           "$ED = EB = AB - AE$."
         ],
@@ -2939,10 +2939,10 @@
     "unit": "g9-geometry/02-isosceles/03-isosceles-combined",
     "title": "משולש שווה שוקיים פנימי על ידי חפיפה",
     "level": 4,
-    "stem": "במשולש שווה שוקיים $\\triangle ABC$ ($AB = AC$), הנקודות $D$ ו־$E$ נמצאות על הבסיס $BC$ (בסדר $B, D, E, C$) כך ש־$BD = CE$.",
+    "stem": "במשולש שווה שוקיים $\\triangle ABC$ ($AB = AC$), הנקודות $D$ ו $E$ נמצאות על הבסיס $BC$ (בסדר $B, D, E, C$) כך ש $BD = CE$.",
     "figure": {
       "kind": "plot",
-      "alt": "משולש שווה שוקיים ABC עם נקודות D ו־E על הבסיס BC כך ש־BD שווה CE",
+      "alt": "משולש שווה שוקיים ABC עם נקודות D ו E על הבסיס BC כך ש BD שווה CE",
       "x": [
         -0.8,
         9.2
@@ -3050,7 +3050,7 @@
         "slot": 0,
         "prompt": "הוכיחו כי המשולש $\\triangle ADE$ הוא משולש שווה שוקיים ($AD = AE$).",
         "hints": [
-          "הוכיחו חפיפה בין $\\triangle ABD$ ל־$\\triangle ACE$ לפי משפט צ.ז.צ."
+          "הוכיחו חפיפה בין $\\triangle ABD$ ל $\\triangle ACE$ לפי משפט צ.ז.צ."
         ],
         "solution": [
           "טענה: $AB = AC$. נימוק: נתון כי $\\triangle ABC$ שווה שוקיים.",
@@ -3065,9 +3065,9 @@
       },
       {
         "slot": 1,
-        "prompt": "נתון גם כי $\\sphericalangle BAC = 100^\\circ$ ו־$\\sphericalangle BAD = 25^\\circ$. חשבו את $\\sphericalangle ADE$.",
+        "prompt": "נתון גם כי $\\sphericalangle BAC = 100^\\circ$ ו $\\sphericalangle BAD = 25^\\circ$. חשבו את $\\sphericalangle ADE$.",
         "hints": [
-          "חשבו תחילה את זווית הבסיס $\\sphericalangle B$, ואז השתמשו בכך ש־$\\sphericalangle ADE$ חיצונית ל־$\\triangle ABD$."
+          "חשבו תחילה את זווית הבסיס $\\sphericalangle B$, ואז השתמשו בכך ש $\\sphericalangle ADE$ חיצונית ל $\\triangle ABD$."
         ],
         "solution": [
           "טענה: $\\sphericalangle B = \\frac{180^\\circ - 100^\\circ}{2} = 40^\\circ$. נימוק: סכום זוויות במשולש וזוויות בסיס שוות.",
@@ -3084,7 +3084,7 @@
         "slot": 2,
         "prompt": "חשבו את גודלה של $\\sphericalangle DAE$.",
         "hints": [
-          "ב־$\\triangle ADE$ השווה שוקיים שתי זוויות הבסיס שוות ל־$65^\\circ$."
+          "ב $\\triangle ADE$ השווה שוקיים שתי זוויות הבסיס שוות ל $65^\\circ$."
         ],
         "solution": [
           "טענה: $\\sphericalangle AED = \\sphericalangle ADE = 65^\\circ$. נימוק: זוויות בסיס במשולש שווה שוקיים $\\triangle ADE$.",
@@ -3212,7 +3212,7 @@
           "השתמשו בהיקף המשולש ובהתלכדות הגובה לבסיס עם התיכון לבסיס."
         ],
         "solution": [
-          "טענה: $AB + AC = 64 - 24 = 40$ ס״מ, ומכיוון ש־$AB = AC$ מתקיים $AB = 20$ ס״מ. נימוק: היקף משולש ונתון $AB = AC$.",
+          "טענה: $AB + AC = 64 - 24 = 40$ ס״מ, ומכיוון ש $AB = AC$ מתקיים $AB = 20$ ס״מ. נימוק: היקף משולש ונתון $AB = AC$.",
           "טענה: $BD = \\frac{BC}{2} = \\frac{24}{2} = 12$ ס״מ. נימוק: במשולש שווה שוקיים הגובה לבסיס מתלכד עם התיכון לבסיס."
         ],
         "answer": {
@@ -3227,8 +3227,8 @@
           "הפעילו משפט פיתגורס במשולש ישר הזווית $\\triangle ABD$."
         ],
         "solution": [
-          "טענה: $\\sphericalangle ADB = 90^\\circ$. נימוק: $AD$ גובה ל־$BC$.",
-          "לפי משפט פיתגורס ב־$\\triangle ABD$: $AD^2 + 12^2 = 20^2 \\Rightarrow AD^2 = 400 - 144 = 256 \\Rightarrow AD = 16$ ס״מ."
+          "טענה: $\\sphericalangle ADB = 90^\\circ$. נימוק: $AD$ גובה ל $BC$.",
+          "לפי משפט פיתגורס ב $\\triangle ABD$: $AD^2 + 12^2 = 20^2 \\Rightarrow AD^2 = 400 - 144 = 256 \\Rightarrow AD = 16$ ס״מ."
         ],
         "answer": {
           "kind": "number",
@@ -3262,7 +3262,7 @@
     "level": 2,
     "figure": {
       "kind": "plot",
-      "alt": "דלתון ABCD שאלכסוניו AC ו־BD נחתכים ב־O",
+      "alt": "דלתון ABCD שאלכסוניו AC ו BD נחתכים ב O",
       "x": [
         -1,
         9
@@ -3398,9 +3398,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בדלתון $ABCD$ ($AB = AD$, $CB = CD$) האלכסונים נחתכים ב־$O$. נתון $\\sphericalangle BAO = 28^\\circ$ ו־$\\sphericalangle BCO = 37^\\circ$. חשבו את $\\sphericalangle ABC$.",
+        "prompt": "בדלתון $ABCD$ ($AB = AD$, $CB = CD$) האלכסונים נחתכים ב $O$. נתון $\\sphericalangle BAO = 28^\\circ$ ו $\\sphericalangle BCO = 37^\\circ$. חשבו את $\\sphericalangle ABC$.",
         "hints": [
-          "בדלתון $AC \\perp BD$. מצאו את $\\sphericalangle ABO$ ב־$\\triangle ABO$ ואת $\\sphericalangle CBO$ ב־$\\triangle CBO$."
+          "בדלתון $AC \\perp BD$. מצאו את $\\sphericalangle ABO$ ב $\\triangle ABO$ ואת $\\sphericalangle CBO$ ב $\\triangle CBO$."
         ],
         "solution": [
           "$\\sphericalangle ABO = 90^\\circ - 28^\\circ = 62^\\circ$, $\\sphericalangle CBO = 90^\\circ - 37^\\circ = 53^\\circ$.",
@@ -3415,7 +3415,7 @@
       },
       {
         "slot": 1,
-        "prompt": "נתון גם כי $AC = 16$ ס״מ ו־$BO = 4.5$ ס״מ. חשבו את שטח הדלתון $ABCD$ (בסמ״ר).",
+        "prompt": "נתון גם כי $AC = 16$ ס״מ ו $BO = 4.5$ ס״מ. חשבו את שטח הדלתון $ABCD$ (בסמ״ר).",
         "hints": [
           "האלכסון הראשי חוצה את המשני ($BD = 2 \\cdot BO$), ושטח דלתון הוא $\\frac{AC \\cdot BD}{2}$."
         ],
@@ -3438,7 +3438,7 @@
     "level": 2,
     "figure": {
       "kind": "plot",
-      "alt": "מקבילית ABCD עם זוויות סמוכות 2x+24° ו־3x+6°",
+      "alt": "מקבילית ABCD עם זוויות סמוכות 2x+24° ו 3x+6°",
       "x": [
         -1,
         9
@@ -3539,7 +3539,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במקבילית $ABCD$ נתון $\\sphericalangle A = 2x + 24^\\circ$ ו־$\\sphericalangle B = 3x + 6^\\circ$. חשבו את $\\sphericalangle A$.",
+        "prompt": "במקבילית $ABCD$ נתון $\\sphericalangle A = 2x + 24^\\circ$ ו $\\sphericalangle B = 3x + 6^\\circ$. חשבו את $\\sphericalangle A$.",
         "hints": [
           "סכום שתי זוויות סמוכות במקבילית הוא $180^\\circ$."
         ],
@@ -3556,7 +3556,7 @@
       },
       {
         "slot": 1,
-        "prompt": "היקף המקבילית הוא $46$ ס״מ, והצלע $AB$ ארוכה ב־$5$ ס״מ מהצלע $BC$. חשבו את אורך $AB$.",
+        "prompt": "היקף המקבילית הוא $46$ ס״מ, והצלע $AB$ ארוכה ב $5$ ס״מ מהצלע $BC$. חשבו את אורך $AB$.",
         "hints": [
           "חצי ההיקף הוא $AB + BC = 23$."
         ],
@@ -3585,8 +3585,8 @@
           "הראו שהזוג $AE, FC$ הוא גם מקביל וגם שווה."
         ],
         "solution": [
-          "טענה: $AB \\parallel DC$ ו־$AB = DC$. נימוק: צלעות נגדיות במקבילית $ABCD$.",
-          "טענה: $AE \\parallel FC$ ו־$AE = \\frac{1}{2}AB = \\frac{1}{2}DC = FC$. נימוק: חלקי צלעות מקבילות וחצאים של צלעות שוות.",
+          "טענה: $AB \\parallel DC$ ו $AB = DC$. נימוק: צלעות נגדיות במקבילית $ABCD$.",
+          "טענה: $AE \\parallel FC$ ו $AE = \\frac{1}{2}AB = \\frac{1}{2}DC = FC$. נימוק: חלקי צלעות מקבילות וחצאים של צלעות שוות.",
           "טענה: $AECF$ מקבילית. נימוק: מרובע שבו זוג אחד של צלעות נגדיות שוות ומקבילות הוא מקבילית."
         ],
         "answer": {
@@ -3604,7 +3604,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במקבילית $ABCD$ האלכסונים נחתכים ב־$O$. נתון $AO = 2x + 3$, $CO = 3x - 4$, ו־$BD = 18$ ס״מ. מצאו את $x$.",
+        "prompt": "במקבילית $ABCD$ האלכסונים נחתכים ב $O$. נתון $AO = 2x + 3$, $CO = 3x - 4$, ו $BD = 18$ ס״מ. מצאו את $x$.",
         "hints": [
           "אלכסוני המקבילית חוצים זה את זה, ולכן $AO = CO$."
         ],
@@ -3622,7 +3622,7 @@
         "slot": 1,
         "prompt": "מהו אורך האלכסון $AC$?",
         "hints": [
-          "חשבו את $AO$ וכפלו ב־$2$."
+          "חשבו את $AO$ וכפלו ב $2$."
         ],
         "solution": [
           "$AO = 2 \\cdot 7 + 3 = 17$, ולכן $AC = 2 \\cdot 17 = 34$."
@@ -3679,7 +3679,7 @@
           "חשבו איזה מרובע אחר מקיים זוג אחד מקביל וזוג אחר שווה."
         ],
         "solution": [
-          "טרפז שווה שוקיים מקיים $AB \\parallel DC$ ו־$AD = BC$ בלי להיות מקבילית."
+          "טרפז שווה שוקיים מקיים $AB \\parallel DC$ ו $AD = BC$ בלי להיות מקבילית."
         ],
         "answer": {
           "kind": "choice",
@@ -3726,7 +3726,7 @@
     "level": 2,
     "figure": {
       "kind": "plot",
-      "alt": "מלבן ABCD שאלכסוניו נחתכים ב־O והזווית AOB היא 64 מעלות",
+      "alt": "מלבן ABCD שאלכסוניו נחתכים ב O והזווית AOB היא 64 מעלות",
       "x": [
         -0.8,
         8.2
@@ -3849,7 +3849,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במלבן $ABCD$ האלכסונים נחתכים ב־$O$ ונתון $\\sphericalangle AOB = 64^\\circ$. חשבו את $\\sphericalangle OAB$.",
+        "prompt": "במלבן $ABCD$ האלכסונים נחתכים ב $O$ ונתון $\\sphericalangle AOB = 64^\\circ$. חשבו את $\\sphericalangle OAB$.",
         "hints": [
           "במלבן $AO = BO$, ולכן $\\triangle AOB$ שווה שוקיים."
         ],
@@ -3888,7 +3888,7 @@
     "level": 2,
     "figure": {
       "kind": "plot",
-      "alt": "מעוין ABCD שאלכסוניו AC=24 ו־BD=10 נחתכים במאונך",
+      "alt": "מעוין ABCD שאלכסוניו AC=24 ו BD=10 נחתכים במאונך",
       "x": [
         -1,
         9
@@ -4015,12 +4015,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במעוין $ABCD$ אורכי האלכסונים הם $AC = 24$ ס״מ ו־$BD = 10$ ס״מ. חשבו את אורך צלע המעוין $AB$.",
+        "prompt": "במעוין $ABCD$ אורכי האלכסונים הם $AC = 24$ ס״מ ו $BD = 10$ ס״מ. חשבו את אורך צלע המעוין $AB$.",
         "hints": [
           "חצאי האלכסונים מאונכים זה לזה ויוצרים משולש ישר זווית."
         ],
         "solution": [
-          "חצאי האלכסונים הם $12$ ו־$5$ ס״מ. לפי פיתגורס: $AB = \\sqrt{12^2 + 5^2} = \\sqrt{169} = 13$ ס״מ."
+          "חצאי האלכסונים הם $12$ ו $5$ ס״מ. לפי פיתגורס: $AB = \\sqrt{12^2 + 5^2} = \\sqrt{169} = 13$ ס״מ."
         ],
         "answer": {
           "kind": "number",
@@ -4082,10 +4082,10 @@
         "slot": 0,
         "prompt": "במקבילית $ABCD$, האלכסון $BD$ חוצה את $\\sphericalangle ABC$. הוכיחו כי $ABCD$ הוא מעוין.",
         "hints": [
-          "השתמשו במתחלפות כדי להוכיח ש־$\\triangle ABD$ שווה שוקיים ($AB = AD$)."
+          "השתמשו במתחלפות כדי להוכיח ש $\\triangle ABD$ שווה שוקיים ($AB = AD$)."
         ],
         "solution": [
-          "טענה: $\\sphericalangle ABD = \\sphericalangle CBD$. נימוק: נתון ש־$BD$ חוצה את $\\sphericalangle ABC$.",
+          "טענה: $\\sphericalangle ABD = \\sphericalangle CBD$. נימוק: נתון ש $BD$ חוצה את $\\sphericalangle ABC$.",
           "טענה: $\\sphericalangle ADB = \\sphericalangle CBD$. נימוק: זוויות מתחלפות בין מקבילים ($AD \\parallel BC$).",
           "טענה: $\\sphericalangle ABD = \\sphericalangle ADB$, ולכן $AB = AD$. נימוק: כלל המעבר, ומול זוויות שוות מונחות צלעות שוות.",
           "טענה: $ABCD$ מעוין. נימוק: מקבילית ששתי צלעות סמוכות בה שוות היא מעוין."
@@ -4160,7 +4160,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במלבן $ABCD$, אורכי הצלעות הם $AB = 8$ ס״מ ו־$BC = 15$ ס״מ. מהו אורך האלכסון $AC$?",
+        "prompt": "במלבן $ABCD$, אורכי הצלעות הם $AB = 8$ ס״מ ו $BC = 15$ ס״מ. מהו אורך האלכסון $AC$?",
         "hints": [
           "האלכסון הוא היתר במשולש ישר הזווית $\\triangle ABC$."
         ],
@@ -4183,7 +4183,7 @@
     "level": 3,
     "figure": {
       "kind": "plot",
-      "alt": "טרפז שווה שוקיים ABCD עם בסיסים 26 ו־10, שוקיים 17 ושני גבהים",
+      "alt": "טרפז שווה שוקיים ABCD עם בסיסים 26 ו 10, שוקיים 17 ושני גבהים",
       "x": [
         -0.8,
         9.2
@@ -4373,12 +4373,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בטרפז $ABCD$ ($AB \\parallel DC$) נתון $\\sphericalangle A = 58^\\circ$ ו־$\\sphericalangle C = 110^\\circ$. חשבו את $\\sphericalangle D$.",
+        "prompt": "בטרפז $ABCD$ ($AB \\parallel DC$) נתון $\\sphericalangle A = 58^\\circ$ ו $\\sphericalangle C = 110^\\circ$. חשבו את $\\sphericalangle D$.",
         "hints": [
-          "$\\sphericalangle A$ ו־$\\sphericalangle D$ נמצאות ליד אותה שוק $AD$."
+          "$\\sphericalangle A$ ו $\\sphericalangle D$ נמצאות ליד אותה שוק $AD$."
         ],
         "solution": [
-          "$\\sphericalangle D = 180^\\circ - 58^\\circ = 122^\\circ$ (חד־צדדיות בין מקבילים)."
+          "$\\sphericalangle D = 180^\\circ - 58^\\circ = 122^\\circ$ (חד צדדיות בין מקבילים)."
         ],
         "answer": {
           "kind": "number",
@@ -4391,7 +4391,7 @@
         "slot": 1,
         "prompt": "חשבו את $\\sphericalangle B$.",
         "hints": [
-          "$\\sphericalangle B$ ו־$\\sphericalangle C$ נמצאות ליד אותה שוק $BC$."
+          "$\\sphericalangle B$ ו $\\sphericalangle C$ נמצאות ליד אותה שוק $BC$."
         ],
         "solution": [
           "$\\sphericalangle B = 180^\\circ - 110^\\circ = 70^\\circ$."
@@ -4431,10 +4431,10 @@
         "slot": 1,
         "prompt": "חשבו את $\\sphericalangle ACB$.",
         "hints": [
-          "סכום זוויות ב־$\\triangle ABC$."
+          "סכום זוויות ב $\\triangle ABC$."
         ],
         "solution": [
-          "ב־$\\triangle ABC$: $\\sphericalangle ACB = 180^\\circ - 36^\\circ - 72^\\circ = 72^\\circ$."
+          "ב $\\triangle ABC$: $\\sphericalangle ACB = 180^\\circ - 36^\\circ - 72^\\circ = 72^\\circ$."
         ],
         "answer": {
           "kind": "number",
@@ -4455,12 +4455,12 @@
         "slot": 0,
         "prompt": "בטרפז $ABCD$ ($AB \\parallel DC$) נתון כי סכום שתי הזוויות הנגדיות $\\sphericalangle A + \\sphericalangle C = 180^\\circ$. הוכיחו כי הטרפז הוא שווה שוקיים.",
         "hints": [
-          "הביעו את $\\sphericalangle B$ באמצעות $\\sphericalangle C$ בעזרת זוויות חד־צדדיות."
+          "הביעו את $\\sphericalangle B$ באמצעות $\\sphericalangle C$ בעזרת זוויות חד צדדיות."
         ],
         "solution": [
-          "טענה: $\\sphericalangle B + \\sphericalangle C = 180^\\circ$. נימוק: זוויות חד־צדדיות בין הבסיסים המקבילים ($AB \\parallel DC$).",
+          "טענה: $\\sphericalangle B + \\sphericalangle C = 180^\\circ$. נימוק: זוויות חד צדדיות בין הבסיסים המקבילים ($AB \\parallel DC$).",
           "טענה: $\\sphericalangle A + \\sphericalangle C = 180^\\circ$. נימוק: נתון.",
-          "טענה: $\\sphericalangle A = \\sphericalangle B$. נימוק: שתי זוויות המשלימות את $\\sphericalangle C$ ל־$180^\\circ$ — שוות.",
+          "טענה: $\\sphericalangle A = \\sphericalangle B$. נימוק: שתי זוויות המשלימות את $\\sphericalangle C$ ל $180^\\circ$, שוות.",
           "טענה: הטרפז $ABCD$ הוא שווה שוקיים. נימוק: טרפז שבו זוויות הבסיס שוות הוא טרפז שווה שוקיים."
         ],
         "answer": {
@@ -4479,7 +4479,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בטרפז אורכי הבסיסים הם $9$ ס״מ ו־$15$ ס״מ, והגובה הוא $6$ ס״מ. מהו שטח הטרפז (בסמ״ר)?",
+        "prompt": "בטרפז אורכי הבסיסים הם $9$ ס״מ ו $15$ ס״מ, והגובה הוא $6$ ס״מ. מהו שטח הטרפז (בסמ״ר)?",
         "hints": [
           "$S = \\frac{(9 + 15) \\cdot 6}{2}$."
         ],
@@ -4506,7 +4506,7 @@
         "slot": 0,
         "prompt": "בטרפז שווה שוקיים $ABCD$ ($AB \\parallel DC$) נתון $\\sphericalangle A = 74^\\circ$. מה גודלה של $\\sphericalangle C$?",
         "hints": [
-          "$\\sphericalangle B = \\sphericalangle A = 74^\\circ$, ו־$\\sphericalangle C = 180^\\circ - \\sphericalangle B$."
+          "$\\sphericalangle B = \\sphericalangle A = 74^\\circ$, ו $\\sphericalangle C = 180^\\circ - \\sphericalangle B$."
         ],
         "solution": [
           "$\\sphericalangle C = 180^\\circ - 74^\\circ = 106^\\circ$."
@@ -4557,7 +4557,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $\\triangle ABC$ הנקודות $D, E, F$ הן אמצעי הצלעות $AB, BC, AC$ בהתאמה. נתון $AB = 10$ ס״מ, $BC = 14$ ס״מ ו־$AC = 12$ ס״מ. חשבו את היקף המשולש $\\triangle DEF$.",
+        "prompt": "במשולש $\\triangle ABC$ הנקודות $D, E, F$ הן אמצעי הצלעות $AB, BC, AC$ בהתאמה. נתון $AB = 10$ ס״מ, $BC = 14$ ס״מ ו $AC = 12$ ס״מ. חשבו את היקף המשולש $\\triangle DEF$.",
         "hints": [
           "כל צלע של $\\triangle DEF$ היא קטע אמצעים השווה למחצית הצלע המקבילה לה."
         ],
@@ -4581,7 +4581,7 @@
     "level": 3,
     "figure": {
       "kind": "plot",
-      "alt": "טרפז ABCD עם בסיסים 22 ו־8, קטע אמצעים MN ואלכסון AC הנחתך ב־K",
+      "alt": "טרפז ABCD עם בסיסים 22 ו 8, קטע אמצעים MN ואלכסון AC הנחתך ב K",
       "x": [
         -0.8,
         9.2
@@ -4749,13 +4749,13 @@
       },
       {
         "slot": 1,
-        "prompt": "חשבו את אורך הקטע $KN$ (החלק שבתוך $\\triangle ABC$, כאשר $M$ על $AD$ ו־$N$ על $BC$).",
+        "prompt": "חשבו את אורך הקטע $KN$ (החלק שבתוך $\\triangle ABC$, כאשר $M$ על $AD$ ו $N$ על $BC$).",
         "hints": [
-          "$K$ היא אמצע $AC$ (לפי המשפט ההפוך לקטע אמצעים), ולכן $KN$ הוא קטע אמצעים ב־$\\triangle ABC$."
+          "$K$ היא אמצע $AC$ (לפי המשפט ההפוך לקטע אמצעים), ולכן $KN$ הוא קטע אמצעים ב $\\triangle ABC$."
         ],
         "solution": [
-          "ב־$\\triangle ADC$, $MK$ יוצא מאמצע $AD$ ומקביל ל־$DC$, ולכן $K$ אמצע $AC$ ו־$MK = \\frac{8}{2} = 4$.",
-          "ב־$\\triangle ABC$, $KN$ הוא קטע אמצעים ולכן $KN = \\frac{AB}{2} = \\frac{22}{2} = 11$ ס״מ (ובדיקה: $4 + 11 = 15$)."
+          "ב $\\triangle ADC$, $MK$ יוצא מאמצע $AD$ ומקביל ל $DC$, ולכן $K$ אמצע $AC$ ו $MK = \\frac{8}{2} = 4$.",
+          "ב $\\triangle ABC$, $KN$ הוא קטע אמצעים ולכן $KN = \\frac{AB}{2} = \\frac{22}{2} = 11$ ס״מ (ובדיקה: $4 + 11 = 15$)."
         ],
         "answer": {
           "kind": "number",
@@ -4774,7 +4774,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle C = 90^\\circ$) הניצבים הם $AC = 9$ ס״מ ו־$BC = 12$ ס״מ. $CM$ הוא התיכון ליתר $AB$. חשבו את אורך $CM$.",
+        "prompt": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle C = 90^\\circ$) הניצבים הם $AC = 9$ ס״מ ו $BC = 12$ ס״מ. $CM$ הוא התיכון ליתר $AB$. חשבו את אורך $CM$.",
         "hints": [
           "מצאו את היתר $AB$ בפיתגורס, והתיכון ליתר הוא חצי ממנו."
         ],
@@ -4791,9 +4791,9 @@
       },
       {
         "slot": 1,
-        "prompt": "אם במשולש ישר זווית אחר ($\\sphericalangle C = 90^\\circ$) נתון $\\sphericalangle A = 28^\\circ$ ו־$CM$ תיכון ליתר, מה גודלה של $\\sphericalangle BMC$?",
+        "prompt": "אם במשולש ישר זווית אחר ($\\sphericalangle C = 90^\\circ$) נתון $\\sphericalangle A = 28^\\circ$ ו $CM$ תיכון ליתר, מה גודלה של $\\sphericalangle BMC$?",
         "hints": [
-          "$AM = CM$, ולכן $\\triangle AMC$ שווה שוקיים ו־$\\sphericalangle BMC$ היא זווית חיצונית לו."
+          "$AM = CM$, ולכן $\\triangle AMC$ שווה שוקיים ו $\\sphericalangle BMC$ היא זווית חיצונית לו."
         ],
         "solution": [
           "$\\sphericalangle ACM = \\sphericalangle A = 28^\\circ$, ולכן $\\sphericalangle BMC = 28^\\circ + 28^\\circ = 56^\\circ$."
@@ -4815,7 +4815,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle C = 90^\\circ$) נתון $\\sphericalangle A = 30^\\circ$ ו־$BC = 6$ ס״מ. מצאו את אורך היתר $AB$.",
+        "prompt": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle C = 90^\\circ$) נתון $\\sphericalangle A = 30^\\circ$ ו $BC = 6$ ס״מ. מצאו את אורך היתר $AB$.",
         "hints": [
           "הניצב שמול זווית $30^\\circ$ שווה למחצית היתר."
         ],
@@ -4831,12 +4831,12 @@
       },
       {
         "slot": 1,
-        "prompt": "בטרפז ישר זווית $PQRS$ ($PQ \\parallel SR$, $\\sphericalangle P = 90^\\circ$) נתון $SR = 5$ ס״מ, $QR = 10$ ס״מ ו־$\\sphericalangle Q = 30^\\circ$. מהו גובה הטרפז $PS$?",
+        "prompt": "בטרפז ישר זווית $PQRS$ ($PQ \\parallel SR$, $\\sphericalangle P = 90^\\circ$) נתון $SR = 5$ ס״מ, $QR = 10$ ס״מ ו $\\sphericalangle Q = 30^\\circ$. מהו גובה הטרפז $PS$?",
         "hints": [
-          "הורידו גובה מ־$R$ לבסיס $PQ$ וקבלו משולש שלושים שישים תשעים שהיתר שלו $QR = 10$."
+          "הורידו גובה מ $R$ לבסיס $PQ$ וקבלו משולש שלושים שישים תשעים שהיתר שלו $QR = 10$."
         ],
         "solution": [
-          "הגובה מ־$R$ לבסיס $PQ$ נמצא מול $\\sphericalangle Q = 30^\\circ$, ולכן אורכו $\\frac{10}{2} = 5$ ס״מ, וזהו גם $PS$."
+          "הגובה מ $R$ לבסיס $PQ$ נמצא מול $\\sphericalangle Q = 30^\\circ$, ולכן אורכו $\\frac{10}{2} = 5$ ס״מ, וזהו גם $PS$."
         ],
         "answer": {
           "kind": "number",
@@ -4906,17 +4906,17 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "ב־$\\triangle ABC$, הנקודה $M$ היא אמצע $AB$, והנקודה $N$ על $AC$ כך ש־$MN \\parallel BC$. מה מותר להסיק מיד?",
+        "prompt": "ב $\\triangle ABC$, הנקודה $M$ היא אמצע $AB$, והנקודה $N$ על $AC$ כך ש $MN \\parallel BC$. מה מותר להסיק מיד?",
         "hints": [
           "זהו בדיוק המשפט ההפוך לקטע אמצעים במשולש."
         ],
         "solution": [
-          "ישר היוצא מאמצע צלע ומקביל לצלע שנייה חוצה את השלישית, ולכן $N$ אמצע $AC$ ו־$MN$ קטע אמצעים."
+          "ישר היוצא מאמצע צלע ומקביל לצלע שנייה חוצה את השלישית, ולכן $N$ אמצע $AC$ ו $MN$ קטע אמצעים."
         ],
         "answer": {
           "kind": "choice",
           "options": [
-            "$N$ היא אמצע $AC$ ו־$MN = \\frac{BC}{2}$",
+            "$N$ היא אמצע $AC$ ו $MN = \\frac{BC}{2}$",
             "$MN = BC$",
             "$\\triangle ABC$ שווה שוקיים",
             "חסר נתון על $N$"
@@ -4934,7 +4934,7 @@
     "stem": "במקבילית $ABCD$, הקטע $AE$ חוצה את הזווית $\\sphericalangle BAD$ וחותך את הצלע $DC$ בנקודה $E$.",
     "figure": {
       "kind": "plot",
-      "alt": "מקבילית ABCD עם חוצה זווית AE הפוגש את DC ב־E, כאשר AB=15 ו־EC=6",
+      "alt": "מקבילית ABCD עם חוצה זווית AE הפוגש את DC ב E, כאשר AB=15 ו EC=6",
       "x": [
         -0.8,
         9.4
@@ -5074,9 +5074,9 @@
       },
       {
         "slot": 1,
-        "prompt": "נתון גם כי $AB = 15$ ס״מ ו־$EC = 6$ ס״מ. חשבו את אורך הצלע $AD$ (בס״מ).",
+        "prompt": "נתון גם כי $AB = 15$ ס״מ ו $EC = 6$ ס״מ. חשבו את אורך הצלע $AD$ (בס״מ).",
         "hints": [
-          "במקבילית $DC = AB = 15$ ס״מ. מצאו את $DE = DC - EC$ והשתמשו ב־$AD = DE$."
+          "במקבילית $DC = AB = 15$ ס״מ. מצאו את $DE = DC - EC$ והשתמשו ב $AD = DE$."
         ],
         "solution": [
           "טענה: $DC = AB = 15$ ס״מ. נימוק: צלעות נגדיות במקבילית שוות.",
@@ -5116,7 +5116,7 @@
     "stem": "בטרפז $ABCD$ ($AB \\parallel DC$) אורך הבסיס הגדול $AB = 24$ ס״מ והבסיס הקטן $DC = 10$ ס״מ. $MN$ הוא קטע האמצעים של הטרפז ($M$ על $AD$, $N$ על $BC$). האלכסון $AC$ חותך את $MN$ בנקודה $Q$, והאלכסון $BD$ חותך את $MN$ בנקודה $P$.",
     "figure": {
       "kind": "plot",
-      "alt": "טרפז ABCD עם בסיסים 24 ו־10, קטע אמצעים MN ושני האלכסונים AC ו־BD החותכים אותו ב־Q וב־P",
+      "alt": "טרפז ABCD עם בסיסים 24 ו 10, קטע אמצעים MN ושני האלכסונים AC ו BD החותכים אותו ב Q וב P",
       "x": [
         -0.8,
         9.6
@@ -5288,14 +5288,14 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הוכיחו כי $MQ = 5$ ס״מ ו־$PN = 5$ ס״מ.",
+        "prompt": "הוכיחו כי $MQ = 5$ ס״מ ו $PN = 5$ ס״מ.",
         "hints": [
-          "הפעילו את המשפט ההפוך לקטע אמצעים במשולשים $\\triangle ADC$ ו־$\\triangle BCD$."
+          "הפעילו את המשפט ההפוך לקטע אמצעים במשולשים $\\triangle ADC$ ו $\\triangle BCD$."
         ],
         "solution": [
           "טענה: $MN \\parallel DC \\parallel AB$. נימוק: קטע אמצעים בטרפז מקביל לבסיסים.",
-          "טענה: ב־$\\triangle ADC$, $M$ אמצע $AD$ ו־$MQ \\parallel DC$, ולכן $MQ$ קטע אמצעים ב־$\\triangle ADC$ ו־$MQ = \\frac{DC}{2} = \\frac{10}{2} = 5$ ס״מ. נימוק: המשפט ההפוך לקטע אמצעים במשולש.",
-          "טענה: באופן דומה ב־$\\triangle BCD$, $N$ אמצע $BC$ ו־$PN \\parallel DC$, ולכן $PN = \\frac{DC}{2} = 5$ ס״מ. נימוק: המשפט ההפוך לקטע אמצעים במשולש."
+          "טענה: ב $\\triangle ADC$, $M$ אמצע $AD$ ו $MQ \\parallel DC$, ולכן $MQ$ קטע אמצעים ב $\\triangle ADC$ ו $MQ = \\frac{DC}{2} = \\frac{10}{2} = 5$ ס״מ. נימוק: המשפט ההפוך לקטע אמצעים במשולש.",
+          "טענה: באופן דומה ב $\\triangle BCD$, $N$ אמצע $BC$ ו $PN \\parallel DC$, ולכן $PN = \\frac{DC}{2} = 5$ ס״מ. נימוק: המשפט ההפוך לקטע אמצעים במשולש."
         ],
         "answer": {
           "kind": "open",
@@ -5322,7 +5322,7 @@
         "slot": 2,
         "prompt": "חשבו את אורך הקטע $QP$ שבין שני האלכסונים (בס״מ).",
         "hints": [
-          "חסרו מ־$MN$ את $MQ$ ואת $PN$ (או השתמשו ב־$\\frac{AB - DC}{2}$)."
+          "חסרו מ $MN$ את $MQ$ ואת $PN$ (או השתמשו ב $\\frac{AB - DC}{2}$)."
         ],
         "solution": [
           "טענה: $QP = MN - MQ - PN = 17 - 5 - 5 = 7$ ס״מ. נימוק: חיסור קטעים על הישר $MN$.",

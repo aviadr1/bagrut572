@@ -19,17 +19,17 @@ import Solid from '../../../../components/figures/Solid.astro';
 
 נניח שידוע $AB=5$, $AC=4$ והזווית $\angle BAC=60^\circ$. **הרעיון:** נכתוב נקודה כללית על הכביש, ונדרוש שהחץ מהמגדל אליה יהיה מאונך לכביש. המכפלה הסקלרית הופכת את הדרישה למשוואה.
 
-$H$ על הכביש, ולכן נתאר אותה עם פרמטר אחד $t$, שאומר איזה חלק מהדרך עברנו: $\overrightarrow{AH}=t\underline{u}$, כאשר $\underline{u}=\overrightarrow{AB}$ ו־$\underline{v}=\overrightarrow{AC}$. החץ מהמגדל אלינו הוא $\overrightarrow{CH}=t\underline{u}-\underline{v}$. כאן $|\underline{u}|^2=25$ ו־$\underline{u}\cdot\underline{v}=5\cdot4\cdot\frac12=10$. נכפול את החץ בכיוון הכביש:
+$H$ על הכביש, ולכן נתאר אותה עם פרמטר אחד $t$, שאומר איזה חלק מהדרך עברנו: $\overrightarrow{AH}=t\underline{u}$, כאשר $\underline{u}=\overrightarrow{AB}$ ו $\underline{v}=\overrightarrow{AC}$. החץ מהמגדל אלינו הוא $\overrightarrow{CH}=t\underline{u}-\underline{v}$. כאן $|\underline{u}|^2=25$ ו $\underline{u}\cdot\underline{v}=5\cdot4\cdot\frac12=10$. נכפול את החץ בכיוון הכביש:
 
 $$
 \begin{aligned}\overrightarrow{CH}\cdot\underline{u}&=t|\underline{u}|^2-\underline{u}\cdot\underline{v}\\&=25t-10\end{aligned}
 $$
 
-בתחילת הדרך, $t=0$, המכפלה היא $-10$. בסוף, $t=1$, היא $15$. היא מתאפסת בדיוק ב־$t=\frac25$. זה הרגע שבו הזווית ישרה, ולכן $H$ נמצאת בשתי חמישיות הדרך.
+בתחילת הדרך, $t=0$, המכפלה היא $-10$. בסוף, $t=1$, היא $15$. היא מתאפסת בדיוק ב $t=\frac25$. זה הרגע שבו הזווית ישרה, ולכן $H$ נמצאת בשתי חמישיות הדרך.
 
 ## למה זו הנקודה הקרובה ביותר
 
-ניקח נקודה אחרת $X$ על הכביש. במשולש $CHX$ הזווית ב־$H$ ישרה, ולכן $CX$ הוא היתר, והוא ארוך מ־$CH$. לכן "גובה", "מרחק" ו"עקב האנך" הם אותה שאלה.
+ניקח נקודה אחרת $X$ על הכביש. במשולש $CHX$ הזווית ב $H$ ישרה, ולכן $CX$ הוא היתר, והוא ארוך מ $CH$. לכן "גובה", "מרחק" ו"עקב האנך" הם אותה שאלה.
 
 ## ומה אם העקב נמצא על מישור?
 
@@ -50,11 +50,11 @@ $$
 
 <Example title="גובה במשולש">
 
-$AB=6$, $AC=8$, $\angle BAC=60^\circ$. $CH$ גובה ל־$AB$. מצאו את $\frac{AH}{AB}$ ואת אורך $CH$.
+$AB=6$, $AC=8$, $\angle BAC=60^\circ$. $CH$ גובה ל $AB$. מצאו את $\frac{AH}{AB}$ ואת אורך $CH$.
 
 נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$. לפני הכול המכפלה: $\underline{u}\cdot\underline{v}=6\cdot8\cdot\frac12=24$.
 
-**מיקום:** $\overrightarrow{AH}=t\underline{u}$, ולכן $\overrightarrow{CH}=t\underline{u}-\underline{v}$. נדרוש מאונכות ל־$\underline{u}$:
+**מיקום:** $\overrightarrow{AH}=t\underline{u}$, ולכן $\overrightarrow{CH}=t\underline{u}-\underline{v}$. נדרוש מאונכות ל $\underline{u}$:
 
 $(t\underline{u}-\underline{v})\cdot\underline{u}=36t-24=0$, ולכן $t=\frac23$.
 
@@ -64,12 +64,12 @@ $$
 \begin{aligned}CH^2&=\left|\tfrac23\underline{u}-\underline{v}\right|^2\\&=\tfrac49\cdot36-2\cdot\tfrac23\cdot24+64\\&=16-32+64=48\end{aligned}
 $$
 
-$CH=4\sqrt3$. **בדיקה** בטריגונומטריה: $AH=8\cos60^\circ=4$, שהם $\frac23$ מ־$6$, ו־$CH=8\sin60^\circ=4\sqrt3$.
+$CH=4\sqrt3$. **בדיקה** בטריגונומטריה: $AH=8\cos60^\circ=4$, שהם $\frac23$ מ $6$, ו $CH=8\sin60^\circ=4\sqrt3$.
 </Example>
 
 <Example title="עקב הגובה של פירמידה">
 
-בפירמידה $SABC$ המקצועות $SA,SB,SC$ מאונכים זה לזה, $SA=SB=2$, $SC=1$. $H$ עקב הגובה מ־$S$ לפאה $ABC$. הביעו את $\overrightarrow{SH}$.
+בפירמידה $SABC$ המקצועות $SA,SB,SC$ מאונכים זה לזה, $SA=SB=2$, $SC=1$. $H$ עקב הגובה מ $S$ לפאה $ABC$. הביעו את $\overrightarrow{SH}$.
 
 <Reveal>
 
@@ -77,9 +77,9 @@ $CH=4\sqrt3$. **בדיקה** בטריגונומטריה: $AH=8\cos60^\circ=4$, �
 
 $\overrightarrow{SH}=x\underline{u}+y\underline{v}+z\underline{w}$ עם $x+y+z=1$, כי $H$ במישור $ABC$ ([הקיצור מהשיעור הקודם](/lessons/vectors/01-geometric-vectors/06-line-meets-plane/)).
 
-מאונך ל־$\overrightarrow{AB}=\underline{v}-\underline{u}$: $4y-4x=0$, ולכן $y=x$.
+מאונך ל $\overrightarrow{AB}=\underline{v}-\underline{u}$: $4y-4x=0$, ולכן $y=x$.
 
-מאונך ל־$\overrightarrow{AC}=\underline{w}-\underline{u}$: $z-4x=0$, ולכן $z=4x$.
+מאונך ל $\overrightarrow{AC}=\underline{w}-\underline{u}$: $z-4x=0$, ולכן $z=4x$.
 
 מציבים בסכום: $x+x+4x=1$, כלומר $x=\frac16$, ולכן $\overrightarrow{SH}=\frac16\underline{u}+\frac16\underline{v}+\frac23\underline{w}$. העקב קרוב לקודקוד $C$, שהמקצוע אליו קצר.
 

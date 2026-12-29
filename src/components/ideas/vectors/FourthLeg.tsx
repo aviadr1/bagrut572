@@ -31,7 +31,7 @@ export default function FourthLeg() {
           {NAMES.map((n, k) => <Label key={n} at={pr(at(k, 0))} text={n} anchor="middle" dx={0} dy={22} fill={k === 3 ? C.b : C.c} size={18} />)}
         </>}</Scene></>}>
       <Controls><Slider label="הגובה של $D$" value={h} min={0.2} max={2.6} step={0.2} show={fmt(h)} onChange={(v) => lift(snap(v, 0.2))} /><Row><Btn onClick={next}>רצפה אחרת</Btn></Row></Controls>
-      <Live items={[{ text: 'שלושה עמודים נוגעים', tone: C.c }, { text: gap > 0 ? `חסרים ל־$D$ $${fmt(gap)}$` : gap < 0 ? `$D$ גבוה מדי ב־$${fmt(-gap)}$` : 'גם $D$ נוגע. הרווח $0$', tone: C.b, strong: true }]} />
+      <Live items={[{ text: 'שלושה עמודים נוגעים', tone: C.c }, { text: gap > 0 ? `חסרים ל $D$ $${fmt(gap)}$` : gap < 0 ? `$D$ גבוה מדי ב $${fmt(-gap)}$` : 'גם $D$ נוגע. הרווח $0$', tone: C.b, strong: true }]} />
       <Reply {...legReply(guess, found.length > 0)} />
       <Found caption={wording.caption} head={wording.headers} rows={FLOORS.map((f, k) => ({ key: String(k), seen: found.includes(k), now: k === i, cells: [`$${f.join(',\\ ')}$`, `$${fmt(needed(f))}$`] }))} />
     </Sim>

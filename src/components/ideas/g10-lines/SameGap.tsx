@@ -18,7 +18,7 @@ export default function SameGap() {
     <Sim name="SameGap" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-1, 7]} y={[-1, 7]} grid={false} label={`שני ישרים בזוויות ${a} ו־${a + OPEN} מעלות`}>
+        <Plot x={[-1, 7]} y={[-1, 7]} grid={false} label={`שני ישרים בזוויות ${a} ו ${a + OPEN} מעלות`}>
           <Seg a={p(0, 0)} b={at(a, 12)} stroke={C.a} width={3.5} /><Seg a={p(0, 0)} b={at(a + OPEN, 12)} stroke={C.b} width={3.5} />
           <Arc at={p(0, 0)} rpx={90} a={a} b={a + OPEN} stroke={C.c} width={5} />
           <Handle at={at(a, 5.5)} name="הישר התחתון" color={C.a} step={5} valueText={`${a} מעלות`} onMove={(q) => move((Math.atan2(q.y, Math.max(q.x, 0.01)) * 180) / Math.PI)} onArrow={(dx, dy) => move(a + 5 * Math.sign(dy || -dx))} />

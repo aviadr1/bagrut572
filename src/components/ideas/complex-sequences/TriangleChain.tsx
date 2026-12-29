@@ -28,9 +28,9 @@ export default function TriangleChain() {
         </Plot></>}>
       <Controls>
         <Slider label="לסובב ולכווץ" value={Math.round(t)} min={0} max={100} show={`${Math.round(t)}\\%`} onChange={(v) => { stop(); go(v); }} />
-        <Row><Btn primary onClick={() => play(0, 100, 1800)}>כפלו ב־$q$</Btn></Row>
+        <Row><Btn primary onClick={() => play(0, 100, 1800)}>כפלו ב $q$</Btn></Row>
       </Controls>
-      <Live items={[{ text: `הצלעות: $${fmt(R * k, 1)}$ ו־$${fmt(R * Q.r * k, 1)}$` }, { text: `השטח: $${fmt(area(1) * k * k)}$`, tone: C.b, strong: true }]} />
+      <Live items={[{ text: `הצלעות: $${fmt(R * k, 1)}$ ו $${fmt(R * Q.r * k, 1)}$` }, { text: `השטח: $${fmt(area(1) * k * k)}$`, tone: C.b, strong: true }]} />
       <Reply {...areaReply(guess, done)} />
     </Sim>
   );

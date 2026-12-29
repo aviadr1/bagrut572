@@ -96,12 +96,12 @@
       "slot": 1,
       "kind": "choice",
       "title": "שעון חול בטרפז",
-      "text": "בטרפז $ABCD$ ($AB \\parallel CD$) האלכסונים נחתכים ב־$O$. אילו שני משולשים דומים תמיד?",
+      "text": "בטרפז $ABCD$ ($AB \\parallel CD$) האלכסונים נחתכים ב $O$. אילו שני משולשים דומים תמיד?",
       "options": [
         {
           "text": "$\\triangle AOB \\sim \\triangle COD$",
           "ok": true,
-          "say": "נכון! זוויות מתחלפות בין הבסיסים המקבילים + זוויות קודקודיות ב־$O$."
+          "say": "נכון! זוויות מתחלפות בין הבסיסים המקבילים + זוויות קודקודיות ב $O$."
         },
         {
           "text": "$\\triangle AOD \\sim \\triangle BOC$",
@@ -113,16 +113,16 @@
         }
       ],
       "help": {
-        "nudge": "הישרים המקבילים הם $AB$ ו־$CD$ — חפשו זוויות מתחלפות עליהם.",
-        "explain": "מ־$AB \\parallel CD$ נובע $\\sphericalangle OAB = \\sphericalangle OCD$ ו־$\\sphericalangle OBA = \\sphericalangle ODC$, ולכן $\\triangle AOB \\sim \\triangle COD$."
+        "nudge": "הישרים המקבילים הם $AB$ ו $CD$, חפשו זוויות מתחלפות עליהם.",
+        "explain": "מ $AB \\parallel CD$ נובע $\\sphericalangle OAB = \\sphericalangle OCD$ ו $\\sphericalangle OBA = \\sphericalangle ODC$, ולכן $\\triangle AOB \\sim \\triangle COD$."
       },
-      "done": "זוהי אחת התבניות הכי נפוצות במבחנים — מזהים אותה בשנייה."
+      "done": "זוהי אחת התבניות הכי נפוצות במבחנים, מזהים אותה בשנייה."
     },
     {
       "slot": 2,
       "kind": "input",
       "title": "חישוב קטע ושטח בטרפז",
-      "text": "בטרפז $ABCD$ ($AB \\parallel CD$) האלכסונים נחתכים ב־$O$. נתון $AB = 4$, $CD = 12$ ו־$S_{\\triangle AOB} = 5\\text{ סמ״ר}$. מהו שטח $\\triangle COD$?",
+      "text": "בטרפז $ABCD$ ($AB \\parallel CD$) האלכסונים נחתכים ב $O$. נתון $AB = 4$, $CD = 12$ ו $S_{\\triangle AOB} = 5\\text{ סמ״ר}$. מהו שטח $\\triangle COD$?",
       "before": "S_{\\triangle COD} =",
       "answer": {
         "kind": "number",
@@ -160,7 +160,7 @@
       "slot": 3,
       "kind": "input",
       "title": "גובה ליתר במשולש ישר זווית",
-      "text": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle C = 90^\\circ$) הורידו גובה $CD$ ליתר $AB$. נתון $AD = 2$ ו־$DB = 8$. מהו אורך הגובה $CD$?",
+      "text": "במשולש ישר זווית $\\triangle ABC$ ($\\sphericalangle C = 90^\\circ$) הורידו גובה $CD$ ליתר $AB$. נתון $AD = 2$ ו $DB = 8$. מהו אורך הגובה $CD$?",
       "before": "CD =",
       "answer": {
         "kind": "number",
@@ -171,7 +171,7 @@
         {
           "kind": "number",
           "value": 16,
-          "say": "$16$ הוא $CD^2$ — אל תשכחו להוציא שורש!"
+          "say": "$16$ הוא $CD^2$, אל תשכחו להוציא שורש!"
         },
         {
           "kind": "number",
@@ -203,7 +203,7 @@
       "slot": 4,
       "kind": "blanks",
       "title": "סדר קודקודים במשולש הפוך",
-      "text": "במשולש $\\triangle ABC$, הנקודה $D$ על $AB$ ו־$E$ על $AC$, כך ש־$\\sphericalangle ADE = \\sphericalangle C$. השלימו את הדמיון והפרופורציה:",
+      "text": "במשולש $\\triangle ABC$, הנקודה $D$ על $AB$ ו $E$ על $AC$, כך ש $\\sphericalangle ADE = \\sphericalangle C$. השלימו את הדמיון והפרופורציה:",
       "lines": [
         "$\\triangle ADE \\sim \\triangle [[1]] \\implies \\dfrac{AD}{[[2]]} = \\dfrac{AE}{[[3]]}$"
       ],
@@ -213,7 +213,7 @@
           "others": [
             {
               "tex": "ABC",
-              "say": "$D$ מתאימה ל־$C$, לא ל־$B$!"
+              "say": "$D$ מתאימה ל $C$, לא ל $B$!"
             },
             {
               "tex": "BAC",
@@ -226,11 +226,11 @@
           "others": [
             {
               "tex": "AB",
-              "say": "מהסדר $\\triangle ADE \\sim \\triangle ACB$, $AD$ מתאימה ל־$AC$."
+              "say": "מהסדר $\\triangle ADE \\sim \\triangle ACB$, $AD$ מתאימה ל $AC$."
             },
             {
               "tex": "BC",
-              "say": "$BC$ מתאימה ל־$DE$."
+              "say": "$BC$ מתאימה ל $DE$."
             }
           ]
         },
@@ -239,17 +239,17 @@
           "others": [
             {
               "tex": "AC",
-              "say": "$AC$ כבר מתאימה ל־$AD$."
+              "say": "$AC$ כבר מתאימה ל $AD$."
             },
             {
               "tex": "BC",
-              "say": "$AE$ היא הראשונה והשלישית, ולכן מתאימה ל־$AB$."
+              "say": "$AE$ היא הראשונה והשלישית, ולכן מתאימה ל $AB$."
             }
           ]
         }
       ],
       "help": {
-        "nudge": "$\\sphericalangle A$ משותפת ו־$\\sphericalangle D = \\sphericalangle C$, ולכן $A \\leftrightarrow A$, $D \\leftrightarrow C$, $E \\leftrightarrow B$.",
+        "nudge": "$\\sphericalangle A$ משותפת ו $\\sphericalangle D = \\sphericalangle C$, ולכן $A \\leftrightarrow A$, $D \\leftrightarrow C$, $E \\leftrightarrow B$.",
         "explain": "$\\triangle ADE \\sim \\triangle ACB$, ולכן $\\frac{AD}{AC} = \\frac{AE}{AB}$."
       },
       "done": "כתיבת סדר הקודקודים הנכון מונעת טעות כשהמשולש הקטן ״הפוך״."
@@ -258,7 +258,7 @@
       "slot": 5,
       "kind": "order",
       "title": "אסטרטגיה לשאלה משולבת בטרפז",
-      "text": "סדרו את שלבי הפתרון למציאת $S_{\\triangle COD}$ בטרפז $ABCD$ ($AB \\parallel CD$) כשנתונים $AB$, $CD$ ו־$S_{\\triangle AOB}$:",
+      "text": "סדרו את שלבי הפתרון למציאת $S_{\\triangle COD}$ בטרפז $ABCD$ ($AB \\parallel CD$) כשנתונים $AB$, $CD$ ו $S_{\\triangle AOB}$:",
       "lines": [
         {
           "text": "מוכיחים $\\triangle AOB \\sim \\triangle COD$ לפי ז.ז (זוויות מתחלפות וקודקודיות)",
@@ -287,7 +287,7 @@
       "points": [
         "מאתרים זוויות שוות (מתחלפות, קודקודיות, משותפת או $90^circ$) להוכחת ז.ז",
         "רושמים את הדמיון בסדר הקודקודים המדויק",
-        "משתמשים ב־$k$ לאורכים וב־$k^2$ לשטחים"
+        "משתמשים ב $k$ לאורכים וב $k^2$ לשטחים"
       ],
       "model": "קודם מסמנים זוויות שוות כדי להוכיח דמיון לפי ז.ז, רושמים את שם הדמיון בסדר הקודקודים הנכון, ואז משתמשים בפרופורציית הצלעות לחישוב אורכים ובריבוע היחס לחישוב שטחים."
     }

@@ -15,6 +15,6 @@ export default {
     draw1: ({ s, t }) => plane(s, t),
   },
   read: {
-    read1: ({ s, t }) => [r`אתם ב־$(${1 + s},\ ${s + t},\ ${1 + 2 * t})$`],
+    read1: ({ s, t }) => [r`אתם ב $(${1 + s},\ ${s + t},\ ${1 + 2 * t})$`],
   },
 } satisfies GuideBehaviors;

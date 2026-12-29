@@ -21,21 +21,21 @@ export const boxF = [['A','B','C','D'], ["A'","B'","C'","D'"], ['A','B',"B'","A'
 export const prism = { A: [0,0,0], B: [3,0,0], C: [0.6,3.6,0], "A'": [0,0,3], "B'": [3,0,3], "C'": [0.6,3.6,3] };
 export const prismF = [['A','B','C'], ["A'","B'","C'"], ['A','B',"B'","A'"], ['B','C',"C'","B'"], ['C','A',"A'","C'"]];
 
-חותכים פינה של תיבה בסכין ישרה, דרך שלושת הקודקודים $B$, $D$ ו־$A'$. מותחים חוט מהפינה $A$ אל הפינה הנגדית $C'$. החוט עובר דרך החתך בנקודה אחת, $P$. היכן היא נמצאת לאורך החוט?
+חותכים פינה של תיבה בסכין ישרה, דרך שלושת הקודקודים $B$, $D$ ו $A'$. מותחים חוט מהפינה $A$ אל הפינה הנגדית $C'$. החוט עובר דרך החתך בנקודה אחת, $P$. היכן היא נמצאת לאורך החוט?
 
-<Solid points={{...box, P: [1, 4/3, 2.6/3]}} faces={boxF} shade={[{of:['B','D',"A'"],color:1}]} segments={[{from:'A',to:"C'",color:2},{from:'B',to:'D',color:1},{from:'D',to:"A'",color:1},{from:"A'",to:'B',color:1}]} dots={['P']} alt="אלכסון התיבה חותך את המישור BDA' בנקודה P" caption="המשולש הצבוע הוא החתך. האלכסון עובר דרכו ב־P." />
+<Solid points={{...box, P: [1, 4/3, 2.6/3]}} faces={boxF} shade={[{of:['B','D',"A'"],color:1}]} segments={[{from:'A',to:"C'",color:2},{from:'B',to:'D',color:1},{from:'D',to:"A'",color:1},{from:"A'",to:'B',color:1}]} dots={['P']} alt="אלכסון התיבה חותך את המישור BDA' בנקודה P" caption="המשולש הצבוע הוא החתך. האלכסון עובר דרכו ב P." />
 
 [ביחידה הקודמת](/lessons/vectors/01-geometric-vectors/05-segments-intersection/) מצאנו נקודת חיתוך של שני קטעים: כתבנו את החץ אליה בשתי דרכים והשווינו. גם כאן נעשה כך. דרך אחת תהיה על הישר, והשנייה על ה**מישור**, ולכן צריך קודם לדעת לכתוב נקודה במישור.
 
 ## איך מתארים נקודה כלשהי במישור
 
-דמיינו שהמישור הוא רצפה של חדר, ואנחנו מתחילים מחוץ לחדר, בנקודה $A$. כדי להגיע לנקודה $P$ על הרצפה עושים שני דברים: קודם **נכנסים** לרצפה בנקודה ידועה, ואז הולכים עליה בשני כיוונים. כיוון אחד לא מספיק, כי הוא משאיר אותנו על קו אחד. אם $K,L,N$ הן שלוש נקודות ידועות במישור, נכנסים ב־$K$ והולכים בכיוונים $\overrightarrow{KL}$ ו־$\overrightarrow{KN}$:
+דמיינו שהמישור הוא רצפה של חדר, ואנחנו מתחילים מחוץ לחדר, בנקודה $A$. כדי להגיע לנקודה $P$ על הרצפה עושים שני דברים: קודם **נכנסים** לרצפה בנקודה ידועה, ואז הולכים עליה בשני כיוונים. כיוון אחד לא מספיק, כי הוא משאיר אותנו על קו אחד. אם $K,L,N$ הן שלוש נקודות ידועות במישור, נכנסים ב $K$ והולכים בכיוונים $\overrightarrow{KL}$ ו $\overrightarrow{KN}$:
 
 $$
 \overrightarrow{AP}=\overrightarrow{AK}+s\,\overrightarrow{KL}+r\,\overrightarrow{KN}
 $$
 
-$\overrightarrow{AK}$ הוא הכניסה, ושני האיברים האחרים הם ההליכה במישור. המספרים $s$ ו־$r$ אומרים כמה הולכים בכל כיוון.
+$\overrightarrow{AK}$ הוא הכניסה, ושני האיברים האחרים הם ההליכה במישור. המספרים $s$ ו $r$ אומרים כמה הולכים בכל כיוון.
 
 בישר יש פרמטר אחד, ובמישור שניים. ביחד שלושה נעלמים. במרחב יש שלושה מקדמים להשוות, של $\underline{u}$, של $\underline{v}$ ושל $\underline{w}$, כלומר שלוש משוואות. לכן בדרך כלל יש פתרון אחד: נקודת חיתוך אחת.
 
@@ -45,14 +45,14 @@ $\overrightarrow{AK}$ הוא הכניסה, ושני האיברים האחרים 
 
 - אם $\underline{u},\underline{v}$ אינם מקבילים, כל וקטור במישור שלהם הוא צירוף לינארי שלהם, **בדרך אחת בלבד**.
 - אם $\underline{u},\underline{v},\underline{w}$ אינם במישור אחד, כל וקטור במרחב הוא צירוף לינארי שלהם, **בדרך אחת בלבד**.
-- ארבע נקודות $K,L,N,P$ (ו־$K,L,N$ לא על ישר אחד) הן במישור אחד בדיוק כאשר $\overrightarrow{KP}=s\overrightarrow{KL}+r\overrightarrow{KN}$.
+- ארבע נקודות $K,L,N,P$ (ו $K,L,N$ לא על ישר אחד) הן במישור אחד בדיוק כאשר $\overrightarrow{KP}=s\overrightarrow{KL}+r\overrightarrow{KN}$.
 - ישר מקביל למישור $KLN$ כאשר כיוונו הוא $s\overrightarrow{KL}+r\overrightarrow{KN}$, ונקודה אחת שלו **אינה** במישור.
 
 </Theorem>
 
 ההוכחה שההצגה יחידה דומה למה שראינו במישור: אילו היו שתי הצגות, אפשר היה לבטא וקטור אחד באמצעות שני האחרים, והם היו במישור אחד.
 
-**באילו שאלות זה מופיע?** מישור עובר דרך שלוש נקודות בגוף, וישר או מקצוע פוגש אותו ב־$P$. שואלים על היחס. זה הסעיף המרכזי בשאלות על וקטורים גאומטריים.
+**באילו שאלות זה מופיע?** מישור עובר דרך שלוש נקודות בגוף, וישר או מקצוע פוגש אותו ב $P$. שואלים על היחס. זה הסעיף המרכזי בשאלות על וקטורים גאומטריים.
 
 <Steps title="השיטה">
 
@@ -69,22 +69,22 @@ $\overrightarrow{AK}$ הוא הכניסה, ושני האיברים האחרים 
 
 נענה על שאלת הפתיחה. נסמן $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. היכן המישור $BDA'$ פוגש את $AC'$?
 
-**על הישר.** $\overrightarrow{AC'}=\underline{u}+\underline{v}+\underline{w}$, ו־$P$ היא חלק $k$ ממנו: $\overrightarrow{AP}=k\underline{u}+k\underline{v}+k\underline{w}$.
+**על הישר.** $\overrightarrow{AC'}=\underline{u}+\underline{v}+\underline{w}$, ו $P$ היא חלק $k$ ממנו: $\overrightarrow{AP}=k\underline{u}+k\underline{v}+k\underline{w}$.
 
-**במישור.** ניכנס ב־$B$, כי $\overrightarrow{AB}=\underline{u}$ פשוט, ונלך בכיוונים $\overrightarrow{BD}=\underline{v}-\underline{u}$ ו־$\overrightarrow{BA'}=\underline{w}-\underline{u}$:
+**במישור.** ניכנס ב $B$, כי $\overrightarrow{AB}=\underline{u}$ פשוט, ונלך בכיוונים $\overrightarrow{BD}=\underline{v}-\underline{u}$ ו $\overrightarrow{BA'}=\underline{w}-\underline{u}$:
 
 $$
 \overrightarrow{AP}=\underline{u}+s(\underline{v}-\underline{u})+r(\underline{w}-\underline{u})
 $$
 
-$\underline{u},\underline{v},\underline{w}$ אינם במישור אחד, ולכן ההצגה יחידה. מקדם $\underline{v}$ נותן $s=k$, מקדם $\underline{w}$ נותן $r=k$, ומקדם $\underline{u}$ נותן $1-s-r=k$. לכן $1-2k=k$ ו־$k=\frac13$.
+$\underline{u},\underline{v},\underline{w}$ אינם במישור אחד, ולכן ההצגה יחידה. מקדם $\underline{v}$ נותן $s=k$, מקדם $\underline{w}$ נותן $r=k$, ומקדם $\underline{u}$ נותן $1-s-r=k$. לכן $1-2k=k$ ו $k=\frac13$.
 
-המישור חותך את האלכסון בשליש הדרך מ־$A$. לא השתמשנו באף אורך או זווית, ולכן זה נכון **בכל** תיבה.
+המישור חותך את האלכסון בשליש הדרך מ $A$. לא השתמשנו באף אורך או זווית, ולכן זה נכון **בכל** תיבה.
 </Example>
 
 <Example title="מישור שחותך המשך של מקצוע">
 
-במנסרה $ABCA'B'C'$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. $D$ אמצע $BB'$, ו־$\overrightarrow{CE}=\frac13\underline{w}$. המישור $A'DE$ חותך את המשך $AB$ בנקודה $F$. מצאו את $\frac{AF}{AB}$.
+במנסרה $ABCA'B'C'$: $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AC}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. $D$ אמצע $BB'$, ו $\overrightarrow{CE}=\frac13\underline{w}$. המישור $A'DE$ חותך את המשך $AB$ בנקודה $F$. מצאו את $\frac{AF}{AB}$.
 
 <Solid points={{...prism,D:[3,0,1.5],E:[0.6,3.6,1]}} faces={prismF} shade={[{of:["A'",'D','E'],color:3}]} segments={[{from:"A'",to:'D',color:3},{from:'D',to:'E',color:3},{from:'E',to:"A'",color:3}]} dots={['D','E']} alt="מנסרה משולשת עם המישור A'DE" />
 
@@ -106,7 +106,7 @@ $$
 
 <Example title="ישר מקביל למישור">
 
-בתיבה: $K$ אמצע $AB$, $M$ אמצע $B'C'$. הוכיחו ש־$KM$ מקביל למישור $ACC'A'$.
+בתיבה: $K$ אמצע $AB$, $M$ אמצע $B'C'$. הוכיחו ש $KM$ מקביל למישור $ACC'A'$.
 
 <Solid points={{...box,K:[1.5,0,0],M:[3,2,2.6]}} faces={boxF} shade={[{of:['A','C',"C'","A'"],color:1}]} segments={[{from:'K',to:'M',color:2},{from:'A',to:'C',color:1},{from:"A'",to:"C'",color:1}]} dots={['K','M']} alt="תיבה עם הקטע KM והמישור האלכסוני ACC'A'" />
 
@@ -114,7 +114,7 @@ $$
 
 1. הכיוון: $\overrightarrow{KM}=\frac12\underline{u}+\underline{w}+\frac12\underline{v}$.
 2. במישור: $\overrightarrow{AC}=\underline{u}+\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. לכן $\overrightarrow{KM}=\frac12\overrightarrow{AC}+\overrightarrow{AA'}$.
-3. $\overrightarrow{AK}=\frac12\underline{u}$ אינו צירוף של $\underline{u}+\underline{v}$ ו־$\underline{w}$, ולכן $K$ אינה במישור. הישר מקביל לו.
+3. $\overrightarrow{AK}=\frac12\underline{u}$ אינו צירוף של $\underline{u}+\underline{v}$ ו $\underline{w}$, ולכן $K$ אינה במישור. הישר מקביל לו.
 
 </Reveal>
 </Example>

@@ -22,15 +22,15 @@ export default function TileExpand() {
     <Sim name="TileExpand" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-0.75, 2.15]} y={[-0.15, 2.6]} aspect={0.8} axes={false} grid={false} label={`הכפל של 2+i ב־${cTex(w)} בארבע משבצות, ${Math.min(k, 4)} פתוחות`}>
+        <Plot x={[-0.75, 2.15]} y={[-0.15, 2.6]} aspect={0.8} axes={false} grid={false} label={`הכפל של 2+i ב ${cTex(w)} בארבע משבצות, ${Math.min(k, 4)} פתוחות`}>
           {AT.map(([x, y], j) => { const real = j === 0 || j === 3; const c = real ? C.b : C.a; const open = j < k; return <g key={j}>
             <Poly close pts={[p(x + 0.03, y + 0.03), p(x + 0.97, y + 0.03), p(x + 0.97, y + 0.97), p(x + 0.03, y + 0.97)]} stroke={open ? c : C.muted} fill={open ? c : 'none'} fillOpacity={0.16} />
             <Label at={p(x + 0.5, y + 0.5)} text={open ? (j === 3 && k >= 5 ? num(list[3]!.re) : raw[j]!) : '?'} anchor="middle" dx={0} dy={8} fill={open ? c : C.muted} size={24} /></g>; })}
           {[['2', -0.3, 1.5], ['i', -0.3, 0.5], ['3', 0.5, 2.25], [`${s}2i`, 1.5, 2.25]].map(([t, x, y]) => <Label key={`${t}${x}`} at={p(x as number, y as number)} text={t as string} anchor="middle" dx={0} dy={7} size={21} />)}
         </Plot></>}>
       <Controls>
-        <Row><Btn primary onClick={() => go(k < 5 ? k + 1 : 0)}>{k < 4 ? 'פתחו משבצת' : k === 4 ? 'החליפו $i^2$ ב־$-1$' : 'מההתחלה'}</Btn></Row>
-        <Row label="כופלים את $2+i$ ב־">{(['plus', 'minus'] as const).map((j) => <Btn key={j} on={j === id} onClick={() => go(0, j)}>{`$${cTex(W[j])}$`}</Btn>)}</Row>
+        <Row><Btn primary onClick={() => go(k < 5 ? k + 1 : 0)}>{k < 4 ? 'פתחו משבצת' : k === 4 ? 'החליפו $i^2$ ב $-1$' : 'מההתחלה'}</Btn></Row>
+        <Row label="כופלים את $2+i$ ב ">{(['plus', 'minus'] as const).map((j) => <Btn key={j} on={j === id} onClick={() => go(0, j)}>{`$${cTex(W[j])}$`}</Btn>)}</Row>
       </Controls>
       <Readout lines={[k === 0 ? 'עוד לא פתחנו משבצות.' : k === 4 ? `עד כאן $${cTex(sum)}$, ועוד המשבצת עם $i^2$.` : k === 5 ? `סך הכול: $${cTex(timesZ(w))}$` : `עד כאן: $${cTex(sum)}$`]} />
       <Reply {...tileReply(guess, seen.length > 0)} />

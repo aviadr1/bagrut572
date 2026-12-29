@@ -77,7 +77,7 @@ function List({ start, view, print, exams, lessons }: Parameters<Kind['Picker']>
           </section>
         );
       })}
-      <p className="muted">דף הנוסחאות שמותר במבחן: <a href={CLASS_SHEET} target="_blank" rel="noopener">דף הנוסחאות ל־4 יחידות (PDF)</a></p>
+      <p className="muted">דף הנוסחאות שמותר במבחן: <a href={CLASS_SHEET} target="_blank" rel="noopener">דף הנוסחאות ל 4 יחידות (PDF)</a></p>
     </section>
   );
 }

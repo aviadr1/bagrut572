@@ -28,7 +28,7 @@ export default function ThreePumps() {
           {[L, R, T].map((q, i) => <Label key={i} at={q} text={'ABC'[i]!} anchor="middle" dx={[-14, 14, 0][i]!} dy={[18, 18, -14][i]!} fill={C.fg} size={17} />)}
           <Dot at={O} r={7} fill={C.c} />
         </Plot></>}>
-      <Controls><Slider label="המרחק של C צפונה מהקו שבין A ל־B" value={h - 1} min={2.5} max={9} step={0.5} show={fmt(h - 1, 1)} onChange={(v) => { const n = v + 1; setH(n); if (meetAt(n).y < 0.999) see('out'); }} /></Controls>
+      <Controls><Slider label="המרחק של C צפונה מהקו שבין A ל B" value={h - 1} min={2.5} max={9} step={0.5} show={fmt(h - 1, 1)} onChange={(v) => { const n = v + 1; setH(n); if (meetAt(n).y < 0.999) see('out'); }} /></Controls>
       <Live items={[{ text: `המרחק מהנקודה לכל משאבה: $${fmt(dist(O, L), 2)}$`, tone: C.c }, { text: say, strong: true }]} />
       <Reply {...meetReply(g, seen.includes('out'))} />
     </Sim>

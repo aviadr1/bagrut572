@@ -3,7 +3,7 @@
   "title": "צירוף של $\\underline u,\\underline v,\\underline w$",
   "topic": "vectors",
   "tryIt": "הגיעו לנקודת היעד בשלושה צעדים, ואז החליפו מתיבה למקבילון.",
-  "notice": "המקדמים נקבעים רק מהיחסים על הקטעים. כל מסלול מ־$A$ אל $M$ נותן אותו צירוף.",
+  "notice": "המקדמים נקבעים רק מהיחסים על הקטעים. כל מסלול מ $A$ אל $M$ נותן אותו צירוף.",
   "presets": [
     {
       "id": "vectors-01-geometric-vectors-01-add-and-scale",

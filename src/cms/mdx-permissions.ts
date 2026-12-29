@@ -600,13 +600,13 @@ export const permissions: Record<string, readonly string[]> = {
     "143357c1c08921c2571b40771814090bcb5e2315717e686ba3b74a7f48b2c914", // lessons/g9-geometry/02-isosceles/03-isosceles-combined
     "18903473c8fafce895e33ec6641402598ba6c51e8ff808d6c7508f53ded0f0ed", // lessons/g10-extremum/03-on-graphs
     "1c34925aa8e629c25115bc5d2cf4b186686a6f2622206367d7efcc461218713f", // lessons/g9-geometry/03-quadrilaterals/03-trapezoid
-    "21bb153bbc5cbd5e0b38e4823b4035557590e41f32d49e1c0806a89a0bd17ead", // lessons/g9-geometry/02-isosceles/02-prove-isosceles
     "31a52635ff4fa1373ffab3ce27e83d40e6348610c1b6bd841937ee7bce0a8431", // lessons/g9-geometry/01-parallel-lines/01-angles-on-parallels
     "33d44e5ad1ff291241067af9ca4758d9ab0fbcb7fec32de2370608b8c347fad1", // lessons/g10-roots/01-meet-root
     "35f989cb883bc26883a5b1432e684c0a1d2bd9a613466f3cd91ecc9abac8bf28", // lessons/g9-geometry/02-isosceles/01-properties
     "368bd8a42d674f2c42ba6a6d0150465e5003180b9e329385b10bd3503a0d2165", // lessons/g10-roots/03-derivative
     "36c01e405f6e3baa7a4d1e250599c0936bff684c29cb046989e25af7f18c7288", // lessons/g9-geometry/01-parallel-lines/01-angles-on-parallels
     "40f29cae70a08c4abfd90d3e1a34befcf8da26176a81d94e01c421773eb52d2d", // lessons/g10-derivative/03-tangent
+    "4245b5cf1f38f9d6ebe0adfb276a3047f543540d68d2772a1a7b678030914110", // lessons/g9-geometry/02-isosceles/01-properties
     "491a72014c315c190501704f92ebd78b7558b056a00428d2aef8408d10b5e197", // lessons/sequences/03-infinite-sum/02-formula
     "4c302b7e318b5dc0fc064332748eb4b27ee51afb3d1ff1619b78e9ecbadb35ad", // lessons/sequences/03-infinite-sum/02-formula
     "550cab19f5b00b4c174efbb92284d393893044be788ccfc7edcdb4a2ff256487", // lessons/growth/01-models/02-percent-to-factor
@@ -615,21 +615,21 @@ export const permissions: Record<string, readonly string[]> = {
     "5c739882d9300571cfadb022742c86b134fe13bdcf1f12f4ce38ff9a2eaa9849", // lessons/g9-geometry/01-parallel-lines/03-parallel-combined
     "5cae32af7320a4cfb4d49d793c77e2560918ce7bffde637a9d68bc332a432a46", // lessons/sequences/03-infinite-sum/02-formula
     "61ee4453e79db14d32fd3d3486c9d10130030cff1597f0de7882f2db0ca197b2", // lessons/g10-derivative/03-tangent
-    "636e2b9f2fd97f75f26b255899902666d7322de7a137e6cd33bfda15ad607b11", // lessons/g9-geometry/02-isosceles/01-properties
     "717cfb1f4761f233b5e70f86c628a3a1855d9c687949fca594e7732f6309837e", // lessons/g9-geometry/01-parallel-lines
     "731a1026e90ca939b4453e1788d5cb4ed66d6ea62e15541b9ada24c518b4f99d", // lessons/g9-geometry/01-parallel-lines/02-prove-parallel
+    "75159d6edc4b14df7488a4ab093fe1ab602e7531a0151b50a2ac4307a95110ca", // lessons/g9-geometry/03-quadrilaterals/04-midsegment-and-right
     "75e71cfa3cbcdd697bfe260e447a4e22e6313d6d1e152c2654d4ae0ee85cf282", // lessons/g9-geometry/02-isosceles/03-isosceles-combined
     "75fbf74463830b329d9bc92917e97987cad68e61192ab8e13d015310a79982cb", // lessons/sequences/03-infinite-sum/02-formula
+    "7702c0a09ce42eb70f29d6485f786709dd89d908800b8bb3ac8ca48e9331e974", // lessons/g9-geometry/02-isosceles/02-prove-isosceles
     "7886db85650167e8b12eb6c3713448403d5f9d4436f277198012086d04d947c5", // lessons/g9-geometry/01-parallel-lines/01-angles-on-parallels
     "7af9f87ef5caf494af5834852bd811f050ff2ac7b79745bf5b16bea13b2a27e0", // lessons/g10-extremum/04-with-roots
-    "7db42401b6403ce8ce18819b5bae3cffacf767c66e1ef452a1300113dfb40e0a", // lessons/g9-geometry/03-quadrilaterals/04-midsegment-and-right
     "7e5ea5d2106c4da2f1c8c9c17d11f8cc37b2e9e5de2acf4b8e67afc4fd6da8c7", // lessons/g9-geometry/02-isosceles/02-prove-isosceles
     "808ee64b0e9aa6f7684930f19dc87e2be6da8e14ae9fe12ae2e5ebb6b82d9d4c", // lessons/g9-geometry/02-isosceles/02-prove-isosceles
     "89bb968e7f53dac0bb1f29815a4a8f9af9aa435d30644600d50a2cf40b47ce54", // lessons/sequences/03-infinite-sum/02-formula
     "8a8c9b5686d7354178df8f5ab626079434fbb6ae65361118efd5f1bf087348a6", // lessons/g10-derivative/05-derivative-graph
     "8b579e51e7ae8d6d61d940538a2f3d78d56394459753bc24f5dbb6181c1c2fee", // lessons/g10-derivative/01-rate-of-change
+    "8e2d72986e3bdc55ced02fb12243a6bc68119a87c823c1e018943e7162e745a9", // lessons/g9-geometry/01-parallel-lines/03-parallel-combined
     "8e5498a6dbfdf3c2b58030013e4eef75898c09cb78300a5f007b688e9c3acc38", // lessons/growth/01-models/02-percent-to-factor
-    "8efbdb36d4f51a4545a2c00a8fdcffd3d80abadace6d36b97ddcbb4b10aa1343", // lessons/g9-geometry/01-parallel-lines/03-parallel-combined
     "9185d48e67ffd2a347196fa3c591efc28da09ba4b3c740adf00c254f9c8f08f5", // lessons/g9-geometry/01-parallel-lines/02-prove-parallel
     "938b12d34b9db7b5c90f822fe6fed7af17c4bfc7a8228aa9f007665ff4d15e6c", // lessons/g10-derivative/05-derivative-graph
     "986869b18b830483759592bbaecdb27472aecbbce0b5b1781d88db83d28e4ae5", // lessons/g10-derivative/03-tangent
@@ -642,13 +642,12 @@ export const permissions: Record<string, readonly string[]> = {
     "a55b43c7657f46a7dee0ca682fb7b2399aefcde117726b3d4e60dfbe710a134d", // lessons/g9-geometry/02-isosceles/02-prove-isosceles
     "a5cf90e86c26f4769f96cdae2ffcd592d9bd578849ac509331110c37564bca81", // lessons/g9-geometry/01-parallel-lines/03-parallel-combined
     "a6257f28ca72fa7fa2734aa26213a4e0b50b11aff64ce9512b0cdac5fee9ac48", // lessons/g10-derivative/01-rate-of-change
+    "a638021adff4bcc21449fba95af76581b13f117d235e56776da605779c4e780b", // lessons/g9-geometry/02-isosceles/01-properties
     "a7228623b59173a644cd416c5dc7626f3669de12df8c50c5f2ef0266c99965b2", // lessons/sequences/03-infinite-sum/02-formula
-    "a906ee74ce5089912eb6328e6842b73924fd2d89095f4607e63142219c0aa87a", // lessons/g9-geometry/02-isosceles/01-properties
     "ad5c5e77b080e2f02adde18a30db9db7d51c8c1800ab88da7635f4f64ee3682c", // lessons/g9-geometry/01-parallel-lines/03-parallel-combined
     "b198bb13e5d61fc86c244f3eb44d0d5396fcf849ba03f2807dcaba94328d1e87", // lessons/g9-geometry/01-parallel-lines/02-prove-parallel
     "b5cb3e573f83bb4ed608c907d61f05375617587c1cc83843344a88d46cf061b1", // lessons/g9-geometry/02-isosceles
     "bc2833292e0355dbbe2555a1ccc7e76bdd38c23c01920c89eb7a2fd8e8526492", // lessons/sequences/03-infinite-sum/03-find-ratio
-    "bc58d9d8fcd51efa1501cf7acc513085f6fc81faa9687d07a3cc0d558cdcf623", // lessons/g9-geometry/02-isosceles
     "bd0dc840412afd384ebe370fd25128257e3b8b211f6f48be8a2652aff847dc91", // lessons/g10-extremum/03-on-graphs
     "bff94889fd39e1fbec4c1e1eda3e9dacd7c1ab2213c0d1b26b1cca8a4c35167c", // lessons/g9-geometry/03-quadrilaterals/03-trapezoid
     "c4917649b134d7ad97e096b992a3c9c9a4913839bdd8bd1d250d00eef505a7ee", // lessons/g9-geometry/01-parallel-lines/01-angles-on-parallels
@@ -661,6 +660,7 @@ export const permissions: Record<string, readonly string[]> = {
     "dbbdf9db9a00a10900ee5588b41e1f2db3dffcbd59008ebd7e864ae1b62c4648", // lessons/sequences/03-infinite-sum/03-find-ratio
     "dd37388b6bee1b359ae6df1079a5aa7a8fc25e93277d23c1c44ff711dea1df64", // lessons/g9-geometry/02-isosceles/02-prove-isosceles
     "e149bd03b720cfb6be9f114c351d5bd53e2c3b72edcf74ac201ef17bc036bc0d", // lessons/growth/01-models/02-percent-to-factor
+    "e15362f0d869d2a927099c5b4f4c34cedf5adb8db01d3f5a096790baef2458aa", // lessons/g9-geometry/02-isosceles
     "e27f84f551296670301efa45da9890c400780cf739444f4e2c1b181a3d0361c2", // lessons/g10-roots/04-investigation
     "e2df7e6b61a6f3feca40f963c879b5700042e7f5c105c91337297cfae885f941", // lessons/g10-roots/03-derivative
     "ec06cbfe6c21b522337290e5c1fb88aa865c75b4e65db837a734909bf00d07e8", // lessons/growth/01-models/02-percent-to-factor

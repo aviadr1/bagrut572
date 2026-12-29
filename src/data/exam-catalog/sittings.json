@@ -468,9 +468,9 @@
         "topic": "exp-log",
         "level": 3,
         "outside": false,
-        "asks": "מעריכית ו־ln יחד: נגזרת שהיא ריבוע, גרף הנגזרת ופרמטר לשתי נקודות קיצון",
+        "asks": "מעריכית ו ln יחד: נגזרת שהיא ריבוע, גרף הנגזרת ופרמטר לשתי נקודות קיצון",
         "skills": [
-          "מעריכית משולבת ב־ln",
+          "מעריכית משולבת ב ln",
           "גרף הנגזרת",
           "תנאי לשתי נקודות קיצון"
         ],
@@ -690,7 +690,7 @@
           },
           {
             "parts": "ב,ג",
-            "technique": "אסימפטוטות, קיצון וסקיצה כש־1/x במעריך",
+            "technique": "אסימפטוטות, קיצון וסקיצה כש 1/x במעריך",
             "units": [
               "exp-log/03-investigation/07-log-in-denominator",
               "exp-log/03-investigation/02-extrema",
@@ -716,7 +716,7 @@
         "topic": "exp-log",
         "level": 3,
         "outside": false,
-        "asks": "ביטוי עם 1 חלקי ln בריבוע: פרמטר, פונקציה קדומה ו־ln של ערך מוחלט",
+        "asks": "ביטוי עם 1 חלקי ln בריבוע: פרמטר, פונקציה קדומה ו ln של ערך מוחלט",
         "skills": [
           "ביטוי עם 1 חלקי ln בריבוע",
           "פונקציה קדומה",
@@ -981,9 +981,9 @@
         "topic": "exp-log",
         "level": 2,
         "outside": false,
-        "asks": "מנה עם x ו־ln, הפונקציה 1/f ואינטגרל עם ln בתוך ln",
+        "asks": "מנה עם x ו ln, הפונקציה 1/f ואינטגרל עם ln בתוך ln",
         "skills": [
-          "מנה עם x ו־ln",
+          "מנה עם x ו ln",
           "הופכית כפלית",
           "אינטגרל של ln בתוך ln"
         ],
@@ -1165,7 +1165,7 @@
           },
           {
             "parts": "ג",
-            "technique": "סיבוב ריבוע ומציאת n ו־b במשוואה $z^n=b$",
+            "technique": "סיבוב ריבוע ומציאת n ו b במשוואה $z^n=b$",
             "units": [
               "complex/05-roots/03-polygon-to-equation",
               "complex/03-polar-form/05-rotation-by-angle",
@@ -1476,9 +1476,9 @@
         "topic": "exp-log",
         "level": 2,
         "outside": false,
-        "asks": "מנה של ln ו־x עם פרמטר, שחזור פונקציה מהנגזרת וגרף של ערך מוחלט",
+        "asks": "מנה של ln ו x עם פרמטר, שחזור פונקציה מהנגזרת וגרף של ערך מוחלט",
         "skills": [
-          "מנה של ln ו־x",
+          "מנה של ln ו x",
           "שחזור מהנגזרת",
           "גרף של ערך מוחלט"
         ],
@@ -1502,7 +1502,7 @@
           },
           {
             "parts": "ד",
-            "technique": "פונקציה קדומה דרך נקודה, כש־ln בריבוע",
+            "technique": "פונקציה קדומה דרך נקודה, כש ln בריבוע",
             "units": [
               "exp-log/04-integrals/02-inner-derivative",
               "exp-log/04-integrals/01-basic"
@@ -1906,7 +1906,7 @@
         "parts": [
           {
             "parts": "א",
-            "technique": "כפל ב־i לסיבוב של 90° ומתיחה פי 2",
+            "technique": "כפל ב i לסיבוב של 90° ומתיחה פי 2",
             "units": [
               "complex/02-gauss-plane/05-rotation-by-i",
               "complex/03-polar-form/05-rotation-by-angle"
@@ -1995,9 +1995,9 @@
         "topic": "exp-log",
         "level": 3,
         "outside": false,
-        "asks": "x כפול ביטוי ריבועי ב־ln: פיתול, סקיצת הנגזרת ושטח בעזרת קדומה שהתקבלה",
+        "asks": "x כפול ביטוי ריבועי ב ln: פיתול, סקיצת הנגזרת ושטח בעזרת קדומה שהתקבלה",
         "skills": [
-          "x כפול ביטוי ריבועי ב־ln",
+          "x כפול ביטוי ריבועי ב ln",
           "נקודת פיתול",
           "סקיצת הנגזרת",
           "שטחים"
@@ -2245,9 +2245,9 @@
         "topic": "exp-log",
         "level": 3,
         "outside": false,
-        "asks": "מנה של ln פחות x ו־ln ועוד x, כשנקודה אחת ידועה רק כאות",
+        "asks": "מנה של ln פחות x ו ln ועוד x, כשנקודה אחת ידועה רק כאות",
         "skills": [
-          "מנה של ביטויים עם ln ו־x",
+          "מנה של ביטויים עם ln ו x",
           "מעריכית של פונקציה"
         ],
         "parts": [
@@ -2795,7 +2795,7 @@
           },
           {
             "parts": "ג",
-            "technique": "שטח עם מנה של ln ו־x",
+            "technique": "שטח עם מנה של ln ו x",
             "units": [
               "exp-log/04-integrals/02-inner-derivative",
               "exp-log/04-integrals/03-area"
@@ -3005,17 +3005,17 @@
         "topic": "exp-log",
         "level": 2,
         "outside": false,
-        "asks": "x כפול ln של ריבוע: אי־זוגיות, הפונקציה 1/f ופונקציה קדומה",
+        "asks": "x כפול ln של ריבוע: אי זוגיות, הפונקציה 1/f ופונקציה קדומה",
         "skills": [
           "x כפול ln",
-          "אי־זוגיות",
+          "אי זוגיות",
           "הופכית כפלית",
           "פונקציה קדומה"
         ],
         "parts": [
           {
             "parts": "א",
-            "technique": "תחום, חיתוך והוכחת אי־זוגיות",
+            "technique": "תחום, חיתוך והוכחת אי זוגיות",
             "units": [
               "exp-log/02-logarithmic/01-domain",
               "exp-log/02-logarithmic/02-rules-and-equations",
@@ -3040,7 +3040,7 @@
           },
           {
             "parts": "ד",
-            "technique": "קדומה לשבר עם x ו־ln במכנה",
+            "technique": "קדומה לשבר עם x ו ln במכנה",
             "units": [
               "exp-log/04-integrals/02-inner-derivative"
             ]
@@ -3256,9 +3256,9 @@
         "topic": "exp-log",
         "level": 2,
         "outside": false,
-        "asks": "פונקציה אי־זוגית לפי תכונות, ln של הפונקציה ואינטגרל של פונקציה זוגית",
+        "asks": "פונקציה אי זוגית לפי תכונות, ln של הפונקציה ואינטגרל של פונקציה זוגית",
         "skills": [
-          "פונקציה אי־זוגית",
+          "פונקציה אי זוגית",
           "ln של פונקציה",
           "פונקציה קדומה"
         ],
@@ -3431,7 +3431,7 @@
           },
           {
             "parts": "ב,ג",
-            "technique": "ריבוע שמרכזו בראשית: כפל ב־i",
+            "technique": "ריבוע שמרכזו בראשית: כפל ב i",
             "units": [
               "complex/02-gauss-plane/05-rotation-by-i",
               "complex/02-gauss-plane/04-areas",
@@ -3731,7 +3731,7 @@
         "topic": "exp-log",
         "level": 2,
         "outside": false,
-        "asks": "ביטוי ריבועי בחזקה עם בסיס 3, ln של הפונקציה והסבר לאי־שוויון של אינטגרל",
+        "asks": "ביטוי ריבועי בחזקה עם בסיס 3, ln של הפונקציה והסבר לאי שוויון של אינטגרל",
         "skills": [
           "משוואה ריבועית בחזקה",
           "פרמטר",
@@ -3889,7 +3889,7 @@
           },
           {
             "parts": "ב",
-            "technique": "חזקות 4n ו־4n+2: מתי ממשי ומתי מדומה",
+            "technique": "חזקות 4n ו 4n+2: מתי ממשי ומתי מדומה",
             "units": [
               "complex/04-de-moivre/03-real-or-imaginary",
               "complex/04-de-moivre/02-high-powers",
@@ -4150,7 +4150,7 @@
         "topic": "exp-log",
         "level": 1,
         "outside": false,
-        "asks": "מנה של סכום והפרש מעריכיות: אי־זוגיות, סקיצה ושטח עם ישר",
+        "asks": "מנה של סכום והפרש מעריכיות: אי זוגיות, סקיצה ושטח עם ישר",
         "skills": [
           "מנה של סכום והפרש מעריכיות",
           "שטח עם ישר"
@@ -4158,7 +4158,7 @@
         "parts": [
           {
             "parts": "א,ב",
-            "technique": "אסימפטוטות, עלייה, אי־זוגיות וסקיצה",
+            "technique": "אסימפטוטות, עלייה, אי זוגיות וסקיצה",
             "units": [
               "exp-log/03-investigation/01-asymptotes",
               "exp-log/03-investigation/02-extrema",
@@ -4329,16 +4329,16 @@
         "topic": "complex",
         "level": 2,
         "outside": false,
-        "asks": "משוואה דו־ריבועית, מלבן ומשוואה עם שורשים מדומים",
+        "asks": "משוואה דו ריבועית, מלבן ומשוואה עם שורשים מדומים",
         "skills": [
-          "משוואה דו־ריבועית",
+          "משוואה דו ריבועית",
           "מלבן",
           "שורשים מדומים"
         ],
         "parts": [
           {
             "parts": "א",
-            "technique": "הצבה במשוואה דו־ריבועית",
+            "technique": "הצבה במשוואה דו ריבועית",
             "units": [
               "complex/06-equations/04-substitution",
               "complex/05-roots/01-nth-roots",
@@ -4600,7 +4600,7 @@
           },
           {
             "parts": "ד",
-            "technique": "n ו־c במשוואה שכל המספרים פותרים",
+            "technique": "n ו c במשוואה שכל המספרים פותרים",
             "units": [
               "complex/05-roots/03-polygon-to-equation",
               "complex/05-roots/04-roots-of-unity",
@@ -5195,17 +5195,17 @@
         "topic": "complex",
         "level": 2,
         "outside": false,
-        "asks": "שורשים מסדר 6, זוגות נגדיים, סכום אפס ומשוואה אחת ל־12 מספרים",
+        "asks": "שורשים מסדר 6, זוגות נגדיים, סכום אפס ומשוואה אחת ל 12 מספרים",
         "skills": [
           "שורשים מסדר 6",
           "שורשים נגדיים",
           "סכום אפס",
-          "משוואה ל־12 מספרים"
+          "משוואה ל 12 מספרים"
         ],
         "parts": [
           {
             "parts": "א",
-            "technique": "פתרון משוואה ממעלה 6 אחרי חלוקה ב־i",
+            "technique": "פתרון משוואה ממעלה 6 אחרי חלוקה ב i",
             "units": [
               "complex/05-roots/01-nth-roots",
               "complex/01-algebraic-form/01-powers-of-i"
@@ -5523,7 +5523,7 @@
         "parts": [
           {
             "parts": "א",
-            "technique": "אותן נקודות קיצון לפונקציה ול־ln שלה",
+            "technique": "אותן נקודות קיצון לפונקציה ול ln שלה",
             "units": [
               "exp-log/02-logarithmic/03-derivative",
               "exp-log/05-derivative-graphs/03-combined"
@@ -6091,7 +6091,7 @@
         "outside": false,
         "asks": "סדרה עם מנה iz: נוסחת הסכום פותרת משוואה ממעלה 4, ומשולש שווה צלעות",
         "skills": [
-          "סכום חמישה איברים כביטוי ב־z",
+          "סכום חמישה איברים כביטוי ב z",
           "פתרון פולינום דרך נוסחת הסכום",
           "פסילת שורש המכנה",
           "משולש שווה צלעות בסיבוב"
@@ -6116,7 +6116,7 @@
           },
           {
             "parts": "ג",
-            "technique": "סיבוב ב־60° למשולש שווה צלעות",
+            "technique": "סיבוב ב 60° למשולש שווה צלעות",
             "units": [
               "complex/03-polar-form/05-rotation-by-angle"
             ]
@@ -6173,7 +6173,7 @@
         "topic": "exp-log",
         "level": 3,
         "outside": false,
-        "asks": "זיהוי הגרפים של f, f' ו־f'', ומרחק אנכי מקסימלי ומינימלי ביניהם",
+        "asks": "זיהוי הגרפים של f, f' ו f'', ומרחק אנכי מקסימלי ומינימלי ביניהם",
         "skills": [
           "התאמת פונקציה ונגזרותיה",
           "קיצון של מרחק"
@@ -6350,7 +6350,7 @@
         "answerPage": 2,
         "video": "https://www.youtube.com/watch?v=klcRGCPy4ss&list=PLejElsCmvhTCkeedrpem8onMwEE8ILDGT",
         "extraId": "solution-isrageo",
-        "extraLabel": "פתרון מוסבר צעד־אחר־צעד (isrageo)"
+        "extraLabel": "פתרון מוסבר צעד אחר צעד (isrageo)"
       },
       {
         "n": 4,
@@ -6614,7 +6614,7 @@
         "topic": "exp-log",
         "level": 2,
         "outside": false,
-        "asks": "מעריכית של פונקציה שומרת על נקודות הקיצון, ו־x כפול ln של חזקה",
+        "asks": "מעריכית של פונקציה שומרת על נקודות הקיצון, ו x כפול ln של חזקה",
         "skills": [
           "מעריכית של פונקציה",
           "x כפול ln של חזקה"
@@ -6638,7 +6638,7 @@
           },
           {
             "parts": "ד",
-            "technique": "אי־זוגיות, קיצון וסקיצה",
+            "technique": "אי זוגיות, קיצון וסקיצה",
             "units": [
               "exp-log/03-investigation/04-symmetry-and-absolute",
               "exp-log/02-logarithmic/03-derivative",
@@ -6757,7 +6757,7 @@
           },
           {
             "parts": "ב",
-            "technique": "קודקוד במשולש ישר זווית שווה שוקיים: כפל ב־i",
+            "technique": "קודקוד במשולש ישר זווית שווה שוקיים: כפל ב i",
             "units": [
               "complex/02-gauss-plane/05-rotation-by-i"
             ]
@@ -6788,7 +6788,7 @@
         "parts": [
           {
             "parts": "א",
-            "technique": "מינימום של פונקציית עזר ואי־שוויון",
+            "technique": "מינימום של פונקציית עזר ואי שוויון",
             "units": [
               "exp-log/03-investigation/02-extrema",
               "exp-log/01-exponential/02-derivative"
@@ -7203,10 +7203,10 @@
         "topic": "exp-log",
         "level": 2,
         "outside": false,
-        "asks": "מנה מעריכית: חקירה, חסם לאינטגרל וסימטריה של פונקציה אי־זוגית אחרי הזזה",
+        "asks": "מנה מעריכית: חקירה, חסם לאינטגרל וסימטריה של פונקציה אי זוגית אחרי הזזה",
         "skills": [
           "מנה מעריכית",
-          "הזזה לפונקציה אי־זוגית",
+          "הזזה לפונקציה אי זוגית",
           "אינטגרלים"
         ],
         "parts": [
@@ -7228,7 +7228,7 @@
           },
           {
             "parts": "ג",
-            "technique": "הזזה לפונקציה אי־זוגית ומסקנה על אינטגרלים",
+            "technique": "הזזה לפונקציה אי זוגית ומסקנה על אינטגרלים",
             "units": [
               "exp-log/03-investigation/04-symmetry-and-absolute",
               "exp-log/03-investigation/05-transformations",
@@ -7371,7 +7371,7 @@
         "parts": [
           {
             "parts": "א",
-            "technique": "סיבוב ב־120°",
+            "technique": "סיבוב ב 120°",
             "units": [
               "complex/03-polar-form/05-rotation-by-angle",
               "complex/05-roots/02-regular-polygon"
@@ -7406,7 +7406,7 @@
         "asks": "מעריכית של ריבועית, שתי נגזרות באותה מערכת וחציית שטח לפי סימטריה",
         "skills": [
           "מעריכית זוגית",
-          "נגזרת אי־זוגית",
+          "נגזרת אי זוגית",
           "חציית שטח"
         ],
         "parts": [
@@ -7420,7 +7420,7 @@
           },
           {
             "parts": "ב",
-            "technique": "אי־זוגיות, חיתוכים וסקיצה של נגזרות",
+            "technique": "אי זוגיות, חיתוכים וסקיצה של נגזרות",
             "units": [
               "exp-log/03-investigation/04-symmetry-and-absolute",
               "exp-log/05-derivative-graphs/01-read-derivative",

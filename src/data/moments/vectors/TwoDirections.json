@@ -2,8 +2,8 @@
   "version": 1,
   "id": "vectors/TwoDirections",
   "title": "להגיע לנקודה בשני כיוונים",
-  "instructions": "מותר ללכת רק בכיוון $\\underline u$ ובכיוון $\\underline v$. מ־$O$ צריך להגיע ל־$P$.",
-  "question": "בכמה צירופים של $\\alpha$ ו־$\\beta$ אפשר להגיע ל־$P$?",
+  "instructions": "מותר ללכת רק בכיוון $\\underline u$ ובכיוון $\\underline v$. מ $O$ צריך להגיע ל $P$.",
+  "question": "בכמה צירופים של $\\alpha$ ו $\\beta$ אפשר להגיע ל $P$?",
   "options": [
     {
       "id": "one",
@@ -21,6 +21,6 @@
   "caption": "המרחק בין הקו המקווקו לנקודה P",
   "headers": [
     "$\\alpha$",
-    "מרחק הקו מ־$P$"
+    "מרחק הקו מ $P$"
   ]
 }

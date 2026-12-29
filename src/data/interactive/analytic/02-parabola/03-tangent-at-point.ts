@@ -9,7 +9,7 @@ export default {
     draw1: ({ t }) => [{ m: 'poly', pts: par(1, 6), color: 'a' }, { m: 'fn', f: line(t), color: 'b' }, { m: 'dot', at: [(t * t) / 2, -t], color: 'b', hollow: true }, { m: 'dot', at: [2, 2], label: 'P' }],
   },
   read: {
-    read1: ({ t }) => [r`הישר פוגש את הפרבולה גם ב־$\left(${(t * t) / 2},\,${-t}\right)$`],
+    read1: ({ t }) => [r`הישר פוגש את הפרבולה גם ב $\left(${(t * t) / 2},\,${-t}\right)$`],
   },
   predicate: {
     predicate1: ({ t }) => Math.abs(t + 2) <= 0.5,

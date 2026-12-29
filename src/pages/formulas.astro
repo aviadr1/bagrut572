@@ -136,7 +136,7 @@ const withSheet = VISIBLE_COURSES.filter((c) => c.formulaSheet).map((c) => c.id)
   const q = document.getElementById('q') as HTMLInputElement;
   const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-show]')];
   const rows = [...document.querySelectorAll<HTMLElement>('li[data-text]')];
-  const norm = (s: string) => s.toLowerCase().replace(/[\u0591-\u05C7]/g, '').replace(/[־\-]/g, ' ').replace(/["'״׳]/g, '').replace(/\s+/g, ' ').trim();
+  const norm = (s: string) => s.toLowerCase().replace(/[\u0591-\u05C7]/g, '').replace(/[ \-]/g, ' ').replace(/["'״׳]/g, '').replace(/\s+/g, ' ').trim();
   const text = new Map(rows.map((r) => [r, norm(r.dataset.text!)]));
   const topics = [...document.querySelectorAll<HTMLElement>('.topic')], picks = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')];
   let show = 'all', topic = '';

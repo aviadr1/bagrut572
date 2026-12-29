@@ -24,8 +24,8 @@ export default function CrossedSticks() {
           {([[A, 'A'], [B, 'B'], [Cc, 'C'], [D, 'D']] as const).map(([at, n]) => <Corner key={n} at={at} name={n} from={o} />)}<Dot at={o} r={5} fill={C.fg} />
         </Plot></>}>
       <Controls>
-        <Slider label="מ־$A$ עד החיתוך" value={u} min={1} max={5} step={0.5} show={`${u}`} onChange={(n) => move(n, v)} />
-        <Slider label="מ־$B$ עד החיתוך" value={v} min={1} max={5} step={0.5} show={`${v}`} onChange={(n) => move(u, n)} />
+        <Slider label="מ $A$ עד החיתוך" value={u} min={1} max={5} step={0.5} show={`${u}`} onChange={(n) => move(n, v)} />
+        <Slider label="מ $B$ עד החיתוך" value={v} min={1} max={5} step={0.5} show={`${v}`} onChange={(n) => move(u, n)} />
       </Controls>
       <Live items={[{ text: `$AC=BD=${STICK}$` }, { text: `עכשיו: ${KINDS.find(([x]) => x === k)![2]}`, strong: true }]} />
       <Reply {...stickReply(g, seen.includes('rect') && seen.length > 1)} />

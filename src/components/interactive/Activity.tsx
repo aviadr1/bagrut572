@@ -7,18 +7,20 @@ import { WidgetView } from './Picture';
 import './graph-intro.css';
 
 /** Feedback is local. Starting the guide still uses its saved position. */
-export default function Activity({ step }: { step: Preview }) {
+export default function Activity({ step, goal }: { step: Preview; goal?: string }) {
   const w = step.widget;
   const [state, setState] = useState(() => initial(w.params));
   const [checked, setChecked] = useState(false);
   const [edited, setEdited] = useState(false);
   const solved = !edited && step.goal(state);
   const feedback = solved ? step.done : step.near.find(n => n.when(state))?.say || step.help.nudge;
+  const showTitle = Boolean(step.title && step.title.trim() !== goal?.trim());
   function move(next: State) {
     setChecked(false);
     setState(next);
   }
   return <>
+    {showTitle && <h3 className="gl-activity-title"><MathText text={step.title} /></h3>}
     <p><MathText text={step.previewText ?? w.intro?.preset.intro ?? step.text} /></p>
     <div className="gl-check" data-solved={solved}>
       <button type="button" className="btn" disabled={edited} onClick={() => setChecked(true)}>בדיקה</button>

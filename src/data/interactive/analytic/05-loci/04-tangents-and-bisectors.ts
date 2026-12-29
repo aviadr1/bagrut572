@@ -15,7 +15,7 @@ export default {
   },
   read: {
     read1: ({ x, y }) => { const d = x * x + y * y - 16; return [d > 0 ? r`$PT=${two(Math.sqrt(d))}$` : d === 0 ? r`$P$ על המעגל` : 'מכאן אין משיק']; },
-    read2: ({ m }) => { const k = 6 / Math.hypot(1, m); return [r`המרחקים: $${two((k * Math.abs(2 - m)) / Math.sqrt(5))}$ $\;$ ו־$\;$ $${two((k * Math.abs(1 - 2 * m)) / Math.sqrt(5))}$`]; },
+    read2: ({ m }) => { const k = 6 / Math.hypot(1, m); return [r`המרחקים: $${two((k * Math.abs(2 - m)) / Math.sqrt(5))}$ $\;$ ו $\;$ $${two((k * Math.abs(1 - 2 * m)) / Math.sqrt(5))}$`]; },
   },
   predicate: {
     predicate1: ({ x, y }) => x * x + y * y === 25,

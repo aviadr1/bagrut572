@@ -18,7 +18,7 @@ export default function CushionShot() {
     <Sim name="CushionShot" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-0.8, 10.4]} y={[-4.6, 4.8]} aspect={0.84} yName="" label={`הכדור פוגע בדופן ב־${fmt(a)}, ומעל 8 הוא בגובה ${fmt(at)}`}>
+        <Plot x={[-0.8, 10.4]} y={[-4.6, 4.8]} aspect={0.84} yName="" label={`הכדור פוגע בדופן ב ${fmt(a)}, ומעל 8 הוא בגובה ${fmt(at)}`}>
           <Poly pts={[p(-0.6, 0), p(10, 0), p(10, 4.4), p(-0.6, 4.4)]} close stroke={C.muted} width={1} fill={C.c} fillOpacity={0.1} /><Seg a={p(-0.6, 0)} b={p(10, 0)} stroke={C.fg} width={4} />
           {ghost && <><Poly pts={[p(-0.6, 0), p(10, 0), p(10, -4.4), p(-0.6, -4.4)]} close stroke={C.muted} width={1} dash="3 5" /><Fn f={straight(a)} from={a} to={end} stroke={C.a} width={2} dash="5 5" /><Dot at={p(gx, -gy)} r={8} fill={C.muted} /></>}
           <Fn f={path(a)} from={0} to={end} stroke={C.a} width={3} /><Dot at={p(gx, gy)} r={9} fill={C.c} /><Dot at={p(0, START)} r={8} fill={C.fg} />

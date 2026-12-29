@@ -10,7 +10,7 @@
       "title": "מי גדול יותר?",
       "text": "$M$ אמצע $BC$. לאיזה משולש שטח גדול יותר, השמאלי $ABM$ או הימני $AMC$?",
       "figure": {
-        "label": "משולש ABC נטוי והתיכון AM. ABM משמאל ו־AMC מימין",
+        "label": "משולש ABC נטוי והתיכון AM. ABM משמאל ו AMC מימין",
         "x": [
           -1.1379,
           12.1379
@@ -185,13 +185,13 @@
           "say": "כן. עכשיו נראה למה זה נכון תמיד."
         }
       ],
-      "reveal": "$BM=MC$, והגובה מ־$A$ לישר $BC$ משותף. אותו בסיס ואותו גובה נותנים אותו שטח."
+      "reveal": "$BM=MC$, והגובה מ $A$ לישר $BC$ משותף. אותו בסיס ואותו גובה נותנים אותו שטח."
     },
     {
       "slot": 2,
       "kind": "manipulate",
       "title": "רבע מהשטח",
-      "text": "הזיזו את $D$ על $BC$ עד ש־$\\triangle ABD$ יהיה בדיוק רבע מ־$\\triangle ABC$.",
+      "text": "הזיזו את $D$ על $BC$ עד ש $\\triangle ABD$ יהיה בדיוק רבע מ $\\triangle ABC$.",
       "widget": {
         "label": "משולש ABC ונקודה D שזזה על BC",
         "x": [
@@ -280,17 +280,17 @@
               }
             ]
           },
-          "say": "$\\triangle ABD$ עדיין גדול מ־$9$."
+          "say": "$\\triangle ABD$ עדיין גדול מ $9$."
         },
         {
-          "say": "$\\triangle ABD$ כבר קטן מ־$9$."
+          "say": "$\\triangle ABD$ כבר קטן מ $9$."
         }
       ],
       "help": {
-        "nudge": "הגובה לא משתנה. איזה חלק מ־$BC$ ייתן רבע מהשטח?",
+        "nudge": "הגובה לא משתנה. איזה חלק מ $BC$ ייתן רבע מהשטח?",
         "explain": "$BD=\\frac{12}4=3$.",
         "sub": {
-          "ask": "אם $BD$ הוא שליש מ־$BC$, מה חלקו של $\\triangle ABD$ בשטח?",
+          "ask": "אם $BD$ הוא שליש מ $BC$, מה חלקו של $\\triangle ABD$ בשטח?",
           "options": [
             {
               "text": "שליש",
@@ -310,7 +310,7 @@
       "slot": 3,
       "kind": "choice",
       "title": "שווים או חופפים?",
-      "text": "$AM$ תיכון, $AB=7$ ו־$AC=11$. מה נכון?",
+      "text": "$AM$ תיכון, $AB=7$ ו $AC=11$. מה נכון?",
       "options": [
         {
           "text": "השטחים שווים, המשולשים לא חופפים",
@@ -319,7 +319,7 @@
         },
         {
           "text": "המשולשים חופפים",
-          "say": "יש $BM=MC$ ו־$AM$ משותפת, אבל הצלע השלישית שונה."
+          "say": "יש $BM=MC$ ו $AM$ משותפת, אבל הצלע השלישית שונה."
         },
         {
           "text": "השטחים שונים, כי הצלעות שונות",
@@ -336,7 +336,7 @@
       "slot": 4,
       "kind": "order",
       "title": "נקודה על התיכון",
-      "text": "$AM$ תיכון ו־$P$ עליו. סדרו הוכחה ש־$S_{\\triangle ABP}=S_{\\triangle ACP}$.",
+      "text": "$AM$ תיכון ו $P$ עליו. סדרו הוכחה ש $S_{\\triangle ABP}=S_{\\triangle ACP}$.",
       "figure": {
         "label": "משולש ABC, תיכון AM ונקודה P עליו",
         "x": [
@@ -554,7 +554,7 @@
         },
         {
           "text": "$S_{\\triangle ABM}=S_{\\triangle ACM}$ וגם $S_{\\triangle PBM}=S_{\\triangle PCM}$",
-          "why": "משתמשים באמצע פעמיים, מ־$A$ ומ־$P$."
+          "why": "משתמשים באמצע פעמיים, מ $A$ ומ $P$."
         },
         {
           "text": "מחסרים, ומקבלים $S_{\\triangle ABP}=S_{\\triangle ACP}$",
@@ -571,7 +571,7 @@
       "slot": 5,
       "kind": "input",
       "title": "שני תיכונים",
-      "text": "$AM$ תיכון ב־$\\triangle ABC$, ו־$CN$ תיכון ב־$\\triangle AMC$. שטח $\\triangle CMN$ הוא $11$. מה שטח $\\triangle ABC$?",
+      "text": "$AM$ תיכון ב $\\triangle ABC$, ו $CN$ תיכון ב $\\triangle AMC$. שטח $\\triangle CMN$ הוא $11$. מה שטח $\\triangle ABC$?",
       "before": "S=",
       "answer": {
         "kind": "number",
@@ -587,12 +587,12 @@
         {
           "kind": "number",
           "value": 33,
-          "say": "כל תיכון **חוצה**. לכן כופלים ב־$2$ בכל שלב."
+          "say": "כל תיכון **חוצה**. לכן כופלים ב $2$ בכל שלב."
         }
       ],
       "help": {
         "nudge": "$CN$ חוצה את $\\triangle AMC$.",
-        "explain": "$S_{\\triangle AMC}=22$ ו־$S_{\\triangle ABC}=44$.",
+        "explain": "$S_{\\triangle AMC}=22$ ו $S_{\\triangle ABC}=44$.",
         "sub": {
           "ask": "מה שטח $\\triangle AMC$?",
           "options": [
@@ -603,7 +603,7 @@
             },
             {
               "text": "$5.5$",
-              "say": "$\\triangle CMN$ הוא חצי מ־$\\triangle AMC$, לא להפך."
+              "say": "$\\triangle CMN$ הוא חצי מ $\\triangle AMC$, לא להפך."
             }
           ]
         }

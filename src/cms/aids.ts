@@ -33,7 +33,7 @@ export function aidCollections(titles: Record<string, string>): FileCollection[]
         id, title,
         { name: 'items', label: 'נוסחאות', widget: 'list', min: 1, allow_duplicate: false, summary: '{{fields.title}}', fields: [
           id, title,
-          { name: 'tex', label: 'נוסחה', widget: 'text', hint: 'כתבו ב־LaTeX ללא סימני דולר. להפרדה בין נוסחאות השתמשו ב־\\qquad.' },
+          { name: 'tex', label: 'נוסחה', widget: 'text', hint: 'כתבו ב LaTeX ללא סימני דולר. להפרדה בין נוסחאות השתמשו ב \\qquad.' },
           { name: 'link', label: 'שיעור או יחידה לתרגול', widget: 'select', options: targets(topic, false) },
           { ...text('note', 'הערה'), required: false },
           { name: 'official', label: 'בדף הנוסחאות הרשמי', widget: 'boolean', required: false, default: false },

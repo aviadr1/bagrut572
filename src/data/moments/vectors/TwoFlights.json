@@ -7,11 +7,11 @@
   "options": [
     {
       "id": "a",
-      "label": "כש־$A$ בצומת"
+      "label": "כש $A$ בצומת"
     },
     {
       "id": "b",
-      "label": "כש־$B$ בצומת"
+      "label": "כש $B$ בצומת"
     },
     {
       "id": "between",

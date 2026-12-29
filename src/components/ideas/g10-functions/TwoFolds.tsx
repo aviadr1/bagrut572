@@ -18,7 +18,7 @@ export default function TwoFolds() {
     <Sim name="TwoFolds" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-5, 5]} y={[-5, 5]} aspect={0.95} label={`דגל צבעוני, קודקודו ב־(${tip.x},${tip.y}), ודגל מקווקו שהסתובב ${deg} מעלות`}>
+        <Plot x={[-5, 5]} y={[-5, 5]} aspect={0.95} label={`דגל צבעוני, קודקודו ב (${tip.x},${tip.y}), ודגל מקווקו שהסתובב ${deg} מעלות`}>
           <Poly pts={FLAG} close stroke={C.muted} width={1.25} fill={C.muted} fillOpacity={0.12} /><Poly pts={shape} close stroke={C.a} width={3} fill={C.a} fillOpacity={0.3} />
           <Poly pts={FLAG.map((q) => turn(q, deg))} close stroke={C.b} width={3} dash="6 5" /><Dot at={tip} r={6} fill={C.a} /><Dot at={p(0, 0)} r={5} fill={C.fg} />
         </Plot></>}>

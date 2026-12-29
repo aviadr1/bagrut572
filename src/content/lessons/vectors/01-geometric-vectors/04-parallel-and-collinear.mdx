@@ -1,6 +1,6 @@
 ---
 title: וקטורים מקבילים ונקודות על ישר אחד
-summary: 'מראים ש־$\underline{a}=k\underline{b}$, ומסיקים מקבילות או מיקום על ישר משותף'
+summary: 'מראים ש $\underline{a}=k\underline{b}$, ומסיקים מקבילות או מיקום על ישר משותף'
 minutes: 7
 level: 2
 technique: 'כפולה של וקטור'
@@ -20,11 +20,11 @@ export const boxF = [['A','B','C','D'], ["A'","B'","C'","D'"], ['A','B',"B'","A'
 
 איך מוכיחים ששני קטעים מקבילים? אפשר למדוד זוויות או לחפש משולשים דומים. בעזרת וקטורים די להשוות מספרים, ונראה איך.
 
-ניקח שני חצים שבנויים מאותם שני צעדים, $\underline{u}$ ו־$\underline{v}$: $\underline{a}=2\underline{u}+4\underline{v}$, ו־$\underline{b}=3\underline{u}+6\underline{v}$. האם הם מקבילים?
+ניקח שני חצים שבנויים מאותם שני צעדים, $\underline{u}$ ו $\underline{v}$: $\underline{a}=2\underline{u}+4\underline{v}$, ו $\underline{b}=3\underline{u}+6\underline{v}$. האם הם מקבילים?
 
 <Drawing x={[-0.6,7.2]} y={[-0.9,6.7]} width={330} height={320} segments={[{from:[0,0],to:[2,0],color:1,thin:true},{from:[2,0],to:[3.2,3.2],color:3,thin:true},{from:[0,0],to:[3.2,3.2],arrow:true,color:2},{from:[2.2,0],to:[5.2,0],color:1,thin:true},{from:[5.2,0],to:[7,4.8],color:3,thin:true},{from:[2.2,0],to:[7,4.8],arrow:true,color:4}]} texts={[{at:[1,-0.55],text:'2u'},{at:[3.2,1.7],text:'4v'},{at:[1.1,1.95],text:'a',color:2},{at:[3.8,-0.55],text:'3u'},{at:[6.75,2.2],text:'6v'},{at:[4.6,3.3],text:'b',color:4}]} alt="החץ a בנוי משני צעדי u וארבעה צעדי v, והחץ b משלושה צעדי u ושישה צעדי v. שני החצים מקבילים" caption="שני משולשים באותה צורה, אחד גדול פי אחד וחצי." />
 
-כדי ללכת לאורך $\underline{a}$ עושים $4$ צעדי $\underline{v}$ על כל $2$ צעדי $\underline{u}$. ב־$\underline{b}$ עושים $6$ על כל $3$. בשתי ההליכות מספר צעדי $\underline{v}$ הוא פי שניים ממספר צעדי $\underline{u}$, ולכן הכיוון זהה. ההבדל הוא רק באורך: $\underline{b}=\frac32\underline{a}$.
+כדי ללכת לאורך $\underline{a}$ עושים $4$ צעדי $\underline{v}$ על כל $2$ צעדי $\underline{u}$. ב $\underline{b}$ עושים $6$ על כל $3$. בשתי ההליכות מספר צעדי $\underline{v}$ הוא פי שניים ממספר צעדי $\underline{u}$, ולכן הכיוון זהה. ההבדל הוא רק באורך: $\underline{b}=\frac32\underline{a}$.
 
 זה המבחן למקבילות. כפל במספר משנה את האורך ולא מסובב את החץ (מספר שלילי הופך את הכיוון, והישר נשאר מקביל). לכן, לשני וקטורים שאינם אפס:
 
@@ -32,18 +32,18 @@ $$
 \underline{a}\parallel\underline{b}\quad\Longleftrightarrow\quad \underline{a}=k\,\underline{b}
 $$
 
-כשכופלים ב־$k$, **כל** המקדמים נכפלים ב־$k$. לכן בודקים שהיחס זהה בכולם. גם הכיוון ההפוך נכון: אם היחס שונה, החצים לא מקבילים. הסיבה היא שלווקטור מסוים יש הצגה אחת בלבד באמצעות $\underline{u},\underline{v},\underline{w}$, כפי שנוכיח ביחידה הבאה.
+כשכופלים ב $k$, **כל** המקדמים נכפלים ב $k$. לכן בודקים שהיחס זהה בכולם. גם הכיוון ההפוך נכון: אם היחס שונה, החצים לא מקבילים. הסיבה היא שלווקטור מסוים יש הצגה אחת בלבד באמצעות $\underline{u},\underline{v},\underline{w}$, כפי שנוכיח ביחידה הבאה.
 
 ## מווקטורים מקבילים לנקודות על ישר
 
 $\underline{a}=k\underline{b}$ מדבר על כיוונים. מה הוא אומר על הקטעים עצמם? זה תלוי בשאלה אם יש נקודה משותפת.
 
 - **אין נקודה משותפת.** אם $\overrightarrow{MN}=k\overrightarrow{AC}$ והקטעים אינם על אותו ישר, הם מקבילים, ויחס האורכים הוא $|k|$.
-- **יש נקודה משותפת.** אם $\overrightarrow{AB}=k\overrightarrow{AC}$, שני החצים יוצאים מ־$A$ באותו כיוון או בכיוון הפוך. דרך $A$ עובר רק ישר אחד בכיוון הזה, ולכן $A,B,C$ על ישר אחד.
+- **יש נקודה משותפת.** אם $\overrightarrow{AB}=k\overrightarrow{AC}$, שני החצים יוצאים מ $A$ באותו כיוון או בכיוון הפוך. דרך $A$ עובר רק ישר אחד בכיוון הזה, ולכן $A,B,C$ על ישר אחד.
 
 זו הסיבה שבהוכחה חייבים לכתוב "$A$ נקודה משותפת". בלי המשפט הזה הוכחנו רק מקבילות.
 
-**באילו שאלות זה מופיע?** בשאלות "הוכיחו ש־$MN\parallel AC$" או "הוכיחו שהנקודות $A,N,K$ על ישר אחד". בשני המקרים מחפשים מספר $k$.
+**באילו שאלות זה מופיע?** בשאלות "הוכיחו ש $MN\parallel AC$" או "הוכיחו שהנקודות $A,N,K$ על ישר אחד". בשני המקרים מחפשים מספר $k$.
 
 <Steps title="השיטה">
 
@@ -57,24 +57,24 @@ $\underline{a}=k\underline{b}$ מדבר על כיוונים. מה הוא אומ�
 
 <Example title="קטע שמחבר אמצעים">
 
-בפירמידה $SABC$: $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$. $M$ אמצע $SA$ ו־$N$ אמצע $SC$. הראו ש־$MN\parallel AC$.
+בפירמידה $SABC$: $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$. $M$ אמצע $SA$ ו $N$ אמצע $SC$. הראו ש $MN\parallel AC$.
 
-צריך להשוות את $\overrightarrow{MN}$ ל־$\overrightarrow{AC}$, ולכן נביע את שניהם באותן אותיות. הכול יוצא מ־$S$, אז בכל פעם סוף פחות התחלה.
+צריך להשוות את $\overrightarrow{MN}$ ל $\overrightarrow{AC}$, ולכן נביע את שניהם באותן אותיות. הכול יוצא מ $S$, אז בכל פעם סוף פחות התחלה.
 
 $\overrightarrow{AC}=\underline{w}-\underline{u}$.
 
-$\overrightarrow{SM}=\frac12\underline{u}$ ו־$\overrightarrow{SN}=\frac12\underline{w}$, ולכן
+$\overrightarrow{SM}=\frac12\underline{u}$ ו $\overrightarrow{SN}=\frac12\underline{w}$, ולכן
 
 $$
 \begin{aligned}\overrightarrow{MN}&=\tfrac12\underline{w}-\tfrac12\underline{u}\\ &=\tfrac12\left(\underline{w}-\underline{u}\right)\\ &=\tfrac12\overrightarrow{AC}\end{aligned}
 $$
 
-הוצאת הגורם המשותף $\frac12$ היא הרגע שבו רואים את התשובה: מה שנשאר בסוגריים הוא $\overrightarrow{AC}$. לכן $MN\parallel AC$, ו־$MN$ הוא חצי מ־$AC$. קיבלנו את משפט קטע האמצעים, בלי להשתמש בו.
+הוצאת הגורם המשותף $\frac12$ היא הרגע שבו רואים את התשובה: מה שנשאר בסוגריים הוא $\overrightarrow{AC}$. לכן $MN\parallel AC$, ו $MN$ הוא חצי מ $AC$. קיבלנו את משפט קטע האמצעים, בלי להשתמש בו.
 </Example>
 
 <Example title="שלוש נקודות על ישר בתיבה">
 
-בתיבה $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. $O$ מרכז הבסיס $ABCD$, ו־$P$ על $A'O$ מקיימת $A'P:PO=2:1$. הוכיחו ש־$A,P,C'$ על ישר אחד.
+בתיבה $\overrightarrow{AB}=\underline{u}$, $\overrightarrow{AD}=\underline{v}$, $\overrightarrow{AA'}=\underline{w}$. $O$ מרכז הבסיס $ABCD$, ו $P$ על $A'O$ מקיימת $A'P:PO=2:1$. הוכיחו ש $A,P,C'$ על ישר אחד.
 
 <Solid points={{...box,O:[1.5,2,0],P:[1,4/3,2.6/3]}} faces={boxF} segments={[{from:"A'",to:'O',color:1},{from:'A',to:"C'",color:2}]} dots={['P','O']} alt="תיבה עם הקטע A'O והאלכסון AC'" />
 
@@ -86,25 +86,25 @@ $$
 \begin{aligned}\overrightarrow{AP}&=\tfrac13\overrightarrow{AA'}+\tfrac23\overrightarrow{AO}\\ &=\tfrac13\underline{w}+\tfrac13\underline{u}+\tfrac13\underline{v}\\ &=\tfrac13\overrightarrow{AC'}\end{aligned}
 $$
 
-$A$ משותפת, ולכן $A,P,C'$ על ישר אחד, ו־$AP=\frac13AC'$.
+$A$ משותפת, ולכן $A,P,C'$ על ישר אחד, ו $AP=\frac13AC'$.
 
 </Reveal>
 </Example>
 
 <Example title="מציאת פרמטר">
 
-לאיזה $m$ הווקטורים $2\underline{u}-\underline{v}+3\underline{w}$ ו־$-6\underline{u}+3\underline{v}+m\underline{w}$ מקבילים?
+לאיזה $m$ הווקטורים $2\underline{u}-\underline{v}+3\underline{w}$ ו $-6\underline{u}+3\underline{v}+m\underline{w}$ מקבילים?
 
 <Reveal>
 
-משני המקדמים הראשונים רואים שהווקטור השני הוא כפול $-3$ מהראשון, כי $\frac{-6}{2}=\frac{3}{-1}=-3$. לכן גם המקדם השלישי נכפל ב־$-3$, ומכאן $m=-3\cdot3=-9$.
+משני המקדמים הראשונים רואים שהווקטור השני הוא כפול $-3$ מהראשון, כי $\frac{-6}{2}=\frac{3}{-1}=-3$. לכן גם המקדם השלישי נכפל ב $-3$, ומכאן $m=-3\cdot3=-9$.
 
 </Reveal>
 </Example>
 
 <Mistake title="מקדם אחד אינו מספיק">
 
-$\underline{u}+2\underline{v}$ ו־$2\underline{u}+3\underline{v}$ אינם מקבילים, אף שהמקדם של $\underline{u}$ הוכפל ב־$2$. **כל** המקדמים צריכים להיכפל באותו מספר.
+$\underline{u}+2\underline{v}$ ו $2\underline{u}+3\underline{v}$ אינם מקבילים, אף שהמקדם של $\underline{u}$ הוכפל ב $2$. **כל** המקדמים צריכים להיכפל באותו מספר.
 
 קל לעצור מוקדם מדי אחרי שהבדיקה הראשונה הצליחה, אבל מקדם אחד תמיד אפשר להתאים, ורק שאר המקדמים מראים אם הכיוון באמת זהה.
 

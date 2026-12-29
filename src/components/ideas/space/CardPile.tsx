@@ -16,7 +16,7 @@ export default function CardPile() {
     <Sim name="CardPile" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-2.8, 7]} y={[-0.6, 6.7]} aspect={0.745} axes={false} grid={false} label={`ערמה של ${n} קלפים, הקודקוד זז ב־${fmt(push)}`}>
+        <Plot x={[-2.8, 7]} y={[-0.6, 6.7]} aspect={0.745} axes={false} grid={false} label={`ערמה של ${n} קלפים, הקודקוד זז ב ${fmt(push)}`}>
           <Poly pts={[p(-SIDE / 2, 0), p(SIDE / 2, 0), p(0, TALL)]} close stroke={C.muted} width={1.5} dash="5 5" />
           {Array.from({ length: n }, (_, i) => { const x = (push * (i + 0.5)) / n; const w = card(n, i) / 2; return <Poly key={i} pts={[p(x - w, i * t), p(x + w, i * t), p(x + w, (i + 1) * t), p(x - w, (i + 1) * t)]} close stroke={C.a} width={n > 20 ? 0.75 : 1.5} fill={C.a} fillOpacity={0.35} />; })}
           <Seg a={p(-SIDE / 2, 0)} b={p(push, TALL)} stroke={C.b} width={3} />

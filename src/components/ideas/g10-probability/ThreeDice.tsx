@@ -18,7 +18,7 @@ export default function ThreeDice() {
     <Sim name="ThreeDice" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
-        <Plot x={[0, 12]} y={[-1.5, 16.7]} aspect={1} axes={false} grid={false} label={`נספרו ${k} צירופים: ${upTo(NINE, k)} סדרים לסכום 9 ו־${upTo(TEN, k)} לסכום 10`}>
+        <Plot x={[0, 12]} y={[-1.5, 16.7]} aspect={1} axes={false} grid={false} label={`נספרו ${k} צירופים: ${upTo(NINE, k)} סדרים לסכום 9 ו ${upTo(TEN, k)} לסכום 10`}>
           {ROWS.map(({ t, y, name, tone }) => <g key={name}>
             <Seg a={p(0.2, y)} b={p(11.8, y)} stroke={C.axis} width={1.5} /><Label at={p(6, y + 6.85)} text={name} anchor="middle" dx={0} dy={5} fill={tone} size={16} />
             {t.map((o, i) => <g key={o.of.join('')}><Label at={p(2 * i + 1, y)} text={o.of.join(' ')} anchor="middle" dx={0} dy={19} fill={i < k ? C.fg : C.muted} size={15} />

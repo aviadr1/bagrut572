@@ -18,9 +18,9 @@ import Drawing from '~/components/ideas/Drawing.astro';
 
 יוצאים לטיול. הולכים $3$ ק"מ מזרחה, פונים, והולכים עוד $4$ ק"מ צפונה. עכשיו רוצים לספר לחבר היכן אנחנו, כדי שיגיע אלינו מנקודת ההתחלה.
 
-<Drawing x={[-0.9,5]} y={[-0.8,4.6]} width={320} height={290} segments={[{from:[0,0],to:[3,0],arrow:true,color:1},{from:[3,0],to:[3,4],arrow:true,color:3},{from:[0,0],to:[3,4],arrow:true,color:2}]} dots={[{at:[0,0],label:'A',dx:-13,dy:6},{at:[3,0],label:'B',dx:15,dy:6},{at:[3,4],label:'C',dx:15,dy:0}]} texts={[{at:[1.5,-0.6],text:'3 ק״מ'},{at:[3.85,1.95],text:'4 ק״מ'}]} alt="הליכה מ-A מזרחה אל B ומשם צפונה אל C, והחץ הישר מ-A אל C" caption="A היא ההתחלה, B היא הפנייה, ו־C היא המקום שבו אנחנו." />
+<Drawing x={[-0.9,5]} y={[-0.8,4.6]} width={320} height={290} segments={[{from:[0,0],to:[3,0],arrow:true,color:1},{from:[3,0],to:[3,4],arrow:true,color:3},{from:[0,0],to:[3,4],arrow:true,color:2}]} dots={[{at:[0,0],label:'A',dx:-13,dy:6},{at:[3,0],label:'B',dx:15,dy:6},{at:[3,4],label:'C',dx:15,dy:0}]} texts={[{at:[1.5,-0.6],text:'3 ק״מ'},{at:[3.85,1.95],text:'4 ק״מ'}]} alt="הליכה מ-A מזרחה אל B ומשם צפונה אל C, והחץ הישר מ-A אל C" caption="A היא ההתחלה, B היא הפנייה, ו C היא המקום שבו אנחנו." />
 
-אפשר לענות בשתי דרכים: לספר את שני הצעדים, או להצביע ישר מ־$A$ אל $C$. שתי ההוראות מביאות את החבר לאותו מקום, ולכן כותבים ביניהן סימן שוויון. $\overrightarrow{AB}$ הוא סימון לחץ שיוצא מ־$A$ ומסתיים ב־$B$:
+אפשר לענות בשתי דרכים: לספר את שני הצעדים, או להצביע ישר מ $A$ אל $C$. שתי ההוראות מביאות את החבר לאותו מקום, ולכן כותבים ביניהן סימן שוויון. $\overrightarrow{AB}$ הוא סימון לחץ שיוצא מ $A$ ומסתיים ב $B$:
 
 $$
 \overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}
@@ -38,9 +38,9 @@ $$
 
 נסו לבנות את אותו חץ בשני סדרים שונים של צעדים. הסיום זהה, כי שני הסדרים הם שני מסלולים סביב אותה מקבילית.
 
-**היפוך.** אם הולכים מ־$A$ ל־$B$ וחוזרים, לא זזנו: $\overrightarrow{AB}+\overrightarrow{BA}=\underline{0}$. לכן $\overrightarrow{BA}$ חייב להיות $-\overrightarrow{AB}$.
+**היפוך.** אם הולכים מ $A$ ל $B$ וחוזרים, לא זזנו: $\overrightarrow{AB}+\overrightarrow{BA}=\underline{0}$. לכן $\overrightarrow{BA}$ חייב להיות $-\overrightarrow{AB}$.
 
-**חיסור.** נניח שיש לנו רק חצים מנקודה אחת $O$, ורוצים להגיע מ־$A$ ל־$B$. אין חץ ישיר, אז עוברים דרך $O$: חוזרים מ־$A$ אל $O$, ומשם אל $B$.
+**חיסור.** נניח שיש לנו רק חצים מנקודה אחת $O$, ורוצים להגיע מ $A$ ל $B$. אין חץ ישיר, אז עוברים דרך $O$: חוזרים מ $A$ אל $O$, ומשם אל $B$.
 
 $$
 \begin{aligned}\overrightarrow{AB}&=\overrightarrow{AO}+\overrightarrow{OB}\\ &=\overrightarrow{OB}-\overrightarrow{OA}\end{aligned}
@@ -67,9 +67,9 @@ $$
 \begin{aligned}\overrightarrow{AB}-\overrightarrow{CB}+\overrightarrow{CD}&=\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}\\&=\overrightarrow{AD}\end{aligned}
 $$
 
-איך חשבנו? רצינו שרשרת, שבה כל חץ מתחיל היכן שהקודם נגמר. אחרי $\overrightarrow{AB}$ אנחנו ב־$B$, ולכן מחפשים חץ שיוצא מ־$B$. יש לנו $-\overrightarrow{CB}$, וזה בדיוק $\overrightarrow{BC}$. עכשיו השרשרת $A\to B\to C\to D$ סגורה.
+איך חשבנו? רצינו שרשרת, שבה כל חץ מתחיל היכן שהקודם נגמר. אחרי $\overrightarrow{AB}$ אנחנו ב $B$, ולכן מחפשים חץ שיוצא מ $B$. יש לנו $-\overrightarrow{CB}$, וזה בדיוק $\overrightarrow{BC}$. עכשיו השרשרת $A\to B\to C\to D$ סגורה.
 
-בדיקה: האות הראשונה והאחרונה בשרשרת הן $A$ ו־$D$, כמו בתשובה.
+בדיקה: האות הראשונה והאחרונה בשרשרת הן $A$ ו $D$, כמו בתשובה.
 
 </Example>
 
@@ -94,7 +94,7 @@ $\overrightarrow{BD}=\overrightarrow{AD}-\overrightarrow{AB}=\underline{v}-\unde
 
 <Reveal>
 
-פותחים סוגריים ומכנסים, כמו באלגברה רגילה: $3\underline{x}-3\underline{u}=\underline{x}+\underline{u}-2\underline{v}$, ולכן $2\underline{x}=4\underline{u}-2\underline{v}$ ו־$\underline{x}=2\underline{u}-\underline{v}$.
+פותחים סוגריים ומכנסים, כמו באלגברה רגילה: $3\underline{x}-3\underline{u}=\underline{x}+\underline{u}-2\underline{v}$, ולכן $2\underline{x}=4\underline{u}-2\underline{v}$ ו $\underline{x}=2\underline{u}-\underline{v}$.
 
 </Reveal>
 </Example>
@@ -103,6 +103,6 @@ $\overrightarrow{BD}=\overrightarrow{AD}-\overrightarrow{AB}=\underline{v}-\unde
 
 $\overrightarrow{AB}$ אינו $\overrightarrow{OA}-\overrightarrow{OB}$. הנקודה $A$ היא ההתחלה, ולכן **אותה** מחסרים.
 
-הטעות קורית כי קוראים את האותיות משמאל לימין, ו־$A$ מופיעה ראשונה. בדיקה מהירה: $\overrightarrow{OA}+\overrightarrow{AB}$ צריך לתת $\overrightarrow{OB}$.
+הטעות קורית כי קוראים את האותיות משמאל לימין, ו $A$ מופיעה ראשונה. בדיקה מהירה: $\overrightarrow{OA}+\overrightarrow{AB}$ צריך לתת $\overrightarrow{OB}$.
 
 </Mistake>

@@ -19,7 +19,7 @@ export default function PowerHill() {
     <Sim name="PowerHill" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
-        <Plot x={[-0.85, 8.6]} y={[-0.08, 0.5]} aspect={0.75} label={`הגרף של ln x חלקי x. הגובה ב־x=${fmt(x)} הוא ${fmt(y, 4)}`}>
+        <Plot x={[-0.85, 8.6]} y={[-0.08, 0.5]} aspect={0.75} label={`הגרף של ln x חלקי x. הגובה ב x=${fmt(x)} הוא ${fmt(y, 4)}`}>
           <Seg a={p(0, y)} b={p(8.6, y)} stroke={C.muted} width={1.5} dash="5 5" />
           <Fn f={(t) => (t > 0 ? quotient(t) : NaN)} stroke={C.a} />
           {STOPS.filter(([, s]) => seen.includes(s)).map(([n, s]) => <Dot key={n} at={p(s, quotient(s))} r={4.5} fill={C.c} />)}
@@ -31,7 +31,7 @@ export default function PowerHill() {
         <Slider label="המקום $x$" value={x} min={1} max={8} step={0.01} show={name ?? fmt(x)} onChange={go} />
         <Row label="עברו אל">{STOPS.map(([n, s]) => <Btn key={n} on={s === x} onClick={() => go(s)}>{`$${n}$`}</Btn>)}</Row>
       </Controls>
-      <Live items={[{ text: `הגובה ב־$x=${name ?? fmt(x)}$ הוא $${fmt(y, 4)}$`, strong: true, tone: C.b }]} />
+      <Live items={[{ text: `הגובה ב $x=${name ?? fmt(x)}$ הוא $${fmt(y, 4)}$`, strong: true, tone: C.b }]} />
       <Reply {...powerReply(guess, both)} />
       <Found caption={wording.caption} head={wording.headers} rows={STOPS.map(([n, s]) => ({ key: n, cells: [`$${n}$`, `$${fmt(quotient(s), 4)}$`], seen: seen.includes(s), now: s === x }))} />
     </Sim>

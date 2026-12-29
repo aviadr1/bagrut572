@@ -12,6 +12,6 @@ export default {
     draw1: ({ x }) => [fn((t) => (t * t) / 2), line(2, 2, 2), line(x, x, (x * x) / 2, 'c'), dot(2, 2), dot(x, (x * x) / 2, undefined, 'c')],
   },
   read: {
-    read1: ({ x }) => [r`השיפועים: $2$ ו־$${n2(x)}$`, r`המכפלה: $${n2(2 * x)}$`],
+    read1: ({ x }) => [r`השיפועים: $2$ ו $${n2(x)}$`, r`המכפלה: $${n2(2 * x)}$`],
   },
 } satisfies GuideBehaviors;

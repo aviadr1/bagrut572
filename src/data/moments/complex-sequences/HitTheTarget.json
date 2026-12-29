@@ -2,7 +2,7 @@
   "version": 1,
   "id": "complex-sequences/HitTheTarget",
   "title": "להביא את האיבר הרביעי למינוס 8",
-  "instructions": "$a_1=1$. שנו את המנה עד ש־$a_4$ יפגע במטרה, $-8$.",
+  "instructions": "$a_1=1$. שנו את המנה עד ש $a_4$ יפגע במטרה, $-8$.",
   "question": "כמה מנות מרוכבות מקיימות $q^3=-8$?",
   "options": [
     {

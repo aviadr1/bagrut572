@@ -8,7 +8,7 @@
       "slot": 1,
       "kind": "find",
       "title": "מה נחשב מרחק?",
-      "text": "$P$ על חוצה הזווית $A$. $PD\\perp AB$ ו־$PE\\perp AC$. $K$ היא נקודה אחרת על $AC$. מצאו את השורה השגויה.",
+      "text": "$P$ על חוצה הזווית $A$. $PD\\perp AB$ ו $PE\\perp AC$. $K$ היא נקודה אחרת על $AC$. מצאו את השורה השגויה.",
       "figure": {
         "label": "זווית A, חוצה הזווית ועליו P, אנכים לשתי הזרועות, ונקודה נוספת K על AC",
         "x": [
@@ -329,13 +329,13 @@
           "say": "תקין. אלה שני המרחקים, והם שווים."
         },
         {
-          "text": "$PK=PD$, כי $K$ ו־$D$ על הזרועות",
+          "text": "$PK=PD$, כי $K$ ו $D$ על הזרועות",
           "wrong": true,
-          "say": "$PK$ לא מאונך ל־$AC$, ולכן הוא לא המרחק. הוא ארוך ממנו."
+          "say": "$PK$ לא מאונך ל $AC$, ולכן הוא לא המרחק. הוא ארוך ממנו."
         },
         {
           "text": "$PK\\gt PE$",
-          "say": "תקין. ב־$\\triangle PEK$ הקטע $PK$ הוא היתר."
+          "say": "תקין. ב $\\triangle PEK$ הקטע $PK$ הוא היתר."
         },
         {
           "text": "$AD=AE$",
@@ -344,7 +344,7 @@
       ],
       "help": {
         "nudge": "חפשו קטע שאין לידו זווית ישרה.",
-        "explain": "המרחק מ־$AC$ הוא $PE$ בלבד."
+        "explain": "המרחק מ $AC$ הוא $PE$ בלבד."
       },
       "done": "מרחק מישר הוא אורך האנך, וכל קטע אחר אליו ארוך יותר."
     },
@@ -352,7 +352,7 @@
       "slot": 2,
       "kind": "manipulate",
       "title": "אותו מרחק משתי צלעות",
-      "text": "הזיזו את $D$ על $BC$ עד שמרחקה מ־$AB$ יהיה שווה למרחקה מ־$AC$.",
+      "text": "הזיזו את $D$ על $BC$ עד שמרחקה מ $AB$ יהיה שווה למרחקה מ $AC$.",
       "widget": {
         "label": "משולש ישר זווית ABC, נקודה D על BC והאנך ממנה ליתר",
         "x": [
@@ -415,21 +415,21 @@
               }
             ]
           },
-          "say": "$D$ קרובה יותר ל־$AB$."
+          "say": "$D$ קרובה יותר ל $AB$."
         },
         {
-          "say": "$D$ קרובה יותר ל־$AC$."
+          "say": "$D$ קרובה יותר ל $AC$."
         }
       ],
       "help": {
-        "nudge": "$DC$ הוא המרחק מ־$AC$, ו־$DE$ המרחק מ־$AB$. השוו ביניהם.",
-        "explain": "ב־$CD=6$ גם $DE=6$.",
+        "nudge": "$DC$ הוא המרחק מ $AC$, ו $DE$ המרחק מ $AB$. השוו ביניהם.",
+        "explain": "ב $CD=6$ גם $DE=6$.",
         "sub": {
-          "ask": "אם $D$ קרובה מדי ל־$AB$, לאן להזיז אותה?",
+          "ask": "אם $D$ קרובה מדי ל $AB$, לאן להזיז אותה?",
           "options": [
             {
               "text": "לכיוון $C$",
-              "say": "כן, כך מתרחקים מ־$AB$ ומתקרבים ל־$AC$.",
+              "say": "כן, כך מתרחקים מ $AB$ ומתקרבים ל $AC$.",
               "ok": true
             },
             {
@@ -445,7 +445,7 @@
       "slot": 3,
       "kind": "order",
       "title": "למה המרחקים שווים?",
-      "text": "$P$ על חוצה הזווית $A$, ו־$PD$, $PE$ מאונכים לזרועות. סדרו את ההוכחה.",
+      "text": "$P$ על חוצה הזווית $A$, ו $PD$, $PE$ מאונכים לזרועות. סדרו את ההוכחה.",
       "figure": {
         "label": "זווית A, חוצה הזווית ועליו P, ואנכים לזרועות",
         "x": [
@@ -728,12 +728,12 @@
       },
       "lines": [
         {
-          "text": "$\\sphericalangle DAP=\\sphericalangle EAP$ ו־$\\sphericalangle ADP=\\sphericalangle AEP=90^\\circ$",
+          "text": "$\\sphericalangle DAP=\\sphericalangle EAP$ ו $\\sphericalangle ADP=\\sphericalangle AEP=90^\\circ$",
           "why": "אלה הנתונים: חוצה זווית ושני אנכים."
         },
         {
           "text": "גם $\\sphericalangle APD=\\sphericalangle APE$",
-          "why": "הזווית השלישית משלימה ל־$180^\\circ$, ולכן צריך קודם את שתי האחרות."
+          "why": "הזווית השלישית משלימה ל $180^\\circ$, ולכן צריך קודם את שתי האחרות."
         },
         {
           "text": "$\\triangle ADP\\cong\\triangle AEP$ לפי ז.צ.ז, ולכן $PD=PE$",
@@ -750,9 +750,9 @@
       "slot": 4,
       "kind": "input",
       "title": "מהמפגש חזרה לזווית",
-      "text": "חוצי הזוויות מ־$B$ ומ־$C$ נפגשים ב־$I$, ו־$\\sphericalangle BIC=124^\\circ$. מה גודל $\\sphericalangle A$?",
+      "text": "חוצי הזוויות מ $B$ ומ $C$ נפגשים ב $I$, ו $\\sphericalangle BIC=124^\\circ$. מה גודל $\\sphericalangle A$?",
       "figure": {
-        "label": "משולש ABC, חוצי הזוויות מ־B ומ־C נפגשים ב־I",
+        "label": "משולש ABC, חוצי הזוויות מ B ומ C נפגשים ב I",
         "x": [
           -0.931,
           9.931
@@ -928,19 +928,19 @@
         {
           "kind": "number",
           "value": 56,
-          "say": "$56^\\circ$ הוא סכום החצאים של $B$ ושל $C$. צריך להכפיל, ואז להשלים ל־$180^\\circ$."
+          "say": "$56^\\circ$ הוא סכום החצאים של $B$ ושל $C$. צריך להכפיל, ואז להשלים ל $180^\\circ$."
         },
         {
           "kind": "number",
           "value": 112,
-          "say": "זה $\\sphericalangle B+\\sphericalangle C$. נשאר להשלים ל־$180^\\circ$."
+          "say": "זה $\\sphericalangle B+\\sphericalangle C$. נשאר להשלים ל $180^\\circ$."
         }
       ],
       "help": {
-        "nudge": "מה סכום הזוויות ליד $B$ וליד $C$ ב־$\\triangle BIC$?",
-        "explain": "$180^\\circ-124^\\circ=56^\\circ$ הוא חצי מ־$\\sphericalangle B+\\sphericalangle C$. לכן הסכום $112^\\circ$, ו־$\\sphericalangle A=68^\\circ$.",
+        "nudge": "מה סכום הזוויות ליד $B$ וליד $C$ ב $\\triangle BIC$?",
+        "explain": "$180^\\circ-124^\\circ=56^\\circ$ הוא חצי מ $\\sphericalangle B+\\sphericalangle C$. לכן הסכום $112^\\circ$, ו $\\sphericalangle A=68^\\circ$.",
         "sub": {
-          "ask": "$56^\\circ$ הוא איזה חלק מ־$\\sphericalangle B+\\sphericalangle C$?",
+          "ask": "$56^\\circ$ הוא איזה חלק מ $\\sphericalangle B+\\sphericalangle C$?",
           "options": [
             {
               "text": "חצי",
@@ -949,7 +949,7 @@
             },
             {
               "text": "הכול",
-              "say": "ב־$\\triangle BIC$ יש רק חצאים של הזוויות."
+              "say": "ב $\\triangle BIC$ יש רק חצאים של הזוויות."
             }
           ]
         }
@@ -963,7 +963,7 @@
       "text": "$I$ מפגש חוצי הזוויות של $\\triangle ABC$. מה תמיד נכון?",
       "options": [
         {
-          "text": "האנכים מ־$I$ לשלוש הצלעות שווים",
+          "text": "האנכים מ $I$ לשלוש הצלעות שווים",
           "say": "כל חוצה משווה שני אנכים, ויחד כולם שווים.",
           "ok": true
         },
@@ -1174,7 +1174,7 @@
             },
             {
               "text": "$36r$",
-              "say": "שכחתם את ה־$\\frac12$ של שטח משולש."
+              "say": "שכחתם את ה $\\frac12$ של שטח משולש."
             }
           ]
         }

@@ -16,7 +16,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=J3JmobxtdgE",
-    "title": "הסתברות — סולם 0 עד 1 והמקרים הרצויים | מתמטיקה לכיתה ח׳",
+    "title": "הסתברות, סולם 0 עד 1 והמקרים הרצויים | מתמטיקה לכיתה ח׳",
     "channel": "קליק של ידע",
     "lang": "he",
     "topic": "g10-probability",
@@ -28,7 +28,7 @@
       "g10-probability/01-events/02-complement"
     ],
     "minutes": 3,
-    "why": "סולם ההסתברות מ־0 עד 1, מקרים רצויים מתוך כל המקרים, והמאורע המשלים."
+    "why": "סולם ההסתברות מ 0 עד 1, מקרים רצויים מתוך כל המקרים, והמאורע המשלים."
   },
   {
     "url": "https://www.youtube.com/watch?v=mdjtLP4Vi8M",
@@ -64,7 +64,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=1pIospkmJws",
-    "title": "מאורעות זרים וחיבור הסתברויות — לפחות אחד | מתמטיקה לכיתה ט׳",
+    "title": "מאורעות זרים וחיבור הסתברויות, לפחות אחד | מתמטיקה לכיתה ט׳",
     "channel": "קליק של ידע",
     "lang": "he",
     "topic": "g10-probability",
@@ -109,7 +109,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=r845Q89KvJ0",
-    "title": "טבלה דו-ממדית | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "title": "טבלה דו ממדית | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
     "topic": "g10-probability",
@@ -126,7 +126,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=x-6FQ0vK0U0",
-    "title": "הסתברות: טבלה תלת-ראשית (3 עמודות / 3 שורות) עם נעלם p (שאלוני 471 ו-571)",
+    "title": "הסתברות: טבלה תלת ראשית (3 עמודות / 3 שורות) עם נעלם p (שאלוני 471 ו 571)",
     "channel": " NEXT LEVEL - Oriel Tsarfati",
     "lang": "he",
     "topic": "g10-probability",
@@ -141,7 +141,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=w_0zj5Ic4Kw",
-    "title": "הסתברות מותנית — חישוב בצמצום האפשרויות | מתמטיקה לכיתה ט׳",
+    "title": "הסתברות מותנית, חישוב בצמצום האפשרויות | מתמטיקה לכיתה ט׳",
     "channel": "קליק של ידע",
     "lang": "he",
     "topic": "g10-probability",
@@ -167,11 +167,11 @@
       "g10-probability/02-table/05-combined"
     ],
     "minutes": 5,
-    "why": "טבלה דו־ממדית שבה חלק מהתאים הם נעלמים, ברמה של שאלון 471."
+    "why": "טבלה דו ממדית שבה חלק מהתאים הם נעלמים, ברמה של שאלון 471."
   },
   {
     "url": "https://www.youtube.com/watch?v=-LUswHexJHY",
-    "title": "הסתברות מותנית - P(AB)=P(A∩B)⁄P(B) | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "title": "הסתברות מותנית, P(AB)=P(A∩B)⁄P(B) | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
     "topic": "g10-probability",
@@ -201,7 +201,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=ddP-zaQFDWQ",
-    "title": "מאורעות בלתי תלויים - שלוש בדיקות שקולות | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "title": "מאורעות בלתי תלויים, שלוש בדיקות שקולות | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
     "topic": "g10-probability",
@@ -212,7 +212,7 @@
       "g10-probability/03-conditional/03-independence"
     ],
     "minutes": 4,
-    "why": "שלוש בדיקות שקולות לאי־תלות והשלמת טבלה לפיהן; אם כתוב $P(A\\mid B)$, אצלנו זה $P(A/B)$."
+    "why": "שלוש בדיקות שקולות לאי תלות והשלמת טבלה לפיהן; אם כתוב $P(A\\mid B)$, אצלנו זה $P(A/B)$."
   },
   {
     "url": "https://www.youtube.com/watch?v=7K_wUP9Xqyw",
@@ -231,7 +231,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=Md1242jsllQ",
-    "title": "מה זה מאורעות תלויים ובלתי תלויים-פשוט וקל אך מי שלא ידע לא הצליח להשלים את הטבלה וויתר על השאלה.",
+    "title": "מה זה מאורעות תלויים ובלתי תלויים פשוט וקל אך מי שלא ידע לא הצליח להשלים את הטבלה וויתר על השאלה.",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -242,7 +242,7 @@
       "g10-probability/03-conditional/04-combined"
     ],
     "minutes": 4,
-    "why": "קטע משאלת מתכונת: בעזרת אי־תלות מוצאים את משבצת החיתוך ומשלימים את כל הטבלה."
+    "why": "קטע משאלת מתכונת: בעזרת אי תלות מוצאים את משבצת החיתוך ומשלימים את כל הטבלה."
   },
   {
     "url": "https://www.youtube.com/watch?v=M7Ui_zs-_3Y",
@@ -261,7 +261,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=7fBVjBEamIA",
-    "title": "עץ הסתברויות רב-שלבי | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "title": "עץ הסתברויות רב שלבי | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
     "topic": "g10-probability",
@@ -322,7 +322,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=BGmP5N5jbJE",
-    "title": "נוסחת בייס - בדיקה חיובית למחלה נדירה | מתמטיקה לכיתה י׳ · 4 יח״ל",
+    "title": "נוסחת בייס, בדיקה חיובית למחלה נדירה | מתמטיקה לכיתה י׳ · 4 יח״ל",
     "channel": "קליק של ידע",
     "lang": "he",
     "topic": "g10-probability",
@@ -352,7 +352,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=YIaQqNc1Q0k",
-    "title": "הסתברות: עץ הסתברויות עם כמות לא ידועה – \"קוראים לזה x ומתגלגלים\" (שאלוני 471 ו-571)",
+    "title": "הסתברות: עץ הסתברויות עם כמות לא ידועה · \"קוראים לזה x ומתגלגלים\" (שאלוני 471 ו 571)",
     "channel": " NEXT LEVEL - Oriel Tsarfati",
     "lang": "he",
     "topic": "g10-probability",
@@ -363,11 +363,11 @@
       "g10-probability/04-tree/06-combined"
     ],
     "minutes": 6,
-    "why": "כשמספר הכדורים אינו ידוע: מסמנים אותו ב־$x$ ובונים את העץ כרגיל."
+    "why": "כשמספר הכדורים אינו ידוע: מסמנים אותו ב $x$ ובונים את העץ כרגיל."
   },
   {
     "url": "https://www.youtube.com/watch?v=M2AxFw1crRg",
-    "title": "פתרון בגרות 471 (35471) קיץ מועד ב 2025 שאלה 3 – הסתברות: תפוחים ואגסים במגירות",
+    "title": "פתרון בגרות 471 (35471) קיץ מועד ב 2025 שאלה 3 · הסתברות: תפוחים ואגסים במגירות",
     "channel": "פשוט להצליח במתמטיקה ",
     "lang": "he",
     "topic": "g10-probability",
@@ -623,11 +623,11 @@
       "g10-probability/03-conditional/02-two-directions"
     ],
     "minutes": 4,
-    "why": "באנגלית: בפחות מארבע דקות רואים איך אותו חיתוך מחבר בין $P(A|B)$ ל־$P(B|A)$."
+    "why": "באנגלית: בפחות מארבע דקות רואים איך אותו חיתוך מחבר בין $P(A|B)$ ל $P(B|A)$."
   },
   {
     "url": "https://www.youtube.com/watch?v=oY4YT91qSqc",
-    "title": "קורס הסתברות-שיעור 11-הסתברות מותנית בעץ.",
+    "title": "קורס הסתברות שיעור 11 הסתברות מותנית בעץ.",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -644,7 +644,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=I_qi937r_hA",
-    "title": "קורס הסתברות-שיעור 10-הסתברות עץ חלק ג",
+    "title": "קורס הסתברות שיעור 10 הסתברות עץ חלק ג",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -659,7 +659,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=2DuGDcyFTGk",
-    "title": "קורס הסתברות-שיעור 8-הסתברות עץ חלק א",
+    "title": "קורס הסתברות שיעור 8 הסתברות עץ חלק א",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -674,7 +674,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=-DlqHZlQ21Q",
-    "title": "קורס הסתברות-שיעור 9-הסתברות עץ חלק ב",
+    "title": "קורס הסתברות שיעור 9 הסתברות עץ חלק ב",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -689,7 +689,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=IKj_VquQgWY",
-    "title": "קורס הסתברות-שיעור 7-הסתברות מותנית טבלה תרגול שאלות",
+    "title": "קורס הסתברות שיעור 7 הסתברות מותנית טבלה תרגול שאלות",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -702,11 +702,11 @@
       "g10-probability/03-conditional/01-definition"
     ],
     "minutes": 21,
-    "why": "תרגול פתרון שאלות הסתברות מותנית באמצעות טבלה דו-ממדית."
+    "why": "תרגול פתרון שאלות הסתברות מותנית באמצעות טבלה דו ממדית."
   },
   {
     "url": "https://www.youtube.com/watch?v=2LwuTXjf1Nw",
-    "title": "קורס הסתברות-שיעור 6-הסתברות מותנית טבלה חלק  ב",
+    "title": "קורס הסתברות שיעור 6 הסתברות מותנית טבלה חלק ב",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -719,11 +719,11 @@
       "g10-probability/03-conditional/01-definition"
     ],
     "minutes": 20,
-    "why": "המשך הסתברות מותנית בטבלה דו-ממדית והבחנה בתנאי."
+    "why": "המשך הסתברות מותנית בטבלה דו ממדית והבחנה בתנאי."
   },
   {
     "url": "https://www.youtube.com/watch?v=hVGwU9xhL50",
-    "title": "קורס הסתברות-שיעור 5-הסתברות מותנית טבלה חלק א",
+    "title": "קורס הסתברות שיעור 5 הסתברות מותנית טבלה חלק א",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -736,11 +736,11 @@
       "g10-probability/03-conditional/01-definition"
     ],
     "minutes": 19,
-    "why": "היכרות עם חישוב הסתברות מותנית מתוך טבלה דו-ממדית."
+    "why": "היכרות עם חישוב הסתברות מותנית מתוך טבלה דו ממדית."
   },
   {
     "url": "https://www.youtube.com/watch?v=_7erGy0tzQQ",
-    "title": "קורס הסתברות-שיעור 3-הסתברות טבלה עם נעלמים",
+    "title": "קורס הסתברות שיעור 3 הסתברות טבלה עם נעלמים",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -751,11 +751,11 @@
       "g10-probability/02-table/05-combined"
     ],
     "minutes": 20,
-    "why": "פתרון בעיות הסתברות בטבלה דו-ממדית הכוללת נעלמים."
+    "why": "פתרון בעיות הסתברות בטבלה דו ממדית הכוללת נעלמים."
   },
   {
     "url": "https://www.youtube.com/watch?v=XT18pc_Km_Q",
-    "title": "קורס הסתברות-שיעור 4-הסתברות טבלה תרגול",
+    "title": "קורס הסתברות שיעור 4 הסתברות טבלה תרגול",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -770,7 +770,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=bVs-W16CFP0",
-    "title": "קורס הסתברות-שיעור 2-הסתברות טבלה",
+    "title": "קורס הסתברות שיעור 2 הסתברות טבלה",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -782,11 +782,11 @@
       "g10-probability/02-table/02-build-from-percents"
     ],
     "minutes": 22,
-    "why": "איך בונים ומשלימים טבלת הסתברות דו-ממדית מתוך נתוני השאלה."
+    "why": "איך בונים ומשלימים טבלת הסתברות דו ממדית מתוך נתוני השאלה."
   },
   {
     "url": "https://www.youtube.com/watch?v=_8LM43LQ7c4",
-    "title": "קורס הסתברות-שיעור 1 -מהי הסתברות ? שיעור קצר בו נלמד מה זו הסתברות ונרענן קצת  חומר מהעבר",
+    "title": "קורס הסתברות שיעור 1 -מהי הסתברות ? שיעור קצר בו נלמד מה זו הסתברות ונרענן קצת חומר מהעבר",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -801,7 +801,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=F5Du4i4JAy8",
-    "title": "הסתברות עץ למתחילים 4-5 יחידות.הוצאת כדורים מ-3 קופסאות שונות.(הוצאה עם החזרה).",
+    "title": "הסתברות עץ למתחילים 4-5 יחידות.הוצאת כדורים מ 3 קופסאות שונות.(הוצאה עם החזרה).",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -817,7 +817,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=0VBbOFFvH3I",
-    "title": "תרגול הסתברות 5 יחידות-דיאגרמת עץ ,הוצאת כדורים מכד .עם ובלי החזרה.",
+    "title": "תרגול הסתברות 5 יחידות דיאגרמת עץ ,הוצאת כדורים מכד .עם ובלי החזרה.",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -862,11 +862,11 @@
       "g10-probability/03-conditional/01-definition"
     ],
     "minutes": 7,
-    "why": "פתרון שאלת הסתברות מותנית מתוך טבלה דו-ממדית."
+    "why": "פתרון שאלת הסתברות מותנית מתוך טבלה דו ממדית."
   },
   {
     "url": "https://www.youtube.com/watch?v=-93RJZ8vVX0",
-    "title": "הסתברות קלאסית-בחירת קלף מתוך חפיסת קלפים-מה זו הסתברות",
+    "title": "הסתברות קלאסית בחירת קלף מתוך חפיסת קלפים מה זו הסתברות",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -881,7 +881,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=IFL8GY_FxxI",
-    "title": "הסתברות 4 יחידות-הסתברות טבלה כולל הסתברות מותנית",
+    "title": "הסתברות 4 יחידות הסתברות טבלה כולל הסתברות מותנית",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -898,7 +898,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=G-eVat3s6m4",
-    "title": "הסתברות עץ- זריקת שתי קוביות-4 יחידות-מתוך ספרו של בני גורן",
+    "title": "הסתברות עץ- זריקת שתי קוביות 4 יחידות מתוך ספרו של בני גורן",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -924,11 +924,11 @@
       "g10-probability/02-table/05-combined"
     ],
     "minutes": 11,
-    "why": "פתרון טבלת הסתברות דו-ממדית עם נעלם ומשוואה."
+    "why": "פתרון טבלת הסתברות דו ממדית עם נעלם ומשוואה."
   },
   {
     "url": "https://www.youtube.com/watch?v=IsgDQiU6QGo",
-    "title": "הסתברות מותנית עם טבלה-4 יחידות",
+    "title": "הסתברות מותנית עם טבלה 4 יחידות",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -941,11 +941,11 @@
       "g10-probability/03-conditional/01-definition"
     ],
     "minutes": 8,
-    "why": "יישום נוסחת ההסתברות המותנית בעזרת טבלה דו-ממדית."
+    "why": "יישום נוסחת ההסתברות המותנית בעזרת טבלה דו ממדית."
   },
   {
     "url": "https://www.youtube.com/watch?v=teMJYNMALTQ",
-    "title": "הסתברות-דוגמא טבלה דו מימדית-בני גורן",
+    "title": "הסתברות דוגמא טבלה דו מימדית בני גורן",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -956,11 +956,11 @@
       "g10-probability/02-table/02-build-from-percents"
     ],
     "minutes": 8,
-    "why": "דוגמת בנייה ומילוי של טבלת הסתברויות דו-ממדית."
+    "why": "דוגמת בנייה ומילוי של טבלת הסתברויות דו ממדית."
   },
   {
     "url": "https://www.youtube.com/watch?v=43VAxngrPSk",
-    "title": "הסתברות עץ 4 יחידות-תלמיד ניגש לשני מבחנים",
+    "title": "הסתברות עץ 4 יחידות תלמיד ניגש לשני מבחנים",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -986,11 +986,11 @@
       "g10-probability/02-table/05-combined"
     ],
     "minutes": 9,
-    "why": "פתרון שאלת הכנה לבגרות בטבלה דו-ממדית."
+    "why": "פתרון שאלת הכנה לבגרות בטבלה דו ממדית."
   },
   {
     "url": "https://www.youtube.com/watch?v=y7njTyUVx2M",
-    "title": "הסתברות טבלה 3 עמודות-שאלת מתכונת 4 יחידות",
+    "title": "הסתברות טבלה 3 עמודות שאלת מתכונת 4 יחידות",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -1001,11 +1001,11 @@
       "g10-probability/02-table/03-two-by-three"
     ],
     "minutes": 17,
-    "why": "בנייה ופתרון של טבלה דו-ממדית בעלת שלוש עמודות."
+    "why": "בנייה ופתרון של טבלה דו ממדית בעלת שלוש עמודות."
   },
   {
     "url": "https://www.youtube.com/watch?v=OLQaZxILwWo",
-    "title": "הסתברות טבלה עם נעלמים-4-5 יחידות",
+    "title": "הסתברות טבלה עם נעלמים 4-5 יחידות",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -1020,7 +1020,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=hK4r2GGLTbA",
-    "title": "הסתברות טבלה-4-5 יחידות ללא ברנולי",
+    "title": "הסתברות טבלה 4-5 יחידות ללא ברנולי",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -1031,11 +1031,11 @@
       "g10-probability/02-table/05-combined"
     ],
     "minutes": 14,
-    "why": "שאלת הסתברות בטבלה דו-ממדית ללא נוסחת ברנולי."
+    "why": "שאלת הסתברות בטבלה דו ממדית ללא נוסחת ברנולי."
   },
   {
     "url": "https://www.youtube.com/watch?v=oMQZa_cKdA8",
-    "title": "הכנה לבגרות במתמטיקה 4 יחידות-הסתברות טבלה",
+    "title": "הכנה לבגרות במתמטיקה 4 יחידות הסתברות טבלה",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -1046,11 +1046,11 @@
       "g10-probability/02-table/05-combined"
     ],
     "minutes": 16,
-    "why": "תרגול שאלת בגרות בטבלת הסתברות דו-ממדית."
+    "why": "תרגול שאלת בגרות בטבלת הסתברות דו ממדית."
   },
   {
     "url": "https://www.youtube.com/watch?v=WXgTQ5QS4WE",
-    "title": "מתכונת שאלון 481 שאלה 3-הסתברות עץ ללא ברנולי-הכנה לבגרות",
+    "title": "מתכונת שאלון 481 שאלה 3 הסתברות עץ ללא ברנולי הכנה לבגרות",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -1065,7 +1065,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=1n-M8yw58KI",
-    "title": "שאלה בהסתברות עץ ללא החזרה-שאלת למידה התחלתית",
+    "title": "שאלה בהסתברות עץ ללא החזרה שאלת למידה התחלתית",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -1080,7 +1080,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=u7ptm5DqjyY",
-    "title": "שאלה בהסתברות עם טבלה-שאלת למידה תחילת החומר. 4-5 יחידות",
+    "title": "שאלה בהסתברות עם טבלה שאלת למידה תחילת החומר. 4-5 יחידות",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -1096,7 +1096,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=eNJVVv_T3fI",
-    "title": "תרגול הסתברות 4 יחידות-טבלה-כדורים בשני צבעים חלקם מחוספסים וחלקם חלקים.",
+    "title": "תרגול הסתברות 4 יחידות טבלה כדורים בשני צבעים חלקם מחוספסים וחלקם חלקים.",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g10-probability",
@@ -1107,7 +1107,7 @@
       "g10-probability/02-table/01-build-from-counts"
     ],
     "minutes": 6,
-    "why": "בניית טבלה דו-ממדית וחישוב הסתברויות של כדורים בשני מאפיינים."
+    "why": "בניית טבלה דו ממדית וחישוב הסתברויות של כדורים בשני מאפיינים."
   },
   {
     "url": "https://www.youtube.com/watch?v=Fc80-SHR75k",
@@ -1138,6 +1138,6 @@
       "g10-probability/02-table/02-build-from-percents"
     ],
     "minutes": 5,
-    "why": "בנייה שיטתית של טבלה דו-ממדית מתוך נתונים מילוליים."
+    "why": "בנייה שיטתית של טבלה דו ממדית מתוך נתונים מילוליים."
   }
 ]

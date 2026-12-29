@@ -19,7 +19,7 @@ export default function EqualLoud() {
     <Sim name="EqualLoud" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-1.5, 7.1]} aspect={0.72} xName="Re" yName="Im" label={`המאזין במרחק ${fmt(abs(z))} מהחזק ו־${fmt(dist(z, QUIET))} מהחלש`}>
+        <Plot x={[-1.5, 7.1]} aspect={0.72} xName="Re" yName="Im" label={`המאזין במרחק ${fmt(abs(z))} מהחזק ו ${fmt(dist(z, QUIET))} מהחלש`}>
           {open && <Ring at={p(ring.c, 0)} r={ring.r} stroke={C.b} width={2.5} fill={C.b} fillOpacity={0.1} />}
           <Seg a={p(0, 0)} b={z} stroke={C.a} width={2.5} /><Seg a={QUIET} b={z} stroke={C.c} width={2.5} />
           {Object.entries(marks).map(([i, q]) => <Dot key={i} at={q} r={5} fill={C.b} />)}

@@ -9,7 +9,7 @@ export default {
     draw2: ({ h, d }) => [{ m: 'poly', pts: ell(4, Math.sqrt(7)), color: 'muted', dash: true }, { m: 'poly', pts: ell(4, Math.sqrt(7), h, d), color: 'a' }],
   },
   read: {
-    read1: ({ k }) => [r`$(0,10)$ עברה ל־$(0,${Math.round(100 * k) / 10})$`],
+    read1: ({ k }) => [r`$(0,10)$ עברה ל $(0,${Math.round(100 * k) / 10})$`],
   },
   predicate: {
     predicate1: ({ k }) => Math.abs(k - 0.8) < 0.01,

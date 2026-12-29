@@ -14,28 +14,28 @@ import Solid from '../../../../components/figures/Solid.astro';
 
 ## איך עובדים בלי מערכת צירים
 
-כאשר הזוויות בין המקצועות של גוף אינן ישרות (למשל $60^\circ$), הצבת מערכת צירים נותנת שיעורים מסורבלים. במקום זאת מסמנים שלושה מקצועות שיוצאים מקודקוד אחד ב־$\underline{u},\underline{v},\underline{w}$ וכותבים מיד **טבלת מכפלות** של שישה מספרים: שלושת ריבועי האורכים $|\underline{u}|^2,|\underline{v}|^2,|\underline{w}|^2$ ושלוש המכפלות המעורבות $\underline{u}\cdot\underline{v},\underline{u}\cdot\underline{w},\underline{v}\cdot\underline{w}$. אחרי שהטבלה כתובה, כל סעיף בשאלה הופך לאלגברה פשוטה בלי צורך לחזור לציור.
+כאשר הזוויות בין המקצועות של גוף אינן ישרות (למשל $60^\circ$), הצבת מערכת צירים נותנת שיעורים מסורבלים. במקום זאת מסמנים שלושה מקצועות שיוצאים מקודקוד אחד ב $\underline{u},\underline{v},\underline{w}$ וכותבים מיד **טבלת מכפלות** של שישה מספרים: שלושת ריבועי האורכים $|\underline{u}|^2,|\underline{v}|^2,|\underline{w}|^2$ ושלוש המכפלות המעורבות $\underline{u}\cdot\underline{v},\underline{u}\cdot\underline{w},\underline{v}\cdot\underline{w}$. אחרי שהטבלה כתובה, כל סעיף בשאלה הופך לאלגברה פשוטה בלי צורך לחזור לציור.
 
 | מה מבקשים בשאלה | הפעולה והנוסחה |
 |---|---|
 | "חשבו את אורך הקטע $PQ$" | מביעים את $\overrightarrow{PQ}$, מעלים בריבוע $\vert\overrightarrow{PQ}\vert^2=\overrightarrow{PQ}\cdot\overrightarrow{PQ}$ ומוציאים שורש ([יחידה 2](/lessons/vectors/02-dot-product/02-length/)) |
 | "חשבו את הזווית $\angle BAC$" | מציבים $\cos\alpha=\dfrac{\underline{a}\cdot\underline{b}}{\vert\underline{a}\vert\vert\underline{b}\vert}$ כאשר שני הווקטורים יוצאים מאותו קודקוד ([יחידה 1](/lessons/vectors/02-dot-product/01-definition-and-angle/)) |
-| "הוכיחו שישר מאונך למישור" | בודקים שהמכפלה הסקלרית שלו עם שני כיוונים בלתי מקבילים במישור שווה ל־$0$ ([יחידה 4](/lessons/vectors/02-dot-product/04-perpendicular-to-plane/)) |
-| "מצאו את עקב הגובה $H$ על מישור" | כותבים $\overrightarrow{SH}=x\underline{v}+y\underline{w}$, יוצרים $\overrightarrow{AH}=\overrightarrow{SH}-\overrightarrow{SA}$ ופותרים $\overrightarrow{AH}\cdot\underline{v}=0$ ו־$\overrightarrow{AH}\cdot\underline{w}=0$ ([יחידה 5](/lessons/vectors/02-dot-product/05-foot-of-perpendicular/)) |
+| "הוכיחו שישר מאונך למישור" | בודקים שהמכפלה הסקלרית שלו עם שני כיוונים בלתי מקבילים במישור שווה ל $0$ ([יחידה 4](/lessons/vectors/02-dot-product/04-perpendicular-to-plane/)) |
+| "מצאו את עקב הגובה $H$ על מישור" | כותבים $\overrightarrow{SH}=x\underline{v}+y\underline{w}$, יוצרים $\overrightarrow{AH}=\overrightarrow{SH}-\overrightarrow{SA}$ ופותרים $\overrightarrow{AH}\cdot\underline{v}=0$ ו $\overrightarrow{AH}\cdot\underline{w}=0$ ([יחידה 5](/lessons/vectors/02-dot-product/05-foot-of-perpendicular/)) |
 
 ## דוגמה מלאה ברמת בגרות
 
 <Example title="פירמידה עם זוויות של 60 מעלות">
 
-בפירמידה $SABC$ נתון $SA=6$, $SB=SC=4$, $\angle ASB=\angle ASC=60^\circ$ ו־$\angle BSC=90^\circ$. הנקודה $M$ היא אמצע $BC$.
+בפירמידה $SABC$ נתון $SA=6$, $SB=SC=4$, $\angle ASB=\angle ASC=60^\circ$ ו $\angle BSC=90^\circ$. הנקודה $M$ היא אמצע $BC$.
 
 - **א.** חשבו את האורך $SM$ ואת הזווית $\angle ASM$.
-- **ב.** $H$ היא עקב הגובה מ־$A$ לפאה $SBC$. הביעו את $\overrightarrow{SH}$ באמצעות $\overrightarrow{SB}$ ו־$\overrightarrow{SC}$, וקבעו אם $H$ נמצאת בתוך המשולש $SBC$ או מחוצה לו.
+- **ב.** $H$ היא עקב הגובה מ $A$ לפאה $SBC$. הביעו את $\overrightarrow{SH}$ באמצעות $\overrightarrow{SB}$ ו $\overrightarrow{SC}$, וקבעו אם $H$ נמצאת בתוך המשולש $SBC$ או מחוצה לו.
 - **ג.** חשבו את נפח הפירמידה $SABC$.
 
 <Solid points={{S:[0,0,0],B:[4,0,0],C:[0,4,0],A:[3,3,4.243],M:[2,2,0],H:[3,3,0]}} faces={[['S','B','C'],['A','S','B'],['A','B','C'],['A','S','C']]} segments={[{from:'A',to:'H',color:2,dash:true},{from:'S',to:'H',color:1,dash:true}]} dots={['M','H']} az={-30} el={25} alt="פירמידה SABC שבסיסה SBC, עם האמצע M והגובה AH" caption="הפירמידה SABC כשמסתכלים על הפאה SBC כבסיס. כל שלוש הזוויות הנתונות נמצאות בקודקוד S." />
 
-**הכנה — טבלת המכפלות:** כל הזוויות הנתונות נמצאות בקודקוד $S$, ולכן נסמן $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$ ו־$\overrightarrow{SC}=\underline{w}$. נחשב את ששת המספרים לפני שמתחילים:
+**הכנה, טבלת המכפלות:** כל הזוויות הנתונות נמצאות בקודקוד $S$, ולכן נסמן $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$ ו $\overrightarrow{SC}=\underline{w}$. נחשב את ששת המספרים לפני שמתחילים:
 
 $$
 \begin{aligned}
@@ -70,7 +70,7 @@ $$
 
 ולכן $\angle ASM=45^\circ$.
 
-**סעיף ב:** $H$ נמצאת במישור הפאה $SBC$, שנפרש מ־$S$ על ידי $\underline{v}$ ו־$\underline{w}$ בלבד, ולכן קיימים מספרים $x,y$ כך ש־$\overrightarrow{SH}=x\underline{v}+y\underline{w}$. הגובה מהקודקוד $A$ אל $H$ הוא $\overrightarrow{AH}=\overrightarrow{SH}-\overrightarrow{SA}=x\underline{v}+y\underline{w}-\underline{u}$, והוא מאונך גם ל־$\underline{v}$ וגם ל־$\underline{w}$. נדרוש שתי מכפלות אפס:
+**סעיף ב:** $H$ נמצאת במישור הפאה $SBC$, שנפרש מ $S$ על ידי $\underline{v}$ ו $\underline{w}$ בלבד, ולכן קיימים מספרים $x,y$ כך ש $\overrightarrow{SH}=x\underline{v}+y\underline{w}$. הגובה מהקודקוד $A$ אל $H$ הוא $\overrightarrow{AH}=\overrightarrow{SH}-\overrightarrow{SA}=x\underline{v}+y\underline{w}-\underline{u}$, והוא מאונך גם ל $\underline{v}$ וגם ל $\underline{w}$. נדרוש שתי מכפלות אפס:
 
 $$
 \begin{aligned}
@@ -81,19 +81,19 @@ $$
 
 לכן $\overrightarrow{SH}=\frac34\underline{v}+\frac34\underline{w}=\frac32\cdot\frac12(\underline{v}+\underline{w})=\frac32\overrightarrow{SM}$. סכום המקדמים הוא $\frac34+\frac34=\frac32\gt 1$, ולכן הנקודה $H$ נמצאת על המשך $SM$ מעבר לצלע $BC$, כלומר מחוץ למשולש $SBC$.
 
-**סעיף ג:** נבחר את הפאה $SBC$ כבסיס הפירמידה, כי המשולש $SBC$ ישר זווית ב־$S$ ושטחו מיידי:
+**סעיף ג:** נבחר את הפאה $SBC$ כבסיס הפירמידה, כי המשולש $SBC$ ישר זווית ב $S$ ושטחו מיידי:
 
 $$
 S_{SBC}=\frac{SB\cdot SC}{2}=\frac{4\cdot4}{2}=8
 $$
 
-הגובה לבסיס הזה הוא $AH$. כיוון ש־$\overrightarrow{SH}=\frac32\overrightarrow{SM}$, אורכו הוא $SH=\frac32\cdot2\sqrt2=3\sqrt2$. במשולש ישר הזווית $SHA$ ($\angle SHA=90^\circ$) מקבלים לפי פיתגורס:
+הגובה לבסיס הזה הוא $AH$. כיוון ש $\overrightarrow{SH}=\frac32\overrightarrow{SM}$, אורכו הוא $SH=\frac32\cdot2\sqrt2=3\sqrt2$. במשולש ישר הזווית $SHA$ ($\angle SHA=90^\circ$) מקבלים לפי פיתגורס:
 
 $$
 AH^2=SA^2-SH^2=6^2-(3\sqrt2)^2=36-18=18 \implies AH=3\sqrt2
 $$
 
-**בדיקה בדרך שנייה:** בסעיף ב גילינו ש־$H$ נמצאת על הקרן $SM$, ולכן $\angle ASH=\angle ASM=45^\circ$. במשולש ישר הזווית $SHA$ מתקיים $AH=SA\sin45^\circ=6\cdot\frac{\sqrt2}{2}=3\sqrt2$ — שתי הדרכים נותנות בדיוק אותו גובה.
+**בדיקה בדרך שנייה:** בסעיף ב גילינו ש $H$ נמצאת על הקרן $SM$, ולכן $\angle ASH=\angle ASM=45^\circ$. במשולש ישר הזווית $SHA$ מתקיים $AH=SA\sin45^\circ=6\cdot\frac{\sqrt2}{2}=3\sqrt2$, שתי הדרכים נותנות בדיוק אותו גובה.
 
 עכשיו מחשבים את הנפח:
 
@@ -105,7 +105,7 @@ $$
 
 <Example title="בדקו את עצמכם: מאונכות באמצעות הטבלה">
 
-באותה פירמידה, הוכיחו בעזרת טבלת המכפלות ש־$AM\perp BC$.
+באותה פירמידה, הוכיחו בעזרת טבלת המכפלות ש $AM\perp BC$.
 
 <Reveal>
 
@@ -125,7 +125,7 @@ $$
 \end{aligned}
 $$
 
-המכפלה שווה ל־$0$, ולכן $AM\perp BC$.
+המכפלה שווה ל $0$, ולכן $AM\perp BC$.
 
 </Reveal>
 </Example>

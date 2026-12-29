@@ -24,7 +24,7 @@ export default function MidpointSides({ part = 'shape' }: { part?: 'shape' | 'si
       stage={<>
         {all ? <Guess ask={wording.question} value={g1} onChange={setG1} options={wording.options} />
           : <Guess ask={otherWording.question} value={g2} onChange={setG2} options={otherWording.options} />}
-        <Plot x={[-0.7, 8.7]} y={[-0.9, 8.7]} aspect={1} xName="Re" yName="Im" label={all ? 'מרובע ובתוכו הצורה שמחברת את אמצעי הצלעות' : 'מרובע, האלכסון מ־a ל־c והחץ בין אמצעי הצלעות שנפגשות ב־b'}>
+        <Plot x={[-0.7, 8.7]} y={[-0.9, 8.7]} aspect={1} xName="Re" yName="Im" label={all ? 'מרובע ובתוכו הצורה שמחברת את אמצעי הצלעות' : 'מרובע, האלכסון מ a ל c והחץ בין אמצעי הצלעות שנפגשות ב b'}>
           <Poly pts={q} close stroke={C.muted} width={2} /><Poly pts={m} close stroke={C.b} width={all ? 2.5 : 1.5} fill={C.b} fillOpacity={0.14} />
           {!all && <Seg a={q[0]} b={q[2]} stroke={C.c} width={2} dash="6 5" />}
           <Arrow a={m[0]!} b={m[1]!} stroke={C.b} width={4} />{all && <Arrow a={m[3]!} b={m[2]!} stroke={C.b} width={4} />}

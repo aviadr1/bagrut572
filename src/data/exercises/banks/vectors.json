@@ -8,9 +8,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "איזה ביטוי שווה ל־$\\overrightarrow{AC'}$?",
+        "prompt": "איזה ביטוי שווה ל $\\overrightarrow{AC'}$?",
         "hints": [
-          "מצאו מסלול מ־$A$ אל $C'$ שהולך רק על מקצועות."
+          "מצאו מסלול מ $A$ אל $C'$ שהולך רק על מקצועות."
         ],
         "solution": [
           "נלך במסלול $A\\to B\\to C\\to C'$.",
@@ -29,9 +29,9 @@
       },
       {
         "slot": 1,
-        "prompt": "איזה ביטוי שווה ל־$\\overrightarrow{BD'}$?",
+        "prompt": "איזה ביטוי שווה ל $\\overrightarrow{BD'}$?",
         "hints": [
-          "מתחילים ב־$B$. הדרך אל $A$ היא נגד הכיוון של $\\underline{u}$."
+          "מתחילים ב $B$. הדרך אל $A$ היא נגד הכיוון של $\\underline{u}$."
         ],
         "solution": [
           "נלך במסלול $B\\to A\\to D\\to D'$.",
@@ -61,7 +61,7 @@
         "slot": 0,
         "prompt": "מצאו את $\\alpha$.",
         "hints": [
-          "$\\overrightarrow{CP}=\\overrightarrow{CA}+\\overrightarrow{AP}$, ו־$AP$ הוא $\\frac{2}{5}$ מהקטע $AB$."
+          "$\\overrightarrow{CP}=\\overrightarrow{CA}+\\overrightarrow{AP}$, ו $AP$ הוא $\\frac{2}{5}$ מהקטע $AB$."
         ],
         "solution": [
           "$\\overrightarrow{AP}=\\frac{2}{5}\\overrightarrow{AB}=\\frac{2}{5}\\left(\\overrightarrow{CB}-\\overrightarrow{CA}\\right)$.",
@@ -80,7 +80,7 @@
           "הנקודה $P$ על הישר $AB$, ולכן $\\alpha+\\beta=1$."
         ],
         "solution": [
-          "מהחישוב בסעיף א: $\\beta=\\frac{2}{5}$. בדיקה: $\\alpha+\\beta=1$. הנקודה קרובה יותר ל־$A$, ולכן המקדם של $\\overrightarrow{CA}$ גדול יותר."
+          "מהחישוב בסעיף א: $\\beta=\\frac{2}{5}$. בדיקה: $\\alpha+\\beta=1$. הנקודה קרובה יותר ל $A$, ולכן המקדם של $\\overrightarrow{CA}$ גדול יותר."
         ],
         "answer": {
           "kind": "number",
@@ -133,12 +133,12 @@
         "slot": 2,
         "prompt": "הנקודה $K$ היא מפגש האלכסונים של הפאה $BCC'B'$. הוכיחו שהנקודות $A$, $N$, $K$ נמצאות על ישר אחד, ומצאו את היחס $\\frac{AN}{NK}$.",
         "hints": [
-          "$K$ היא אמצע $BC'$. הביעו גם את $\\overrightarrow{AK}$ באמצעות $\\underline{u},\\underline{v},\\underline{w}$, והשוו ל־$\\overrightarrow{AN}$."
+          "$K$ היא אמצע $BC'$. הביעו גם את $\\overrightarrow{AK}$ באמצעות $\\underline{u},\\underline{v},\\underline{w}$, והשוו ל $\\overrightarrow{AN}$."
         ],
         "solution": [
           "$\\overrightarrow{AK}=\\frac{1}{2}\\left(\\overrightarrow{AB}+\\overrightarrow{AC'}\\right)=\\frac{1}{2}\\left(\\underline{u}+\\underline{v}+\\underline{w}\\right)$.",
           "לכן $\\overrightarrow{AN}=\\frac{2}{3}\\overrightarrow{AK}$. הווקטורים מקבילים ויוצאים מאותה נקודה $A$, ולכן שלוש הנקודות על ישר אחד.",
-          "$AN$ הוא $\\frac{2}{3}$ מהקטע $AK$ ו־$NK$ הוא $\\frac{1}{3}$ ממנו, ולכן היחס הוא $2$."
+          "$AN$ הוא $\\frac{2}{3}$ מהקטע $AK$ ו $NK$ הוא $\\frac{1}{3}$ ממנו, ולכן היחס הוא $2$."
         ],
         "answer": {
           "kind": "number",
@@ -199,14 +199,14 @@
     "unit": "vectors/01-geometric-vectors/05-segments-intersection",
     "level": 3,
     "title": "מפגש קטעים במקבילית",
-    "stem": "במקבילית $ABCD$ נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$. הנקודה $E$ על $BC$ מקיימת $BE:EC=1:2$. הקטעים $AE$ ו־$BD$ נחתכים בנקודה $P$.",
+    "stem": "במקבילית $ABCD$ נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$. הנקודה $E$ על $BC$ מקיימת $BE:EC=1:2$. הקטעים $AE$ ו $BD$ נחתכים בנקודה $P$.",
     "parts": [
       {
         "slot": 0,
         "prompt": "נסמן $\\overrightarrow{AP}=t\\,\\overrightarrow{AE}$. מצאו את $t$.",
         "hints": [
           "רשמו את $\\overrightarrow{AP}$ בשתי דרכים: פעם דרך $AE$ ופעם דרך $BD$.",
-          "הווקטורים $\\underline{u}$ ו־$\\underline{v}$ אינם מקבילים, ולכן אפשר להשוות מקדמים."
+          "הווקטורים $\\underline{u}$ ו $\\underline{v}$ אינם מקבילים, ולכן אפשר להשוות מקדמים."
         ],
         "solution": [
           "$\\overrightarrow{AE}=\\underline{u}+\\frac{1}{3}\\underline{v}$, ולכן $\\overrightarrow{AP}=t\\underline{u}+\\frac{t}{3}\\underline{v}$.",
@@ -226,7 +226,7 @@
           "השתמשו בפרמטר של $BD$ מאותה מערכת משוואות."
         ],
         "solution": [
-          "$s=\\frac{t}{3}=\\frac{1}{4}$, כלומר $BP=\\frac{1}{4}BD$ ו־$PD=\\frac{3}{4}BD$.",
+          "$s=\\frac{t}{3}=\\frac{1}{4}$, כלומר $BP=\\frac{1}{4}BD$ ו $PD=\\frac{3}{4}BD$.",
           "היחס הוא $\\frac{1}{3}$."
         ],
         "answer": {
@@ -255,7 +255,7 @@
           "$\\overrightarrow{SP}=\\frac{k}{3}\\underline{u}+\\frac{k}{3}\\underline{v}+\\frac{k}{3}\\underline{w}$.",
           "במישור: $\\overrightarrow{SP}=\\underline{u}+s(\\underline{v}-\\underline{u})+r\\left(\\frac{1}{3}\\underline{w}-\\underline{u}\\right)=(1-s-r)\\underline{u}+s\\underline{v}+\\frac{r}{3}\\underline{w}$.",
           "הווקטורים $\\underline{u},\\underline{v},\\underline{w}$ אינם במישור אחד, ולכן ההצגה יחידה: $s=\\frac{k}{3}$, $r=k$, $1-s-r=\\frac{k}{3}$.",
-          "נציב: $1-\\frac{k}{3}-k=\\frac{k}{3}$, ומכאן $\\frac{5k}{3}=1$ ו־$k=\\frac{3}{5}$."
+          "נציב: $1-\\frac{k}{3}-k=\\frac{k}{3}$, ומכאן $\\frac{5k}{3}=1$ ו $k=\\frac{3}{5}$."
         ],
         "answer": {
           "kind": "number",
@@ -267,10 +267,10 @@
         "slot": 1,
         "prompt": "מצאו את היחס $\\frac{SP}{PG}$.",
         "hints": [
-          "אם $SP=k\\cdot SG$, איזה חלק מ־$SG$ נשאר ל־$PG$?"
+          "אם $SP=k\\cdot SG$, איזה חלק מ $SG$ נשאר ל $PG$?"
         ],
         "solution": [
-          "$SP=\\frac{3}{5}SG$ ו־$PG=\\frac{2}{5}SG$, ולכן היחס הוא $\\frac{3}{2}$."
+          "$SP=\\frac{3}{5}SG$ ו $PG=\\frac{2}{5}SG$, ולכן היחס הוא $\\frac{3}{2}$."
         ],
         "answer": {
           "kind": "number",
@@ -312,7 +312,7 @@
         ],
         "solution": [
           "$\\overrightarrow{AQ}=m(\\underline{u}+\\underline{v}+\\underline{w})$ וגם $\\overrightarrow{AQ}=\\underline{u}+\\underline{v}+s(\\underline{w}-\\underline{v})+r(\\underline{w}-\\underline{u})$.",
-          "השוואת מקדמים: $m=1-r$, $m=1-s$, $m=s+r$. מכאן $m=2(1-m)$ ו־$m=\\frac{2}{3}$.",
+          "השוואת מקדמים: $m=1-r$, $m=1-s$, $m=s+r$. מכאן $m=2(1-m)$ ו $m=\\frac{2}{3}$.",
           "לכן $PQ=\\left(\\frac{2}{3}-\\frac{1}{3}\\right)AC'=\\frac{1}{3}AC'$. שני המישורים מחלקים את האלכסון לשלושה חלקים שווים."
         ],
         "answer": {
@@ -329,7 +329,7 @@
           "$\\overrightarrow{NE}=(s-1)\\underline{u}+\\frac{1}{2}\\underline{w}$."
         ],
         "solution": [
-          "$\\overrightarrow{AN}=\\underline{u}+\\underline{v}+\\frac{1}{2}\\underline{w}$ ו־$\\overrightarrow{AE}=\\underline{v}+\\underline{w}+s\\underline{u}$, ולכן $\\overrightarrow{NE}=(s-1)\\underline{u}+\\frac{1}{2}\\underline{w}$.",
+          "$\\overrightarrow{AN}=\\underline{u}+\\underline{v}+\\frac{1}{2}\\underline{w}$ ו $\\overrightarrow{AE}=\\underline{v}+\\underline{w}+s\\underline{u}$, ולכן $\\overrightarrow{NE}=(s-1)\\underline{u}+\\frac{1}{2}\\underline{w}$.",
           "נדרוש $\\overrightarrow{NE}=\\alpha(\\underline{v}-\\underline{u})+\\beta(\\underline{w}-\\underline{u})$. מהמקדם של $\\underline{v}$: $\\alpha=0$. מהמקדם של $\\underline{w}$: $\\beta=\\frac{1}{2}$.",
           "מהמקדם של $\\underline{u}$: $s-1=-\\frac{1}{2}$, ולכן $s=\\frac{1}{2}$. הנקודה $N$ אינה במישור $BDA'$, ולכן הישר מקביל למישור ואינו מוכל בו."
         ],
@@ -432,7 +432,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הווקטורים $\\underline{u}=(m,2,-1)$ ו־$\\underline{v}=(m,-3,m)$ מאונכים זה לזה, ו־$m>0$. מצאו את $m$.",
+        "prompt": "הווקטורים $\\underline{u}=(m,2,-1)$ ו $\\underline{v}=(m,-3,m)$ מאונכים זה לזה, ו $m>0$. מצאו את $m$.",
         "hints": [
           "מאונכים פירושו $\\underline{u}\\cdot\\underline{v}=0$."
         ],
@@ -525,7 +525,7 @@
           "בתיבה $\\underline{u}\\cdot\\underline{v}=\\underline{u}\\cdot\\underline{w}=\\underline{v}\\cdot\\underline{w}=0$, וכן $|\\underline{u}|^2=|\\underline{v}|^2=4$, $|\\underline{w}|^2=16$.",
           "$\\overrightarrow{A'E}\\cdot\\overrightarrow{BD}=|\\underline{v}|^2-|\\underline{u}|^2=0$ לכל $t$.",
           "$\\overrightarrow{A'E}\\cdot\\overrightarrow{BE}=4+16t(t-1)=0$, כלומר $4t^2-4t+1=0$, $(2t-1)^2=0$.",
-          "לכן $t=\\frac{1}{2}$, ו־$E$ היא אמצע $CC'$. הישר $A'E$ מאונך לשני ישרים נחתכים במישור, ולכן הוא מאונך למישור."
+          "לכן $t=\\frac{1}{2}$, ו $E$ היא אמצע $CC'$. הישר $A'E$ מאונך לשני ישרים נחתכים במישור, ולכן הוא מאונך למישור."
         ],
         "answer": {
           "kind": "number",
@@ -565,7 +565,7 @@
           "אותה שיטה כמו בסעיף הקודם, הפעם במשולש $SAD$."
         ],
         "solution": [
-          "$\\overrightarrow{AF}=s\\underline{v}+(1-s)\\underline{w}$ ו־$\\overrightarrow{SD}=\\underline{v}-\\underline{w}$.",
+          "$\\overrightarrow{AF}=s\\underline{v}+(1-s)\\underline{w}$ ו $\\overrightarrow{SD}=\\underline{v}-\\underline{w}$.",
           "$4s-16(1-s)=0$, ולכן $s=\\frac{4}{5}$."
         ],
         "answer": {
@@ -583,7 +583,7 @@
         "solution": [
           "$\\overrightarrow{AE}=\\frac{1}{2}\\underline{u}+\\frac{1}{2}\\underline{w}$, ולכן $\\overrightarrow{SC}\\cdot\\overrightarrow{AE}=\\frac{1}{2}\\cdot16-\\frac{1}{2}\\cdot16=0$.",
           "$\\overrightarrow{AF}=\\frac{4}{5}\\underline{v}+\\frac{1}{5}\\underline{w}$, ולכן $\\overrightarrow{SC}\\cdot\\overrightarrow{AF}=\\frac{4}{5}\\cdot4-\\frac{1}{5}\\cdot16=0$.",
-          "$AE$ ו־$AF$ הם ישרים נחתכים במישור $AEF$, ולכן $SC$ מאונך למישור."
+          "$AE$ ו $AF$ הם ישרים נחתכים במישור $AEF$, ולכן $SC$ מאונך למישור."
         ],
         "answer": {
           "kind": "open",
@@ -618,7 +618,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הישר $\\ell$ עובר בנקודות $A(1,-2,3)$ ו־$B(4,0,1)$. הנקודה $C(10,4,k)$ על $\\ell$. מצאו את $k$.",
+        "prompt": "הישר $\\ell$ עובר בנקודות $A(1,-2,3)$ ו $B(4,0,1)$. הנקודה $C(10,4,k)$ על $\\ell$. מצאו את $k$.",
         "hints": [
           "$\\ell:\\ \\underline{x}=(1,-2,3)+t(3,2,-2)$."
         ],
@@ -670,11 +670,11 @@
         "slot": 0,
         "prompt": "מהי משוואת $\\pi$?",
         "hints": [
-          "חפשו $\\underline{n}=(a,b,c)$ שמאונך ל־$\\overrightarrow{AB}$ ול־$\\overrightarrow{AC}$."
+          "חפשו $\\underline{n}=(a,b,c)$ שמאונך ל $\\overrightarrow{AB}$ ול $\\overrightarrow{AC}$."
         ],
         "solution": [
           "$\\overrightarrow{AB}=(2,1,-2)$, $\\overrightarrow{AC}=(-1,2,1)$.",
-          "$2a+b-2c=0$ וגם $-a+2b+c=0$. מהשנייה $a=2b+c$. נציב בראשונה: $5b=0$, ולכן $b=0$ ו־$a=c$.",
+          "$2a+b-2c=0$ וגם $-a+2b+c=0$. מהשנייה $a=2b+c$. נציב בראשונה: $5b=0$, ולכן $b=0$ ו $a=c$.",
           "נבחר $\\underline{n}=(1,0,1)$. הצבת $A$: $1+2+d=0$, ולכן $x+z-3=0$."
         ],
         "answer": {
@@ -695,7 +695,7 @@
           "נקודה במישור מקיימת את משוואתו."
         ],
         "solution": [
-          "$4+k-3=0$, ולכן $k=-1$. שיעור ה־$y$ אינו משפיע, כי המישור מקביל לציר $y$."
+          "$4+k-3=0$, ולכן $k=-1$. שיעור ה $y$ אינו משפיע, כי המישור מקביל לציר $y$."
         ],
         "answer": {
           "kind": "number",
@@ -720,7 +720,7 @@
         ],
         "solution": [
           "נקודה כללית על הישר: $(1+2t,\\ 2-t,\\ -1+3t)$.",
-          "נציב במישור: $1+2t+2-t-1+3t-10=0$, כלומר $4t=8$ ו־$t=2$."
+          "נציב במישור: $1+2t+2-t-1+3t-10=0$, כלומר $4t=8$ ו $t=2$."
         ],
         "answer": {
           "kind": "number",
@@ -730,7 +730,7 @@
       },
       {
         "slot": 1,
-        "prompt": "מצאו את שיעור ה־$z$ של נקודת החיתוך.",
+        "prompt": "מצאו את שיעור ה $z$ של נקודת החיתוך.",
         "hints": [
           "הציבו את $t$ שמצאתם בהצגת הישר."
         ],
@@ -771,7 +771,7 @@
       },
       {
         "slot": 1,
-        "prompt": "הישר $\\underline{x}=(3,k,0)+r(1,1,1)$ מוכל ב־$\\pi$. מצאו את $k$.",
+        "prompt": "הישר $\\underline{x}=(3,k,0)+r(1,1,1)$ מוכל ב $\\pi$. מצאו את $k$.",
         "hints": [
           "בדקו קודם את הכיוון מול הנורמל. אחר כך דרשו שנקודה אחת של הישר תהיה במישור."
         ],
@@ -812,9 +812,9 @@
       },
       {
         "slot": 1,
-        "prompt": "האנך מ־$O$ למישור $\\pi$ חותך אותו בנקודה $H$. מצאו את שיעור ה־$x$ של $H$.",
+        "prompt": "האנך מ $O$ למישור $\\pi$ חותך אותו בנקודה $H$. מצאו את שיעור ה $x$ של $H$.",
         "hints": [
-          "האנך עובר ב־$O$ וכיוונו הוא הנורמל: $\\underline{x}=t(2,2,1)$."
+          "האנך עובר ב $O$ וכיוונו הוא הנורמל: $\\underline{x}=t(2,2,1)$."
         ],
         "solution": [
           "נציב $(2t,2t,t)$ במישור: $9t=12$, ולכן $t=\\frac{4}{3}$.",
@@ -831,7 +831,7 @@
         "slot": 2,
         "prompt": "חשבו את שטח המשולש $ABC$.",
         "hints": [
-          "השתמשו בנפח מסעיף א. מהו הגובה מ־$O$ לפאה $ABC$?"
+          "השתמשו בנפח מסעיף א. מהו הגובה מ $O$ לפאה $ABC$?"
         ],
         "solution": [
           "$OH=\\sqrt{\\frac{64}{9}+\\frac{64}{9}+\\frac{16}{9}}=4$.",
@@ -876,7 +876,7 @@
         ],
         "solution": [
           "$(-2,2,-4)=-2(1,-1,2)$, ולכן הכיוונים מקבילים.",
-          "הנקודה $(3,0,7)$ מתקבלת ב־$\\ell_1$ עבור $t=2$, ולכן הישרים מתלכדים."
+          "הנקודה $(3,0,7)$ מתקבלת ב $\\ell_1$ עבור $t=2$, ולכן הישרים מתלכדים."
         ],
         "answer": {
           "kind": "choice",
@@ -918,17 +918,17 @@
     "unit": "vectors/04-relations-and-angles/04-angle-between-lines",
     "level": 2,
     "title": "ישרים נחתכים והזווית ביניהם",
-    "stem": "נתונים הישרים $\\ell_1:\\ \\underline{x}=(1,0,2)+t(2,1,-1)$ ו־$\\ell_2:\\ \\underline{x}=(3,4,0)+s(1,-1,0)$.",
+    "stem": "נתונים הישרים $\\ell_1:\\ \\underline{x}=(1,0,2)+t(2,1,-1)$ ו $\\ell_2:\\ \\underline{x}=(3,4,0)+s(1,-1,0)$.",
     "parts": [
       {
         "slot": 0,
-        "prompt": "הראו שהישרים נחתכים ומצאו את שיעור ה־$x$ של נקודת החיתוך.",
+        "prompt": "הראו שהישרים נחתכים ומצאו את שיעור ה $x$ של נקודת החיתוך.",
         "hints": [
           "ברכיב $z$ מופיע רק פרמטר אחד. התחילו בו."
         ],
         "solution": [
           "מהרכיב השלישי: $2-t=0$, ולכן $t=2$ והנקודה על $\\ell_1$ היא $(5,2,0)$.",
-          "ב־$\\ell_2$: $3+s=5$ נותן $s=2$, ואז $4-s=2$. מתאים, ולכן הישרים נחתכים ב־$(5,2,0)$."
+          "ב $\\ell_2$: $3+s=5$ נותן $s=2$, ואז $4-s=2$. מתאים, ולכן הישרים נחתכים ב $(5,2,0)$."
         ],
         "answer": {
           "kind": "number",
@@ -988,9 +988,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הזווית בין המישורים $x+y-3=0$ ו־$x+kz+1=0$ היא $60^\\circ$, ו־$k>0$. מצאו את $k$.",
+        "prompt": "הזווית בין המישורים $x+y-3=0$ ו $x+kz+1=0$ היא $60^\\circ$, ו $k>0$. מצאו את $k$.",
         "hints": [
-          "הנורמלים הם $(1,1,0)$ ו־$(1,0,k)$."
+          "הנורמלים הם $(1,1,0)$ ו $(1,0,k)$."
         ],
         "solution": [
           "$\\cos60^\\circ=\\frac{|1|}{\\sqrt2\\cdot\\sqrt{1+k^2}}=\\frac{1}{2}$.",
@@ -1009,7 +1009,7 @@
     "unit": "vectors/04-relations-and-angles/03-two-planes",
     "level": 3,
     "title": "ישר חיתוך של שני מישורים",
-    "stem": "המישורים $\\pi_1:\\ x+y+z-6=0$ ו־$\\pi_2:\\ 2x-y+z-3=0$ נחתכים בישר $\\ell$.",
+    "stem": "המישורים $\\pi_1:\\ x+y+z-6=0$ ו $\\pi_2:\\ 2x-y+z-3=0$ נחתכים בישר $\\ell$.",
     "parts": [
       {
         "slot": 0,
@@ -1019,7 +1019,7 @@
         ],
         "solution": [
           "$2+p+q=0$ וגם $4-p+q=0$.",
-          "נחבר: $6+2q=0$, ולכן $q=-3$ ו־$p=1$. הכיוון הוא $(2,1,-3)$."
+          "נחבר: $6+2q=0$, ולכן $q=-3$ ו $p=1$. הכיוון הוא $(2,1,-3)$."
         ],
         "answer": {
           "kind": "number",
@@ -1034,7 +1034,7 @@
           "הציבו $z=0$ בשתי משוואות המישורים."
         ],
         "solution": [
-          "נציב $z=0$: $x+y=6$, $2x-y=3$. נחבר: $3x=9$, ולכן $x_0=3$ ו־$y_0=3$.",
+          "נציב $z=0$: $x+y=6$, $2x-y=3$. נחבר: $3x=9$, ולכן $x_0=3$ ו $y_0=3$.",
           "$\\ell:\\ \\underline{x}=(3,3,0)+t(2,1,-3)$."
         ],
         "answer": {
@@ -1045,12 +1045,12 @@
       },
       {
         "slot": 2,
-        "prompt": "הישר $\\ell$ חותך את המישור $y=0$ בנקודה $T$. מצאו את שיעור ה־$z$ של $T$.",
+        "prompt": "הישר $\\ell$ חותך את המישור $y=0$ בנקודה $T$. מצאו את שיעור ה $z$ של $T$.",
         "hints": [
           "כתבו נקודה כללית על $\\ell$ ודרשו $y=0$."
         ],
         "solution": [
-          "$3+t=0$, ולכן $t=-3$ ו־$T(-3,0,9)$. בדיקה: $-3+0+9=6$ וגם $-6-0+9=3$."
+          "$3+t=0$, ולכן $t=-3$ ו $T(-3,0,9)$. בדיקה: $-3+0+9=6$ וגם $-6-0+9=3$."
         ],
         "answer": {
           "kind": "number",
@@ -1084,7 +1084,7 @@
       },
       {
         "slot": 1,
-        "prompt": "עבור $k=2$, מצאו את $m$ שעבורו $\\ell$ מוכל ב־$\\pi$.",
+        "prompt": "עבור $k=2$, מצאו את $m$ שעבורו $\\ell$ מוכל ב $\\pi$.",
         "hints": [
           "הכיוון כבר מתאים. מה צריכה לקיים הנקודה $(1,m,4)$?"
         ],
@@ -1099,7 +1099,7 @@
       },
       {
         "slot": 2,
-        "prompt": "מה המצב ההדדי בין $\\ell$ ל־$\\pi$ כאשר $k=2$ ו־$m=3$?",
+        "prompt": "מה המצב ההדדי בין $\\ell$ ל $\\pi$ כאשר $k=2$ ו $m=3$?",
         "hints": [
           "בדקו שני דברים: כיוון מול נורמל, ונקודה מול משוואת המישור."
         ],
@@ -1124,7 +1124,7 @@
     "unit": "vectors/04-relations-and-angles/08-combined",
     "level": 4,
     "title": "שני מישורים במנסרה",
-    "stem": "בסיס המנסרה הישרה $ABCA'B'C'$ הוא משולש ישר זווית: $\\angle BAC=90^\\circ$, $AB=4$, $AC=3$. הזווית בין $A'B$ ובין הבסיס היא $45^\\circ$. מציבים מערכת צירים: $A$ בראשית, $B$ על החלק החיובי של ציר $x$, $C$ על החלק החיובי של ציר $y$ ו־$A'$ על החלק החיובי של ציר $z$.",
+    "stem": "בסיס המנסרה הישרה $ABCA'B'C'$ הוא משולש ישר זווית: $\\angle BAC=90^\\circ$, $AB=4$, $AC=3$. הזווית בין $A'B$ ובין הבסיס היא $45^\\circ$. מציבים מערכת צירים: $A$ בראשית, $B$ על החלק החיובי של ציר $x$, $C$ על החלק החיובי של ציר $y$ ו $A'$ על החלק החיובי של ציר $z$.",
     "parts": [
       {
         "slot": 0,
@@ -1133,7 +1133,7 @@
           "ההיטל של $A'B$ על הבסיס הוא $AB$. איזה משולש מתקבל?"
         ],
         "solution": [
-          "ההיטל של $A'B$ על הבסיס הוא $AB$, ולכן $\\angle A'BA=45^\\circ$ ו־$AA'=AB=4$."
+          "ההיטל של $A'B$ על הבסיס הוא $AB$, ולכן $\\angle A'BA=45^\\circ$ ו $AA'=AB=4$."
         ],
         "answer": {
           "kind": "number",
@@ -1143,7 +1143,7 @@
       },
       {
         "slot": 1,
-        "prompt": "חשבו את הזווית בין הישרים $A'B$ ו־$AC'$ במעלות (דייקו לעשירית המעלה).",
+        "prompt": "חשבו את הזווית בין הישרים $A'B$ ו $AC'$ במעלות (דייקו לעשירית המעלה).",
         "hints": [
           "$A'(0,0,4)$, $B(4,0,0)$, $C'(0,3,4)$."
         ],
@@ -1176,12 +1176,12 @@
       },
       {
         "slot": 3,
-        "prompt": "חשבו את הזווית החדה בין המישורים $A'BC$ ו־$AB'C'$ במעלות (דייקו לעשירית המעלה).",
+        "prompt": "חשבו את הזווית החדה בין המישורים $A'BC$ ו $AB'C'$ במעלות (דייקו לעשירית המעלה).",
         "hints": [
-          "המישור $AB'C'$ עובר בראשית. חפשו נורמל שמאונך ל־$(4,0,4)$ ול־$(0,3,4)$."
+          "המישור $AB'C'$ עובר בראשית. חפשו נורמל שמאונך ל $(4,0,4)$ ול $(0,3,4)$."
         ],
         "solution": [
-          "עבור $AB'C'$: $4a+4c=0$ ו־$3b+4c=0$. נבחר $c=-3$ ונקבל $a=3$, $b=4$: $3x+4y-3z=0$.",
+          "עבור $AB'C'$: $4a+4c=0$ ו $3b+4c=0$. נבחר $c=-3$ ונקבל $a=3$, $b=4$: $3x+4y-3z=0$.",
           "$\\cos\\alpha=\\frac{|9+16-9|}{\\sqrt{34}\\cdot\\sqrt{34}}=\\frac{16}{34}$, ולכן $\\alpha\\approx61.9^\\circ$."
         ],
         "answer": {
@@ -1193,14 +1193,14 @@
       },
       {
         "slot": 4,
-        "prompt": "הראו שישר החיתוך של שני המישורים מקביל ל־$BC$, ומצאו את גובהו מעל הבסיס.",
+        "prompt": "הראו שישר החיתוך של שני המישורים מקביל ל $BC$, ומצאו את גובהו מעל הבסיס.",
         "hints": [
           "חסרו את המשוואות זו מזו."
         ],
         "solution": [
           "מהחיסור: $6z-12=0$, ולכן $z=2$ בכל נקודה של ישר החיתוך.",
           "נציב $z=2$: $3x+4y=6$. הכיוון הוא $(4,-3,0)$.",
-          "$\\overrightarrow{BC}=(-4,3,0)$, ולכן הישר מקביל ל־$BC$ ונמצא בגובה $2$."
+          "$\\overrightarrow{BC}=(-4,3,0)$, ולכן הישר מקביל ל $BC$ ונמצא בגובה $2$."
         ],
         "answer": {
           "kind": "number",
@@ -1219,7 +1219,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "חשבו את המרחק של $P(1,2,3)$ מ־$\\pi$.",
+        "prompt": "חשבו את המרחק של $P(1,2,3)$ מ $\\pi$.",
         "hints": [
           "הציבו בנוסחת המרחק של נקודה ממישור."
         ],
@@ -1255,7 +1255,7 @@
     "unit": "vectors/05-distances/03-point-to-line",
     "level": 2,
     "title": "מרחק נקודה מישר",
-    "stem": "נתונים הישר $\\ell:\\ \\underline{x}=(1,2,0)+t(1,1,1)$ והנקודה $P(5,2,2)$. הנקודה $H$ היא עקב האנך מ־$P$ אל $\\ell$.",
+    "stem": "נתונים הישר $\\ell:\\ \\underline{x}=(1,2,0)+t(1,1,1)$ והנקודה $P(5,2,2)$. הנקודה $H$ היא עקב האנך מ $P$ אל $\\ell$.",
     "parts": [
       {
         "slot": 0,
@@ -1275,7 +1275,7 @@
       },
       {
         "slot": 1,
-        "prompt": "חשבו את המרחק של $P$ מ־$\\ell$.",
+        "prompt": "חשבו את המרחק של $P$ מ $\\ell$.",
         "hints": [
           "המרחק הוא האורך של $\\overrightarrow{PH}$."
         ],
@@ -1299,7 +1299,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "חשבו את המרחק בין הישרים $\\ell_1:\\ \\underline{x}=(1,0,2)+t(2,-1,2)$ ו־$\\ell_2:\\ \\underline{x}=(4,3,5)+s(2,-1,2)$.",
+        "prompt": "חשבו את המרחק בין הישרים $\\ell_1:\\ \\underline{x}=(1,0,2)+t(2,-1,2)$ ו $\\ell_2:\\ \\underline{x}=(4,3,5)+s(2,-1,2)$.",
         "hints": [
           "המרחק קבוע לאורך הישר, ולכן מספיק למצוא מרחק מנקודה אחת של $\\ell_2$ אל $\\ell_1$."
         ],
@@ -1322,11 +1322,11 @@
     "unit": "vectors/05-distances/05-skew-lines",
     "level": 3,
     "title": "מרחק בין ישרים מצטלבים",
-    "stem": "נתונים הישרים המצטלבים $\\ell_1:\\ \\underline{x}=(1,0,1)+t(1,2,0)$ ו־$\\ell_2:\\ \\underline{x}=(3,-2,4)+s(1,0,-1)$.",
+    "stem": "נתונים הישרים המצטלבים $\\ell_1:\\ \\underline{x}=(1,0,1)+t(1,2,0)$ ו $\\ell_2:\\ \\underline{x}=(3,-2,4)+s(1,0,-1)$.",
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישור $\\pi$ מכיל את $\\ell_1$ ומקביל ל־$\\ell_2$. משוואתו $2x+by+cz+d=0$. מצאו את $d$.",
+        "prompt": "המישור $\\pi$ מכיל את $\\ell_1$ ומקביל ל $\\ell_2$. משוואתו $2x+by+cz+d=0$. מצאו את $d$.",
         "hints": [
           "הנורמל מאונך לשני וקטורי הכיוון."
         ],
@@ -1347,7 +1347,7 @@
           "זהו המרחק של כל נקודה על $\\ell_2$ מהמישור $\\pi$."
         ],
         "solution": [
-          "$\\ell_2$ מקביל ל־$\\pi$, ולכן מספיק לחשב את המרחק של $(3,-2,4)$ מ־$\\pi$.",
+          "$\\ell_2$ מקביל ל $\\pi$, ולכן מספיק לחשב את המרחק של $(3,-2,4)$ מ $\\pi$.",
           "$d=\\frac{|6+2+8-4|}{\\sqrt{4+1+4}}=\\frac{12}{3}=4$."
         ],
         "answer": {
@@ -1381,7 +1381,7 @@
       },
       {
         "slot": 1,
-        "prompt": "מרחק הישר מהמישור הוא $4$ ו־$k>0$. מצאו את $k$.",
+        "prompt": "מרחק הישר מהמישור הוא $4$ ו $k>0$. מצאו את $k$.",
         "hints": [
           "הישר מקביל למישור, ולכן מספיק המרחק של נקודה אחת שלו."
         ],
@@ -1406,7 +1406,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "מצאו את משוואת המישור $\\pi$ שמכיל את $BD$ ומקביל ל־$B'C$. כתבו אותה בצורה $x+by+cz+d=0$ ורשמו את $c$.",
+        "prompt": "מצאו את משוואת המישור $\\pi$ שמכיל את $BD$ ומקביל ל $B'C$. כתבו אותה בצורה $x+by+cz+d=0$ ורשמו את $c$.",
         "hints": [
           "$\\overrightarrow{BD}=(-4,4,0)$, $\\overrightarrow{B'C}=(0,4,-2)$."
         ],
@@ -1422,12 +1422,12 @@
       },
       {
         "slot": 1,
-        "prompt": "חשבו את המרחק בין הישרים המצטלבים $BD$ ו־$B'C$.",
+        "prompt": "חשבו את המרחק בין הישרים המצטלבים $BD$ ו $B'C$.",
         "hints": [
           "המישור $\\pi$ מכיל אחד מהישרים ומקביל לשני. קחו נקודה מהשני."
         ],
         "solution": [
-          "נחשב את המרחק של $C(4,4,0)$ מ־$\\pi$: $\\frac{|4+4-4|}{\\sqrt6}=\\frac{4}{\\sqrt6}=\\frac{2\\sqrt6}{3}\\approx1.63$."
+          "נחשב את המרחק של $C(4,4,0)$ מ $\\pi$: $\\frac{|4+4-4|}{\\sqrt6}=\\frac{4}{\\sqrt6}=\\frac{2\\sqrt6}{3}\\approx1.63$."
         ],
         "answer": {
           "kind": "number",
@@ -1460,8 +1460,8 @@
           "הבסיס $A'BD$ מונח במישור $\\pi$. המשולש שווה שוקיים: $A'B=A'D$."
         ],
         "solution": [
-          "$A'B=A'D=\\sqrt{20}$, $BD=4\\sqrt2$. הגובה מ־$A'$ ל־$BD$: $\\sqrt{20-8}=2\\sqrt3$. שטח הבסיס: $\\frac{1}{2}\\cdot4\\sqrt2\\cdot2\\sqrt3=4\\sqrt6$.",
-          "מרחק $C'(4,4,2)$ מ־$\\pi$: $\\frac{|4+4+4-4|}{\\sqrt6}=\\frac{8}{\\sqrt6}$.",
+          "$A'B=A'D=\\sqrt{20}$, $BD=4\\sqrt2$. הגובה מ $A'$ ל $BD$: $\\sqrt{20-8}=2\\sqrt3$. שטח הבסיס: $\\frac{1}{2}\\cdot4\\sqrt2\\cdot2\\sqrt3=4\\sqrt6$.",
+          "מרחק $C'(4,4,2)$ מ $\\pi$: $\\frac{|4+4+4-4|}{\\sqrt6}=\\frac{8}{\\sqrt6}$.",
           "$V=\\frac{1}{3}\\cdot4\\sqrt6\\cdot\\frac{8}{\\sqrt6}=\\frac{32}{3}$."
         ],
         "answer": {
@@ -1482,7 +1482,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "חשבו את המרחק של $P$ מ־$\\pi$.",
+        "prompt": "חשבו את המרחק של $P$ מ $\\pi$.",
         "hints": [
           "הציבו את $P$ בנוסחת המרחק."
         ],
@@ -1497,12 +1497,12 @@
       },
       {
         "slot": 1,
-        "prompt": "הנקודה $H$ היא עקב האנך מ־$P$ אל $\\pi$. מצאו את שיעור ה־$y$ של $H$.",
+        "prompt": "הנקודה $H$ היא עקב האנך מ $P$ אל $\\pi$. מצאו את שיעור ה $y$ של $H$.",
         "hints": [
           "האנך: $\\underline{x}=(3,-6,6)+t(1,-2,2)$."
         ],
         "solution": [
-          "נציב במישור: $3+t+12+4t+12+4t-9=0$, כלומר $9t=-18$ ו־$t=-2$.",
+          "נציב במישור: $3+t+12+4t+12+4t-9=0$, כלומר $9t=-18$ ו $t=-2$.",
           "$H(1,-2,2)$."
         ],
         "answer": {
@@ -1513,7 +1513,7 @@
       },
       {
         "slot": 2,
-        "prompt": "הנקודה $P'$ היא השיקוף של $P$ במישור. מצאו את שיעור ה־$z$ של $P'$.",
+        "prompt": "הנקודה $P'$ היא השיקוף של $P$ במישור. מצאו את שיעור ה $z$ של $P'$.",
         "hints": [
           "$H$ היא אמצע $PP'$."
         ],
@@ -1530,7 +1530,7 @@
         "slot": 3,
         "prompt": "הישר $PA$ חותך את $\\pi$ בנקודה $A(9,0,0)$. חשבו את הזווית בין $PA$ ובין $\\pi$ במעלות (דייקו לעשירית המעלה).",
         "hints": [
-          "במשולש $PHA$ יש זווית ישרה ב־$H$."
+          "במשולש $PHA$ יש זווית ישרה ב $H$."
         ],
         "solution": [
           "$PA=|(6,6,-6)|=6\\sqrt3$. במשולש ישר הזווית $PHA$: $\\sin\\angle PAH=\\frac{PH}{PA}=\\frac{6}{6\\sqrt3}=\\frac{1}{\\sqrt3}$.",
@@ -1547,10 +1547,10 @@
         "slot": 4,
         "prompt": "חשבו את שטח המשולש $PAP'$.",
         "hints": [
-          "$PP'$ הוא הבסיס, ו־$AH$ מאונך לו."
+          "$PP'$ הוא הבסיס, ו $AH$ מאונך לו."
         ],
         "solution": [
-          "$PP'=12$. הגובה מ־$A$ הוא $AH=|(8,2,-2)|=\\sqrt{72}=6\\sqrt2$.",
+          "$PP'=12$. הגובה מ $A$ הוא $AH=|(8,2,-2)|=\\sqrt{72}=6\\sqrt2$.",
           "$S=\\frac{12\\cdot6\\sqrt2}{2}=36\\sqrt2\\approx50.9$."
         ],
         "answer": {
@@ -1570,7 +1570,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "איזה וקטור שווה ל־$\\overrightarrow{AB}+\\overrightarrow{BC}-\\overrightarrow{DC}$?",
+        "prompt": "איזה וקטור שווה ל $\\overrightarrow{AB}+\\overrightarrow{BC}-\\overrightarrow{DC}$?",
         "solution": [
           "$-\\overrightarrow{DC}=\\overrightarrow{CD}$.",
           "$\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}=\\overrightarrow{AD}$."
@@ -1623,15 +1623,15 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשושה משוכלל $ABCDEF$ נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{BC}=\\underline{v}$. איזה ביטוי שווה ל־$\\overrightarrow{AE}$?",
+        "prompt": "במשושה משוכלל $ABCDEF$ נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{BC}=\\underline{v}$. איזה ביטוי שווה ל $\\overrightarrow{AE}$?",
         "solution": [
-          "האלכסון $AD$ מקביל ל־$BC$ וארוך ממנו פי $2$, ולכן $\\overrightarrow{AD}=2\\underline{v}$.",
+          "האלכסון $AD$ מקביל ל $BC$ וארוך ממנו פי $2$, ולכן $\\overrightarrow{AD}=2\\underline{v}$.",
           "$\\overrightarrow{DE}=-\\overrightarrow{AB}=-\\underline{u}$.",
           "$\\overrightarrow{AE}=\\overrightarrow{AD}+\\overrightarrow{DE}=2\\underline{v}-\\underline{u}$."
         ],
         "hints": [
           "במשושה משוכלל $\\overrightarrow{AD}=2\\overrightarrow{BC}$.",
-          "$DE$ מקביל ל־$AB$ ובכיוון הפוך."
+          "$DE$ מקביל ל $AB$ ובכיוון הפוך."
         ],
         "answer": {
           "kind": "choice",
@@ -1654,13 +1654,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $2(\\underline{x}-\\underline{u})=\\underline{x}+\\underline{v}$. איזה ביטוי שווה ל־$\\underline{x}$?",
+        "prompt": "נתון $2(\\underline{x}-\\underline{u})=\\underline{x}+\\underline{v}$. איזה ביטוי שווה ל $\\underline{x}$?",
         "solution": [
           "$2\\underline{x}-2\\underline{u}=\\underline{x}+\\underline{v}$.",
           "$\\underline{x}=2\\underline{u}+\\underline{v}$."
         ],
         "hints": [
-          "פתחו סוגריים והעבירו את כל ה־$\\underline{x}$ לאגף אחד."
+          "פתחו סוגריים והעבירו את כל ה $\\underline{x}$ לאגף אחד."
         ],
         "answer": {
           "kind": "choice",
@@ -1683,7 +1683,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "האלכסונים במקבילית $ABCD$ נפגשים ב־$O$. נסמן $\\overrightarrow{OA}=\\underline{p}$, $\\overrightarrow{OB}=\\underline{q}$. נתון $\\overrightarrow{AD}=x\\underline{p}+y\\underline{q}$. מצאו את $x$.",
+        "prompt": "האלכסונים במקבילית $ABCD$ נפגשים ב $O$. נסמן $\\overrightarrow{OA}=\\underline{p}$, $\\overrightarrow{OB}=\\underline{q}$. נתון $\\overrightarrow{AD}=x\\underline{p}+y\\underline{q}$. מצאו את $x$.",
         "solution": [
           "$O$ היא אמצע $BD$, ולכן $\\overrightarrow{OD}=-\\underline{q}$.",
           "$\\overrightarrow{AD}=\\overrightarrow{OD}-\\overrightarrow{OA}=-\\underline{q}-\\underline{p}$, ולכן $x=-1$."
@@ -1734,9 +1734,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "איזה וקטור שווה ל־$\\overrightarrow{MN}-\\overrightarrow{MK}$?",
+        "prompt": "איזה וקטור שווה ל $\\overrightarrow{MN}-\\overrightarrow{MK}$?",
         "solution": [
-          "שני החצים יוצאים מ־$M$. ההפרש הולך מ־$K$ אל $N$."
+          "שני החצים יוצאים מ $M$. ההפרש הולך מ $K$ אל $N$."
         ],
         "answer": {
           "kind": "choice",
@@ -1760,7 +1760,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בתיבה $ABCDA'B'C'D'$, איזה וקטור **אינו** שווה ל־$\\overrightarrow{AB}$?",
+        "prompt": "בתיבה $ABCDA'B'C'D'$, איזה וקטור **אינו** שווה ל $\\overrightarrow{AB}$?",
         "solution": [
           "$\\overrightarrow{C'D'}=-\\overrightarrow{AB}$. האורך זהה, הכיוון הפוך."
         ],
@@ -1806,13 +1806,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במנסרה משולשת $ABCA'B'C'$ נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. איזה ביטוי שווה ל־$\\overrightarrow{BC'}$?",
+        "prompt": "במנסרה משולשת $ABCA'B'C'$ נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. איזה ביטוי שווה ל $\\overrightarrow{BC'}$?",
         "solution": [
           "המסלול $B\\to A\\to C\\to C'$.",
           "$\\overrightarrow{BC'}=-\\underline{u}+\\underline{v}+\\underline{w}$."
         ],
         "hints": [
-          "מצאו מסלול מ־$B$ אל $C'$ שעובר דרך $A$."
+          "מצאו מסלול מ $B$ אל $C'$ שעובר דרך $A$."
         ],
         "answer": {
           "kind": "choice",
@@ -1835,13 +1835,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בסיס הפירמידה $SABCD$ הוא מלבן. נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$. איזה ביטוי שווה ל־$\\overrightarrow{SC}$?",
+        "prompt": "בסיס הפירמידה $SABCD$ הוא מלבן. נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$. איזה ביטוי שווה ל $\\overrightarrow{SC}$?",
         "solution": [
           "המסלול $S\\to A\\to B\\to C$.",
           "$\\overrightarrow{SC}=-\\underline{w}+\\underline{u}+\\underline{v}$."
         ],
         "hints": [
-          "התחילו ב־$S$. הדרך אל $A$ היא נגד הכיוון של $\\underline{w}$."
+          "התחילו ב $S$. הדרך אל $A$ היא נגד הכיוון של $\\underline{w}$."
         ],
         "answer": {
           "kind": "choice",
@@ -2016,7 +2016,7 @@
         "slot": 0,
         "prompt": "הנקודה $P$ על הקטע $AB$ ומתקיים $AP:PB=3:1$. נתון $\\overrightarrow{AP}=k\\overrightarrow{AB}$. מצאו את $k$.",
         "solution": [
-          "הקטע $AB$ הוא $4$ חלקים, ו־$AP$ הוא $3$ מהם.",
+          "הקטע $AB$ הוא $4$ חלקים, ו $AP$ הוא $3$ מהם.",
           "$k=\\frac{3}{4}$."
         ],
         "hints": [
@@ -2064,7 +2064,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בפירמידה $SABC$: $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$. $M$ אמצע $SC$, ו־$N$ על $AB$ מקיימת $AN:NB=1:3$. איזה ביטוי שווה ל־$\\overrightarrow{MN}$?",
+        "prompt": "בפירמידה $SABC$: $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$. $M$ אמצע $SC$, ו $N$ על $AB$ מקיימת $AN:NB=1:3$. איזה ביטוי שווה ל $\\overrightarrow{MN}$?",
         "solution": [
           "$\\overrightarrow{AM}=\\frac{1}{2}\\underline{v}+\\frac{1}{2}\\underline{w}$, $\\overrightarrow{AN}=\\frac{1}{4}\\underline{u}$.",
           "$\\overrightarrow{MN}=\\overrightarrow{AN}-\\overrightarrow{AM}=\\frac{1}{4}\\underline{u}-\\frac{1}{2}\\underline{v}-\\frac{1}{2}\\underline{w}$."
@@ -2093,7 +2093,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בפירמידה $SABC$: $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$. $G$ היא מפגש התיכונים במשולש $SBC$, ו־$T$ על $AG$ מקיימת $AT:TG=3:1$. נתון $\\overrightarrow{AT}=m(\\underline{u}+\\underline{v}+\\underline{w})$. מצאו את $m$.",
+        "prompt": "בפירמידה $SABC$: $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$. $G$ היא מפגש התיכונים במשולש $SBC$, ו $T$ על $AG$ מקיימת $AT:TG=3:1$. נתון $\\overrightarrow{AT}=m(\\underline{u}+\\underline{v}+\\underline{w})$. מצאו את $m$.",
         "solution": [
           "$\\overrightarrow{AG}=\\frac{1}{3}(\\underline{u}+\\underline{v}+\\underline{w})$.",
           "$\\overrightarrow{AT}=\\frac{3}{4}\\overrightarrow{AG}=\\frac{1}{4}(\\underline{u}+\\underline{v}+\\underline{w})$."
@@ -2194,7 +2194,7 @@
         "slot": 0,
         "prompt": "נתון $\\overrightarrow{OP}=\\frac{3}{4}\\overrightarrow{OA}+\\frac{1}{4}\\overrightarrow{OB}$. מצאו את $\\frac{AP}{PB}$.",
         "solution": [
-          "$AP=\\frac{1}{4}AB$ ו־$PB=\\frac{3}{4}AB$."
+          "$AP=\\frac{1}{4}AB$ ו $PB=\\frac{3}{4}AB$."
         ],
         "answer": {
           "kind": "number",
@@ -2214,7 +2214,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הנקודה $P$ על המשך $AB$ מעבר ל־$B$, ומתקיים $BP=\\frac{1}{2}AB$. נתון $\\overrightarrow{AP}=k\\overrightarrow{AB}$. מצאו את $k$.",
+        "prompt": "הנקודה $P$ על המשך $AB$ מעבר ל $B$, ומתקיים $BP=\\frac{1}{2}AB$. נתון $\\overrightarrow{AP}=k\\overrightarrow{AB}$. מצאו את $k$.",
         "solution": [
           "$\\overrightarrow{AP}=\\overrightarrow{AB}+\\frac{1}{2}\\overrightarrow{AB}=\\frac{3}{2}\\overrightarrow{AB}$."
         ],
@@ -2235,7 +2235,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הווקטורים $2\\underline{u}-3\\underline{v}$ ו־$-4\\underline{u}+m\\underline{v}$ מקבילים ($\\underline{u},\\underline{v}$ אינם מקבילים). מצאו את $m$.",
+        "prompt": "הווקטורים $2\\underline{u}-3\\underline{v}$ ו $-4\\underline{u}+m\\underline{v}$ מקבילים ($\\underline{u},\\underline{v}$ אינם מקבילים). מצאו את $m$.",
         "solution": [
           "הווקטור השני הוא $k$ כפול הראשון. ממקדם $\\underline{u}$: $2k=-4$, ולכן $k=-2$.",
           "ממקדם $\\underline{v}$: $m=-3k=6$."
@@ -2284,7 +2284,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בפירמידה $SABC$: $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. $G_1$ היא מפגש התיכונים במשולש $SAB$, ו־$G_2$ מפגש התיכונים במשולש $SAC$. הראו ש־$G_1G_2\\parallel BC$, ומצאו את היחס $\\frac{G_1G_2}{BC}$.",
+        "prompt": "בפירמידה $SABC$: $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. $G_1$ היא מפגש התיכונים במשולש $SAB$, ו $G_2$ מפגש התיכונים במשולש $SAC$. הראו ש $G_1G_2\\parallel BC$, ומצאו את היחס $\\frac{G_1G_2}{BC}$.",
         "solution": [
           "$\\overrightarrow{SG_1}=\\frac{1}{3}(\\underline{u}+\\underline{v})$, $\\overrightarrow{SG_2}=\\frac{1}{3}(\\underline{u}+\\underline{w})$.",
           "$\\overrightarrow{G_1G_2}=\\frac{1}{3}(\\underline{w}-\\underline{v})=\\frac{1}{3}\\overrightarrow{BC}$.",
@@ -2336,7 +2336,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "איזה וקטור מקביל ל־$2\\underline{u}-4\\underline{v}$?",
+        "prompt": "איזה וקטור מקביל ל $2\\underline{u}-4\\underline{v}$?",
         "solution": [
           "$-\\underline{u}+2\\underline{v}=-\\frac{1}{2}(2\\underline{u}-4\\underline{v})$."
         ],
@@ -2383,9 +2383,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הווקטורים $\\underline{u}-2\\underline{v}+3\\underline{w}$ ו־$k\\underline{u}+4\\underline{v}-6\\underline{w}$ מקבילים. מצאו את $k$.",
+        "prompt": "הווקטורים $\\underline{u}-2\\underline{v}+3\\underline{w}$ ו $k\\underline{u}+4\\underline{v}-6\\underline{w}$ מקבילים. מצאו את $k$.",
         "solution": [
-          "מהמקדמים של $\\underline{v}$ ו־$\\underline{w}$ הכפולה היא $-2$, ולכן $k=-2$."
+          "מהמקדמים של $\\underline{v}$ ו $\\underline{w}$ הכפולה היא $-2$, ולכן $k=-2$."
         ],
         "answer": {
           "kind": "number",
@@ -2404,7 +2404,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "איזה שוויון מספיק כדי להסיק ש־$A,B,C$ על ישר אחד?",
+        "prompt": "איזה שוויון מספיק כדי להסיק ש $A,B,C$ על ישר אחד?",
         "solution": [
           "כפולה עם נקודה משותפת $A$. השוויון $\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$ נכון לכל שלוש נקודות."
         ],
@@ -2429,7 +2429,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\underline{u},\\underline{v}$ אינם מקבילים, ו־$(a+1)\\underline{u}+2b\\underline{v}=3\\underline{u}+a\\underline{v}$. מצאו את $b$.",
+        "prompt": "$\\underline{u},\\underline{v}$ אינם מקבילים, ו $(a+1)\\underline{u}+2b\\underline{v}=3\\underline{u}+a\\underline{v}$. מצאו את $b$.",
         "solution": [
           "$a+1=3$, ולכן $a=2$.",
           "$2b=a=2$, ולכן $b=1$."
@@ -2450,7 +2450,7 @@
     "unit": "vectors/01-geometric-vectors/05-segments-intersection",
     "level": 2,
     "title": "תיכון וקטע במשולש",
-    "stem": "במשולש $ABC$: $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$. $M$ אמצע $AC$, ו־$D$ על $AB$ מקיימת $AD:DB=3:1$. הקטעים $CD$ ו־$BM$ נחתכים ב־$P$.",
+    "stem": "במשולש $ABC$: $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$. $M$ אמצע $AC$, ו $D$ על $AB$ מקיימת $AD:DB=3:1$. הקטעים $CD$ ו $BM$ נחתכים ב $P$.",
     "figure": {
       "kind": "solid",
       "alt": "משולש ABC עם הקטעים CD ו-BM שנחתכים בנקודה P",
@@ -2566,7 +2566,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במקבילית $ABCD$: $E$ אמצע $BC$, ו־$F$ אמצע $CD$. הקטעים $AF$ ו־$DE$ נחתכים ב־$P$. מצאו את $\\frac{AP}{AF}$.",
+        "prompt": "במקבילית $ABCD$: $E$ אמצע $BC$, ו $F$ אמצע $CD$. הקטעים $AF$ ו $DE$ נחתכים ב $P$. מצאו את $\\frac{AP}{AF}$.",
         "solution": [
           "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$. אז $\\overrightarrow{AF}=\\frac{1}{2}\\underline{u}+\\underline{v}$, $\\overrightarrow{DE}=\\underline{u}-\\frac{1}{2}\\underline{v}$.",
           "$t\\left(\\frac{1}{2}\\underline{u}+\\underline{v}\\right)=\\underline{v}+s\\left(\\underline{u}-\\frac{1}{2}\\underline{v}\\right)$.",
@@ -2592,14 +2592,14 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בתיבה $ABCDA'B'C'D'$ הנקודה $K$ על $AC$ מקיימת $AK:KC=2:1$. הקטעים $AC'$ ו־$A'K$ נחתכים ב־$P$. מצאו את $\\frac{AP}{AC'}$.",
+        "prompt": "בתיבה $ABCDA'B'C'D'$ הנקודה $K$ על $AC$ מקיימת $AK:KC=2:1$. הקטעים $AC'$ ו $A'K$ נחתכים ב $P$. מצאו את $\\frac{AP}{AC'}$.",
         "solution": [
           "הכול קורה במישור $ACC'A'$. נסמן $\\overrightarrow{AC}=\\underline{a}$, $\\overrightarrow{AA'}=\\underline{w}$.",
           "$t(\\underline{a}+\\underline{w})=\\underline{w}+s\\left(\\frac{2}{3}\\underline{a}-\\underline{w}\\right)$.",
-          "$t=\\frac{2s}{3}$, $t=1-s$. לכן $s=\\frac{3}{5}$ ו־$t=\\frac{2}{5}$."
+          "$t=\\frac{2s}{3}$, $t=1-s$. לכן $s=\\frac{3}{5}$ ו $t=\\frac{2}{5}$."
         ],
         "hints": [
-          "שני הקטעים במישור $ACC'A'$. מספיקים שני וקטורים: $\\overrightarrow{AC}$ ו־$\\overrightarrow{AA'}$."
+          "שני הקטעים במישור $ACC'A'$. מספיקים שני וקטורים: $\\overrightarrow{AC}$ ו $\\overrightarrow{AA'}$."
         ],
         "answer": {
           "kind": "number",
@@ -2619,7 +2619,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\underline{u},\\underline{v}$ אינם מקבילים, ו־$(2x-1)\\underline{u}+3\\underline{v}=5\\underline{u}+y\\underline{v}$. מצאו את $x$.",
+        "prompt": "$\\underline{u},\\underline{v}$ אינם מקבילים, ו $(2x-1)\\underline{u}+3\\underline{v}=5\\underline{u}+y\\underline{v}$. מצאו את $x$.",
         "solution": [
           "$2x-1=5$."
         ],
@@ -2640,7 +2640,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "מתי מותר להסיק מ־$x_1\\underline{u}+y_1\\underline{v}=x_2\\underline{u}+y_2\\underline{v}$ ש־$x_1=x_2$ ו־$y_1=y_2$?",
+        "prompt": "מתי מותר להסיק מ $x_1\\underline{u}+y_1\\underline{v}=x_2\\underline{u}+y_2\\underline{v}$ ש $x_1=x_2$ ו $y_1=y_2$?",
         "solution": [
           "אם הווקטורים מקבילים, למשל $\\underline{u}=2\\underline{v}$, אז $\\underline{u}+0\\cdot\\underline{v}=0\\cdot\\underline{u}+2\\underline{v}$ והמקדמים שונים. מאונכות אינה נדרשת."
         ],
@@ -2692,9 +2692,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\underline{u},\\underline{v}$ אינם מקבילים, ו־$t\\underline{u}+\\frac{t}{2}\\underline{v}=(1-s)\\underline{u}+s\\underline{v}$. מצאו את $t$.",
+        "prompt": "$\\underline{u},\\underline{v}$ אינם מקבילים, ו $t\\underline{u}+\\frac{t}{2}\\underline{v}=(1-s)\\underline{u}+s\\underline{v}$. מצאו את $t$.",
         "solution": [
-          "$s=\\frac{t}{2}$ ו־$t=1-\\frac{t}{2}$, ולכן $t=\\frac{2}{3}$."
+          "$s=\\frac{t}{2}$ ו $t=1-\\frac{t}{2}$, ולכן $t=\\frac{2}{3}$."
         ],
         "answer": {
           "kind": "number",
@@ -2717,7 +2717,7 @@
         "solution": [
           "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. אז $\\overrightarrow{AK}=\\underline{u}+\\frac{1}{2}\\underline{v}+\\frac{1}{2}\\underline{w}$.",
           "כותבים את $\\overrightarrow{AP}$ בשתי דרכים, לפי הישר ולפי המישור: $k\\left(\\underline{u}+\\frac{1}{2}\\underline{v}+\\frac{1}{2}\\underline{w}\\right)=\\underline{u}+s(\\underline{v}-\\underline{u})+r(\\underline{w}-\\underline{u})$.",
-          "$s=r=\\frac{k}{2}$, $1-s-r=k$. לכן $1-k=k$ ו־$k=\\frac{1}{2}$."
+          "$s=r=\\frac{k}{2}$, $1-s-r=k$. לכן $1-k=k$ ו $k=\\frac{1}{2}$."
         ],
         "hints": [
           "$K$ היא אמצע $BC'$."
@@ -2744,10 +2744,10 @@
           "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$.",
           "$\\overrightarrow{AL}=\\frac{1}{3}\\underline{w}$, $\\overrightarrow{AM}=\\frac{1}{2}(\\underline{u}+\\underline{v}+\\underline{w})$, ולכן $\\overrightarrow{LM}=\\frac{1}{2}\\underline{u}+\\frac{1}{2}\\underline{v}+\\frac{1}{6}\\underline{w}$.",
           "נסמן $\\overrightarrow{LP}=k\\overrightarrow{LM}$. $P$ גם במישור $AB'C'$, ולכן $\\overrightarrow{AP}=\\frac{1}{3}\\underline{w}+k\\overrightarrow{LM}=s(\\underline{u}+\\underline{w})+r(\\underline{v}+\\underline{w})$.",
-          "$s=r=\\frac{k}{2}$, $\\frac{1}{3}+\\frac{k}{6}=s+r=k$. לכן $\\frac{5k}{6}=\\frac{1}{3}$ ו־$k=\\frac{2}{5}$."
+          "$s=r=\\frac{k}{2}$, $\\frac{1}{3}+\\frac{k}{6}=s+r=k$. לכן $\\frac{5k}{6}=\\frac{1}{3}$ ו $k=\\frac{2}{5}$."
         ],
         "hints": [
-          "$\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. המישור $AB'C'$ עובר ב־$A$, ולכן אין צורך בנקודת כניסה."
+          "$\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. המישור $AB'C'$ עובר ב $A$, ולכן אין צורך בנקודת כניסה."
         ],
         "answer": {
           "kind": "number",
@@ -2793,9 +2793,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בתיבה $ABCDA'B'C'D'$ הנקודה $K$ היא אמצע $AB$. המישור $KCA'$ חותך את הישר $DD'$ בנקודה $P$, מעבר ל־$D'$. מצאו את $\\frac{DP}{DD'}$.",
+        "prompt": "בתיבה $ABCDA'B'C'D'$ הנקודה $K$ היא אמצע $AB$. המישור $KCA'$ חותך את הישר $DD'$ בנקודה $P$, מעבר ל $D'$. מצאו את $\\frac{DP}{DD'}$.",
         "solution": [
-          "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$, ו־$\\overrightarrow{DP}=t\\underline{w}$.",
+          "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$, ו $\\overrightarrow{DP}=t\\underline{w}$.",
           "לפי הישר $DD'$: $\\overrightarrow{AP}=\\underline{v}+t\\underline{w}$.",
           "לפי המישור: $\\overrightarrow{AP}=\\frac{1}{2}\\underline{u}+s\\left(\\frac{1}{2}\\underline{u}+\\underline{v}\\right)+r\\left(\\underline{w}-\\frac{1}{2}\\underline{u}\\right)$.",
           "מקדם $\\underline{v}$: $s=1$. מקדם $\\underline{u}$: $\\frac{1}{2}+\\frac{1}{2}-\\frac{r}{2}=0$, ולכן $r=2$. מקדם $\\underline{w}$: $t=r=2$."
@@ -2827,7 +2827,7 @@
           "מקדם $\\underline{u}$: $t-\\frac{1}{2}=-1+1=0$, ולכן $t=\\frac{1}{2}$."
         ],
         "hints": [
-          "ארבע נקודות במישור אחד: $\\overrightarrow{KN}$ הוא צירוף לינארי של $\\overrightarrow{KL}$ ו־$\\overrightarrow{KM}$."
+          "ארבע נקודות במישור אחד: $\\overrightarrow{KN}$ הוא צירוף לינארי של $\\overrightarrow{KL}$ ו $\\overrightarrow{KM}$."
         ],
         "answer": {
           "kind": "number",
@@ -2851,11 +2851,11 @@
           "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$.",
           "$\\overrightarrow{AN}=\\underline{u}+t\\underline{v}$, $\\overrightarrow{AM}=\\underline{v}+\\frac{1}{3}\\underline{w}$, ולכן $\\overrightarrow{MN}=\\underline{u}+(t-1)\\underline{v}-\\frac{1}{3}\\underline{w}$.",
           "כיווני המישור: $\\overrightarrow{BD}=\\underline{v}-\\underline{u}$, $\\overrightarrow{BA'}=\\underline{w}-\\underline{u}$. נדרוש $\\overrightarrow{MN}=s(\\underline{v}-\\underline{u})+r(\\underline{w}-\\underline{u})$.",
-          "$r=-\\frac{1}{3}$, $s=t-1$, $-s-r=1$. לכן $1-t+\\frac{1}{3}=1$ ו־$t=\\frac{1}{3}$.",
+          "$r=-\\frac{1}{3}$, $s=t-1$, $-s-r=1$. לכן $1-t+\\frac{1}{3}=1$ ו $t=\\frac{1}{3}$.",
           "$\\overrightarrow{DM}=\\frac{1}{3}\\underline{w}$ אינו צירוף של כיווני המישור, ולכן $M$ אינה במישור."
         ],
         "hints": [
-          "הכיוון $\\overrightarrow{MN}$ צריך להיות צירוף של $\\overrightarrow{BD}$ ו־$\\overrightarrow{BA'}$."
+          "הכיוון $\\overrightarrow{MN}$ צריך להיות צירוף של $\\overrightarrow{BD}$ ו $\\overrightarrow{BA'}$."
         ],
         "answer": {
           "kind": "number",
@@ -2901,7 +2901,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בפירמידה $SABC$ הנקודה $P$ במישור $ABC$, ו־$\\overrightarrow{SP}=\\frac{1}{2}\\overrightarrow{SA}+\\frac{1}{3}\\overrightarrow{SB}+z\\overrightarrow{SC}$. מצאו את $z$.",
+        "prompt": "בפירמידה $SABC$ הנקודה $P$ במישור $ABC$, ו $\\overrightarrow{SP}=\\frac{1}{2}\\overrightarrow{SA}+\\frac{1}{3}\\overrightarrow{SB}+z\\overrightarrow{SC}$. מצאו את $z$.",
         "solution": [
           "בנקודה שנמצאת במישור $ABC$ סכום המקדמים הוא $1$. לכן $z=1-\\frac{1}{2}-\\frac{1}{3}=\\frac{1}{6}$."
         ],
@@ -2923,7 +2923,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בפירמידה $SABC$ הנקודה $P$ במישור $ABC$, ו־$\\overrightarrow{SP}=k\\left(\\overrightarrow{SA}+\\overrightarrow{SB}+2\\overrightarrow{SC}\\right)$. מצאו את $k$.",
+        "prompt": "בפירמידה $SABC$ הנקודה $P$ במישור $ABC$, ו $\\overrightarrow{SP}=k\\left(\\overrightarrow{SA}+\\overrightarrow{SB}+2\\overrightarrow{SC}\\right)$. מצאו את $k$.",
         "solution": [
           "$P$ במישור $ABC$, ולכן סכום המקדמים הוא $1$: $k+k+2k=1$, ומכאן $k=\\frac{1}{4}$."
         ],
@@ -3091,14 +3091,14 @@
       },
       {
         "slot": 1,
-        "prompt": "הראו ש־$F$ על הישר $CB$, ומצאו את $\\frac{CF}{CB}$.",
+        "prompt": "הראו ש $F$ על הישר $CB$, ומצאו את $\\frac{CF}{CB}$.",
         "solution": [
           "$\\overrightarrow{AF}=\\underline{v}+\\underline{w}+t\\left(\\underline{u}-\\underline{v}-\\frac{2}{3}\\underline{w}\\right)$. במישור הבסיס מקדם $\\underline{w}$ הוא $0$, ולכן $t=\\frac{3}{2}$.",
           "$\\overrightarrow{AF}=\\frac{3}{2}\\underline{u}-\\frac{1}{2}\\underline{v}$, ולכן $\\overrightarrow{CF}=\\frac{3}{2}(\\underline{u}-\\underline{v})=\\frac{3}{2}\\overrightarrow{CB}$.",
           "$C$ משותפת, ולכן $F$ על הישר $CB$."
         ],
         "hints": [
-          "נקודה במישור $ABC$ היא צירוף של $\\underline{u}$ ו־$\\underline{v}$ בלבד."
+          "נקודה במישור $ABC$ היא צירוף של $\\underline{u}$ ו $\\underline{v}$ בלבד."
         ],
         "answer": {
           "kind": "number",
@@ -3111,7 +3111,7 @@
         "slot": 2,
         "prompt": "מצאו את $\\frac{AG}{AB}$.",
         "solution": [
-          "$\\overrightarrow{AG}=\\underline{w}+t\\left(\\underline{u}-\\frac{2}{3}\\underline{w}\\right)$. מקדם $\\underline{w}$ מתאפס ב־$t=\\frac{3}{2}$.",
+          "$\\overrightarrow{AG}=\\underline{w}+t\\left(\\underline{u}-\\frac{2}{3}\\underline{w}\\right)$. מקדם $\\underline{w}$ מתאפס ב $t=\\frac{3}{2}$.",
           "$\\overrightarrow{AG}=\\frac{3}{2}\\underline{u}$."
         ],
         "hints": [
@@ -3126,13 +3126,13 @@
       },
       {
         "slot": 3,
-        "prompt": "הוכיחו ש־$FG\\parallel AC$, ומצאו את $\\frac{FG}{AC}$.",
+        "prompt": "הוכיחו ש $FG\\parallel AC$, ומצאו את $\\frac{FG}{AC}$.",
         "solution": [
           "$\\overrightarrow{FG}=\\frac{3}{2}\\underline{u}-\\left(\\frac{3}{2}\\underline{u}-\\frac{1}{2}\\underline{v}\\right)=\\frac{1}{2}\\underline{v}=\\frac{1}{2}\\overrightarrow{AC}$.",
           "$G$ אינה על $AC$, ולכן הישרים מקבילים והיחס הוא $\\frac{1}{2}$."
         ],
         "hints": [
-          "הביעו את $\\overrightarrow{FG}$ כהפרש של $\\overrightarrow{AG}$ ו־$\\overrightarrow{AF}$."
+          "הביעו את $\\overrightarrow{FG}$ כהפרש של $\\overrightarrow{AG}$ ו $\\overrightarrow{AF}$."
         ],
         "answer": {
           "kind": "number",
@@ -3148,7 +3148,7 @@
     "unit": "vectors/01-geometric-vectors/07-combined",
     "level": 4,
     "title": "חתך בפירמידה שמקביל לאלכסון",
-    "stem": "בסיס הפירמידה $SABCD$ הוא מקבילית. נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$. $M$ אמצע $SC$. מישור שעובר דרך $AM$ ומקביל ל־$BD$ חותך את $SB$ בנקודה $K$ ואת $SD$ בנקודה $L$.",
+    "stem": "בסיס הפירמידה $SABCD$ הוא מקבילית. נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$. $M$ אמצע $SC$. מישור שעובר דרך $AM$ ומקביל ל $BD$ חותך את $SB$ בנקודה $K$ ואת $SD$ בנקודה $L$.",
     "figure": {
       "kind": "solid",
       "alt": "פירמידה שבסיסה מקבילית והחתך AKML",
@@ -3301,7 +3301,7 @@
           "$1-k=\\frac{k}{2}$, ולכן $k=\\frac{2}{3}$."
         ],
         "hints": [
-          "כיווני המישור הם $\\overrightarrow{AM}$ ו־$\\overrightarrow{BD}$."
+          "כיווני המישור הם $\\overrightarrow{AM}$ ו $\\overrightarrow{BD}$."
         ],
         "answer": {
           "kind": "number",
@@ -3312,9 +3312,9 @@
       },
       {
         "slot": 2,
-        "prompt": "הראו ש־$KL\\parallel BD$, ומצאו את $\\frac{KL}{BD}$.",
+        "prompt": "הראו ש $KL\\parallel BD$, ומצאו את $\\frac{KL}{BD}$.",
         "solution": [
-          "באותו חישוב על $SD$ (מחליפים בין $\\underline{u}$ ל־$\\underline{v}$): $\\frac{SL}{SD}=\\frac{2}{3}$.",
+          "באותו חישוב על $SD$ (מחליפים בין $\\underline{u}$ ל $\\underline{v}$): $\\frac{SL}{SD}=\\frac{2}{3}$.",
           "$\\overrightarrow{KL}=\\overrightarrow{SL}-\\overrightarrow{SK}=\\frac{2}{3}\\left(\\overrightarrow{SD}-\\overrightarrow{SB}\\right)=\\frac{2}{3}\\overrightarrow{BD}$."
         ],
         "hints": [
@@ -3329,7 +3329,7 @@
       },
       {
         "slot": 3,
-        "prompt": "$AM$ ו־$KL$ נחתכים ב־$P$. מצאו את $\\frac{AP}{AM}$.",
+        "prompt": "$AM$ ו $KL$ נחתכים ב $P$. מצאו את $\\frac{AP}{AM}$.",
         "solution": [
           "$\\overrightarrow{AK}=\\frac{2}{3}\\underline{u}+\\frac{1}{3}\\underline{w}$, $\\overrightarrow{AL}=\\frac{2}{3}\\underline{v}+\\frac{1}{3}\\underline{w}$.",
           "אמצע $KL$: $\\frac{1}{3}(\\underline{u}+\\underline{v}+\\underline{w})=\\frac{2}{3}\\overrightarrow{AM}$. הנקודה על שני הקטעים, ולכן זו $P$, והיחס הוא $\\frac{2}{3}$."
@@ -3479,10 +3479,10 @@
         "prompt": "מצאו את $\\frac{SQ}{ST}$.",
         "solution": [
           "$\\overrightarrow{SQ}=k\\overrightarrow{ST}$, וגם $\\overrightarrow{SQ}=\\underline{u}+s(\\underline{v}-\\underline{u})+r(\\underline{w}-\\underline{u})$.",
-          "$s=r=\\frac{k}{4}$, $1-s-r=\\frac{k}{3}$. לכן $1=\\frac{k}{3}+\\frac{k}{2}=\\frac{5k}{6}$ ו־$k=\\frac{6}{5}$."
+          "$s=r=\\frac{k}{4}$, $1-s-r=\\frac{k}{3}$. לכן $1=\\frac{k}{3}+\\frac{k}{2}=\\frac{5k}{6}$ ו $k=\\frac{6}{5}$."
         ],
         "hints": [
-          "$Q$ במישור $ABC$: כתבו אותה דרך $A$ עם הכיוונים $\\overrightarrow{AB}$ ו־$\\overrightarrow{AC}$."
+          "$Q$ במישור $ABC$: כתבו אותה דרך $A$ עם הכיוונים $\\overrightarrow{AB}$ ו $\\overrightarrow{AC}$."
         ],
         "answer": {
           "kind": "number",
@@ -3493,7 +3493,7 @@
       },
       {
         "slot": 2,
-        "prompt": "הוכיחו ש־$A,Q,M$ על ישר אחד, ומצאו את $\\frac{AQ}{QM}$.",
+        "prompt": "הוכיחו ש $A,Q,M$ על ישר אחד, ומצאו את $\\frac{AQ}{QM}$.",
         "solution": [
           "$\\overrightarrow{SQ}=\\frac{2}{5}\\underline{u}+\\frac{3}{10}\\underline{v}+\\frac{3}{10}\\underline{w}$, ולכן $\\overrightarrow{AQ}=-\\frac{3}{5}\\underline{u}+\\frac{3}{10}\\underline{v}+\\frac{3}{10}\\underline{w}$.",
           "$\\overrightarrow{AM}=-\\underline{u}+\\frac{1}{2}\\underline{v}+\\frac{1}{2}\\underline{w}$, ולכן $\\overrightarrow{AQ}=\\frac{3}{5}\\overrightarrow{AM}$.",
@@ -3667,7 +3667,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בתיבה $ABCDA'B'C'D'$: $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. הנקודה $P$ על $AC'$, ו־$\\overrightarrow{AP}=\\frac{2}{7}(\\underline{u}+\\underline{v})+m\\underline{w}$. מצאו את $m$.",
+        "prompt": "בתיבה $ABCDA'B'C'D'$: $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. הנקודה $P$ על $AC'$, ו $\\overrightarrow{AP}=\\frac{2}{7}(\\underline{u}+\\underline{v})+m\\underline{w}$. מצאו את $m$.",
         "solution": [
           "$\\overrightarrow{AP}=k(\\underline{u}+\\underline{v}+\\underline{w})$, ולכן כל המקדמים שווים."
         ],
@@ -3819,7 +3819,7 @@
         "slot": 0,
         "prompt": "בפירמידה $SABC$ הנקודה $G$ היא מפגש התיכונים של $ABC$. המישור שעובר דרך אמצעי $SA,SB,SC$ חותך את $SG$ בנקודה $P$. מצאו את $\\frac{SP}{SG}$.",
         "solution": [
-          "נסמן $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$, ו־$\\overrightarrow{SP}=k\\overrightarrow{SG}$.",
+          "נסמן $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$, ו $\\overrightarrow{SP}=k\\overrightarrow{SG}$.",
           "$\\overrightarrow{SP}=\\frac{k}{3}(\\underline{u}+\\underline{v}+\\underline{w})=\\frac{2k}{3}\\left(\\frac{1}{2}\\underline{u}+\\frac{1}{2}\\underline{v}+\\frac{1}{2}\\underline{w}\\right)$.",
           "סכום המקדמים לפי שלושת האמצעים הוא $1$: $3\\cdot\\frac{2k}{3}=1$, ולכן $k=\\frac{1}{2}$."
         ],
@@ -3890,11 +3890,11 @@
         "slot": 0,
         "prompt": "במשולש שווה צלעות $ABC$ שצלעו $6$, חשבו את $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}$.",
         "solution": [
-          "$\\overrightarrow{AB}=-\\overrightarrow{BA}$, והזווית בין $\\overrightarrow{BA}$ ל־$\\overrightarrow{BC}$ היא $60^\\circ$.",
+          "$\\overrightarrow{AB}=-\\overrightarrow{BA}$, והזווית בין $\\overrightarrow{BA}$ ל $\\overrightarrow{BC}$ היא $60^\\circ$.",
           "$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=-6\\cdot6\\cdot\\frac{1}{2}=-18$."
         ],
         "hints": [
-          "הפכו את אחד החצים כך ששניהם ייצאו מ־$B$."
+          "הפכו את אחד החצים כך ששניהם ייצאו מ $B$."
         ],
         "answer": {
           "kind": "number",
@@ -3936,7 +3936,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $|\\underline{u}|=2$, $|\\underline{v}|=5$, $\\underline{u}\\cdot(\\underline{u}+\\underline{v})=9$. מצאו את הזווית בין $\\underline{u}$ ל־$\\underline{v}$ במעלות.",
+        "prompt": "נתון $|\\underline{u}|=2$, $|\\underline{v}|=5$, $\\underline{u}\\cdot(\\underline{u}+\\underline{v})=9$. מצאו את הזווית בין $\\underline{u}$ ל $\\underline{v}$ במעלות.",
         "solution": [
           "$|\\underline{u}|^2+\\underline{u}\\cdot\\underline{v}=9$, ולכן $\\underline{u}\\cdot\\underline{v}=5$.",
           "$\\cos\\alpha=\\frac{5}{10}=\\frac{1}{2}$, ולכן $\\alpha=60^\\circ$."
@@ -3983,7 +3983,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $\\underline{u}\\cdot\\underline{v}<0$. מה אפשר לומר על הזווית בין $\\underline{u}$ ל־$\\underline{v}$?",
+        "prompt": "נתון $\\underline{u}\\cdot\\underline{v}<0$. מה אפשר לומר על הזווית בין $\\underline{u}$ ל $\\underline{v}$?",
         "solution": [
           "האורכים חיוביים, ולכן $\\cos\\alpha<0$."
         ],
@@ -3992,7 +3992,7 @@
           "options": [
             "חדה",
             "ישרה",
-            "גדולה מ־$90^\\circ$",
+            "גדולה מ $90^\\circ$",
             "אי אפשר לדעת"
           ],
           "correct": 2
@@ -4127,7 +4127,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $|\\underline{u}|=2$, $|\\underline{v}|=5$, $|\\underline{u}-\\underline{v}|=\\sqrt{19}$. מצאו את הזווית בין $\\underline{u}$ ל־$\\underline{v}$ במעלות.",
+        "prompt": "נתון $|\\underline{u}|=2$, $|\\underline{v}|=5$, $|\\underline{u}-\\underline{v}|=\\sqrt{19}$. מצאו את הזווית בין $\\underline{u}$ ל $\\underline{v}$ במעלות.",
         "solution": [
           "$19=4-2\\underline{u}\\cdot\\underline{v}+25$, ולכן $\\underline{u}\\cdot\\underline{v}=5$.",
           "$\\cos\\alpha=\\frac{5}{10}$, ולכן $\\alpha=60^\\circ$."
@@ -4216,7 +4216,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "איזה ביטוי שווה ל־$|\\underline{u}-3\\underline{v}|^2$?",
+        "prompt": "איזה ביטוי שווה ל $|\\underline{u}-3\\underline{v}|^2$?",
         "solution": [
           "$(\\underline{u}-3\\underline{v})\\cdot(\\underline{u}-3\\underline{v})$: האיבר המעורב מופיע פעמיים."
         ],
@@ -4241,7 +4241,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $|\\underline{u}|=4$, $|\\underline{v}|=2$, והזווית ביניהם $60^\\circ$. מצאו את $k$ שעבורו $\\underline{u}+k\\underline{v}$ מאונך ל־$\\underline{u}$.",
+        "prompt": "נתון $|\\underline{u}|=4$, $|\\underline{v}|=2$, והזווית ביניהם $60^\\circ$. מצאו את $k$ שעבורו $\\underline{u}+k\\underline{v}$ מאונך ל $\\underline{u}$.",
         "solution": [
           "$\\underline{u}\\cdot\\underline{v}=4$.",
           "$(\\underline{u}+k\\underline{v})\\cdot\\underline{u}=16+4k=0$, ולכן $k=-4$."
@@ -4265,13 +4265,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בסיס התיבה $ABCDA'B'C'D'$ הוא ריבוע $ABCD$. הוכיחו ש־$AC'\\perp BD$, לכל גובה של התיבה.",
+        "prompt": "בסיס התיבה $ABCDA'B'C'D'$ הוא ריבוע $ABCD$. הוכיחו ש $AC'\\perp BD$, לכל גובה של התיבה.",
         "solution": [
-          "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. כל שניים מאונכים, ו־$|\\underline{u}|=|\\underline{v}|$.",
+          "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. כל שניים מאונכים, ו $|\\underline{u}|=|\\underline{v}|$.",
           "$(\\underline{u}+\\underline{v}+\\underline{w})\\cdot(\\underline{v}-\\underline{u})=|\\underline{v}|^2-|\\underline{u}|^2=0$. הגובה $|\\underline{w}|$ אינו מופיע."
         ],
         "hints": [
-          "הביעו את שני האלכסונים בשלושת המקצועות שיוצאים מ־$A$. מה ידוע על $|\\underline{u}|$ ו־$|\\underline{v}|$?"
+          "הביעו את שני האלכסונים בשלושת המקצועות שיוצאים מ $A$. מה ידוע על $|\\underline{u}|$ ו $|\\underline{v}|$?"
         ],
         "answer": {
           "kind": "open",
@@ -4317,12 +4317,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במלבן $ABCD$: $AB=2$, $AD=5$. הנקודה $K$ על $AD$ קרובה יותר ל־$A$, ומתקיים $\\angle BKC=90^\\circ$. מצאו את $\\frac{AK}{AD}$.",
+        "prompt": "במלבן $ABCD$: $AB=2$, $AD=5$. הנקודה $K$ על $AD$ קרובה יותר ל $A$, ומתקיים $\\angle BKC=90^\\circ$. מצאו את $\\frac{AK}{AD}$.",
         "solution": [
           "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AK}=k\\underline{v}$.",
           "$\\overrightarrow{KB}=\\underline{u}-k\\underline{v}$, $\\overrightarrow{KC}=\\underline{u}+(1-k)\\underline{v}$.",
           "המכפלה: $4-25k(1-k)=0$, כלומר $25k^2-25k+4=0$.",
-          "$k=\\frac{1}{5}$ או $k=\\frac{4}{5}$. $K$ קרובה ל־$A$, ולכן $k=\\frac{1}{5}$."
+          "$k=\\frac{1}{5}$ או $k=\\frac{4}{5}$. $K$ קרובה ל $A$, ולכן $k=\\frac{1}{5}$."
         ],
         "hints": [
           "כתבו את $\\overrightarrow{KB}$ ואת $\\overrightarrow{KC}$ עם פרמטר $k$."
@@ -4345,7 +4345,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נתון $\\underline{u}\\cdot\\underline{v}=2$, $|\\underline{v}|=2$. מצאו את $k$ שעבורו $\\underline{u}+k\\underline{v}$ מאונך ל־$\\underline{v}$.",
+        "prompt": "נתון $\\underline{u}\\cdot\\underline{v}=2$, $|\\underline{v}|=2$. מצאו את $k$ שעבורו $\\underline{u}+k\\underline{v}$ מאונך ל $\\underline{v}$.",
         "solution": [
           "$2+4k=0$."
         ],
@@ -4414,14 +4414,14 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בפירמידה $SABC$ המקצוע $SA$ מאונך לבסיס, ו־$\\angle ABC=90^\\circ$. הוכיחו ש־$BC$ מאונך למישור $SAB$.",
+        "prompt": "בפירמידה $SABC$ המקצוע $SA$ מאונך לבסיס, ו $\\angle ABC=90^\\circ$. הוכיחו ש $BC$ מאונך למישור $SAB$.",
         "solution": [
           "$SA$ מאונך לבסיס, ולכן לכל ישר בו: $\\overrightarrow{BC}\\cdot\\overrightarrow{AS}=0$.",
           "$\\angle ABC=90^\\circ$, ולכן $\\overrightarrow{BC}\\cdot\\overrightarrow{AB}=0$.",
-          "$AS$ ו־$AB$ נחתכים ב־$A$ ומונחים במישור $SAB$, ולכן $BC$ מאונך למישור."
+          "$AS$ ו $AB$ נחתכים ב $A$ ומונחים במישור $SAB$, ולכן $BC$ מאונך למישור."
         ],
         "hints": [
-          "חפשו שני ישרים נחתכים במישור $SAB$ שכל אחד מהם מאונך ל־$BC$."
+          "חפשו שני ישרים נחתכים במישור $SAB$ שכל אחד מהם מאונך ל $BC$."
         ],
         "answer": {
           "kind": "open",
@@ -4444,7 +4444,7 @@
           "מול $\\overrightarrow{AC}=\\underline{w}-\\underline{u}$: $16k-4=0$, ולכן $k=\\frac{1}{4}$."
         ],
         "hints": [
-          "דרשו מכפלה $0$ מול שני כיוונים במישור: $\\overrightarrow{AB}$ ו־$\\overrightarrow{AC}$."
+          "דרשו מכפלה $0$ מול שני כיוונים במישור: $\\overrightarrow{AB}$ ו $\\overrightarrow{AC}$."
         ],
         "answer": {
           "kind": "number",
@@ -4463,7 +4463,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בתיבה $ABCDA'B'C'D'$: $AB=3$, $AD=2$, $AA'=4$. הנקודה $K$ על $CC'$ מקיימת $\\overrightarrow{CK}=k\\overrightarrow{CC'}$, ו־$B'K$ מאונך למישור $ABC'D'$. מצאו את $k$.",
+        "prompt": "בתיבה $ABCDA'B'C'D'$: $AB=3$, $AD=2$, $AA'=4$. הנקודה $K$ על $CC'$ מקיימת $\\overrightarrow{CK}=k\\overrightarrow{CC'}$, ו $B'K$ מאונך למישור $ABC'D'$. מצאו את $k$.",
         "solution": [
           "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$.",
           "$\\overrightarrow{B'K}=\\overrightarrow{B'C'}+\\overrightarrow{C'K}=\\underline{v}+(k-1)\\underline{w}$.",
@@ -4490,15 +4490,15 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במנסרה ישרה $ABCA'B'C'$ נתון $AB=AC$. $M$ אמצע $BC$. הוכיחו ש־$AM$ מאונך למישור $BCC'B'$.",
+        "prompt": "במנסרה ישרה $ABCA'B'C'$ נתון $AB=AC$. $M$ אמצע $BC$. הוכיחו ש $AM$ מאונך למישור $BCC'B'$.",
         "solution": [
           "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$.",
           "$\\overrightarrow{AM}=\\frac{1}{2}(\\underline{u}+\\underline{v})$, $\\overrightarrow{BC}=\\underline{v}-\\underline{u}$. המכפלה היא $\\frac{1}{2}\\left(|\\underline{v}|^2-|\\underline{u}|^2\\right)=0$, כי $AB=AC$.",
           "המנסרה ישרה, ולכן $\\overrightarrow{AM}\\cdot\\overrightarrow{BB'}=\\frac{1}{2}(\\underline{u}+\\underline{v})\\cdot\\underline{w}=0$.",
-          "$BC$ ו־$BB'$ נחתכים ב־$B$, ולכן $AM$ מאונך למישור."
+          "$BC$ ו $BB'$ נחתכים ב $B$, ולכן $AM$ מאונך למישור."
         ],
         "hints": [
-          "מספיק להוכיח מאונכות לשני ישרים נחתכים במישור: $BC$ ו־$BB'$."
+          "מספיק להוכיח מאונכות לשני ישרים נחתכים במישור: $BC$ ו $BB'$."
         ],
         "answer": {
           "kind": "open",
@@ -4516,9 +4516,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$ABCD$ מקבילית. מה מספיק כדי להוכיח ש־$SA$ מאונך למישור $ABCD$?",
+        "prompt": "$ABCD$ מקבילית. מה מספיק כדי להוכיח ש $SA$ מאונך למישור $ABCD$?",
         "solution": [
-          "צריך שני ישרים **נחתכים**. $AB\\parallel DC$ ו־$AD\\parallel BC$ נותנים מידע על כיוון אחד בלבד."
+          "צריך שני ישרים **נחתכים**. $AB\\parallel DC$ ו $AD\\parallel BC$ נותנים מידע על כיוון אחד בלבד."
         ],
         "answer": {
           "kind": "choice",
@@ -4568,7 +4568,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\underline{u}\\perp\\underline{v}$, $|\\underline{u}|=2$, $|\\underline{v}|=1$. מצאו את $k$ שעבורו $\\underline{u}+k\\underline{v}$ מאונך ל־$\\underline{v}-\\underline{u}$.",
+        "prompt": "$\\underline{u}\\perp\\underline{v}$, $|\\underline{u}|=2$, $|\\underline{v}|=1$. מצאו את $k$ שעבורו $\\underline{u}+k\\underline{v}$ מאונך ל $\\underline{v}-\\underline{u}$.",
         "solution": [
           "$(\\underline{u}+k\\underline{v})\\cdot(\\underline{v}-\\underline{u})=k-4=0$."
         ],
@@ -4588,13 +4588,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $ABC$: $AB=4$, $AC=6$, $\\angle BAC=60^\\circ$. $CH$ גובה ל־$AB$. מצאו את $\\frac{AH}{AB}$.",
+        "prompt": "במשולש $ABC$: $AB=4$, $AC=6$, $\\angle BAC=60^\\circ$. $CH$ גובה ל $AB$. מצאו את $\\frac{AH}{AB}$.",
         "solution": [
-          "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$. אז $\\underline{u}\\cdot\\underline{v}=4\\cdot6\\cdot\\cos60^\\circ=12$ ו־$\\overrightarrow{AH}=t\\underline{u}$.",
+          "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$. אז $\\underline{u}\\cdot\\underline{v}=4\\cdot6\\cdot\\cos60^\\circ=12$ ו $\\overrightarrow{AH}=t\\underline{u}$.",
           "$(t\\underline{u}-\\underline{v})\\cdot\\underline{u}=16t-12=0$, ולכן $t=\\frac{3}{4}$."
         ],
         "hints": [
-          "כתבו $\\overrightarrow{CH}=t\\overrightarrow{AB}-\\overrightarrow{AC}$ ודרשו מאונכות ל־$\\overrightarrow{AB}$."
+          "כתבו $\\overrightarrow{CH}=t\\overrightarrow{AB}-\\overrightarrow{AC}$ ודרשו מאונכות ל $\\overrightarrow{AB}$."
         ],
         "answer": {
           "kind": "number",
@@ -4613,14 +4613,14 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במלבן $ABCD$: $AB=3$, $AD=4$. $H$ על $AC$ ו־$BH\\perp AC$. מצאו את $\\frac{AH}{AC}$.",
+        "prompt": "במלבן $ABCD$: $AB=3$, $AD=4$. $H$ על $AC$ ו $BH\\perp AC$. מצאו את $\\frac{AH}{AC}$.",
         "solution": [
           "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$.",
           "$\\overrightarrow{AH}=t(\\underline{u}+\\underline{v})$, $\\overrightarrow{BH}=(t-1)\\underline{u}+t\\underline{v}$.",
           "$\\overrightarrow{BH}\\cdot\\overrightarrow{AC}=9(t-1)+16t=0$, ולכן $t=\\frac{9}{25}$."
         ],
         "hints": [
-          "כתבו $\\overrightarrow{BH}=t\\overrightarrow{AC}-\\overrightarrow{AB}$ ודרשו מאונכות ל־$\\overrightarrow{AC}$."
+          "כתבו $\\overrightarrow{BH}=t\\overrightarrow{AC}-\\overrightarrow{AB}$ ודרשו מאונכות ל $\\overrightarrow{AC}$."
         ],
         "answer": {
           "kind": "number",
@@ -4639,11 +4639,11 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$SA,SB,SC$ מאונכים זה לזה, $SA=1$, $SB=2$, $SC=2$. $H$ עקב הגובה מ־$S$ לפאה $ABC$, ו־$\\overrightarrow{SH}=x\\overrightarrow{SA}+y\\overrightarrow{SB}+z\\overrightarrow{SC}$. מצאו את $x$.",
+        "prompt": "$SA,SB,SC$ מאונכים זה לזה, $SA=1$, $SB=2$, $SC=2$. $H$ עקב הגובה מ $S$ לפאה $ABC$, ו $\\overrightarrow{SH}=x\\overrightarrow{SA}+y\\overrightarrow{SB}+z\\overrightarrow{SC}$. מצאו את $x$.",
         "solution": [
           "נסמן $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. $x+y+z=1$, כי $H$ במישור $ABC$.",
           "$SH$ מאונך לכל ישר בפאה. מול $\\overrightarrow{BC}=\\underline{w}-\\underline{v}$: $4z-4y=0$. מול $\\overrightarrow{AB}=\\underline{v}-\\underline{u}$: $4y-x=0$.",
-          "$y=z=\\frac{x}{4}$, ולכן $\\frac{3x}{2}=1$ ו־$x=\\frac{2}{3}$."
+          "$y=z=\\frac{x}{4}$, ולכן $\\frac{3x}{2}=1$ ו $x=\\frac{2}{3}$."
         ],
         "hints": [
           "שלושה תנאים: $H$ במישור, ושתי מאונכויות."
@@ -4665,9 +4665,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בפירמידה $SABC$ כל המקצועות באורך $6$. עקב הגובה מ־$S$ מקיים $\\overrightarrow{SH}=m(\\underline{u}+\\underline{v}+\\underline{w})$, כאשר $\\underline{u},\\underline{v},\\underline{w}$ הם $\\overrightarrow{SA},\\overrightarrow{SB},\\overrightarrow{SC}$. חשבו את הגובה $SH$.",
+        "prompt": "בפירמידה $SABC$ כל המקצועות באורך $6$. עקב הגובה מ $S$ מקיים $\\overrightarrow{SH}=m(\\underline{u}+\\underline{v}+\\underline{w})$, כאשר $\\underline{u},\\underline{v},\\underline{w}$ הם $\\overrightarrow{SA},\\overrightarrow{SB},\\overrightarrow{SC}$. חשבו את הגובה $SH$.",
         "solution": [
-          "$H$ במישור $ABC$, ולכן $3m=1$ ו־$m=\\frac{1}{3}$.",
+          "$H$ במישור $ABC$, ולכן $3m=1$ ו $m=\\frac{1}{3}$.",
           "$|\\underline{u}+\\underline{v}+\\underline{w}|^2=3\\cdot36+6\\cdot18=216$.",
           "$SH=\\frac{\\sqrt{216}}{3}=2\\sqrt{6}\\approx4.90$."
         ],
@@ -4692,7 +4692,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$|\\underline{u}|=2$, $\\underline{u}\\cdot\\underline{v}=3$. $\\overrightarrow{OH}=t\\underline{u}$, ו־$\\overrightarrow{OH}-\\underline{v}$ מאונך ל־$\\underline{u}$. מצאו את $t$.",
+        "prompt": "$|\\underline{u}|=2$, $\\underline{u}\\cdot\\underline{v}=3$. $\\overrightarrow{OH}=t\\underline{u}$, ו $\\overrightarrow{OH}-\\underline{v}$ מאונך ל $\\underline{u}$. מצאו את $t$.",
         "solution": [
           "$4t-3=0$."
         ],
@@ -4714,7 +4714,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$H$ על הישר $AB$ והיא עקב האנך מ־$P$. איזה תנאי קובע את $H$?",
+        "prompt": "$H$ על הישר $AB$ והיא עקב האנך מ $P$. איזה תנאי קובע את $H$?",
         "solution": [
           "האנך $PH$ מאונך לכיוון הישר $AB$."
         ],
@@ -4742,7 +4742,7 @@
         "slot": 0,
         "prompt": "במשולש $ABC$: $\\angle A=90^\\circ$, $AB=3$, $AC=4$. $AH$ גובה ליתר $BC$. מצאו את $\\frac{BH}{BC}$.",
         "solution": [
-          "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, ו־$\\overrightarrow{BH}=t\\overrightarrow{BC}$.",
+          "נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, ו $\\overrightarrow{BH}=t\\overrightarrow{BC}$.",
           "$\\overrightarrow{AH}=\\underline{u}+t(\\underline{v}-\\underline{u})$, $\\overrightarrow{AH}\\cdot(\\underline{v}-\\underline{u})=-9+t(9+16)=0$.",
           "$t=\\frac{9}{25}$."
         ],
@@ -4760,7 +4760,7 @@
     "unit": "vectors/02-dot-product/06-combined",
     "level": 4,
     "title": "אלכסוני פאות מאונכים במנסרה",
-    "stem": "$ABCA'B'C'$ היא מנסרה ישרה שבסיסה משולש שווה צלעות שצלעו $2$. נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. נתון ש־$AB'\\perp BC'$.",
+    "stem": "$ABCA'B'C'$ היא מנסרה ישרה שבסיסה משולש שווה צלעות שצלעו $2$. נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. נתון ש $AB'\\perp BC'$.",
     "figure": {
       "kind": "solid",
       "alt": "מנסרה ישרה שבסיסה שווה צלעות, עם אלכסוני הפאות AB' ו-BC'",
@@ -4892,11 +4892,11 @@
       },
       {
         "slot": 2,
-        "prompt": "$N$ אמצע $AB$. הוכיחו ש־$AB'$ מאונך למישור $CNA'$.",
+        "prompt": "$N$ אמצע $AB$. הוכיחו ש $AB'$ מאונך למישור $CNA'$.",
         "solution": [
           "$\\overrightarrow{CN}=\\frac{1}{2}\\underline{u}-\\underline{v}$, ולכן $(\\underline{u}+\\underline{w})\\cdot\\overrightarrow{CN}=2-2=0$.",
           "$\\overrightarrow{CA'}=\\underline{w}-\\underline{v}$, ולכן $(\\underline{u}+\\underline{w})\\cdot\\overrightarrow{CA'}=2-2=0$.",
-          "$CN$ ו־$CA'$ נחתכים ב־$C$, ולכן $AB'$ מאונך למישור."
+          "$CN$ ו $CA'$ נחתכים ב $C$, ולכן $AB'$ מאונך למישור."
         ],
         "hints": [
           "המישור מכיל את $CN$ ואת $CA'$."
@@ -4914,7 +4914,7 @@
           "$\\cos\\alpha=\\frac{2}{2\\sqrt{6}}=\\frac{1}{\\sqrt{6}}$, ולכן $\\alpha\\approx65.9^\\circ$."
         ],
         "hints": [
-          "שתי הצלעות של הזווית הן $\\overrightarrow{AB'}$ ו־$\\overrightarrow{AC}$."
+          "שתי הצלעות של הזווית הן $\\overrightarrow{AB'}$ ו $\\overrightarrow{AC}$."
         ],
         "answer": {
           "kind": "number",
@@ -5041,7 +5041,7 @@
           "$\\cos\\alpha=\\frac{3}{3\\sqrt{2}}=\\frac{1}{\\sqrt{2}}$."
         ],
         "hints": [
-          "$\\overrightarrow{SM}=\\frac{1}{2}(\\underline{u}+\\underline{v})$. כפלו ב־$\\underline{w}$."
+          "$\\overrightarrow{SM}=\\frac{1}{2}(\\underline{u}+\\underline{v})$. כפלו ב $\\underline{w}$."
         ],
         "answer": {
           "kind": "number",
@@ -5052,13 +5052,13 @@
       },
       {
         "slot": 2,
-        "prompt": "$H$ עקב הגובה מ־$C$ לפאה $SAB$, ו־$\\overrightarrow{SH}=x\\underline{u}+y\\underline{v}$. מצאו את $x$.",
+        "prompt": "$H$ עקב הגובה מ $C$ לפאה $SAB$, ו $\\overrightarrow{SH}=x\\underline{u}+y\\underline{v}$. מצאו את $x$.",
         "solution": [
           "$\\overrightarrow{CH}=x\\underline{u}+y\\underline{v}-\\underline{w}$.",
           "$\\overrightarrow{CH}\\cdot\\underline{u}=4x-3=0$, $\\overrightarrow{CH}\\cdot\\underline{v}=4y-3=0$. לכן $x=y=\\frac{3}{4}$."
         ],
         "hints": [
-          "$CH$ מאונך ל־$SA$ וגם ל־$SB$."
+          "$CH$ מאונך ל $SA$ וגם ל $SB$."
         ],
         "answer": {
           "kind": "number",
@@ -5071,7 +5071,7 @@
         "slot": 3,
         "prompt": "חשבו את נפח הפירמידה.",
         "solution": [
-          "$SH^2=\\frac{9}{16}(4+4)=\\frac{9}{2}$, ולכן $CH^2=9-\\frac{9}{2}=\\frac{9}{2}$ ו־$CH=\\frac{3\\sqrt{2}}{2}$.",
+          "$SH^2=\\frac{9}{16}(4+4)=\\frac{9}{2}$, ולכן $CH^2=9-\\frac{9}{2}=\\frac{9}{2}$ ו $CH=\\frac{3\\sqrt{2}}{2}$.",
           "$V=\\frac{1}{3}\\cdot2\\cdot\\frac{3\\sqrt{2}}{2}=\\sqrt{2}$."
         ],
         "hints": [
@@ -5091,7 +5091,7 @@
     "unit": "vectors/02-dot-product/06-combined",
     "level": 4,
     "title": "פירמידה שבסיסה מעוין",
-    "stem": "בסיס הפירמידה $SABCD$ הוא מעוין שצלעו $4$ ו־$\\angle BAD=60^\\circ$. המקצוע $SA$ מאונך לבסיס. נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$.",
+    "stem": "בסיס הפירמידה $SABCD$ הוא מעוין שצלעו $4$ ו $\\angle BAD=60^\\circ$. המקצוע $SA$ מאונך לבסיס. נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$.",
     "figure": {
       "kind": "solid",
       "alt": "פירמידה שבסיסה מעוין והמקצוע SA מאונך לבסיס",
@@ -5202,14 +5202,14 @@
       },
       {
         "slot": 1,
-        "prompt": "הוכיחו ש־$BD$ מאונך למישור $SAC$.",
+        "prompt": "הוכיחו ש $BD$ מאונך למישור $SAC$.",
         "solution": [
           "$(\\underline{v}-\\underline{u})\\cdot(\\underline{v}+\\underline{u})=16-16=0$.",
           "$(\\underline{v}-\\underline{u})\\cdot\\underline{w}=0$, כי $SA$ מאונך לבסיס.",
-          "$AC$ ו־$AS$ נחתכים ב־$A$, ולכן $BD$ מאונך למישור."
+          "$AC$ ו $AS$ נחתכים ב $A$, ולכן $BD$ מאונך למישור."
         ],
         "hints": [
-          "בחרו שני ישרים נחתכים במישור: $AC$ ו־$AS$."
+          "בחרו שני ישרים נחתכים במישור: $AC$ ו $AS$."
         ],
         "answer": {
           "kind": "open",
@@ -5221,7 +5221,7 @@
         "prompt": "נתון $\\cos\\angle BSD=\\frac{3}{4}$. מצאו את $SA$.",
         "solution": [
           "נסמן $SA=h$. $\\overrightarrow{SB}\\cdot\\overrightarrow{SD}=(\\underline{u}-\\underline{w})\\cdot(\\underline{v}-\\underline{w})=8+h^2$, $SB=SD=\\sqrt{16+h^2}$.",
-          "$\\frac{8+h^2}{16+h^2}=\\frac{3}{4}$, ולכן $32+4h^2=48+3h^2$ ו־$h=4$."
+          "$\\frac{8+h^2}{16+h^2}=\\frac{3}{4}$, ולכן $32+4h^2=48+3h^2$ ו $h=4$."
         ],
         "hints": [
           "$SB=SD$, ולכן במכנה מתקבל $16+h^2$ בלי שורש."
@@ -5234,7 +5234,7 @@
       },
       {
         "slot": 3,
-        "prompt": "$K$ על $SC$ ו־$AK\\perp SC$. מצאו את $\\frac{SK}{SC}$.",
+        "prompt": "$K$ על $SC$ ו $AK\\perp SC$. מצאו את $\\frac{SK}{SC}$.",
         "solution": [
           "$\\overrightarrow{AK}=\\underline{w}+t(\\underline{u}+\\underline{v}-\\underline{w})$.",
           "$\\overrightarrow{AK}\\cdot\\overrightarrow{SC}=-16+t(48+16)=0$, ולכן $t=\\frac{1}{4}$."
@@ -5305,7 +5305,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בפירמידה $SABC$ המקצוע $SA$ מאונך לבסיס ו־$SA=3$, $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=5$. חשבו את $\\overrightarrow{SB}\\cdot\\overrightarrow{SC}$.",
+        "prompt": "בפירמידה $SABC$ המקצוע $SA$ מאונך לבסיס ו $SA=3$, $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=5$. חשבו את $\\overrightarrow{SB}\\cdot\\overrightarrow{SC}$.",
         "solution": [
           "$(\\overrightarrow{AB}-\\overrightarrow{AS})\\cdot(\\overrightarrow{AC}-\\overrightarrow{AS})=5-0-0+9=14$."
         ],
@@ -5349,7 +5349,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$ABCD$ מקבילית: $A(1,0,2)$, $B(3,1,1)$, $C(4,4,0)$. מצאו את שיעור ה־$y$ של $D$.",
+        "prompt": "$ABCD$ מקבילית: $A(1,0,2)$, $B(3,1,1)$, $C(4,4,0)$. מצאו את שיעור ה $y$ של $D$.",
         "solution": [
           "$\\overrightarrow{AD}=\\overrightarrow{BC}=(1,3,-1)$.",
           "$D=(2,3,1)$."
@@ -5373,13 +5373,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$A(1,4,-2)$, $B(7,1,4)$. $P$ על $AB$ ומתקיים $AP:PB=2:1$. מצאו את שיעור ה־$x$ של $P$.",
+        "prompt": "$A(1,4,-2)$, $B(7,1,4)$. $P$ על $AB$ ומתקיים $AP:PB=2:1$. מצאו את שיעור ה $x$ של $P$.",
         "solution": [
           "$\\overrightarrow{AP}=\\frac{2}{3}(6,-3,6)=(4,-2,4)$.",
           "$P(5,2,2)$."
         ],
         "hints": [
-          "איזה חלק מ־$\\overrightarrow{AB}$ הוא $\\overrightarrow{AP}$?"
+          "איזה חלק מ $\\overrightarrow{AB}$ הוא $\\overrightarrow{AP}$?"
         ],
         "answer": {
           "kind": "number",
@@ -5466,7 +5466,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הווקטורים $(m,1,2)$ ו־$(2,-4,1)$ מאונכים. מצאו את $m$.",
+        "prompt": "הווקטורים $(m,1,2)$ ו $(2,-4,1)$ מאונכים. מצאו את $m$.",
         "solution": [
           "$2m-4+2=0$."
         ],
@@ -5510,10 +5510,10 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$B(0,2,1)$, $C(2,-1,5)$. הישר $\\ell$ עובר ב־$P(1,1,2)$ ומקביל ל־$BC$. מצאו את שיעור ה־$x$ של הנקודה על $\\ell$ שבה $z=10$.",
+        "prompt": "$B(0,2,1)$, $C(2,-1,5)$. הישר $\\ell$ עובר ב $P(1,1,2)$ ומקביל ל $BC$. מצאו את שיעור ה $x$ של הנקודה על $\\ell$ שבה $z=10$.",
         "solution": [
           "$\\overrightarrow{BC}=(2,-3,4)$, $\\ell:\\ \\underline{x}=(1,1,2)+t(2,-3,4)$.",
-          "$2+4t=10$, ולכן $t=2$ ו־$x=5$."
+          "$2+4t=10$, ולכן $t=2$ ו $x=5$."
         ],
         "hints": [
           "הכיוון של $\\ell$ הוא $\\overrightarrow{BC}$. מצאו את $t$ לפי $z$."
@@ -5534,10 +5534,10 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הישר שעובר ב־$A(3,1,4)$ וב־$B(5,0,2)$ חותך את מישור $xy$ בנקודה $T$. מצאו את שיעור ה־$x$ של $T$.",
+        "prompt": "הישר שעובר ב $A(3,1,4)$ וב $B(5,0,2)$ חותך את מישור $xy$ בנקודה $T$. מצאו את שיעור ה $x$ של $T$.",
         "solution": [
           "$\\underline{x}=(3,1,4)+t(2,-1,-2)$.",
-          "$4-2t=0$, ולכן $t=2$ ו־$T(7,-1,0)$."
+          "$4-2t=0$, ולכן $t=2$ ו $T(7,-1,0)$."
         ],
         "hints": [
           "במישור $xy$ מתקיים $z=0$."
@@ -5558,13 +5558,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הנקודה $A(1,0,2)$ על הישר $\\underline{x}=(1,0,2)+t(2,-1,2)$. הנקודה $P$ על הישר, $AP=6$ ושיעור ה־$x$ שלה חיובי. מצאו את שיעור ה־$x$ של $P$.",
+        "prompt": "הנקודה $A(1,0,2)$ על הישר $\\underline{x}=(1,0,2)+t(2,-1,2)$. הנקודה $P$ על הישר, $AP=6$ ושיעור ה $x$ שלה חיובי. מצאו את שיעור ה $x$ של $P$.",
         "solution": [
-          "$|(2,-1,2)|=3$, ולכן $AP=3|t|=6$ ו־$t=\\pm2$.",
-          "$t=2$ נותן $x=5$, ו־$t=-2$ נותן $x=-3$. נבחר $5$."
+          "$|(2,-1,2)|=3$, ולכן $AP=3|t|=6$ ו $t=\\pm2$.",
+          "$t=2$ נותן $x=5$, ו $t=-2$ נותן $x=-3$. נבחר $5$."
         ],
         "hints": [
-          "המרחק מ־$A$ הוא $|t|$ כפול אורך וקטור הכיוון."
+          "המרחק מ $A$ הוא $|t|$ כפול אורך וקטור הכיוון."
         ],
         "answer": {
           "kind": "number",
@@ -5611,7 +5611,7 @@
         "slot": 0,
         "prompt": "איזו הצגה מתארת את הישר $\\underline{x}=(1,2,3)+t(1,-2,1)$?",
         "solution": [
-          "הכיוון $(-2,4,-2)$ מקביל, והנקודה $(2,0,4)$ מתקבלת ב־$t=1$."
+          "הכיוון $(-2,4,-2)$ מקביל, והנקודה $(2,0,4)$ מתקבלת ב $t=1$."
         ],
         "answer": {
           "kind": "choice",
@@ -5635,7 +5635,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הישר דרך $A(1,3,2)$ ו־$B(4,3,0)$ עובר בנקודה $(10,3,k)$. מצאו את $k$.",
+        "prompt": "הישר דרך $A(1,3,2)$ ו $B(4,3,0)$ עובר בנקודה $(10,3,k)$. מצאו את $k$.",
         "solution": [
           "$\\underline{x}=(1,3,2)+t(3,0,-2)$, $t=3$, $k=-4$."
         ],
@@ -5656,7 +5656,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הישרים $\\underline{x}=(0,1,1)+t(1,-1,-3)$ ו־$\\underline{x}=(2,0,0)+s(k,2,6)$ מקבילים. מצאו את $k$.",
+        "prompt": "הישרים $\\underline{x}=(0,1,1)+t(1,-1,-3)$ ו $\\underline{x}=(2,0,0)+s(k,2,6)$ מקבילים. מצאו את $k$.",
         "solution": [
           "הכפולה היא $-2$."
         ],
@@ -5676,7 +5676,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במישור $\\underline{x}=(1,0,2)+s(1,1,0)+t(0,1,3)$ הציבו $s=2$, $t=-1$. מהו שיעור ה־$z$ של הנקודה?",
+        "prompt": "במישור $\\underline{x}=(1,0,2)+s(1,1,0)+t(0,1,3)$ הציבו $s=2$, $t=-1$. מהו שיעור ה $z$ של הנקודה?",
         "solution": [
           "$2+0-3=-1$. הנקודה היא $(3,1,-1)$."
         ],
@@ -5705,7 +5705,7 @@
           "$k=2+3=5$."
         ],
         "hints": [
-          "מצאו את $s$ ו־$t$ משני הרכיבים הראשונים."
+          "מצאו את $s$ ו $t$ משני הרכיבים הראשונים."
         ],
         "answer": {
           "kind": "number",
@@ -5729,7 +5729,7 @@
           "נקודת הכניסה $A$ ושני הכיוונים נותנים את האפשרות האחרונה."
         ],
         "hints": [
-          "הכיוונים הם $\\overrightarrow{AB}$ ו־$\\overrightarrow{AC}$, לא הנקודות עצמן."
+          "הכיוונים הם $\\overrightarrow{AB}$ ו $\\overrightarrow{AC}$, לא הנקודות עצמן."
         ],
         "answer": {
           "kind": "choice",
@@ -5759,7 +5759,7 @@
           "רכיב $z$: $k-1=-\\frac{3}{2}$, ולכן $k=-\\frac{1}{2}$."
         ],
         "hints": [
-          "דרשו ש־$\\overrightarrow{AD}$ יהיה צירוף של $\\overrightarrow{AB}$ ו־$\\overrightarrow{AC}$."
+          "דרשו ש $\\overrightarrow{AD}$ יהיה צירוף של $\\overrightarrow{AB}$ ו $\\overrightarrow{AC}$."
         ],
         "answer": {
           "kind": "number",
@@ -5874,7 +5874,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישור $\\pi$ עובר ב־$P(1,2,1)$ ומאונך לישר שעובר ב־$A(0,1,2)$ וב־$B(2,4,1)$. משוואתו $2x+3y-z+d=0$. מצאו את $d$.",
+        "prompt": "המישור $\\pi$ עובר ב $P(1,2,1)$ ומאונך לישר שעובר ב $A(0,1,2)$ וב $B(2,4,1)$. משוואתו $2x+3y-z+d=0$. מצאו את $d$.",
         "solution": [
           "$\\overrightarrow{AB}=(2,3,-1)$ הוא הנורמל.",
           "$2+6-1+d=0$, ולכן $d=-7$."
@@ -5905,7 +5905,7 @@
           "הצבת $A$: $2-1+1+d=0$, ולכן $d=-2$. בדיקה עם $C$: $0-2+4-2=0$."
         ],
         "hints": [
-          "הנורמל $(2,b,c)$ מאונך ל־$\\overrightarrow{AB}$ ול־$\\overrightarrow{AC}$."
+          "הנורמל $(2,b,c)$ מאונך ל $\\overrightarrow{AB}$ ול $\\overrightarrow{AC}$."
         ],
         "answer": {
           "kind": "number",
@@ -5971,7 +5971,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישור $2x+3y-z+d=0$ עובר ב־$(1,1,1)$. מצאו את $d$.",
+        "prompt": "המישור $2x+3y-z+d=0$ עובר ב $(1,1,1)$. מצאו את $d$.",
         "solution": [
           "$2+3-1+d=0$."
         ],
@@ -6067,7 +6067,7 @@
         "slot": 0,
         "prompt": "איזו הצגה מתארת את המישור $x+y+z-3=0$?",
         "solution": [
-          "בודקים שני דברים: הנקודה מקיימת את המשוואה, והכיוונים מאונכים ל־$(1,1,1)$.",
+          "בודקים שני דברים: הנקודה מקיימת את המשוואה, והכיוונים מאונכים ל $(1,1,1)$.",
           "בשנייה הכיוון $(1,1,1)$ הוא הנורמל. בשלישית הנקודה אינה במישור. ברביעית הכיוונים מקבילים."
         ],
         "hints": [
@@ -6095,7 +6095,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "איזה וקטור הוא נורמל למישור שכיווניו $(1,0,2)$ ו־$(0,1,-1)$?",
+        "prompt": "איזה וקטור הוא נורמל למישור שכיווניו $(1,0,2)$ ו $(0,1,-1)$?",
         "solution": [
           "$(-2,1,1)\\cdot(1,0,2)=0$ וגם $(-2,1,1)\\cdot(0,1,-1)=0$."
         ],
@@ -6167,7 +6167,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הישרים $\\underline{x}=(1,0,2)+t(1,1,0)$ ו־$\\underline{x}=(1,0,2)+s(0,1,1)$ נחתכים. המישור שמכיל את שניהם הוא $x+by+cz+d=0$. מצאו את $d$.",
+        "prompt": "הישרים $\\underline{x}=(1,0,2)+t(1,1,0)$ ו $\\underline{x}=(1,0,2)+s(0,1,1)$ נחתכים. המישור שמכיל את שניהם הוא $x+by+cz+d=0$. מצאו את $d$.",
         "solution": [
           "$1+b=0$, ולכן $b=-1$. $b+c=0$, ולכן $c=1$.",
           "הצבת $(1,0,2)$: $1+2+d=0$, ולכן $d=-3$."
@@ -6191,10 +6191,10 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישור $x+by+cz+d=0$ מכיל את הישרים המקבילים $\\underline{x}=(1,0,0)+t(1,2,1)$ ו־$\\underline{x}=(0,1,1)+s(1,2,1)$. מצאו את $c$.",
+        "prompt": "המישור $x+by+cz+d=0$ מכיל את הישרים המקבילים $\\underline{x}=(1,0,0)+t(1,2,1)$ ו $\\underline{x}=(0,1,1)+s(1,2,1)$. מצאו את $c$.",
         "solution": [
           "הכיוון השני: $(0,1,1)-(1,0,0)=(-1,1,1)$.",
-          "$1+2b+c=0$ וגם $-1+b+c=0$. נחסר: $2+b=0$, ולכן $b=-2$ ו־$c=3$."
+          "$1+2b+c=0$ וגם $-1+b+c=0$. נחסר: $2+b=0$, ולכן $b=-2$ ו $c=3$."
         ],
         "hints": [
           "הכיוון המשותף נותן משוואה אחת. את השנייה נותן החץ בין הנקודות."
@@ -6215,13 +6215,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בתיבה $ABCDA'B'C'D'$: $A(0,0,0)$, $B(2,0,0)$, $D(0,4,0)$, $A'(0,0,4)$. המישור $2x+by+cz+d=0$ מכיל את $BD$ ומקביל ל־$AC'$. מצאו את $c$.",
+        "prompt": "בתיבה $ABCDA'B'C'D'$: $A(0,0,0)$, $B(2,0,0)$, $D(0,4,0)$, $A'(0,0,4)$. המישור $2x+by+cz+d=0$ מכיל את $BD$ ומקביל ל $AC'$. מצאו את $c$.",
         "solution": [
           "$\\overrightarrow{BD}=(-2,4,0)$: $-4+4b=0$, ולכן $b=1$.",
           "$\\overrightarrow{AC'}=(2,4,4)$: $4+4+4c=0$, ולכן $c=-2$. המישור: $2x+y-2z-4=0$."
         ],
         "hints": [
-          "$C'(2,4,4)$. שני הכיוונים הם $\\overrightarrow{BD}$ ו־$\\overrightarrow{AC'}$."
+          "$C'(2,4,4)$. שני הכיוונים הם $\\overrightarrow{BD}$ ו $\\overrightarrow{AC'}$."
         ],
         "answer": {
           "kind": "number",
@@ -6265,9 +6265,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "ישרים מקבילים עוברים ב־$A$ וב־$B$, וכיוונם $\\underline{u}$. אילו שני כיוונים קובעים את המישור שלהם?",
+        "prompt": "ישרים מקבילים עוברים ב $A$ וב $B$, וכיוונם $\\underline{u}$. אילו שני כיוונים קובעים את המישור שלהם?",
         "solution": [
-          "$\\overrightarrow{AB}$ מחבר בין הישרים, ולכן הוא במישור ואינו מקביל ל־$\\underline{u}$."
+          "$\\overrightarrow{AB}$ מחבר בין הישרים, ולכן הוא במישור ואינו מקביל ל $\\underline{u}$."
         ],
         "answer": {
           "kind": "choice",
@@ -6291,15 +6291,15 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "מישור מכיל את $\\ell_1$ ומקביל ל־$\\ell_2$. איזו נקודה מציבים כדי למצוא את $d$?",
+        "prompt": "מישור מכיל את $\\ell_1$ ומקביל ל $\\ell_2$. איזו נקודה מציבים כדי למצוא את $d$?",
         "solution": [
           "רק $\\ell_1$ נמצא במישור. הישר $\\ell_2$ תורם כיוון בלבד."
         ],
         "answer": {
           "kind": "choice",
           "options": [
-            "נקודה מ־$\\ell_2$",
-            "נקודה מ־$\\ell_1$",
+            "נקודה מ $\\ell_2$",
+            "נקודה מ $\\ell_1$",
             "את ראשית הצירים",
             "אמצע הקטע בין הישרים"
           ],
@@ -6317,7 +6317,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הנורמל $(1,b,c)$ מאונך לכיוונים $(1,0,1)$ ו־$(0,1,0)$. מצאו את $c$.",
+        "prompt": "הנורמל $(1,b,c)$ מאונך לכיוונים $(1,0,1)$ ו $(0,1,0)$. מצאו את $c$.",
         "solution": [
           "$1+c=0$ וגם $b=0$."
         ],
@@ -6392,7 +6392,7 @@
           "הצבת $S$: $12c-12=0$, ולכן $c=1$."
         ],
         "hints": [
-          "הצירים הם האלכסונים, והראשית ב־$O$."
+          "הצירים הם האלכסונים, והראשית ב $O$."
         ],
         "answer": {
           "kind": "number",
@@ -6443,7 +6443,7 @@
           "$BC'=\\sqrt{1+27+9}=\\sqrt{37}$."
         ],
         "hints": [
-          "שימו את $A$ בראשית ואת $B$ על ציר $x$. שיעורי $C$: $AC\\cos A$ ו־$AC\\sin A$."
+          "שימו את $A$ בראשית ואת $B$ על ציר $x$. שיעורי $C$: $AC\\cos A$ ו $AC\\sin A$."
         ],
         "answer": {
           "kind": "number",
@@ -6489,7 +6489,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "משולש שווה צלעות $ABC$ שצלעו $2$. הראשית באמצע $BC$, $B$ על ציר $x$ ו־$A$ על החלק החיובי של ציר $y$. מהו שיעור ה־$y$ של $A$?",
+        "prompt": "משולש שווה צלעות $ABC$ שצלעו $2$. הראשית באמצע $BC$, $B$ על ציר $x$ ו $A$ על החלק החיובי של ציר $y$. מהו שיעור ה $y$ של $A$?",
         "solution": [
           "$\\sqrt{4-1}=\\sqrt{3}$."
         ],
@@ -6511,7 +6511,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בסיס הגוף הוא מקבילית $ABCD$: $A(0,0,0)$, $B(3,0,0)$, $D(1,2,0)$. מהו שיעור ה־$x$ של $C$?",
+        "prompt": "בסיס הגוף הוא מקבילית $ABCD$: $A(0,0,0)$, $B(3,0,0)$, $D(1,2,0)$. מהו שיעור ה $x$ של $C$?",
         "solution": [
           "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}=(4,2,0)$."
         ],
@@ -6528,7 +6528,7 @@
     "unit": "vectors/03-lines-and-planes/08-combined",
     "level": 4,
     "title": "מישור שחותך מנסרה והמשכי מקצועות",
-    "stem": "בסיס המנסרה הישרה $ABCA'B'C'$ הוא משולש שבו $\\angle BAC=90^\\circ$, $AB=2$, $AC=4$, וגובה המנסרה $4$. $M$ אמצע $BB'$. $N$ על $CC'$ מקיימת $CN=1$. הציבו את $A$ בראשית, $B$ על ציר $x$, $C$ על ציר $y$ ו־$A'$ על ציר $z$.",
+    "stem": "בסיס המנסרה הישרה $ABCA'B'C'$ הוא משולש שבו $\\angle BAC=90^\\circ$, $AB=2$, $AC=4$, וגובה המנסרה $4$. $M$ אמצע $BB'$. $N$ על $CC'$ מקיימת $CN=1$. הציבו את $A$ בראשית, $B$ על ציר $x$, $C$ על ציר $y$ ו $A'$ על ציר $z$.",
     "figure": {
       "kind": "solid",
       "alt": "מנסרה ישרה עם המישור AMN",
@@ -6678,7 +6678,7 @@
         "prompt": "המישור חותך את הישר $BC$ בנקודה $T$. מצאו את $\\frac{BT}{BC}$.",
         "solution": [
           "על $BC$: $(2-2t,\\ 4t,\\ 0)$.",
-          "$8-8t+4t=0$, ולכן $t=2$: $T(-2,8,0)$, על המשך $BC$ מעבר ל־$C$."
+          "$8-8t+4t=0$, ולכן $t=2$: $T(-2,8,0)$, על המשך $BC$ מעבר ל $C$."
         ],
         "hints": [
           "נקודה על $BC$: $B+t\\overrightarrow{BC}$."
@@ -6712,7 +6712,7 @@
           "$S=\\frac{1}{2}\\sqrt{8\\cdot17-2^2}=\\frac{1}{2}\\sqrt{132}=\\sqrt{33}$."
         ],
         "hints": [
-          "שטח משולש ששתי צלעותיו הן הווקטורים $\\underline{u}$ ו־$\\underline{v}$: $S=\\frac{1}{2}\\sqrt{|\\underline{u}|^2|\\underline{v}|^2-(\\underline{u}\\cdot\\underline{v})^2}$. כאן $\\underline{u}=\\overrightarrow{AM}$ ו־$\\underline{v}=\\overrightarrow{AN}$."
+          "שטח משולש ששתי צלעותיו הן הווקטורים $\\underline{u}$ ו $\\underline{v}$: $S=\\frac{1}{2}\\sqrt{|\\underline{u}|^2|\\underline{v}|^2-(\\underline{u}\\cdot\\underline{v})^2}$. כאן $\\underline{u}=\\overrightarrow{AM}$ ו $\\underline{v}=\\overrightarrow{AN}$."
         ],
         "answer": {
           "kind": "number",
@@ -6847,10 +6847,10 @@
       },
       {
         "slot": 1,
-        "prompt": "$M$ אמצע $SC$. המישור $\\pi$ עובר ב־$M$ ומקביל למישור $SAB$: $2x+3y+2z+d=0$. מצאו את $d$.",
+        "prompt": "$M$ אמצע $SC$. המישור $\\pi$ עובר ב $M$ ומקביל למישור $SAB$: $2x+3y+2z+d=0$. מצאו את $d$.",
         "solution": [
           "$C(-6,0,0)$, $M(-3,0,3)$.",
-          "$-6+0+6+d=0$, ולכן $d=0$. המישור עובר ב־$O$."
+          "$-6+0+6+d=0$, ולכן $d=0$. המישור עובר ב $O$."
         ],
         "hints": [
           "מישורים מקבילים: אותו נורמל."
@@ -6883,7 +6883,7 @@
         "prompt": "חשבו את $MK$.",
         "solution": [
           "$K(0,-2,3)$, $\\overrightarrow{MK}=(3,-2,0)$, ולכן $MK=\\sqrt{13}$.",
-          "בדיקה: $MK$ הוא קטע אמצעים במשולש $SCD$, ו־$CD=\\sqrt{36+16}=2\\sqrt{13}$."
+          "בדיקה: $MK$ הוא קטע אמצעים במשולש $SCD$, ו $CD=\\sqrt{36+16}=2\\sqrt{13}$."
         ],
         "hints": [
           "מצאו את שיעורי $K$ מהסעיף הקודם."
@@ -6909,10 +6909,10 @@
         "prompt": "מצאו את $k$.",
         "solution": [
           "$\\overrightarrow{AB}=(-2,2,0)$, $\\overrightarrow{AC}=(-2,0,k)$, $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=4$.",
-          "לפי נוסחת השטח $S=\\frac{1}{2}\\sqrt{|\\overrightarrow{AB}|^2|\\overrightarrow{AC}|^2-(\\overrightarrow{AB}\\cdot\\overrightarrow{AC})^2}$ מקבלים $\\frac{1}{2}\\sqrt{8(4+k^2)-16}=6$, ולכן $8k^2+16=144$ ו־$k^2=16$. $k>0$, ולכן $k=4$."
+          "לפי נוסחת השטח $S=\\frac{1}{2}\\sqrt{|\\overrightarrow{AB}|^2|\\overrightarrow{AC}|^2-(\\overrightarrow{AB}\\cdot\\overrightarrow{AC})^2}$ מקבלים $\\frac{1}{2}\\sqrt{8(4+k^2)-16}=6$, ולכן $8k^2+16=144$ ו $k^2=16$. $k>0$, ולכן $k=4$."
         ],
         "hints": [
-          "אפשר גם עם הגובה מ־$C$ לאמצע $AB$, כי $CA=CB$."
+          "אפשר גם עם הגובה מ $C$ לאמצע $AB$, כי $CA=CB$."
         ],
         "answer": {
           "kind": "number",
@@ -6937,10 +6937,10 @@
       },
       {
         "slot": 2,
-        "prompt": "$ABDC$ מקבילית. הישר שעובר ב־$D$ ומאונך למישור $ABC$ חותך את מישור $xy$ בנקודה $E$. מצאו את שיעור ה־$x$ של $E$.",
+        "prompt": "$ABDC$ מקבילית. הישר שעובר ב $D$ ומאונך למישור $ABC$ חותך את מישור $xy$ בנקודה $E$. מצאו את שיעור ה $x$ של $E$.",
         "solution": [
           "$D=B+C-A=(-2,2,4)$.",
-          "הישר: $\\underline{x}=(-2,2,4)+t(2,2,1)$. $4+t=0$, ולכן $t=-4$ ו־$E(-10,-6,0)$."
+          "הישר: $\\underline{x}=(-2,2,4)+t(2,2,1)$. $4+t=0$, ולכן $t=-4$ ו $E(-10,-6,0)$."
         ],
         "hints": [
           "במקבילית $ABDC$ מתקיים $\\overrightarrow{BD}=\\overrightarrow{AC}$."
@@ -6962,7 +6962,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישור $x+by+cz=0$ עובר ב־$(1,1,0)$ וב־$(0,1,1)$. מצאו את $c$.",
+        "prompt": "המישור $x+by+cz=0$ עובר ב $(1,1,0)$ וב $(0,1,1)$. מצאו את $c$.",
         "solution": [
           "$1+b=0$, ולכן $b=-1$. $b+c=0$, ולכן $c=1$."
         ],
@@ -6983,7 +6983,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישור $x+2y+3z-6=0$ חותך את הצירים ב־$A,B,C$. חשבו את נפח הפירמידה $OABC$, כאשר $O$ הראשית.",
+        "prompt": "המישור $x+2y+3z-6=0$ חותך את הצירים ב $A,B,C$. חשבו את נפח הפירמידה $OABC$, כאשר $O$ הראשית.",
         "solution": [
           "$A(6,0,0)$, $B(0,3,0)$, $C(0,0,2)$. $V=\\frac{1}{6}\\cdot6\\cdot3\\cdot2=6$."
         ],
@@ -7004,7 +7004,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$ABCD$ מקבילית: $A(1,2,3)$, $B(2,2,2)$, $C(5,4,-1)$. מצאו את שיעור ה־$x$ של $D$.",
+        "prompt": "$ABCD$ מקבילית: $A(1,2,3)$, $B(2,2,2)$, $C(5,4,-1)$. מצאו את שיעור ה $x$ של $D$.",
         "solution": [
           "$D=A+C-B=(4,4,0)$."
         ],
@@ -7024,13 +7024,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הישרים $\\underline{x}=(0,1,2)+t(1,1,-1)$ ו־$\\underline{x}=(0,5,-4)+s(1,-1,2)$ נחתכים. מצאו את שיעור ה־$y$ של נקודת החיתוך.",
+        "prompt": "הישרים $\\underline{x}=(0,1,2)+t(1,1,-1)$ ו $\\underline{x}=(0,5,-4)+s(1,-1,2)$ נחתכים. מצאו את שיעור ה $y$ של נקודת החיתוך.",
         "solution": [
           "רכיב $x$: $t=s$. רכיב $y$: $1+t=5-t$, ולכן $t=2$.",
           "בדיקה ברכיב $z$: $2-2=0$ וגם $-4+4=0$. הנקודה $(2,3,0)$."
         ],
         "hints": [
-          "השוו את שלושת הרכיבים, עם $t$ ו־$s$ שונים."
+          "השוו את שלושת הרכיבים, עם $t$ ו $s$ שונים."
         ],
         "answer": {
           "kind": "number",
@@ -7077,13 +7077,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הישרים $\\underline{x}=(1,1,0)+t(1,0,2)$ ו־$\\underline{x}=(2,0,k)+s(0,1,1)$ נחתכים. מצאו את $k$.",
+        "prompt": "הישרים $\\underline{x}=(1,1,0)+t(1,0,2)$ ו $\\underline{x}=(2,0,k)+s(0,1,1)$ נחתכים. מצאו את $k$.",
         "solution": [
           "רכיב $x$: $t=1$. רכיב $y$: $s=1$.",
           "רכיב $z$: $2=k+1$, ולכן $k=1$. לכל $k$ אחר הישרים מצטלבים."
         ],
         "hints": [
-          "מצאו את $t$ ו־$s$ מרכיבי $x$ ו־$y$, ואז השתמשו ברכיב $z$."
+          "מצאו את $t$ ו $s$ מרכיבי $x$ ו $y$, ואז השתמשו ברכיב $z$."
         ],
         "answer": {
           "kind": "number",
@@ -7101,7 +7101,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בתיבה $A(0,0,0)$, $B(2,0,0)$, $D(0,3,0)$, $A'(0,0,4)$. $M$ אמצע $B'C'$. מה המצב ההדדי בין הישרים $AM$ ו־$BD'$?",
+        "prompt": "בתיבה $A(0,0,0)$, $B(2,0,0)$, $D(0,3,0)$, $A'(0,0,4)$. $M$ אמצע $B'C'$. מה המצב ההדדי בין הישרים $AM$ ו $BD'$?",
         "solution": [
           "$M\\left(2,\\frac{3}{2},4\\right)$, $\\overrightarrow{AM}=\\left(2,\\frac{3}{2},4\\right)$, $\\overrightarrow{BD'}=(-2,3,4)$. לא מקבילים.",
           "רכיב $y$: $\\frac{3}{2}t=3s$, ולכן $t=2s$. רכיב $z$: $4t=4s$, ולכן $t=s=0$.",
@@ -7158,7 +7158,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הישרים $\\underline{x}=(1,2,3)+t(1,1,0)$ ו־$\\underline{x}=(3,k,3)+s(2,2,0)$ מתלכדים. מצאו את $k$.",
+        "prompt": "הישרים $\\underline{x}=(1,2,3)+t(1,1,0)$ ו $\\underline{x}=(3,k,3)+s(2,2,0)$ מתלכדים. מצאו את $k$.",
         "solution": [
           "$(3,k,3)$ על הראשון: $t=2$, ולכן $k=4$."
         ],
@@ -7179,7 +7179,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הישרים $\\underline{x}=(0,0,1)+t(1,2,0)$ ו־$\\underline{x}=(3,0,1)+s(0,1,0)$ נחתכים. מצאו את $t$.",
+        "prompt": "הישרים $\\underline{x}=(0,0,1)+t(1,2,0)$ ו $\\underline{x}=(3,0,1)+s(0,1,0)$ נחתכים. מצאו את $t$.",
         "solution": [
           "רכיב $x$: $t=3$. אז $s=6$, ורכיב $z$ שווה בשניהם."
         ],
@@ -7200,7 +7200,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בתיבה $ABCDA'B'C'D'$, מה המצב ההדדי בין הישרים $AB$ ו־$CC'$?",
+        "prompt": "בתיבה $ABCDA'B'C'D'$, מה המצב ההדדי בין הישרים $AB$ ו $CC'$?",
         "solution": [
           "אינם מקבילים ואין להם נקודה משותפת."
         ],
@@ -7399,7 +7399,7 @@
         "slot": 0,
         "prompt": "מה המצב ההדדי בין $2x-4y+6z-2=0$ ובין $-x+2y-3z+1=0$?",
         "solution": [
-          "כל ארבעת המקדמים מוכפלים ב־$-2$, ולכן זה אותו מישור."
+          "כל ארבעת המקדמים מוכפלים ב $-2$, ולכן זה אותו מישור."
         ],
         "hints": [
           "האם אפשר לכפול משוואה אחת במספר ולקבל את השנייה, כולל $d$?"
@@ -7425,7 +7425,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישורים $x+y-z=0$ ו־$x-y+z-4=0$ נחתכים בישר $\\ell$. מצאו את שיעור ה־$y$ של הנקודה על $\\ell$ שבה $z=5$.",
+        "prompt": "המישורים $x+y-z=0$ ו $x-y+z-4=0$ נחתכים בישר $\\ell$. מצאו את שיעור ה $y$ של הנקודה על $\\ell$ שבה $z=5$.",
         "solution": [
           "נחבר: $2x-4=0$, ולכן $x=2$ בכל נקודה של $\\ell$.",
           "$y=z-x=5-2=3$."
@@ -7449,7 +7449,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "לאיזה $k$ המישורים $x+2y-z+3=0$ ו־$2x+ky-2z+5=0$ מקבילים?",
+        "prompt": "לאיזה $k$ המישורים $x+2y-z+3=0$ ו $2x+ky-2z+5=0$ מקבילים?",
         "solution": [
           "הכפולה היא $2$, ולכן $k=4$.",
           "$5\\neq2\\cdot3$, ולכן המישורים שונים ולא מתלכדים."
@@ -7473,10 +7473,10 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישורים $x+ky+2z-1=0$ ו־$3x-6y+6z+m=0$ מתלכדים. מצאו את $k+m$.",
+        "prompt": "המישורים $x+ky+2z-1=0$ ו $3x-6y+6z+m=0$ מתלכדים. מצאו את $k+m$.",
         "solution": [
           "הכפולה היא $3$: $3k=-6$, ולכן $k=-2$.",
-          "$m=3\\cdot(-1)=-3$, והסכום $-5$. עבור $k=-2$ ו־$m\\neq-3$ המישורים מקבילים."
+          "$m=3\\cdot(-1)=-3$, והסכום $-5$. עבור $k=-2$ ו $m\\neq-3$ המישורים מקבילים."
         ],
         "hints": [
           "במישורים מתלכדים כל המקדמים, כולל $d$, באותו יחס."
@@ -7497,10 +7497,10 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישורים $kx+y+2z-1=0$ ו־$kx-3y+z+4=0$ מאונכים, ו־$k>0$. מצאו את $k$.",
+        "prompt": "המישורים $kx+y+2z-1=0$ ו $kx-3y+z+4=0$ מאונכים, ו $k>0$. מצאו את $k$.",
         "solution": [
           "$\\underline{n_1}\\cdot\\underline{n_2}=k^2-3+2=0$.",
-          "$k^2=1$, ו־$k>0$, ולכן $k=1$."
+          "$k^2=1$, ו $k>0$, ולכן $k=1$."
         ],
         "hints": [
           "מישורים מאונכים: מכפלת הנורמלים היא $0$."
@@ -7548,7 +7548,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישורים $x+2y+3z=0$ ו־$2x+4y+kz-1=0$ מקבילים. מצאו את $k$.",
+        "prompt": "המישורים $x+2y+3z=0$ ו $2x+4y+kz-1=0$ מקבילים. מצאו את $k$.",
         "solution": [
           "הכפולה היא $2$."
         ],
@@ -7571,7 +7571,7 @@
         "slot": 0,
         "prompt": "מהו כיוון ישר החיתוך של $z=0$ ושל $x+y-1=0$?",
         "solution": [
-          "מאונך ל־$(0,0,1)$ וגם ל־$(1,1,0)$."
+          "מאונך ל $(0,0,1)$ וגם ל $(1,1,0)$."
         ],
         "answer": {
           "kind": "choice",
@@ -7595,9 +7595,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "איזה מישור מקביל ל־$x-2y+z-3=0$ ושונה ממנו?",
+        "prompt": "איזה מישור מקביל ל $x-2y+z-3=0$ ושונה ממנו?",
         "solution": [
-          "הנורמל מוכפל ב־$2$, אבל $d$ אינו מוכפל ב־$2$."
+          "הנורמל מוכפל ב $2$, אבל $d$ אינו מוכפל ב $2$."
         ],
         "answer": {
           "kind": "choice",
@@ -7620,7 +7620,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "חשבו במעלות את הזווית בין ישרים שכיווניהם $(1,0,1)$ ו־$(0,1,1)$.",
+        "prompt": "חשבו במעלות את הזווית בין ישרים שכיווניהם $(1,0,1)$ ו $(0,1,1)$.",
         "solution": [
           "$\\cos\\alpha=\\frac{1}{\\sqrt{2}\\cdot\\sqrt{2}}=\\frac{1}{2}$."
         ],
@@ -7644,7 +7644,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "חשבו במעלות את הזווית בין ישרים שכיווניהם $(1,2,2)$ ו־$(4,0,-3)$ (דייקו לעשירית המעלה).",
+        "prompt": "חשבו במעלות את הזווית בין ישרים שכיווניהם $(1,2,2)$ ו $(4,0,-3)$ (דייקו לעשירית המעלה).",
         "solution": [
           "מכפלת הכיוונים היא $4+0-6=-2$, ובערך מוחלט $2$.",
           "$\\cos\\alpha=\\frac{2}{3\\cdot5}$, ולכן $\\alpha\\approx82.3^\\circ$."
@@ -7669,7 +7669,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בתיבה $ABCDA'B'C'D'$: $AB=3$, $AD=4$, $AA'=12$. חשבו במעלות את הזווית בין $AC'$ ל־$BD$ (דייקו לעשירית המעלה).",
+        "prompt": "בתיבה $ABCDA'B'C'D'$: $AB=3$, $AD=4$, $AA'=12$. חשבו במעלות את הזווית בין $AC'$ ל $BD$ (דייקו לעשירית המעלה).",
         "solution": [
           "$\\overrightarrow{AC'}=(3,4,12)$, $\\overrightarrow{BD}=(-3,4,0)$.",
           "$\\cos\\alpha=\\frac{|-9+16|}{13\\cdot5}=\\frac{7}{65}$, ולכן $\\alpha\\approx83.8^\\circ$."
@@ -7694,7 +7694,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בסיס הפירמידה הישרה $SABCD$ הוא ריבוע שצלעו $2$, והגובה $2$. חשבו במעלות את הזווית בין הישרים המצטלבים $SA$ ו־$BC$ (דייקו לעשירית המעלה).",
+        "prompt": "בסיס הפירמידה הישרה $SABCD$ הוא ריבוע שצלעו $2$, והגובה $2$. חשבו במעלות את הזווית בין הישרים המצטלבים $SA$ ו $BC$ (דייקו לעשירית המעלה).",
         "solution": [
           "$A(0,0,0)$, $B(2,0,0)$, $C(2,2,0)$, $S(1,1,2)$.",
           "$\\overrightarrow{AS}=(1,1,2)$, ובמקום $\\overrightarrow{BC}$ ניקח $(0,1,0)$.",
@@ -7765,7 +7765,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בקובייה $ABCDA'B'C'D'$, מהי הזווית במעלות בין $A'B$ ל־$AD'$?",
+        "prompt": "בקובייה $ABCDA'B'C'D'$, מהי הזווית במעלות בין $A'B$ ל $AD'$?",
         "solution": [
           "$(1,0,-1)\\cdot(0,1,1)=-1$, ולכן $\\cos\\alpha=\\frac{1}{2}$."
         ],
@@ -7842,7 +7842,7 @@
           "$\\sin\\beta=\\frac{4}{\\sqrt{5}\\cdot\\sqrt{6}}\\approx0.730$, ולכן $\\beta\\approx46.9^\\circ$."
         ],
         "hints": [
-          "הציבו את שלוש הנקודות ב־$ax+by+cz-2=0$."
+          "הציבו את שלוש הנקודות ב $ax+by+cz-2=0$."
         ],
         "answer": {
           "kind": "number",
@@ -7888,7 +7888,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\underline{u}$ הוא כיוון הישר ו־$\\underline{n}$ נורמל למישור. מה נכון לזווית $\\beta$ שבין הישר למישור?",
+        "prompt": "$\\underline{u}$ הוא כיוון הישר ו $\\underline{n}$ נורמל למישור. מה נכון לזווית $\\beta$ שבין הישר למישור?",
         "solution": [
           "הנורמל מאונך למישור, ולכן קוסינוס הופך לסינוס."
         ],
@@ -7957,9 +7957,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "חשבו במעלות את הזווית בין המישורים $x+y-3=0$ ו־$x=5$.",
+        "prompt": "חשבו במעלות את הזווית בין המישורים $x+y-3=0$ ו $x=5$.",
         "solution": [
-          "הנורמלים $(1,1,0)$ ו־$(1,0,0)$: $\\cos\\alpha=\\frac{1}{\\sqrt{2}}$."
+          "הנורמלים $(1,1,0)$ ו $(1,0,0)$: $\\cos\\alpha=\\frac{1}{\\sqrt{2}}$."
         ],
         "hints": [
           "הנורמל של $x=5$ הוא $(1,0,0)$."
@@ -7981,7 +7981,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "חשבו במעלות את הזווית בין המישורים $2x-y+2z-1=0$ ו־$x+2y+2z+3=0$ (דייקו לעשירית המעלה).",
+        "prompt": "חשבו במעלות את הזווית בין המישורים $2x-y+2z-1=0$ ו $x+2y+2z+3=0$ (דייקו לעשירית המעלה).",
         "solution": [
           "$\\underline{n_1}\\cdot\\underline{n_2}=2-2+4=4$, ושני האורכים $3$.",
           "$\\cos\\alpha=\\frac{4}{9}$, ולכן $\\alpha\\approx63.6^\\circ$."
@@ -8079,7 +8079,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "מהי הזווית במעלות בין המישורים $x=3$ ו־$y+z=0$?",
+        "prompt": "מהי הזווית במעלות בין המישורים $x=3$ ו $y+z=0$?",
         "solution": [
           "$(1,0,0)\\cdot(0,1,1)=0$."
         ],
@@ -8096,12 +8096,12 @@
     "id": "vectors-4653",
     "unit": "vectors/04-relations-and-angles/06-angle-between-planes",
     "level": 2,
-    "title": "זווית דו־מישורית",
+    "title": "זווית דו מישורית",
     "use": "quiz",
     "parts": [
       {
         "slot": 0,
-        "prompt": "הזווית בין מישורי שתי פאות היא $75^\\circ$, והזווית הדו־מישורית בתוך הגוף קהה. מהי, במעלות?",
+        "prompt": "הזווית בין מישורי שתי פאות היא $75^\\circ$, והזווית הדו מישורית בתוך הגוף קהה. מהי, במעלות?",
         "solution": [
           "הזווית הקהה היא המשלימה: $180^\\circ-75^\\circ$."
         ],
@@ -8128,7 +8128,7 @@
           "$2h^2=8+h^2$, ולכן $h=2\\sqrt{2}$."
         ],
         "hints": [
-          "סמנו את הגובה ב־$h$ וכתבו משוואה לסינוס הזווית."
+          "סמנו את הגובה ב $h$ וכתבו משוואה לסינוס הזווית."
         ],
         "answer": {
           "kind": "number",
@@ -8147,7 +8147,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בתיבה $ABCDA'B'C'D'$: $AB=3$, $AD=5$. האלכסונים $AC'$ ו־$B'D$ מאונכים. מצאו את $AA'$.",
+        "prompt": "בתיבה $ABCDA'B'C'D'$: $AB=3$, $AD=5$. האלכסונים $AC'$ ו $B'D$ מאונכים. מצאו את $AA'$.",
         "solution": [
           "$\\overrightarrow{AC'}=(3,5,h)$, $\\overrightarrow{B'D}=(-3,5,-h)$.",
           "$-9+25-h^2=0$, ולכן $h=4$."
@@ -8197,14 +8197,14 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בסיס הפירמידה הישרה $SABCD$ הוא ריבוע שצלעו $2$. קוסינוס הזווית בין המישורים $SBC$ ו־$SCD$ הוא $\\frac{1}{10}$. מצאו את גובה הפירמידה.",
+        "prompt": "בסיס הפירמידה הישרה $SABCD$ הוא ריבוע שצלעו $2$. קוסינוס הזווית בין המישורים $SBC$ ו $SCD$ הוא $\\frac{1}{10}$. מצאו את גובה הפירמידה.",
         "solution": [
           "הראשית במרכז: $B(1,-1,0)$, $C(1,1,0)$, $D(-1,1,0)$, $S(0,0,h)$.",
-          "נורמלים: $(h,0,1)$ ו־$(0,h,1)$.",
+          "נורמלים: $(h,0,1)$ ו $(0,h,1)$.",
           "$\\frac{1}{h^2+1}=\\frac{1}{10}$, ולכן $h=3$."
         ],
         "hints": [
-          "הנורמל ל־$SBC$ מאונך ל־$(0,1,0)$ ול־$(1,1,-h)$."
+          "הנורמל ל $SBC$ מאונך ל $(0,1,0)$ ול $(1,1,-h)$."
         ],
         "answer": {
           "kind": "number",
@@ -8265,7 +8265,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הזווית בין המישור $hx+z-4=0$ ובין מישור $xy$ היא $45^\\circ$, ו־$h>0$. מצאו את $h$.",
+        "prompt": "הזווית בין המישור $hx+z-4=0$ ובין מישור $xy$ היא $45^\\circ$, ו $h>0$. מצאו את $h$.",
         "solution": [
           "$\\frac{1}{\\sqrt{h^2+1}}=\\frac{1}{\\sqrt{2}}$."
         ],
@@ -8282,7 +8282,7 @@
     "unit": "vectors/04-relations-and-angles/08-combined",
     "level": 4,
     "title": "פירמידה שבה SA מאונך לבסיס",
-    "stem": "בסיס הפירמידה $SABCD$ הוא מלבן, $SA$ מאונך לבסיס, $AB=2$, $AD=1$, $SA=2$. $M$ אמצע $SB$. הציבו את $A$ בראשית, $B$ על ציר $x$, $D$ על ציר $y$ ו־$S$ על ציר $z$.",
+    "stem": "בסיס הפירמידה $SABCD$ הוא מלבן, $SA$ מאונך לבסיס, $AB=2$, $AD=1$, $SA=2$. $M$ אמצע $SB$. הציבו את $A$ בראשית, $B$ על ציר $x$, $D$ על ציר $y$ ו $S$ על ציר $z$.",
     "figure": {
       "kind": "solid",
       "alt": "פירמידה שבסיסה מלבן, SA מאונך לבסיס ו-M אמצע SB",
@@ -8419,10 +8419,10 @@
       },
       {
         "slot": 3,
-        "prompt": "מה נכון לגבי הישרים $AM$ ו־$SC$?",
+        "prompt": "מה נכון לגבי הישרים $AM$ ו $SC$?",
         "solution": [
           "$M(1,0,1)$, $\\overrightarrow{AM}\\cdot\\overrightarrow{SC}=2+0-2=0$, ולכן הכיוונים מאונכים.",
-          "$AM$ במישור $SAB$, והישר $SC$ חותך את המישור הזה רק ב־$S$. $S$ אינה על $AM$, ולכן הישרים מצטלבים."
+          "$AM$ במישור $SAB$, והישר $SC$ חותך את המישור הזה רק ב $S$. $S$ אינה על $AM$, ולכן הישרים מצטלבים."
         ],
         "hints": [
           "בדקו לחוד את הכיוונים ואת קיום נקודת החיתוך."
@@ -8445,7 +8445,7 @@
     "unit": "vectors/04-relations-and-angles/08-combined",
     "level": 4,
     "title": "ישרים נחתכים ומישור שלישי",
-    "stem": "נתונים הישרים $\\ell_1:\\ \\underline{x}=(1,2,0)+t(1,0,1)$ ו־$\\ell_2:\\ \\underline{x}=(k,1,3)+s(1,1,-1)$.",
+    "stem": "נתונים הישרים $\\ell_1:\\ \\underline{x}=(1,2,0)+t(1,0,1)$ ו $\\ell_2:\\ \\underline{x}=(k,1,3)+s(1,1,-1)$.",
     "parts": [
       {
         "slot": 0,
@@ -8496,10 +8496,10 @@
       },
       {
         "slot": 3,
-        "prompt": "כיוון ישר החיתוך של $\\pi$ ו־$\\pi_2$ הוא $(5,p,q)$. מצאו את $q$.",
+        "prompt": "כיוון ישר החיתוך של $\\pi$ ו $\\pi_2$ הוא $(5,p,q)$. מצאו את $q$.",
         "solution": [
           "$5-2p-q=0$ וגם $5+p-2q=0$.",
-          "מהשנייה $p=2q-5$. נציב: $15-5q=0$, ולכן $q=3$ ו־$p=1$."
+          "מהשנייה $p=2q-5$. נציב: $15-5q=0$, ולכן $q=3$ ו $p=1$."
         ],
         "hints": [
           "כיוון החיתוך מאונך לשני הנורמלים."
@@ -8643,7 +8643,7 @@
           "$AM=\\sqrt{3}$, ולכן $h=\\sqrt{3}\\cdot\\tan60^\\circ=3$."
         ],
         "hints": [
-          "שימו את הראשית ב־$M$: $B(1,0,0)$, $C(-1,0,0)$, $A(0,\\sqrt{3},0)$."
+          "שימו את הראשית ב $M$: $B(1,0,0)$, $C(-1,0,0)$, $A(0,\\sqrt{3},0)$."
         ],
         "answer": {
           "kind": "number",
@@ -8653,7 +8653,7 @@
       },
       {
         "slot": 1,
-        "prompt": "חשבו במעלות את הזווית בין $AB'$ ל־$BC'$ (דייקו לעשירית המעלה).",
+        "prompt": "חשבו במעלות את הזווית בין $AB'$ ל $BC'$ (דייקו לעשירית המעלה).",
         "solution": [
           "$\\overrightarrow{AB'}=(1,-\\sqrt{3},3)$, $\\overrightarrow{BC'}=(-2,0,3)$, ושני האורכים $\\sqrt{13}$.",
           "$\\cos\\alpha=\\frac{|-2+9|}{13}=\\frac{7}{13}$, ולכן $\\alpha\\approx57.4^\\circ$."
@@ -8744,7 +8744,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישורים $x+ky+z=0$ ו־$2x-y+4z-1=0$ מאונכים. מצאו את $k$.",
+        "prompt": "המישורים $x+ky+z=0$ ו $2x-y+4z-1=0$ מאונכים. מצאו את $k$.",
         "solution": [
           "$2-k+4=0$."
         ],
@@ -8787,7 +8787,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המרחק של $P(k,0,0)$ מהמישור $2x+y+2z-3=0$ הוא $3$, ו־$k>0$. מצאו את $k$.",
+        "prompt": "המרחק של $P(k,0,0)$ מהמישור $2x+y+2z-3=0$ הוא $3$, ו $k>0$. מצאו את $k$.",
         "solution": [
           "$|2k-3|=9$.",
           "$k=6$ או $k=-3$. $k>0$, ולכן $k=6$."
@@ -8817,7 +8817,7 @@
           "$\\frac{|-4|}{3}=\\frac{4}{3}$."
         ],
         "hints": [
-          "הציבו את שלוש הנקודות ב־$ax+by+cz-4=0$."
+          "הציבו את שלוש הנקודות ב $ax+by+cz-4=0$."
         ],
         "answer": {
           "kind": "number",
@@ -8839,7 +8839,7 @@
         "prompt": "הנקודה $P(0,0,k)$, $0<k<3$, נמצאת במרחקים שווים מהמישור $x+2y+2z-6=0$ ומהמישור $z=0$. מצאו את $k$.",
         "solution": [
           "$\\frac{|2k-6|}{3}=k$.",
-          "$k<3$, ולכן $6-2k=3k$ ו־$k=\\frac{6}{5}$."
+          "$k<3$, ולכן $6-2k=3k$ ו $k=\\frac{6}{5}$."
         ],
         "hints": [
           "בתחום הנתון $2k-6$ שלילי."
@@ -8930,7 +8930,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המרחק של הראשית מהמישור $2x+2y+z+d=0$ הוא $3$, ו־$d>0$. מצאו את $d$.",
+        "prompt": "המרחק של הראשית מהמישור $2x+2y+z+d=0$ הוא $3$, ו $d>0$. מצאו את $d$.",
         "solution": [
           "$\\frac{|d|}{3}=3$."
         ],
@@ -8950,12 +8950,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הנקודה $P'$ היא השיקוף של $P(1,0,4)$ במישור $z=1$. מצאו את שיעור ה־$z$ של $P'$.",
+        "prompt": "הנקודה $P'$ היא השיקוף של $P(1,0,4)$ במישור $z=1$. מצאו את שיעור ה $z$ של $P'$.",
         "solution": [
           "$H(1,0,1)$ היא האמצע, ולכן $z=2\\cdot1-4=-2$."
         ],
         "hints": [
-          "עקב האנך הוא האמצע בין $P$ ל־$P'$."
+          "עקב האנך הוא האמצע בין $P$ ל $P'$."
         ],
         "answer": {
           "kind": "number",
@@ -8973,14 +8973,14 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$H$ היא עקב האנך מ־$P(3,1,5)$ למישור $x-y+2z-6=0$. מצאו את שיעור ה־$z$ של $H$.",
+        "prompt": "$H$ היא עקב האנך מ $P(3,1,5)$ למישור $x-y+2z-6=0$. מצאו את שיעור ה $z$ של $H$.",
         "solution": [
           "האנך: $(3+t,\\ 1-t,\\ 5+2t)$.",
-          "$3+t-1+t+10+4t-6=0$, כלומר $6t+6=0$ ו־$t=-1$.",
+          "$3+t-1+t+10+4t-6=0$, כלומר $6t+6=0$ ו $t=-1$.",
           "$H(2,2,3)$."
         ],
         "hints": [
-          "האנך יוצא מ־$P$ בכיוון הנורמל. הציבו אותו במשוואת המישור."
+          "האנך יוצא מ $P$ בכיוון הנורמל. הציבו אותו במשוואת המישור."
         ],
         "answer": {
           "kind": "number",
@@ -9022,7 +9022,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "מצאו את שיעור ה־$z$ של הנקודה הסימטרית ל־$P(4,1,2)$ ביחס למישור $2x+y-2z+4=0$.",
+        "prompt": "מצאו את שיעור ה $z$ של הנקודה הסימטרית ל $P(4,1,2)$ ביחס למישור $2x+y-2z+4=0$.",
         "solution": [
           "$2(4+2t)+(1+t)-2(2-2t)+4=9+9t=0$, ולכן $t=-1$.",
           "$H(2,0,4)$, ולכן $P'=2H-P=(0,-1,6)$."
@@ -9047,7 +9047,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "האנך מ־$P$ למישור $3x-z+2=0$. מהו כיוונו?",
+        "prompt": "האנך מ $P$ למישור $3x-z+2=0$. מהו כיוונו?",
         "solution": [
           "כיוון האנך הוא הנורמל."
         ],
@@ -9073,7 +9073,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$P(1,2,3)$ ועקב האנך למישור הוא $H(2,0,3)$. מהו שיעור ה־$x$ של השיקוף $P'$?",
+        "prompt": "$P(1,2,3)$ ועקב האנך למישור הוא $H(2,0,3)$. מהו שיעור ה $x$ של השיקוף $P'$?",
         "solution": [
           "$2\\cdot2-1=3$."
         ],
@@ -9116,7 +9116,7 @@
         "slot": 0,
         "prompt": "חשבו את המרחק של ראשית הצירים מהישר $\\underline{x}=(2,3,-1)+t(0,1,1)$.",
         "solution": [
-          "$H(2,3+t,-1+t)$, ו־$\\overrightarrow{OH}\\cdot(0,1,1)=2+2t=0$.",
+          "$H(2,3+t,-1+t)$, ו $\\overrightarrow{OH}\\cdot(0,1,1)=2+2t=0$.",
           "$t=-1$, $H(2,2,-2)$, והמרחק $\\sqrt{12}=2\\sqrt{3}$."
         ],
         "hints": [
@@ -9165,13 +9165,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המרחק של $P(1,k,0)$ מהישר $\\underline{x}=t(1,0,1)$ הוא $\\frac{3}{\\sqrt{2}}$, ו־$k>0$. מצאו את $k$.",
+        "prompt": "המרחק של $P(1,k,0)$ מהישר $\\underline{x}=t(1,0,1)$ הוא $\\frac{3}{\\sqrt{2}}$, ו $k>0$. מצאו את $k$.",
         "solution": [
-          "$\\overrightarrow{PH}=(t-1,-k,t)$, ו־$(t-1)+t=0$, ולכן $t=\\frac{1}{2}$.",
-          "$PH^2=\\frac{1}{4}+k^2+\\frac{1}{4}=\\frac{9}{2}$, ולכן $k^2=4$ ו־$k=2$."
+          "$\\overrightarrow{PH}=(t-1,-k,t)$, ו $(t-1)+t=0$, ולכן $t=\\frac{1}{2}$.",
+          "$PH^2=\\frac{1}{4}+k^2+\\frac{1}{4}=\\frac{9}{2}$, ולכן $k^2=4$ ו $k=2$."
         ],
         "hints": [
-          "העקב אינו תלוי ב־$k$."
+          "העקב אינו תלוי ב $k$."
         ],
         "answer": {
           "kind": "number",
@@ -9211,7 +9211,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$H=A+t\\underline{u}$ עקב האנך מ־$P$ לישר. מהו התנאי?",
+        "prompt": "$H=A+t\\underline{u}$ עקב האנך מ $P$ לישר. מהו התנאי?",
         "solution": [
           "האנך מאונך לכיוון הישר."
         ],
@@ -9257,13 +9257,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "חשבו את המרחק בין המישורים $x+2y+2z-1=0$ ו־$2x+4y+4z+10=0$.",
+        "prompt": "חשבו את המרחק בין המישורים $x+2y+2z-1=0$ ו $2x+4y+4z+10=0$.",
         "solution": [
           "השני: $x+2y+2z+5=0$.",
           "$\\frac{|5+1|}{3}=2$."
         ],
         "hints": [
-          "חלקו את המשוואה השנייה ב־$2$."
+          "חלקו את המשוואה השנייה ב $2$."
         ],
         "answer": {
           "kind": "number",
@@ -9281,7 +9281,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישור $2x-y+2z+d=0$ נמצא במרחק $3$ מהמישור $2x-y+2z-1=0$, ו־$d>0$. מצאו את $d$.",
+        "prompt": "המישור $2x-y+2z+d=0$ נמצא במרחק $3$ מהמישור $2x-y+2z-1=0$, ו $d>0$. מצאו את $d$.",
         "solution": [
           "$|d+1|=9$.",
           "$d=8$ או $d=-10$. $d>0$, ולכן $d=8$."
@@ -9368,13 +9368,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בתיבה $ABCDA'B'C'D'$: $AB=3$, $AD=4$, $AA'=12$. חשבו את המרחק בין $AA'$ ל־$BD$.",
+        "prompt": "בתיבה $ABCDA'B'C'D'$: $AB=3$, $AD=4$, $AA'=12$. חשבו את המרחק בין $AA'$ ל $BD$.",
         "solution": [
-          "המישור $BDD'B'$ מכיל את $BD$ ומקביל ל־$AA'$: $4x+3y-12=0$.",
+          "המישור $BDD'B'$ מכיל את $BD$ ומקביל ל $AA'$: $4x+3y-12=0$.",
           "המרחק של $A$ ממנו: $\\frac{12}{5}$. זה גם הגובה ליתר במשולש $ABD$."
         ],
         "hints": [
-          "חפשו קטע בבסיס שמאונך גם ל־$BD$ וגם ל־$AA'$."
+          "חפשו קטע בבסיס שמאונך גם ל $BD$ וגם ל $AA'$."
         ],
         "answer": {
           "kind": "number",
@@ -9393,7 +9393,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "חשבו את המרחק בין הישרים המצטלבים $\\underline{x}=t(1,1,1)$ ו־$\\underline{x}=(3,0,0)+s(0,1,-1)$.",
+        "prompt": "חשבו את המרחק בין הישרים המצטלבים $\\underline{x}=t(1,1,1)$ ו $\\underline{x}=(3,0,0)+s(0,1,-1)$.",
         "solution": [
           "נחפש נורמל $\\underline{n}=(a,b,c)$ שמאונך לשני הכיוונים: $a+b+c=0$, $b-c=0$. נבחר $b=c=1$: $\\underline{n}=(-2,1,1)$.",
           "המישור דרך הראשית: $-2x+y+z=0$. המרחק של $(3,0,0)$: $\\frac{6}{\\sqrt{6}}=\\sqrt{6}$."
@@ -9418,14 +9418,14 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בסיס הפירמידה $SABCD$ הוא ריבוע שצלעו $2$, $SA$ מאונך לבסיס ו־$SA=2$. חשבו את המרחק בין $AC$ ל־$SB$.",
+        "prompt": "בסיס הפירמידה $SABCD$ הוא ריבוע שצלעו $2$, $SA$ מאונך לבסיס ו $SA=2$. חשבו את המרחק בין $AC$ ל $SB$.",
         "solution": [
           "$\\overrightarrow{AC}=(2,2,0)$, $\\overrightarrow{SB}=(2,0,-2)$. נורמל $(a,b,c)$ שמאונך לשניהם מקיים $a+b=0$, $a-c=0$, למשל $(1,-1,1)$.",
           "המישור שמכיל את $AC$: $x-y+z=0$.",
           "המרחק של $S(0,0,2)$: $\\frac{2}{\\sqrt{3}}=\\frac{2\\sqrt{3}}{3}\\approx1.15$."
         ],
         "hints": [
-          "בנו מישור שמכיל את $AC$ ומקביל ל־$SB$."
+          "בנו מישור שמכיל את $AC$ ומקביל ל $SB$."
         ],
         "answer": {
           "kind": "number",
@@ -9474,9 +9474,9 @@
           "kind": "choice",
           "options": [
             "מכיל את שני הישרים",
-            "מאונך ל־$\\ell_1$",
+            "מאונך ל $\\ell_1$",
             "חוצה את הקטע ביניהם",
-            "מכיל את $\\ell_1$ ומקביל ל־$\\ell_2$"
+            "מכיל את $\\ell_1$ ומקביל ל $\\ell_2$"
           ],
           "correct": 3
         }
@@ -9492,7 +9492,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בתיבה $ABCDA'B'C'D'$: $AB=5$, $AD=3$, $AA'=7$. חשבו את המרחק בין $AB$ ל־$CC'$.",
+        "prompt": "בתיבה $ABCDA'B'C'D'$: $AB=5$, $AD=3$, $AA'=7$. חשבו את המרחק בין $AB$ ל $CC'$.",
         "solution": [
           "$BC$ מאונך לשניהם, ואורכו $3$."
         ],
@@ -9538,7 +9538,7 @@
         "prompt": "בסיס הפירמידה $SABCD$ הוא מקבילית. $M$ אמצע $SC$. מצאו את $\\frac{V_{MBCD}}{V_{SABCD}}$.",
         "solution": [
           "שטח $BCD$ הוא חצי משטח הבסיס.",
-          "הגובה מ־$M$ הוא חצי מהגובה מ־$S$.",
+          "הגובה מ $M$ הוא חצי מהגובה מ $S$.",
           "$\\frac{1}{2}\\cdot\\frac{1}{2}=\\frac{1}{4}$."
         ],
         "hints": [
@@ -9563,7 +9563,7 @@
         "slot": 0,
         "prompt": "במנסרה $ABCA'B'C'$, מצאו את $\\frac{V_{A'BCC'B'}}{V_{ABCA'B'C'}}$.",
         "solution": [
-          "המישור $A'BC$ מחלק את המנסרה לשתי פירמידות: $A'ABC$ ו־$A'BCC'B'$.",
+          "המישור $A'BC$ מחלק את המנסרה לשתי פירמידות: $A'ABC$ ו $A'BCC'B'$.",
           "$V_{A'ABC}=\\frac{1}{3}V$, ולכן השנייה היא $\\frac{2}{3}V$."
         ],
         "hints": [
@@ -9618,7 +9618,7 @@
           "לכן הגוף הנותר הוא גם חצי, והיחס $1$."
         ],
         "hints": [
-          "הגובה מ־$C$ למישור $SAB$ משותף."
+          "הגובה מ $C$ למישור $SAB$ משותף."
         ],
         "answer": {
           "kind": "number",
@@ -9660,7 +9660,7 @@
         "slot": 0,
         "prompt": "$M$ על $SA$ ומתקיים $SM:MA=1:2$. מצאו את $\\frac{V_{MABC}}{V_{SABC}}$.",
         "solution": [
-          "הבסיס $ABC$ משותף. הגובה מ־$M$ הוא $\\frac{MA}{SA}=\\frac{2}{3}$ מהגובה מ־$S$."
+          "הבסיס $ABC$ משותף. הגובה מ $M$ הוא $\\frac{MA}{SA}=\\frac{2}{3}$ מהגובה מ $S$."
         ],
         "answer": {
           "kind": "number",
@@ -9724,7 +9724,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בסיס הפירמידה $SABC$ במישור $x+2y+2z-9=0$, שטחו $12$, ו־$S(4,4,6)$. חשבו את נפח הפירמידה.",
+        "prompt": "בסיס הפירמידה $SABC$ במישור $x+2y+2z-9=0$, שטחו $12$, ו $S(4,4,6)$. חשבו את נפח הפירמידה.",
         "solution": [
           "$h=\\frac{|4+8+12-9|}{3}=5$.",
           "$V=\\frac{1}{3}\\cdot12\\cdot5=20$."
@@ -9745,11 +9745,11 @@
     "unit": "vectors/05-distances/07-solid-from-equations",
     "level": 3,
     "title": "פירמידה מתוך ישרים",
-    "stem": "בסיס הפירמידה $SABCD$ הוא מלבן. הצלע $AB$ על הישר $\\underline{x}=t(1,2,2)$ ו־$AB=6$. הצלע $AD$ על הישר $\\underline{x}=s(2,1,-2)$ ו־$AD=3$. המקצוע $SA$ מאונך לבסיס, $SA=9$, ושיעור ה־$z$ של $S$ חיובי.",
+    "stem": "בסיס הפירמידה $SABCD$ הוא מלבן. הצלע $AB$ על הישר $\\underline{x}=t(1,2,2)$ ו $AB=6$. הצלע $AD$ על הישר $\\underline{x}=s(2,1,-2)$ ו $AD=3$. המקצוע $SA$ מאונך לבסיס, $SA=9$, ושיעור ה $z$ של $S$ חיובי.",
     "parts": [
       {
         "slot": 0,
-        "prompt": "מצאו את שיעור ה־$z$ של $S$.",
+        "prompt": "מצאו את שיעור ה $z$ של $S$.",
         "solution": [
           "$A$ היא נקודת החיתוך של הישרים, הראשית.",
           "$SA$ מאונך לשני הישרים, ולכן כיוונו $(a,b,c)$ מקיים $a+2b+2c=0$, $2a+b-2c=0$. מחיבור המשוואות $b=-a$, ואז $c=\\frac{a}{2}$. נבחר $(2,-2,1)$, שאורכו $3$.",
@@ -9789,7 +9789,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בסיס הפירמידה $SABC$ במישור $z=0$. הפאה $SAB$ במישור $x+y+z-6=0$ והפאה $SAC$ במישור $x-y+z-2=0$. מצאו את שיעור ה־$x$ של $A$.",
+        "prompt": "בסיס הפירמידה $SABC$ במישור $z=0$. הפאה $SAB$ במישור $x+y+z-6=0$ והפאה $SAC$ במישור $x-y+z-2=0$. מצאו את שיעור ה $x$ של $A$.",
         "solution": [
           "$A$ בשלושת המישורים: $x+y=6$, $x-y=2$.",
           "$x=4$, $y=2$."
@@ -9814,9 +9814,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הפאות $SAB$ ו־$SBC$ נתונות במשוואות. מהו ישר החיתוך של המישורים?",
+        "prompt": "הפאות $SAB$ ו $SBC$ נתונות במשוואות. מהו ישר החיתוך של המישורים?",
         "solution": [
-          "$S$ ו־$B$ משותפות לשתי הפאות."
+          "$S$ ו $B$ משותפות לשתי הפאות."
         ],
         "answer": {
           "kind": "choice",
@@ -9861,7 +9861,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "קודקוד נמצא במישורים $x=2$, $y=z$, $x+y+z-10=0$. מהו שיעור ה־$y$ שלו?",
+        "prompt": "קודקוד נמצא במישורים $x=2$, $y=z$, $x+y+z-10=0$. מהו שיעור ה $y$ שלו?",
         "solution": [
           "$2+2y=10$."
         ],
@@ -9980,7 +9980,7 @@
         "prompt": "מצאו את $SA$.",
         "solution": [
           "$A(0,0,0)$, $C(2,3,0)$, $D(0,3,0)$, $S(0,0,h)$. המישור $SCD$: $hy+3z-3h=0$.",
-          "$\\frac{3h}{\\sqrt{h^2+9}}=\\frac{12}{5}$, ולכן $25h^2=16h^2+144$ ו־$h=4$."
+          "$\\frac{3h}{\\sqrt{h^2+9}}=\\frac{12}{5}$, ולכן $25h^2=16h^2+144$ ו $h=4$."
         ],
         "hints": [
           "סמנו $SA=h$. המישור $SCD$ מקביל לציר $x$."
@@ -9993,13 +9993,13 @@
       },
       {
         "slot": 1,
-        "prompt": "חשבו את המרחק בין $AB$ ל־$SD$.",
+        "prompt": "חשבו את המרחק בין $AB$ ל $SD$.",
         "solution": [
           "$AB\\parallel CD$, ולכן $AB$ מקביל למישור $SCD$, שמכיל את $SD$.",
           "המרחק הוא המרחק של $A$ מהמישור: $\\frac{12}{5}$."
         ],
         "hints": [
-          "האם יש כבר מישור שמכיל את $SD$ ומקביל ל־$AB$?"
+          "האם יש כבר מישור שמכיל את $SD$ ומקביל ל $AB$?"
         ],
         "answer": {
           "kind": "number",
@@ -10016,7 +10016,7 @@
           "$\\frac{|6-12|}{5}=\\frac{6}{5}$. זה חצי מהמרחק של $B$, כי $S$ במישור."
         ],
         "hints": [
-          "$M$ אמצע $SB$, ו־$S$ במישור."
+          "$M$ אמצע $SB$, ו $S$ במישור."
         ],
         "answer": {
           "kind": "number",
@@ -10029,7 +10029,7 @@
         "slot": 3,
         "prompt": "חשבו את נפח הפירמידה $MSCD$.",
         "solution": [
-          "$SD=5$, $CD=2$ ו־$CD\\perp SD$, ולכן $S_{SCD}=5$.",
+          "$SD=5$, $CD=2$ ו $CD\\perp SD$, ולכן $S_{SCD}=5$.",
           "$V=\\frac{1}{3}\\cdot5\\cdot\\frac{6}{5}=2$."
         ],
         "hints": [
@@ -10048,11 +10048,11 @@
     "unit": "vectors/05-distances/08-combined",
     "level": 4,
     "title": "מנסרה בין שני מישורים",
-    "stem": "בסיסי המנסרה הישרה $ABCA'B'C'$ מונחים במישורים $\\pi_1:\\ x+2y+2z-3=0$ (הבסיס $ABC$) ו־$\\pi_2:\\ x+2y+2z-12=0$. נתון $A(1,1,0)$, $B(3,0,0)$, $C(3,5,-5)$.",
+    "stem": "בסיסי המנסרה הישרה $ABCA'B'C'$ מונחים במישורים $\\pi_1:\\ x+2y+2z-3=0$ (הבסיס $ABC$) ו $\\pi_2:\\ x+2y+2z-12=0$. נתון $A(1,1,0)$, $B(3,0,0)$, $C(3,5,-5)$.",
     "parts": [
       {
         "slot": 0,
-        "prompt": "הראו ש־$\\angle BAC=90^\\circ$, וחשבו את שטח $ABC$.",
+        "prompt": "הראו ש $\\angle BAC=90^\\circ$, וחשבו את שטח $ABC$.",
         "solution": [
           "$\\overrightarrow{AB}=(2,-1,0)$, $\\overrightarrow{AC}=(2,4,-5)$. המכפלה $4-4=0$.",
           "$AB=\\sqrt{5}$, $AC=\\sqrt{45}=3\\sqrt{5}$, ולכן $S=\\frac{15}{2}$."
@@ -10100,10 +10100,10 @@
       },
       {
         "slot": 3,
-        "prompt": "מצאו את שיעור ה־$y$ של $A'$.",
+        "prompt": "מצאו את שיעור ה $y$ של $A'$.",
         "solution": [
           "$A'=A+t(1,2,2)=(1+t,1+2t,2t)$.",
-          "הצבה ב־$\\pi_2$: $3+9t-12=0$, ולכן $t=1$ ו־$A'(2,3,2)$."
+          "הצבה ב $\\pi_2$: $3+9t-12=0$, ולכן $t=1$ ו $A'(2,3,2)$."
         ],
         "hints": [
           "$AA'$ בכיוון הנורמל."
@@ -10125,7 +10125,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המרחק של $P$ ממישור הוא $4$, ו־$P'$ היא השיקוף של $P$ בו. מהו אורך $PP'$?",
+        "prompt": "המרחק של $P$ ממישור הוא $4$, ו $P'$ היא השיקוף של $P$ בו. מהו אורך $PP'$?",
         "solution": [
           "$H$ אמצע $PP'$."
         ],
@@ -10167,9 +10167,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "מקצוע הקובייה $ABCDA'B'C'D'$ הוא $\\sqrt{3}$. חשבו את המרחק בין המישורים המקבילים $BDA'$ ו־$CB'D'$.",
+        "prompt": "מקצוע הקובייה $ABCDA'B'C'D'$ הוא $\\sqrt{3}$. חשבו את המרחק בין המישורים המקבילים $BDA'$ ו $CB'D'$.",
         "solution": [
-          "המישורים: $x+y+z-\\sqrt{3}=0$ ו־$x+y+z-2\\sqrt{3}=0$.",
+          "המישורים: $x+y+z-\\sqrt{3}=0$ ו $x+y+z-2\\sqrt{3}=0$.",
           "$\\frac{\\sqrt{3}}{\\sqrt{3}}=1$, שליש מאלכסון הקובייה."
         ],
         "answer": {
@@ -10191,10 +10191,10 @@
         "slot": 0,
         "prompt": "הנקודה $N$ על הקטע $AM$ ומתקיים $AN:NM=3:2$. נתון $\\overrightarrow{MN}=k\\overrightarrow{MA}$. מצאו את $k$.",
         "hints": [
-          "הקטע כולו הוא $5$ חלקים. כמה מהם בין $M$ ל־$N$?"
+          "הקטע כולו הוא $5$ חלקים. כמה מהם בין $M$ ל $N$?"
         ],
         "solution": [
-          "$MN$ הוא $2$ חלקים מתוך $5$, והכיוון זהה: $k=\\dfrac25$. התשובה $\\dfrac35$ מודדת מ־$A$."
+          "$MN$ הוא $2$ חלקים מתוך $5$, והכיוון זהה: $k=\\dfrac25$. התשובה $\\dfrac35$ מודדת מ $A$."
         ],
         "answer": {
           "kind": "number",
@@ -10213,7 +10213,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במנסרה משולשת $ABCA'B'C'$ נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. $K$ היא מפגש האלכסונים של הפאה $BCC'B'$. איזה ביטוי שווה ל־$\\overrightarrow{AK}$?",
+        "prompt": "במנסרה משולשת $ABCA'B'C'$ נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. $K$ היא מפגש האלכסונים של הפאה $BCC'B'$. איזה ביטוי שווה ל $\\overrightarrow{AK}$?",
         "hints": [
           "$K$ היא אמצע $BC'$: $\\overrightarrow{AK}=\\frac12(\\overrightarrow{AB}+\\overrightarrow{AC'})$."
         ],
@@ -10243,7 +10243,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\overrightarrow{AK}=\\frac12(\\underline{u}+\\underline{v}+\\underline{w})$ ו־$\\overrightarrow{AN}=\\frac15(\\underline{u}+\\underline{v}+\\underline{w})$. מצאו את היחס $\\dfrac{AN}{NK}$.",
+        "prompt": "$\\overrightarrow{AK}=\\frac12(\\underline{u}+\\underline{v}+\\underline{w})$ ו $\\overrightarrow{AN}=\\frac15(\\underline{u}+\\underline{v}+\\underline{w})$. מצאו את היחס $\\dfrac{AN}{NK}$.",
         "hints": [
           "מצאו קודם את $\\dfrac{AN}{AK}$."
         ],
@@ -10268,13 +10268,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\overrightarrow{AP}=x\\overrightarrow{AB}+y\\overrightarrow{AC}+z\\overrightarrow{AD}$, ו־$A,B,C,D$ אינן במישור אחד. מתי $P$ במישור $BCD$?",
+        "prompt": "$\\overrightarrow{AP}=x\\overrightarrow{AB}+y\\overrightarrow{AC}+z\\overrightarrow{AD}$, ו $A,B,C,D$ אינן במישור אחד. מתי $P$ במישור $BCD$?",
         "hints": [
           "הציבו $P=B$: מהם $x,y,z$?"
         ],
         "solution": [
           "הנקודות $B,C,D$ מקיימות $x+y+z=1$, וכך כל נקודה במישור שלהן.",
-          "$x+y+z=0$ מתאר כיוון שמקביל למישור, ו־$A$ עצמה מקיימת אותו. $x=y=z$ הוא ישר דרך $A$. סימנים חיוביים לא קובעים מישור."
+          "$x+y+z=0$ מתאר כיוון שמקביל למישור, ו $A$ עצמה מקיימת אותו. $x=y=z$ הוא ישר דרך $A$. סימנים חיוביים לא קובעים מישור."
         ],
         "answer": {
           "kind": "choice",
@@ -10300,7 +10300,7 @@
         "slot": 0,
         "prompt": "בתיבה $ABCDA'B'C'D'$ נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. $M$ אמצע $AB$. האלכסון $AC'$ חותך את המישור $MDA'$ בנקודה $P$. מצאו את $\\dfrac{AP}{AC'}$.",
         "hints": [
-          "$\\overrightarrow{AP}=t(\\underline{u}+\\underline{v}+\\underline{w})$, ו־$\\underline{u}=2\\overrightarrow{AM}$."
+          "$\\overrightarrow{AP}=t(\\underline{u}+\\underline{v}+\\underline{w})$, ו $\\underline{u}=2\\overrightarrow{AM}$."
         ],
         "solution": [
           "$\\overrightarrow{AP}=2t\\overrightarrow{AM}+t\\overrightarrow{AD}+t\\overrightarrow{AA'}$.",
@@ -10323,12 +10323,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הווקטור $s\\underline{u}-\\underline{v}-2\\underline{w}$ מקביל למישור שנפרש על ידי $\\underline{u}-\\underline{v}$ ו־$\\underline{u}-\\underline{w}$. מצאו את $s$.",
+        "prompt": "הווקטור $s\\underline{u}-\\underline{v}-2\\underline{w}$ מקביל למישור שנפרש על ידי $\\underline{u}-\\underline{v}$ ו $\\underline{u}-\\underline{w}$. מצאו את $s$.",
         "hints": [
           "$s\\underline{u}-\\underline{v}-2\\underline{w}=\\alpha(\\underline{u}-\\underline{v})+\\beta(\\underline{u}-\\underline{w})$."
         ],
         "solution": [
-          "מהמקדמים של $\\underline{v}$ ו־$\\underline{w}$: $\\alpha=1$, $\\beta=2$. לכן $s=\\alpha+\\beta=3$."
+          "מהמקדמים של $\\underline{v}$ ו $\\underline{w}$: $\\alpha=1$, $\\beta=2$. לכן $s=\\alpha+\\beta=3$."
         ],
         "answer": {
           "kind": "number",
@@ -10352,7 +10352,7 @@
           "באיזה גובה נמצאת $C'$, ובאיזה $N$?"
         ],
         "solution": [
-          "$N$ בגובה $\\frac14\\underline{w}$ ו־$C'$ בגובה $\\underline{w}$: $z=\\frac14-1=-\\frac34$."
+          "$N$ בגובה $\\frac14\\underline{w}$ ו $C'$ בגובה $\\underline{w}$: $z=\\frac14-1=-\\frac34$."
         ],
         "answer": {
           "kind": "number",
@@ -10371,9 +10371,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במנסרה משולשת $ABCA'B'C'$ נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. $\\overrightarrow{C'N}=\\underline{u}-\\underline{v}-\\frac34\\underline{w}$. הישר $C'N$ חותך את מישור הבסיס $ABC$ בנקודה $F$, ו־$\\overrightarrow{C'F}=s\\overrightarrow{C'N}$. מצאו את $s$.",
+        "prompt": "במנסרה משולשת $ABCA'B'C'$ נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. $\\overrightarrow{C'N}=\\underline{u}-\\underline{v}-\\frac34\\underline{w}$. הישר $C'N$ חותך את מישור הבסיס $ABC$ בנקודה $F$, ו $\\overrightarrow{C'F}=s\\overrightarrow{C'N}$. מצאו את $s$.",
         "hints": [
-          "מ־$C'$ עד לבסיס צריך לרדת בדיוק $\\underline{w}$ אחד."
+          "מ $C'$ עד לבסיס צריך לרדת בדיוק $\\underline{w}$ אחד."
         ],
         "solution": [
           "$\\frac34s=1\\Rightarrow s=\\frac43$. $s>1$, ולכן $F$ על המשך $C'N$."
@@ -10395,13 +10395,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\overrightarrow{AF}=\\frac53\\underline{u}-\\frac23\\underline{v}$, כאשר $\\underline{u}=\\overrightarrow{AB}$ ו־$\\underline{v}=\\overrightarrow{AC}$. מצאו את $\\dfrac{CF}{CB}$.",
+        "prompt": "$\\overrightarrow{AF}=\\frac53\\underline{u}-\\frac23\\underline{v}$, כאשר $\\underline{u}=\\overrightarrow{AB}$ ו $\\underline{v}=\\overrightarrow{AC}$. מצאו את $\\dfrac{CF}{CB}$.",
         "hints": [
-          "$\\overrightarrow{CF}=\\overrightarrow{AF}-\\overrightarrow{AC}$, ו־$\\overrightarrow{CB}=\\underline{u}-\\underline{v}$."
+          "$\\overrightarrow{CF}=\\overrightarrow{AF}-\\overrightarrow{AC}$, ו $\\overrightarrow{CB}=\\underline{u}-\\underline{v}$."
         ],
         "solution": [
           "$\\overrightarrow{CF}=\\frac53\\underline{u}-\\frac53\\underline{v}=\\frac53\\overrightarrow{CB}$.",
-          "סכום המקדמים ב־$\\overrightarrow{AF}$ הוא $1$, ולכן $F$ באמת על הישר $BC$."
+          "סכום המקדמים ב $\\overrightarrow{AF}$ הוא $1$, ולכן $F$ באמת על הישר $BC$."
         ],
         "answer": {
           "kind": "number",
@@ -10420,7 +10420,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\overrightarrow{AF}=\\frac43\\underline{u}-\\frac13\\underline{v}$ ו־$\\overrightarrow{AG}=\\frac43\\underline{u}$, כאשר $\\underline{v}=\\overrightarrow{AC}$. מצאו את $\\dfrac{FG}{AC}$.",
+        "prompt": "$\\overrightarrow{AF}=\\frac43\\underline{u}-\\frac13\\underline{v}$ ו $\\overrightarrow{AG}=\\frac43\\underline{u}$, כאשר $\\underline{v}=\\overrightarrow{AC}$. מצאו את $\\dfrac{FG}{AC}$.",
         "hints": [
           "$\\overrightarrow{FG}=\\overrightarrow{AG}-\\overrightarrow{AF}$."
         ],
@@ -10444,13 +10444,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בסיס הפירמידה $SABCD$ הוא מקבילית. נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$. $K$ על $SB$ ומתקיים $\\overrightarrow{SK}=t\\overrightarrow{SB}$. איזה ביטוי שווה ל־$\\overrightarrow{AK}$?",
+        "prompt": "בסיס הפירמידה $SABCD$ הוא מקבילית. נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$. $K$ על $SB$ ומתקיים $\\overrightarrow{SK}=t\\overrightarrow{SB}$. איזה ביטוי שווה ל $\\overrightarrow{AK}$?",
         "hints": [
-          "$\\overrightarrow{AK}=\\overrightarrow{AS}+t\\overrightarrow{SB}$, ו־$\\overrightarrow{SB}=\\underline{u}-\\underline{w}$."
+          "$\\overrightarrow{AK}=\\overrightarrow{AS}+t\\overrightarrow{SB}$, ו $\\overrightarrow{SB}=\\underline{u}-\\underline{w}$."
         ],
         "solution": [
-          "$\\underline{w}+t(\\underline{u}-\\underline{w})=t\\underline{u}+(1-t)\\underline{w}$. בדיקה: $t=0$ נותן $S$, ו־$t=1$ נותן $B$.",
-          "$t\\underline{u}+\\underline{w}$ שוכח שיורדים מ־$S$. $t\\underline{u}$ נמצא על $AB$. $t\\underline{u}+t\\underline{w}$ נותן $A$ כש־$t=0$, ולא $S$."
+          "$\\underline{w}+t(\\underline{u}-\\underline{w})=t\\underline{u}+(1-t)\\underline{w}$. בדיקה: $t=0$ נותן $S$, ו $t=1$ נותן $B$.",
+          "$t\\underline{u}+\\underline{w}$ שוכח שיורדים מ $S$. $t\\underline{u}$ נמצא על $AB$. $t\\underline{u}+t\\underline{w}$ נותן $A$ כש $t=0$, ולא $S$."
         ],
         "answer": {
           "kind": "choice",
@@ -10474,15 +10474,15 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בסיס הפירמידה $SABCD$ הוא מקבילית. נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$. $M$ על $SC$ ומתקיים $SM:MC=2:1$. מישור דרך $AM$ שמקביל ל־$BD$ חותך את $SB$ ב־$K$. מצאו את $\\dfrac{SK}{SB}$.",
+        "prompt": "בסיס הפירמידה $SABCD$ הוא מקבילית. נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$. $M$ על $SC$ ומתקיים $SM:MC=2:1$. מישור דרך $AM$ שמקביל ל $BD$ חותך את $SB$ ב $K$. מצאו את $\\dfrac{SK}{SB}$.",
         "hints": [
-          "$\\overrightarrow{AM}=\\frac23\\underline{u}+\\frac23\\underline{v}+\\frac13\\underline{w}$, ו־$\\overrightarrow{BD}=\\underline{v}-\\underline{u}$.",
+          "$\\overrightarrow{AM}=\\frac23\\underline{u}+\\frac23\\underline{v}+\\frac13\\underline{w}$, ו $\\overrightarrow{BD}=\\underline{v}-\\underline{u}$.",
           "$t\\underline{u}+(1-t)\\underline{w}=\\alpha\\overrightarrow{AM}+\\beta\\overrightarrow{BD}$."
         ],
         "solution": [
-          "$K$ על $SB$, ולכן $\\overrightarrow{AK}=t\\underline{u}+(1-t)\\underline{w}$ ו־$t=\\frac{SK}{SB}$. $K$ גם במישור, ולכן $\\overrightarrow{AK}=\\alpha\\overrightarrow{AM}+\\beta\\overrightarrow{BD}$. משווים מקדמים.",
+          "$K$ על $SB$, ולכן $\\overrightarrow{AK}=t\\underline{u}+(1-t)\\underline{w}$ ו $t=\\frac{SK}{SB}$. $K$ גם במישור, ולכן $\\overrightarrow{AK}=\\alpha\\overrightarrow{AM}+\\beta\\overrightarrow{BD}$. משווים מקדמים.",
           "מקדמי $\\underline{v}$: $\\frac23\\alpha+\\beta=0$. מקדמי $\\underline{u}$: $\\frac23\\alpha-\\beta=t$, ולכן $t=\\frac43\\alpha$.",
-          "מקדמי $\\underline{w}$: $\\frac13\\alpha=1-t$, ולכן $t=4(1-t)$ ו־$t=\\frac45$."
+          "מקדמי $\\underline{w}$: $\\frac13\\alpha=1-t$, ולכן $t=4(1-t)$ ו $t=\\frac45$."
         ],
         "answer": {
           "kind": "number",
@@ -10501,7 +10501,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בפירמידה $SABCD$ הנקודות $K$ על $SB$ ו־$L$ על $SD$ מקיימות $\\dfrac{SK}{SB}=\\dfrac{SL}{SD}=\\dfrac34$. מצאו את $\\dfrac{KL}{BD}$.",
+        "prompt": "בפירמידה $SABCD$ הנקודות $K$ על $SB$ ו $L$ על $SD$ מקיימות $\\dfrac{SK}{SB}=\\dfrac{SL}{SD}=\\dfrac34$. מצאו את $\\dfrac{KL}{BD}$.",
         "hints": [
           "$\\overrightarrow{KL}=\\overrightarrow{SL}-\\overrightarrow{SK}$."
         ],
@@ -10525,7 +10525,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\overrightarrow{AP}=\\frac25\\underline{u}+\\frac25\\underline{v}+\\frac15\\underline{w}$ ו־$\\overrightarrow{AM}=\\frac23\\underline{u}+\\frac23\\underline{v}+\\frac13\\underline{w}$. מצאו את $\\dfrac{AP}{AM}$.",
+        "prompt": "$\\overrightarrow{AP}=\\frac25\\underline{u}+\\frac25\\underline{v}+\\frac15\\underline{w}$ ו $\\overrightarrow{AM}=\\frac23\\underline{u}+\\frac23\\underline{v}+\\frac13\\underline{w}$. מצאו את $\\dfrac{AP}{AM}$.",
         "hints": [
           "חלקו מקדם במקדם, ובדקו שהמנה זהה בשלושתם."
         ],
@@ -10549,7 +10549,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בפירמידה $SABC$ נסמן $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. $K$ אמצע $SA$, $M$ אמצע $BC$ ו־$T$ אמצע $KM$. נתון $\\overrightarrow{ST}=x\\underline{u}+y\\underline{v}+z\\underline{w}$. מצאו את $y$.",
+        "prompt": "בפירמידה $SABC$ נסמן $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. $K$ אמצע $SA$, $M$ אמצע $BC$ ו $T$ אמצע $KM$. נתון $\\overrightarrow{ST}=x\\underline{u}+y\\underline{v}+z\\underline{w}$. מצאו את $y$.",
         "hints": [
           "$\\overrightarrow{ST}=\\frac12(\\overrightarrow{SK}+\\overrightarrow{SM})$."
         ],
@@ -10573,7 +10573,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בפירמידה $SABC$ נסמן $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. $\\overrightarrow{ST}=\\frac14\\underline{u}+\\frac14\\underline{v}+\\frac14\\underline{w}$. הישר $ST$ חותך את המישור $ABC$ ב־$Q$. מצאו את $\\dfrac{SQ}{ST}$.",
+        "prompt": "בפירמידה $SABC$ נסמן $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. $\\overrightarrow{ST}=\\frac14\\underline{u}+\\frac14\\underline{v}+\\frac14\\underline{w}$. הישר $ST$ חותך את המישור $ABC$ ב $Q$. מצאו את $\\dfrac{SQ}{ST}$.",
         "hints": [
           "$\\overrightarrow{SQ}=s\\overrightarrow{ST}$, וסכום המקדמים של $\\overrightarrow{SQ}$ הוא $1$."
         ],
@@ -10597,9 +10597,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בפירמידה $SABC$ נסמן $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. $M$ אמצע $BC$, ו־$\\overrightarrow{SQ}=\\frac14\\underline{u}+\\frac38\\underline{v}+\\frac38\\underline{w}$. $Q$ על $AM$. מצאו את $\\dfrac{AQ}{QM}$.",
+        "prompt": "בפירמידה $SABC$ נסמן $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. $M$ אמצע $BC$, ו $\\overrightarrow{SQ}=\\frac14\\underline{u}+\\frac38\\underline{v}+\\frac38\\underline{w}$. $Q$ על $AM$. מצאו את $\\dfrac{AQ}{QM}$.",
         "hints": [
-          "כתבו $\\overrightarrow{SQ}$ בעזרת $\\overrightarrow{SA}$ ו־$\\overrightarrow{SM}$ בלבד."
+          "כתבו $\\overrightarrow{SQ}$ בעזרת $\\overrightarrow{SA}$ ו $\\overrightarrow{SM}$ בלבד."
         ],
         "solution": [
           "$\\frac38(\\underline{v}+\\underline{w})=\\frac34\\overrightarrow{SM}$, ולכן $\\overrightarrow{SQ}=\\frac14\\overrightarrow{SA}+\\frac34\\overrightarrow{SM}$.",
@@ -10648,7 +10648,7 @@
         "slot": 0,
         "prompt": "$|\\underline{u}|=4$, $|\\underline{v}|=6$, והזווית ביניהם $120^\\circ$. חשבו את $\\left|\\frac12(\\underline{u}+\\underline{v})\\right|$.",
         "hints": [
-          "חשבו את $|\\underline{u}+\\underline{v}|^2$, ורק בסוף חלקו ב־$2$."
+          "חשבו את $|\\underline{u}+\\underline{v}|^2$, ורק בסוף חלקו ב $2$."
         ],
         "solution": [
           "$16+36+2\\cdot4\\cdot6\\cdot\\left(-\\frac12\\right)=28$.",
@@ -10671,7 +10671,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בפירמידה $SABC$ כל המקצועות באורך $2$, ו־$M$ אמצע $AB$. חשבו את $\\overrightarrow{SM}\\cdot\\overrightarrow{SC}$.",
+        "prompt": "בפירמידה $SABC$ כל המקצועות באורך $2$, ו $M$ אמצע $AB$. חשבו את $\\overrightarrow{SM}\\cdot\\overrightarrow{SC}$.",
         "hints": [
           "$\\overrightarrow{SM}=\\frac12(\\overrightarrow{SA}+\\overrightarrow{SB})$."
         ],
@@ -10719,13 +10719,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\underline{u}=\\overrightarrow{AB}$, $\\underline{w}=\\overrightarrow{AS}$. $E$ על $SB$ ומתקיים $\\overrightarrow{SE}=\\frac14\\overrightarrow{SB}$. איזה ביטוי שווה ל־$\\overrightarrow{AE}$?",
+        "prompt": "$\\underline{u}=\\overrightarrow{AB}$, $\\underline{w}=\\overrightarrow{AS}$. $E$ על $SB$ ומתקיים $\\overrightarrow{SE}=\\frac14\\overrightarrow{SB}$. איזה ביטוי שווה ל $\\overrightarrow{AE}$?",
         "hints": [
-          "$E$ קרובה ל־$S$, ולכן המקדם של $\\underline{w}$ גדול יותר."
+          "$E$ קרובה ל $S$, ולכן המקדם של $\\underline{w}$ גדול יותר."
         ],
         "solution": [
           "$\\underline{w}+\\frac14(\\underline{u}-\\underline{w})=\\frac14\\underline{u}+\\frac34\\underline{w}$.",
-          "האפשרות השנייה קרובה ל־$B$. בשלישית הוסיפו רק את $\\frac14\\underline{u}$ ושכחו את $-\\frac14\\underline{w}$. הרביעית היא $\\overrightarrow{SE}$, לא $\\overrightarrow{AE}$."
+          "האפשרות השנייה קרובה ל $B$. בשלישית הוסיפו רק את $\\frac14\\underline{u}$ ושכחו את $-\\frac14\\underline{w}$. הרביעית היא $\\overrightarrow{SE}$, לא $\\overrightarrow{AE}$."
         ],
         "answer": {
           "kind": "choice",
@@ -10749,12 +10749,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $SAB$ הזווית ב־$A$ ישרה, $SA=3$ ו־$AB=6$. $E$ על $SB$ ומתקיים $AE\\perp SB$. מצאו את $\\dfrac{SE}{SB}$.",
+        "prompt": "במשולש $SAB$ הזווית ב $A$ ישרה, $SA=3$ ו $AB=6$. $E$ על $SB$ ומתקיים $AE\\perp SB$. מצאו את $\\dfrac{SE}{SB}$.",
         "hints": [
-          "סמנו $\\underline{u}=\\overrightarrow{AB}$, $\\underline{w}=\\overrightarrow{AS}$, $\\overrightarrow{SE}=t\\overrightarrow{SB}$. אז $\\overrightarrow{AE}=t\\underline{u}+(1-t)\\underline{w}$ ו־$\\overrightarrow{SB}=\\underline{u}-\\underline{w}$."
+          "סמנו $\\underline{u}=\\overrightarrow{AB}$, $\\underline{w}=\\overrightarrow{AS}$, $\\overrightarrow{SE}=t\\overrightarrow{SB}$. אז $\\overrightarrow{AE}=t\\underline{u}+(1-t)\\underline{w}$ ו $\\overrightarrow{SB}=\\underline{u}-\\underline{w}$."
         ],
         "solution": [
-          "נסמן $\\underline{u}=\\overrightarrow{AB}$, $\\underline{w}=\\overrightarrow{AS}$ ו־$t=\\frac{SE}{SB}$. הזווית ב־$A$ ישרה, ולכן $\\underline{u}\\cdot\\underline{w}=0$. לכן $\\overrightarrow{AE}\\cdot\\overrightarrow{SB}=t|\\underline{u}|^2-(1-t)|\\underline{w}|^2=36t-9(1-t)$, והמכפלה צריכה להיות $0$.",
+          "נסמן $\\underline{u}=\\overrightarrow{AB}$, $\\underline{w}=\\overrightarrow{AS}$ ו $t=\\frac{SE}{SB}$. הזווית ב $A$ ישרה, ולכן $\\underline{u}\\cdot\\underline{w}=0$. לכן $\\overrightarrow{AE}\\cdot\\overrightarrow{SB}=t|\\underline{u}|^2-(1-t)|\\underline{w}|^2=36t-9(1-t)$, והמכפלה צריכה להיות $0$.",
           "$45t=9\\Rightarrow t=\\frac15$."
         ],
         "answer": {
@@ -10774,13 +10774,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$E$ ו־$F$ נקודות שאינן על ישר אחד עם $A$. מה מספיק להראות כדי להוכיח ש־$SC$ מאונך למישור $AEF$?",
+        "prompt": "$E$ ו $F$ נקודות שאינן על ישר אחד עם $A$. מה מספיק להראות כדי להוכיח ש $SC$ מאונך למישור $AEF$?",
         "hints": [
           "כמה כיוונים שונים במישור צריך לבדוק?"
         ],
         "solution": [
           "צריך ניצבות לשני ישרים **לא מקבילים** במישור.",
-          "ניצבות ל־$AE$ לבדו או ל־$EF$ לבדו מתקיימת גם לישרים שאינם מאונכים למישור. $AE\\perp AF$ לא אומר דבר על $SC$."
+          "ניצבות ל $AE$ לבדו או ל $EF$ לבדו מתקיימת גם לישרים שאינם מאונכים למישור. $AE\\perp AF$ לא אומר דבר על $SC$."
         ],
         "answer": {
           "kind": "choice",
@@ -10804,7 +10804,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\underline{u},\\underline{v},\\underline{w}$ מאונכים זה לזה ושווי אורך. מהי הזווית בין $\\underline{u}+\\underline{w}$ ל־$\\underline{v}+\\underline{w}$, במעלות?",
+        "prompt": "$\\underline{u},\\underline{v},\\underline{w}$ מאונכים זה לזה ושווי אורך. מהי הזווית בין $\\underline{u}+\\underline{w}$ ל $\\underline{v}+\\underline{w}$, במעלות?",
         "hints": [
           "סמנו את האורך $1$ וחשבו מכפלה סקלרית."
         ],
@@ -10831,11 +10831,11 @@
         "slot": 0,
         "prompt": "$ABC$ משולש שווה צלעות שצלעו $4$. חשבו את $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}$.",
         "hints": [
-          "הזיזו את $\\overrightarrow{BC}$ כך שיתחיל ב־$A$. מה הזווית בין שני החצים?"
+          "הזיזו את $\\overrightarrow{BC}$ כך שיתחיל ב $A$. מה הזווית בין שני החצים?"
         ],
         "solution": [
           "הזווית בין החצים היא $120^\\circ$: $4\\cdot4\\cdot\\left(-\\frac12\\right)=-8$.",
-          "$60^\\circ$ היא הזווית בין $\\overrightarrow{BA}$ ל־$\\overrightarrow{BC}$."
+          "$60^\\circ$ היא הזווית בין $\\overrightarrow{BA}$ ל $\\overrightarrow{BC}$."
         ],
         "answer": {
           "kind": "number",
@@ -10856,10 +10856,10 @@
         "slot": 0,
         "prompt": "$ABCA'B'C'$ מנסרה ישרה שבסיסה משולש שווה צלעות שצלעו $4$. נתון $AB'\\perp BC'$. מצאו את גובה המנסרה.",
         "hints": [
-          "סמנו $\\underline{u}=\\overrightarrow{AB}$, $\\underline{v}=\\overrightarrow{AC}$, $\\underline{w}=\\overrightarrow{AA'}$. אז $\\overrightarrow{AB'}=\\underline{u}+\\underline{w}$, $\\overrightarrow{BC'}=\\underline{v}-\\underline{u}+\\underline{w}$, ו־$\\underline{u}\\cdot\\underline{v}=8$."
+          "סמנו $\\underline{u}=\\overrightarrow{AB}$, $\\underline{v}=\\overrightarrow{AC}$, $\\underline{w}=\\overrightarrow{AA'}$. אז $\\overrightarrow{AB'}=\\underline{u}+\\underline{w}$, $\\overrightarrow{BC'}=\\underline{v}-\\underline{u}+\\underline{w}$, ו $\\underline{u}\\cdot\\underline{v}=8$."
         ],
         "solution": [
-          "נסמן $\\underline{u}=\\overrightarrow{AB}$, $\\underline{v}=\\overrightarrow{AC}$, $\\underline{w}=\\overrightarrow{AA'}$. המנסרה ישרה, ולכן $\\underline{w}$ מאונך ל־$\\underline{u}$ ול־$\\underline{v}$ והמכפלות איתו $0$.",
+          "נסמן $\\underline{u}=\\overrightarrow{AB}$, $\\underline{v}=\\overrightarrow{AC}$, $\\underline{w}=\\overrightarrow{AA'}$. המנסרה ישרה, ולכן $\\underline{w}$ מאונך ל $\\underline{u}$ ול $\\underline{v}$ והמכפלות איתו $0$.",
           "$(\\underline{u}+\\underline{w})\\cdot(\\underline{v}-\\underline{u}+\\underline{w})=\\underline{u}\\cdot\\underline{v}-|\\underline{u}|^2+|\\underline{w}|^2=8-16+|\\underline{w}|^2=0$.",
           "$|\\underline{w}|^2=8\\Rightarrow|\\underline{w}|=2\\sqrt2$."
         ],
@@ -10882,10 +10882,10 @@
         "slot": 0,
         "prompt": "בסיס מנסרה ישרה $ABCA'B'C'$ הוא משולש שווה צלעות שצלעו $4$, והגובה $3$. $M$ אמצע $AC$. חשבו את $B'M$.",
         "hints": [
-          "$\\overrightarrow{B'M}=\\overrightarrow{B'B}+\\overrightarrow{BM}$, ו־$BM$ הוא גובה במשולש הבסיס."
+          "$\\overrightarrow{B'M}=\\overrightarrow{B'B}+\\overrightarrow{BM}$, ו $BM$ הוא גובה במשולש הבסיס."
         ],
         "solution": [
-          "$|BM|^2=16-4=12$, ו־$BM$ נמצא בבסיס, ולכן הוא מאונך ל־$B'B$, שאורכו $3$.",
+          "$|BM|^2=16-4=12$, ו $BM$ נמצא בבסיס, ולכן הוא מאונך ל $B'B$, שאורכו $3$.",
           "$B'M=\\sqrt{12+9}=\\sqrt{21}$."
         ],
         "answer": {
@@ -10929,13 +10929,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בפירמידה $SABC$ נסמן $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. $H$ היא עקב הגובה מ־$C$ לפאה $SAB$. אילו שתי משוואות מתארות זאת?",
+        "prompt": "בפירמידה $SABC$ נסמן $\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. $H$ היא עקב הגובה מ $C$ לפאה $SAB$. אילו שתי משוואות מתארות זאת?",
         "hints": [
           "איזה קטע מאונך לפאה, ואילו שני כיוונים פורשים אותה?"
         ],
         "solution": [
-          "הגובה הוא $CH$, והפאה נפרשת על ידי $\\underline{u}$ ו־$\\underline{v}$.",
-          "$SH$ נמצא בתוך הפאה ואינו מאונך לה. $\\underline{w}$ אינו בפאה $SAB$. $\\overrightarrow{CH}\\perp\\overrightarrow{SH}$ נכון, אבל זה כיוון אחד בלבד, ו־$\\underline{u}\\perp\\underline{v}$ לא חייב להתקיים."
+          "הגובה הוא $CH$, והפאה נפרשת על ידי $\\underline{u}$ ו $\\underline{v}$.",
+          "$SH$ נמצא בתוך הפאה ואינו מאונך לה. $\\underline{w}$ אינו בפאה $SAB$. $\\overrightarrow{CH}\\perp\\overrightarrow{SH}$ נכון, אבל זה כיוון אחד בלבד, ו $\\underline{u}\\perp\\underline{v}$ לא חייב להתקיים."
         ],
         "answer": {
           "kind": "choice",
@@ -10959,9 +10959,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\underline{u}\\perp\\underline{v}$, $|\\underline{u}|=3$ ו־$\\underline{w}\\cdot\\underline{u}=6$. $\\overrightarrow{SH}=x\\underline{u}+y\\underline{v}$, והווקטור $\\overrightarrow{SH}-\\underline{w}$ מאונך ל־$\\underline{u}$. מצאו את $x$.",
+        "prompt": "$\\underline{u}\\perp\\underline{v}$, $|\\underline{u}|=3$ ו $\\underline{w}\\cdot\\underline{u}=6$. $\\overrightarrow{SH}=x\\underline{u}+y\\underline{v}$, והווקטור $\\overrightarrow{SH}-\\underline{w}$ מאונך ל $\\underline{u}$. מצאו את $x$.",
         "hints": [
-          "כפלו סקלרית ב־$\\underline{u}$."
+          "כפלו סקלרית ב $\\underline{u}$."
         ],
         "solution": [
           "$(x\\underline{u}+y\\underline{v}-\\underline{w})\\cdot\\underline{u}=9x+0-6=0\\Rightarrow x=\\frac23$."
@@ -10983,9 +10983,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בפירמידה $SABC$ שטח הפאה $SAB$ הוא $6$. $H$ עקב הגובה מ־$C$ לפאה, $SC=5$ ו־$SH=3$. חשבו את נפח הפירמידה.",
+        "prompt": "בפירמידה $SABC$ שטח הפאה $SAB$ הוא $6$. $H$ עקב הגובה מ $C$ לפאה, $SC=5$ ו $SH=3$. חשבו את נפח הפירמידה.",
         "hints": [
-          "במשולש $CHS$ הזווית ב־$H$ ישרה."
+          "במשולש $CHS$ הזווית ב $H$ ישרה."
         ],
         "solution": [
           "$CH=\\sqrt{25-9}=4$, ולכן $V=\\frac{6\\cdot4}3=8$."
@@ -11007,9 +11007,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$ABCD$ מעוין שצלעו $6$ ו־$\\angle BAD=120^\\circ$. חשבו את $AC$.",
+        "prompt": "$ABCD$ מעוין שצלעו $6$ ו $\\angle BAD=120^\\circ$. חשבו את $AC$.",
         "hints": [
-          "סמנו $\\underline{u}=\\overrightarrow{AB}$, $\\underline{v}=\\overrightarrow{AD}$. אז $\\overrightarrow{AC}=\\underline{u}+\\underline{v}$, ו־$|\\underline{u}+\\underline{v}|^2=|\\underline{u}|^2+|\\underline{v}|^2+2\\,\\underline{u}\\cdot\\underline{v}$."
+          "סמנו $\\underline{u}=\\overrightarrow{AB}$, $\\underline{v}=\\overrightarrow{AD}$. אז $\\overrightarrow{AC}=\\underline{u}+\\underline{v}$, ו $|\\underline{u}+\\underline{v}|^2=|\\underline{u}|^2+|\\underline{v}|^2+2\\,\\underline{u}\\cdot\\underline{v}$."
         ],
         "solution": [
           "$36+36+2\\cdot36\\cdot\\left(-\\frac12\\right)=36$, ולכן $AC=6$."
@@ -11056,7 +11056,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$SA$ מאונך לבסיס, $AB=AD=BD=2$, ו־$\\cos\\angle BSD=\\frac23$. מצאו את $SA$.",
+        "prompt": "$SA$ מאונך לבסיס, $AB=AD=BD=2$, ו $\\cos\\angle BSD=\\frac23$. מצאו את $SA$.",
         "hints": [
           "סמנו $SA=h$. $\\overrightarrow{SB}\\cdot\\overrightarrow{SD}=h^2+\\overrightarrow{AB}\\cdot\\overrightarrow{AD}$."
         ],
@@ -11081,7 +11081,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישור $3x+4y+2z-12=0$ חותך את ציר $z$ בנקודה $C$. מהו שיעור ה־$z$ שלה?",
+        "prompt": "המישור $3x+4y+2z-12=0$ חותך את ציר $z$ בנקודה $C$. מהו שיעור ה $z$ שלה?",
         "hints": [
           "על ציר $z$: $x=y=0$."
         ],
@@ -11105,7 +11105,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$H$ היא עקב האנך מהראשית למישור $2x-y+2z-18=0$. מצאו את שיעור ה־$x$ של $H$.",
+        "prompt": "$H$ היא עקב האנך מהראשית למישור $2x-y+2z-18=0$. מצאו את שיעור ה $x$ של $H$.",
         "hints": [
           "$H$ על הישר $t(2,-1,2)$."
         ],
@@ -11153,12 +11153,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נפח הפירמידה $OABC$ הוא $30$, ו־$C(0,0,10)$. $E(0,0,k)$ על הקטע $OC$, ונפח $EABC$ הוא $12$. מצאו את $k$.",
+        "prompt": "נפח הפירמידה $OABC$ הוא $30$, ו $C(0,0,10)$. $E(0,0,k)$ על הקטע $OC$, ונפח $EABC$ הוא $12$. מצאו את $k$.",
         "hints": [
-          "לשתי הפירמידות קודקוד משותף $A$, והבסיסים שלהן, $OBC$ ו־$EBC$, הם משולשים עם אותו גובה מ־$B$. לכן $\\dfrac{V_{EABC}}{V_{OABC}}=\\dfrac{EC}{OC}$."
+          "לשתי הפירמידות קודקוד משותף $A$, והבסיסים שלהן, $OBC$ ו $EBC$, הם משולשים עם אותו גובה מ $B$. לכן $\\dfrac{V_{EABC}}{V_{OABC}}=\\dfrac{EC}{OC}$."
         ],
         "solution": [
-          "$\\frac{EC}{10}=\\frac{12}{30}\\Rightarrow EC=4$, ולכן $k=10-4=6$. $4$ הוא המרחק מ־$C$, לא מ־$O$."
+          "$\\frac{EC}{10}=\\frac{12}{30}\\Rightarrow EC=4$, ולכן $k=10-4=6$. $4$ הוא המרחק מ $C$, לא מ $O$."
         ],
         "answer": {
           "kind": "number",
@@ -11182,8 +11182,8 @@
           "כתבו קודם את $B'$ ואת $C'$."
         ],
         "solution": [
-          "$B'(3,0,4)$ ו־$C'(0,5,4)$, והאמצע $(1.5,2.5,4)$.",
-          "גובה $2$ מתאים לאמצע הפאה $BCC'B'$. $(3,5,\\cdot)$ מתקבל מחיבור בלי לחלק ב־$2$."
+          "$B'(3,0,4)$ ו $C'(0,5,4)$, והאמצע $(1.5,2.5,4)$.",
+          "גובה $2$ מתאים לאמצע הפאה $BCC'B'$. $(3,5,\\cdot)$ מתקבל מחיבור בלי לחלק ב $2$."
         ],
         "answer": {
           "kind": "choice",
@@ -11237,7 +11237,7 @@
           "$T=(3-3t,\\,5t,\\,0)$."
         ],
         "solution": [
-          "$3(3-3t)+5t=0\\Rightarrow4t=9\\Rightarrow t=\\frac94$. $t>1$, ולכן $T$ מעבר ל־$C$."
+          "$3(3-3t)+5t=0\\Rightarrow4t=9\\Rightarrow t=\\frac94$. $t>1$, ולכן $T$ מעבר ל $C$."
         ],
         "answer": {
           "kind": "number",
@@ -11256,7 +11256,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\overrightarrow{AM}=(2,0,1)$ ו־$\\overrightarrow{AN}=(0,2,2)$. חשבו את שטח המשולש $AMN$.",
+        "prompt": "$\\overrightarrow{AM}=(2,0,1)$ ו $\\overrightarrow{AN}=(0,2,2)$. חשבו את שטח המשולש $AMN$.",
         "hints": [
           "$S=\\frac12\\sqrt{|\\underline{a}|^2|\\underline{b}|^2-(\\underline{a}\\cdot\\underline{b})^2}$."
         ],
@@ -11281,7 +11281,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "מישור עובר ב־$(1,2,-1)$ ומקביל ל־$3x-y+2z-7=0$. משוואתו $3x-y+2z+d=0$. מצאו את $d$.",
+        "prompt": "מישור עובר ב $(1,2,-1)$ ומקביל ל $3x-y+2z-7=0$. משוואתו $3x-y+2z+d=0$. מצאו את $d$.",
         "hints": [
           "אותו נורמל. הציבו את הנקודה."
         ],
@@ -11305,7 +11305,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$S(0,0,8)$, $D(0,-4,0)$. המישור $x+y+z-5=0$ חותך את $SD$ ב־$K$. מצאו את $\\dfrac{SK}{SD}$.",
+        "prompt": "$S(0,0,8)$, $D(0,-4,0)$. המישור $x+y+z-5=0$ חותך את $SD$ ב $K$. מצאו את $\\dfrac{SK}{SD}$.",
         "hints": [
           "$K=S+t\\overrightarrow{SD}=(0,-4t,8-8t)$."
         ],
@@ -11335,15 +11335,15 @@
         ],
         "solution": [
           "$MK$ בפאה $SCD$ ומקביל למישור $SAB$. הכיוון היחיד בפאה שמקביל למישור $SAB$ הוא הכיוון של $CD$.",
-          "$SD$ בפאה, אבל הוא חותך את המישור $SAB$ ב־$S$. $BC$ ו־$AC$ חותכים את המישור $SAB$ בנקודות הבסיס, ואינם בפאה $SCD$."
+          "$SD$ בפאה, אבל הוא חותך את המישור $SAB$ ב $S$. $BC$ ו $AC$ חותכים את המישור $SAB$ בנקודות הבסיס, ואינם בפאה $SCD$."
         ],
         "answer": {
           "kind": "choice",
           "options": [
-            "ל־$SD$",
-            "ל־$BC$",
-            "ל־$CD$",
-            "ל־$AC$"
+            "ל $SD$",
+            "ל $BC$",
+            "ל $CD$",
+            "ל $AC$"
           ],
           "correct": 2
         }
@@ -11359,7 +11359,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$ABDC$ מקבילית: $A(1,2,0)$, $B(3,1,4)$, $C(0,5,1)$. מצאו את שיעור ה־$z$ של $D$.",
+        "prompt": "$ABDC$ מקבילית: $A(1,2,0)$, $B(3,1,4)$, $C(0,5,1)$. מצאו את שיעור ה $z$ של $D$.",
         "hints": [
           "לפי סדר האותיות, $D$ מול $A$: $\\overrightarrow{AD}=\\overrightarrow{AB}+\\overrightarrow{AC}$."
         ],
@@ -11385,7 +11385,7 @@
         "slot": 0,
         "prompt": "$A(1,0,0)$, $B(0,1,0)$, $C(0,0,k)$, $k>0$. שטח המשולש $ABC$ הוא $\\frac32$. מצאו את $k$.",
         "hints": [
-          "$\\overrightarrow{AB}=(-1,1,0)$, $\\overrightarrow{AC}=(-1,0,k)$, ו־$4S^2=|\\overrightarrow{AB}|^2|\\overrightarrow{AC}|^2-(\\overrightarrow{AB}\\cdot\\overrightarrow{AC})^2$."
+          "$\\overrightarrow{AB}=(-1,1,0)$, $\\overrightarrow{AC}=(-1,0,k)$, ו $4S^2=|\\overrightarrow{AB}|^2|\\overrightarrow{AC}|^2-(\\overrightarrow{AB}\\cdot\\overrightarrow{AC})^2$."
         ],
         "solution": [
           "$9=2(1+k^2)-1\\Rightarrow k^2=4\\Rightarrow k=2$."
@@ -11407,7 +11407,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "ישר עובר ב־$D(4,1,2)$ ומאונך למישור $3x-2y+z-5=0$. הוא חותך את מישור $xy$ ב־$E$. מצאו את שיעור ה־$x$ של $E$.",
+        "prompt": "ישר עובר ב $D(4,1,2)$ ומאונך למישור $3x-2y+z-5=0$. הוא חותך את מישור $xy$ ב $E$. מצאו את שיעור ה $x$ של $E$.",
         "hints": [
           "כיוון הישר הוא הנורמל $(3,-2,1)$."
         ],
@@ -11431,7 +11431,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נורמלים של שני מישורים הם $(1,0,1)$ ו־$(0,1,1)$. מהו כיוון ישר החיתוך שלהם?",
+        "prompt": "נורמלים של שני מישורים הם $(1,0,1)$ ו $(0,1,1)$. מהו כיוון ישר החיתוך שלהם?",
         "hints": [
           "הכיוון מאונך לשני הנורמלים."
         ],
@@ -11461,12 +11461,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "על ישר החיתוך של $2x+y+z-7=0$ ו־$x-y+2z+1=0$ יש נקודה עם $z=0$. מצאו את שיעור ה־$y$ שלה.",
+        "prompt": "על ישר החיתוך של $2x+y+z-7=0$ ו $x-y+2z+1=0$ יש נקודה עם $z=0$. מצאו את שיעור ה $y$ שלה.",
         "hints": [
-          "$2x+y=7$ ו־$x-y=-1$."
+          "$2x+y=7$ ו $x-y=-1$."
         ],
         "solution": [
-          "חיבור: $3x=6\\Rightarrow x=2$ ו־$y=3$."
+          "חיבור: $3x=6\\Rightarrow x=2$ ו $y=3$."
         ],
         "answer": {
           "kind": "number",
@@ -11485,7 +11485,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הישר $\\underline{x}=(2,3,0)+t(1,-1,-1)$ חותך את המישור $y=0$ ב־$T$. מצאו את שיעור ה־$z$ של $T$.",
+        "prompt": "הישר $\\underline{x}=(2,3,0)+t(1,-1,-1)$ חותך את המישור $y=0$ ב $T$. מצאו את שיעור ה $z$ של $T$.",
         "hints": [
           "$3-t=0$."
         ],
@@ -11563,13 +11563,13 @@
         ],
         "solution": [
           "אין $t$ מתאים, ולכן אין נקודה משותפת: הישר מקביל למישור.",
-          "הישר מוכל במישור כשמתקבל $0\\cdot t=0$. $t=5$ היה מתקבל מ־$1\\cdot t=5$. ישר מאונך למישור חותך אותו, ואז $t$ לא מצטמצם."
+          "הישר מוכל במישור כשמתקבל $0\\cdot t=0$. $t=5$ היה מתקבל מ $1\\cdot t=5$. ישר מאונך למישור חותך אותו, ואז $t$ לא מצטמצם."
         ],
         "answer": {
           "kind": "choice",
           "options": [
             "הישר מוכל במישור",
-            "הישר חותך את המישור ב־$t=5$",
+            "הישר חותך את המישור ב $t=5$",
             "הישר מאונך למישור",
             "הישר מקביל למישור ואינו מוכל בו"
           ],
@@ -11611,7 +11611,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\overrightarrow{A'B}=(2,0,-2)$ ו־$\\overrightarrow{AC'}=(0,2,2)$. מהי הזווית בין הישרים $A'B$ ו־$AC'$, במעלות?",
+        "prompt": "$\\overrightarrow{A'B}=(2,0,-2)$ ו $\\overrightarrow{AC'}=(0,2,2)$. מהי הזווית בין הישרים $A'B$ ו $AC'$, במעלות?",
         "hints": [
           "קחו ערך מוחלט של המכפלה הסקלרית."
         ],
@@ -11635,7 +11635,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "נורמלים של שני מישורים הם $(1,1,0)$ ו־$(-1,-2,2)$. מהי הזווית בין המישורים, במעלות?",
+        "prompt": "נורמלים של שני מישורים הם $(1,1,0)$ ו $(-1,-2,2)$. מהי הזווית בין המישורים, במעלות?",
         "hints": [
           "$\\cos\\theta=\\dfrac{|\\underline{n}_1\\cdot\\underline{n}_2|}{|\\underline{n}_1||\\underline{n}_2|}$."
         ],
@@ -11659,7 +11659,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$SA$ מאונך לבסיס, $SA=3$ ו־$AC=3\\sqrt3$. מהי הזווית בין $SC$ לבסיס, במעלות?",
+        "prompt": "$SA$ מאונך לבסיס, $SA=3$ ו $AC=3\\sqrt3$. מהי הזווית בין $SC$ לבסיס, במעלות?",
         "hints": [
           "ההיטל של $SC$ על הבסיס הוא $AC$."
         ],
@@ -11683,12 +11683,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$SA$ מאונך לבסיס $ABD$. $K$ על $BD$, $AK\\perp BD$, ו־$SA=AK$. מהי הזווית בין המישור $SBD$ לבסיס, במעלות?",
+        "prompt": "$SA$ מאונך לבסיס $ABD$. $K$ על $BD$, $AK\\perp BD$, ו $SA=AK$. מהי הזווית בין המישור $SBD$ לבסיס, במעלות?",
         "hints": [
           "גם $SK\\perp BD$. איזו זווית במשולש $SAK$ היא הזווית המבוקשת?"
         ],
         "solution": [
-          "הזווית היא $\\angle SKA$, ו־$\\tan\\angle SKA=\\dfrac{SA}{AK}=1$. לכן $45^\\circ$."
+          "הזווית היא $\\angle SKA$, ו $\\tan\\angle SKA=\\dfrac{SA}{AK}=1$. לכן $45^\\circ$."
         ],
         "answer": {
           "kind": "number",
@@ -11707,7 +11707,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "לשני ישרים במרחב הכיוונים $(1,0,1)$ ו־$(2,1,-2)$. מה אפשר להסיק?",
+        "prompt": "לשני ישרים במרחב הכיוונים $(1,0,1)$ ו $(2,1,-2)$. מה אפשר להסיק?",
         "hints": [
           "המכפלה הסקלרית היא $0$. האם זה אומר שיש נקודה משותפת?"
         ],
@@ -11737,13 +11737,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "הישרים $\\underline{x}=(0,1,k)+t(1,1,0)$ ו־$\\underline{x}=(3,0,5)+s(1,-1,1)$ נחתכים. מצאו את $k$.",
+        "prompt": "הישרים $\\underline{x}=(0,1,k)+t(1,1,0)$ ו $\\underline{x}=(3,0,5)+s(1,-1,1)$ נחתכים. מצאו את $k$.",
         "hints": [
           "מצאו את $t$ ואת $s$ משני השיעורים הראשונים."
         ],
         "solution": [
-          "$t=3+s$ ו־$1+t=-s$. לכן $s=-2$, $t=1$.",
-          "משיעור ה־$z$: $k=5-2=3$."
+          "$t=3+s$ ו $1+t=-s$. לכן $s=-2$, $t=1$.",
+          "משיעור ה $z$: $k=5-2=3$."
         ],
         "answer": {
           "kind": "number",
@@ -11762,7 +11762,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "מישור מכיל שני ישרים שכיווניהם $(1,1,0)$ ו־$(1,-1,1)$. הנורמל שלו הוא $(1,b,c)$. מצאו את $c$.",
+        "prompt": "מישור מכיל שני ישרים שכיווניהם $(1,1,0)$ ו $(1,-1,1)$. הנורמל שלו הוא $(1,b,c)$. מצאו את $c$.",
         "hints": [
           "הנורמל מאונך לשני הכיוונים."
         ],
@@ -11789,7 +11789,7 @@
         "slot": 0,
         "prompt": "כיוון הישר $(2,1,1)$ והנורמל למישור $(1,2,-1)$. מהי הזווית בין הישר למישור, במעלות?",
         "hints": [
-          "הזווית עם הנורמל משלימה את הזווית עם המישור ל־$90^\\circ$."
+          "הזווית עם הנורמל משלימה את הזווית עם המישור ל $90^\\circ$."
         ],
         "solution": [
           "$\\sin\\alpha=\\dfrac{2+2-1}{\\sqrt6\\sqrt6}=\\frac12\\Rightarrow\\alpha=30^\\circ$. $60^\\circ$ היא הזווית עם הנורמל."
@@ -11811,13 +11811,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$ABCA'B'C'$ מנסרה ישרה שבסיסה משולש שווה צלעות, ו־$M$ אמצע $BC$. מהי הזווית בין המישור $A'BC$ לבסיס?",
+        "prompt": "$ABCA'B'C'$ מנסרה ישרה שבסיסה משולש שווה צלעות, ו $M$ אמצע $BC$. מהי הזווית בין המישור $A'BC$ לבסיס?",
         "hints": [
           "חפשו שני אנכים לישר $BC$, אחד בכל מישור, מאותה נקודה."
         ],
         "solution": [
           "$AM\\perp BC$ וגם $A'M\\perp BC$, ולכן הזווית היא $\\angle A'MA$.",
-          "$\\angle A'BA$ ו־$\\angle A'CA$ הן זוויות בין **ישרים** לבסיס. $\\angle BA'C$ כולה בתוך המישור $A'BC$."
+          "$\\angle A'BA$ ו $\\angle A'CA$ הן זוויות בין **ישרים** לבסיס. $\\angle BA'C$ כולה בתוך המישור $A'BC$."
         ],
         "answer": {
           "kind": "choice",
@@ -11846,7 +11846,7 @@
           "חשבו את הגובה $AM$ במשולש הבסיס."
         ],
         "solution": [
-          "$AM=2\\sqrt3$, ו־$\\tan45^\\circ=\\dfrac{AA'}{AM}=1$. לכן $AA'=2\\sqrt3$."
+          "$AM=2\\sqrt3$, ו $\\tan45^\\circ=\\dfrac{AA'}{AM}=1$. לכן $AA'=2\\sqrt3$."
         ],
         "answer": {
           "kind": "number",
@@ -11895,7 +11895,7 @@
         ],
         "solution": [
           "$(2,2,-1)\\cdot(1,-1,0)=0$ וגם $(2,2,-1)\\cdot(0,1,2)=0$.",
-          "$(1,0,2)$ הוא סכום הכיוונים, והוא במישור עצמו. ל־$(2,2,1)$ המכפלה השנייה היא $4$. ל־$(1,-1,2)$ המכפלה הראשונה היא $2$."
+          "$(1,0,2)$ הוא סכום הכיוונים, והוא במישור עצמו. ל $(2,2,1)$ המכפלה השנייה היא $4$. ל $(1,-1,2)$ המכפלה הראשונה היא $2$."
         ],
         "answer": {
           "kind": "choice",
@@ -11919,7 +11919,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישור $2x+2y-z-3=0$ מכיל את $\\ell_1$ ומקביל ל־$\\ell_2$. הנקודה $(1,2,-3)$ על $\\ell_2$. מהו המרחק בין $\\ell_1$ ל־$\\ell_2$?",
+        "prompt": "המישור $2x+2y-z-3=0$ מכיל את $\\ell_1$ ומקביל ל $\\ell_2$. הנקודה $(1,2,-3)$ על $\\ell_2$. מהו המרחק בין $\\ell_1$ ל $\\ell_2$?",
         "hints": [
           "זה המרחק של הנקודה מהמישור."
         ],
@@ -11967,7 +11967,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$H$ היא עקב האנך מ־$P(5,1,0)$ למישור $2x+y+2z-2=0$. מצאו את שיעור ה־$x$ של $H$.",
+        "prompt": "$H$ היא עקב האנך מ $P(5,1,0)$ למישור $2x+y+2z-2=0$. מצאו את שיעור ה $x$ של $H$.",
         "hints": [
           "$H=(5+2t,\\,1+t,\\,2t)$."
         ],
@@ -11992,7 +11992,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "עקב האנך מ־$P(5,1,0)$ למישור הוא $H(3,0,-2)$. $P'$ היא השיקוף של $P$ במישור. מצאו את שיעור ה־$z$ של $P'$.",
+        "prompt": "עקב האנך מ $P(5,1,0)$ למישור הוא $H(3,0,-2)$. $P'$ היא השיקוף של $P$ במישור. מצאו את שיעור ה $z$ של $P'$.",
         "hints": [
           "$H$ היא אמצע $PP'$."
         ],
@@ -12016,7 +12016,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$P'$ היא השיקוף של $P$ במישור $\\pi$, והמרחק של $P$ מ־$\\pi$ הוא $3$. $A$ ב־$\\pi$, והמרחק שלה מעקב האנך $H$ הוא $4$. חשבו את שטח המשולש $PAP'$.",
+        "prompt": "$P'$ היא השיקוף של $P$ במישור $\\pi$, והמרחק של $P$ מ $\\pi$ הוא $3$. $A$ ב $\\pi$, והמרחק שלה מעקב האנך $H$ הוא $4$. חשבו את שטח המשולש $PAP'$.",
         "hints": [
           "$AH\\perp PP'$. מהו אורך $PP'$?"
         ],
@@ -12040,9 +12040,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$SA$ מאונך לבסיס המלבני $ABCD$, $SA=6$ ו־$AD=8$. חשבו את המרחק של $A$ מהמישור $SCD$.",
+        "prompt": "$SA$ מאונך לבסיס המלבני $ABCD$, $SA=6$ ו $AD=8$. חשבו את המרחק של $A$ מהמישור $SCD$.",
         "hints": [
-          "$CD\\perp AD$ ו־$CD\\perp SA$. לכן $CD$ מאונך למישור $SAD$, והאנך מ־$A$ ל־$SD$ מאונך למישור $SCD$."
+          "$CD\\perp AD$ ו $CD\\perp SA$. לכן $CD$ מאונך למישור $SAD$, והאנך מ $A$ ל $SD$ מאונך למישור $SCD$."
         ],
         "solution": [
           "$SD=10$, והגובה ליתר: $\\dfrac{6\\cdot8}{10}=4.8$."
@@ -12064,9 +12064,9 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$S$ במישור $\\pi$, והמרחק של $B$ מ־$\\pi$ הוא $5$. $M$ אמצע $SB$. מהו המרחק של $M$ מ־$\\pi$?",
+        "prompt": "$S$ במישור $\\pi$, והמרחק של $B$ מ $\\pi$ הוא $5$. $M$ אמצע $SB$. מהו המרחק של $M$ מ $\\pi$?",
         "hints": [
-          "המרחק גדל באופן יחסי לאורך $SB$, החל מ־$S$."
+          "המרחק גדל באופן יחסי לאורך $SB$, החל מ $S$."
         ],
         "solution": [
           "$SM=\\frac12SB$, ולכן המרחק $\\frac52=2.5$."
@@ -12113,12 +12113,12 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$\\overrightarrow{AB}=(1,2,2)$ ו־$\\overrightarrow{AC}=(2,1,-2)$. חשבו את שטח המשולש $ABC$.",
+        "prompt": "$\\overrightarrow{AB}=(1,2,2)$ ו $\\overrightarrow{AC}=(2,1,-2)$. חשבו את שטח המשולש $ABC$.",
         "hints": [
           "בדקו קודם את $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$."
         ],
         "solution": [
-          "$2+2-4=0$, ולכן הזווית ב־$A$ ישרה.",
+          "$2+2-4=0$, ולכן הזווית ב $A$ ישרה.",
           "$S=\\frac{3\\cdot3}2=\\frac92$."
         ],
         "answer": {
@@ -12138,7 +12138,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בסיסי מנסרה ישרה מונחים במישורים $2x+y-2z+1=0$ ו־$2x+y-2z+13=0$. מהו גובה המנסרה?",
+        "prompt": "בסיסי מנסרה ישרה מונחים במישורים $2x+y-2z+1=0$ ו $2x+y-2z+13=0$. מהו גובה המנסרה?",
         "hints": [
           "מרחק בין מישורים מקבילים."
         ],
@@ -12162,7 +12162,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$A(1,0,2)$ בבסיס של מנסרה ישרה שנמצא במישור $2x+y-2z+2=0$. הבסיס השני במישור $2x+y-2z+20=0$. מצאו את שיעור ה־$x$ של $A'$.",
+        "prompt": "$A(1,0,2)$ בבסיס של מנסרה ישרה שנמצא במישור $2x+y-2z+2=0$. הבסיס השני במישור $2x+y-2z+20=0$. מצאו את שיעור ה $x$ של $A'$.",
         "hints": [
           "$A'=(1+2t,\\,t,\\,2-2t)$."
         ],
@@ -12215,7 +12215,7 @@
         ],
         "solution": [
           "$(1,0,1)\\cdot(1,2,-1)=0$.",
-          "$(1,2,-1)$ הוא הנורמל עצמו, והוא מאונך למישור. לשני האחרים המכפלות עם הנורמל הן $2$ ו־$1$."
+          "$(1,2,-1)$ הוא הנורמל עצמו, והוא מאונך למישור. לשני האחרים המכפלות עם הנורמל הן $2$ ו $1$."
         ],
         "answer": {
           "kind": "choice",
@@ -12238,7 +12238,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישור $\\underline{x}=(1,0,2)+s(1,1,0)+t(0,2,1)$. מהו שיעור ה־$y$ של הנקודה שמתקבלת עבור $s=2$, $t=1$?",
+        "prompt": "המישור $\\underline{x}=(1,0,2)+s(1,1,0)+t(0,2,1)$. מהו שיעור ה $y$ של הנקודה שמתקבלת עבור $s=2$, $t=1$?",
         "hints": [
           "$y=0+s+2t$."
         ],
@@ -12266,7 +12266,7 @@
           "הנקודה הקרובה על הציר היא $(0,3,0)$."
         ],
         "solution": [
-          "$\\sqrt{6^2+8^2}=10$. שיעור ה־$y$ לא משפיע."
+          "$\\sqrt{6^2+8^2}=10$. שיעור ה $y$ לא משפיע."
         ],
         "answer": {
           "kind": "number",
@@ -12284,7 +12284,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$H$ היא עקב האנך מ־$P(3,0,3)$ לישר $\\underline{x}=t(1,2,2)$. מצאו את $t$ של $H$.",
+        "prompt": "$H$ היא עקב האנך מ $P(3,0,3)$ לישר $\\underline{x}=t(1,2,2)$. מצאו את $t$ של $H$.",
         "hints": [
           "$(\\overrightarrow{OH}-\\overrightarrow{OP})\\cdot(1,2,2)=0$."
         ],
@@ -12307,7 +12307,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "במשולש $ABC$: $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$. $E$ אמצע $BC$, ו־$D$ על $AC$ כך ש־$\\overrightarrow{AD}=\\frac13\\underline{v}$. הקטעים $AE$ ו־$BD$ נחתכים ב־$P$. מצאו את $\\frac{AP}{AE}$.",
+        "prompt": "במשולש $ABC$: $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$. $E$ אמצע $BC$, ו $D$ על $AC$ כך ש $\\overrightarrow{AD}=\\frac13\\underline{v}$. הקטעים $AE$ ו $BD$ נחתכים ב $P$. מצאו את $\\frac{AP}{AE}$.",
         "hints": [
           "דרך $AE$: $\\overrightarrow{AP}=t\\left(\\frac12\\underline{u}+\\frac12\\underline{v}\\right)$.",
           "דרך $BD$: $\\overrightarrow{AP}=\\underline{u}+s\\left(\\frac13\\underline{v}-\\underline{u}\\right)$. השוו מקדמים."
@@ -12337,8 +12337,8 @@
           "שני וקטורים שיוצאים מאותה נקודה ומקבילים נמצאים על אותו ישר."
         ],
         "solution": [
-          "$\\overrightarrow{CF}$ ו־$\\overrightarrow{CB}$ מקבילים ושניהם מתחילים ב־$C$, ולכן $C,B,F$ על ישר אחד.",
-          "אורך שווה מתאים לכל הנקודות על כדור סביב $C$. מכפלה סקלרית $0$ אומרת ניצב. בשלישית $CF$ מקביל ל־$AB$, וזה ישר אחר שעובר ב־$C$."
+          "$\\overrightarrow{CF}$ ו $\\overrightarrow{CB}$ מקבילים ושניהם מתחילים ב $C$, ולכן $C,B,F$ על ישר אחד.",
+          "אורך שווה מתאים לכל הנקודות על כדור סביב $C$. מכפלה סקלרית $0$ אומרת ניצב. בשלישית $CF$ מקביל ל $AB$, וזה ישר אחר שעובר ב $C$."
         ],
         "answer": {
           "kind": "choice",
@@ -12363,11 +12363,11 @@
         "slot": 0,
         "prompt": "בתיבה $ABCDA'B'C'D'$ נסמן $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. $G$ היא מפגש התיכונים של המשולש $A'BD$. נתון $\\overrightarrow{AG}=k\\,\\overrightarrow{AC'}$. מצאו את $k$.",
         "hints": [
-          "עבור מפגש התיכונים, $\\overrightarrow{AG}$ הוא ממוצע הווקטורים מ־$A$ לשלושת הקודקודים."
+          "עבור מפגש התיכונים, $\\overrightarrow{AG}$ הוא ממוצע הווקטורים מ $A$ לשלושת הקודקודים."
         ],
         "solution": [
           "$\\overrightarrow{AG}=\\frac13\\left(\\overrightarrow{AA'}+\\overrightarrow{AB}+\\overrightarrow{AD}\\right)=\\frac13(\\underline{u}+\\underline{v}+\\underline{w})$.",
-          "$\\overrightarrow{AC'}=\\underline{u}+\\underline{v}+\\underline{w}$, ולכן $k=\\frac13$. מכאן גם ש־$G$ נמצאת על האלכסון $AC'$."
+          "$\\overrightarrow{AC'}=\\underline{u}+\\underline{v}+\\underline{w}$, ולכן $k=\\frac13$. מכאן גם ש $G$ נמצאת על האלכסון $AC'$."
         ],
         "answer": {
           "kind": "number",
@@ -12385,7 +12385,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "איזה וקטור שווה ל־$\\overrightarrow{MA}-\\overrightarrow{MB}+\\overrightarrow{AC}$?",
+        "prompt": "איזה וקטור שווה ל $\\overrightarrow{MA}-\\overrightarrow{MB}+\\overrightarrow{AC}$?",
         "hints": [
           "$-\\overrightarrow{MB}=\\overrightarrow{BM}$. עכשיו סדרו כך שכל וקטור יתחיל במקום שבו הקודם נגמר."
         ],
@@ -12414,7 +12414,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "המישור $3x+2y+6z-12=0$ חותך את ציר $z$ בנקודה $C$. מהו שיעור ה־$z$ שלה?",
+        "prompt": "המישור $3x+2y+6z-12=0$ חותך את ציר $z$ בנקודה $C$. מהו שיעור ה $z$ שלה?",
         "hints": [
           "על ציר $z$ מתקיים $x=y=0$."
         ],
@@ -12462,10 +12462,10 @@
         "slot": 0,
         "prompt": "לישר וקטור כיוון $\\underline{d}$, ולמישור וקטור נורמל $\\underline{n}$. $\\alpha$ היא הזווית בין הישר למישור. איזו נוסחה נכונה?",
         "hints": [
-          "המכפלה הסקלרית מודדת את הזווית בין הישר ל**נורמל**. איך היא קשורה ל־$\\alpha$?"
+          "המכפלה הסקלרית מודדת את הזווית בין הישר ל**נורמל**. איך היא קשורה ל $\\alpha$?"
         ],
         "solution": [
-          "הזווית עם הנורמל היא $90^\\circ-\\alpha$, ו־$\\cos(90^\\circ-\\alpha)=\\sin\\alpha$.",
+          "הזווית עם הנורמל היא $90^\\circ-\\alpha$, ו $\\cos(90^\\circ-\\alpha)=\\sin\\alpha$.",
           "קוסינוס מתאים לשני ישרים או לשני מישורים. בלי חלוקה באורכים התוצאה משתנה כשמכפילים את $\\underline{d}$ פי $2$, אבל הישר נשאר אותו ישר. טנגנס לא מגיע ממכפלה סקלרית. בדיקה: ישר שמקביל לנורמל צריך לתת $90^\\circ$."
         ],
         "answer": {
@@ -12536,13 +12536,13 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "בתיבה $ABCDA'B'C'D'$, איזה קטע הוא האנך המשותף לישרים המצטלבים $AA'$ ו־$BC$?",
+        "prompt": "בתיבה $ABCDA'B'C'D'$, איזה קטע הוא האנך המשותף לישרים המצטלבים $AA'$ ו $BC$?",
         "hints": [
           "הקטע צריך לחבר נקודה על $AA'$ לנקודה על $BC$, ולהיות מאונך לשניהם."
         ],
         "solution": [
           "$AB$ מתחיל על $AA'$, נגמר על $BC$ ומאונך לשניהם. לכן אורכו הוא המרחק בין הישרים.",
-          "$AC$ מאונך ל־$AA'$ אבל לא ל־$BC$. $A'B$ מאונך ל־$BC$ אבל לא ל־$AA'$. $BB'$ מקביל ל־$AA'$."
+          "$AC$ מאונך ל $AA'$ אבל לא ל $BC$. $A'B$ מאונך ל $BC$ אבל לא ל $AA'$. $BB'$ מקביל ל $AA'$."
         ],
         "answer": {
           "kind": "choice",
@@ -12565,7 +12565,7 @@
     "parts": [
       {
         "slot": 0,
-        "prompt": "$P(1,2,3)$ ו־$P'(5,2,-1)$ הן שיקוף זו של זו במישור $\\pi$. חשבו את המרחק של $P$ מהמישור.",
+        "prompt": "$P(1,2,3)$ ו $P'(5,2,-1)$ הן שיקוף זו של זו במישור $\\pi$. חשבו את המרחק של $P$ מהמישור.",
         "hints": [
           "המישור עובר באמצע הקטע $PP'$ ומאונך לו."
         ],
@@ -12593,7 +12593,7 @@
           "הציבו את הנקודה במונה של נוסחת המרחק."
         ],
         "solution": [
-          "$\\dfrac{|2k|}3=4\\Rightarrow|k|=6$, ומכיוון ש־$k\\gt0$ מקבלים $k=6$."
+          "$\\dfrac{|2k|}3=4\\Rightarrow|k|=6$, ומכיוון ש $k\\gt0$ מקבלים $k=6$."
         ],
         "answer": {
           "kind": "number",

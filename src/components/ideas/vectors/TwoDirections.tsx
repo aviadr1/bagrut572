@@ -28,7 +28,7 @@ export default function TwoDirections() {
         <Slider label="$\alpha$, כמה פעמים $\underline u$" value={a} min={-1} max={3} step={0.5} show={fmt(a)} onChange={(v) => { move(v); check(v, b); }} />
         <Slider label="$\beta$, כמה פעמים $\underline v$" value={b} min={-1} max={3} step={0.5} show={fmt(b)} onChange={(v) => { setB(v); check(a, v); }} />
       </Controls>
-      <Live items={[{ text: `$${fmt(a)}\\,\\underline u+${b < 0 ? `(${fmt(b)})` : fmt(b)}\\,\\underline v$` }, { text: `מרחק הקו המקווקו מ־$P$: $${fmt(miss(a))}$`, tone: C.b, strong: true }]} />
+      <Live items={[{ text: `$${fmt(a)}\\,\\underline u+${b < 0 ? `(${fmt(b)})` : fmt(b)}\\,\\underline v$` }, { text: `מרחק הקו המקווקו מ $P$: $${fmt(miss(a))}$`, tone: C.b, strong: true }]} />
       <Reply {...waysReply(guess, found)} />
       <Found caption={wording.caption} head={wording.headers} rows={ALPHAS.map((s) => ({ key: String(s), seen: seen.includes(s), now: s === a, cells: [`$${fmt(s)}$`, `$${fmt(miss(s))}$`] }))} />
     </Sim>

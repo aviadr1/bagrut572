@@ -7,7 +7,7 @@
   "presets": [
     {
       "id": "g10-derivative-04-investigation-05-number-of-solutions",
-      "label": "כמה פתרונות יש ל־f(x)=k",
+      "label": "כמה פתרונות יש ל f(x)=k",
       "props": {
         "initial": "quartic",
         "initialK": -1.5,

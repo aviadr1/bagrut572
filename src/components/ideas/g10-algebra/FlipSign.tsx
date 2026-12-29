@@ -21,7 +21,7 @@ export default function FlipSign() {
     <Sim name="FlipSign" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-11.5, 11.5]} y={[-1, 3]} aspect={0.5} axes={false} grid={false} label={`אחרי כפל ב־${k}: ${LOW * k} ו־${HIGH * k}`}>
+        <Plot x={[-11.5, 11.5]} y={[-1, 3]} aspect={0.5} axes={false} grid={false} label={`אחרי כפל ב ${k}: ${LOW * k} ו ${HIGH * k}`}>
           {[TOP, 0].map((y) => <g key={y}><Seg a={p(-11, y)} b={p(11, y)} stroke={C.axis} /><Seg a={p(0, y - 0.14)} b={p(0, y + 0.14)} stroke={C.axis} width={3} /></g>)}
           <Seg a={p(LOW, TOP)} b={p(LOW * k, 0)} stroke={C.a} dash="5 4" /><Seg a={p(HIGH, TOP)} b={p(HIGH * k, 0)} stroke={C.b} dash="5 4" />
           <Dot at={p(LOW, TOP)} r={7} fill={C.a} /><Dot at={p(HIGH, TOP)} r={7} fill={C.b} /><Dot at={p(LOW * k, 0)} r={7} fill={C.a} /><Dot at={p(HIGH * k, 0)} r={7} fill={C.b} />
@@ -29,7 +29,7 @@ export default function FlipSign() {
           {k === 0 ? <Label at={p(0, 0)} text="0" dx={0} dy={26} anchor="middle" size={18} /> : <><Label at={p(LOW * k, 0)} text={minus(LOW * k)} dx={0} dy={26} anchor="middle" fill={C.a} size={18} /><Label at={p(HIGH * k, 0)} text={minus(HIGH * k)} dx={0} dy={26} anchor="middle" fill={C.b} size={18} /></>}
         </Plot></>}>
       <Controls><Slider label="הכופל" value={k} min={-2} max={2} step={0.5} show={short(k)} onChange={go} /></Controls>
-      <Live items={[{ text: `כופלים ב־$${short(k)}$` }, { text: `$${pair(k)}$`, tone: C.b, strong: true }]} />
+      <Live items={[{ text: `כופלים ב $${short(k)}$` }, { text: `$${pair(k)}$`, tone: C.b, strong: true }]} />
       <Reply {...flipReply(guess, seen.includes(-1))} />
       <Found caption={wording.caption} head={wording.headers} rows={FACTORS.map((q) => ({ key: String(q), seen: seen.includes(q), now: q === k, cells: [`$${q}$`, `$${pair(q)}$`] }))} />
     </Sim>

@@ -28,7 +28,7 @@ export default function ClockJumps() {
         <Row label="קפיצה">{JUMPS.map((j) => <Btn key={j} on={j === k} onClick={() => { setK(j); setN(1); }}>{`$${j}$`}</Btn>)}</Row>
         <Row><Btn primary onClick={() => go(back ? 1 : n + 1)}>{back ? 'מההתחלה' : 'עוד קפיצה'}</Btn><Btn onClick={() => go(all)}>עד שחוזרים</Btn></Row>
       </Controls>
-      <Live items={[{ text: `עברו $${n * k}$ שעות` }, { text: `ביקרנו ב־$${new Set(been).size}$ שעות`, tone: C.a, strong: true }]} />
+      <Live items={[{ text: `עברו $${n * k}$ שעות` }, { text: `ביקרנו ב $${new Set(been).size}$ שעות`, tone: C.a, strong: true }]} />
       <Reply {...jumpReply(guess, seen.includes(5))} />
       <Found caption={wording.caption} head={wording.headers} rows={JUMPS.map((j) => ({ key: String(j), seen: seen.includes(j), now: j === k, cells: [`$${j}$`, `$${visits(j)}$`] }))} />
     </Sim>

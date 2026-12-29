@@ -22,9 +22,9 @@ export const CREASE_ROWS = [2, 3, 4, 5];
 export type NearGuess = '' | 'focus' | 'edge' | 'same';
 export function nearReply(g: NearGuess, seen: number[]): Said {
   if (!g) return { text: 'בחרו ניחוש, ואז גררו את $Q$ לאורך הקמט.', done: false };
-  const said = { focus: 'ניחשתם שהיא קרובה יותר ל־$F$.', edge: 'ניחשתם שהיא קרובה יותר לשפה.', same: 'ניחשתם שהמרחקים שווים.' }[g];
+  const said = { focus: 'ניחשתם שהיא קרובה יותר ל $F$.', edge: 'ניחשתם שהיא קרובה יותר לשפה.', same: 'ניחשתם שהמרחקים שווים.' }[g];
   if (seen.length < CREASE_ROWS.length) return { text: `${said} עברו על כל הגבהים שבטבלה.`, done: false };
-  return { text: `${said} ${{ focus: 'זה לא קורה באף מקום על הקמט. השפה קרובה יותר, ורק בגובה $4$ יש שוויון: $5$ ו־$5$.', edge: 'זה נכון כמעט בכל הקמט. בגובה $4$ בלבד המרחקים שווים: $5$ ו־$5$.', same: 'זה קורה רק בגובה $4$, שם שניהם $5$. בכל מקום אחר השפה קרובה יותר, גם אם בהפרש קטן כמו $7$ מול $7.07$.' }[g]}`, done: true };
+  return { text: `${said} ${{ focus: 'זה לא קורה באף מקום על הקמט. השפה קרובה יותר, ורק בגובה $4$ יש שוויון: $5$ ו $5$.', edge: 'זה נכון כמעט בכל הקמט. בגובה $4$ בלבד המרחקים שווים: $5$ ו $5$.', same: 'זה קורה רק בגובה $4$, שם שניהם $5$. בכל מקום אחר השפה קרובה יותר, גם אם בהפרש קטן כמו $7$ מול $7.07$.' }[g]}`, done: true };
 }
 
 /** Rays start together at x=6 and move left. Before the dish, and then to F. */
@@ -42,6 +42,6 @@ export type RayGuess = '' | 'inner' | 'outer' | 'both';
 export function rayReply(g: RayGuess, arrived: boolean): Said {
   if (!g) return { text: 'בחרו ניחוש, ואז שלחו את הקרניים.', done: false };
   const said = { inner: 'ניחשתם שהקרובה לציר תגיע ראשונה.', outer: 'ניחשתם שהרחוקה מהציר תגיע ראשונה.', both: 'ניחשתם שיגיעו יחד.' }[g];
-  if (!arrived) return { text: `${said} קדמו את הקרניים עד שהן מגיעות ל־$F$.`, done: false };
-  return { text: `${said} ${{ inner: 'היא באמת קרובה יותר ל־$F$ אחרי ההחזרה, אבל היא פוגעת בצלחת מאוחר יותר. הסכום יוצא אותו דבר, $7$.', outer: 'היא באמת פוגעת בצלחת ראשונה, אבל משם הדרך שלה ל־$F$ ארוכה יותר. הסכום יוצא אותו דבר, $7$.', both: `כך קרה. מה שהקרן הרחוקה חוסכת לפני הצלחת, $${fmt(before(1) - before(4))}$, היא משלמת אחריה.` }[g]}`, done: true };
+  if (!arrived) return { text: `${said} קדמו את הקרניים עד שהן מגיעות ל $F$.`, done: false };
+  return { text: `${said} ${{ inner: 'היא באמת קרובה יותר ל $F$ אחרי ההחזרה, אבל היא פוגעת בצלחת מאוחר יותר. הסכום יוצא אותו דבר, $7$.', outer: 'היא באמת פוגעת בצלחת ראשונה, אבל משם הדרך שלה ל $F$ ארוכה יותר. הסכום יוצא אותו דבר, $7$.', both: `כך קרה. מה שהקרן הרחוקה חוסכת לפני הצלחת, $${fmt(before(1) - before(4))}$, היא משלמת אחריה.` }[g]}`, done: true };
 }

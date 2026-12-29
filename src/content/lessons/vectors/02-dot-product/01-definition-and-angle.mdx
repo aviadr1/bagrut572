@@ -22,7 +22,7 @@ import Drawing from '~/components/ideas/Drawing.astro';
 
 מורידים אנך מסוף ההליכה אל הקו שפונה מזרחה, ומקבלים את הנקודה $H$. במשולש ישר הזווית $OH=4\cos60^\circ=2$. הלכנו $4$ ק"מ, ורק $2$ מהם קידמו אותנו מזרחה.
 
-נכתוב את זה בווקטורים. $\underline{v}$ הוא ההליכה, ואורכו $4$. $\underline{u}$ הוא חץ שפונה מזרחה, ונניח שאורכו $5$. המספר $2$ נקרא **ההיטל** של $\underline{v}$ על $\underline{u}$: אורך הצל ש־$\underline{v}$ מטיל על הישר של $\underline{u}$ כשהאור מגיע בניצב לישר.
+נכתוב את זה בווקטורים. $\underline{v}$ הוא ההליכה, ואורכו $4$. $\underline{u}$ הוא חץ שפונה מזרחה, ונניח שאורכו $5$. המספר $2$ נקרא **ההיטל** של $\underline{v}$ על $\underline{u}$: אורך הצל ש $\underline{v}$ מטיל על הישר של $\underline{u}$ כשהאור מגיע בניצב לישר.
 
 עכשיו כופלים את ההיטל באורך של $\underline{u}$: $5\cdot2=10$. למספר הזה קוראים **מכפלה סקלרית**. למה לכפול? כי כך התוצאה תלויה בשני הווקטורים באותה מידה, ולא חשוב מי מהם מטיל צל על מי. זה גם מה שחישבנו [בפתיחת השיעור](/lessons/vectors/02-dot-product/) עם הסוס והסירה: כמה מהמשיכה פועל קדימה, כפול המרחק.
 
@@ -36,7 +36,7 @@ $\alpha$ היא הזווית בין הווקטורים כשהם יוצאים **�
 
 </Definition>
 
-הסימן $|\underline{u}|$ פירושו האורך של $\underline{u}$. הנוסחה היא בדיוק מה שעשינו: $|\underline{v}|\cos\alpha$ הוא ההיטל, וכופלים אותו ב־$|\underline{u}|$. שני הגורמים הם אורכים, ולכן התוצאה היא מספר ואין לה כיוון.
+הסימן $|\underline{u}|$ פירושו האורך של $\underline{u}$. הנוסחה היא בדיוק מה שעשינו: $|\underline{v}|\cos\alpha$ הוא ההיטל, וכופלים אותו ב $|\underline{u}|$. שני הגורמים הם אורכים, ולכן התוצאה היא מספר ואין לה כיוון.
 
 ## מה אומר הסימן
 
@@ -45,12 +45,12 @@ $\alpha$ היא הזווית בין הווקטורים כשהם יוצאים **�
 <Sim name="DotProduct" version="1" preset="DotProduct/vectors-02-dot-product-01-definition-and-angle" />
 
 - בזווית חדה מתקדמים מזרחה, בכיוון $\underline{u}$: המכפלה חיובית.
-- ב־$90^\circ$ הולכים בדיוק צפונה, ולא מתקדמים מזרחה כלל: המכפלה $0$.
+- ב $90^\circ$ הולכים בדיוק צפונה, ולא מתקדמים מזרחה כלל: המכפלה $0$.
 - בזווית קהה הולכים **נגד** $\underline{u}$, וההיטל נספר במינוס: המכפלה שלילית.
 
 ## למה מותר לפתוח סוגריים
 
-נניח ש־$\underline{v}+\underline{w}$ הוא הליכה בשני צעדים. ההתקדמות מזרחה בהליכה כולה היא ההתקדמות בצעד הראשון ועוד ההתקדמות בצעד השני. כלומר ההיטל של סכום הוא סכום ההיטלים. כופלים ב־$|\underline{u}|$ ומקבלים
+נניח ש $\underline{v}+\underline{w}$ הוא הליכה בשני צעדים. ההתקדמות מזרחה בהליכה כולה היא ההתקדמות בצעד הראשון ועוד ההתקדמות בצעד השני. כלומר ההיטל של סכום הוא סכום ההיטלים. כופלים ב $|\underline{u}|$ ומקבלים
 
 $$
 \underline{u}\cdot(\underline{v}+\underline{w})=\underline{u}\cdot\underline{v}+\underline{u}\cdot\underline{w}
@@ -86,20 +86,20 @@ $\underline{u}\cdot\underline{v}=5\cdot4\cdot\left(-\frac12\right)=-10$.
 
 <Reveal>
 
-$\overrightarrow{AB},\overrightarrow{AC}$ יוצאים מ־$A$, והזווית $60^\circ$: $4\cdot4\cdot\frac12=8$.
+$\overrightarrow{AB},\overrightarrow{AC}$ יוצאים מ $A$, והזווית $60^\circ$: $4\cdot4\cdot\frac12=8$.
 
-$\overrightarrow{AB}$ מסתיים ב־$B$, ו־$\overrightarrow{BC}$ מתחיל שם. נהפוך את הראשון, והסימן מתהפך: $\overrightarrow{AB}\cdot\overrightarrow{BC}=-\overrightarrow{BA}\cdot\overrightarrow{BC}$, כלומר $-8$. הזווית בין הווקטורים היא $120^\circ$.
+$\overrightarrow{AB}$ מסתיים ב $B$, ו $\overrightarrow{BC}$ מתחיל שם. נהפוך את הראשון, והסימן מתהפך: $\overrightarrow{AB}\cdot\overrightarrow{BC}=-\overrightarrow{BA}\cdot\overrightarrow{BC}$, כלומר $-8$. הזווית בין הווקטורים היא $120^\circ$.
 
 </Reveal>
 </Example>
 
 <Example title="מהמכפלה אל הזווית">
 
-$|\underline{u}|=2$, $|\underline{v}|=6$, ונתון $\underline{u}\cdot(\underline{v}-\underline{u})=2$. מצאו את הזווית בין $\underline{u}$ ל־$\underline{v}$.
+$|\underline{u}|=2$, $|\underline{v}|=6$, ונתון $\underline{u}\cdot(\underline{v}-\underline{u})=2$. מצאו את הזווית בין $\underline{u}$ ל $\underline{v}$.
 
 <Reveal>
 
-פותחים סוגריים כמו באלגברה, ומשתמשים ב־$\underline{u}\cdot\underline{u}=|\underline{u}|^2$:
+פותחים סוגריים כמו באלגברה, ומשתמשים ב $\underline{u}\cdot\underline{u}=|\underline{u}|^2$:
 
 $$
 \underline{u}\cdot\underline{v}-4=2\ \Longrightarrow\ \underline{u}\cdot\underline{v}=6
@@ -112,7 +112,7 @@ $\cos\alpha=\frac{6}{12}=\frac12$, ולכן $\alpha=60^\circ$.
 
 <Mistake title="חילוק בווקטור">
 
-מ־$\underline{u}\cdot\underline{v}=\underline{u}\cdot\underline{w}$ לא נובע ש־$\underline{v}=\underline{w}$. נובע רק ש־$\underline{u}\cdot(\underline{v}-\underline{w})=0$, כלומר $\underline{u}$ מאונך להפרש או שההפרש אפס.
+מ $\underline{u}\cdot\underline{v}=\underline{u}\cdot\underline{w}$ לא נובע ש $\underline{v}=\underline{w}$. נובע רק ש $\underline{u}\cdot(\underline{v}-\underline{w})=0$, כלומר $\underline{u}$ מאונך להפרש או שההפרש אפס.
 
 במספרים מצמצמים בלי לחשוב, ולכן הטעות טבעית. אבל המכפלה תלויה רק בהיטל על $\underline{u}$, ולווקטורים שונים מאוד יכול להיות אותו היטל: אפשר להתקדם $2$ ק"מ מזרחה בהרבה שבילים.
 

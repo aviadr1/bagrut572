@@ -18,7 +18,7 @@ export default function SquareTimes() {
     <Sim name="SquareTimes" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={guess} onChange={setGuess} options={wording.options} />
-        <Plot x={[-4.3, 4.3]} aspect={0.96} xName="Re" yName="Im" label={`ריבוע היחידה, ותמונתו אחרי כפל ב־${cTex(w)}`}>
+        <Plot x={[-4.3, 4.3]} aspect={0.96} xName="Re" yName="Im" label={`ריבוע היחידה, ותמונתו אחרי כפל ב ${cTex(w)}`}>
           <Poly pts={SQUARE} close stroke={C.muted} width={2} dash="5 4" /><Poly pts={flag} close stroke={C.muted} fill={C.muted} fillOpacity={0.35} />
           <Poly pts={img} close stroke={C.a} width={2} fill={C.a} fillOpacity={0.14} /><Poly pts={flag.map((q) => mul(q, w))} close stroke={C.a} fill={C.a} fillOpacity={0.45} />
           <Arrow a={img[0]!} b={img[3]!} stroke={C.c} width={3.5} /><Arrow a={img[0]!} b={img[1]!} stroke={C.b} width={3.5} />
@@ -28,7 +28,7 @@ export default function SquareTimes() {
         <Slider label="החלק הממשי של $w$" value={w.x} min={-2} max={2} step={0.5} show={fmt(w.x)} onChange={(v) => move(v, w.y)} />
         <Slider label="החלק המדומה של $w$" value={w.y} min={-2} max={2} step={0.5} show={fmt(w.y)} onChange={(v) => move(w.x, v)} />
       </Controls>
-      <Live items={[{ text: `שתי הצלעות באורך $${fmt(abs(w))}$`, tone: C.b }, { text: `הסתובבו ב־$${fmt(argDeg(w) ?? 0, 1)}^\\circ$`, tone: C.c }, { text: 'הזווית ביניהן $90^\\circ$', strong: true }]} />
+      <Live items={[{ text: `שתי הצלעות באורך $${fmt(abs(w))}$`, tone: C.b }, { text: `הסתובבו ב $${fmt(argDeg(w) ?? 0, 1)}^\\circ$`, tone: C.c }, { text: 'הזווית ביניהן $90^\\circ$', strong: true }]} />
       <Reply {...squareReply(guess, seen)} />
     </Sim>
   );

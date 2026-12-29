@@ -21,7 +21,7 @@ export default function BracedPolygon() {
     <Sim name="BracedPolygon" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} value={g} onChange={setG} options={wording.options} />
-        <Plot x={[-6, 6]} y={[-5.8, 5.8]} aspect={0.967} axes={false} grid={false} label={`מסגרת עם ${n} פינות ו־${k} מוטות נוספים. ${say}`}>
+        <Plot x={[-6, 6]} y={[-5.8, 5.8]} aspect={0.967} axes={false} grid={false} label={`מסגרת עם ${n} פינות ו ${k} מוטות נוספים. ${say}`}>
           <Shape pts={pts} fill={0} width={5} color={done ? C.c : C.a} />
           {Array.from({ length: closed }, (_, i) => <Shape key={i} pts={[pts[0]!, pts[i + 1]!, pts[i + 2]!]} color={C.c} fill={i % 2 ? 0.14 : 0.28} width={1} />)}
           {Array.from({ length: k }, (_, i) => <Line key={i} a={pts[0]!} b={pts[i + 2]!} color={C.b} />)}

@@ -96,9 +96,9 @@
       "slot": 1,
       "kind": "order",
       "title": "קודם הוכחה",
-      "text": "$\\sphericalangle C=90^\\circ$, $D$ על $BC$, $E$ על $AB$ ו־$DE\\perp AB$. סדרו את הדרך מההוכחה עד השטח.",
+      "text": "$\\sphericalangle C=90^\\circ$, $D$ על $BC$, $E$ על $AB$ ו $DE\\perp AB$. סדרו את הדרך מההוכחה עד השטח.",
       "figure": {
-        "label": "משולש ישר זווית ABC, הזווית הישרה ב־C. D על BC, E על AB ו־DE מאונך ל־AB",
+        "label": "משולש ישר זווית ABC, הזווית הישרה ב C. D על BC, E על AB ו DE מאונך ל AB",
         "x": [
           -0.8276,
           8.8276
@@ -301,7 +301,7 @@
       },
       "lines": [
         {
-          "text": "$\\sphericalangle B$ משותפת, ו־$\\sphericalangle DEB=\\sphericalangle ACB=90^\\circ$",
+          "text": "$\\sphericalangle B$ משותפת, ו $\\sphericalangle DEB=\\sphericalangle ACB=90^\\circ$",
           "why": "מתחילים מהזוויות שבציור."
         },
         {
@@ -329,7 +329,7 @@
       "title": "מי מתאים למי",
       "text": "$\\triangle BDE\\sim\\triangle BAC$. התאימו צלעות.",
       "figure": {
-        "label": "משולש ישר זווית ABC, הזווית הישרה ב־C. D על BC, E על AB ו־DE מאונך ל־AB",
+        "label": "משולש ישר זווית ABC, הזווית הישרה ב C. D על BC, E על AB ו DE מאונך ל AB",
         "x": [
           -0.8276,
           8.8276
@@ -566,9 +566,9 @@
       "slot": 3,
       "kind": "input",
       "title": "האורך",
-      "text": "נתון $AC=6$, $BC=8$ ו־$BD=5$. חשבו את $DE$.",
+      "text": "נתון $AC=6$, $BC=8$ ו $BD=5$. חשבו את $DE$.",
       "figure": {
-        "label": "משולש ישר זווית ABC, הזווית הישרה ב־C. D על BC, E על AB ו־DE מאונך ל־AB",
+        "label": "משולש ישר זווית ABC, הזווית הישרה ב C. D על BC, E על AB ו DE מאונך ל AB",
         "x": [
           -0.8276,
           8.8276
@@ -779,22 +779,22 @@
         {
           "kind": "number",
           "value": 3.75,
-          "say": "השתמשתם ב־$\\frac{BD}{BC}$. $BD$ היא היתר הקטן, והמתאימה לה היא $AB=10$."
+          "say": "השתמשתם ב $\\frac{BD}{BC}$. $BD$ היא היתר הקטן, והמתאימה לה היא $AB=10$."
         },
         {
           "kind": "number",
           "value": 4,
-          "say": "זה $BE$, שמתאימה ל־$BC$."
+          "say": "זה $BE$, שמתאימה ל $BC$."
         },
         {
           "kind": "number",
           "value": 1.5,
-          "say": "השתמשתם ב־$k^2$. לאורך צריך $k$."
+          "say": "השתמשתם ב $k^2$. לאורך צריך $k$."
         }
       ],
       "help": {
         "nudge": "חשבו קודם את היתר $AB$.",
-        "explain": "$AB=10$, $k=\\frac5{10}=\\frac12$ ו־$DE=\\frac12\\cdot6=3$.",
+        "explain": "$AB=10$, $k=\\frac5{10}=\\frac12$ ו $DE=\\frac12\\cdot6=3$.",
         "sub": {
           "ask": "מהו יחס הדמיון?",
           "options": [
@@ -846,7 +846,7 @@
           "others": [
             {
               "tex": "12",
-              "say": "$12$ הוא חצי מ־$24$. צריך רבע ממנו."
+              "say": "$12$ הוא חצי מ $24$. צריך רבע ממנו."
             }
           ]
         },
@@ -861,7 +861,7 @@
         }
       ],
       "help": {
-        "nudge": "בדקו: $\\triangle BDE$ ישר זווית עם ניצבים $3$ ו־$4$.",
+        "nudge": "בדקו: $\\triangle BDE$ ישר זווית עם ניצבים $3$ ו $4$.",
         "explain": "$24$, $\\frac14$, $6$, $18$."
       },
       "done": "בדיקה ישירה: $\\frac{3\\cdot4}2=6$."
@@ -870,9 +870,9 @@
       "slot": 5,
       "kind": "choice",
       "title": "בלי דמיון",
-      "text": "מעבירים את $AD$. ידוע $BE=4$, $EA=6$ ו־$S_{\\triangle BDE}=6$. מה שטח $\\triangle ADE$?",
+      "text": "מעבירים את $AD$. ידוע $BE=4$, $EA=6$ ו $S_{\\triangle BDE}=6$. מה שטח $\\triangle ADE$?",
       "figure": {
-        "label": "משולש ישר זווית ABC, הזווית הישרה ב־C. D על BC, E על AB ו־DE מאונך ל־AB",
+        "label": "משולש ישר זווית ABC, הזווית הישרה ב C. D על BC, E על AB ו DE מאונך ל AB",
         "x": [
           -0.8276,
           8.8276
@@ -1096,12 +1096,12 @@
       "options": [
         {
           "text": "$9$",
-          "say": "לשני המשולשים אותו גובה, $DE$. הבסיסים $4$ ו־$6$, ולכן $6\\cdot\\frac64$.",
+          "say": "לשני המשולשים אותו גובה, $DE$. הבסיסים $4$ ו $6$, ולכן $6\\cdot\\frac64$.",
           "ok": true
         },
         {
           "text": "$13.5$",
-          "say": "כפלתם ב־$\\left(\\frac64\\right)^2$, אבל המשולשים האלה לא דומים."
+          "say": "כפלתם ב $\\left(\\frac64\\right)^2$, אבל המשולשים האלה לא דומים."
         },
         {
           "text": "$6$",
@@ -1109,7 +1109,7 @@
         }
       ],
       "help": {
-        "nudge": "איזה גובה משותף ל־$\\triangle BDE$ ול־$\\triangle ADE$?",
+        "nudge": "איזה גובה משותף ל $\\triangle BDE$ ול $\\triangle ADE$?",
         "explain": "$DE\\perp AB$, ולכן השטחים ביחס $BE:EA=4:6$."
       },
       "done": "השאלה לא אמרה ״חולקים גובה״. מזהים לפי בסיסים על אותו ישר וקודקוד משותף."

@@ -1,6 +1,6 @@
 ---
 title: חלוקת קטע ביחס נתון
-summary: 'מ־$AP:PB=m:n$ אל וקטור, ובחזרה מהמקדמים אל היחס'
+summary: 'מ $AP:PB=m:n$ אל וקטור, ובחזרה מהמקדמים אל היחס'
 minutes: 7
 level: 2
 technique: נוסחת החלוקה
@@ -21,11 +21,11 @@ export const tetF = [['A','B','C'], ['S','A','B'], ['S','B','C'], ['S','C','A']]
 
 בשאלות על גופים יש הרבה נקודות שאינן פינות: אמצע של מקצוע, שליש של אלכסון. השאלה מתארת נקודה כזו ביחס, למשל $AP:PB=2:3$, ואנחנו צריכים חץ שמגיע אליה. לכן נלמד לתרגם יחס למספר שכופל וקטור.
 
-ניקח קטע $AB$ שאורכו $10$ ס"מ, ועליו נקודה $P$ כך ש־$AP:PB=2:3$.
+ניקח קטע $AB$ שאורכו $10$ ס"מ, ועליו נקודה $P$ כך ש $AP:PB=2:3$.
 
-<Drawing x={[-0.7,10.7]} y={[-1.1,1.1]} width={380} height={80} segments={[{from:[0,0],to:[4,0],color:2},{from:[4,0],to:[10,0],color:1},...[2,6,8].map((x)=>({from:[x,-0.25],to:[x,0.25],color:5,thin:true}))]} dots={[{at:[0,0],label:'A',dy:-13},{at:[4,0],label:'P',dy:-13},{at:[10,0],label:'B',dy:-13}]} alt="הקטע AB מחולק לחמישה חלקים שווים, והנקודה P אחרי שני חלקים" caption="חמישה חלקים שווים: שניים מ־A אל P, ושלושה מ־P אל B." />
+<Drawing x={[-0.7,10.7]} y={[-1.1,1.1]} width={380} height={80} segments={[{from:[0,0],to:[4,0],color:2},{from:[4,0],to:[10,0],color:1},...[2,6,8].map((x)=>({from:[x,-0.25],to:[x,0.25],color:5,thin:true}))]} dots={[{at:[0,0],label:'A',dy:-13},{at:[4,0],label:'P',dy:-13},{at:[10,0],label:'B',dy:-13}]} alt="הקטע AB מחולק לחמישה חלקים שווים, והנקודה P אחרי שני חלקים" caption="חמישה חלקים שווים: שניים מ A אל P, ושלושה מ P אל B." />
 
-היחס אומר: $2$ חלקים עד $P$ ו־$3$ חלקים אחריה. ביחד $5$ חלקים שווים, וכל אחד $2$ ס"מ. לכן $AP=4$ ס"מ, שהם $\frac25$ מהקטע השלם. לו הקטע היה באורך אחר, רק גודל החלקים היה משתנה, ו־$AP$ עדיין היה שתי חמישיות. גם הכיוון מ־$A$ אל $P$ זהה לכיוון מ־$A$ אל $B$, ולכן:
+היחס אומר: $2$ חלקים עד $P$ ו $3$ חלקים אחריה. ביחד $5$ חלקים שווים, וכל אחד $2$ ס"מ. לכן $AP=4$ ס"מ, שהם $\frac25$ מהקטע השלם. לו הקטע היה באורך אחר, רק גודל החלקים היה משתנה, ו $AP$ עדיין היה שתי חמישיות. גם הכיוון מ $A$ אל $P$ זהה לכיוון מ $A$ אל $B$, ולכן:
 
 $$
 \overrightarrow{AP}=\tfrac25\overrightarrow{AB}
@@ -33,11 +33,11 @@ $$
 
 ## ומה אם יוצאים מנקודה אחרת?
 
-בדרך כלל כל החצים הנתונים בשאלה יוצאים מנקודה אחת, למשל מקודקוד הפירמידה. נקרא לה $O$. ידועים החצים $\overrightarrow{OA}$ ו־$\overrightarrow{OB}$, ומחפשים את $\overrightarrow{OP}$.
+בדרך כלל כל החצים הנתונים בשאלה יוצאים מנקודה אחת, למשל מקודקוד הפירמידה. נקרא לה $O$. ידועים החצים $\overrightarrow{OA}$ ו $\overrightarrow{OB}$, ומחפשים את $\overrightarrow{OP}$.
 
-<Solid points={{O:[0,1.2,0],A:[0,0,3],B:[0,5,2],P:[0,2,2.6]}} segments={[{from:'A',to:'B',color:1},{from:'O',to:'A',arrow:true,color:3},{from:'O',to:'B',arrow:true,color:3},{from:'O',to:'P',arrow:true,color:2}]} dots={['P']} az={0} el={0} width={360} alt="נקודה P על הקטע AB וחצים מנקודה O" caption="כאן AP:PB=2:3. הנקודה קרובה ל־A, והמקדם של OA גדול יותר." />
+<Solid points={{O:[0,1.2,0],A:[0,0,3],B:[0,5,2],P:[0,2,2.6]}} segments={[{from:'A',to:'B',color:1},{from:'O',to:'A',arrow:true,color:3},{from:'O',to:'B',arrow:true,color:3},{from:'O',to:'P',arrow:true,color:2}]} dots={['P']} az={0} el={0} width={360} alt="נקודה P על הקטע AB וחצים מנקודה O" caption="כאן AP:PB=2:3. הנקודה קרובה ל A, והמקדם של OA גדול יותר." />
 
-כדי להגיע ל־$P$ הולכים קודם ל־$A$, ומשם שתי חמישיות מהדרך ל־$B$:
+כדי להגיע ל $P$ הולכים קודם ל $A$, ומשם שתי חמישיות מהדרך ל $B$:
 
 $$
 \begin{aligned}\overrightarrow{OP}&=\overrightarrow{OA}+\tfrac25\left(\overrightarrow{OB}-\overrightarrow{OA}\right)\\&=\tfrac35\overrightarrow{OA}+\tfrac25\overrightarrow{OB}\end{aligned}
@@ -46,9 +46,9 @@ $$
 שני דברים כדאי לראות כאן:
 
 - **סכום המקדמים הוא $1$.** פתחנו סוגריים: $\frac25$ ירד מהמקדם של $\overrightarrow{OA}$, ואותו $\frac25$ בדיוק הוא המקדם של $\overrightarrow{OB}$.
-- **הקצה הקרוב מקבל מקדם גדול יותר.** אם $P$ נמצאת ממש ב־$A$, המקדמים הם $1$ ו־$0$. ככל ש־$P$ מתרחקת מ־$A$ לכיוון $B$, המקדם של $\overrightarrow{OA}$ קטן והמקדם של $\overrightarrow{OB}$ גדל. כאן $P$ קרובה יותר ל־$A$, ולכן $\frac35$ גדול מ־$\frac25$.
+- **הקצה הקרוב מקבל מקדם גדול יותר.** אם $P$ נמצאת ממש ב $A$, המקדמים הם $1$ ו $0$. ככל ש $P$ מתרחקת מ $A$ לכיוון $B$, המקדם של $\overrightarrow{OA}$ קטן והמקדם של $\overrightarrow{OB}$ גדל. כאן $P$ קרובה יותר ל $A$, ולכן $\frac35$ גדול מ $\frac25$.
 
-אם היחס הוא $AP:PB=m:n$, יש $m+n$ חלקים, ו־$AP$ הוא $\frac{m}{m+n}$ מהקטע. אותו חישוב נותן:
+אם היחס הוא $AP:PB=m:n$, יש $m+n$ חלקים, ו $AP$ הוא $\frac{m}{m+n}$ מהקטע. אותו חישוב נותן:
 
 <Theorem title="נוסחת החלוקה">
 
@@ -74,7 +74,7 @@ $$
 
 <Example title="שתי נקודות בפירמידה">
 
-בפירמידה $SABC$: $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$. $M$ אמצע $BC$, ו־$SK:KA=1:3$. הביעו את $\overrightarrow{KM}$.
+בפירמידה $SABC$: $\overrightarrow{SA}=\underline{u}$, $\overrightarrow{SB}=\underline{v}$, $\overrightarrow{SC}=\underline{w}$. $M$ אמצע $BC$, ו $SK:KA=1:3$. הביעו את $\overrightarrow{KM}$.
 
 <Solid points={{...tet,M:[1.9,2.6,0],K:[0.9,1.35,2.7]}} faces={tetF} segments={[{from:'K',to:'M',arrow:true}]} dots={['K','M']} az={8} el={20} alt="פירמידה משולשת עם הקטע KM" />
 
@@ -82,7 +82,7 @@ $$
 
 **הנקודה $M$:** היא אמצע $BC$, ולכן מקבלת חצי מכל קצה: $\overrightarrow{SM}=\frac12\underline{v}+\frac12\underline{w}$.
 
-**הנקודה $K$:** היחס $SK:KA=1:3$, כלומר יש $4$ חלקים, ו־$SK$ הוא אחד מהם: $\overrightarrow{SK}=\frac14\underline{u}$.
+**הנקודה $K$:** היחס $SK:KA=1:3$, כלומר יש $4$ חלקים, ו $SK$ הוא אחד מהם: $\overrightarrow{SK}=\frac14\underline{u}$.
 
 **החיסור:** סוף פחות התחלה, והסוף הוא $M$:
 
@@ -90,16 +90,16 @@ $$
 \begin{aligned}\overrightarrow{KM}&=\overrightarrow{SM}-\overrightarrow{SK}\\ &=-\tfrac14\underline{u}+\tfrac12\underline{v}+\tfrac12\underline{w}\end{aligned}
 $$
 
-**בדיקת היגיון:** $K$ קרובה ל־$S$, ולכן החץ כמעט שווה ל־$\overrightarrow{SM}$, עם תיקון קטן נגד $\underline{u}$. זה מה שקיבלנו.
+**בדיקת היגיון:** $K$ קרובה ל $S$, ולכן החץ כמעט שווה ל $\overrightarrow{SM}$, עם תיקון קטן נגד $\underline{u}$. זה מה שקיבלנו.
 </Example>
 
 <Example title="מפגש תיכונים">
 
-$G$ היא מפגש התיכונים במשולש $ABC$, ו־$O$ היא נקודה כלשהי. הביעו את $\overrightarrow{OG}$ באמצעות $\overrightarrow{OA},\overrightarrow{OB},\overrightarrow{OC}$.
+$G$ היא מפגש התיכונים במשולש $ABC$, ו $O$ היא נקודה כלשהי. הביעו את $\overrightarrow{OG}$ באמצעות $\overrightarrow{OA},\overrightarrow{OB},\overrightarrow{OC}$.
 
 <Reveal>
 
-יהי $M$ אמצע $BC$, ולכן $AM$ תיכון. ידוע מגאומטריה ש־$AG:GM=2:1$, כלומר $AG=\frac23AM$. בנוסחת החלוקה הקצה הקרוב $M$ מקבל $\frac23$, ו־$A$ מקבלת $\frac13$. אחר כך מציבים $\overrightarrow{OM}=\frac12(\overrightarrow{OB}+\overrightarrow{OC})$:
+יהי $M$ אמצע $BC$, ולכן $AM$ תיכון. ידוע מגאומטריה ש $AG:GM=2:1$, כלומר $AG=\frac23AM$. בנוסחת החלוקה הקצה הקרוב $M$ מקבל $\frac23$, ו $A$ מקבלת $\frac13$. אחר כך מציבים $\overrightarrow{OM}=\frac12(\overrightarrow{OB}+\overrightarrow{OC})$:
 
 $$
 \begin{aligned}\overrightarrow{OG}&=\tfrac13\overrightarrow{OA}+\tfrac23\overrightarrow{OM}\\&=\tfrac13\left(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}\right)\end{aligned}
@@ -114,7 +114,7 @@ $\overrightarrow{OP}=\frac38\overrightarrow{OA}+\frac58\overrightarrow{OB}$. מ�
 
 <Reveal>
 
-סכום המקדמים $1$, ולכן $P$ על הישר $AB$. המקדם של $\overrightarrow{OB}$ הוא החלק של $AP$: $AP=\frac58AB$ ו־$AP:PB=5:3$.
+סכום המקדמים $1$, ולכן $P$ על הישר $AB$. המקדם של $\overrightarrow{OB}$ הוא החלק של $AP$: $AP=\frac58AB$ ו $AP:PB=5:3$.
 
 </Reveal>
 </Example>
@@ -123,6 +123,6 @@ $\overrightarrow{OP}=\frac38\overrightarrow{OA}+\frac58\overrightarrow{OB}$. מ�
 
 $AP:PB=2:3$ פירושו $AP=\frac25AB$, ולא $\frac23AB$. היחס $\frac23$ משווה בין שני החלקים, לא לקטע השלם.
 
-קל להתבלבל ולכתוב $\frac23$, כי המספרים $2$ ו־$3$ כתובים בשאלה ואילו המספר $5$ לא מופיע בה. כדי להימנע מהטעות, שאלו תמיד קודם: כמה חלקים יש בקטע כולו?
+קל להתבלבל ולכתוב $\frac23$, כי המספרים $2$ ו $3$ כתובים בשאלה ואילו המספר $5$ לא מופיע בה. כדי להימנע מהטעות, שאלו תמיד קודם: כמה חלקים יש בקטע כולו?
 
 </Mistake>

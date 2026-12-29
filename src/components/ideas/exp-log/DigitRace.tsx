@@ -18,7 +18,7 @@ export default function DigitRace() {
     <Sim name="DigitRace" title={wording.title} ask={wording.instructions}
       stage={<>
         <Guess ask={wording.question} options={wording.options} value={guess} onChange={setGuess} />
-        <Plot x={[-170, 1190]} y={[-35, 480]} aspect={0.75} yName="" label={`ב־x=${x}: למעריכית ${count(a)} ספרות ולחזקה ${count(b)}`}>
+        <Plot x={[-170, 1190]} y={[-35, 480]} aspect={0.75} yName="" label={`ב x=${x}: למעריכית ${count(a)} ספרות ולחזקה ${count(b)}`}>
           <Fn f={(t) => (t >= 1 ? digitsPow(t) : NaN)} from={1} to={x} stroke={C.b} />
           <Fn f={digitsExp} from={0} to={x} stroke={C.a} />
           <Dot at={p(x, b)} r={5.5} fill={C.b} /><Dot at={p(x, a)} r={5.5} fill={C.a} />

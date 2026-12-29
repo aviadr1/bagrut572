@@ -3,6 +3,7 @@
 .gl-with-graph .gl-actions { grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0; flex-direction: column; }
 .gl-with-graph > .gl-status, .gl-explore { grid-column: 1 / -1; }
 .gl-explore { min-width: 0; }
+.gl-activity-title { margin: .35rem 0 .25rem; font-size: 1.05rem; font-weight: 700; color: var(--fg); }
 .gl-check { display: flex; align-items: center; gap: .45rem; margin-block: .4rem; }
 .gl-check .btn { padding: .2rem .65rem; min-height: 2.5rem; }
 .gl-explore .gl-box { animation: none; }

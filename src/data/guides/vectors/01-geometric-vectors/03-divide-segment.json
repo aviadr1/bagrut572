@@ -170,7 +170,7 @@
       "slot": 2,
       "kind": "manipulate",
       "title": "מציבים את P במקום",
-      "text": "הקטע מחולק ל־$12$ יחידות. גררו את $P$ למקום שבו $AP:PB=3:1$.",
+      "text": "הקטע מחולק ל $12$ יחידות. גררו את $P$ למקום שבו $AP:PB=3:1$.",
       "widget": {
         "x": [
           -3.6,
@@ -255,7 +255,7 @@
               }
             ]
           },
-          "say": "$AP$ כבר ארוך יותר. חלקו: האם הוא בדיוק פי $3$ מ־$PB$?"
+          "say": "$AP$ כבר ארוך יותר. חלקו: האם הוא בדיוק פי $3$ מ $PB$?"
         },
         {
           "when": {
@@ -268,7 +268,7 @@
               }
             ]
           },
-          "say": "$AP$ צריך להיות ארוך יותר מ־$PB$. לאיזה קצה $P$ קרובה?"
+          "say": "$AP$ צריך להיות ארוך יותר מ $PB$. לאיזה קצה $P$ קרובה?"
         }
       ],
       "help": {
@@ -283,7 +283,7 @@
             },
             {
               "text": "$3$",
-              "say": "$3$ הם רק החלקים של $AP$. יש עוד חלק אחד ב־$PB$."
+              "say": "$3$ הם רק החלקים של $AP$. יש עוד חלק אחד ב $PB$."
             }
           ]
         },
@@ -295,7 +295,7 @@
       "slot": 3,
       "kind": "blanks",
       "title": "מביטים מנקודה אחרת",
-      "text": "אותה $P$, $AP:PB=3:1$. עכשיו יוצאים מנקודה $O$ ומגיעים ל־$P$ דרך $A$.",
+      "text": "אותה $P$, $AP:PB=3:1$. עכשיו יוצאים מנקודה $O$ ומגיעים ל $P$ דרך $A$.",
       "figure": {
         "x": [
           -3.6,
@@ -486,11 +486,11 @@
           "others": [
             {
               "tex": "3",
-              "say": "$3$ פעמים $\\overrightarrow{AB}$ היה מוציא אותנו הרחק מעבר ל־$B$. צריך חלק מהקטע."
+              "say": "$3$ פעמים $\\overrightarrow{AB}$ היה מוציא אותנו הרחק מעבר ל $B$. צריך חלק מהקטע."
             },
             {
               "tex": "\\tfrac14",
-              "say": "זה החלק מ־$P$ ל־$B$. אנחנו צועדים מ־$A$ ל־$P$."
+              "say": "זה החלק מ $P$ ל $B$. אנחנו צועדים מ $A$ ל $P$."
             }
           ]
         },
@@ -503,7 +503,7 @@
             },
             {
               "tex": "\\overrightarrow{OA}+\\overrightarrow{OB}",
-              "say": "שני החצים יוצאים מ־$O$. כדי לצאת מ־$A$ צריך להפוך את $\\overrightarrow{OA}$."
+              "say": "שני החצים יוצאים מ $O$. כדי לצאת מ $A$ צריך להפוך את $\\overrightarrow{OA}$."
             }
           ]
         },
@@ -522,10 +522,10 @@
         }
       ],
       "help": {
-        "nudge": "מ־$A$ ל־$P$ הולכים $\\frac34$ מהקטע.",
+        "nudge": "מ $A$ ל $P$ הולכים $\\frac34$ מהקטע.",
         "explain": "$\\overrightarrow{OP}=\\overrightarrow{OA}+\\frac34(\\overrightarrow{OB}-\\overrightarrow{OA})$. מכנסים: $\\overrightarrow{OP}=\\frac14\\overrightarrow{OA}+\\frac34\\overrightarrow{OB}$."
       },
-      "done": "סכום המקדמים הוא $1$. $P$ קרובה ל־$B$, ולכן דווקא המקדם של $\\overrightarrow{OB}$ גדול."
+      "done": "סכום המקדמים הוא $1$. $P$ קרובה ל $B$, ולכן דווקא המקדם של $\\overrightarrow{OB}$ גדול."
     },
     {
       "slot": 4,
@@ -539,7 +539,7 @@
             "text": "יחס $1:2$"
           },
           "right": "$\\frac23\\overrightarrow{OA}+\\frac13\\overrightarrow{OB}$",
-          "hint": "$P$ קרובה ל־$A$, ולכן $A$ מקבלת את המקדם הגדול."
+          "hint": "$P$ קרובה ל $A$, ולכן $A$ מקבלת את המקדם הגדול."
         },
         {
           "left": {
@@ -563,22 +563,22 @@
             "text": "יחס $4:1$"
           },
           "right": "$\\frac15\\overrightarrow{OA}+\\frac45\\overrightarrow{OB}$",
-          "hint": "חמישה חלקים בסך הכול. כמה מהם ב־$AP$?"
+          "hint": "חמישה חלקים בסך הכול. כמה מהם ב $AP$?"
         }
       ],
       "help": {
         "nudge": "המקדם של $\\overrightarrow{OB}$ הוא החלק של $AP$ מתוך $AB$.",
         "explain": "ביחס $m:n$ המקדם של $\\overrightarrow{OB}$ הוא $\\frac{m}{m+n}$, והמקדם של $\\overrightarrow{OA}$ הוא $\\frac{n}{m+n}$."
       },
-      "done": "המספרים מתחלפים בצד: $m$ שייך ל־$AP$, אבל הולך עם $\\overrightarrow{OB}$. מי שקרוב יותר, המקדם שלו גדול יותר."
+      "done": "המספרים מתחלפים בצד: $m$ שייך ל $AP$, אבל הולך עם $\\overrightarrow{OB}$. מי שקרוב יותר, המקדם שלו גדול יותר."
     },
     {
       "slot": 5,
       "kind": "input",
       "title": "עוברים לפירמידה",
-      "text": "$\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. הנקודה $D$ על $AB$, ו־$AD:DB=2:1$. כותבים $\\overrightarrow{SD}=x\\underline{u}+y\\underline{v}$. מהו $y$?",
+      "text": "$\\overrightarrow{SA}=\\underline{u}$, $\\overrightarrow{SB}=\\underline{v}$, $\\overrightarrow{SC}=\\underline{w}$. הנקודה $D$ על $AB$, ו $AD:DB=2:1$. כותבים $\\overrightarrow{SD}=x\\underline{u}+y\\underline{v}$. מהו $y$?",
       "figure": {
-        "label": "פירמידה SABC. D על AB קרובה ל־B, ו־K אמצע SC. חץ מ־K ל־D",
+        "label": "פירמידה SABC. D על AB קרובה ל B, ו K אמצע SC. חץ מ K ל D",
         "x": [
           -0.5565756014350294,
           4.532115611685239
@@ -767,7 +767,7 @@
         {
           "kind": "number",
           "value": 0.3333333333333333,
-          "say": "זה המקדם של $\\underline{u}$. $D$ קרובה ל־$B$, אז מי מקבל את המקדם הגדול?"
+          "say": "זה המקדם של $\\underline{u}$. $D$ קרובה ל $B$, אז מי מקבל את המקדם הגדול?"
         },
         {
           "kind": "number",
@@ -777,13 +777,13 @@
         {
           "kind": "number",
           "value": 0.5,
-          "say": "$\\frac12$ מתאים לאמצע. כאן $AD$ ארוך פי $2$ מ־$DB$."
+          "say": "$\\frac12$ מתאים לאמצע. כאן $AD$ ארוך פי $2$ מ $DB$."
         }
       ],
       "help": {
-        "nudge": "$S$ ממלאת כאן את התפקיד של $O$. כמה חלקים שווים יש ב־$AB$?",
+        "nudge": "$S$ ממלאת כאן את התפקיד של $O$. כמה חלקים שווים יש ב $AB$?",
         "sub": {
-          "ask": "איזה חלק מ־$AB$ הוא $AD$?",
+          "ask": "איזה חלק מ $AB$ הוא $AD$?",
           "options": [
             {
               "text": "$\\frac23$",
@@ -792,7 +792,7 @@
             },
             {
               "text": "$\\frac12$",
-              "say": "$DB$ הוא חצי מ־$AD$. אבל אנחנו משווים ל־$AB$ השלם."
+              "say": "$DB$ הוא חצי מ $AD$. אבל אנחנו משווים ל $AB$ השלם."
             }
           ]
         },
@@ -806,7 +806,7 @@
       "title": "קטע בין שתי נקודות",
       "text": "באותה פירמידה $K$ היא אמצע $SC$. סדרו את הדרך אל $\\overrightarrow{KD}$.",
       "figure": {
-        "label": "פירמידה SABC. D על AB קרובה ל־B, ו־K אמצע SC. חץ מ־K ל־D",
+        "label": "פירמידה SABC. D על AB קרובה ל B, ו K אמצע SC. חץ מ K ל D",
         "x": [
           -0.5565756014350294,
           4.532115611685239
@@ -992,7 +992,7 @@
         },
         {
           "text": "$\\overrightarrow{SD}=\\underline{u}+\\frac23\\overrightarrow{AB}$",
-          "why": "עכשיו אפשר ללכת מ־$S$ אל $D$, עם החלק שמצאנו."
+          "why": "עכשיו אפשר ללכת מ $S$ אל $D$, עם החלק שמצאנו."
         },
         {
           "text": "$\\overrightarrow{SD}=\\frac13\\underline{u}+\\frac23\\underline{v}$",
@@ -1000,12 +1000,12 @@
         },
         {
           "text": "מחסרים $\\overrightarrow{SK}=\\frac12\\underline{w}$: $\\ \\overrightarrow{KD}=\\frac13\\underline{u}+\\frac23\\underline{v}-\\frac12\\underline{w}$",
-          "why": "סוף פחות התחלה, אחרי ש־$\\overrightarrow{SD}$ כבר מפושט."
+          "why": "סוף פחות התחלה, אחרי ש $\\overrightarrow{SD}$ כבר מפושט."
         }
       ],
       "help": {
         "nudge": "מהי השורה היחידה שמשתמשת רק בנתון, בלי שום חישוב קודם?",
-        "explain": "יחס, הדרך מ־$S$ אל $D$, פישוט, ואז הפרש."
+        "explain": "יחס, הדרך מ $S$ אל $D$, פישוט, ואז הפרש."
       },
       "done": "כל חץ בין שתי נקודות פנימיות עובד כך: כותבים את שתיהן מאותה נקודת מוצא, ומחסרים."
     },
@@ -1017,12 +1017,12 @@
       "lines": [
         {
           "text": "$\\frac27+\\frac57=1$, ולכן $P$ על הישר $AB$",
-          "say": "נכון: סכום מקדמים $1$ מבטיח ש־$P$ על הישר."
+          "say": "נכון: סכום מקדמים $1$ מבטיח ש $P$ על הישר."
         },
         {
           "text": "ליד $\\overrightarrow{OA}$ כתוב $\\frac27$, ולכן $AP=\\frac27AB$",
           "wrong": true,
-          "say": "המקדם הגדול הוא של $\\overrightarrow{OB}$, ולכן $P$ קרובה ל־$B$ ו־$AP$ הוא דווקא הקטע הארוך."
+          "say": "המקדם הגדול הוא של $\\overrightarrow{OB}$, ולכן $P$ קרובה ל $B$ ו $AP$ הוא דווקא הקטע הארוך."
         },
         {
           "text": "$PB=AB-AP=\\frac57AB$",
@@ -1035,7 +1035,7 @@
       ],
       "help": {
         "nudge": "בלי חישוב: לאיזה קצה $P$ קרובה? האם התשובה הסופית מתאימה לזה?",
-        "explain": "$\\overrightarrow{OP}=\\overrightarrow{OA}+\\frac57\\overrightarrow{AB}$, ולכן $AP=\\frac57AB$ ו־$AP:PB=5:2$."
+        "explain": "$\\overrightarrow{OP}=\\overrightarrow{OA}+\\frac57\\overrightarrow{AB}$, ולכן $AP=\\frac57AB$ ו $AP:PB=5:2$."
       },
       "done": "$AP:PB=5:2$. בדיקה מהירה: מקדם גדול פירושו קרוב."
     },
@@ -1049,7 +1049,7 @@
         "$\\overrightarrow{OP}=\\overrightarrow{OA}+\\frac{m}{m+n}\\overrightarrow{AB}$",
         "הקצה הקרוב מקבל את המקדם הגדול, והסכום הוא $1$"
       ],
-      "model": "ב־$AB$ יש $m+n$ חלקים, ו־$AP$ הוא $m$ מהם. לכן $\\overrightarrow{OP}=\\overrightarrow{OA}+\\frac{m}{m+n}\\overrightarrow{AB}$, וזה שווה ל־$\\frac{n}{m+n}\\overrightarrow{OA}+\\frac{m}{m+n}\\overrightarrow{OB}$. בודקים שסכום המקדמים $1$ ושהקצה הקרוב ל־$P$ קיבל את המקדם הגדול."
+      "model": "ב $AB$ יש $m+n$ חלקים, ו $AP$ הוא $m$ מהם. לכן $\\overrightarrow{OP}=\\overrightarrow{OA}+\\frac{m}{m+n}\\overrightarrow{AB}$, וזה שווה ל $\\frac{n}{m+n}\\overrightarrow{OA}+\\frac{m}{m+n}\\overrightarrow{OB}$. בודקים שסכום המקדמים $1$ ושהקצה הקרוב ל $P$ קיבל את המקדם הגדול."
     }
   ],
   "takeaways": [

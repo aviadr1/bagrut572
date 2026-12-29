@@ -31,7 +31,7 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=-vHyuTOALSk",
-    "title": "הסתברות עץ-כיתה ט.\" לפחות אחד יפעל...\" ,\" רק אחד יפעל...\"",
+    "title": "הסתברות עץ כיתה ט.\" לפחות אחד יפעל...\" ,\" רק אחד יפעל...\"",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g9-probability",
@@ -42,12 +42,12 @@
       "g9-probability/01-basic-and-two-stage/02-table-and-tree"
     ],
     "minutes": 11,
-    "why": "הסתברות דו-שלבית עם דיאגרמת עץ לכיתה ט׳, כולל ״לפחות אחד״ ו״רק אחד״."
+    "why": "הסתברות דו שלבית עם דיאגרמת עץ לכיתה ט׳, כולל ״לפחות אחד״ ו״רק אחד״."
   },
   {
     "url": "https://www.youtube.com/watch?v=y363HpFYzmc",
-    "title": "הסתברות - דיאגרמת עץ | שאלון 804 ג' עמ' 546 שאלה 46 | פתרון וידאו",
-    "channel": "MY.GEVA - אתר פתרונות וידאו במתמטיקה מבית יואל גבע",
+    "title": "הסתברות, דיאגרמת עץ | שאלון 804 ג' עמ' 546 שאלה 46 | פתרון וידאו",
+    "channel": "MY.GEVA, אתר פתרונות וידאו במתמטיקה מבית יואל גבע",
     "lang": "he",
     "topic": "g9-probability",
     "lessons": [
@@ -57,7 +57,7 @@
       "g9-probability/01-basic-and-two-stage/02-table-and-tree"
     ],
     "minutes": 10,
-    "why": "פתרון שאלת הסתברות דו-שלבית מסודרת בעזרת דיאגרמת עץ."
+    "why": "פתרון שאלת הסתברות דו שלבית מסודרת בעזרת דיאגרמת עץ."
   },
   {
     "url": "https://www.youtube.com/watch?v=Zxvc6iPKdec",
@@ -72,11 +72,11 @@
       "g9-probability/01-basic-and-two-stage/02-table-and-tree"
     ],
     "minutes": 5,
-    "why": "ספירת אפשרויות וחישוב הסתברות דו-שלבית בעזרת דיאגרמת עץ (באנגלית)."
+    "why": "ספירת אפשרויות וחישוב הסתברות דו שלבית בעזרת דיאגרמת עץ (באנגלית)."
   },
   {
     "url": "https://www.youtube.com/watch?v=aqvHGzY8PL4",
-    "title": "דיאגרמת עץ - הוצאה ללא החזרה",
+    "title": "דיאגרמת עץ, הוצאה ללא החזרה",
     "channel": "עובד לב ארי",
     "lang": "he",
     "topic": "g9-probability",
@@ -91,8 +91,8 @@
   },
   {
     "url": "https://www.youtube.com/watch?v=6FZZVlgC5oE",
-    "title": "הסתברות - דיאגרמת עץ | שאלון 801 עמ' 497 שאלה 6 | פתרון וידאו",
-    "channel": "MY.GEVA - אתר פתרונות וידאו במתמטיקה מבית יואל גבע",
+    "title": "הסתברות, דיאגרמת עץ | שאלון 801 עמ' 497 שאלה 6 | פתרון וידאו",
+    "channel": "MY.GEVA, אתר פתרונות וידאו במתמטיקה מבית יואל גבע",
     "lang": "he",
     "topic": "g9-probability",
     "lessons": [
@@ -102,6 +102,6 @@
       "g9-probability/01-basic-and-two-stage/03-without-replacement"
     ],
     "minutes": 12,
-    "why": "פתרון שאלה משולבת בהסתברות דו-שלבית בעזרת דיאגרמת עץ."
+    "why": "פתרון שאלה משולבת בהסתברות דו שלבית בעזרת דיאגרמת עץ."
   }
 ]

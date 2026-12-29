@@ -8,7 +8,7 @@
       "slot": 1,
       "kind": "predict",
       "title": "כמה וקטורים שונים?",
-      "text": "בתיבה מסמנים חצים על $AB$, $DC$, $A'B'$ ו־$D'C'$, כולם באותו כיוון. כמה וקטורים שונים קיבלנו?",
+      "text": "בתיבה מסמנים חצים על $AB$, $DC$, $A'B'$ ו $D'C'$, כולם באותו כיוון. כמה וקטורים שונים קיבלנו?",
       "figure": {
         "label": "תיבה שבה ארבעה מקצועות מקבילים מסומנים בחצים באותו כיוון",
         "x": [
@@ -328,9 +328,9 @@
       "slot": 2,
       "kind": "choice",
       "title": "מוצאים תאום",
-      "text": "$\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. איזה חץ שווה גם הוא ל־$\\underline{v}$?",
+      "text": "$\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. איזה חץ שווה גם הוא ל $\\underline{v}$?",
       "figure": {
-        "label": "תיבה עם החצים u, v, w שיוצאים מ־A",
+        "label": "תיבה עם החצים u, v, w שיוצאים מ A",
         "x": [
           -2.207082913043929,
           4.236564283564786
@@ -646,11 +646,11 @@
         {
           "text": "$\\overrightarrow{B'C'}$",
           "ok": true,
-          "say": "מקביל ל־$AD$, באותו אורך ובאותו כיוון."
+          "say": "מקביל ל $AD$, באותו אורך ובאותו כיוון."
         },
         {
           "text": "$\\overrightarrow{CB}$",
-          "say": "המקצוע הנכון, אבל ההליכה מ־$C$ ל־$B$ היא נגד הכיוון של $\\overrightarrow{AD}$. זה $-\\underline{v}$."
+          "say": "המקצוע הנכון, אבל ההליכה מ $C$ ל $B$ היא נגד הכיוון של $\\overrightarrow{AD}$. זה $-\\underline{v}$."
         },
         {
           "text": "$\\overrightarrow{BB'}$",
@@ -658,12 +658,12 @@
         },
         {
           "text": "$\\overrightarrow{DC}$",
-          "say": "$DC$ מקביל ל־$AB$, ולכן זה $\\underline{u}$."
+          "say": "$DC$ מקביל ל $AB$, ולכן זה $\\underline{u}$."
         }
       ],
       "help": {
-        "nudge": "חפשו מקצוע שמקביל ל־$AD$, ואז בדקו את סדר האותיות.",
-        "explain": "$AD\\parallel B'C'$, ומ־$B'$ ל־$C'$ הולכים באותו כיוון כמו מ־$A$ ל־$D$. לכן $\\overrightarrow{B'C'}=\\underline{v}$."
+        "nudge": "חפשו מקצוע שמקביל ל $AD$, ואז בדקו את סדר האותיות.",
+        "explain": "$AD\\parallel B'C'$, ומ $B'$ ל $C'$ הולכים באותו כיוון כמו מ $A$ ל $D$. לכן $\\overrightarrow{B'C'}=\\underline{v}$."
       },
       "done": "שתי בדיקות בכל פעם: **מקביל** למי? ובאיזה **כיוון** הולכים?"
     },
@@ -671,7 +671,7 @@
       "slot": 3,
       "kind": "manipulate",
       "title": "הולכים על המקצועות",
-      "text": "אתם עומדים ב־$D$ וצריכים להגיע ל־$B'$. בכל כיוון אפשר ללכת צעד קדימה ($1$), צעד אחורה ($-1$) או לא ללכת ($0$).",
+      "text": "אתם עומדים ב $D$ וצריכים להגיע ל $B'$. בכל כיוון אפשר ללכת צעד קדימה ($1$), צעד אחורה ($-1$) או לא ללכת ($0$).",
       "widget": {
         "label": "תיבה, ומסלול שיוצא מהקודקוד D לפי הצעדים שבחרתם",
         "x": [
@@ -759,7 +759,7 @@
               }
             ]
           },
-          "say": "יצאתם מהתיבה. מ־$D$ חוזרים לכיוון $A$, וזה נגד $\\underline{v}$."
+          "say": "יצאתם מהתיבה. מ $D$ חוזרים לכיוון $A$, וזה נגד $\\underline{v}$."
         },
         {
           "when": {
@@ -782,7 +782,7 @@
               }
             ]
           },
-          "say": "הגעתם ל־$C'$. נשאר מקצוע אחד עד $B'$."
+          "say": "הגעתם ל $C'$. נשאר מקצוע אחד עד $B'$."
         },
         {
           "when": {
@@ -805,7 +805,7 @@
               }
             ]
           },
-          "say": "הגעתם ל־$A'$. עוד צעד אחד לאורך $\\underline{u}$."
+          "say": "הגעתם ל $A'$. עוד צעד אחד לאורך $\\underline{u}$."
         },
         {
           "when": {
@@ -835,22 +835,22 @@
         }
       ],
       "help": {
-        "nudge": "השוו בין $D$ ל־$B'$: מה צריך להשתנות? ימין או שמאל, קדימה או אחורה, למעלה או למטה?",
+        "nudge": "השוו בין $D$ ל $B'$: מה צריך להשתנות? ימין או שמאל, קדימה או אחורה, למעלה או למטה?",
         "sub": {
-          "ask": "לאן מגיעים מ־$D$ בצעד אחד של $-\\underline{v}$?",
+          "ask": "לאן מגיעים מ $D$ בצעד אחד של $-\\underline{v}$?",
           "options": [
             {
-              "text": "ל־$A$",
+              "text": "ל $A$",
               "ok": true,
-              "say": "כן: $\\overrightarrow{DA}=-\\underline{v}$. משם ממשיכים ל־$B$ ולמעלה."
+              "say": "כן: $\\overrightarrow{DA}=-\\underline{v}$. משם ממשיכים ל $B$ ולמעלה."
             },
             {
-              "text": "ל־$C$",
-              "say": "מ־$D$ ל־$C$ הולכים לאורך $\\underline{u}$. $\\underline{v}$ הוא הכיוון של $\\overrightarrow{AD}$."
+              "text": "ל $C$",
+              "say": "מ $D$ ל $C$ הולכים לאורך $\\underline{u}$. $\\underline{v}$ הוא הכיוון של $\\overrightarrow{AD}$."
             }
           ]
         },
-        "explain": "$D\\to A\\to B\\to B'$: אחורה ב־$\\underline{v}$, קדימה ב־$\\underline{u}$, ולמעלה ב־$\\underline{w}$."
+        "explain": "$D\\to A\\to B\\to B'$: אחורה ב $\\underline{v}$, קדימה ב $\\underline{u}$, ולמעלה ב $\\underline{w}$."
       },
       "done": "$\\overrightarrow{DB'}=\\underline{u}-\\underline{v}+\\underline{w}$. לא מדדנו שום אורך, רק טיילנו על מקצועות."
     },
@@ -858,9 +858,9 @@
       "slot": 4,
       "kind": "choice",
       "title": "ומה אם נבחר מסלול אחר?",
-      "text": "חבר הלך מ־$D$ ל־$B'$ בדרך אחרת: $D\\to D'\\to C'\\to B'$. איזה ביטוי הוא יקבל?",
+      "text": "חבר הלך מ $D$ ל $B'$ בדרך אחרת: $D\\to D'\\to C'\\to B'$. איזה ביטוי הוא יקבל?",
       "figure": {
-        "label": "תיבה עם המסלול מ־D דרך D' ו־C' אל B'",
+        "label": "תיבה עם המסלול מ D דרך D' ו C' אל B'",
         "x": [
           -2.207082913043929,
           4.236564283564786
@@ -1153,7 +1153,7 @@
         },
         {
           "text": "$\\underline{w}+\\underline{u}+\\underline{v}$",
-          "say": "בדקו את הצעד האחרון: מ־$C'$ ל־$B'$ הולכים נגד $\\underline{v}$."
+          "say": "בדקו את הצעד האחרון: מ $C'$ ל $B'$ הולכים נגד $\\underline{v}$."
         },
         {
           "text": "ביטוי אחר, כי המסלול אחר",
@@ -1170,9 +1170,9 @@
       "slot": 5,
       "kind": "input",
       "title": "במנסרה חסר מקצוע",
-      "text": "במנסרה $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. ל־$BC$ אין אות. עברו דרך $A$ והביעו את $\\overrightarrow{BC'}$ בצורה $x\\underline{u}+y\\underline{v}+z\\underline{w}$. מהו $x$?",
+      "text": "במנסרה $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AC}=\\underline{v}$, $\\overrightarrow{AA'}=\\underline{w}$. ל $BC$ אין אות. עברו דרך $A$ והביעו את $\\overrightarrow{BC'}$ בצורה $x\\underline{u}+y\\underline{v}+z\\underline{w}$. מהו $x$?",
       "figure": {
-        "label": "מנסרה משולשת ABCA'B'C' עם החצים u מ־A ל־B, v מ־A ל־C, w מ־A ל־A'",
+        "label": "מנסרה משולשת ABCA'B'C' עם החצים u מ A ל B, v מ A ל C, w מ A ל A'",
         "x": [
           -1.2907911040443973,
           3.707046247298813
@@ -1395,7 +1395,7 @@
         {
           "kind": "number",
           "value": 1,
-          "say": "$\\underline{u}$ מצביע מ־$A$ ל־$B$. אתם יוצאים מ־$B$ וחוזרים ל־$A$."
+          "say": "$\\underline{u}$ מצביע מ $A$ ל $B$. אתם יוצאים מ $B$ וחוזרים ל $A$."
         },
         {
           "kind": "number",
@@ -1429,7 +1429,7 @@
       "title": "חצים במנסרה",
       "text": "אותה מנסרה. התאימו לכל חץ את הביטוי שלו.",
       "figure": {
-        "label": "מנסרה משולשת ABCA'B'C' עם החצים u מ־A ל־B, v מ־A ל־C, w מ־A ל־A'",
+        "label": "מנסרה משולשת ABCA'B'C' עם החצים u מ A ל B, v מ A ל C, w מ A ל A'",
         "x": [
           -1.2907911040443973,
           3.707046247298813
@@ -1657,7 +1657,7 @@
             "text": "$\\overrightarrow{A'B}$"
           },
           "right": "$\\underline{u}-\\underline{w}$",
-          "hint": "יורדים מ־$A'$ ל־$A$, ואז הולכים ל־$B$."
+          "hint": "יורדים מ $A'$ ל $A$, ואז הולכים ל $B$."
         },
         {
           "left": {
@@ -1665,7 +1665,7 @@
             "text": "$\\overrightarrow{CA'}$"
           },
           "right": "$\\underline{w}-\\underline{v}$",
-          "hint": "חוזרים מ־$C$ ל־$A$, ואז עולים."
+          "hint": "חוזרים מ $C$ ל $A$, ואז עולים."
         },
         {
           "left": {
@@ -1688,7 +1688,7 @@
       "title": "איפה נפלה הטעות?",
       "text": "בסיס הפירמידה הוא מקבילית, וכל המקצועות הצדדיים שווים. $\\overrightarrow{AB}=\\underline{u}$, $\\overrightarrow{AD}=\\underline{v}$, $\\overrightarrow{AS}=\\underline{w}$. כך כתב תלמיד:",
       "figure": {
-        "label": "פירמידה SABCD שבסיסה מקבילית, עם החצים u מ־A ל־B, v מ־A ל־D, w מ־A ל־S",
+        "label": "פירמידה SABCD שבסיסה מקבילית, עם החצים u מ A ל B, v מ A ל D, w מ A ל S",
         "x": [
           -2.1000433967287457,
           4.223419079806781
@@ -1891,7 +1891,7 @@
         {
           "text": "$|\\overrightarrow{CS}|=|\\overrightarrow{AS}|$, ולכן $\\overrightarrow{CS}=\\underline{w}$",
           "wrong": true,
-          "say": "האורכים שווים, אבל הכיוונים שונים. המקצועות נפגשים ב־$S$, ולכן אינם מקבילים."
+          "say": "האורכים שווים, אבל הכיוונים שונים. המקצועות נפגשים ב $S$, ולכן אינם מקבילים."
         },
         {
           "text": "$\\overrightarrow{SC}=-\\underline{w}$",

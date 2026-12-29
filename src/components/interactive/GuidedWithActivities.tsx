@@ -56,7 +56,7 @@ export default function GuidedWithActivities({ children, ...props }: React.Props
             {list.items.map(a => <a key={a.slot} href={`#learn-${a.slot}`}
               aria-current={a === current ? 'true' : undefined}><MathText text={a.step.title} /></a>)}
           </nav>}
-          <Activity key={current.slot} step={current.step} />
+          <Activity key={current.slot} step={current.step} goal={props.goal} />
           <CopyLink key={'copy-' + current.slot} slot={current.slot} />
         </> : <>
           {failed && <p role="alert">הפעילות לא נטענה. <button type="button" className="btn btn-quiet"

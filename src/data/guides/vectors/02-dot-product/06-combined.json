@@ -299,7 +299,7 @@
           "others": [
             {
               "tex": "8",
-              "say": "$2\\cdot4=8$, ונשאר לכפול ב־$\\frac12$."
+              "say": "$2\\cdot4=8$, ונשאר לכפול ב $\\frac12$."
             },
             {
               "tex": "2",
@@ -325,7 +325,7 @@
         "nudge": "בכל שורה: אורך כפול אורך כפול קוסינוס. לווקטור עם עצמו הזווית $0^\\circ$.",
         "explain": "$\\underline{u}\\cdot\\underline{v}=2$, $\\underline{u}\\cdot\\underline{w}=\\underline{v}\\cdot\\underline{w}=4$, $|\\underline{u}|^2=|\\underline{v}|^2=4$, $|\\underline{w}|^2=16$."
       },
-      "done": "שישה מספרים: $4,4,16$ בריבועים ו־$2,4,4$ במכפלות. מכאן לא צריך יותר את הזוויות."
+      "done": "שישה מספרים: $4,4,16$ בריבועים ו $2,4,4$ במכפלות. מכאן לא צריך יותר את הזוויות."
     },
     {
       "slot": 3,
@@ -520,7 +520,7 @@
         {
           "kind": "number",
           "value": 3.4641016151377544,
-          "say": "שכחתם את ה־$\\frac12$ של אמצע הקטע."
+          "say": "שכחתם את ה $\\frac12$ של אמצע הקטע."
         },
         {
           "kind": "number",
@@ -529,14 +529,14 @@
         }
       ],
       "help": {
-        "nudge": "$\\overrightarrow{SM}=\\frac12(\\underline{u}+\\underline{v})$. העלו בריבוע, כולל ה־$\\frac12$.",
+        "nudge": "$\\overrightarrow{SM}=\\frac12(\\underline{u}+\\underline{v})$. העלו בריבוע, כולל ה $\\frac12$.",
         "sub": {
           "ask": "$(\\underline{u}+\\underline{v})\\cdot(\\underline{u}+\\underline{v})=?$",
           "options": [
             {
               "text": "$4+2\\cdot2+4=12$",
               "ok": true,
-              "say": "כן. עכשיו כפלו ב־$\\frac14$."
+              "say": "כן. עכשיו כפלו ב $\\frac14$."
             },
             {
               "text": "$4+4=8$",
@@ -719,32 +719,32 @@
         {
           "text": "$\\dfrac{4}{4\\sqrt3}$",
           "ok": true,
-          "say": "$\\underline{w}\\cdot\\overrightarrow{SM}=\\frac12(4+4)=4$, והאורכים $4$ ו־$\\sqrt3$."
+          "say": "$\\underline{w}\\cdot\\overrightarrow{SM}=\\frac12(4+4)=4$, והאורכים $4$ ו $\\sqrt3$."
         },
         {
           "text": "$\\dfrac{8}{4\\sqrt3}$",
-          "say": "$\\underline{w}\\cdot\\overrightarrow{SM}$ הוא חצי הסכום של $4$ ו־$4$. וגם: יוצא יותר מ־$1$, וקוסינוס לא יכול."
+          "say": "$\\underline{w}\\cdot\\overrightarrow{SM}$ הוא חצי הסכום של $4$ ו $4$. וגם: יוצא יותר מ $1$, וקוסינוס לא יכול."
         },
         {
           "text": "$\\dfrac12$, כי כל הזוויות $60^\\circ$",
-          "say": "$60^\\circ$ היא הזווית עם המקצועות. $SM$ עובר ביניהם, קרוב יותר ל־$SC$."
+          "say": "$60^\\circ$ היא הזווית עם המקצועות. $SM$ עובר ביניהם, קרוב יותר ל $SC$."
         },
         {
           "text": "$\\dfrac{4}{4\\cdot3}$",
-          "say": "במכנה באים אורכים. $SM=\\sqrt3$, ו־$3$ הוא הריבוע."
+          "say": "במכנה באים אורכים. $SM=\\sqrt3$, ו $3$ הוא הריבוע."
         }
       ],
       "help": {
         "nudge": "חשבו $\\underline{w}\\cdot\\frac12(\\underline{u}+\\underline{v})$ מהטבלה, וחלקו במכפלת האורכים.",
         "explain": "$\\cos\\angle CSM=\\frac4{4\\sqrt3}=\\frac1{\\sqrt3}$, והזווית $54.7^\\circ$ בקירוב."
       },
-      "done": "$\\angle CSM\\approx54.7^\\circ$, קטנה מ־$60^\\circ$. הגיוני, כי $SM$ הוא הכיוון ה״אמצעי״."
+      "done": "$\\angle CSM\\approx54.7^\\circ$, קטנה מ $60^\\circ$. הגיוני, כי $SM$ הוא הכיוון ה״אמצעי״."
     },
     {
       "slot": 5,
       "kind": "input",
       "title": "סעיף ג: עקב הגובה",
-      "text": "$H$ עקב הגובה מ־$C$ לפאה $SAB$. מסימטריה $\\overrightarrow{SH}=x(\\underline{u}+\\underline{v})$. התנאי מול $\\underline{u}$: $(\\overrightarrow{SH}-\\underline{w})\\cdot\\underline{u}=0$. מהו $x$?",
+      "text": "$H$ עקב הגובה מ $C$ לפאה $SAB$. מסימטריה $\\overrightarrow{SH}=x(\\underline{u}+\\underline{v})$. התנאי מול $\\underline{u}$: $(\\overrightarrow{SH}-\\underline{w})\\cdot\\underline{u}=0$. מהו $x$?",
       "before": "x=",
       "answer": {
         "kind": "number",
@@ -760,7 +760,7 @@
         {
           "kind": "number",
           "value": 0.5,
-          "say": "$\\frac12$ היה שם את $H$ ב־$M$. בדקו עם המשוואה."
+          "say": "$\\frac12$ היה שם את $H$ ב $M$. בדקו עם המשוואה."
         },
         {
           "kind": "number",
@@ -800,13 +800,13 @@
       "text": "$\\overrightarrow{SH}=\\frac23\\underline{u}+\\frac23\\underline{v}$. איפה $H$ ביחס למשולש $SAB$?",
       "options": [
         {
-          "text": "מחוץ למשולש, מעבר ל־$AB$",
+          "text": "מחוץ למשולש, מעבר ל $AB$",
           "ok": true,
           "say": "סכום המקדמים $\\frac43>1$."
         },
         {
           "text": "בתוך המשולש",
-          "say": "בתוך המשולש סכום המקדמים קטן מ־$1$. מה הסכום כאן?"
+          "say": "בתוך המשולש סכום המקדמים קטן מ $1$. מה הסכום כאן?"
         },
         {
           "text": "על הצלע $AB$",
@@ -814,8 +814,8 @@
         }
       ],
       "help": {
-        "nudge": "השוו ל־$\\overrightarrow{SM}=\\frac12\\underline{u}+\\frac12\\underline{v}$, שנמצאת על $AB$.",
-        "explain": "$\\overrightarrow{SH}=\\frac43\\overrightarrow{SM}$: ממשיכים שליש מעבר ל־$M$."
+        "nudge": "השוו ל $\\overrightarrow{SM}=\\frac12\\underline{u}+\\frac12\\underline{v}$, שנמצאת על $AB$.",
+        "explain": "$\\overrightarrow{SH}=\\frac43\\overrightarrow{SM}$: ממשיכים שליש מעבר ל $M$."
       },
       "done": "זה תקין לגמרי. נפח מחשבים עם הגובה $CH$ גם כשהוא מחוץ לפירמידה."
     },
@@ -825,7 +825,7 @@
       "title": "סעיף ד: נפח",
       "text": "$\\overrightarrow{SH}=\\frac43\\overrightarrow{SM}$, $SM=\\sqrt3$, $SC=4$. שטח הבסיס $SAB$ כבר חושב: $\\frac12\\cdot2\\cdot2\\cdot\\sin60^\\circ=\\sqrt3$. סדרו את חישוב הנפח.",
       "figure": {
-        "label": "אותה פירמידה, והגובה CH נופל מחוץ למשולש SAB, מעבר ל־AB",
+        "label": "אותה פירמידה, והגובה CH נופל מחוץ למשולש SAB, מעבר ל AB",
         "x": [
           -0.2757394867537607,
           2.2453072492806228
