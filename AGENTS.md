@@ -31,7 +31,8 @@ Emphasis: sequences, complex, complex-sequences get the most depth.
 Long lessons are out. Each lesson is split into 3-8 short units (תת-שיעורים), ordered by difficulty. A unit = ONE technique that a student can read, watch, practise and be tested on in one sitting.
 - File: `src/content/lessons/<lesson id>/<nn-slug>.mdx`; its id is `<lesson id>/<nn-slug>`. Frontmatter: title (names the technique, e.g. "מציאת המנה משני איברים"), summary, minutes (at most 8), level 1-4, technique, goals (1-2).
 - Unit body: EXPLAIN, do not summarise (user feedback: explanations were not good enough; the earlier 300-word cap turned units into cheat sheets and is cancelled). Short means one technique, not few words: usually 400-700 Hebrew words. A concrete case the reader can work out > what is going on and why it must be so, in words and in a picture > the rule, arriving as the answer to a question already asked > Steps > 2-3 Examples where the thinking is written out (why this move, how to check) > Mistake with the reason people make it. Main reasoning stays visible; only solutions to try alone and long formal proofs go in a Reveal. `docs/explaining.md` is the standard, and its first rule comes before everything else: explain it as Feynman would to a teenager.
-- `<lesson id>.mdx` stays as a short overview (up to about 200 words: a real thing, what we learn from it and why, what comes in the units). The list of units is appended automatically.
+- `<lesson id>.mdx` stays as a short overview (up to about 200 words: a real thing, what we learn from it and why, what comes in the units). The list of units is appended automatically. Its `story` field asks, in one question, the real problem it opens with (engineering, trade, navigation, armies, everyday life).
+- Required, and checked by `tests/ideas.test.ts`: a `story` for every lesson, a big idea in `src/content/ideas` for every lesson and topic, and a motivation in `src/data/aids/motivation` for every unit. Each unit page shows all three at the top.
 - The last unit of a lesson combines the techniques at bagrut level.
 - Exercises: set `unit`. Each unit has at least 4 practice exercises with rising level and 3-5 with `use: 'quiz'` (short, single part, auto-checkable, not copies of the practice). Emphasis topics: 6+ practice. Multi-part level-4 questions belong to the last unit.
 - Videos: `units` on each Video, best match per unit; one video may serve several.
@@ -40,11 +41,11 @@ Long lessons are out. Each lesson is split into 3-8 short units (תת-שיעור
 `tests/courses.test.ts` checks ready units against the MDX files, guided records and exercise banks. `tests/content.test.ts` checks the links between lessons, units, exercises and videos.
 
 ## Site structure
-- Four sections, in `src/lib/site.ts`: נושאים, לתרגל, בחינה (מבחנים in a grade), נוסחאות. "ללמוד" is the name of the site, not of a section. The header, breadcrumbs and hub lists read that file. A new page is added there, or linked from a page that is.
+- Five sections, in `src/lib/site.ts`: נושאים, רעיונות, לתרגל, בחינה (מבחנים in a grade), נוסחאות. "ללמוד" is the name of the site, not of a section. The header, breadcrumbs and hub lists read that file. A new page is added there, or linked from a page that is.
 - One word per level, in every text: נושא > שיעור > יחידה. Not חלק or תת־שיעור. Difficulty: קל, רגיל, מאתגר, רמת בגרות.
 - A unit opens on the explanation. Order of steps: להבין (`#read`), לצפות (`#watch`), לנסות יחד (`#learn`), לתרגל (`#practice`), להיבחן (`#quiz`).
 - The spiral (home, topic pages, `/practice/`) is one component: `src/lib/spiral-picker.ts` over `src/lib/shell.ts`, fed with a `View`. Every page that shows it also has a plain list under it.
-- `bun run build && bun run check:links` runs in CI. A page that cannot be reached from the four hubs, or a broken internal link or #anchor, stops the deploy.
+- `bun run build && bun run check:links` runs in CI. A page that cannot be reached from the section hubs, or a broken internal link or #anchor, stops the deploy.
 
 ## Hebrew style
 Direct, second person plural or neutral ("נחשב", "שימו לב"), short sentences. No marketing talk, no emoji. Explain why before how.

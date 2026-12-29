@@ -23,6 +23,10 @@ This comes before every other rule of style here. The user's words: explain thin
 
 ### How a page opens (user decision, 27.12.2026)
 
+Take the scene from wherever the mathematics was needed most: any era or people, such as Babylonian merchants, Arab scholars, crusaders, Leonardo da Vinci, Galileo, Newton, engineers or today's daily life. Choose what explains this material best, not the most famous name, and keep a scene that already does it (user decision, 29.12.2026).
+
+The lesson's `story` field holds this problem as one question. It is what students see on every unit page, on the ideas page and at home, so it names the people and the difficulty, not the technique: "הצבא הרומי צריך לבנות גשר, ובגדה השנייה מחכה האויב. איך מודדים את רוחב הנהר בלי לחצות אותו?"
+
 1. **Set the scene.** Where are we, who needs what, and why. Never open with "ה..." about a thing the reader has not met. "רוצים לדעת מה רוחב האגם" fails: which lake? "נניח שאתם מודדי קרקע בצבא הרומי. הצבא הגיע לנהר וצריך לבנות עליו גשר" works.
 2. **A drawing of the scene comes at once**, right after the opening sentences and before any solution. No letters or numbers in it that were not introduced.
 3. **First the obvious way**, and it must really fail: an enemy on the other bank, a distance no tape can reach. The first version of the model measured a quiet lake from a boat, and the user said that the boat was the better idea. If the simple way is good enough, the problem does not need the maths: choose another problem.

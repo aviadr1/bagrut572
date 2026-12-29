@@ -1,0 +1,20 @@
+---
+/** At the top of every unit: the real problem its lesson opens with, and the big idea behind it. */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { renderMath } from '../MathText';
+interface Props { lesson: CollectionEntry<'lessons'> }
+const { lesson } = Astro.props;
+const idea = (await getCollection('ideas')).find((i) => i.id === lesson.id);
+---
+<aside class="lesson-story" aria-label="למה צריך את זה בעולם">
+  {lesson.data.story && <a href={`/lessons/${lesson.id}/#story`}><small>הסיפור שפותח את השיעור</small><span set:html={renderMath(lesson.data.story)} /></a>}
+  {idea && <a href={`/ideas/${idea.id}/`}><small>הרעיון הגדול</small><span>{idea.data.title}</span></a>}
+</aside>
+<style>
+  .lesson-story { display: grid; gap: .5rem; margin: 0 0 1.5rem; }
+  a { display: block; padding: .7rem 1rem; border-radius: var(--radius); background: var(--accent-soft); color: var(--fg); text-decoration: none; line-height: 1.5; }
+  a:hover span { text-decoration: underline; text-underline-offset: .22em; }
+  small { display: block; color: var(--accent); font-size: .9375rem; font-weight: 600; }
+  @media (min-width: 48rem) { .lesson-story { grid-template-columns: 3fr 2fr; } }
+  @media print { .lesson-story { display: none; } }
+</style>

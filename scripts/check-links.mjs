@@ -1,4 +1,4 @@
-// Walks the built site (dist/) from the four section hubs, following only links in the content of a page (not the header or footer).
+// Walks the built site (dist/) from the section hubs, following only links in the content of a page (not the header or footer).
 // Fails on a page nobody can reach, a broken internal link or #anchor, and a hub that does not list its own pages.
 // Pages of a topic that is not ready (see src/data/courses.ts) are hidden: they must say noindex, and no other page may link to them.
 // Usage: bun run build && bun run check:links
@@ -76,4 +76,4 @@ for (const [url, page] of pages) {
 }
 
 if (problems.length) { console.error(`${problems.slice(0, 60).join('\n')}\n${problems.length} problems`); process.exit(1); }
-console.log(`${pages.size} pages, ${hidden.size} of them hidden (topics that are not ready), the others all reachable from the four sections (at most ${Math.max(...reached.values())} links deep), no broken internal link.`);
+console.log(`${pages.size} pages, ${hidden.size} of them hidden (topics that are not ready), the others all reachable from the sections (at most ${Math.max(...reached.values())} links deep), no broken internal link.`);

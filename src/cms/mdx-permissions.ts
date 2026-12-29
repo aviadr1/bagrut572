@@ -615,7 +615,6 @@ export const permissions: Record<string, readonly string[]> = {
     "5c739882d9300571cfadb022742c86b134fe13bdcf1f12f4ce38ff9a2eaa9849", // lessons/g9-geometry/01-parallel-lines/03-parallel-combined
     "5cae32af7320a4cfb4d49d793c77e2560918ce7bffde637a9d68bc332a432a46", // lessons/sequences/03-infinite-sum/02-formula
     "61ee4453e79db14d32fd3d3486c9d10130030cff1597f0de7882f2db0ca197b2", // lessons/g10-derivative/03-tangent
-    "717cfb1f4761f233b5e70f86c628a3a1855d9c687949fca594e7732f6309837e", // lessons/g9-geometry/01-parallel-lines
     "731a1026e90ca939b4453e1788d5cb4ed66d6ea62e15541b9ada24c518b4f99d", // lessons/g9-geometry/01-parallel-lines/02-prove-parallel
     "75159d6edc4b14df7488a4ab093fe1ab602e7531a0151b50a2ac4307a95110ca", // lessons/g9-geometry/03-quadrilaterals/04-midsegment-and-right
     "75e71cfa3cbcdd697bfe260e447a4e22e6313d6d1e152c2654d4ae0ee85cf282", // lessons/g9-geometry/02-isosceles/03-isosceles-combined
@@ -646,7 +645,6 @@ export const permissions: Record<string, readonly string[]> = {
     "a7228623b59173a644cd416c5dc7626f3669de12df8c50c5f2ef0266c99965b2", // lessons/sequences/03-infinite-sum/02-formula
     "ad5c5e77b080e2f02adde18a30db9db7d51c8c1800ab88da7635f4f64ee3682c", // lessons/g9-geometry/01-parallel-lines/03-parallel-combined
     "b198bb13e5d61fc86c244f3eb44d0d5396fcf849ba03f2807dcaba94328d1e87", // lessons/g9-geometry/01-parallel-lines/02-prove-parallel
-    "b5cb3e573f83bb4ed608c907d61f05375617587c1cc83843344a88d46cf061b1", // lessons/g9-geometry/02-isosceles
     "bc2833292e0355dbbe2555a1ccc7e76bdd38c23c01920c89eb7a2fd8e8526492", // lessons/sequences/03-infinite-sum/03-find-ratio
     "bd0dc840412afd384ebe370fd25128257e3b8b211f6f48be8a2652aff847dc91", // lessons/g10-extremum/03-on-graphs
     "bff94889fd39e1fbec4c1e1eda3e9dacd7c1ab2213c0d1b26b1cca8a4c35167c", // lessons/g9-geometry/03-quadrilaterals/03-trapezoid
@@ -656,15 +654,12 @@ export const permissions: Record<string, readonly string[]> = {
     "cdcc332b2791a8467e692ffbb3e1e5fa99236cac8bf070a03e1d76c2ea9719e1", // lessons/sequences/03-infinite-sum/02-formula
     "d3f1d07173331dc9d550f9a23dc9bd3407d2e83f6cc083bf4894fee62b0487ef", // lessons/g10-roots/02-equations
     "d79ea945e903d4e6be9a6f648f0cc89aed9b43ef635c62c083de7e62a26a3688", // lessons/g10-extremum/03-on-graphs, lessons/g10-roots/02-equations
-    "da7f76b084c0f30e093be1cb1d555ec680120253d64d9ddcf46c1ff92446f325", // lessons/g9-geometry/01-parallel-lines
     "dbbdf9db9a00a10900ee5588b41e1f2db3dffcbd59008ebd7e864ae1b62c4648", // lessons/sequences/03-infinite-sum/03-find-ratio
     "dd37388b6bee1b359ae6df1079a5aa7a8fc25e93277d23c1c44ff711dea1df64", // lessons/g9-geometry/02-isosceles/02-prove-isosceles
     "e149bd03b720cfb6be9f114c351d5bd53e2c3b72edcf74ac201ef17bc036bc0d", // lessons/growth/01-models/02-percent-to-factor
-    "e15362f0d869d2a927099c5b4f4c34cedf5adb8db01d3f5a096790baef2458aa", // lessons/g9-geometry/02-isosceles
     "e27f84f551296670301efa45da9890c400780cf739444f4e2c1b181a3d0361c2", // lessons/g10-roots/04-investigation
     "e2df7e6b61a6f3feca40f963c879b5700042e7f5c105c91337297cfae885f941", // lessons/g10-roots/03-derivative
     "ec06cbfe6c21b522337290e5c1fb88aa865c75b4e65db837a734909bf00d07e8", // lessons/growth/01-models/02-percent-to-factor
-    "f05282fe54c20f63e5109bf917cf60cb3f630a87b5aba4e10e18f54baf88059d", // lessons/g9-geometry/01-parallel-lines
     "f289d4f9898b85ea0e34c6fa19cbe1f568441afaf333d3a4c670b4d4ce5468ba", // lessons/g10-derivative/05-derivative-graph
     "fb76d2bdc875b3fe66bfde17791b6b23741c466889f20164872415ab5a4f927f", // lessons/g9-geometry/01-parallel-lines/03-parallel-combined
     "fe81fdc8869c49f8216060300f0cceb5a8eb7d08036eec67de60efedfdd6a48f", // lessons/g10-roots/01-meet-root, lessons/g10-roots/03-derivative
@@ -1024,6 +1019,7 @@ export const permissions: Record<string, readonly string[]> = {
     "a7e57b02d6343ebdd6c8e31d9193045778688a2d391bfa1a46527f08a6ea58ae", // lessons/exp-log/01-exponential/04-combined
     "ac2b79838be0a1bec817624f478b9e1b11a81aaff14e0397341e1d0850d666cd", // lessons/g10-functions/05-absolute-value
     "ae06a74ab2b85cb3ea573b58fb272d848474030758a1483f423a00a74d147a53", // lessons/exp-log/06-optimization/01-objective, lessons/exp-log/06-optimization/03-combined
+    "ae47b4555b138438498b39751e1843c4eb6d92f2b3d3b72958932c81f5c643a5", // lessons/g9-graphs/02-parabola
     "b6fe51781674da28f130c3294726b6d2b05df0ac20018089dc3318c1758cd981", // lessons/g10-derivative/02-rules/03-chain
     "b94b71d923bd955f88dcd700dc33b9d9999f34114a2abf3ebe985d1525beba59", // lessons/g10-roots/03-derivative/01-derivative-of-root
     "b9c06d429eb3972d1bd54c7b9210fd62515c8c3b8cf3ab1da26f55328809a8bf", // lessons/exp-log/05-derivative-graphs/03-combined
@@ -1386,7 +1382,7 @@ export const permissions: Record<string, readonly string[]> = {
   ],
   // Construct reusable points, paths or parametric scene geometry from shared coordinates
   "export.arc": [
-    "6a4c38b3e68f5feebb9151f1b2e4b88d893baa1cf00e1c000d335352814ff64f", // lessons/g9-geometry/01-parallel-lines, lessons/g9-geometry/01-parallel-lines/01-angles-on-parallels, lessons/g9-geometry/01-parallel-lines/02-prove-parallel, lessons/g9-geometry/01-parallel-lines/03-parallel-combined, lessons/g9-geometry/02-isosceles, lessons/g9-geometry/02-isosceles/01-properties, lessons/g9-geometry/02-isosceles/02-prove-isosceles, lessons/g9-geometry/02-isosceles/03-isosceles-combined, lessons/g9-geometry/03-quadrilaterals/03-trapezoid, lessons/g9-geometry/03-quadrilaterals/04-midsegment-and-right
+    "6a4c38b3e68f5feebb9151f1b2e4b88d893baa1cf00e1c000d335352814ff64f", // lessons/g9-geometry/01-parallel-lines/01-angles-on-parallels, lessons/g9-geometry/01-parallel-lines/02-prove-parallel, lessons/g9-geometry/01-parallel-lines/03-parallel-combined, lessons/g9-geometry/02-isosceles/01-properties, lessons/g9-geometry/02-isosceles/02-prove-isosceles, lessons/g9-geometry/02-isosceles/03-isosceles-combined, lessons/g9-geometry/03-quadrilaterals/03-trapezoid, lessons/g9-geometry/03-quadrilaterals/04-midsegment-and-right
   ],
   // Construct reusable points, paths or parametric scene geometry from shared coordinates
   "export.arch[].x": [

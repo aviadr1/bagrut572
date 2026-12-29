@@ -50,7 +50,7 @@ import Steps from '~/components/lesson/Steps.astro';
 למה מפתה לטעות כאן ואיך אפשר לזהות את הטעות?
 </Mistake>
 `;
-const OVERVIEW = 'הציגו בעיה מוחשית ואת מי שהיא מעסיקה. הוסיפו איור, הסבירו מה מקשה על הפתרון ואיך הרעיון שנלמד יעזור. את רשימת היחידות האתר מוסיף בעצמו.';
+const OVERVIEW = 'הציגו בעיה מוחשית מהעולם האמיתי, למשל מהנדסה, ממסחר, מניווט או מצבא, ואת מי שהיא מעסיקה. הוסיפו איור, הסבירו מה מקשה על הפתרון ואיך הרעיון שנלמד יעזור. את רשימת היחידות האתר מוסיף בעצמו.';
 const unitOnly = { field: 'documentType', value: 'unit' };
 const bodyField = (name: string, initial: string): Field => ({
   name, label: 'תוכן', widget: 'richtext', format: 'mdx', math: true, modes: ['rich_text', 'raw'], default: initial,
@@ -67,6 +67,8 @@ const lessonFields: Field[] = [
   ] },
   { name: 'title', label: 'כותרת', widget: 'string', hint: 'ביחידה: שם הטכניקה, למשל "מציאת המנה משני איברים"' },
   { name: 'summary', label: 'תקציר', widget: 'text' },
+  { name: 'story', label: 'הסיפור מהעולם האמיתי', widget: 'text', maxlength: 200, condition: { field: 'documentType', value: 'overview' },
+    hint: 'חובה בפתיחת שיעור. שאלה אחת מהבעיה שפותחת אותו: מי צריך מה, ומה מקשה עליו. היא מופיעה בכל יחידה של השיעור, בעמוד הרעיונות הגדולים ובדף הבית.' },
   { name: 'minutes', label: 'משך בדקות', widget: 'number', value_type: 'int', min: 1, default: 8, hint: 'ביחידה: עד 8 דקות' },
   { name: 'level', label: 'רמה', widget: 'number', value_type: 'int', min: 1, max: 4, condition: unitOnly, hint: '1 קל, 2 רגיל, 3 מאתגר, 4 בגרות. בשיעור הראשי משאירים ריק.' },
   { name: 'technique', label: 'טכניקה', widget: 'string', condition: unitOnly, hint: 'הטכניקה האחת שנלמדת. בשיעור הראשי משאירים ריק.' },

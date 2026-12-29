@@ -29,6 +29,7 @@ The token is kept in this browser's local storage and is sent only to GitHub. An
 | Course order, chapters, annual plans, map | `src/data/syllabus/*.json` |
 | Topic descriptions, ordered lessons and prerequisites | `src/data/topics/<topic>/topic.json` |
 | Overviews and units | `src/content/lessons/<topic>/<lesson>.mdx` and `<lesson>/<unit>.mdx` |
+| The real problem a lesson opens with (required, one question) | `story` in `src/content/lessons/<topic>/<lesson>.mdx` |
 | Big ideas, formula derivations and sources | `src/content/{ideas,formulas}/**/*.mdx` |
 | Questions, instructions, choices and table captions in idea activities | `src/data/moments/<topic>/*.json` |
 | Worked interactive steps, diagrams and feedback | `src/data/guides/<topic>/<lesson>/<unit>.json` |
@@ -76,8 +77,9 @@ Connect exercises with `unit: '<lesson id>/<nn-slug>'` (below), and videos throu
 ### A lesson
 
 1. Add its id, `<topic>/<nn-slug>`, to `lessons` in `src/data/topics/<topic>/topic.json`. The position in the list is the order on the site.
-2. In the same commit create `src/content/lessons/<topic>/<nn-slug>.mdx`, the short overview. A test fails if there is a file without an id in `topic.json`.
+2. In the same commit create `src/content/lessons/<topic>/<nn-slug>.mdx`, the short overview. A test fails if there is a file without an id in `topic.json`. Fill in `story`, the real problem the lesson opens with, as one question of at most 200 characters.
 3. Create the units in the folder `src/content/lessons/<topic>/<nn-slug>/`.
+4. Write its big idea, `src/content/ideas/<topic>/<nn-slug>.mdx`, and a motivation for each unit in `src/data/aids/motivation/<topic>.yaml`. The story, the idea and the motivations are required: tests fail without them, and the site is not deployed.
 
 Do not rename ids: they are page addresses, and students' progress in their browsers is stored under them.
 
