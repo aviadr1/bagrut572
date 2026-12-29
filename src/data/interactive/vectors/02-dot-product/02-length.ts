@@ -17,7 +17,4 @@ export default {
   read: {
     read1: ({ t }) => [r`$|~u+~v|\approx${Math.round(100 * Math.sqrt(34 + 30 * Math.cos((t * Math.PI) / 180))) / 100}$`],
   },
-  format: {
-    format1: (v) => `${v}^\\circ`,
-  },
 } satisfies GuideBehaviors;

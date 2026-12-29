@@ -226,7 +226,7 @@
             "max": 90,
             "step": 10,
             "init": 50,
-            "show": "format1",
+            "format": "degrees",
             "target": 0
           },
           {
@@ -236,7 +236,7 @@
             "max": 40,
             "step": 10,
             "init": 20,
-            "show": "format2",
+            "format": "degrees",
             "target": 0
           }
         ],

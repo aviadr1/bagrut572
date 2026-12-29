@@ -15,9 +15,6 @@ export default {
   read: {
     read1: ({ t }) => [r`$CH\approx${Math.round(100 * Math.hypot(10 * t - 3, 5.19615)) / 100}$, $\quad@CH\cdot@AB=${Math.round(100 * t - 30) + 0}$`],
   },
-  position: {
-    position1: ({ t }) => 10 * t,
-  },
   set: {
     set1: (x) => ({ t: x / 10 }),
   },

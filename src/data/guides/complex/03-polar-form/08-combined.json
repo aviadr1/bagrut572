@@ -150,7 +150,7 @@
             "max": 170,
             "step": 10,
             "init": 40,
-            "show": "format1",
+            "format": "degreesRounded",
             "target": 120
           }
         ],

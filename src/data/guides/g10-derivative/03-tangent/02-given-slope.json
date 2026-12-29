@@ -52,25 +52,52 @@
             "target": 2
           }
         ],
-        "draw": "draw1",
-        "read": "read1"
+        "preset": {
+          "kind": "functionGraph",
+          "expression": "x^3 - 3*x",
+          "probe": "x",
+          "tangent": true,
+          "lines": [
+            "הגובה $[[value]]$",
+            "השיפוע $[[slope]]$"
+          ]
+        }
       },
       "goal": {
-        "kind": "predicate",
-        "key": "predicate1"
+        "kind": "probe",
+        "tests": [
+          {
+            "quantity": "slope",
+            "op": "eq",
+            "value": 9,
+            "tol": 1e-9
+          }
+        ]
       },
       "near": [
         {
           "when": {
-            "kind": "predicate",
-            "key": "predicate2"
+            "kind": "probe",
+            "tests": [
+              {
+                "quantity": "slope",
+                "op": "lt",
+                "value": 0
+              }
+            ]
           },
           "say": "כאן הגרף יורד. חפשו חלק עולה."
         },
         {
           "when": {
-            "kind": "predicate",
-            "key": "predicate3"
+            "kind": "probe",
+            "tests": [
+              {
+                "quantity": "slope",
+                "op": "gt",
+                "value": 9
+              }
+            ]
           },
           "say": "תלול מדי. חזרו מעט לכיוון המרכז."
         },

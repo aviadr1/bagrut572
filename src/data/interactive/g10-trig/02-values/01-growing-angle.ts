@@ -19,9 +19,6 @@ export default {
   read: {
     read1: ({ t }) => [r`$\sin${t}^\circ\approx${sin(t!).toFixed(2)}$, $\ \cos${t}^\circ\approx${cos(t!).toFixed(2)}$`],
   },
-  format: {
-    format1: (v) => `${v}^\\circ`,
-  },
   predicate: {
     predicate1: ({ t }) => (t ?? 0) < 45,
     predicate2: ({ t }) => (t ?? 0) > 45,

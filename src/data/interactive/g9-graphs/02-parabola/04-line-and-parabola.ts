@@ -17,9 +17,6 @@ export default {
   read: {
     read1: ({ t }) => [r`$x=${t}$, אורך הקטע $d=${Math.round((-(t * t) + 4 * t + 5) * 100) / 100}$`],
   },
-  position: {
-    position1: ({ t }) => 2 * t + 2,
-  },
   predicate: {
     predicate1: ({ t }) => t === 1.5 || t === 2.5,
     predicate2: ({ t }) => t === -1 || t === 5,

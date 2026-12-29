@@ -14,9 +14,6 @@ export default function behaviors(guide: GuideRecord): GuideBehaviors {
     read: {
       read1: widget3.read!,
     },
-    format: {
-      format1: (v) => `${v}^\\circ`,
-    },
     predicate: {
       predicate1: ({ p, s, t }) => p === s && t !== 90,
       predicate2: ({ p, s }) => p === s,

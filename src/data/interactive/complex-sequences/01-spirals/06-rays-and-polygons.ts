@@ -1,5 +1,5 @@
 import { type GuideBehaviors } from '../../decode.ts';
-import { at, deg, terms, turn } from '../_kit';
+import { at, terms, turn } from '../_kit';
 const r = String.raw;
 
 export default {
@@ -10,9 +10,6 @@ export default {
   read: {
     read1: ({ t }) => [r`עשרה צעדים: $10\cdot${t}^\circ=${10 * t}^\circ$`],
     read2: ({ t }) => [r`מ־$a_1$ עד $a_5$: $\ 4\cdot${t}^\circ=${4 * t}^\circ$`],
-  },
-  format: {
-    format1: deg,
   },
   predicate: {
     predicate2: ({ t }) => turn(4 * t) === 180,

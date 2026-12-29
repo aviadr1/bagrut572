@@ -15,7 +15,9 @@ from cms_local import SETUP, READ
 
 ROOT = Path(__file__).resolve().parent.parent
 UNIT = 'growth/01-models/01-model'
+GRAPH = 'g10-derivative/03-tangent/02-given-slope'
 cases = [
+    (f'guides/entries/{GRAPH}', f'src/data/guides/{GRAPH}.json', 'expression'),
     ('lessons-growth/entries/01-models/01-model', f'src/content/lessons/{UNIT}.mdx', 'title'),
     ('lessons-g10-lines/entries/01-points', 'src/content/lessons/g10-lines/01-points.mdx', 'inline'),
     ('exercises-growth/entries/0', 'src/data/exercises/banks/growth.json', 'title'),
@@ -49,6 +51,8 @@ def values(path, source):
 def edit(page, base, slug, path, field):
     expected = values(path, files[path])
     row = expected[0] if isinstance(expected, list) else expected
+    if field == 'expression':
+        row = row['steps'][1]['widget']['preset']
     if field == 'opening':
         row, field = row['opening'], 'title'
     if field == 'groups':
@@ -60,6 +64,8 @@ def edit(page, base, slug, path, field):
     else:
         old = row[field]
         new = old + ('#test' if old.startswith('https://') else ' QQQQ')
+        if field == 'expression':
+            new = old + ' + 0'  # Preserve the slope goal while exercising a real formula edit.
         row[field] = new
     page.goto(f'{base}/admin/#/collections/{slug}')
     page.wait_for_timeout(700)
@@ -76,6 +82,13 @@ def edit(page, base, slug, path, field):
         else:
             page.get_by_text('הרחבת הכל', exact=True).first.click()
         page.wait_for_timeout(750)
+        if field == 'expression':
+            # The CMS mounts nested fields as their headings enter the viewport.
+            page.get_by_text('חקירה', exact=True).first.scroll_into_view_if_needed()
+            summary = page.get_by_text(expected['steps'][1]['widget']['label'], exact=True).first
+            summary.locator('xpath=preceding::button[1]').click()
+            page.get_by_text('גרף פונקציה', exact=True).first.scroll_into_view_if_needed()
+            page.wait_for_timeout(750)
         box = field_box()
     assert box, (path, field, [e.input_value()[:35] for e in targets()][:10])
     box.fill(new)

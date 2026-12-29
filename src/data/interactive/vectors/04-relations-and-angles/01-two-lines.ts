@@ -15,7 +15,4 @@ export default {
   read: {
     read1: ({ e }) => [e === 90 ? 'מבט בדיוק מלמעלה' : e <= 10 ? 'מבט בגובה העיניים' : 'מבט מהצד, מעט מלמעלה'],
   },
-  format: {
-    format1: (v) => `${v}^\\circ`,
-  },
 } satisfies GuideBehaviors;

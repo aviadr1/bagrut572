@@ -1,6 +1,6 @@
 import { type GuideBehaviors } from '../../decode.ts';
 import { polar } from '../../types';
-import { deg, cis, dot, line, vec } from '../kit';
+import { cis, dot, line, vec } from '../kit';
 const r = String.raw;
 
 export default {
@@ -11,8 +11,5 @@ export default {
   read: {
     read1: ({ m, t }) => [`$p=${cis(m, t)}$`],
     read2: ({ m, t }) => [r`זווית בין האלכסונים: $${2 * t}^\circ$`, r`אורכי האלכסונים: $${2 * m}$ ו־$${Math.round(200 / m) / 100}$`],
-  },
-  format: {
-    format1: deg,
   },
 } satisfies GuideBehaviors;

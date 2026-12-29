@@ -1,5 +1,5 @@
 import { type GuideBehaviors, type GuideRecord, widgetSettings } from '../../decode.ts';
-import { deg, dist, live, n1, polarAt, type XY } from '../kit.ts';
+import { dist, live, n1, polarAt, type XY } from '../kit.ts';
 const r = String.raw, A: XY = [-5, 0], B: XY = [5, 0], O: XY = [0, 0];
 const C = (t: number) => polarAt(O, 5, t);
 
@@ -12,9 +12,6 @@ export default function behaviors(guide: GuideRecord): GuideBehaviors {
     },
     read: {
       read1: widget1.read!,
-    },
-    format: {
-      format1: deg,
     },
   };
 }

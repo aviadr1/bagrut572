@@ -33,9 +33,16 @@
             "target": -0.5
           }
         ],
-        "draw": "draw1",
         "read": "read1",
-        "hideYName": true
+        "hideYName": true,
+        "preset": {
+          "kind": "geometricBars",
+          "count": 9,
+          "clip": 4.4,
+          "ratio": {
+            "param": "q"
+          }
+        }
       },
       "goal": {
         "kind": "all",

@@ -1,5 +1,5 @@
 import { type GuideBehaviors, type GuideRecord, widgetSettings } from '../../decode.ts';
-import { angle, num, pick, plus, prism, pyramid, solidWidget, degrees, type V3 } from '../solid';
+import { angle, num, pick, plus, prism, pyramid, solidWidget, type V3 } from '../solid';
 const r = String.raw;
 const O: V3 = [0, 0, 0], S: V3 = [0, 0, 6];
 const base = { A: [-8, -6, 0], B: [8, -6, 0], C: [8, 6, 0], D: [-8, 6, 0] } satisfies Record<string, V3>;
@@ -31,11 +31,7 @@ export default function behaviors(guide: GuideRecord): GuideBehaviors {
       read3: widget6.read!,
     },
     format: {
-      format1: degrees,
-      format2: degrees,
-      format3: degrees,
       format4: pick(FEET),
-      format5: degrees,
     },
     predicate: {
       predicate1: ({ az, el }) => facing(az, el) < 1,

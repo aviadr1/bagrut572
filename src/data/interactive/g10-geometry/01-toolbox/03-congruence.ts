@@ -13,8 +13,5 @@ export default function behaviors(guide: GuideRecord): GuideBehaviors {
     read: {
       read1: widget1.read!,
     },
-    format: {
-      format1: (v) => `${v}^\\circ`,
-    },
   };
 }

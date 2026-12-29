@@ -21,9 +21,6 @@ export default {
     read1: ({ g }) => [r`הגובה לצלע $10$: $${num(7 * Math.sin((g * Math.PI) / 180), 2)}$`, r`השטח: $${num(35 * Math.sin((g * Math.PI) / 180), 2)}$`],
     read2: ({ t }) => { const b = (t + 30) / 2; return [r`$\angle A=60^\circ$`, r`$\angle B=${num(b)}^\circ,\quad\angle C=${num(120 - b)}^\circ$`]; },
   },
-  format: {
-    format1: (v) => `${v}^\\circ`,
-  },
   predicate: {
     predicate1: ({ t }) => t === 30 || t === 150,
   },

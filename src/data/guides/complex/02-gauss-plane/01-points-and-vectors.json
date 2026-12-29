@@ -52,8 +52,20 @@
             }
           }
         ],
-        "draw": "draw1",
-        "read": "read1"
+        "preset": {
+          "kind": "complexPoint",
+          "symbol": "v",
+          "difference": {
+            "w": [
+              2,
+              1
+            ],
+            "z": [
+              -1,
+              3
+            ]
+          }
+        }
       },
       "goal": {
         "kind": "all",
@@ -289,7 +301,6 @@
             }
           }
         ],
-        "read": "read2",
         "marks": [
           {
             "m": "seg",
@@ -322,7 +333,11 @@
             "color": "a",
             "label": "B"
           }
-        ]
+        ],
+        "preset": {
+          "kind": "complexPoint",
+          "symbol": "M"
+        }
       },
       "goal": {
         "kind": "all",
@@ -378,8 +393,10 @@
         },
         {
           "when": {
-            "kind": "predicate",
-            "key": "predicate1"
+            "kind": "formula",
+            "expression": "b-a",
+            "op": "eq",
+            "value": 2
           },
           "say": "$M$ על הישר $AB$. עכשיו השוו את המרחקים לשני הקצוות."
         }

@@ -35,7 +35,7 @@
             "max": 350,
             "step": 10,
             "init": 20,
-            "show": "format1",
+            "format": "degreesRounded",
             "target": 60
           }
         ],
@@ -357,7 +357,7 @@
             "max": 350,
             "step": 10,
             "init": 90,
-            "show": "format1",
+            "format": "degreesRounded",
             "target": 310
           }
         ],

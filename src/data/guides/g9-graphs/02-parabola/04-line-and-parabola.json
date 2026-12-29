@@ -147,8 +147,8 @@
               "param": "t"
             },
             "y": {
-              "kind": "computed",
-              "key": "position1"
+              "kind": "formula",
+              "expression": "2*t+2"
             },
             "color": "c"
           }

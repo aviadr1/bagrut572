@@ -56,7 +56,7 @@
             "max": 180,
             "step": 10,
             "init": 120,
-            "show": "format1",
+            "format": "degrees",
             "target": 70
           }
         ],

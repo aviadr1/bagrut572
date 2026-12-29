@@ -26,7 +26,7 @@
             "max": 345,
             "step": 15,
             "init": 0,
-            "show": "format1",
+            "format": "degreesRounded",
             "target": 135
           }
         ],

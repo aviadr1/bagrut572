@@ -14,7 +14,4 @@ export default {
   read: {
     read1: ({ d }) => [r`החלק מהעיגול: $\frac{${d}}{360}$`],
   },
-  format: {
-    format1: (v) => r`${v}^\circ`,
-  },
 } satisfies GuideBehaviors;

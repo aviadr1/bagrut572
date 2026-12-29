@@ -1,5 +1,5 @@
 import { type GuideBehaviors, type GuideRecord, widgetSettings } from '../../decode.ts';
-import { angle, num, pick, plus, prism, solidWidget, degrees, type V3 } from '../solid';
+import { angle, num, pick, plus, prism, solidWidget, type V3 } from '../solid';
 const r = String.raw;
 const A: V3 = [0, 0, 0], P = plus(prism({ A, B: [15, -8, 0], C: [15, 8, 0] }, 5 * Math.sqrt(3)), { M: [15, 0, 0] });
 const ANG = ["A'BA", "A'MA", "AA'M"], AT = { M: [0.1, -1.1] } as Record<string, [number, number]>;
@@ -18,7 +18,6 @@ export default function behaviors(guide: GuideRecord): GuideBehaviors {
     },
     format: {
       format1: pick(ANG, (n) => r`\angle ${n}`),
-      format2: degrees,
     },
   };
 }

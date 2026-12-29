@@ -50,8 +50,8 @@
             "dash": true
           },
           {
-            "m": "fn",
-            "f": "curve1",
+            "m": "curve",
+            "expression": "100 * 3^((x-1)/2)",
             "from": 0,
             "to": 5.3,
             "color": "a"
@@ -168,8 +168,22 @@
             "target": 1.5
           }
         ],
-        "draw": "draw1",
-        "read": "read1"
+        "preset": {
+          "kind": "exponentialFit",
+          "until": 5,
+          "samples": [
+            [
+              2,
+              45
+            ],
+            [
+              4,
+              101.25
+            ]
+          ],
+          "intercept": "behindSamples",
+          "readout": "atSamples"
+        }
       },
       "goal": {
         "kind": "all",
@@ -207,15 +221,21 @@
         },
         {
           "when": {
-            "kind": "predicate",
-            "key": "predicate1"
+            "kind": "formula",
+            "expression": "a*q*q",
+            "op": "eq",
+            "value": 45,
+            "tol": 2.5
           },
           "say": "העקומה עוברת (כמעט) במדידה הראשונה ומפספסת את השנייה. מדידה אחת לא קובעת את התהליך."
         },
         {
           "when": {
-            "kind": "predicate",
-            "key": "predicate2"
+            "kind": "formula",
+            "expression": "a*q^4",
+            "op": "eq",
+            "value": 101.25,
+            "tol": 5
           },
           "say": "המדידה השנייה מתאימה, והראשונה לא. שנו את $f(0)$ ואת $q$ בכיוונים הפוכים."
         },
@@ -247,15 +267,19 @@
         },
         {
           "when": {
-            "kind": "predicate",
-            "key": "predicate3"
+            "kind": "formula",
+            "expression": "a*q*q",
+            "op": "gt",
+            "value": 45
           },
           "say": "ב־$t=2$ העקומה גבוהה מהמדידה. נסו להתחיל נמוך יותר."
         },
         {
           "when": {
-            "kind": "predicate",
-            "key": "predicate4"
+            "kind": "formula",
+            "expression": "a*q*q",
+            "op": "lt",
+            "value": 45
           },
           "say": "ב־$t=2$ העקומה נמוכה מהמדידה."
         }

@@ -1,5 +1,5 @@
 import { type GuideBehaviors } from '../../decode.ts';
-import { at, deg, nice, terms } from '../_kit';
+import { at, nice, terms } from '../_kit';
 const r = String.raw;
 
 export default {
@@ -10,9 +10,6 @@ export default {
   read: {
     read1: ({ p, t }) => [r`$|a_2|=${nice(2 * p)}$, $\quad\arg a_2=${t}^\circ$`],
     read2: ({ x, y }) => [r`$|q|\approx${nice(Math.hypot(x, y))}$`],
-  },
-  format: {
-    format1: deg,
   },
   predicate: {
     predicate1: ({ x, y }) => Math.hypot(x, y) < 1,

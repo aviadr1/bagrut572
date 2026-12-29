@@ -1,5 +1,5 @@
 import { type GuideBehaviors } from '../../decode.ts';
-import { at, deg, nice, term, terms } from '../_kit';
+import { at, nice, term, terms } from '../_kit';
 const r = String.raw;
 const slow: [number, number] = [0.8, 40], start: [number, number] = [50, 20];
 
@@ -11,8 +11,5 @@ export default {
   read: {
     read1: ({ p }) => [r`$|a_4|=2\cdot${p}^3\approx${nice(2 * p ** 3)}$`],
     read2: ({ n }) => [r`$|a_{${n}}|=50\cdot0.8^{${n - 1}}$`],
-  },
-  format: {
-    format1: deg,
   },
 } satisfies GuideBehaviors;

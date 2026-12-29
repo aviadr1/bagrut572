@@ -15,9 +15,6 @@ export default {
   read: {
     read1: ({ t }) => [r`הגובה: $${(5 * sin(t!)).toFixed(2)}$, השטח: $${(20 * sin(t!)).toFixed(2)}$`],
   },
-  format: {
-    format1: (v) => `${v}^\\circ`,
-  },
   predicate: {
     predicate1: ({ t }) => (t ?? 0) <= 90,
     predicate2: ({ t }) => (t ?? 0) < 140,

@@ -1,5 +1,5 @@
 import { type GuideBehaviors, type GuideRecord, widgetSettings } from '../../decode.ts';
-import { angle, box, mid, num, pick, plus, pyramid, solidWidget, degrees, type V3 } from '../solid';
+import { angle, box, mid, num, pick, plus, pyramid, solidWidget, type V3 } from '../solid';
 const r = String.raw;
 const B1 = box(12, 16, 15);
 const walk = (t: number): V3 => (t <= 16 ? [12, t, 0] : [28 - t, 16, 0]);
@@ -24,9 +24,7 @@ export default function behaviors(guide: GuideRecord): GuideBehaviors {
       read2: widget5.read!,
     },
     format: {
-      format1: degrees,
       format2: pick(TRI, (n) => r`\triangle ${n}`),
-      format3: degrees,
     },
   };
 }

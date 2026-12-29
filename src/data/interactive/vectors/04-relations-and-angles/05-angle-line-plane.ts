@@ -12,7 +12,4 @@ export default {
   draw: {
     draw1: ({ g }) => tilt(g),
   },
-  format: {
-    format1: (v) => `${v}^\\circ`,
-  },
 } satisfies GuideBehaviors;

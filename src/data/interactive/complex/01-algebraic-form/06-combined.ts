@@ -12,9 +12,6 @@ export default {
   read: {
     read1: ({ r: m }) => [r`מרחק הצמוד מהראשית: $${m}$, $\quad$ מרחק ההופכי: $${Math.round(100 / m) / 100}$`],
   },
-  format: {
-    format1: (v) => `${v}^\\circ`,
-  },
   predicate: {
     predicate1: ({ r: m }) => m === 1,
     predicate2: ({ r: m }) => m === 0.75 || m === 1.25,

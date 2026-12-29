@@ -13,9 +13,6 @@ export default {
   read: {
     read1: ({ t }) => [r`$\sin${t}^\circ\approx${sin(t!).toFixed(3)}$`],
   },
-  format: {
-    format1: (v) => `${v}^\\circ`,
-  },
   predicate: {
     predicate1: ({ t }) => (t ?? 0) < 43,
     predicate2: ({ t }) => (t ?? 0) > 45,

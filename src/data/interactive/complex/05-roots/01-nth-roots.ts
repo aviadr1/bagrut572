@@ -1,6 +1,6 @@
 import { type GuideBehaviors } from '../../decode.ts';
 import { polar } from '../../types';
-import { deg, circle, dot, ngon, turn, vec } from '../kit';
+import { circle, dot, ngon, turn, vec } from '../kit';
 const r = String.raw;
 
 export default {
@@ -12,7 +12,6 @@ export default {
     read1: ({ t }) => [r`$3\theta=${3 * t}^\circ$`],
   },
   format: {
-    format1: deg,
     format2: (v) => `${turn(v)}^\\circ`,
   },
   predicate: {

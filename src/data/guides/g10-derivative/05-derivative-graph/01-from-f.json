@@ -52,8 +52,15 @@
             "target": -1
           }
         ],
-        "draw": "draw1",
-        "read": "read1"
+        "preset": {
+          "kind": "functionGraph",
+          "expression": "x^3/3 + x*x - 3*x",
+          "probe": "x",
+          "tangent": true,
+          "lines": [
+            "השיפוע: $f'([[x]])=[[slope]]$"
+          ]
+        }
       },
       "goal": {
         "kind": "all",
@@ -68,15 +75,27 @@
       "near": [
         {
           "when": {
-            "kind": "predicate",
-            "key": "predicate1"
+            "kind": "probe",
+            "tests": [
+              {
+                "quantity": "slope",
+                "op": "gt",
+                "value": 0
+              }
+            ]
           },
           "say": "כאן $f$ עולה, ו־$f'$ חיובית."
         },
         {
           "when": {
-            "kind": "predicate",
-            "key": "predicate2"
+            "kind": "probe",
+            "tests": [
+              {
+                "quantity": "slope",
+                "op": "eq",
+                "value": 0
+              }
+            ]
           },
           "say": "כאן $f'$ אפס. יש מקומות שבהם היא שלילית."
         },
@@ -182,8 +201,8 @@
             "aspect": 0.6,
             "draw": [
               {
-                "m": "fn",
-                "f": "curve1",
+                "m": "curve",
+                "expression": "x - x*x/2",
                 "color": "a"
               }
             ]
@@ -206,8 +225,8 @@
             "aspect": 0.6,
             "draw": [
               {
-                "m": "fn",
-                "f": "curve2",
+                "m": "curve",
+                "expression": "x + x*x/2",
                 "color": "a"
               }
             ]
@@ -230,8 +249,8 @@
             "aspect": 0.6,
             "draw": [
               {
-                "m": "fn",
-                "f": "curve3",
+                "m": "curve",
+                "expression": "x - x^3/3",
                 "color": "a"
               }
             ]

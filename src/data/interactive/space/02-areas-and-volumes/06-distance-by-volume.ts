@@ -1,5 +1,5 @@
 import { type GuideBehaviors, type GuideRecord, widgetSettings } from '../../decode.ts';
-import { angle, dist, mid, num, pick, plus, pyramid, solidWidget, degrees, type V3 } from '../solid';
+import { angle, dist, mid, num, pick, plus, pyramid, solidWidget, type V3 } from '../solid';
 const r = String.raw;
 const n = [1 / 2, 1 / 4, 1 / 6], nn = n[0] ** 2 + n[1] ** 2 + n[2] ** 2;
 const T = plus(pyramid({ A: [0, 0, 0], B: [2, 0, 0], C: [0, 4, 0] }, [0, 0, 6]), { F: [n[0] / nn, n[1] / nn, n[2] / nn] });
@@ -25,9 +25,7 @@ export default function behaviors(guide: GuideRecord): GuideBehaviors {
     },
     format: {
       format1: pick(FACES.map((f) => f[0])),
-      format2: degrees,
       format3: (v) => String(v),
-      format4: degrees,
     },
     predicate: {
       predicate2: ({ f }) => Math.abs(f - 5.4) < 0.01,

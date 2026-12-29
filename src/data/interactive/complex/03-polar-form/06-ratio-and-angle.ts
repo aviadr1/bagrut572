@@ -1,6 +1,6 @@
 import { type GuideBehaviors } from '../../decode.ts';
 import { polar } from '../../types';
-import { deg, alg, vec } from '../kit';
+import { alg, vec } from '../kit';
 const r = String.raw;
 
 export default {
@@ -9,9 +9,6 @@ export default {
   },
   read: {
     read1: ({ m, t }) => [r`$\dfrac zw=${alg(...polar(m / 2, t - 25))}$`],
-  },
-  format: {
-    format1: deg,
   },
   predicate: {
     predicate1: ({ t }) => t === 115 || t === 295,

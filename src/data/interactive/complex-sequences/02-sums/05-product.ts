@@ -1,5 +1,5 @@
 import { type GuideBehaviors } from '../../decode.ts';
-import { at, deg } from '../_kit';
+import { at } from '../_kit';
 const r = String.raw;
 
 export default {
@@ -11,8 +11,5 @@ export default {
   },
   read: {
     read1: ({ p, t }) => [r`$a_1\cdot a_5=${p}\,\text{cis}\,${t + 10}^\circ$`],
-  },
-  format: {
-    format1: deg,
   },
 } satisfies GuideBehaviors;

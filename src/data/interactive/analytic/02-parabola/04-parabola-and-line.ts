@@ -13,9 +13,6 @@ export default {
   read: {
     read1: ({ d }) => { const [A, B] = ends(d); return [r`$x_A+x_B=${(A[0] + B[0]).toFixed(2)}$`, r`$AB=${len(d).toFixed(2)}$`]; },
   },
-  format: {
-    format1: (v) => `${v}^\\circ`,
-  },
   predicate: {
     predicate1: ({ d }) => Math.abs(d - 90) <= 10,
   },

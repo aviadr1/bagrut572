@@ -1,6 +1,6 @@
 import { type GuideBehaviors } from '../../decode.ts';
 import { polar } from '../../types';
-import { deg, dot } from '../kit';
+import { dot } from '../kit';
 const r = String.raw;
 
 export default {
@@ -16,8 +16,5 @@ export default {
     predicate1: ({ a, b }) => a !== 0 && Math.abs(a) === Math.abs(b),
     predicate2: ({ a, b }) => a === 0 || b === 0,
     predicate3: ({ a, b }) => Math.abs(a) > Math.abs(b),
-  },
-  format: {
-    format1: deg,
   },
 } satisfies GuideBehaviors;

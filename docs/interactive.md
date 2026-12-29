@@ -34,13 +34,50 @@ The player runs the ladder: first wrong try = your specific reaction + `nudge`; 
 ### Pictures and widgets
 
 `figure` and `widget` share one frame: `label` (what a blind student must know), `x: [min, max]`, `y?` (without it units are square, centred on 0; use that for the Gauss plane and geometry), `aspect?` (height/width, default 0.7), `axes?`, `grid?`, `xName?`, `yName?`.
-`draw` is a list of marks: `dot, seg, arrow, poly, ring, arc, fn, area, bar, text` (see `Mark`). Colours are names (`a`..`e`, `fg`, `muted`), never hex. Labels use `a_1`, `z^2`, `\bar{z}`, `\u{v}`, not `$`. Helpers in `types.ts`: `polar(r, degrees)` and `space(x, y, z)` (a flat drawing of a solid).
+`draw` is a list of marks: `dot, seg, arrow, poly, ring, arc, curve, fn, area, bar, text` (see `Mark`). Colours are names (`a`..`e`, `fg`, `muted`), never hex. Labels use `a_1`, `z^2`, `\bar{z}`, `\u{v}`, not `$`. Helpers in `types.ts`: `polar(r, degrees)` and `space(x, y, z)` (a flat drawing of a solid).
 
 In a static figure, each mark uses the discriminator `m`. A polygon stores its points as objects with `x` and `y`. Use `"show"` or `"hide"` for axes, grid and sliders. Omit them for the player default. To hide the vertical axis title, set `hideYName` to true.
 
-### Goals and live math
+### Drawing from data
 
-For a widget with a fixed background and movable handles, put its marks in `widget.marks`. If moving a control changes the actual drawing, supply a registered `widget.draw` ID instead. Use exactly one of those fields.
+Use `widget.marks` for static annotations. Add a `widget.preset` for live behavior. The player paints the marks first and puts handles on top. For a custom drawing, use `widget.draw` alone.
+
+For example, this widget lets the student slide or drag a point along a cubic. The graph, tangent, readout and feedback all use the same formula.
+
+```json
+{
+  "label": "גרף של פונקציה ממעלה שלישית ומשיק בנקודה הנעה לאורך הגרף",
+  "x": [-3, 3], "y": [-8, 8],
+  "params": [
+    { "id": "x", "label": "$x$", "min": -2.5, "max": 2.5, "step": 0.25, "init": 0.5, "target": 2 }
+  ],
+  "preset": {
+    "kind": "functionGraph", "expression": "x^3 - 3*x",
+    "probe": "x", "handle": "P", "tangent": true,
+    "lines": ["$f([[x]])=[[value]]$", "$f'([[x]])=[[slope]]$"]
+  }
+}
+```
+
+- Set the step's `goal` to `{"kind":"probe","tests":[{"quantity":"slope","op":"eq","value":9,"tol":1e-9}]}`. The same rule works in `near[].when`. Use `value` for height. Comparisons use unrounded numbers. Each test must pass. Optional `tol` uses strict absolute error below the tolerance for `eq`, or its complement for `ne`.
+- Turn on `derivative` for a dashed graph of the first derivative, or `projection` to drop a vertical line to the axis. Omit `handle` for a plain dot. Keep the slider available to move past holes. Omit `probe` entirely for a plain graph with adjustable coefficients. Use `[[formula]]` inside math delimiters to display the expression.
+- The independent variable defaults to `x`. For `a*q^t`, set `variable` to `t` and define sliders `a` and `q`. The optional probe is a slider ID. If it matches the independent variable, the slider moves the point along that axis. For fixed curves, add a mark such as `{"m":"curve","expression":"2^x","from":0,"to":4,"color":"b"}`. Static marks have no sliders.
+- Enter a real expression up to 256 characters with parentheses, `+ - * / ^`, `pi`, `e`, `sqrt`, `abs`, `ln`, `log` (base 10), `log_2`, `exp`, `sin`, `cos` or `tan`. Use explicit multiplication between names. Angles default to degrees. Set `angles` to `radians` for radian arguments. Use case-sensitive parameter names starting with a letter, followed by letters, digits or underscores. Avoid reserved constants and function names.
+- The real evaluator carries a first derivative through each operation. Undefined samples break the curve. A missing slope suppresses the tangent. Check boundaries and singularities yourself. For example, split curves at known poles and check corners before using slope as a goal. Sampling and floating-point arithmetic cannot certify continuity or differentiability.
+- Compare a formula of slider values directly with `{"kind":"formula","expression":"a*q^4","op":"eq","value":101.25,"tol":5}`. A Cartesian drag coordinate can also follow a formula such as `{"kind":"formula","expression":"2*t+2"}`. The other coordinate should control a parameter, or provide a custom inverse drag callback.
+- Set a slider's `format` to `degrees` or `degreesRounded` (two decimal places). Use a unit-specific `show` callback for other custom formats.
+
+### Other presets
+
+| Preset | Inputs | Example |
+|---|---|---|
+| `exponentialFit` | Sliders `a`, `q` with positive `q`, measurement pairs, time limit, point order, equation or sample readout | [Growth model](../src/data/guides/growth/01-models/01-model.json) |
+| `complexPoint` | Sliders `a`, `b` and a symbol. Supply `difference.w` and `difference.z` for the vector between two points, or provide static marks | [Gauss plane](../src/data/guides/complex/02-gauss-plane/01-points-and-vectors.json) |
+| `geometricBars` | First term 1, ratio `(param - subtract) / divideBy`, count and display clipping. The readout stays lesson-specific | [Convergence](../src/data/guides/sequences/03-infinite-sum/01-convergence.json) |
+
+Changing a measurement or ratio can invalidate a numerical hint, readout, solution or target. Check each related field and test the edited activity. Preserve the original parameter IDs and step order.
+
+### Goals and live math
 
 In `widget.params`, give each parameter an `id`, `label`, `min`, `max`, `step`, `init`, and `target`. All the initial values together must miss the goal. All the targets together must solve it. A drag coordinate can use a fixed value, a named parameter, or a computed position. For instance, `{"kind":"param","param":"q"}` moves the ratio slider.
 
@@ -69,7 +106,7 @@ export default {
 } satisfies GuideBehaviors;
 ```
 
-A computed condition such as a distance with tolerance can use `{"kind":"predicate","key":"onCircle"}` with a matching `predicate.onCircle` in that unit. Function graphs refer to a `curve` by ID. Live readouts use `read` and should avoid giving away the answer. The loader resolves each ID within its behavior type and unit. It never evaluates text from the CMS as code.
+A computed condition such as a distance with tolerance can use `{"kind":"predicate","key":"onCircle"}` with a matching `predicate.onCircle` in that unit. A custom `fn` mark refers to a `curve` callback by ID. Live readouts use `read` and should avoid giving away the answer. The loader resolves each ID within its behavior type and unit. It never evaluates text from the CMS as code.
 
 ## How to write a good one
 

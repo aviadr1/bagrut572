@@ -11,7 +11,4 @@ export default {
   read: {
     read1: ({ t }) => [r`$10\sin\alpha=${num(10 * sin(t), 2)}$, $10\cos\alpha=${num(10 * cos(t), 2)}$`, r`$10\tan\alpha=${num(10 * sin(t) / cos(t), 2)}$`],
   },
-  format: {
-    format1: (v) => `${v}^\\circ`,
-  },
 } satisfies GuideBehaviors;

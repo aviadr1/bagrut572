@@ -1,5 +1,5 @@
 import { type GuideBehaviors, type GuideRecord, widgetSettings } from '../../decode.ts';
-import { mid, pick, plus, pyramid, solidWidget, degrees, type V3 } from '../solid';
+import { mid, pick, plus, pyramid, solidWidget, type V3 } from '../solid';
 const r = String.raw;
 const right = (a: number, b: number, h: number) => {
   const base = { A: [-a / 2, -b / 2, 0], B: [a / 2, -b / 2, 0], C: [a / 2, b / 2, 0], D: [-a / 2, b / 2, 0] } satisfies Record<string, V3>;
@@ -21,7 +21,6 @@ export default function behaviors(guide: GuideRecord): GuideBehaviors {
     },
     format: {
       format1: pick(TRI, (n) => r`\triangle ${n}`),
-      format2: degrees,
     },
   };
 }

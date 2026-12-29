@@ -1,6 +1,6 @@
 import { type GuideBehaviors } from '../../decode.ts';
 import { polar } from '../../types';
-import { deg, arrow, circle, dot, line } from '../kit';
+import { arrow, circle, dot, line } from '../kit';
 const r = String.raw;
 const two = (v: number) => Math.round(v * 100) / 100 || 0;
 
@@ -10,8 +10,5 @@ export default {
   },
   read: {
     read1: ({ t }) => [r`$z+\frac1z=${two(2 * Math.cos((t * Math.PI) / 180))}$`],
-  },
-  format: {
-    format1: deg,
   },
 } satisfies GuideBehaviors;

@@ -52,25 +52,56 @@
             "target": 0
           }
         ],
-        "draw": "draw1",
-        "read": "read1"
+        "preset": {
+          "kind": "functionGraph",
+          "expression": "x^3/3 - x*x - 3*x + 3",
+          "probe": "x",
+          "tangent": true,
+          "lines": [
+            "$f([[x]])=[[value]]$",
+            "$f'([[x]])=[[slope]]$"
+          ]
+        }
       },
       "goal": {
-        "kind": "predicate",
-        "key": "predicate1"
+        "kind": "probe",
+        "tests": [
+          {
+            "quantity": "value",
+            "op": "gt",
+            "value": 0
+          },
+          {
+            "quantity": "slope",
+            "op": "lt",
+            "value": 0
+          }
+        ]
       },
       "near": [
         {
           "when": {
-            "kind": "predicate",
-            "key": "predicate2"
+            "kind": "probe",
+            "tests": [
+              {
+                "quantity": "slope",
+                "op": "eq",
+                "value": 0
+              }
+            ]
           },
           "say": "כאן המשיק אופקי. הגרף לא עולה ולא יורד."
         },
         {
           "when": {
-            "kind": "predicate",
-            "key": "predicate3"
+            "kind": "probe",
+            "tests": [
+              {
+                "quantity": "slope",
+                "op": "gt",
+                "value": 0
+              }
+            ]
           },
           "say": "כאן הגרף עולה: הנגזרת חיובית."
         },

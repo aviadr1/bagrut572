@@ -1,5 +1,5 @@
 import { type GuideBehaviors, type GuideRecord, widgetSettings } from '../../decode.ts';
-import { angle, num, plus, pyramid, solidWidget, degrees, type V3 } from '../solid';
+import { angle, num, plus, pyramid, solidWidget, type V3 } from '../solid';
 const r = String.raw;
 const A: V3 = [0, 0, 0], S: V3 = [0, 0, 8];
 const P1 = pyramid({ A, B: [6, -3, 0], C: [6, 8, 0] }, S);
@@ -15,9 +15,6 @@ export default function behaviors(guide: GuideRecord): GuideBehaviors {
     },
     read: {
       read1: widget2.read!,
-    },
-    format: {
-      format1: degrees,
     },
   };
 }

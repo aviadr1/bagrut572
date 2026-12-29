@@ -1,5 +1,5 @@
 import { type GuideBehaviors } from '../../decode.ts';
-import { at, deg, nice, term } from '../_kit';
+import { at, nice, term } from '../_kit';
 import type { Mark, XY } from '../../types';
 const r = String.raw;
 const O: XY = [0, 0];
@@ -15,8 +15,5 @@ export default {
   },
   read: {
     read1: ({ p, t }) => [r`השטחים: $T_1\approx${nice(area(p, t, 1))}$, $\ T_2\approx${nice(area(p, t, 2))}$`],
-  },
-  format: {
-    format1: deg,
   },
 } satisfies GuideBehaviors;

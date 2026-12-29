@@ -37,15 +37,17 @@
         "xName": "t",
         "draw": [
           {
-            "m": "fn",
-            "f": "curve1",
+            "m": "curve",
+            "expression": "1000 + 1000*t",
+              "variable": "t",
             "from": 0,
             "to": 17,
             "color": "a"
           },
           {
-            "m": "fn",
-            "f": "curve2",
+            "m": "curve",
+            "expression": "2^t",
+              "variable": "t",
             "from": 0,
             "to": 16,
             "color": "b"
@@ -154,8 +156,30 @@
             "target": 2
           }
         ],
-        "draw": "draw1",
-        "read": "read1"
+        "preset": {
+          "kind": "exponentialFit",
+          "until": 3.5,
+          "samples": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              3,
+              24
+            ]
+          ],
+          "intercept": "inFront",
+          "readout": "equation"
+        }
       },
       "goal": {
         "kind": "all",

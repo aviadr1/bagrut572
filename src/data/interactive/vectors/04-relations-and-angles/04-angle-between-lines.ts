@@ -17,7 +17,4 @@ export default {
   read: {
     read1: ({ d }) => [d === 90 ? r`$~u\cdot~v=0$` : d < 90 ? r`$~u\cdot~v>0$` : r`$~u\cdot~v<0$`],
   },
-  format: {
-    format1: (v) => `${v}^\\circ`,
-  },
 } satisfies GuideBehaviors;

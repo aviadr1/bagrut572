@@ -484,7 +484,7 @@
             "max": 85,
             "step": 5,
             "init": 70,
-            "show": "format1",
+            "format": "degreesRounded",
             "target": 30
           }
         ],

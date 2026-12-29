@@ -1,6 +1,6 @@
 import { type GuideBehaviors, type GuideRecord, widgetSettings } from '../../decode.ts';
 import { type Mark, type XY } from '../../types';
-import { pick, solidWidget, degrees, type Body } from '../solid';
+import { pick, solidWidget, type Body } from '../solid';
 const FOLDS = [0, 8, 25, 40];
 const net: Mark[] = [
   ...[8, 17, 15].map((w, i): Mark => ({ m: 'poly', pts: [[FOLDS[i], 0], [FOLDS[i] + w, 0], [FOLDS[i] + w, 9], [FOLDS[i], 9]] as XY[], close: true, color: 'fg' })),
@@ -24,7 +24,6 @@ export default function behaviors(guide: GuideRecord): GuideBehaviors {
     },
     format: {
       format1: pick(FACES),
-      format2: degrees,
     },
   };
 }
