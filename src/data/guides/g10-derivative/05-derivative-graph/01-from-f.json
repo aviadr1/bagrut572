@@ -54,6 +54,7 @@
         ],
         "preset": {
           "kind": "functionGraph",
+          "intro": "גררו את הנקודה לאורך הגרף. איפה שיפוע המשיק הוא הקטן ביותר?",
           "expression": "x^3/3 + x*x - 3*x",
           "probe": "x",
           "tangent": true,

@@ -54,6 +54,7 @@
         ],
         "preset": {
           "kind": "functionGraph",
+          "intro": "גררו את הנקודה. איפה הגרף מעל ציר $x$ אבל יורד?",
           "expression": "x^3/3 - x*x - 3*x + 3",
           "probe": "x",
           "tangent": true,
