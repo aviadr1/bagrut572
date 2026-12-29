@@ -3,6 +3,73 @@
   "version": 1,
   "goal": "לחקור מכפלה עם שורש בלי לשכוח את הקצה",
   "minutes": 7,
+  "lab": {
+    "title": "לחקור מכפלה עם שורש בלי לשכוח את הקצה",
+    "text": "מצאו את השיא של $x\\sqrt{6-x}$ בתחום $0\\le x\\le6$. בדקו גם את הקצוות.",
+    "hint": "השוו את הערך בנקודה הפנימית לערכים בקצוות.",
+    "done": "בשני הקצוות המכפלה מתאפסת. בפנים הנגזרת עוברת מחיובית לשלילית.",
+    "x": [
+      -0.5,
+      6.5
+    ],
+    "y": [
+      -1,
+      7
+    ],
+    "controls": [
+      {
+        "id": "t",
+        "label": "$x$",
+        "min": 0,
+        "max": 6,
+        "init": 0,
+        "target": 4,
+        "step": 0.5
+      }
+    ],
+    "layers": [
+      {
+        "m": "curve",
+        "expression": "x*sqrt(6-x)",
+        "color": "a",
+        "dash": false
+      },
+      {
+        "m": "poly",
+        "pts": [
+          {
+            "x": "t",
+            "y": "0"
+          },
+          {
+            "x": "t",
+            "y": "t*sqrt(6-t)"
+          }
+        ],
+        "color": "b",
+        "dash": true
+      },
+      {
+        "m": "dot",
+        "x": "t",
+        "y": "t*sqrt(6-t)",
+        "label": "P",
+        "color": "b",
+        "handle": "P"
+      }
+    ],
+    "readings": [
+      {
+        "label": "$y_1$",
+        "expression": "t*sqrt(6-t)"
+      },
+      {
+        "label": "גורם השורש",
+        "expression": "sqrt(6-t)"
+      }
+    ],
+    "residual": "12-3*t"
+  },
   "steps": [
     {
       "slot": 1,

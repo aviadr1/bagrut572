@@ -3,6 +3,73 @@
   "version": 1,
   "goal": "לגזור מכפלה עם שורש ולמצוא היכן הנגזרת מתאפסת",
   "minutes": 7,
+  "lab": {
+    "title": "לגזור מכפלה עם שורש ולמצוא היכן הנגזרת מתאפסת",
+    "text": "מצאו נקודה שבה הנגזרת של $(6-x)\\sqrt x$ מתאפסת.",
+    "hint": "אחרי גזירת המכפלה הביאו למכנה משותף.",
+    "done": "המונה $6-3x$ מתאפס והמכנה נשאר חיובי.",
+    "x": [
+      0,
+      6.5
+    ],
+    "y": [
+      -1,
+      7
+    ],
+    "controls": [
+      {
+        "id": "t",
+        "label": "$x$",
+        "min": 0.5,
+        "max": 6,
+        "init": 0.5,
+        "target": 2,
+        "step": 0.5
+      }
+    ],
+    "layers": [
+      {
+        "m": "curve",
+        "expression": "(6-x)*sqrt(x)",
+        "color": "a",
+        "dash": false
+      },
+      {
+        "m": "poly",
+        "pts": [
+          {
+            "x": "t",
+            "y": "0"
+          },
+          {
+            "x": "t",
+            "y": "(6-t)*sqrt(t)"
+          }
+        ],
+        "color": "b",
+        "dash": true
+      },
+      {
+        "m": "dot",
+        "x": "t",
+        "y": "(6-t)*sqrt(t)",
+        "label": "P",
+        "color": "b",
+        "handle": "P"
+      }
+    ],
+    "readings": [
+      {
+        "label": "$y_1$",
+        "expression": "(6-t)*sqrt(t)"
+      },
+      {
+        "label": "נגזרת",
+        "expression": "(6-3*t)/(2*sqrt(t))"
+      }
+    ],
+    "residual": "6-3*t"
+  },
   "steps": [
     {
       "slot": 1,

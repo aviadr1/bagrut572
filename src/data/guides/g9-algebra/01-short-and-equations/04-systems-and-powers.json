@@ -3,6 +3,79 @@
   "version": 1,
   "goal": "לפתור מערכת של ישר ופרבולה בשיטת ההצבה, ולפשט חזקות עם מעריך שלם",
   "minutes": 7,
+  "lab": {
+    "title": "לפתור מערכת של ישר ופרבולה בשיטת ההצבה, ולפשט חזקות עם מעריך שלם",
+    "text": "מצאו פתרון של המערכת $y=x^2$, $y=2x+3$.",
+    "hint": "במפגש הגבהים שווים.",
+    "done": "מהשוואת הגבהים מתקבלת המשוואה $(x-3)(x+1)=0$.",
+    "x": [
+      -4.5,
+      4.5
+    ],
+    "y": [
+      -4,
+      17
+    ],
+    "controls": [
+      {
+        "id": "t",
+        "label": "$x$",
+        "min": -4,
+        "max": 4,
+        "init": -4,
+        "target": 3,
+        "step": 1
+      }
+    ],
+    "layers": [
+      {
+        "m": "curve",
+        "expression": "x^2",
+        "color": "a",
+        "dash": false
+      },
+      {
+        "m": "curve",
+        "expression": "2*x+3",
+        "color": "c",
+        "dash": false
+      },
+      {
+        "m": "poly",
+        "pts": [
+          {
+            "x": "t",
+            "y": "2*t+3"
+          },
+          {
+            "x": "t",
+            "y": "t^2"
+          }
+        ],
+        "color": "b",
+        "dash": true
+      },
+      {
+        "m": "dot",
+        "x": "t",
+        "y": "t^2",
+        "label": "P",
+        "color": "b",
+        "handle": "P"
+      }
+    ],
+    "readings": [
+      {
+        "label": "$y_1$",
+        "expression": "t^2"
+      },
+      {
+        "label": "$y_2$",
+        "expression": "2*t+3"
+      }
+    ],
+    "residual": "(t^2)-(2*t+3)"
+  },
   "steps": [
     {
       "slot": 1,

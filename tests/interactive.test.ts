@@ -57,6 +57,15 @@ function problems(id: string, g: Guided): string[] {
   if (new Set(g.steps.map((s) => s.kind)).size < 4) say('', 'use at least 4 kinds of steps');
   if (g.steps.at(-1)!.kind !== 'recap') say('', 'the last step should be a recap');
 
+  if (g.lab) {
+    const { widget, title, text: prompt, help, done } = g.lab;
+    [title, prompt, help.nudge, done].forEach(t => text('lab', t));
+    const start = initial(widget.params);
+    if (g.lab.goal(start)) say('lab', 'already solved on load');
+    if (!marksOk(widget.draw(start))) say('lab', 'invalid figure');
+    widget.read?.(start).forEach(t => text('lab reading', t));
+    deadPoints(widget).forEach(name => say('lab', 'inactive handle ' + name));
+  }
   g.steps.forEach((s: Step, i) => {
     const at = `step ${i + 1} (${s.kind})`;
     text(at, s.title, 70); text(at, s.text, 420);

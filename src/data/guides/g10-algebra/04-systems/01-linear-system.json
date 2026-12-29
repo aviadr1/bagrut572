@@ -3,6 +3,79 @@
   "version": 1,
   "goal": "לפתור שתי משוואות עם שני נעלמים, ולבחור את הדרך הקצרה",
   "minutes": 7,
+  "lab": {
+    "title": "לפתור שתי משוואות עם שני נעלמים, ולבחור את הדרך הקצרה",
+    "text": "במערכת $x+y=8$, $x-y=2$ מצאו היכן שני התנאים מתקיימים יחד.",
+    "hint": "בודקים שני ערכי גובה עבור אותו ערך אופקי.",
+    "done": "נקודת החיתוך מקיימת את שתי המשוואות.",
+    "x": [
+      -0.5,
+      8.5
+    ],
+    "y": [
+      -3,
+      10
+    ],
+    "controls": [
+      {
+        "id": "t",
+        "label": "$x$",
+        "min": 0,
+        "max": 8,
+        "init": 0,
+        "target": 5,
+        "step": 1
+      }
+    ],
+    "layers": [
+      {
+        "m": "curve",
+        "expression": "8-x",
+        "color": "a",
+        "dash": false
+      },
+      {
+        "m": "curve",
+        "expression": "x-2",
+        "color": "c",
+        "dash": false
+      },
+      {
+        "m": "poly",
+        "pts": [
+          {
+            "x": "t",
+            "y": "t-2"
+          },
+          {
+            "x": "t",
+            "y": "8-t"
+          }
+        ],
+        "color": "b",
+        "dash": true
+      },
+      {
+        "m": "dot",
+        "x": "t",
+        "y": "8-t",
+        "label": "P",
+        "color": "b",
+        "handle": "P"
+      }
+    ],
+    "readings": [
+      {
+        "label": "$y_1$",
+        "expression": "8-t"
+      },
+      {
+        "label": "$y_2$",
+        "expression": "t-2"
+      }
+    ],
+    "residual": "(8-t)-(t-2)"
+  },
   "steps": [
     {
       "slot": 1,

@@ -3,6 +3,79 @@
   "version": 1,
   "goal": "לפתור אי־שוויון ולדעת מתי הסימן מתהפך",
   "minutes": 6,
+  "lab": {
+    "title": "לפתור אי־שוויון ולדעת מתי הסימן מתהפך",
+    "text": "הזיזו את הנקודה כך שיתקיים $-2x>4$. באיזה צד של החיתוך זה קורה?",
+    "hint": "בחלוקה במספר שלילי כיוון האי־שוויון מתהפך.",
+    "done": "משמאל ל־$-2$ הישר היורד נמצא מעל הגובה המבוקש.",
+    "x": [
+      -4.5,
+      4.5
+    ],
+    "y": [
+      -9,
+      9
+    ],
+    "controls": [
+      {
+        "id": "t",
+        "label": "$x$",
+        "min": -4,
+        "max": 4,
+        "init": 1,
+        "target": -3,
+        "step": 1
+      }
+    ],
+    "layers": [
+      {
+        "m": "curve",
+        "expression": "-2*x",
+        "color": "a",
+        "dash": false
+      },
+      {
+        "m": "curve",
+        "expression": "4",
+        "color": "c",
+        "dash": false
+      },
+      {
+        "m": "poly",
+        "pts": [
+          {
+            "x": "t",
+            "y": "4"
+          },
+          {
+            "x": "t",
+            "y": "-2*t"
+          }
+        ],
+        "color": "b",
+        "dash": true
+      },
+      {
+        "m": "dot",
+        "x": "t",
+        "y": "-2*t",
+        "label": "P",
+        "color": "b",
+        "handle": "P"
+      }
+    ],
+    "readings": [
+      {
+        "label": "$y_1$",
+        "expression": "-2*t"
+      },
+      {
+        "label": "$y_2$",
+        "expression": "4"
+      }
+    ],
+    "residual": "abs(t+3)+t+3"
+  },
   "steps": [
     {
       "slot": 1,

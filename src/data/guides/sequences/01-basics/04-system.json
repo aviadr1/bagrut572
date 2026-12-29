@@ -3,6 +3,83 @@
   "version": 1,
   "goal": "למצוא סדרה הנדסית מתוך שני קשרים בין האיברים שלה",
   "minutes": 8,
+  "lab": {
+    "title": "התאמת שלושה איברים לשני תנאים",
+    "text": "בסדרה הנדסית $a_1+a_2=9$ וגם $a_3=12$. שנו את שני המחוונים עד ששני התנאים יתקיימו יחד.",
+    "hint": "הציבו $a_2=a_1q$ וכתבו גם את האיבר השלישי בעזרת אותם שני נעלמים.",
+    "done": "הסכום של שלוש ושש הוא תשע. כפל נוסף באותה מנה נותן שתים עשרה.",
+    "x": [
+      0,
+      4
+    ],
+    "y": [
+      0,
+      50
+    ],
+    "controls": [
+      {
+        "id": "t",
+        "label": "$a_1$",
+        "min": 1,
+        "max": 5,
+        "init": 1,
+        "target": 3,
+        "step": 1
+      },
+      {
+        "id": "q",
+        "label": "$q$",
+        "min": 1,
+        "max": 3,
+        "init": 1,
+        "target": 2,
+        "step": 0.5
+      }
+    ],
+    "layers": [
+      {
+        "m": "bar",
+        "x": 1,
+        "expression": "t",
+        "color": "a",
+        "label": "1"
+      },
+      {
+        "m": "bar",
+        "x": 2,
+        "expression": "t*q",
+        "color": "b",
+        "label": "2"
+      },
+      {
+        "m": "bar",
+        "x": 3,
+        "expression": "t*q^2",
+        "color": "c",
+        "label": "3"
+      }
+    ],
+    "readings": [
+      {
+        "label": "1. $a_1$",
+        "expression": "t"
+      },
+      {
+        "label": "2. $a_2$",
+        "expression": "t*q"
+      },
+      {
+        "label": "3. $a_3$",
+        "expression": "t*q^2"
+      },
+      {
+        "label": "$a_1+a_2$",
+        "expression": "t+t*q"
+      }
+    ],
+    "residual": "abs(t+t*q-9)+abs(t*q^2-12)",
+    "axes": "hide"
+  },
   "steps": [
     {
       "slot": 1,

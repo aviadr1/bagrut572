@@ -3,6 +3,70 @@
   "version": 1,
   "goal": "לחקור ולחשב שטחים כשלפונקציה אין נוסחה, ולשחזר אותה כשיש נגזרת",
   "minutes": 9,
+  "lab": {
+    "title": "לחקור ולחשב שטחים כשלפונקציה אין נוסחה, ולשחזר אותה כשיש נגזרת",
+    "text": "נתון $f\\prime(x)=e^x$. הזיזו את $f(x)=e^x+C$ עד שהגרף יעבור ב־$(0,3)$. מה נשאר קבוע?",
+    "hint": "הציבו אפס בפונקציה, לא בנגזרת.",
+    "done": "הזזה אנכית אינה משנה שיפועים. $e^0+C=3$ קובע את הקבוע.",
+    "x": [
+      -3,
+      2
+    ],
+    "y": [
+      -3,
+      9
+    ],
+    "controls": [
+      {
+        "id": "t",
+        "label": "$C$",
+        "min": -3,
+        "max": 4,
+        "init": -3,
+        "target": 2,
+        "step": 1
+      }
+    ],
+    "layers": [
+      {
+        "m": "curve",
+        "expression": "exp(x)",
+        "color": "c",
+        "dash": true
+      },
+      {
+        "m": "curve",
+        "expression": "exp(x)+t",
+        "color": "a",
+        "dash": false
+      },
+      {
+        "m": "dot",
+        "x": "0",
+        "y": "3",
+        "label": "A",
+        "color": "b"
+      },
+      {
+        "m": "dot",
+        "x": "0",
+        "y": "1+t",
+        "label": "P",
+        "color": "c"
+      }
+    ],
+    "readings": [
+      {
+        "label": "$f(0)$",
+        "expression": "1+t"
+      },
+      {
+        "label": "$f\\prime(0)$",
+        "expression": "1"
+      }
+    ],
+    "residual": "1+t-3"
+  },
   "steps": [
     {
       "slot": 1,

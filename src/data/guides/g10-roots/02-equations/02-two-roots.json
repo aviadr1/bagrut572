@@ -3,6 +3,79 @@
   "version": 1,
   "goal": "לפתור משוואה שיש בה שני שורשים",
   "minutes": 7,
+  "lab": {
+    "title": "לפתור משוואה שיש בה שני שורשים",
+    "text": "פתרו $\\sqrt{x}+\\sqrt{x+5}=5$ ובדקו את שני השורשים בהצבה.",
+    "hint": "חפשו שני ריבועים שההפרש ביניהם חמש.",
+    "done": "השורשים הם שתיים ושלוש. שני המחוברים עולים ולכן אין מפגש נוסף.",
+    "x": [
+      -0.5,
+      9.5
+    ],
+    "y": [
+      0,
+      8
+    ],
+    "controls": [
+      {
+        "id": "t",
+        "label": "$x$",
+        "min": 0,
+        "max": 9,
+        "init": 0,
+        "target": 4,
+        "step": 1
+      }
+    ],
+    "layers": [
+      {
+        "m": "curve",
+        "expression": "sqrt(x)+sqrt(x+5)",
+        "color": "a",
+        "dash": false
+      },
+      {
+        "m": "curve",
+        "expression": "5",
+        "color": "c",
+        "dash": false
+      },
+      {
+        "m": "poly",
+        "pts": [
+          {
+            "x": "t",
+            "y": "5"
+          },
+          {
+            "x": "t",
+            "y": "sqrt(t)+sqrt(t+5)"
+          }
+        ],
+        "color": "b",
+        "dash": true
+      },
+      {
+        "m": "dot",
+        "x": "t",
+        "y": "sqrt(t)+sqrt(t+5)",
+        "label": "P",
+        "color": "b",
+        "handle": "P"
+      }
+    ],
+    "readings": [
+      {
+        "label": "$y_1$",
+        "expression": "sqrt(t)+sqrt(t+5)"
+      },
+      {
+        "label": "$y_2$",
+        "expression": "5"
+      }
+    ],
+    "residual": "(sqrt(t)+sqrt(t+5))-(5)"
+  },
   "steps": [
     {
       "slot": 1,

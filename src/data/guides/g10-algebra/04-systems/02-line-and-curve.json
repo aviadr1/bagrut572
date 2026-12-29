@@ -3,6 +3,79 @@
   "version": 1,
   "goal": "למצוא בדיוק איפה ישר פוגש פרבולה",
   "minutes": 7,
+  "lab": {
+    "title": "למצוא בדיוק איפה ישר פוגש פרבולה",
+    "text": "מצאו מפגש של $y=x^2$ עם $y=x+2$. האם יש מפגש נוסף?",
+    "hint": "השוו את שני הביטויים.",
+    "done": "הפער מתאפס כאשר $(x-2)(x+1)=0$.",
+    "x": [
+      -3.5,
+      3.5
+    ],
+    "y": [
+      -2,
+      10
+    ],
+    "controls": [
+      {
+        "id": "t",
+        "label": "$x$",
+        "min": -3,
+        "max": 3,
+        "init": -3,
+        "target": 2,
+        "step": 1
+      }
+    ],
+    "layers": [
+      {
+        "m": "curve",
+        "expression": "x^2",
+        "color": "a",
+        "dash": false
+      },
+      {
+        "m": "curve",
+        "expression": "x+2",
+        "color": "c",
+        "dash": false
+      },
+      {
+        "m": "poly",
+        "pts": [
+          {
+            "x": "t",
+            "y": "t+2"
+          },
+          {
+            "x": "t",
+            "y": "t^2"
+          }
+        ],
+        "color": "b",
+        "dash": true
+      },
+      {
+        "m": "dot",
+        "x": "t",
+        "y": "t^2",
+        "label": "P",
+        "color": "b",
+        "handle": "P"
+      }
+    ],
+    "readings": [
+      {
+        "label": "$y_1$",
+        "expression": "t^2"
+      },
+      {
+        "label": "$y_2$",
+        "expression": "t+2"
+      }
+    ],
+    "residual": "(t^2)-(t+2)"
+  },
   "steps": [
     {
       "slot": 1,

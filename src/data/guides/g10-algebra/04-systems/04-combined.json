@@ -3,6 +3,79 @@
   "version": 1,
   "goal": "לבחור דרך לכל מערכת, ולבדוק את הפתרון במקום הנכון",
   "minutes": 8,
+  "lab": {
+    "title": "לבחור דרך לכל מערכת, ולבדוק את הפתרון במקום הנכון",
+    "text": "מצאו זוג חיובי שמקיים $xy=9$ וגם $x+y=6$.",
+    "hint": "כתבו כל משוואה בצורת גובה כתלות במשתנה אחד.",
+    "done": "הישר נוגע בעקומה בנקודה אחת בלבד.",
+    "x": [
+      0.5,
+      9.5
+    ],
+    "y": [
+      0,
+      11
+    ],
+    "controls": [
+      {
+        "id": "t",
+        "label": "$x$",
+        "min": 1,
+        "max": 9,
+        "init": 1,
+        "target": 3,
+        "step": 1
+      }
+    ],
+    "layers": [
+      {
+        "m": "curve",
+        "expression": "9/x",
+        "color": "a",
+        "dash": false
+      },
+      {
+        "m": "curve",
+        "expression": "6-x",
+        "color": "c",
+        "dash": false
+      },
+      {
+        "m": "poly",
+        "pts": [
+          {
+            "x": "t",
+            "y": "6-t"
+          },
+          {
+            "x": "t",
+            "y": "9/t"
+          }
+        ],
+        "color": "b",
+        "dash": true
+      },
+      {
+        "m": "dot",
+        "x": "t",
+        "y": "9/t",
+        "label": "P",
+        "color": "b",
+        "handle": "P"
+      }
+    ],
+    "readings": [
+      {
+        "label": "$y_1$",
+        "expression": "9/t"
+      },
+      {
+        "label": "$y_2$",
+        "expression": "6-t"
+      }
+    ],
+    "residual": "(9/t)-(6-t)"
+  },
   "steps": [
     {
       "slot": 1,

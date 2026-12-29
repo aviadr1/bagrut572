@@ -50,6 +50,21 @@ describe('guided lesson authoring', () => {
     for (const s of guide.steps) if (s.kind === 'manipulate') expect(s.goal(s.solution)).toBe(true);
   });
 
+  it('keeps the standalone lab outside saved slots and validates its math', () => {
+    const source = guideSchema.parse(read('sequences/01-basics/04-system'));
+    const guide = decodeGuide(source);
+    const { first } = activities(guide);
+    expect(first.slot).toBe('lab');
+    expect(guide.steps).toHaveLength(source.steps.length);
+    expect(first.step.goal({ t: 3, q: 2 })).toBe(true);
+    expect(first.step.goal({ t: 4, q: 2 })).toBe(false);
+    expect(first.step.widget.read?.({ t: 3, q: 2 })).toContain('$a_1+a_2 = 9$');
+    source.lab!.residual = 'missing+1';
+    expect(guideSchema.safeParse(source).success).toBe(false);
+    source.lab!.residual = '0';
+    expect(guideSchema.safeParse(source).success).toBe(false);
+  });
+
   it('retains every authored field and variant in the CMS, including grade 9', () => {
     const form = guideCollections({})[0] as Form;
     expect(GUIDED_IDS.some(id => id.startsWith('g9-'))).toBe(true);

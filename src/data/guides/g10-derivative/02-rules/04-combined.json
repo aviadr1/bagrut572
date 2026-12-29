@@ -3,6 +3,63 @@
   "version": 1,
   "goal": "לבחור כלל, ולהגיע לנגזרת שכתובה כמכפלה",
   "minutes": 8,
+  "lab": {
+    "title": "לבחור כלל, ולהגיע לנגזרת שכתובה כמכפלה",
+    "text": "מצאו את שיפוע המשיק ל־$x(x-2)^2$ בנקודה $x=2$.",
+    "hint": "גזרו כמכפלה וחפשו גורם משותף.",
+    "done": "בנגזרת $(x-2)(3x-2)$ הגורם הראשון מתאפס.",
+    "x": [
+      -3,
+      4
+    ],
+    "y": [
+      -8,
+      13
+    ],
+    "controls": [
+      {
+        "id": "t",
+        "label": "שיפוע $m$",
+        "min": -5,
+        "max": 8,
+        "init": -5,
+        "target": 0,
+        "step": 1
+      }
+    ],
+    "layers": [
+      {
+        "m": "curve",
+        "expression": "x*(x-2)^2",
+        "color": "a",
+        "dash": false
+      },
+      {
+        "m": "curve",
+        "expression": "t*(x-(2))+(0)",
+        "color": "b",
+        "dash": false
+      },
+      {
+        "m": "dot",
+        "x": "2",
+        "y": "0",
+        "label": "P",
+        "color": "b"
+      }
+    ],
+    "readings": [
+      {
+        "label": "שיפוע",
+        "expression": "t"
+      },
+      {
+        "label": "חיתוך עם ציר $y$",
+        "expression": "0-t*(2)"
+      }
+    ],
+    "residual": "t-(0)"
+  },
   "steps": [
     {
       "slot": 1,

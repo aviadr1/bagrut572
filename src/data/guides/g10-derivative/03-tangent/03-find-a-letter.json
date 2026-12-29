@@ -3,6 +3,65 @@
   "version": 1,
   "goal": "להפוך כל נתון על משיק למשוואה, ולמצוא מקדם חסר",
   "minutes": 7,
+  "lab": {
+    "title": "להפוך כל נתון על משיק למשוואה, ולמצוא מקדם חסר",
+    "text": "כוונו את $a$ כך שהמשיק ל־$ax^2$ בנקודה שבה $x=1$ יהיה מקביל לישר המקווקו ששיפועו $6$.",
+    "hint": "בדקו את הנגזרת בנקודת ההשקה.",
+    "done": "הנגזרת בנקודה היא $2a$. שיפועים שווים נותנים ישרים מקבילים.",
+    "x": [
+      -2,
+      3
+    ],
+    "y": [
+      -5,
+      11
+    ],
+    "controls": [
+      {
+        "id": "t",
+        "label": "$a$",
+        "min": 1,
+        "max": 5,
+        "init": 1,
+        "target": 3,
+        "step": 1
+      }
+    ],
+    "layers": [
+      {
+        "m": "curve",
+        "expression": "t*x^2",
+        "color": "a",
+        "dash": false
+      },
+      {
+        "m": "curve",
+        "expression": "2*t*x-t",
+        "color": "b",
+        "dash": false
+      },
+      {
+        "m": "curve",
+        "expression": "6*x+2",
+        "color": "c",
+        "dash": true
+      },
+      {
+        "m": "dot",
+        "x": "1",
+        "y": "t",
+        "label": "P",
+        "color": "b"
+      }
+    ],
+    "readings": [
+      {
+        "label": "שיפוע המשיק",
+        "expression": "2*t"
+      }
+    ],
+    "residual": "2*t-6"
+  },
   "steps": [
     {
       "slot": 1,
