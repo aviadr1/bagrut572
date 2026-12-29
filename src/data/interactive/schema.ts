@@ -2,7 +2,9 @@
  * Both the editor and build parse this shape. Students download just the selected unit and its behavior.
  */
 import { z } from 'zod';
-import { matches } from './decode';
+import { compileCondition } from './decode';
+import { makePreset } from './presets';
+import { compileFormula, stateFormula } from '../../lib/plot/formula';
 
 const text = z.string().trim().min(1); // use only for ids. Don't trim authored prose or LaTeX.
 const prose = z.string().refine(t => t.trim().length > 0, 'חסר טקסט');
@@ -15,6 +17,11 @@ const range = point.refine(([lo, hi]) => lo < hi, 'גבול תחתון חייב 
 const color = z.enum(['a', 'b', 'c', 'd', 'e', 'fg', 'muted']).optional();
 const label = z.string().optional();
 const edge = { a: point, b: point, color, dash: flag, width: n.optional(), label };
+const expression = { expression: prose.max(256), angles: z.enum(['degrees', 'radians']).optional() };
+const formula = {
+  ...expression, variable: id.optional(),
+  from: n.optional(), to: n.optional(), color, dash: flag,
+};
 const mark = z.discriminatedUnion('m', [
   z.strictObject({ m: z.literal('dot'), at: point, color, r: n.optional(), hollow: flag, label }),
   z.strictObject({ m: z.literal('seg'), ...edge }),
@@ -22,6 +29,12 @@ const mark = z.discriminatedUnion('m', [
   z.strictObject({ m: z.literal('poly'), pts: z.array(z.strictObject({ x: n, y: n })).min(2), color, close: flag, fill: flag, dash: flag }),
   z.strictObject({ m: z.literal('ring'), at: point, r: n, color, dash: flag, fill: flag }),
   z.strictObject({ m: z.literal('arc'), at: point, rpx: n.optional(), from: n, to: n, color, label }),
+  z.strictObject({ m: z.literal('curve'), ...formula }).superRefine((m, ctx) => {
+    try { compileFormula(m.expression, [], m.variable, m.angles); }
+    catch (e) { ctx.addIssue({ code: 'custom', message: String(e) }); }
+    if (m.from !== undefined && m.to !== undefined && m.from >= m.to)
+      ctx.addIssue({ code: 'custom', message: 'תחום הפונקציה הפוך' });
+  }),
   z.strictObject({ m: z.literal('fn'), f: id, from: n.optional(), to: n.optional(), color, dash: flag }),
   z.strictObject({ m: z.literal('area'), f: id, g: id.optional(), a: n, b: n, color }),
   z.strictObject({ m: z.literal('bar'), x: n, y: n, from: n.optional(), w: n.optional(), color, faint: flag, label }),
@@ -37,7 +50,7 @@ const picture = { ...frame, draw: z.array(mark).min(1) };
 const figure = z.strictObject(picture);
 const fixed = z.strictObject({ kind: z.literal('fixed'), value: n });
 const parameter = z.strictObject({ kind: z.literal('param'), param: id });
-const position = z.discriminatedUnion('kind', [fixed, parameter, z.strictObject({ kind: z.literal('computed'), key: id })]);
+const position = z.discriminatedUnion('kind', [fixed, parameter, z.strictObject({ kind: z.literal('formula'), ...expression }), z.strictObject({ kind: z.literal('computed'), key: id })]);
 const polar = z.discriminatedUnion('kind', [fixed, parameter]);
 const drag = z.strictObject({
   name: prose, label, color, x: position.optional(), y: position.optional(),
@@ -47,15 +60,39 @@ const drag = z.strictObject({
   : d.x !== undefined && d.y !== undefined && d.deg === undefined && d.around === undefined,
   'יש להגדיר זוג קואורדינטות או רדיוס וזווית');
 const params = z.array(z.strictObject({
-  id, label: prose, min: n, max: n, step: n.positive(), init: n, target: n, slider: visible, show: id.optional(),
+  id, label: prose, min: n, max: n, step: n.positive(), init: n, target: n, slider: visible, show: id.optional(), format: z.enum(['degrees', 'degreesRounded']).optional(),
 })).min(1);
+const preset = z.discriminatedUnion('kind', [
+  z.strictObject({
+    kind: z.literal('functionGraph'), ...formula, probe: id.optional(), tangent: flag,
+    derivative: flag, projection: flag, handle: prose.optional(), lines: z.array(prose).min(1).optional(),
+  }),
+  z.strictObject({
+    kind: z.literal('exponentialFit'), until: n.positive(), samples: z.array(point).min(1),
+    intercept: z.enum(['behindSamples', 'inFront']), readout: z.enum(['equation', 'atSamples']),
+  }),
+  z.strictObject({
+    kind: z.literal('complexPoint'), symbol: text.regex(/^[A-Za-z]$/),
+    difference: z.strictObject({ w: point, z: point }).optional(),
+  }),
+  z.strictObject({
+    kind: z.literal('geometricBars'), count: z.int().min(1).max(100), clip: n.positive(),
+    ratio: z.strictObject({ param: id, subtract: n.optional(), divideBy: n.positive().optional() }),
+  }),
+]);
+export type InteractionPreset = z.infer<typeof preset>;
 const widget = z.strictObject({
   ...frame, params, drag: z.array(drag).optional(), read: id.optional(),
-  draw: id.optional(), marks: picture.draw.optional(),
-}).refine(w => Boolean(w.draw) !== Boolean(w.marks), 'יש לבחור ציור קבוע או פעולת ציור אחת');
+  draw: id.optional(), marks: picture.draw.optional(), preset: preset.optional(),
+}).refine(w => w.preset ? !w.draw : Boolean(w.draw) !== Boolean(w.marks), 'יש לבחור ציור אחד, תבנית או פעולת ציור');
+const op = z.enum(['eq', 'ne', 'lt', 'lte', 'gt', 'gte']);
 const condition = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('all'), tests: z.array(z.strictObject({
-    param: id, op: z.enum(['eq', 'ne', 'lt', 'lte', 'gt', 'gte']), value: n,
+    param: id, op, value: n,
+  })).min(1) }),
+  z.strictObject({ kind: z.literal('formula'), ...expression, op, value: n, tol: n.positive().optional() }),
+  z.strictObject({ kind: z.literal('probe'), tests: z.array(z.strictObject({
+    quantity: z.enum(['value', 'slope']), op, value: n, tol: n.positive().optional(),
   })).min(1) }),
   z.strictObject({ kind: z.literal('predicate'), key: id }),
 ]);
@@ -114,6 +151,7 @@ export const guideSchema = z.strictObject({
     const ids = new Set(s.widget.params.map(p => p.id));
     if (ids.size !== s.widget.params.length) problem(i, 'לכל מחוון צריך להיות מזהה שונה');
     for (const p of s.widget.params) {
+      if (p.format && p.show) problem(i, 'יש לבחור עיצוב אחד למחוון');
       const valid = (v: number) => v >= p.min && v <= p.max && Math.abs((v - p.min) / p.step - Math.round((v - p.min) / p.step)) < 1e-6;
       if (p.max <= p.min || !valid(p.init) || !valid(p.target)) problem(i, 'ערך התחלתי או פתרון מחוץ לסולם המחוון ' + p.id);
       if (p.slider === 'hide' && !s.widget.drag?.some(d =>
@@ -121,16 +159,26 @@ export const guideSchema = z.strictObject({
         problem(i, 'למחוון מוסתר צריך להיות אמצעי גרירה ' + p.id);
       }
     }
-    for (const rule of [s.goal, ...s.near.map(r => r.when)]) {
-      if (rule?.kind === 'all' && rule.tests.some(t => !ids.has(t.param))) problem(i, 'התנאי מתייחס למחוון חסר');
-    }
+    try {
+      const { preset, params, marks, read } = s.widget;
+      const live = preset && makePreset(preset, params);
+      if (live?.handle && s.widget.drag?.some(d => d.name === live.handle!.name)) problem(i, 'שם נקודת המעקב כבר בשימוש');
+      if (live?.read && read) problem(i, 'לתבנית יש כבר חישוב חי');
+      if (live && !live.draw && !marks) problem(i, 'לתבנית חסר ציור');
+      for (const rule of [s.goal, ...s.near.map(r => r.when)]) {
+        if (!rule || rule.kind === 'predicate') continue;
+        const test = compileCondition(rule, [...ids], live?.probe);
+        if (rule === s.goal) {
+          const state = (key: 'init' | 'target') => Object.fromEntries(params.map(p => [p.id, p[key]]));
+          if (test(state('init'))) problem(i, 'המטרה כבר הושגה במצב ההתחלתי');
+          if (!test(state('target'))) problem(i, 'הפתרון לא משיג את המטרה');
+        }
+      }
+      for (const d of s.widget.drag ?? []) {
+        for (const axis of [d.x, d.y]) if (axis?.kind === 'formula') stateFormula(axis, [...ids]);
+      }
+    } catch (e) { problem(i, String(e)); }
     if (s.near.slice(0, -1).some(r => !r.when)) problem(i, 'משוב ללא תנאי חייב להופיע אחרון');
-    if (s.goal.kind === 'all') {
-      const initial = Object.fromEntries(s.widget.params.map(p => [p.id, p.init]));
-      const target = Object.fromEntries(s.widget.params.map(p => [p.id, p.target]));
-      if (matches(s.goal.tests, initial)) problem(i, 'המטרה כבר הושגה במצב ההתחלתי');
-      if (!matches(s.goal.tests, target)) problem(i, 'הפתרון לא משיג את המטרה');
-    }
     for (const d of s.widget.drag ?? []) {
       if ([d.x, d.y, d.r, d.deg].some(a => a?.kind === 'param' && !ids.has(a.param))) problem(i, 'גרירה מתייחסת למחוון חסר');
     }

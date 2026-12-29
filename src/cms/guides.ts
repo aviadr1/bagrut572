@@ -21,6 +21,12 @@ const labels: Record<string, string> = {
   predict: 'ניחוש', choice: 'בחירה', input: 'הקלדה', order: 'סידור', find: 'איתור טעות', match: 'התאמה',
   manipulate: 'חקירה', recap: 'סיכום', number: 'מספר', complex: 'מספר מרוכב', all: 'כל התנאים', predicate: 'בדיקה מתוכנתת',
   fixed: 'ערך קבוע', computed: 'חישוב', dot: 'נקודה', seg: 'קטע', arrow: 'חץ', poly: 'מצולע', ring: 'מעגל', arc: 'קשת',
+  formula: 'ביטוי לפי מחוונים', preset: 'תבנית אינטראקטיבית', functionGraph: 'גרף פונקציה', expression: 'ביטוי מתמטי', variable: 'משתנה חופשי',
+  tangent: 'משיק', derivative: 'גרף הנגזרת', projection: 'אנך לציר', angles: 'יחידות זווית', probe: 'נקודת מעקב',
+  handle: 'שם נקודה לגרירה על הגרף', quantity: 'גודל להשוואה', format: 'תצוגת מחוון', exponentialFit: 'התאמת מודל מעריכי', samples: 'מדידות',
+  intercept: 'סדר הצגת נקודת ההתחלה', until: 'קצה הגרף', readout: 'תצוגת התוצאה', complexPoint: 'נקודה במישור גאוס',
+  symbol: 'סימון', difference: 'הפרש וקטורים', geometricBars: 'סדרה הנדסית בעמודות', count: 'מספר איברים',
+  ratio: 'מנה', subtract: 'להחסיר', divideBy: 'לחלק במספר', clip: 'גבול גובה', curve: 'גרף לפי נוסחה',
   fn: 'עקומה', area: 'שטח', bar: 'עמודה',
 };
 
@@ -48,7 +54,14 @@ const callbacks = new Set(['key', 'set', 'show', 'draw', 'read', 'f', 'g']);
 function field(name: string, n: Node, required: boolean): Field {
   const common = { name, label: labels[name] ?? name, required, ...(!required && { on_demand: true }) };
   if (name === 'version') return { name, widget: 'hidden', default: n.const };
-  if (n.enum) return { ...common, widget: 'select', options: n.enum };
+  if (n.enum) {
+    const choices: Record<string, string> = {
+      degrees: 'מעלות', radians: 'רדיאנים', degreesRounded: 'מעלות בעיגול למאיות',
+      inFront: 'לפני המדידות', behindSamples: 'מאחורי המדידות', equation: 'משוואה', atSamples: 'ערכים בזמני המדידות',
+      value: 'ערך הפונקציה', slope: 'שיפוע המשיק',
+    };
+    return { ...common, widget: 'select', options: n.enum.map(value => ({ value, label: choices[value] ?? value })) };
+  }
   if (n.oneOf) return { ...common, widget: 'object', ...variants(n.oneOf) };
   switch (n.type) {
     case 'object': return { ...common, widget: 'object', fields: fields(n), collapsed: true };
@@ -63,6 +76,7 @@ function field(name: string, n: Node, required: boolean): Field {
     case 'number': return { ...common, widget: 'number', value_type: 'float', step: -1, min: n.minimum };
     case 'boolean': return { ...common, widget: 'boolean' };
     case 'string':
+      if (name === 'expression') return { ...common, widget: 'string', hint: 'למשל a*x^2+b או sin(x). אפשר להשתמש במזהי המחוונים. ברירת המחדל היא מעלות.' };
       if (callbacks.has(name)) return { ...common, widget: 'string', readonly: true, hint: 'מזהה פעולה בקוד היחידה' };
       if (n.pattern) return { ...common, widget: 'string', readonly: name === 'unit' || name === 'id' };
       return { ...common, widget: 'text' };

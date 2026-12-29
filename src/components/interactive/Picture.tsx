@@ -57,6 +57,7 @@ export function WidgetView({ w, s, set, locked }: { w: Widget; s: State; set: (s
         <Marks list={w.draw(s)} />
         {w.drag?.map((d) => {
           const [x, y] = dragPoint(d, s);
+          if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
           return <Handle key={d.name} at={{ x, y }} name={d.name} label={d.label} color={col(d.color, 'b')} onMove={(p) => move(dragTo(d, w.params, s, p.x, p.y))} onArrow={(dx, dy) => step(d, dx, dy)} />;
         })}
       </Plot>
