@@ -79,6 +79,17 @@ Optional fields on the step control the preview.
 
 For an editable function, set `intro` on a `functionGraph` preset with a `probe`. Its invitation replaces the step text unless `previewText` is set. See the [tangent lesson](../src/data/guides/g10-derivative/03-tangent/02-given-slope.json). This editor uses the preset's axes, sliders and live lines. Lesson-specific background marks and callbacks stay in the guided step. Starting the guide discards temporary edits and uses the original formula and saved position.
 
+### Checking and independent challenges
+
+Free exploration recognizes a correct state as you move. The בדיקה button uses the same condition as the guided step, with the first matching targeted response or its hint. A changed graph formula suspends the original check until restored. None of these checks writes progress.
+
+Use the optional guide-level `lab` for a visual challenge that needs no numbered step. Its link is `#learn-lab`. The [two-condition sequence](../src/data/guides/sequences/01-basics/04-system.json) uses two sliders and three bars. The [intersection](../src/data/guides/g10-algebra/04-systems/02-line-and-curve.json) uses two curves and a draggable point.
+
+- Give each control a unique name, range, step, initial value and one known target. The targets are for verification only.
+- Write layers in drawing order. Curve formulas use `x` and the slider names. Dots, polygon vertices, bar heights and readings use slider names. Angles are in degrees. A dot with a handle needs a slider ID as its horizontal coordinate.
+- Write a `residual` formula whose absolute value falls below `1e-8` at every valid solution. For two equalities, add the absolute differences to prevent cancellation. Use the full values for checking even when readings are rounded.
+- Give a hint that suggests a next move and a success explanation that applies to all solutions. Run `node scripts/verify/guide-labs.mjs` to check the slider ranges.
+
 ### Other presets
 
 | Preset | Inputs | Example |

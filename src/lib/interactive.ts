@@ -1,5 +1,5 @@
 /** Load only this unit's authored record and, where needed, its reviewed math/graphics callbacks. */
-import type { Guided } from '../data/interactive/types';
+import type { Guided, Preview } from '../data/interactive/types';
 import type { GuideRecord } from '../data/interactive/schema';
 import type { GuideAdapter } from '../data/interactive/decode';
 
@@ -11,8 +11,9 @@ export const hasGuided = (id: string): boolean => path(id) in records;
 
 /** Stable guide slots double as link targets, even if other previews are hidden. */
 export function activities(guide: Guided) {
-  const items = guide.steps.flatMap((step, index) =>
+  const items: { slot: number | 'lab'; step: Preview }[] = guide.steps.flatMap((step, index) =>
     step.kind === 'manipulate' && step.preview !== 'guidedOnly' ? [{ slot: index + 1, step }] : []);
+  if (guide.lab) items.push({ slot: 'lab', step: guide.lab });
   const first = items.find(a => a.step.preview === 'featured') ?? items.find(a => a.step.widget.intro) ?? items[0];
   return { items, first };
 }

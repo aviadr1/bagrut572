@@ -21,7 +21,7 @@ export default function Guided({ unit, goal, minutes, count, next, children, loa
     refresh();
     if (!content) return;
     const reopen = () => {
-      if (!/^#learn-\d+$/.test(location.hash)) return;
+      if (!/^#learn-(?:\d+|lab)$/.test(location.hash)) return;
       refresh();
       setContent(null);
       setState('idle');
@@ -34,7 +34,7 @@ export default function Guided({ unit, goal, minutes, count, next, children, loa
     try {
       const [c] = await Promise.all([loaded ?? loadGuided(unit), loadPlayer()]);
       if (!c) throw new Error('no content');
-      if (/^#learn-\d+$/.test(location.hash)) history.replaceState(history.state, '', '#learn');
+      if (/^#learn-(?:\d+|lab)$/.test(location.hash)) history.replaceState(history.state, '', '#learn');
       setContent(c);
     } catch { setState('failed'); }
   };

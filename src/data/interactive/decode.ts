@@ -1,3 +1,4 @@
+import { makeLab } from './lab';
 import { compileFormula, stateFormula } from '../../lib/plot/formula';
 import { makePreset, type Probe } from './presets';
 import type { GuideRecord } from './schema';
@@ -155,5 +156,5 @@ export function decodeGuide(record: GuideRecord, adapter: GuideAdapter = {}): Gu
       default: return { ...s, figure: image };
     }
   };
-  return { goal: record.goal, minutes: record.minutes, steps: record.steps.map(step), takeaways: record.takeaways };
+  return { ...(record.lab && { lab: makeLab(record.lab) }), goal: record.goal, minutes: record.minutes, steps: record.steps.map(step), takeaways: record.takeaways };
 }

@@ -3,6 +3,8 @@ import { z } from 'zod';
 import { guideSchema } from '../data/interactive/schema';
 
 const labels: Record<string, string> = {
+  lab: 'פעילות פתיחה עצמאית', controls: 'מחוונים', layers: 'שכבות בציור', readings: 'ערכים חיים',
+  residual: 'ביטוי השווה לאפס בכל פתרון נכון',
   version: 'גרסה', unit: 'יחידה', minutes: 'משך בדקות', goal: 'מטרה', steps: 'שלבי השיעור', takeaways: 'מה לוקחים מהשיעור',
   slot: 'מיקום שמור להתקדמות', title: 'כותרת', text: 'טקסט', figure: 'שרטוט', next: 'כפתור המשך', reveal: 'ההסבר שנחשף',
   revealFigure: 'שרטוט אחרי הניחוש', options: 'אפשרויות', ok: 'תשובה נכונה', say: 'משוב', keepOrder: 'לשמור על הסדר',

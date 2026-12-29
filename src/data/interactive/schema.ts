@@ -2,6 +2,7 @@
  * Both the editor and build parse this shape. Students download just the selected unit and its behavior.
  */
 import { z } from 'zod';
+import { makeLab } from './lab';
 import { compileCondition } from './decode';
 import { makePreset } from './presets';
 import { compileFormula, stateFormula } from '../../lib/plot/formula';
@@ -134,7 +135,38 @@ const step = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('recap'), ...base, points: z.array(prose).min(2), model: prose }),
 ]);
 
+// An independent visual problem has no saved step number and never renumbers the guide.
+const coord = prose.max(256);
+const location = z.strictObject({ x: coord, y: coord });
+const lab = z.strictObject({
+  title: prose, text: prose, hint: prose, done: prose,
+  x: range, y: range, axes: visible, aspect: n.positive().optional(),
+  controls: z.array(z.strictObject({ id, label: prose, min: n, max: n, step: n.positive(), init: n, target: n })).min(1),
+  layers: z.array(z.discriminatedUnion('m', [
+    z.strictObject({ m: z.literal('curve'), expression: coord, color, dash: flag }),
+    z.strictObject({ m: z.literal('dot'), ...location.shape, label, color, handle: prose.optional() }),
+    z.strictObject({ m: z.literal('bar'), x: n, expression: coord, label, color }),
+    z.strictObject({ m: z.literal('poly'), pts: z.array(location).min(2), close: flag, fill: flag, color, dash: flag }),
+  ])).min(1),
+  readings: z.array(z.strictObject({ label: prose, expression: coord })).min(1),
+  residual: coord,
+}).superRefine((spec, ctx) => {
+  try {
+    const live = makeLab(spec);
+    const problem = (message: string) => ctx.addIssue({ code: 'custom', message });
+    if (new Set(spec.controls.map(p => p.id)).size !== spec.controls.length) problem('מזהי המחוונים חייבים להיות שונים');
+    for (const p of spec.controls) {
+      const valid = (v: number) => v >= p.min && v <= p.max && Math.abs((v - p.min) / p.step - Math.round((v - p.min) / p.step)) < 1e-6;
+      if (p.max <= p.min || !valid(p.init) || !valid(p.target)) problem('ערך התחלתי או פתרון מחוץ לסולם המחוון ' + p.id);
+    }
+    const state = (k: 'init' | 'target') => Object.fromEntries(spec.controls.map(p => [p.id, p[k]]));
+    if (live.goal(state('init')) || !live.goal(state('target'))) problem('הפעילות צריכה להתחיל ללא פתרון ולהגיע אליו בערכי היעד');
+  } catch (e) { ctx.addIssue({ code: 'custom', message: String(e) }); }
+});
+export type Lab = z.infer<typeof lab>;
+
 export const guideSchema = z.strictObject({
+  lab: lab.optional(),
   version: z.literal(1), unit: text.regex(/^[a-z0-9-]+\/\d\d-[a-z0-9-]+\/\d\d-[a-z0-9-]+$/),
   goal: prose, minutes: z.int().min(3).max(9), steps: z.array(step).min(6).max(12), takeaways: z.array(prose).min(1).max(3),
 }).superRefine((guide, ctx) => {

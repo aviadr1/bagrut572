@@ -5,7 +5,7 @@ import MathText from '../MathText';
 import Activity from './Activity';
 import Guided, { type GuidedProps } from './Guided';
 
-function CopyLink({ slot }: { slot: number }) {
+function CopyLink({ slot }: { slot: number | 'lab' }) {
   const [result, setResult] = useState('');
   async function copy() {
     const url = new URL(location.href);
@@ -30,9 +30,9 @@ function CopyLink({ slot }: { slot: number }) {
 export default function GuidedWithActivities({ children, ...props }: React.PropsWithChildren<GuidedProps>) {
   const [guide, setGuide] = useState<Content | null>(null);
   const [failed, setFailed] = useState(false);
-  const [slot, setSlot] = useState(0);
+  const [slot, setSlot] = useState('');
   useEffect(() => {
-    const readHash = () => setSlot(Number(/^#learn-(\d+)$/.exec(location.hash)?.[1] ?? 0));
+    const readHash = () => setSlot(location.hash.startsWith('#learn-') ? location.hash.slice(7) : '');
     readHash();
     addEventListener('hashchange', readHash);
     return () => removeEventListener('hashchange', readHash);
@@ -47,7 +47,7 @@ export default function GuidedWithActivities({ children, ...props }: React.Props
   }, [props.unit, failed]);
 
   const list = guide && activities(guide);
-  const current = list && (list.items.find(a => a.slot === slot) ?? list.first);
+  const current = list && (list.items.find(a => String(a.slot) === slot) ?? list.first);
   return (
     <Guided {...props} loaded={guide}>
       <section className="gl-explore" aria-label="התנסות חופשית" data-activity={current?.slot}>
