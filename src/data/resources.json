@@ -1718,5 +1718,41 @@
     "topic": "growth",
     "kind": "worksheet",
     "note": "באנגלית."
+  },
+  {
+    "title": "המרחב הפדגוגי למתמטיקה — כיתה ט׳",
+    "url": "https://pop.education.gov.il/tchumey_daat/matmatika/",
+    "source": "משרד החינוך",
+    "topic": "g9-algebra",
+    "kind": "worksheet",
+    "solved": true,
+    "note": "מקבצי שאלות, משימות אוריינות ומבחני מפמ\"ר לכיתה ט׳."
+  },
+  {
+    "title": "Mode53 — דפי עבודה ומבחנים לכיתה ט׳",
+    "url": "https://www.mode53.com/",
+    "source": "עובד לב ארי",
+    "topic": "g9-algebra",
+    "kind": "worksheet",
+    "solved": true,
+    "note": "דפי עבודה, תרגילים ומבחנים עם פתרונות לכיתה ט׳."
+  },
+  {
+    "title": "קיבינימטיקה — פתרונות מלאים לכיתה ט׳",
+    "url": "https://kibinimatika.org/",
+    "source": "עובד לב ארי",
+    "topic": "g9-geometry",
+    "kind": "solution",
+    "solved": true,
+    "note": "פתרונות מלאים לספרי לימוד ודפי תרגול באלגברה ובגאומטריה."
+  },
+  {
+    "title": "MyGeva — פתרונות וידאו לספרי כיתה ט׳",
+    "url": "https://my.geva.co.il/",
+    "source": "יואל גבע",
+    "topic": "g9-graphs",
+    "kind": "solution",
+    "solved": true,
+    "note": "פתרונות וידאו והסברים מפורטים לספרי הלימוד לכיתה ט׳."
   }
 ]
