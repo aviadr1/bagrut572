@@ -5,15 +5,16 @@ import { renderMath } from '../../components/MathText';
 import { forTopic } from '../../data/courses';
 import { TOPICS } from '../../data/curriculum';
 const all = await getCollection('ideas');
+const story = new Map((await getCollection('lessons')).map((l) => [l.id, l.data.story]));
 const groups = TOPICS.map((t) => ({ topic: t, items: [t.id, ...t.lessons].map((id) => all.find((i) => i.id === id)).filter((i) => i !== undefined) })).filter((g) => g.items.length);
 ---
-<Base title="הרעיונות הגדולים" description="מה המתמטיקה אומרת, למה היא חייבת להיות כזאת, ואיפה פוגשים אותה בעולם." crumbs={[]}>
+<Base title="הרעיונות הגדולים" description="מה המתמטיקה אומרת, למה היא חייבת להיות כזאת, ואיפה פוגשים אותה בעולם.">
   <h1>הרעיונות הגדולים</h1>
-  <p class="page-intro">השיעורים מלמדים איך פותרים. כאן עוצרים ושואלים מה בעצם קורה: למה הנוסחה חייבת להיות כזאת, ואיפה פוגשים אותה בעולם. בכל עמוד יש חידה וניסוי קטן.</p>
+  <p class="page-intro">השיעורים מלמדים איך פותרים. כאן עוצרים ושואלים מה בעצם קורה: למה הנוסחה חייבת להיות כזאת, ואיפה פוגשים אותה בעולם. בכל עמוד יש חידה וניסוי קטן. ליד רעיון של שיעור מופיע גם הסיפור שלו: בעיה אמיתית, של מהנדסים, סוחרים, יורדי ים או צבאות, שבגללה צריך את השיעור.</p>
   {groups.map(({ topic, items }) => (
     <section data-for={forTopic(topic.id)}>
       <h2>{topic.title}</h2>
-      <ul>{items.map((i) => <li><a href={`/ideas/${i.id}/`}><strong>{i.data.title}</strong><span set:html={renderMath(i.data.question)} /></a></li>)}</ul>
+      <ul>{items.map((i) => <li><a href={`/ideas/${i.id}/`}><strong>{i.data.title}</strong><span set:html={renderMath(i.data.question)} /></a>{story.get(i.id) && <a class="story" href={`/lessons/${i.id}/#story`}><small>הסיפור</small> <span set:html={renderMath(story.get(i.id)!)} /></a>}</li>)}</ul>
     </section>
   ))}
 </Base>
@@ -26,4 +27,6 @@ const groups = TOPICS.map((t) => ({ topic: t, items: [t.id, ...t.lessons].map((i
   li a:hover { background: var(--surface); }
   li strong { display: block; color: var(--accent); }
   li span { color: var(--muted); }
+  li .story { padding-top: 0; }
+  .story small { color: var(--accent); font-size: .9375rem; font-weight: 600; }
 </style>

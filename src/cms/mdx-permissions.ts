@@ -615,7 +615,6 @@ export const permissions: Record<string, readonly string[]> = {
     "5c739882d9300571cfadb022742c86b134fe13bdcf1f12f4ce38ff9a2eaa9849", // lessons/g9-geometry/01-parallel-lines/03-parallel-combined
     "5cae32af7320a4cfb4d49d793c77e2560918ce7bffde637a9d68bc332a432a46", // lessons/sequences/03-infinite-sum/02-formula
     "61ee4453e79db14d32fd3d3486c9d10130030cff1597f0de7882f2db0ca197b2", // lessons/g10-derivative/03-tangent
-    "717cfb1f4761f233b5e70f86c628a3a1855d9c687949fca594e7732f6309837e", // lessons/g9-geometry/01-parallel-lines
     "731a1026e90ca939b4453e1788d5cb4ed66d6ea62e15541b9ada24c518b4f99d", // lessons/g9-geometry/01-parallel-lines/02-prove-parallel
     "75159d6edc4b14df7488a4ab093fe1ab602e7531a0151b50a2ac4307a95110ca", // lessons/g9-geometry/03-quadrilaterals/04-midsegment-and-right
     "75e71cfa3cbcdd697bfe260e447a4e22e6313d6d1e152c2654d4ae0ee85cf282", // lessons/g9-geometry/02-isosceles/03-isosceles-combined
@@ -646,7 +645,6 @@ export const permissions: Record<string, readonly string[]> = {
     "a7228623b59173a644cd416c5dc7626f3669de12df8c50c5f2ef0266c99965b2", // lessons/sequences/03-infinite-sum/02-formula
     "ad5c5e77b080e2f02adde18a30db9db7d51c8c1800ab88da7635f4f64ee3682c", // lessons/g9-geometry/01-parallel-lines/03-parallel-combined
     "b198bb13e5d61fc86c244f3eb44d0d5396fcf849ba03f2807dcaba94328d1e87", // lessons/g9-geometry/01-parallel-lines/02-prove-parallel
-    "b5cb3e573f83bb4ed608c907d61f05375617587c1cc83843344a88d46cf061b1", // lessons/g9-geometry/02-isosceles
     "bc2833292e0355dbbe2555a1ccc7e76bdd38c23c01920c89eb7a2fd8e8526492", // lessons/sequences/03-infinite-sum/03-find-ratio
     "bd0dc840412afd384ebe370fd25128257e3b8b211f6f48be8a2652aff847dc91", // lessons/g10-extremum/03-on-graphs
     "bff94889fd39e1fbec4c1e1eda3e9dacd7c1ab2213c0d1b26b1cca8a4c35167c", // lessons/g9-geometry/03-quadrilaterals/03-trapezoid
@@ -656,15 +654,12 @@ export const permissions: Record<string, readonly string[]> = {
     "cdcc332b2791a8467e692ffbb3e1e5fa99236cac8bf070a03e1d76c2ea9719e1", // lessons/sequences/03-infinite-sum/02-formula
     "d3f1d07173331dc9d550f9a23dc9bd3407d2e83f6cc083bf4894fee62b0487ef", // lessons/g10-roots/02-equations
     "d79ea945e903d4e6be9a6f648f0cc89aed9b43ef635c62c083de7e62a26a3688", // lessons/g10-extremum/03-on-graphs, lessons/g10-roots/02-equations
-    "da7f76b084c0f30e093be1cb1d555ec680120253d64d9ddcf46c1ff92446f325", // lessons/g9-geometry/01-parallel-lines
     "dbbdf9db9a00a10900ee5588b41e1f2db3dffcbd59008ebd7e864ae1b62c4648", // lessons/sequences/03-infinite-sum/03-find-ratio
     "dd37388b6bee1b359ae6df1079a5aa7a8fc25e93277d23c1c44ff711dea1df64", // lessons/g9-geometry/02-isosceles/02-prove-isosceles
     "e149bd03b720cfb6be9f114c351d5bd53e2c3b72edcf74ac201ef17bc036bc0d", // lessons/growth/01-models/02-percent-to-factor
-    "e15362f0d869d2a927099c5b4f4c34cedf5adb8db01d3f5a096790baef2458aa", // lessons/g9-geometry/02-isosceles
     "e27f84f551296670301efa45da9890c400780cf739444f4e2c1b181a3d0361c2", // lessons/g10-roots/04-investigation
     "e2df7e6b61a6f3feca40f963c879b5700042e7f5c105c91337297cfae885f941", // lessons/g10-roots/03-derivative
     "ec06cbfe6c21b522337290e5c1fb88aa865c75b4e65db837a734909bf00d07e8", // lessons/growth/01-models/02-percent-to-factor
-    "f05282fe54c20f63e5109bf917cf60cb3f630a87b5aba4e10e18f54baf88059d", // lessons/g9-geometry/01-parallel-lines
     "f289d4f9898b85ea0e34c6fa19cbe1f568441afaf333d3a4c670b4d4ce5468ba", // lessons/g10-derivative/05-derivative-graph
     "fb76d2bdc875b3fe66bfde17791b6b23741c466889f20164872415ab5a4f927f", // lessons/g9-geometry/01-parallel-lines/03-parallel-combined
     "fe81fdc8869c49f8216060300f0cceb5a8eb7d08036eec67de60efedfdd6a48f", // lessons/g10-roots/01-meet-root, lessons/g10-roots/03-derivative
@@ -698,7 +693,7 @@ export const permissions: Record<string, readonly string[]> = {
     "6288fd5373f554284638a9f4b2ae2e6772e6a03e49598d688372c31d378b2dc8", // lessons/g10-derivative/01-rate-of-change/03-definition
     "66ff1e94c827dec4db79a52c6a3ab60438ec5db704703adf1aaf1a211cb09e7c", // lessons/vectors/04-relations-and-angles/04-angle-between-lines
     "8b7cbee209f6f8466afdf78c910bfc9b94b917c7d5bc3bb8e2d7ca400563bfaa", // lessons/growth/01-models/03-time
-    "925f201423aaa0b1984fece8dfc945c70522e17461b68c3a229f076509b18803", // ideas/g9-graphs/01-graph-properties, ideas/g9-graphs/02-parabola
+    "925f201423aaa0b1984fece8dfc945c70522e17461b68c3a229f076509b18803", // ideas/g9-graphs/01-graph-properties, ideas/g9-graphs/02-parabola, lessons/g9-graphs/02-parabola
     "c016d84273a1078f31c633e3a209803fa03a950d6026b04ba57f8c4e8322fcd8", // lessons/growth/01-models/02-percent-to-factor
     "c2d6b9a08337acc85f23a4122853672c1677abcf04084c7b4d02ea530cc8e365", // lessons/sequences/01-basics/05-middle-term
     "c34715d8c9539f5002a3b9db0d4676b7cc898345e9ceb78c54626e14875faba5", // lessons/growth/01-models/02-percent-to-factor
@@ -724,6 +719,7 @@ export const permissions: Record<string, readonly string[]> = {
     "d5321d7abcae3b3faa20bd0d7d82f652ce7a2249b4cbc4f2b5c7db29eebce457", // lessons/vectors/04-relations-and-angles/04-angle-between-lines
     "daf7f51678aa0b312b834a563302031c7b84e5c241b5d335a10fa759b6b1330d", // lessons/g10-probability/01-events/04-frequency-and-area
     "dce9f85d64ed1294527223ed74d1dab0f656c6c8d808babb2902abd2384822e5", // lessons/sequences/01-basics/05-middle-term
+    "ef37e42c59d5335fde7e5526d4df8acdbced7b06940ebeb5e470105d99dd8d2a", // lessons/g9-graphs/02-parabola
     "f62bdc2b59ed9d9f0e6eb3930333786d442d85f430fb9573ad446ab2518291be", // lessons/growth/01-models/02-percent-to-factor
     "f871cc95525a72b0b025191d91f52e5b5bb9c5ab6a0b37e546c7666a6337adfc", // lessons/space/02-areas-and-volumes/03-trig-in-the-base
   ],
@@ -1386,7 +1382,7 @@ export const permissions: Record<string, readonly string[]> = {
   ],
   // Construct reusable points, paths or parametric scene geometry from shared coordinates
   "export.arc": [
-    "6a4c38b3e68f5feebb9151f1b2e4b88d893baa1cf00e1c000d335352814ff64f", // lessons/g9-geometry/01-parallel-lines, lessons/g9-geometry/01-parallel-lines/01-angles-on-parallels, lessons/g9-geometry/01-parallel-lines/02-prove-parallel, lessons/g9-geometry/01-parallel-lines/03-parallel-combined, lessons/g9-geometry/02-isosceles, lessons/g9-geometry/02-isosceles/01-properties, lessons/g9-geometry/02-isosceles/02-prove-isosceles, lessons/g9-geometry/02-isosceles/03-isosceles-combined, lessons/g9-geometry/03-quadrilaterals/03-trapezoid, lessons/g9-geometry/03-quadrilaterals/04-midsegment-and-right
+    "6a4c38b3e68f5feebb9151f1b2e4b88d893baa1cf00e1c000d335352814ff64f", // lessons/g9-geometry/01-parallel-lines/01-angles-on-parallels, lessons/g9-geometry/01-parallel-lines/02-prove-parallel, lessons/g9-geometry/01-parallel-lines/03-parallel-combined, lessons/g9-geometry/02-isosceles/01-properties, lessons/g9-geometry/02-isosceles/02-prove-isosceles, lessons/g9-geometry/02-isosceles/03-isosceles-combined, lessons/g9-geometry/03-quadrilaterals/03-trapezoid, lessons/g9-geometry/03-quadrilaterals/04-midsegment-and-right
   ],
   // Construct reusable points, paths or parametric scene geometry from shared coordinates
   "export.arch[].x": [

@@ -1,6 +1,6 @@
-/** The structure of the site: four sections, each with one hub page. The header, breadcrumbs, hub lists and scripts/check-links.mjs all read it. */
+/** The structure of the site: five sections, each with one hub page. The header, breadcrumbs, hub lists and scripts/check-links.mjs all read it. */
 export interface SitePage { href: string; name: string; text: string; /** only for courses with a bagrut exam */ national?: true }
-export interface Section { id: 'learn' | 'practice' | 'exam' | 'formulas'; href: string; label: string; /** its name in a course with tests at school */ classLabel?: string; /** the hub's list, besides its own main action */ pages: SitePage[] }
+export interface Section { id: 'learn' | 'ideas' | 'practice' | 'exam' | 'formulas'; href: string; label: string; /** its name in a course with tests at school */ classLabel?: string; /** the hub's list, besides its own main action */ pages: SitePage[] }
 export const SECTIONS: Section[] = [
   { id: 'learn', href: '/topics/', label: 'נושאים', pages: [
     { href: '/map/', name: 'איך הנושאים קשורים', text: 'מפה אחת: על מה כל נושא נשען, ולאן הוא מוביל.', national: true },
@@ -8,6 +8,8 @@ export const SECTIONS: Section[] = [
     { href: '/simulations/', name: 'סימולציות', text: 'מזיזים נקודות וגרפים, ורואים מה משתנה.' },
     { href: '/videos/', name: 'סרטונים', text: 'סרטוני הסבר נבחרים, לפי נושא.' },
   ] },
+  // The essays are a section of their own, so that the reason for a lesson is one tap away on every page.
+  { id: 'ideas', href: '/ideas/', label: 'רעיונות', pages: [] },
   { id: 'practice', href: '/practice/', label: 'לתרגל', pages: [
     { href: '/practice/?quick=1', name: 'שאלות קצרות', text: 'שאלה אחת בכל מסך, בלי שעון.' },
     { href: '/triage/', name: 'באיזו טכניקה פותרים?', text: 'קוראים שאלה ובוחרים רק את הצעד הראשון.' },
@@ -25,7 +27,8 @@ export const SECTIONS: Section[] = [
   ] },
 ];
 const OWNS: Record<Section['id'], RegExp> = {
-  learn: /^\/(topics|year|lessons|map|ideas|simulations|videos)\//,
+  learn: /^\/(topics|year|lessons|map|simulations|videos)\//,
+  ideas: /^\/ideas\//,
   practice: /^\/(practice|triage|mistakes)\//,
   exam: /^\/(exam|exam-map|bagrut|resources|plan)\//,
   formulas: /^\/(formulas|cheatsheets)\//,

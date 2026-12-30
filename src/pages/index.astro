@@ -5,9 +5,15 @@ import TopicGroups from '../components/site/TopicGroups.astro';
 import { topicsOf, VISIBLE_COURSES } from '../data/courses';
 import { inlineJson, mapUnits } from '../lib/unit-info';
 import YearLink from '../components/site/YearLink.astro';
+import { renderMath } from '../components/MathText';
 import NextExam from '../components/site/NextExam.astro';
 const all = await getCollection('lessons');
 const topics = Object.fromEntries(VISIBLE_COURSES.map((c) => [c.id, topicsOf(c).map((t) => ({ id: t.id, title: t.title, short: t.short, units: mapUnits(all, t) }))]));
+/** The story of the first lesson of up to three topics in each course. */
+const stories = VISIBLE_COURSES.map((c) => ({ course: c.id, items: topicsOf(c).slice(0, 3).flatMap((t) => {
+  const l = all.find((x) => x.id === t.lessons[0]);
+  return l?.data.story ? [{ id: l.id, topic: t.title, text: l.data.story }] : [];
+}) }));
 const everyCourse = VISIBLE_COURSES.map((c) => c.id).join(' '), national = VISIBLE_COURSES.filter((c) => c.exams === 'national').map((c) => c.id).join(' '), classes = VISIBLE_COURSES.filter((c) => c.exams === 'class').map((c) => c.id).join(' ');
 const kinds = ([['grade', 'לפי כיתה'], ['paper', 'לפי שאלון בגרות']] as const).map(([kind, name]) => ({ name, courses: VISIBLE_COURSES.filter((c) => c.kind === kind) })).filter((k) => k.courses.length);
 ---
@@ -28,6 +34,10 @@ const kinds = ([['grade', 'לפי כיתה'], ['paper', 'לפי שאלון בג�
   <section id="topics" aria-labelledby="h-topics" data-for={everyCourse}>
     <div class="pick"><h2 id="h-topics">כל הנושאים</h2><p data-for={national}>לא בטוחים איפה להתחיל? <a href="/plan/">בנו תוכנית לימוד</a></p><YearLink /></div>
     <TopicGroups />
+  </section>
+  <section class="stories" aria-labelledby="h-stories" data-for={everyCourse}>
+    <div class="pick"><h2 id="h-stories">למה בכלל צריך את זה?</h2><p><a href="/ideas/">כל הרעיונות הגדולים</a></p></div>
+    {stories.map((s) => <ul data-for={s.course}>{s.items.map((i) => <li><a href={`/lessons/${i.id}/#story`}><small>{i.topic}</small><span set:html={renderMath(i.text)} /></a></li>)}</ul>)}
   </section>
   {national && <p class="next-exam" id="exam" data-for={national}><NextExam /> <a href="/exam/">להתכונן לבחינה</a></p>}
   {classes && <p class="next-exam" data-for={classes}>לקראת מבחן בכיתה: <a href="/exam/">מבחן קצר על כל שיעור</a></p>}
@@ -87,6 +97,12 @@ const kinds = ([['grade', 'לפי כיתה'], ['paper', 'לפי שאלון בג�
   #topics { margin-top: 1.75rem; }
   .pick { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 2rem; margin-bottom: 1.25rem; }
   .pick p, .pick :global(.year-link) { margin: 0; }
+  .stories { margin-top: 3rem; }
+  .stories ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+  .stories li a { display: block; height: 100%; padding: .9rem 1.1rem; border-radius: var(--radius); background: var(--accent-soft); color: var(--fg); text-decoration: none; line-height: 1.55; }
+  .stories li a:hover span { text-decoration: underline; text-underline-offset: .22em; }
+  .stories small { display: block; color: var(--accent); font-size: .9375rem; font-weight: 600; }
+  @media (min-width: 48rem) { .stories ul { grid-template-columns: repeat(3, 1fr); } }
   .next-exam { margin: 3rem 0 0; padding-top: 1.25rem; border-top: 2px solid var(--line); font-size: 1.125rem; }
   .next-exam a { white-space: nowrap; font-weight: 600; }
 </style>
