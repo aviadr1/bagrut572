@@ -2,23 +2,24 @@
 /** A laboratory centrifuge from above: 12 holes in a circle, numbered like a clock. */
 import SceneBox from '../scene/SceneBox.astro';
 import { arrow } from '../scene/kit';
-interface Props { step: 'scene' | 'side' | 'balanced' | 'plane'; caption?: string }
+interface Props { step: 'scene' | 'side' | 'balanced' | 'plane' | 'five'; caption?: string }
 const { step, caption } = Astro.props;
 const cx = 200, cy = 108, R = 72;
 const at = (h: number, r = R) => { const t = ((3 - h) * Math.PI) / 6; return [+(cx + r * Math.cos(t)).toFixed(1), +(cy - r * Math.sin(t)).toFixed(1)]; };
-const full = { scene: [], side: [2, 3, 4], balanced: [3, 7, 11], plane: [3, 7, 11] }[step] as number[];
+const full = { scene: [], side: [2, 3, 4], balanced: [3, 7, 11], plane: [3, 7, 11], five: [3, 7, 11, 2, 8] }[step] as number[];
 const alt = {
   scene: 'צנטריפוגה במבט מלמעלה: עיגול ובו 12 חורים, ממוספרים כמו שעון. לידה שלוש מבחנות',
   side: 'שלוש המבחנות בחורים 2, 3 ו 4. שלושתן מושכות לאותו צד',
   balanced: 'המבחנות בחורים 3, 7 ו 11. שלושה חצים שווים יוצאים מהמרכז, ובין כל שניים 120 מעלות',
   plane: 'אותם שלושה מקומות במישור גאוס, במרחק 2 מהמרכז: 2, מינוס 1 ועוד שורש 3 כפול i, ומינוס 1 פחות שורש 3 כפול i. הם קודקודים של משולש שווה צלעות',
+  five: 'חמש מבחנות מאוזנות. שלוש בחורים 3, 7 ו 11, ועוד שתיים בצבע אחר בחורים 2 ו 8, זו מול זו',
 }[step];
 ---
 <SceneBox box="0 4 400 208" alt={alt} caption={caption}>
   {step === 'plane' ? <g><path class="ln" style="opacity:.5" d="M92 108H330M200 12V204" /><circle class="ln dash" cx={cx} cy={cy} r={R} /><path class="a2" d={`M${at(3)}L${at(11)}L${at(7)}Z`} /><path class="l2" d={`M${at(3)}L${at(11)}L${at(7)}Z`} /></g>
     : <g><circle class="s2" cx={cx} cy={cy} r="98" /><circle class="pg" cx={cx} cy={cy} r="11" /></g>}
-  {step !== 'plane' && Array.from({ length: 12 }, (_, i) => i + 1).map((h) => { const [x, y] = at(h); return <g><circle class={full.includes(h) ? 'c2' : 'pg'} cx={x} cy={y} r="12" />{!full.includes(h) && <text x={x} y={y + 5} class="no" style="font-size:14.5px">{h}</text>}</g>; })}
-  {(step === 'side' || step === 'balanced') && full.map((h) => { const [a, b] = at(h, 14), [c, d] = at(h, 52); return <path class="l4" d={arrow(a, b, c, d, 8)} />; })}
+  {step !== 'plane' && Array.from({ length: 12 }, (_, i) => i + 1).map((h) => { const [x, y] = at(h); return <g><circle class={full.includes(h) ? (step === 'five' && full.indexOf(h) > 2 ? 'c1' : 'c2') : 'pg'} cx={x} cy={y} r="12" />{!full.includes(h) && <text x={x} y={y + 5} class="no" style="font-size:14.5px">{h}</text>}</g>; })}
+  {(step === 'side' || step === 'balanced' || step === 'five') && full.map((h) => { const [a, b] = at(h, 14), [c, d] = at(h, 52); return <path class={step === 'five' && full.indexOf(h) > 2 ? 'l1' : 'l4'} d={arrow(a, b, c, d, 8)} />; })}
   {step === 'side' && <path class="l5" style="stroke-width:5" d={arrow(312, 108, 372, 108, 14)} />}
   {step === 'balanced' && <text x="222" y="82" class="t4">120°</text>}
   {step === 'plane' && <g>{full.map((h) => { const [x, y] = at(h); return <circle class="c2" cx={x} cy={y} r="7" />; })}<text x="288" y="100">2</text><text x="110" y="38">−1+√3i</text><text x="110" y="190">−1−√3i</text></g>}

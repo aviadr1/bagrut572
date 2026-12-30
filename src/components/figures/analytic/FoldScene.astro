@@ -1,0 +1,20 @@
+---
+/** Paper folding: every fold brings a point of the line y = -50 onto the target (0, 50), and touches y = x^2 / 200. */
+import Drawing from '~/components/ideas/Drawing.astro';
+interface Props { caption?: string }
+type P = [number, number];
+const at = (a: number, x: number) => (a * x) / 100 - (a * a) / 200;
+/** The end of the fold at x = end, cut where it leaves the picture. */
+const clip = (a: number, end: number): P => {
+  if (a === 0) return [end, 0];
+  const y = Math.max(-49, Math.min(62, at(a, end)));
+  return [((y + (a * a) / 200) * 100) / a, y];
+};
+const folds = Array.from({ length: 15 }, (_, i) => 10 * i - 70).map((a) => ({ from: clip(a, -78), to: clip(a, 78), color: 5 as const, thin: true }));
+---
+<Drawing x={[-80, 80]} y={[-60, 66]} width={370} height={300} alt="קו ישר למטה, מטרה מעליו, והרבה קפלים ישרים. כל הקפלים נוגעים בעקומה אחת בצורת קערה"
+  segments={[{ from: [-78, -50], to: [78, -50], color: 2 }, ...folds]}
+  curves={[{ x: (t) => t, y: (t) => t * t / 200, t: [-78, 78], color: 1 }]}
+  dots={[{ at: [0, 50], color: 2 }]}
+  texts={[{ at: [25, 53], text: 'המטרה' }, { at: [58, -46], text: 'הקו' }]}
+  caption={Astro.props.caption} />
