@@ -1,13 +1,15 @@
 ---
-/** The bookshelf of the toolbox lesson, 3 px to a cm: boards of 80 and 60, tilted by 10 degrees. Diagonals: sqrt(80²+60²±2·80·60·sin10°), 108.0 and 91.3. */
+/** The bookshelf of the toolbox lesson, 3 px to a cm: boards of 80 and 60, tilted by 10 degrees. Diagonals: sqrt(80²+60²±2·80·60·sin10°), 108.0 and 91.3.
+    Step short: the top board is 70, the height is sqrt(60²-5²) = 59.8 and both diagonals are sqrt(75²+59.8²) = 95.9. */
 import Scene from '../Scene.astro';
-interface Props { step: 'scene' | 'page' | 'diagonals'; caption?: string }
+interface Props { step: 'scene' | 'page' | 'diagonals' | 'short'; caption?: string }
 const { step, caption } = Astro.props;
-const A = [90, 250], B = [330, 250], C = [361.3, 72.7], D = [121.3, 72.7];
+const A = [90, 250], B = [330, 250], C = step === 'short' ? [315, 70.6] : [361.3, 72.7], D = step === 'short' ? [105, 70.6] : [121.3, 72.7];
 const alt = {
   scene: 'מדף ספרים מארבעה קרשים, נטוי מעט ימינה. הקרשים השוכבים באורך 80, העומדים באורך 60. לידו ערמת ספרים',
   page: 'אותו מדף. בפינה הימנית התחתונה דף נייר, ובינו לבין הקרש העומד רווח צר',
   diagonals: 'אותו מדף עם שני האלכסונים. אחד באורך 108 בערך, והשני באורך 91 בערך',
+  short: 'מדף שהקרש העליון שלו באורך 70 והתחתון באורך 80. שני הצדדים נוטים פנימה, ושני האלכסונים באורך 96 בערך',
 }[step];
 ---
 <Scene box="0 40 400 246" {alt} {caption}>
@@ -19,4 +21,6 @@ const alt = {
     <path class="key" d="M327 164h10" /><text x="218" y="140" class="he m">רווח קטן</text><path class="line" d="M254 137Q300 128 328 156" /></g>}
   {step === 'diagonals' && <g><path class="tape" d={`M${A}L${C}`} /><path class="way" d={`M${B}L${D}`} />
     <text x="264" y="106" class="t">108</text><text x="194" y="106" class="w">91</text></g>}
+  {step === 'short' && <g><path class="tape" d={`M${A}L${C}`} /><path class="way" d={`M${B}L${D}`} />
+    <text x="248" y="106" class="t">96</text><text x="172" y="106" class="w">96</text><text x="210" y="60">70</text><text x="210" y="278">80</text></g>}
 </Scene>

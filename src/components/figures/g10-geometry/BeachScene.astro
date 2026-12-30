@@ -1,14 +1,15 @@
 ---
-/** The beach of the bisectors lesson from above, 1.2 px to a metre: stands A and B are 200 m apart, P is on the border, 125 m from each. */
+/** The beach of the bisectors lesson from above, 1.2 px to a metre: stands A and B are 200 m apart, P is on the border, 125 m from each. S is 145 m from A and 97 m from B, and Q is where SA crosses the fold. */
 import Scene from '../Scene.astro';
 import Person from '../Person.astro';
-interface Props { step: 'scene' | 'measure' | 'fold' | 'ropes' | 'line'; caption?: string }
+interface Props { step: 'scene' | 'measure' | 'fold' | 'side' | 'ropes' | 'line'; caption?: string }
 const { step, caption } = Astro.props;
-const A = [80, 190], B = [320, 190], P = [200, 100], T = [235, 110];
+const A = [80, 190], B = [320, 190], P = [200, 100], T = [235, 110], S = [235, 105], Q = [200, 123.1];
 const alt = {
   scene: 'חוף ים מלמעלה. שני דוכני גלידה, אחד משמאל ואחד מימין, ושמשיות ביניהם. באמצע סימן שאלה',
   measure: 'אותו חוף. אדם עומד על החול ומודד 145 מטרים לדוכן השמאלי ו 97 לדוכן הימני. לידו שני דגלים במקומות שכבר נמצאו',
   fold: 'אותו חוף על דף. קו הקיפול עובר בין הדוכנים A ו B, באמצע ובמאונך. על הקו נקודה P, וממנה קטע אל כל דוכן',
+  side: 'אותו חוף עם קו הקיפול. מימין לקו נקודה S. הקטע ממנה אל A חוצה את הקו בנקודה Q, ומ Q יש קטע גם אל B. קטע נוסף מחבר את S ישר אל B',
   ropes: 'אותו חוף. מוט באמצע בין הדוכנים, 100 מטרים מכל אחד, ומוט P שבו נפגשים שני חבלים באורך 125 מטרים',
   line: 'אותו חוף. קו ישר עובר דרך שני המוטות וממשיך לשני הכיוונים. זה הגבול',
 }[step];
@@ -23,6 +24,11 @@ const alt = {
     <path class="tape" d={`M${A[0]} ${A[1] - 5}L${T}L${B[0]} ${B[1] - 5}`} /><Person x={T[0]} y={T[1] + 8} h={36} />
     {[[200, 164], [200, 220]].map(([x, y]) => <g><path class="line" d={`M${x} ${y}v-22`} /><path class="bulb" d={`M${x} ${y - 22}l14 5l-14 5z`} /></g>)}
     <text x="146" y="134" class="t">145</text><text x="294" y="138" class="t">97</text>
+  </g>}
+  {step === 'side' && <g>
+    <path class="way dash" d="M200 58V252" /><path class="tape" d={`M80 185L${Q}L320 185`} /><path class="tape" d={`M${Q}L${S}`} /><path class="key" d={`M${S}L320 185`} />
+    {[[80, 185], [320, 185], S, Q].map(([x, y]) => <circle class="dot" cx={x} cy={y} r="4.5" />)}
+    <text x="58" y="180" class="pt">A</text><text x="343" y="180" class="pt">B</text><text x="244" y="95" class="pt">S</text><text x="187" y="117" class="pt">Q</text>
   </g>}
   {(step === 'fold' || step === 'ropes' || step === 'line') && <g>
     {step === 'fold' && <path class="way dash" d="M200 58V252" />}{step === 'line' && <path class="way" d="M200 58V252" />}<path class="line" d={`M${A[0]} 185H${B[0]}`} />{step !== 'line' && <path class="tape" d={`M${A[0]} 185L${P}L${B[0]} 185`} />}{step !== 'ropes' && <path class="line" d="M200 175h10v10" />}

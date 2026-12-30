@@ -27,7 +27,7 @@ Take the scene from wherever the mathematics was needed most: any era or people,
 
 The lesson's `story` field holds this problem as one question. It is what students see on every unit page, on the ideas page and at home, so it names the people and the difficulty, not the technique: "הצבא הרומי צריך לבנות גשר, ובגדה השנייה מחכה האויב. איך מודדים את רוחב הנהר בלי לחצות אותו?"
 
-**Learn each opening from a great reference (user decision, 29.12.2026).** Before writing, find the best explanation of this idea that you can open, and learn how it presents it: what it shows first, where the surprise is, which wrong answer it takes seriously. Use the move in your own words and for our scene, and link the source of every fact. Moves that worked:
+**Learn each opening from a great reference (user decision, 29.12.2026).** Before writing, find the best explanation of this idea that you can open, and learn how it presents it: what it shows first, where the surprise is, which wrong answer it takes seriously. Use the move in your own words and for our scene, and link the source of every fact. Moves that worked (the other lessons are in `docs/opening-references.md`):
 
 | Opening | Reference | What we learned from it |
 |---|---|---|
